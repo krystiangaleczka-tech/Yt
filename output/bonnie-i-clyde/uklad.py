@@ -19,7 +19,10 @@ i scena.lalka; niczego w nich nie zmienia):
 
 Użycie w ujęciu: `u = Uklad(st, t)`, potem `u.mebel(...)`, `u.na(...)`, `u.lalka(...)`, `u.rzecz(...)` zamiast st.put;
 kontrole dopisuje ujęcie (`u.widac`, `u.punkt`, `u.kontakt`, `u.na_powierzchni`, `u.w_otworze`, `u.w_naczyniu`).
-Sprawdza je `kontrola(st)` po ułożeniu klatki; `rzut(st, ...)` rysuje plan z góry.
+Sprawdza je `kontrola(st)` po ułożeniu klatki; `rzut(st, ...)` rysuje plan z góry. Kontrola, której nie da się w tej
+klatce sprawdzić (rzeczy jeszcze nie ma, punkt jest poza kadrem), nie przechodzi „na pusto”: trafia do
+`st.uklad.pominiete`, a `zlicz` + `raport_md` zbierają wszystkie klatki i za błąd uznają kontrolę, która nie została
+sprawdzona w żadnej klatce (wytyczne 1.32 i 3.3).
 """
 import math
 from contextlib import contextmanager
@@ -54,7 +57,8 @@ RZEDY_WNETRZA = {
 }
 NAZWY_RZEDOW = {"korytarz": "korytarz (za ścianą)", "sciana": "ściana", "drzwi": "drzwi", "podloga": "podłoga",
                 "przy_scianie": "przy ścianie", "lalki": "aktorzy", "przod": "przód (przed aktorami)",
-                "rekwizyty": "nitki i znaki", "rampa": "rampa"}
+                "rekwizyty": "nitki i znaki", "rampa": "rampa", "klienci": "przed ladą (klienci)",
+                "posadzka": "posadzka przed wszystkimi"}
 
 # powierzchnie mebli w układzie arkusza zestaw_bc.MEBLE: nazwa → (u od, u do, v)
 POWIERZCHNIE = {"stol": {"blat": (0, 360, 0)}, "stol_obrus": {"blat": (0, 360, 0)}, "biurko": {"blat": (0, 460, 0)},
@@ -106,12 +110,42 @@ def ark_rek(key):
     return Ark(J.rek(key), Z0.stack(w, h, fn(), seed=300 + len(key)))
 
 
+def _mebel_img(key):
+    w, h, parts = J.MEBLE[key]
+    return Z0.stack(w + 20, h + 20, [(lambda d, s, f=p[0]: f(d, s), p[1]) + ((p[2],) if len(p) > 2 else ()) for p in parts],
+                    seed=160 + len(key))
+
+
 @lru_cache(None)
 def ark_mebel(key):
-    w, h, parts = J.MEBLE[key]
-    img = Z0.stack(w + 20, h + 20, [(lambda d, s, f=p[0]: f(d, s), p[1]) + ((p[2],) if len(p) > 2 else ()) for p in parts],
-                   seed=160 + len(key))
-    return Ark(J.mebel(key), img)
+    return Ark(J.mebel(key), _mebel_img(key))
+
+
+@lru_cache(None)
+def plecy_mebla(key, r=3):
+    """Plecy mebla: jego obrys z zalepionymi szparkami (domknięcie maski o promieniu r px arkusza), w ciemniejszej barwie
+    mebla, bez przycinania (arkusz jak zestaw_bc.MEBLE). Mebel jest sklejony z kawałków o poszarpanych brzegach i między
+    nimi zostają szparki, przez które prześwitywało to, co za meblem (Bonnie za ladą, „kawiarnia” 27.11). Szerokich
+    przerw (między nogami stołu) domknięcie nie zalepia."""
+    from PIL import ImageFilter
+    img = _mebel_img(key)
+    a = img.getchannel("A").point(lambda v: 255 if v > 127 else 0)
+    zam = a.filter(ImageFilter.MaxFilter(2 * r + 1)).filter(ImageFilter.MinFilter(2 * r + 1))
+    rgb = np.asarray(img.convert("RGB"), np.float32)
+    al = np.asarray(a, np.float32) / 255.0
+    kol = (rgb * al[..., None]).sum((0, 1)) / max(1.0, al.sum()) * 0.7
+    out = Image.new("RGBA", img.size, tuple(int(c) for c in kol) + (0,))
+    out.putalpha(zam)
+    return Sprite(out, f"plecy-{key}", rim=0, clean=False, pad=0, crop=False)
+
+
+def wchodzi_z_lalka(rysuj):
+    """Rysuje rzecz, która wchodzi razem z lalką (w dłoni, na głowie). render.po_budowie przyciemnia rekwizyty stawiane
+    wprost w ujęciu, póki dekoracja się buduje — ale nie to, co rysuje funkcja o nazwie `lalka` (render.SAME_WCHODZA),
+    stąd nazwa kodu poniżej. Bez tego dzbanek i gazeta prześwitywały w dłoniach wysuwających się lalek („kawiarnia” 27.11)."""
+    def lalka():
+        return rysuj()
+    return lalka()
 
 
 # ---------- lalka: korpus bez kapelusza, kapelusz osobno, ramię w dwóch kawałkach ----------
@@ -225,6 +259,7 @@ class Uklad:
         self.wiezy = []  # (opis, ok, wartość) — sprawdzone od razu (zasięg ręki)
         self.relacje = []  # (a, b, opis) — do rzutu z góry
         self.dlonie = {}  # nazwa lalki → (x, y, p) dłoni przedniej ręki (zbliżenia dłoni w kontroli)
+        self.pominiete = []  # (opis, powód) — kontrole, których w tej klatce nie dało się sprawdzić (wypełnia kontrola())
         st.uklad = self
 
     # ---- rzędy ----
@@ -256,11 +291,18 @@ class Uklad:
         """Mebel wyrasta od dołu (jak Z0.rise) w swoim rzędzie; zwraca położenie arkusza (do blatów)."""
         ark = ark_mebel(key)
         p = self.p(rzad)
+        kotw = (ark.x0 + 0.5 * ark.ws, ark.y0 + ark.hs)
+        plecy = plecy_mebla(key)
+        aw, ah = plecy.w, plecy.h
+        if papier.Q <= 0.5 and min(aw, ah) > 96:  # szkic: Sprite trzyma arkusz zmniejszony o połowę (jak Ark)
+            aw, ah = aw * 2, ah * 2
         with self.obiekt(nazwa, "mebel", rzad=rzad, p=p, k=k):
+            Z0.rise(self.st, plecy, x, y, p - 0.0004, k, self.t, seed, wob=wob, h=h * ah / ark.hs, lift=h * 1.08,
+                    anchor=(kotw[0] / aw, kotw[1] / ah), shadow=None)  # plecy: te same ruchy co mebel (rise z tym ziarnem)
             Z0.rise(self.st, ark.spr, x, y, p, k, self.t, seed, wob=wob, h=h)
         yy = y + (1 - back(k, 1.3)) * h * 1.08
         rot = settle((k - 0.75) / 0.25 if k < 1 else 0, 1.5, 2.5) + wob * noise(self.t, seed, 0.5)
-        geo = Geo(x, yy, h / ark.hs, (ark.x0 + 0.5 * ark.ws, ark.y0 + ark.hs), rot, 1.0, p)
+        geo = Geo(x, yy, h / ark.hs, kotw, rot, 1.0, p)
         self.obiekty[nazwa].update(geo=geo, key=key)
         return geo
 
@@ -270,16 +312,19 @@ class Uklad:
         u0, u1, v = POWIERZCHNIE[o["key"]][nazwa]
         return o["geo"](u0 + (u1 - u0) * fu, v)
 
-    def rzecz(self, nazwa, ark, x, y, p, kotw, h, rot=0.0, sx=1.0, z=0.0, **kw):
-        """Rzecz z arkusza `ark` punktem arkusza `kotw` w (x, y) planu p; h — wysokość całego wycinka w kadrze."""
+    def rzecz(self, nazwa, ark, x, y, p, kotw, h, rot=0.0, sx=1.0, z=0.0, z_lalka=False, **kw):
+        """Rzecz z arkusza `ark` punktem arkusza `kotw` w (x, y) planu p; h — wysokość całego wycinka w kadrze.
+        z_lalka — rzecz w dłoni wchodzi razem z lalką (nie prześwituje, póki dekoracja się buduje)."""
         fa = ark.ulamek(*kotw)
         with self.obiekt(nazwa, "rzecz", p=p):
-            self.st.put(ark.spr, x, y, p, h=h, anchor=fa, rot=rot, sx=sx, z=z, **kw)
+            put = lambda: self.st.put(ark.spr, x, y, p, h=h, anchor=fa, rot=rot, sx=sx, z=z, **kw)
+            wchodzi_z_lalka(put) if z_lalka else put()
         return Geo(x, y, h / ark.hs, kotw, rot, sx, p)
 
     def na(self, nazwa, key, mebel, pow_, fu, h, **kw):
-        """Rzecz stoi na powierzchni mebla: dno na blacie, plan tuż przed meblem (wytyczne 1.28)."""
-        ark = ark_rek(key)
+        """Rzecz stoi na powierzchni mebla: dno na blacie, plan tuż przed meblem (wytyczne 1.28). key — klucz
+        zestaw_bc.REKWIZYTY albo gotowy arkusz Ark (rzecz narysowana w ujęciu)."""
+        ark = key if isinstance(key, Ark) else ark_rek(key)
         x, y = self.powierzchnia(mebel, pow_, fu)
         p = self.obiekty[mebel]["p"] + 0.002
         geo = self.rzecz(nazwa, ark, x, y, p, (ark.srodek, ark.dol), h, **kw)
@@ -375,7 +420,7 @@ class Uklad:
         p — plan rzeczy (domyślnie plan lalki, przed dłonią); rzecz w naczyniu dostaje plan naczynia."""
         hx, hy = szk[reka]["dlon"]
         pp = szk["p"] if p is None else p
-        geo = self.rzecz(nazwa, ark, hx, hy, pp, chwyt, h, rot=rot, sx=szk["flip"], z=z, **kw)
+        geo = self.rzecz(nazwa, ark, hx, hy, pp, chwyt, h, rot=rot, sx=szk["flip"], z=z, z_lalka=True, **kw)
         self.dotyka(nazwa, (hx, hy, szk["p"]), f"{nazwa}: w dłoni (wycinek przy dłoni)", 3.0)
         return geo
 
@@ -414,6 +459,12 @@ class Uklad:
     def w_otworze(self, nazwa, prost, opis):
         """Widoczne piksele obiektu leżą w prostokącie otworu (x0, y0, x1, y1, p) — wytyczne 1.1."""
         self.kontrole.append(("otwor", opis, (nazwa, prost)))
+
+    def trafia(self, nazwa, brzeg, opis, glebokosc=6.0):
+        """Strumień (albo to, co spada) kończy się w otworze naczynia: najniższe piksele pełnej maski obiektu leżą między
+        brzegami (x0, x1) i najwyżej `glebokosc` px pod brzegiem y (dalej schowane za przednią ścianką) — brzeg
+        (x0, x1, y, p). Wytyczne 1.22: strumień wypływa z brzegu naczynia i kończy się w drugim."""
+        self.kontrole.append(("trafia", opis, (nazwa, brzeg, glebokosc)))
 
     def w_naczyniu(self, nazwa, brzeg, opis):
         """Nic z obiektu nie jest widoczne poniżej brzegu naczynia (x0, x1, y, p) — wytyczne 1.22."""
@@ -465,6 +516,14 @@ def kontrola(st):
     idb, pelne, kod = bufor(st)
     H_, W_ = idb.shape
     wyn = [(o, ok, w) for o, ok, w in u.wiezy]
+    u.pominiete = []
+
+    def poza_kadrem(sx, sy, m=2):
+        """Punkt poza kadrem: tego, co tam jest, bufor nie widzi (dno ucięte dolną krawędzią, kula za brzegiem)."""
+        return not (m <= sx < W_ - m and m <= sy < H_ - m)
+
+    def pomin(opis, powod):
+        u.pominiete.append((opis, powod))
     widac = {n: float((idb == kod[n]).sum()) / max(1, int(m.sum())) for n, m in pelne.items()}
     for rodzaj, opis, d in u.kontrole:
         if rodzaj == "widac":
@@ -479,6 +538,9 @@ def kontrola(st):
         elif rodzaj == "punkt":
             n, (x, y, p), r, ile = d
             sx, sy = _ekran(st, x, y, p)
+            if poza_kadrem(sx, sy):
+                pomin(opis, "punkt poza kadrem")
+                continue
             yy, xx = np.ogrid[0:H_, 0:W_]
             kolo = (xx - sx) ** 2 + (yy - sy) ** 2 <= r * r
             v = float((idb[kolo] == kod.get(n, -9)).mean()) if kolo.any() else 0.0
@@ -490,11 +552,14 @@ def kontrola(st):
             wyn.append((opis, v <= tol, f"{v:.1f} px"))
         elif rodzaj == "dotyka":
             n, (x, y, p), tol = d
+            sx, sy = _ekran(st, x, y, p)
+            if poza_kadrem(sx, sy):
+                pomin(opis, "punkt poza kadrem")
+                continue
             m = pelne.get(n)
             if m is None:
                 wyn.append((opis, False, "rzeczy nie ma w kadrze"))
                 continue
-            sx, sy = _ekran(st, x, y, p)
             r = int(tol + 40)
             y0, x0 = max(0, int(sy) - r), max(0, int(sx) - r)
             okno = m[y0:int(sy) + r + 1, x0:int(sx) + r + 1]
@@ -503,12 +568,16 @@ def kontrola(st):
             wyn.append((opis, v <= tol, f"{v:.1f} px"))
         elif rodzaj == "na":
             n, (x, y, p), tol = d
+            sx, sy = _ekran(st, x, y, p)
             m = pelne.get(n)
-            if m is None:
-                wyn.append((opis, True, "jeszcze nie ma"))
+            if m is None:  # dawniej: OK „jeszcze nie ma” — kontrola przechodziła na pusto
+                pomin(opis, "rzeczy nie ma w kadrze (jeszcze się wyłania albo jest cała za krawędzią)")
+                continue
+            if poza_kadrem(sx, sy):
+                pomin(opis, "dno poza kadrem")
                 continue
             dno = np.nonzero(m.any(axis=1))[0][-1] + 1
-            v = dno - _ekran(st, x, y, p)[1]
+            v = dno - sy
             wyn.append((opis, abs(v) <= tol, f"dno {v:+.1f} px"))
         elif rodzaj == "otwor":
             n, (x0, y0, x1, y1, p) = d
@@ -518,6 +587,21 @@ def kontrola(st):
             poza[max(0, int(a[1]) - 2):int(b[1]) + 3, max(0, int(a[0]) - 2):int(b[0]) + 3] = False
             v = int(poza.sum())
             wyn.append((opis, v == 0, f"{v} px poza otworem"))
+        elif rodzaj == "trafia":
+            n, (x0, x1, y, p), gl = d
+            m = pelne.get(n)
+            if m is None:
+                wyn.append((opis, False, "strumienia nie ma w kadrze"))
+                continue
+            (ax, sy), (bx, _) = _ekran(st, x0, y, p), _ekran(st, x1, y, p)
+            if poza_kadrem(ax, sy) or poza_kadrem(bx, sy):
+                pomin(opis, "otwór naczynia poza kadrem")
+                continue
+            dno = np.nonzero(m.any(axis=1))[0][-1]
+            xs = np.nonzero(m[dno])[0]
+            v = dno + 1 - sy
+            ok = -1.0 <= v <= gl * papier.Q and xs.min() >= ax and xs.max() + 1 <= bx
+            wyn.append((opis, bool(ok), f"koniec {v:+.1f} px od brzegu, {xs.min() - ax:.0f}/{bx - xs.max() - 1:.0f} px od ścianek"))
         elif rodzaj == "naczynie":
             n, (x0, x1, y, p) = d
             sy = _ekran(st, x0, y, p)[1]
@@ -525,6 +609,40 @@ def kontrola(st):
             v = int(wid[int(math.ceil(sy + 1.5)):].sum())
             wyn.append((opis, v == 0, f"{v} px pod brzegiem"))
     return wyn, idb, pelne, kod, widac
+
+
+def zlicz(rap, st, wyn, c):
+    """Dokłada wynik klatki (chwila c) do raportu z wielu klatek: rap[opis] = [z błędem, sprawdzonych, pominiętych,
+    [gdzie błąd], {powód pominięcia: ile}]."""
+    for opis, ok, wart in wyn:
+        z = rap.setdefault(opis, [0, 0, 0, [], {}])
+        z[1] += 1
+        if not ok:
+            z[0] += 1
+            z[3].append(f"{c:.2f} s: {wart}")
+    for opis, powod in st.uklad.pominiete:
+        z = rap.setdefault(opis, [0, 0, 0, [], {}])
+        z[2] += 1
+        z[4][powod] = z[4].get(powod, 0) + 1
+    return rap
+
+
+def raport_md(rap, tytul):
+    """Raport kontroli wszystkich klatek (markdown) i liczba błędów. Kontrola, której nie sprawdzono w żadnej klatce,
+    jest błędem: zapisana, a nigdy nie sprawdzona nie dowodzi niczego."""
+    bledy, nigdy = 0, []
+    wiersze = []
+    for opis, (nz, nk, npom, gdzie, powody) in rap.items():
+        if nk == 0:
+            nigdy.append(opis)
+        bledy += nz + (nk == 0)
+        pom = "; ".join(f"{p_} ({n_})" for p_, n_ in powody.items())
+        wiersze.append(f"| {opis} | {nz} / {nk} | {npom}{' — ' + pom if pom else ''} | {'; '.join(gdzie[:3])} |\n")
+    out = f"# {tytul} — błędów: {bledy}\n\n"
+    if nigdy:
+        out += "**Nigdy nie sprawdzone (błąd):** " + "; ".join(nigdy) + "\n\n"
+    out += "| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |\n|---|---|---|---|\n"
+    return out + "".join(wiersze), bledy
 
 
 # ---------- rzut z góry ----------
