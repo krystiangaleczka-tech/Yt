@@ -74,8 +74,9 @@ Reżyser przysłał Shorts „France vs England” (GeoGlobeTales, 16 mln wyświ
 i zapytał, czy robimy takie „z inną szatą graficzną”. Taki Shorts nie jest wycinkiem z filmu, tylko własną produkcją
 (gałąź, rozpiska, księga, Studio, kontrola) — przepis jak w filmie, z tymi różnicami:
 - **Silnik w pionie**: `papier.py` z `W, H = 720, 1280` (ta sama geometria, `ROZDZIELCZOSC=1920` → 1080 × 1920). Rama teatru
-  jest stałą nakładką: lambrekin z zaczepką u góry, otwór sceny (y 118–862), pod rampą duże napisy na kremowym pasku,
-  niżej przód sceny — tam leży interfejs YouTube. Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla).
+  jest stałą nakładką: lambrekin z zaczepką u góry, otwór sceny długi w dół (y 118–1000), pod lampkami rampy duże napisy
+  na kremowym pasku, na samym dole szyld (reżyser 28.11, zaznaczył na zrzucie pusty pas pod napisami: „chcę, abyś
+  wydłużył ten widok”, „napisy trochę niżej od tych kropek żółtych”). Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla).
 - **Rytm Shortsa**: najwyżej 60 s, lektor prawie bez przerw (oddech 0,2 s, pauza 0,25–0,6 s, klon szybciej o 8 %), gag na
   słowie, które obraz bierze dosłownie, albo w krótkiej pauzie; wydarzenia stoją na słowach z prawdziwego nagrania
   (`slowa.py`: znaczniki słów Whispera → `sl("słowo")`).

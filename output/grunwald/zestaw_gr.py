@@ -48,7 +48,7 @@ CZERWIEN = (182, 38, 40)
 ZAKON = (236, 232, 220)  # biały płaszcz Zakonu
 
 # otwór sceny w kadrze 720 × 1280 (reszta: lambrekin u góry, przód sceny i napisy na dole)
-OTWOR = (22, 118, 698, 862)
+OTWOR = (22, 118, 698, 1000)  # reżyser 28.11: scena dłuższa w dół, napisy pod lampkami rampy
 SRODEK = ((OTWOR[0] + OTWOR[2]) / 2, (OTWOR[1] + OTWOR[3]) / 2)
 
 
@@ -566,9 +566,10 @@ def flaga_zakonu():
 
 
 # ---------- mapa wybrzeża Bałtyku (decyzja K4: przybliżona, czytelna, bez linii współczesnych) ----------
-# Arkusz 2232 × 2112 px: długość 13,0–28,5° E (144 px na stopień), szerokość 57,8–49,0° N (240 px na stopień) —
+# Arkusz 2232 × 2352 px: długość 13,0–28,5° E (144 px na stopień), szerokość 57,8–48,0° N (240 px na stopień; do 48° N,
+# odkąd otwór sceny sięga niżej — przy oddaleniu dół mapy nie może pokazać morza) —
 # cos(53°) ≈ 0,6, więc proporcje kraju zostają.
-MAPA_W, MAPA_H = 2232, 2112
+MAPA_W, MAPA_H = 2232, 2352
 LON0, LAT0, KX, KY = 13.0, 57.8, 144.0, 240.0
 MAPA_S = 0.375  # px sceny na px arkusza
 MAPA_XY = (-72.0, 94.0)  # położenie lewego górnego rogu arkusza w kadrze wzorcowym (środek: 21° E, 53,4° N w środku otworu)
@@ -627,7 +628,7 @@ def morze():
 @lru_cache(None)
 def lad_obraz():
     """Ląd (beż) po linii brzegu: wszystko na południe i wschód od wybrzeża."""
-    pts = _pts(WYBRZEZE) + [mx(28.5, 57.8), mx(28.5, 49.0), mx(13.0, 49.0)]
+    pts = _pts(WYBRZEZE) + [mx(28.5, 57.8), mx(28.5, 48.0), mx(13.0, 48.0)]
     return piece(MAPA_W, MAPA_H, poly(pts), (226, 206, 160), "gnieciony", edge=5, seed=7, rough=2.0)
 
 
@@ -780,7 +781,7 @@ def rama(Qs=1.0, zaczepka=("POLAND & LITHUANIA", "vs THE TEUTONIC KNIGHTS")):
     for n, z in enumerate(zaczepka):
         d.text((w / 2, by + bh * (0.3 + 0.42 * n)), z, font=f, fill=(48, 28, 22, 255), anchor="mm")
     # przód sceny: deska rampy ze światłami i szyld kanału
-    ry = int(862 * s)
+    ry = int(OTWOR[3] * s)
     d.rectangle([0, ry, w, ry + int(14 * s)], fill=GOLD + (255,))
     for i in range(9):  # lampki rampy
         cx = (i + 0.5) * w / 9
@@ -797,7 +798,7 @@ def rama(Qs=1.0, zaczepka=("POLAND & LITHUANIA", "vs THE TEUTONIC KNIGHTS")):
     im.alpha_composite(glow_im)
     d = ImageDraw.Draw(im)
     f2 = ImageFont.truetype(FONT_PL, int(30 * s), index=PL_IDX)
-    d.text((w / 2, int(1214 * s)), "PAPER  THEATRE", font=f2, fill=GOLD + (230,), anchor="mm")
+    d.text((w / 2, int(1250 * s)), "PAPER  THEATRE", font=f2, fill=GOLD + (230,), anchor="mm")
     return im
 
 

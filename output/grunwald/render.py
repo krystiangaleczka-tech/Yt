@@ -182,7 +182,7 @@ def obraz_napisu(txt):
     return im
 
 
-NAPIS_Y = 900  # górna krawędź paska napisu w kadrze wzorcowym (pod rampą, nad interfejsem YouTube)
+NAPIS_Y = 1052  # górna krawędź paska napisu: tuż pod lampkami rampy (reżyser 28.11: „napisy trochę niżej od tych kropek żółtych”)
 
 
 # ---------- klatka ----------

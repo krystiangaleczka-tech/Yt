@@ -143,11 +143,11 @@ def s_slub(st, t, T):
     w = J.MAPA_W * J.MAPA_S
     # mapa: Prusy, Pomorze i ziemia chełmińska już białe (stały arkusz), Polska i Litwa osobno — dosuwają się do siebie
     zak = {"prusy": 1.0, "chelmno": 1.0, "pomorze": 1.0}
-    mapa(st, t, ("chelmno", "pomorze", "prusy"), zakon=zak, napisy=[("BALTIC SEA", 17.6, 55.7, 56)])
+    mapa(st, t, ("chelmno", "pomorze", "prusy"), zakon=zak, napisy=[("BALTIC SEA", 18.5, 55.75, 56)])
     for i, name in enumerate(("polska", "mazowsze")):
         st.put(J.kraina(name), x0 + 6 * zbl, y0 - 4 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.01 * i)
     st.put(J.kraina("litwa"), x0 - 7 * zbl, y0 + 3 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.02)
-    for txt, lon, lat, size, d in (("POLAND", 19.8, 51.15, 70, (6, -4)), ("LITHUANIA", 24.3, 53.05, 60, (-7, 3))):
+    for txt, lon, lat, size, d in (("POLAND", 19.8, 51.15, 70, (6, -4)), ("LITHUANIA", 23.9, 53.05, 58, (-7, 3))):
         x, y = mp(lon, lat)
         st.put(J.napis_mapy(txt, size), x + d[0] * zbl, y + d[1] * zbl, P.mapa, h=(size + 30) * J.MAPA_S, anchor=(0.5, 0.5),
                shadow=(1, 2, 2, 0.3), z=0.4)
@@ -425,7 +425,7 @@ def s_mistrz(st, t, T):
     upad = ease(pr(t, t_d + 0.1, 1.2))
     wysun(st, J.choragiew("mistrz", J.BIEL, w=200, h=260, drzewce=480), 400, 830, 0.72, 1.0, t, 460, h=430, anchor=(0.06, 1.0),
             wob=0.2, lift=0, rot=80 * upad * upad, tint=cien, blur=1.2)
-    przod(st, t, y=960, kolor=(60, 44, 40), tint=cien)
+    przod(st, t, y=960, kolor=(96, 60, 48), tint=(0.45, 0.32, 0.3))
 
 
 def s_hold(st, t, T):
