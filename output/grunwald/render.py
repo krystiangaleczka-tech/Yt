@@ -1,0 +1,337 @@
+"""Shorts „Poland & Lithuania vs the Teutonic Knights — Grunwald 1410”: teatr papierowy rysowany kodem w pionie
+(720 × 1280 geometria, 24 kl./s). Wzór: output/szamil-diuna/render.py (te same polecenia), silnik papier.py w pionie.
+
+Rozpiska: docs/filmy/grunwald/ujecia/dane.py. Ujęcia: ujecia.py (`s_<klucz>(st, t, T)`). Świat: scena_gr.py. Wycinki: zestaw_gr.py.
+
+  python3 -I render.py arkusz [1,2,3] [plik]     — arkusz klatek ujęć (numery od 1)
+  python3 -I render.py klatka 12.5 [plik]        — jedna klatka Shortsa (czas w sekundach)
+  python3 -I render.py klipy [1,2,3] <katalog>   — klip mp4 na ujęcie (obraz, bez dźwięku) — do Studio
+  python3 -I render.py probka [1,2,3] <plik.mp4> — ciągły kawałek Shortsa z lektorem (jeśli nagrany) do obejrzenia
+  ROZDZIELCZOSC=1920 …                            — klatka 1080 × 1920 (ta sama geometria); bez tego 720 × 1280
+  PROCESY=3 …                                     — kilka procesów (fork) przy klipach i próbce
+
+Kadr: scena w otworze ramy (zestaw_gr.OTWOR), na niej stała nakładka ramy z lambrekinem i zaczepką, kurtyna na starcie
+i na końcu (pętla Shortsa), duże napisy pod rampą (kremowy pasek papieru jak w Shortsach z filmów).
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+import wave
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parents[1] / "docs/filmy/grunwald/ujecia"))
+
+import papier  # noqa: E402
+import scena_gr as S  # noqa: E402
+import ujecia  # noqa: E402
+import zestaw_gr as J  # noqa: E402
+from dane import LEKTOR, kwestia, okno_kwestii, ujecia as rozpiska  # noqa: E402
+from papier import FPS, H, W, Stage, ease  # noqa: E402
+
+if os.environ.get("ROZDZIELCZOSC"):
+    papier.Q = int(os.environ["ROZDZIELCZOSC"]) / H
+Q = papier.Q
+CRF = os.environ.get("CRF", "20")
+
+UJ = rozpiska()
+KOL = [u[2] for u in UJ]
+FNS = [getattr(ujecia, "s_" + k, None) for k in KOL]
+ODN = [f"d{a:02d}_{k:02d}" for a, k, *_ in UJ]
+SCENES, _t = [], 0.0
+for _akt, _k, _klucz, _kadr, _ruch, _sec, _opis, _snd in UJ:
+    SCENES.append((_t, _t + _sec, kwestia(_snd), *okno_kwestii(_snd)))
+    _t += _sec
+DUR = _t
+KURTYNA_START = 0.9  # rozsuwanie na początku Shortsa
+KURTYNA_KONIEC = 1.0  # zasuwanie na końcu (pętla bez szwu)
+
+
+def slowa(klucz):
+    """Znaczniki słów nagrania (slowa.py: Whisper, word_timestamps) albo None."""
+    f = LEKTOR / f"{klucz}.slowa.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    return None
+
+
+def ktore(t):
+    for i, (a, b, *_) in enumerate(SCENES):
+        if a <= t < b:
+            return i
+    return len(SCENES) - 1
+
+
+def uloz(t):
+    i = ktore(t)
+    a, b, txt, vs, vl = SCENES[i]
+    u, T = t - a, b - a
+    st = Stage(u, seed=i)
+    st.T = T
+    S.KWESTIA.update(klucz=KOL[i], start=vs, dl=vl, txt=txt, slowa=slowa(KOL[i]))
+    if FNS[i] is None:
+        st.put(J.tag(f"[{KOL[i]}]", 40), 360, 480, 0.8, h=60, anchor=(0.5, 0.5))
+    else:
+        FNS[i](st, u, T)
+    return st, i, u
+
+
+# ---------- napisy ----------
+
+CAP_SIZE, CAP_W = 40, 600
+FONT = (J.FONT_PL, J.PL_IDX)
+
+
+def font(size):
+    return ImageFont.truetype(FONT[0], size, index=FONT[1])
+
+
+def zawin(txt, f, maks):
+    lines, cur = [], ""
+    for w_ in txt.split():
+        nxt = f"{cur} {w_}".strip()
+        if cur and f.getlength(nxt) > maks:
+            lines.append(cur)
+            cur = w_
+        else:
+            cur = nxt
+    return lines + [cur]
+
+
+SLABE = {"a", "an", "the", "of", "to", "and", "so", "his", "her", "its", "their", "that", "was", "were", "which", "with", "in", "on",
+         "at", "by", "for", "from", "who", "he", "she", "it", "had", "could", "would", "under", "before"}
+ZDANIE = {"that", "because", "so", "and", "but", "while", "when", "which", "who", "before", "after", "until", "then"}
+
+
+_KAW = {}
+
+
+def kawalki(txt, f):
+    if txt not in _KAW:
+        _KAW[txt] = _kawalki(txt, f)
+    return _KAW[txt]
+
+
+def _kawalki(txt, f):
+    """Kwestia na kawałki po najwyżej dwa wiersze; cięcie najchętniej po przecinku, nigdy po słowie, które ciągnie zdanie."""
+    sl_ = txt.split()
+    if len(zawin(txt, f, CAP_W)) <= 2:
+        return [txt]
+    best = None
+    for k in range(2, 6):
+        for cuts in combinations(range(1, len(sl_)), k - 1):
+            cz = [" ".join(sl_[a:b]) for a, b in zip((0,) + cuts, cuts + (len(sl_),))]
+            if any(len(zawin(c, f, CAP_W)) > 2 for c in cz):
+                continue
+            kara = sum(0 if sl_[c - 1][-1] in ",;:." else 5 if sl_[c - 1].lower() in SLABE else 1 if sl_[c].lower() in ZDANIE else 3
+                       for c in cuts)
+            sr = len(txt) / k
+            koszt = kara + 1.5 * sum(abs(len(c) - sr) for c in cz) / len(txt) + 0.5 * (k - 2)
+            if best is None or koszt < best[0]:
+                best = (koszt, cz)
+        if best:
+            break
+    return best[1]
+
+
+def napis_teraz(i, u):
+    """Kawałek kwestii widoczny w chwili u ujęcia i (pojawia się z głosem, znika 0,3 s po nim)."""
+    a, b, txt, vs, vl = SCENES[i]
+    if not txt or not (vs - 0.05 <= u < min(b - a - 0.02, vs + vl + 0.3)):
+        return None
+    cz = kawalki(txt, font(CAP_SIZE))
+    if len(cz) == 1:
+        return cz[0]
+    sw = slowa(KOL[i])
+    n_sl = [len(c.split()) for c in cz]
+    granice = []
+    acc = 0
+    for n in n_sl[:-1]:
+        acc += n
+        if sw and len(sw) >= acc:
+            granice.append(vs + sw[acc - 1][2] + 0.05)
+        else:
+            granice.append(vs + vl * sum(len(c) for c in cz[:len(granice) + 1]) / len(txt))
+    for c, g in zip(cz, granice):
+        if u < g:
+            return c
+    return cz[-1]
+
+
+def obraz_napisu(txt):
+    f = font(int(CAP_SIZE * Q))
+    lines = zawin(txt, font(CAP_SIZE), CAP_W)
+    lh, pad = int(52 * Q), int(16 * Q)
+    tw = max(f.getlength(ln) for ln in lines)
+    bw, bh = int(tw + 2 * 24 * Q), int(lh * len(lines) + 2 * pad)
+    ow = int(round(W * Q))
+    im = Image.new("RGBA", (ow, bh + int(10 * Q)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0 = (ow - bw) // 2
+    d.rounded_rectangle([x0 + 5 * Q, 7 * Q, x0 + bw + 5 * Q, bh + 7 * Q], int(8 * Q), fill=(20, 12, 8, 120))
+    d.rounded_rectangle([x0, 0, x0 + bw, bh], int(8 * Q), fill=(238, 224, 192, 245))
+    for n, ln in enumerate(lines):
+        d.text((ow / 2, pad + lh * n + lh / 2 - 2 * Q), ln, font=f, fill=(44, 28, 22, 255), anchor="mm")
+    return im
+
+
+NAPIS_Y = 900  # górna krawędź paska napisu w kadrze wzorcowym (pod rampą, nad interfejsem YouTube)
+
+
+# ---------- klatka ----------
+
+def kurtyna_k(t):
+    """Jak daleko kurtyna jest zasunięta (1 — zakrywa otwór, 0 — rozsunięta)."""
+    if t < KURTYNA_START:
+        return 1 - ease(t / KURTYNA_START)
+    if t > DUR - KURTYNA_KONIEC:
+        return ease((t - (DUR - KURTYNA_KONIEC)) / KURTYNA_KONIEC)
+    return 0.0
+
+
+def frame(t):
+    st, i, u = uloz(t)
+    img = st.render().convert("RGBA")
+    k = kurtyna_k(t)
+    if k > 0:
+        x0, y0, x1, y1 = (v * Q for v in J.OTWOR)
+        for strona in (-1, 1):
+            kt = J.kurtyna(strona, Q)
+            szer = kt.size[0]
+            if strona < 0:
+                x = x0 - szer + (szer) * k - 20 * Q * (1 - k) + 2 * Q
+            else:
+                x = x1 - szer * k + 20 * Q * (1 - k) - 2 * Q
+            img.alpha_composite(kt, (int(round(x)), int(round(y0 - 4 * Q))))
+    img.alpha_composite(J.rama(Q))
+    txt = napis_teraz(i, u)
+    if txt:
+        im = obraz_napisu(txt)
+        img.alpha_composite(im, (0, int(NAPIS_Y * Q)))
+    return img.convert("RGB")
+
+
+def arkusz(only=None, out=None, cols=5, tw=216):
+    rows = [i for i in range(len(SCENES)) if not only or i + 1 in only]
+    th = tw * H // W
+    sheet = Image.new("RGB", (tw * cols, th * len(rows)))
+    for r, i in enumerate(rows):
+        a, b = SCENES[i][:2]
+        for c in range(cols):
+            f = 0.04 + 0.92 * c / (cols - 1)
+            t = a + (b - a) * f
+            im = frame(t).resize((tw, th), Image.LANCZOS)
+            ImageDraw.Draw(im).text((5, 3), f"{i + 1} {KOL[i]} {t - a:.1f}s", fill=(255, 255, 0))
+            sheet.paste(im, (c * tw, r * th))
+    out = out or HERE / "arkusz.png"
+    sheet.save(out)
+    return out
+
+
+def _ffmpeg(path, ow, oh):
+    return subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ow}x{oh}", "-r", str(FPS),
+                             "-i", "-", "-c:v", "libx264", "-crf", CRF, "-preset", "medium", "-pix_fmt", "yuv420p", str(path)],
+                            stdin=subprocess.PIPE)
+
+
+def _klip(arg):
+    i, out = arg
+    a, b = SCENES[i][:2]
+    n = math.ceil((b - a) * FPS - 1e-6)
+    ow, oh = int(round(W * Q)), int(round(H * Q))
+    part = out.with_name(out.stem + ".part.mp4")
+    proc = _ffmpeg(part, ow, oh)
+    for f in range(n):
+        proc.stdin.write(frame(min(a + f / FPS, b - 1e-3)).tobytes())
+    proc.stdin.close()
+    if proc.wait():
+        raise SystemExit(f"ffmpeg: {out}")
+    os.replace(part, out)
+    return i, n
+
+
+PROCESY = int(os.environ.get("PROCESY", "1"))
+
+
+def rozgrzej(idx):
+    """Wycinki powstają w procesie głównym przed rozwidleniem (wspólna pamięć, 8 GB RAM)."""
+    for i in idx:
+        a, b = SCENES[i][:2]
+        for f in (0.1, 0.5, 0.95):
+            uloz(a + (b - a) * f)
+    J.rama(Q), J.kurtyna(-1, Q), J.kurtyna(1, Q)
+
+
+def rownolegle(fn, args):
+    if PROCESY <= 1:
+        for a in args:
+            yield fn(a)
+        return
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(PROCESY, maxtasksperchild=4) as pool:
+        yield from pool.imap_unordered(fn, args)
+
+
+def klipy(out, only=None):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    idx = [i for i in range(len(SCENES)) if not only or i + 1 in only]
+    if PROCESY > 1:
+        rozgrzej(idx)
+    done = {}
+    for i, n in rownolegle(_klip, [(i, out / f"{ODN[i]}.mp4") for i in idx]):
+        done[i] = (out / f"{ODN[i]}.mp4", n)
+        print(f"{ODN[i]} {KOL[i]}: {n} klatek", flush=True)
+    return done
+
+
+def probka(out, only):
+    """Ciągły kawałek Shortsa (ujęcia `only`, po kolei) z lektorem z lektor_en/<klucz>.wav w oknach kwestii."""
+    out = Path(out)
+    tmp = out.with_suffix("")
+    idx = sorted(i for i in range(len(SCENES)) if i + 1 in only)
+    done = klipy(tmp, {i + 1 for i in idx})
+    lista = tmp / "lista.txt"
+    lista.write_text("".join(f"file '{done[i][0].name}'\n" for i in idx))
+    obraz = tmp / "obraz.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(obraz)], check=True)
+    t0 = SCENES[idx[0]][0]
+    wejscia, filtry = [], []
+    for i in idx:
+        wav = LEKTOR / f"{KOL[i]}.wav"
+        if not wav.exists():
+            continue
+        start = SCENES[i][0] - t0 + SCENES[i][3]
+        n = len(filtry)
+        wejscia += ["-i", str(wav)]
+        filtry.append(f"[{n + 1}:a]adelay={int(start * 1000)}:all=1,aresample=48000[a{n}]")
+    dl = sum(SCENES[i][1] - SCENES[i][0] for i in idx)
+    if wejscia:
+        mix = "".join(f"[a{n}]" for n in range(len(filtry)))
+        fc = ";".join(filtry) + f";{mix}amix=inputs={len(filtry)}:normalize=0,apad,atrim=0:{dl:.3f}[a]"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(obraz)] + wejscia +
+                       ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
+    else:
+        os.replace(obraz, out)
+    print(f"próbka: {out} ({dl:.1f} s, lektor: {len(filtry)} kwestii)")
+    return out
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "arkusz"
+    only = ({int(x) for x in sys.argv[2].split(",")} if cmd != "klatka" and len(sys.argv) > 2 and sys.argv[2][0].isdigit() else None)
+    if cmd == "klatka":
+        frame(float(sys.argv[2])).save(sys.argv[3] if len(sys.argv) > 3 else str(HERE / "klatka.png"))
+    elif cmd == "klipy":
+        klipy(sys.argv[-1], only)
+    elif cmd == "probka":
+        probka(sys.argv[-1], only)
+    else:
+        print(arkusz(only, sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3][0].isdigit() else None))
