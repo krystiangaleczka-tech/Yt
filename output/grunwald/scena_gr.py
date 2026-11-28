@@ -139,8 +139,12 @@ def glowa(key, x, y, h, flip=1.0):
 
 # ---------- znaki teatru ----------
 
+ZNAKI = set()  # (klucz ujęcia, chwila, napis) każdej tabliczki — efekty_gr.py daje każdej dźwięk (podsłuch ujęć)
+
+
 def zawieszka(st, t, txt, x, y, t0, dur=99.0, p=None, size=40, seed=None, kolor=(240, 226, 194), farba=(48, 30, 24), h=None, drop=420):
     """Tabliczka na nitce (słownik znaków 1.20): zjeżdża w t0, po dur s odjeżdża w górę; (x, y) — środek górnej krawędzi."""
+    ZNAKI.add((KWESTIA["klucz"], round(t0, 3), txt))
     k = pr(t, t0, 0.8) * (1 - pr(t, t0 + dur, 0.5))
     if k <= 0:
         return

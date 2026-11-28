@@ -179,10 +179,9 @@ def obraz_napisu(txt):
     d.rounded_rectangle([x0, 0, x0 + bw, bh], int(8 * Q), fill=(238, 224, 192, 245))
     for n, ln in enumerate(lines):
         d.text((ow / 2, pad + lh * n + lh / 2 - 2 * Q), ln, font=f, fill=(44, 28, 22, 255), anchor="mm")
-    return im
+    return im, bh
 
 
-NAPIS_Y = 1052  # górna krawędź paska napisu: tuż pod lampkami rampy (reżyser 28.11: „napisy trochę niżej od tych kropek żółtych”)
 
 
 # ---------- klatka ----------
@@ -213,8 +212,8 @@ def frame(t):
     img.alpha_composite(J.rama(Q))
     txt = napis_teraz(i, u)
     if txt:
-        im = obraz_napisu(txt)
-        img.alpha_composite(im, (0, int(NAPIS_Y * Q)))
+        im, bh = obraz_napisu(txt)
+        img.alpha_composite(im, (0, int(round(J.NAPIS_SRODEK * Q - bh / 2))))
     return img.convert("RGB")
 
 

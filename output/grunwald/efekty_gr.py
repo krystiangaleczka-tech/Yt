@@ -170,27 +170,72 @@ def muzyka(gagi, cisza):
 
 # ---------- efekty na słowach ----------
 
+def znaki():
+    """Podsłuch ujęć: każda tabliczka (scena_gr.ZNAKI) z chwilą zjazdu, w czasie Shortsa."""
+    S.ZNAKI.clear()
+    for i, (a, b, *_) in enumerate(R.SCENES):
+        t = a
+        while t < b:
+            R.uloz(t)
+            t += 0.25
+    start = {k: R.SCENES[i][0] for i, k in enumerate(R.KOL)}
+    return sorted((start[k] + t0, txt) for k, t0, txt in S.ZNAKI if k in start)
+
+
+def rog_fraza(nuty, krok=0.13, vel=0.6):
+    out = np.zeros(int((len(nuty) * krok + 1.0) * SR))
+    for n, m in enumerate(nuty):
+        x = rog(m, krok * 0.9, vel)
+        i0 = int(n * krok * SR)
+        out[i0:i0 + len(x)] += x[:len(out) - i0]
+    return out
+
+
+# tabliczki-gagi: dźwięk puenty (pozostałe tabliczki — sam szelest papieru i stuk zawieszki)
+ZNAK_DZWIEK = {
+    "WELCOME!": lambda: rog_fraza([62, 69], 0.16, 0.5),
+    "HEY!": lambda: K.pisk() * 0.5,
+    "WAIT!": lambda: K.slide(False, 0.5) * 0.4,
+    "HMPH!": lambda: K.whoosh(0.3, 600, 2500) * 0.5,
+    "THANKS!": lambda: K.dzwoneczki(0.5, 2, 4) * 0.6,
+    "OOF": lambda: K.thud(0.4) * 0.5,
+    "HOT!": lambda: K.syk(0.6) * 0.4,
+    "BYE!": lambda: K.whoosh(0.5, 400, 3000) * 0.6,
+    "NOPE.": lambda: K.hooves(1.2, 8.0) * 0.5,
+    "PROMOTED!": lambda: rog_fraza([62, 66, 69, 74], 0.12, 0.6),
+    "FINALLY.": lambda: K.dzwoneczki(1.2, 6, 21) * 0.6,
+    "?!": lambda: K.slide(False, 0.4) * 0.5,
+}
+
+
 def efekty():
     tor = np.zeros(NS)
     gagi = []
-    tab = lambda: K.tab_snd() if hasattr(K, "tab_snd") else K.zawieszka_snd()
 
     def e(t, x, g=1.0):
         wstaw(tor, t, x, g)
 
+    # każda tabliczka: stuk zawieszki przy zjeździe + dźwięk puenty
+    for t, txt in znaki():
+        e(t + 0.1, K.zawieszka_snd(), 0.45)
+        if txt in ZNAK_DZWIEK:
+            e(t + 0.3, ZNAK_DZWIEK[txt]())
+            gagi.append(t + 0.3)
     # 1 zaproszenie
     a = ustaw(0)
     e(0.0, K.kurtyna_rozsuwa(), 0.8)
-    e(a + S.sl("1226") - 0.3, K.zawieszka_snd(), 0.7)
     e(a + S.sl("Polish") - 0.25, K.stuk(), 0.6)
+    t_g = a + S.sl("German") - 0.2
     for n in range(3):
-        e(a + S.sl("German") - 0.2 + 0.15 * n, K.nitka(), 0.5)
+        e(t_g + 0.15 * n, K.nitka(), 0.5)
+        e(t_g + 0.15 * n + 0.8, K.thud(0.3), 0.35)  # lądowanie na mapie
     e(a + S.sl("fight") - 0.1, K.sword(0.4), 0.6)
     e(a + S.sl("pagan") - 0.2, K.stuk(), 0.5)
     e(a + S.sl("pagan"), K.stuk(), 0.5)
+    e(a + 1.6, K.trzepot(), 0.35)  # mewa nad Bałtykiem
+    e(a + 3.6, K.trzepot(), 0.3)
     e(a + S.sl("never"), K.boing(), 0.8)
     gagi.append(a + S.sl("never") + 0.1)
-    e(a + S.sl("left") + 0.1, tab(), 0.6)
     # 2 państwo
     a = ustaw(1)
     for n in range(4):
@@ -199,6 +244,7 @@ def efekty():
     e(a + S.sl("largest") + 0.8, K.metal(), 0.8)
     e(a + S.sl("largest") + 0.85, K.dzwoneczki(0.8), 0.4)
     gagi.append(a + S.sl("largest") + 0.8)
+    e(a + S.sl("largest") + 1.35, K.slide(True, 0.45), 0.35)  # zamek kurczy się zawstydzony
     e(a + S.sl("grabbed"), K.whoosh(0.4, 500, 3000), 0.5)
     e(a + S.sl("grabbed") + 0.25, K.rattle(0.9), 0.4)
     # 3 ślub
@@ -208,29 +254,33 @@ def efekty():
     t_g = a + S.po_kw(-0.2)
     e(t_g + 0.1, K.dzwoneczki(1.2, 7, 3), 0.6)
     e(t_g + 0.2, K.zawieszka_snd(), 0.6)
+    for n in range(4):
+        e(t_g + 0.12 + 0.18 * n, K.klik(), 0.4)  # serca
     e(t_g + 0.45, K.wahwah(True), 0.6)
     gagi.append(t_g + 0.45)
     # 4 Grunwald
     a = ustaw(3)
     e(a, K.whoosh(0.6, 300, 2500), 0.5)
-    e(a + S.sl("1410") - 0.2, K.zawieszka_snd(), 0.7)
     e(a + S.sl("lined") - 0.3, K.marching(2.5), 0.6)
     e(a + S.sl("lined") + 0.3, K.trzepot(), 0.5)
+    t_b = a + S.sl("biggest") - 0.5
+    for n in range(8):  # spóźniony krzyżak dzwoni zbroją
+        e(t_b + 0.22 * n, K.knock(520 + 40 * (n % 2), 0.1), 0.35)
     # 5 miecze
     a = ustaw(4)
     e(a + S.sl("sent") - 0.6, K.marching(1.2), 0.4)
     e(a + S.sl("two") - 0.05, K.sword(0.4), 0.7)
     e(a + S.sl("two"), K.dzwoneczki(0.4, 2, 9), 0.5)
-    e(a + S.sl("thanks") + 0.1, tab(), 0.6)
     t_g = a + S.po_kw(-0.1)
     e(t_g + 0.15, K.metal(), 0.5)
-    e(t_g + 0.3, K.thud(0.5), 0.6)
-    gagi.append(t_g + 0.3)
     # 6 upał
     a = ustaw(5)
     e(a + 0.1, K.slide(True, 1.1), 0.4)
-    e(a + S.sl("armour"), K.syk(1.5), 0.35)
-    e(a + S.sl("hours") - 0.3, K.zawieszka_snd(), 0.5)
+    t_e = a + S.sl("sun") - 0.2
+    e(t_e, K.whoosh(0.4, 1500, 6000), 0.4)
+    e(t_e + 0.45, K.plask(), 0.6)  # jajko na hełmie
+    e(t_e + 0.5, K.syk(2.0), 0.35)  # smaży się
+    e(a + S.sl("armour"), K.syk(1.5), 0.3)
     e(a + S.sl("hours") + 0.4, K.klik(), 0.6)
     t_g = a + S.po_kw(-0.15)
     e(t_g + 0.1, K.syk(0.5), 0.5)
@@ -251,24 +301,21 @@ def efekty():
     e(a + S.sl("knocked") + 0.05, K.metal(), 0.7)
     e(a + S.sl("knocked") + 0.4, K.dzwoneczki(1.0), 0.4)
     gagi.append(a + S.sl("knocked") + 0.05)
-    t_g = a + S.po_kw(-0.1)
-    e(t_g + 0.1, K.plask(), 0.5)
-    e(t_g + 0.2, tab(), 0.6)
+    e(a + S.po_kw(-0.1) + 0.1, K.plask(), 0.5)  # król klepie sekretarza
     # 9 Mistrz (bez gagu)
     a = ustaw(8)
     e(a + S.sl("dead"), K.thud(0.8), 0.5)
     e(a + S.sl("dead") + 0.1, K.whoosh(1.2, 200, 1200), 0.3)
     for n in range(4):
-        e(a + S.sl("dead") + 0.6 + 0.25 * n + 0.6, K.thud(0.4), 0.25)
+        e(a + S.sl("dead") + 1.2 + 0.25 * n, K.thud(0.4), 0.25)
     # 10 hołd
     a = ustaw(9)
     e(a, K.whoosh(0.6, 300, 2500), 0.4)
-    e(a + S.sl("1525") - 0.2, K.zawieszka_snd(), 0.6)
     for n in range(5):
         e(a + S.sl("Grand") - 0.6 + 0.24 * n, K.stuk(), 0.4)
     e(a + S.sl("knelt"), K.thud(0.4), 0.5)
-    e(a + S.sl("king") - 0.1, K.zawieszka_snd(), 0.7)
-    gagi.append(a + S.sl("king") + 0.4)
+    e(a + S.sl("knelt") + 0.2, K.dzwoneczki(0.6, 4, 13), 0.45)  # straż podrzuca włócznie
+    e(a + S.sl("king") + 0.25, K.dzwoneczki(1.5, 9, 31), 0.35)  # konfetti
     e(DUR - R.KURTYNA_KONIEC, K.kurtyna_zasuwa(), 0.8)
     mistrz = R.SCENES[R.KOL.index("mistrz")]
     return tor, gagi, [(mistrz[0] + 0.2, mistrz[1] - 0.1)]

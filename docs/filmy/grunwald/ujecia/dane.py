@@ -39,19 +39,19 @@ AKTY = [
        "zawieszka „1226” zjeżdża na nitce. 3,4 s „German knights”: z lewej na nitce zjeżdża trzech rycerzy w białych "
        "płaszczach z czarnym krzyżem, lądują na ziemi chełmińskiej. 5,2 s „pagan neighbours”: w Prusach wyskakują dwaj "
        "Prusowie w futrach z maczugami, rycerze dobywają mieczy, Prusowie chowają się za lasem. GAG 6,6 s „never left”: "
-       "rycerz otwiera kufer, z kufra na sprężynie wyskakuje mały zamek z czarną flagą (BOING), Konrad zastyga, tabliczka „?!”.",
+       "rycerz otwiera kufer, z kufra na sprężynie wyskakuje mały zamek z czarną flagą (BOING), Konrad zastyga, tabliczka „?!”. Gagi dodane 29.11 (reżyser: „dodaj więcej gagów”): na „invited” Konrad wita gości tabliczką „WELCOME!”, rycerze lądują w kłębach kurzu, nad Bałtykiem przelatuje mewa.",
        "L: In 1226, a Polish prince invited German knights to fight his pagan neighbours, but they never left."),
       ("panstwo", "PO", "odj", N,
        "Kamera odjeżdża nad całe Prusy. 0,7 s „built a state”: biały arkusz z czarnymi krzyżami rozpełza się po zielonych "
        "Prusach (kawałek po kawałku, szelest papieru). 2,4 s „largest castle”: nad Nogatem wyrasta Malbork z czerwonej cegły, "
        "rośnie i rośnie, GAG: wieża uderza o lambrekin ramy (BONK), wierzchołek się przekrzywia i tak zostaje. 4,5 s „grabbed "
-       "Gdańsk”: rycerz zarzuca linę na miasteczko Gdańsk przy ujściu Wisły i ciągnie je w biały arkusz (zgrzyt).",
+       "Gdańsk”: rycerz zarzuca linę na miasteczko Gdańsk przy ujściu Wisły i ciągnie je w biały arkusz (zgrzyt); GAG: Gdańsk woła „HEY!”.",
        "L: They built a state and the largest castle in the world, then grabbed Gdańsk."),
       ("slub", "PO", "odj", N,
        "Kamera odjeżdża na całą mapę: Polska czerwona, Litwa (ogromna, na wschodzie) i białe Prusy między nimi. 1,0 s "
        "„queen”: na Polsce wysuwa się królowa Jadwiga w koronie (podpis „JADWIGA”); 2,1 s „ruler of Lithuania”: na Litwie "
        "wysuwa się Jagiełło (podpis „JOGAILA OF LITHUANIA”). GAG 3,3 s: oba arkusze zsuwają się i sklejają, z góry zjeżdża "
-       "wstęga „JUST MARRIED”; 3,9 s krzyżak w Prusach ściśnięty między nimi przełyka ślinę, kropla potu, tabliczka „UH-OH”.",
+       "wstęga „JUST MARRIED”; 3,9 s krzyżak w Prusach ściśnięty między nimi przełyka ślinę, kropla potu, tabliczka „UH-OH”; nad Jadwigą i Jagiełłą unoszą się serca.",
        "L: So Poland's queen married the ruler of Lithuania."),
      ]),
    ]),
@@ -62,24 +62,24 @@ AKTY = [
        "1410” zjeżdża na nitkach. 1,6 s „lined up”: zza lewego wzgórza wyłaniają się rzędy krzyżaków (białe płaszcze, "
        "czarne krzyże, wielka chorągiew Zakonu), 2,2 s zza prawego rzędy Polaków i Litwinów (czerwona chorągiew z białym "
        "orłem, Pogoń). 4,6 s „biggest battles”: kamera odjeżdża na potęgę: rzędy za rzędami, chorągwie łopoczą; w tle jeden "
-       "spóźniony krzyżak biegnie dogonić swoich.",
+       "spóźniony krzyżak biegnie dogonić swoich z tabliczką „WAIT!” (dzwoni zbroją).",
        "L: In 1410, everyone lined up at Grunwald for one of medieval Europe's biggest battles."),
       ("miecze", "PŚ", "jaz", N,
        "Wzgórze z namiotem króla (biało-czerwony namiot, chorągiew z orłem). Król Jagiełło w zbroi i koronie, obok sekretarz "
        "Oleśnicki w czarnej sutannie z piórem. 1,4 s „sent”: z lewej wchodzi dwóch heroldów krzyżackich; 2,4 s „two swords”: "
-       "unoszą dwa nagie miecze, błysk na ostrzach; 3,2 s „insult”: heroldowie zadzierają nosy. 4,9 s „said thanks”: król "
+       "unoszą dwa nagie miecze, błysk na ostrzach; 3,2 s „insult”: heroldowie zadzierają nosy, tabliczka „HMPH!”. 4,9 s „said thanks”: król "
        "bierze miecze, tabliczka „THANKS!”. GAG 6,0 s: król podaje oba miecze sekretarzowi, ten ugina się pod ciężarem i "
        "zatacza, tabliczka „OOF”.",
        "L: The Grand Master sent the Polish king two swords as an insult, and the king said thanks."),
       ("upal", "PŚ", "pan", N,
        "Rzędy krzyżaków w hełmach garnczkowych na polu. 0,3–1,2 s słońce na nitce zjeżdża niżej i rośnie, niebo żółknie. "
        "2,1 s „full armour”: z hełmów unosi się para; 4,2 s „for hours”: z góry zjeżdża klepsydra i się przewraca. GAG 4,9 s: "
-       "jednemu rycerzowi odskakuje przyłbica (PSST, kłąb pary), rycerz sztywno przewraca się do tyłu (CLONK), tabliczka „HOT!”.",
+       "jednemu rycerzowi odskakuje przyłbica (PSST, kłąb pary), rycerz sztywno przewraca się do tyłu (CLONK), tabliczka „HOT!”. GAG 2,2 s „sun”: na hełm lewego rycerza spada jajko i smaży się (skwierczenie).",
        "L: His knights had waited in full armour under the July sun for hours."),
      ]),
      ("Bitwa", [
       ("pogon", "PO", "jaz", N,
-       "Pole w pełnym słońcu, kurz. 1,0 s „fled”: jeźdźcy litewscy z Pogonią zawracają i galopują w prawo za kadr; 2,1 s "
+       "Pole w pełnym słońcu, kurz. 1,0 s „fled”: jeźdźcy litewscy z Pogonią zawracają i galopują w prawo za kadr (tabliczka „BYE!”); 2,1 s "
        "„chased them”: krzyżacy na koniach gonią ich, jeden unosi tabliczkę „WE WON!”. 4,5 s „came back”: Litwini wpadają "
        "z powrotem z prawej, za nimi polskie chorągwie; krzyżacy hamują, GAG 5,2 s: tabliczka obraca się na nitce na „UH-OH”.",
        "L: The Lithuanians fled, the knights chased them, and then the Lithuanians came back."),
@@ -90,7 +90,7 @@ AKTY = [
       ("sekretarz", "PŚ", "jaz", N,
        "Król stoi na wzgórzu, w tle dym bitwy. 1,0 s „charged”: z lewej szarżuje rycerz Zakonu na koniu, kopia w przód "
        "(tętent). 3,8 s „secretary”: przed króla wyskakuje sekretarz z ułamaną kopią; 4,5 s „knocked him off”: uderza, rycerz "
-       "wylatuje z siodła do tyłu z gwiazdkami, koń ucieka za kadr. GAG 6,1 s: król klepie sekretarza po ramieniu, tabliczka "
+       "wylatuje z siodła do tyłu z gwiazdkami, koń ucieka za kadr (tabliczka „NOPE.”). GAG 6,1 s: król klepie sekretarza po ramieniu, tabliczka "
        "„PROMOTED!” (Oleśnicki został potem biskupem i kardynałem).",
        "L: One knight charged at the king himself, but the king's secretary knocked him off his horse."),
      ]),
@@ -108,7 +108,7 @@ AKTY = [
        "Kurtyna-ściemnienie, z dołu wyrastają Sukiennice i kamienice Rynku, tłum; 0,7 s „1525”: zawieszka „KRAKÓW · 1525”. "
        "1,0 s na podwyższeniu z baldachimem król Zygmunt Stary na tronie. 2,8 s „last Grand Master”: z lewej wchodzi Albrecht "
        "w czarnym płaszczu z krzyżem; 4,2 s „knelt”: klęka przed królem, kładzie dłonie na Ewangelii, król podaje mu "
-       "chorągiew z czarnym orłem. GAG 5,4 s „king”: z góry zjeżdża na nitce tabliczka „FINALLY.”; 7,0 s kurtyna się zasuwa "
+       "chorągiew z czarnym orłem. na „knelt” straż podrzuca włócznie; GAG 5,4 s „king”: z góry zjeżdża na nitce tabliczka „FINALLY.” i sypie się konfetti; 7,0 s kurtyna się zasuwa "
        "(pętla Shortsa).",
        "L: In 1525, the Order's last Grand Master in Prussia knelt before the Polish king."),
      ]),

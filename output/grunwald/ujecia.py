@@ -45,6 +45,8 @@ def s_zaproszenie(st, t, T):
     if t >= sl("left"):
         gx, gy = glowa("konrad", kx, ky, 98, -1)
         zawieszka(st, t, "?!", gx, gy - 56, sl("left") + 0.1, size=40, p=P.mapa + 0.05, drop=200)
+    # GAG: Konrad wita gości (zawieszka „WELCOME!” na słowie „invited”)
+    zawieszka(st, t, "WELCOME!", kx - 70, ky - 190, t_inv + 0.1, dur=1.5, size=30, p=P.mapa + 0.05, drop=220)
     # krzyżacy zjeżdżają na nitkach na ziemię chełmińską
     t_g = sl("German") - 0.2
     miecze = pr(t, sl("fight") - 0.1, 0.35)
@@ -54,6 +56,10 @@ def s_zaproszenie(st, t, T):
         reka = lerp(10, -150, ease(miecze)) if n != 1 else lerp(10, -40, ease(miecze))
         lalka(st, t, "krzyzak", x, y, h=92, p=P.mapa + 0.004, zjazd=zj, flip=1, rece=(reka, 6),
               trzyma=(J.rek("miecz"), 58, (0.5, 0.9), 0, True) if n != 1 else None, z=0.25 + 0.01 * n)
+        if zj >= 1:  # lądowanie na mapie: kłąb kurzu spod stóp
+            u = pr(t, t_g + 0.15 * n + 0.8, 0.6)
+            if 0 < u < 1:
+                st.put(J.rek("kurz"), x, y + 4, P.mapa + 0.007, h=22 + 22 * u, anchor=(0.5, 1.0), alpha=0.75 * (1 - u), shadow=None, z=0.4)
     # kufer (zjeżdża razem z rycerzami) i gag: zameczek na sprężynie
     kfx, kfy = mp(18.95, 53.02)
     t_nev = sl("never")
@@ -75,6 +81,11 @@ def s_zaproszenie(st, t, T):
         sink = pr(t, sl("neighbours") + 0.7 + 0.1 * n, 0.5)
         lalka(st, t, key, x, y, h=86, p=P.mapa + 0.003, k=kp, sink=sink, flip=-1,
               rece=(-130 + 25 * math.sin(t * 11 + n), 10), trzyma=(J.rek("maczuga"), 40, (0.5, 0.85), 0, True), z=0.2)
+    # tło: mewa leci nad Bałtykiem (gag w tle)
+    u = pr(t, 1.2, 5.5)
+    if 0 < u < 1:
+        bx, by = lerp(-60, 780, u), mp(17.5, 56.2)[1] - 40 * math.sin(u * 6)
+        st.put(Z0.bird(int(t * 8) % 2), bx, by, P.mapa + 0.08, h=20, anchor=(0.5, 0.5), shadow=(6, 10, 6, 0.3), z=0.9)
     chmury_przod(st, t)
 
 
@@ -118,6 +129,7 @@ def s_panstwo(st, t, T):
     ciag = pr(t, t_g + 0.2, 0.9)
     dx = 26 * ease(ciag) + (1.5 * math.sin(t * 40) if 0 < ciag < 1 else 0)
     st.put(J.gdansk(), gx + dx, gy + 8, P.mapa + 0.006, h=62, anchor=(0.5, 1.0), z=0.45, shadow=(2, 3, 3, 0.4))
+    zawieszka(st, t, "HEY!", gx + dx - 40, gy - 110, t_g + 0.3, dur=1.1, size=30, p=P.mapa + 0.05, drop=200)
     kx, ky = mp(19.85, 54.35)
     kz = pr(t, t_g - 0.7, 0.6)
     reka = lalka(st, t, "krzyzak", kx, ky, h=100, p=P.mapa + 0.006, k=kz, flip=-1, lean=-12 * ease(ciag), rece=(70, 50), z=0.55)
@@ -161,6 +173,13 @@ def s_slub(st, t, T):
           rece=(-30 * zbl, 6), z=0.5)
     zawieszka(st, t, "JADWIGA", jx - 4, jy + 18, t_q, size=28, p=P.mapa + 0.05, drop=300)
     zawieszka(st, t, "JOGAILA", lx - 6, ly - 140, t_r, size=28, p=P.mapa + 0.05, drop=300)
+    # GAG: serca unoszą się nad Jadwigą i Jagiełłą
+    if t > g0 + 0.1:
+        for n, (hx0, hy0) in enumerate(((jx + 22, jy - 130), (lx - 22, ly - 135), (jx + 40, jy - 150), (lx - 40, ly - 150))):
+            u = pr(t, g0 + 0.1 + 0.18 * n, 1.3)
+            if 0 < u < 1:
+                st.put(J.serce(), hx0 + 8 * math.sin(u * 9 + n), hy0 - 60 * u, P.mapa + 0.06, h=14 + 10 * back(min(1.0, u * 3), 2),
+                       anchor=(0.5, 0.5), alpha=1 - pr(u, 0.75, 0.25), shadow=(2, 3, 3, 0.3), z=0.8)
     # wstęga nad granicą Polski i Litwy
     wx, wy = mp(23.25, 52.35)
     Z0.hang(st, J.wstega("JUST MARRIED"), wx, wy - 60, P.mapa + 0.05, pr(t, g0 + 0.1, 0.7), t, 301, h=46, drop=420, sway=1.0,
@@ -213,6 +232,7 @@ def s_grunwald(st, t, T):
     if t > t_b - 0.4:
         x = lerp(-40, 190, pr(t, t_b - 0.5, 2.0))
         lalka(st, t, "krzyzak", x, 870, h=150, p=0.84, flip=1, hop=10, rece=(30 * math.sin(t * 14), -30 * math.sin(t * 14)), z=0.1)
+        zawieszka(st, t, "WAIT!", x + 30, 640, t_b - 0.2, dur=1.6, size=30, p=0.86, drop=200)
     przod(st, t)
 
 
@@ -243,6 +263,7 @@ def s_miecze(st, t, T):
                    trzyma=None if oddane else (J.rek("miecz"), 150, (0.5, 0.92), 0, True), z=0.1 * n)
         if dl and not oddane and t_2 <= t < t_2 + 0.5:
             blysk(st, dl[0] + 8, dl[1] - 110, 0.82, t, t_2 + 0.05 * n, r=120)
+    zawieszka(st, t, "HMPH!", 150, 380, t_i - 0.1, dur=1.2, size=32, p=0.85, drop=200)
     # król
     kx = 470
     if not oddane:
@@ -298,6 +319,19 @@ def s_upal(st, t, T):
                 u = ((t - t_a) * 0.8 + m / 3 + n * 0.17) % 1.0
                 st.put(J.rek("para"), x + 10 * math.sin(u * 6 + n), 830 - 270 - u * 120, 0.82, h=40 + 30 * u, anchor=(0.5, 0.5),
                        alpha=0.8 * (1 - u) * pr(t, t_a, 0.3), shadow=None, z=0.5)
+    # GAG: na słowie „sun” z góry spada jajko na hełm lewego rycerza i smaży się (SIZZLE w dźwięku)
+    t_e = sl("sun") - 0.2
+    if t >= t_e:
+        hx, hy = glowa("krzyzak", 150, 830, 280)
+        u = pr(t, t_e, 0.45)
+        if u < 1:
+            st.put(J.jajko(), hx, lerp(130, hy - 6, u * u), 0.82, h=26, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35), z=0.6)
+        else:
+            st.put(J.jajko(True), hx, hy + 4, 0.82, h=22, anchor=(0.5, 1.0), shadow=None, z=0.6, rot=2 * math.sin(t * 20))
+            for m in range(2):
+                uu = ((t - t_e) * 1.4 + m / 2) % 1.0
+                st.put(J.rek("para"), hx + 8 * m - 4, hy - 10 - 40 * uu, 0.83, h=20 + 14 * uu, anchor=(0.5, 0.5), alpha=0.7 * (1 - uu),
+                       shadow=None, z=0.61)
     Z0.hang(st, J.rek("klepsydra"), 600, 250, 0.84, pr(t, t_h - 0.3, 0.8), t, 431, h=90, drop=400, rot0=180 * ease(pr(t, t_h + 0.4, 0.5)),
             shadow=(4, 6, 6, 0.4))
     if t >= t_gag + 0.45:
@@ -349,6 +383,7 @@ def s_pogon(st, t, T):
                 continue
         jezdziec(st, t, "krzyzak", x, y, h=150, p=0.72 + 0.03 * n, flip=1, masc="siwy", czaprak=(J.BIEL, "krzyz"), galop=galop,
                  rece=(-150 if n == 1 else 50, 20), trzyma=trz, lean=-8 * pr(t, t_b + 0.2, 0.3), z=0.1 * n)
+    zawieszka(st, t, "BYE!", 560, 560, t_f + 0.2, dur=1.0, size=32, p=0.86, drop=200)
     # kurz spod kopyt
     for n in range(3):
         u = (t * 0.7 + n / 3) % 1
@@ -384,6 +419,7 @@ def s_sekretarz(st, t, T):
               gwiazdki=pr(t, t_k + 0.4, 0.3), z=0.3)
         blysk(st, 330, 560, 0.8, t, t_k, r=200)
         zawieszka(st, t, "BONK!", 260, 380, t_k + 0.05, dur=1.1, size=36, p=0.86, drop=160)
+        zawieszka(st, t, "NOPE.", 120, 560, t_k + 0.55, dur=1.2, size=30, p=0.86, drop=200)
     # król i sekretarz
     kx = 520
     pat = pr(t, t_gag, 0.3)
@@ -441,7 +477,8 @@ def s_hold(st, t, T):
     Z0.rise(st, J.sukiennice(), 360, 740, 0.5, pr(t, 0.25, 0.7), t, 510, w=760, anchor=(0.5, 1.0), wob=0, lift=380)
     Z0.rise(st, J.pole((168, 150, 120), w=1600, h=520), J.CX, 1180, 0.58, pr(t, 0.35, 0.6), t, 511, w=1600, anchor=(0.5, 1.0), wob=0, lift=400)
     for j, (x, w_) in enumerate(((140, 300), (590, 300))):
-        Z0.rise(st, J.rzad_wojska("polska", 3, w_, 300, 40 + j, wlocznie=True), x, 790, 0.66, pr(t, 0.45, 0.6), t, 520 + j, w=w_ * 0.8,
+        wiwat = 16 * math.sin(math.pi * pr(t, sl("knelt") + 0.15 + 0.1 * j, 0.5))  # straż podrzuca włócznie (gag)
+        Z0.rise(st, J.rzad_wojska("polska", 3, w_, 300, 40 + j, wlocznie=True), x, 790 - wiwat, 0.66, pr(t, 0.45, 0.6), t, 520 + j, w=w_ * 0.8,
                 anchor=(0.5, 1.0), wob=0.3, lift=240)
     Z0.rise(st, J.tron(), 470, 800, 0.7, pr(t, 0.5, 0.6), t, 530, h=330, anchor=(0.5, 1.0), wob=0, lift=330)
     t_y, t_g, t_k = sl("1525"), sl("Grand"), sl("knelt")
@@ -456,4 +493,12 @@ def s_hold(st, t, T):
     if t >= t_g - 0.4:
         zawieszka(st, t, "ALBRECHT, LAST GRAND MASTER", 230, 420, t_g - 0.3, dur=2.2, size=24, p=0.86, drop=220)
     zawieszka(st, t, "FINALLY.", 360, 300, sl("king") - 0.1, size=44, p=0.88, drop=400)
+    # konfetti z góry przy „FINALLY.”
+    t_f = sl("king") + 0.2
+    if t > t_f:
+        for n in range(22):
+            r = (n * 7919) % 97 / 97.0
+            u = (t - t_f) * (0.55 + 0.3 * r)
+            st.put(J.konfetti(n), 60 + 600 * ((n * 37) % 22) / 22 + 20 * math.sin(t * 3 + n), 140 + 520 * u - 40 * r, 0.88, h=9,
+                   anchor=(0.5, 0.5), rot=(t * 300 + n * 40) % 360, shadow=(2, 3, 3, 0.3), z=0.7)
     przod(st, t, y=960, kolor=(140, 120, 100))

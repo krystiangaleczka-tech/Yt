@@ -49,6 +49,12 @@ ZAKON = (236, 232, 220)  # biały płaszcz Zakonu
 
 # otwór sceny w kadrze 720 × 1280 (reszta: lambrekin u góry, przód sceny i napisy na dole)
 OTWOR = (22, 118, 698, 1000)  # reżyser 28.11: scena dłuższa w dół, napisy pod lampkami rampy
+LAMPKI_DOL = OTWOR[3] + 38  # dolna krawędź lampek rampy
+# szyld na dole (reżyser 29.11: „pomniejsz paper theatre… zmień ten napis na Paper History”)
+SZYLD, SZYLD_ROZMIAR, SZYLD_Y = "Paper History", 22, 1244
+# pasek napisów pośrodku między lampkami a szyldem (reżyser 29.11: „żeby ten prostokąt był po równo między tymi żółtymi
+# kropkami a napisem”)
+NAPIS_SRODEK = (LAMPKI_DOL + SZYLD_Y - SZYLD_ROZMIAR / 2) / 2
 SRODEK = ((OTWOR[0] + OTWOR[2]) / 2, (OTWOR[1] + OTWOR[3]) / 2)
 
 
@@ -797,8 +803,8 @@ def rama(Qs=1.0, zaczepka=("POLAND & LITHUANIA", "vs THE TEUTONIC KNIGHTS")):
     glow_im.putalpha(g)
     im.alpha_composite(glow_im)
     d = ImageDraw.Draw(im)
-    f2 = ImageFont.truetype(FONT_PL, int(30 * s), index=PL_IDX)
-    d.text((w / 2, int(1250 * s)), "PAPER  THEATRE", font=f2, fill=GOLD + (230,), anchor="mm")
+    f2 = ImageFont.truetype(FONT_PL, int(SZYLD_ROZMIAR * s), index=PL_IDX)
+    d.text((w / 2, int(SZYLD_Y * s)), SZYLD, font=f2, fill=GOLD + (230,), anchor="mm")
     return im
 
 
@@ -1053,3 +1059,30 @@ def tabliczka_kij(txt, size=34, kolor=(240, 226, 194), farba=(48, 30, 24)):
     parts = [(rect(w / 2 - 4, h - 6, w / 2 + 4, H_ - 2), (110, 80, 52)), (rect(4, 4, w - 4, h - 4), kolor, dict(kind="gladki", edge=4, contrast=1.3)),
              (glyphs(txt, size, FONT_PL, PL_IDX, (w / 2, h / 2 + 2), "mm"), farba, dict(kind="gladki", rough=0.5))]
     return _rek(f"kij-{txt}", w, H_, parts)
+
+
+# ---------- rekwizyty gagów (reżyser 29.11: „dodaj więcej gagów i dźwięków z efektów”) ----------
+
+@lru_cache(None)
+def serce(kolor=(206, 50, 66), w=120):
+    h = int(w * 0.9)
+    k = w / 120.0
+    pts = [(60 * k, 104 * k), (8 * k, 50 * k), (14 * k, 18 * k), (40 * k, 8 * k), (60 * k, 26 * k), (80 * k, 8 * k), (106 * k, 18 * k),
+           (112 * k, 50 * k)]
+    parts = [(_kolka([(36 * k, 34 * k), (84 * k, 34 * k)], 28 * k), kolor, dict(edge=2)), (poly(pts), kolor, dict(edge=2))]
+    return _rek(f"serce{kolor}{w}", w, h, parts)
+
+
+@lru_cache(None)
+def jajko(sadzone=False):
+    """Jajko spada na hełm i smaży się w upale (gag „upał”)."""
+    if not sadzone:
+        return _rek("jajko", 60, 76, [(ell(30, 40, 24, 32), (246, 242, 230), dict(kind="gladki", edge=2))])
+    return _rek("jajko_sadzone", 130, 70, [(_kolka([(30, 40), (60, 30), (92, 38), (70, 50), (44, 52)], 26), (250, 248, 240),
+                                             dict(kind="gladki", edge=2)), (ell(62, 38, 17, 15), (246, 176, 40), dict(kind="gladki"))])
+
+
+@lru_cache(None)
+def konfetti(v=0):
+    kol = [(206, 40, 44), (244, 240, 230), (226, 180, 70), (60, 110, 170), (90, 150, 80)][v % 5]
+    return _rek(f"konfetti{v}", 30, 18, [(rect(2, 2, 28, 16), kol, dict(kind="gladki", rough=0.4))])
