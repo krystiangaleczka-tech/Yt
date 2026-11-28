@@ -85,8 +85,8 @@ def uloz(t):
 
 # ---------- napisy ----------
 
-CAP_SIZE, CAP_W = 40, 600
-FONT = (J.FONT_PL, J.PL_IDX)
+CAP_SIZE, CAP_W = 42, 610
+FONT = (J.FONT_PL, J.BOLD_IDX)  # grube napisy (reżyser 29.11: „muszą być grubsze napisy i większe… na telefonie”)
 
 
 def font(size):
@@ -338,14 +338,14 @@ def _pustka(i):
     return i, worst, when
 
 
-def calosc(out):
+def calosc(out, only=None):
     """Cały Short do obejrzenia: klipy wszystkich ujęć + miks lektora, muzyki i efektów (efekty_gr.py →
     dzwiek_en/podglad_z_lektorem.wav); obok lżejsza kopia *_lekki.mp4 (ok. 3,2 Mb/s) na telefon."""
     out = Path(out)
     tmp = out.with_suffix("")
-    done = klipy(tmp)
+    klipy(tmp, only)  # only: tylko zmienione ujęcia (numery od 1), reszta klipów zostaje z poprzedniego rysunku
     lista = tmp / "lista.txt"
-    lista.write_text("".join(f"file '{done[i][0].name}'\n" for i in sorted(done)))
+    lista.write_text("".join(f"file '{ODN[i]}.mp4'\n" for i in range(len(SCENES))))
     obraz = tmp / "obraz.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(obraz)], check=True)
     mix = HERE / "dzwiek_en" / "podglad_z_lektorem.wav"
@@ -367,7 +367,7 @@ if __name__ == "__main__":
     elif cmd == "probka":
         probka(sys.argv[-1], only)
     elif cmd == "calosc":
-        calosc(sys.argv[-1])
+        calosc(sys.argv[-1], only)
     elif cmd == "kontrola":
         idx = [i for i in range(len(SCENES)) if not only or i + 1 in only]
         if PROCESY > 1:

@@ -27,13 +27,13 @@ def s_zaproszenie(st, t, T):
     kufer się otwiera, wyskakuje zameczek na sprężynie (BOING), Konrad zastyga, tabliczka „?!”."""
     kam(st, t, T, *mp(20.1, 53.55), 1.32, side=1, x1=mp(20.0, 53.5)[0], m1=1.4)
     swiatlo(st, t)
-    mapa(st, t, WSZYSTKIE, napisy=[("MASOVIA", 21.0, 52.05, 50), ("PRUSSIA", 21.5, 54.55, 50), ("BALTIC SEA", 17.6, 55.7, 56),
-                                   ("LITHUANIA", 23.5, 55.45, 44)])
+    mapa(st, t, WSZYSTKIE, napisy=[("MASOVIA", 21.0, 52.2, 100), ("PRUSSIA", 21.35, 54.3, 100), ("BALTIC SEA", 17.6, 55.95, 88),
+                                   ("LITHUANIA", 23.2, 55.95, 72)])
     _kepa(st, t, 21.35, 52.75, 0, w=66)
     _kepa(st, t, 20.5, 53.95, 1)
     _kepa(st, t, 21.9, 53.9, 2)
     _kepa(st, t, 22.3, 54.65, 3, w=46)
-    zawieszka(st, t, "1226", *mp(16.9, 54.9), sl("1226") - 0.3, size=44, p=P.mapa + 0.05)
+    zawieszka(st, t, "1226", *mp(16.9, 54.9), sl("1226") - 0.3, dur=sl("invited") - sl("1226") + 0.1, size=44, p=P.mapa + 0.05)
     # Konrad
     kx, ky = mp(21.35, 52.78)
     k_kon = pr(t, sl("Polish") - 0.25, 0.6)
@@ -98,7 +98,7 @@ def s_panstwo(st, t, T):
     swiatlo(st, t)
     t_b, t_c, t_g = sl("built"), sl("largest"), sl("grabbed")
     zak = {"prusy": pr(t, t_b, 1.0), "chelmno": pr(t, t_b + 0.4, 0.5), "pomorze": pr(t, t_g + 0.35, 0.7)}
-    mapa(st, t, WSZYSTKIE, zakon=zak, napisy=[("PRUSSIA", 21.5, 54.55, 50), ("BALTIC SEA", 17.6, 55.7, 56)])
+    mapa(st, t, WSZYSTKIE, zakon=zak, napisy=[("PRUSSIA", 21.35, 54.3, 100), ("BALTIC SEA", 17.6, 55.95, 88)])
     _kepa(st, t, 22.3, 54.65, 3, w=46)
     # Malbork rośnie, aż wieża uderzy w lambrekin; potem kurczy się do zwykłej wielkości
     mx_, my_ = mp(19.2, 53.95)
@@ -155,13 +155,13 @@ def s_slub(st, t, T):
     w = J.MAPA_W * J.MAPA_S
     # mapa: Prusy, Pomorze i ziemia chełmińska już białe (stały arkusz), Polska i Litwa osobno — dosuwają się do siebie
     zak = {"prusy": 1.0, "chelmno": 1.0, "pomorze": 1.0}
-    mapa(st, t, ("chelmno", "pomorze", "prusy"), zakon=zak, napisy=[("BALTIC SEA", 18.5, 55.75, 56)])
+    mapa(st, t, ("chelmno", "pomorze", "prusy"), zakon=zak, napisy=[("BALTIC SEA", 18.6, 55.95, 88)])
     for i, name in enumerate(("polska", "mazowsze")):
         st.put(J.kraina(name), x0 + 6 * zbl, y0 - 4 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.01 * i)
     st.put(J.kraina("litwa"), x0 - 7 * zbl, y0 + 3 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.02)
-    for txt, lon, lat, size, d in (("POLAND", 19.8, 51.15, 70, (6, -4)), ("LITHUANIA", 23.9, 53.05, 58, (-7, 3))):
+    for txt, lon, lat, size, d in (("POLAND", 20.6, 51.0, 120, (6, -4)), ("LITHUANIA", 24.5, 53.75, 70, (-7, 3))):
         x, y = mp(lon, lat)
-        st.put(J.napis_mapy(txt, size), x + d[0] * zbl, y + d[1] * zbl, P.mapa, h=(size + 30) * J.MAPA_S, anchor=(0.5, 0.5),
+        st.put(J.napis_mapy(txt, size), x + d[0] * zbl, y + d[1] * zbl, P.mapa, h=size * 1.5 * J.MAPA_S, anchor=(0.5, 0.5),
                shadow=(1, 2, 2, 0.3), z=0.4)
     _kepa(st, t, 20.0, 52.2, 4, w=62)
     _kepa(st, t, 25.0, 54.75, 5, w=66)
@@ -182,7 +182,7 @@ def s_slub(st, t, T):
                        anchor=(0.5, 0.5), alpha=1 - pr(u, 0.75, 0.25), shadow=(2, 3, 3, 0.3), z=0.8)
     # wstęga nad granicą Polski i Litwy
     wx, wy = mp(23.25, 52.35)
-    Z0.hang(st, J.wstega("JUST MARRIED"), wx, wy - 60, P.mapa + 0.05, pr(t, g0 + 0.1, 0.7), t, 301, h=46, drop=420, sway=1.0,
+    Z0.hang(st, J.wstega("JUST MARRIED"), wx, wy - 80, P.mapa + 0.05, pr(t, g0 + 0.1, 0.7), t, 301, h=84, drop=420, sway=1.0,
             strings=(0.15, 0.85), shadow=(4, 6, 6, 0.4))
     # krzyżak w Prusach: pot i UH-OH
     kx, ky = mp(21.2, 54.1)
@@ -375,7 +375,7 @@ def s_pogon(st, t, T):
         if n == 1:
             napis = "UH-OH" if zn else "WE WON!"
             sxk = abs(math.cos(math.pi * pr(t, t_b + 0.3, 0.4))) if t_b + 0.3 <= t < t_b + 0.7 else 1.0
-            trz = (J.tabliczka_kij(napis), 140, (0.5, 0.96), 0, False)
+            trz = (J.tabliczka_kij(napis), 210, (0.5, 0.96), 0, False)
             if sxk < 0.99:
                 trz = None
                 saddle = jezdziec(st, t, "krzyzak", x, y, h=150, p=0.72 + 0.03 * n, flip=1, masc="siwy", czaprak=(J.BIEL, "krzyz"),
@@ -483,9 +483,13 @@ def s_hold(st, t, T):
     Z0.rise(st, J.tron(), 470, 800, 0.7, pr(t, 0.5, 0.6), t, 530, h=330, anchor=(0.5, 1.0), wob=0, lift=330)
     t_y, t_g, t_k = sl("1525"), sl("Grand"), sl("knelt")
     zawieszka(st, t, "KRAKÓW · 1525", 360, 250, t_y - 0.2, dur=3.0, size=40, p=0.86)
-    lalka(st, t, "zygmunt", 480, 790, h=250, p=0.74, k=pr(t, 0.7, 0.6), flip=-1, rece=(-30, 10),
-          trzyma=(J.flaga_prus(), 230, (0.06, 0.95), 0, False), z=0.1)
-    zawieszka(st, t, "KING SIGISMUND", 500, 470, 1.0, dur=2.6, size=26, p=0.86, drop=240)
+    # chorągiew lenna stoi przy tronie po prawej stronie króla — w dłoni płat zasłaniał mu głowę (reżyser 29.11: „popraw
+    # ujęcie 10, bo królowi nie widać głowy, bo jest zasłonięta przez tę białą chustę z ptakiem”)
+    wysun(st, J.flaga_prus(), 560, 800, 0.72, pr(t, 0.6, 0.6), t, 531, h=280, anchor=(0.06, 0.98), wob=0.6, lift=280,
+          rot=1.5 * math.sin(t * 2))
+    lalka(st, t, "zygmunt", 470, 790, h=250, p=0.74, k=pr(t, 0.7, 0.6), flip=-1,
+          rece=(lerp(-10, -60, ease(pr(t, sl("knelt"), 0.4))), 10), z=0.1)
+    zawieszka(st, t, "KING SIGISMUND", 500, 410, 1.0, dur=2.6, size=26, p=0.86, drop=240)
     ax = lerp(-120, 300, ease(pr(t, t_g - 0.6, 1.2)))
     kleczy = t >= t_k
     lalka(st, t, "albrecht", ax, 800 + (0 if not kleczy else 0), h=240, p=0.76, flip=1, kleczy=kleczy, rece=(-40 if kleczy else 20, 10),

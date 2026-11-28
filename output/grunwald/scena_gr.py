@@ -148,9 +148,14 @@ def zawieszka(st, t, txt, x, y, t0, dur=99.0, p=None, size=40, seed=None, kolor=
     k = pr(t, t0, 0.8) * (1 - pr(t, t0 + dur, 0.5))
     if k <= 0:
         return
-    spr = J.tag(txt, size, kolor, farba)
+    # tabliczki dwa razy większe, z dwa razy większym tekstem (reżyser 29.11: „tabliczki na nitce muszą być 2× większe
+    # z 2× większym tekstem”); zbyt długa zmniejsza się do szerokości sceny
+    size2 = size * 2
+    spr = J.tag(txt, size2, kolor, farba)
     p = P.rekwizyty + 0.03 if p is None else p
-    hh = h or (size + 40) * 0.62
+    hh = h * 2 if h else size2 * 1.7 * 0.62
+    if hh * spr.w / spr.h > 620:
+        hh *= 620 / (hh * spr.w / spr.h)
     x, y = w_otworze(st, x, y, p, hh * spr.w / spr.h, hh)
     Z0.hang(st, spr, x, y, p, k, t, seed or 90 + len(txt), drop=drop, sway=1.4, h=hh, shadow=(4, 6, 6, 0.4))
 

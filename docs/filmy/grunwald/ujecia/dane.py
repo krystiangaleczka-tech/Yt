@@ -107,8 +107,8 @@ AKTY = [
       ("hold", "PO", "naj", N,
        "Kurtyna-ściemnienie, z dołu wyrastają Sukiennice i kamienice Rynku, tłum; 0,7 s „1525”: zawieszka „KRAKÓW · 1525”. "
        "1,0 s na podwyższeniu z baldachimem król Zygmunt Stary na tronie. 2,8 s „last Grand Master”: z lewej wchodzi Albrecht "
-       "w czarnym płaszczu z krzyżem; 4,2 s „knelt”: klęka przed królem, kładzie dłonie na Ewangelii, król podaje mu "
-       "chorągiew z czarnym orłem. na „knelt” straż podrzuca włócznie; GAG 5,4 s „king”: z góry zjeżdża na nitce tabliczka „FINALLY.” i sypie się konfetti; 7,0 s kurtyna się zasuwa "
+       "w czarnym płaszczu z krzyżem; 4,2 s „knelt”: klęka przed królem, król wyciąga do niego rękę; obok tronu "
+       "stoi chorągiew z czarnym orłem (lenno pruskie), straż podrzuca włócznie; GAG 5,4 s „king”: z góry zjeżdża na nitce tabliczka „FINALLY.” i sypie się konfetti; 7,0 s kurtyna się zasuwa "
        "(pętla Shortsa).",
        "L: In 1525, the Order's last Grand Master in Prussia knelt before the Polish king."),
      ]),

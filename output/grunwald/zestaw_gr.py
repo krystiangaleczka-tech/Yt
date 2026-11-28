@@ -38,6 +38,7 @@ Z0.tr = tr
 P = Z0.P
 P.mapa = 0.80
 GOLD = (210, 168, 82)
+BOLD_IDX = 1  # Baskerville Bold: napisy grube, czytelne na telefonie (reżyser 29.11: „muszą być grubsze napisy i większe”)
 INK = (40, 28, 24)
 SKORA = (238, 206, 172)
 STAL = (172, 176, 184)
@@ -445,24 +446,24 @@ def rek(key):
 @lru_cache(None)
 def tag(txt, size=40, kolor=(240, 226, 194), farba=(48, 30, 24)):
     """Papierowa zawieszka z napisem (tabliczka ze słownika znaków, Wytyczne 1.20)."""
-    f = ImageFont.truetype(FONT_PL, size * 2, index=PL_IDX)
+    f = ImageFont.truetype(FONT_PL, size * 2, index=BOLD_IDX)
     tw = int(f.getlength(txt) / 2)
-    w, h = tw + 56, size + 40
+    w, h = tw + int(size * 1.3), int(size * 1.7)
     parts = [(rect(4, 4, w - 4, h - 4), kolor, dict(kind="gladki", edge=4, contrast=1.3)),
-             (glyphs(txt, size, FONT_PL, PL_IDX, (w / 2, h / 2 + 2), "mm"), farba, dict(kind="gladki", rough=0.5))]
-    return Sprite(stack(w, h, parts, seed=len(txt)), f"zawieszka-{txt}", rim=2, clean=False)
+             (glyphs(txt, size, FONT_PL, BOLD_IDX, (w / 2, h / 2 + 2), "mm"), farba, dict(kind="gladki", rough=0.4))]
+    return Sprite(stack(w, h, parts, seed=len(txt)), f"zawieszka-{txt}-{size}", rim=2, clean=False)
 
 
 @lru_cache(None)
 def wstega(txt, w=420, h=96, kolor=(244, 240, 232), farba=(170, 40, 50)):
     """Wstęga z napisem (JUST MARRIED): pas z wcięciami na końcach."""
-    f = ImageFont.truetype(FONT_PL, 2 * 34, index=PL_IDX)
+    f = ImageFont.truetype(FONT_PL, 2 * 34, index=BOLD_IDX)
     while f.getlength(txt) / 2 > w - 110:
         w += 20
     parts = [(poly([(4, 16), (40, 30), (40, 76), (4, 88), (22, 52)]), _shade(kolor, 0.85)),
              (poly([(w - 4, 16), (w - 40, 30), (w - 40, 76), (w - 4, 88), (w - 22, 52)]), _shade(kolor, 0.85)),
              (rect(30, 20, w - 30, 80), kolor, dict(kind="gladki", edge=3)),
-             (glyphs(txt, 34, FONT_PL, PL_IDX, (w / 2, 52), "mm"), farba, dict(kind="gladki", rough=0.5))]
+             (glyphs(txt, 34, FONT_PL, BOLD_IDX, (w / 2, 52), "mm"), farba, dict(kind="gladki", rough=0.4))]
     return Sprite(stack(w, h, parts, seed=len(txt) + 3), f"wstega-{txt}", rim=2, clean=False)
 
 
@@ -657,10 +658,21 @@ def kraina(name):
 
 @lru_cache(None)
 def napis_obraz(txt, size):
-    f = ImageFont.truetype(FONT_PL, size * 2, index=PL_IDX)
-    w, h = int(f.getlength(txt) / 2) + 30 + 4 * len(txt), size + 30
-    return stack(w, h, [(glyphs(txt, size, FONT_PL, PL_IDX, (15, h / 2), "lm", spacing=4), (60, 40, 30), dict(kind="gladki", rough=0.6))],
-                 seed=len(txt) + 7)
+    """Nazwa krainy z papieru: grube kremowe litery (Baskerville Bold) na ciemnym obrysie — czytelne na każdym kolorze krainy
+    i na telefonie (reżyser 29.11: „na mapie przez pierwsze 14 s mało widać”)."""
+    f = ImageFont.truetype(FONT_PL, size, index=BOLD_IDX)
+    sp = int(size * 0.06)
+    w, h = int(f.getlength(txt) + sp * len(txt) + size * 0.7), int(size * 1.5)
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    x = size * 0.35
+    for ch in txt:
+        d.text((x, h / 2), ch, font=f, fill=255, anchor="lm")
+        x += f.getlength(ch) + sp
+    k = max(3, int(size * 0.15) | 1)
+    obrys = paper(m.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.GaussianBlur(0.8)), (54, 34, 26), "gladki", 3, contrast=0.6)
+    obrys.alpha_composite(paper(m, (250, 242, 222), "gladki", 4, contrast=0.5))
+    return obrys
 
 
 ZAKON_PASY = 4  # biały arkusz Zakonu kładzie się na krainę w tylu pasach od zachodu
@@ -1052,12 +1064,12 @@ def flaga_prus():
 @lru_cache(None)
 def tabliczka_kij(txt, size=34, kolor=(240, 226, 194), farba=(48, 30, 24)):
     """Tabliczka na kiju (trzymana w dłoni; uchwyt na dole kija)."""
-    f = ImageFont.truetype(FONT_PL, size * 2, index=PL_IDX)
+    f = ImageFont.truetype(FONT_PL, size * 2, index=BOLD_IDX)
     tw = int(f.getlength(txt) / 2)
     w, h = tw + 50, size + 36
     H_ = h + 120
     parts = [(rect(w / 2 - 4, h - 6, w / 2 + 4, H_ - 2), (110, 80, 52)), (rect(4, 4, w - 4, h - 4), kolor, dict(kind="gladki", edge=4, contrast=1.3)),
-             (glyphs(txt, size, FONT_PL, PL_IDX, (w / 2, h / 2 + 2), "mm"), farba, dict(kind="gladki", rough=0.5))]
+             (glyphs(txt, size, FONT_PL, BOLD_IDX, (w / 2, h / 2 + 2), "mm"), farba, dict(kind="gladki", rough=0.4))]
     return _rek(f"kij-{txt}", w, H_, parts)
 
 
