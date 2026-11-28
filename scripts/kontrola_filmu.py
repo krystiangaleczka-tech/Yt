@@ -54,7 +54,7 @@ def call(path, body=None):
 
 def dekoracje_i_obce(out):
     """Funkcje scen osiągalne z ujęć (graf wywołań scena.py) i wywołania obcych arkuszy, mebli i dekoracji w nich."""
-    scena_src = (out / "scena.py").read_text(encoding="utf-8")
+    scena_src = "\n".join(f.read_text(encoding="utf-8") for f in sorted(out.glob("scena*.py")))  # scena.py albo scena_gr.py
     scena = {n.name: n for n in ast.parse(scena_src).body if isinstance(n, ast.FunctionDef)}
 
     def wywolania(fn):
@@ -66,7 +66,7 @@ def dekoracje_i_obce(out):
                 yield nazwa, przez_J, c
 
     ujecia = []
-    for plik in sorted(out.glob("ujecia_*.py")):
+    for plik in sorted(out.glob("ujecia*.py")):
         ujecia += [n for n in ast.parse(plik.read_text(encoding="utf-8")).body if isinstance(n, ast.FunctionDef)]
     lokalne = {n.name: n for n in ujecia}
     obce = []
@@ -118,7 +118,9 @@ def main():
                 starty.append((t, r[2]))
             t += r[5]
         przed3 = [x for x in starty if x[0] < 180]
-        luki = [b[0] - a[0] for a, b in zip([(0.0, "")] + przed3, przed3 + [(180.0, "")])]
+        # krótki film (Shorts) liczy przerwę do swojego końca, nie do 3:00 (Grunwald 28.11: 57 s → „141 s bez akcji”)
+        koniec = min(180.0, sum(u[5] for u in rows)) if rows else 180.0
+        luki = [b[0] - a[0] for a, b in zip([(0.0, "")] + przed3, przed3 + [(koniec, "")])]
         ok = bool(starty) and starty[0][0] <= 30 and len(przed3) >= 3 and max(luki) <= 75
         wynik(ok, "tempo początku", (f"pierwsza akcja {starty[0][1]} w {starty[0][0]:.0f} s, przed 3:00 {len(przed3)} ujęć akcji, "
                                      f"najdłużej bez akcji {max(luki):.0f} s") if starty else "brak ujęć akcji w dane.AKCJA")
@@ -166,24 +168,32 @@ def main():
         rep = call(f"/projects/{pid}/continuity/check", {})
         tot = rep["totals"]
         wynik(not tot.get("3") and not tot.get("2"), "Studio: ciągłość", f"waga 3/2/1: {tot.get('3', 0)}/{tot.get('2', 0)}/{tot.get('1', 0)}")
-        try:
-            st = call(f"/projects/{pid}/teatr/stan")
-            wynik(st.get("dostepny") and not st.get("blad"), "podgląd na żywo", f"wersja {st.get('wersja')}, policzonych {st.get('gotowe')}/{st.get('ujec')}"
-                  + (f", błąd: {st['blad'][-200:]}" if st.get("blad") else ""))
-            if podglad:
-                zle = []
-                for s in sorted(p["scenes"], key=lambda s: s["start"]):
-                    odn = s["legacy"].get("teatr", {}).get("odn")
-                    if not odn:
-                        continue
-                    try:
-                        urllib.request.urlopen(urllib.request.Request(f"{API}/projects/{pid}/teatr/ujecie/{odn}",
-                                                                      headers={"X-Docos-Request": "1"}), timeout=300).read()
-                    except Exception as e:
-                        zle.append(f"{odn} {s['legacy'].get('klucz')} ({e})")
-                wynik(not zle, "podgląd: każde ujęcie", "wszystkie ujęcia się rysują" if not zle else "; ".join(zle[:6]))
-        except Exception as e:
-            wynik(False, "podgląd na żywo", f"niedostępny ({e})", ostrzezenie=True)
+        if not any(s["legacy"].get("teatr") for s in p["scenes"]):
+            # film bez podglądu na żywo (Shorts w pionie, 28.11): obraz ujęcia to klip mp4 wgrany do ujęcia i na oś
+            assets = {a["id"]: a for a in p.get("assets", [])}
+            bez = [s["legacy"].get("klucz") for s in p["scenes"] if not s.get("asset_id") or
+                   not str(assets.get(s["asset_id"], {}).get("mime", "video/")).startswith("video")]
+            wynik(not bez, "obraz ujęć (klipy mp4, bez podglądu na żywo)", "każde ujęcie ma klip" if not bez else "bez klipu: " + ", ".join(bez))
+            podglad = False
+        else:
+          try:
+              st = call(f"/projects/{pid}/teatr/stan")
+              wynik(st.get("dostepny") and not st.get("blad"), "podgląd na żywo", f"wersja {st.get('wersja')}, policzonych {st.get('gotowe')}/{st.get('ujec')}"
+                    + (f", błąd: {st['blad'][-200:]}" if st.get("blad") else ""))
+              if podglad:
+                  zle = []
+                  for s in sorted(p["scenes"], key=lambda s: s["start"]):
+                      odn = s["legacy"].get("teatr", {}).get("odn")
+                      if not odn:
+                          continue
+                      try:
+                          urllib.request.urlopen(urllib.request.Request(f"{API}/projects/{pid}/teatr/ujecie/{odn}",
+                                                                        headers={"X-Docos-Request": "1"}), timeout=300).read()
+                      except Exception as e:
+                          zle.append(f"{odn} {s['legacy'].get('klucz')} ({e})")
+                  wynik(not zle, "podgląd: każde ujęcie", "wszystkie ujęcia się rysują" if not zle else "; ".join(zle[:6]))
+          except Exception as e:
+              wynik(False, "podgląd na żywo", f"niedostępny ({e})", ostrzezenie=True)
 
     print("\nKontrole poza tym skryptem (Wytyczne 3; Podręcznik → Jak pracujemy):")
     print(f"  - układ sceny we WSZYSTKICH klatkach: python3 -I output/{film}/kontrola_ukladu.py (3 procesy: --czesc i/3)")

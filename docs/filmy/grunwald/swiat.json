@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 45,
+    "maxSeconds": 60,
+    "maxVoiceShare": 0.9
+  },
+  "places": [
+    {
+      "id": "mapa",
+      "name": "Papierowa mapa wybrzeża Bałtyku",
+      "note": "Mazowsze, ziemia chełmińska, Pomorze z Gdańskiem, Prusy (zielone, lasy), Litwa, Bałtyk; trzy podejścia: zbliżenie Mazowsza i Prus (1226), Prusy i Malbork, cała mapa (1386).",
+      "connects": [
+        "pole"
+      ]
+    },
+    {
+      "id": "pole",
+      "name": "Pole pod Grunwaldem, 15 lipca 1410",
+      "note": "Niebo, słońce na nitce, wzgórza, las, pole; podejścia: dwie armie (dzień), wzgórze króla z namiotem, krzyżacy w upale (żółte niebo), pościg przez pole, wieczór w teatrze cieni.",
+      "connects": [
+        "wzgorze",
+        "krakow"
+      ]
+    },
+    {
+      "id": "wzgorze",
+      "name": "Wzgórze króla",
+      "note": "Namiot biało-czerwony, chorągiew z orłem; drugi raz bliżej, w dymie bitwy."
+    },
+    {
+      "id": "krakow",
+      "name": "Rynek w Krakowie, 1525",
+      "note": "Sukiennice, kamienice, podwyższenie z baldachimem i tronem."
+    }
+  ],
+  "characters": [
+    {
+      "id": "konrad",
+      "name": "Konrad of Masovia",
+      "role": "książę mazowiecki, sprowadza Zakon (1226)",
+      "look": "czerwona szata z gronostajem, książęca czapka, broda",
+      "namedIn": [
+        "d01_01"
+      ]
+    },
+    {
+      "id": "krzyzacy",
+      "name": "Teutonic Knights",
+      "role": "Zakon Krzyżacki (rycerze niemieccy) — nie „Niemcy” (K1)",
+      "look": "białe płaszcze z czarnym krzyżem, hełmy garnczkowe",
+      "namedIn": [
+        "d01_01"
+      ]
+    },
+    {
+      "id": "prusowie",
+      "name": "Prussians",
+      "role": "pogańscy sąsiedzi Mazowsza",
+      "look": "futra, maczugi, długie włosy"
+    },
+    {
+      "id": "jadwiga",
+      "name": "Queen Jadwiga",
+      "role": "królowa Polski, żona Jagiełły (1386)",
+      "look": "złote włosy, korona, welon, niebieska suknia",
+      "namedIn": [
+        "d01_03"
+      ]
+    },
+    {
+      "id": "jagiello",
+      "name": "Jogaila / Władysław II Jagiełło",
+      "role": "wielki książę litewski, od 1386 król Polski",
+      "look": "1386: czerwony płaszcz, kołpak z futrem; 1410: zbroja, czerwony wapenrok z białym orłem, korona; ciemne włosy, wąsik",
+      "namedIn": [
+        "d01_03",
+        "d01_05",
+        "d01_08"
+      ],
+      "states": [
+        {
+          "from": "d01_03~ruler",
+          "state": "wielki książę Litwy"
+        },
+        {
+          "from": "d01_05~king",
+          "state": "król Polski"
+        }
+      ]
+    },
+    {
+      "id": "mistrz",
+      "name": "Ulrich von Jungingen",
+      "role": "Wielki Mistrz Zakonu, ginie pod Grunwaldem",
+      "look": "biały płaszcz, krzyż wielkiego mistrza, hełm z koroną",
+      "namedIn": [
+        "d01_05",
+        "d01_09"
+      ],
+      "leaves": "d01_09~dead"
+    },
+    {
+      "id": "olesnicki",
+      "name": "Zbigniew Oleśnicki",
+      "role": "sekretarz króla (później biskup i kardynał)",
+      "look": "czarna sutanna, piuska",
+      "joins": "d01_05~Oleśnicki",
+      "namedIn": [
+        "d01_08"
+      ]
+    },
+    {
+      "id": "heroldowie",
+      "name": "Teutonic heralds",
+      "role": "przynoszą dwa nagie miecze",
+      "look": "tabardy z orłem cesarskim i gryfem"
+    },
+    {
+      "id": "litwini",
+      "name": "Lithuanians",
+      "role": "jazda Witolda: ucieka i wraca",
+      "look": "czerwone wapenroki z Pogonią, kołpaki"
+    },
+    {
+      "id": "dypold",
+      "name": "Dypold Kökeritz",
+      "role": "rycerz Zakonu szarżujący na króla (bez imienia w lektorze)",
+      "look": "krzyżak na siwym koniu z kopią"
+    },
+    {
+      "id": "zygmunt",
+      "name": "Sigismund I the Old",
+      "role": "król Polski w 1525",
+      "look": "czerwona szata z gronostajem, korona, siwy",
+      "namedIn": [
+        "d01_10"
+      ]
+    },
+    {
+      "id": "albrecht",
+      "name": "Albrecht Hohenzollern",
+      "role": "ostatni Wielki Mistrz Zakonu w Prusach, hołd 1525",
+      "look": "czarny płaszcz z białym krzyżem, broda",
+      "namedIn": [
+        "d01_10"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "miecze",
+      "name": "Dwa nagie miecze (miecze grunwaldzkie)",
+      "seeded": "d01_05~two swords",
+      "uses": [
+        "d01_05~sekretarzowi"
+      ]
+    },
+    {
+      "id": "kufer",
+      "name": "Kufer krzyżaków z zamkiem na sprężynie",
+      "seeded": "d01_01~kufer"
+    },
+    {
+      "id": "malbork",
+      "name": "Zamek w Malborku",
+      "place": "mapa",
+      "seeded": "d01_02~largest castle"
+    },
+    {
+      "id": "kopia",
+      "name": "Ułamana kopia sekretarza",
+      "seeded": "d01_08~ułamaną kopią"
+    },
+    {
+      "id": "flaga_prus",
+      "name": "Chorągiew lenna pruskiego (czarny orzeł)",
+      "seeded": "d01_10~chorągiew"
+    }
+  ],
+  "resources": [],
+  "rules": [
+    {
+      "id": "zakon_w_prusach",
+      "name": "Zakon w Prusach",
+      "from": "d01_01~never left",
+      "to": "d01_10~knelt",
+      "note": "Od sprowadzenia (1226) do hołdu pruskiego (1525): biały arkusz Zakonu na mapie od ujęcia „panstwo”."
+    },
+    {
+      "id": "unia",
+      "name": "Polska i Litwa razem",
+      "from": "d01_03~married",
+      "to": "d01_10~knelt"
+    }
+  ],
+  "events": [],
+  "threads": [
+    {
+      "id": "goscie",
+      "title": "Goście, którzy nie wyszli",
+      "setup": [
+        "d01_01~never left"
+      ],
+      "clues": [
+        "d01_02~built a state",
+        "d01_04~lined up"
+      ],
+      "payoff": [
+        "d01_10~FINALLY"
+      ],
+      "note": "Klamra Shortsa: zaproszenie w 1226 → „FINALLY.” przy hołdzie 1525."
+    },
+    {
+      "id": "sekretarz",
+      "title": "Sekretarz (gag w dwóch podejściach)",
+      "setup": [
+        "d01_05~OOF"
+      ],
+      "payoff": [
+        "d01_08~PROMOTED"
+      ],
+      "note": "Ugina się pod mieczami, potem zrzuca rycerza z konia."
+    },
+    {
+      "id": "uhoh",
+      "title": "UH-OH krzyżaków",
+      "setup": [
+        "d01_03~UH-OH"
+      ],
+      "payoff": [
+        "d01_07~UH-OH"
+      ]
+    }
+  ],
+  "spoilers": [],
+  "decisions": [
+    {
+      "id": "K1",
+      "at": "2026-11-28",
+      "by": "wykonawca",
+      "text": "Pod Grunwaldem walczył Zakon Krzyżacki (zakon rycerzy niemieckich), nie „Niemcy”; po naszej stronie Polska razem z Litwą — Litwa jest w lektorze i w zaczepce."
+    },
+    {
+      "id": "K2",
+      "at": "2026-11-28",
+      "by": "reżyser",
+      "text": "Kąt 1 „Goście, którzy nie wyszli” (1226 → Grunwald → hołd pruski 1525) z trzech zaproponowanych; reżyser: „Kąt 1 (polecam)”, potem „Rób całość”."
+    },
+    {
+      "id": "K3",
+      "at": "2026-11-28",
+      "by": "wykonawca",
+      "text": "Shorts ≤ 60 s: lektor prawie bez przerw (oddech 0,2 s, pauza 0,25–0,6 s), gag na słowie albo w krótkiej pauzie; klon szybciej o 8 % (TEATR_TEMPO=1.08, PAUZY_SKALA=0.8). Pauza filmu (≥ 1 s po kwestii) dałaby ok. 70 s."
+    },
+    {
+      "id": "K4",
+      "at": "2026-11-28",
+      "by": "wykonawca",
+      "text": "Mapa uproszczona (granice przybliżone, bez linii współczesnych); Pomorze Gdańskie zabrane przez Zakon w 1308 — „then grabbed Gdańsk”."
+    },
+    {
+      "id": "K5",
+      "at": "2026-11-28",
+      "by": "wykonawca",
+      "text": "„a Polish duke” → „a Polish prince”: klon wymawiał „duke” tak, że Whisper słyszał „a Polish Jew”; książę = prince albo duke, oba przekłady poprawne."
+    }
+  ]
+}

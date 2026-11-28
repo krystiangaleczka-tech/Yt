@@ -1,0 +1,45 @@
+{
+ "pid": "prj_766d59f59ff344be",
+ "lektor": {
+  "zaproszenie": {
+   "asset": "asset_ce8d0c7eed7930cefcd3",
+   "sha": "d89be64d8913f35e"
+  },
+  "panstwo": {
+   "asset": "asset_78f14937404b3bf9e4e5",
+   "sha": "511ca3b9eac1b143"
+  },
+  "slub": {
+   "asset": "asset_467c063c9ff1476738f7",
+   "sha": "acaa3f0c125ca315"
+  },
+  "grunwald": {
+   "asset": "asset_5235b8f4dd7c4d532f3a",
+   "sha": "bdfe7c29cbdaa713"
+  },
+  "miecze": {
+   "asset": "asset_465228a1d6424a084fc3",
+   "sha": "9a6aba2db45bd46a"
+  },
+  "upal": {
+   "asset": "asset_1baba53e0ed630c79a1c",
+   "sha": "daf54f9044655946"
+  },
+  "pogon": {
+   "asset": "asset_f52ddaf5eb74abebf5fc",
+   "sha": "fb7f059b60985626"
+  },
+  "sekretarz": {
+   "asset": "asset_c5793336da5168dc4af4",
+   "sha": "a93f6f30fda29f2c"
+  },
+  "mistrz": {
+   "asset": "asset_9e3820a8c8fa91fb4740",
+   "sha": "b5d709f9e8dab8d7"
+  },
+  "hold": {
+   "asset": "asset_294feee6476131b9d93f",
+   "sha": "19dc02e6f611d5f7"
+  }
+ }
+}

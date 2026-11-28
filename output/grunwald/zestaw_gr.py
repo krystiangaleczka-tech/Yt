@@ -412,8 +412,9 @@ def rek(key):
         return _rek(key, 520, 40, [(poly([(10, 14), (470, 18), (470, 22), (10, 26)]), (150, 110, 70)),
                                    (poly([(462, 8), (516, 20), (462, 32)]), (190, 194, 200), dict(kind="gladki")),
                                    (poly([(60, 6), (100, 14), (100, 26), (60, 34)]), (60, 50, 50))])
-    if key == "kopia_ulamana":
-        return _rek(key, 220, 34, [(poly([(6, 12), (190, 14), (200, 4), (214, 18), (204, 22), (196, 20), (190, 22), (6, 22)]), (150, 110, 70))])
+    if key == "kopia_ulamana":  # ułamana kopia trzymana jak pałka: drzazgi u góry, uchwyt na dole arkusza
+        return _rek(key, 40, 220, [(poly([(14, 216), (14, 30), (8, 12), (18, 22), (22, 2), (26, 20), (34, 8), (28, 32), (28, 216)]), (150, 110, 70)),
+                                   (rect(12, 150, 30, 166), (90, 64, 42))])
     if key == "lina":  # zwój liny z pętlą
         return _rek(key, 160, 60, [(ell(36, 30, 30, 22), (186, 150, 96), dict(contrast=1.3)), (ell(36, 30, 14, 9), (120, 90, 60))])
     if key == "klepsydra":

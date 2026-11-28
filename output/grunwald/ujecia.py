@@ -7,7 +7,7 @@ import math
 
 import zestaw_gr as J
 from scena_gr import (KWESTIA, P, Z0, back, blysk, chmury_przod, clamp, ease, ease_out, glowa, jezdziec, kam, lalka, lerp, mapa, noise,  # noqa: F401
-                      po_kw, pr, przod, scena_pola, settle, sl, swiatlo, zawieszka)
+                      po_kw, pr, przod, scena_pola, settle, sl, swiatlo, wysun, zawieszka)
 from zestaw_gr import mp
 
 WSZYSTKIE = ("polska", "mazowsze", "chelmno", "pomorze", "prusy", "litwa")
@@ -28,7 +28,7 @@ def s_zaproszenie(st, t, T):
     kam(st, t, T, *mp(20.1, 53.55), 1.32, side=1, x1=mp(20.0, 53.5)[0], m1=1.4)
     swiatlo(st, t)
     mapa(st, t, WSZYSTKIE, napisy=[("MASOVIA", 21.0, 52.05, 50), ("PRUSSIA", 21.5, 54.55, 50), ("BALTIC SEA", 17.6, 55.7, 56),
-                                   ("LITHUANIA", 24.6, 55.6, 44)])
+                                   ("LITHUANIA", 23.5, 55.45, 44)])
     _kepa(st, t, 21.35, 52.75, 0, w=66)
     _kepa(st, t, 20.5, 53.95, 1)
     _kepa(st, t, 21.9, 53.9, 2)
@@ -66,7 +66,7 @@ def s_zaproszenie(st, t, T):
         st.put(J.sprezyna(), kfx, kfy - 18, P.mapa + 0.006, h=max(2.0, sp_h), anchor=(0.5, 1.0), z=0.33, shadow=None)
         st.put(J.zameczek(), kfx, kfy - 16 - sp_h, P.mapa + 0.006, h=60 * clamp(ks, 0.05, 1.3), anchor=(0.5, 1.0), z=0.34,
                rot=6 * math.sin((t - t_nev) * 14) * math.exp(-(t - t_nev) * 3), shadow=(2, 3, 3, 0.4))
-        zawieszka(st, t, "BOING!", kfx + 80, kfy - 130, t_nev + 0.05, dur=1.0, size=30, p=P.mapa + 0.05, drop=150)
+        zawieszka(st, t, "BOING!", kfx - 50, kfy - 190, t_nev + 0.05, dur=1.0, size=30, p=P.mapa + 0.05, drop=150)
     # Prusowie wyskakują zza lasu i chowają się
     t_pag = sl("pagan") - 0.2
     for n, (key, lon, lat) in enumerate((("prus", 20.5, 54.0), ("prus2", 21.9, 53.95))):
@@ -117,14 +117,14 @@ def s_panstwo(st, t, T):
     gx, gy = mp(18.6, 54.38)
     ciag = pr(t, t_g + 0.2, 0.9)
     dx = 26 * ease(ciag) + (1.5 * math.sin(t * 40) if 0 < ciag < 1 else 0)
-    st.put(J.gdansk(), gx + dx, gy + 8, P.mapa + 0.006, h=48, anchor=(0.5, 1.0), z=0.45, shadow=(2, 3, 3, 0.4))
+    st.put(J.gdansk(), gx + dx, gy + 8, P.mapa + 0.006, h=62, anchor=(0.5, 1.0), z=0.45, shadow=(2, 3, 3, 0.4))
     kx, ky = mp(19.85, 54.35)
     kz = pr(t, t_g - 0.7, 0.6)
-    reka = lalka(st, t, "krzyzak", kx, ky, h=88, p=P.mapa + 0.006, k=kz, flip=-1, lean=-12 * ease(ciag), rece=(70, 50), z=0.55)
+    reka = lalka(st, t, "krzyzak", kx, ky, h=100, p=P.mapa + 0.006, k=kz, flip=-1, lean=-12 * ease(ciag), rece=(70, 50), z=0.55)
     if reka and t >= t_g:
         rzut = pr(t, t_g, 0.25)
         ex, ey = lerp(reka[0], gx + dx + 14, ease(rzut)), lerp(reka[1], gy - 24, ease(rzut))
-        st.line([(reka[0], reka[1]), ((reka[0] + ex) / 2, max(reka[1], ey) + 10 * (1 - ciag)), (ex, ey)], P.mapa + 0.006, width=2.2,
+        st.line([(reka[0], reka[1]), ((reka[0] + ex) / 2, max(reka[1], ey) + 10 * (1 - ciag)), (ex, ey)], P.mapa + 0.006, width=3.2,
                 color=(186, 150, 96), alpha=0.95, z=0.56)
     chmury_przod(st, t)
 
@@ -147,7 +147,7 @@ def s_slub(st, t, T):
     for i, name in enumerate(("polska", "mazowsze")):
         st.put(J.kraina(name), x0 + 6 * zbl, y0 - 4 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.01 * i)
     st.put(J.kraina("litwa"), x0 - 7 * zbl, y0 + 3 * zbl, P.mapa, w=w, anchor=(0, 0), shadow=(2, 3, 3, 0.35), z=0.02)
-    for txt, lon, lat, size, d in (("POLAND", 19.8, 51.15, 70, (6, -4)), ("LITHUANIA", 25.0, 53.3, 64, (-7, 3))):
+    for txt, lon, lat, size, d in (("POLAND", 19.8, 51.15, 70, (6, -4)), ("LITHUANIA", 24.3, 53.05, 60, (-7, 3))):
         x, y = mp(lon, lat)
         st.put(J.napis_mapy(txt, size), x + d[0] * zbl, y + d[1] * zbl, P.mapa, h=(size + 30) * J.MAPA_S, anchor=(0.5, 0.5),
                shadow=(1, 2, 2, 0.3), z=0.4)
@@ -162,7 +162,7 @@ def s_slub(st, t, T):
     zawieszka(st, t, "JADWIGA", jx - 4, jy + 18, t_q, size=28, p=P.mapa + 0.05, drop=300)
     zawieszka(st, t, "JOGAILA", lx - 6, ly - 140, t_r, size=28, p=P.mapa + 0.05, drop=300)
     # wstęga nad granicą Polski i Litwy
-    wx, wy = mp(22.7, 52.75)
+    wx, wy = mp(23.25, 52.35)
     Z0.hang(st, J.wstega("JUST MARRIED"), wx, wy - 60, P.mapa + 0.05, pr(t, g0 + 0.1, 0.7), t, 301, h=46, drop=420, sway=1.0,
             strings=(0.15, 0.85), shadow=(4, 6, 6, 0.4))
     # krzyżak w Prusach: pot i UH-OH
@@ -202,17 +202,17 @@ def s_grunwald(st, t, T):
     kz, kp = pr(t, t_l - 0.3, 1.0), pr(t, t_l + 0.25, 1.0)
     # chorągwie za rzędami
     for x, herb, kol, k, ph in ((150, "mistrz", BIEL_, kz, 0), (470, "orzel", J.CZERWIEN, kp, 1), (610, "pogon", (150, 34, 36), kp, 2)):
-        Z0.rise(st, J.choragiew(herb, kol), x, 760, 0.6, k, t, 400 + ph, h=300, anchor=(0.06, 1.0), wob=1.2, lift=320,
+        wysun(st, J.choragiew(herb, kol), x, 760, 0.6, k, t, 400 + ph, h=300, anchor=(0.06, 1.0), wob=1.2, lift=320,
                 rot=2 * math.sin(t * 3 + ph))
     _rzedy(st, t, "zakon", 170, 742, kz, seed=1)
     _rzedy(st, t, "polska", 520, 742, kp, n=3, w=260, seed=4)
     _rzedy(st, t, "litwa", 640, 742, kp, n=3, w=260, seed=7, przesun=-10)
-    zawieszka(st, t, "GRUNWALD · 1410", 360, 150, sl("1410") - 0.2, size=40, p=0.7)
+    zawieszka(st, t, "GRUNWALD · 1410", 360, 250, sl("1410") - 0.2, size=40, p=0.7)
     # spóźniony krzyżak (gag w tle)
     t_b = sl("biggest")
     if t > t_b - 0.4:
-        x = lerp(-60, 110, pr(t, t_b - 0.4, 2.2))
-        lalka(st, t, "krzyzak", x, 812, h=120, p=0.7, flip=1, hop=10, rece=(30 * math.sin(t * 14), -30 * math.sin(t * 14)), z=0.1)
+        x = lerp(-40, 190, pr(t, t_b - 0.5, 2.0))
+        lalka(st, t, "krzyzak", x, 870, h=150, p=0.84, flip=1, hop=10, rece=(30 * math.sin(t * 14), -30 * math.sin(t * 14)), z=0.1)
     przod(st, t)
 
 
@@ -228,7 +228,7 @@ def s_miecze(st, t, T):
     swiatlo(st, t)
     scena_pola(st, t, "dzien", wzgorze_srodek=(470, 900, (120, 140, 80)), slonce_xy=(160, 220))
     st.put(J.namiot(), 520, 690, 0.64, h=250, anchor=(0.5, 1.0), shadow=(4, 5, 8, 0.35))
-    Z0.rise(st, J.choragiew("orzel", J.CZERWIEN), 650, 720, 0.65, 1.0, t, 410, h=300, anchor=(0.06, 1.0), wob=1.0, lift=300,
+    wysun(st, J.choragiew("orzel", J.CZERWIEN), 650, 720, 0.65, 1.0, t, 410, h=300, anchor=(0.06, 1.0), wob=1.0, lift=300,
             rot=2 * math.sin(t * 3))
     t_s, t_2, t_i, t_th = sl("sent"), sl("two"), sl("insult"), sl("thanks")
     t_gag = po_kw(-0.1)
@@ -240,7 +240,7 @@ def s_miecze(st, t, T):
         lean = -9 * ease(pr(t, t_i - 0.1, 0.3)) * (1 - pr(t, t_th, 0.4))
         reka = lerp(30, -150, unies) if not oddane else lerp(-150, 20, pr(t, t_th, 0.4))
         dl = lalka(st, t, key, x, 800, h=240, p=0.8, flip=1, rece=(reka, 10), lean=lean, hop=6 if x < 180 - 110 * n else 0,
-                   trzyma=None if oddane else (J.rek("miecz"), 120, (0.5, 0.92), 0, True), z=0.1 * n)
+                   trzyma=None if oddane else (J.rek("miecz"), 150, (0.5, 0.92), 0, True), z=0.1 * n)
         if dl and not oddane and t_2 <= t < t_2 + 0.5:
             blysk(st, dl[0] + 8, dl[1] - 110, 0.82, t, t_2 + 0.05 * n, r=120)
     # król
@@ -250,7 +250,7 @@ def s_miecze(st, t, T):
         tr_p = tr_t = None
     elif t < t_gag:
         krol_rece = (-60, -40)
-        tr_p, tr_t = (J.rek("miecz"), 120, (0.5, 0.92), 0, True), (J.rek("miecz"), 120, (0.5, 0.92), 0, True)
+        tr_p, tr_t = (J.rek("miecz"), 150, (0.5, 0.92), 0, True), (J.rek("miecz"), 150, (0.5, 0.92), 0, True)
     else:
         krol_rece = (lerp(-60, 70, pr(t, t_gag, 0.3)), lerp(-40, 50, pr(t, t_gag, 0.3)))
         tr_p = tr_t = None
@@ -270,7 +270,7 @@ def s_miecze(st, t, T):
         lalka(st, t, "olesnicki", ox - 10 * ugn, 796, h=220, p=0.76, flip=-1, rece=(-40 + 20 * math.sin(u * 8), -30), lean=-14 * ugn
               + 7 * math.sin(u * 7), sink=0.12 * ugn, trzyma=(J.rek("miecz"), 120, (0.5, 0.92), 70, True),
               trzyma_tyl=(J.rek("miecz"), 120, (0.5, 0.92), 80, True), z=0.15)
-        zawieszka(st, t, "OOF", ox + 20, 360, t_gag + 0.3, size=34, p=0.85, drop=200)
+        zawieszka(st, t, "OOF", ox - 40, 380, t_gag + 0.3, size=34, p=0.85, drop=200)
     przod(st, t, y=940)
 
 
@@ -282,7 +282,7 @@ def s_upal(st, t, T):
     swiatlo(st, t, grade=(1.04, 1.0, 0.9))
     gr = ease(pr(t, 0.1, 1.2))
     scena_pola(st, t, "upal", slonce_xy=(lerp(560, 520, gr), lerp(170, 240, gr)), slonce_h=lerp(110, 230, gr))
-    Z0.rise(st, J.choragiew("krzyz", J.BIEL), 110, 700, 0.6, 1.0, t, 420, h=300, anchor=(0.06, 1.0), wob=0.4, lift=300, rot=1.0 * math.sin(t))
+    wysun(st, J.choragiew("krzyz", J.BIEL), 110, 700, 0.6, 1.0, t, 420, h=300, anchor=(0.06, 1.0), wob=0.4, lift=300, rot=1.0 * math.sin(t))
     _rzedy(st, t, "zakon", 250, 700, 1.0, n=6, w=520, seed=11)
     _rzedy(st, t, "zakon", 560, 700, 1.0, n=4, w=360, seed=15)
     t_a, t_h = sl("armour"), sl("hours")
@@ -329,7 +329,7 @@ def s_pogon(st, t, T):
         jezdziec(st, t, "litwin", x, y, h=150, p=p, flip=flip, masc="gniady", czaprak=((150, 34, 36), "pogon"), galop=galop,
                  rece=(-60, 20), z=0.1 * n)
     if t >= t_b - 0.1:
-        Z0.rise(st, J.choragiew("orzel", J.CZERWIEN), lerp(900, 640, ease_out(pr(t, t_b, 0.9))), 760, 0.7, 1.0, t, 440, h=280,
+        wysun(st, J.choragiew("orzel", J.CZERWIEN), lerp(900, 640, ease_out(pr(t, t_b, 0.9))), 760, 0.7, 1.0, t, 440, h=280,
                 anchor=(0.06, 1.0), wob=1.5, lift=0, rot=3 * math.sin(t * 5))
     # krzyżacy gonią i hamują
     zn = t >= t_b + 0.5
@@ -372,9 +372,9 @@ def s_sekretarz(st, t, T):
     t_gag = po_kw(-0.1)
     # szarżujący rycerz
     zrzucony = t >= t_k
-    hx = lerp(-260, 300, ease_out(pr(t, t_c - 0.4, t_k - t_c + 0.4))) if not zrzucony else lerp(300, -300, ease(pr(t, t_k + 0.3, 1.2)))
+    hx = lerp(-260, 230, ease_out(pr(t, t_c - 0.4, t_k - t_c + 0.4))) if not zrzucony else lerp(230, -300, ease(pr(t, t_k + 0.3, 1.2)))
     jezdziec(st, t, "krzyzak", hx, 820, h=200, p=0.78, flip=1 if not zrzucony else -1, masc="siwy", czaprak=(J.BIEL, "krzyz"),
-             galop=1.0, rece=(70, 20), trzyma=None if zrzucony else (J.rek("kopia"), 40, (0.12, 0.5), -90, True), bez_jezdzca=zrzucony,
+             galop=1.0, rece=(70, 20), trzyma=None if zrzucony else (J.rek("kopia"), 20, (0.12, 0.5), 0, False), bez_jezdzca=zrzucony,
              z=0.05)
     if zrzucony:
         u = t - t_k
@@ -392,7 +392,7 @@ def s_sekretarz(st, t, T):
     zamach = pr(t, t_k - 0.25, 0.25)
     reka = lerp(-150, 40, ease(zamach)) if t >= t_k - 0.25 else lerp(10, -150, ease(pr(t, t_s - 0.1, 0.3)))
     lalka(st, t, "olesnicki", sx, 806, h=215, p=0.8, flip=-1, rece=(reka, 10), hop=8 if 0 < pr(t, t_s - 0.3, 0.35) < 1 else 0,
-          trzyma=(J.rek("kopia_ulamana"), 34, (0.1, 0.5), -90, True), z=0.3)
+          trzyma=(J.rek("kopia_ulamana"), 110, (0.5, 0.9), 0, True), z=0.3)
     if t >= t_s - 0.2:
         zawieszka(st, t, "SECRETARY", sx, 330, t_s - 0.2, dur=1.6, size=28, p=0.86, drop=200)
     if t >= t_gag + 0.2:
@@ -408,22 +408,22 @@ def s_mistrz(st, t, T):
     swiatlo(st, t, grade=(1.0, 0.86, 0.8), dim=0.92)
     scena_pola(st, t, "wieczor", slonce_xy=(360, 520), slonce_h=260, las=True)
     cien = (0.08, 0.06, 0.06)
-    Z0.rise(st, J.wzgorze(31, (60, 40, 40), w=1100, h=420, base=150, amp=40), 360, 900, 0.66, 1.0, t, 31, w=1100, anchor=(0.5, 1.0),
+    Z0.rise(st, J.wzgorze(31, (60, 40, 40), w=1100, h=280, base=70, amp=30), 360, 1060, 0.66, 1.0, t, 31, w=1100, anchor=(0.5, 1.0),
             wob=0, lift=300, tint=cien)
     t_g, t_d = sl("Grand"), sl("dead")
     # mniejsze chorągwie padają po kolei
     for n, x in enumerate((110, 200, 520, 610)):
         upad = ease(pr(t, t_d + 0.6 + 0.25 * n, 0.6))
-        Z0.rise(st, J.choragiew("krzyz", J.BIEL, w=110, h=150, drzewce=300), x, 760, 0.62, 1.0, t, 450 + n, h=200, anchor=(0.06, 1.0),
+        wysun(st, J.choragiew("krzyz", J.BIEL, w=110, h=150, drzewce=300), x, 830, 0.68, 1.0, t, 450 + n, h=200, anchor=(0.06, 1.0),
                 wob=0.3, lift=0, rot=(85 if n < 2 else -85) * upad, tint=cien, blur=1.2)
     spada = pr(t, t_d - 0.1, 0.6)
-    jezdziec(st, t, "mistrz", 330, 770, h=200, p=0.7, flip=1, masc="kary", galop=0.0, tint=cien, shadow=None, blur=1.4,
+    jezdziec(st, t, "mistrz", 330, 806, h=210, p=0.7, flip=1, masc="kary", galop=0.0, tint=cien, shadow=None, blur=1.4,
              bez_jezdzca=spada > 0, rece=(-140, 10))
     if spada > 0:
-        lalka(st, t, "mistrz", 330 + 70 * ease(spada), 700 + 150 * ease(spada), h=230, p=0.71, flip=1, lean=95 * ease(spada),
+        lalka(st, t, "mistrz", 330 + 70 * ease(spada), 730 + 120 * ease(spada), h=230, p=0.71, flip=1, lean=95 * ease(spada),
               tint=cien, shadow=None, blur=1.4, rece=(-60, 10), alpha=1 - pr(t, t_d + 0.8, 0.6))
     upad = ease(pr(t, t_d + 0.1, 1.2))
-    Z0.rise(st, J.choragiew("mistrz", J.BIEL, w=200, h=260, drzewce=480), 400, 760, 0.72, 1.0, t, 460, h=430, anchor=(0.06, 1.0),
+    wysun(st, J.choragiew("mistrz", J.BIEL, w=200, h=260, drzewce=480), 400, 830, 0.72, 1.0, t, 460, h=430, anchor=(0.06, 1.0),
             wob=0.2, lift=0, rot=80 * upad * upad, tint=cien, blur=1.2)
     przod(st, t, y=960, kolor=(60, 44, 40), tint=cien)
 
@@ -445,15 +445,15 @@ def s_hold(st, t, T):
                 anchor=(0.5, 1.0), wob=0.3, lift=240)
     Z0.rise(st, J.tron(), 470, 800, 0.7, pr(t, 0.5, 0.6), t, 530, h=330, anchor=(0.5, 1.0), wob=0, lift=330)
     t_y, t_g, t_k = sl("1525"), sl("Grand"), sl("knelt")
-    zawieszka(st, t, "KRAKÓW · 1525", 360, 150, t_y - 0.2, size=40, p=0.86)
+    zawieszka(st, t, "KRAKÓW · 1525", 360, 250, t_y - 0.2, dur=3.0, size=40, p=0.86)
     lalka(st, t, "zygmunt", 480, 790, h=250, p=0.74, k=pr(t, 0.7, 0.6), flip=-1, rece=(-30, 10),
           trzyma=(J.flaga_prus(), 230, (0.06, 0.95), 0, False), z=0.1)
-    zawieszka(st, t, "KING SIGISMUND", 480, 300, 1.0, dur=2.6, size=26, p=0.86, drop=240)
+    zawieszka(st, t, "KING SIGISMUND", 500, 470, 1.0, dur=2.6, size=26, p=0.86, drop=240)
     ax = lerp(-120, 300, ease(pr(t, t_g - 0.6, 1.2)))
     kleczy = t >= t_k
     lalka(st, t, "albrecht", ax, 800 + (0 if not kleczy else 0), h=240, p=0.76, flip=1, kleczy=kleczy, rece=(-40 if kleczy else 20, 10),
           lift=-0 if not kleczy else -0, hop=8 if not kleczy and 0 < pr(t, t_g - 0.6, 1.2) < 1 else 0, z=0.2)
     if t >= t_g - 0.4:
-        zawieszka(st, t, "ALBRECHT, LAST GRAND MASTER", 230, 330, t_g - 0.3, dur=2.2, size=24, p=0.86, drop=220)
-    zawieszka(st, t, "FINALLY.", 360, 200, po_kw(0.1), size=44, p=0.88, drop=400)
+        zawieszka(st, t, "ALBRECHT, LAST GRAND MASTER", 230, 420, t_g - 0.3, dur=2.2, size=24, p=0.86, drop=220)
+    zawieszka(st, t, "FINALLY.", 360, 300, sl("king") - 0.1, size=44, p=0.88, drop=400)
     przod(st, t, y=960, kolor=(140, 120, 100))

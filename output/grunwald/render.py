@@ -324,6 +324,40 @@ def probka(out, only):
     return out
 
 
+def _pustka(i):
+    """Najgorsza klatka ujęcia i (co 4. klatka): ile pikseli nienarysowanego płótna widać w otworze sceny (koniec świata)."""
+    a, b = SCENES[i][:2]
+    x0, y0, x1, y1 = (int(v * Q) for v in J.OTWOR)
+    worst, when = 0, a
+    for f in range(0, int((b - a) * FPS), 4):
+        st, _, _ = uloz(a + f / FPS)
+        st.void = papier.VOID
+        arr = np.asarray(st.render(post=False)).astype(np.int16)[y0:y1, x0:x1]
+        n = int(((arr[..., 0] > 250) & (arr[..., 1] < 6) & (arr[..., 2] > 250)).sum())
+        if n > worst:
+            worst, when = n, a + f / FPS
+    return i, worst, when
+
+
+def calosc(out):
+    """Cały Short do obejrzenia: klipy wszystkich ujęć + miks lektora, muzyki i efektów (efekty_gr.py →
+    dzwiek_en/podglad_z_lektorem.wav); obok lżejsza kopia *_lekki.mp4 (ok. 3,2 Mb/s) na telefon."""
+    out = Path(out)
+    tmp = out.with_suffix("")
+    done = klipy(tmp)
+    lista = tmp / "lista.txt"
+    lista.write_text("".join(f"file '{done[i][0].name}'\n" for i in sorted(done)))
+    obraz = tmp / "obraz.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(obraz)], check=True)
+    mix = HERE / "dzwiek_en" / "podglad_z_lektorem.wav"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(obraz), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)], check=True)
+    lekki = out.with_name(out.stem + "_lekki.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out), "-c:v", "libx264", "-b:v", "3000k", "-maxrate", "3200k",
+                    "-bufsize", "6400k", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", str(lekki)], check=True)
+    print(f"całość: {out} i {lekki} ({DUR:.1f} s)")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "arkusz"
     only = ({int(x) for x in sys.argv[2].split(",")} if cmd != "klatka" and len(sys.argv) > 2 and sys.argv[2][0].isdigit() else None)
@@ -333,5 +367,16 @@ if __name__ == "__main__":
         klipy(sys.argv[-1], only)
     elif cmd == "probka":
         probka(sys.argv[-1], only)
+    elif cmd == "calosc":
+        calosc(sys.argv[-1])
+    elif cmd == "kontrola":
+        idx = [i for i in range(len(SCENES)) if not only or i + 1 in only]
+        if PROCESY > 1:
+            rozgrzej(idx)
+        bad = 0
+        for i, n, when in sorted(rownolegle(_pustka, idx)):
+            bad += n > 0
+            print(f"{ODN[i]} {KOL[i]}: {'OK' if n == 0 else f'PUSTKA {n} px w {when - SCENES[i][0]:.2f} s'}")
+        sys.exit(1 if bad else 0)
     else:
         print(arkusz(only, sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3][0].isdigit() else None))

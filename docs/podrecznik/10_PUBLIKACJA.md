@@ -68,6 +68,27 @@ Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `outpu
   opisu to fakt z Shortsa, dalej „The whole story in N minutes, told in paper theatre: see the related video.”); jeden dziennie,
   najpierw ten, który łapie gorący temat.
 
+### Shorts rysowany od zera w pionie (wzór: „Grunwald 1410”, 28.11.2026)
+
+Reżyser przysłał Shorts „France vs England” (GeoGlobeTales, 16 mln wyświetleń): mapa, małe postacie, gag co kilka sekund,
+i zapytał, czy robimy takie „z inną szatą graficzną”. Taki Shorts nie jest wycinkiem z filmu, tylko własną produkcją
+(gałąź, rozpiska, księga, Studio, kontrola) — przepis jak w filmie, z tymi różnicami:
+- **Silnik w pionie**: `papier.py` z `W, H = 720, 1280` (ta sama geometria, `ROZDZIELCZOSC=1920` → 1080 × 1920). Rama teatru
+  jest stałą nakładką: lambrekin z zaczepką u góry, otwór sceny (y 118–862), pod rampą duże napisy na kremowym pasku,
+  niżej przód sceny — tam leży interfejs YouTube. Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla).
+- **Rytm Shortsa**: najwyżej 60 s, lektor prawie bez przerw (oddech 0,2 s, pauza 0,25–0,6 s, klon szybciej o 8 %), gag na
+  słowie, które obraz bierze dosłownie, albo w krótkiej pauzie; wydarzenia stoją na słowach z prawdziwego nagrania
+  (`slowa.py`: znaczniki słów Whispera → `sl("słowo")`).
+- **Mapa z papieru** to jeden sklejony arkusz (krainy, nazwy, położone pasy), a osobno tylko to, co się w tej chwili rusza —
+  kilkanaście pełnych arkuszy mapy na klatkę rysowało się ok. 6 s, sklejony arkusz ok. 0,6 s.
+- **Pole w pionie**: przedplan to niski pas przy rampie; wysoki arkusz trawy zasłaniał całe pole, konie i armie (pierwszy
+  arkusz klatek). Dalekie wzgórza niskie, żeby było widać niebo i słońce na nitce.
+- **Zawieszki** pilnują same, żeby zostać w otworze sceny (pod frędzlą lambrekinu, z dala od boków: `scena_gr.w_otworze`).
+- **Słowa, które klon czyta niejednoznacznie**: każdą kwestię sprawdza Whisper zaraz po nagraniu — „a Polish duke” Whisper
+  usłyszał jako „a Polish Jew”; zmiana słowa („prince”) i nowe nagranie, zanim cokolwiek pójdzie do reżysera.
+- **Studio**: projekt z sekwencją 1080 × 1920 (operacja osi `set_sequence`), obraz ujęć to klipy mp4 (`studio_gr.py klipy`),
+  bez podglądu na żywo; `kontrola_filmu.py` to rozpoznaje i sprawdza klip przy każdym ujęciu.
+
 ## Wyniki
 
 - Czytaj po źródłach ruchu (reklama a ruch organiczny) i po unikalnych widzach: „Bonnie and Clyde” miał po 36 h

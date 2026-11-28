@@ -108,7 +108,7 @@ AKTY = [
        "Kurtyna-ściemnienie, z dołu wyrastają Sukiennice i kamienice Rynku, tłum; 0,7 s „1525”: zawieszka „KRAKÓW · 1525”. "
        "1,0 s na podwyższeniu z baldachimem król Zygmunt Stary na tronie. 2,8 s „last Grand Master”: z lewej wchodzi Albrecht "
        "w czarnym płaszczu z krzyżem; 4,2 s „knelt”: klęka przed królem, kładzie dłonie na Ewangelii, król podaje mu "
-       "chorągiew z czarnym orłem. GAG 6,0 s: z góry zjeżdża na nitce tabliczka „FINALLY.”; 6,8 s kurtyna się zasuwa "
+       "chorągiew z czarnym orłem. GAG 5,4 s „king”: z góry zjeżdża na nitce tabliczka „FINALLY.”; 7,0 s kurtyna się zasuwa "
        "(pętla Shortsa).",
        "L: In 1525, the Order's last Grand Master in Prussia knelt before the Polish king."),
      ]),
@@ -125,7 +125,7 @@ TEMPO_EN = 2.84  # angielski klon (TEATR): „Pierwszy cesarz” EN, 1233 słowa
 SLOWNIE = {"1226": "twelve twenty-six", "1410": "fourteen ten", "1525": "fifteen twenty-five"}
 # Shorts: gag na słowie albo w krótkiej pauzie (decyzja K3) — sekundy ponad pauzę po kwestii
 WYDLUZ = {"zaproszenie": 0.7, "panstwo": 0.0, "slub": 0.8, "grunwald": 0.2, "miecze": 0.8, "upal": 0.5, "pogon": 0.4,
-          "sekretarz": 0.7, "mistrz": 0.9, "hold": 1.2}
+          "sekretarz": 0.7, "mistrz": 0.9, "hold": 1.8}
 PAUZA_PO = {"ujecie": 0.25, "beat": 0.3, "scena": 0.35, "akt": 0.6}
 HAK_PAUZA = 1.0
 ODDECH_ZWYKLY = 0.2

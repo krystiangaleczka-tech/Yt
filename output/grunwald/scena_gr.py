@@ -92,6 +92,8 @@ def lalka(st, t, key, x, y, h=120, p=None, k=1.0, flip=1.0, lean=0.0, sink=0.0, 
     else:
         yy = y + (1 - back(k, 1.2)) * h * 1.1 + ease(sink) * h * 1.12 - lift - abs(math.sin(x / 26.0)) * hop
         rot0 = settle((k - 0.75) / 0.25 if k < 1 else 0, 1.5, 3)
+    if kleczy:
+        yy += (f.stopa - 560) * sc
     rot = 0.5 * noise(t, seed, 0.45) + lean + rot0
     flip = math.copysign(max(abs(flip), 0.035), flip)
     af = (f.cw / 2, f.stopa)
@@ -144,7 +146,25 @@ def zawieszka(st, t, txt, x, y, t0, dur=99.0, p=None, size=40, seed=None, kolor=
         return
     spr = J.tag(txt, size, kolor, farba)
     p = P.rekwizyty + 0.03 if p is None else p
-    Z0.hang(st, spr, x, y, p, k, t, seed or 90 + len(txt), drop=drop, sway=1.4, h=h or (size + 40) * 0.62, shadow=(4, 6, 6, 0.4))
+    hh = h or (size + 40) * 0.62
+    x, y = w_otworze(st, x, y, p, hh * spr.w / spr.h, hh)
+    Z0.hang(st, spr, x, y, p, k, t, seed or 90 + len(txt), drop=drop, sway=1.4, h=hh, shadow=(4, 6, 6, 0.4))
+
+
+def w_otworze(st, x, y, p, szer, wys, m=14):
+    """Punkt zawieszenia przesunięty tak, żeby cała tabliczka była w otworze sceny przy kamerze tego ujęcia: pod frędzlą
+    lambrekinu (y ekranu ≥ 156) i z dala od bocznych pilastrów (Szamil 28.11: zawieszki uciekały za krawędź kadru)."""
+    cam = st.cam
+    a0, ax, ay = cam.screen(0, 0, p), cam.screen(1, 0, p), cam.screen(0, 1, p)
+    kx, ky = ax[0] - a0[0], ay[1] - a0[1]
+    sw = lambda sx: (sx - a0[0]) / kx
+    sh = lambda sy: (sy - a0[1]) / ky
+    y = max(y, sh(156))
+    y = min(y, sh(OTWOR[3] - 20) - wys)
+    lo, hi = sw(OTWOR[0] + m) + szer / 2, sw(OTWOR[2] - m) - szer / 2
+    if lo < hi:
+        x = min(max(x, lo), hi)
+    return x, y
 
 
 def blysk(st, x, y, p, t, t0, r=160, kolor=(1.0, 0.95, 0.8), dl=0.18):
@@ -216,10 +236,10 @@ def scena_pola(st, t, pora="dzien", slonce_xy=(540, 230), slonce_k=1.0, slonce_h
     if slonce_k > 0:
         Z0.hang(st, J.slonce() if pora != "wieczor" else J.slonce((236, 96, 60)), slonce_xy[0], slonce_xy[1], 0.17,
                 min(slonce_k, bk(0.0, 0.7)), t, 1, h=slonce_h, shadow=(5, 7, 9, 0.3), drop=500)
-    Z0.rise(st, J.wzgorze(5, (150, 168, 150)), J.CX, 640, 0.3, bk(0.1), t, 11, w=1500, anchor=(0.5, 1.0), wob=0, lift=300, haze=0.25,
-            tint=tint, shadow=(4, 4, 8, 0.2))
+    Z0.rise(st, J.wzgorze(5, (150, 168, 150), w=1500, h=240, base=70, amp=40), J.CX, 600, 0.3, bk(0.1), t, 11, w=1500, anchor=(0.5, 1.0),
+            wob=0, lift=300, haze=0.25, tint=tint, shadow=(4, 4, 8, 0.2))
     if las:
-        Z0.rise(st, J.las_rzad(3), J.CX, 680, 0.42, bk(0.2), t, 12, w=1500, anchor=(0.5, 1.0), wob=0, lift=300, haze=0.12, tint=tint)
+        Z0.rise(st, J.las_rzad(3, h=200), J.CX, 650, 0.42, bk(0.2), t, 12, w=1500, anchor=(0.5, 1.0), wob=0, lift=260, haze=0.12, tint=tint)
     Z0.rise(st, J.pole((176, 160, 92) if pora != "wieczor" else (130, 104, 70)), J.CX, 1180, 0.56, bk(0.3), t, 13, w=1600, anchor=(0.5, 1.0),
             wob=0, lift=400, tint=tint, shadow=(4, -4, 8, 0.25))
     if wzgorze_srodek:
@@ -228,7 +248,18 @@ def scena_pola(st, t, pora="dzien", slonce_xy=(540, 230), slonce_k=1.0, slonce_h
                 lift=300, tint=tint, shadow=(4, -4, 8, 0.3))
 
 
-def przod(st, t, kolor=(120, 132, 70), y=900, k=1.0, tint=None):
-    """Przedplan: pas wysokiej trawy przed sceną (blisko kamery, nieostry) — chowa stopy i wysuwające się lalki."""
-    Z0.rise(st, J.las_kepka(9) if False else J.wzgorze(21, kolor, w=1600, h=300, base=60, amp=18), J.CX, y, 0.9, k, t, 22, w=1600,
-            anchor=(0.5, 1.0), wob=0, lift=200, blur=2.0, tint=tint, shadow=(0, -6, 10, 0.4))
+def przod(st, t, kolor=(120, 132, 70), y=None, k=1.0, tint=None):
+    """Przedplan: niski pas trawy tuż przed rampą (blisko kamery, nieostry) — chowa stopy lalek, nie zasłania sceny."""
+    Z0.rise(st, J.wzgorze(21, kolor, w=1600, h=160, base=34, amp=10), J.CX, 1010, 0.9, k, t, 22, w=1600,
+            anchor=(0.5, 1.0), wob=0, lift=160, blur=2.0, tint=tint, shadow=(0, -6, 10, 0.4))
+
+
+def wysun(st, spr, x, y, p, k=1.0, t=0.0, seed=1, lift=None, wob=0.5, rot=0.0, **kw):
+    """Jak zestaw.rise (wycinek wysuwany od dołu na patyczku), z własnym obrotem `rot` (chorągiew łopocze, pada)."""
+    if k <= 0:
+        return
+    hh = kw.get("h") or kw["w"] * spr.h / spr.w
+    lift = lift if lift is not None else hh * 1.08
+    yy = y + (1 - back(k, 1.3)) * lift
+    r = settle((k - 0.75) / 0.25 if k < 1 else 0, 1.5, 2.5) + wob * noise(t, seed, 0.5) + rot
+    st.put(spr, x, yy, p, rot=r, **kw)

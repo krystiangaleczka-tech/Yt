@@ -1,0 +1,26 @@
+{
+  "pipeline": "## Technika\n\nShorts **rysowany kodem** w Pythonie jako teatr papierowy w pionie (720 × 1280 geometria): `output/grunwald/papier.py` (silnik „Pierwszego cesarza” z W, H = 720, 1280), `zestaw_gr.py` (rama, mapa, lalki średniowieczne, pole, Kraków), `scena_gr.py` (kamera w otworze, lalki, jeźdźcy, zawieszki), `ujecia.py` (`s_<klucz>`), `render.py` (arkusz, klipy, próbka, całość), `efekty_gr.py` (muzyka i efekty), `lektor_en.py` (klon), `slowa.py` (znaczniki słów — wydarzenia na słowach).",
+  "method": "## Kolejność pracy\n\n1. Rozpiska `docs/filmy/grunwald/ujecia/dane.py`, księga `ksiega.py`.\n2. Lektor: `lektor_en.py` (klon, ziarno 42, TEATR_TEMPO=1.08, PAUZY_SKALA=0.8), `slowa.py`.\n3. Rysunek: `render.py arkusz`, poprawki, `render.py calosc probki/grunwald_calosc.mp4`.\n4. Dźwięk: `efekty_gr.py` (próbka muzyki do zgody reżysera).\n5. Studio: `studio_gr.py nowy|plan|klipy|lektor|dzwiek`.",
+  "files": [
+    {
+      "path": "docs/filmy/grunwald/ujecia/dane.py",
+      "role": "rozpiska: 10 ujęć, kwestie EN, kontrola_rytmu() z limitem 60 s"
+    },
+    {
+      "path": "docs/filmy/grunwald/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "output/grunwald/render.py",
+      "role": "arkusz, klipy, próbka, całość z dźwiękiem"
+    },
+    {
+      "path": "output/grunwald/efekty_gr.py",
+      "role": "muzyka (średniowiecze) i efekty na słowach lektora"
+    },
+    {
+      "path": "output/grunwald/studio_gr.py",
+      "role": "projekt, plan, klipy, lektor i dźwięk do Studio"
+    }
+  ]
+}
