@@ -90,6 +90,23 @@ i zapytał, czy robimy takie „z inną szatą graficzną”. Taki Shorts nie je
 - **Studio**: projekt z sekwencją 1080 × 1920 (operacja osi `set_sequence`), obraz ujęć to klipy mp4 (`studio_gr.py klipy`),
   bez podglądu na żywo; `kontrola_filmu.py` to rozpoznaje i sprawdza klip przy każdym ujęciu.
 
+Drugi Shorts tego wzoru („USA vs Great Britain — When the White House Burned”, 29.11.2026, gałąź `bialy-dom`) powstał
+z kopii katalogów „Grunwaldu” w kilka godzin. Lekcje:
+- **Kąt od razu przy temacie**: reżyser podał temat jednym zdaniem; trzy kąty z faktami (pytanie z wyborem, polecany
+  pierwszy) i od jego wyboru cała praca bez dalszych pytań — rozpiska, lektor w tle, rysunek, dźwięk, Studio.
+- **Tabliczka ma stałą wielkość na ekranie**: na powiększonej mapie (kamera 2×) tabliczki z „Grunwaldu” wychodziły za kadr.
+  `scena_bd.zawieszka` liczy powiększenie planu tabliczki (`st.cam.mag(p)`) i zmniejsza ją do wielkości z kamery ok. 1,3,
+  a za długą do 600 px ekranu.
+- **Klon dokleja koniec**: Chatterbox dopowiedział po kwestii „And (the Capitol)…” (raz przy jednym ziarnie, raz przy
+  drugim). Whisper ze znacznikami słów (`slowa.py`) pokazuje słowo po ostatnim słowie kwestii; nagranie przycina się w ciszy
+  przed nim (pomiar głośności co 10 ms), zapis w json kwestii („przyciete”), potem `uciecia_lektora.py` bez uwag. Nazwy
+  własne do wymowy (`WYMOWA`): „Bladensburg” → „Blaydensburg”, „McHenry” → „Mac Henry”, „Dolley” → „Dolly”.
+- **Wnętrze buduje się na tle**: dekoracja, która wyrasta od dołu, w pierwszej klatce nie zasłania jeszcze niczego — bez
+  tylnej ściany teatru (ciemny papier za sceną) klatka była czarna (koniec świata).
+- **Rzecz na brzegu stoi przed wodą**: fort na planie za arkuszem wody znikał pod nim; ląd na brzegu ma plan bliżej niż woda.
+- **Studio uruchamia się z powłoki**, gdy `preview_start` i panel terminala nie mają dostępu do katalogu Dokumenty (EPERM):
+  `npm run dev` w tle z katalogu repozytorium.
+
 ## Wyniki
 
 - Czytaj po źródłach ruchu (reklama a ruch organiczny) i po unikalnych widzach: „Bonnie and Clyde” miał po 36 h

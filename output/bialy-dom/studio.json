@@ -1,0 +1,45 @@
+{
+ "pid": "prj_ce3bf2f9f10d40b4",
+ "lektor": {
+  "kanada": {
+   "asset": "asset_dbaafdc2b681dddbac07",
+   "sha": "d8eac32912143b6f"
+  },
+  "york": {
+   "asset": "asset_612bf99c0dacd637d016",
+   "sha": "7ff8be5c82a5a0fa"
+  },
+  "zemsta": {
+   "asset": "asset_5f768f6aeeef528ee959",
+   "sha": "c2a57bc13f30a410"
+  },
+  "bladensburg": {
+   "asset": "asset_2fe31c4d4ebde77ca106",
+   "sha": "5b195686bef543f3"
+  },
+  "portret": {
+   "asset": "asset_70219380ef47c1617c51",
+   "sha": "d4964fdcd682d05f"
+  },
+  "obiad": {
+   "asset": "asset_3cf090677b039fb76169",
+   "sha": "b12172618e1d0bc0"
+  },
+  "pozar": {
+   "asset": "asset_da6c1a0b878d22a62867",
+   "sha": "c13a6ca516fe290f"
+  },
+  "tornado": {
+   "asset": "asset_b852e32eb3756f44c101",
+   "sha": "1d0b4f4444277256"
+  },
+  "mchenry": {
+   "asset": "asset_6ab1259cf3638efd0c7f",
+   "sha": "8bf9db23a441b2d3"
+  },
+  "hymn": {
+   "asset": "asset_40f6998bd2a493eee2a1",
+   "sha": "6d60b02eb0b0d31d"
+  }
+ }
+}

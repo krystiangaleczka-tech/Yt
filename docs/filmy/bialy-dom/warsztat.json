@@ -1,0 +1,26 @@
+{
+  "pipeline": "## Technika\n\nShorts **rysowany kodem** w Pythonie jako teatr papierowy w pionie (720 × 1280 geometria), na silniku Shortsa „Grunwald”: `output/bialy-dom/papier.py`, `zestaw_bd.py` (rama, mapa Wielkich Jezior i Chesapeake, lalki 1812–1814, Biały Dom, Kapitol, Bladensburg, Fort McHenry, okręty, tornado, ogień), `scena_bd.py` (kamera w otworze, lalki, zawieszki, ogień, deszcz, noc), `ujecia.py` (`s_<klucz>`), `render.py` (arkusz, klipy, próbka, całość), `efekty_bd.py` (muzyka i efekty), `lektor_en.py` (klon), `slowa.py` (znaczniki słów).",
+  "method": "## Kolejność pracy\n\n1. Rozpiska `docs/filmy/bialy-dom/ujecia/dane.py`, księga `ksiega.py`.\n2. Lektor: `lektor_en.py` (klon, ziarno 42, TEATR_TEMPO=1.08, PAUZY_SKALA=0.8), Whisper `slowa.py`.\n3. Rysunek: `render.py arkusz`, poprawki, `render.py calosc probki/bialy_dom_calosc.mp4`.\n4. Dźwięk: `efekty_bd.py` (nowe brzmienie: piszczałka i werbel — próbka do zgody reżysera).\n5. Studio: `studio_bd.py nowy|rozwoj|plan|klipy|lektor|dzwiek`.",
+  "files": [
+    {
+      "path": "docs/filmy/bialy-dom/ujecia/dane.py",
+      "role": "rozpiska: 10 ujęć, kwestie EN, kontrola_rytmu() z limitem 60 s"
+    },
+    {
+      "path": "docs/filmy/bialy-dom/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "output/bialy-dom/render.py",
+      "role": "arkusz, klipy, próbka, całość z dźwiękiem"
+    },
+    {
+      "path": "output/bialy-dom/efekty_bd.py",
+      "role": "muzyka (piszczałka i werbel, 1812) i efekty na słowach lektora"
+    },
+    {
+      "path": "output/bialy-dom/studio_bd.py",
+      "role": "projekt, plan, klipy, lektor i dźwięk do Studio"
+    }
+  ]
+}

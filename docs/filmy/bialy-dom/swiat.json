@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 45,
+    "maxSeconds": 60,
+    "maxVoiceShare": 0.9
+  },
+  "places": [
+    {
+      "id": "mapa",
+      "name": "Papierowa mapa Wielkich Jezior i wybrzeża Atlantyku",
+      "note": "USA granatowe, Kanada Brytyjska czerwona, jeziora i Atlantyk jasne; trzy podejścia: cała mapa z Niagarą (1812), York nad jeziorem Ontario z bliska (1813), Zatoka Chesapeake z Waszyngtonem (1814).",
+      "connects": [
+        "bladensburg"
+      ]
+    },
+    {
+      "id": "bladensburg",
+      "name": "Bladensburg, 24 sierpnia 1814",
+      "note": "Pole nad rzeką Eastern Branch, kamienny most, domy i kościółek miasteczka, letnie słońce.",
+      "connects": [
+        "dom"
+      ]
+    },
+    {
+      "id": "dom",
+      "name": "Dom Prezydenta (Biały Dom), wnętrza",
+      "note": "Salon (kremowy, pilastry, okno z czerwonymi zasłonami, dym za szybą, portret Washingtona) i jadalnia wieczorem (zielonkawa ściana, żyrandol, długi stół).",
+      "connects": [
+        "waszyngton"
+      ]
+    },
+    {
+      "id": "waszyngton",
+      "name": "Biały Dom i Kapitol z zewnątrz",
+      "note": "Dwa podejścia: noc i pożar (księżyc, gwiazdy, Kapitol z dwoma skrzydłami bez wielkiej kopuły), nazajutrz burza i tornado (osmalony dom bez dachu).",
+      "connects": [
+        "baltimore"
+      ]
+    },
+    {
+      "id": "baltimore",
+      "name": "Port w Baltimore, 13–14 września 1814",
+      "note": "Fort McHenry na cyplu, woda, brytyjskie okręty; noc → świt; potem pokład statku rozejmowego o poranku."
+    }
+  ],
+  "characters": [
+    {
+      "id": "jankesi",
+      "name": "U.S. soldiers",
+      "role": "regularna armia USA (najazd na Kanadę, York, posłaniec w Białym Domu)",
+      "look": "granatowe kurtki z czerwonym kołnierzem, białe spodnie, czarne czako z białym piórem, muszkiety",
+      "namedIn": [
+        "d01_01",
+        "d01_02"
+      ]
+    },
+    {
+      "id": "kanadyjczyk",
+      "name": "Canadian militiaman",
+      "role": "milicja Kanady (gag SORRY!)",
+      "look": "biała kapota, czerwona szarfa, czerwona czapka (tuque)"
+    },
+    {
+      "id": "redcoaci",
+      "name": "British redcoats",
+      "role": "brytyjscy żołnierze liniowi",
+      "look": "czerwone kurtki, białe pasy na krzyż, szare spodnie, czako",
+      "namedIn": [
+        "d01_03",
+        "d01_06",
+        "d01_08"
+      ]
+    },
+    {
+      "id": "oficer",
+      "name": "British officer",
+      "role": "oficer z notesem (zapisuje York) i oficerowie przy obiedzie",
+      "look": "czerwony frak ze złotymi epoletami, szarfa, bikorn"
+    },
+    {
+      "id": "milicja",
+      "name": "American militia",
+      "role": "milicja pod Bladensburgiem — uciekła tak szybko, że nazwano to „Bladensburg Races”",
+      "look": "cywilne kurtki, kamizelki, okrągłe kapelusze",
+      "namedIn": [
+        "d01_04"
+      ]
+    },
+    {
+      "id": "dolley",
+      "name": "Dolley Madison",
+      "role": "pierwsza dama, nie wyszła z domu bez portretu Washingtona",
+      "look": "suknia z wysokim stanem, turban ze strusim piórem, ciemne loki",
+      "namedIn": [
+        "d01_05"
+      ]
+    },
+    {
+      "id": "odzwierny",
+      "name": "Jean Pierre Sioussat („French John”)",
+      "role": "odźwierny Domu Prezydenta, rozbija ramę (bez imienia w lektorze)",
+      "look": "ciemnozielona liberia, bryczesy, białe pończochy"
+    },
+    {
+      "id": "washington",
+      "name": "George Washington (portret)",
+      "role": "portret w stylu Lansdowne Gilberta Stuarta",
+      "look": "czarny strój, siwe włosy, wyciągnięta ręka, czerwona draperia",
+      "namedIn": [
+        "d01_05"
+      ]
+    },
+    {
+      "id": "cockburn",
+      "name": "Rear Admiral George Cockburn",
+      "role": "dowódca floty w Zatoce Chesapeake; obiad i pożar",
+      "look": "granatowy mundur marynarki, złote epolety, bikorn ze złotym szamerunkiem, bokobrody",
+      "joins": "d01_06~Cockburn"
+    },
+    {
+      "id": "marynarze",
+      "name": "British sailors",
+      "role": "marynarz z lunetą (STILL THERE?!) i marynarz przy hymnie (OOPS.)",
+      "look": "krótka granatowa kurtka, białe spodnie, okrągły kapelusz marynarski"
+    },
+    {
+      "id": "key",
+      "name": "Francis Scott Key",
+      "role": "adwokat, autor wiersza „Defence of Fort M'Henry” (od 1931 r. hymn USA)",
+      "look": "czarny frak, jasna kamizelka, biały halsztuk",
+      "namedIn": [
+        "d01_10"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "portret",
+      "name": "Portret George’a Washingtona w złotej ramie",
+      "place": "dom",
+      "seeded": "d01_05~portrait",
+      "uses": [
+        "d01_05~płótno"
+      ]
+    },
+    {
+      "id": "obiad",
+      "name": "Obiad na prezydenckim stole (indyk, chleb, wino)",
+      "place": "dom",
+      "seeded": "d01_06~dinner"
+    },
+    {
+      "id": "kapelusz",
+      "name": "Kapelusz prezydenta (pamiątka)",
+      "seeded": "d01_07~kapelusz prezydenta"
+    },
+    {
+      "id": "flaga",
+      "name": "Flaga z Fort McHenry (15 gwiazd, 15 pasów)",
+      "place": "baltimore",
+      "seeded": "d01_09~flag",
+      "uses": [
+        "d01_10~flagą"
+      ]
+    },
+    {
+      "id": "zapalka",
+      "name": "Ogromna zapałka (PAYBACK!)",
+      "seeded": "d01_03~zapałkę"
+    }
+  ],
+  "resources": [],
+  "rules": [
+    {
+      "id": "wojna",
+      "name": "Wojna 1812 r.",
+      "from": "d01_01~declared war",
+      "to": "d01_10~anthem",
+      "note": "USA wypowiadają wojnę Wielkiej Brytanii 18.06.1812; pokój w Gandawie 24.12.1814 (poza Shortsem)."
+    },
+    {
+      "id": "dom_spalony",
+      "name": "Biały Dom spalony",
+      "from": "d01_07~burned the White House",
+      "to": "d01_08~left",
+      "note": "Od pożaru (24.08 wieczorem) dom stoi osmalony, bez dachu."
+    }
+  ],
+  "events": [],
+  "threads": [
+    {
+      "id": "przysluga",
+      "title": "Zemsta za Toronto",
+      "setup": [
+        "d01_02~burned the parliament",
+        "d01_02~NOTED"
+      ],
+      "payoff": [
+        "d01_03~return the favour",
+        "d01_07~burned"
+      ],
+      "note": "Klamra: oficer notuje York (NOTED.) → zapałka PAYBACK! → pożar Białego Domu."
+    },
+    {
+      "id": "ucieczki",
+      "title": "Kto ucieka",
+      "setup": [
+        "d01_01~uciekają"
+      ],
+      "clues": [
+        "d01_04~ran so fast"
+      ],
+      "payoff": [
+        "d01_08~British left"
+      ],
+      "note": "Amerykanie uciekają z Kanady i spod Bladensburga, a na koniec Brytyjczycy przed tornadem."
+    },
+    {
+      "id": "flaga",
+      "title": "Flaga",
+      "setup": [
+        "d01_01~chorągiewki"
+      ],
+      "payoff": [
+        "d01_09~still there"
+      ]
+    }
+  ],
+  "spoilers": [],
+  "decisions": [
+    {
+      "id": "B1",
+      "at": "2026-11-29",
+      "by": "reżyser",
+      "text": "Temat: „USA vs Great Britain, jak chcieli podpalić White House” — Shorts jak „Grunwald” (pion 9:16, ≤ 60 s, klon lektora EN)."
+    },
+    {
+      "id": "B2",
+      "at": "2026-11-29",
+      "by": "reżyser",
+      "text": "Kąt „Zemsta za Toronto (polecam)” z trzech zaproponowanych (drugi: „Obiad u prezydenta”, trzeci: „Wojna, której nikt nie wygrał”)."
+    },
+    {
+      "id": "B3",
+      "at": "2026-11-29",
+      "by": "wykonawca",
+      "text": "Fakty ostrożnie: York — spalony parlament (nie całe miasto); obiad — „dinner still on the President's table” (źródła różnią się, dla kogo był); anegdota Cockburna o rozbiciu czcionek „C” w gazecie pominięta (brak pewnego źródła); tornado 25.08 — liczba zabitych niepewna, lektor mówi tylko, że Brytyjczycy odeszli; bombardowanie Fort McHenry trwało ok. 25 godzin (13–14.09.1814)."
+    },
+    {
+      "id": "B4",
+      "at": "2026-11-29",
+      "by": "wykonawca",
+      "text": "Mapa uproszczona: granica z 1812 r. przez jeziora, rzekę Św. Wawrzyńca i 45° N, granica Maine przybliżona; Biały Dom bez portyków (dobudowane 1824–1830), Kapitol bez wielkiej kopuły (dwa skrzydła z łącznikiem); flaga z 15 gwiazdami i 15 pasami."
+    },
+    {
+      "id": "B5",
+      "at": "2026-11-29",
+      "by": "wykonawca",
+      "text": "Wymowa klonu (Whisper po nagraniu): „Bladensburg” → „Blaydensburg”, „McHenry” → „Mac Henry”, „Dolley” → „Dolly”; „found dinner” klon zlewał w „Foundation” — kwestia „found the dinner”. Shorts ≤ 60 s: oddech 0,2 s, pauza 0,25–0,6 s, TEATR_TEMPO=1.08, PAUZY_SKALA=0.8 (jak Grunwald K3)."
+    },
+    {
+      "id": "B6",
+      "at": "2026-11-29",
+      "by": "reżyser",
+      "text": "Dźwięk zatwierdzony: „Zatwierdzam dźwięk” — muzyka wojny 1812 r. (piszczałka i werbel: „Yankee Doodle”, „The British Grenadiers”, menuet w salonie, bębny przy pożarze, melodia hymnu na trąbkach od świtu nad Fort McHenry) i efekty z dźwiękiem każdej tabliczki (efekty_bd.py), po podglądzie 720p całego Shortsa i samej muzyce."
+    }
+  ]
+}
