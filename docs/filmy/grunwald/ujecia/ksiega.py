@@ -99,6 +99,10 @@ SWIAT = {
          "Pomorze Gdańskie zabrane przez Zakon w 1308 — „then grabbed Gdańsk”."},
         {"id": "K5", "at": "2026-11-28", "by": "wykonawca", "text": "„a Polish duke” → „a Polish prince”: klon wymawiał „duke” tak, "
          "że Whisper słyszał „a Polish Jew”; książę = prince albo duke, oba przekłady poprawne."},
+        {"id": "K6", "at": "2026-11-29", "by": "reżyser", "text": "Dźwięk zatwierdzony: „Zatwierdzam dźwięk” — muzyka średniowieczna "
+         "(szałamaja, burdon, lutnia, bębny wojenne, rogi, cisza i gong przy śmierci Mistrza, fanfara przy hołdzie) i efekty z dźwiękiem "
+         "każdej tabliczki (efekty_gr.py). Wpis „próbka dźwięku” w Studio do zrobienia, gdy Studio działa (29.11 nie dało się go "
+         "uruchomić: EPERM na .claude/launch.json)."},
     ],
 }
 
