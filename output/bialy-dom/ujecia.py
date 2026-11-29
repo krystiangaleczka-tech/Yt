@@ -360,8 +360,12 @@ def s_portret(st, t, T):
         dl = lalka(st, t, "dolley", x, 905, h=280, p=0.69, flip=-1, rece=(60, 40), hop=12, z=0.3)
         if dl:
             ph = 170
-            st.put(J.plotno_washington(), dl[0] - 10, dl[1] + 20, 0.695, h=ph, anchor=(0.5, 0.6), rot=-8 + 3 * math.sin(t * 12),
-                   shadow=(3, 5, 6, 0.35), z=0.31)
+            rot_ = -8 + 3 * math.sin(t * 12)
+            st.put(J.plotno_washington(), dl[0] - 10, dl[1] + 20, 0.695, h=ph, anchor=(0.5, 0.6), rot=rot_, shadow=(3, 5, 6, 0.35), z=0.31)
+            # środek płótna (kotwica 0.6 → środek 0,1 wysokości wyżej) i źrenice, które idą za płótnem
+            ccx = dl[0] - 10 + 0.1 * ph * math.sin(math.radians(rot_))
+            ccy = dl[1] + 20 - 0.1 * ph * math.cos(math.radians(rot_))
+            J.zrenice(st, ccx, ccy, 0.695, ph, rot_, look=(-1.0, -0.3), z=0.32)
         zawieszka(st, t, "PHEW!", max(200, x - 40), 330, t_g + 0.35, size=40, p=0.86, drop=220)
     zawieszka(st, t, "DOLLEY MADISON", 560, 170, t_d - 0.1, dur=t_wo - t_d - 0.2, size=28, p=0.86, drop=260)
     zawieszka(st, t, "NOT WITHOUT GEORGE!", 400, 170, t_wo - 0.1, dur=t_g - t_wo + 0.25, size=32, p=0.86, drop=220)

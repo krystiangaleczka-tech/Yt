@@ -1120,6 +1120,16 @@ def plotno_washington(bez_oczu=True):
     return Sprite(im, "plotno_washington", rim=2, clean=False, crop=False)
 
 
+def zrenice(st, cx, cy, p, h, rot=0.0, look=(0.0, 0.0), z=0.01):
+    """Źrenice Washingtona na płótnie (środek płótna cx, cy; wysokość h; obrót rot) — płótno ma same białka, źrenice idą za
+    płótnem także wtedy, gdy ktoś je niesie (bez nich oczy były puste)."""
+    s_ = h / 460
+    c, s2 = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    for ex in (138, 162):
+        du, dv = (ex - 150 + 3.5 * look[0]) * s_, (109 - 230 + 1.5 * look[1]) * s_
+        st.put(zrenica(), cx + c * du - s2 * dv, cy + s2 * du + c * dv, p, h=9 * s_, anchor=(0.5, 0.5), shadow=None, z=z)
+
+
 @lru_cache(None)
 def zrenica():
     return _rek("zrenica", 16, 16, [(ell(8, 8, 6, 6), (30, 24, 22), dict(kind="gladki", rough=0.2))])
