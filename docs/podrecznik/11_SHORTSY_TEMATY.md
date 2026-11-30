@@ -131,8 +131,15 @@ W Studio YouTube (aplikacja albo komputer), dla każdego Shortsa po 48 h:
 
 | Shorts | Publikacja | 2 h | ok. 11 h | 48 h | 7 dni | obejrzało / przesunęło | Uwagi |
 |---|---|---|---|---|---|---|---|
-| Grunwald 1410 (`2Ncv48lcOEQ`) | 29.11 11:52 | ? | 445 | | | | temat z widownią narodową, zwrot w 5 s, angielskiej konkurencji brak |
-| Biały Dom 1814 (`996u62g_V-k`) | 29.11 21:19 | 28 | | | | | ok. 15 Shortsów na ten temat w tygodniu, ogień dopiero w 35 s |
+| Grunwald 1410 (`2Ncv48lcOEQ`) | 29.11 11:52 | ? | 445 | 563 (334 zaang.) po ok. 30 h | | 58,9 % / 41,1 % | temat z widownią narodową, zwrot w 5 s, angielskiej konkurencji brak; średnio 0:58 z 0:58, 10 polubień, 2 udostępnienia, 2 subskrypcje |
+| Biały Dom 1814 (`996u62g_V-k`) | 29.11 21:19 | 28 | | 378 (185 zaang.) po ok. 20 h | | 51,6 % / 48,5 % | ok. 15 Shortsów na ten temat w tygodniu, ogień dopiero w 35 s; tytuł zmieniony na „USA vs Canada? When the White House Burned…”; średnio 1:11 z 0:59 (pętle), 10 polubień, 0 udostępnień |
+
+**Odczyt z 30.11 (Studio YouTube, zrzuty reżysera)** [dane]: kto zostaje, ogląda do końca i w pętli (średnio 100–120 %
+długości) — treść trzyma. Tracimy na starcie: 41–48 % przesuwa, a próg kolejnych fal szacuje się na ok. 70 % [szacunek].
+„Biały Dom” miał niższy procent obejrzeń przy podobnym zachowaniu tych, którzy zostali — winne otwarcie (krok 4), nie środek.
+Wniosek wdrożony w trzecim Shortsie („Zjednoczenie Włoch”, 30.11): ruch od klatki 0 (lot z mapy świata), kurtyna tylko
+uchylona i rozsunięta w 0,35 s, lektor od 0,3 s, zwrot w 1,5 s. To łączy eksperymenty 1 i 3 (i reżyser zmienił wygląd:
+więcej mapy i animacji à la After Effects), więc wynik nie rozdzieli ich wpływu — porównuj „obejrzało / przesunęło”.
 
 ## Wybór z listy kandydatów
 
