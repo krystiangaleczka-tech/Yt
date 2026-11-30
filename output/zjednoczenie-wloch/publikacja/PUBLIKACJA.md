@@ -1,7 +1,47 @@
-# Shorts „Zjednoczenie Włoch” — wybór tematu, kąt i publikacja
+# Publikacja: Shorts „Italy Was United in 1861… But Nobody Spoke Italian” (EN, pion 9:16, kanał „Paper History”)
 
-Kanał „Paper History”. Reżyser 30.11.2026: Shorts o zjednoczeniu Włoch, więcej mapy świata, więcej animacji à la After
-Effects, scena dwóch wiosek, które mówią to samo i się nie rozumieją. Lista z Podręcznika → Shortsy (kroki 1–6).
+Reżyser 30.11.2026: „renderuj i miniaturka”, potem tytuł: „polecany”. Wszystko poniżej jest gotowe do wklejenia w Studiu
+YouTube (Shorts: Utwórz → Prześlij film).
+
+## Tytuł (wybrany przez reżysera 30.11)
+
+```
+🇮🇹 Italy Was United in 1861… But Nobody Spoke Italian
+```
+
+Zapasowy (tytuł 1 w całości): `🇮🇹 Italy Was United in 1861… But Italians Couldn't Understand Each Other`. Dlaczego ten —
+niżej, „Tytuł — porównanie”.
+
+## Opis
+
+```
+When Italy was unified in 1861, maybe one Italian in forty actually spoke Italian 🇮🇹. In 1850 there was no Italy — just seven states, Austria in the north and the Pope in Rome. Cavour made a secret deal with Napoleon III, Piedmont crushed Austria in 1859, Garibaldi sailed south with a thousand Redshirts, took Sicily and Naples — and simply handed them to the King. Venice followed in 1866, Rome in 1870. But villages one hill apart still couldn't understand each other. Florence's dialect became Italian, taught in schools and then on TV — yet even in 2015, under half of Italians spoke mostly Italian at home.
+
+Told in paper theatre: every figure, map and set is drawn in code, and the narrator is the author's cloned voice.
+
+#italy #history #ItalianUnification
+```
+
+YouTube pokazuje nad tytułem pierwsze trzy hasztagi z opisu (hasztagi w opisie, nie w tytule — Podręcznik → Shortsy, krok 6).
+
+## Tagi (pole „Tagi”, 389 znaków — limit 500)
+
+```
+italian unification, unification of italy, risorgimento, italy history, garibaldi, expedition of the thousand, redshirts, cavour, victor emmanuel ii, kingdom of italy 1861, metternich, napoleon iii, papal states, kingdom of the two sicilies, piedmont, italian dialects, italian language history, nobody spoke italian, history shorts, animated history, paper theatre, map history, italy map
+```
+
+## Ustawienia
+
+- Nie dla dzieci, bez ograniczenia wiekowego (wojna pokazana znakami, bez ofiar), kategoria Edukacja, język angielski.
+- Miniatura: `miniatura/miniatura_1080x1920_fuji.jpg` (niżej, „Miniaturka”) — sprawdź po wgraniu, że Studio pokazuje ją,
+  a nie klatkę z filmu (przy „Białym Domu” pokazywało klatkę).
+- Najpierw Niepubliczny: obejrzyj na telefonie 1080p i dźwięk, potem Publiczny albo Zaplanuj.
+- Godzina: widownia to Włosi i diaspora (USA) — ok. 18:00–20:00 czasu polskiego (wieczór we Włoszech, południe w Nowym Jorku).
+- Przypięty komentarz (fakt spoza Shortsa + pytanie):
+  `Garibaldi was born in Nice — the very city Cavour handed to France as the price of that secret deal. Does your family still speak a dialect? Which one? 👇`
+- Szyld w kadrze: „Paper History”.
+- Po publikacji: wyniki po 2 h, 24 h i 48 h (Statystyki na żywo + „obejrzało / przesunęło”) do tabeli w Podręczniku →
+  Shortsy — to pierwszy Shorts z zimnym otwarciem.
 
 ## Plik na YouTube
 
