@@ -43,6 +43,9 @@ dla wszystkich filmów) i „Bonnie and Clyde” (24–26.11.2026, gałąź `bon
 
 ## Shortsy
 
+Wybór tematu i kąta Shortsa, nasycenie tematu w tygodniu, zimne otwarcie i odczyt wyników: rozdział „Shortsy: szukanie
+tematów z szansą na zasięg” (`11_SHORTSY_TEMATY.md`).
+
 Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `output/pierwszy-cesarz/shorts.py`,
 `output/powstanie-japonii/shorts.py`, `output/bonnie-i-clyde/shorts.py`), a nie składa w Studio: silnik teatru rysuje kadr
 16:9, a render ma zatwierdzony obraz i miks. Kolejne Shortsy to wpisy w `SHORTS` (od/do ujęcia, środek wycinka, zaczepka).
