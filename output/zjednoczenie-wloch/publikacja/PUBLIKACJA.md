@@ -3,6 +3,15 @@
 Kanał „Paper History”. Reżyser 30.11.2026: Shorts o zjednoczeniu Włoch, więcej mapy świata, więcej animacji à la After
 Effects, scena dwóch wiosek, które mówią to samo i się nie rozumieją. Lista z Podręcznika → Shortsy (kroki 1–6).
 
+## Plik na YouTube
+
+- **Do YouTube:** `output/zjednoczenie-wloch/render_1080/Italy_Unification_Paper_History_Shorts_1080x1920.mp4` — 1080 × 1920,
+  24 kl./s, 59,9 s, H.264 CRF 19 (ok. 11,1 Mb/s, 84,5 MB), AAC 192 kb/s, miks lektora, muzyki i efektów (−15,9 LUFS);
+  obok `…_lekki.mp4` (22 MB) na telefon. Whisper na ścieżce pliku: wszystkie zdania bez błędu.
+- Polecenie: `ROZDZIELCZOSC=1920 CRF=19 PROCESY=2 python3 -I render.py calosc render_1080/Italy_Unification_Paper_History_Shorts_1080x1920.mp4`.
+- Zatwierdził reżyser 30.11.2026 po zmianie długości ujęć 9 (wioski +1,3 s) i 10 (dialekty −1 s): „…potem zatwierdzam
+  i renderuj od razu”.
+
 ## Wnioski z wyników „Grunwaldu” i „Białego Domu” (Studio YouTube, 30.11 ok. 17:20)
 
 | Shorts | Zaangażowane wyśw. | Wyświetlenia | Średnio obejrzane | Obejrzało / przesunęło | Polubienia | Udostępnienia | Subskrypcje |
