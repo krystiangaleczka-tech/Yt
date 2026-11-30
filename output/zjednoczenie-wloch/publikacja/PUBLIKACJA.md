@@ -51,11 +51,18 @@ Effects, scena dwóch wiosek, które mówią to samo i się nie rozumieją. List
 - 0–3 s: lot z mapy świata na but, który pęka na siedem kolorowych państw; dymki powitań w dialektach.
 - Dumna strona: Włosi i diaspora (flaga 🇮🇹 w tytule).
 
-## Tytuł (propozycje, do wyboru reżysera)
+## Tytuł — porównanie (wyszukiwarka YouTube, Shortsy, 30.11 wieczorem)
 
-1. 🇮🇹 Italy Was United in 1861… But Italians Couldn't Understand Each Other
-2. 🇮🇹 How 7 States Became Italy (and Still Couldn't Talk)
-3. 🇮🇹 Italians vs Italians — How Italy Was Made
+| Tytuł | Co jest już na YouTube | Ocena |
+|---|---|---|
+| „Reunion of the Italy” (słowa reżysera) | „reunion” to po angielsku spotkanie rodziny albo klasy po latach: wyniki to wizy „family reunion” do Włoch (11–247 wyśw.) i spotkania rodzinne; mapy tylko „Reunion Of italy” 1,3 tys.; „the Italy” to błąd (bez „the”). Na „reunification of italy” YouTube sam podpowiada „unification of italy” | odpada: brzmi jak błąd, a YouTube może zaliczyć Shorts do złego tematu. Poprawnie po angielsku: **Unification of Italy** / **Italian Unification** |
+| 1. 🇮🇹 Italy Was United in 1861… But Italians Couldn't Understand Each Other | takiego tytułu nie ma; kąt językowy ma widzów („Why Almost No Italians Spoke Italian” 146 tys., „Nonna's dialect vs proper Italian” 89 tys.) i mało świeżej konkurencji („In 1861, how many Italians spoke Italian?” 641) | dobry kąt, ale 72 znaki — w feedzie urywa się przed puentą |
+| 2. 🇮🇹 How 7 States Became Italy (and Still Couldn't Talk) | ten kąt już jest wiele razy: „How Italy Became One Country, From 7 Pieces to 1 Kingdom” 293 tys., świeży „How 7 Pieces Became One Italy” 22 tys., „Italy Was 7 States Before 1861” 4,1 tys., „Why was Italy once seven countries?” 923 | słabszy: stajemy w szeregu z kopiami |
+| 3. 🇮🇹 Italians vs Italians — How Italy Was Made | „Italians vs Italians” to hasło skeczy („NON ITALIANS VS ITALIANS HAVING PEOPLE OVER” 689 tys.) | odpada: obiecuje komedię obyczajową, widz przesunie |
+| **Polecany:** 🇮🇹 Italy Was United in 1861… But Nobody Spoke Italian | „nobody spoke italian” — zero wyników | zwrot jak w 1,5 s Shortsa, ten sam napis co na miniaturce, ok. 52 znaki (puenta mieści się w feedzie); „nobody” to przesada, którą film prostuje („maybe one in forty”) — mit w tytule, prawda w filmie (Podręcznik → Shortsy, krok 1) |
 
-Opis (pierwsze zdanie = fakt z Shortsa): „In 1861, maybe one Italian in forty actually spoke Italian.” Hasztagi w opisie:
-#italy #history #shorts.
+Hasło wyszukiwania „unification of italy” (Shortsy po 0,3–4,9 mln) idzie do pierwszego zdania opisu i hasztagu, żeby YouTube
+wiedział, o czym jest film.
+
+**Opis:** „When Italy was unified in 1861, maybe one Italian in forty actually spoke Italian. Seven states, one kingdom — and
+neighbours who couldn't understand each other. Told in paper theatre.” Hasztagi: #italy #history #ItalianUnification.
