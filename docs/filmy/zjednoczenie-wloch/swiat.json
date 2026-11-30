@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 45,
+    "maxSeconds": 60,
+    "maxVoiceShare": 0.92
+  },
+  "places": [
+    {
+      "id": "mapa",
+      "name": "Papierowa mapa świata → Europy → Półwyspu Apenińskiego",
+      "note": "Kontury Natural Earth 1:110m, państwa z 1850 r. jako osobne kawałki papieru (W2). Pięć podejść: lot z całego świata na but i siedem państw (1850), Europa z Austrią i Wiedniem, północne Włochy z bliska (1859) z odjazdem na Francję, Południe z bliska (1860), cały but (1861–1870) i plansza dialektów z infografiką.",
+      "connects": [
+        "plombieres",
+        "morze",
+        "teano",
+        "wioski",
+        "szkola",
+        "kuchnia"
+      ]
+    },
+    {
+      "id": "plombieres",
+      "name": "Salon w uzdrowisku Plombières (Wogezy), lipiec 1858",
+      "note": "Tapeta w pasy, boazeria, wysokie okno z sosnami, zasłony, okrągły stolik z mapką Włoch, parkiet."
+    },
+    {
+      "id": "morze",
+      "name": "Morze Liguryjskie przy Genui, maj 1860",
+      "note": "Niebo, słońce, daleki brzeg, trzy pasy fal, dwa parowce kołowe „Piemonte” i „Lombardo”."
+    },
+    {
+      "id": "teano",
+      "name": "Droga pod Teano, 26 października 1860",
+      "note": "Jesienne słońce, wzgórza, winnica, dwa dęby, kamienny mur, polna droga."
+    },
+    {
+      "id": "wioski",
+      "name": "Dwie wioski za wzgórzem (Piemont / Lombardia)",
+      "note": "Rano; z lewej wioska z dzwonnicą, z prawej wioska z wieżą, pośrodku wzgórze; dzwony dwóch wiosek mają różny ton."
+    },
+    {
+      "id": "szkola",
+      "name": "Klasa szkolna (po 1868 r.) i telewizor z 1954 r.",
+      "note": "Ściana, tablica, mapa Włoch, ławki."
+    },
+    {
+      "id": "kuchnia",
+      "name": "Kuchnia, 2015 r.",
+      "note": "Kafelki, okno nocą, szafka z płaskim telewizorem, stół z obrusem w kratę i spaghetti."
+    }
+  ],
+  "characters": [
+    {
+      "id": "metternich",
+      "name": "Klemens von Metternich",
+      "role": "kanclerz Austrii; „Italy is a geographical expression” (1847)",
+      "look": "ciemny frak, jasna kamizelka, siwe włosy, order i czerwona szarfa",
+      "namedIn": [
+        "d01_02"
+      ]
+    },
+    {
+      "id": "cavour",
+      "name": "Camillo Benso, hrabia Cavour",
+      "role": "premier Królestwa Sardynii (Piemontu), tajna umowa w Plombières (1858)",
+      "look": "okrągła twarz, okrągłe okulary, broda pod brodą, łysina, ciemny surdut",
+      "namedIn": [
+        "d01_03~Cavour"
+      ]
+    },
+    {
+      "id": "napoleon3",
+      "name": "Napoleon III",
+      "role": "cesarz Francuzów; pomoc przeciw Austrii za Niceę i Sabaudię",
+      "look": "długie woskowane wąsy, bródka, granatowa kurtka, czerwone spodnie i kepi",
+      "namedIn": [
+        "d01_03~Napoleon"
+      ]
+    },
+    {
+      "id": "wojsko1859",
+      "name": "French, Piedmontese and Austrian soldiers",
+      "role": "wojna 1859 r. (Magenta, Solferino)",
+      "look": "Francuzi: granat i czerwień, kepi; bersalierzy: kapelusze z kogucimi piórami; Austriacy: białe kurtki, czako",
+      "namedIn": [
+        "d01_04~crushed Austria"
+      ]
+    },
+    {
+      "id": "garibaldi",
+      "name": "Giuseppe Garibaldi",
+      "role": "wódz wyprawy Tysiąca (1860), oddaje Południe królowi i wraca na wyspę Caprera",
+      "look": "czerwona koszula, szare poncho, chusta, okrągły kapelusz, długie włosy, broda",
+      "namedIn": [
+        "d01_05~Garibaldi",
+        "d01_07~Garibaldi"
+      ]
+    },
+    {
+      "id": "ochotnicy",
+      "name": "The Thousand (Redshirts)",
+      "role": "ok. 1089 ochotników",
+      "look": "czerwone koszule",
+      "namedIn": [
+        "d01_05~thousand"
+      ]
+    },
+    {
+      "id": "burbonowie",
+      "name": "Bourbon soldiers",
+      "role": "wojsko Królestwa Obojga Sycylii",
+      "look": "granatowe kurtki, białe spodnie i pasy, czako"
+    },
+    {
+      "id": "vittorio",
+      "name": "King Victor Emmanuel II",
+      "role": "król Sardynii, od 17.03.1861 król Włoch",
+      "look": "ogromne podkręcone wąsy, bródka, mundur generała, błękitna szarfa, bikorn z białym pióropuszem",
+      "namedIn": [
+        "d01_07~King"
+      ]
+    },
+    {
+      "id": "papiez",
+      "name": "Pope Pius IX",
+      "role": "po zajęciu Rzymu (20.09.1870) zamyka się w Watykanie („więzień Watykanu”)",
+      "look": "biała sutanna, czerwona mozzetta, biała piuska"
+    },
+    {
+      "id": "chlopi",
+      "name": "Two villagers",
+      "role": "Piemontczyk i Lombardczyk z sąsiednich wiosek mówią to samo i się nie rozumieją (reżyser 30.11)",
+      "look": "Piemontczyk: kapelusz z rondem, brązowa kurtka, czerwona chusta; Lombardczyk: czapka, niebieska koszula, fartuch, broda",
+      "namedIn": [
+        "d01_09~villages"
+      ]
+    },
+    {
+      "id": "szkola",
+      "name": "Teacher, children, TV announcer (1954)",
+      "role": "szkoła i telewizja uczą dialektu Florencji",
+      "look": "nauczyciel w surducie i okularach, troje dzieci, spikerka na czarno-białym ekranie",
+      "namedIn": [
+        "d01_11~schools"
+      ]
+    },
+    {
+      "id": "rodzina",
+      "name": "Nonna and grandson (2015)",
+      "role": "babcia mówi w domu dialektem",
+      "look": "babcia w czarnej chuście, wnuk w niebieskiej koszuli",
+      "namedIn": [
+        "d01_12~home"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "kawalki",
+      "name": "Kawałki mapy siedmiu państw",
+      "place": "mapa",
+      "seeded": "d01_01~seven states",
+      "uses": [
+        "d01_04~Lombardy",
+        "d01_06~Sicily",
+        "d01_08~Venice"
+      ]
+    },
+    {
+      "id": "nicea",
+      "name": "Nicea i Sabaudia (zapłata dla Francji)",
+      "seeded": "d01_03~NICE + SAVOY",
+      "uses": [
+        "d01_04~Nicea i Sabaudia"
+      ]
+    },
+    {
+      "id": "poludnie",
+      "name": "Czerwony kawałek mapy Południa",
+      "seeded": "d01_06~Naples",
+      "uses": [
+        "d01_07~kawałek"
+      ]
+    },
+    {
+      "id": "korona",
+      "name": "Korona Królestwa Włoch",
+      "place": "mapa",
+      "seeded": "d01_08~korona"
+    }
+  ],
+  "resources": [],
+  "rules": [
+    {
+      "id": "kolory",
+      "name": "Barwy państw na mapie",
+      "from": "d01_01~seven states",
+      "to": "d01_12~home",
+      "note": "Błękit Sabaudii = Piemont, a po przyłączeniu — Królestwo Włoch; żółty = Austria; biały = Państwo Kościelne; szarozielony = Burbonowie; czerwień = ziemie Garibaldiego przed Teano (W3). Trydent i Triest zostają austriackie."
+    }
+  ],
+  "events": [],
+  "threads": [
+    {
+      "id": "jezyk",
+      "title": "Nikt nie mówił po włosku",
+      "setup": [
+        "d01_01~hardly anyone spoke Italian"
+      ],
+      "clues": [
+        "d01_09~couldn't understand"
+      ],
+      "payoff": [
+        "d01_10~one in forty",
+        "d01_12~under half"
+      ],
+      "note": "Klamra Shortsa: zwrot w pierwszym zdaniu, scena wiosek (reżyser 30.11), odpowiedź: dialekt Florencji, szkoła, TV, a w 2015 r. wciąż mniej niż połowa mówi w domu głównie po włosku."
+    },
+    {
+      "id": "cena",
+      "title": "Cena pomocy Francji",
+      "setup": [
+        "d01_03~secret deal"
+      ],
+      "payoff": [
+        "d01_04~THE PRICE"
+      ]
+    },
+    {
+      "id": "garibaldi",
+      "title": "Garibaldi",
+      "setup": [
+        "d01_05~Garibaldi"
+      ],
+      "payoff": [
+        "d01_07~left for his farm"
+      ]
+    }
+  ],
+  "spoilers": [],
+  "decisions": [
+    {
+      "id": "W1",
+      "at": "2026-11-30",
+      "by": "reżyser",
+      "text": "Temat: „Shorts dla Paper History na temat zjednoczenia Włoch”; więcej ujęć mapy świata, więcej animacji à la After Effects (przejścia, postacie, mowa) z filmu wzorcowego „France vs England”, jedno ujęcie dwóch Włochów z sąsiednich wiosek, którzy mówią te same zdania i się nie rozumieją, oraz sprawdzić, kiedy jeden dialekt został głównym."
+    },
+    {
+      "id": "W2",
+      "at": "2026-11-30",
+      "by": "wykonawca",
+      "text": "Mapa: kontury Natural Earth 1:110m (domena publiczna), granice państw z 1850 r. z ręki po rzekach i grzbietach (Ticino, Pad, Mincio, Enza, Panaro, Apeniny, Tronto, Liri) — przybliżone; Lukka w Toskanii (od 1847 r.), enklawy Benewentu i Pontecorvo pominięte, Monako pominięte; Nicea i Sabaudia należą do Sardynii do 1860 r.; Trydent (Tyrol) i Gorycja z Triestem austriackie do końca Shortsa."
+    },
+    {
+      "id": "W3",
+      "at": "2026-11-30",
+      "by": "wykonawca",
+      "text": "Fakty: Metternich 1847 („l'Italie est une expression géographique”); Plombières 21.07.1858 (pomoc Francji za Niceę i Sabaudię, traktat turyński 24.03.1860); Magenta 4.06 i Solferino 24.06.1859; Lombardia do Piemontu 1859, Parma, Modena, Toskania i Romania (plebiscyty) w marcu 1860; Tysiąc odpływa z Quarto 5–6.05.1860 (ok. 1089 ochotników), Marsala 11.05, Neapol 7.09; Teano 26.10.1860, Garibaldi odmawia nagród i wraca na Caprerę; Królestwo Włoch 17.03.1861; Wenecja 1866; Rzym 20.09.1870 (Porta Pia), Pius IX w Watykanie. Lektor mówi „in five months” (maj–październik 1860) i „left for his farm” (Caprera)."
+    },
+    {
+      "id": "W4",
+      "at": "2026-11-30",
+      "by": "wykonawca",
+      "text": "Język: w 1861 r. po włosku mówiło ok. 2,5 % (De Mauro) do ok. 10 % (Castellani) — lektor: „Maybe one in forty”; w 1868 r. komisja Manzoniego wybiera florencki jako wzór dla szkół; „Non è mai troppo tardi” (RAI, 1960–1968) uczył dorosłych czytać, telewizja od 1954 r.; ISTAT: w 2015 r. 45,9 % mówiło w rodzinie wyłącznie albo głównie po włosku, w 2024 r. 53,6 % — lektor: „Yet even in 2015, under half…”. Ustawa 482/1999 pominięta (włoski był urzędowy już wcześniej, np. Statuto Albertino 1848 dla izb, ustawa notarialna 1913)."
+    },
+    {
+      "id": "W5",
+      "at": "2026-11-30",
+      "by": "wykonawca",
+      "text": "Dialekty w dymkach (pisownia uproszczona, do sprawdzenia przez rodzimych użytkowników): piemoncki „Còs it fas?” / „I capisso nen!”, lombardzki „Cosa te fet?” / „Capissi minga!”, wenecki „Cossa fastu?”, rzymski „Che stai a fà?”, neapolitański „Che staje facenno?”, sycylijski „Chi stai facennu?”, florencki „Che fai?”; powitania: „Cerèa!”, „Bondì!”, „Aò!”, „Uè!”, „Sabbinidica!”."
+    },
+    {
+      "id": "W6",
+      "at": "2026-11-30",
+      "by": "wykonawca",
+      "text": "Zimne otwarcie (wyniki 30.11: obejrzało 58,9 % / 51,6 %, przesunęło 41,1 % / 48,5 %): mapa rusza od klatki 0, kurtyna uchylona i rozsuwa się w 0,35 s, lektor od 0,3 s, zwrot „Italy didn't exist” w 1,5 s; pętla przez odlot na mapę świata. Lektor: TEATR_TEMPO=1.14, PAUZY_SKALA=0.6 (Shorts ≤ 60 s), wymowa „Cavour” → „Kavoor”, „Metternich” → „Metter-nick” (Whisper słyszał „Metronik”), „szkola” z ziarnem 7 (42: „The Pick”)."
+    }
+  ]
+}

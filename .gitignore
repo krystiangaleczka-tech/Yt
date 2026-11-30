@@ -50,3 +50,6 @@ apps/studio/dist/
 # Book Scout: lokalna baza, paczki dla Claude i klucz
 bookscout/data/
 bookscout/.env
+
+# mapa Shortsa „zjednoczenie-wloch”: arkusze liczone raz (odtwarzalne z mapa_it.py)
+**/_mapa_cache/

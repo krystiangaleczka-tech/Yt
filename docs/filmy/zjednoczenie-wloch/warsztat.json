@@ -1,0 +1,30 @@
+{
+  "pipeline": "## Technika\n\nShorts **rysowany kodem** w Pythonie jako teatr papierowy w pionie (720 × 1280 geometria), na silniku Shortsów „Grunwald” i „Biały Dom”: `output/zjednoczenie-wloch/papier.py` (tło klatki z mapy), `mapa_it.py` (mapa świata w trzech arkuszach, państwa z 1850 r. jako wycinki, kamera mapy z lotem), `zestaw_it.py` (rama, lalki 1850–1870 i dzisiejsze, dekoracje, dymki, czat, znaki), `scena_it.py` (kamera, lalki z ustami w mowie, znaki „à la After Effects”), `ujecia.py` (`s_<klucz>`), `render.py` (przejścia, zimne otwarcie, odlot, arkusz, klipy, próbka, całość), `efekty_it.py` (muzyka i efekty), `lektor_en.py` (klon), `slowa.py` (znaczniki słów).",
+  "method": "## Kolejność pracy\n\n1. Rozpiska `docs/filmy/zjednoczenie-wloch/ujecia/dane.py`, księga `ksiega.py`.\n2. Lektor: `lektor_en.py` (klon, ziarno 42), obróbka `TEATR_TEMPO=1.14 PAUZY_SKALA=0.6`, Whisper `slowa.py`.\n3. Rysunek: `render.py arkusz`, poprawki, `render.py calosc probki/zjednoczenie_calosc.mp4`.\n4. Dźwięk: `efekty_it.py` (nowe brzmienie: tarantela, walczyk, fanfary — próbka do zgody reżysera).\n5. Studio: `studio_it.py nowy|rozwoj|plan|klipy|lektor|dzwiek`.",
+  "files": [
+    {
+      "path": "docs/filmy/zjednoczenie-wloch/ujecia/dane.py",
+      "role": "rozpiska: 12 ujęć, kwestie EN, przejścia, kontrola_rytmu()"
+    },
+    {
+      "path": "docs/filmy/zjednoczenie-wloch/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "output/zjednoczenie-wloch/mapa_it.py",
+      "role": "mapa świata → Włochy, państwa z 1850 r., kamera mapy"
+    },
+    {
+      "path": "output/zjednoczenie-wloch/render.py",
+      "role": "przejścia, zimne otwarcie, odlot, arkusz, klipy, próbka, całość"
+    },
+    {
+      "path": "output/zjednoczenie-wloch/efekty_it.py",
+      "role": "muzyka (tarantela, walczyk, fanfary) i efekty na słowach"
+    },
+    {
+      "path": "output/zjednoczenie-wloch/studio_it.py",
+      "role": "projekt, plan, klipy, lektor i dźwięk do Studio"
+    }
+  ]
+}
