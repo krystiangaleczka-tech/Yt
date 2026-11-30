@@ -22,6 +22,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import papier
 from papier import H, W, Sprite
+import zestaw_it  # noqa: F401 — dokłada ścieżkę do zestaw.py „Pierwszego cesarza”
 import zestaw as Z0
 from zestaw import paper, texture
 

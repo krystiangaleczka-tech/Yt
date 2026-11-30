@@ -12,6 +12,15 @@ Effects, scena dwóch wiosek, które mówią to samo i się nie rozumieją. List
 - Zatwierdził reżyser 30.11.2026 po zmianie długości ujęć 9 (wioski +1,3 s) i 10 (dialekty −1 s): „…potem zatwierdzam
   i renderuj od razu”.
 
+## Miniaturka (reżyser 30.11: „renderuj i miniaturka”)
+
+- `output/zjednoczenie-wloch/miniatura/miniatura_1080x1920_fuji.jpg` (0,6 MB, do Studia YouTube; obok `_fuji.png` i surowa
+  `miniatura_1080x1920.png`), skrypt `miniatura.py`. Pion 1080 × 1920 jak przy „Białym Domu”.
+- Zbliżenie dwóch chłopów z sąsiednich wiosek (gruby biały obrys, otwarte usta), między nimi „???”, za nimi papierowa mapa
+  Włoch z 1850 r. pocięta na siedem państw; u góry szyld „ITALY, 1861 / NOBODY SPOKE ITALIAN” z trójkolorowym paskiem;
+  twarze w środku kadru (dół zasłania tytuł Shortsa); wygląd Fujifilm (MOC jak w module).
+- Sprawdzona w 180 × 320 (`podglad_180x320.png`): szyld, „???” i obie twarze czytelne.
+
 ## Wnioski z wyników „Grunwaldu” i „Białego Domu” (Studio YouTube, 30.11 ok. 17:20)
 
 | Shorts | Zaangażowane wyśw. | Wyświetlenia | Średnio obejrzane | Obejrzało / przesunęło | Polubienia | Udostępnienia | Subskrypcje |
