@@ -548,7 +548,7 @@ def s_wioska(st, t, T):
     swiatlo(st, t, (1.02, 1.0, 0.94))
     _wioski(st, t)
     t_v, t_s, t_c = sl("villages"), sl("said"), sl("understand")
-    t_g = min(po_kw(-0.6), T - 1.3)
+    t_g = max(po_kw(-0.2), T - 1.55)  # reżyser 30.11: ujęcie o 1 s dłuższe — dymki dłużej na ekranie, osioł pod koniec
     wzrusza = t_c + 0.3 < t < t_c + 1.1
     kiwa = t > t_g + 0.4
     for key, x, flip, t0, txt1, txt2, strona in (("chlop_p", 150, 1, t_v - 0.2, "CÒS IT FAS?", "I CAPISSO NEN!", -1),
@@ -558,11 +558,13 @@ def s_wioska(st, t, T):
         lalka(st, t, key, x, 975, h=290, p=0.8, k=pr(t, t0, 0.4), flip=flip, rece=(150, 150) if wzrusza else (25, 8), mowi=1.0 if mowi else 0.0,
               lean=4 * math.sin(t * 9) if kiwa and t < t_g + 1.4 else 0.0, z=0.3)
         gx, gy = glowa(key, x, 975, 290, flip)
-        dymek(st, t, txt1, gx, gy + 30, t_s - 0.15 + (0.15 if strona < 0 else 0), dur=1.25, strona=strona, size=30, maks_w=250,
+        d1 = t_s - 0.15 + (0.15 if strona < 0 else 0)
+        d2 = t_c - 0.2 + (0.15 if strona < 0 else 0)
+        dymek(st, t, txt1, gx, gy + 30, d1, dur=max(0.8, d2 - d1 - 0.05), strona=strona, size=30, maks_w=250,
               pod="= WHAT ARE YOU DOING?")
-        dymek(st, t, txt2, gx, gy + 30, t_c - 0.2 + (0.15 if strona < 0 else 0), dur=1.4, strona=strona, size=30, maks_w=250,
+        dymek(st, t, txt2, gx, gy + 30, d2, dur=max(1.4, T - 0.25 - d2), strona=strona, size=30, maks_w=250,
               pod="= I DON'T UNDERSTAND!")
-    tab(st, t, "???", 360, 420, t_c + 0.35, dur=1.4, size=44)
+    tab(st, t, "???", 360, 420, t_c + 0.35, dur=max(1.4, t_g + 0.45 - t_c - 0.35), size=44)
     if t > t_g:
         k = pr(t, t_g, 2.2)
         ox = lerp(200, 560, k)
@@ -582,12 +584,13 @@ def s_dialekty(st, t, T):
     """Elementy: cała mapa Włoch po 1870 r. (jeden błękitny wycinek; Trydent i Triest dalej austriackie) · dymki „co robisz?”
     w dialektach wyskakują po kolei nad całym butem (CÒS IT FAS?, COSA TE FET?, COSSA FASTU?, CHE FAI?, CHE STAI A FÀ?,
     CHE STAJE FACENNO?, CHI STAI FACENNU?) · „one in forty” — dymki znikają, wyskakuje plansza z czterdziestoma główkami
-    (5 × 8), zapala się jedna (toskańska), licznik „1 IN 40” · „Italy is made” — zjeżdża wstęga „ITALY IS MADE.” · „make
-    Italians” — druga wstęga „NOW WE MUST MAKE ITALIANS.”, główki podskakują."""
+    (5 × 8), zapala się jedna (toskańska), licznik „1 IN 40” · „Italy was made” — zjeżdża wstęga „ITALY” i wyskakuje zielony
+    ptaszek · „Italians weren't” — druga wstęga „ITALIANS” i czerwony X (lista zadań), główki podskakują (reżyser 30.11:
+    ujęcie o 1 s krótsze — krótsza kwestia zamiast cytatu)."""
     lon, lat, z = M.lot(t, [(0.0, 12.6, 42.3, 62.0), (T, 12.6, 42.2, 70.0)])
     km = M.MapaKam(lon, lat, z)
     swiatlo(st, t)
-    t_f, t_m, t_i = sl("forty"), sl("made"), sl("must")
+    t_f, t_m, t_i = sl("forty"), sl("made"), sl("weren")
     kolory = {k: BLEKIT for k in WSZYSTKIE}
     kolory["nizza"] = kolory["savoia"] = None
     mapa(st, t, km, kolory, unia=(WSZYSTKIE, BLEKIT, 1.0))
@@ -601,18 +604,22 @@ def s_dialekty(st, t, T):
             r_, c_ = divmod(i, 5)
             x, y = 360 - 2 * 62 + c_ * 62, 560 - 3.5 * 48 + r_ * 48
             jasna = i == 17 and t > t_f + 0.15
-            skok = 6 * abs(math.sin(t * 10 + i)) if t > t_i else 0
+            skok = 6 * abs(math.sin(t * 10 + i)) if t > t_i + 0.2 else 0
             pop(st, J.glowka(jasna), x, y - skok, PM + 0.06, t, t_f - 0.25 + 0.012 * i, h=44, anchor=(0.5, 0.5), z=0.9, shadow=None)
             if jasna:
                 st.put(J.glow(), x, y, PM + 0.059, w=110 + 10 * math.sin(t * 8), anchor=(0.5, 0.5), mode="add", alpha=0.7,
                        tint=(1.0, 0.85, 0.4), shadow=None, z=0.85)
         licznik(st, t, 360, 300, t_f + 0.15, 0.3, 0, 1, fmt="{} IN 40", size=60)
-    if t > t_m - 0.2:
-        Z0.hang(st, J.wstega("ITALY IS MADE.", w=460, kolor=(244, 240, 232), farba=(40, 100, 60)), 360, 820, PM + 0.07,
-                pr(t, t_m - 0.2, 0.6), t, 82, h=74, drop=500, shadow=(4, 6, 6, 0.35))
-    if t > t_i - 0.2:
-        Z0.hang(st, J.wstega("NOW WE MUST MAKE ITALIANS.", w=600, kolor=(244, 240, 232), farba=(170, 40, 50)), 360, 900, PM + 0.08,
-                pr(t, t_i - 0.2, 0.6), t, 83, h=74, drop=600, shadow=(4, 6, 6, 0.35))
+    # lista zadań: ITALY ✓, ITALIANS ✗ (reżyser 30.11: ujęcie o 1 s krótsze — krótsza kwestia)
+    if t > t_m - 0.35:
+        Z0.hang(st, J.wstega("ITALY", w=360, kolor=(244, 240, 232), farba=(40, 100, 60)), 330, 800, PM + 0.07,
+                pr(t, t_m - 0.35, 0.5), t, 82, h=74, drop=500, shadow=(4, 6, 6, 0.35))
+        ZNAKI.add((KWESTIA["klucz"], round(t_m, 3), "OK"))
+        pop(st, J.ptaszek(), 530, 838, PM + 0.09, t, t_m, h=90, anchor=(0.5, 0.5), z=0.95)
+    if t > t_i - 0.35:
+        Z0.hang(st, J.wstega("ITALIANS", w=360, kolor=(244, 240, 232), farba=(170, 40, 50)), 330, 890, PM + 0.08,
+                pr(t, t_i - 0.35, 0.5), t, 83, h=74, drop=600, shadow=(4, 6, 6, 0.35))
+        krzyzyk(st, t, 530, 928, t_i + 0.1, h=80)
 
 
 # ---------- 11. Szkoła ----------

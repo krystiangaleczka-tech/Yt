@@ -148,8 +148,8 @@ AKTY = [
        "w kapeluszu z rondem i czerwonej chuście, z prawej Lombardczyk w czapce i fartuchu. 1,6 s „said the same thing”: "
        "z ust wylatują dymki pisane na oczach — z lewej „CÒS IT FAS?”, z prawej „COSA TE FET?”, pod każdym mała tabliczka "
        "„= WHAT ARE YOU DOING?”. 3,3 s „couldn't understand”: drugie dymki „I CAPISSO NEN!” i „CAPISSI MINGA!” (oba: „nie "
-       "rozumiem”), nad oboma duże „???”, wzruszają ramionami. GAG 4,9 s: przez wzgórze przechodzi osioł „HEE-HAW!”, obaj "
-       "kiwają głowami, tabliczka „FINALLY!”.",
+       "rozumiem”), nad oboma duże „???”, wzruszają ramionami. Dymki zostają dłużej (reżyser 30.11: „chcę, żeby było chociaż o 1 s dłuższe, bo za szybko to "
+       "przelatuje”). GAG 5,0 s: przez wzgórze przechodzi osioł „HEE-HAW!”, obaj kiwają głowami, tabliczka „FINALLY!”.",
        "L: But villages one hill apart said the same thing and couldn't understand each other."),
      ]),
    ]),
@@ -158,9 +158,10 @@ AKTY = [
       ("dialekty", "PO", "odj", N,
        "Przejście: wioska maleje w kropkę na mapie (odlot). 0,3 s: nad całym butem wyskakują dziesiątki dymków w dialektach "
        "(„COSSA FASTU?”, „CHE STAJE FACENNO?”, „CHI STAI FACENNU?”, „CHE STAI A FÀ?”, „CHE FAI?”). 1,0 s „one in forty”: dymki zjeżdżają, wyskakuje plansza z czterdziestoma główkami (5 × 8), zapala się tylko jedna, licznik „1 IN 40”. "
-       "2,6 s „Italy is made”: zjeżdża szarfa „ITALY IS MADE.”. 3,9 s „make Italians”: druga szarfa „NOW WE MUST MAKE "
-       "ITALIANS.”, główki machają.",
-       "L: Maybe one in forty spoke Italian. \"Italy is made,\" they said. \"Now we must make Italians.\""),
+       "2,3 s „Italy was made”: zjeżdża wstęga „ITALY” i wyskakuje zielony "
+       "ptaszek. 3,2 s „Italians weren't”: druga wstęga „ITALIANS” i czerwony X (lista zadań), główki podskakują (reżyser 30.11: "
+       "ujęcie o 1 s krótsze, więc kwestia krótsza — zamiast cytatu d'Azeglia „Now we must make Italians”).",
+       "L: Maybe one in forty spoke Italian. Italy was made. Italians weren't."),
      ]),
    ]),
    ("Szkoła i telewizja", "Klasa: tablica, ławki, mapa na ścianie; potem telewizor z lat 50.", [
@@ -193,7 +194,7 @@ TEMPO_EN = 3.05  # angielski klon w tempie Shortsa (Grunwald 29.11: 136 słów w
 SLOWNIE = {"1850": "eighteen fifty", "1859": "eighteen fifty-nine", "1861": "eighteen sixty-one", "2015": "twenty fifteen"}
 # Shorts: gag na słowie albo w krótkiej pauzie — sekundy ponad pauzę po kwestii
 WYDLUZ = {"swiat": 0.3, "metternich": 0.4, "plombieres": 0.4, "wojna": 0.6, "tysiac": 0.4, "poludnie": 0.4, "teano": 0.4,
-          "krolestwo": 0.3, "wioska": 0.3, "dialekty": 0.1, "szkola": 0.3, "dom": 1.0}
+          "krolestwo": 0.0, "wioska": 1.6, "dialekty": 0.0, "szkola": 0.3, "dom": 1.0}
 PAUZA_PO = {"ujecie": 0.25, "beat": 0.3, "scena": 0.3, "akt": 0.4}
 HAK_PAUZA = 1.0
 ODDECH_ZWYKLY = 0.2

@@ -304,6 +304,7 @@ ZNAK_DZWIEK = {
     "NOPE.": lambda: K.drzwi() * 0.9,
     "FINALLY!": lambda: K.tada() * 0.5,
     "MAMMA MIA!": lambda: K.plask() * 0.8,
+    "OK": lambda: K.tada() * 0.45,
     "NONNA!": lambda: K.wahwah(True) * 0.6,
     "1866": lambda: K.stuk() * 0.4,
     "1870": lambda: K.stuk() * 0.4,
@@ -326,7 +327,7 @@ def efekty():
             e(t + 0.12, K.pisanie(len(txt) / S.PISANIE, 0.05), 0.5)
         if txt in ZNAK_DZWIEK:
             e(t + 0.08, ZNAK_DZWIEK[txt]())
-            if txt not in ("+1", "X", "1866", "1870", "1954"):
+            if txt not in ("+1", "X", "OK", "1866", "1870", "1954"):
                 gagi.append(t + 0.08)
     # przejścia między ujęciami
     for i, (rodzaj, d) in R.PRZ.items():
@@ -426,8 +427,8 @@ def efekty():
     for k in range(0, 40, 4):
         e(tf - 0.25 + 0.012 * k, K.klik(), 0.3)
     e(tf + 0.15, K.dzwoneczki(0.6, 3, 51), 0.6)
-    e(a + S.sl("made") - 0.2, K.trzepot(), 0.4)
-    e(a + S.sl("must") - 0.2, K.trzepot(), 0.4)
+    e(a + S.sl("made") - 0.35, K.trzepot(), 0.4)
+    e(a + S.sl("weren") - 0.35, K.trzepot(), 0.4)
     # 11 szkoła
     a = ustaw(10)
     e(a + S.sl("Florence") - 0.1, K.pisanie(0.7, 0.08), 0.8)  # kreda

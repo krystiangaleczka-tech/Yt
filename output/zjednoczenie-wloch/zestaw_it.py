@@ -1269,3 +1269,10 @@ def tablica_glowek(w=380, h=470):
     d.rounded_rectangle([4, 4, w - 4, h - 4], 18, outline=GOLD + (255,), width=4)
     d.text((w / 2, h - 26), "ITALIAN SPEAKERS, 1861", font=_font(22), fill=(60, 40, 30, 255), anchor="mm")
     return Sprite(im, "tablica_glowek", rim=2, clean=False)
+
+
+@lru_cache(None)
+def ptaszek():
+    """Zielony ptaszek (lista zadań: zrobione)."""
+    return _rek("ptaszek", 200, 200, [(_band((26, 104), (78, 160), 32), (60, 160, 80), dict(kind="gladki", edge=3)),
+                                      (_band((70, 160), (176, 36), 32), (60, 160, 80), dict(kind="gladki", edge=3))])
