@@ -49,31 +49,31 @@ SWIAT = {
          "look": "ciemny frak, jasna kamizelka, siwe włosy, order i czerwona szarfa", "namedIn": [r("metternich")]},
         {"id": "cavour", "name": "Camillo Benso, hrabia Cavour", "role": "premier Królestwa Sardynii (Piemontu), tajna umowa "
          "w Plombières (1858)", "look": "okrągła twarz, okrągłe okulary, broda pod brodą, łysina, ciemny surdut",
-         "namedIn": [r("plombieres", "Cavour")]},
+         "namedIn": [r("plombieres")]},
         {"id": "napoleon3", "name": "Napoleon III", "role": "cesarz Francuzów; pomoc przeciw Austrii za Niceę i Sabaudię",
-         "look": "długie woskowane wąsy, bródka, granatowa kurtka, czerwone spodnie i kepi", "namedIn": [r("plombieres", "Napoleon")]},
+         "look": "długie woskowane wąsy, bródka, granatowa kurtka, czerwone spodnie i kepi", "namedIn": [r("plombieres"), r("wojna")]},
         {"id": "wojsko1859", "name": "French, Piedmontese and Austrian soldiers", "role": "wojna 1859 r. (Magenta, Solferino)",
          "look": "Francuzi: granat i czerwień, kepi; bersalierzy: kapelusze z kogucimi piórami; Austriacy: białe kurtki, czako",
-         "namedIn": [r("wojna", "crushed Austria")]},
+         "namedIn": [r("wojna")]},
         {"id": "garibaldi", "name": "Giuseppe Garibaldi", "role": "wódz wyprawy Tysiąca (1860), oddaje Południe królowi i wraca na "
          "wyspę Caprera", "look": "czerwona koszula, szare poncho, chusta, okrągły kapelusz, długie włosy, broda",
-         "namedIn": [r("tysiac", "Garibaldi"), r("teano", "Garibaldi")]},
+         "namedIn": [r("tysiac"), r("teano")]},
         {"id": "ochotnicy", "name": "The Thousand (Redshirts)", "role": "ok. 1089 ochotników", "look": "czerwone koszule",
-         "namedIn": [r("tysiac", "thousand")]},
+         "namedIn": [r("tysiac")]},
         {"id": "burbonowie", "name": "Bourbon soldiers", "role": "wojsko Królestwa Obojga Sycylii", "look": "granatowe kurtki, białe "
          "spodnie i pasy, czako"},
         {"id": "vittorio", "name": "King Victor Emmanuel II", "role": "król Sardynii, od 17.03.1861 król Włoch",
          "look": "ogromne podkręcone wąsy, bródka, mundur generała, błękitna szarfa, bikorn z białym pióropuszem",
-         "namedIn": [r("teano", "King")]},
+         "namedIn": [r("teano")]},
         {"id": "papiez", "name": "Pope Pius IX", "role": "po zajęciu Rzymu (20.09.1870) zamyka się w Watykanie („więzień Watykanu”)",
          "look": "biała sutanna, czerwona mozzetta, biała piuska"},
         {"id": "chlopi", "name": "Two villagers", "role": "Piemontczyk i Lombardczyk z sąsiednich wiosek mówią to samo i się nie "
          "rozumieją (reżyser 30.11)", "look": "Piemontczyk: kapelusz z rondem, brązowa kurtka, czerwona chusta; Lombardczyk: czapka, "
-         "niebieska koszula, fartuch, broda", "namedIn": [r("wioska", "villages")]},
+         "niebieska koszula, fartuch, broda", "namedIn": [r("wioska")]},
         {"id": "szkola", "name": "Teacher, children, TV announcer (1954)", "role": "szkoła i telewizja uczą dialektu Florencji",
-         "look": "nauczyciel w surducie i okularach, troje dzieci, spikerka na czarno-białym ekranie", "namedIn": [r("szkola", "schools")]},
+         "look": "nauczyciel w surducie i okularach, troje dzieci, spikerka na czarno-białym ekranie", "namedIn": [r("szkola")]},
         {"id": "rodzina", "name": "Nonna and grandson (2015)", "role": "babcia mówi w domu dialektem", "look": "babcia w czarnej "
-         "chuście, wnuk w niebieskiej koszuli", "namedIn": [r("dom", "home")]},
+         "chuście, wnuk w niebieskiej koszuli", "namedIn": [r("dom")]},
     ],
     "props": [
         {"id": "kawalki", "name": "Kawałki mapy siedmiu państw", "place": "mapa", "seeded": r("swiat", "seven states"),
@@ -126,7 +126,10 @@ SWIAT = {
         {"id": "W6", "at": "2026-11-30", "by": "wykonawca", "text": "Zimne otwarcie (wyniki 30.11: obejrzało 58,9 % / 51,6 %, "
          "przesunęło 41,1 % / 48,5 %): mapa rusza od klatki 0, kurtyna uchylona i rozsuwa się w 0,35 s, lektor od 0,3 s, zwrot "
          "„Italy didn't exist” w 1,5 s; pętla przez odlot na mapę świata. Lektor: TEATR_TEMPO=1.14, PAUZY_SKALA=0.6 (Shorts ≤ 60 s), "
-         "wymowa „Cavour” → „Kavoor”, „Metternich” → „Metter-nick” (Whisper słyszał „Metronik”), „szkola” z ziarnem 7 (42: „The Pick”)."},
+         "wymowa „Cavour” → „Kavoor”; klon nie umiał powiedzieć „Metternich” (Whisper: „Metronik”, „mecanic”, „Astrosmetto, Nick” "
+         "przy trzech pisowniach) — kwestia „Austria's chancellor called it…”, imię zostaje na podpisie nad lalką; „Sicily and Naples” "
+         "klon zlewał w „Sicily in Naples” — kwestia „Sicily, then Naples”; „szkola” z ziarnem 7 (42: „The Pick”) — wybór wykonawcy "
+         "po Whisperze (lektor_en/podejscia/wybor.json zapisuje go jako „reżyser”)."},
     ],
 }
 

@@ -89,7 +89,10 @@ def akordeon(m, dur, vel=0.5):
 
 
 def tamburyn(vel=0.5, seed=0):
-    return K.bendir(vel * 0.6) + K.dzwoneczki(0.12, 2, 70 + seed) * vel * 0.5
+    """Tamburyn: uderzenie w membranę (bendir) i brzęk blaszek (dzwoneczki), zrównane do dłuższego."""
+    a, b = K.bendir(vel * 0.6), K.dzwoneczki(0.12, 2, 70 + seed % 7) * vel * 0.5
+    n = max(len(a), len(b))
+    return np.pad(a, (0, n - len(a))) + np.pad(b, (0, n - len(b)))
 
 
 def trabka(m, dur, vel=0.6):
@@ -349,7 +352,7 @@ def efekty():
     # 2 Metternich
     a = ustaw(1)
     e(a + 0.5, K.whoosh(0.7, 300, 1200), 0.4)
-    e(a + S.sl("Metternich") - 0.25, K.podpis_snd(), 0.5)
+    e(a + S.sl("chancellor") - 0.25, K.podpis_snd(), 0.5)
     e(a + S.po_kw(-0.3), K.trzepot(), 0.5)
     # 3 Plombières
     a = ustaw(2)
@@ -368,9 +371,9 @@ def efekty():
     e(tc + 0.3, kroki(1.4, 0.11, 0.45), 0.6)
     for k, t0 in enumerate([S.sl("Lombardy")] + [S.sl("neighbours") - 0.1 + 0.2 * n for n in range(4)]):
         e(a + t0, K.whoosh(0.4, 500, 2500), 0.4)
-    tg = a + S.po_kw(-0.5)
-    e(tg, K.whoosh(0.8, 200, 1200), 0.5)  # kamera odjeżdża
-    e(tg + 0.9, K.whoosh(0.8, 700, 3500), 0.6)  # Nicea i Sabaudia lecą
+    tg = a + min(S.sl("neighbours") + 0.35, R.SCENES[3][1] - R.SCENES[3][0] - 1.5)
+    e(tg, K.whoosh(0.6, 200, 1200), 0.5)  # kamera odjeżdża
+    e(tg + 0.45, K.whoosh(0.7, 700, 3500), 0.6)  # Nicea i Sabaudia lecą
     # 5 Tysiąc
     a = ustaw(4)
     dl = R.SCENES[4][1] - R.SCENES[4][0]
@@ -405,14 +408,15 @@ def efekty():
     e(tk + 0.45, K.trzepot(), 0.4)  # wstęga
     e(a + S.sl("Rome") - 0.05, K.boom(), 0.6)
     e(a + S.sl("Rome"), K.krach(), 0.4)
-    e(a + S.po_kw(-0.4) + 0.9, K.whoosh(0.3, 1500, 600), 0.4)  # papież się chowa
+    e(a + min(S.po_kw(-0.45), R.SCENES[7][1] - R.SCENES[7][0] - 1.25) + 0.6, K.whoosh(0.3, 1500, 600), 0.4)  # papież się chowa
     # 9 wioski: dzwony dwóch wiosek (różna wysokość), osioł
     a = ustaw(8)
     e(a + 0.2, K.dzwon(330), 0.35)
     e(a + 0.55, K.dzwon(247), 0.35)
     e(a + S.sl("villages") - 0.2, K.podpis_snd(), 0.4)
-    e(a + S.po_kw(-0.5) + 0.2, K.osiol(), 0.8)
-    e(a + S.po_kw(-0.5), kroki(2.0, 0.3, 0.25), 0.5)
+    tg = a + min(S.po_kw(-0.6), R.SCENES[8][1] - R.SCENES[8][0] - 1.3)
+    e(tg + 0.1, K.osiol(), 0.8)
+    e(tg, kroki(1.5, 0.3, 0.25), 0.5)
     # 10 dialekty
     a = ustaw(9)
     for k in range(7):

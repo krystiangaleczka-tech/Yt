@@ -74,7 +74,7 @@ def napis(st, km, txt, lon, lat, size=36, t=0.0, t0=-1.0, kolor=(60, 40, 30), ob
     pop(st, J.napis_mapy(txt, size, kolor, obrys), x, y, PM + 0.02, t, t0, h=size * 1.4, anchor=(0.5, 0.5), shadow=None, z=0.4)
 
 
-def miasto(st, km, nazwa, t=0.0, t0=-1.0, h=18):
+def kropka_mapy(st, km, nazwa, t=0.0, t0=-1.0, h=18):
     x, y = km.xy(*M.MIASTA[nazwa])
     pop(st, J.kropka_miasta(), x, y, PM + 0.015, t, t0, h=h, anchor=(0.5, 0.5), shadow=None, z=0.35)
     return x, y
@@ -150,7 +150,7 @@ def s_swiat(st, t, T):
 
 def s_metternich(st, t, T):
     """Elementy: ciągłość mapy z ujęcia 1 (siedem kolorowych państw, Austria żółta) · kamera odjeżdża na północ (Alpy,
-    Wiedeń) · fala światła nad Austrią i napis „AUSTRIA” · „Metternich” — w Wiedniu wyskakuje lalka kanclerza (ciemny frak,
+    Wiedeń) · fala światła nad Austrią i napis „AUSTRIA” · „chancellor” — w Wiedniu wyskakuje lalka kanclerza (ciemny frak,
     siwe włosy, order, szarfa), podpis „METTERNICH, AUSTRIA” z rozbłyskiem · „geographical expression” — dymek „JUST A GEOGRAPHICAL
     EXPRESSION!” pisany na oczach, usta się ruszają; Metternich śmieje się (ręce w górę, „HA HA!”) · GAG: nad Turynem
     wyskakuje błękitna chorągiewka Piemontu i tabliczka „HOLD MY WINE.”."""
@@ -159,12 +159,12 @@ def s_metternich(st, t, T):
     km = M.MapaKam(lon, lat, z)
     swiatlo(st, t)
     mapa(st, t, km, dict(POCZATEK))
-    t_m, t_g = sl("Metternich"), sl("geographical")
+    t_m, t_g = sl("chancellor"), sl("geographical")
     t_gag = po_kw(-0.3)
     vx, vy = km.xy(*M.MIASTA["Vienna"])
     fala(st, t, vx, vy, 0.5, r=300, d=0.7, kolor=(1.0, 0.85, 0.4))
     napis(st, km, "AUSTRIA", 15.0, 47.2, 34, t, 0.45, kolor=(90, 60, 20))
-    miasto(st, km, "Vienna", t, 0.5)
+    kropka_mapy(st, km, "Vienna", t, 0.5)
     smiech = t > t_g + 1.0
     zam = math.sin(max(0.0, t - t_g - 1.0) * 14) if smiech else 0.0
     rozblysk(st, vx - 30, vy - 80, t, t_m - 0.25, r=260)
@@ -176,7 +176,7 @@ def s_metternich(st, t, T):
     if smiech:
         tab(st, t, "HA HA!", gx + 70, gy - 30, t_g + 1.0, size=26)
     tx, ty = km.xy(*M.MIASTA["Turin"])
-    miasto(st, km, "Turin", t, 0.6)
+    kropka_mapy(st, km, "Turin", t, 0.6)
     pop(st, J.choragiewka("piemont"), tx, ty, PM + 0.01, t, t_gag, h=80, anchor=(0.07, 1.0), z=0.6)
     tab(st, t, "HOLD MY WINE.", tx + 20, ty - 130, t_gag + 0.25, size=28)
 
@@ -216,8 +216,8 @@ def s_plombieres(st, t, T):
     lalka(st, t, "cavour", cx, 960, h=330, p=0.8, k=pr(t, t_c - 0.3, 0.4), flip=1, rece=(75 if uscisk else 20, 6), mowi=1.0 if mowi_c else 0.0, z=0.3)
     rozblysk(st, nx, 760, t, t_n - 0.8, r=300)
     lalka(st, t, "napoleon3", nx, 960, h=340, p=0.8, k=pr(t, t_n - 0.8, 0.4), flip=-1, rece=(75 if uscisk else 30, 8), mowi=1.0 if mowi_n else 0.0, z=0.3)
-    zawieszka(st, t, "CAVOUR, PIEDMONT", 200, 545, t_c - 0.1, dur=1.4, size=22, p=0.82, drop=420)
-    zawieszka(st, t, "NAPOLEON III, FRANCE", 510, 545, t_n - 0.6, dur=1.4, size=22, p=0.82, drop=420)
+    tab(st, t, "CAVOUR, PIEDMONT", 200, 560, t_c - 0.1, dur=1.4, size=22, p=0.82)
+    tab(st, t, "NAPOLEON III, FRANCE", 510, 560, t_n - 0.6, dur=1.4, size=22, p=0.82)
     czat(st, t, msgs, 80, 200, szer=560, p=0.81)
     gx, gy = glowa("cavour", cx, 960, 330)
     if t > t_g:
@@ -240,8 +240,8 @@ def s_wojna(st, t, T):
     Romania przełączają się po kolei, każda z „+1” · GAG: kamera odjeżdża na zachód, Nicea i Sabaudia odrywają się i lecą
     do Paryża (smuga), tam wyskakuje mały Napoleon III i je łapie, tabliczka „THE PRICE.”."""
     t_c, t_l, t_n = sl("crushed"), sl("Lombardy"), sl("neighbours")
-    t_g = po_kw(-0.5)
-    lon, lat, z = M.lot(t, [(0.0, 9.6, 45.25, 150.0), (t_g, 10.4, 45.0, 165.0), (t_g + 0.8, 7.2, 46.2, 52.0), (T, 7.0, 46.3, 50.0)])
+    t_g = min(sl("neighbours") + 0.35, T - 1.5)
+    lon, lat, z = M.lot(t, [(0.0, 9.6, 45.25, 150.0), (t_g, 10.4, 45.0, 165.0), (t_g + 0.55, 7.2, 46.2, 52.0), (T, 7.0, 46.3, 50.0)])
     dx, dy = wstrzas(t, t_c + 0.1, 7)
     dx2, dy2 = wstrzas(t, t_c + 0.45, 6)
     km = M.MapaKam(lon, lat, z, dx + dx2, dy + dy2)
@@ -253,7 +253,7 @@ def s_wojna(st, t, T):
     # Nicea i Sabaudia lecą do Paryża
     px, py = km.xy(*M.MIASTA["Paris"])
     for i, n in enumerate(("nizza", "savoia")):
-        lot_k = pr(t, t_g + 0.9 + 0.15 * i, 0.7)
+        lot_k = pr(t, t_g + 0.45 + 0.12 * i, 0.6)
         if lot_k > 0:
             nl, nb = srodek(n)
             x0, y0 = km.xy(nl, nb)
@@ -265,7 +265,7 @@ def s_wojna(st, t, T):
     mapa(st, t, km, kolory, efekty)
     zawieszka(st, t, "1859", 140, 200, sl("1859") - 0.3, dur=2.2, size=38, p=PM + 0.04, drop=330)
     for i, c in enumerate(("Milan", "Turin", "Venice")):
-        miasto(st, km, c, t, 0.1 + 0.05 * i)
+        kropka_mapy(st, km, c, t, 0.1 + 0.05 * i)
     napis(st, km, "LOMBARDY", 9.75, 46.2, 30, t, 0.2)
     for i, c in enumerate(("Magenta", "Solferino")):
         x, y = km.xy(*M.MIASTA[c])
@@ -289,10 +289,10 @@ def s_wojna(st, t, T):
         x, y = km.xy(*srodek(n))
         fala(st, t, x, y, t0, r=220, d=0.6, kolor=(0.75, 0.85, 1.0))
         plus(st, t, x, y - 20, t0 + 0.05, size=52)
-    if t > t_g + 0.6:
+    if t > t_g + 0.35:
         ex, ey = km.xy(*M.MIASTA["Paris"])
-        lalka(st, t, "napoleon3", ex, ey + 40, h=150, p=PM, k=pr(t, t_g + 0.6, 0.35), flip=1, rece=(120, 120), z=0.6)
-        tab(st, t, "THE PRICE.", ex + 60, ey - 120, t_g + 1.4, size=30)
+        lalka(st, t, "napoleon3", ex, ey + 40, h=150, p=PM, k=pr(t, t_g + 0.35, 0.35), flip=1, rece=(120, 120), z=0.6)
+        tab(st, t, "THE PRICE.", ex + 60, ey - 120, t_g + 0.95, size=30)
 
 
 # ---------- 5. Tysiąc ----------
@@ -381,7 +381,7 @@ def s_poludnie(st, t, T):
     zmiana(kolory, efekty, "neapol", t, t_n, CZERWONA)
     mapa(st, t, km, kolory, efekty)
     for c in ("Genoa", "Marsala", "Palermo", "Naples"):
-        miasto(st, km, c, t, 0.1)
+        kropka_mapy(st, km, c, t, 0.1)
     trasa1 = [km.xy(*p) for p in ((8.93, 44.3), (9.6, 42.6), (10.8, 39.6), (12.3, 38.0))]
     koniec1 = strzalka(st, t, trasa1, 0.15, max(0.5, t_s - 0.45), kolor=(196, 40, 36), szer=8)
     if koniec1 and t < t_s + 0.4:
@@ -475,7 +475,7 @@ def s_krolestwo(st, t, T):
     błękit, „+1”, „1870” · GAG: przy Rzymie wyrasta Bazylika, wyskakuje papież Pius IX, chowa się i zatrzaskuje drzwi,
     tabliczka „NOPE.”."""
     t_k, t_v, t_r = sl("Kingdom"), sl("Venice"), sl("Rome")
-    t_g = po_kw(-0.4)
+    t_g = min(po_kw(-0.45), T - 1.25)
     dx, dy = wstrzas(t, t_k + 0.25, 8)
     lon, lat, z = M.lot(t, [(0.0, 12.6, 42.4, 60.0), (T, 12.7, 42.2, 68.0)])
     km = M.MapaKam(lon, lat, z, dx, dy)
@@ -508,13 +508,13 @@ def s_krolestwo(st, t, T):
     rx, ry = km.xy(*M.MIASTA["Rome"])
     pop(st, J.rek("wybuch"), rx + 10, ry, PM + 0.03, t, t_r - 0.05, h=90, anchor=(0.5, 0.5), znika=t_r + 0.4, shadow=None, z=0.8)
     if t > t_g:
-        pop(st, J.watykan(), rx - 30, ry + 30, PM + 0.02, t, t_g, h=110, anchor=(0.5, 1.0), z=0.7)
-        chowa = pr(t, t_g + 0.9, 0.25)
-        lalka(st, t, "papiez", rx - 30, ry + 32, h=130, p=PM + 0.021, k=pr(t, t_g + 0.25, 0.35), sink=chowa, flip=1, rece=(150, 20), z=0.75,
-              mowi=1.0 if t_g + 0.4 < t < t_g + 0.9 else 0.0)
-        if t > t_g + 1.1:
-            pop(st, J.drzwi_watykanu(), rx - 30, ry + 30, PM + 0.022, t, t_g + 1.1, h=34, anchor=(0.5, 1.0), z=0.8, d=0.2)
-            tab(st, t, "NOPE.", rx - 30, ry - 110, t_g + 1.15, size=30)
+        pop(st, J.watykan(), rx - 40, ry + 40, PM + 0.02, t, t_g, h=170, anchor=(0.5, 1.0), z=0.7)
+        chowa = pr(t, t_g + 0.6, 0.2)
+        lalka(st, t, "papiez", rx - 40, ry + 42, h=170, p=PM + 0.021, k=pr(t, t_g + 0.1, 0.3), sink=chowa, flip=1, rece=(150, 20), z=0.75,
+              mowi=1.0 if t_g + 0.25 < t < t_g + 0.6 else 0.0)
+        if t > t_g + 0.7:
+            pop(st, J.drzwi_watykanu(), rx - 40, ry + 40, PM + 0.022, t, t_g + 0.7, h=54, anchor=(0.5, 1.0), z=0.8, d=0.2)
+            tab(st, t, "NOPE.", rx - 40, ry - 170, t_g + 0.75, size=32)
 
 
 # ---------- 9. Dwie wioski ----------
@@ -548,9 +548,9 @@ def s_wioska(st, t, T):
     swiatlo(st, t, (1.02, 1.0, 0.94))
     _wioski(st, t)
     t_v, t_s, t_c = sl("villages"), sl("said"), sl("understand")
-    t_g = po_kw(-0.5)
+    t_g = min(po_kw(-0.6), T - 1.3)
     wzrusza = t_c + 0.3 < t < t_c + 1.1
-    kiwa = t > t_g + 0.7
+    kiwa = t > t_g + 0.4
     for key, x, flip, t0, txt1, txt2, strona in (("chlop_p", 150, 1, t_v - 0.2, "CÒS IT FAS?", "I CAPISSO NEN!", -1),
                                                   ("chlop_l", 570, -1, t_v, "COSA TE FET?", "CAPISSI MINGA!", 1)):
         rozblysk(st, x, 800, t, t0, r=260)
@@ -567,8 +567,8 @@ def s_wioska(st, t, T):
         k = pr(t, t_g, 2.2)
         ox = lerp(200, 560, k)
         st.put(J.osiol(), ox, 840 - 6 * abs(math.sin(t * 10)), 0.64, h=120, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3), z=0.5)
-        dymek(st, t, "HEE-HAW!", ox + 50, 740, t_g + 0.2, dur=1.0, strona=1, size=28, maks_w=250, pisz=False)
-        tab(st, t, "FINALLY!", 360, 300, t_g + 0.8, size=34)
+        dymek(st, t, "HEE-HAW!", ox + 50, 740, t_g + 0.1, dur=1.0, strona=1, size=28, maks_w=250, pisz=False)
+        tab(st, t, "FINALLY!", 360, 300, t_g + 0.5, size=34)
 
 
 # ---------- 10. Dialekty ----------
@@ -620,7 +620,7 @@ def s_dialekty(st, t, T):
 def _klasa(st, t):
     st.put(J.niebo("wnetrze"), J.CX, 560, 0.14, w=1500, anchor=(0.5, 0.5), shadow=None)
     st.put(J.sciana_klasy(), J.CX, 1010, 0.5, w=1500, anchor=(0.5, 1.0), shadow=None)
-    st.put(J.tablica(), 300, 600, 0.52, w=440, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    st.put(J.tablica_szkolna(), 300, 600, 0.52, w=440, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
     spr, (lo0, la0), r = M.unia(WSZYSTKIE, BLEKIT)
     st.put(spr, 610, 380, 0.52, h=210, anchor=(0.5, 0.0), shadow=(3, 5, 6, 0.3))
     st.put(J.parkiet((140, 104, 70)), J.CX, 1306, 0.62, w=1700, anchor=(0.5, 1.0), shadow=(0, -4, 8, 0.3))
@@ -688,17 +688,17 @@ def s_dom(st, t, T):
     t_u, t_h = sl("under"), sl("home")
     st.put(J.ekran(2015), 560, 720 - 300 * 250 / 420 + 13 * 250 / 420, 0.561, w=250 * 372 / 420, anchor=(0.5, 0.0), shadow=None, z=0.1)
     zawieszka(st, t, "2015", 150, 200, sl("2015") - 0.3, dur=2.4, size=36, p=0.86, drop=300)
-    mowi_b = t_h + 0.5 < t < t_h + 1.6
+    mowi_b = sl("half") < t < sl("half") + 1.2
     lalka(st, t, "babcia", 200, 1000, h=300, p=0.8, flip=1, rece=(60 if mowi_b else 20, 8), mowi=1.0 if mowi_b else 0.0, siedzi=True, z=0.3)
-    lalka(st, t, "wnuk", 430, 1000, h=290, p=0.8, flip=-1, rece=(165 if t > t_h + 1.4 else 20, 6), siedzi=True, z=0.3)
+    lalka(st, t, "wnuk", 430, 1000, h=290, p=0.8, flip=-1, rece=(165 if t > sl("home") - 0.5 else 20, 6), siedzi=True, z=0.3)
     st.put(J.stol_kuchenny(), 320, 1150, 0.84, w=560, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35), z=0.4)
     for x in (220, 420):
         st.put(J.rek("talerz"), x, 900, 0.85, h=50, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3), z=0.5)
     if t > t_u - 0.2:
         proc = round(45.9 * ease_out(pr(t, t_u, 0.8)), 1)
-        pop(st, J.wykres(proc), 360, 420, 0.86, t, t_u - 0.2, h=230, anchor=(0.5, 0.5), z=0.6, shadow=(4, 6, 8, 0.4))
-    dymek(st, t, "BUONASERA!", 540, 520, t_h - 0.2, dur=1.0, strona=-1, size=26, maks_w=220)
+        pop(st, J.wykres(proc), 210, 390, 0.86, t, t_u - 0.2, h=210, anchor=(0.5, 0.5), z=0.6, shadow=(4, 6, 8, 0.4))
+    dymek(st, t, "BUONASERA!", 560, 500, sl("2015") - 0.1, dur=1.3, strona=1, size=26, maks_w=220)
     gx, gy = glowa("babcia", 200, 1000, 300)
-    dymek(st, t, "AÒ, CHE STAI A FÀ?", gx, gy + 30, t_h + 0.5, strona=1, size=26, maks_w=220)
+    dymek(st, t, "AÒ, CHE STAI A FÀ?", gx, gy + 30, sl("half"), dur=1.8, strona=1, size=26, maks_w=220)
     wx, wy = glowa("wnuk", 430, 1000, 290, -1)
-    tab(st, t, "NONNA!", wx, wy - 70, t_h + 1.4, size=26)
+    tab(st, t, "NONNA!", wx, wy - 70, sl("home") - 0.5, size=26)

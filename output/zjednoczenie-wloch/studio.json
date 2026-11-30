@@ -1,0 +1,53 @@
+{
+ "pid": "prj_1db143f0e4324ddc",
+ "lektor": {
+  "swiat": {
+   "asset": "asset_bb32e87c109f36695599",
+   "sha": "9c7a949827a680dc"
+  },
+  "metternich": {
+   "asset": "asset_76f1e189ef090050c72e",
+   "sha": "f9b229ac6dc9b3ee"
+  },
+  "plombieres": {
+   "asset": "asset_3f41beb8073309959177",
+   "sha": "c3c7ad4d3170e3c8"
+  },
+  "wojna": {
+   "asset": "asset_ed1d4e0b5004b8dd645c",
+   "sha": "2e4ab59e5eade1f7"
+  },
+  "tysiac": {
+   "asset": "asset_79d2e5a7aa9ed8ae6413",
+   "sha": "aea21ef9eec0636b"
+  },
+  "poludnie": {
+   "asset": "asset_0ff07d7d6ebf3873f440",
+   "sha": "c1ffc2e7f0271042"
+  },
+  "teano": {
+   "asset": "asset_5fbb9fdd479ce23864af",
+   "sha": "f43707d80b60ecf6"
+  },
+  "krolestwo": {
+   "asset": "asset_05b719df826214864daa",
+   "sha": "ce8f43a1bda3908f"
+  },
+  "wioska": {
+   "asset": "asset_8c0460d79e54dde6a860",
+   "sha": "7c85b36920a58778"
+  },
+  "dialekty": {
+   "asset": "asset_09d52416e4ab8d51aa07",
+   "sha": "d810d72f6c8249b7"
+  },
+  "szkola": {
+   "asset": "asset_137b5f289e4f6da88ec2",
+   "sha": "ab7c957aaeb814f5"
+  },
+  "dom": {
+   "asset": "asset_1d515cdeaaa92513e3dd",
+   "sha": "b8cd1cdf74ab9e62"
+  }
+ }
+}

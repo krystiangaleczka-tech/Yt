@@ -1187,7 +1187,7 @@ def sciana_klasy(w=1500, h=1100, kolor=(206, 214, 186)):
 
 
 @lru_cache(None)
-def tablica(w=480, h=300):
+def tablica_szkolna(w=480, h=300):
     return _rek("tablica", w, h, [(rect(0, 0, w, h), (120, 84, 52), dict(edge=2)), (rect(14, 14, w - 14, h - 14), (40, 70, 56), dict(kind="gladki", contrast=1.2)),
                                   (rect(30, h - 18, 120, h - 6), (236, 236, 228))])
 

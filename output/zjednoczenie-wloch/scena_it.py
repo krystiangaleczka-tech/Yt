@@ -298,6 +298,8 @@ def pop(st, spr, x, y, p, t, t0, h=None, w=None, anchor=(0.5, 1.0), rot=0.0, z=0
     if w_ is None:
         return 0.0
     sk, sx, sy = w_
+    if sk <= 0.01:
+        return 0.0
     if znika is not None and t > znika:
         sk *= 1 - ease(pr(t, znika, 0.22))
         if sk <= 0.01:

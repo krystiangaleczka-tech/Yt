@@ -58,11 +58,11 @@ AKTY = [
        "L: In 1850, Italy didn't exist: just seven states, and hardly anyone spoke Italian."),
       ("metternich", "PŚ", "odj", N,
        "Ciągłość mapy: kamera odjeżdża na północ, nad Alpami żółknie Cesarstwo Austriackie z napisem „AUSTRIA”. 0,4 s "
-       "„Metternich”: w Wiedniu wyskakuje z odbiciem lalka kanclerza Metternicha (ciemny frak, wysoki kołnierz, siwe "
+       "„chancellor”: w Wiedniu wyskakuje z odbiciem lalka kanclerza Metternicha (ciemny frak, wysoki kołnierz, siwe "
        "włosy, order na szarfie), podpis „METTERNICH, AUSTRIA”. 1,3 s „geographical expression”: z ust wylatuje dymek "
        "„JUST A GEOGRAPHICAL EXPRESSION!”, pisany literami na oczach; Metternich śmieje się (usta, ręce w górę, „HA HA!”). "
        "GAG 3,1 s: nad Turynem wyskakuje mała błękitna chorągiewka Piemontu, a nad nią tabliczka „HOLD MY WINE.”.",
-       "L: Austria's Metternich called it a geographical expression."),
+       "L: Austria's chancellor called it a geographical expression."),
      ]),
    ]),
    ("Plombières, lipiec 1858", "Salon w uzdrowisku Plombières: tapeta w pasy, zasłony, okno na sosny Wogezów, okrągły stolik "
@@ -112,7 +112,7 @@ AKTY = [
        "Garibaldiego z pierścieniem fali, żołnierze Burbonów (granatowe kurtki, białe pasy) uciekają. 2,1 s „Naples”: "
        "strzałka kreśli się przez Cieśninę Mesyńską do Neapolu, cały Neapol robi się czerwony, „+1”. GAG 2,9 s: burboński "
        "żołnierz upuszcza muszkiet, tabliczka „BYE!”.",
-       "L: In five months, they took Sicily and Naples."),
+       "L: In five months, they took Sicily, then Naples."),
      ]),
    ]),
    ("Teano, 26 października 1860", "Droga pod Teano: dęby, kamienny mur, wzgórza z winnicami, jesienne słońce", [
@@ -174,8 +174,9 @@ AKTY = [
        "L: They picked Florence's dialect, taught in schools, then on TV."),
       ("dom", "PŚ", "odj", N,
        "Przejście: przetarcie. Kuchnia, wieczór: stół z makaronem, rodzina, telewizor gra. 0,3 s „2015”: zawieszka „2015”. "
-       "1,2 s „under half”: nad stołem wyskakuje wykres-pierścień, wypełnia się do 45,9 %, napis „45.9%”. 2,4 s „at home”: "
-       "spiker w telewizorze „BUONASERA!”, babcia odpowiada „AÒ, CHE STAI A FÀ?”, wnuk łapie się za głowę, tabliczka „NONNA!”. Ostatnie 1,4 s: "
+       "1,2 s „under half”: nad stołem wyskakuje wykres-pierścień, wypełnia się do 45,9 %, napis „45.9%”. 0,5 s „2015”: spiker "
+       "w telewizorze „BUONASERA!”; 1,5 s „half”: babcia odpowiada „AÒ, CHE STAI A FÀ?”; 3,6 s „home”: wnuk łapie się za głowę, "
+       "tabliczka „NONNA!”. Ostatnie 1,4 s: "
        "kuchnia maleje w kropkę nad Włochami, kamera odlatuje na mapę świata, kurtyna uchyla się jak w pierwszej klatce "
        "(pętla Shortsa).",
        "L: Yet even in 2015, under half of Italians spoke mostly Italian at home."),
@@ -191,8 +192,8 @@ JEZYK = "en"
 TEMPO_EN = 3.05  # angielski klon w tempie Shortsa (Grunwald 29.11: 136 słów w 43,8 s nagrań po TEATR_TEMPO=1.08)
 SLOWNIE = {"1850": "eighteen fifty", "1859": "eighteen fifty-nine", "1861": "eighteen sixty-one", "2015": "twenty fifteen"}
 # Shorts: gag na słowie albo w krótkiej pauzie — sekundy ponad pauzę po kwestii
-WYDLUZ = {"swiat": 0.3, "metternich": 0.4, "plombieres": 0.4, "wojna": 0.5, "tysiac": 0.5, "poludnie": 0.4, "teano": 0.4,
-          "krolestwo": 0.4, "wioska": 0.3, "dialekty": 0.1, "szkola": 0.4, "dom": 1.0}
+WYDLUZ = {"swiat": 0.3, "metternich": 0.4, "plombieres": 0.4, "wojna": 0.6, "tysiac": 0.4, "poludnie": 0.4, "teano": 0.4,
+          "krolestwo": 0.3, "wioska": 0.3, "dialekty": 0.1, "szkola": 0.3, "dom": 1.0}
 PAUZA_PO = {"ujecie": 0.25, "beat": 0.3, "scena": 0.3, "akt": 0.4}
 HAK_PAUZA = 1.0
 ODDECH_ZWYKLY = 0.2

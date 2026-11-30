@@ -31,7 +31,7 @@ PROMPT = Path(os.environ.get("PROMPT") or REF)  # VoxCPM2: fragment próbki do k
 REF_TXT = PROMPT.with_suffix(".txt")  # dokładna transkrypcja promptu
 SILNIK = os.environ.get("SILNIK", "chatterbox")  # chatterbox (Chatterbox Multilingual) albo voxcpm (VoxCPM2)
 # wymowa nazw, które klon czyta źle (tekst mówiony; napisy zostają bez zmian) — sprawdza Whisper zaraz po nagraniu
-WYMOWA = [("Cavour", "Kavoor"), ("Metternich", "Metternick")]  # Whisper 30.11: „Metronik”, z łącznikiem „Astrosmetto, Nick”; klon czyta „Cave-our”
+WYMOWA = [("Cavour", "Kavoor")]  # Whisper 30.11: „Metronik”, z łącznikiem „Astrosmetto, Nick”; klon czyta „Cave-our”
 
 
 # TEATR=1: przepis teatru papierowego (Podręcznik → Lektor, zasada 8): Chatterbox Multilingual z ustawieniami TEATR
