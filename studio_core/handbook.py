@@ -20,6 +20,8 @@ MANIFEST = [
     ("humor", "Humor i gagi: groteska w teatrze papierowym", "docs/podrecznik/09_HUMOR.md"),
     ("publikacja", "Publikacja: miniaturka, tytuł, napisy i Shortsy", "docs/podrecznik/10_PUBLIKACJA.md"),
     ("shortsy", "Shortsy: szukanie tematów z szansą na zasięg", "docs/podrecznik/11_SHORTSY_TEMATY.md"),
+    ("short", "Shorts od A do Z: szablon pracy i karta odcinka", "docs/podrecznik/12_SHORTS_OD_A_DO_Z.md"),
+    ("karta-shortsa", "Szablon: karta Shortsa (do skopiowania)", "docs/podrecznik/szablony/karta_shortsa.md"),
     ("recenzja", "Recenzja jednostki (dnia)", "docs/podrecznik/05_RECENZJA.md"),
     ("dziennik", "Dziennik pracy i zmiany w locie", "docs/podrecznik/06_DZIENNIK_I_ZMIANY.md"),
 ]

@@ -3,7 +3,8 @@
 Reżyser 29.11.2026, po pierwszym dniu dwóch Shortsów kanału „Paper History”: „Grunwald” miał 445 wyświetleń po ok. 11,5 h,
 „Biały Dom” 28 po 2 h. Poprosił, żeby punkty i przemyślenia z tego badania trafiły do podręcznika szukania Shortsów, które
 mogą się rozejść. Ten rozdział mówi, jak wybrać temat i kąt Shortsa, zanim cokolwiek zostanie narysowane, i jak potem czytać
-wyniki. Jak Shortsa zrobić (rysunek w pionie, cięcie z renderu, kurtyna, napisy), opisuje rozdział Publikacja.
+wyniki. Jak Shortsa zrobić (rysunek w pionie, cięcie z renderu, kurtyna, napisy), opisuje rozdział Publikacja; kolejność
+pracy od tematu do wniosków, kartę odcinka i plan eksperymentów z otwarciem — rozdział „Shorts od A do Z”.
 
 Oznaczenia: **[dane]** — sprawdzone na naszych filmach albo w wyszukiwarce YouTube; **[szacunek]** — liczby z blogów firm
 robiących narzędzia dla twórców, nie od YouTube; **[hipoteza]** — nasze przypuszczenie, do sprawdzenia w Studio YouTube.
@@ -133,6 +134,8 @@ W Studio YouTube (aplikacja albo komputer), dla każdego Shortsa po 48 h:
 |---|---|---|---|---|---|---|---|
 | Grunwald 1410 (`2Ncv48lcOEQ`) | 29.11 11:52 | ? | 445 | 563 (334 zaang.) po ok. 30 h | | 58,9 % / 41,1 % | temat z widownią narodową, zwrot w 5 s, angielskiej konkurencji brak; średnio 0:58 z 0:58, 10 polubień, 2 udostępnienia, 2 subskrypcje |
 | Biały Dom 1814 (`996u62g_V-k`) | 29.11 21:19 | 28 | | 378 (185 zaang.) po ok. 20 h | | 51,6 % / 48,5 % | ok. 15 Shortsów na ten temat w tygodniu, ogień dopiero w 35 s; tytuł zmieniony na „USA vs Canada? When the White House Burned…”; średnio 1:11 z 0:59 (pętle), 10 polubień, 0 udostępnień |
+| Grunwald 1410, drugi odczyt | | | | 698 (355 zaang.) po ok. 37 h | | 57,9 % / 42,1 % | średnio 1:02 z 0:57 (107,1 %), +3 subskrypcje; wykres utrzymania płaski od ok. 22 s: ok. 100 % w 20 s, 97 % w 30 s, 94 % w 40 s, 83 % na końcu (odczyt ze zrzutu, przybliżony) |
+| Zjednoczenie Włoch | 30.11 | | 116 zaang. po ok. 4–5 h | | | 46,6 % / 53,4 % | wczesny odczyt, bez wykresu utrzymania; 0–3 s: lot z mapy świata i zaczepka „HOW DID 7 STATES BECOME ITALY?”, dymki dialektów 3,6 s, wioska 41 s |
 
 **Odczyt z 30.11 (Studio YouTube, zrzuty reżysera)** [dane]: kto zostaje, ogląda do końca i w pętli (średnio 100–120 %
 długości) — treść trzyma. Tracimy na starcie: 41–48 % przesuwa, a próg kolejnych fal szacuje się na ok. 70 % [szacunek].
@@ -140,6 +143,12 @@ długości) — treść trzyma. Tracimy na starcie: 41–48 % przesuwa, a próg 
 Wniosek wdrożony w trzecim Shortsie („Zjednoczenie Włoch”, 30.11): ruch od klatki 0 (lot z mapy świata), kurtyna tylko
 uchylona i rozsunięta w 0,35 s, lektor od 0,3 s, zwrot w 1,5 s. To łączy eksperymenty 1 i 3 (i reżyser zmienił wygląd:
 więcej mapy i animacji à la After Effects), więc wynik nie rozdzieli ich wpływu — porównuj „obejrzało / przesunęło”.
+
+**Odczyt z 1.12 (zrzuty reżysera, rozmowy z ChatGPT i Gemini)** [dane]: „Grunwald” po ok. 37 h trzyma tych, którzy zostali
+(107,1 %, płaski wykres od 22 s), więc środka, tempa i długości nie ruszamy. „Zjednoczenie Włoch” po 4–5 h ma najsłabsze
+wejście (46,6 %), mimo ruchu od klatki 0 i lektora od 0,3 s. [hipoteza] Ruch kamery nad mapą to nie zdarzenie: w 0–3 s
+nikt nic nie robi, a zaczepka zadaje szkolne pytanie, zamiast pokazać paradoks z tytułu. Plan na kolejne Shortsy: dwa typy
+otwarcia na zmianę (rozdział „Shorts od A do Z”, plan eksperymentów), reszta przepisu bez zmian.
 
 ## Wybór z listy kandydatów
 

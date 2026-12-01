@@ -3,7 +3,8 @@
 Reżyser 28.11.2026, przy czwartym filmie teatru papierowego: „Ty powinieneś mieć wszystko zapisane, jak masz robić — że my
 wchodzimy, jest jakiś film, tworzymy jakiś pomysł, studiujemy go, czy jest sens, i jedziemy z tematem”. Ten rozdział jest
 przepisem na cały film. Wykonawca prowadzi film według niego sam i przychodzi do reżysera z gotowym, sprawdzonym etapem
-— reżyser ocenia grę, rytm i nastrój, wybiera i zatwierdza, ale nie powinien mówić, co jest następnym krokiem. Szczegóły
+— reżyser ocenia grę, rytm i nastrój, wybiera i zatwierdza, ale nie powinien mówić, co jest następnym krokiem. Własny
+Shorts w pionie prowadzi się według rozdziału „Shorts od A do Z”. Szczegóły
 każdego kroku są w rozdziałach podręcznika i w Wytycznych ujęć (`docs/WYTYCZNE_UJEC.md`); tu jest kolejność i to, co
 z nich wynika dla każdego filmu.
 
