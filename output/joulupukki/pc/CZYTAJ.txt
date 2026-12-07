@@ -1,0 +1,36 @@
+JOULUPUKKI — "Before Santa, a Goat Knocked on Your Door" — paczka na PC (lektor + render końcowy)
+=====================================================================================================
+
+Co jest w paczce (rozpakuj CAŁĄ w pusty folder, np. C:\joulupukki — ścieżki muszą zostać takie jak w zipie):
+  output\joulupukki\          kod filmu: ujęcia, scenografie, wycinki, render.py, lektor_en.py, zloz.py
+  output\pierwszy-cesarz\     silnik teatru papierowego (papier.py, zestaw.py)
+  output\imperium-papierowe\assets\   obrazki papieru i tła używane przez silnik
+  docs\filmy\joulupukki\ujecia\       rozpiska (dane.py: 44 ujęcia, kwestie lektora) i księga świata
+  docos\lektor_studio.py, docos\uciecia_lektora.py   obróbka lektora (suche brzmienie, tempo, pauzy, kontrola ucięć)
+  pilot\assets\ref_en_teatr_nizej_0.25pt.wav         próbka Twojego głosu (ta sama co w „Imamie”) — nie wrzucaj nigdzie
+  pilot\fonts\                czcionka tabliczek
+  requirements-enhance.txt
+
+Na PC potrzebne raz: karta NVIDIA, Python 3.11 (winget install Python.Python.3.11), ffmpeg (winget install Gyan.FFmpeg).
+Środowiska Pythona (.venv-tts, .venv-enhance, .venv-render) skrypty zakładają same przy pierwszym uruchomieniu (kilka GB).
+Jeśli na PC jest już %USERPROFILE%\.zombie-tts\venv (z poprzednich filmów), lektor użyje go zamiast nowego.
+
+Kolejność:
+  1. output\joulupukki\pc\1_nagraj_lektora.bat   — 35 kwestii klonem głosu (jedno podejście na kwestię, Whisper, 6 % szybciej,
+                                                   pauzy krótsze — jak w „Imamie”). Wynik: output\joulupukki\lektor_en\
+                                                   Odsłuchaj nazwy: Joulupukki, Gävle, Korvatunturi, Rovaniemi (wymowa
+                                                   w lektor_en.py, lista WYMOWA — jeśli źle, popraw i usuń tę kwestię
+                                                   z lektor_en\, potem uruchom jeszcze raz: nagra tylko brakujące).
+  2. output\joulupukki\pc\2_renderuj_film.bat    — klipy 1080p (CRF 17, slow) i złożony film Joulupukki_1080p_YouTube.mp4
+                                                   w głównym folderze. Długości ujęć biorą się z nagrań lektora.
+                                                   PROCESY=4 domyślnie (więcej rdzeni: set PROCESY=6 przed uruchomieniem).
+
+Dźwięk (muzyka, efekty): jeszcze nie ma — czeka na zatwierdzenie próbki. Bez folderu output\joulupukki\dzwiek_en film
+składa się z obrazem i samym lektorem. Kiedy dźwięk będzie gotowy, dołożę go osobną małą paczką (dzwiek_en\muzyka.wav,
+efekty.wav) — wtedy wystarczy uruchomić 2_renderuj_film.bat jeszcze raz (gotowe klipy zostają, składa się tylko film).
+
+Poprawki po spakowaniu: jeśli coś w ujęciach zmienię, dostaniesz nową paczkę albo podmienisz tylko output\joulupukki\*.py
+i docs\filmy\joulupukki\ujecia\dane.py. Render przelicza tylko ujęcia, które się zmieniły.
+
+Uwaga: czcionka tabliczek (napisy na papierowych tabliczkach) na Windows to Georgia zamiast Baskerville z Maca —
+tabliczki wyglądają minimalnie inaczej niż w podglądzie w Studio.

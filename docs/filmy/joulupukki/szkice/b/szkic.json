@@ -1,0 +1,394 @@
+{
+ "film": "joulupukki",
+ "wariant": "B",
+ "tytul": "B · Puk, puk (wybór reżysera 2.12: grzane wino zamiast piwa)",
+ "scenariusz": "Wariant B · Puk, puk (wybór reżysera 2.12: grzane wino zamiast piwa). Długość 5:33.6, 47 ujęć. Pierwszy konflikt 0:18.8, 8 akcji przed 3:00, gag średnio co 12 s. Tytuł: Before Santa, a Goat Knocked on Your Door. Miniatura: Nocne drzwi w świetle z wnętrza: w progu wielki kozioł w masce z kory z parującym kubkiem grzanego wina, przy nim przerażone dziecko; tabliczka MULLED WINE?! (zbliżenie, biały obrys).\n\n0:00.0 [zap_stroj] Finland's Santa knocks on the front door. The first one who knocked was a goat.  — ZAPOWIEDŹ\n0:00.7 [zap_stol] (bez słów)\n0:01.1 [zap_zloto] (bez słów)\n0:01.8 [zap_dzieci] (bez słów)\n0:02.2 [zap_bari] (bez słów)\n0:02.9 [zap_komin] (bez słów)\n0:03.3 [zap_policzek] (bez słów)\n0:04.0 [zap_korva] (bez słów)\n0:04.4 [zap_gavle] (bez słów)\n0:05.1 [zap_futro] (bez słów)\n0:06.1 [tytul] And it didn't come with presents.  — KURTYNA STARTU\n0:10.2 [b_wigilia] On Christmas Eve in Finland, Santa doesn't come down the chimney. He knocks on the front door.  — HAK\n0:18.0 [b_prog] But open that door a hundred and fifty years ago, and the visitor had horns, and came to take, not to give.  — PIERWSZY KONFLIKT\n0:28.2 [b_nazwa] Finland never forgot that goat. Its Santa is still called Joulupukki, which means Christmas goat.\n0:35.7 [b_pytanie] How did a greedy goat turn into the kindest visitor of the year?  — HOOK · pytanie\n0:44.0 [wies] When Christmas ended, on the thirteenth of January, young men across Finland turned into goats.  — zawieszka „Finland, 1800s” (B)\n0:51.4 [stroj] They wore fur coats inside out, masks of birch bark, horns on their heads, and sometimes a sauna whisk for a tail.\n1:01.4 [drzwi] Then they marched from house to house, pounding on doors and demanding whatever was left of the feast.\n1:10.4 [stol] What they wanted most was something to drink, down to the cloudy dregs at the bottom of the barrel.\n1:19.9 [psoty] Folklore remembers these goats as troublemakers who made mischief wherever they were turned away.\n1:27.5 [maska] Nobody was supposed to know which neighbour was hiding under the mask.\n1:33.7 [foto] In 1928, though, a folklorist's camera caught a few of them anyway.\n1:41.4 [koniec1] Yet this pushy goat was destined to become the kindest gift-giver of Christmas, thanks to a bishop from the warm south.  — PĘTLA 1 · kurtyna „Act II · Who was the real Saint Nicholas?”\n1:53.8 [myra] In the 300s, a bishop named Nicholas lived in the port of Myra, in what is now Turkey.\n2:02.7 [ojciec] Legend says a poor man in town had three daughters and no money for their dowries.\n2:10.5 [zloto] So Nicholas crept up at night, tossed a bag of gold through their window, and slipped away.\n2:19.0 [ponczochy] In later retellings, the gold landed in stockings drying by the fire.\n2:25.8 [policzek] Another, much later legend claims he slapped a heretic in the middle of a church council.\n2:34.2 [bari] Even his bones had adventures: in 1087, sailors from Bari carried them off to Italy.\n2:43.3 [zderzenie] So now winter had two visitors: a saint who came quietly through the window, and a goat who pounded on the door.\n2:53.3 [koniec2] Then the bishop went on a very long trip, to America, and came back with a new name, a new body and a new coat.  — PĘTLA 2 · kurtyna „Act III · How did the goat get a red coat?”\n3:06.9 [ameryka] In America, Saint Nicholas became Santa Claus, and in 1823 a poem gave him a sleigh, eight reindeer and a chimney.\n3:17.8 [oboz] In 1863, the cartoonist Thomas Nast drew him bringing presents to Union soldiers in the Civil War.\n3:27.1 [drukarnia] Over the next twenty years, Nast's Santa grew rounder and jollier, and his coat turned from tan to red.\n3:37.0 [fin_zmiana] Back in Finland, the goat changed jobs too: instead of taking food, the Christmas goat started bringing gifts.\n3:45.5 [futro] A century ago, Finnish Santa still came in a shaggy fur coat, and he made a point of scaring the kids before any gifts.\n3:56.8 [radio] Then, in 1927, a radio host known as Uncle Markus told Finnish children where Santa really lived.\n4:05.7 [korva] His home was Korvatunturi, the Ear Fell, where Santa could hear every child's wish.\n4:12.7 [koniec3] Santa now had a red coat, reindeer and an address. Then why does Finland still call him a goat?  — PĘTLA 3 · kurtyna „Act IV · Why is he still a goat?”\n4:24.0 [roosevelt] In 1950, Eleanor Roosevelt visited the Arctic Circle near Rovaniemi, and locals built her a cabin in under two weeks.\n4:34.2 [wioska] That cabin grew into Santa Claus Village, where letters to Santa arrive from all over the world.\n4:42.3 [nuutti_dzis] And every thirteenth of January, children in western Finland still dress up as goats and go knocking.\n4:50.7 [gavle] Across the sea in Sweden, Gävle builds a giant straw goat each Christmas, and thirty of them have burned since 1966.\n5:01.7 [puk] And on Christmas Eve, Joulupukki still does what the goats once did: he walks up to the house and knocks.\n5:11.0 [grzeczne] Then he asks the question every Finnish child knows: are there any good children here?\n5:18.4 [nazwa] His look is American and his kindness comes from a bishop, but his name still means Christmas goat.\n5:26.9 [b_koniec] So if someone knocks on your door this Christmas Eve, check for horns.  — PUENTA",
+ "ujecia": [
+  {
+   "nr": 1,
+   "klucz": "zap_stroj",
+   "sekundy": 0.7,
+   "opis": "skrót ujęcia „stroj”: rogi wskakują chłopakowi na głowę; uderzenie na cięciu · lektor od 0,2 s, kwestia biegnie przez całą zapowiedź",
+   "kwestia": "Finland's Santa knocks on the front door. The first one who knocked was a goat.",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ"
+  },
+  {
+   "nr": 2,
+   "klucz": "zap_stol",
+   "sekundy": 0.4,
+   "opis": "skrót ujęcia „stol”: kozioł przechyla beczkę; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 3,
+   "klucz": "zap_zloto",
+   "sekundy": 0.7,
+   "opis": "skrót ujęcia „zloto”: sakiewka złota leci przez okno; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 4,
+   "klucz": "zap_dzieci",
+   "sekundy": 0.4,
+   "opis": "skrót ujęcia „dzieci”: kozioł ryczy pod stół, dzieci w krzyk; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 5,
+   "klucz": "zap_bari",
+   "sekundy": 0.7,
+   "opis": "skrót ujęcia „bari”: marynarze uciekają z relikwiami; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 6,
+   "klucz": "zap_komin",
+   "sekundy": 0.4,
+   "opis": "skrót ujęcia „ameryka”: Mikołaj utyka w kominie; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 7,
+   "klucz": "zap_policzek",
+   "sekundy": 0.7,
+   "opis": "skrót ujęcia „policzek”: PLASK! na soborze; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 8,
+   "klucz": "zap_korva",
+   "sekundy": 0.4,
+   "opis": "skrót ujęcia „korva”: góra-ucho porusza się; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 9,
+   "klucz": "zap_gavle",
+   "sekundy": 0.7,
+   "opis": "skrót ujęcia „gavle”: słomiany kozioł staje w płomieniach; uderzenie na cięciu",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 10,
+   "klucz": "zap_futro",
+   "sekundy": 1.0,
+   "opis": "skrót ujęcia „futro”: kosmaty Mikołaj ryczy na dzieci; uderzenie na cięciu; ściemnienie",
+   "kwestia": "",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 11,
+   "klucz": "tytul",
+   "sekundy": 4.1,
+   "opis": "kurtyna rozsuwa się na tytuł teatru (ok. 3 s); na scenie stoi już bohater haka",
+   "kwestia": "And it didn't come with presents.",
+   "kadr": "karta",
+   "znacznik": "KURTYNA STARTU"
+  },
+  {
+   "nr": 12,
+   "klucz": "b_wigilia",
+   "sekundy": 7.8,
+   "opis": "dzisiejszy pokój z choinką i drzwiami; dziewczynka sięga do klamki · 0,8 s »Christmas Eve«: świeczki zapalają się w oknie · 4,2 s »chimney«: CIĘCIE na inny plan: z komina sypie się sadza na pusty dywan · 4,9 s »knocks«: PUK, PUK, PUK — dzieci biegną do drzwi",
+   "kwestia": "On Christmas Eve in Finland, Santa doesn't come down the chimney. He knocks on the front door.",
+   "kadr": "plan ogólny",
+   "znacznik": "HAK"
+  },
+  {
+   "nr": 13,
+   "klucz": "b_prog",
+   "sekundy": 10.2,
+   "opis": "ten sam pokój; kozioł z XIX w. wchodzi w dzisiejszy dom · 0,8 s »open«: drzwi się otwierają, wpada zamieć · 2,3 s »hundred and fifty years«: CIĘCIE na inny plan: światło z ciepłego robi się sine, za progiem XIX-wieczna wieś · 5,7 s »horns«: w progu kozioł w kożuchu i masce z kory · 7,2 s »take«: CIĘCIE na inny plan: wpycha się z pustym kubkiem prosto do parującego garnka grzanego wina; dzieci uciekają pod stół, tata zastawia drogę miotłą · 9,0 s po kwestii: GAG: kozioł grzecznie odbiera tacie miotłę i wiesza ją na wieszaku · AKCJA",
+   "kwestia": "But open that door a hundred and fifty years ago, and the visitor had horns, and came to take, not to give.",
+   "kadr": "plan pełny",
+   "znacznik": "PIERWSZY KONFLIKT"
+  },
+  {
+   "nr": 14,
+   "klucz": "b_nazwa",
+   "sekundy": 7.5,
+   "opis": "ten sam pokój · 0,8 s »never forgot«: kozioł chlipie grzane wino prosto z chochli · 4,2 s »Joulupukki«: CIĘCIE na inny plan: tabliczka JOULUPUKKI na nitce · 5,3 s »Christmas goat«: drugi kozioł wpada przez okno, mama okłada go ręcznikiem · 6,4 s po kwestii: GAG: kozioł z garnkiem grzanego wina pod pachą kłania się w drzwiach jak gość · AKCJA",
+   "kwestia": "Finland never forgot that goat. Its Santa is still called Joulupukki, which means Christmas goat.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 15,
+   "klucz": "b_pytanie",
+   "sekundy": 8.3,
+   "opis": "dom z zewnątrz; ściemnienie i zawieszka „Finland, 1800s” — bez kurtyny · 1,7 s »greedy goat«: kozły wychodzą w śnieżycę, garnek paruje im w rękach · 3,6 s »kindest visitor«: CIĘCIE na inny plan: drzwi się zamykają, świeczka w oknie migocze · 5,1 s »year«: ściemnienie; na nitce zjeżdża zawieszka „Finland, 1800s”",
+   "kwestia": "How did a greedy goat turn into the kindest visitor of the year?",
+   "kadr": "plan ogólny",
+   "znacznik": "HOOK · pytanie"
+  },
+  {
+   "nr": 16,
+   "klucz": "wies",
+   "sekundy": 7.4,
+   "opis": "jazda bokiem przez wieś o zmierzchu, domy w trzech planach · 1,0 s »Christmas ended«: słońce na nitce zjeżdża za las, wieś szarzeje · 3,6 s »young men«: CIĘCIE na inny plan: trzech chłopaków wybiega z obory na drogę · 5,1 s »turned into goats«: skok za zaspę — wyskakują już w rogach · 6,6 s po kwestii: GAG: najmniejszy wyskakuje z rogami założonymi tyłem i poprawia je",
+   "kwestia": "When Christmas ended, on the thirteenth of January, young men across Finland turned into goats.",
+   "kadr": "plan ogólny",
+   "znacznik": "zawieszka „Finland, 1800s” (B)"
+  },
+  {
+   "nr": 17,
+   "klucz": "stroj",
+   "sekundy": 10.0,
+   "opis": "obora przy latarni, chłopak przebiera się na oczach widza · 2,1 s »inside out«: kożuch obraca się futrem na wierzch · 3,6 s »birch bark«: maska z kory opada na twarz · 4,4 s »horns«: CIĘCIE na inny plan: rogi zjeżdżają na nitce i wskakują na głowę · 7,0 s »sauna whisk«: pęk brzozowych witek przypina się jako ogon · 9,2 s po kwestii: GAG: ogon-witka merda i chlasta sąsiada po nosie",
+   "kwestia": "They wore fur coats inside out, masks of birch bark, horns on their heads, and sometimes a sauna whisk for a tail.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 18,
+   "klucz": "drzwi",
+   "sekundy": 9.0,
+   "opis": "chata nocą, latarnia nad drzwiami · 1,4 s »marched«: trzy kozły brną przez zaspy pod chatę · 3,3 s »pounding«: trzy uderzenia w drzwi, drzwi drżą · 4,8 s »demanding«: CIĘCIE na inny plan: gospodarz uchyla drzwi — w szparze talerz z ośćmi · 7,7 s po kwestii: GAG: z dachu zsuwa się czapa śniegu prosto na kozły · AKCJA",
+   "kwestia": "Then they marched from house to house, pounding on doors and demanding whatever was left of the feast.",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 19,
+   "klucz": "stol",
+   "sekundy": 9.5,
+   "opis": "izba, stół z resztkami uczty (szynka, zapiekanki, śledź) · 3,3 s »drink«: kozioł chwyta dzban ze stołu · 5,1 s »dregs«: CIĘCIE na inny plan: przechyla beczkę i wlewa w siebie mętny osad · 8,1 s po kwestii: GAG: beknięcie gasi świecę na stole · AKCJA",
+   "kwestia": "What they wanted most was something to drink, down to the cloudy dregs at the bottom of the barrel.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 20,
+   "klucz": "psoty",
+   "sekundy": 7.6,
+   "opis": "podwórze z boku chaty nocą · 2,5 s »troublemakers«: stos drew się sypie · 3,6 s »mischief«: CIĘCIE na inny plan: sanie same suną z górki · 5,1 s »turned away«: gospodarz z miotłą goni kozły w zaspę · 6,2 s po kwestii: GAG: sanie zabierają po drodze gospodarza · AKCJA",
+   "kwestia": "Folklore remembers these goats as troublemakers who made mischief wherever they were turned away.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 21,
+   "klucz": "maska",
+   "sekundy": 6.2,
+   "opis": "drzwi chaty od środka, latarnia · 0,6 s »Nobody«: kozłowi zsuwa się z nosa maska z kory · 2,9 s »neighbour«: CIĘCIE na inny plan: gospodarz mruży oczy — tabliczka MATTI?! · 4,8 s »mask«: kozioł wciska maskę na miejsce i ucieka · 5,4 s po kwestii: GAG: MATTI?! (inscenizacja; źródła: przebrani zostawali anonimowi)",
+   "kwestia": "Nobody was supposed to know which neighbour was hiding under the mask.",
+   "kadr": "zbliżenie"
+  },
+  {
+   "nr": 22,
+   "klucz": "foto",
+   "sekundy": 7.7,
+   "opis": "chata nocą; fakt: zdjęcia Toivo Kaukoranta, 1928, Lunkaa (Tammela) — Public Domain Review · 1,0 s »1928«: nad sceną zjeżdża na nitkach pusta rama fotografii · 2,1 s »camera«: BŁYSK magnezji: prawdziwe zdjęcie nuuttipukki z 1928 na cały kadr przez ok. 1,8 s (Ken Burns, Gemini: ostry akcent 1–2 s; do zgody na pobranie — do tego czasu karta zastępcza) · 4,4 s »anyway«: CIĘCIE na inny plan: z powrotem w teatrze: kozioł zasłania twarz kopytem · 5,1 s po kwestii: GAG: kozioł robi do zdjęcia minę z wywalonym językiem",
+   "kwestia": "In 1928, though, a folklorist's camera caught a few of them anyway.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 23,
+   "klucz": "koniec1",
+   "sekundy": 12.4,
+   "opis": "zamarznięte jezioro nocą; kurtyna aktu zasuwa się w pauzie · 1,4 s »pushy goat«: kozły idą po lodzie z kuflami · 4,4 s »gift-giver«: CIĘCIE na inny plan: zorza rozwija się na nitkach · 7,0 s »bishop«: CIĘCIE na inny plan: na horyzoncie zamiast księżyca wschodzi sylwetka mitry · 9,8 s po kwestii: kurtyna aktu zasuwa się, na niej tytuł-pytanie",
+   "kwestia": "Yet this pushy goat was destined to become the kindest gift-giver of Christmas, thanks to a bishop from the warm south.",
+   "kadr": "plan ogólny",
+   "znacznik": "PĘTLA 1 · kurtyna „Act II · Who was the real Saint Nicholas?”"
+  },
+  {
+   "nr": 24,
+   "klucz": "myra",
+   "sekundy": 8.9,
+   "opis": "port w słońcu · 1,4 s »300s«: słońce zjeżdża nad morze, łodzie się kołyszą · 3,3 s »Nicholas«: CIĘCIE na inny plan: biskup z pastorałem wchodzi z lewej; podpis „Nicholas of Myra” · 7,4 s »Turkey«: tabliczka „Myra · today's Turkey” · 8,1 s po kwestii: GAG: mewa siada mu na mitrze",
+   "kwestia": "In the 300s, a bishop named Nicholas lived in the port of Myra, in what is now Turkey.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 25,
+   "klucz": "ojciec",
+   "sekundy": 7.8,
+   "opis": "nocna uliczka, dom z oknem · 3,6 s »three daughters«: CIĘCIE na inny plan: trzy głowy wyskakują w oknie jedna nad drugą · 4,8 s »no money«: ojciec odwraca pustą sakiewkę · 7,0 s po kwestii: GAG: z sakiewki wylatują mole",
+   "kwestia": "Legend says a poor man in town had three daughters and no money for their dowries.",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 26,
+   "klucz": "zloto",
+   "sekundy": 8.5,
+   "opis": "ta sama uliczka, ciemniej, księżyc · 1,4 s »crept«: biskup na palcach, pastorał zahacza o pranie · 4,4 s »gold«: CIĘCIE na inny plan: sakiewka leci łukiem przez okno — brzdęk · 6,3 s »slipped away«: biskup chowa się za róg · 7,3 s po kwestii: GAG: pranie ciągnie się za pastorałem · AKCJA",
+   "kwestia": "So Nicholas crept up at night, tossed a bag of gold through their window, and slipped away.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 27,
+   "klucz": "ponczochy",
+   "sekundy": 6.8,
+   "opis": "wnętrze domu ojca, palenisko · 1,0 s »later retellings«: druga sakiewka wpada przez okno · 3,3 s »stockings«: CIĘCIE na inny plan: ląduje w pończosze nad paleniskiem, pończocha napina się · 5,4 s po kwestii: GAG: trzecia sakiewka trafia śpiącego ojca w głowę — BONK",
+   "kwestia": "In later retellings, the gold landed in stockings drying by the fire.",
+   "kadr": "zbliżenie"
+  },
+  {
+   "nr": 28,
+   "klucz": "policzek",
+   "sekundy": 8.4,
+   "opis": "sala soboru (legenda, nie fakt — kwestia to mówi) · 1,0 s »much later legend«: biskupi w ławach kiwają się nad zwojami · 2,9 s »slapped«: CIĘCIE na inny plan: Mikołaj robi zamach — PLASK!, tabliczka SLAP! · 5,9 s »church council«: biskupi łapią się za mitry · 7,0 s po kwestii: GAG: heretyk kręci się jak bąk · AKCJA",
+   "kwestia": "Another, much later legend claims he slapped a heretic in the middle of a church council.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 29,
+   "klucz": "bari",
+   "sekundy": 9.1,
+   "opis": "kościół w Myrze nocą, z tyłu port · 1,4 s »bones«: marynarze unoszą wieko sarkofagu · 4,0 s »sailors«: CIĘCIE na inny plan: biegną z relikwiarzem do łodzi, mnich goni ich z miotłą · 6,7 s »Italy«: łódź odpływa, żagiel łopocze · 7,3 s po kwestii: GAG: mnich rzuca za łodzią sandałem · AKCJA",
+   "kwestia": "Even his bones had adventures: in 1087, sailors from Bari carried them off to Italy.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 30,
+   "klucz": "zderzenie",
+   "sekundy": 10.0,
+   "opis": "podział ekranu teatrzyku na pół (Gemini 1:15) · 2,1 s »two visitors«: kurtyna środkowa dzieli scenę: lewo Myra, prawo śnieg · 5,5 s »window«: CIĘCIE na inny plan: lewa połowa: sakiewka wpada przez okno · 8,6 s »door«: prawa połowa: kozioł wali w drzwi · 9,2 s po kwestii: GAG: kozioł beka; Mikołaj grozi mu pastorałem przez szparę",
+   "kwestia": "So now winter had two visitors: a saint who came quietly through the window, and a goat who pounded on the door.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 31,
+   "klucz": "koniec2",
+   "sekundy": 13.6,
+   "opis": "ta sama przedzielona scena; kurtyna aktu w pauzie · 3,3 s »long trip«: biskup wsiada na statek, który odjeżdża za kulisy · 4,4 s »America«: CIĘCIE na inny plan: statek wraca z drugiej strony · 6,7 s »new name«: na burcie tabliczka NICHOLAS przekręca się na SANTA CLAUS · 9,3 s »new coat«: CIĘCIE na inny plan: wysiada krępy Mikołaj w futrze · 11,0 s po kwestii: kurtyna aktu zasuwa się, na niej tytuł-pytanie",
+   "kwestia": "Then the bishop went on a very long trip, to America, and came back with a new name, a new body and a new coat.",
+   "kadr": "plan ogólny",
+   "znacznik": "PĘTLA 2 · kurtyna „Act III · How did the goat get a red coat?”"
+  },
+  {
+   "nr": 32,
+   "klucz": "ameryka",
+   "sekundy": 10.9,
+   "opis": "dachy Nowego Jorku nocą · 2,5 s »Santa Claus«: CIĘCIE na inny plan: biskup wchodzi za komin, wychodzi Mikołaj w futrze · 7,0 s »sleigh«: CIĘCIE na inny plan: sanie zjeżdżają na nitkach · 7,8 s »reindeer«: renifery wyskakują po kolei · 8,9 s »chimney«: Mikołaj wskakuje w komin i utyka · 9,6 s po kwestii: GAG: renifery ciągną go za nogi z komina · AKCJA",
+   "kwestia": "In America, Saint Nicholas became Santa Claus, and in 1823 a poem gave him a sleigh, eight reindeer and a chimney.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 33,
+   "klucz": "oboz",
+   "sekundy": 9.3,
+   "opis": "obóz w śniegu · 2,9 s »Thomas Nast«: z boku Nast przy desce kreślarskiej; podpis „Thomas Nast” · 4,8 s »presents«: CIĘCIE na inny plan: sanie lądują w obozie i przewracają namiot · 5,9 s »soldiers«: żołnierze łapią lecące skarpety · 8,1 s po kwestii: GAG: żołnierz z przewróconego namiotu wychodzi w skarpecie na głowie · AKCJA",
+   "kwestia": "In 1863, the cartoonist Thomas Nast drew him bringing presents to Union soldiers in the Civil War.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 34,
+   "klucz": "drukarnia",
+   "sekundy": 9.9,
+   "opis": "drukarnia z prasą · 3,6 s »rounder«: lalka Mikołaja nadyma się · 4,4 s »jollier«: CIĘCIE na inny plan: uśmiech rośnie od ucha do ucha · 7,4 s »red«: prasa zjeżdża — płaszcz z brązowego robi się czerwony · 8,1 s po kwestii: GAG: guzik odskakuje i trafia drukarza w czoło",
+   "kwestia": "Over the next twenty years, Nast's Santa grew rounder and jollier, and his coat turned from tan to red.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 35,
+   "klucz": "fin_zmiana",
+   "sekundy": 8.5,
+   "opis": "izba fińska ok. 1900 z pierwszą choinką · 2,5 s »changed jobs«: kozioł odkłada kufel · 4,4 s »taking food«: CIĘCIE na inny plan: sięga po szynkę — gospodyni klepie go w łapę · 6,7 s »bringing gifts«: wyjmuje z worka paczkę · 7,7 s po kwestii: GAG: paczka jest owinięta w jego stary kożuch",
+   "kwestia": "Back in Finland, the goat changed jobs too: instead of taking food, the Christmas goat started bringing gifts.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 36,
+   "klucz": "futro",
+   "sekundy": 11.3,
+   "opis": "szkolna zabawa gwiazdkowa ok. 1920 · 4,4 s »fur coat«: CIĘCIE na inny plan: drzwi sali otwiera kosmaty Mikołaj w kożuchu · 7,4 s »scaring«: CIĘCIE na inny plan: ryczy — dzieci uciekają na ławki · 9,3 s »gifts«: wyjmuje paczki, dzieci wracają ostrożnie · 10,0 s po kwestii: GAG: najmniejsza dziewczynka ryczy na niego głośniej · AKCJA",
+   "kwestia": "A century ago, Finnish Santa still came in a shaggy fur coat, and he made a point of scaring the kids before any gifts.",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 37,
+   "klucz": "radio",
+   "sekundy": 8.9,
+   "opis": "studio radiowe 1927 · 1,4 s »1927«: zapala się lampka ON AIR · 4,4 s »Uncle Markus«: CIĘCIE na inny plan: podpis „Uncle Markus” · 7,0 s »really lived«: fale radiowe na nitkach płyną przez kadr · 8,1 s po kwestii: GAG: chłopiec przy radiu podskakuje i przewraca krzesło",
+   "kwestia": "Then, in 1927, a radio host known as Uncle Markus told Finnish children where Santa really lived.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 38,
+   "klucz": "korva",
+   "sekundy": 7.0,
+   "opis": "fjeldy Laponii w dzień · 1,7 s »Korvatunturi«: fjeld wyrasta zza horyzontu · 2,5 s »Ear Fell«: CIĘCIE na inny plan: zbocze składa się w kształt ucha i drga · 4,8 s »every child's wish«: głosiki „PONY!”, „SLED!” wlatują do ucha · 6,2 s po kwestii: GAG: ostatni głosik woła „MULLED WINE!” — w rogu sceny kozioł podnosi głowę",
+   "kwestia": "His home was Korvatunturi, the Ear Fell, where Santa could hear every child's wish.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 39,
+   "klucz": "koniec3",
+   "sekundy": 11.3,
+   "opis": "fjeldy o zmierzchu (inne światło niż „korva”); kurtyna aktu w pauzie · 2,1 s »red coat«: Mikołaj w czerwieni wjeżdża na sanie pod ucho · 2,9 s »reindeer«: CIĘCIE na inny plan: renifery parskają · 7,4 s »goat«: CIĘCIE na inny plan: na śniegu jego cień ma rogi · 8,7 s po kwestii: kurtyna aktu zasuwa się, na niej tytuł-pytanie",
+   "kwestia": "Santa now had a red coat, reindeer and an address. Then why does Finland still call him a goat?",
+   "kadr": "plan ogólny",
+   "znacznik": "PĘTLA 3 · kurtyna „Act IV · Why is he still a goat?”"
+  },
+  {
+   "nr": 40,
+   "klucz": "roosevelt",
+   "sekundy": 10.2,
+   "opis": "koło podbiegunowe latem 1950 · 1,7 s »Eleanor Roosevelt«: wysiada z auta; podpis „Eleanor Roosevelt” · 3,3 s »Arctic Circle«: CIĘCIE na inny plan: na śniegu biała linia koła podbiegunowego, Eleanor staje nad nią okrakiem · 6,7 s »cabin«: CIĘCIE na inny plan: cieśle wbijają gwoździe w przyspieszonym tempie, chata rośnie · 7,8 s »two weeks«: kalendarz na nitce zrzuca kartki · 8,9 s po kwestii: GAG: ostatni cieśla przybija sobie rękaw do ściany · AKCJA",
+   "kwestia": "In 1950, Eleanor Roosevelt visited the Arctic Circle near Rovaniemi, and locals built her a cabin in under two weeks.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 41,
+   "klucz": "wioska",
+   "sekundy": 8.1,
+   "opis": "wioska zimą nocą, poczta · 2,1 s »Santa Claus Village«: wokół chaty wyrastają domki z lampkami · 3,6 s »letters«: CIĘCIE na inny plan: worki listów spadają z nieba · 7,3 s po kwestii: GAG: elf-listonosz znika pod workiem, wystaje tylko czapka",
+   "kwestia": "That cabin grew into Santa Claus Village, where letters to Santa arrive from all over the world.",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 42,
+   "klucz": "nuutti_dzis",
+   "sekundy": 8.4,
+   "opis": "ulica w zachodniej Finlandii w dzień · 2,5 s »children«: CIĘCIE na inny plan: dzieci w papierowych rogach biegną ulicą · 6,3 s »go knocking«: pukają; pani w drzwiach daje cukierki · 7,3 s po kwestii: GAG: najmniejszy wyciąga kubek po grzane wino — dostaje dziecięce glögi bez alkoholu i krzywi się",
+   "kwestia": "And every thirteenth of January, children in western Finland still dress up as goats and go knocking.",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 43,
+   "klucz": "gavle",
+   "sekundy": 11.0,
+   "opis": "plac w Gävle nocą · 4,0 s »straw goat«: CIĘCIE na inny plan: na placu wyrasta olbrzymi kozioł ze słomy · 7,4 s »burned«: CIĘCIE na inny plan: zapala się — płomienie, strażak biegnie · 8,2 s »1966«: licznik na nitce przeskakuje do 30 · 9,6 s po kwestii: GAG: strażak gasi pożar jednym wiaderkiem · AKCJA",
+   "kwestia": "Across the sea in Sweden, Gävle builds a giant straw goat each Christmas, and thirty of them have burned since 1966.",
+   "kadr": "plan ogólny"
+  },
+  {
+   "nr": 44,
+   "klucz": "puk",
+   "sekundy": 9.3,
+   "opis": "dzisiejszy dom z zewnątrz w Wigilię · 1,4 s »Christmas Eve«: w oknach zapalają się świeczki · 4,0 s »goats once did«: CIĘCIE na inny plan: na śniegu za nim przez chwilę cień z rogami · 7,8 s »knocks«: puk, puk, puk",
+   "kwestia": "And on Christmas Eve, Joulupukki still does what the goats once did: he walks up to the house and knocks.",
+   "kadr": "plan pełny"
+  },
+  {
+   "nr": 45,
+   "klucz": "grzeczne",
+   "sekundy": 7.4,
+   "opis": "dzisiejszy pokój z choinką · 2,1 s »question«: Mikołaj staje w drzwiach z workiem · 5,1 s »good children«: CIĘCIE na inny plan: dzieci podnoszą ręce · 6,6 s po kwestii: GAG: tata też podnosi rękę, mama ściąga mu ją w dół",
+   "kwestia": "Then he asks the question every Finnish child knows: are there any good children here?",
+   "kadr": "plan średni"
+  },
+  {
+   "nr": 46,
+   "klucz": "nazwa",
+   "sekundy": 8.5,
+   "opis": "Mikołaj w drzwiach z bliska · 1,7 s »American«: czerwony płaszcz błyska · 4,4 s »bishop«: CIĘCIE na inny plan: na moment w dłoni pastorał zamiast laski · 6,7 s »Christmas goat«: tabliczka JOULUPUKKI obraca się na CHRISTMAS GOAT",
+   "kwestia": "His look is American and his kindness comes from a bishop, but his name still means Christmas goat.",
+   "kadr": "zbliżenie"
+  },
+  {
+   "nr": 47,
+   "klucz": "b_koniec",
+   "sekundy": 6.7,
+   "opis": "te same drzwi co w haku; koniec na geście, kurtyna na ostatniej klatce · 1,5 s »knocks«: puk, puk · 4,9 s »horns«: CIĘCIE na inny plan: Joulupukki uchyla czapki — wyskakują dwa małe rogi · 5,6 s po kwestii: GAG: rogi pod czapką; twarde cięcie",
+   "kwestia": "So if someone knocks on your door this Christmas Eve, check for horns.",
+   "kadr": "zbliżenie",
+   "znacznik": "PUENTA"
+  }
+ ]
+}

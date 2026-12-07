@@ -1,0 +1,30 @@
+{
+  "pipeline": "## Technika\n\nUjęcia będą **rysowane kodem** w Pythonie jako teatr papierowy na najnowszym silniku długich filmów (gałąź `dune`, `output/szamil-diuna`: `uklad.py`, `render.py`, `scena.py`, `na_zywo.py`, `efekty.py`) — z poprzedniego filmu tylko silnik, dekoracje i lalki własne (Wytyczne 1.33).\n\n- **Zestaw filmu** (do zrobienia po wyborze szkicu, `output/joulupukki/zestaw_jp.py`): kozły w kożuchach na lewą stronę, maski z kory, rogi, witki z sauny; fińska rodzina XIX w. i dzisiejsza; biskup Mikołaj, ojciec i trzy córki, marynarze z Bari; Mikołaj Nasta, żołnierze Unii; wujek Markus; Eleanor Roosevelt i cieśle; Joulupukki; słomiany kozioł z Gävle.\n- **Dekoracje** (trzy podejścia na scenerię): wieś zimą, chata XIX w., Myra, kościół, Ameryka XIX w., dom fiński ok. 1900, Laponia, dzisiejsza Finlandia, Gävle, radio 1927, ulica lat 30., teatr (scena przedzielona, stół krawiecki).\n- **Rytm** (Gemini 2.12, wiążące): film ok. 5:30, cięcie co 3–5 s, żaden kadr bez zmiany dłużej niż ok. 4,5 s, mikro-pętla co 45–60 s.",
+  "method": "## Kolejność pracy\n\n1. Szkice A/B/C: `python3 -I docs/filmy/joulupukki/szkice/buduj_szkice.py` → `python3 -I output/joulupukki/studio_film.py szkice` (etap Szkice ujęć).\n2. Po wyborze: rozpiska `docs/filmy/joulupukki/ujecia/dane.py`, księga `ujecia/ksiega.py`, kontrola ciągłości.\n3. Rysunek po aktach na `uklad.py`, arkusz klatek, kontrola (Wytyczne 3), podgląd na żywo.\n4. Lektor (klon, jedno podejście na kwestię, Whisper), dźwięk (próbka do zgody), `python3 -I scripts/kontrola_filmu.py joulupukki --studio --podglad`.",
+  "files": [
+    {
+      "path": "docs/filmy/joulupukki/KARTA.md",
+      "role": "karta filmu: etapy, popyt, fakty ze źródłami, szkice, opakowanie, prognoza, wyniki"
+    },
+    {
+      "path": "docs/filmy/joulupukki/szkice/buduj_szkice.py",
+      "role": "szkice A–C z kontrolami tempa (konflikt, akcje, dekoracje, cięcia, gagi)"
+    },
+    {
+      "path": "docs/filmy/joulupukki/szkice/SZKICE.md",
+      "role": "porównanie szkiców, mapy tempa, plan scenografii"
+    },
+    {
+      "path": "output/joulupukki/studio_film.py",
+      "role": "projekt Studio: nowy, rozwój (źródła, fakty, warsztat), szkice"
+    },
+    {
+      "path": "docs/filmy/joulupukki/ujecia/dane.py",
+      "role": "rozpiska (szkic B, grzane wino): akty, sceny, ujęcia, kwestie EN; kontrola_rytmu() z zasadą Gemini (≤ 4,5 s bez zmiany)"
+    },
+    {
+      "path": "docs/filmy/joulupukki/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    }
+  ]
+}

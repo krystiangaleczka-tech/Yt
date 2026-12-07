@@ -1,0 +1,270 @@
+{
+ "ameryka": {
+  "42": [
+   "pośpiech: 7.2 syl./s (mediana 3.5) w 0.00 s: „In America, Saint Nicholas became”"
+  ],
+  "7": [
+   "pośpiech: 6.2 syl./s (mediana 3.3) w 0.00 s: „In America, Saint Nicholas became”"
+  ],
+  "123": [
+   "ogon: dźwięk 0.06 s w 7.94 s po ostatnim słowie „chimney.” (koniec 7.74 s)"
+  ]
+ },
+ "b_koniec": {
+  "42": [
+   "ogon: dźwięk 0.12 s w 3.76 s po ostatnim słowie „horns.” (koniec 3.64 s)",
+   "pośpiech: 7.6 syl./s (mediana 3.8) w 0.00 s: „So if someone knocks on”"
+  ],
+  "7": [
+   "ogon: dźwięk 0.06 s w 4.34 s po ostatnim słowie „horns.” (koniec 3.66 s)",
+   "pośpiech: 7.0 syl./s (mediana 4.3) w 0.00 s: „So if someone knocks on”"
+  ],
+  "123": []
+ },
+ "b_nazwa": {
+  "42": [
+   "pośpiech: 6.5 syl./s (mediana 3.8) w 2.02 s: „Its center is still called”",
+   "powtórzenie modelu"
+  ],
+  "7": [
+   "ogon: dźwięk 0.10 s w 6.16 s po ostatnim słowie „goat.” (koniec 6.04 s)",
+   "pośpiech: 6.5 syl./s (mediana 3.7) w 0.00 s: „And I never forgot that”"
+  ],
+  "123": []
+ },
+ "b_prog": {
+  "42": [],
+  "7": [],
+  "123": [
+   "pośpiech: 6.7 syl./s (mediana 4.6) w 0.00 s: „but opened that door a”"
+  ]
+ },
+ "b_pytanie": {
+  "42": [],
+  "7": [
+   "ogon: dźwięk 0.16 s w 3.94 s po ostatnim słowie „year?” (koniec 3.34 s)"
+  ],
+  "123": []
+ },
+ "b_wigilia": {
+  "42": [
+   "ogon: dźwięk 0.12 s w 5.20 s po ostatnim słowie „door.” (koniec 4.90 s)"
+  ],
+  "7": [
+   "ogon: dźwięk 0.06 s w 6.18 s po ostatnim słowie „door.” (koniec 5.96 s)"
+  ],
+  "123": []
+ },
+ "bari": {
+  "42": [],
+  "7": [
+   "ogon: dźwięk 0.08 s w 6.38 s po ostatnim słowie „Italy.” (koniec 5.82 s)"
+  ],
+  "123": []
+ },
+ "drzwi": {
+  "42": [
+   "wtrącenie: dźwięk 0.20 s w 3.94 s w przerwie między „demanding” a „whatever”",
+   "pośpiech: 6.7 syl./s (mediana 4.5) w 4.24 s: „whatever was left of the”"
+  ],
+  "7": [],
+  "123": []
+ },
+ "foto": {
+  "42": [
+   "pośpiech: 6.5 syl./s (mediana 4.4) w 3.40 s: „a few of them anyway.”"
+  ],
+  "7": [
+   "ogon: dźwięk 0.06 s w 4.20 s po ostatnim słowie „anyway.” (koniec 4.10 s)"
+  ],
+  "123": []
+ },
+ "futro": {
+  "42": [],
+  "7": [
+   "pośpiech: 6.2 syl./s (mediana 4.3) w 3.58 s: „a century ago he still”"
+  ],
+  "123": []
+ },
+ "gavle": {
+  "42": [
+   "pośpiech: 6.7 syl./s (mediana 3.4) w 4.76 s: „30 of them have burned”"
+  ],
+  "7": [
+   "pośpiech: 6.3 syl./s (mediana 3.1) w 5.48 s: „of them have burned since”"
+  ],
+  "123": [
+   "pośpiech: 6.7 syl./s (mediana 3.8) w 4.48 s: „30 of them have burned”"
+  ]
+ },
+ "grzeczne": {
+  "42": [
+   "ogon: dźwięk 0.06 s w 5.24 s po ostatnim słowie „here?” (koniec 5.12 s)",
+   "pośpiech: 8.2 syl./s (mediana 4.5) w 3.58 s: „Are there any good children”"
+  ],
+  "7": [
+   "pośpiech: 8.3 syl./s (mediana 4.6) w 3.58 s: „Are there any good children”"
+  ],
+  "123": []
+ },
+ "koniec1": {
+  "42": [],
+  "7": [
+   "pośpiech: 7.1 syl./s (mediana 4.9) w 0.80 s: „goat was destined to become”"
+  ],
+  "123": []
+ },
+ "koniec2": {
+  "42": [
+   "ogon: dźwięk 0.16 s w 6.88 s po ostatnim słowie „coat.” (koniec 6.76 s)"
+  ],
+  "7": [],
+  "123": []
+ },
+ "koniec3": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "korva": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "maska": {
+  "42": [
+   "pośpiech: 6.9 syl./s (mediana 3.8) w 0.00 s: „Nobody was supposed to know”"
+  ],
+  "7": [],
+  "123": [
+   "ogon: dźwięk 0.28 s w 4.32 s po ostatnim słowie „mask.” (koniec 3.82 s)",
+   "pośpiech: 6.9 syl./s (mediana 4.6) w 0.00 s: „Nobody was supposed to know”"
+  ]
+ },
+ "myra": {
+  "42": [],
+  "7": [
+   "pośpiech: 6.2 syl./s (mediana 4.2) w 1.40 s: „bishop named Nicholas lived in”"
+  ],
+  "123": [
+   "ogon: dźwięk 0.08 s w 5.30 s po ostatnim słowie „Turkey.” (koniec 5.18 s)"
+  ]
+ },
+ "nazwa": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "nuutti_dzis": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "oboz": {
+  "42": [],
+  "7": [],
+  "123": [
+   "pośpiech: 6.4 syl./s (mediana 4.0) w 6.14 s: „over the years made him”"
+  ]
+ },
+ "ojciec": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "policzek": {
+  "42": [],
+  "7": [
+   "ogon: dźwięk 0.20 s w 5.42 s po ostatnim słowie „council” (koniec 5.30 s)",
+   "pośpiech: 8.1 syl./s (mediana 4.5) w 4.04 s: „the middle of a church”"
+  ],
+  "123": [
+   "ogon: dźwięk 0.16 s w 5.72 s po ostatnim słowie „council” (koniec 5.60 s)",
+   "pośpiech: 7.0 syl./s (mediana 4.5) w 4.24 s: „the middle of a church”"
+  ]
+ },
+ "ponczochy": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "psoty": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "puk": {
+  "42": [
+   "pośpiech: 6.6 syl./s (mediana 4.1) w 4.76 s: „He walks up to the”"
+  ],
+  "7": [],
+  "123": [
+   "pośpiech: 6.8 syl./s (mediana 4.4) w 4.42 s: „walks up to the house”"
+  ]
+ },
+ "roosevelt": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "stol": {
+  "42": [
+   "pośpiech: 7.1 syl./s (mediana 4.9) w 3.94 s: „at the bottom of the”"
+  ],
+  "7": [
+   "pośpiech: 7.7 syl./s (mediana 4.9) w 3.78 s: „at the bottom of the”"
+  ],
+  "123": [
+   "pośpiech: 7.0 syl./s (mediana 4.7) w 4.34 s: „at the bottom of the”"
+  ]
+ },
+ "stroj": {
+  "42": [
+   "pośpiech: 7.8 syl./s (mediana 4.1) w 5.10 s: „and sometimes a sauna whisk”"
+  ],
+  "7": [],
+  "123": [
+   "pośpiech: 7.5 syl./s (mediana 4.9) w 0.00 s: „They wore fur coats inside”"
+  ]
+ },
+ "tytul": {
+  "42": [
+   "ogon: dźwięk 0.60 s w 2.32 s po ostatnim słowie „presence.” (koniec 1.92 s)"
+  ],
+  "7": [],
+  "123": [
+   "ogon: dźwięk 0.16 s w 2.04 s po ostatnim słowie „presents.” (koniec 1.44 s)"
+  ]
+ },
+ "wies": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "wioska": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "zap_stroj": {
+  "42": [
+   "pośpiech: 8.0 syl./s (mediana 4.1) w 2.78 s: „The first one who knocked”"
+  ],
+  "7": [
+   "pośpiech: 7.0 syl./s (mediana 4.1) w 2.84 s: „The first one who knocked”"
+  ],
+  "123": [
+   "pośpiech: 6.6 syl./s (mediana 3.8) w 3.04 s: „The first one who knocked”"
+  ]
+ },
+ "zderzenie": {
+  "42": [],
+  "7": [],
+  "123": []
+ },
+ "zloto": {
+  "42": [],
+  "7": [],
+  "123": []
+ }
+}

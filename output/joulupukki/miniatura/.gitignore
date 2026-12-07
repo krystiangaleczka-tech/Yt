@@ -1,0 +1,9 @@
+# W repo zostają tylko miniaturki do wgrania (A, B, C — 4K z wyglądem Fujifilm i 1080p jpg); resztę rysuje miniatura.py
+*
+!.gitignore
+!miniatura_A_4k_fuji.png
+!miniatura_B_4k_fuji.png
+!miniatura_C_4k_fuji.png
+!miniatura_A_1080p.jpg
+!miniatura_B_1080p.jpg
+!miniatura_C_1080p.jpg

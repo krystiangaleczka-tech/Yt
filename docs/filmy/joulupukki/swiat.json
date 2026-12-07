@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 45,
+    "maxSeconds": 120,
+    "maxVoiceShare": 0.85
+  },
+  "places": [
+    {
+      "id": "teatr",
+      "name": "Teatr papierowy",
+      "note": "Rama teatru; scena przedzielona w pół (Myra | śnieg) w akcie II; kurtyny aktów z pytaniami.",
+      "connects": [
+        "dom_dzis",
+        "wies"
+      ]
+    },
+    {
+      "id": "dom_dzis",
+      "name": "Dzisiejszy fiński dom w Wigilię",
+      "note": "Pokój z choinką, stół z garnkiem grzanego wina, drzwi wejściowe; z zewnątrz świeczki w oknach i zamieć. Te same drzwi w haku i w puencie.",
+      "connects": [
+        "wies"
+      ]
+    },
+    {
+      "id": "wies",
+      "name": "Fińska wieś, XIX w.",
+      "note": "Droga o zmierzchu, obora przy latarni, chata z drzwiami i latarnią, izba ze stołem, beczką i dzbanem (bez kufli — D2), podwórze z drwami i saniami, zamarznięte jezioro z zorzą.",
+      "connects": [
+        "dom_dzis"
+      ]
+    },
+    {
+      "id": "myra",
+      "name": "Myra, IV w.",
+      "note": "Port w słońcu, nocna uliczka z domem ubogiego ojca, wnętrze z paleniskiem i pończochami, kościół z sarkofagiem nocą."
+    },
+    {
+      "id": "sobor",
+      "name": "Sala soboru",
+      "note": "Ławy biskupów, kolumny (legenda o policzku)."
+    },
+    {
+      "id": "ameryka",
+      "name": "Ameryka XIX w.",
+      "note": "Dachy Nowego Jorku z kominami nocą, obóz Unii w śniegu (Nast przy desce)."
+    },
+    {
+      "id": "ulica30",
+      "name": "Miasto lat 30.",
+      "note": "Ulica z plakatami Mikołaja i tramwajem — bez znaków towarowych."
+    },
+    {
+      "id": "dom1900",
+      "name": "Finlandia ok. 1900–1920",
+      "note": "Sala szkolna z zabawą gwiazdkową (ok. 1920)."
+    },
+    {
+      "id": "laponia",
+      "name": "Laponia",
+      "note": "Fjeldy z Korvatunturi w kształcie ucha (dzień — radio 1927 zjeżdża nad nie na nitce; zmierzch), koło podbiegunowe latem 1950 (budowa chaty), wioska Mikołaja zimą nocą z pocztą."
+    },
+    {
+      "id": "ulica_dzis",
+      "name": "Ulica w zachodniej Finlandii, 13 stycznia",
+      "note": "Dzień, domy z drzwiami, dzieci w rogach."
+    },
+    {
+      "id": "gavle",
+      "name": "Gävle, Szwecja",
+      "note": "Plac nocą, olbrzymi kozioł ze słomy z czerwonymi wstążkami."
+    }
+  ],
+  "characters": [
+    {
+      "id": "koziol",
+      "name": "the goat (nuuttipukki)",
+      "aliases": [
+        "goat",
+        "goats",
+        "Joulupukki"
+      ],
+      "role": "przebrany za kozła młody mężczyzna z XIX w.; w haku wchodzi w dzisiejszy dom",
+      "look": "kożuch na lewą stronę, maska z kory brzozowej, rogi, czasem witka z sauny jako ogon; kij do walenia w drzwi",
+      "namedIn": [
+        "d*"
+      ],
+      "joins": "d01_02~horns"
+    },
+    {
+      "id": "koziol2",
+      "name": "drugi i trzeci kozioł",
+      "role": "kompani: wysoki i najmniejszy (rogi założone tyłem — gag)",
+      "look": "jak kozioł, inne sylwetki i maski (Wytyczne 1.6)"
+    },
+    {
+      "id": "rodzina_dzis",
+      "name": "dzisiejsza fińska rodzina",
+      "role": "dziewczynka (otwiera drzwi), chłopiec, mama, tata",
+      "look": "swetry w nordyckie wzory, tata z miotłą w haku; w puencie ta sama rodzina"
+    },
+    {
+      "id": "gospodarz",
+      "name": "gospodarz i gospodyni XIX w.",
+      "role": "otwierają kozłom, gonią je miotłą; gospodarz rozpoznaje sąsiada pod maską (MATTI?!)",
+      "look": "lniane koszule, kamizelka, chusta"
+    },
+    {
+      "id": "mikolaj",
+      "name": "Nicholas of Myra",
+      "aliases": [
+        "Nicholas",
+        "Saint Nicholas",
+        "bishop"
+      ],
+      "role": "biskup Miry w IV w.",
+      "look": "mitra, ornat, pastorał, siwa broda",
+      "namedIn": [
+        "d*"
+      ],
+      "joins": "d02_01~Nicholas"
+    },
+    {
+      "id": "ojciec",
+      "name": "ubogi ojciec i trzy córki",
+      "role": "legenda o posagu",
+      "look": "łatana tunika; trzy córki różnego wzrostu"
+    },
+    {
+      "id": "marynarze",
+      "name": "sailors from Bari",
+      "role": "zabierają kości (1087)",
+      "look": "czerwone czapki, worki, łódź"
+    },
+    {
+      "id": "santa_us",
+      "name": "Santa Claus (American)",
+      "aliases": [
+        "Santa",
+        "Santa Claus"
+      ],
+      "role": "Mikołaj z wiersza, Nasta i reklam",
+      "look": "biskup jednym szarpnięciem przełącza się na czerwony płaszcz („became Santa Claus”, skrót aktu III); u Nasta pękatszy i weselszy",
+      "namedIn": [
+        "d*"
+      ]
+    },
+    {
+      "id": "nast",
+      "name": "Thomas Nast",
+      "role": "rysownik Harper's Weekly",
+      "look": "wąsy, kamizelka, deska kreślarska",
+      "joins": "d03_02~Thomas Nast"
+    },
+    {
+      "id": "markus",
+      "name": "Uncle Markus",
+      "aliases": [
+        "Markus Rautio"
+      ],
+      "role": "prowadzący radiową godzinę dla dzieci (1927)",
+      "look": "okulary, muszka, mikrofon",
+      "joins": "d03_04~Uncle Markus"
+    },
+    {
+      "id": "eleanor",
+      "name": "Eleanor Roosevelt",
+      "role": "gość na kole podbiegunowym 1950",
+      "look": "płaszcz, kapelusz z rondem, sznur pereł",
+      "joins": "d04_01~Eleanor Roosevelt"
+    },
+    {
+      "id": "joulupukki",
+      "name": "Joulupukki",
+      "role": "dzisiejszy fiński Mikołaj",
+      "look": "czerwony płaszcz z futrem, worek, laska; pod czapką dwa małe rogi (tylko w puencie)",
+      "namedIn": [
+        "d*"
+      ]
+    },
+    {
+      "id": "dzieci_kozly",
+      "name": "dzieci-kozły 13 stycznia",
+      "role": "dzisiejsi nuuttipukki",
+      "look": "papierowe rogi, kożuszki"
+    }
+  ],
+  "props": [
+    {
+      "id": "garnek",
+      "name": "Garnek grzanego wina",
+      "place": "dom_dzis",
+      "seeded": "d00_11~garnek grzanego wina",
+      "uses": [
+        "d01_02~garnka grzanego wina",
+        "d01_03~grzane wino",
+        "d01_04~garnkiem"
+      ]
+    },
+    {
+      "id": "maska",
+      "name": "Maska z kory brzozowej",
+      "owner": "the goat",
+      "seeded": "d01_02~masce z kory",
+      "uses": [
+        "d01_06~birch bark",
+        "d01_10~maska z kory",
+        "d01_11~zasłania twarz"
+      ]
+    },
+    {
+      "id": "beczka",
+      "name": "Beczka i dzban",
+      "place": "wies",
+      "seeded": "d01_08~dzban",
+      "uses": [
+        "d01_08~beczkę"
+      ]
+    },
+    {
+      "id": "sakiewka",
+      "name": "Sakiewki ze złotem",
+      "owner": "Nicholas",
+      "seeded": "d02_03~gold",
+      "uses": [
+        "d02_04~sakiewka",
+        "d02_07~sakiewka"
+      ]
+    },
+    {
+      "id": "worek",
+      "name": "Worek z prezentami",
+      "seeded": "d03_03~worek",
+      "uses": [
+        "d04_06~workiem"
+      ]
+    },
+    {
+      "id": "tabliczka",
+      "name": "Tabliczka JOULUPUKKI",
+      "seeded": "d01_03~JOULUPUKKI",
+      "uses": [
+        "d04_07~JOULUPUKKI"
+      ]
+    }
+  ],
+  "resources": [],
+  "rules": [],
+  "events": [],
+  "threads": [
+    {
+      "id": "pukanie",
+      "title": "Puk, puk — te same drzwi",
+      "setup": [
+        "d01_01~knocks"
+      ],
+      "clues": [
+        "d01_07~pounding",
+        "d02_07~door"
+      ],
+      "payoff": [
+        "d04_05~knocks",
+        "d04_08~knocks"
+      ],
+      "note": "Klamra filmu (szkic B): pukanie w Wigilię w haku, kozły walące w drzwi, święty przez okno a kozioł przez drzwi, Joulupukki puka do tych samych drzwi w puencie."
+    },
+    {
+      "id": "pytanie",
+      "title": "Jak chciwy kozioł stał się najmilszym gościem roku",
+      "setup": [
+        "d01_04~kindest visitor"
+      ],
+      "clues": [
+        "d01_12~gift-giver",
+        "d03_03~giving"
+      ],
+      "payoff": [
+        "d04_07~Christmas goat"
+      ]
+    },
+    {
+      "id": "nazwa",
+      "title": "Imię, które wciąż znaczy kozioł",
+      "setup": [
+        "d01_03~Joulupukki"
+      ],
+      "clues": [
+        "d03_05~goat"
+      ],
+      "payoff": [
+        "d04_07~Christmas goat"
+      ]
+    },
+    {
+      "id": "okno",
+      "title": "Święty przez okno",
+      "setup": [
+        "d02_03~window"
+      ],
+      "clues": [
+        "d02_04~przez okno"
+      ],
+      "payoff": [
+        "d02_07~window"
+      ]
+    },
+    {
+      "id": "wino",
+      "title": "Grzane wino bez alkoholu — „he's driving the sleigh” (gag powracający, D2, D6)",
+      "setup": [
+        "d01_02~ALCOHOL-FREE"
+      ],
+      "clues": [
+        "d01_04~DRIVING THE SLEIGH",
+        "d03_04~MULLED WINE",
+        "d04_03~glögi"
+      ],
+      "payoff": [
+        "d04_07~ALCOHOL-FREE"
+      ]
+    },
+    {
+      "id": "rogi",
+      "title": "Rogi pod czapką",
+      "setup": [
+        "d03_05~cień ma rogi"
+      ],
+      "clues": [
+        "d04_05~cień z rogami"
+      ],
+      "payoff": [
+        "d04_08~horns"
+      ]
+    }
+  ],
+  "spoilers": [
+    {
+      "pattern": "Korvatunturi",
+      "notBefore": "d03_04~Korvatunturi",
+      "why": "Adres Mikołaja pada dopiero przy radiu 1927."
+    },
+    {
+      "pattern": "Roosevelt",
+      "notBefore": "d04_01~Roosevelt",
+      "why": "Wizyta 1950 otwiera akt IV."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "at": "2026-12-02",
+      "by": "reżyser",
+      "text": "Szkic B „Puk, puk”. Reżyser: „Ja bym wziął B a te piwo zamienił na grzane wino” — po ocenie Gemini: „Najlepiej wypada B (ewentualnie z krótkim nawiązaniem do Gävle jako jednego z przykładów, jeśli nie rozciągnie to startu)”. Gävle zostaje jako jedno ujęcie w akcie IV, nie na starcie."
+    },
+    {
+      "id": "D2",
+      "at": "2026-12-02",
+      "by": "reżyser i wykonawca",
+      "text": "Grzane wino zamiast piwa: w scenach dzisiejszych (hak w dzisiejszym domu, gagi „MULLED WINE!”, dziecięce glögi 13 stycznia, miniatura). W kwestiach o XIX w. lektor mówi „something to drink”, a na obrazie z XIX w. są dzban i beczka: źródła mówią o osadzie piwa (Public Domain Review), a glögi przyszło do Finlandii ok. 1900 i stało się zwyczajem w każdym domu dopiero w latach 60.–70. (Wikipedia: Glögg) — grzane wino w 1800 r. byłoby nieprawdą."
+    },
+    {
+      "id": "D3",
+      "at": "2026-12-02",
+      "by": "Gemini (wiążące)",
+      "text": "Film ok. 5:30 (test krótszego filmu, Metoda — eksperyment 4), cięcie co 3–5 s, żaden kadr bez zmiany dłużej niż ok. 4–5 s, pętla co 45–60 s; zdjęcie z 1928 jako ostry akcent 1–2 s, „nie rozbijać nimi spójności papierowego teatrzyku”."
+    },
+    {
+      "id": "D4",
+      "at": "2026-12-02",
+      "by": "wykonawca",
+      "text": "Fakty: bez „bił kijem” (żadne źródło), „from the mid-1800s on… probably much older” zamiast „centuries ago”, czerwony płaszcz od Nasta (reklamy z 1931 go tylko utrwaliły — bez nazwy marki w obrazie), bez „pogański”. Legendy mówione jako legendy: złoto przez okno („Legend says”), pończochy („In later retellings”), policzek („much later legend”). Gävle 2005 — tylko liczby (30 spalonych od 1966), bez strojów podpalaczy."
+    },
+    {
+      "id": "D6",
+      "at": "2026-12-03",
+      "by": "reżyser",
+      "text": "„Bezalkoholowe, bo prowadzi sanie”: garnek glögi ma etykietę ALCOHOL-FREE (hak), kozły odjeżdżają saniami z tabliczką „HE'S DRIVING THE SLEIGH!”, a w puencie mama podaje Joulupukkiemu kubek glögi z tą samą etykietą. Do tego: „zrób dużo tych assetów, żeby się nie tak nie powtarzały” — każde pukanie to inny dom, gospodarz i kozły (pięć różnych kozłów trupy), zdjęcie z 1928 na dziennym podwórzu z innymi kozłami."
+    },
+    {
+      "id": "D7",
+      "at": "2026-12-03",
+      "by": "reżyser",
+      "text": "Analiza Gemini próbek aktów II–IV (wiążąca, reżyser: „wykonaj te analizy jego”): akt III z ośmiu scenek do trzech skoków — Ameryka (ameryka + Nast z rysunkiem i pękatym Mikołajem; drukarnia wcielona w obóz), Finlandia (futro: kozioł zamienia branie na dawanie, ale straszy; fin_zmiana wcielona), Laponia (korva: radio 1927 zjeżdża nad fjeldy; radio wcielone); przejścia aktów bez kurtyny i planszy z pytaniem — twarde cięcie na pierwsze ujęcie aktu bez budowy dekoracji; akty II–IV bez martwych sekund (pauza po kwestii 1,0 s, zmiana w kadrze co ≤ 3,5 s); jedna tabliczka naraz w pokoju i w „nazwa”; gag dzieci-kozłów bez tabliczki. Film 5:39 → 5:03. Uwaga kontroli „akt 3 trwa 52 s, poza 55–120 s” (waga 2) jest świadoma: akt III ma być krótki (Gemini: trzy mocne skoki zamiast rozdrabniania)."
+    },
+    {
+      "id": "D5",
+      "at": "2026-12-02",
+      "by": "wykonawca",
+      "text": "Uwaga kontroli „lektor w 100% ujęć” (waga 1) jest świadoma: cisza mieszka w pauzie po kwestii i w gagu, a nie w osobnych wstawkach bez słów (Wytyczne 1.9, reżyser 28.11 o „Imamie” D: „trzy ujęcia długie, nagle jedno pół sekundy”); bez słów są tylko zapowiedź i kurtyna."
+    }
+  ]
+}
