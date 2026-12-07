@@ -110,8 +110,13 @@ def _enhance(src, dst, lambd):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     wav, sr = torchaudio.load(str(src))
     mono, parts = wav.mean(0), []
-    for i in range(0, len(mono), 8 * sr):
-        out, out_sr = enhance(mono[i:i + 8 * sr], sr, device, nfe=32, solver="midpoint", lambd=lambd, tau=0.5,
+    # granice kawałków co 8 s; ogon krótszy niż 1 s dokleja się do poprzedniego kawałka (Litwa 1.12.2026: nagranie 8,0 s
+    # dało ostatni kawałek z 445 próbek i STFT resemble-enhance się wywróciło)
+    granice = list(range(0, len(mono), 8 * sr)) + [len(mono)]
+    if len(granice) > 2 and granice[-1] - granice[-2] < sr:
+        del granice[-2]
+    for i, j in zip(granice, granice[1:]):
+        out, out_sr = enhance(mono[i:j], sr, device, nfe=32, solver="midpoint", lambd=lambd, tau=0.5,
                               run_dir=run_dir)
         parts.append(out.cpu())
     torchaudio.save(str(dst), torch.cat(parts).unsqueeze(0), out_sr)

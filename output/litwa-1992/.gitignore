@@ -1,0 +1,7 @@
+# lokalne: logi nagrań lektora, próbki dla reżysera, render końcowy (listy klatek), stan wgrań do Studio
+*.log
+probki/
+render_1080/
+build/
+arkusz*.png
+studio.json

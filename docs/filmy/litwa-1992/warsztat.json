@@ -1,0 +1,34 @@
+{
+  "pipeline": "## Technika\n\nShorts **rysowany kodem** w Pythonie jako teatr papierowy w pionie (720 × 1280 geometria), na silniku Shortsa „Zjednoczenie Włoch” (gałąź zjednoczenie-wloch): `output/litwa-1992/papier.py`, `mapa_lt.py` (mapa z lotem), `zestaw_lt.py` (rama, lalki, dekoracje, koszulki tie-dye, znaki), `scena_lt.py` (kamera, lalki z ustami w mowie, znaki „à la After Effects”), `ujecia.py` (`s_<klucz>`), `render.py` (przejścia, zimne otwarcie, arkusz, klipy, próbka, całość), `efekty_lt.py` (muzyka i efekty), `lektor_en.py` (klon), `slowa.py` (znaczniki słów).",
+  "method": "## Kolejność pracy\n\n1. Karta `docs/filmy/litwa-1992/KARTA.md`, rozpiska `ujecia/dane.py`, księga `ksiega.py`.\n2. Lektor: `lektor_en.py` (klon, ziarno 42), obróbka `TEATR_TEMPO=1.14 PAUZY_SKALA=0.6`, Whisper `slowa.py`.\n3. Próbka otwarć: `render.py klipy 1,2 probki/otwarcia`, `studio_lt.py klipy probki/otwarcia`, `studio_lt.py lektor`.\n4. Po wyborze (dane.WYBOR): rysunek całości, `render.py arkusz`, `render.py calosc probki/litwa_calosc.mp4`.\n5. Dźwięk: `efekty_lt.py` (nowe brzmienie — próbka do zgody reżysera).\n6. Studio: `studio_lt.py nowy|rozwoj|plan|klipy|lektor|dzwiek`.",
+  "files": [
+    {
+      "path": "docs/filmy/litwa-1992/KARTA.md",
+      "role": "karta Shortsa"
+    },
+    {
+      "path": "docs/filmy/litwa-1992/ujecia/dane.py",
+      "role": "rozpiska: 10 ujęć + drugie otwarcie, kwestie EN, przejścia, kontrola_rytmu()"
+    },
+    {
+      "path": "docs/filmy/litwa-1992/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "output/litwa-1992/ujecia.py",
+      "role": "ujęcia s_<klucz>"
+    },
+    {
+      "path": "output/litwa-1992/zestaw_lt.py",
+      "role": "rama, lalki, dekoracje, koszulki tie-dye"
+    },
+    {
+      "path": "output/litwa-1992/render.py",
+      "role": "przejścia, zimne otwarcie, arkusz, klipy, próbka, całość"
+    },
+    {
+      "path": "output/litwa-1992/studio_lt.py",
+      "role": "projekt, plan, klipy, lektor i dźwięk do Studio"
+    }
+  ]
+}

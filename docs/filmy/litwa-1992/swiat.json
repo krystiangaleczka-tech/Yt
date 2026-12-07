@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 45,
+    "maxSeconds": 60,
+    "maxVoiceShare": 0.92
+  },
+  "places": [
+    {
+      "id": "hala_podium",
+      "name": "Palau Sant Jordi, Barcelona — podium, 8 sierpnia 1992",
+      "note": "Granatowe tło hali, trybuny z rzędami papierowych główek i flagami, reflektory z góry, szarfa „BARCELONA 1992”, trzy maszty flag (USA, Chorwacja, Litwa), podium 2–1–3. Pierwsze i ostatnie ujęcie (klamra).",
+      "connects": [
+        "mapa",
+        "hala_boisko"
+      ]
+    },
+    {
+      "id": "scena_b",
+      "name": "Ciemna scena z jednym reflektorem (otwarcie B)",
+      "note": "Tylko w otwarciu B: Sabonis z medalami."
+    },
+    {
+      "id": "mapa",
+      "name": "Papierowa mapa Europy Wschodniej, 1990",
+      "note": "ZSRR jako jeden czerwony arkusz, Litwa nad Bałtykiem odrywa się i zmienia barwę na żółto-zielono-czerwoną; Moskwa, szlaban blokady."
+    },
+    {
+      "id": "ulica_sf",
+      "name": "Stroma ulica San Francisco, zima 1991/92",
+      "note": "Kolorowe wiktoriańskie domy, Golden Gate we mgle, tramwaj linowy.",
+      "connects": [
+        "garaz"
+      ]
+    },
+    {
+      "id": "garaz",
+      "name": "Garaż, w którym próbują Grateful Dead",
+      "note": "Brama rolowana, w środku perkusja, wzmacniacze, kolorowe światła; dwa podejścia: brama z ulicy i wnętrze z bliska (czek)."
+    },
+    {
+      "id": "stragan",
+      "name": "Stragan pod halą w Barcelonie, lipiec–sierpień 1992",
+      "note": "Sznurek z koszulkami tie-dye, kibice, palmy, Sagrada Família w tle."
+    },
+    {
+      "id": "hala_boisko",
+      "name": "Palau Sant Jordi — boisko z boku",
+      "note": "Drugie podejście do hali: kosz, tablica wyników, ławki, trybuny; półfinał (dzień) i mecz o brąz (wieczór, mocniejsze światło)."
+    }
+  ],
+  "characters": [
+    {
+      "id": "litwini",
+      "name": "Lithuanian team (Sabonis, Marčiulionis, Kurtinaitis i inni)",
+      "role": "drużyna Litwy 1992, brąz",
+      "look": "szarozielone dresy zapinane pod szyję; pod spodem koszulki tie-dye w żółci, zieleni i czerwieni z kościotrupem",
+      "namedIn": [
+        "d01_01",
+        "d01_03",
+        "d01_07",
+        "d01_10"
+      ]
+    },
+    {
+      "id": "sabonis",
+      "name": "Arvydas Sabonis",
+      "role": "środkowy, 2,20 m; złoto z ZSRR w 1988, brąz z Litwą w 1992",
+      "look": "najwyższa lalka, krótkie jasne włosy; czerwony dres CCCP (B), tie-dye",
+      "namedIn": [
+        "d01_02"
+      ]
+    },
+    {
+      "id": "marciulionis",
+      "name": "Šarūnas Marčiulionis",
+      "role": "gwiazda NBA (Golden State Warriors), zbiera pieniądze na wyjazd",
+      "look": "wysoki, ciemne włosy, dres „LITHUANIA”, teczka",
+      "namedIn": [
+        "d01_04"
+      ]
+    },
+    {
+      "id": "dead",
+      "name": "Grateful Dead",
+      "role": "zespół rockowy z San Francisco: czek 5000 dolarów i prawo do sprzedaży koszulek",
+      "look": "czterech muzyków: długie włosy, broda, gitary, perkusja — bez podobizn konkretnych osób",
+      "namedIn": [
+        "d01_01",
+        "d01_05",
+        "d01_11"
+      ]
+    },
+    {
+      "id": "dream_team",
+      "name": "USA Dream Team",
+      "role": "złoto 1992; półfinał 127:76",
+      "look": "ogromni, granatowe dresy na podium, białe stroje na boisku — bez podobizn konkretnych graczy",
+      "namedIn": [
+        "d01_08"
+      ]
+    },
+    {
+      "id": "chorwaci",
+      "name": "Croatian team",
+      "role": "srebro 1992 (tylko na podium)",
+      "look": "czerwone dresy z szachownicą"
+    },
+    {
+      "id": "unified",
+      "name": "Unified Team",
+      "role": "reszta drużyny ZSRR w 1992; czterech graczy ze złotej drużyny 1988 (Volkov, Tikhonenko, Miglinieks, Belostenny)",
+      "look": "czerwone stroje „UNIFIED TEAM”",
+      "namedIn": [
+        "d01_09"
+      ]
+    },
+    {
+      "id": "kibice",
+      "name": "Fans in Barcelona",
+      "role": "kupują koszulki",
+      "look": "różne kraje, flagi USA, Hiszpanii, Niemiec"
+    }
+  ],
+  "props": [
+    {
+      "id": "dresy",
+      "name": "Kurtki dresów Litwinów",
+      "place": "hala_podium",
+      "seeded": "d01_01~zapiętych",
+      "uses": [
+        "d01_01~zrywają kurtki"
+      ]
+    },
+    {
+      "id": "koszulki",
+      "name": "Koszulki tie-dye z kościotrupem",
+      "seeded": "d01_06~sell its shirts",
+      "uses": [
+        "d01_07~Tie-dye",
+        "d01_11~tie-dye"
+      ]
+    },
+    {
+      "id": "medal",
+      "name": "Brązowy medal",
+      "seeded": "d01_01~bronze",
+      "uses": [
+        "d01_09~medal",
+        "d01_11~medals"
+      ]
+    },
+    {
+      "id": "czek",
+      "name": "Czek na 5000 dolarów",
+      "place": "garaz",
+      "seeded": "d01_06~check"
+    },
+    {
+      "id": "tablica",
+      "name": "Tablica wyników",
+      "place": "hala_boisko",
+      "seeded": "d01_08~127–76",
+      "uses": [
+        "d01_10~82–78"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "kasa",
+      "name": "Pieniądze drużyny",
+      "note": "$0 po blokadzie → czek i koszulki",
+      "from": "d01_03~broke",
+      "to": "d01_06~check"
+    }
+  ],
+  "rules": [
+    {
+      "id": "barwy",
+      "name": "Barwy stron",
+      "from": "d01_01",
+      "to": "d01_11",
+      "note": "Litwa: żółty (253,185,19), zielony (0,106,68), czerwony (193,39,45) — flaga i tie-dye; ZSRR i Drużyna Zjednoczona: czerwień ze złotem; USA: granat i biel; Chorwacja: czerwień z szachownicą."
+    }
+  ],
+  "events": [],
+  "threads": [
+    {
+      "id": "koszulki",
+      "title": "Dlaczego tie-dye na podium?",
+      "setup": [
+        "d01_01~dressed"
+      ],
+      "clues": [
+        "d01_06~sell its shirts",
+        "d01_07~skeleton"
+      ],
+      "payoff": [
+        "d01_11~That's why"
+      ],
+      "note": "Klamra Shortsa: pierwsze i ostatnie ujęcie to to samo podium."
+    },
+    {
+      "id": "koledzy",
+      "title": "Dawni koledzy z ZSRR",
+      "setup": [
+        "d01_02~Soviet Union"
+      ],
+      "payoff": [
+        "d01_09~four of their old",
+        "d01_10~won"
+      ]
+    }
+  ],
+  "spoilers": [],
+  "decisions": [
+    {
+      "id": "L1",
+      "at": "2026-12-01",
+      "by": "reżyser",
+      "text": "„/short-tematy … Wybierz najlepszy · /short-nowy …” — wybór z siedmiu kandydatów należał do wykonawcy: Litwa 1992 (popyt 2,3 mln / 252 tys. / 134 tys., 0 Shortsów w tym tygodniu; docs/shortsy/kandydaci_2026-12-01.md)."
+    },
+    {
+      "id": "L2",
+      "at": "2026-12-01",
+      "by": "wykonawca",
+      "text": "Fakty: niepodległość 11.03.1990; blokada 18.04–2.07.1990; czek 5000 dolarów i prawo do sprzedaży koszulek (NBC 2012 za Snopes) — większość zysków z koszulek poszła na Atlantę 1996, więc lektor nie mówi „paid for the trip”; koszulki Grega Speirsa (sporne autorstwo — bez nazwiska w kwestii); ok. 20 000 sprzedanych w pierwszym tygodniu (McNally, 1992); półfinał 127:76; mecz o brąz 8.08.1992, 82:78 z Drużyną Zjednoczoną, w której grali Volkov, Tikhonenko, Miglinieks i Belostenny ze złotej drużyny ZSRR 1988; medale odebrane w tie-dye."
+    },
+    {
+      "id": "L3",
+      "at": "2026-12-01",
+      "by": "wykonawca",
+      "text": "Próbka otwarć (Podręcznik 12, etap 5): A „podium_a” (typ A, polecane) i B „podium_b” (typ B) stoją w rozpisce jedno po drugim do wyboru reżysera; potem zostaje jedno (dane.WYBOR), a ostatnia kwestia dostaje klamrę z wybranym (dane.KONIEC). Postacie realne bez podobizn (Dream Team, muzycy) — sylwetki i stroje, podpisy tylko przy Litwinach."
+    }
+  ]
+}
