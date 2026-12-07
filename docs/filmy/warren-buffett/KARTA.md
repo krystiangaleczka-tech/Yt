@@ -181,10 +181,13 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
   się lepiej ogladal”. „Dobrze się oglądał” to w jego słowach wyświetlenia (o Shortsie z Szamilem: „mega dobrze się oglądał,
   bo tam prawie 1000 wyświetleń było”), więc najpierw liczy się, kto przyjdzie (opakowanie), potem — kto zostanie. Wybrany
   **B · Dom**:
-  1. **Dom ma widzów, ósemka ma ich mniej** (wyszukiwarka YouTube, 7.12 wieczorem). Długie filmy o domu za $31 500 z ostatnich
-     dni: FORGOTTEN EMPIRES 2,73 mln (4 dni), Golden Age Money 35 tys. (5 dni), khiet van 32,9 tys. (1 dzień), Eric Stanley
-     14,7 tys. (2 tygodnie), Cinematic Legacy 8,8 tys. w 4 godziny — pięć z ośmiu ponad 8 tys. Długie o ósemce i 200 mld:
-     z trzynastu jeden ponad 5 tys. (Clive Thompson 40,9 tys.), jeden 3,2 tys. (sprzed miesiąca), reszta 2–107. Najbliższy
+  1. **Dom: większość filmów ma widzów; ósemka: jeden hit i prawie zera** (wyszukiwarka YouTube 7.12 wieczorem, ta sama próba
+     dla obu: sortowanie po dacie, ten tydzień, filmy od 3 min, bez telewizji; subskrypcje odczytane z kanałów). Dom: 24 filmy
+     twórców, mediana 810 wyświetleń, 11 ponad 1 tys.; z 13 kanałów poniżej 10 tys. subskrypcji 6 ponad 1 tys. (khiet van
+     33 tys. przy 315 subskrypcjach, Golden Age Money 35 tys. przy 533, Unseen Luxury 16 tys. przy 208); hit FORGOTTEN EMPIRES
+     2,73 mln. Ósemka i 200 mld: 51 filmów, mediana 9, ponad 1 tys. tylko Clive Thompson (40,9 tys. przy 164 tys. subskrypcji);
+     z 39 kanałów poniżej 10 tys. subskrypcji żaden; Business Hook przy 164 tys. subskrypcji — 223. Kopie tytułu hitu
+     („Inside the $31,500 Home…”, część sprzed kilku godzin): 8–851, więc tytułu hitu nie powtarzamy. Najbliższy
      wzór: Atlas Napkin „…Full Life Story of the World's Most Frugal Billionaire” (472 tys. przy 2,3 tys. subskrypcji) — całe
      życie opowiedziane przez skromność, czyli kąt B.
   2. **Retencja B spełnia Metodę:** pierwszy konflikt 0:10,6, 7 akcji przed 3:00, najdłużej 56 s bez akcji (limit 75 s). A ma
