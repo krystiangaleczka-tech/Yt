@@ -1,0 +1,30 @@
+{
+  "pipeline": "## Technika\n\nUjęcia będą **rysowane kodem** w Pythonie jako teatr papierowy na najnowszym silniku długich filmów (jak Joulupukki: gałąź `dune`, `output/szamil-diuna`: `uklad.py`, `render.py`, `scena.py`, `na_zywo.py`, `efekty.py`; do potwierdzenia po wyborze szkicu) — z poprzedniego filmu tylko silnik, dekoracje i lalki własne (Wytyczne 1.33).\n\n- **Zestaw filmu** (po wyborze szkicu): Buffett w pięciu wersjach wieku (W1 chłopiec, W2 student, W3 młody inwestor, W4 dojrzały, W5 starszy pan); Graham, Munger, Stanton, pani B na wózku, Abel; woźny, makler, fryzjer, rekruter z Chicago; rekwizyty: moneta z wyciętą ósemką i dłuto, koperta, butelki z czerwonym kapslem (bez logo), flipper, beczka z monetami, wózek sklepowy, sweter na krześle.\n- **Dekoracje** (trzy podejścia na scenerię): Omaha w dzieciństwie, Waszyngton 1943–1951, uczelnie, GEICO i gazeta, Omaha — początki, dom przy Farnam Street, przędzalnia w New Bedford, firmy Berkshire, pani B, gabinet w Omaha, zgromadzenie akcjonariuszy, krach 2008, teatr i zima.\n- **Rytm** (Gemini 3.12, wiążące): pauza po kwestii 1,0 s, żaden kadr bez nowej rzeczy dłużej niż 3,5 s, ujęcia dłuższe niż 6 s z cięciem na inny plan, jedna tabliczka naraz; film ok. 7:15 (reżyser 7.12.2026: „zróbmy to w 7 minut z hakiem”).\n- **Obraz**: bez logo i firmowych krojów (Coca-Cola, McDonald's, GEICO, Forbes, Washington Post) — nazwy zwykłymi literami teatru; prawdziwe osoby jako papierowe lalki, bez zdjęć.",
+  "method": "## Kolejność pracy\n\n1. Szkice A/B/C: `python3 -I docs/filmy/warren-buffett/szkice/buduj_szkice.py` → `python -m studio_core.cli szkice <id projektu> docs/filmy/warren-buffett/szkice` (etap Szkice ujęć).\n2. Po wyborze: własna gałąź filmu, rozpiska `docs/filmy/warren-buffett/ujecia/dane.py`, księga `ujecia/ksiega.py`, kontrola ciągłości (0 błędów wagi 3).\n3. Rysunek po aktach na silniku teatru, arkusz klatek, kontrola (Wytyczne 3), podgląd na żywo.\n4. Lektor (klon, jedno podejście na kwestię, Whisper; GEICO czyta się „guy-co”), dźwięk (próbka do zgody), `python3 -I scripts/kontrola_filmu.py warren-buffett --studio --podglad` (skrypt na gałęzi filmu).",
+  "files": [
+    {
+      "path": "docs/filmy/warren-buffett/KARTA.md",
+      "role": "karta filmu: etapy, popyt, fakty ze źródłami, szkice, opakowanie, prognoza, wyniki"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/szkice/buduj_szkice.py",
+      "role": "szkice A–C z kontrolami tempa (konflikt, akcje, dekoracje, cięcia, gagi, ogony, kadry bez zmiany, ciągłość, powtórzenia z innymi filmami)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/szkice/SZKICE.md",
+      "role": "porównanie szkiców, mapy tempa, plan scenografii, wersje Buffetta"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/szkice/a/szkic.json",
+      "role": "szkic A · Na złość (import do Studio)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/szkice/b/szkic.json",
+      "role": "szkic B · Dom (import do Studio)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/szkice/c/szkic.json",
+      "role": "szkic C · Kółko (import do Studio)"
+    }
+  ]
+}
