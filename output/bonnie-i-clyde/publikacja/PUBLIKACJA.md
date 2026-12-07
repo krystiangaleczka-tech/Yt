@@ -100,3 +100,45 @@ Reżyser 25.11: „jeden tytuł chciałbym z GTA 6” → test par tytuł + mini
 w 3 dni, „BONNIE AND CLYDE ENDING IN GTA 6” 4 tys. w 1 dzień; tytuły „Real Story Behind GTA 6's Couple” i „GTA 6 Bonnie and
 Clyde Real-Life” mają po 3–6 wyświetleń. Dlatego „GTA 6's Ending” na początku (tego szukają gracze po premierze), a nie
 „the real story behind”.
+
+## Shortsy (26.11.2026)
+
+Po 36 h film miał 366 wyświetleń miniatury i 24 wyświetlenia (głównie powtórne, ok. 5 osób), a Shortsy kanału mają po
+34–184 wyświetleń, czyli tyle co długie filmy — Bonnie i Clyde nie miał żadnego. Reżyser: „Tak, zrób Shorty”. Trzy
+pionowe fragmenty wycięte z renderu końcowego skryptem `shorts.py` (wzór: Shortsy „Syna słońca”), każdy z kurtyną na
+starcie i na końcu (pętla bez szwu), zaczepką u góry i dużymi napisami pod pasem. Same pełne kwestie lektora, cięcia
+w pauzach (sprawdzone Whisperem), głośność jak w filmie (−15 LUFS).
+
+| | Plik (`output/bonnie-i-clyde/shorts/`) | Długość | Co pokazuje | Zaczepka w kadrze |
+|---|---|---|---|---|
+| 1 | `zasadzka.mp4` (`zasadzka_lekki.mp4` na telefon) | 56,5 s | pościgi kończą się w rowie → Hamer przestaje gonić i czyta teczkę → dzień 102, pułapka, kanapka → strzały w teatrze cieni → dym, „WE GOT THEM” | THE REAL ENDING / OF BONNIE & CLYDE |
+| 2 | `cygaro.mp4` (`cygaro_lekki.mp4`) | 57,5 s | hak filmu: Bonnie → aparat w Joplin → zdjęcie z cygarem dla żartu → pierwsze strony gazet → „Bonnie didn't smoke cigars” | ONE JOKE PHOTO / MADE THEM FAMOUS |
+| 3 | `darby.mp4` (`darby_lekki.mp4`) | 46 s | kradzież auta Darby'ego → „he was an undertaker” → śmiech Bonnie → zasadzka → Darby przygotował jej ciało | SHE LAUGHED AT / HER UNDERTAKER |
+
+Kolejność: najpierw zasadzka (GTA 6 jest świeże), potem cygaro, potem Darby — jeden dziennie.
+
+Przy każdym: w Studio → Shorts → **Powiązany film** = długi film o Bonnie i Clydzie (przycisk pod Shortsem prowadzi do
+niego). Tytuły (wyszukiwarka 26.11: o Darbym są tylko małe Shortsy, 13–586 wyświetleń, każdy pod innym tytułem):
+
+```
+The Real Bonnie & Clyde Ending Behind GTA 6
+One Joke Photo Made Bonnie & Clyde Famous (She Never Smoked Cigars)
+Bonnie Parker Laughed at Her Future Undertaker
+```
+
+Opis (ten sam, zmienia się tylko pierwsze zdanie):
+
+```
+1. May 23, 1934: after 102 days, Frank Hamer stopped chasing Bonnie and Clyde and set a trap instead.
+2. In 1933 a camera left behind in Joplin turned one joke photo into front pages across America.
+3. In 1933 Bonnie and Clyde took an undertaker hostage. According to local accounts, a year later he helped prepare Bonnie's body.
+
+The whole story in 18 minutes, told in paper theatre: see the related video.
+Every set, puppet and camera move is drawn and animated in code. Narration: an AI clone of my own voice.
+
+#BonnieAndClyde #TrueCrime #History
+```
+
+Przy zasadzce dopisz `#GTA6` na końcu hasztagów. Jak to zrobić od nowa:
+`python3 -I output/bonnie-i-clyde/shorts.py zasadzka` (albo `cygaro`, `darby`; `--proba 3 25` = same klatki PNG do
+sprawdzenia kadru w build/shorts_proba/).

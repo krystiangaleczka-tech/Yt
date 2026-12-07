@@ -7,3 +7,6 @@ arkusz*.png
 klatka*.png
 dzwiek_probki/
 lektor_*.log
+
+# identyfikator projektu Studio i stan wgrań — lokalnie
+studio.json
