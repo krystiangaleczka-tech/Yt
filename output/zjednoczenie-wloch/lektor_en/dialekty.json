@@ -1,0 +1,48 @@
+{
+ "text": "Maybe one in forty spoke Italian. Italy was made. Italians weren't.",
+ "spoken": "Maybe one in forty spoke Italian. Italy was made. Italians weren't.",
+ "podejscie": 42,
+ "wybral": "automat",
+ "probka": "a1f0e9ccc527a499",
+ "teatr": {
+  "tempo": 1.14,
+  "ziarno_pauz": 556170181,
+  "podejscie_s": 5.357
+ },
+ "duration": 4.304,
+ "pauzy": [
+  {
+   "kwestia": "dialekty",
+   "gdzie": "Italian.",
+   "regula": "zdanie 6 słów",
+   "od": 0.36,
+   "do": 0.48,
+   "wylosowane": 0.473,
+   "bylo": 0.37
+  },
+  {
+   "kwestia": "dialekty",
+   "gdzie": "made.",
+   "regula": "zdanie 3 słów, co drugie zdanie",
+   "od": 0.46,
+   "do": 0.58,
+   "wylosowane": 0.561,
+   "bylo": 0.26
+  }
+ ],
+ "przyciete": {
+  "pauzy_przed": [
+   [
+    1.88,
+    0.46
+   ],
+   [
+    3.2,
+    0.55
+   ]
+  ],
+  "do_s": 0.25,
+  "powod": "reżyser 30.11: ujęcie dialektów o 1 s krótsze",
+  "bylo_s": 4.814
+ }
+}
