@@ -29,6 +29,18 @@
     {
       "path": "output/szamil-diuna/studio_film.py",
       "role": "plan, księga i rozwój filmu do Studio"
+    },
+    {
+      "path": "docs/filmy/szamil-diuna/KARTA_SHORTSA_skok.md",
+      "role": "karta Shortsa „skok” (Gimry 1832, cięty z renderu): wybór, fakty, otwarcie A, prognoza w ciemno"
+    },
+    {
+      "path": "output/szamil-diuna/shorts.py",
+      "role": "Shortsy z klipów renderu końcowego: pion 1080 × 1920, kurtyna-pętla, napisy, miks jak zloz.py"
+    },
+    {
+      "path": "output/szamil-diuna/publikacja/SHORTS.md",
+      "role": "tytuł, opis i ustawienia Shortsów do wklejenia"
     }
   ]
 }
