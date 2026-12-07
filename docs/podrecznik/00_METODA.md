@@ -1,12 +1,63 @@
-# Metoda filmu: od pomysłu do publikacji
+# Metoda filmu od A do Z: od pomysłu do wniosków z wyników
 
 Reżyser 28.11.2026, przy czwartym filmie teatru papierowego: „Ty powinieneś mieć wszystko zapisane, jak masz robić — że my
 wchodzimy, jest jakiś film, tworzymy jakiś pomysł, studiujemy go, czy jest sens, i jedziemy z tematem”. Ten rozdział jest
-przepisem na cały film. Wykonawca prowadzi film według niego sam i przychodzi do reżysera z gotowym, sprawdzonym etapem
-— reżyser ocenia grę, rytm i nastrój, wybiera i zatwierdza, ale nie powinien mówić, co jest następnym krokiem. Własny
-Shorts w pionie prowadzi się według rozdziału „Shorts od A do Z”. Szczegóły
-każdego kroku są w rozdziałach podręcznika i w Wytycznych ujęć (`docs/WYTYCZNE_UJEC.md`); tu jest kolejność i to, co
-z nich wynika dla każdego filmu.
+przepisem na cały długi film teatru papierowego (kanał „Paper Theatre”, lektor EN, 16:9). Wykonawca prowadzi film według
+niego sam i przychodzi do reżysera z gotowym, sprawdzonym etapem — reżyser ocenia grę, rytm i nastrój, wybiera
+i zatwierdza, ale nie powinien mówić, co jest następnym krokiem. Własny Shorts w pionie prowadzi się według rozdziału
+„Shorts od A do Z”. Szczegóły każdego kroku są w rozdziałach podręcznika i w Wytycznych ujęć (`docs/WYTYCZNE_UJEC.md`);
+tu jest kolejność i to, co z nich wynika dla każdego filmu.
+
+1.12.2026 reżyser przysłał analizę statystyk czterech filmów z 28 dni i poprosił o poprawki według niej oraz o szablon
+„od A do Z” jak dla Shortsów. Stąd tabela etapów, dane niżej, karta filmu (`docs/podrecznik/szablony/karta_filmu.md`,
+kopia w `docs/filmy/<film>/KARTA.md`), prognoza w ciemno, odczyt wyników po źródłach ruchu i plan eksperymentów.
+
+**Jak to wywołać** (skille Claude Code, `~/.claude/skills/`): `/film-tematy` — temat z popytem i trzy kąty;
+`/film-nowy` — cały film od A do Z według tego rozdziału; `/film-prognoza` — ocena gotowego filmu w ciemno, zanim reżyser
+pokaże statystyki; `/film-wyniki` — statystyki ze Studia YouTube, poprawki opakowania opublikowanego filmu i jedna
+decyzja na następny. Wystarczy też powiedzieć to słowami („nowy film o …”, „oceń film w ciemno”, „masz wyniki filmu”).
+
+## Etapy i decyzje reżysera
+
+| Etap | Co robię | Co dostaje reżyser | Decyzja reżysera |
+|---|---|---|---|
+| 1. Pomysł i badanie | temat z popytem, trzy kąty z dowodami, fakty puenty i zwrotów, tytuł sprawdzony w wyszukiwarce | trzy kąty | idziemy albo nie, wybór kąta |
+| 2. Szkice ujęć | trzy scenariusze z mapą tempa, planem scenografii, mapą gagów i opakowaniem; karta filmu | szkice w Studio | wybór albo połączenie szkiców |
+| 3–4. Początek i scenografia | pierwsze 3 minuty według mapy tempa, plan miejsc z trzema podejściami | — (w szkicu i karcie) | — |
+| 5. Rozpiska, księga, rysunek | `dane.py`, księga, ciągłość, rysunek po aktach | akty w Studio | markery |
+| 6. Lektor i dźwięk | klon, Whisper, muzyka i efekty | próbka nowego rodzaju dźwięku | zgoda na próbkę |
+| 7. Kontrole i Studio | `kontrola_filmu.py`, Gotowość filmu | cały film w Studio | zatwierdzenie albo markery |
+| 8. Poprawki, render, publikacja | tury markerów, zestaw publikacji (trzy pary miniatura + tytuł, rozdziały, Shortsy) | zestaw do wklejenia | render, publikacja, reklama |
+| 9. Prognoza w ciemno | ocena gotowego filmu przed statystykami, w karcie | prognoza | — |
+| 10. Wyniki i jedna decyzja | odczyty po 48 h, 7 i 28 dniach po źródłach ruchu, opakowanie, decyzja | wnioski i poprawki opakowania | zgoda na decyzję |
+
+## Co wiemy z danych (1.12.2026)
+
+Studio YouTube, kanał „Paper Theatre”: tabela z 28 dni (3–30.11) i karty filmów od publikacji (zrzuty reżysera 1.12).
+Kolejne odczyty dopisuj do tej tabeli.
+
+| Film (publikacja) | Długość | Wyśw. | Wyśw. miniatury / CTR | Śr. czas / % | Zostaje ok. 30 s | Co jest w 0:06–0:30 |
+|---|---|---|---|---|---|---|
+| China's First Emperor (17.11) | 11:19 | 335 | 775 / 4,9 % | 1:32 / 13,6 % | 32,1 % | martwy start, tło od początku chronologii |
+| Japanese Mythology vs Real History (21.11) | 11:40 | 266 | 1057 / 3,4 % | 1:57 / 16,8 % | 35,0 % | kurtyna, bracia, od 0:18 strzała, cień śmierci, piorun w łodzie |
+| GTA 6's Ending vs Bonnie and Clyde (25.11) | 18:20 | 105 | 518 / 2,7 % | 2:40 / 14,6 % | 31,2 % | przedstawienie Bonnie i Clyde'a z podpisami, od 0:29 hak z kliszą |
+| Who Fought Russia? The Imam (28.11) | 10:07 | 155 | 10 379 / 0,8 % | 1:08 / 11,3 % | 26,5 % | słowniczek z Diuny (kindjal, kanly, sietch), od 0:21 zamiana pustyni w góry |
+
+- **Kto przetrwa pierwszą minutę, zostaje do końca.** [dane] Wszystkie cztery krzywe po stromym spadku w pierwszych
+  30–60 s są prawie płaskie do końca, na poziomie ok. 10–15 % (odczyt z wykresu). Środek filmów trzyma — nie przyspieszamy
+  go na ślepo.
+- **Tracimy w pierwszych 30 s**: zostaje 26,5–35 %.
+- **Konflikt na scenie wcześnie.** [hipoteza zgodna z danymi czterech filmów] Najlepiej trzyma jedyny film, w którym
+  w 0:18–0:30 dzieje się konflikt (Japonia), najgorzej ten, który w 0:10–0:21 objaśnia słowa (Imam). Żaden opublikowany
+  film nie miał jeszcze otwarcia w akcji z 28.11 (rozdział 3) — Imam był rozpisany wcześniej.
+- **Większość wyświetleń nie przyszła z miniatur.** [dane, rachunek] Wyświetlenia miniatury × CTR to ok. 38 z 335
+  wyświetleń („Cesarz”), 36 z 266 (Japonia), 14 ze 105 („Bonnie and Clyde”), 83 ze 155 (Imam). Reszta to reklama, „Powiązany
+  film” pod Shortsami i linki z zewnątrz. Zimny widz z reklamy albo z Shortsa odpada szybciej, więc „zostaje w 30 s” miesza
+  różnych widzów — przed wnioskami rozbij odczyt na źródła ruchu (etap 10).
+- **Imam: opakowanie.** [dane] 10 379 wyświetleń miniatury w ok. 2 dni od publikacji i CTR 0,8 % — YouTube pokazuje film
+  szeroko, a tytuł z miniaturą nie przekonują. To największa dźwignia w opublikowanym filmie (etap 10, eksperyment 2).
+- **Długość.** Średni czas rośnie z długością (1:08 przy 10:07, 2:40 przy 18:20), bo po minucie krzywa jest płaska.
+  Krótszy film podniesie procent obejrzenia, ale nie naprawi pierwszych 30 s.
 
 ## 1. Pomysł i badanie: czy jest sens
 
@@ -18,7 +69,10 @@ z nich wynika dla każdego filmu.
    wie na końcu, czego nie wiedział. Kąt musi mieć **akcję na początku** (rozdział 3) — temat bez sceny akcji na start
    wymaga innego kąta.
 3. **Tytuł**: przed propozycją sprawdź na YouTube, czy taki już jest; tytuł obiecuje to, co pokazuje pierwsza minuta.
-4. **Decyzja reżysera**: idziemy albo nie. Do tego czasu nic nie jest rysowane.
+4. **Fakty puenty i zwrotów** ze źródłami: co powie lektor, skąd to wiemy, jak to pokażemy; legenda zostaje legendą
+   w kwestii, inscenizacja (gest, gag) jest zapisana osobno od faktów.
+5. **Decyzja reżysera**: idziemy albo nie. Do tego czasu nic nie jest rysowane. Po „idziemy” — karta filmu z szablonu
+   w `docs/filmy/<film>/KARTA.md`, wypełniana etap po etapie i dopisana do plików warsztatu (`warsztat.json`).
 
 ## 2. Szkice ujęć (trzy scenariusze)
 
@@ -27,7 +81,10 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
 - **mapę tempa** (rozdział 3) — gdzie jest pierwsza akcja, gdzie zwroty, gdzie zwolnienie;
 - **plan scenografii** (rozdział 4) — lista miejsc i trzy podejścia do każdego rodzaju scenerii;
 - **mapę gagów** — coś śmiesznego co ok. 20–25 s poza fragmentami powagi (Podręcznik → Humor i gagi);
-- **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu).
+- **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu);
+- **opakowanie od razu**: tytuł i trzy pary miniatura + tytuł do testu (Publikacja, Wytyczne 5), każda obiecuje to, co
+  pokazuje pierwsza minuta. Opakowanie decyduje, kto przyjdzie na pierwsze 30 s (Imam: 10 tys. wyświetleń miniatury,
+  CTR 0,8 %).
 
 Reżyser wybiera albo łączy szkice i zatwierdza w Studio. Potem własna gałąź i worktree filmu (Jak pracujemy, krok 3).
 
@@ -53,6 +110,12 @@ w 1:14, przed nią same objaśnienia. Wniosek: **pierwsza minuta decyduje, a nas
 postaci, mapa ani wyjaśnienie. Rozpiska oznacza ujęcia akcji w `dane.AKCJA`, a `scripts/kontrola_filmu.py` sprawdza:
 pierwsza akcja nie później niż 0:30, co najmniej 3 ujęcia akcji przed 3:00, w pierwszych 3 minutach nie więcej niż 75 s bez
 akcji. Szczegóły rytmu ujęć: Rytm (kwestia + 2–4 wydarzenia, długość z treści).
+
+**Pierwszy konflikt najpóźniej ok. 0:20** (1.12.2026, dane czterech filmów wyżej). Zaraz po kurtynie startu na scenie
+dzieje się coś groźnego albo śmiesznego z postacią. W 0:06–0:30 nie ma: przedstawiania postaci z podpisami („Bonnie and
+Clyde”, 31,2 % w 30 s), objaśniania słów i pojęć (Imam, 26,5 %), tła od początku chronologii („Pierwszy cesarz”, 32,1 %).
+Te rzeczy przychodzą po pierwszej akcji, w ruchu. Wzór: „Syn słońca” (35,0 %) — strzała, cień śmierci i piorun
+w 0:18–0:33. Środka filmów nie przyspieszamy: krzywe po pierwszej minucie są płaskie.
 
 ## 4. Scenografia: trzy podejścia do każdej scenerii
 
@@ -85,11 +148,64 @@ błędów; potem układ sceny we wszystkich klatkach i koniec świata. W Studio 
 brakuje (lektor, zgoda na próbkę, muzyka, efekty, recenzje aktów, ciągłość). „Jest w Studio” mówi się dopiero po sprawdzeniu
 Studio, nie po wyniku skryptu.
 
-## 8. Tury poprawek, render, publikacja, wyniki
+## 8. Tury poprawek, render, publikacja
 
 - Każda tura markerów: lista z `scripts/uwagi_rezysera.py`, poprawki, raport tury, lekcje w Wytycznych (tabela „Skąd te
   zasady”) i — jeśli się da — nowa kontrola w `kontrola_filmu.py`. Uwaga reżysera, która raz padła, obowiązuje we wszystkich
   następnych filmach.
-- Render końcowy robi reżyser. Publikacja i Shortsy: Podręcznik → Publikacja.
-- Wyniki po 7 i 28 dniach, po źródłach ruchu: utrzymanie w 15 s, 30 s, 60 s, 3 min — wnioski dopisuje się tutaj (rozdział 3)
-  i do Rytmu, żeby następny film zaczynał od nich.
+- Render końcowy robi reżyser. Publikacja i Shortsy: Podręcznik → Publikacja. Zestaw publikacji ma od pierwszego dnia
+  trzy pary miniatura + tytuł do Test & Compare, rozdziały na aktach i Shortsy z linkiem „Powiązany film”.
+- **Reklama** dopiero wtedy, gdy ruch organiczny trzyma po 30 s co najmniej ok. 60 % (Rytm) — wcześniej kupuje zimnych
+  widzów, którzy zaniżają odczyt utrzymania.
+
+## 9. Prognoza w ciemno
+
+Zanim reżyser pokaże statystyki (najlepiej przed publikacją), w karcie filmu stoi datowana prognoza: CTR wyższy, podobny
+albo niższy niż u wskazanego filmu i dlaczego (miniatura i tytuł wobec tego, co obiecują); „zostaje w 30 s” wobec Japonii
+(35,0 %) i Imama (26,5 %); sekunda największego ryzyka w pierwszych 3 minutach i co wtedy jest na ekranie; co prognozę
+obali. Ocena w trzech szufladach: błędy obiektywne, hipotezy, gust — bez ocen punktowych. Prognozy później się nie
+poprawia; korekty idą do wyników.
+
+## 10. Wyniki, poprawki opakowania i jedna decyzja
+
+- **Odczyty** po 48 h, 7 i 28 dniach (karta filmu i tabela „Co wiemy z danych”).
+- **Po źródłach ruchu**: Studio YouTube → Statystyki → Tryb zaawansowany → film → Zestawienie „Źródło ruchu”: wyświetlenia,
+  średni czas i średni procent obejrzenia osobno dla przeglądania, proponowanych, wyszukiwarki, Shortsów, reklamy
+  i zewnętrznych. Utrzymanie porównuje się na ruchu organicznym.
+- **Krzywa**: procent widzów w 6, 15, 30 i 60 s i w 3 min (najechanie na wykres utrzymania) → co wtedy jest na ekranie
+  (rozpiska). Spadek w konkretnej sekundzie to scena do obejrzenia w następnym filmie.
+- **Opakowanie**: dużo wyświetleń miniatury przy niskim CTR (Imam) znaczy, że miniatura i tytuł nie mówią do ludzi, którym
+  YouTube film pokazuje → Test & Compare: trzy miniatury (potem trzy tytuły), każda obiecuje to, co pokazuje pierwsza
+  minuta; tytuł sprawdzony w wyszukiwarce (Publikacja → Tytuł, Test A/B).
+- **Opublikowanego filmu nie przemontowujemy ani nie wgrywamy ponownie.** Poprawia się opakowanie, opis, rozdziały
+  i przypięty komentarz; lekcje z obrazu idą do następnego filmu.
+- **Porównanie z prognozą** i **jedna decyzja na następny film** (jedna zmienna, plan eksperymentów niżej); wnioski do
+  rozdziału 3 i do Rytmu, żeby następny film zaczynał od nich.
+
+## Plan eksperymentów (długie filmy)
+
+Jedna zmiana na film, wynik do tabeli „Co wiemy z danych”:
+
+1. **Otwarcie w akcji** w następnym filmie: pierwszy konflikt do 0:20, trzy akcje przed 3:00 (rozdział 3) — porównaj
+   „zostaje w 30 s” na ruchu organicznym z Japonią.
+2. **Opakowanie Imama**: Test & Compare trzech miniatur — CTR przy podobnej liczbie wyświetleń miniatury; potem tytuł.
+3. **Odczyt bez reklamy**: wyniki filmów czytane z ruchu organicznego; reklama według progu z Rytmu.
+4. **Krótszy film 6–8 min** [hipoteza z analizy 1.12]: tylko jako osobny test, przy otwarciu w akcji i za zgodą reżysera
+   (dziś 8–12 min, rozdział 2). Sprawdza procent obejrzenia i czas oglądania na wyświetlenie miniatury, nie pierwsze 30 s.
+
+## Analiza rad z 1.12.2026 (wklejona analiza zrzutów): co bierzemy, czego nie
+
+Analiza przyszła z czterech zrzutów kart filmów i tabeli z 28 dni. Liczby się zgadzają; zrzuty obejrzane 1.12.
+
+| Rada | Ocena | Dlaczego |
+|---|---|---|
+| Konflikt, paradoks albo stawka w pierwszych 15–30 s, bez długiego wstępu | bierzemy, ostrzej | pierwszy konflikt do 0:20 (rozdział 3); Japonia 35,0 % wobec Imama 26,5 % |
+| Zmieniać ujęcia, zbliżenia i cięcia co kilka sekund | nie jako ogólna reguła | krzywe po minucie są płaskie, środek trzyma; nasz rytm to kwestia + 2–4 wydarzenia na słowach (Rytm) |
+| Mikropętle napięcia co 45–90 s | już mamy | rozdział 3: co 45–60 s nowe pytanie albo zwrot |
+| Spójność tematu z miniaturą (Imam: 10 tys. wyświetleń miniatury, 0,8 %) | bierzemy | etap 10, eksperyment 2 |
+| Płaska linia po 30 s znaczy, że widzowie gubią wątek | odrzucona | płaska linia znaczy, że kto został, ogląda dalej; spadek jest tylko na starcie |
+| Testować 4–7 min zamiast 10–18 | hipoteza, osobny test za zgodą reżysera | krótszy film podnosi procent, ale nie naprawia 30 s; eksperyment 4 |
+| Akty z własnym celem, zmiana tempa, dźwięku i kadru między nimi | już mamy | kurtyny aktów, rozdziały w opisie, ostatnie ujęcie aktu zostawia pytanie (Rytm) |
+| „Bonnie and Clyde”: zderzyć GTA z historią od razu, podzielić 18 min, wersja 6–8 min albo dwa odcinki | częściowo | zderzenie na otwarciu — tak (rozdział 3); opublikowanego filmu nie przemontowujemy; dłużej niż 12 min tylko za zgodą (rozdział 2) |
+| Wnioski z 28 dni bez podziału na źródła ruchu | uzupełniamy | większość wyświetleń spoza miniatur — etap 10, eksperyment 3 |
+| Shortsy zawyżają procent obejrzenia kanału | trafne | wyniki czytamy per film, nie z wiersza „Łącznie” |

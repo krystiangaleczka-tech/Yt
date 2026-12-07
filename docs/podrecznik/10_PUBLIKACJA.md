@@ -48,7 +48,8 @@ tematów z szansą na zasięg” (`11_SHORTSY_TEMATY.md`). Kolejność pracy nad
 prognoza w ciemno i plan eksperymentów z otwarciem: rozdział „Shorts od A do Z” (`12_SHORTS_OD_A_DO_Z.md`).
 
 Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `output/pierwszy-cesarz/shorts.py`,
-`output/powstanie-japonii/shorts.py`, `output/bonnie-i-clyde/shorts.py`), a nie składa w Studio: silnik teatru rysuje kadr
+`output/powstanie-japonii/shorts.py`, `output/bonnie-i-clyde/shorts.py`, najnowszy: `output/szamil-diuna/shorts.py` na gałęzi
+`dune` — z klipów i ścieżek, zimne otwarcie, kurtyna do szczeliny), a nie składa w Studio: silnik teatru rysuje kadr
 16:9, a render ma zatwierdzony obraz i miks. Kolejne Shortsy to wpisy w `SHORTS` (od/do ujęcia, środek wycinka, zaczepka).
 
 - **Najwyżej 60 s.** Shorts z całego filmu też (reżyser 24.11: „skróć do minuty, przecież to na YT”).
@@ -71,6 +72,28 @@ Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `outpu
 - **Publikacja**: w Studio YouTube → Shorts → Powiązany film = długi film; tytuł i opis w `PUBLIKACJA.md` (pierwsze zdanie
   opisu to fakt z Shortsa, dalej „The whole story in N minutes, told in paper theatre: see the related video.”); jeden dziennie,
   najpierw ten, który łapie gorący temat.
+
+Shorts „skok” z „Imama” (2.12.2026, gałąź `dune`, `output/szamil-diuna/shorts.py`; reżyser: „zrób mi shortsa z imam i po
+części użyj naszych umiejętności z A do Z shorts”) — z rozdziału 12 wzięty wybór z popytem, fakty w karcie, otwarcie typu A,
+klamra, kontrola i prognoza w ciemno. Lekcje:
+- **Bez renderu końcowego na dysku** Shorts składa się z klipów ujęć (`build/klipy_*`, FILM=1) i ścieżek (`lektor_*`, muzyka,
+  efekty) z tym samym miksem co `zloz.py` — te same piksele i ten sam dźwięk, a 2 GB pliku filmu nie trzeba odtwarzać.
+- **Zimne otwarcie z jednego zdania kwestii**: z nagrania bierze się pełne zdanie i przesuwa w czasie (`glos`: od, do,
+  przesunięcie; `tekst`: jego napis), żeby padało na ruchu (skok nad bagnetami w 1. sekundzie z „He leapt clean over the
+  soldiers' heads”); w opowieści to samo ujęcie dostaje pierwsze zdanie. Zaimek bez poprzednika w zimnym otwarciu jest
+  pytaniem („kto to?”), w opowieści już nie wolno.
+- **Koniec sceny w filmie gaśnie** (`render.CIEMNO`, 0,35 s): część kończąca się na końcu sceny dała całą czarną klatkę na
+  sklejeniu i czarną szczelinę kurtyny w ostatniej klatce (szew pętli) — taka część kończy się 0,35 s wcześniej, a część od
+  początku sceny zaczyna się ok. 0,15 s później. Ostatnią klatkę i sklejenia sprawdza się w gotowym pliku, nie tylko w próbie.
+- **Napis w dwóch równych wierszach**, nie zachłannie („Then, the story goes, | Shamil jumped.” zamiast „…Shamil |
+  jumped.”), i ręczny `podzial` tam, gdzie kawałek miałby trzy wiersze albo cięcie w środku wyrażenia.
+- **Wersja 2 po „nudny” i Gemini** (2.12.2026, 45 → 30 s): Shorts z filmu to **25–30 s jednej linii akcji**, bez zdań
+  z datą i bez przedstawiania postaci; **żaden ruch dwa razy** (zimne otwarcie ze skokiem, który wraca w opowieści,
+  spowalnia); **hasło tytułu długiego filmu** (tu: Dune) w zaczepce od 1. klatki i w ostatnich zdaniach; **koniec na
+  pytaniu-haku filmu** („So what is a war fought in the snow doing on a desert planet?”) z planszą jednego słowa i gagiem,
+  potem **twarde cięcie** pod pętlę zamiast kurtyny. Kwestia musi mieć swój obraz: `lektor` kładzie nagranie jednego
+  ujęcia na obraz innego (pytanie z rzeki na pustynię, która zapada się w śnieżne góry), `plansza` wpuszcza w pas
+  papierową tabliczkę na nitkach. Szczegóły i oceny: dziennik poprawek (rozdz. 13).
 
 ### Shorts rysowany od zera w pionie (wzór: „Grunwald 1410”, 28.11.2026)
 

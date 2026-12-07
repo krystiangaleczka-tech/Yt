@@ -27,6 +27,10 @@
 - Zasady wspólne dla wszystkich filmów są w **Podręczniku pracowni** (`docs/podrecznik/`, w aplikacji: Podręcznik
   pracowni). Przed pracą nad sekwencją, dniem albo ujęciami przeczytaj rozdziały „Jak pracujemy”, „Sekwencja, świat
   i ciągłość” i „Rytm”. Narzędzia i pliki konkretnego filmu są w jego warsztacie (Continuity Editor → Warsztat).
+- **Dziennik poprawek** (`docs/podrecznik/13_DZIENNIK_POPRAWEK.md`, w aplikacji: Podręcznik → Dziennik poprawek): przed
+  każdym nowym filmem i Shortsem przeczytaj listę kontrolną i ostatnie wpisy; po każdej poprawce reżysera dopisz wiersz
+  (co było nie tak, jak poprawione, zasada na przyszłość) — reżyser 1.12.2026: „zapisz wszystko, co edytowaliśmy, w jakimś
+  dzienniku, żeby następne filmy były coraz to lepsze”.
 - Ujęcia wynikają ze stanu świata: przed rozpisaniem jednostki (dnia) przeczytaj jej wejście w księdze świata
   (Continuity Editor → Świat), po rozpisaniu dopisz, co zasiewa, zużywa i rozwiązuje, i uruchom kontrolę ciągłości
   (`POST /api/projects/{id}/continuity/check`). Zero błędów wagi 3, zanim cokolwiek zostanie narysowane albo wgrane.

@@ -144,6 +144,18 @@ zostanie napisane.
   w pionie”). Po każdym Shortsie, który dokłada coś do silnika, ta linijka dostaje jego gałąź.
 - Rysunek po Wytycznych (napisy w kadrze pod telefon — tabela „Skąd te zasady”, Grunwald 29.11), własne dekoracje i lalki,
   arkusz klatek co 0,5 s, każde ujęcie porównane z opisem sceny (CLAUDE.md).
+- **Kadr Shortsa — standard** (Gemini 1.12.2026 o „Litwie 1992”: „zostawiłbym takie kadrowanie jako standard dla wszystkich
+  przyszłych Shortsów — papierowy teatr wreszcie zajmuje ekran”; reżyser 1.12: „nie jest na cały ekran” → „Zostaw tak”).
+  W geometrii 720 × 1280: otwór sceny od góry do rampy (`OTWOR = (22, 118, 698, 1214)`), u góry lambrekin z zaczepką,
+  na dole rampa z tabliczką „Paper History” — bez brązowego pasa pod sceną i bez sceny „do samej krawędzi”. Napisy stoją
+  **na scenie**: środek ok. y 940, krój 37 px, wiersz 44 px, margines 12 px — dół paska ok. y 996 (78 % wysokości; Gemini
+  1.12: przy 80 % „dolna ramka wciąż siedzi dość nisko nad strefą przycisków”), szerokość do ok. 540 px, dwie linijki.
+  Akcja nad napisem: stopy lalek najpóźniej ok. y 860, a to, co trzeba przeczytać na dekoracji (numer stopnia podium,
+  szyld), w całości nad y ok. 880 (Gemini 1.12: „dolne napisy miejscami zasłaniają podium” → kadr wyżej). Mała postać
+  obok wielkich (gag skali) dostaje najazd kamery, kiedy robi coś, co trzeba zobaczyć (Gemini 1.12, „*DUSTS OFF*”).
+  Koniec bez ogonka: po ostatnim słowie tylko gest puenty i kurtyna, dźwięk kurtyny kończy się na ostatniej klatce. Lalki duże: kamera 1,3–1,5 na dwóch
+  stopniach podium, nie cała szerokość sceny. Plansza z gagiem stoi co najmniej 1,5 s przed przejściem (Gemini 1.12:
+  „IT'S COMPLICATED” 0,2 s przed końcem ujęcia).
 - **Lektor**: klon, jedno podejście na kwestię, Whisper każdej kwestii zaraz po nagraniu; trudne imię → kwestia bez niego
   (Publikacja, Lektor). Wydarzenia stoją na słowach z prawdziwego nagrania (`slowa.py`).
 - **Dźwięk**: najpierw lektor, potem efekty związane z obrazem, muzyka na końcu; nowy rodzaj muzyki → próbka do reżysera
@@ -155,8 +167,9 @@ zostanie napisane.
 
 - **Pierwsza klatka**: nie czarna, już z tematem (kurtyna uchylona), lektor od ok. 0,3 s.
 - **Strefy interfejsu Shorts**: prawy pas przycisków i dolny pas z tytułem i nazwą kanału nie zasłaniają twarzy, mapy ani
-  puenty. Nasze napisy stoją pod rampą, nisko (reżyser 28.11) — [hipoteza z analizy ChatGPT] interfejs może je częściowo
-  zasłaniać; rozstrzyga zrzut ekranu opublikowanego Shortsa z telefonu.
+  puenty. Napisy stoją na scenie, ok. 75–80 % wysokości (standard kadru wyżej, „Litwa 1992”; wcześniej pod rampą — reżyser
+  28.11) — [hipoteza z analizy ChatGPT] interfejs może zasłaniać niższe; rozstrzyga zrzut ekranu opublikowanego Shortsa
+  z telefonu.
 - **Zgodność**: lektor = napisy = kierunki na mapie (wschód i zachód po odbiciu lalki albo mapy) = liczby na planszach.
 - **Koniec**: ostatnie słowo wybrzmiewa, co najmniej 1 s na zobaczenie wyniku, pętla bez szwu (ostatnia klatka → pierwsza).
 - Whisper na miksie, −16 LUFS, lekka kopia `*_lekki.mp4` poniżej 30 MB na telefon.
@@ -206,6 +219,7 @@ przez kilka Shortsów o podobnej długości (57–60 s), reszta przepisu bez zmi
 | Grunwald 1410 | kontekst + zwrot w zdaniu | kurtyna, mapa i data; „…but they never left” ok. 5 s | 57,9 % / 42,1 % (ok. 37 h) |
 | Biały Dom 1814 | kontekst | kurtyna, mapa i data; ogień dopiero ok. 35 s | 51,6 % / 48,5 % (ok. 20 h) |
 | Zjednoczenie Włoch | kontekst w ruchu + paradoks w zdaniu | lot z mapy świata, „ITALY?” z krzyżykiem 1,4 s, zaczepka „HOW DID 7 STATES BECOME ITALY?”; dymki dialektów 3,6 s, wioska 41 s | 46,6 % / 53,4 % (ok. 4–5 h) |
+| Imam „skok” (cięty z filmu, kanał Paper Theatre, 30 s) | w środku akcji, liniowo (wersja 1 — A, skok dwa razy, 45 s — odrzucona: „nudny”, Gemini) | „Ghazi Muhammad was killed…” od 0,3 s, papacha spada 1,5 s, zaczepka „HE JUMPED BAYONETS / AND LANDED IN DUNE?” | (czeka na publikację; prognoza w `docs/filmy/szamil-diuna/KARTA_SHORTSA_skok.md`) |
 
 Żaden z trzech nie otwierał się zdarzeniem z postacią ani rekwizytem — następne dwa: A, potem B.
 
@@ -235,6 +249,11 @@ dnia reżyser dał statystyki Gemini; ocena Gemini to ostatni wiersz tabeli.
 | Budżet 10 h na etapy | nie dotyczy wprost | rysujemy kodem; zapisujemy za to, gdzie poszedł czas i co wraca do silnika (karta, etap 6–7) |
 | Historia + absurd + komedia zamiast szybkości cięć | bierzemy | zgodne z rozdziałem „Humor i gagi” |
 | Gemini (1.12, ze statystykami): słabszy start (46,6 % wobec 57,9 %), haczyk za późno, słabszy konflikt i humor; nie przebudowywać filmu, następny zacząć od pierwszego kadru z paradoksem i od zakończenia | start i rada — bierzemy; „haczyk w drugiej połowie” — nieścisłe; „słabszy konflikt” — hipoteza | start i zaczepka jak wyżej; dymki dialektów są w 3,6 s; wpływu tematu nie oddzielimy od otwarcia na jednym Shortsie, dlatego plan eksperymentów zmienia samo otwarcie; odczyty z 37 h i 4–5 h po publikacji to nie te same warunki |
+
+**Osąd Gemini jest wiążący** (reżyser 1.12.2026, po próbce otwarć „Litwy 1992”: „Zawsze się słuchaj osądu Gemini”).
+Ocenę Gemini, którą przysyła reżyser, wdraża się jako decyzję: zostaje to, co Gemini chwali, poprawia się to, co wskazuje,
+w tej sekundzie, w której wskazuje — bez sporu, czy dobrze zrozumiał materiał. Oceny ChatGPT dalej idą przez trzy szuflady
+(zasada 7), a liczb „7,5/10” nie używamy w żadnej ocenie.
 
 ## Źródła
 

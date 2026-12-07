@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = [
-    ("metoda", "Metoda filmu: od pomysłu do publikacji", "docs/podrecznik/00_METODA.md"),
+    ("metoda", "Metoda filmu od A do Z: od pomysłu do wniosków z wyników", "docs/podrecznik/00_METODA.md"),
+    ("karta-filmu", "Szablon: karta filmu (do skopiowania)", "docs/podrecznik/szablony/karta_filmu.md"),
     ("praca", "Jak pracujemy: od scenariusza do ujęcia", "docs/podrecznik/01_PRACA.md"),
     ("sekwencja", "Sekwencja, świat i ciągłość", "docs/podrecznik/02_SEKWENCJA_I_SWIAT.md"),
     ("rytm", "Rytm i tempo ujęć", "docs/podrecznik/03_RYTM.md"),
@@ -24,6 +25,7 @@ MANIFEST = [
     ("karta-shortsa", "Szablon: karta Shortsa (do skopiowania)", "docs/podrecznik/szablony/karta_shortsa.md"),
     ("recenzja", "Recenzja jednostki (dnia)", "docs/podrecznik/05_RECENZJA.md"),
     ("dziennik", "Dziennik pracy i zmiany w locie", "docs/podrecznik/06_DZIENNIK_I_ZMIANY.md"),
+    ("poprawki", "Dziennik poprawek: czego nauczył nas każdy film", "docs/podrecznik/13_DZIENNIK_POPRAWEK.md"),
 ]
 
 

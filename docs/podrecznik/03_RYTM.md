@@ -133,6 +133,11 @@ coś takiego, że już ten początek filmu jest angażujący… potem możemy mi
 kurtynie startu gra najmocniejsza prawdziwa scena historii jako akcja (0:10–0:50), a obietnica filmu, kim jest bohater i hak
 idą po niej. Mapa tempa minuta po minucie i kontrola (`dane.AKCJA`, `scripts/kontrola_filmu.py`): Podręcznik → Metoda filmu, 3.
 
+**1.12.2026, dane czterech opublikowanych filmów** (Metoda filmu, „Co wiemy z danych”): kto przetrwa pierwszą
+minutę, ogląda do końca (krzywe płaskie po 30–60 s), a w 30 s zostaje 26,5–35 %. Najlepiej trzyma „Syn słońca”, jedyny
+z konfliktem w 0:18–0:30. Odtąd pierwszy konflikt najpóźniej ok. 0:20, bez przedstawiania postaci z podpisami,
+objaśniania pojęć i tła od początku chronologii w 0:06–0:30.
+
 ### Skracanie a pomosty (lekcja z 19.11.2026)
 
 Przy skracaniu aktu nie wycina się ujęcia, które przenosi opowieść do innej postaci albo miejsca, choćby było „tylko tłem”.
