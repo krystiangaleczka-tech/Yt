@@ -4,9 +4,10 @@ Kolejność i zasady: Podręcznik → „Metoda filmu od A do Z” (`docs/podrec
 `film/pierwszy-cesarz`). Decyzje reżysera jego słowami, z datą.
 
 Paper Theatre · lektor EN · 16:9 · **cel ok. 7:15** (reżyser, 7.12.2026: „zróbmy to w 7 minut z hakiem” — to eksperyment 4
-z Metody „krótszy film 6–8 min”, zgoda reżysera jest w tym zdaniu; przy otwarciu w akcji = eksperyment 1) · szkice na gałęzi
-`claude/tech-company-video-strategy-m2vv29` (własna gałąź i worktree filmu po wyborze szkicu) · Studio: projekt do założenia,
-import szkiców w sekcji 3 · silnik: najnowszy teatr długich filmów (Joulupukki: gałąź `dune`) — do potwierdzenia po wyborze ·
+z Metody „krótszy film 6–8 min”, zgoda reżysera jest w tym zdaniu; przy otwarciu w akcji = eksperyment 1) · gałąź filmu
+`claude/tech-company-video-strategy-m2vv29` (tylko ten film; na PC reżysera worktree i dowiązania — Jak pracujemy, krok 3) ·
+Studio: projekt do założenia, import szkiców w sekcji 3 · silnik: najnowszy teatr długich filmów, `output/joulupukki`
+z gałęzi `joulupukki` (`uklad.py`, `render.py`, `scena.py`, `na_zywo.py`, `efekty.py`, `studio_film.py`) ·
 publikacja: jak najszybciej — Buffett zmarł 1.12.2026, popyt jest teraz (sekcja 1) i będzie opadał.
 
 ## Etapy
@@ -14,10 +15,11 @@ publikacja: jak najszybciej — Buffett zmarł 1.12.2026, popyt jest teraz (sekc
 - [x] 1. Pomysł i badanie — decyzja: „Dobra, to robimy Warrena Buffetta, całą jego historię i zróbmy to w 7 minut z hakiem.
   Pamiętaj o wszystkich wytycznych. Oraz musimy polepszyć jeszcze retencję.” (7.12.2026); wzór szkiców: „Też wytyczne i wzór
   szkiców z Mikołaja i z Shortsa o USA, VS Litwa, koszykówka też weź” (7.12.2026)
-- [ ] 2. Szkice ujęć (trzy, z mapą tempa, scenografią, gagami i opakowaniem) — A/B/C gotowe 7.12 (`szkice/`, kontrole 0 błędów),
-  czekają na wybór: „[…]” ([data])
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (sekcje 4–5 — dziś dla wszystkich trzech szkiców, po wyborze dla jednego)
-- [ ] 5. Rozpiska (`ujecia/dane.py`), księga świata, ciągłość (0 błędów wagi 3), rysunek po aktach
+- [x] 2. Szkice ujęć (trzy, z mapą tempa, scenografią, gagami i opakowaniem) — A/B/C gotowe 7.12 (`szkice/`, kontrole 0 błędów);
+  reżyser: „Co lepsze b czy hak z a i Reszta b”, potem „Weź ten co będzie się lepiej ogladal” (7.12.2026) → **B · Dom**
+  (dlaczego: sekcja 3) · zatwierdzenie w Studio („Zatwierdź ten szkic” przy B): „[…]” ([data])
+- [x] 3–4. Pierwsze 3 minuty i plan scenografii dla B (sekcje 4–5, 7.12.2026)
+- [ ] 5. Rozpiska (`ujecia/dane.py`), księga świata, ciągłość (0 błędów wagi 3 i 2), rysunek po aktach
 - [ ] 6. Lektor i dźwięk — zgoda na próbkę nowego dźwięku: „[…]” ([data])
 - [ ] 7. Kontrole: `kontrola_filmu.py` 0 błędów, Gotowość filmu zielona, Studio sprawdzone
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
@@ -166,13 +168,35 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
 
 - Szkice: `docs/filmy/warren-buffett/szkice/{a,b,c}/szkic.json` (budowa: `szkice/buduj_szkice.py`, podsumowanie i kontrole:
   `szkice/SZKICE.md`). Import do Studio: `python -m studio_core.cli szkice <id projektu> docs/filmy/warren-buffett/szkice`
-  albo `POST /api/projects/{id}/sketches/import` z `{"path": "docs/filmy/warren-buffett/szkice"}` · wybór reżysera: […].
+  albo `POST /api/projects/{id}/sketches/import` z `{"path": "docs/filmy/warren-buffett/szkice"}` · wybór: **B · Dom**
+  (7.12.2026, uzasadnienie pod tabelą) · zatwierdzenie: Studio → Szkice ujęć → B → „Zatwierdź ten szkic”.
 
 | Szkic | Długość | Ujęć | Słów | Pierwszy konflikt | Akcje przed 3:00 | Dekoracji / 2 min (min.) | Cięcie średnio | Gagi |
 |---|---|---|---|---|---|---|---|---|
 | A · Na złość | 7:27 | 58 | 925 | 0:11 (uścisk miażdży palce) | 8 | 10 | 2,3 s | 38 |
 | B · Dom | 7:28 | 58 | 924 | 0:11 (parkiet w panice, 0:12 pękają kolumny banku) | 7 | 8 | 2,4 s | 40 |
 | C · Kółko | 7:12 | 57 | 890 | 0:14 (pies rusza za rowerem) | 6 | 9 | 2,3 s | 40 |
+
+- **Wybór szkicu (7.12.2026).** Reżyser zapytał „Co lepsze b czy hak z a i Reszta b”, potem zdecydował „Weź ten co będzie
+  się lepiej ogladal”. „Dobrze się oglądał” to w jego słowach wyświetlenia (o Shortsie z Szamilem: „mega dobrze się oglądał,
+  bo tam prawie 1000 wyświetleń było”), więc najpierw liczy się, kto przyjdzie (opakowanie), potem — kto zostanie. Wybrany
+  **B · Dom**:
+  1. **Dom ma widzów, ósemka ma ich mniej** (wyszukiwarka YouTube, 7.12 wieczorem). Długie filmy o domu za $31 500 z ostatnich
+     dni: FORGOTTEN EMPIRES 2,73 mln (4 dni), Golden Age Money 35 tys. (5 dni), khiet van 32,9 tys. (1 dzień), Eric Stanley
+     14,7 tys. (2 tygodnie), Cinematic Legacy 8,8 tys. w 4 godziny — pięć z ośmiu ponad 8 tys. Długie o ósemce i 200 mld:
+     z trzynastu jeden ponad 5 tys. (Clive Thompson 40,9 tys.), jeden 3,2 tys. (sprzed miesiąca), reszta 2–107. Najbliższy
+     wzór: Atlas Napkin „…Full Life Story of the World's Most Frugal Billionaire” (472 tys. przy 2,3 tys. subskrypcji) — całe
+     życie opowiedziane przez skromność, czyli kąt B.
+  2. **Retencja B spełnia Metodę:** pierwszy konflikt 0:10,6, 7 akcji przed 3:00, najdłużej 56 s bez akcji (limit 75 s). A ma
+     gęstszy początek (najdłużej 40 s bez akcji), ale retencja trzyma tylko tych, których przyciągnie opakowanie.
+  3. **„Hak z A + reszta B” to w praktyce szkic A:** ósemka byłaby dwa razy (w haku i 3:39–4:18), a pięć miejsc B odwołuje się
+     do haka B: zapowiedź („never moved out of his first house”), `dom_b` („You already know the price”), `rozdaje_b`
+     (odpowiedź na „Why?”), `najbogatszy_b` („the year he went shopping in the crash”) i `b_koniec` (dom jako „third best
+     investment”). Po naprawie tych miejsc zostaje A.
+  4. **Ryzyko B:** (a) 0:18 → 1:14 bez akcji (56 s: dom, śniadanie, pytanie, cola, pierwsze akcje) — trzymają to zwrot
+     z domem, pytanie filmu i gagi co ok. 10 s; to sekunda ryzyka do prognozy (etap 9); (b) dom to dziś najtłoczniejszy temat
+     (kilkadziesiąt filmów i Shortsów w tydzień) — nowe filmy wciąż zbierają tysiące (Cinematic Legacy 8,8 tys. w 4 godziny),
+     ale popyt będzie opadał (sekcja 1); stąd tytuł z nazwiskiem i publikacja jak najszybciej.
 
 - Zasady retencji zastosowane w szkicach (kontrole w `buduj_szkice.py`, wszystkie trzy szkice: 0 błędów, 0 uwag):
   - zapowiedź 0:00–0:06: 10 skrótów najmocniejszych akcji, lektor od 0,2 s, zdanie mieści się w zapowiedzi; żaden skrót nie
@@ -189,56 +213,80 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
     wieku (W1–W5), zmiana tylko na skoku z datą;
   - tabliczki i dymki: 0,25 s na słowo + 0,8 s (litwa-1992, 30.11);
   - powtórzenia trzech słów z kwestiami innych filmów kanału (lektor i szkice ze wszystkich gałęzi): brak.
-- Opakowanie — trzy pary do Test & Compare (każda obiecuje to, co pokazuje pierwsza minuta swojego szkicu; po wyborze dwie
-  pozostałe pary przepiszę pod wybrany początek):
+- Opakowanie B — trzy pary do Test & Compare (7.12.2026, po wyborze; każda obiecuje to, co pokazuje pierwsza minuta B; wpisywać
+  od pary 1 — zostaje, gdy test nie wyłoni zwycięzcy; pary szkiców A i C zostają w `szkice/SZKICE.md`). Każdy tytuł zaczyna
+  się od nazwiska — zasada mostu z Publikacji („po stronie, której szukają ludzie”): wybijające się długie filmy tego tygodnia
+  (FORGOTTEN EMPIRES, Atlas Napkin, CNBC, How Business Worked, Golden Age Money, khiet van) mają nazwisko w tytule, a Shortsy
+  o domu bez nazwiska — 0–1,2 tys. wyświetleń. Zmiana wobec szkicu: para 1 dostała na początku „Warren Buffett:”. Dokładne
+  brzmienie każdego tytułu sprawdzone w wyszukiwarce YouTube (sortowanie po dacie) 7.12 wieczorem — żadnego nie ma:
 
-| Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
-|---|---|---|---|
-| 1 (A) | The Man Who Chiseled Warren Buffett | młody Warren (1964, okulary w grubych oprawkach) z bliska, wściekły, w dłoni moneta z wyciętą ósemką; czerwone dłuto, chłodne tło młyna; AN EIGHTH?! nad ramieniem | dane słowo, list na 11 3/8, dłuto i hak ściągający prezesa (0:10–0:36) |
-| 2 (B) | The Richest Man on Earth Lived in a $31,500 House | siwy Warren w swetrze przed małym domem nocą, za nim świecące rezydencje; czerwona metka „$31,500” na domu; WHY HERE? nad dachem | parkiet 2008, zakupy pod prąd, powrót do domu za $31 500, śniadanie za $2.61 (0:10–0:46) |
-| 3 (C) | Warren Buffett Bought Back His Childhood | siwy Warren stuka się butelką z sobą sześcioletnim na ganku; czerwona skrzynka po napojach, niebieski zmierzch; HE BOUGHT IT ALL BACK nad głowami | gazeciarz i gazeta kupiona 30 lat później, cola za 5 centów i akcje coli, zamknięte drzwi i cała GEICO (0:10–0:46) |
+| Para | Tytuł EN | Najbliższe istniejące (7.12) | Miniatura (co na niej widać) | Co z pierwszej minuty B obiecuje |
+|---|---|---|---|---|
+| 1 | Warren Buffett: The Richest Man on Earth Lived in a $31,500 House | Short „Warren Buffett Lived in the Same $31,500 House Despite a $160 Billion Fortune” (204 tys.); „Inside the $31,500 Home Warren Buffett Lived In Until His Death at 96” (2,73 mln) | siwy Warren w swetrze z bliska (ok. 65 % wysokości kadru) przed małym domem nocą, za nim świecące rezydencje; czerwona metka „$31,500” na domu; WHY HERE? nad dachem | sedan wraca nocą do skromnego domu wśród rezydencji, „$31,500” (0:26–0:36) |
+| 2 | Warren Buffett: The Richest Man on Earth Went Shopping in a Crash | Shortsy „When Everyone Panicked, Buffett Went Shopping” (374), „While Wall Street Panicked in 2008, Buffett Was Shopping” (14) | spokojny siwy Warren pcha czerwony wózek sklepowy pod prąd tratujących się maklerów, do wózka spada wieżowiec banku; nad tłumem SELL! | parkiet 2008 w panice, zakupy pod prąd: pięć miliardów, trzy miliardy (0:10–0:26) |
+| 3 | Warren Buffett Could Buy Anything. Why Give 99% Away? | Short „Warren Buffett Could Buy Anything — But He Chooses THIS” (sprzed roku, 11 tys.); Short „Why Warren Buffett Is Giving Away 99% of His Fortune” (658) | siwy Warren w oknie małego domu wzrusza ramionami; góra pieniędzy z czerwoną wstążką odjeżdża na nitkach za kulisy; 99%?! | pytanie filmu: stosy pieniędzy odjeżdżają, „WHY?” (0:46–0:55); odpowiedź w 6:24 |
 
-## 4. Pierwsze 3 minuty (po wyborze szkicu — dziś mapy tempa wszystkich trzech w `szkice/SZKICE.md`)
+- Para 2 ma najsłabszy dowód popytu (Shortsy o zakupach w krachu: 14–374 wyświetleń; długie o 2008 to stare klipy WSJ i CNBC)
+  — w teście to próba. Para 3: temat, o który widzowie pytają po śmierci (Shortsy o tym, kto dostanie jego pieniądze: zwykle
+  ok. 1 tys., najwyżej 2,3 tys.).
+
+## 4. Pierwsze 3 minuty (szkic B; pełna mapa tempa w `szkice/SZKICE.md`)
 
 | Czas | Co się dzieje na scenie | Konflikt? | Kwestia EN |
 |---|---|---|---|
-| A 0:00–0:06 / 0:06–0:10 | zapowiedź (krosna stają, pies goni rower, krzesło-katapulta, flipper, beczka, grizzly, czekoladki, parkiet, most, śnieżka) / kurtyna | — | A grudge over one eighth of a dollar cost Warren Buffett two hundred billion. / New Bedford, Massachusetts, 1964. |
-| A 0:10–0:36 | gabinet prezesa: uścisk miażdży palce, „$11.50”, list i moneta do koperty, dłuto odcina ósemkę; biuro w Omaha: para z uszu, akcje z sufitu; hak ściąga prezesa ze sceny | tak | He gave his word to sell at eleven fifty a share… / …chiseled for an eighth of a dollar… / Then he fired the man who had shaved off that eighth. |
-| A 0:36–0:51 | krosna stają, szyld BERKSHIRE HATHAWAY, „$200,000,000,000”; moneta toczy się przez dziedziniec, kominy rosną w wieżowce | pytanie | …a two-hundred-billion-dollar mistake. / How does a fight over pennies become a trillion-dollar company? |
-| B 0:00–0:06 / 0:06–0:10 | zapowiedź / kurtyna | — | One of the richest men on Earth never moved out of his first house. / Where did all that money go? |
-| B 0:10–0:26 | parkiet 2008: kolumny banku pękają, maklerzy się tratują; siwy Warren z wózkiem pod prąd, do wózka spadają wieżowce banków | tak | Fall 2008. Banks are collapsing… / One old man from Omaha did the opposite… |
-| B 0:26–0:55 | stary sedan, skromny dom wśród rezydencji, „$31,500”; drive-thru „$2.61” / „$3.17”; stosy pieniędzy odjeżdżają za kulisy, „WHY?” | pytanie | Then he drove home… / Every morning, the stock market picked his breakfast… / …Why? |
-| C 0:00–0:06 / 0:06–0:10 | zapowiedź / kurtyna | — | Warren Buffett spent his life buying back the things he loved when he was young. / What would you buy back? |
-| C 0:10–0:46 | ulica o świcie: chłopiec na rowerze, pies za nim, gazeta łukiem na ganek; redakcja 1973; cola za 5 centów → ta sama butelka w 1988; pięść w zamknięte drzwi GEICO → te same drzwi otwarte | tak (pies) | Washington, 1943. Before dawn, a boy of thirteen races his bike… / Thirty years on… / At six… / And at twenty… |
-| C 0:46–0:53 | ganek o zachodzie: siwy Warren na huśtawce, zza huśtawki wychodzi chłopiec z 1936 z butelką | pytanie | Why would a man who could buy anything keep buying back his own past? |
+| 0:00–0:06 | zapowiedź: mały dom nocą, rezydencje rosną; pies goni rower; krzesło-katapulta; dłuto; hak ściąga prezesa; beczka; grizzly; flipper; czekoladki; śnieżka | — | One of the richest men on Earth never moved out of his first house. |
+| 0:06–0:10 | kurtyna | — | Where did all that money go? |
+| 0:10–0:18 | parkiet 2008: tablice na czerwono, kolumny banku pękają (0:12), „Wall Street, 2008”, maklerzy się tratują; gag: makler ucieka z tablicą kursów na plecach | tak, od 0:10,6 | Fall 2008. Banks are collapsing, and on Wall Street, everyone is selling everything they own. |
+| 0:18–0:26 | siwy Warren z wózkiem sklepowym pod prąd, tłum się rozstępuje, do wózka spadają z nitek dwa wieżowce banków, wózek się ugina | tak | One old man from Omaha did the opposite. He went shopping: five billion here, three billion there. |
+| 0:26–0:36 | stary sedan nocą, skromny dom wśród rezydencji, w oknie zdjęcie młodej rodziny, z trawnika wychyla się „$31,500”; gag: sedan ledwo mieści się między limuzynami | zwrot | Then he drove home, to the same house he'd bought in 1958 for thirty-one thousand five hundred dollars. |
+| 0:36–0:46 | drive-thru o poranku (bez logo), strzałka wykresu na desce: w dół „$2.61”, w górę „$3.17”; gag: kanapka za $3.17 dwa razy wyższa, Warren mruga | — | Every morning, the stock market picked his breakfast: two sixty-one on a bad day, three seventeen on a good one. |
+| 0:46–0:55 | za domem stosy pieniędzy do chmur odjeżdżają na nitkach za kulisy; Warren w oknie wzrusza ramionami, „WHY?” | pytanie filmu | He could have bought anything, and he promised to give away more than ninety-nine percent of it. Why? |
+| 0:55–1:14 | akt I: sześciolatek sprzedaje colę (podpis „Warren Buffett”; gag „+5¢”); jedenastolatek kupuje trzy akcje, kurs spada (gag: siostra kręci głową) | — | At six, Warren Buffett was already in business… / At eleven, he bought his first stock: three shares… |
+| 1:14–1:23 | sprzedaje przy małym zysku, kurs rośnie bez niego; gag: urzędnik zjeżdża po tablicy jak po zjeżdżalni | tak | He sold the moment he was slightly ahead… Lesson learned: patience. |
+| 1:23–1:41 | Waszyngton 1943: gazeciarz o świcie, pies goni rower; kuchnia: rower jako koszt firmy „BICYCLE $35” (gag: mama unosi brwi) | tak (pies) | When his father was elected to Congress… / At fourteen, he filed his first tax return… |
+| 1:41–1:59 | flipper za $25 u fryzjera, kulka ląduje w misce z pianą; Chicago: dziesięć minut rozmowy, krzesło-katapulta, „REJECTED” | tak | As a teenager, he and a friend bought a twenty-five-dollar pinball machine… / At nineteen, he applied to Harvard Business School… Rejected. |
+| 1:59–2:17 | Columbia: Graham przy tablicy (podpis), dolar za 40 centów, most z ciężarówką (gag: ciężarówka trąbi) | — | Then he learned that the author of his favorite book, Benjamin Graham… / Graham's idea was simple… |
+| 2:17–2:38 | GEICO w zimową sobotę 1951: drzwi zamknięte (gag „CLOSED”), pięść w drzwi, woźny, cztery godziny rozmowy | tak (2:28) | One Saturday in 1951… The door was locked. / He pounded until a janitor let him in… |
+| 2:38–3:03 | „$0” u Grahama, „OVERVALUED” na czole; Omaha 1952: kolana stukają, kartka odlatuje; dyplom na ścianie | zwroty | After graduating, he offered to work for Graham for free… / Back home in Omaha… / It became the only diploma on his office wall. |
 
-- W 0:06–0:30 żaden szkic nie przedstawia postaci podpisami ani nie objaśnia pojęć: pierwszy podpis „Warren Buffett” A 0:51,
-  B 0:55, C 0:53. Akt I zaczyna się od działania (A i B: sześciolatek sprzedaje colę; C: jedenastolatek kupuje pierwsze trzy akcje).
+- Akcje przed 3:00: 7 (0:10, 0:18, 1:14, 1:23, 1:41, 1:51, 2:28). Najdłużej bez akcji: 0:18 → 1:14 (56 s; limit Metody 75 s)
+  — trzymają to zwrot z domem, śniadanie, pytanie filmu i gagi 0:35, 0:45, 1:05, 1:13. To najsłabsze miejsce B i sekunda
+  ryzyka do prognozy (etap 9); szkic zmieniam tylko za zgodą reżysera.
+- W 0:06–0:30 bez podpisów i objaśnień; pierwszy podpis „Warren Buffett” 0:55. Akt I zaczyna się od działania (sześciolatek
+  sprzedaje colę).
 
 ## 5. Scenografia
 
 | Sceneria | Podejście 1 | Podejście 2 | Podejście 3 |
 |---|---|---|---|
-| Omaha, dzieciństwo | ulica przed sklepem dziadka w upale 1936 | biuro maklerskie 1942 z kredową tablicą kursów | ganek z huśtawką o zachodzie (C) |
-| Waszyngton 1943–1951 | ulica szeregowych domów o świcie, kopuła Kapitolu | kuchnia przy lampie | zakład fryzjerski z flipperem |
-| Uczelnie | pokój rozmów w Chicago 1950 | sala wykładowa Columbii | gabinet Grahama na Wall Street |
-| GEICO i gazeta | drzwi GEICO w zimową sobotę 1951, biuro na szóstym piętrze | te same drzwi w słońcu 1996 | redakcja i drukarnia gazety 1973 |
-| Omaha, początki | sala kursu przemawiania | salon 1956 ze stołem kopert | małe biuro 1952–1964 ze szparą na listy |
-| Dom przy Farnam Street | 1958, dzień | 2008, noc wśród rezydencji | 2026, zimowy zmierzch |
-| Przędzalnia w New Bedford | fabryka z zewnątrz (1962, jesień 1967) | gabinet prezesa 1964 z oknem na halę | pusta hala 1985 |
-| Firmy Berkshire | biuro ubezpieczalni z beczką | stolik w restauracji w Omaha | fabryka czekoladek |
-| Pani B | hala sklepu meblowego | ring (wyobrażenie z listu) | ulica z dwoma sklepami naprzeciw |
-| Gabinet w Omaha | 1988 z tickerem | 2006, zima za oknem | 1.01.2026, konfetti za oknem |
-| Pojedyncze | hala zgromadzenia pełna i pusta; parkiet 2008; drive-thru o poranku; pusta scena teatru; długie zbocze zimą | | |
+| Krach 2008 | parkiet giełdy, tablice na czerwono (0:10, 0:18) | okienko drive-thru o poranku, bez logo (0:36) | — |
+| Dom przy Farnam Street | 1958, dzień: młode drzewo, rower na trawniku (3:13) | 2008, noc wśród wyrastających rezydencji (0:26, 0:46, 6:35) | 2026, zimowy zmierzch, śnieg na dachu (7:21) |
+| Omaha, dzieciństwo | ulica przed sklepem dziadka w upale 1936 (0:55) | biuro maklerskie 1942 z kredową tablicą kursów (1:07, 1:14) | — |
+| Waszyngton 1943–1951 | ulica szeregowych domów o świcie, kopuła Kapitolu (1:23) | kuchnia przy lampie (1:32) | zakład fryzjerski z flipperem (1:41) |
+| Uczelnie | pokój rozmów w Chicago 1950 (1:51) | sala wykładowa Columbii (1:59, 2:08) | gabinet Grahama na Wall Street (2:38) |
+| GEICO i gazeta | drzwi GEICO w zimową sobotę 1951, biuro na szóstym piętrze (2:17, 2:28) | te same drzwi w słońcu 1996 (6:03) | redakcja i drukarnia gazety 1973 (4:58) |
+| Omaha, początki | sala kursu przemawiania (2:48) | salon 1956 ze stołem kopert (3:03) | małe biuro 1952–1964 ze szparą na listy (2:58, 3:51, 4:00) |
+| Przędzalnia w New Bedford | fabryka z zewnątrz: 1962 (3:22, 3:31), jesień 1967 (4:18) | gabinet prezesa 1964 z oknem na halę (3:39, 4:09) | pusta hala 1985 (5:26) |
+| Firmy Berkshire | biuro ubezpieczalni z beczką (4:28) | stolik w restauracji w Omaha (4:37) | fabryka czekoladek (4:47) |
+| Pani B | hala sklepu meblowego (5:09) | ring — wyobrażenie z listu (5:20) | ulica z dwoma sklepami naprzeciw (5:52) |
+| Gabinet w Omaha | 1988 z tickerem (5:34, 5:44) | 2006, zima za oknem (6:24) | 1.01.2026, konfetti za oknem (6:55) |
+| Zgromadzenie akcjonariuszy | hala pełna ludzi (6:14) | ta sama scena, puste krzesło (6:47) | — |
+| Teatr i zima | pusta scena, krzesło ze swetrem (7:06) | długie zbocze zimą (7:12) | — |
 
-- Dekoracji na każde 2 minuty: najmniej 8–10 (szkice) · wszystkie własne, z poprzedniego filmu tylko silnik (Wytyczne 1.33) ·
+- W B cztery scenerie mają po dwa podejścia (krach 2008, dzieciństwo, zgromadzenie, teatr i zima) — trzecie nie ma ujęcia
+  (ganek był tylko w C).
+- Do rozpiski i księgi: dom nocą 2008 gra trzy razy — 0:26, 0:46 i 6:35 (pętla); w 6:35 nowe rzeczy na tym samym domu (sedan
+  z wózkiem na dachu, magazyn z jego twarzą na wycieraczce). Fabryka z zewnątrz w 4:18 to jesień 1967 — inne światło niż
+  w 1962. Dyplom z 2:58 wisi w małym biurze także w 3:51 i 4:00.
+- Dekoracji na każde 2 minuty: najmniej 8 (B) · wszystkie własne, z poprzedniego filmu tylko silnik (Wytyczne 1.33) ·
   ruch od pierwszej klatki w każdej dekoracji opisany w `szkice/SZKICE.md`.
 - Buffett w pięciu wersjach: W1 chłopiec 6–16 lat, W2 student 19–20, W3 młody inwestor 21–34, W4 dojrzały 37–62, W5 starszy pan
   65–96; zmiana wieku tylko na skoku z datą albo za zasłoną.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- Rozpiska `dane.py` · księga · ciągłość: […] (po wyborze szkicu)
+- Rozpiska `ujecia/dane.py` z `szkice/b/szkic.json` (generowana raz, potem jedyne źródło) · księga `ujecia/ksiega.py` ·
+  ciągłość (0 błędów wagi 3 i 2): […]
 - Lektor (klon, Whisper): […] · dźwięk: rodzaj do ustalenia z reżyserem (propozycja: Ameryka lat 30.–60., ragtime i jazz,
   stukot krosien, ticker giełdowy) → próbka do zgody: […]
 - `kontrola_filmu.py warren-buffett --studio --podglad`: […] błędów ([data]) · Gotowość filmu: […]
