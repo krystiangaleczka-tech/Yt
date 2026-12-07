@@ -1,0 +1,3 @@
+# lokalne: build (nagrania głosu autora, porównania, paczki), stan wgrań do Studio
+build/
+studio.json
