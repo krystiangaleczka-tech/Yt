@@ -289,7 +289,12 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
 ## 6–8. Produkcja, kontrole, publikacja
 
 - Rozpiska `ujecia/dane.py` z `szkice/b/szkic.json` (generowana raz, potem jedyne źródło) · księga `ujecia/ksiega.py` ·
-  ciągłość (0 błędów wagi 3 i 2): […]
+  ciągłość (0 błędów wagi 3 i 2): **0 / 0 / 4** (waga 3 / 2 / 1, 8.12.2026, `python3 -I
+  docs/filmy/warren-buffett/ujecia/kontrola_ksiegi.py` — ta sama funkcja co kontrola w Studio; cztery uwagi wagi 1 „lektor
+  w 100% ujęć” świadome, D4) · 16 wątków, 24 rekwizyty, 8 spoilerów, decyzje D1–D7 · zwroty wspólne z innymi filmami
+  kanału (3 słowa): brak; powtórzone w filmie (zamierzone wywołania albo do przepisania): „an insurance company” (geico_drzwi, mlyn_traci),
+  „a hundred dollars” (carnegie, sto_dolarow), „he started buying” (berkshire, cola88), „at ninety five” (naprzeciwko,
+  przekazanie)
 - Lektor (klon, Whisper): […] · dźwięk: rodzaj do ustalenia z reżyserem (propozycja: Ameryka lat 30.–60., ragtime i jazz,
   stukot krosien, ticker giełdowy) → próbka do zgody: […]
 - `kontrola_filmu.py warren-buffett --studio --podglad`: […] błędów ([data]) · Gotowość filmu: […]

@@ -25,6 +25,30 @@
     {
       "path": "docs/filmy/warren-buffett/szkice/c/szkic.json",
       "role": "szkic C · Kółko (import do Studio)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ujecia/dane.py",
+      "role": "rozpiska (szkic B · Dom, 86 ujęć, 7:31,5): akty, sceny, beaty, ujęcia, kwestie EN, ciągłość ujęć; kontrola_rytmu()"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ujecia/gen_dane.py",
+      "role": "generator rozpiski ze szkicu B (uruchomiony raz; od tej chwili jedynym źródłem jest dane.py)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ujecia/buduj.py",
+      "role": "ROZPISKA.md z dane.py (--krotko: krótka lista ujęć)"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ROZPISKA.md",
+      "role": "rozpiska do czytania: ujęcia, kwestie, długości, cięcia tekstu"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "docs/filmy/warren-buffett/ujecia/kontrola_ksiegi.py",
+      "role": "kontrola ciągłości księgi bez Studio (ta sama funkcja co POST /continuity/check) i zwroty wspólne z innymi filmami kanału"
     }
   ]
 }
