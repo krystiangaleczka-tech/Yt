@@ -396,7 +396,7 @@ od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągło�
 **53. `wscieklosc`** · 4:04.5 · 3,3 s · zbliżenie, najazd
 > It made Buffett mad.
 
-od 1. klatki: z koperty wypada moneta z wyciętą ósemką; Warren patrzy przez wycięcie jak przez lunetę · ciągłość: skok — łącznik: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,0 s »made«: opuszcza monetę, twarz mu czerwienieje · 1,0 s »mad«: CIĘCIE: para bucha mu z uszu, gniecie list w kulkę · 2,4 s po kwestii: GAG: czajnik na biurku zaczyna gwizdać razem z nim
+od 1. klatki: z koperty wypada moneta z wyciętą ósemką; Warren patrzy przez wycięcie jak przez lunetę · ciągłość: skok — łącznik: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,0 s »made«: opuszcza monetę, twarz mu czerwienieje · 1,7 s »mad«: CIĘCIE: para bucha mu z uszu, gniecie list w kulkę · 2,4 s po kwestii: GAG: czajnik na biurku zaczyna gwizdać razem z nim
 
 #### Przejęcie
 

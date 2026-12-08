@@ -793,8 +793,10 @@ def chwile(u):
         if slowo.startswith("@"):
             out.append((float(slowo[1:]), None, co, False))
             continue
-        i = low.find(slowo.lower())
-        assert i >= 0, (u["k"], slowo)
+        # całe słowo, nie fragment innego („mad” nie może trafić w „made”); po słowie może stać „'s” („Rose Blumkin's”)
+        m = re.search(r"(?<![a-z0-9\u00c0-\u017e])" + re.escape(slowo.lower()) + r"(?![a-z0-9\u00c0-\u017e])", low)
+        assert m, (u["k"], slowo)
+        i = m.start()
         n = len(slowa(u["kw"][:i]))
         out.append((round(st + n / TEMPO, 1), slowo, co, False))
     if u["gag"]:

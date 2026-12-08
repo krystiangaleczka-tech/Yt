@@ -251,7 +251,7 @@ AKTY = [
        "od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: skok — łącznik: równolegle w gabinecie w New Bedford (kwestia „He had chiseled…”) — ten sam prezes przy biurku · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 1,4 s »chiseled«: prezes przykłada dłuto do brzegu wielkiej monety i uderza młotkiem — iskry · 2,9 s »eighth«: CIĘCIE: klinik monety odpada na biurko · 4,0 s »dollar«: prezes chowa klinik do kieszeni kamizelki, a monetę z wycięciem wrzuca do koperty · AKCJA",
        "L: He had chiseled Buffett for an eighth of a dollar."),
       ("wscieklosc", "Z", "naj", N,
-       "od 1. klatki: z koperty wypada moneta z wyciętą ósemką; Warren patrzy przez wycięcie jak przez lunetę · ciągłość: skok — łącznik: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,0 s »made«: opuszcza monetę, twarz mu czerwienieje · 1,0 s »mad«: CIĘCIE: para bucha mu z uszu, gniecie list w kulkę · 2,4 s po kwestii: GAG: czajnik na biurku zaczyna gwizdać razem z nim",
+       "od 1. klatki: z koperty wypada moneta z wyciętą ósemką; Warren patrzy przez wycięcie jak przez lunetę · ciągłość: skok — łącznik: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,0 s »made«: opuszcza monetę, twarz mu czerwienieje · 1,7 s »mad«: CIĘCIE: para bucha mu z uszu, gniecie list w kulkę · 2,4 s po kwestii: GAG: czajnik na biurku zaczyna gwizdać razem z nim",
        "L: It made Buffett mad."),
      ]),
      ("Przejęcie", [
