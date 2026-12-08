@@ -43,8 +43,13 @@ dla wszystkich filmów) i „Bonnie and Clyde” (24–26.11.2026, gałąź `bon
 
 ## Shortsy
 
+Wybór tematu i kąta Shortsa, nasycenie tematu w tygodniu, zimne otwarcie i odczyt wyników: rozdział „Shortsy: szukanie
+tematów z szansą na zasięg” (`11_SHORTSY_TEMATY.md`). Kolejność pracy nad własnym Shortsem w pionie, karta odcinka,
+prognoza w ciemno i plan eksperymentów z otwarciem: rozdział „Shorts od A do Z” (`12_SHORTS_OD_A_DO_Z.md`).
+
 Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `output/pierwszy-cesarz/shorts.py`,
-`output/powstanie-japonii/shorts.py`, `output/bonnie-i-clyde/shorts.py`), a nie składa w Studio: silnik teatru rysuje kadr
+`output/powstanie-japonii/shorts.py`, `output/bonnie-i-clyde/shorts.py`, najnowszy: `output/szamil-diuna/shorts.py` na gałęzi
+`dune` — z klipów i ścieżek, zimne otwarcie, kurtyna do szczeliny), a nie składa w Studio: silnik teatru rysuje kadr
 16:9, a render ma zatwierdzony obraz i miks. Kolejne Shortsy to wpisy w `SHORTS` (od/do ujęcia, środek wycinka, zaczepka).
 
 - **Najwyżej 60 s.** Shorts z całego filmu też (reżyser 24.11: „skróć do minuty, przecież to na YT”).
@@ -67,6 +72,94 @@ Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `outpu
 - **Publikacja**: w Studio YouTube → Shorts → Powiązany film = długi film; tytuł i opis w `PUBLIKACJA.md` (pierwsze zdanie
   opisu to fakt z Shortsa, dalej „The whole story in N minutes, told in paper theatre: see the related video.”); jeden dziennie,
   najpierw ten, który łapie gorący temat.
+
+Shorts „skok” z „Imama” (2.12.2026, gałąź `dune`, `output/szamil-diuna/shorts.py`; reżyser: „zrób mi shortsa z imam i po
+części użyj naszych umiejętności z A do Z shorts”) — z rozdziału 12 wzięty wybór z popytem, fakty w karcie, otwarcie typu A,
+klamra, kontrola i prognoza w ciemno. Lekcje:
+- **Bez renderu końcowego na dysku** Shorts składa się z klipów ujęć (`build/klipy_*`, FILM=1) i ścieżek (`lektor_*`, muzyka,
+  efekty) z tym samym miksem co `zloz.py` — te same piksele i ten sam dźwięk, a 2 GB pliku filmu nie trzeba odtwarzać.
+- **Zimne otwarcie z jednego zdania kwestii**: z nagrania bierze się pełne zdanie i przesuwa w czasie (`glos`: od, do,
+  przesunięcie; `tekst`: jego napis), żeby padało na ruchu (skok nad bagnetami w 1. sekundzie z „He leapt clean over the
+  soldiers' heads”); w opowieści to samo ujęcie dostaje pierwsze zdanie. Zaimek bez poprzednika w zimnym otwarciu jest
+  pytaniem („kto to?”), w opowieści już nie wolno.
+- **Koniec sceny w filmie gaśnie** (`render.CIEMNO`, 0,35 s): część kończąca się na końcu sceny dała całą czarną klatkę na
+  sklejeniu i czarną szczelinę kurtyny w ostatniej klatce (szew pętli) — taka część kończy się 0,35 s wcześniej, a część od
+  początku sceny zaczyna się ok. 0,15 s później. Ostatnią klatkę i sklejenia sprawdza się w gotowym pliku, nie tylko w próbie.
+- **Napis w dwóch równych wierszach**, nie zachłannie („Then, the story goes, | Shamil jumped.” zamiast „…Shamil |
+  jumped.”), i ręczny `podzial` tam, gdzie kawałek miałby trzy wiersze albo cięcie w środku wyrażenia.
+- **Wersja 2 po „nudny” i Gemini** (2.12.2026, 45 → 30 s): Shorts z filmu to **25–30 s jednej linii akcji**, bez zdań
+  z datą i bez przedstawiania postaci; **żaden ruch dwa razy** (zimne otwarcie ze skokiem, który wraca w opowieści,
+  spowalnia); **hasło tytułu długiego filmu** (tu: Dune) w zaczepce od 1. klatki i w ostatnich zdaniach; **koniec na
+  pytaniu-haku filmu** („So what is a war fought in the snow doing on a desert planet?”) z planszą jednego słowa i gagiem,
+  potem **twarde cięcie** pod pętlę zamiast kurtyny. Kwestia musi mieć swój obraz: `lektor` kładzie nagranie jednego
+  ujęcia na obraz innego (pytanie z rzeki na pustynię, która zapada się w śnieżne góry), `plansza` wpuszcza w pas
+  papierową tabliczkę na nitkach. Szczegóły i oceny: dziennik poprawek (rozdz. 13).
+
+### Shorts rysowany od zera w pionie (wzór: „Grunwald 1410”, 28.11.2026)
+
+Reżyser przysłał Shorts „France vs England” (GeoGlobeTales, 16 mln wyświetleń): mapa, małe postacie, gag co kilka sekund,
+i zapytał, czy robimy takie „z inną szatą graficzną”. Taki Shorts nie jest wycinkiem z filmu, tylko własną produkcją
+(gałąź, rozpiska, księga, Studio, kontrola) — przepis jak w filmie, z tymi różnicami:
+- **Silnik w pionie**: `papier.py` z `W, H = 720, 1280` (ta sama geometria, `ROZDZIELCZOSC=1920` → 1080 × 1920). Rama teatru
+  jest stałą nakładką: lambrekin z zaczepką u góry, otwór sceny długi w dół (y 118–1000), pod lampkami rampy duże napisy
+  na kremowym pasku, na samym dole szyld (reżyser 28.11, zaznaczył na zrzucie pusty pas pod napisami: „chcę, abyś
+  wydłużył ten widok”, „napisy trochę niżej od tych kropek żółtych”). Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla).
+- **Rytm Shortsa**: najwyżej 60 s, lektor prawie bez przerw (oddech 0,2 s, pauza 0,25–0,6 s, klon szybciej o 8 %), gag na
+  słowie, które obraz bierze dosłownie, albo w krótkiej pauzie; wydarzenia stoją na słowach z prawdziwego nagrania
+  (`slowa.py`: znaczniki słów Whispera → `sl("słowo")`).
+- **Mapa z papieru** to jeden sklejony arkusz (krainy, nazwy, położone pasy), a osobno tylko to, co się w tej chwili rusza —
+  kilkanaście pełnych arkuszy mapy na klatkę rysowało się ok. 6 s, sklejony arkusz ok. 0,6 s.
+- **Pole w pionie**: przedplan to niski pas przy rampie; wysoki arkusz trawy zasłaniał całe pole, konie i armie (pierwszy
+  arkusz klatek). Dalekie wzgórza niskie, żeby było widać niebo i słońce na nitce.
+- **Zawieszki** pilnują same, żeby zostać w otworze sceny (pod frędzlą lambrekinu, z dala od boków: `scena_gr.w_otworze`).
+- **Słowa, które klon czyta niejednoznacznie**: każdą kwestię sprawdza Whisper zaraz po nagraniu — „a Polish duke” Whisper
+  usłyszał jako „a Polish Jew”; zmiana słowa („prince”) i nowe nagranie, zanim cokolwiek pójdzie do reżysera.
+- **Studio**: projekt z sekwencją 1080 × 1920 (operacja osi `set_sequence`), obraz ujęć to klipy mp4 (`studio_gr.py klipy`),
+  bez podglądu na żywo; `kontrola_filmu.py` to rozpoznaje i sprawdza klip przy każdym ujęciu.
+
+Drugi Shorts tego wzoru („USA vs Great Britain — When the White House Burned”, 29.11.2026, gałąź `bialy-dom`) powstał
+z kopii katalogów „Grunwaldu” w kilka godzin. Lekcje:
+- **Kąt od razu przy temacie**: reżyser podał temat jednym zdaniem; trzy kąty z faktami (pytanie z wyborem, polecany
+  pierwszy) i od jego wyboru cała praca bez dalszych pytań — rozpiska, lektor w tle, rysunek, dźwięk, Studio.
+- **Tabliczka ma stałą wielkość na ekranie**: na powiększonej mapie (kamera 2×) tabliczki z „Grunwaldu” wychodziły za kadr.
+  `scena_bd.zawieszka` liczy powiększenie planu tabliczki (`st.cam.mag(p)`) i zmniejsza ją do wielkości z kamery ok. 1,3,
+  a za długą do 600 px ekranu.
+- **Klon dokleja koniec**: Chatterbox dopowiedział po kwestii „And (the Capitol)…” (raz przy jednym ziarnie, raz przy
+  drugim). Whisper ze znacznikami słów (`slowa.py`) pokazuje słowo po ostatnim słowie kwestii; nagranie przycina się w ciszy
+  przed nim (pomiar głośności co 10 ms), zapis w json kwestii („przyciete”), potem `uciecia_lektora.py` bez uwag. Nazwy
+  własne do wymowy (`WYMOWA`): „Bladensburg” → „Blaydensburg”, „McHenry” → „Mac Henry”, „Dolley” → „Dolly”.
+- **Wnętrze buduje się na tle**: dekoracja, która wyrasta od dołu, w pierwszej klatce nie zasłania jeszcze niczego — bez
+  tylnej ściany teatru (ciemny papier za sceną) klatka była czarna (koniec świata).
+- **Rzecz na brzegu stoi przed wodą**: fort na planie za arkuszem wody znikał pod nim; ląd na brzegu ma plan bliżej niż woda.
+- **Studio uruchamia się z powłoki**, gdy `preview_start` i panel terminala nie mają dostępu do katalogu Dokumenty (EPERM):
+  `npm run dev` w tle z katalogu repozytorium.
+
+Trzeci Shorts („Zjednoczenie Włoch”, 30.11.2026, gałąź `zjednoczenie-wloch`) — reżyser: „więcej shotów z mapy świata, bo jest
+jej za mało, więcej animacji à la After Effects… szczególnie przejść, postaci, mowy” (wzór: „France vs England”). Lekcje:
+- **Mapa świata z lotem kamery** (`mapa_it.py`): kontury Natural Earth 1:110m (domena publiczna, plik w `dane_mapy/`), trzy
+  arkusze papieru (świat 8 px, Europa 46 px, Włochy 300 px na jednostkę) z mipmapami, kamera mapy `MapaKam(lon, lat, z)`
+  liczy tło całej klatki (`Stage.tlo`, ok. 0,03 s) i przenika arkusze przy zmianie; lot `lot()` powiększa logarytmicznie,
+  a punkt docelowy rośnie w miejscu. Państwa historyczne to regiony z ręki (po rzekach i grzbietach) przycięte lądem kraju —
+  każdy kawałek jest osobnym wycinkiem, więc wyskakuje, zmienia barwę z pierścieniem fali i „+1”, odlatuje (Nicea, Sabaudia).
+  Na mapie 6 z 12 ujęć, każde inne podejście (lot ze świata, Europa, północ z bliska, Południe, cały but, infografika).
+- **Znaki à la After Effects** (`scena_it.py`): wyskok z odbiciem i ściśnięciem (`pop`), tabliczka-okrzyk bez nitki (`tab`),
+  dymek z tekstem pisanym na oczach (`dymek`, 26 znaków/s, rozmiar z całego tekstu), czat jak w grze (`czat`), „+1” z poświatą,
+  pierścień fali, licznik z wyhamowaniem, kreślona strzałka z grotem, smuga ruchu, usta lalki w mowie (`lalka(mowi=…)`).
+  Każdy znak zapisuje się w `ZNAKI`, więc efekty dają mu dźwięk same (pop, stukanie liter, moneta przy „+1”).
+- **Przejścia** (`render.PRZEJSCIA` z `dane.PRZEJSCIE`): przelot w głąb, spalenie papieru od brzegów, pierścień światła,
+  przetarcie z rozmyciem ruchu — liczone na granicy ujęć z klatek obu ujęć; ta sama mapa bez przejścia (ciągłość).
+- **Zimne otwarcie i pętla**: kurtyna uchylona od klatki 0 i rozsunięta w 0,35 s, lektor od 0,3 s; na końcu obraz ostatniego
+  ujęcia maleje jak zdjęcie nad Włochami, kamera odlatuje na mapę świata, kurtyna uchyla się do tej samej szczeliny.
+- **Puenta przed cięciem**: gag „po kwestii” w ujęciu o długości z nagrania potrafi wypaść za cięcie albo za odlot (cztery
+  puenty w pierwszym przeglądzie) — chwile gagów liczyć od słów i ograniczać do `T − 1,2 s`, sprawdzać przeglądem co 0,5 s.
+- **Imię, którego klon nie powie**: „Metternich” trzy razy źle („Metronik”, „mecanic”, „Astrosmetto, Nick”), „Sicily and
+  Naples” zlewane w „Sicily in Naples” — zamiast walczyć pisownią, kwestia bez trudnego słowa („Austria's chancellor…”, imię
+  na podpisie) albo z wyraźnym spójnikiem („Sicily, then Naples”).
+- **Dysk**: `SPRAWDZ=1` w `lektor_en.py` ściąga Whisper large (3 GB) — przy pełnym dysku nagrywaj z `SPRAWDZ=0` i sprawdzaj
+  lokalnym Whisperem small (`.venv-align`, `HF_HUB_OFFLINE=1`).
+- **Kontrola filmu**: na gałęziach Shortsów `scripts/kontrola_filmu.py` liczy przerwę bez akcji do końca Shortsa i czyta
+  `scena*.py`; nazwy funkcji jak w dekoracjach innego filmu (`miasto`, `tablica`) kontrola bierze za cudzy wycinek — nazywaj
+  własne inaczej.
 
 ## Wyniki
 

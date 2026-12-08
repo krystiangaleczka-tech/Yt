@@ -108,6 +108,36 @@ arrested”). Ostatnie ujęcie aktu zostawia pytanie.
 sama wydłuża. Zapowiedź tnie się parami 0,4 / 0,7 s (różnica bez błędów zaokrągleń), a ostatnie ujęcie z wyciemnieniem
 jest dłuższe.
 
+### Ujęcie = kwestia + wydarzenia (lekcja z „Imama / Diuny”, 28.11.2026)
+
+Wersja D filmu o Szamilu (76 ujęć, 5:55) miała połowę ujęć bez słów — detale 1,4–2,4 s — a ujęcia z kwestią po 6–10 s,
+w których lalka tylko stała. Reżyser po minucie: „trzy ujęcia jakieś długie, nagle jedno, które ma pół sekundy… dwa długie,
+a jeszcze nic się na nich nie dzieje”, „cały początek… nic nie wiadomo, o co chodzi”, „brakuje gagów”. Film przebudowano
+od rozpiski (szkic E: 70 ujęć, 9:55, kwestia w 61, 22 gagi). Zasady:
+1. **Każde ujęcie z kwestią ma 2–4 wydarzenia na słowach lektora** (w opisie rozpiski z sekundami, w kodzie `sl()`), gag stoi
+   w pauzie po kwestii. Detal nie jest osobnym ujęciem, tylko wydarzeniem w ujęciu z kwestią.
+2. **Krótkie ujęcia nie stoją samotnie** między długimi — bez słów zostaje zapowiedź, kurtyna i emocjonalne trzymanie.
+   Cisza mieszka w pauzie po kwestii i w gagu.
+3. **Długość z historii**, nie z formatu (4–5 min było za krótko na tę historię; wyszło prawie 10 min).
+4. **Otwarcie od tego, co widz zna** (pustynia Diuny i jej słowa), potem zwrot („te słowa są z gór Kaukazu”), kim jest bohater,
+   hak i jedno pytanie. Karta z cytatem jako hak była dla zimnego widza niezrozumiała.
+5. **Każda scena ma swoje miejsce** — w D prawie wszystko działo się na tych samych szarych górach; w E są pustynia, Gimry
+   z wieżą, gabinet z mapą, bukowy las, Dargo, Kaługa, pracownie pisarzy.
+6. Przed rysunkiem `kontrola_rytmu()` z rozpiski filmu: zero uwag.
+
+### Początek w akcji (lekcja z 28.11.2026, wszystkie filmy)
+
+Reżyser: „w każdym naszym filmie… dopiero po 2–3 minutach zaczyna się jakaś akcja i on jest angażujący… powinniśmy stworzyć
+coś takiego, że już ten początek filmu jest angażujący… potem możemy minimalnie zwolnić tempo, tam po 2 minutach”. Przepis
+„zapowiedź → kurtyna → przedstawienie → hak → pytanie → retrospekcja” dawał minutę objaśnień przed pierwszą akcją. Odtąd po
+kurtynie startu gra najmocniejsza prawdziwa scena historii jako akcja (0:10–0:50), a obietnica filmu, kim jest bohater i hak
+idą po niej. Mapa tempa minuta po minucie i kontrola (`dane.AKCJA`, `scripts/kontrola_filmu.py`): Podręcznik → Metoda filmu, 3.
+
+**1.12.2026, dane czterech opublikowanych filmów** (Metoda filmu, „Co wiemy z danych”): kto przetrwa pierwszą
+minutę, ogląda do końca (krzywe płaskie po 30–60 s), a w 30 s zostaje 26,5–35 %. Najlepiej trzyma „Syn słońca”, jedyny
+z konfliktem w 0:18–0:30. Odtąd pierwszy konflikt najpóźniej ok. 0:20, bez przedstawiania postaci z podpisami,
+objaśniania pojęć i tła od początku chronologii w 0:06–0:30.
+
 ### Skracanie a pomosty (lekcja z 19.11.2026)
 
 Przy skracaniu aktu nie wycina się ujęcia, które przenosi opowieść do innej postaci albo miejsca, choćby było „tylko tłem”.
