@@ -391,6 +391,7 @@ def uloz(t, void=None):
 
 
 def frame(t, void=None):
+    t = float(t)  # czas z numpy (np. scripts/kontrola_ujec.py) dawał promień rozmycia jako tablicę i wywracał PIL
     st, napis = uloz(t, void)
     if void:  # kontrola „końca świata”: surowe płótno, nienarysowane miejsca zostają w barwie pustki
         return st.render(post=False)

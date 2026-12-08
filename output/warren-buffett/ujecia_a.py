@@ -178,6 +178,15 @@ def banknoty_lot(st, t, t0, dl=1.6):
         st.put(J.banknot(), x, y, P.rekwizyty, h=34, anchor=(0.5, 0.0), rot=14 * math.sin(f * 7 + j), shadow=(3, 5, 5, 0.3))
 
 
+def x_maklera5_tytul(t):
+    """Makler z naręczem papierów w „tytul”: od 1,9 s wbiega z lewej (290 px/s); „b_panika” (ciąg) podejmuje go w miejscu,
+    w którym „tytul” się skończył."""
+    return -140 + 290 * (t - 1.9)
+
+
+POTKNIECIE_X = 552  # „b_panika”: tu makler z naręczem potyka się przed tłumem (z tego miejsca „b_banki” zaczyna jego ucieczkę)
+
+
 def s_tytul(st, w, t, T):
     """Kurtyna startu rozsuwa się na gotowy parkiet giełdy jesienią 2008 (kurtynę rysuje render, KURTYNA_START): tablice
     kursów migają na czerwono, kartki zleceń opadają z góry, fasada banku w głębi, czterech maklerów drepcze z kartkami
@@ -188,7 +197,7 @@ def s_tytul(st, w, t, T):
     papiery_deszcz(st, t, P.lalki - 0.01, n=10, seed=2)
     tlum(st, t)
     if t > 1.9:
-        makler5(st, t, -140 + 290 * (t - 1.9))
+        makler5(st, t, x_maklera5_tytul(t))
     banknoty_lot(st, t, sl("tytul", "money") - 0.2)
     koniec(st, w, t)
 
@@ -203,7 +212,8 @@ def s_b_panika(st, w, t, T):
     parkiet_sc(st, t, w)
     papiery_deszcz(st, t, P.lalki - 0.01, n=12, seed=3)
     tlum(st, t)
-    x5 = 30 + 290 * min(t, t_trip) + 40 * ease(pr(t, t_trip, 0.3))
+    x0 = x_maklera5_tytul(_UJ["tytul"][5])  # ciąg: biegnie dalej z miejsca, w którym skończył „tytul” (kontrola ciągłości 8.12)
+    x5 = lerp(x0, POTKNIECIE_X, min(t, t_trip) / t_trip) + 40 * ease(pr(t, t_trip, 0.3))
     pada = ease(pr(t, t_trip, 0.22)) * (1 - ease(pr(t, 2.55, 0.4)))
     makler5(st, t, x5, lean=72 * pada, sink=0.32 * pada, przod=150 - 100 * pada, tyl=120 - 80 * pada, hop=10 * (t < t_trip),
             narecze=t < t_trip + 0.05)
@@ -321,23 +331,27 @@ def wiezowiec_do_wozka(st, t, x_koszyk, t0, n, sy):
 
 
 def s_b_miliardy(st, w, t, T):
-    """Ciąg „b_zakupy”: tłum rozstąpiony na boki, Warren z pustym wózkiem na środku · »went shopping« pcha wózek wzdłuż
-    tablic jak alejką w sklepie (kamera jedzie za nim) · »five billion« CIĘCIE: do wózka zjeżdża na nitce wieżowiec banku,
+    """Ciąg „b_zakupy”: tłum rozstąpiony na boki, Warren z pustym wózkiem na środku · od 1. klatki rusza, a przy »went
+    shopping« pcha wózek wzdłuż tablic jak alejką w sklepie (kamera jedzie za nim; z każdym bankiem w koszu wolniej, 0,6 s
+    przed cięciem stoi) · »five billion« CIĘCIE: do wózka zjeżdża na nitce wieżowiec banku,
     zawieszka „$5 BILLION” · »three billion« CIĘCIE: drugi wieżowiec ląduje obok — wózek się ugina, Warren pochyla się
-    mocniej i pcha dalej w prawo; prawi maklerzy cofają się przed wózkiem."""
-    t_go, t_5, t_3 = (sl("b_miliardy", s_) for s_ in ("went", "five", "three"))
-    xw = lerp(420, 860, ease(pr(t, t_go - 0.2, T - t_go + 0.2)))
+    mocniej i pcha dalej w prawo; prawi maklerzy cofają się przed wózkiem. Lewi maklerzy w 0,25 s odwracają się od
+    krawędzi kadru i patrzą za Warrenem."""
+    t_5, t_3 = (sl("b_miliardy", s_) for s_ in ("five", "three"))
+    pchanie = pr(t, 0.0, T - 0.6)  # od 1. klatki rusza z miejsca, z każdym bankiem w koszu wolniej; 0,6 s przed cięciem stoi
+    xw = lerp(420, 860, ease_out(pchanie))
     plany(st, t, "b_miliardy", (None, lambda t_: xw + 170, 440, 1.35), ("five", lambda t_: xw + 150, 470, 1.75),
           ("three", lambda t_: xw + 130, 430, 1.45))
     parkiet_sc(st, t, w, tablice=(False, True), bank=False)
     papiery_deszcz(st, t, P.lalki - 0.01, n=10, seed=7)
     cofaja = ease(pr(t, t_5, 1.6))
+    patrza = t >= 0.25  # lewi, rozstąpieni twarzą do krawędzi, odwracają się i patrzą za starcem z wózkiem (kartki w kadrze)
     tlum(st, t, dx=lambda n: (-170, -250, 210 + 120 * cofaja, 140 + 150 * cofaja)[n],
-         flip=lambda n: -1 if n < 2 else (1 if cofaja < 0.05 else -1), lean=lambda n: -12 * cofaja if n >= 2 else 0.0,
-         kat=lambda n: 60 + 20 * math.sin(t * 3 + n), hop=0.5)
+         flip=lambda n: (1 if patrza else -1) if n < 2 else (1 if cofaja < 0.05 else -1),
+         lean=lambda n: -12 * cofaja if n >= 2 else 0.0, kat=lambda n: 60 + 20 * math.sin(t * 3 + n), hop=0.5)
     ugina = 0.5 * ease(pr(t, t_5 + 0.45, 0.2)) + 0.5 * ease(pr(t, t_3 + 0.45, 0.2))
     sy = 1 - 0.1 * ugina
-    s = warren_z_wozkiem(st, t, xw, lean=6 + 10 * ugina, hop=6 * (0 < pr(t, t_go - 0.2, T - t_go + 0.2) < 1), sy=sy)
+    s = warren_z_wozkiem(st, t, xw, lean=6 + 10 * ugina, hop=6 * (0 < pchanie < 1), sy=sy)
     xk = xw + 150 + (215 / 380 - 0.5) * WOZEK_H * 380 / 300
     wiezowiec_do_wozka(st, t, xk, t_5 - 0.1, 0, sy)
     wiezowiec_do_wozka(st, t, xk, t_3 - 0.1, 1, sy)
@@ -574,17 +588,22 @@ def s_b_pytanie(st, w, t, T):
 
 
 def s_b_why(st, w, t, T):
-    """Ciąg „b_pytanie”: ten sam dom rano, sedan i limuzyny stoją, na trawniku malutki stosik · od 1. klatki: zraszacz
-    kręci się na trawniku, w rezydencjach gasną okna jedno po drugim, tabliczka „99%” odjeżdża w górę · »Why« CIĘCIE na
-    okno: Warren w swetrze staje w oknie (od środka domu) i wzrusza ramionami, obok zjeżdża tabliczka „WHY?” · 1,6 s
-    kamera powoli odjeżdża: mały dom wciśnięty między rezydencje."""
+    """Ciąg „b_pytanie”: ten sam dom rano, sedan i limuzyny stoją, na trawniku malutki stosik · od 1. klatki: kamera rusza
+    ku domowi, zraszacz kręci się na trawniku, w rezydencjach gasną okna jedno po drugim, tabliczka „99%” odjeżdża
+    w górę · »Why« CIĘCIE na okno (zbliżenie: okno na ponad 1/3 wysokości kadru): Warren w swetrze staje w oknie (od środka
+    domu, twarz w prawej szybie) i dwa razy wzrusza ramionami, obok okna zjeżdża tabliczka „WHY?” · 1,2 s kamera powoli
+    odjeżdża: mały dom wciśnięty między rezydencje — staje 0,45 s przed końcem, przed ściemnieniem na końcu haku
+    (render.CIEMNO), żeby ten obraz wybrzmiał (odjazd potrzebuje czasu: WYDLUZ 1,0 s, Wytyczne 1.8)."""
     t_why = sl("b_why", "why")
     ox0, oy0, ox1, oy1 = dom_okno()
-    odj = ease(pr(t, 1.6, T - 1.6))
+    okno = ((ox0 + ox1) / 2, (oy0 + oy1) / 2 - 12, 4.6)  # zbliżenie na okno (z miejscem na „WHY?” u góry z prawej)
+    t_odj = t_why + 0.75
+    odj = ease(pr(t, t_odj, T - 0.45 - t_odj))
     if t < t_why:
-        kam(st, t, I["b_why"], 640, 400, 1.12, P_DOM)
+        k = ease(pr(t, 0.0, t_why + 0.25))  # od 1. klatki kamera łagodnie rusza ku domowi; cięcie na okno w ruchu
+        kam(st, t, I["b_why"], lerp(640, okno[0], 0.25 * k), lerp(400, 385, k), lerp(1.12, 1.3, k), P_DOM)
     else:
-        kam(st, t, I["b_why"] + 3, lerp((ox0 + ox1) / 2, 640, odj), lerp(350, 380, odj), lerp(3.0, 1.12, odj), P_DOM)
+        kam(st, t, I["b_why"] + 3, lerp(okno[0], 640, odj), lerp(okno[1], 380, odj), lerp(okno[2], 1.12, odj), P_DOM)
     omaha_sc(st, t, w, pora="rano", okna_k=1 - pr(t, 0.0, T), zraszacz_k=1.0, otwor=True)
     stosy_pieniedzy(st, t, 1.0, 1.0)
     limuzyna(st, t, LIMO_LEWA, v=0, nazwa="limuzyna (lewa)")
@@ -592,11 +611,11 @@ def s_b_why(st, w, t, T):
     sedan(st, t, 640, pas="postoj", warren=False)
     J.hang(st, J.tablica_cenowa("99%"), 640, 96, P_DOM + 0.02, 1 - ease(pr(t, 0.0, 0.5)), t, 745, drop=420, h=80, shadow=(4, 6, 8, 0.35))
     if t >= t_why:  # Warren staje w oknie od środka domu (za ścianą domu, przed wnętrzem)
-        wzrusza = _bump(t, t_why + 0.55, 0.25) + _bump(t, t_why + 1.05, 0.25)
+        wzrusza = _bump(t, t_why + 0.3, 0.25) + _bump(t, t_why + 0.7, 0.25)
         rzad(st, t, "w domu", P_DOM - 0.002)
-        K.lalka(st, t, "Warren", "wb_warren5", (ox0 + ox1) / 2 + 4, 120, rzad="w domu", y=oy1 + 70, flip=-1, sink=1 - ease(pr(t, t_why, 0.25)),
+        K.lalka(st, t, "Warren", "wb_warren5", (ox0 + ox1) / 2 + 12, 120, rzad="w domu", y=oy1 + 70, flip=-1, sink=1 - ease(pr(t, t_why, 0.2)),
                 lift=7 * wzrusza, wejscie=False, przod=50 + 50 * wzrusza, tyl=50 + 50 * wzrusza)
-        J.hang(st, J.tag("WHY?"), ox1 + 50, oy0 - 70, P_DOM + 0.02, ease(pr(t, t_why + 0.2, 0.4)), t, 746, drop=300, h=34,
+        J.hang(st, J.tag("WHY?"), ox1 + 50, oy0 - 16, P_DOM + 0.02, ease(pr(t, t_why + 0.1, 0.35)), t, 746, drop=300, h=34,
                shadow=(3, 4, 5, 0.35))
     koniec(st, w, t)
 
@@ -855,8 +874,8 @@ def siostra(st, t, cel=None, wstaje=0.0, krec=0.0):
                    przod=(lambda s_: w_zasiegu(s_, cel)) if cel else 30, tyl=10)
 
 
-def makler42(st, t, przod=20, tyl=10, flip=1):
-    return K.lalka(st, t, "makler", "wb_makler42", X_MAK, 300, flip=flip, wejscie=False, przod=przod, tyl=tyl, glebia=0.1)
+def makler42(st, t, przod=20, tyl=10, flip=1, lean=0.0):
+    return K.lalka(st, t, "makler", "wb_makler42", X_MAK, 300, flip=flip, wejscie=False, przod=przod, tyl=tyl, glebia=0.1, lean=lean)
 
 
 def biuro42(st, t, w, rot_drabiny=0.0, olowek_na_ladzie=True, dx_drabiny=0.0):
@@ -990,7 +1009,8 @@ def s_akcje2(st, w, t, T):
     zejscie = ease(pr(t, 0.0, 0.5))  # siostra z ławy z powrotem na siedzisko (koniec gagu „akcje_spadek”)
     siostra(st, t, cel=(1088, 430) if zejscie < 0.15 else None, wstaje=1 - zejscie, krec=1 - pr(t, 0.0, 0.2))
     oddaje = ease(pr(t, t_so, 0.35))
-    makler42(st, t, przod=(lambda s_: w_zasiegu(s_, (600, LADA_Y - 70))) if 0 < oddaje and t < t_so + 0.9 else 20)
+    makler42(st, t, przod=(lambda s_: w_zasiegu(s_, (600, LADA_Y - 70))) if 0 < oddaje and t < t_so + 0.9 else 20,
+             lean=12 * oddaje * (1 - ease(pr(t, t_so + 0.7, 0.25))))  # wychyla się zza kraty po akcje
     zgarnia = pr(t, t_so + 0.6, 0.4)
     monety_na_ladzie(st, t, 10, zgarnia=zgarnia)
     pokazuje = ease(pr(t, t_tp, 0.3))
@@ -1008,6 +1028,7 @@ def s_akcje2(st, w, t, T):
             return w_zasiegu(s_, (lerp(uniesiona[0], nad_sloikiem[0], wrzuca), lerp(uniesiona[1], nad_sloikiem[1], wrzuca)))
         return w_zasiegu(s_, nad_sloikiem) if t < t_wrzuca + 0.5 else 25
     szk = K.lalka(st, t, "Warren", "wb_warren1", X_CHL, 200, flip=-1, wejscie=False, przod=przod2,
+                  lift=14 * _bump(t, t_so + 0.12, 0.15) + 10 * _bump(t, t_so + 0.75, 0.12),  # podskakuje: oddaje akcje, zgarnia monety
                   tyl=lambda s_: w_zasiegu(s_, (X_CHL - 30, LADA_Y - 20), "tyl") if t > t_so + 0.5 else 10)
     if t < t_so + 0.5:
         akcje_w_dloni(st, t, szk)
@@ -1558,7 +1579,7 @@ def s_odrzucony(st, w, t, T):
     t_in, t_te, t_re = (sl("odrzucony", s_) for s_ in ("interview", "ten", "rejected"))
     t_g = po_kw("odrzucony", 0.1)
     t_start, dl = t_re + 0.1, 0.55  # lot studenta: ląduje na stosie teczek w chwili gagu (ok. 3,8 s)
-    plany(st, t, "odrzucony", (None, 600, 450, 1.9), ("interview", 700, 400, 1.08), ("ten", 780, 340, 1.4),
+    plany(st, t, "odrzucony", (None, 600, 450, 1.9), ("interview", 740, 400, 1.25), ("ten", 780, 340, 1.4),
           ("rejected", lambda t_: lerp(780, STOS[0], ease(pr(t_, t_start - 0.05, dl + 0.05))), 400, 1.05),  # szarpnięcie za lecącym
           (t_start + dl + 0.35, STOS[0], 440, 1.35))
     przeskok = ease(pr(t, t_te, 0.12))
@@ -1570,17 +1591,18 @@ def s_odrzucony(st, w, t, T):
     K.uk(st, t).put("plik dokumentów", J.plik_dok(), PLIK[0], BIURKO_Y, K.uk(st, t).p(p_b) + 0.002, "rzecz", h=PLIK[1], anchor=(0.5, 1.0),
                     shadow=(2, 3, 3, 0.3))
     zerka = _bump(t, t_in + 0.35, 0.45)
-    czyta = ease(pr(t, 0.0, 0.17)) * (1 - ease(pr(t, 0.6, 0.25)))  # od 1. klatki unosi się z krzesła nad teczkę i siada
-    rek = rekruter(st, t, lean=10 * min(1.0, 1.6 * zerka) + 7 * czyta + 5 * czyta * math.sin(t * 16), lift=42 * czyta,  # czyta: głowa wodzi po wierszach
+    czyta = ease(pr(t, 0.0, 0.17)) * (1 - ease(pr(t, 0.5, 0.18)))  # od 1. klatki unosi się z krzesła nad teczkę i siada
+    rek = rekruter(st, t, lean=10 * min(1.0, 1.6 * zerka) + 7 * czyta + 6 * czyta * math.sin(t * 16),  # czyta: głowa wodzi po wierszach
+                   lift=46 * czyta + 12 * _bump(t, 0.76, 0.08),  # siada z podskokiem na sprężynach krzesła
                    przod=lambda s_: w_zasiegu(s_, (TECZKA[0] + (12 if zamyka else -10), BIURKO_Y - 14 - 12 * _bump(t, t_te + 0.3, 0.12))))
     brwi(st, rek, t, 1 - ease(pr(t, 0.6, 0.25)))  # brwi uniesione z końca „harvard” opadają, kiedy się prostuje
     # student: siedzi do »Rejected«, potem leci łukiem przez drzwi na stos teczek
     rz_lot = rzad(st, t, "lot", P.lalki + 0.02)
     if t < t_start:  # od »interview« mówi z zapałem: obie ręce gestykulują, podskakuje na krześle; cichnie przed »ten«
-        gada = ease(pr(t, t_in, 0.15)) * (1 - ease(pr(t, t_te - 0.2, 0.2)))
+        gada = ease(pr(t, t_in - 0.02, 0.08)) * (1 - ease(pr(t, t_te - 0.2, 0.2)))
         stu = K.lalka(st, t, "Warren", "wb_warren2", STUD_X, 290, y=K.y_siedzi("wb_warren2", 290, KRZ_B_Y), siedzi=True, nogi=STOPY, flip=-1,
-                      wejscie=False, lift=30 * ease(pr(t, t_re, 0.15)) + 10 * gada * abs(math.sin(t * 7)),
-                      przod=30 + gada * (55 + 45 * math.sin(t * 9)), tyl=10 + gada * (50 + 40 * math.sin(t * 8 + 1.3)))
+                      wejscie=False, lift=30 * ease(pr(t, t_re, 0.15)) + 14 * gada * abs(math.sin(t * 7)),
+                      przod=30 + gada * (60 + 55 * math.sin(t * 9)), tyl=10 + gada * (55 + 45 * math.sin(t * 8 + 1.3)))
     else:
         f = min(1.0, lot_f)
         cel_y = STOPY - STOS[1] + 14
@@ -1595,7 +1617,7 @@ def s_odrzucony(st, w, t, T):
         st.put(J.stempel("REJECTED"), ox, oy, stu["p"] + 0.002, h=30, anchor=(0.5, 0.5), rot=-10, shadow=None)
         blysk(st, ox, oy, stu["p"] + 0.003, t, t_start + 0.25, r=180, kolor=(1.0, 0.55, 0.5), dl=0.12)
     if t >= t_start + dl:
-        papiery(st, t, t_start + dl, STOS[0], STOPY - STOS[1], P.lalki + 0.025, n=8, seed=7, rozrzut=220, czas=0.75, h=26, gora=(90, 200))  # opadają przed cięciem
+        papiery(st, t, t_start + dl, STOS[0], STOPY - STOS[1], P.lalki + 0.025, n=6, seed=7, rozrzut=220, czas=0.75, h=26, gora=(90, 200))  # opadają przed cięciem
     koniec(st, w, t)
 
 
@@ -1740,8 +1762,8 @@ def s_przyjety(st, w, t, T):
             reka = ease(pr(t, t_g + 0.12, 0.12))
             s = K.lalka(st, t, "Warren", "wb_warren2", WOLNE_MIEJSCE, 290, y=K.y_siedzi("wb_warren2", 290, LAWKA_SIEDZ), siedzi=True, nogi=STOPY,
                         flip=1, wejscie=False, lift=30 * (1 - ease(pr(t, t_bieg + dl_bieg, 0.22))) + 8 * _bump(t, t_g + 0.14, 0.1),
-                        przod=lambda s_: w_zasiegu(s_, (s_["x"] + 40, STOPY - 100)) if reka <= 0 else
-                        w_zasiegu(s_, (s_["x"] + 16, s_["bark_przod"][1] - 100 * reka)),  # ręka w górę
+                        przod=lambda s_: w_zasiegu(s_, (lerp(s_["x"] + 40, s_["x"] + 16, reka),  # dłoń z kolan prosto w górę
+                                                        lerp(STOPY - 100, s_["bark_przod"][1] - 100, reka))),
                         tyl=lambda s_: w_zasiegu(s_, (s_["x"] - 40, s_["yy"] - 180), "tyl"))
             rzecz(st, t, "książka", J.ksiazka_wb(), s, 70, chwyt=(0.5, 0.8), reka="tyl", napis=True)
     if pyta and g:

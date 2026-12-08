@@ -2,15 +2,15 @@
 
 Zbudowana z `ujecia/dane.py` (`python3 docs/filmy/warren-buffett/ujecia/buduj.py`). Źródło: szkic B „Dom” (wybór reżysera 7.12.2026). Reżyser 8.12.2026: „To przy takiej długości musi być co najmniej 80 ujęć” → „Krótszy tekst, ok. 7:30”: zdania szkicu rozcięte na osobne ujęcia na granicy zdań, poboczne szczegóły wycięte, każda kwestia pełnym zdaniem. Fakty i źródła: [KARTA.md](KARTA.md).
 
-**86 ujęć** (zapowiedź 10, kurtyna 1, ciało 75) · **7:31.5** · lektor 318 s (70%), 839 słów · tempo rozpiski 2,64 słowa/s (do pierwszego nagrania) · kontrola rytmu: 0 uwag
+**86 ujęć** (zapowiedź 10, kurtyna 1, ciało 75) · **7:32.1** · lektor 318 s (70%), 839 słów · tempo rozpiski 2,64 słowa/s (do pierwszego nagrania) · kontrola rytmu: 0 uwag
 
 | Akt | Tytuł | Ujęć | Od | Długość |
 |---|---|---|---|---|
 | 0 | Prologue | 11 | 0:00.0 | 8,9 s |
-| 1 | The Boy Who Counted | 22 | 0:08.9 | 120,8 s |
-| 2 | Graham's Student | 23 | 2:09.7 | 136,0 s |
-| 3 | The Machine from the Mill | 15 | 4:25.7 | 97,4 s |
-| 4 | The Oracle | 15 | 6:03.1 | 88,4 s |
+| 1 | The Boy Who Counted | 22 | 0:08.9 | 121,4 s |
+| 2 | Graham's Student | 23 | 2:10.3 | 136,0 s |
+| 3 | The Machine from the Mill | 15 | 4:26.3 | 97,4 s |
+| 4 | The Oracle | 15 | 6:03.7 | 88,4 s |
 
 ## Cięcia tekstu (szkic B → rozpiska)
 
@@ -123,7 +123,7 @@ skrót ujęcia „zbocze”: śnieżka toczy się w dół i rośnie; uderzenie n
 
 kurtyna startu rozsuwa się na gotową dekorację haka (bez pustej sceny) · 0,1 s kurtyna rusza: za nią parkiet giełdy jesienią 2008, tablice kursów migają na czerwono, maklerzy biegają z papierami · 1,3 s »money«: nad parkietem przelatuje na nitce kilka banknotów i znika za kulisą · 2,0 s makler z naręczem papierów wbiega z lewej (tak zaczyna się „b_panika”)
 
-## Akt 1 · The Boy Who Counted · 0:08.9–2:09.7
+## Akt 1 · The Boy Who Counted · 0:08.9–2:10.3
 
 Hak w akcji: jesień 2008, wszyscy sprzedają, jeden starszy pan idzie na zakupy i wraca do domu za $31,500; śniadanie według giełdy; pytanie: mógł kupić wszystko, a obiecał oddać ponad 99 % — dlaczego? Potem dzieciństwo: cola, pierwsze akcje i lekcja cierpliwości, gazety w Waszyngtonie, rower w zeznaniu podatkowym, flipper; odrzucony przez Harvard, dostaje się do Grahama na Columbii.
 
@@ -173,44 +173,44 @@ od 1. klatki: kolejka aut posuwa się, para bucha z kubków · ciągłość: sko
 
 HOOK · pytanie · od 1. klatki: sedan staje pod domem, Warren z torebką śniadania wchodzi do domu, drzwi się zamykają · ciągłość: skok — łącznik: sedan wraca z drive-thru pod dom (wjeżdża z lewej), rano · Buffett W5 · ten sam dom rano (2008), poranne światło · 1,5 s »bought anything«: CIĘCIE: za domem wyrastają na nitkach stosy banknotów aż do chmur · 3,8 s »give away«: CIĘCIE na inny plan: stosy odjeżdżają na nitkach za kulisy, zostaje jeden malutki stosik · 4,9 s »ninety-nine«: CIĘCIE: nad dachem zjeżdża tabliczka „99%”
 
-**19. `b_why`** · 0:52.9 · 2,5 s · zbliżenie, najazd
+**19. `b_why`** · 0:52.9 · 3,1 s · zbliżenie, najazd
 > Why?
 
-od 1. klatki: zraszacz kręci się na trawniku, w rezydencjach gasną okna · ciągłość: ciąg · Buffett W5 · ten sam dom rano (2008), poranne światło · 0,4 s »Why«: CIĘCIE na okno: Warren w swetrze staje w oknie i wzrusza ramionami; tabliczka „WHY?” · 1,6 s: kamera powoli odjeżdża: mały dom wciśnięty między rezydencje
+od 1. klatki: kamera rusza ku domowi, zraszacz kręci się na trawniku, w rezydencjach gasną okna · ciągłość: ciąg · Buffett W5 · ten sam dom rano (2008), poranne światło · 0,4 s »Why«: CIĘCIE na okno: Warren w swetrze staje w oknie i dwa razy wzrusza ramionami; tabliczka „WHY?” · 1,2 s: kamera powoli odjeżdża: mały dom wciśnięty między rezydencje, stoi przed ściemnieniem
 
 ### Omaha, dzieciństwo
 *Ulica przed sklepem dziadka w upale 1936; biuro maklerskie 1942*
 
 #### Cola
 
-**20. `cola`** · 0:55.4 · 4,6 s · plan pełny, najazd · **AKT I · Chłopiec, który liczył (1936–1950)**
+**20. `cola`** · 0:56.0 · 4,6 s · plan pełny, najazd · **AKT I · Chłopiec, który liczył (1936–1950)**
 > At six, Warren Buffett was already in business.
 
 AKT I · Chłopiec, który liczył (1936–1950) · od 1. klatki: upał drga nad jezdnią, osa krąży nad skrzynką · ciągłość: skok — łącznik: data „Omaha, 1936” zjeżdża na nitce; przemiana W5 → W1 na skoku daty · Buffett W1 · ulica przed sklepem spożywczym dziadka w upale 1936, skrzynka po napojach · 0,6 s »At six«: chłopiec wybiega z drzwi sklepu dziadka z sześciopakiem butelek (bez etykiet, czerwone kapsle) · 1,7 s »Buffett«: podpis „Warren Buffett” (zawieszka z nazwiskiem) · 3,3 s »business«: CIĘCIE: stawia skrzynkę na chodniku, butelki dzwonią
 
-**21. `cola_butelki`** · 1:00.0 · 7,9 s · zbliżenie, statyczna
+**21. `cola_butelki`** · 1:00.6 · 7,9 s · zbliżenie, statyczna
 > He bought Coca-Cola by the six-pack and sold it one bottle at a time.
 
 od 1. klatki: upał drga nad jezdnią, osa krąży nad skrzynką · ciągłość: ciąg · Buffett W1 · ulica przed sklepem spożywczym dziadka w upale 1936, skrzynka po napojach · 0,9 s »bought«: przez drzwi sklepu dziadek podaje mu sześciopak za ćwierćdolarówkę · 3,9 s »sold«: CIĘCIE: pierwszy przechodzień sięga po butelkę · 4,7 s »one bottle«: moneta wpada do słoika — brzdęk · 6,9 s po kwestii: GAG: chłopiec gryzie monetę jak złoty medal i chowa słoik pod koszulę
 
 #### Pierwsze akcje
 
-**22. `akcje`** · 1:07.9 · 5,0 s · plan średni, najazd
+**22. `akcje`** · 1:08.5 · 5,0 s · plan średni, najazd
 > At eleven, he bought his first stock: three shares.
 
 od 1. klatki: urzędnik na drabince ściera i dopisuje kursy; siostra siedzi w ławie dla klientów · ciągłość: skok — łącznik: słoik monet przechodzi przez cięcie — z chodnika na ladę maklera; data „1942” · Buffett W1 · biuro maklerskie 1942: kredowa tablica kursów, lada, ława dla klientów · 1,0 s »eleven«: chłopiec wysypuje słoik monet na ladę maklera · 2,5 s »first stock«: CIĘCIE: makler przelicza monety palcem · 3,3 s »three shares«: trzy papierowe akcje zjeżdżają mu na nitce do rąk
 
-**23. `akcje_spadek`** · 1:12.9 · 4,0 s · zbliżenie, szarpnięcie
+**23. `akcje_spadek`** · 1:13.5 · 4,0 s · zbliżenie, szarpnięcie
 > Almost at once, the price fell.
 
 od 1. klatki: urzędnik na drabince ściera i dopisuje kursy · ciągłość: ciąg · Buffett W1 · biuro maklerskie 1942: kredowa tablica kursów, lada, ława dla klientów · 0,5 s »Almost«: urzędnik na drabince ściera kurs na tablicy · 2,0 s »price fell«: CIĘCIE: pisze niżej — akcje opadają chłopcu na nos · 3,1 s po kwestii: GAG: siostra w ławie stuka palcem w tablicę i kręci głową
 
-**24. `akcje2`** · 1:16.9 · 6,8 s · plan średni, panorama
+**24. `akcje2`** · 1:17.5 · 6,8 s · plan średni, panorama
 > He sold at a tiny profit, and the stock shot up without him.
 
 od 1. klatki: urzędnik na drabince ściera i dopisuje kursy · ciągłość: ciąg · Buffett W1 · biuro maklerskie 1942: kredowa tablica kursów, lada, ława dla klientów · 0,9 s »sold«: chłopiec oddaje akcje i zgarnia monety do słoika · 2,0 s »tiny profit«: CIĘCIE: pokazuje maklerowi jedną monetę zysku · 3,9 s »shot up«: CIĘCIE: kurs na tablicy pnie się w górę, urzędnik nie nadąża z kredą · 5,7 s po kwestii: GAG: drabinka urzędnika przechyla się i urzędnik zjeżdża po tablicy jak po zjeżdżalni · AKCJA
 
-**25. `cierpliwosc`** · 1:23.7 · 3,0 s · detal, najazd
+**25. `cierpliwosc`** · 1:24.3 · 3,0 s · detal, najazd
 > Lesson learned: patience.
 
 od 1. klatki: urzędnik na drabince ściera i dopisuje kursy · ciągłość: ciąg · Buffett W1 · biuro maklerskie 1942: kredowa tablica kursów, lada, ława dla klientów · 0,5 s »Lesson«: CIĘCIE na zeszyt: chłopiec pisze „BE PATIENT” · 1,3 s »patience«: podkreśla dwa razy · 1,9 s po kwestii: GAG: ołówek łamie się od podkreślania
@@ -220,24 +220,24 @@ od 1. klatki: urzędnik na drabince ściera i dopisuje kursy · ciągłość: ci
 
 #### Gazety
 
-**26. `gazety`** · 1:26.7 · 6,4 s · plan ogólny, panorama
+**26. `gazety`** · 1:27.3 · 6,4 s · plan ogólny, panorama
 > When his father was elected to Congress, the family moved to Washington.
 
 od 1. klatki: latarnie gasną jedna po drugiej, para bucha z kratki ściekowej · ciągłość: skok — łącznik: pociąg wjeżdża z lewej (kierunek); data na słowie »Washington« · Buffett W1 · ulica szeregowych domów o świcie, w tle tor na nitce · 1,4 s »father«: CIĘCIE na inny plan: w tle po nitce przejeżdża z lewej pociąg, ojciec w kapeluszu macha z okna · 2,9 s »Congress«: CIĘCIE: nad dachami zjeżdża na nitce kopuła Kapitolu · 4,8 s »Washington«: CIĘCIE: zawieszka „Washington, 1943” nad ulicą
 
-**27. `gazeciarz`** · 1:33.1 · 4,3 s · plan pełny, jazda
+**27. `gazeciarz`** · 1:33.7 · 4,3 s · plan pełny, jazda
 > He delivered newspapers there before dawn.
 
 od 1. klatki: latarnie gasną jedna po drugiej, para bucha z kratki ściekowej · ciągłość: ciąg · Buffett W1 · ulica szeregowych domów o świcie, w tle tor na nitce · 0,9 s »delivered newspapers«: chłopiec na rowerze wypada zza rogu i rzuca gazety na ganki · 2,0 s »before dawn«: CIĘCIE: zza dachów wschodzi słońce na nitce · 3,1 s po kwestii: GAG: pies wyskakuje zza płotu i goni rower przez cały kadr · AKCJA
 
 #### Interesy
 
-**28. `podatki`** · 1:37.4 · 6,3 s · plan średni, najazd
+**28. `podatki`** · 1:38.0 · 6,3 s · plan średni, najazd
 > At fourteen, he wrote off his bicycle on his first tax return.
 
 od 1. klatki: firanka faluje, zegar tyka, mama miesza w garnku · ciągłość: skok — łącznik: rower z ulicy wtacza się drzwiami do kuchni (kierunek z lewej); data „1944” · Buffett W1 · kuchnia przy lampie, stół z formularzem · 1,0 s »fourteen«: chłopiec siada przy kuchennym stole nad formularzem · 2,9 s »bicycle«: CIĘCIE: rower wtacza się przez drzwi kuchni i staje kołem na formularzu · 4,4 s »tax return«: CIĘCIE: pieczątka wbija w formularz „BICYCLE $35” · 5,4 s po kwestii: GAG: mama przy kuchni unosi brwi, rower sam dzwoni dzwonkiem
 
-**29. `flipper`** · 1:43.7 · 7,3 s · plan średni, panorama
+**29. `flipper`** · 1:44.3 · 7,3 s · plan średni, panorama
 > With a friend, he put a twenty-five-dollar pinball machine in a barbershop.
 
 od 1. klatki: fryzjer strzyże klienta, nożyczki kłapią · ciągłość: skok — łącznik: dzwonek roweru przechodzi w dzwonek drzwi zakładu (dźwięk); chłopcy wchodzą drzwiami z lewej · Buffett W1 · zakład fryzjerski z miejscem na flipper przy oknie · 1,4 s »friend«: CIĘCIE na inny plan: dwaj chłopcy pchają przez drzwi wózek z flipperem · 2,9 s »twenty-five-dollar«: CIĘCIE: na szybie flippera tabliczka „$25” · 4,0 s »pinball machine«: lampki flippera zapalają się, kulka strzela · 5,5 s »barbershop«: CIĘCIE: klienci odwracają się od luster · 6,2 s po kwestii: GAG: kulka wylatuje z flippera i ląduje w misce z pianą — klient na fotelu dostaje pianą w twarz · AKCJA
@@ -247,29 +247,29 @@ od 1. klatki: fryzjer strzyże klienta, nożyczki kłapią · ciągłość: skok
 
 #### Harvard
 
-**30. `harvard`** · 1:51.0 · 4,6 s · plan średni, najazd · **ZWROT · odrzucony**
+**30. `harvard`** · 1:51.6 · 4,6 s · plan średni, najazd · **ZWROT · odrzucony**
 > At nineteen, he applied to Harvard Business School.
 
 ZWROT · odrzucony · od 1. klatki: wentylator sufitowy się kręci · ciągłość: skok — łącznik: data „Chicago, 1950”; przemiana chłopiec → student na skoku daty · Buffett W2 · pokój rozmów w Chicago 1950: biurko, dwa krzesła, zegar, drzwi na korytarz · 1,0 s »nineteen«: student w za dużym garniturze siada naprzeciw rekrutera · 1,7 s »applied«: kładzie na biurku gruby plik dokumentów · 2,5 s »Harvard«: CIĘCIE: rekruter otwiera teczkę i unosi brew
 
-**31. `odrzucony`** · 1:55.6 · 4,9 s · plan pełny, szarpnięcie
+**31. `odrzucony`** · 1:56.2 · 4,9 s · plan pełny, szarpnięcie
 > The interview in Chicago took ten minutes. Rejected.
 
 od 1. klatki: wentylator sufitowy się kręci · ciągłość: ciąg · Buffett W2 · pokój rozmów w Chicago 1950: biurko, dwa krzesła, zegar, drzwi na korytarz · 0,9 s »interview«: rekruter zerka na zegar · 2,4 s »ten minutes«: CIĘCIE: wskazówka zegara przeskakuje, rekruter zamyka teczkę · 3,2 s »Rejected«: krzesło wystrzeliwuje studenta przez drzwi; w locie pieczątka „REJECTED” · 3,8 s po kwestii: GAG: ląduje na korytarzu na stosie teczek innych kandydatów · AKCJA
 
 #### Columbia
 
-**32. `columbia`** · 2:00.5 · 6,1 s · plan pełny, jazda · **ZWROT · nauczyciel**
+**32. `columbia`** · 2:01.1 · 6,1 s · plan pełny, jazda · **ZWROT · nauczyciel**
 > Then he learned that his favorite author, Benjamin Graham, taught at Columbia.
 
 ZWROT · nauczyciel · od 1. klatki: przez okienko w drzwiach widać, jak kreda stuka o tablicę · ciągłość: skok — łącznik: kierunek — w Chicago wylatuje drzwiami w prawo, tu wchodzi w kadr z lewej · Buffett W2 · korytarz pod drzwiami sali i sala wykładowa Columbii: tablica, ławki · 1,4 s »learned«: CIĘCIE na inny plan: student na korytarzu przykłada ucho do drzwi sali wykładowej · 2,5 s »favorite author«: z kieszeni wystaje mu zaczytana książka · 3,3 s »Benjamin Graham«: CIĘCIE: w sali Graham przy tablicy odwraca się do studentów; podpis „Benjamin Graham” · 4,8 s »Columbia«: CIĘCIE: student zagląda przez okienko w drzwiach
 
-**33. `przyjety`** · 2:06.6 · 3,1 s · plan średni, statyczna
+**33. `przyjety`** · 2:07.2 · 3,1 s · plan średni, statyczna
 > He got in.
 
 od 1. klatki: przez okienko w drzwiach widać, jak kreda stuka o tablicę · ciągłość: ciąg · Buffett W2 · korytarz pod drzwiami sali i sala wykładowa Columbii: tablica, ławki · 0,9 s »got in«: drzwi wahadłowe — student wpada do sali i siada w pierwszej ławce · 1,9 s po kwestii: GAG: podnosi rękę, zanim Graham skończy pytanie
 
-## Akt 2 · Graham's Student · 2:09.7–4:25.7
+## Akt 2 · Graham's Student · 2:10.3–4:26.3
 
 Margines bezpieczeństwa; zamknięte drzwi GEICO i cztery godziny rozmowy; praca za darmo — odmowa; strach przed mówieniem i jedyny dyplom na ścianie; spółka i 100 $; dom za 31 500 $; niedopałki i młyn Berkshire; ósemka dolara, przejęcie na złość, „błąd za 200 mld”; pętla: czemu tonący młyn go nie zatopił?
 
@@ -278,41 +278,41 @@ Margines bezpieczeństwa; zamknięte drzwi GEICO i cztery godziny rozmowy; praca
 
 #### Lekcja Grahama
 
-**34. `graham`** · 2:09.7 · 8,1 s · plan średni, najazd · **AKT II · Uczeń Grahama (1950–1964)**
+**34. `graham`** · 2:10.3 · 8,1 s · plan średni, najazd · **AKT II · Uczeń Grahama (1950–1964)**
 > Graham's idea was simple: buy a dollar for forty cents, and leave yourself a margin of safety.
 
 AKT II · Uczeń Grahama (1950–1964) · od 1. klatki: przez okienko w drzwiach widać, jak kreda stuka o tablicę · ciągłość: ciąg · Buffett W2 · korytarz pod drzwiami sali i sala wykładowa Columbii: tablica, ławki · 0,9 s »idea«: Graham stuka kredą w tablicę · 2,8 s »dollar«: CIĘCIE: przypina do tablicy banknot dolarowy · 3,5 s »forty cents«: obok kładzie czterdzieści centów i rysuje kredą znak „=” · 5,8 s »margin of safety«: CIĘCIE: rysunek mostu na tablicy ożywa — ogromny most, po nim jedzie malutka ciężarówka · 7,2 s po kwestii: GAG: ciężarówka trąbi, most nawet nie drgnie
 
 #### Zamknięte drzwi
 
-**35. `geico_drzwi`** · 2:17.8 · 8,4 s · plan ogólny, najazd · **ZWROT · zamknięte drzwi**
+**35. `geico_drzwi`** · 2:18.4 · 8,4 s · plan ogólny, najazd · **ZWROT · zamknięte drzwi**
 > One Saturday in 1951, he took a train to visit an insurance company Graham chaired.
 
 ZWROT · zamknięte drzwi · od 1. klatki: wiatr niesie gazetę po chodniku · ciągłość: skok — łącznik: data „Washington, 1951”; pociąg wjeżdża z lewej · Buffett W2 · drzwi siedziby GEICO w zimową sobotę 1951, pusta ulica · 1,7 s »1951«: CIĘCIE na inny plan: zawieszka „Washington, 1951” · 4,0 s »train«: CIĘCIE: w tle po nitce przejeżdża z lewej malutki pociąg z pióropuszem pary · 5,5 s »insurance company«: CIĘCIE: student staje pod szyldem „GEICO” (sama nazwa, bez znaku firmowego)
 
-**36. `zamkniete`** · 2:26.2 · 3,8 s · zbliżenie, szarpnięcie
+**36. `zamkniete`** · 2:26.8 · 3,8 s · zbliżenie, szarpnięcie
 > The door was locked.
 
 od 1. klatki: wiatr niesie gazetę po chodniku · ciągłość: ciąg · Buffett W2 · drzwi siedziby GEICO w zimową sobotę 1951, pusta ulica · 0,9 s »door«: student szarpie klamkę — drzwi ani drgną · 2,3 s po kwestii: GAG: na sznurku zjeżdża mu przed nos kartka „CLOSED”
 
-**37. `wozny`** · 2:30.0 · 4,8 s · plan pełny, statyczna
+**37. `wozny`** · 2:30.6 · 4,8 s · plan pełny, statyczna
 > He pounded until a janitor let him in.
 
 od 1. klatki: wiatr niesie gazetę po chodniku · ciągłość: ciąg · Buffett W2 · drzwi siedziby GEICO w zimową sobotę 1951, pusta ulica · 0,9 s »pounded«: pięść wali w drzwi, szyld nad drzwiami podskakuje · 2,0 s »janitor«: CIĘCIE: woźny z miotłą uchyla drzwi i mruży oczy · 3,2 s: woźny wpuszcza go do środka, drzwi zamykają się za nimi, kartka „CLOSED” kołysze się na sznurku · AKCJA
 
-**38. `szoste_pietro`** · 2:34.8 · 6,3 s · plan średni, odjazd · **ZWROT · cztery godziny**
+**38. `szoste_pietro`** · 2:35.4 · 6,3 s · plan średni, odjazd · **ZWROT · cztery godziny**
 > The one executive working that day talked with him for four hours.
 
 ZWROT · cztery godziny · od 1. klatki: za oknem prószy śnieg, wahadło zegara chodzi · ciągłość: skok — łącznik: szóste piętro tego samego budynku — student wchodzi drzwiami z lewej, za nim woźny z miotłą · Buffett W2 · biuro na szóstym piętrze 1951: biurko przy oknie, zegar ścienny · 1,4 s »executive«: CIĘCIE na inny plan: mężczyzna przy biurku podnosi głowę znad papierów · 2,9 s »talked«: CIĘCIE: student siada, obaj rozkładają papiery i gestykulują · 4,4 s »four hours«: CIĘCIE: zegar ścienny pędzi, za oknem zapada zmrok · 5,4 s po kwestii: GAG: woźny w drzwiach zasypia na stojąco, wsparty o miotłę
 
 #### Za darmo
 
-**39. `za_darmo`** · 2:41.1 · 5,4 s · plan średni, najazd · **ZWROT · odmowa**
+**39. `za_darmo`** · 2:41.7 · 5,4 s · plan średni, najazd · **ZWROT · odmowa**
 > After graduating, he offered to work for Graham for free.
 
 ZWROT · odmowa · od 1. klatki: za oknem przesuwa się ruch uliczny · ciągłość: skok — łącznik: data „New York, 1951”; wejście przez drzwi — wychodzi z biura GEICO w prawo, wchodzi drzwiami gabinetu z lewej · Buffett W2 · gabinet Grahama na Wall Street: biurko, regał, okno na ulicę · 1,0 s »graduating«: student w birecie wchodzi do gabinetu · 2,5 s »work for Graham«: CIĘCIE: staje przed biurkiem Grahama · 3,6 s »for free«: kładzie na biurku kartkę „$0”
 
-**40. `odmowa`** · 2:46.5 · 5,1 s · zbliżenie, szarpnięcie
+**40. `odmowa`** · 2:47.1 · 5,1 s · zbliżenie, szarpnięcie
 > Graham said no. Buffett joked that he'd been overvalued.
 
 od 1. klatki: za oknem przesuwa się ruch uliczny · ciągłość: ciąg · Buffett W2 · gabinet Grahama na Wall Street: biurko, regał, okno na ulicę · 0,9 s »said no«: Graham odsuwa kartkę jednym palcem · 2,0 s »joked«: CIĘCIE: student uśmiecha się krzywo · 3,5 s »overvalued«: pieczątka „OVERVALUED” ląduje studentowi na czole · 4,2 s po kwestii: GAG: student zezuje na pieczątkę na własnym czole
@@ -322,36 +322,36 @@ od 1. klatki: za oknem przesuwa się ruch uliczny · ciągłość: ciąg · Buff
 
 #### Strach przed mówieniem
 
-**41. `carnegie`** · 2:51.6 · 7,7 s · plan pełny, najazd · **ZWROT · strach przed mówieniem**
+**41. `carnegie`** · 2:52.2 · 7,7 s · plan pełny, najazd · **ZWROT · strach przed mówieniem**
 > Back in Omaha, terrified of public speaking, he paid a hundred dollars for a course.
 
 ZWROT · strach przed mówieniem · od 1. klatki: reflektor drga, słuchacz w pierwszym rzędzie ziewa · ciągłość: skok — łącznik: data „Omaha, 1952”; przemiana student → młody inwestor na skoku daty · Buffett W3 · sala kursu przemawiania: mównica, rzędy krzeseł · 1,7 s »terrified«: CIĘCIE: przy mównicy kolana mu stukają, kartka w dłoni drży · 2,5 s »public speaking«: z sali dochodzi kaszel, Warren chowa się za mównicę · 4,4 s »hundred dollars«: CIĘCIE: banknot „$100” zjeżdża na mównicę na nitce · 6,6 s po kwestii: GAG: kartka z przemówieniem wyfruwa mu z rąk jak ptak, robi kółko nad salą i siada słuchaczowi na głowie
 
-**42. `dyplom`** · 2:59.3 · 5,2 s · zbliżenie, statyczna
+**42. `dyplom`** · 2:59.9 · 5,2 s · zbliżenie, statyczna
 > It became the only diploma on his office wall.
 
 od 1. klatki: wentylator na biurku obraca głowę · ciągłość: skok — łącznik: kartka, która wyfrunęła na kursie, przelatuje przez cięcie i wpada w ramkę na ścianie biura (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,7 s »only diploma«: dyplom kursu wbija się gwoździem w ścianę biura · 3,3 s »office wall«: CIĘCIE: Warren prostuje ramę i chowa dyplomy uczelni do szuflady · 4,3 s po kwestii: GAG: szuflada się nie domyka, Warren dopycha ją kolanem
 
 #### Spółka
 
-**43. `spolka`** · 3:04.5 · 6,5 s · plan średni, panorama · **ZWROT · własna spółka**
+**43. `spolka`** · 3:05.1 · 6,5 s · plan średni, panorama · **ZWROT · własna spółka**
 > In 1956, he opened an investment partnership with family and friends.
 
 ZWROT · własna spółka · od 1. klatki: lampa stojąca kołysze cieniem · ciągłość: skok — łącznik: data „1956”; Warren wchodzi do salonu drzwiami z lewej · Buffett W3 · salon 1956, stół z kopertami wspólników · 1,0 s »1956«: zawieszka „1956” zjeżdża nad stół, Warren wchodzi drzwiami z lewej · 3,6 s »partnership«: CIĘCIE: przy stole siedmioro wspólników kładzie koperty na stos · 4,4 s »family and friends«: siostra, ciotka i teść wyciągają koperty z kieszeni
 
-**44. `sto_dolarow`** · 3:11.0 · 4,4 s · detal, najazd
+**44. `sto_dolarow`** · 3:11.6 · 4,4 s · detal, najazd
 > He put in a hundred dollars himself.
 
 od 1. klatki: lampa stojąca kołysze cieniem · ciągłość: ciąg · Buffett W3 · salon 1956, stół z kopertami wspólników · 0,9 s »put in«: Warren wyjmuje z portfela jeden banknot · 2,0 s »hundred dollars«: CIĘCIE: kładzie na szczycie stosu banknot „$100” · 3,5 s po kwestii: GAG: banknot zsuwa się ze stosu, Warren przyklepuje go dłonią
 
 #### Dom
 
-**45. `dom_b`** · 3:15.4 · 6,1 s · plan ogólny, odjazd · **ZWROT · dom**
+**45. `dom_b`** · 3:16.0 · 6,1 s · plan ogólny, odjazd · **ZWROT · dom**
 > In 1958, he bought that five-bedroom house in Omaha.
 
 ZWROT · dom · od 1. klatki: chmury płyną, huśtawka się kołysze · ciągłość: skok — łącznik: data „1958”; auto z kartonami wjeżdża z lewej · Buffett W3 · ten sam dom w 1958, dzień: młode drzewo, huśtawka na gałęzi · 1,0 s »1958«: auto z kartonami podjeżdża pod dom · 3,3 s »five-bedroom«: CIĘCIE: rodzina wnosi kartony, żona niesie lampę · 4,8 s »Omaha«: CIĘCIE na inny plan: dzieci biegną przez trawnik do huśtawki
 
-**46. `cena_znasz`** · 3:21.5 · 3,6 s · zbliżenie, szarpnięcie
+**46. `cena_znasz`** · 3:22.1 · 3,6 s · zbliżenie, szarpnięcie
 > You already know the price.
 
 od 1. klatki: chmury płyną, huśtawka się kołysze · ciągłość: ciąg · Buffett W3 · ten sam dom w 1958, dzień: młode drzewo, huśtawka na gałęzi · 0,9 s »already«: Warren przy aucie liczy coś na serwetce · 2,0 s »price«: CIĘCIE: tabliczka „$31,500” wbija się w trawnik — ta sama co w haku · 2,7 s po kwestii: GAG: żona zabiera mu serwetkę i podaje klucze
@@ -361,61 +361,61 @@ od 1. klatki: chmury płyną, huśtawka się kołysze · ciągłość: ciąg · 
 
 #### Niedopałek
 
-**47. `berkshire`** · 3:25.1 · 7,9 s · plan ogólny, najazd · **ZWROT · młyn**
+**47. `berkshire`** · 3:25.7 · 7,9 s · plan ogólny, najazd · **ZWROT · młyn**
 > In 1962, he started buying cheap shares of a struggling textile mill, Berkshire Hathaway.
 
 ZWROT · młyn · od 1. klatki: dym z kominów, w oknach stukają krosna · ciągłość: skok — łącznik: data „New Bedford, 1962”; Warren wychodzi z domu w prawo, tu wchodzi w kadr z lewej · Buffett W3 · fabryka z zewnątrz: ceglane hale, kominy, szyld nad bramą · 1,0 s »1962«: Warren z teczką staje przed bramą fabryki · 3,3 s »cheap shares«: CIĘCIE: liczy na palcach, kiwa głową · 4,8 s »struggling«: CIĘCIE: z bramy wytacza się zakurzona bela materiału · 5,9 s »Berkshire«: nad bramą szyld „BERKSHIRE HATHAWAY” przekrzywia się · 7,0 s po kwestii: GAG: z szyldu odpada śruba i stuka go w kapelusz
 
-**48. `niedopalek`** · 3:33.0 · 8,2 s · zbliżenie, statyczna
+**48. `niedopalek`** · 3:33.6 · 8,2 s · zbliżenie, statyczna
 > He called stocks like that cigar butts: one last free puff, then you throw them away.
 
 od 1. klatki: dym z kominów, w oknach stukają krosna · ciągłość: ciąg · Buffett W3 · fabryka z zewnątrz: ceglane hale, kominy, szyld nad bramą · 2,4 s »cigar butts«: CIĘCIE: Warren podnosi z chodnika niedopałek cygara · 3,9 s »free puff«: CIĘCIE: zaciąga się i zanosi kaszlem · 5,4 s »throw them away«: CIĘCIE: rzuca niedopałek — ten wpada prosto w komin fabryki · 6,9 s po kwestii: GAG: komin bucha czarnym kłębem i kaszle razem z nim
 
 #### Ósemka
 
-**49. `stanton`** · 3:41.2 · 6,9 s · plan średni, najazd
+**49. `stanton`** · 3:41.8 · 6,9 s · plan średni, najazd
 > In 1964, the mill's boss asked what he'd sell his shares for.
 
 od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: skok — łącznik: dym z komina przechodzi w dym cygara prezesa (przedmiot); data „1964” · Buffett W3 · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 1,0 s »1964«: prezes w kłębach cygara za biurkiem · 2,5 s »mill's boss«: CIĘCIE: podpis „Seabury Stanton” · 4,4 s »sell«: CIĘCIE na inny plan: prezes wskazuje cygarem na Warrena · 5,1 s »shares«: Warren przyciska teczkę z akcjami do piersi
 
-**50. `umowa`** · 3:48.1 · 6,0 s · plan pełny, szarpnięcie
+**50. `umowa`** · 3:48.7 · 6,0 s · plan pełny, szarpnięcie
 > Eleven and a half, Buffett said. Fine, we have a deal.
 
 od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: ciąg · Buffett W3 · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 0,5 s »Eleven and a half«: CIĘCIE: tabliczka „$11.50” staje na biurku · 2,8 s »Fine«: CIĘCIE: prezes odkłada cygaro i podnosi się zza biurka · 4,3 s »deal«: uścisk dłoni nad biurkiem (inscenizacja umowy) — prezes miażdży Warrenowi palce · 5,0 s po kwestii: GAG: Warren rozprostowuje zmiażdżone palce jak wachlarz
 
-**51. `list`** · 3:54.1 · 5,0 s · zbliżenie, najazd · **ZWROT · list**
+**51. `list`** · 3:54.7 · 5,0 s · zbliżenie, najazd · **ZWROT · list**
 > Then the written offer arrived: eleven and three-eighths.
 
 ZWROT · list · od 1. klatki: wentylator na biurku obraca głowę · ciągłość: skok — łącznik: kierunek — koperta wylatuje z gabinetu prezesa w prawo i wpada przez szparę w drzwiach w Omaha z lewej · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,4 s »written offer«: koperta wpada przez szparę w drzwiach biura w Omaha · 2,1 s »arrived«: Warren rozcina kopertę nożykiem · 3,3 s »three-eighths«: CIĘCIE: w liście cena „$11 3/8”
 
-**52. `dluto`** · 3:59.1 · 5,4 s · detal, szarpnięcie
+**52. `dluto`** · 3:59.7 · 5,4 s · detal, szarpnięcie
 > He had chiseled Buffett for an eighth of a dollar.
 
 od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: skok — łącznik: równolegle w gabinecie w New Bedford (kwestia „He had chiseled…”) — ten sam prezes przy biurku · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 1,4 s »chiseled«: prezes przykłada dłuto do brzegu wielkiej monety i uderza młotkiem — iskry · 2,9 s »eighth«: CIĘCIE: klinik monety odpada na biurko · 4,0 s »dollar«: prezes chowa klinik do kieszeni kamizelki, a monetę z wycięciem wrzuca do koperty · AKCJA
 
-**53. `wscieklosc`** · 4:04.5 · 3,3 s · zbliżenie, najazd
+**53. `wscieklosc`** · 4:05.1 · 3,3 s · zbliżenie, najazd
 > It made Buffett mad.
 
 od 1. klatki: z koperty wypada moneta z wyciętą ósemką; Warren patrzy przez wycięcie jak przez lunetę · ciągłość: skok — łącznik: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot) · Buffett W3 · małe biuro w Omaha 1952–1964: maszyna do pisania, szpara na listy w drzwiach · 1,0 s »made«: opuszcza monetę, twarz mu czerwienieje · 1,7 s »mad«: CIĘCIE: para bucha mu z uszu, gniecie list w kulkę · 2,4 s po kwestii: GAG: czajnik na biurku zaczyna gwizdać razem z nim
 
 #### Przejęcie
 
-**54. `przejecie`** · 4:07.8 · 6,8 s · plan pełny, panorama
+**54. `przejecie`** · 4:08.4 · 6,8 s · plan pełny, panorama
 > He bought more shares, took control of the company, and fired the boss.
 
 od 1. klatki: wentylator mieli dym cygara, prezes za biurkiem; drzwi z lewej się otwierają · ciągłość: skok — łącznik: Warren wchodzi drzwiami gabinetu w New Bedford z lewej, z workiem akcji (kierunek koperty) · Buffett W3 · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 1,4 s »more shares«: CIĘCIE na inny plan: Warren wchodzi z workiem, akcje sypią się z sufitu na biurko prezesa · 2,1 s »took control«: CIĘCIE: Warren siada w fotelu prezesa i obraca się w nim, prezes stoi obok · 4,4 s »fired«: CIĘCIE: hak zza kulis łapie prezesa za kołnierz i ściąga go ze sceny · 5,8 s po kwestii: GAG: z kieszeni prezesa wypada klinik monety i toczy się pod nogi Warrena · AKCJA
 
-**55. `m200`** · 4:14.6 · 5,9 s · plan średni, statyczna
+**55. `m200`** · 4:15.2 · 5,9 s · plan średni, statyczna
 > Decades later, he called it his two-hundred-billion-dollar mistake.
 
 od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: ciąg · Buffett W3 · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 0,5 s »Decades later«: na nitce zjeżdża kalendarz i zrzuca kartki · 2,8 s »two-hundred-billion-dollar«: CIĘCIE: tabliczka „$200,000,000,000” zjeżdża i spłaszcza mu kapelusz · 5,0 s po kwestii: GAG: Warren wystawia głowę spod tabliczki jak żółw spod skorupy
 
-**56. `tonie`** · 4:20.5 · 5,2 s · plan ogólny, szarpnięcie · **PĘTLA 2 · dlaczego młyn go nie zatopił?**
+**56. `tonie`** · 4:21.1 · 5,2 s · plan ogólny, szarpnięcie · **PĘTLA 2 · dlaczego młyn go nie zatopił?**
 > What kept the sinking mill from dragging him under?
 
 PĘTLA 2 · dlaczego młyn go nie zatopił? · od 1. klatki: wentylator mieli dym cygara, za szybą chodzą krosna · ciągłość: ciąg · Buffett W3 · gabinet prezesa 1964: biurko, fotel, okno na halę z krosnami · 1,6 s »sinking mill«: CIĘCIE: za szybą hala przechyla się jak tonący statek · 2,8 s »dragging him under«: Warren łapie się biurka, fotel zjeżdża z nim w dół o piętro
 
-## Akt 3 · The Machine from the Mill · 4:25.7–6:03.1
+## Akt 3 · The Machine from the Mill · 4:26.3–6:03.7
 
 Odpowiedź: pieniądze z młyna idą w ubezpieczenia, a ubezpieczenia dają float; Munger: wspaniałe firmy po uczciwej cenie; See's; udziały w gazecie, którą roznosił; pani B i grizzly; koniec młyna; Coca-Cola wraca; sklep naprzeciwko.
 
@@ -424,41 +424,41 @@ Odpowiedź: pieniądze z młyna idą w ubezpieczenia, a ubezpieczenia dają floa
 
 #### Float
 
-**57. `mlyn_traci`** · 4:25.7 · 8,2 s · plan ogólny, jazda · **AKT III · Maszyna z młyna (1965–1989)**
+**57. `mlyn_traci`** · 4:26.3 · 8,2 s · plan ogólny, jazda · **AKT III · Maszyna z młyna (1965–1989)**
 > Because in 1967, he took cash from the losing mill and bought an insurance company.
 
 AKT III · Maszyna z młyna (1965–1989) · od 1. klatki: jesień: liście lecą na bramę fabryki, z kominów idzie rzadki dym · ciągłość: skok — łącznik: data „1967”; przemiana młody → dojrzały za bramą fabryki · Buffett W4 · fabryka z zewnątrz: ceglane hale, kominy, szyld nad bramą · 1,4 s »1967«: CIĘCIE na inny plan: zawieszka „1967” zjeżdża nad bramę · 2,9 s »took cash«: CIĘCIE: z dziury w murze sypią się monety, Warren łapie je do worka · 4,4 s »losing mill«: CIĘCIE na inny plan: w oknach hali gasną krosna, jedno po drugim · 6,3 s »insurance company«: CIĘCIE: Warren niesie worek do budynku z szyldem „INSURANCE” · 7,3 s po kwestii: GAG: worek przecieka — za Warrenem ścieżka monet, gołębie je dziobią
 
-**58. `float`** · 4:33.9 · 3,5 s · plan średni, najazd · **ZWROT · pieniądze z beczki**
+**58. `float`** · 4:34.5 · 3,5 s · plan średni, najazd · **ZWROT · pieniądze z beczki**
 > Insurance came with float.
 
 ZWROT · pieniądze z beczki · od 1. klatki: telefony dzwonią, wentylator się kręci · ciągłość: skok — łącznik: worek monet przechodzi przez cięcie — Warren wchodzi drzwiami z lewej z workiem · Buffett W4 · biuro ubezpieczalni 1967 z wielką beczką na środku · 0,6 s »Insurance«: Warren wchodzi drzwiami z workiem i stawia go obok wielkiej beczki · 1,7 s »float«: CIĘCIE: tabliczka „FLOAT” zjeżdża nad beczkę · 2,4 s po kwestii: GAG: beczka unosi się nad podłogą i dryfuje jak boja — Warren łapie ją za obręcz
 
-**59. `beczka`** · 4:37.4 · 7,4 s · plan średni, panorama
+**59. `beczka`** · 4:38.0 · 7,4 s · plan średni, panorama
 > Customers pay today, claims come years later, and the money in between can be invested.
 
 od 1. klatki: telefony dzwonią, wentylator się kręci · ciągłość: ciąg · Buffett W4 · biuro ubezpieczalni 1967 z wielką beczką na środku · 0,5 s »Customers pay«: klienci wrzucają monety do beczki · 2,4 s »years later«: CIĘCIE: z kranika beczki kapie po monecie do rąk klientów w gipsie · 3,9 s »money in between«: CIĘCIE: beczka pełna po brzegi · 5,8 s »invested«: CIĘCIE na inny plan: Warren czerpie z beczki wiadro i biegnie z nim za kulisy · 6,5 s po kwestii: GAG: beczka sama się dopełnia, zanim Warren wróci z pustym wiadrem
 
 #### Munger
 
-**60. `munger`** · 4:44.8 · 6,1 s · plan średni, najazd · **ZWROT · Munger**
+**60. `munger`** · 4:45.4 · 6,1 s · plan średni, najazd · **ZWROT · Munger**
 > His friend Charlie Munger pushed him to stop hunting for cigar butts.
 
 ZWROT · Munger · od 1. klatki: kelner przechodzi z tacą, świeca migocze · ciągłość: skok — łącznik: wiadro z beczki przechodzi w kubełek z lodem przy stoliku (przedmiot); wejście przez drzwi restauracji · Buffett W4 · stolik w restauracji w Omaha wieczorem · 1,4 s »Charlie Munger«: CIĘCIE na inny plan: Munger siada naprzeciw Warrena; podpis „Charlie Munger” · 3,3 s »stop hunting«: CIĘCIE: Warren z lupą wypatruje niedopałków pod stolikiem · 4,4 s »cigar butts«: Munger wyjmuje mu niedopałek z ust i gasi w popielniczce
 
-**61. `wspaniale`** · 4:50.9 · 5,0 s · zbliżenie, statyczna
+**61. `wspaniale`** · 4:51.5 · 5,0 s · zbliżenie, statyczna
 > Instead, buy wonderful businesses at fair prices.
 
 od 1. klatki: kelner przechodzi z tacą, świeca migocze · ciągłość: ciąg · Buffett W4 · stolik w restauracji w Omaha wieczorem · 1,3 s »wonderful businesses«: CIĘCIE: Munger otwiera przed nim pudełko czekoladek · 2,4 s »fair prices«: Warren zagląda do pudełka i kiwa głową · 3,5 s po kwestii: GAG: Warren sięga jeszcze po niedopałek z popielniczki — Munger podnosi tabliczkę „NO.”
 
 #### Czekoladki
 
-**62. `sees`** · 4:55.9 · 6,1 s · plan średni, panorama
+**62. `sees`** · 4:56.5 · 6,1 s · plan średni, panorama
 > In 1972, he paid twenty-five million for See's Candies.
 
 od 1. klatki: taśma jedzie, polewarka leje czekoladę · ciągłość: skok — łącznik: pudełko czekoladek z restauracji przechodzi przez cięcie (przedmiot); data „1972” · Buffett W4 · fabryka czekoladek: taśma, polewarka (bez logo) · 1,0 s »1972«: Warren wchodzi z pudełkiem czekoladek między taśmy · 2,9 s »twenty-five million«: CIĘCIE: nad taśmą tabliczka „$25,000,000” · 4,4 s »See's«: CIĘCIE: polewarka leje czekoladę na rzędy pralinek
 
-**63. `czekoladki`** · 5:02.0 · 4,7 s · plan pełny, statyczna
+**63. `czekoladki`** · 5:02.6 · 4,7 s · plan pełny, statyczna
 > The chocolate kept paying him back for decades.
 
 od 1. klatki: taśma jedzie, polewarka leje czekoladę · ciągłość: ciąg · Buffett W4 · fabryka czekoladek: taśma, polewarka (bez logo) · 0,9 s »chocolate«: pudełka czekoladek zjeżdżają z taśmy · 1,6 s »paying him back«: CIĘCIE: pudełka brzęczą jak skarbonki i sypią monetami · 3,2 s »decades«: taśma przyspiesza, kolejne pudełka wpadają mu w ramiona · 3,8 s po kwestii: GAG: Warren pakuje czekoladki — co trzecia znika mu w ustach
@@ -468,19 +468,19 @@ od 1. klatki: taśma jedzie, polewarka leje czekoladę · ciągłość: ciąg ·
 
 #### Gazeta
 
-**64. `post`** · 5:06.7 · 8,2 s · plan pełny, jazda · **PĘTLA · gazeta wraca**
+**64. `post`** · 5:07.3 · 8,2 s · plan pełny, jazda · **PĘTLA · gazeta wraca**
 > In 1973, he bought into the Washington Post, the paper he'd delivered as a boy.
 
 PĘTLA · gazeta wraca · od 1. klatki: prasa drukarska chodzi, maszyny stukają · ciągłość: skok — łącznik: data „Washington, 1973”; gazeta z prasy wpada w kadr z lewej · Buffett W4 · redakcja i drukarnia gazety w Waszyngtonie, 1973 · 1,0 s »1973«: gazety spadają z prasy na stos · 2,5 s »bought into«: CIĘCIE: Warren wchodzi między maszyny z teczką pod pachą · 3,6 s »Washington Post«: podnosi gazetę ze stosu (winieta nieczytelna) · 5,5 s »delivered«: CIĘCIE: przez redakcję przejeżdża chłopiec z 1943 na rowerze z torbą gazet · 7,3 s po kwestii: GAG: za rowerem biegnie ten sam pies, już siwy · AKCJA
 
 #### Pani B
 
-**65. `pani_b`** · 5:14.9 · 7,5 s · plan pełny, najazd · **ZWROT · pani B**
+**65. `pani_b`** · 5:15.5 · 7,5 s · plan pełny, najazd · **ZWROT · pani B**
 > In 1983, he bought most of Rose Blumkin's furniture store on a handshake.
 
 ZWROT · pani B · od 1. klatki: klienci przysiadają na kanapach, sprzedawca macha metką · ciągłość: skok — łącznik: data „Omaha, 1983”; wózek pani B wjeżdża z lewej · Buffett W4 · hala sklepu meblowego, kanapy po horyzont · 2,5 s »bought most«: CIĘCIE: Warren wchodzi między kanapy · 3,6 s »Rose Blumkin«: pani B wjeżdża na wózku elektrycznym; podpis „Rose Blumkin, »Mrs. B«” · 5,9 s »handshake«: CIĘCIE: uścisk dłoni — tym razem to ona miażdży mu palce · 6,6 s po kwestii: GAG: Warren rozprostowuje palce jak wachlarz, drugi raz w życiu
 
-**66. `grizzly`** · 5:22.4 · 6,3 s · plan ogólny, szarpnięcie
+**66. `grizzly`** · 5:23.0 · 6,3 s · plan ogólny, szarpnięcie
 > He wrote that he'd rather wrestle grizzlies than compete with Mrs. B.
 
 od 1. klatki: flesze błyskają, tłum faluje · ciągłość: skok — łącznik: do wyobrażenia z listu (kwestia „He wrote…”) — ring; pani B wjedzie z lewej, tak jak jechała w sklepie · Buffett W4 · ring zapaśniczy (wyobrażenie z listu z 1983) · 1,0 s »wrote«: ring: Warren w trykocie, gong · 2,5 s »wrestle grizzlies«: CIĘCIE: naprzeciw niego staje niedźwiedź · 4,4 s »Mrs. B«: CIĘCIE: do ringu wjeżdża z lewej pani B na wózku — niedźwiedź ucieka przez liny · 5,4 s po kwestii: GAG: sędzia unosi rękę pani B · AKCJA
@@ -490,36 +490,36 @@ od 1. klatki: flesze błyskają, tłum faluje · ciągłość: skok — łączni
 
 #### Koniec młyna
 
-**67. `koniec_mlyna`** · 5:28.7 · 7,5 s · plan ogólny, odjazd
+**67. `koniec_mlyna`** · 5:29.3 · 7,5 s · plan ogólny, odjazd
 > In 1985, twenty years after the takeover, he finally shut down the mills.
 
 od 1. klatki: kurz wiruje w smugach światła, ostatni rząd krosien jeszcze stuka · ciągłość: skok — łącznik: data „1985” zjeżdża na nitce · Buffett W4 · hala młyna 1985: większość krosien pod płachtami, smugi światła · 1,0 s »1985«: zawieszka „1985”, hala prawie pusta · 2,1 s »twenty years«: CIĘCIE: Warren wchodzi między krosna · 4,8 s »shut down«: CIĘCIE: Warren przekręca wielki wyłącznik — krosna stają, światła gasną rzędami · 6,6 s po kwestii: GAG: ostatnie krosno stęka i zamiera z nitką w zębach
 
 #### Cola
 
-**68. `cola88`** · 5:36.2 · 7,9 s · plan średni, najazd · **PĘTLA 3 · cola wraca**
+**68. `cola88`** · 5:36.8 · 7,9 s · plan średni, najazd · **PĘTLA 3 · cola wraca**
 > In 1988, he started buying Coca-Cola stock, the drink he'd sold at six.
 
 PĘTLA 3 · cola wraca · od 1. klatki: taśma tickera się przesuwa · ciągłość: skok — łącznik: data „1988” · Buffett W4 · gabinet 1988: biurko, ticker, drzwi z lewej · 1,0 s »1988«: na biurko wjeżdża skrzynka butelek z czerwonymi kapslami · 3,3 s »Coca-Cola«: CIĘCIE: ticker wyrzuca taśmę z kursem · 5,5 s »sold«: CIĘCIE: w drzwiach staje chłopiec z 1936 z sześciopakiem · 6,3 s »six«: chłopiec podaje mu butelkę przez biurko · 7,0 s po kwestii: GAG: obaj otwierają butelki jednym ruchem i stukają się
 
-**69. `cwierc`** · 5:44.1 · 6,5 s · zbliżenie, najazd
+**69. `cwierc`** · 5:44.7 · 6,5 s · zbliżenie, najazd
 > He drank five Cokes a day and called himself one-quarter Coca-Cola.
 
 od 1. klatki: taśma tickera się przesuwa · ciągłość: ciąg · Buffett W4 · gabinet 1988: biurko, ticker, drzwi z lewej · 1,3 s »five Cokes«: CIĘCIE: pięć butelek staje rzędem na biurku · 3,2 s »called himself«: CIĘCIE: Warren unosi butelkę jak do toastu · 3,9 s »one-quarter«: jego sylwetka napełnia się do ćwierci ciemnym płynem z bąbelkami, jak termometr · 5,7 s po kwestii: GAG: z ucha ulatuje mu bąbelek i pęka
 
 #### Sklep naprzeciwko
 
-**70. `naprzeciwko`** · 5:50.6 · 8,8 s · plan ogólny, panorama
+**70. `naprzeciwko`** · 5:51.2 · 8,8 s · plan ogólny, panorama
 > At ninety-five, Mrs. B fell out with her family, quit, and opened a rival store across the street.
 
 od 1. klatki: auta przejeżdżają, szyld się kołysze · ciągłość: skok — łącznik: data „1989”; wózek pani B wjeżdża z lewej przed jej sklep · Buffett W4 · ulica z dwoma sklepami naprzeciw siebie (1989–1992) · 1,0 s »ninety-five«: pani B na wózku przed sklepem · 2,5 s »fell out«: CIĘCIE: wnukowie wychodzą za nią i wymachują rękami · 4,4 s »quit«: CIĘCIE: pani B trzaska drzwiami sklepu · 5,9 s »rival store«: CIĘCIE: po drugiej stronie ulicy wyrasta szyld „MRS. B'S” · AKCJA
 
-**71. `kupil_tez`** · 5:59.4 · 3,7 s · plan pełny, szarpnięcie
+**71. `kupil_tez`** · 6:00.0 · 3,7 s · plan pełny, szarpnięcie
 > He bought that one too.
 
 od 1. klatki: auta przejeżdżają, szyld się kołysze · ciągłość: ciąg · Buffett W4 · ulica z dwoma sklepami naprzeciw siebie (1989–1992) · 0,9 s »bought«: CIĘCIE: Warren przechodzi przez ulicę z książeczką czekową; zawieszka „1992” · 2,0 s »too«: podaje pani B czek · 2,7 s po kwestii: GAG: pani B przejeżdża mu wózkiem po stopie
 
-## Akt 4 · The Oracle · 6:03.1–7:31.5
+## Akt 4 · The Oracle · 6:03.7–7:32.1
 
 GEICO po 45 latach, Wyrocznia z Omaha i zgromadzenia; oddaje majątek (odpowiedź na „Why?”), najbogatszy na świecie — zostaje w domu; śmierć Mungera, przekazanie firmy Abelowi, śmierć Buffetta; śnieżka i puenta: trzecia najlepsza inwestycja, dwie lepsze to obrączki.
 
@@ -528,19 +528,19 @@ GEICO po 45 latach, Wyrocznia z Omaha i zgromadzenia; oddaje majątek (odpowied�
 
 #### Drzwi wracają
 
-**72. `geico96`** · 6:03.1 · 7,9 s · plan pełny, najazd · **AKT IV · Wyrocznia (1996–2026) · PĘTLA 4 · drzwi wracają**
+**72. `geico96`** · 6:03.7 · 7,9 s · plan pełny, najazd · **AKT IV · Wyrocznia (1996–2026) · PĘTLA 4 · drzwi wracają**
 > In 1996, Berkshire took over all of GEICO, forty-five years after that Saturday.
 
 AKT IV · Wyrocznia (1996–2026) · PĘTLA 4 · drzwi wracają · od 1. klatki: flagi łopoczą nad wejściem · ciągłość: skok — łącznik: data „1996”; przemiana dojrzały → starszy pan za drzwiami · Buffett W5 · te same drzwi GEICO w słońcu 1996, otwarte na oścież · 1,0 s »1996«: te same drzwi co w 1951, w słońcu, otwarte na oścież · 4,0 s »GEICO«: CIĘCIE: siwy Warren wchodzi pod szyldem „GEICO” · 5,9 s »that Saturday«: CIĘCIE: ten sam woźny, siwy, rozwija przed nim czerwony dywan · 7,0 s po kwestii: GAG: woźny salutuje miotłą
 
 #### Oracle
 
-**73. `oracle`** · 6:11.0 · 5,0 s · plan ogólny, najazd
+**73. `oracle`** · 6:11.6 · 5,0 s · plan ogólny, najazd
 > By then they called him the Oracle of Omaha.
 
 od 1. klatki: flesze błyskają, tłum faluje · ciągłość: skok — łącznik: czerwony dywan z GEICO przechodzi w czerwony chodnik na scenę (przedmiot) · Buffett W5 · hala pełna ludzi, stół na scenie, czerwony chodnik · 1,7 s »called him«: Warren idzie po czerwonym chodniku na scenę · 2,9 s »Oracle of Omaha«: CIĘCIE: na nitce zjeżdża tabliczka „ORACLE OF OMAHA”
 
-**74. `tysiace`** · 6:16.0 · 6,2 s · plan ogólny, odjazd
+**74. `tysiace`** · 6:16.6 · 6,2 s · plan ogólny, odjazd
 > Every spring, thousands flew in to hear him answer questions for hours.
 
 od 1. klatki: flesze błyskają, tłum faluje · ciągłość: ciąg · Buffett W5 · hala pełna ludzi, stół na scenie, czerwony chodnik · 1,3 s »thousands«: CIĘCIE: hala zapełnia się falami głów · 3,5 s »answer questions«: CIĘCIE: Warren odpowiada, a Munger obok podnosi tabliczkę „NOTHING TO ADD.” · 4,7 s »hours«: CIĘCIE na inny plan: zegar nad sceną pędzi · 5,3 s po kwestii: GAG: Warren otwiera kolejną colę, kapsel trafia Mungera w okulary
@@ -550,24 +550,24 @@ od 1. klatki: flesze błyskają, tłum faluje · ciągłość: ciąg · Buffett 
 
 #### Oddaje
 
-**75. `rozdaje_b`** · 6:22.2 · 6,5 s · plan średni, najazd · **ZWROT · odpowiedź na »Why?« z haka**
+**75. `rozdaje_b`** · 6:22.8 · 6,5 s · plan średni, najazd · **ZWROT · odpowiedź na »Why?« z haka**
 > In 2006, he pledged most of his fortune to charity.
 
 ZWROT · odpowiedź na »Why?« z haka · od 1. klatki: pióro skrzypi, za oknem pada śnieg · ciągłość: skok — łącznik: data „2006” · Buffett W5 · ten sam gabinet w 2006: biurko z listami, za oknem zima · 1,0 s »2006«: Warren siada przy biurku z listem; na biurku stosy akcji · 2,5 s »pledged«: CIĘCIE: podpisuje list wiecznym piórem · 4,8 s »charity«: CIĘCIE: stosy akcji odjeżdżają z biurka na wózkach za drzwi
 
-**76. `jeden_procent`** · 6:28.7 · 7,0 s · zbliżenie, statyczna
+**76. `jeden_procent`** · 6:29.3 · 7,0 s · zbliżenie, statyczna
 > His reason: more than one percent wouldn't make his family any happier.
 
 od 1. klatki: pióro skrzypi, za oknem pada śnieg · ciągłość: ciąg · Buffett W5 · ten sam gabinet w 2006: biurko z listami, za oknem zima · 0,9 s »reason«: Warren odkłada pióro · 2,0 s »one percent«: CIĘCIE: na biurku zostaje jeden malutki stosik · 3,9 s »family«: CIĘCIE: ramka ze zdjęciem rodziny, wszyscy się uśmiechają · 5,3 s po kwestii: GAG: z ostatniego stosika wyjmuje butelkę coli i chowa ją do szuflady
 
 #### Najbogatszy
 
-**77. `najbogatszy_b`** · 6:35.7 · 7,3 s · plan ogólny, odjazd · **ZWROT · najbogatszy**
+**77. `najbogatszy_b`** · 6:36.3 · 7,3 s · plan ogólny, odjazd · **ZWROT · najbogatszy**
 > In 2008, Forbes ranked him the richest man in the world.
 
 ZWROT · najbogatszy · od 1. klatki: w rezydencjach migają okna, przejeżdża limuzyna · ciągłość: skok — łącznik: data „2008”; noc, ten sam dom co w haku · Buffett W5 · dom w Omaha nocą 2008: skromny dom wśród rezydencji · 1,0 s »2008«: mały dom nocą, w oknie niebieskie światło telewizora · 2,1 s »Forbes«: CIĘCIE: magazyn z jego twarzą spada na wycieraczkę (okładka bez winiety) · 3,6 s »richest«: CIĘCIE: rezydencje wokół rosną w górę jak na drożdżach · 5,1 s »world«: CIĘCIE na inny plan: drzwi domu się uchylają
 
-**78. `zostal`** · 6:43.0 · 3,1 s · plan pełny, statyczna
+**78. `zostal`** · 6:43.6 · 3,1 s · plan pełny, statyczna
 > He stayed put.
 
 od 1. klatki: w rezydencjach migają okna, przejeżdża limuzyna · ciągłość: ciąg · Buffett W5 · dom w Omaha nocą 2008: skromny dom wśród rezydencji · 0,9 s »stayed«: Warren w swetrze zabiera magazyn z wycieraczki i zamyka drzwi · 1,9 s po kwestii: GAG: w rezydencji obok strzelają fajerwerki, a w jego oknie gaśnie światło
@@ -577,26 +577,26 @@ od 1. klatki: w rezydencjach migają okna, przejeżdża limuzyna · ciągłość
 
 #### Munger
 
-**79. `krzeslo`** · 6:46.1 · 6,4 s · plan średni, najazd
+**79. `krzeslo`** · 6:46.7 · 6,4 s · plan średni, najazd
 > In 2023, Charlie Munger died, weeks before turning one hundred.
 
 od 1. klatki: reflektor powoli przesuwa się po stole · ciągłość: skok — łącznik: data „2023” · ta sama scena przy pustej sali, jedno puste krzesło przy stole · 1,0 s »2023«: na scenie przy stole puste krzesło · 2,1 s »Charlie Munger«: CIĘCIE: reflektor zatrzymuje się na krześle · 4,4 s »one hundred«: CIĘCIE: na krześle leży odwrócona tabliczka „NO.” (bez żartu) · POWAGA: bez gagu, bez muzycznego akcentu
 
-**80. `architekt`** · 6:52.5 · 4,5 s · zbliżenie, statyczna
+**80. `architekt`** · 6:53.1 · 4,5 s · zbliżenie, statyczna
 > Buffett called him the architect of Berkshire.
 
 od 1. klatki: reflektor powoli przesuwa się po stole · ciągłość: ciąg · Buffett W5 · ta sama scena przy pustej sali, jedno puste krzesło przy stole · 0,9 s »called him«: Warren wchodzi z lewej w krąg reflektora · 2,0 s »architect«: CIĘCIE: kładzie dłoń na oparciu krzesła · POWAGA: bez gagu, bez muzycznego akcentu
 
 #### Przekazanie
 
-**81. `przekazanie`** · 6:57.0 · 8,6 s · plan średni, panorama
+**81. `przekazanie`** · 6:57.6 · 8,6 s · plan średni, panorama
 > On New Year's Day 2026, at ninety-five, he handed the CEO job to Greg Abel.
 
 od 1. klatki: konfetti sypie się za szybą · ciągłość: skok — łącznik: data „1.01.2026” · Buffett W5 · ten sam gabinet 1.01.2026 · 1,0 s »New Year's Day«: Warren przy biurku, za oknem wybuchają noworoczne konfetti · 3,6 s »ninety-five«: CIĘCIE: Warren wstaje zza biurka i zdejmuje z kołka płaszcz · 4,8 s »handed«: wyjmuje z szuflady pęk kluczy, w drzwiach staje następca · 6,7 s »Greg Abel«: CIĘCIE: podaje mu klucze; podpis „Greg Abel” · 7,7 s po kwestii: GAG: Warren zabiera z biurka tylko butelkę coli i jedną czekoladkę
 
 #### Koniec
 
-**82. `smierc`** · 7:05.6 · 6,4 s · plan pełny, statyczna · **PĘTLA 5 · koniec życia**
+**82. `smierc`** · 7:06.2 · 6,4 s · plan pełny, statyczna · **PĘTLA 5 · koniec życia**
 > Warren Buffett died on December first, 2026, at ninety-six.
 
 PĘTLA 5 · koniec życia · od 1. klatki: reflektor lekko drży nad pustym krzesłem · ciągłość: skok — łącznik: bez daty — pusta scena teatru, na krześle sweter i butelka coli · pusta scena teatru, reflektor, krzesło ze swetrem i butelką coli · 1,4 s »died«: CIĘCIE: reflektor nad krzesłem z jego swetrem przygasa do połowy · 4,4 s »ninety-six«: CIĘCIE: z rusztu sceny zaczyna sypać śnieg · POWAGA: bez gagu, bez muzycznego akcentu
@@ -606,24 +606,24 @@ PĘTLA 5 · koniec życia · od 1. klatki: reflektor lekko drży nad pustym krze
 
 #### Śnieżka
 
-**83. `kula`** · 7:12.0 · 4,6 s · plan ogólny, najazd
+**83. `kula`** · 7:12.6 · 4,6 s · plan ogólny, najazd
 > He once said: life is like a snowball.
 
 od 1. klatki: wiatr niesie płatki śniegu · ciągłość: skok — łącznik: śnieg z rusztu sceny przechodzi w śnieg na zboczu (przedmiot) · Buffett W1 · długie zbocze zimą · 1,0 s »once said«: na szczycie zbocza chłopiec z 1936 lepi śnieżkę · 3,3 s »snowball«: CIĘCIE: śnieżka rośnie mu w rękach
 
-**84. `zbocze`** · 7:16.6 · 6,3 s · plan ogólny, jazda
+**84. `zbocze`** · 7:17.2 · 6,3 s · plan ogólny, jazda
 > The important thing is finding wet snow and a really long hill.
 
 od 1. klatki: wiatr niesie płatki śniegu · ciągłość: ciąg · Buffett W1 · długie zbocze zimą · 0,9 s »important«: chłopiec chucha w rękawiczki · 2,4 s »wet snow«: CIĘCIE: kładzie śnieżkę na zboczu i popycha · 3,9 s »really long hill«: CIĘCIE: śnieżka toczy się w dół, rośnie i mija w tle dekoracje z całego filmu (sklep dziadka, młyn, beczka, sklep meblowy)
 
 #### Puenta
 
-**85. `b_koniec`** · 7:22.9 · 5,6 s · plan ogólny, najazd · **PUENTA**
+**85. `b_koniec`** · 7:23.5 · 5,6 s · plan ogólny, najazd · **PUENTA**
 > He called that house the third best investment he ever made.
 
 PUENTA · od 1. klatki: śnieg pada, z komina idzie dym · ciągłość: skok — łącznik: śnieżka ze zbocza toczy się pod dom (przedmiot, kierunek) · Buffett W5 · ten sam dom zimą 2026 o zmierzchu: śnieg na dachu, światło w oknie · 1,2 s »that house«: śnieżka ze zbocza wtacza się z lewej i zatrzymuje na trawniku przed domem · 2,3 s »third best«: CIĘCIE: na trawniku tabliczka „#3” wbija się w śnieg · 3,8 s »ever made«: w oknie zapala się lampa, siwy Warren siada przy parapecie
 
-**86. `obraczki`** · 7:28.5 · 3,0 s · zbliżenie, najazd
+**86. `obraczki`** · 7:29.1 · 3,0 s · zbliżenie, najazd
 > His top two? Wedding rings.
 
 od 1. klatki: śnieg pada, z komina idzie dym · ciągłość: ciąg · Buffett W5 · ten sam dom zimą 2026 o zmierzchu: śnieg na dachu, światło w oknie · 0,9 s »top two«: CIĘCIE: zbliżenie na parapet przy jego dłoni · 1,6 s »Wedding rings«: na parapecie błyskają dwie obrączki; twarde cięcie, kurtyna na ostatniej klatce · PUENTA: twarde cięcie zaraz po błysku
