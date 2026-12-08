@@ -440,8 +440,8 @@ CIAGLOSC_UJEC = {
   "Warren w oknie, tabliczka „WHY?”, mały dom między rezydencjami"),
  "cola": ("skok: data „Omaha, 1936” zjeżdża na nitce; przemiana W5 → W1 na skoku daty", "chłopiec wybiega z drzwi sklepu z sześciopakiem",
   "chłopiec przy skrzynce na chodniku"),
- "cola_butelki": ("ciąg", "chłopiec przy skrzynce",
-  "chłopiec z zeszytem, słoik z monetą na skrzynce"),
+ "cola_butelki": ("ciąg", "chłopiec przy skrzynce; dziadek czeka w sklepie za zamkniętym skrzydłem drzwi (niewidoczny)",
+  "chłopiec gryzie monetę jak medal, słoik z monetami schowany pod koszulą"),
  "akcje": ("skok: słoik monet przechodzi przez cięcie — z chodnika na ladę maklera; data „1942”", "chłopiec stawia słoik na ladzie, siostra w ławie",
   "chłopiec z trzema akcjami przy ladzie"),
  "akcje_spadek": ("ciąg", "chłopiec z akcjami przy ladzie, siostra w ławie",
@@ -575,11 +575,17 @@ CIAGLOSC_UJEC = {
 }
 # Zamiana lalki albo arkusza na oczach widza (obłok, błysk) — pary nazw; przemiany wieku Buffetta są tylko na skoku daty.
 PRZEMIANY = {}
-WEJSCIA_NA_CIECIU = {}  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
-# Lalki, które w ujęciu wchodzą zza przeszkody, której kontrola nie widzi (drzwi, okno) — z powodem.
+WEJSCIA_NA_CIECIU = {  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
+    "cola_butelki": ["dziadek"],  # od 1. klatki za zamkniętym skrzydłem drzwi sklepu; wychodzi, kiedy drzwi się otwierają
+}
+# Lalki, które w ujęciu wchodzą zza przeszkody albo za nią znikają, a kontrola tego nie widzi (drzwi, okno): dokładne nazwy
+# lalek z ujęć (kontrola_ciaglosci.py porównuje nazwy), powód w komentarzu. Akty II–IV dostaną nazwy przy rysunku.
 WEJSCIA_W_UJECIU = {
- "b_why": ["Warren W5 (staje w oknie od środka domu)"],
- "cola_butelki": ["dziadek (w drzwiach sklepu)"],
+ "b_pytanie": ["Warren"],  # wchodzi do domu i zamyka za sobą drzwi
+ "b_why": ["Warren"],  # staje w oknie od środka domu
+ "cola": ["Warren"],  # wybiega z drzwi sklepu dziadka
+ "cola_butelki": ["dziadek"],  # podaje sześciopak w drzwiach sklepu i wraca do środka
+ "flipper": ["Warren", "kolega"],  # wtaczają flipper drzwiami zakładu
  "wozny": ["woźny (z otwieranych drzwi)"],
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
