@@ -80,8 +80,9 @@ Każda postać lub rzecz wchodzi przez drzwi, zza krawędzi kadru, zza przeszkod
   ziemię, opada pod rampę albo odjeżdża w górę — zanim nowa dekoracja stanie; aktorzy wchodzą razem z ziemią, na której
   stoją. Kanał z wodą z jednej sceny zostawał w kolejnych dekoracjach i reżyser zaznaczył go w siedmiu ujęciach
   (15.11: „zaś ten kanał z wodą…”, „znowu wyrzuć ten kanał i wodę”), bo poprawiano go w ujęciach, a nie w stanie świata.
-- Postać, która wychodzi za kadr, w następnym ujęciu wchodzi z tej samej strony (wyskok za górną krawędź → spadnięcie
-  z góry do wozu, reżyser 16.11); nie „przeskakuje” na nowe miejsce przez cięcie.
+- Kierunek przechodzi przez cięcie: postać, która wychodzi za prawą krawędź, w następnym ujęciu wchodzi z lewej, i na
+  odwrót (reżyser 8.12: „wyjście w prawo → wejście z lewej”); kto wyskakuje za górną krawędź, spada z góry (do wozu,
+  reżyser 16.11; do 8.12 zapisane jako „wchodzi z tej samej strony”); nie „przeskakuje” na nowe miejsce przez cięcie.
 - Rzecz, która jest skutkiem zdarzenia w tym ujęciu, pojawia się w kadrze w chwili zdarzenia: czapki zabitych spadają
   z góry i dopiero potem leżą, kapelusz wylatuje z okna auta i ląduje — nie leży od pierwszej klatki (markery 24.11 w ujęciu
   48 „Bonnie and Clyde”: „spada czapka”, „spada druga czapka”).
@@ -185,6 +186,9 @@ ujęcia jakieś długie, nagle jest jedno, które ma pół sekundy. Znowu są dw
 dzieje… każde ujęcie powinno być… zależne od tego, co jest w scenariuszu i co jest w narracji”). W D połowa ujęć była bez
 słów (detale 1,4–2,4 s), a ujęcia z kwestią trwały 6–10 s, w których lalka tylko stała — rytm skakał „długie, długie,
 krótkie” i nic się nie działo. Wzór to „Syn słońca” i „Bonnie and Clyde”: kwestia w 80–85 % ujęć, mediana ok. 10 s.
+**Od 8.12.2026** (od filmu po „Warrenie Buffecie”): średnio 5–6,5 s na ujęcie, 1–2 akcje na słowach lektora, bez cięć
+w środku ujęcia, detal osobnym ujęciem z kwestią — Podręcznik → Rytm, „Tempo i obraz długiego filmu”. Mediana ok. 10 s,
+„2–4 wydarzenia” i detal wewnątrz ujęcia niżej to zasady z 28.11.
 - Ujęcie z kwestią ma w opisie rozpiski **2–4 wydarzenia z sekundami** i każde stoi na słowie lektora: w kodzie
   `sl("klucz", "słowo")` (chwila słowa z tempa kwestii), gag w pauzie po kwestii `po_kw("klucz")` (output/szamil-diuna/ujecia_a.py).
 - Detal, który w D był osobną wstawką (kindżał wbity w deskę, perły, świeca), jest wydarzeniem wewnątrz ujęcia z kwestią.
@@ -455,10 +459,12 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   wchodzi w las) — 1.18.
 
 ### 1.26 Otwarcie, skróty i kurtyny
-- **Zapowiedź (6 s)** składa się z ok. 10 skrótów najmocniejszych ujęć filmu (`render.WYCINEK`: oryginał od jego
-  najlepszej chwili, ze stanem świata z jego miejsca w filmie), cięte parami 0,4 / 0,7 s (sąsiednie różne co najmniej
-  o ¼ s), bez przejść, z uderzeniem na każdym cięciu; kończy się ściemnieniem (reżyser 18.11: „mini spoiler 5 s, co
-  będzie w filmie (najlepsze akcje)”; 19.11: „najlepiej zrób go 6 s i szybko zmieniaj ujęcia”). Skrót bierze chwilę akcji,
+- **Zapowiedź (ok. 6 s)** składa się z 4–6 skrótów najmocniejszych ujęć filmu po ok. 1 s (`render.WYCINEK`: oryginał od
+  jego najlepszej chwili, ze stanem świata z jego miejsca w filmie), na zmianę ok. 0,9 / 1,2 s (sąsiednie różne co
+  najmniej o ¼ s), bez przejść, z uderzeniem na każdym cięciu; kończy się ściemnieniem (reżyser 18.11: „mini spoiler
+  5 s, co będzie w filmie (najlepsze akcje)”; 19.11: „najlepiej zrób go 6 s i szybko zmieniaj ujęcia”; 8.12: 4–6 ujęć
+  po ok. 1 s, „nie 10 migawek po 0,4 s” — od filmu po „Warrenie Buffecie”; wcześniej ok. 10 skrótów ciętych parami
+  0,4 / 0,7 s). Skrót bierze chwilę akcji,
   ale nie podpis, który zdradza tajemnicę późniejszego aktu.
 - **Lektor od pierwszej sekundy** (20.11, „Syn słońca”, reżyser: „mogę gadać nawet od 1 s filmu”): już na zapowiedzi
   jedno zdanie o tym, o czym jest film — bohaterowie i stawka („Japan began with gods, monsters, and four brothers who
@@ -769,7 +775,8 @@ nawet po 4–7 s.
 - **Zapis ciągłości** (`docs/filmy/<film>/ujecia/dane.py`): `CIAGLOSC_UJEC` dla każdego ujęcia — **ciąg** (to samo
   miejsce i ta sama chwila: pierwsza klatka = ostatnia klatka poprzedniego, te same postacie w tych samych strojach
   i miejscach; kamera może zmienić plan) albo **skok: łącznik** (inne miejsce albo czas — i co przenosi widza: ten sam
-  kierunek ruchu, ta sama rzecz, przyczyna i skutek), do tego wejście i wyjście; `PRZEMIANY` (zmiany stroju na oczach
+  kierunek ruchu, ta sama rzecz, przyczyna i skutek, a od 8.12 także dźwięk, który przechodzi przez cięcie), do tego
+  wejście i wyjście; `PRZEMIANY` (zmiany stroju na oczach
   widza), `WEJSCIA_W_UJECIU` i `WEJSCIA_NA_CIECIU` (kto wolno wejść). Opis i docstring ujęcia zaczynają się od tego
   zapisu („Ciąg »zderzenie«: …”, „Skok …”).
 - **Kontrola ciągłości** (`output/<film>/kontrola_ciaglosci.py`, 12 kl./s, układ bez rysowania): lalka nie znika
@@ -1217,6 +1224,7 @@ i błędy znalezione w kontroli.
 | Joulupukki, próbki na telefon (4.12, Gemini, dwie tury) | „MULLED WIN…” wlatywało zza prawej krawędzi, „BURNED: 30” w rogu kadru, żagiel sunął wolno przez drzewko; stanie i machanie ręką w linii (strój), powrót do radia i późne ucho, równy marsz na końcu aktu I, statyczny środek finału; martwe ogony po gagach (tytul, b_prog, stol), wolne wejścia (futro, nuutti, Eleanor), sakiewka czekająca na parapecie, pusta ulica po rzucie, tłok w zbliżeniu (łódź w „bari”, deska i sanie w „oboz”), obrót 3,5 raza w 1 s | 1.35 (środek ujęcia gra, zbliżenie tylko z tematem, napis rodzi się w kadrze, obrót ≥ 3 klatki na pół obrotu, ogon po kwestii) |
 | Joulupukki, próbka 2 (4.12, reżyser) | mama z ręcznikiem weszła na kozła, którego biła, i go zasłaniała; taca gospodarza ginęła za kozłami; gospodarz pojawiał się na saniach bez skoku; kilka kopert do skrzynki zamiast góry listów; Mikołaj tylko podskakiwał ze strachu | 1.35 (akcja na widoku, gag rośnie do obrazu) |
 | Miniaturki Joulupukki (4.12, reżyser i ocena z rozmowy) | postacie za małe, „szczególnie ta z Mikołajem”; biały kubek ginął na białym futrze kozła; „MULLED WINE?!” bez napięcia; C z trzema napisami naraz; B bez reniferów, zaprzęg ma jechać w lewo; czerwień ginęła w różowym zachodzie i na czerwonych saniach; tabliczka zasłaniała Mikołaja | 5.7 |
+| Analiza wklejona przez reżysera (8.12, ocena całych filmów) | zapowiedź z 10 migawek po 0,4–0,7 s nieczytelna na telefonie; cięcia planu ukryte w ujęciu (do 4 w jednym) i za dużo akcji naraz; ten sam pokój przez 30–40 s; jasny dym i para na jasnym oknie; puste przebitki i martwe przejścia; wejście po cięciu nie z tej strony, w którą postać wyszła | 1.2, 1.9, 1.26, 1.35; Podręcznik → Rytm, „Tempo i obraz długiego filmu” |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

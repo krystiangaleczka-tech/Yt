@@ -4,7 +4,7 @@ Szablon do skopiowania jako `docs/filmy/<short>/KARTA.md` (skill `/short-nowy` r
 Podręcznik → „Shorts od A do Z” (`docs/podrecznik/12_SHORTS_OD_A_DO_Z.md`). Pola `[…]` wypełnia się na bieżąco; decyzje
 reżysera zapisuje się jego słowami, z datą.
 
-Paper History · lektor EN · pion 1080 × 1920 · cel ok. 57–60 s (najwyżej 60) · gałąź `[…]` · Studio `[prj_…]` ·
+Paper History · lektor EN · pion 1080 × 1920 · cel 20–30 s (od 8.12; wcześniej 57–60 s) · gałąź `[…]` · Studio `[prj_…]` ·
 wzór silnika `[gałąź]` · typ otwarcia z planu eksperymentów `[A / B]`
 
 ## Etapy
@@ -53,7 +53,8 @@ wzór silnika `[gałąź]` · typ otwarcia z planu eksperymentów `[A / B]`
 | B | paradoks pokazany rekwizytem | […] | […] | […] |
 
 - Polecam […], bo bez dźwięku widać […]. Wybór reżysera (po obejrzeniu w Studio, etap 5): […]
-- Tytuł roboczy EN: […] (wyszukiwarka YouTube sprawdzona [data]: […])
+- Tytuł roboczy EN: […] (wyszukiwarka YouTube sprawdzona [data]: […]) · typ tytułu: […] (poprzedni Shorts: […] — inny
+  typ, Oryginalność 5)
 - Zaczepka na lambrekinie (pytanie albo spór): […]
 - Obietnica tytułu na ekranie w sekundzie: […] (najpóźniej 3 s)
 

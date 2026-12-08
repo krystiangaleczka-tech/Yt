@@ -161,7 +161,9 @@ Cały film od tematu do Studio w półtora dnia. Kolejność, która się sprawd
 
 1. **Temat i kąt.** Najpierw trendy i konkurencja na YouTube (TubeAlfred: zapytania, kanały, wyniki filmów; narzędzia
    „batch” liczą 1 kredyt na element — partię dobieraj do salda). Dla wybranego tematu kilka różnych kątów opowieści
-   z dowodami popytu, potem tytuł (szukaj na YouTube, zanim go zaproponujesz).
+   z dowodami popytu, potem tytuł (szukaj na YouTube, zanim go zaproponujesz). Od 8.12 kąt inny niż w pięciu ostatnich
+   filmach, a od filmu po Buffecie scenariusz ze źródeł kilku rodzajów: książki, prasa, relacje ludzi, dokumenty
+   (Oryginalność).
 2. **Szkice ujęć.** Trzy różne scenariusze z hakami (`docs/filmy/<film>/szkice/buduj_szkice.py`, wspólna pula ujęć),
    import do Studio (etap „Szkice ujęć”). Reżyser wybiera albo łączy („robimy A, ale wplatamy B” → szkic D) i zatwierdza.
 3. **Własna gałąź i worktree.** `git worktree add .claude/worktrees/<film> -b <film>`; w głównym katalogu dowiązania
@@ -210,8 +212,11 @@ sposób, z przestrzeganiem wytycznych”. Ta lista obowiązuje przy każdym film
 usłyszy „jest w Studio”.
 
 **Scenariusz i lektor**
-1. Rytm z treści: kwestia + 2–4 wydarzenia na jej słowach, bez samotnych krótkich wstawek (Wytyczne 1.9, `dane.kontrola_rytmu`).
-2. Kwestie nie powtarzają zdań ani formuł innych filmów (`scripts/powtorzenia_kwestii.py`; krok 4 wyżej).
+1. Rytm z treści: kwestia + 1–2 akcje na jej słowach, średnio 5–6,5 s na ujęcie, bez cięć w środku ujęcia i bez samotnych
+   krótkich wstawek (od 8.12, Rytm → „Tempo i obraz długiego filmu”; do 8.12: 2–4 wydarzenia; Wytyczne 1.9,
+   `dane.kontrola_rytmu`).
+2. Kwestie nie powtarzają zdań ani formuł innych filmów (`scripts/powtorzenia_kwestii.py`; krok 4 wyżej); imiona, daty
+   i liczby na tabliczkach są takie jak w kwestii (Lektor, zasada 12).
 3. Lektor: klon, jedno podejście na kwestię, przepis teatru; tempo według reżysera (od 28.11 dla „Imama / Diuny”
    `TEATR_TEMPO=1.06 PAUZY_SKALA=0.85`); `uciecia_lektora.py` + Whisper z 0,5 s ciszy przed kwestią (bez niej Whisper myli
    pierwsze słowo); zły take → inne ziarno, porównanie Whisperem obu (Podręcznik → Lektor).

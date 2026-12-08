@@ -90,6 +90,10 @@ Lektor teatru papierowego zawsze według przepisu z zasady 8.
     wpis w `wybor.json` oznaczyłby je jako wybór reżysera. Nowe albo zmienione kwestie po uwadze reżysera („daj narrację”,
     „więcej wyjaśnień”) nagrywa się klonem od razu i oddaje „do odsłuchu” w raporcie tury; długość ujęcia idzie z nagrania
     (`render.czas_akcji`, Animacja kodem).
+12. **Ekran = lektor** (reżyser 8.12.2026: „100 % zgodności ekran–lektor”). Imię, data, liczba i nazwa na tabliczce,
+    planszy, mapie i w podpisie mają tę samą formę i wartość co w kwestii (lektor mówi „Omaha, 1958” — tabliczka
+    „OMAHA, 1958”, nie „NEBRASKA” ani „1957”). Zapis fonetyczny (zasada 10) jest tylko w tekście mówionym — widz słyszy
+    poprawną wymowę i czyta oryginalną pisownię. Przed Studio lista tabliczek z rozpiski obok kwestii tych samych ujęć.
 
 ## Jak
 

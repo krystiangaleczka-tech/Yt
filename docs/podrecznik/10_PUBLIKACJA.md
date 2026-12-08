@@ -31,6 +31,10 @@ dla wszystkich filmów) i „Bonnie and Clyde” (24–26.11.2026, gałąź `bon
   3–6 wyświetleń). „Before GTA 6” odpada, kiedy gra już wyszła — brzmi, jakby film powstał przed premierą. Gra może być w tytule
   i hasztagu, ale nie w grafice miniaturki (znak towarowy).
 - Jedna zmiana na test: rozpoznawalna część tytułu zostaje (wzór ciekawości, „Told in Paper Theatre”), zmienia się jedno.
+- **Typ tytułu rotuje** (reżyser 8.12.2026): nowy film bierze inny typ tytułu niż poprzedni (pytanie, „X vs Y”, zdanie
+  z akcji, paradoks, liczba i stawka, cytat, „jak” albo „dlaczego”), Shorts — inny niż poprzedni Shorts. Zakładka Filmy nie
+  może wyglądać jak jeden wzór z podmienionym nazwiskiem (Oryginalność 5). Punkt wyżej o jednej zmianie dotyczy wariantów
+  testu tego samego filmu.
 
 ## Test A/B (Test & Compare)
 
@@ -52,9 +56,15 @@ Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `outpu
 `dune` — z klipów i ścieżek, zimne otwarcie, kurtyna do szczeliny), a nie składa w Studio: silnik teatru rysuje kadr
 16:9, a render ma zatwierdzony obraz i miks. Kolejne Shortsy to wpisy w `SHORTS` (od/do ujęcia, środek wycinka, zaczepka).
 
-- **Najwyżej 60 s.** Shorts z całego filmu też (reżyser 24.11: „skróć do minuty, przecież to na YT”).
-- **Pętla bez szwu**: zaczyna się od zasuniętej kurtyny, która się rozsuwa, i kończy jej zasunięciem (reżyser 20.11: „niech
-  film się zaczyna, że jest kurtyna i rozjeżdża, żeby był taki infinite”).
+- **20–30 s** (reżyser 8.12.2026), bez statycznej sceny po 7–10 s w jednym wnętrzu. Wcześniej najwyżej 60 s (reżyser
+  24.11: „skróć do minuty, przecież to na YT”), a Shorts cięty z filmu 25–30 s (2.12).
+- **Pętla bez szwu**: od 8.12 koniec to twarde cięcie równo z finałowym gagiem albo zdaniem puenty, a ostatnia klatka
+  przechodzi w pierwszą. Wcześniej Shorts zaczynał się od zasuniętej kurtyny, która się rozsuwa, i kończył jej zasunięciem
+  (reżyser 20.11: „niech film się zaczyna, że jest kurtyna i rozjeżdża, żeby był taki infinite”).
+- **Zaczepka nie wyprzedza obrazu** (8.12): jeśli obraz dochodzi do puenty dopiero po ok. 4 s, napis u góry jej nie
+  zdradza — zaczepka pyta, obraz odpowiada.
+- **Scena duża, rozmycia mało** (8.12): rozmyte tło wokół obrazu najwyżej jako wąski margines; scena zajmuje możliwie dużo
+  ekranu, a napisy i zaczepka stoją w bezpiecznych marginesach nad przyciskami i opisem YouTube (rozdział 12, etapy 6–7).
 - **Ciąg akcji, przyczyna przed skutkiem, bez scen rozmowy** (reżyser 23.11 o wężu w „Synu słońca”: najpierw Susanoo niszczy
   pola ryżowe, potem zejście na linkach i od razu kadzie z sake — rozmowę ze starcami wyciąć). Shorts z całego filmu ma „ręce
   i nogi” (24.11): każde zdanie wynika z poprzedniego, zaimki mają poprzednika.
@@ -62,7 +72,7 @@ Shortsy tnie się z renderu końcowego skryptem `shorts.py` filmu (wzory: `outpu
   rozsuwanej kurtyny (0,1–0,95 s) zagłusza pierwsze słowo (Whisper usłyszał „The missing five states” zamiast „Police in
   five states”).
 - **Nie kończ na kurtynie aktu z filmu**: tabliczka następnego aktu zjeżdża, zanim kurtyna się domknie — koniec najpóźniej
-  1,5 s przed nią i własna kurtyna Shortsa.
+  1,5 s przed nią i własna kurtyna Shortsa (od 8.12 zamiast kurtyny twarde cięcie na puencie).
 - **Kadr**: pionowy wycinek z kadru 16:9; „Bonnie and Clyde” nie ma wypalonych napisów, więc wycinek ma pełną wysokość
   (1883 × 1440) — lalki stoją na samym dole sceny. U góry zaczepka (2 wiersze, „THE REAL ENDING / OF BONNIE & CLYDE”), pod
   pasem obrazu własne duże napisy cięte na oddechach lektora (`podzial`, gdy automat tnie źle). Kadr sprawdza arkusz klatek
@@ -103,10 +113,11 @@ i zapytał, czy robimy takie „z inną szatą graficzną”. Taki Shorts nie je
 - **Silnik w pionie**: `papier.py` z `W, H = 720, 1280` (ta sama geometria, `ROZDZIELCZOSC=1920` → 1080 × 1920). Rama teatru
   jest stałą nakładką: lambrekin z zaczepką u góry, otwór sceny długi w dół (y 118–1000), pod lampkami rampy duże napisy
   na kremowym pasku, na samym dole szyld (reżyser 28.11, zaznaczył na zrzucie pusty pas pod napisami: „chcę, abyś
-  wydłużył ten widok”, „napisy trochę niżej od tych kropek żółtych”). Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla).
-- **Rytm Shortsa**: najwyżej 60 s, lektor prawie bez przerw (oddech 0,2 s, pauza 0,25–0,6 s, klon szybciej o 8 %), gag na
-  słowie, które obraz bierze dosłownie, albo w krótkiej pauzie; wydarzenia stoją na słowach z prawdziwego nagrania
-  (`slowa.py`: znaczniki słów Whispera → `sl("słowo")`).
+  wydłużył ten widok”, „napisy trochę niżej od tych kropek żółtych”). Kurtyna rozsuwa się na starcie i zasuwa na końcu (pętla;
+  od 8.12 koniec to twarde cięcie na puencie).
+- **Rytm Shortsa**: 20–30 s (od 8.12; wcześniej najwyżej 60 s), lektor prawie bez przerw (oddech 0,2 s, pauza
+  0,25–0,6 s, klon szybciej o 8 %), gag na słowie, które obraz bierze dosłownie, albo w krótkiej pauzie; wydarzenia
+  stoją na słowach z prawdziwego nagrania (`slowa.py`: znaczniki słów Whispera → `sl("słowo")`).
 - **Mapa z papieru** to jeden sklejony arkusz (krainy, nazwy, położone pasy), a osobno tylko to, co się w tej chwili rusza —
   kilkanaście pełnych arkuszy mapy na klatkę rysowało się ok. 6 s, sklejony arkusz ok. 0,6 s.
 - **Pole w pionie**: przedplan to niski pas przy rampie; wysoki arkusz trawy zasłaniał całe pole, konie i armie (pierwszy

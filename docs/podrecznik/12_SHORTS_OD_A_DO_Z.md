@@ -103,17 +103,21 @@ zostanie napisane.
 - **Konflikt**: kto czego chciał, co mu przeszkodziło, jaką podjął decyzję.
 - **Dwa otwarcia**, które różnią się podejściem (nie pięć zdań z tą samą niespodzianką): dla każdego pierwsze słowa EN,
   pierwszy obraz i ruch na słowie, pytanie, które ma się pojawić u widza. Typy z planu eksperymentów (A i B, niżej).
-- **Tytuł roboczy EN** we wzorze kanału, sprawdzony w wyszukiwarce YouTube (Publikacja → Tytuł); **zaczepka** na
-  lambrekinie jako pytanie albo spór (rozdział 11, krok 4).
+- **Tytuł roboczy EN** innego typu niż w poprzednim Shortsie (od 8.12; wcześniej „we wzorze kanału”), sprawdzony
+  w wyszukiwarce YouTube (Publikacja → Tytuł); **zaczepka** na lambrekinie jako pytanie albo spór (rozdział 11, krok 4),
+  która nie zdradza puenty, zanim dojdzie do niej obraz.
 - **Obietnica tytułu na ekranie najpóźniej w 3 s.** Jeśli tytuł obiecuje scenę z 40 s, ta scena (albo jej błysk) idzie
   na początek.
 
 ### 4. Lektor i obraz w dwóch kolumnach → rozpiska
 
-- **Długość z historii, nie z poradnika**, najwyżej 60 s. [dane] Nasze trzy Shortsy: 124–134 słowa lektora = 57–60 s
-  (klon mówi ok. 170–180 słów na minutę, mowa zajmuje ok. 75–80 % Shortsa).
-- **Układ roboczy** (elastyczny): 0–3 s zaczepka · 3–10 s kontekst (kto, gdzie, stawka) · 10–25 s decyzja i jej pierwszy
-  skutek · 25–43 s komplikacja, zwrot, gag · 43–55 s rozwiązanie · 55–60 s puenta, czyli klamra z pierwszym kadrem.
+- **Długość 20–30 s** (reżyser 8.12.2026; wcześniej „z historii, nie z poradnika, najwyżej 60 s”), bez statycznej sceny
+  po 7–10 s w jednym wnętrzu. [dane] Nasze trzy Shortsy: 124–134 słowa lektora = 57–60 s (klon mówi ok. 170–180 słów na
+  minutę, mowa zajmuje ok. 75–80 % Shortsa), więc 30 s to ok. 65–70 słów, a 20 s ok. 45.
+- **Układ roboczy na 30 s** (elastyczny): 0–2 s zaczepka (obraz konfliktu albo puenty) · 2–6 s kontekst jednym zdaniem
+  (kto, gdzie, stawka) · 6–14 s decyzja i jej pierwszy skutek · 14–22 s zwrot i gag · 22–27 s rozwiązanie · 27–30 s
+  puenta: finałowy gag i twarde cięcie, klamra z pierwszym kadrem. Do 8.12 układ na 60 s: 0–3 · 3–10 · 10–25 · 25–43 ·
+  43–55 · 55–60 s.
 - **Każdy wiersz**: czas, kwestia EN, ruch do zauważenia (na którym słowie), co dzięki temu rozumie widz, funkcja
   (zaczepka, kontekst, rozwój, eskalacja, rozwiązanie, puenta), gag. Ujęcie bez funkcji wypada.
 - Z tabeli powstaje rozpiska `docs/filmy/<short>/ujecia/dane.py` (opis, kwestia, lista elementów w docstringu ujęcia),
@@ -153,7 +157,8 @@ zostanie napisane.
   Akcja nad napisem: stopy lalek najpóźniej ok. y 860, a to, co trzeba przeczytać na dekoracji (numer stopnia podium,
   szyld), w całości nad y ok. 880 (Gemini 1.12: „dolne napisy miejscami zasłaniają podium” → kadr wyżej). Mała postać
   obok wielkich (gag skali) dostaje najazd kamery, kiedy robi coś, co trzeba zobaczyć (Gemini 1.12, „*DUSTS OFF*”).
-  Koniec bez ogonka: po ostatnim słowie tylko gest puenty i kurtyna, dźwięk kurtyny kończy się na ostatniej klatce. Lalki duże: kamera 1,3–1,5 na dwóch
+  Koniec bez ogonka: ostatnie słowo albo finałowy gag i twarde cięcie pod pętlę (od 8.12; wcześniej gest puenty
+  i kurtyna, dźwięk kurtyny do ostatniej klatki). Lalki duże: kamera 1,3–1,5 na dwóch
   stopniach podium, nie cała szerokość sceny. Plansza z gagiem stoi co najmniej 1,5 s przed przejściem (Gemini 1.12:
   „IT'S COMPLICATED” 0,2 s przed końcem ujęcia).
 - **Lektor**: klon, jedno podejście na kwestię, Whisper każdej kwestii zaraz po nagraniu; trudne imię → kwestia bez niego
@@ -166,17 +171,21 @@ zostanie napisane.
 ### 7. Kontrola jak na telefonie (przed oddaniem reżyserowi)
 
 - **Pierwsza klatka**: nie czarna, już z tematem (kurtyna uchylona), lektor od ok. 0,3 s.
+- **Zaczepka nie wyprzedza obrazu** (8.12): jeśli obraz dochodzi do puenty dopiero po ok. 4 s, zaczepka jej nie zdradza.
+- **Scena duża, rozmycia mało** (8.12): rozmyte tło najwyżej jako wąski margines; ekran należy do sceny.
 - **Strefy interfejsu Shorts**: prawy pas przycisków i dolny pas z tytułem i nazwą kanału nie zasłaniają twarzy, mapy ani
   puenty. Napisy stoją na scenie, ok. 75–80 % wysokości (standard kadru wyżej, „Litwa 1992”; wcześniej pod rampą — reżyser
   28.11) — [hipoteza z analizy ChatGPT] interfejs może zasłaniać niższe; rozstrzyga zrzut ekranu opublikowanego Shortsa
   z telefonu.
 - **Zgodność**: lektor = napisy = kierunki na mapie (wschód i zachód po odbiciu lalki albo mapy) = liczby na planszach.
-- **Koniec**: ostatnie słowo wybrzmiewa, co najmniej 1 s na zobaczenie wyniku, pętla bez szwu (ostatnia klatka → pierwsza).
+- **Koniec**: ostatnie słowo wybrzmiewa, finałowy gag ląduje i cięcie pada razem z nim — wynik widać, ale nic po nim
+  nie stoi (8.12; wcześniej „co najmniej 1 s na zobaczenie wyniku”); pętla bez szwu (ostatnia klatka → pierwsza).
 - Whisper na miksie, −16 LUFS, lekka kopia `*_lekki.mp4` poniżej 30 MB na telefon.
 
 ### 8. Publikacja
 
-Render końcowy tylko na słowo reżysera. Potem Publikacja i rozdział 11, krok 6: tytuł we wzorze kanału, pierwsze zdanie
+Render końcowy tylko na słowo reżysera. Potem Publikacja i rozdział 11, krok 6: tytuł innego typu niż w poprzednim
+Shortsie (8.12; wcześniej „we wzorze kanału”), pierwsze zdanie
 opisu to fakt z Shortsa, źródła pod opisem, hasztagi w opisie, okładka z kadru, na którym widać oba końce konfliktu
 (świnia i okręt), własna miniatura ustawiona, godzina pod widownię, przy muzyce z cudzej biblioteki — atrybucja z jej
 warunków. Wszystko w `output/<short>/publikacja/PUBLIKACJA.md`. Publikuje reżyser.
@@ -207,7 +216,7 @@ Bez ocen punktowych. Prognoza ma datę i później się jej nie poprawia.
 ## Plan eksperymentów: dwa typy otwarcia na zmianę
 
 Pięć różnych otwarć po jednym razie daje pięć pojedynczych prób na pięciu różnych tematach. Lepiej dwa typy na zmianę
-przez kilka Shortsów o podobnej długości (57–60 s), reszta przepisu bez zmian:
+przez kilka Shortsów o podobnej długości (od 8.12: 20–30 s; wcześniej 57–60 s), reszta przepisu bez zmian:
 
 - **A — skutek przed przyczyną**: w 0–3 s zdarzenie z postacią, które prosi o wyjaśnienie (żołnierz schodzi ze sceny,
   emu zostaje; „An American farmer shot a pig. Weeks later, British warships showed up.”).

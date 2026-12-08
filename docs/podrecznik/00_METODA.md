@@ -67,10 +67,11 @@ Kolejne odczyty dopisuj do tej tabeli.
    formatu jak „The ENTIRE … in N Minutes”).
 2. **Trzy kąty opowieści** z dowodami popytu: o czym jest film w jednym zdaniu, kto jest bohaterem, jaki jest zwrot, co widz
    wie na końcu, czego nie wiedział. Kąt musi mieć **akcję na początku** (rozdział 3) — temat bez sceny akcji na start
-   wymaga innego kąta.
+   wymaga innego kąta. Od 8.12 kąt przechodzi test pięciu filmów i ma punkt widzenia ze stanowiskiem (Oryginalność 2).
 3. **Tytuł**: przed propozycją sprawdź na YouTube, czy taki już jest; tytuł obiecuje to, co pokazuje pierwsza minuta.
 4. **Fakty puenty i zwrotów** ze źródłami: co powie lektor, skąd to wiemy, jak to pokażemy; legenda zostaje legendą
-   w kwestii, inscenizacja (gest, gag) jest zapisana osobno od faktów.
+   w kwestii, inscenizacja (gest, gag) jest zapisana osobno od faktów. Od filmu po Buffecie źródła z kilku rodzajów —
+   książki, prasa, relacje ludzi, dokumenty — a hak i puenta stoją na faktach spoza Wikipedii (Oryginalność 3).
 5. **Decyzja reżysera**: idziemy albo nie. Do tego czasu nic nie jest rysowane. Po „idziemy” — karta filmu z szablonu
    w `docs/filmy/<film>/KARTA.md`, wypełniana etap po etapie i dopisana do plików warsztatu (`warsztat.json`).
 
@@ -84,7 +85,9 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
 - **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu);
 - **opakowanie od razu**: tytuł i trzy pary miniatura + tytuł do testu (Publikacja, Wytyczne 5), każda obiecuje to, co
   pokazuje pierwsza minuta. Opakowanie decyduje, kto przyjdzie na pierwsze 30 s (Imam: 10 tys. wyświetleń miniatury,
-  CTR 0,8 %).
+  CTR 0,8 %);
+- **oryginalność** (od 8.12): kąt, szkielet opowieści, wiodący silnik humoru i środek dramaturgii, palety lokacji, typ
+  tytułu i kompozycja miniatury inne niż w poprzednim filmie (Oryginalność, karta filmu 1a).
 
 Reżyser wybiera albo łączy szkice i zatwierdza w Studio. Potem własna gałąź i worktree filmu (Jak pracujemy, krok 3).
 
@@ -99,7 +102,7 @@ w 1:14, przed nią same objaśnienia. Wniosek: **pierwsza minuta decyduje, a nas
 
 | Odcinek | Co się dzieje |
 |---|---|
-| 0:00–0:06 | Zapowiedź: ok. 10 skrótów najmocniejszych akcji, lektor od 1 s jednym zdaniem o stawce (Wytyczne 1.26). |
+| 0:00–0:06 | Zapowiedź: 4–6 skrótów najmocniejszych akcji po ok. 1 s (od 8.12; wcześniej ok. 10), lektor od 1 s jednym zdaniem o stawce (Wytyczne 1.26). |
 | 0:06–0:10 | Kurtyna startu z jednym krótkim zdaniem-pytaniem. |
 | 0:10–0:50 | **Otwarcie w akcji**: najmocniejsza prawdziwa scena historii jako akcja — konflikt na scenie, zwrot, cliffhanger (Imam: oblężenie wieży, skok nad bagnetami, ucieczka z raną). Bohater działa, zanim usłyszymy, kim jest. Żadnych map, portretów ani streszczeń. |
 | 0:50–1:40 | Po co ten film: obietnica (temat, most do tego, co widz zna), kim jest bohater (krótko, w ruchu, nawiązując do otwarcia), hak emocjonalny, jedno pytanie prowadzące dalej. |
@@ -109,7 +112,8 @@ w 1:14, przed nią same objaśnienia. Wniosek: **pierwsza minuta decyduje, a nas
 „Akcja” to konflikt na scenie: walka, pościg, ucieczka, zagrożenie, zasadzka, wybuch, gag z ruchem — nie przedstawienie
 postaci, mapa ani wyjaśnienie. Rozpiska oznacza ujęcia akcji w `dane.AKCJA`, a `scripts/kontrola_filmu.py` sprawdza:
 pierwsza akcja nie później niż 0:30, co najmniej 3 ujęcia akcji przed 3:00, w pierwszych 3 minutach nie więcej niż 75 s bez
-akcji. Szczegóły rytmu ujęć: Rytm (kwestia + 2–4 wydarzenia, długość z treści).
+akcji. Szczegóły rytmu ujęć: Rytm (długość z treści; od 8.12 średnio 5–6,5 s na ujęcie, 1–2 akcje, bez cięć w środku
+ujęcia — „Tempo i obraz długiego filmu”; do 8.12 kwestia + 2–4 wydarzenia).
 
 **Pierwszy konflikt najpóźniej ok. 0:20** (1.12.2026, dane czterech filmów wyżej). Zaraz po kurtynie startu na scenie
 dzieje się coś groźnego albo śmiesznego z postacią. W 0:06–0:30 nie ma: przedstawiania postaci z podpisami („Bonnie and
@@ -209,3 +213,7 @@ Analiza przyszła z czterech zrzutów kart filmów i tabeli z 28 dni. Liczby si�
 | „Bonnie and Clyde”: zderzyć GTA z historią od razu, podzielić 18 min, wersja 6–8 min albo dwa odcinki | częściowo | zderzenie na otwarciu — tak (rozdział 3); opublikowanego filmu nie przemontowujemy; dłużej niż 12 min tylko za zgodą (rozdział 2) |
 | Wnioski z 28 dni bez podziału na źródła ruchu | uzupełniamy | większość wyświetleń spoza miniatur — etap 10, eksperyment 3 |
 | Shortsy zawyżają procent obejrzenia kanału | trafne | wyniki czytamy per film, nie z wiersza „Łącznie” |
+
+**8.12.2026: kolejna analiza** (wklejona przez reżysera, o oryginalności kanału i tempie) — co z niej bierzemy i co
+poprawiamy: rozdział „Oryginalność”. Tempo ujęć z tej analizy (Rytm, „Tempo i obraz długiego filmu”) zastępuje w wierszu
+„Zmieniać ujęcia…” rytm „2–4 wydarzenia”; reszta tabeli z 1.12 obowiązuje.

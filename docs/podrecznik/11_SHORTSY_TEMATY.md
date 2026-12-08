@@ -96,6 +96,9 @@ To jest krok, którego przy „Białym Domu” zabrakło: sprawdziliśmy tytuły
 - Nasze Shortsy mają 57–59 s i po 10 ujęć. „Grunwald” przy 57 s chodził, więc długość nie tłumaczy „Białego Domu”.
   [hipoteza do testu] Wersja 35–45 s (mniej wydarzeń, jeden szczyt gagu) może dać wyższy procent obejrzenia i więcej
   powtórek — sprawdzić na jednym Shortsie, zmieniając tylko długość.
+- **Od 8.12.2026 Shorts ma 20–30 s** (reżyser; Publikacja → Shortsy) — wersja 35–45 s przestaje być testem. Pierwszy
+  Shorts 20–30 s porównaj z „Grunwaldem” (57 s, 107 % obejrzenia wśród zostających) i „Białym Domem”: „obejrzało /
+  przesunęło” i procent obejrzenia; wynik do tabeli (krok 7).
 
 ## Krok 5. Kanał: komu pokazujemy kolejne Shortsy
 
@@ -103,7 +106,9 @@ To jest krok, którego przy „Białym Domu” zabrakło: sprawdziliśmy tytuły
   do podobnych ludzi, dla których wojna 1812 r. jest daleka. Jeśli Studio to potwierdzi (mało pokazań w feedzie przy dobrym
   procencie oglądania), kolejne tematy wybieraj tak, żeby pierwsze fale trafiały do widowni, którą kanał już ma, albo licz się
   z zimnym startem przy nowej widowni.
-- Seria „X vs Y” z flagami w tytule działa jako znak rozpoznawczy kanału — trzymaj jeden wzór tytułu.
+- **Typ tytułu rotuje** (reżyser 8.12.2026): nie dwa razy pod rząd ten sam, a zakładka Filmy nie może wyglądać jak jeden
+  wzór (Oryginalność 5). Do 8.12 zasada była odwrotna: seria „X vs Y” z flagami w tytule jako znak rozpoznawczy kanału,
+  jeden wzór tytułu.
 
 ## Krok 6. Publikacja: drobiazgi, które łatwo zgubić
 
@@ -165,7 +170,7 @@ Jedna zmiana na Shorts, wynik do tabeli wyżej:
    i „Białym Domem”.
 2. **Dumna strona w tytule** (krok 1): flaga i nazwa strony, która się historią chwali.
 3. **Krótsza pierwsza klatka** (krok 4): kurtyna uchylona od startu, lektor od ok. 0,5 s.
-4. **Długość 35–45 s** (krok 4a).
+4. **Długość 20–30 s** (krok 4a; od 8.12 zasada reżysera, porównanie z Shortsami 57–60 s; wcześniej test 35–45 s).
 5. **Biały Dom po kanadyjsku** — propozycja: ta sama historia jako nowy Shorts za kilka tygodni, gdy zalew minie,
    z 🇨🇦 w tytule, ogniem w 0–3 s i rozstrzygnięciem mitu; sprawdza naraz kroki 1, 2 i 4 na temacie, który już znamy.
 

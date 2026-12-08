@@ -9,7 +9,7 @@ silnik `[gałąź wzoru, uklad.py]` · eksperyment z planu `[nr]`
 
 ## Etapy
 
-- [ ] 1. Pomysł i badanie — decyzja: „[…]” ([data])
+- [ ] 1. Pomysł i badanie, oryginalność (1a) — decyzja: „[…]” ([data])
 - [ ] 2. Szkice ujęć (trzy, z mapą tempa, scenografią, gagami i opakowaniem) — wybór: „[…]” ([data])
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii
 - [ ] 5. Rozpiska, księga, ciągłość bez błędów wagi 3 i 2, rysunek po aktach
@@ -32,14 +32,37 @@ silnik `[gałąź wzoru, uklad.py]` · eksperyment z planu `[nr]`
 
 - Tytuł roboczy EN: […] (wyszukiwarka YouTube sprawdzona [data]: […])
 
+## 1a. Oryginalność (przed szkicami; Podręcznik → Oryginalność)
+
+| Film | Kąt jednym zdaniem | Wiodący silnik humoru | Środek dramaturgii | Typ tytułu | Kompozycja miniatury |
+|---|---|---|---|---|---|
+| […] (piąty od końca) | […] | […] | […] | […] | […] |
+| […] | […] | […] | […] | […] | […] |
+| […] | […] | […] | […] | […] | […] |
+| […] | […] | […] | […] | […] | […] |
+| […] (poprzedni) | […] | […] | […] | […] | […] |
+| **ten film** | […] | […] | […] | […] | […] |
+
+- Test pięciu filmów: [zaliczony / …] — pięć filmów nie brzmi jak jeden schemat; kąt, silnik humoru, środek dramaturgii,
+  typ tytułu i kompozycja miniatury inne niż w poprzednim filmie
+- Punkt widzenia (czyimi oczami) i stanowisko lektora jednym zdaniem: […]
+- Jedna oś: pytanie z haka […] · wraca w środku: […] · klamra na końcu: […]
+- Szkielet opowieści (inny niż w poprzednim filmie): […]
+- Granica tonu (od którego zdarzenia bez żartów): […]
+- Lokacje i palety (żadna z poprzedniego filmu): […]
+- Tempo (Rytm, „Tempo i obraz długiego filmu”): średnio […] s na ujęcie (5–6,5) · akcje na ujęcie […] (1–2) · cięcia
+  w środku ujęcia […] (0) · zapowiedź […] × […] s (4–6 × ok. 1) · zbliżenia i detale […] % (co najmniej 20)
+
 ## 2. Fakty
 
-| Twierdzenie (tak, jak powie lektor) | Źródło (link i fragment) | Jak pokażę |
-|---|---|---|
-| Najmocniejsza scena otwarcia […] | […] | […] |
-| Zwroty […] | […] | […] |
-| Zakończenie […] | […] | […] |
+| Twierdzenie (tak, jak powie lektor) | Źródło (link i fragment) | Rodzaj źródła | Poza Wikipedią? | Jak pokażę |
+|---|---|---|---|---|
+| Najmocniejsza scena otwarcia […] | […] | […] | […] | […] |
+| Zwroty […] | […] | […] | […] | […] |
+| Zakończenie […] | […] | […] | […] | […] |
 
+- Rodzaje źródeł w filmie: […] (książki, gazety i magazyny, relacje ludzi, dokumenty — od filmu po Buffecie kilka
+  rodzajów; Wikipedia najwyżej jako mapa do źródeł) · fakty spoza Wikipedii w haku: […] · w puencie: […]
 - Sporne albo legendarne → jak to powie lektor: […]
 - Inscenizacja wymyślona przez nas (gesty, gagi, kwestie postaci): […]
 

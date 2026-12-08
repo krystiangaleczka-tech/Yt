@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = [
     ("metoda", "Metoda filmu od A do Z: od pomysłu do wniosków z wyników", "docs/podrecznik/00_METODA.md"),
     ("karta-filmu", "Szablon: karta filmu (do skopiowania)", "docs/podrecznik/szablony/karta_filmu.md"),
+    ("oryginalnosc", "Oryginalność i bezpieczeństwo kanału: każdy film inny", "docs/podrecznik/14_ORYGINALNOSC.md"),
     ("praca", "Jak pracujemy: od scenariusza do ujęcia", "docs/podrecznik/01_PRACA.md"),
     ("sekwencja", "Sekwencja, świat i ciągłość", "docs/podrecznik/02_SEKWENCJA_I_SWIAT.md"),
     ("rytm", "Rytm i tempo ujęć", "docs/podrecznik/03_RYTM.md"),

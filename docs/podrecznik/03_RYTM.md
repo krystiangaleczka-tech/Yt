@@ -11,7 +11,8 @@ filmu. Zasady poniżej są wspólne.
    zaraz po ostatnim słowie (0,6 s) reżyser odbiera jako nienaturalne. Sąsiednie ujęcia różnią się co najmniej o ¼ s.
    Teatr papierowy jest spokojniejszy niż kreskówka: we wzorcu („Pierwszy cesarz” EN, 80 ujęć, 11:18) ujęcie z kwestią
    trwa 5,3–15,5 s (mediana 9 s), bez słów 1,4–7,8 s; ujęcia z budową, wojskiem, tłumem i podróżą dostały od reżysera
-   2–5 s ponad kwestię, bo wydarzenie ma się skończyć na oczach widza (Wytyczne ujęć 1.8, 1.18).
+   2–5 s ponad kwestię, bo wydarzenie ma się skończyć na oczach widza (Wytyczne ujęć 1.8, 1.18). Od 8.12.2026 średnia
+   długiego filmu to 5–6,5 s na ujęcie („Tempo i obraz długiego filmu” niżej).
 3. **Rytm sceny:** szeroko i długo na otwarcie → coraz krótsze ujęcia do kulminacji → długie trzymanie albo krótkie
    żądło na koniec. Jednostka trwa tyle, ile wynika z treści, w zakresie ustalonym dla filmu (np. 60–100 s); dzień z dużą ilością mowy po prostu trwa dłużej.
 4. **Lektor dopowiada, obraz pokazuje.** Kwestia nie opisuje tego, co widać. Cisza zostaje w co trzecim–czwartym
@@ -69,7 +70,8 @@ i opowieść się bronią. Miniatura klika się przyzwoicie.
 5. 72 % ruchu z reklamy zaniża utrzymanie; bez rozbicia na źródła ruchu wykres miesza zimnego widza z prawdziwym.
 
 **Zasady od „Bonnie and Clyde”** (uzupełniają przepis na otwarcie z 18.11):
-1. Pierwsza klatka już w ruchu i na temat. Zapowiedź 6 s: ok. 10 cięć po 0,6 s na uderzeniach muzyki, na końcu ściemnienie.
+1. Pierwsza klatka już w ruchu i na temat. Zapowiedź 6 s: ok. 10 cięć po 0,6 s na uderzeniach muzyki, na końcu ściemnienie
+   (od 8.12: 4–6 ujęć po ok. 1 s — „Tempo i obraz długiego filmu” niżej).
 2. Kurtyna tytułu krótko (ok. 2,5 s; z kwestią tyle, żeby po niej została ≥1 s obrazu). **Lektor mówi od pierwszej sekundy**, już na zapowiedzi: jedno zdanie o tym, o czym
    jest film (bohaterowie i stawka), a w kurtynie krótkie zdanie, które stawia pytanie („Syn słońca”: „Japan began with gods,
    monsters, and four brothers who set out to rule it.” → „Only one of them survived.”). Krzywa „Cesarza” odczytana ze
@@ -105,8 +107,8 @@ kawiarnia). Akcja, o której mówi lektor, idzie w krótkich niemych gagach 3,5�
 arrested”). Ostatnie ujęcie aktu zostawia pytanie.
 
 **Szybkie cięcia a zasada ¼ s.** Sąsiednie ujęcia różnią się co najmniej o 0,25 s, więc równe cięcia 0,6 s rozpiska
-sama wydłuża. Zapowiedź tnie się parami 0,4 / 0,7 s (różnica bez błędów zaokrągleń), a ostatnie ujęcie z wyciemnieniem
-jest dłuższe.
+sama wydłuża. Zapowiedź tnie się parami 0,4 / 0,7 s (różnica bez błędów zaokrągleń; od 8.12 parami 0,9 / 1,2 s przy 4–6
+ujęciach), a ostatnie ujęcie z wyciemnieniem jest dłuższe.
 
 ### Ujęcie = kwestia + wydarzenia (lekcja z „Imama / Diuny”, 28.11.2026)
 
@@ -115,7 +117,8 @@ w których lalka tylko stała. Reżyser po minucie: „trzy ujęcia jakieś dłu
 a jeszcze nic się na nich nie dzieje”, „cały początek… nic nie wiadomo, o co chodzi”, „brakuje gagów”. Film przebudowano
 od rozpiski (szkic E: 70 ujęć, 9:55, kwestia w 61, 22 gagi). Zasady:
 1. **Każde ujęcie z kwestią ma 2–4 wydarzenia na słowach lektora** (w opisie rozpiski z sekundami, w kodzie `sl()`), gag stoi
-   w pauzie po kwestii. Detal nie jest osobnym ujęciem, tylko wydarzeniem w ujęciu z kwestią.
+   w pauzie po kwestii. Detal nie jest osobnym ujęciem, tylko wydarzeniem w ujęciu z kwestią. (Od 8.12: 1–2 akcje, a detal
+   to osobne ujęcie z kwestią — „Tempo i obraz długiego filmu” niżej.)
 2. **Krótkie ujęcia nie stoją samotnie** między długimi — bez słów zostaje zapowiedź, kurtyna i emocjonalne trzymanie.
    Cisza mieszka w pauzie po kwestii i w gagu.
 3. **Długość z historii**, nie z formatu (4–5 min było za krótko na tę historię; wyszło prawie 10 min).
@@ -124,6 +127,39 @@ od rozpiski (szkic E: 70 ujęć, 9:55, kwestia w 61, 22 gagi). Zasady:
 5. **Każda scena ma swoje miejsce** — w D prawie wszystko działo się na tych samych szarych górach; w E są pustynia, Gimry
    z wieżą, gabinet z mapą, bukowy las, Dargo, Kaługa, pracownie pisarzy.
 6. Przed rysunkiem `kontrola_rytmu()` z rozpiski filmu: zero uwag.
+
+### Tempo i obraz długiego filmu (reżyser 8.12.2026, od filmu po „Warrenie Buffecie”)
+
+Z analizy, którą reżyser wkleił 8.12 (Podręcznik → Oryginalność). Zastępuje „2–4 wydarzenia” i „detal nie jest osobnym
+ujęciem” z 28.11 (wyżej), „4–6 planów w ujęciu” z „Joulupukki” (Dziennik poprawek, 3.12) i zapowiedź z ok. 10 cięć
+(19.11). Buffett kończy się w tempie aktu 1, który reżyser zatwierdził 8.12 (Oryginalność, „Od kiedy”).
+
+1. **Średnio 5–6,5 s na ujęcie**, a ujęcie to wszystko, co widz widzi między dwoma cięciami (film 7,5 min → ok. 70–90
+   ujęć). Kwestia ma wtedy ok. 8–12 słów; dłuższa myśl to dwa zdania w dwóch ujęciach. Długość dalej wynika z treści
+   (punkt 2 na górze) — 5–6,5 s to średnia filmu, nie siatka.
+2. **1–2 konkretne akcje w ujęciu**, na słowach lektora (`sl()`); gag w pauzie po kwestii jest jedną z nich. Życie
+   w kadrze (punkt 6 na górze: mruganie, oddech, dym) to nie akcja.
+3. **Bez cięć w środku ujęcia.** Każde cięcie to osobne ujęcie w rozpisce — z własnym wierszem, długością i kwestią albo
+   bez niej — żeby reżyser widział je i przestawiał w Studio, a kontrola rytmu je liczyła. Zmiana planu w ujęciu to ruch
+   kamery (najazd, odjazd, panorama), nie cięcie. [dane, Buffett, rozpiska z 7.12] 86 ujęć w rozpisce, ale 213 planów:
+   cięcie co 2,1 s zamiast co 5,3 s, które pokazywała rozpiska. Licząc po planach, 200 z 213 miało 0–2 akcje — „3 i więcej
+   akcji w ujęciu” brało się z kilku planów liczonych jako jedno ujęcie.
+4. **Zapowiedź: 4–6 ujęć po ok. 1 s** (np. 0,9 / 1,2 s na zmianę — sąsiednie różne o co najmniej ¼ s), ostatnie
+   z wyciemnieniem dłuższe; każdy obraz czytelny na telefonie. Nie 10 migawek po 0,4–0,7 s (Wytyczne 1.26).
+5. **Zbliżenia i detale co najmniej 20–30 % ujęć**, najwięcej w haku i w chwilach emocji. Detal to osobne ujęcie, zwykle
+   z kwestią; samotna wstawka 1–2 s bez słów między długimi ujęciami dalej jest błędem (lekcja z 28.11, punkt 2).
+6. **Kontrast.** Jasne na ciemnym: dym, para i światło na ciemnym tle, nie na jasnym oknie; rzecz, o której mówi lektor,
+   odcina się od tła.
+7. **Każda lokacja ma swoją paletę i swoje wnętrze.** Ta sama dekoracja najwyżej ok. 30 s pod rząd, potem inne miejsce,
+   pora albo podejście (Metoda 4, Wytyczne 1.33).
+8. **Bez pustych przebitek i martwych przejść.** Ujęcie bez kwestii i bez akcji wypada; przejście nie stoi pustą bramą
+   ani pustą dekoracją przed wejściem postaci.
+9. **Reguła 20 % / 10 s.** Obraz nieruchomy (bez ruchu postaci, rzeczy i kamery; samo mruganie i dym to za mało)
+   zajmuje najwyżej 20 % filmu i nigdy nie trwa dłużej niż 10 s. To zasada pracowni, nie przepis YouTube — polityka
+   zakazuje pokazów slajdów bez narracji (Oryginalność 1). Film 50+ min: ekran pracuje stale (liczniki, mapy, oś czasu,
+   dokumenty).
+10. **Łączniki między scenami**: ruch (co wychodzi w prawo, wchodzi z lewej), rzecz albo dźwięk, który przechodzi przez
+    cięcie — zapis łącznika w `CIAGLOSC_UJEC` (Wytyczne 1.35).
 
 ### Początek w akcji (lekcja z 28.11.2026, wszystkie filmy)
 
