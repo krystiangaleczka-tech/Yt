@@ -1,6 +1,8 @@
 # Recenzja: prolog i akt 1 „The Boy Who Counted” — film o Warrenie Buffetcie
 
-**Status: robocza** — czeka na reżysera. Miejsce docelowe: Continuity Editor → Recenzje (Podręcznik, rozdział 5).
+**Status: zatwierdzona** — reżyser 8.12.2026: „podoba mi się akt 1, kontynuuj tworzenie”; zapowiedź zostaje
+w obecnej postaci, 10 migawek („mi się podoba jak teraz jest”). Miejsce docelowe: Continuity Editor → Recenzje
+(Podręcznik, rozdział 5).
 Studio działa na komputerze reżysera, a sesja w chmurze nie ma do niego dostępu, więc recenzja czeka tutaj na przeniesienie.
 
 - **Zakres:** jednostka 0 (prolog: zapowiedź 10 ujęć + kurtyna `tytul`) i jednostka 1 (akt 1: hak `b_panika`–`b_why`,
