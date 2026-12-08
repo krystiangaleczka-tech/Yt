@@ -1,0 +1,359 @@
+"""Zsynchronizowane efekty dźwiękowe (SFX) do filmu NVIDIA — synteza w czystym numpy → dzwiek_en/efekty.m4a.
+
+Zasady:
+- Każdy efekt zsynchronizowany z czasem sceny i słowem lektora (dane.py).
+- W scenach poważnych (dane.POWAGA: zwolnienia_96, tokio_*, krach_80, samotny_cuda) ZERO komicznych akcentów
+  (żadnego puzonu, piszczałek ani gagów — wyłącznie subtelna atmosfera: ciche kroki, szelest papieru, ciche tykanie).
+
+Użycie:
+  python3 -I output/nvidia/efekty.py   → output/nvidia/dzwiek_en/efekty.m4a
+"""
+import math
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
+
+import dane  # noqa: E402
+import render  # noqa: E402
+from ujecia_a import sl  # noqa: E402
+
+SR = 44100
+OUT_DIR = HERE / "dzwiek_en"
+
+
+def _add(buf, sig, t_sec, pan=0.0, gain=1.0):
+    i0 = int(round(t_sec * SR))
+    n = len(sig)
+    if i0 >= len(buf) or i0 + n <= 0:
+        return
+    s0 = max(0, -i0)
+    b0 = max(0, i0)
+    ln = min(n - s0, len(buf) - b0)
+    if ln <= 0:
+        return
+    ang = (pan + 1.0) * (math.pi / 4.0)
+    buf[b0:b0 + ln, 0] += sig[s0:s0 + ln] * math.cos(ang) * gain
+    buf[b0:b0 + ln, 1] += sig[s0:s0 + ln] * math.sin(ang) * gain
+
+
+def _boom(dur=0.45, f0=115.0, f1=34.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = f1 + (f0 - f1) * np.exp(-t * 14.0)
+    ph = np.cumsum(2 * math.pi * f / SR)
+    rng = np.random.default_rng(11)
+    hit = np.sin(ph) * np.exp(-t * 6.5) + 0.25 * rng.normal(0, 1, n).astype(np.float32) * np.exp(-t * 28.0)
+    return hit
+
+
+def _stamp(dur=0.28):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(21)
+    thud = np.sin(2 * math.pi * (85.0 * np.exp(-t * 18) + 45.0) * t) * np.exp(-t * 18.0)
+    clack = rng.normal(0, 1, n).astype(np.float32) * np.exp(-t * 45.0)
+    return 0.75 * thud + 0.45 * clack
+
+
+def _whoosh(dur=0.42, up=True):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(31)
+    w = rng.normal(0, 1, n).astype(np.float32)
+    # Proste wygładzenie
+    w = np.convolve(w, np.ones(9, dtype=np.float32) / 9.0, mode="same")
+    env = np.sin(np.pi * t / dur) ** 1.4
+    mod = np.sin(2 * math.pi * (280 + (500 if up else -180) * t / dur) * t)
+    return (0.65 * w + 0.25 * mod) * env
+
+
+def _tick(dur=0.055, f=1450.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    return np.sin(2 * math.pi * f * t) * np.exp(-t * 85.0)
+
+
+def _chime(freqs=(523.25, 659.25, 783.99, 1046.5), dur=0.85):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    out = np.zeros(n, dtype=np.float32)
+    for k, f in enumerate(freqs):
+        t0 = k * 0.055
+        m = np.maximum(0.0, t - t0)
+        on = (t >= t0).astype(np.float32)
+        out += on * (np.sin(2 * math.pi * f * m) + 0.3 * np.sin(4 * math.pi * f * m)) * np.exp(-m * 4.5)
+    return out / max(1.0, len(freqs) * 0.5)
+
+
+def _bell(dur=1.4, f=880.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    w = (np.sin(2 * math.pi * f * t) + 0.55 * np.sin(2 * math.pi * f * 2.01 * t) * np.exp(-t * 3.0)
+         + 0.35 * np.sin(2 * math.pi * f * 2.98 * t) * np.exp(-t * 5.0))
+    return w * np.exp(-t * 2.6)
+
+
+def _spark(dur=0.35, seed=41):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
+    w = rng.normal(0, 1, n).astype(np.float32)
+    w = w - np.roll(w, 1)
+    pulses = (rng.random(n) > 0.996).astype(np.float32)
+    crack = np.convolve(pulses, np.exp(-np.arange(160) / 28.0), mode="same")
+    return (0.25 * w + 0.8 * crack * w) * np.exp(-t * 6.0)
+
+
+def _fan(dur=2.4, f0=118.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(51)
+    air = np.convolve(rng.normal(0, 1, n).astype(np.float32), np.ones(15, dtype=np.float32) / 15.0, mode="same")
+    hum = 0.25 * np.sin(2 * math.pi * f0 * t) + 0.14 * np.sin(2 * math.pi * f0 * 2.0 * t)
+    env = np.minimum(1.0, t / 0.35) * np.minimum(1.0, (dur - t) / 0.35)
+    return (0.55 * air + hum) * env
+
+
+def _phone_ring(dur=0.9):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    mod = 0.5 + 0.5 * np.sin(2 * math.pi * 20.0 * t)
+    ring = (np.sin(2 * math.pi * 440.0 * t) + np.sin(2 * math.pi * 480.0 * t)) * 0.5 * mod
+    env = ((t < 0.38) | ((t > 0.48) & (t < 0.86))).astype(np.float32)
+    return ring * env
+
+
+def _buzz_tattoo(dur=1.2):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 148.0 + 12.0 * np.sin(2 * math.pi * 6.0 * t)
+    ph = np.cumsum(2 * math.pi * f / SR)
+    w = np.sign(np.sin(ph)) * 0.3 + np.sin(ph) * 0.5 + 0.2 * np.sin(3 * ph)
+    env = np.minimum(1.0, t / 0.15) * np.minimum(1.0, (dur - t) / 0.2)
+    return w * env
+
+
+def _paper(dur=0.35, seed=61):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
+    w = rng.normal(0, 1, n).astype(np.float32)
+    w = w - 0.7 * np.roll(w, 1)
+    env = np.sin(np.pi * t / dur) ** 1.2
+    return w * env
+
+
+def generuj():
+    dur = float(render.DUR)
+    total_n = int(round(dur * SR))
+    buf = np.zeros((total_n, 2), dtype=np.float32)
+
+    for i, (a, b, *_) in enumerate(render.SCENES):
+        k = render.KOL[i]
+        T = b - a
+        powaga = k in dane.POWAGA
+
+        # 1. Cięcia zapowiedzi: mocne kinowe uderzenia + iskry/stemple
+        if k.startswith("zap_"):
+            _add(buf, _boom(0.35, 130, 38), a, gain=0.45)
+            if k in ("zap_1", "zap_4"):
+                _add(buf, _spark(0.35, seed=i + 10), a + 0.15, gain=0.25)
+            continue
+
+        # 2. Kurtyna otwarcia
+        if k == "kurtyna":
+            _add(buf, _whoosh(0.65, up=True), a + 0.1, gain=0.35)
+            _add(buf, _chime((440, 554, 659), 0.7), a + 0.2, gain=0.2)
+
+        # 3. Motyw tykającego zegara 30 DAYS w odpowiednich scenach
+        if k in ("nv1_polki", "zwolnienia_96", "ikos_sejf", "riva_zegar", "priem_odchodzi", "samotny_cuda", "klamra_koniec"):
+            step_t = 0.65 if powaga else 0.5
+            tt = 0.2
+            idx_t = 0
+            while tt < T - 0.2:
+                _add(buf, _tick(0.045, 1300 if idx_t % 2 == 0 else 1020), a + tt, pan=0.35, gain=0.10 if powaga else 0.16)
+                tt += step_t
+                idx_t += 1
+
+        # 4. Sceny poważne (ZERO komicznych akcentów!)
+        if powaga:
+            if k == "zwolnienia_96":
+                for stp in range(5):
+                    _add(buf, _paper(0.18, seed=100 + stp), a + 0.4 + stp * 1.1, pan=-0.2 + stp * 0.1, gain=0.14)
+            elif k in ("tokio_wejscie", "tokio_spowiedz", "tokio_ratunek"):
+                _add(buf, _paper(0.32, seed=120 + i), a + 1.2, pan=0.0, gain=0.18)
+                if k == "tokio_ratunek":
+                    _add(buf, _chime((392, 493.88, 587.33), 1.1), a + sl("tokio_ratunek", "5"), gain=0.18)
+            elif k == "krach_80":
+                _add(buf, _boom(0.65, 88, 28), a + 0.5, gain=0.32)
+            elif k == "samotny_cuda":
+                _add(buf, _paper(0.28, seed=150), a + 0.3, pan=-0.4, gain=0.12)
+            continue
+
+        # 5. Konkretne zdarzenia w pozostałych ujęciach (zsynchronizowane z akcją i słowem lektora)
+        if k in ("hak_email", "powrot_2009"):
+            for kt in range(6):
+                _add(buf, _tick(0.03, 1900 + (kt % 3) * 180), a + 0.3 + kt * 0.18, pan=-0.1, gain=0.12)
+            t_e = sl(k, "email")
+            _add(buf, _whoosh(0.45, up=True), a + t_e, pan=0.3, gain=0.32)
+        elif k in ("hak_dym", "odmowa_powod"):
+            _add(buf, _whoosh(0.35, up=False), a + 0.05, pan=-0.35, gain=0.25)
+            t_no = sl(k, "denied") if k == "hak_dym" else sl(k, "no")
+            _add(buf, _stamp(), a + t_no, pan=0.0, gain=0.45)
+        elif k in ("hak_sypialnia", "alex_zakup", "alex_prad"):
+            _add(buf, _fan(min(T - 0.3, 4.5), f0=126.0 if k == "alex_prad" else 112.0), a + 0.2, pan=0.1, gain=0.24)
+            if k == "alex_zakup":
+                _add(buf, _stamp(0.18), a + 1.1, gain=0.24)
+                _add(buf, _stamp(0.18), a + 1.8, gain=0.26)
+            if k == "alex_prad":
+                _add(buf, _paper(0.45, seed=210), a + sl("alex_prad", "electric"), pan=0.45, gain=0.32)
+        elif k in ("hak_wykres", "riva_przychod", "alex_wygrana"):
+            _add(buf, _whoosh(0.5, up=True), a + 0.4, gain=0.22)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.1), a + T * 0.45, gain=0.30)
+        elif k == "hak_pytanie":
+            _add(buf, _stamp(0.24), a + 0.35, pan=0.2, gain=0.30)
+        elif k in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "dennys_tabliczka", "hak_most"):
+            _add(buf, _paper(0.3, seed=300 + i), a + 0.5, pan=0.0, gain=0.16)
+            if k == "dennys_nazwa":
+                _add(buf, _chime((440, 554.37, 659.25), 0.9), a + sl("dennys_nazwa", "invidia") + 0.4, gain=0.26)
+            elif k == "dennys_tabliczka":
+                _add(buf, _chime((523.25, 659.25, 783.99), 1.0), a + 0.5, gain=0.24)
+        elif k == "valentine_tel":
+            _add(buf, _phone_ring(0.9), a + 0.1, pan=0.25, gain=0.26)
+        elif k == "valentine_pitch":
+            t_b = sl("valentine_pitch", "bombed")
+            _add(buf, _boom(0.32, 110, 40), a + t_b, gain=0.32)
+            for p_i in range(4):
+                _add(buf, _paper(0.25, seed=330 + p_i), a + t_b + 0.12 * p_i, pan=-0.2 + 0.15 * p_i, gain=0.22)
+        elif k == "valentine_grozba":
+            _add(buf, _paper(0.3, seed=340), a + 0.4, gain=0.22)
+            _add(buf, _stamp(0.22), a + sl("valentine_grozba", "warned"), gain=0.30)
+        elif k == "nv1_porty":
+            _add(buf, _stamp(0.16), a + sl("nv1_porty", "Sega"), pan=0.3, gain=0.25)
+            _add(buf, _stamp(0.16), a + sl("nv1_porty", "Sega") + 0.25, pan=0.3, gain=0.25)
+        elif k == "nv1_kwadraty":
+            for q in range(6):
+                _add(buf, _tick(0.05, 880 + q * 95), a + 0.15 + q * 0.22, pan=-0.3 + q * 0.12, gain=0.16)
+        elif k == "nv1_mlot":
+            t_h = sl("nv1_mlot", "triangles")
+            _add(buf, _whoosh(0.55, up=False), a + max(0.0, t_h - 0.5), gain=0.30)
+            _add(buf, _boom(0.55, 145, 32), a + t_h, gain=0.52)
+            _add(buf, _spark(0.45, seed=401), a + t_h + 0.05, gain=0.35)
+        elif k == "nv1_polki":
+            for p_i in range(5):
+                _add(buf, _stamp(0.18), a + 0.25 + p_i * 0.22, pan=0.1, gain=0.22)
+        elif k == "ikos_sejf":
+            t_m = sl("ikos_sejf", "IKOS")
+            _add(buf, _whoosh(0.5, up=False), a + 0.2, pan=0.25, gain=0.24)
+            _add(buf, _boom(0.5, 120, 34), a + t_m, pan=0.25, gain=0.44)
+        elif k == "ikos_wyscig":
+            for m_i in range(8):
+                _add(buf, _tick(0.04, 1100 + m_i * 90), a + 0.25 + m_i * (T - 0.8) / 8.0, gain=0.15)
+        elif k == "riva_premiera":
+            _add(buf, _whoosh(0.45, up=True), a + 0.05, pan=-0.2, gain=0.28)
+            _add(buf, _chime((440, 554, 659, 880), 0.9), a + sl("riva_premiera", "million"), gain=0.28)
+        elif k == "ipo_dzwon":
+            _add(buf, _bell(1.5, 920.0), a + 0.15, gain=0.38)
+            _add(buf, _bell(1.3, 920.0), a + 0.55, gain=0.30)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 0.7, gain=0.22)
+        elif k == "sega_sprzedaz":
+            _add(buf, _whoosh(0.6, up=True), a + 0.3, pan=0.3, gain=0.22)
+            _add(buf, _paper(0.28, seed=450), a + 0.8, gain=0.20)
+        elif k == "geforce_gpu":
+            _add(buf, _whoosh(0.45, up=True), a + 0.35, pan=0.3, gain=0.28)
+            _add(buf, _chime((493.88, 659.25, 783.99), 0.8), a + sl("geforce_gpu", "GPU"), gain=0.24)
+        elif k in ("dfx_krol", "dfx_wyscig", "dfx_korona"):
+            if k == "dfx_wyscig":
+                for bx in range(4):
+                    _add(buf, _whoosh(0.32, up=True), a + bx * 0.75, pan=-0.2 + bx * 0.15, gain=0.22)
+            elif k == "dfx_korona":
+                t_70 = sl("dfx_korona", "70")
+                _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.45)
+                _add(buf, _bell(1.0, 1240.0), a + t_70 + 0.05, gain=0.24)
+        elif k in ("stanford_buck", "stanford_haki", "buck_rekrutacja", "cuda_pomysl"):
+            _add(buf, _paper(0.25, seed=500 + i), a + 0.4, gain=0.16)
+            if k == "cuda_pomysl":
+                _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + 1.2, gain=0.24)
+        elif k == "cuda_wafel":
+            t_c = sl("cuda_wafel", "CUDA")
+            _add(buf, _boom(0.4, 110, 42), a + t_c, gain=0.35)
+            _add(buf, _spark(0.4, seed=520), a + t_c + 0.1, gain=0.28)
+        elif k == "cuda_koszt":
+            _add(buf, _whoosh(0.5, up=False), a + 0.6, pan=0.3, gain=0.22)
+        elif k == "cuda_brak_klienta":
+            _add(buf, _fan(min(T - 0.2, 3.5), f0=92.0), a + 0.15, pan=0.0, gain=0.16)
+        elif k == "bump_dym":
+            for sp_i in range(4):
+                _add(buf, _spark(0.4, seed=600 + sp_i), a + 0.3 + sp_i * 1.1, pan=-0.35 + sp_i * 0.25, gain=0.32)
+        elif k == "bump_sec":
+            t_196 = sl("bump_sec", "196")
+            _add(buf, _stamp(0.35), a + t_196, gain=0.52)
+            _add(buf, _boom(0.45, 95, 32), a + t_196, gain=0.38)
+        elif k == "wallstreet_bunt":
+            for stp in range(3):
+                _add(buf, _stamp(0.2), a + 0.3 + stp * 0.35, pan=-0.3 + stp * 0.2, gain=0.28)
+        elif k == "hinton_cytat":
+            _add(buf, _tick(0.04, 1750), a + 0.5, gain=0.16)
+        elif k == "hinton_studenci":
+            _add(buf, _stamp(0.18), a + 0.35, pan=-0.2, gain=0.24)
+            _add(buf, _paper(0.28, seed=650), a + 1.8, pan=0.35, gain=0.18)
+        elif k == "alex_cuda":
+            for p_i in range(7):
+                _add(buf, _chime((587.33 + p_i * 65, 880 + p_i * 95), 0.32), a + 0.2 + p_i * 0.65,
+                     pan=-0.4 + p_i * 0.13, gain=0.18)
+        elif k in ("email_ai", "dally_cytat"):
+            _add(buf, _whoosh(0.45, up=True), a + 0.8, gain=0.24)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 1.4, gain=0.26)
+        elif k == "dgx_budowa":
+            t_b = min(sl("dgx_budowa", "box"), T * 0.52)
+            _add(buf, _whoosh(0.6, up=True), a + max(0.0, t_b - 0.55), gain=0.30)
+            _add(buf, _boom(0.55, 140, 34), a + t_b, gain=0.48)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_b + 0.08, gain=0.32)
+        elif k == "dgx_niesie":
+            _add(buf, _stamp(0.28), a + 2.5, pan=0.1, gain=0.38)
+        elif k == "dgx_ilya":
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + sl("dgx_ilya", "refused"), gain=0.28)
+        elif k == "dgx_podpis":
+            _add(buf, _paper(0.55, seed=710), a + 0.5, gain=0.20)
+            _add(buf, _chime((523.25, 783.99, 1046.5, 1318.5), 1.4), a + 1.8, gain=0.30)
+        elif k == "tatuaz_100":
+            _add(buf, _buzz_tattoo(1.4), a + 1.2, pan=0.2, gain=0.20)
+        elif k == "tatuaz_placz":
+            _add(buf, _buzz_tattoo(1.0), a + 0.2, pan=0.25, gain=0.18)
+            for dr in range(6):
+                _add(buf, _tick(0.05, 720 + (dr % 3) * 210), a + 0.5 + dr * 0.45, pan=-0.1, gain=0.14)
+        elif k == "splity_480":
+            for f_i in range(6):
+                _add(buf, _paper(0.22, seed=780 + f_i), a + 0.4 + f_i * 0.28, pan=-0.35 + f_i * 0.14, gain=0.20)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + 1.6, gain=0.26)
+        elif k == "klamra_koniec":
+            _add(buf, _chime((392.0, 523.25, 659.25, 783.99, 1046.5), 2.2), a + 1.0, gain=0.32)
+
+    # Normalizacja miękka (bez przesterów, szczyt ~ -3 dBFS)
+    peak = float(np.max(np.abs(buf)) + 1e-9)
+    if peak > 0.72:
+        buf *= 0.72 / peak
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_wav = OUT_DIR / "_efekty_tmp.wav"
+    out_m4a = OUT_DIR / "efekty.m4a"
+    pcm = np.clip(buf * 32767.0, -32768, 32767).astype(np.int16)
+    with wave.open(str(tmp_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm.tobytes())
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp_wav), "-c:a", "aac", "-b:a", "192k", str(out_m4a)], check=True)
+    tmp_wav.unlink(missing_ok=True)
+    print(f"OK efekty: {out_m4a} ({dur:.1f} s, {out_m4a.stat().st_size / 1e6:.2f} MB)")
+
+
+if __name__ == "__main__":
+    generuj()

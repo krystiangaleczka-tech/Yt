@@ -23,9 +23,11 @@ def main():
     ]
     t = 0.0
     for idx, (akt, nr, klucz, kadr, ruch, sec, opis, snd) in enumerate(rows, 1):
-        rodzaj, lacznik = CIAGLOSC_UJEC.get(klucz, ("?", ""))
+        zap = CIAGLOSC_UJEC.get(klucz, ("?", "", ""))
+        rodzaj = zap[0]
+        lacznik = f"{zap[1]} → {zap[2]}" if len(zap) >= 3 and zap[2] else (zap[1] if len(zap) >= 2 else "")
         out.append(f"| {idx} | d{akt:02d}_{nr:02d} | `{klucz}` | {tc(t)} | {sec:.1f}s | {kadr} | {ruch} | "
-                   f"**{rodzaj}**: {lacznik} | {opis} | {kwestia(snd)} |")
+                   f"**{rodzaj}** ({lacznik}) | {opis} | {kwestia(snd)} |")
         t += sec
     (HERE.parent / "ROZPISKA.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Zapisano ROZPISKA.md ({len(rows)} ujęć, {tc(total)})")

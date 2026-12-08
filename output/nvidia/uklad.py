@@ -38,12 +38,14 @@ from PIL import Image, ImageDraw, ImageFont
 import papier
 import scena as SW
 import zestaw as Z0
-import zestaw_wb as J
+import zestaw_nv as J
 from papier import Sprite, back, clamp, ease, noise, settle
 
 P = J.P
 _off = SW._off
 FONT = str(Path(__file__).resolve().parents[2] / "pilot/fonts/Montserrat.ttf")
+if not Path(FONT).exists():
+    FONT = "/Users/krystiangaleczka/Documents/YT/pilot/fonts/Montserrat.ttf"
 
 # ---------- rzędy sceny ----------
 
@@ -64,9 +66,10 @@ NAZWY_RZEDOW = {"korytarz": "korytarz (za ścianą)", "sciana": "ściana", "drzw
                 "posadzka": "posadzka przed wszystkimi"}
 
 # powierzchnie mebli w układzie arkusza zestaw_bc.MEBLE: nazwa → (u od, u do, v)
-POWIERZCHNIE = {"stol": {"blat": (0, 360, 0)}, "stol_obrus": {"blat": (0, 360, 0)}, "biurko": {"blat": (0, 460, 0)},
-                "lada": {"blat": (0, 700, 0)}, "kuchenka": {"plyta": (0, 175, 40)}, "szafka": {"blat": (0, 220, 0)},
-                "lozko": {"materac": (30, 490, 60)}}  # łóżko: materac na wysokości v = 60 (film o Szamilu, 28.11)
+POWIERZCHNIE = {"blat_diner": {"blat": (0, 420, 12)}, "biurko_mahon": {"blat": (0, 480, 10)},
+                "stol_shoji": {"blat": (0, 460, 10)}, "biurko_lab": {"blat": (0, 460, 10)},
+                "podium_targi": {"blat": (0, 380, 10)}, "stolik_sypialnia": {"blat": (0, 420, 10)},
+                "stol_openai": {"blat": (0, 520, 10)}}
 
 LOKIEC_V = 120  # staw łokciowy na arkuszu ramienia (bark v = 26, dłoń v = 232): ramię 94, przedramię 112
 R_DLONI = 19  # promień dłoni na arkuszu ramienia (elipsa 15 × 19 wokół (56, 230))
@@ -110,14 +113,12 @@ class Ark:
 
 @lru_cache(None)
 def ark_rek(key):
-    w, h, fn = J.REKWIZYTY[key]
-    return Ark(J.rek(key), Z0.stack(w, h, fn(), seed=300 + len(key)))
+    return Ark(J.rek(key), J.rek_img(key))
 
 
 def _mebel_img(key):
     w, h, parts = J.MEBLE[key]
-    return Z0.stack(w + 20, h + 20, [(lambda d, s, f=p[0]: f(d, s), p[1]) + ((p[2],) if len(p) > 2 else ()) for p in parts],
-                    seed=160 + len(key))
+    return Z0.stack(w, h, parts, seed=211 + len(key) * 13)
 
 
 @lru_cache(None)
@@ -294,10 +295,10 @@ class Uklad:
             self.st.put(spr, x, y, p, **kw)
 
     # ---- meble i rzeczy ----
-    def mebel(self, nazwa, key, x, h, rzad="przod", k=1.0, seed=130, y=712, wob=0.0):
+    def mebel(self, nazwa, key, x, h, rzad="przod", k=1.0, seed=130, y=712, wob=0.0, glebia=0.0):
         """Mebel wyrasta od dołu (jak Z0.rise) w swoim rzędzie; zwraca położenie arkusza (do blatów)."""
         ark = ark_mebel(key)
-        p = self.p(rzad)
+        p = self.p(rzad, glebia)
         kotw = (ark.x0 + 0.5 * ark.ws, ark.y0 + ark.hs)
         plecy = plecy_mebla(key)
         aw, ah = plecy.w, plecy.h

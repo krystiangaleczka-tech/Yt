@@ -145,14 +145,38 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 
 - Dekoracji na każde 2 minuty: **≥ 7** (limit ≥ 4) · każda lokacja ma własną paletę i własne wnętrze · ta sama dekoracja stoi najwyżej ok. 28 s pod rząd · ZERO arkuszy/mebli z poprzednich filmów (Wytyczne 1.33).
 
-## 6–8. Produkcja, kontrole, publikacja
+## 6. Kontrole i produkcja (stan na 8.12.2026)
 
-- [do uzupełnienia na bieżąco po kolejnych etapach]
+| Kontrola | Narzędzie | Wynik |
+|---|---|---|
+| Rytm rozpiski i tempo | `docs/filmy/nvidia/ujecia/dane.py` | **0 uwag** · 69 ujęć, `7:18.1`, śr. `6,35 s/ujęcie` (cel 5,0–6,5 s), Z+D `30,4 %`, 0 cięć w środku ujęcia |
+| Ciągłość księgi świata | `kontrola_ksiegi.py` + Studio `/continuity/check` | **0 / 0 / 0** (waga 3 / 2 / 1) |
+| Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z innymi filmami kanału (431 porównanych kwestii) |
+| Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · 27 wariantów dekoracji, min. 6 w każdym oknie 2 min, maks. `22,3 s` z rzędu |
+| Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, 23 lalki, 7 mebli, 16 dekoracji) |
+| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (cięcie + w ujęciu) |
+| Układ sceny (dłonie/meble) | `output/nvidia/kontrola_ukladu.py` | **0 błędów** |
+| Test „końca świata” | `SZKIC=1 render.py kontrola` | **0 pustek** (0 px magenty na 69 ujęciach) |
+| Kontrola ruchu | `output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** (ruch od ≤ 0,5 s w każdym ujęciu) |
+| Arkusze klatek | Wizualna kontrola 4 arkuszy + poprawek | Obejrzano wszystkie 69 ujęć; naprawiono `rect()`, wagę czcionki `Montserrat` (`800`), `_papier_tlo` i klamrę końcową |
+| Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`438,1 s` oba); w scenach `POWAGA` zero gagów i komicznych akcentów |
+| Podgląd na żywo w Studio | `output/nvidia/na_zywo.py` (projekt `prj_3e463b82f9a14a0e`) | Działa (WebGL 24 kl./s, 69/69 ujęć) |
 
-## 9. Prognoza w ciemno
+## 7. Pakiet dla reżysera (lektor + render końcowy)
 
-- [zostanie wpisana po zakończeniu wszystkich ujęć i kontroli]
+- Lektor EN (`output/nvidia/lektor_en.py`, 65 kwestii ze słownikiem `WYMOWA`) oraz render końcowy 1080p (`output/nvidia/zloz.py`, `pc/1_nagraj_lektora.bat`, `pc/2_renderuj_film.bat`, `paczka_pc.py`) przygotowane pod PC z kartą NVIDIA RTX — zgodnie z zasadą `AGENTS.md` render końcowy uruchamia wyłącznie reżyser po odsłuchu i zatwierdzeniu montażu w Studio.
+
+## 8. Publikacja i miniatury
+
+- 3 warianty Test & Compare wygenerowane i obejrzane (`output/nvidia/publikacja/miniatura_{A,B,C}.png` + `miniatury_test_compare_320.png`) oraz pełny opis z rozdziałami, źródłami, przypiętym komentarzem i deklaracją wykonania w `output/nvidia/publikacja/PUBLIKACJA.md`.
+
+## 9. Prognoza w ciemno (zapisana przed publikacją — 8.12.2026)
+
+- **Założenie główne (kąt „One Free Card”):** Odbiorcy z YouTube widzieli już dziesiątki generycznych biografii „How Nvidia Built a $3T Empire” i „How Sega Saved Nvidia”. Oparcie całej dramaturgii o mało znany, ironiczny e-mail Geoffreya Hintona z 2009 r. (odmowa 1 darmowej karty → 3 kryzysy wyjaśniające *dlaczego* → sypialnia 2012 → osobista dostawa DGX-1 do Ilyi Sutskevera w OpenAI) powinno podnieść retencję pierwszych 30 sekund i pierwszych 3 minut powyżej typowych filmów biograficznych kanału.
+- **Prognozowany CTR (Test & Compare, 7 dni):** **5,5–7,5 %** (faworyt: wariant **A** `How Refusing One Free GPU Built a $3 Trillion Empire` + `THEY SAID NO?!`, silny kontrast wizualny między czerwoną pieczątką `DENIED` a świecącą skrzynią `DGX-1 · $3T`; wariant **C** `TWO $500 CARDS` jako drugi kandydat dla publiki gaming/tech).
+- **Prognozowana retencja:** **68–74 % w 0:30** (szybka 5-cięciowa zapowiedź + ironiczny konflikt w 0:10), **48–54 % AVD** (~3:30–3:55 z 7:18 dzięki szybkiemu tempu 6,35 s/ujęcie i 27 wariantom scenografii).
+- **Największe ryzyko do weryfikacji po 48 h:** czy techniczne nazwy w akcie I–II (`IKOS`, `3dfx`, `RIVA 128`) nie spowodują lekkiego spadku retencji w 2:00–3:30 u mniej technicznych widzów — do sprawdzenia na wykresie retencji w YouTube Studio po 48 h.
 
 ## 10. Wyniki
 
-- [po publikacji: 48 h / 7 dni / 28 dni]
+- [do uzupełnienia po publikacji: 48 h / 7 dni / 28 dni]
