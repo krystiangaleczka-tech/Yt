@@ -575,9 +575,7 @@ CIAGLOSC_UJEC = {
 }
 # Zamiana lalki albo arkusza na oczach widza (obłok, błysk) — pary nazw; przemiany wieku Buffetta są tylko na skoku daty.
 PRZEMIANY = {}
-WEJSCIA_NA_CIECIU = {  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
-    "cola_butelki": ["dziadek"],  # od 1. klatki za zamkniętym skrzydłem drzwi sklepu; wychodzi, kiedy drzwi się otwierają
-}
+WEJSCIA_NA_CIECIU = {}  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
 # Lalki, które w ujęciu wchodzą zza przeszkody albo za nią znikają, a kontrola tego nie widzi (drzwi, okno): dokładne nazwy
 # lalek z ujęć (kontrola_ciaglosci.py porównuje nazwy), powód w komentarzu. Akty II–IV dostaną nazwy przy rysunku.
 WEJSCIA_W_UJECIU = {

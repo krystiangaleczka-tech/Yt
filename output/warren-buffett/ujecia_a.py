@@ -650,7 +650,8 @@ def s_cola(st, w, t, T):
     butelki do skrzynki — skrzynka podskakuje, butelki dzwonią."""
     t_6, t_bu, t_bi = (sl("cola", s_) for s_ in ("six", "buffett", "business"))
     plany(st, t, "cola", (None, 640, 400, 1.05, P.droga), ("business", 520, 520, 1.6, P.droga))
-    sklep_sc(st, t, w, drzwi_k=ease(pr(t, 0.25, 0.3)) * (1 - ease(pr(t, 1.6, 0.3))))
+    drzwi = ease(pr(t, 0.25, 0.3)) * (1 - ease(pr(t, 1.6, 0.3)))
+    sklep_sc(st, t, w, drzwi_k=drzwi)
     wklada = ease(pr(t, t_bi, 0.3))
     pelna = t > t_bi + 0.3
     skrzynka(st, t, 6 if pelna else 0, dy=-5 * _bump(t, t_bi + 0.35, 0.12))
@@ -658,8 +659,9 @@ def s_cola(st, w, t, T):
     osa(st, t)
     f = ease(pr(t, t_6 - 0.1, 1.1))
     kosz = (SKRZYNKA[0] + 10, SKRZ_GORA - 20)
+    # przy zamkniętych drzwiach chłopca nie ma: stoi w sklepie (lalka w drzwiach rysuje się przed namalowanymi drzwiami)
     szk = chlopiec_ze_sklepu(st, t, f, flip=-1, hop=7 * (0 < f < 1),
-                             przod=(lambda s_: w_zasiegu(s_, kosz)) if wklada > 0 and not pelna else 35, tyl=10)
+                             przod=(lambda s_: w_zasiegu(s_, kosz)) if wklada > 0 and not pelna else 35, tyl=10) if drzwi > 0 or f > 0 else None
     if not pelna:
         rzecz(st, t, "sześciopak", J.szesciopak(), szk, 44, chwyt=(0.5, 0.05))
     podpis(w, t, "Omaha, 1936", 330, 110, 0.05, t_bu - 0.4)
@@ -668,9 +670,10 @@ def s_cola(st, w, t, T):
 
 
 def s_cola_butelki(st, w, t, T):
-    """Ciąg „cola”: chłopiec przy skrzynce z sześcioma butelkami, pusty słoik na skrzynce, osa krąży, upał drga · »bought«
-    w drzwiach sklepu staje dziadek z drugim sześciopakiem; chłopiec podbiega, dziadek podaje mu sześciopak, chłopiec
-    płaci ćwierćdolarówką, drzwi się zamykają, chłopiec stawia sześciopak obok skrzynki · »sold« CIĘCIE: z lewej
+    """Ciąg „cola”: chłopiec przy skrzynce z sześcioma butelkami, pusty słoik na skrzynce, osa krąży, upał drga · od
+    1. klatki drzwi sklepu się otwierają i staje w nich dziadek z drugim sześciopakiem; chłopiec odwraca się i podbiega ·
+    »bought« dziadek podaje mu sześciopak, chłopiec płaci ćwierćdolarówką, drzwi się zamykają, chłopiec stawia sześciopak
+    obok skrzynki · »sold« CIĘCIE: z lewej
     nadchodzi przechodzień w słomkowym kapeluszu i wyjmuje ze skrzynki butelkę (zostaje pięć) · »one bottle« rzuca monetę
     do słoika — brzdęk, słoik podskakuje; przechodzień odchodzi w lewo, pijąc · gag po kwestii: chłopiec wyławia monetę ze
     słoika, gryzie ją jak złoty medal i chowa słoik pod koszulę."""
@@ -679,7 +682,7 @@ def s_cola_butelki(st, w, t, T):
     plany(st, t, "cola_butelki", (None, 650, 470, 1.55, P.droga), ("sold", 480, 500, 1.6, P.droga), (t_g - 0.1, 540, 500, 2.0, P.droga))
     dx0, dy0, dx1, dy1 = sklep_drzwi()
     xd = (dx0 + dx1) / 2
-    drzwi = ease(pr(t, t_bo - 0.35, 0.3)) * (1 - ease(pr(t, 3.0, 0.35)))
+    drzwi = ease(pr(t, 0.1, 0.3)) * (1 - ease(pr(t, 3.0, 0.35)))  # otwierają się od pierwszej klatki (Wytyczne: ruch od 1. klatki)
     sklep_sc(st, t, w, drzwi_k=drzwi)
     sprzedana = t > t_so + 0.35
     skrzynka(st, t, 5 if sprzedana else 6)
@@ -687,17 +690,18 @@ def s_cola_butelki(st, w, t, T):
     # słoik: moneta wpada na »one bottle«; w gagu chłopiec zabiera słoik pod koszulę
     t_moneta = t_on + 0.35
     ile = 1 if t > t_moneta else 0
-    # dziadek w drzwiach (za zamkniętym skrzydłem od pierwszej klatki — wychodzi, kiedy drzwi się otwierają)
+    # dziadek w drzwiach: widać go tylko przy otwartych drzwiach (zamknięte są namalowane na fasadzie, więc lalka w drzwiach
+    # stałaby przed nimi) — wychodzi, kiedy skrzydło się otwiera, i wraca do środka, zanim się zamknie
     podaje = ease(pr(t, t_bo + 0.4, 0.4)) * (1 - ease(pr(t, 2.55, 0.35)))
     reka_d = (xd - 70, 512)
     rzad(st, t, *DRZWI_SKLEPU)
     dz = K.lalka(st, t, "dziadek", "wb_dziadek", xd, 178, rzad=DRZWI_SKLEPU[0], y=dy1, flip=-1, wejscie=False,
-                 przod=(lambda s_: w_zasiegu(s_, reka_d)) if podaje > 0.05 else 15, tyl=10)
+                 przod=(lambda s_: w_zasiegu(s_, reka_d)) if podaje > 0.05 else 15, tyl=10) if drzwi > 0 else None
     t_daje = t_bo + 1.0
     if t < t_daje:
         rzecz(st, t, "sześciopak (drugi)", J.szesciopak(), dz, 40, chwyt=(0.5, 0.05))
-    # chłopiec: do drzwi, odbiera sześciopak, płaci, wraca i stawia go obok skrzynki
-    do_drzwi = ease(pr(t, t_bo - 0.3, 0.6))
+    # chłopiec: odwraca się do otwartych drzwi i podbiega, odbiera sześciopak, płaci, wraca i stawia go obok skrzynki
+    do_drzwi = ease(pr(t, 0.2, 0.75))
     wraca = ease(pr(t, 2.6, 0.6))
     x = lerp(lerp(580, xd - 115, do_drzwi), 575, wraca)
     stawia = ease(pr(t, 3.3, 0.25))
@@ -797,8 +801,9 @@ def lada(st, t):
     u.put("lada", J.lada42(), LADA[0], STOPY, u.p("przod"), "mebel", w=LADA[1], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
 
 
-def drabina(st, t, rot=0.0):
-    K.uk(st, t).put("drabinka", J.drabinka(), DRABINA[0], STOPY, P.wzgorza, "mebel", h=DRABINA[1], anchor=(0.5, 1.0), rot=rot,
+def drabina(st, t, rot=0.0, dx=0.0):
+    """Drabinka przy tablicy; dx — przesunięcie w prawo (w „akcje” podjeżdża wzdłuż tablicy do wiersza CITIES SVC)."""
+    K.uk(st, t).put("drabinka", J.drabinka(), DRABINA[0] + dx, STOPY, P.wzgorza, "mebel", h=DRABINA[1], anchor=(0.5, 1.0), rot=rot,
                     shadow=(3, 4, 6, 0.3))
 
 
@@ -824,14 +829,15 @@ def kreda(st, t, n_pkt, cena_alpha=1.0, cena=None):
     return kon
 
 
-def urzednik(st, t, cel=None, y=SZCZEBEL, x=None, lean=0.0, sink=0.0, siedzi=False, flip=-1, przod=None, hop=0.0):
-    """Urzędnik w zielonym daszku na drabince przy tablicy; przednia dłoń z kredą przy celu (x, y) na tablicy."""
+def urzednik(st, t, cel=None, y=SZCZEBEL, x=None, lean=0.0, sink=0.0, siedzi=False, flip=-1, przod=None, hop=0.0, dx=0.0):
+    """Urzędnik w zielonym daszku na drabince przy tablicy; przednia dłoń z kredą przy celu (x, y) na tablicy.
+    dx — drabinka przesunięta w prawo (jedzie razem z nią)."""
     rz = rzad(st, t, "drabina", P.wzgorza + 0.004)
     if cel and x is None:  # wychyla się z drabinki w stronę dalekiego celu (cena „38” po lewej stronie wykresu)
-        lean += WYCHYL * clamp((975 - cel[0]) / 100)
-    s = K.lalka(st, t, "urzędnik", "wb_urzednik42", DRABINA[0] + 30 if x is None else x, 270, rzad=rz, y=y, flip=flip, lean=lean, sink=sink,
+        lean += WYCHYL * clamp((975 + dx - cel[0]) / 100)
+    s = K.lalka(st, t, "urzędnik", "wb_urzednik42", DRABINA[0] + 30 + dx if x is None else x, 270, rzad=rz, y=y, flip=flip, lean=lean, sink=sink,
                 hop=hop, wejscie=False, przod=przod if przod is not None else (lambda s_: w_zasiegu(s_, cel)) if cel else 30,
-                tyl=lambda s_: w_zasiegu(s_, (DRABINA[0] + 10, y - 150), "tyl") if x is None else 20)
+                tyl=lambda s_: w_zasiegu(s_, (DRABINA[0] + 10 + dx, y - 150), "tyl") if x is None else 20)
     if s and cel:
         st.put(Z0.prop("kulka"), *s["przod"]["dlon"], s["p"] + 0.001, h=7, anchor=(0.5, 0.5), tint=(0.97, 0.97, 0.94), shadow=None)
     return s
@@ -853,9 +859,9 @@ def makler42(st, t, przod=20, tyl=10, flip=1):
     return K.lalka(st, t, "makler", "wb_makler42", X_MAK, 300, flip=flip, wejscie=False, przod=przod, tyl=tyl, glebia=0.1)
 
 
-def biuro42(st, t, w, rot_drabiny=0.0, olowek_na_ladzie=True):
+def biuro42(st, t, w, rot_drabiny=0.0, olowek_na_ladzie=True, dx_drabiny=0.0):
     biuro42_sc(st, t, w)
-    drabina(st, t, rot_drabiny)
+    drabina(st, t, rot_drabiny, dx_drabiny)
     lawa(st, t)
     lada(st, t)
     zeszyt(st, t, olowek_na_ladzie)
@@ -885,15 +891,18 @@ def monety_na_ladzie(st, t, n, x0=560, zgarnia=0.0):
 
 def s_akcje(st, w, t, T):
     """Skok: słoik monet przechodzi przez cięcie — z chodnika na ladę maklera; zawieszka „1942” · biuro maklerskie, od
-    1. klatki: urzędnik na drabince dopisuje kredą kurs na tablicy, siostra siedzi w ławie dla klientów, makler za kratą
-    lady · »eleven« chłopiec (wyjął słoik spod koszuli) wysypuje monety na ladę · »first stock« CIĘCIE: makler przelicza
+    1. klatki: urzędnik na drabince podjeżdża wzdłuż tablicy do wiersza CITIES SVC i dopisuje kredą kurs „38”, siostra
+    siedzi w ławie dla klientów, makler za kratą lady · »eleven« chłopiec (wyjął słoik spod koszuli) wysypuje monety na ladę · »first stock« CIĘCIE: makler przelicza
     monety palcem · »three shares« trzy papierowe akcje „SHARE” zjeżdżają mu na nitce do rąk."""
     t_11, t_fs, t_3 = (sl("akcje", s_) for s_ in ("eleven", "first", "three"))
     plany(st, t, "akcje", (None, 640, 400, 1.0), ("first", 520, 470, 1.6), ("three", 640, 440, 1.4))
-    biuro42(st, t, w)
-    kreda(st, t, 0.0)
+    jedzie = ease_out(pr(t, 0.0, 0.9))  # drabinka podjeżdża od pierwszej klatki (ruch od 1. klatki)
+    dx_d = 230 * (1 - jedzie)
+    biuro42(st, t, w, dx_drabiny=dx_d)
+    kreda(st, t, 0.0, cena_alpha=ease(pr(t, 0.85, 0.4)))  # „38” dopisuje, kiedy dojedzie
     cx, cy = cena_xy(*WYKRES[0])
-    urzednik(st, t, cel=(cx + 12 * math.sin(t * 6), cy + 4 * math.cos(t * 7)))
+    pisze = 1.0 if jedzie > 0.9 else 0.0
+    urzednik(st, t, cel=(cx + 12 * math.sin(t * 6) * pisze, cy + 4 * math.cos(t * 7) * pisze), dx=dx_d)
     siostra(st, t)
     licz = pr(t, t_fs, 0.9)
     makler42(st, t, przod=(lambda s_: w_zasiegu(s_, (540 + 30 * math.sin(t * 9), LADA_Y - 6))) if 0 < licz < 1 else 25)
@@ -927,13 +936,13 @@ def akcje_w_dloni(st, t, szk, opadaja=0.0, alpha=1.0):
 
 def s_akcje_spadek(st, w, t, T):
     """Ciąg „akcje”: chłopiec przy końcu lady z trzema akcjami w uniesionej dłoni, makler za kratą, siostra w ławie, urzędnik
-    na drabince · »Almost« urzędnik ściera gąbką cenę „38” · »price fell« CIĘCIE: pisze niżej „27”, linia wykresu opada —
+    na drabince · od 1. klatki (do »Almost at once«) urzędnik ściera cenę „38” · »price fell« CIĘCIE: pisze niżej „27”, linia wykresu opada —
     akcje więdną i opadają chłopcu na nos · gag po kwestii: siostra wstaje z ławy, stuka palcem w tablicę i kręci głową."""
     t_al, t_pf = sl("akcje_spadek", "almost"), sl("akcje_spadek", "price")
     t_g = po_kw("akcje_spadek", 0.1)
     plany(st, t, "akcje_spadek", (None, 820, 330, 1.35), ("price", 760, 400, 1.25), (t_g - 0.05, 1000, 430, 1.5))
     biuro42(st, t, w)
-    sciera = pr(t, t_al, 0.9)
+    sciera = pr(t, 0.1, t_al + 0.8)  # od pierwszej klatki do 0,9 s po »Almost« (ruch od 1. klatki)
     rysuje = pr(t, t_pf, 0.5)
     kon = kreda(st, t, rysuje if rysuje > 0 else 0.0, cena_alpha=1 - sciera if rysuje <= 0 else ease(pr(t, t_pf + 0.4, 0.3)))
     if 0 < sciera < 1 and rysuje <= 0:
@@ -956,14 +965,15 @@ def s_akcje_spadek(st, w, t, T):
 
 
 def s_akcje2(st, w, t, T):
-    """Ciąg „akcje_spadek”: siostra z powrotem w ławie, urzędnik na drabince, akcje u chłopca · »sold« chłopiec oddaje
-    akcje maklerowi i zgarnia monety z lady do słoika · »tiny profit« CIĘCIE: pokazuje maklerowi jedną monetę zysku
+    """Ciąg „akcje_spadek” (ten sam plan na tablicę): siostra stoi na ławie z palcem na tablicy, urzędnik na drabince, akcje
+    u chłopca · od 1. klatki siostra schodzi z ławy i siada, urzędnik prowadzi kredą linię kursu w górę do „40” · »sold«
+    CIĘCIE na ladę: chłopiec oddaje akcje maklerowi i zgarnia monety z lady do słoika · »tiny profit« CIĘCIE: pokazuje maklerowi jedną monetę zysku
     (błysk) · »shot up« CIĘCIE: kurs na tablicy pnie się w górę (40 → 202), urzędnik wspina się wyżej i nie nadąża
     z kredą · gag po kwestii: drabinka przechyla się, urzędnik zjeżdża po tablicy jak po zjeżdżalni i ląduje na podłodze
     (gwiazdki)."""
     t_so, t_tp, t_su = (sl("akcje2", s_) for s_ in ("sold", "tiny", "shot"))
     t_g = po_kw("akcje2", 0.1)
-    plany(st, t, "akcje2", (None, 560, 430, 1.35), ("tiny", 580, 450, 1.8), ("shot", 900, 330, 1.3), (t_g - 0.05, 860, 420, 1.12))
+    plany(st, t, "akcje2", (None, 1000, 430, 1.5), ("sold", 560, 430, 1.35), ("tiny", 580, 450, 1.8), ("shot", 900, 330, 1.3), (t_g - 0.05, 860, 420, 1.12))
     przechyl = ease(pr(t, t_g, 0.35))
     biuro42(st, t, w, rot_drabiny=22 * przechyl)
     rosnie = 2.0 + 2.0 * ease(pr(t, t_su, 1.4))
@@ -977,7 +987,8 @@ def s_akcje2(st, w, t, T):
         s_u = urzednik(st, t, x=lerp(DRABINA[0] + 30, 900, zjazd), y=lerp(SZCZEBEL - 25, STOPY, zjazd), lean=-30 * (1 - zjazd) - 8,
                        sink=0.28 * ease(pr(t, t_g + 0.7, 0.15)))
         gwiazdki(st, s_u, t, ease(pr(t, t_g + 0.7, 0.2)))
-    siostra(st, t)
+    zejscie = ease(pr(t, 0.0, 0.5))  # siostra z ławy z powrotem na siedzisko (koniec gagu „akcje_spadek”)
+    siostra(st, t, cel=(1088, 430) if zejscie < 0.15 else None, wstaje=1 - zejscie, krec=1 - pr(t, 0.0, 0.2))
     oddaje = ease(pr(t, t_so, 0.35))
     makler42(st, t, przod=(lambda s_: w_zasiegu(s_, (600, LADA_Y - 70))) if 0 < oddaje and t < t_so + 0.9 else 20)
     zgarnia = pr(t, t_so + 0.6, 0.4)
@@ -1128,43 +1139,45 @@ JEZDNIA = ("jezdnia", P.droga + 0.014)
 RZUTY = (0.45, 0.95, 1.35)  # chwile rzutów gazet od »delivered« (na ganki 0, 1, 2); trzecia ląduje w zbliżeniu słońca
 
 
-POCIAG_V = 520.0  # px/s: pociąg jedzie po torze nad dachami ze stałą prędkością
+POCIAG_V = 330.0  # px/s: pociąg jedzie po torze nad dachami ze stałą prędkością
+POCIAG_X0 = 40.0  # x środka pociągu w pierwszej klatce (kamera jedzie za nim od początku ujęcia)
 POCIAG_DO_OKNA = 39  # od środka pociągu (h 96) do okna wagonu z ojcem
 
 
 def pociag_x(t):
-    """x środka pociągu: wjeżdża zza lewej krawędzi od pierwszych klatek, przy »Congress« jest po prawej, przed »Washington« znika."""
-    return -300 + POCIAG_V * (t - 0.2)
+    """x środka pociągu: od pierwszej klatki jedzie w prawo (kamera za nim), przy »Congress« jest po prawej, przed
+    »Washington« znika za prawą krawędzią."""
+    return POCIAG_X0 + POCIAG_V * t
 
 
 def s_gazety(st, w, t, T):
-    """Skok w czasie (Omaha 1942 → Waszyngton 1943): ulica szeregowych domów o świcie, od 1. klatki: lewa latarnia gaśnie
-    (0,5 s; prawa zgaśnie w „gazeciarz”), para bucha z kratki ściekowej · »father« CIĘCIE: kamera jedzie za pociągiem,
-    który po torze na nitce nad dachami wjeżdża z lewej; ojciec w kapeluszu macha z okna wagonu · »Congress« CIĘCIE: nad
-    dachy zjeżdża na nitce kopuła Kapitolu, pociąg wyjeżdża w prawo · »Washington« CIĘCIE: szeroko, zawieszka
-    „Washington, 1943” nad ulicą."""
+    """Skok w czasie (Omaha 1942 → Waszyngton 1943): od 1. klatki kamera jedzie za pociągiem, który po torze na nitce nad
+    dachami jedzie w prawo; w oknie wagonu ojciec w kapeluszu · »father« ojciec macha z okna · »Congress« CIĘCIE: nad
+    dachy zjeżdża na nitce kopuła Kapitolu, pociąg wyjeżdża w prawo · »Washington« CIĘCIE: szeroko ulica szeregowych domów
+    o świcie, zawieszka „Washington, 1943”, lewa latarnia gaśnie (prawa zgaśnie w „gazeciarz”), para bucha z kratki
+    ściekowej."""
     t_fa, t_co, t_wa = (sl("gazety", s_) for s_ in ("father", "congress", "washington"))
-    plany(st, t, "gazety", (None, 640, 400, 1.05, P.droga),
-          ("father", lambda t_: pociag_x(t_) + POCIAG_DO_OKNA, 180, 2.5, P.gory),
+    plany(st, t, "gazety", (None, lambda t_: pociag_x(t_) + POCIAG_DO_OKNA, 180, 2.5, P.gory),
           ("congress", 780, 285, 1.3, P.gory), ("washington", 640, 380, 1.0, P.droga))
     px = pociag_x(t)
-    waszyngton_sc(st, t, w, latarnie_k=(1 - ease(pr(t, 0.5, 0.35)), 1.0), kapitol_k=ease(pr(t, t_co, 0.9)),
+    waszyngton_sc(st, t, w, latarnie_k=(1 - ease(pr(t, t_wa + 0.35, 0.35)), 1.0), kapitol_k=ease(pr(t, t_co, 0.9)),
                   pociag_x=px if -500 < px < 1740 else None, macha=ease(pr(t, t_fa, 0.3)))
     podpis(w, t, "Washington, 1943", 420, 100, t_wa, 9.0)
     koniec(st, w, t)
 
 
 def gazeciarz_x(t, t_de, t_g):
-    """x środka roweru: na »delivered« wypada zza lewej krawędzi i zwalnia przy gankach do x 430 (gag), potem ucieka przed psem."""
+    """x środka roweru: od pierwszej klatki wjeżdża zza lewej krawędzi i zwalnia przy gankach (rzuty od »delivered«) do
+    x 430 (gag), potem ucieka przed psem."""
     if t < t_g:
-        return lerp(-220, 430, 1 - (1 - pr(t, t_de - 0.15, t_g - t_de + 0.15)) ** 2.2)
+        return lerp(-220, 430, 1 - (1 - pr(t, 0.0, t_g)) ** 2.2)
     return 430 + 1150 * pr(t, t_g, 1.15) ** 1.3
 
 
 def s_gazeciarz(st, w, t, T):
     """Ciąg „gazety”: ta sama ulica o świcie, zawieszka „Washington, 1943” odjeżdża w górę, kopuła nad dachami, prawa
-    latarnia gaśnie (0,4 s), para z kratki · »delivered« zza lewej krawędzi wypada chłopiec na rowerze z koszykiem gazet
-    i rzuca zwinięte gazety długim łukiem na trzy ganki · »before dawn« CIĘCIE: zza dachów wschodzi na nitce słońce,
+    latarnia gaśnie (0,4 s), para z kratki; od 1. klatki zza lewej krawędzi wjeżdża chłopiec na rowerze z koszykiem gazet ·
+    »delivered« rzuca zwinięte gazety długim łukiem na trzy ganki · »before dawn« CIĘCIE: zza dachów wschodzi na nitce słońce,
     trzecia gazeta ląduje na ganku · gag po kwestii: pies wyskakuje zza białego płotu („WOOF!”) i goni rower przez cały
     kadr — chłopiec pedałuje ile sił i ucieka w prawo."""
     t_de, t_be = sl("gazeciarz", "delivered"), sl("gazeciarz", "before")
@@ -1258,16 +1271,18 @@ def rower_kuchnia(t, t_bi):
 
 
 def s_podatki(st, w, t, T):
-    """Skok w czasie (Waszyngton 1943 → 1944): kuchnia przy lampie, zawieszka „1944”; od 1. klatki: firanka faluje, zegar
-    tyka, mama przy kuchence miesza łyżką w garnku (para), na stole formularz „TAX RETURN 1944” i pieczątka, chłopiec stoi
-    przy krześle · »fourteen« chłopiec siada przy stole nad formularzem · »bicycle« CIĘCIE: drzwi kuchni się otwierają,
-    wtacza się nimi rower z ulicy, toczy do stołu i staje dęba, przednim kołem na lewym marginesie formularza · »tax return«
+    """Skok w czasie (Waszyngton 1943 → 1944): kuchnia przy lampie, zawieszka „1944”; od 1. klatki: drzwi kuchni zamykają
+    się za chłopcem, który właśnie wszedł z ulicy i idzie wzdłuż stołu do krzesła; firanka faluje, zegar tyka, mama przy
+    kuchence miesza łyżką w garnku (para), na stole formularz „TAX RETURN 1944” i pieczątka · »fourteen« chłopiec siada przy
+    stole nad formularzem · »bicycle« CIĘCIE: drzwi kuchni otwierają się znowu, wtacza się nimi rower z ulicy (sam, za
+    chłopcem), toczy do stołu i staje dęba, przednim kołem na lewym marginesie formularza · »tax return«
     CIĘCIE: chłopiec bierze pieczątkę z blatu i wbija w formularz „BICYCLE $35” · gag po kwestii: rower sam dzwoni dzwonkiem
     („DING-DING!”), mama odwraca się od garnka z łyżką w dłoni — „OH!” nad nią (zaskoczenie, słownik znaków 1.20)."""
     t_14, t_bi, t_tx = (sl("podatki", s_) for s_ in ("fourteen", "bicycle", "tax"))
     t_g = po_kw("podatki", 0.1)
-    plany(st, t, "podatki", (None, 700, 410, 1.12), ("bicycle", 470, 440, 1.12), ("tax", 656, 515, 2.3), (t_g - 0.1, 780, 420, 1.2))
-    kuchnia_sc(st, t, w, drzwi_k=ease(pr(t, t_bi - 0.1, 0.3)) * (1 - ease(pr(t, t_bi + 1.2, 0.35))))
+    plany(st, t, "podatki", (None, 640, 400, 1.05), ("bicycle", 400, 450, 1.35), ("tax", 656, 515, 2.3), (t_g - 0.1, 780, 420, 1.2))
+    # drzwi: od 1. klatki zamykają się za chłopcem, który właśnie wszedł; na »bicycle« otwierają się znowu dla roweru
+    kuchnia_sc(st, t, w, drzwi_k=max(1 - ease(pr(t, 0.05, 0.4)), ease(pr(t, t_bi - 0.1, 0.3)) * (1 - ease(pr(t, t_bi + 1.2, 0.35)))))
     u = K.uk(st, t)
     p_stol = rzad(st, t, "stół", P.lalki + 0.015)
     u.put("stół", J.stol_kuchenny(), STOL_K[0], STOPY, u.p(p_stol), "mebel", w=STOL_K[1], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
@@ -1294,12 +1309,14 @@ def s_podatki(st, w, t, T):
                shadow=None)
         if t > t_g:
             podpis(w, t, "DING-DING!", 470, 300, t_g + 0.05, 1.2)
-    # chłopiec: stoi przy krześle, przed »fourteen« podchodzi i siada; przed »tax return« bierze pieczątkę z blatu i wbija ją
+    # chłopiec: od 1. klatki idzie od drzwi za stołem do krzesła, odwraca się i na »fourteen« siada; przed »tax return«
+    # bierze pieczątkę z blatu i wbija ją
     siedzi = t >= t_14
     trzonek = PIECZATKA[1] * 0.85  # od dłoni (chwyt 0.15) do gumki pieczątki
     if not siedzi:
-        szk = K.lalka(st, t, "Warren", "wb_warren1", lerp(KRZESLO_K[0] + 45, KRZESLO_K[0] - 18, ease(pr(t, t_14 - 0.4, 0.35))), 230, flip=-1,
-                      wejscie=False, hop=8, przod=15, tyl=10)
+        idzie = ease_out(pr(t, 0.0, 0.85))
+        szk = K.lalka(st, t, "Warren", "wb_warren1", lerp(400, KRZESLO_K[0] - 18, idzie), 230, flip=1 if idzie < 1 else -1,
+                      wejscie=False, hop=8 * (idzie < 1), przod=15, tyl=10)
     else:
         def przod(s_):
             if t < t_tx - 0.3:
@@ -1480,9 +1497,9 @@ def biuro50(st, t, w, drzwi_k=0.0, wskazowka=0.0, krzeslo_studenta=True, sprezyn
     return p_b
 
 
-def rekruter(st, t, przod=None, lean=0.0):
+def rekruter(st, t, przod=None, lean=0.0, lift=0.0):
     return K.lalka(st, t, "rekruter", "wb_rekruter", REKR_X, 300, y=K.y_siedzi("wb_rekruter", 300, KRZ_B_Y), siedzi=True, nogi=STOPY,
-                   flip=1, wejscie=False, lean=lean, przod=przod if przod is not None else (lambda s_: w_zasiegu(s_, (TECZKA[0] - 30, BIURKO_Y - 8))),
+                   flip=1, wejscie=False, lean=lean, lift=lift, przod=przod if przod is not None else (lambda s_: w_zasiegu(s_, (TECZKA[0] - 30, BIURKO_Y - 8))),
                    tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 50, BIURKO_Y - 4), "tyl"))
 
 
@@ -1494,12 +1511,13 @@ def teczka(st, t, p_b, otwarta):
 
 def s_harvard(st, w, t, T):
     """ZWROT. Skok w czasie (1944 → 1950), zawieszka „Chicago, 1950”; przemiana chłopiec W1 → student W2 na skoku daty ·
-    pokój rozmów: od 1. klatki wentylator sufitowy kręci łopatami, zegar na ścianie, rekruter za lewym końcem biurka
-    z zamkniętą teczką, student w za dużym garniturze stoi przy krześle z grubym plikiem dokumentów · »nineteen« student
-    siada naprzeciw rekrutera · »applied« kładzie plik na biurku · »Harvard« CIĘCIE: rekruter otwiera teczkę i unosi brew."""
+    pokój rozmów: od 1. klatki drzwi z korytarza się otwierają i wchodzi nimi student w za dużym garniturze z grubym
+    plikiem dokumentów, idzie do krzesła, drzwi zamykają się za nim; wentylator sufitowy kręci łopatami, zegar na ścianie,
+    rekruter za lewym końcem biurka z zamkniętą teczką · »nineteen« student siada naprzeciw rekrutera · »applied« kładzie plik na biurku · »Harvard« CIĘCIE: rekruter otwiera teczkę i unosi brew."""
     t_19, t_ap, t_ha = (sl("harvard", s_) for s_ in ("nineteen", "applied", "harvard"))
-    plany(st, t, "harvard", (None, 700, 400, 1.08), ("harvard", 600, 450, 1.9))
-    p_b = biuro50(st, t, w)
+    kam1 = (850, 400, 1.08)  # pierwszy plan: od rekrutera do drzwi na korytarz
+    plany(st, t, "harvard", (None, *kam1), ("harvard", 600, 450, 1.9))
+    p_b = biuro50(st, t, w, drzwi_k=ease(pr(t, 0.0, 0.25)) * (1 - ease(pr(t, 0.55, 0.3))))
     otwiera = t >= t_ha + 0.1
     teczka(st, t, p_b, otwiera)
     rek = rekruter(st, t, przod=(lambda s_: w_zasiegu(s_, (TECZKA[0] - 10, BIURKO_Y - 14 - 10 * _bump(t, t_ha + 0.1, 0.15)))))
@@ -1507,9 +1525,15 @@ def s_harvard(st, w, t, T):
         brwi(st, rek, t, ease(pr(t, t_ha + 0.35, 0.15)))
     siedzi = t >= t_19
     kladzie = ease(pr(t, t_ap, 0.35))
-    if not siedzi:  # podchodzi do krzesła i siada na »nineteen«
-        stu = K.lalka(st, t, "Warren", "wb_warren2", lerp(STUD_X + 60, STUD_X + 12, ease(pr(t, t_19 - 0.4, 0.35))), 290, flip=-1,
-                      wejscie=False, hop=8, przod=40, tyl=10)
+    dx_, dy_, _ = B50_DRZWI
+    if not siedzi and t < 0.35:  # w drzwiach: rząd między korytarzem a skrzydłem, więc zamknięte skrzydło go zasłania
+        stu = K.lalka(st, t, "Warren", "wb_warren2", lerp(dx_ + 15, dx_ - 25, pr(t, 0.0, 0.35)), 290, rzad=rzad(st, t, "drzwi biura", P.miasto + 0.012),
+                      y=dy_, flip=-1, wejscie=False, hop=8, przod=40, tyl=10)
+    elif not siedzi:  # krok z drzwi w pokój (to samo miejsce na ekranie co w drzwiach) i do krzesła; siada na »nineteen«
+        x0, y0, h0 = _na_lalki_h(kam1, dx_ - 25, dy_, 290, P.miasto + 0.012)
+        f = ease_out(pr(t, 0.35, 0.55))
+        stu = K.lalka(st, t, "Warren", "wb_warren2", lerp(x0, STUD_X + 12, f), lerp(h0, 290, f), y=lerp(y0, STOPY, f), flip=-1,
+                      wejscie=False, hop=8 * (f < 1), przod=40, tyl=10)
     else:
         stu = K.lalka(st, t, "Warren", "wb_warren2", STUD_X, 290, y=K.y_siedzi("wb_warren2", 290, KRZ_B_Y), siedzi=True, nogi=STOPY, flip=-1,
                       wejscie=False, lift=16 * (1 - ease(pr(t, t_19, 0.2))), lean=-8 * kladzie * (1 - ease(pr(t, t_ap + 0.5, 0.3))),
@@ -1525,15 +1549,16 @@ def s_harvard(st, w, t, T):
 
 
 def s_odrzucony(st, w, t, T):
-    """Ciąg „harvard”: student siedzi naprzeciw rekrutera, plik na biurku, teczka otwarta, wentylator się kręci ·
-    »interview« rekruter zerka na zegar (wychyla się ku niemu) · »ten minutes« CIĘCIE: wskazówka zegara przeskakuje
+    """Ciąg „harvard” (to samo zbliżenie): rekruter nad otwartą teczką z uniesionymi brwiami — od 1. klatki unosi się
+    z krzesła, zagląda do niej z bliska i siada · »interview« CIĘCIE: szeroko, student siedzi naprzeciw, plik na biurku, wentylator się
+    kręci; student mówi z zapałem (gestykuluje, podskakuje na krześle), rekruter zerka na zegar (wychyla się ku niemu) · »ten minutes« CIĘCIE: wskazówka zegara przeskakuje
     o 10 minut, rekruter zamyka teczkę · »Rejected« z siedziska wyskakuje sprężyna i wystrzeliwuje studenta łukiem
     w prawo przez drzwi na korytarz (kamera szarpnięciem za nim); w locie pieczątka „REJECTED” na marynarce · gag po
     kwestii: ląduje na korytarzu na stosie teczek innych kandydatów, kartki fruwają."""
     t_in, t_te, t_re = (sl("odrzucony", s_) for s_ in ("interview", "ten", "rejected"))
     t_g = po_kw("odrzucony", 0.1)
     t_start, dl = t_re + 0.1, 0.55  # lot studenta: ląduje na stosie teczek w chwili gagu (ok. 3,8 s)
-    plany(st, t, "odrzucony", (None, 700, 400, 1.08), ("ten", 780, 340, 1.4),
+    plany(st, t, "odrzucony", (None, 600, 450, 1.9), ("interview", 700, 400, 1.08), ("ten", 780, 340, 1.4),
           ("rejected", lambda t_: lerp(780, STOS[0], ease(pr(t_, t_start - 0.05, dl + 0.05))), 400, 1.05),  # szarpnięcie za lecącym
           (t_start + dl + 0.35, STOS[0], 440, 1.35))
     przeskok = ease(pr(t, t_te, 0.12))
@@ -1545,13 +1570,17 @@ def s_odrzucony(st, w, t, T):
     K.uk(st, t).put("plik dokumentów", J.plik_dok(), PLIK[0], BIURKO_Y, K.uk(st, t).p(p_b) + 0.002, "rzecz", h=PLIK[1], anchor=(0.5, 1.0),
                     shadow=(2, 3, 3, 0.3))
     zerka = _bump(t, t_in + 0.35, 0.45)
-    rekruter(st, t, lean=10 * min(1.0, 1.6 * zerka),
-             przod=lambda s_: w_zasiegu(s_, (TECZKA[0] + (12 if zamyka else -10), BIURKO_Y - 14 - 12 * _bump(t, t_te + 0.3, 0.12))))
+    czyta = ease(pr(t, 0.0, 0.17)) * (1 - ease(pr(t, 0.6, 0.25)))  # od 1. klatki unosi się z krzesła nad teczkę i siada
+    rek = rekruter(st, t, lean=10 * min(1.0, 1.6 * zerka) + 7 * czyta + 5 * czyta * math.sin(t * 16), lift=42 * czyta,  # czyta: głowa wodzi po wierszach
+                   przod=lambda s_: w_zasiegu(s_, (TECZKA[0] + (12 if zamyka else -10), BIURKO_Y - 14 - 12 * _bump(t, t_te + 0.3, 0.12))))
+    brwi(st, rek, t, 1 - ease(pr(t, 0.6, 0.25)))  # brwi uniesione z końca „harvard” opadają, kiedy się prostuje
     # student: siedzi do »Rejected«, potem leci łukiem przez drzwi na stos teczek
     rz_lot = rzad(st, t, "lot", P.lalki + 0.02)
-    if t < t_start:
+    if t < t_start:  # od »interview« mówi z zapałem: obie ręce gestykulują, podskakuje na krześle; cichnie przed »ten«
+        gada = ease(pr(t, t_in, 0.15)) * (1 - ease(pr(t, t_te - 0.2, 0.2)))
         stu = K.lalka(st, t, "Warren", "wb_warren2", STUD_X, 290, y=K.y_siedzi("wb_warren2", 290, KRZ_B_Y), siedzi=True, nogi=STOPY, flip=-1,
-                      wejscie=False, lift=30 * ease(pr(t, t_re, 0.15)), przod=30, tyl=10)
+                      wejscie=False, lift=30 * ease(pr(t, t_re, 0.15)) + 10 * gada * abs(math.sin(t * 7)),
+                      przod=30 + gada * (55 + 45 * math.sin(t * 9)), tyl=10 + gada * (50 + 40 * math.sin(t * 8 + 1.3)))
     else:
         f = min(1.0, lot_f)
         cel_y = STOPY - STOS[1] + 14
@@ -1566,7 +1595,7 @@ def s_odrzucony(st, w, t, T):
         st.put(J.stempel("REJECTED"), ox, oy, stu["p"] + 0.002, h=30, anchor=(0.5, 0.5), rot=-10, shadow=None)
         blysk(st, ox, oy, stu["p"] + 0.003, t, t_start + 0.25, r=180, kolor=(1.0, 0.55, 0.5), dl=0.12)
     if t >= t_start + dl:
-        papiery(st, t, t_start + dl, STOS[0], STOPY - STOS[1], P.lalki + 0.025, n=8, seed=7, rozrzut=220, czas=1.4, h=26, gora=(90, 200))
+        papiery(st, t, t_start + dl, STOS[0], STOPY - STOS[1], P.lalki + 0.025, n=8, seed=7, rozrzut=220, czas=0.75, h=26, gora=(90, 200))  # opadają przed cięciem
     koniec(st, w, t)
 
 
@@ -1586,6 +1615,12 @@ def _na_lalki(kam, x, y, p_z=P_DRZWI_COL):
     a0, ax, ay = c.screen(0, 0, P.lalki), c.screen(1, 0, P.lalki), c.screen(0, 1, P.lalki)
     sx, sy = c.screen(x, y, p_z)
     return (sx - a0[0]) / (ax[0] - a0[0]), (sy - a0[1]) / (ay[1] - a0[1])
+
+
+def _na_lalki_h(kam, x, y, h, p_z):
+    """Lalka o wysokości h stojąca w (x, y) na planie p_z → (x, y, h) na planie lalek, ten sam ślad na ekranie przy kamerze kam."""
+    x1, y1 = _na_lalki(kam, x, y, p_z)
+    return x1, y1, y1 - _na_lalki(kam, x, y - h, p_z)[1]
 
 
 OKIENKO = (COL_DRZWI[0] - COL_DW + 90 * COL_DW / 180, COL_DRZWI[1] - COL_DRZWI[2] + 140 * COL_DRZWI[2] / 500)  # okienko lewego skrzydła
@@ -1645,20 +1680,21 @@ def student_columbia(st, t, x, rzad_=None, lean=0.0, lift=0.0, ksiazka=0.0, przo
 
 
 def s_columbia(st, w, t, T):
-    """ZWROT (nauczyciel). Skok (Chicago → Nowy Jork): korytarz Columbii, od 1. klatki przez okienka drzwi wahadłowych
-    widać, jak kreda stuka o tablicę; student wchodzi w kadr z lewej (w Chicago wyleciał drzwiami w prawo) · »learned«
+    """ZWROT (nauczyciel). Skok (Chicago → Nowy Jork): korytarz Columbii, od 1. klatki student wchodzi w kadr z lewej
+    (w Chicago wyleciał drzwiami w prawo) i idzie ku drzwiom wahadłowym sali; przez okienka drzwi widać, jak kreda stuka
+    o tablicę · »learned«
     CIĘCIE: student pod drzwiami sali przykłada ucho do drzwi · »favorite author« z tylnej kieszeni wysuwa mu się zaczytana
     książka „B. GRAHAM” · »Benjamin Graham« CIĘCIE: w sali Graham przy tablicy odwraca się od tablicy do studentów
     w ławkach; zawieszka „Benjamin Graham” · »Columbia« CIĘCIE: na korytarzu student staje na palcach i zagląda przez
     okienko w drzwiach."""
     t_le, t_fa, t_be, t_co = (sl("columbia", s_) for s_ in ("learned", "favorite", "benjamin", "columbia"))
     w_sali = t_be <= t < t_co
-    plany(st, t, "columbia", (None, 820, 390, 1.0), ("learned", *KAM_UCHO), ("benjamin", 1990, 400, 1.05), ("columbia", *KAM_OKIENKO))
+    plany(st, t, "columbia", (None, 900, 430, 1.35), ("learned", *KAM_UCHO), ("benjamin", 1990, 400, 1.05), ("columbia", *KAM_OKIENKO))
     columbia_sc(st, t, w, za="korytarz" if w_sali else "sala")
     sala(st, t, graham_flip=-1 if t >= t_be + 0.1 else 1, graham_lift=4 * _bump(t, t_be + 0.1, 0.1))
     dlon_drzwi = _na_lalki(KAM_UCHO, COL_DRZWI[0] - COL_DW + 24, 470)  # przednia dłoń oparta o skrzydło
-    if t < t_le:
-        x = lerp(-120, 560, ease_out(pr(t, 0.15, t_le - 0.15)))
+    if t < t_le:  # od 1. klatki wchodzi zza lewej krawędzi kadru i idzie korytarzem ku drzwiom sali
+        x = lerp(440, 980, ease_out(pr(t, 0.0, t_le + 0.3)))  # w pierwszej klatce już do połowy w kadrze
         student_columbia(st, t, x, hop=8)
     elif t < t_be:
         student_columbia(st, t, UCHO_X, lean=12, ksiazka=pr(t, t_fa - 0.1, 0.45), przod=lambda s_: w_zasiegu(s_, dlon_drzwi))
@@ -1673,24 +1709,27 @@ def s_columbia(st, w, t, T):
 
 
 def s_przyjety(st, w, t, T):
-    """Ciąg „columbia”: student na palcach przy okienku drzwi, przez okienko kreda stuka o tablicę · »got in« CIĘCIE:
-    drzwi wahadłowe się rozchylają, student wpada do sali, biegnie do pierwszej ławki i siada na wolnym miejscu; skrzydła
+    """Ciąg „columbia”: student na palcach przy okienku drzwi, przez okienko kreda stuka o tablicę · od 1. klatki pcha
+    skrzydło, drzwi wahadłowe się rozchylają · »got in« CIĘCIE: student wpada do sali, biegnie do pierwszej ławki i siada na wolnym miejscu; skrzydła
     wahają się i stają · gag po kwestii: Graham odwraca się do sali z pytaniem — zawieszka „?” dopiero zjeżdża, a student
     już podrywa rękę w górę."""
     t_go = sl("przyjety", "got")
     t_g = po_kw("przyjety", 0.2)
     w_sali = t >= t_go
     plany(st, t, "przyjety", (None, *KAM_OKIENKO), ("got", *KAM_SALA), (t_g - 0.1, 2200, 430, 1.35))
-    wahanie = 0.0
-    if t >= t_go:
+    if t < t_go:  # od 1. klatki student pcha skrzydło: drzwi otwierają się do cięcia
+        wahanie = ease(pr(t, 0.1, 0.7))
+    else:  # otwarte na cięciu, potem wahają się i stają
         f = t - t_go
-        wahanie = max(0.0, math.exp(-2.6 * f) * abs(math.cos(f * 7.5))) if f > 0.12 else ease(f / 0.12)
+        wahanie = math.exp(-2.6 * f) * abs(math.cos(f * 7.5))
     columbia_sc(st, t, w, drzwi_k=wahanie, za="korytarz" if w_sali else "sala")
     pyta = t >= t_g
     g = sala(st, t, graham_flip=-1, graham_przod=(lambda s_: w_zasiegu(s_, (s_["x"] - 50, s_["yy"] + 30))) if pyta else None)
-    if not w_sali:
-        dlon_okienko = _na_lalki(KAM_OKIENKO, OKIENKO[0] - 30, OKIENKO[1] + 60)
-        student_columbia(st, t, OKO_X, lift=OKO_LIFT, ksiazka=1.0, przod=lambda s_: w_zasiegu(s_, dlon_okienko))
+    if not w_sali:  # dłoń jedzie razem ze skrzydłem (lewe skrzydło zwęża się ku zawiasowi po lewej, jak w columbia_sc)
+        zawias = COL_DRZWI[0] - COL_DW
+        sk = max(0.05, 1 - 0.9 * ease(wahanie))
+        dlon_okienko = _na_lalki(KAM_OKIENKO, zawias + (OKIENKO[0] - 30 - zawias) * sk, OKIENKO[1] + 60)
+        student_columbia(st, t, OKO_X, lift=OKO_LIFT, lean=10 * ease(wahanie), ksiazka=1.0, przod=lambda s_: w_zasiegu(s_, dlon_okienko))
     else:
         t_bieg, dl_bieg = t_go + 0.05, 0.55
         biegnie = ease(pr(t, t_bieg, dl_bieg))
