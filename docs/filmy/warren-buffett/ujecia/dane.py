@@ -574,7 +574,10 @@ CIAGLOSC_UJEC = {
   "dwie obrączki błyskają na parapecie; kurtyna"),
 }
 # Zamiana lalki albo arkusza na oczach widza (obłok, błysk) — pary nazw; przemiany wieku Buffetta są tylko na skoku daty.
-PRZEMIANY = {}
+PRZEMIANY = {
+ # »years later« — cięcie w ujęciu przeskakuje o lata: ci sami klienci wracają z urazami po odszkodowanie (nie na oczach widza)
+ "beczka": [("wb_klientka67", "wb_klientka67_gips"), ("wb_robotnik67", "wb_robotnik67_gips"), ("wb_emeryt67", "wb_emeryt67_gips")],
+}
 WEJSCIA_NA_CIECIU = {}  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
 # Lalki, które w ujęciu wchodzą zza przeszkody albo za nią znikają, a kontrola tego nie widzi (drzwi, okno): dokładne nazwy
 # lalek z ujęć (kontrola_ciaglosci.py porównuje nazwy), powód w komentarzu. Akty II–IV dostaną nazwy przy rysunku.
@@ -589,6 +592,9 @@ WEJSCIA_W_UJECIU = {
  "za_darmo": ["Warren"],  # student staje w progu gabinetu za otwierającym się skrzydłem drzwi
  "spolka": ["Warren"],  # staje w progu salonu za otwierającym się skrzydłem drzwi i idzie za krzesłami do stołu
  "dom_b": ["Warren", "żona", "córka", "syn"],  # wysiadają z auta drugą stroną (wynurzają się zza karoserii)
+ "mlyn_traci": ["Warren"],  # wchodzi z workiem w otwarte drzwi ubezpieczalni i znika w sieni
+ "float": ["Warren"],  # staje w progu za otwierającym się skrzydłem drzwi biura i wchodzi
+ "beczka": ["Warren"],  # wybiega z wiadrem drzwiami do sieni i wraca tą samą drogą
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "zostal": ["Warren W5 (z uchylonych drzwi)"],

@@ -6173,7 +6173,8 @@ def niebo_wb(pora="dzien"):
     """Niebo tego filmu (2200 × 1000): pionowy przejaw barwy z kartonu, z ziarnem; pora: dzien, noc, swit, ranek, upal."""
     gora, dol = {"dzien": ((118, 168, 214), (214, 226, 232)), "noc": ((18, 22, 48), (60, 62, 100)), "swit": ((92, 112, 168), (246, 188, 150)),
                  "ranek": ((150, 190, 226), (250, 226, 188)), "upal": ((120, 170, 210), (246, 230, 180)),
-                 "zima": ((138, 154, 178), (212, 218, 228)), "zmrok": ((40, 48, 82), (128, 116, 140))}[pora]
+                 "zima": ((138, 154, 178), (212, 218, 228)), "zmrok": ((40, 48, 82), (128, 116, 140)),
+                 "jesien": ((120, 116, 136), (236, 196, 146))}[pora]
     w, h = 2200, 1000
     im = Image.new("RGBA", (w, h))
     a = np.linspace(0, 1, h)[:, None, None]
@@ -9661,7 +9662,7 @@ def maska_skory(key, v_od=60, v_do=208):
 # ---------- przejęcie przędzalni, 1965 (przejecie, m200, tonie) ----------
 
 HAK = (520, 90)  # arkusz haka sceny: drąg w prawo, zakrzywiony hak z lewej
-HAK_CHWYT = (46, 80)  # wnętrze zakrzywienia u dołu (tu wchodzi kołnierz)
+HAK_CHWYT = (42, 38)  # wnętrze zakrzywienia pod drągiem: tu wchodzi kołnierz, hak oplata pierś, drąg idzie na wysokości kołnierza
 
 
 @lru_cache(None)
@@ -9721,3 +9722,464 @@ def stos_akcji():
         parts.append((poly([(cx - dx * 0.8 - ex * 0.4, cy - dy * 0.8 - ey * 0.4), (cx + dx * 0.8 - ex * 0.4, cy + dy * 0.8 - ey * 0.4),
                             (cx + dx * 0.8 - ex * 0.3, cy + dy * 0.8 - ey * 0.3), (cx - dx * 0.8 - ex * 0.3, cy - dy * 0.8 - ey * 0.3)]), (90, 130, 100)))
     return Sprite(stack(w, h, parts, seed=1272), "stos-akcji", rim=2, clean=False, pad=0, crop=False)
+
+
+KAL_Z = (90, 112)  # zrywany kalendarz na nitce: arkusz; kartka z rokiem na (6, 30)–(84, 106)
+KAL_Z_KARTKA = (6, 30, 84, 106)
+
+
+@lru_cache(None)
+def kartka_kalendarza(rok):
+    """Kartka zrywanego kalendarza (78 × 76): biała, wielki rok czerwonym drukiem, kreska miesięcy."""
+    k0, l0, k1, l1 = KAL_Z_KARTKA
+    w, h = k1 - k0, l1 - l0
+    parts = [(rect(1, 1, w - 1, h - 1), (246, 242, 232), dict(kind="gladki", edge=1)), _tekst(str(rok), 24, (w / 2, h / 2 - 2), (176, 40, 36)),
+             (rect(12, h - 16, w - 12, h - 14), (120, 116, 110))]
+    return Sprite(stack(w, h, parts, seed=1280 + int(rok) % 97), f"kartka-kal-{rok}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kalendarz_zrywany():
+    """Grzbiet zrywanego kalendarza (90 × 112): ciemnobordowa okładka z dwoma kółkami u góry; kartki kładzie ujęcie."""
+    w, h = KAL_Z
+    parts = [(rect(0, 18, w, h), (110, 34, 32), dict(edge=2)), (rect(0, 18, w, 30), (80, 24, 22)),
+             (ell(28, 18, 6, 9), (190, 192, 198), dict(edge=1)), (ell(62, 18, 6, 9), (190, 192, 198), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1282), "kalendarz-zrywany", rim=2, clean=False, pad=0, crop=False)
+
+
+# ---------- akt III: młyn jesienią 1967 (mlyn_traci) — W4, liście, dziura w murze, worek monet, gołębie, ubezpieczalnia ----------
+
+_korpus_img_wb1 = _korpus_img
+
+
+def _korpus_img(s, seed_spec=None):  # noqa: F811 — W4: siwiejące skronie i szeroki krawat z lat 70.
+    im = _korpus_img_wb1(s, seed_spec)
+    if not (s.get("skronie") or s.get("krawat_szeroki")):
+        return im
+    k = s["szer"]
+    w, h = im.size
+    X = lambda x: w / 2 + (x - 150) * k  # noqa: E731
+    im = im.copy()
+    parts = []
+    if s.get("krawat_szeroki"):  # szeroki krawat w skośne pasy, klapy marynarki znów na wierzchu
+        c = s["krawat_szeroki"]
+        parts.append((poly([(X(141), 210), (X(163), 210), (X(170), 286), (X(152), 306), (X(134), 286)]), c, dict(edge=1)))
+        for y0 in (226, 252, 278):
+            parts.append((poly([(X(136), y0 + 10), (X(168), y0 - 4), (X(169), y0 + 4), (X(137), y0 + 18)]), _shade(c, 0.7)))
+        parts.append((poly([(X(144), 204), (X(160), 204), (X(158), 216), (X(146), 216)]), _shade(c, 0.84), dict(edge=1)))  # węzeł
+        kl = _shade(s["gora"], 0.82)
+        parts += [(poly([(X(120), 204), (X(136), 204), (X(152), 270), (X(140), 300), (X(126), 250)]), kl),
+                  (poly([(X(168), 204), (X(184), 204), (X(178), 250), (X(164), 300), (X(152), 270)]), kl)]
+    if s.get("skronie"):  # siwiejące skronie nad uszami
+        c = s["skronie"]
+        parts += [(poly([(X(112), 100), (X(119), 97), (X(125), 106), (X(119), 118), (X(112), 123)]), c, dict(kind="gladki", contrast=0.5)),
+                  (poly([(X(189), 92), (X(196), 86), (X(199), 101), (X(190), 107)]), _shade(c, 0.95), dict(kind="gladki", contrast=0.5))]
+    im.alpha_composite(stack(w, h, parts, seed=_ziarno_spec(s, seed_spec) % 991 + 9))
+    return im
+
+
+LALKI.update({
+    # W4 — dojrzały 37–62 lata: stalowoniebieski garnitur, jasnoniebieska koszula, szeroki musztardowy krawat, siwiejące skronie
+    "wb_warren4": dict(fryzura="zaczesane", wlosy=(104, 86, 70), okulary_duze=True, stroj="garnitur", gora=(84, 92, 110), dol=(84, 92, 110),
+                       koszula=(226, 234, 244), krawat=(178, 128, 56), krawat_szeroki=(178, 128, 56), skronie=(208, 204, 198),
+                       buty=(36, 28, 24), szer=1.0, ziarno="warren4"),
+})
+
+
+@lru_cache(None)
+def lisc_wb(v=0):
+    """Jesienny liść dębu (44 × 44): klapy z kółek wzdłuż nerwu, ogonek; v — barwa (rdza, ochra, czerwień, brąz)."""
+    c = [(196, 92, 40), (214, 160, 58), (168, 48, 36), (134, 88, 50)][v % 4]
+    w = h = 44
+    pts = [(22 + (6.5 if i % 2 else -6.5) * (1 - abs(i - 3) / 5), 8 + i * 4.4) for i in range(7)]
+    parts = [(_kolka(pts, 6.5), c, dict(edge=1, kind="gnieciony", contrast=0.8)), (ell(22, 22, 5, 14), c),
+             (_band((22, 4), (22, 42), 1.6), _shade(c, 0.6))]
+    return Sprite(stack(w, h, parts, seed=1300 + v), f"lisc-wb-{v}", rim=1, clean=False, crop=False)
+
+
+@lru_cache(None)
+def dziura_muru():
+    """Dziura wybita w ceglanym murze (80 × 64): poszarpany otwór w ciemnej czerwieni, w środku czerń, na brzegu wyłupane
+    cegły jaśniejsze od muru."""
+    w, h = 80, 64
+    r = random.Random(1302)
+    brzeg = [(40 + (34 + r.uniform(-5, 4)) * math.cos(math.radians(a)), 32 + (27 + r.uniform(-5, 4)) * math.sin(math.radians(a)))
+             for a in range(0, 360, 24)]
+    srodek = [(40 + (26 + r.uniform(-4, 3)) * math.cos(math.radians(a)), 32 + (20 + r.uniform(-4, 3)) * math.sin(math.radians(a)))
+              for a in range(0, 360, 24)]
+    parts = [(poly(brzeg), _shade(NB_CEGLA, 1.25), dict(edge=2, kind="gnieciony", contrast=1.2)),
+             (poly(srodek), (26, 18, 16), dict(kind="gladki", contrast=0.4))]
+    for i in range(5):
+        a = math.radians(r.uniform(0, 360))
+        cx, cy = 40 + 30 * math.cos(a), 32 + 24 * math.sin(a)
+        parts.append((rect(cx - 6, cy - 3, cx + 6, cy + 3), _shade(NB_CEGLA, 1.4), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1302), "dziura-muru", rim=2, clean=False, crop=False)
+
+
+WOREK_M = (150, 200)  # worek monet: arkusz; wylot u góry (otwarty: brzeg 30–120 na y 30)
+
+
+@lru_cache(None)
+def worek_monet(pelny=0, otwarty=True):
+    """Bankowy worek na monety z szarego płótna (150 × 200), na boku szablonowe „$”; pelny 0..2 (pusty, pół, pełny);
+    otwarty — szeroki wylot z ciemnym wnętrzem (łapie monety), zamknięty — szyjka ściągnięta sznurkiem."""
+    w, h = WOREK_M
+    c = (196, 190, 172)
+    bw = (44, 54, 64)[pelny]  # połowa szerokości brzucha
+    by = (150, 146, 140)[pelny]  # środek brzucha
+    bh = (40, 46, 54)[pelny]
+    szyja = 47 if otwarty else 13
+    y0 = 30 if otwarty else 40
+    obrys = [(75 - szyja, y0), (75 - szyja - 2, y0 + 24)] + [(75 - (bw + 8) * math.cos(math.radians(a)), by + bh * math.sin(math.radians(a)))
+                                                              for a in range(0, 181, 15)] + [(75 + szyja + 2, y0 + 24), (75 + szyja, y0)]  # brzuch: półelipsa przez dno
+    parts = [(poly(obrys), c, dict(kind="gnieciony", edge=2))]
+    for x0 in (-0.5, 0.0, 0.5):  # fałdy od wylotu w dół
+        parts.append((_band((75 + szyja * x0, y0 + 6), (75 + bw * x0 * 0.9, by), 2.2), _shade(c, 0.86)))
+    if otwarty:
+        parts += [(ell(75, y0, szyja, 10), (44, 38, 34)), (ell(75, y0 - 4, szyja, 6), _shade(c, 0.92), dict(edge=1))]
+        if pelny:
+            parts.append((ell(75, y0 + 3, szyja - 9, 5), (190, 190, 186)))  # monety w wylocie
+    else:
+        parts += [(poly([(60, 12), (90, 12), (87, 42), (63, 42)]), c, dict(kind="gnieciony", edge=2)), (rect(58, 38, 92, 45), (112, 78, 46), dict(edge=1))]
+    parts.append(_tekst("$", 40, (75, by + 6), (70, 84, 72)))
+    return Sprite(stack(w, h, parts, seed=1304 + pelny + 3 * otwarty), f"worek-monet-{pelny}-{otwarty}", rim=2, clean=False, pad=0, crop=False)
+
+
+GOLAB = (64, 52)  # gołąb z boku: arkusz; stopy na (30, 50)
+
+
+@lru_cache(None)
+def golab(dziob=False):
+    """Gołąb miejski z boku (64 × 52), głową w prawo: szary tułów, ciemniejsze skrzydło z dwoma pręgami, opalizująca szyja,
+    pomarańczowe nogi; dziob — głowa pochylona do ziemi (dziobie)."""
+    w, h = GOLAB
+    c = (150, 152, 160)
+    parts = [(ell(28, 30, 20, 13), c, dict(edge=1, kind="gladki")),
+             (poly([(8, 26), (0, 20), (2, 32), (12, 34)]), _shade(c, 0.7), dict(edge=1)),
+             (poly([(14, 24), (40, 22), (36, 36), (18, 36)]), _shade(c, 0.82), dict(edge=1)),
+             (rect(22, 28, 36, 30), (60, 60, 66)), (rect(22, 32, 34, 34), (60, 60, 66)),
+             (_band((28, 42), (27, 50), 2), (210, 110, 80)), (_band((33, 42), (34, 50), 2), (210, 110, 80))]
+    if dziob:
+        parts += [(poly([(40, 26), (50, 34), (52, 44), (44, 40)]), (112, 128, 120)), (ell(52, 44, 6, 5), _shade(c, 0.9), dict(edge=1)),
+                  (poly([(55, 46), (61, 50), (54, 48)]), (230, 200, 170))]
+    else:
+        parts += [(poly([(40, 26), (46, 14), (52, 16), (48, 30)]), (112, 128, 120)), (ell(50, 12, 7, 6), _shade(c, 0.9), dict(edge=1)),
+                  (poly([(56, 11), (63, 13), (56, 15)]), (230, 200, 170)), (ell(52, 10, 1.4, 1.4), (230, 120, 60))]
+    return Sprite(stack(w, h, parts, seed=1310 + dziob), f"golab-{dziob}", rim=1, clean=False, pad=0, crop=False)
+
+
+UB = (260, 290)  # fasada ubezpieczalni: arkusz; otwór drzwi UB_DRZWI (x0, y0, x1, y1), dół fasady = dół arkusza
+UB_DRZWI = (30, 112, 106, 290)
+UB_KAMIEN = (222, 210, 182)  # jasny wapień — chłodny kontrast z cegłą młyna
+UB_ZIELEN = (46, 82, 70)
+
+
+@lru_cache(None)
+def ubezpieczalnia():
+    """Fasada parterowego biura ubezpieczeń (260 × 290): jasny wapień, gzyms, nad wejściem szeroki szyld „INSURANCE”
+    w ciemnej zieleni, duże okno z markizą; w miejscu drzwi otwór (skrzydło stawia scena)."""
+    w, h = UB
+    dx0, dy0, dx1, dy1 = UB_DRZWI
+    parts = [(rect(4, 30, w - 4, h), UB_KAMIEN, dict(edge=2, kind="gladki", contrast=0.8)),
+             (rect(0, 18, w, 34), _shade(UB_KAMIEN, 0.84), dict(edge=2)), (rect(8, 6, w - 8, 20), _shade(UB_KAMIEN, 0.92), dict(edge=1))]
+    for yy in range(126, h, 30):  # spoiny ciosów
+        parts.append((rect(4, yy, w - 4, yy + 2), _shade(UB_KAMIEN, 0.86)))
+    parts += [(rect(126, 120, 244, 246), _shade(UB_KAMIEN, 0.78), dict(edge=1)), (rect(132, 126, 238, 240), (70, 84, 96)),
+              (rect(183, 126, 187, 240), _shade(UB_KAMIEN, 0.9)), (rect(132, 182, 238, 185), _shade(UB_KAMIEN, 0.9)),
+              (poly([(120, 110), (250, 110), (242, 136), (128, 136)]), UB_ZIELEN, dict(edge=1))]
+    for x in range(128, 244, 16):  # paski markizy
+        parts.append((poly([(x, 110), (x + 8, 110), (x + 8, 136), (x, 136)]), (226, 220, 200)))
+    parts += [(rect(dx0 - 8, dy0 - 10, dx1 + 8, dy1), _shade(UB_KAMIEN, 0.72), dict(edge=2)),
+              (rect(8, 40, w - 8, 96), UB_ZIELEN, dict(edge=2)), (rect(14, 46, w - 14, 90), _shade(UB_ZIELEN, 1.15), dict(edge=1)),
+              _tekst("INSURANCE", 32, (w / 2, 68), (236, 220, 170)), (rect(0, h - 10, w, h), _shade(UB_KAMIEN, 0.7), dict(edge=1))]
+    im = stack(w, h, parts, seed=1320)
+    a = np.asarray(im).copy()
+    a[dy0:dy1, dx0:dx1, 3] = 0  # otwór drzwi
+    return Sprite(Image.fromarray(a, "RGBA"), "ubezpieczalnia", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def drzwi_ub():
+    """Skrzydło drzwi ubezpieczalni (76 × 178): ciemnozielone płyciny, szyba, mosiężna klamka."""
+    dx0, dy0, dx1, dy1 = UB_DRZWI
+    w, h = dx1 - dx0, dy1 - dy0
+    parts = [(rect(0, 0, w, h), _shade(UB_ZIELEN, 0.9), dict(edge=2)), (rect(8, 10, w - 8, 80), (150, 170, 176), dict(kind="gladki")),
+             (rect(8, 94, w - 8, h - 10), _shade(UB_ZIELEN, 1.1), dict(edge=1)), (ell(w - 12, 100, 4, 4), (200, 168, 80))]
+    return Sprite(stack(w, h, parts, seed=1322), "drzwi-ub", rim=1, clean=False, pad=0, crop=False)
+
+
+# ---------- akt III: biuro ubezpieczalni w Omaha, 1967 (float, beczka) ----------
+# Paleta „ubezp67”: ściany w złocie żniw (granatowoszary garnitur Warrena W4 odcina się od nich), stolarka w butelkowej
+# zieleni jak drzwi na fasadzie, bakelitowe czerwone telefony, szarozielona stal mebli, dąb beczki z czarnymi obręczami.
+UI_ZLOTO = (214, 170, 70)
+UI_ZIELEN = UB_ZIELEN
+UI_KREM = (238, 228, 200)
+UI_CZERWIEN = (186, 40, 36)
+UI_STAL = (138, 146, 132)
+UI_DAB = (150, 98, 54)
+UI_ZELAZO = (42, 40, 42)
+UI_X0, UI_Y0 = -360, -240
+UI_DRZWI = (90, 300, 260, 700)  # otwór drzwi do sieni (wycięty); skrzydło osobno, zawias z lewej
+UI_OKNO = (760, 130, 1060, 430)  # okno z żaluzjami (malowane): jesienne światło
+UI_TABLICA = (300, 168, 462, 306)  # korkowa tablica z kartkami szkód
+UI_BECZKA = (220, 320)  # arkusz beczki: korpus od y 30 do dołu, wylot (obrzeże) na y 46, środek x 110
+UI_BECZKA_WYLOT = (110, 46, 92, 15)  # środek, półosie elipsy wylotu
+UI_KRANIK = (110, 200)  # wylot kranika na arkuszu beczki (na wysokości dłoni dorosłego)
+UI_OBRECZE = (64, 120, 236, 292)  # y obręczy (środek pasa) na arkuszu beczki
+UI_BIURKO = (340, 170)  # biurko od frontu, blat 16 px
+UI_TELEFON = (84, 50)  # aparat: widełki na (42, 10)
+UI_WIATRAK = (80, 170)  # wiatrak sufitowy: pręt, silnik; oś łopatek na (40, 128)
+
+
+def ui_beczka_hw(y):
+    """Połowa szerokości beczki na wysokości y arkusza (klepki wybrzuszone pośrodku)."""
+    return 92 + 16 * math.sin(math.pi * clamp((y - 30) / 290))
+
+
+@lru_cache(None)
+def ui_sciana():
+    """Ściana biura ubezpieczalni (2000 × 940; 1 px arkusza = 1 px kadru): złoto żniw, kremowy gzyms, zielona listwa
+    krzesłowa i cokół; z lewej otwór drzwi do sieni (wycięty) w zielonej opasce z naświetlem; korkowa tablica z kartkami
+    szkód „CLAIMS”; okno z kremowymi żaluzjami, przez szczeliny jesienne niebo i rude korony drzew."""
+    w, h = 2000, 940
+    U = lambda x: x - UI_X0  # noqa: E731
+    V = lambda y: y - UI_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), UI_ZLOTO, dict(edge=0, shade=0.06, contrast=0.22)),
+             (rect(0, V(-60), w, V(16)), UI_KREM, dict(edge=2, shade=0.08)), (rect(0, V(16), w, V(24)), _shade(UI_KREM, 0.8), dict(edge=1)),
+             (rect(0, V(482), w, h), _shade(UI_ZLOTO, 0.9), dict(edge=0)),
+             (rect(0, V(470), w, V(484)), UI_ZIELEN, dict(edge=2)), (rect(0, V(650), w, h), UI_ZIELEN, dict(edge=2, shade=0.1))]
+    d0, e0, d1, e1 = UI_DRZWI
+    parts += [(rect(U(d0 - 20), V(e0 - 92), U(d1 + 20), V(e1)), UI_ZIELEN, dict(edge=2)),
+              (rect(U(d0), V(e0 - 74), U(d1), V(e0 - 20)), (176, 190, 184), dict(kind="gladki", edge=1)),  # naświetle
+              (rect(U(d0 - 30), V(e0 - 104), U(d1 + 30), V(e0 - 88)), _shade(UI_ZIELEN, 0.8), dict(edge=2))]
+    o0, p0, o1, p1 = UI_OKNO
+    parts += [(rect(U(o0 - 20), V(p0 - 20), U(o1 + 20), V(p1 + 14)), UI_KREM, dict(edge=2)),
+              (rect(U(o0), V(p0), U(o1), V(p1)), (170, 186, 196), dict(edge=0)),
+              (rect(U(o0 - 32), V(p1 + 8), U(o1 + 32), V(p1 + 24)), _shade(UI_KREM, 0.86), dict(edge=2))]
+    for x, r_, c in ((o0 + 40, 70, (196, 104, 44)), (o0 + 150, 90, (212, 140, 52)), (o0 + 260, 64, (170, 80, 40))):  # korony za oknem (w szybie)
+        kor = [(min(max(x + r_ * math.cos(a / 10), o0), o1), min(max(p1 - 30 + 0.8 * r_ * math.sin(a / 10), p0), p1)) for a in range(63)]
+        parts.append((poly([(U(px), V(py)) for px, py in kor]), c))
+    for y in range(p0 + 6, p1, 18):  # listewki żaluzji (szczeliny między nimi)
+        parts.append((rect(U(o0), V(y), U(o1), V(y + 11)), (232, 222, 196), dict(edge=1)))
+    parts += [(rect(U((o0 + o1) / 2 - 2), V(p0), U((o0 + o1) / 2 + 2), V(p1)), _shade(UI_KREM, 0.7)),  # sznurek żaluzji
+              (rect(U(o0), V(p0), U(o1), V(p0 + 14)), _shade(UI_KREM, 0.9), dict(edge=1))]
+    b0, c0, b1, c1 = UI_TABLICA
+    parts += [(rect(U(b0 - 10), V(c0 - 10), U(b1 + 10), V(c1 + 10)), UI_DAB, dict(edge=2)),
+              (rect(U(b0), V(c0), U(b1), V(c1)), (178, 136, 92), dict(kind="gnieciony", edge=0)),
+              _tekst("CLAIMS", 24, (U((b0 + b1) / 2), V(c0 + 18)), (60, 40, 30))]
+    r = random.Random(1330)
+    for i in range(6):  # kartki szkód przypięte pinezkami
+        x = b0 + 16 + (i % 3) * 50 + r.uniform(-4, 4)
+        y = c0 + 40 + (i // 3) * 46 + r.uniform(-3, 3)
+        parts += [(rect(U(x), V(y), U(x + 38), V(y + 40)), (244, 240, 228), dict(edge=1)),
+                  (ell(U(x + 19), V(y + 4), 3, 3), UI_CZERWIEN)]
+        for k in range(3):
+            parts.append((rect(U(x + 6), V(y + 14 + k * 8), U(x + 32 - 6 * (k == 2)), V(y + 16 + k * 8)), (120, 120, 130)))
+
+    def detale(d0_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        r2 = random.Random(1331)
+        for x in range(0, w, 30):  # deski boazerii pod listwą (pionowe spoiny)
+            d.line([(x, V(486)), (x, V(648))], fill=_shade(UI_ZLOTO, 0.74) + (120,), width=2)
+        for k in range(40):  # plamki tynku
+            x, y = r2.uniform(0, w), r2.uniform(V(30), V(460))
+            d.ellipse([x, y, x + 3, y + 3], fill=_shade(UI_ZLOTO, 0.86) + (60,))
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1330, detale=detale)
+    a = np.asarray(im.getchannel("A")).copy()
+    a[V(e0):V(e1), U(d0):U(d1)] = 0  # otwór drzwi
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "ui-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ui_drzwi():
+    """Skrzydło drzwi od środka (170 × 400): butelkowa zieleń jak od ulicy, w górze matowa szyba z odwróconym napisem
+    „INSURANCE”, dolna płycina, mosiężna klamka po prawej (zawias po lewej)."""
+    w, h = UI_DRZWI[2] - UI_DRZWI[0], UI_DRZWI[3] - UI_DRZWI[1]
+    parts = [(rect(0, 0, w, h), _shade(UI_ZIELEN, 0.95), dict(edge=2, shade=0.1)), (rect(18, 20, w - 18, 186), (176, 192, 190), dict(kind="gladki", edge=2)),
+             (rect(18, 214, w - 18, h - 22), _shade(UI_ZIELEN, 1.12), dict(edge=1)), (rect(30, 226, w - 30, h - 34), _shade(UI_ZIELEN, 0.9), dict(edge=1)),
+             (rect(w - 30, h * 0.5 - 4, w - 10, h * 0.5 + 4), MOSIADZ, dict(edge=1)), (ell(w - 20, h * 0.5, 7, 7), MOSIADZ, dict(edge=1))]
+    im = stack(w, h, parts, seed=1332)
+    napis = Image.new("RGBA", (w - 36, 40), (0, 0, 0, 0))
+    ImageDraw.Draw(napis).text(((w - 36) / 2, 20), "INSURANCE", font=ImageFont.truetype(FONT_PL, 20), fill=(232, 216, 168, 200), anchor="mm")
+    im.alpha_composite(napis.transpose(Image.FLIP_LEFT_RIGHT), (18, 90))  # napis z ulicy, od środka czytany wspak
+    return Sprite(im, "ui-drzwi", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def beczka_ub(pelna=0):
+    """Wielka dębowa beczka (220 × 320) od frontu, lekko z góry: klepki wybrzuszone pośrodku, cztery czarne obręcze,
+    mosiężny kranik nisko z przodu, u góry obrzeże wylotu. pelna: 0 — ciemne wnętrze, 1 — srebro monet równo z obrzeżem,
+    2 — kopiec monet nad obrzeżem (beczka pełna po brzegi)."""
+    w, h = UI_BECZKA
+    cx, cy, rx, ry = UI_BECZKA_WYLOT
+    lewa = [(cx - ui_beczka_hw(y), y) for y in range(30, h + 1, 10)]
+    obrys = lewa + [(2 * cx - x, y) for x, y in reversed(lewa)]
+    parts = [(poly(obrys), UI_DAB, dict(edge=2, shade=0.18, kind="gnieciony"))]
+    for s in (-0.78, -0.52, -0.26, 0.0, 0.26, 0.52, 0.78):  # spoiny klepek
+        pts = [(cx + s * ui_beczka_hw(y), y) for y in range(40, h, 14)]
+        for a, b in zip(pts, pts[1:]):
+            parts.append((_band(a, b, 1.6), _shade(UI_DAB, 0.7)))
+    for yo in UI_OBRECZE:  # obręcze: łuk w dół (patrzymy lekko z góry)
+        hw = ui_beczka_hw(yo) + 3
+        gora = [(cx + hw * u / 10, yo - 7 + 5 * (1 - (u / 10) ** 2)) for u in range(-10, 11)]
+        dol = [(x, y + 14) for x, y in reversed(gora)]
+        parts += [(poly(gora + dol), UI_ZELAZO, dict(edge=1)), (_band((cx - hw * 0.6, yo - 1), (cx - hw * 0.2, yo + 2), 1.4), (110, 106, 104))]
+    kx, ky = UI_KRANIK
+    parts += [(rect(kx - 9, ky - 26, kx + 9, ky - 12), MOSIADZ, dict(edge=1)), (rect(kx - 5, ky - 14, kx + 5, ky), MOSIADZ, dict(edge=1)),
+              (rect(kx - 16, ky - 32, kx + 16, ky - 26), _shade(MOSIADZ, 0.8), dict(edge=1)), (ell(kx, ky, 6, 3), _shade(MOSIADZ, 0.6))]
+    parts += [(ell(cx, cy, rx + 6, ry + 4), _shade(UI_DAB, 1.25), dict(edge=2)), (ell(cx, cy + 1, rx - 4, ry - 3), (34, 24, 18))]
+    if pelna >= 1:
+        parts.append((ell(cx, cy + 1, rx - 4, ry - 3), (176, 178, 176), dict(kind="gladki")))
+    if pelna >= 2:
+        parts.append((poly([(cx - rx + 4, cy + 2)] + [(cx + (rx - 4) * u / 8, cy - 28 * (1 - (u / 8) ** 2) ** 0.8) for u in range(-8, 9)] +
+                           [(cx + rx - 4, cy + 2)]), (186, 188, 186), dict(edge=1, kind="gladki")))
+    if pelna:
+        r = random.Random(1334 + pelna)
+        for k in range(26 if pelna == 1 else 46):  # krążki monet
+            u = r.uniform(-1, 1)
+            x = cx + (rx - 14) * u
+            y = cy + r.uniform(-4, 4) - (24 * (1 - u * u) * r.random() if pelna == 2 else 0)
+            parts.append((ell(x, y, 7, 3.4), (214, 216, 212) if k % 3 else (196, 170, 96), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1334 + pelna), f"beczka-ub-{pelna}", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def biurko_ub():
+    """Biurko urzędnika od frontu (340 × 170): orzechowy blat, korpus ze szarozielonej stali, kontener z trzema szufladami
+    po prawej, wnęka na nogi z lewej."""
+    w, h = UI_BIURKO
+    c = UI_STAL
+    parts = [(rect(8, 14, w - 8, h), c, dict(edge=2, shade=0.1)), (rect(0, 0, w, 18), (120, 78, 48), dict(edge=2)),
+             (rect(24, 30, 184, h - 8), _shade(c, 0.62), dict(edge=1)), (rect(200, 26, w - 18, h - 10), _shade(c, 1.08), dict(edge=1))]
+    for k in range(3):
+        y0 = 32 + k * 44
+        parts += [(rect(206, y0, w - 24, y0 + 38), c, dict(edge=1)), (rect(250, y0 + 16, 290, y0 + 22), B64_CHROM, dict(edge=1)),
+                  (rect(232, y0 + 6, 256, y0 + 12), (236, 232, 220))]
+    return Sprite(stack(w, h, parts, seed=1336), "biurko-ub", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def telefon_ub():
+    """Bakelitowy aparat z tarczą (84 × 50), czerwony; widełki na (42, 10) — tam leży słuchawka."""
+    w, h = UI_TELEFON
+    parts = [(poly([(10, 48), (74, 48), (66, 14), (18, 14)]), UI_CZERWIEN, dict(edge=2, kind="gladki")),
+             (ell(42, 34, 15, 11), (240, 232, 214), dict(edge=1)), (ell(42, 34, 5, 4), UI_CZERWIEN)]
+    for k in range(10):
+        a = math.radians(30 + k * 30)
+        parts.append((ell(42 + 10 * math.cos(a), 34 + 7.4 * math.sin(a), 2, 1.6), (60, 40, 36)))
+    parts += [(rect(22, 6, 30, 16), _shade(UI_CZERWIEN, 0.7)), (rect(54, 6, 62, 16), _shade(UI_CZERWIEN, 0.7))]
+    return Sprite(stack(w, h, parts, seed=1338), "telefon-ub", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def sluchawka_ub():
+    """Słuchawka (96 × 26): grzbiet z dwiema muszlami na końcach."""
+    parts = [(poly([(14, 8), (82, 8), (88, 4), (94, 12), (90, 24), (74, 22), (70, 14), (26, 14), (22, 22), (6, 24), (2, 12), (8, 4)]),
+              _shade(UI_CZERWIEN, 0.92), dict(edge=2, kind="gladki"))]
+    return Sprite(stack(96, 26, parts, seed=1339), "sluchawka-ub", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def szafa_akt_ub():
+    """Stalowa szafa na akta (120 × 300): cztery szuflady z uchwytami i okienkami na etykiety."""
+    w, h = 120, 300
+    parts = [(rect(0, 0, w, h), UI_STAL, dict(edge=2, shade=0.1)), (rect(0, 0, w, 10), _shade(UI_STAL, 1.15), dict(edge=1))]
+    for k in range(4):
+        y0 = 14 + k * 70
+        parts += [(rect(8, y0, w - 8, y0 + 64), _shade(UI_STAL, 1.05), dict(edge=1)), (rect(40, y0 + 30, 80, y0 + 38), B64_CHROM, dict(edge=1)),
+                  (rect(46, y0 + 12, 74, y0 + 22), (240, 236, 224), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1340), "szafa-akt-ub", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def wiatrak_ub():
+    """Wiatrak sufitowy z boku (80 × 170): mosiężny pręt, dzwon silnika, mleczna czasza lampy pod spodem; oś łopatek
+    na (40, 128) — łopatki stawia scena."""
+    w, h = UI_WIATRAK
+    parts = [(rect(35, 0, 45, 112), MOSIADZ, dict(edge=1)), (poly([(18, 140), (62, 140), (54, 112), (26, 112)]), _shade(MOSIADZ, 0.9), dict(edge=2)),
+             (rect(14, 124, 66, 134), _shade(MOSIADZ, 0.7), dict(edge=1)), (ell(40, 150, 20, 14), (240, 236, 222), dict(edge=1, kind="gladki"))]
+    return Sprite(stack(w, h, parts, seed=1341), "wiatrak-ub", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def lopatka_ub():
+    """Łopatka wiatraka (160 × 18): orzechowa deska na mosiężnym ramieniu (ramię przy x 0 — tam oś)."""
+    parts = [(rect(0, 6, 40, 12), MOSIADZ, dict(edge=1)), (poly([(34, 2), (156, 0), (160, 9), (156, 18), (34, 16)]), (110, 70, 44), dict(edge=1))]
+    return Sprite(stack(160, 18, parts, seed=1342), "lopatka-ub", rim=1, clean=False, pad=0, crop=False)
+
+
+_korpus_img_wb4 = _korpus_img
+
+
+def _korpus_img(s, seed_spec=None):  # noqa: F811 — klienci ubezpieczalni „lata później”: bandaż na głowie, kołnierz ortopedyczny, plaster
+    im = _korpus_img_wb4(s, seed_spec)
+    if not (s.get("bandaz") or s.get("kolnierz_ort") or s.get("plaster")):
+        return im
+    k = s["szer"]
+    w, h = im.size
+    X = lambda x: w / 2 + (x - 150) * k  # noqa: E731
+    im = im.copy()
+    bial, parts = (244, 242, 236), []
+    if s.get("bandaz"):  # bandaż: opaska przez czoło, pas przez czubek głowy, dwa końce węzła z tyłu (z lewej)
+        parts += [(poly([(X(106), 96), (X(204), 88), (X(205), 104), (X(107), 112)]), bial, dict(edge=1, kind="gladki")),
+                  (poly([(X(122), 108), (X(140), 70), (X(162), 68), (X(140), 110)]), _shade(bial, 0.95), dict(edge=1, kind="gladki")),
+                  (poly([(X(106), 100), (X(90), 92), (X(94), 104)]), bial, dict(edge=1)), (poly([(X(106), 106), (X(92), 116), (X(100), 120)]), bial, dict(edge=1))]
+    if s.get("kolnierz_ort"):  # kołnierz ortopedyczny na szyi, z paskiem
+        c = s["kolnierz_ort"]
+        parts += [(poly([(X(124), 166), (X(190), 160), (X(194), 204), (X(120), 208)]), c, dict(edge=2, kind="gladki")),
+                  (rect(X(122), 184, X(192), 188), _shade(c, 0.8))]
+    if s.get("plaster"):  # krzyżyk plastra na policzku
+        parts += [(poly([(X(176), 140), (X(198), 150), (X(196), 156), (X(174), 146)]), (232, 206, 170), dict(edge=1)),
+                  (poly([(X(178), 156), (X(194), 138), (X(199), 142), (X(183), 160)]), (232, 206, 170), dict(edge=1))]
+    im.alpha_composite(stack(w, h, parts, seed=_ziarno_spec(s, seed_spec) % 991 + 17))
+    return im
+
+
+LALKI.update({
+    # klienci ubezpieczalni w Omaha, 1967 („Customers pay today”) i ci sami „lata później” — z urazami („claims”)
+    "wb_klientka67": dict(kobieta=True, fryzura="kok", wlosy=(74, 50, 38), kapelusz="kapelusik", kapelusz_kolor=(196, 64, 84), stroj="garnitur",
+                          gora=(44, 112, 122), dol=(44, 112, 122), kolnierzyk=(246, 242, 234), buty=(52, 34, 30), szer=0.96, ziarno="klientka67"),
+    "wb_robotnik67": dict(fryzura="krotkie", wlosy=(152, 96, 56), wasy=True, kapelusz="kaszkiet", kapelusz_kolor=(86, 78, 70), stroj="koszula",
+                          gora=(156, 52, 46), dol=(58, 78, 118), koszula=(156, 52, 46), krawat=None, buty=(60, 44, 34), szer=1.12, ziarno="robotnik67"),
+    "wb_emeryt67": dict(fryzura="lysy", wlosy=(204, 200, 194), siwe=True, okulary=True, stroj="garnitur", gora=(112, 84, 60), dol=(112, 84, 60),
+                        koszula=(238, 234, 222), krawat=(52, 96, 70), buty=(40, 30, 26), szer=1.02, ziarno="emeryt67"),
+})
+LALKI.update({
+    "wb_klientka67_gips": dict(LALKI["wb_klientka67"], kapelusz=None, bandaz=True),
+    "wb_robotnik67_gips": dict(LALKI["wb_robotnik67"], kolnierz_ort=(236, 228, 208), plaster=True),
+    "wb_emeryt67_gips": dict(LALKI["wb_emeryt67"], plaster=True),  # z kulą pod pachą (rekwizyt)
+})
+
+
+@lru_cache(None)
+def kula_ortop():
+    """Drewniana kula łokciowa pod pachę (40 × 260): wyściełana poprzeczka u góry, dwie żerdzie, uchwyt na dłoń (y 112),
+    jedna noga z gumową stopką."""
+    c = (176, 128, 80)
+    parts = [(rect(4, 0, 36, 12), (60, 56, 60), dict(edge=1)), (_band((8, 10), (18, 150), 3), c), (_band((32, 10), (22, 150), 3), c),
+             (rect(8, 108, 32, 116), _shade(c, 0.8), dict(edge=1)), (rect(17, 146, 23, 250), c, dict(edge=1)), (rect(15, 248, 25, 260), (40, 38, 38))]
+    return Sprite(stack(40, 260, parts, seed=1344), "kula-ortop", rim=1, clean=False, pad=0, crop=False)
+
+
+KULA_UCHWYT = (0.5, 112 / 260)  # chwyt kuli w ułamkach arkusza
+
+
+@lru_cache(None)
+def wiadro_ub(pelne=False):
+    """Ocynkowane wiadro (90 × 110) z pałąkiem: pałąk zaczepiony u góry na (45, 4); pelne — kopiec monet nad brzegiem."""
+    c = (176, 182, 186)
+    parts = [(poly([(8, 40), (82, 40), (72, 108), (18, 108)]), c, dict(edge=2, kind="gladki", shade=0.18)),
+             (rect(6, 36, 84, 44), _shade(c, 1.12), dict(edge=1)), (rect(12, 70, 78, 74), _shade(c, 0.82)), (rect(16, 94, 74, 98), _shade(c, 0.82)),
+             (lambda d, s: d.arc([10 * s, 4 * s, 80 * s, 76 * s], 180, 360, fill=255, width=int(4 * s)), (70, 70, 74))]
+    if pelne:
+        parts.append((poly([(10, 40)] + [(45 + 35 * u / 6, 40 - 18 * (1 - (u / 6) ** 2)) for u in range(-6, 7)] + [(80, 40)]), (190, 192, 190), dict(edge=1)))
+        r = random.Random(1346)
+        for kk in range(14):
+            u = r.uniform(-1, 1)
+            parts.append((ell(45 + 30 * u, 38 - 14 * (1 - u * u) * r.random(), 6, 3), (214, 216, 212) if kk % 3 else (196, 170, 96), dict(edge=1)))
+    else:
+        parts.append((ell(45, 40, 36, 6), (70, 72, 76)))
+    return Sprite(stack(90, 110, parts, seed=1346 + pelne), f"wiadro-ub-{pelne}", rim=1, clean=False, pad=0, crop=False)

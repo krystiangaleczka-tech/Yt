@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 31, błędów razem: 0.
+Ujęć: 44, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -349,3 +349,126 @@ Ujęć: 31, błędów razem: 0.
 | żona: dłoń przy serwetce | 0 / 2 | 0 |  |
 | serwetka w dłoni żony: w dłoni | 0 / 19 | 0 |  |
 | klucze w dłoni Warrena: w dłoni | 0 / 19 | 0 |  |
+
+# d02_14 berkshire — 189 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 189 | 0 |  |
+| teczka: w dłoni | 0 / 186 | 3 — punkt poza kadrem (3) |  |
+
+# d02_15 niedopalek — 196 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 196 | 0 |  |
+| teczka: w dłoni | 0 / 196 | 0 |  |
+| niedopałek: w dłoni | 0 / 70 | 0 |  |
+
+# d02_16 stanton — 165 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| prezes: dłoń (tylna) sięga celu | 0 / 165 | 0 |  |
+| prezes: dłoń (przednia) sięga celu | 0 / 165 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 165 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 165 | 0 |  |
+| cygaro: w dłoni | 0 / 165 | 0 |  |
+| teczka: w dłoni | 0 / 119 | 46 — punkt poza kadrem (46) |  |
+
+# d02_17 umowa — 144 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| prezes: dłoń (tylna) sięga celu | 0 / 144 | 0 |  |
+| prezes: dłoń (przednia) sięga celu | 0 / 144 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 144 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 144 | 0 |  |
+| cygaro: w dłoni | 0 / 77 | 0 |  |
+| teczka: w dłoni | 0 / 144 | 0 |  |
+
+# d02_18 list — 120 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 120 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 120 | 0 |  |
+| koperta: w dłoni | 0 / 72 | 0 |  |
+| nożyk: w dłoni | 0 / 11 | 0 |  |
+| list: w dłoni | 0 / 59 | 0 |  |
+
+# d02_19 dluto — 129 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| prezes: dłoń (tylna) sięga celu | 0 / 129 | 0 |  |
+| prezes: dłoń (przednia) sięga celu | 0 / 129 | 0 |  |
+| dłuto: w dłoni | 0 / 77 | 0 |  |
+| młotek: w dłoni | 0 / 77 | 0 |  |
+| klinik: w dłoni | 0 / 7 | 0 |  |
+| moneta: w dłoni | 0 / 8 | 0 |  |
+
+# d02_20 wscieklosc — 79 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 79 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 79 | 0 |  |
+| koperta: w dłoni | 0 / 4 | 0 |  |
+| list: w dłoni | 0 / 79 | 0 |  |
+| moneta: w dłoni | 0 / 21 | 0 |  |
+
+# d02_21 przejecie — 163 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 153 | 0 |  |
+| cygaro: w dłoni | 0 / 118 | 11 — punkt poza kadrem (11) |  |
+| worek akcji: w dłoni | 0 / 46 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 90 | 0 |  |
+| prezes: dłoń (tylna) sięga celu | 0 / 6 | 0 |  |
+| prezes: dłoń (przednia) sięga celu | 0 / 6 | 0 |  |
+
+# d02_22 m200 — 141 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 141 | 0 |  |
+
+# d02_23 tonie — 124 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 124 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 124 | 0 |  |
+
+# d03_01 mlyn_traci — 196 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 196 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 196 | 0 |  |
+| worek monet: w dłoni | 0 / 196 | 0 |  |
+
+# d03_02 float — 84 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 84 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 84 | 0 |  |
+| worek monet: w dłoni | 0 / 39 | 0 |  |
+
+# d03_03 beczka — 177 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 169 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 169 | 0 |  |
+| klientka: dłoń (tylna) sięga celu | 0 / 177 | 0 |  |
+| klientka: dłoń (przednia) sięga celu | 0 / 177 | 0 |  |
+| robotnik: dłoń (tylna) sięga celu | 0 / 177 | 0 |  |
+| robotnik: dłoń (przednia) sięga celu | 0 / 177 | 0 |  |
+| emeryt: dłoń (tylna) sięga celu | 0 / 177 | 0 |  |
+| emeryt: dłoń (przednia) sięga celu | 0 / 177 | 0 |  |
+| kula: w dłoni | 0 / 36 | 83 — punkt poza kadrem (83) |  |
+| wiadro: w dłoni | 0 / 29 | 0 |  |

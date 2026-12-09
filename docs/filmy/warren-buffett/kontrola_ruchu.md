@@ -42,4 +42,17 @@ Błędów: 1. Uwag: 0.
 | 44 | sto_dolarow | 32 | 11 | 27 | 30 | 0.08 | OK |
 | 45 | dom_b | 59 | 5 | 19 | 17 | 0.08 | OK |
 | 46 | cena_znasz | 18 | 21 | 51 | 10 | 0.17 | OK |
+| 47 | berkshire | 70 | 5 | 14 | 11 | 0.08 | OK |
+| 48 | niedopalek | 19 | 33 | 33 | 15 | 0.17 | OK |
+| 49 | stanton | 36 | 33 | 24 | 6 | 0.33 | OK |
+| 50 | umowa | 18 | 4 | 62 | 16 | 0.17 | OK |
+| 51 | list | 18 | 25 | 44 | 13 | 0.08 | OK |
+| 52 | dluto | 25 | 34 | 27 | 14 | 0.17 | OK |
+| 53 | wscieklosc | 20 | 30 | 23 | 27 | 0.33 | OK |
+| 54 | przejecie | 21 | 33 | 10 | 36 | 0.17 | OK |
+| 55 | m200 | 34 | 40 | 21 | 4 | 0.17 | OK |
+| 56 | tonie | 47 | 5 | 47 | 2 | 0.25 | OK |
+| 57 | mlyn_traci | 40 | 7 | 14 | 38 | 0.17 | OK |
+| 58 | float | 26 | 33 | 21 | 19 | 0.17 | OK |
+| 59 | beczka | 63 | 3 | 3 | 30 | 0.08 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

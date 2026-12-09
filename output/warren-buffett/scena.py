@@ -2971,9 +2971,16 @@ def dym(st, t, x, y, p, n=5, wys=180, dryf=90, okres=2.6, alpha=0.5, seed=0, h=4
                alpha=alpha * (1 - f) ** 0.8, tint=kolor, shadow=None)
 
 
-def nb_czolenka(st, t, p, seed=0):
-    """Krosna w oknach hali stukają: w każdym oknie czółenko przelatuje szarpnięciem od ramy do ramy i stoi chwilę."""
+def nb_czolenka(st, t, p, seed=0, zgas=None):
+    """Krosna w oknach hali stukają: w każdym oknie czółenko przelatuje szarpnięciem od ramy do ramy i stoi chwilę.
+    zgas — funkcja okna i → 0..1: okno gaśnie (krosno staje, szyba ciemnieje)."""
     for i, (x0, y0, x1, y1) in enumerate(J.NB_OKNA):
+        k = zgas(i) if zgas else 0.0
+        if k > 0:
+            a_, b_ = nb_pkt(x0 + 4, y0 + 4), nb_pkt(x1 - 4, y1 - 4)
+            plama(st, a_[0], a_[1], b_[0], b_[1], p + 0.0005, (34, 30, 38), alpha=0.86 * k)
+        if k >= 0.5:
+            continue
         okres = 0.55 + 0.17 * ((i * 7 + seed) % 5) / 4
         f = (t / okres + 0.37 * i) % 1.0
         g = ease(clamp(f / 0.22)) if f < 0.5 else 1 - ease(clamp((f - 0.5) / 0.22))
@@ -2981,28 +2988,51 @@ def nb_czolenka(st, t, p, seed=0):
         st.put(Z0.prop("kulka"), lerp(a[0], b[0], g), a[1], p, w=12 * NB_SK, sy=0.4, anchor=(0.5, 0.5), tint=(0.96, 0.92, 0.84), shadow=None)
 
 
-def nb_sc(st, t, w, szyld_rot=0.0, szyld=True, komin_kaszel=0.0, dym_czarny=0.0, rok=1962):
+def nb_liscie(st, t, n=26):
+    """Jesień 1967: liście z kartonu lecą z prawej na lewo, wirują i kołyszą się (od 1. klatki); kilkanaście leży na chodniku
+    i pod murem."""
+    r = random.Random(1967)
+    for i in range(14):  # leżące
+        x, y = r.uniform(-300, 1600), r.uniform(NB_Y + 4, 700)
+        st.put(J.lisc_wb(i % 4), x, y, P.droga + 0.002, h=16, anchor=(0.5, 0.5), rot=r.uniform(0, 360), sy=0.55, shadow=None)
+    for i in range(n):  # w locie: każdy ma własny okres, wysokość i fazę
+        okres = r.uniform(3.2, 5.0)
+        f = (t / okres + r.random()) % 1.0
+        y0 = r.uniform(-60, 380)
+        x = 1650 - 2100 * f + 40 * math.sin(t * r.uniform(2.0, 3.4) + i)
+        y = y0 + 330 * f + 18 * math.sin(t * r.uniform(3.0, 4.6) + 2 * i)
+        p = P_NB + 0.02 + 0.18 * (i % 3) / 2
+        st.put(J.lisc_wb(i % 4), x, y, p, h=18 + 6 * (i % 3), anchor=(0.5, 0.5), rot=(t * r.uniform(90, 260) + 40 * i) % 360,
+               sx=math.cos(t * r.uniform(3, 6) + i), shadow=(2, 3, 3, 0.25))
+
+
+def nb_sc(st, t, w, szyld_rot=0.0, szyld=True, komin_kaszel=0.0, dym_czarny=0.0, rok=1962, pora="zima", zgas=None, dym_k=1.0):
     """Przędzalnia Berkshire Hathaway w New Bedford (księga: „mlyn”; paleta: cegła wołowej krwi, sadza, granit, bursztynowe
     okna, żelazo w zieleni butelkowej; zima 1962 — szare niebo): długa ceglana hala z rzędami okien, w których od 1. klatki
     stukają krosna (czółenka), wieża schodowa, w głębi sine hale nad zatoką; za halą wysoki komin i niższy komin kotłowni —
     od 1. klatki dym; łukowa brama z szyldem „BERKSHIRE HATHAWAY” (szyld_rot — przechył w ° wokół prawej śruby, + zgodnie
     z zegarem w dół w lewo… tu ujemny: lewy koniec opada); granitowy chodnik i bruk. komin_kaszel 0..1 — komin się kurczy
-    w kaszlu; dym_czarny 0..1 — z wylotu bucha czarny kłąb."""
-    niebo_b(st, "zima")
-    chmury_b(st, t, 0.7, tint=(0.82, 0.84, 0.88))
+    w kaszlu; dym_czarny 0..1 — z wylotu bucha czarny kłąb. pora="jesien" (1967): bursztynowe niebo, rzadki dym, liście
+    lecą z prawej na lewo i leżą na chodniku; zgas — okna gasną (nb_czolenka); dym_k — gęstość dymu (0: komin wygasł)."""
+    jesien = pora == "jesien"
+    niebo_b(st, pora)
+    chmury_b(st, t, 0.7, tint=(0.94, 0.86, 0.8) if jesien else (0.82, 0.84, 0.88))
     st.put(J.mlyny_dal(), 640, 330, P.miasto, w=2200, anchor=(0.5, 1.0), shadow=None, tint=(0.86, 0.88, 0.94), haze=0.35)  # nad dachem hali sine wieże i kominy
     for n, (kx, ky, kh) in enumerate((NB_KOMIN2, NB_KOMIN)):
         sq = 1 - 0.12 * komin_kaszel * (n == 1)
         st.put(J.komin_nb(), kx, ky, P_NB - 0.006 + 0.001 * n, h=kh * sq, anchor=(0.5, 1.0), sx=1 + 0.16 * komin_kaszel * (n == 1), shadow=(3, 4, 6, 0.3))
         wx, wy = nb_wylot((kx, ky, kh * sq))
-        dym(st, t, wx, wy, P_NB - 0.007 + 0.001 * n, n=5, wys=120 if n else 90, dryf=240 if n else 160, alpha=0.55, seed=n, h=44 if n else 30)  # zimowy wiatr kładzie dym
+        if jesien:  # rzadki dym: młyn pracuje na pół gwizdka
+            dym(st, t, wx, wy, P_NB - 0.007 + 0.001 * n, n=3, wys=150, dryf=120, okres=3.4, alpha=0.5 * dym_k, seed=n, h=34 if n else 24)
+        else:
+            dym(st, t, wx, wy, P_NB - 0.007 + 0.001 * n, n=5, wys=120 if n else 90, dryf=240 if n else 160, alpha=0.55 * dym_k, seed=n, h=44 if n else 30)  # zimowy wiatr kładzie dym
         if n == 1 and dym_czarny > 0:
             dym(st, t, wx, wy, P_NB - 0.0045, n=7, wys=70, dryf=380, okres=1.6, alpha=0.95 * dym_czarny, seed=5, h=110, kolor=(0.16, 0.15, 0.16))
             for j, (dx, dy, r) in enumerate(((0, -30, 90), (-40, -60, 70), (44, -70, 80))):  # kłąb bucha z wylotu
                 st.put(Z0.prop("kulka"), wx + dx * (0.6 + 0.4 * dym_czarny), wy + dy * dym_czarny, P_NB - 0.0044, h=r * (0.4 + 0.8 * dym_czarny),
                        anchor=(0.5, 0.5), alpha=0.95 * dym_czarny, tint=(0.14, 0.13, 0.14), shadow=None)
     st.put(J.fabryka_nb(), NB_X, NB_Y, P_NB, w=J.FABRYKA_NB[0] * NB_SK, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3))
-    nb_czolenka(st, t, P_NB + 0.001)
+    nb_czolenka(st, t, P_NB + 0.001, zgas=zgas)
     if szyld:
         sw, sh, _, (rx, ry) = J.SZYLD_NB
         (_, _), (px, py) = nb_szyld_sruby()
@@ -3011,6 +3041,8 @@ def nb_sc(st, t, w, szyld_rot=0.0, szyld=True, komin_kaszel=0.0, dym_czarny=0.0,
     st.line([(-400, NB_Y + 14), (1700, NB_Y + 14)], P.droga + 0.001, width=1.6, color=(124, 120, 114), alpha=0.8)
     for x in range(-380, 1700, 150):  # spoiny płyt, zbiegają się lekko ku murowi
         st.line([(x, NB_Y - 6), (x - 14, 704)], P.droga + 0.001, width=1.6, color=(124, 120, 114), alpha=0.8)
+    if jesien:
+        nb_liscie(st, t)
     rampa_b(st)
 
 
@@ -3099,4 +3131,72 @@ def gb_sc(st, t, w, drzwi_k=0.0, przechyl=0.0):
     k = ease(clamp(drzwi_k))
     st.put(J.gabinet_drzwi(), d0, e1, P_GB_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
     gb_dym(st, t)
+    rampa_b(st)
+
+
+# ---------- akt III: biuro ubezpieczalni w Omaha, 1967 (float, beczka) ----------
+
+P_UI = P.lalki - 0.06  # ściana biura
+P_UI_SIEN = P_UI - 0.012  # sień za drzwiami (wapień jak fasada od ulicy)
+P_UI_PROG = P_UI - 0.006  # lalki w progu: za ścianą, przed sienią
+P_UI_SKRZ = P_UI - 0.004  # skrzydło drzwi w otworze
+P_UI_SZAFA = P.lalki - 0.03
+P_UI_BIURKO = P.lalki - 0.02
+P_UI_WIATRAK = P.lalki - 0.01
+UI_BIURKO_X = 1060
+UI_BLAT_Y = STOPY - J.UI_BIURKO[1] + 6  # linia, na której stoją rzeczy na blacie
+UI_TELEFONY = (968, 1150)  # x aparatów na blacie
+UI_WIATRAK_X, UI_WIATRAK_Y = 640, -60  # wiatrak: x pręta, górny koniec pręta (nad kadrem — wisi z sufitu)
+
+
+def ui_dzwoni(t, i):
+    """Siła dzwonienia aparatu i w chwili t (0..1): podwójny dzwonek (0,4 s, przerwa 0,2 s, 0,4 s) co 2 s; aparaty nie
+    w takt — w biurze dzwoni bez przerwy."""
+    f = (t + 0.9 * i + 0.15) % 2.0
+    return 1.0 if f < 0.4 or 0.6 <= f < 1.0 else 0.0
+
+
+def ui_telefon(st, t, x, i, dzwoni=True):
+    """Czerwony aparat na blacie biurka; kiedy dzwoni, słuchawka podskakuje na widełkach, a obok drgają kreski dzwonka."""
+    k = ui_dzwoni(t, i) if dzwoni else 0.0
+    st.put(J.telefon_ub(), x, UI_BLAT_Y, P_UI_BIURKO + 0.002, w=J.UI_TELEFON[0], anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    skok = 5 * abs(math.sin(t * 52 + i)) * k
+    st.put(J.sluchawka_ub(), x, UI_BLAT_Y - J.UI_TELEFON[1] + 12 - skok, P_UI_BIURKO + 0.003, w=96, anchor=(0.5, 0.6),
+           rot=5 * math.sin(t * 41 + i) * k, shadow=(2, 3, 3, 0.25))
+    if k:
+        for s in (-1, 1):  # kreski dzwonka po obu stronach słuchawki
+            for j in range(2):
+                r = 58 + 12 * j + 3 * math.sin(t * 40 + j)
+                pts = [(x + s * r * math.cos(math.radians(a)), UI_BLAT_Y - 44 - r * 0.5 * math.sin(math.radians(a))) for a in range(-25, 30, 10)]
+                st.line(pts, P_UI_BIURKO + 0.003, width=3, color=(70, 40, 30))
+
+
+def ui_wiatrak(st, t, obroty=0.9):
+    """Wiatrak sufitowy nad środkiem biura: cztery orzechowe łopatki obracają się (widziane lekko od dołu)."""
+    x, y = UI_WIATRAK_X, UI_WIATRAK_Y
+    hx, hy = x, y + 128
+    st.put(J.wiatrak_ub(), x, y, P_UI_WIATRAK, w=J.UI_WIATRAK[0], anchor=(0.5, 0.0), shadow=None)
+    for i in range(4):
+        a = 2 * math.pi * obroty * t + i * math.pi / 2
+        c, s = math.cos(a), math.sin(a)
+        st.put(J.lopatka_ub(), hx, hy + 9 * s, P_UI_WIATRAK + 0.001 * (1 if s > 0 else -1), w=160, sx=(1 if c >= 0 else -1) * max(0.06, abs(c)),
+               anchor=(0.0, 0.5), rot=-5 * s * (1 if c >= 0 else -1), shadow=None)
+
+
+def ui_sc(st, t, w, drzwi_k=0.0, dzwonia=True):
+    """Biuro ubezpieczalni w Omaha, 1967 (księga: „ubezp67”; paleta: złoto żniw, butelkowa zieleń, czerwone telefony,
+    szarozielona stal, dąb beczki): ściana w złocie żniw z zieloną listwą i cokołem, z lewej drzwi do sieni z wapienia
+    (drzwi_k 0..1 — skrzydło otwiera się na zawiasie z lewej), korkowa tablica „CLAIMS”, okno z żaluzjami na rude korony
+    drzew; z prawej biurko z dwoma czerwonymi telefonami — od 1. klatki dzwonią na zmianę — i stalowa szafa na akta;
+    pod sufitem kręci się wiatrak. Beczkę, rekwizyty i lalki stawia ujęcie."""
+    d0, e0, d1, e1 = J.UI_DRZWI
+    plama(st, d0 - 4, e0 - 4, d1 + 4, e1, P_UI_SIEN, J._shade(J.UB_KAMIEN, 0.74))
+    st.put(J.ui_sciana(), J.UI_X0, J.UI_Y0, P_UI, w=2000, anchor=(0.0, 0.0), shadow=None)
+    k = ease(clamp(drzwi_k))
+    st.put(J.ui_drzwi(), d0, e1, P_UI_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
+    st.put(J.szafa_akt_ub(), 1300, STOPY, P_UI_SZAFA, h=300, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    st.put(J.biurko_ub(), UI_BIURKO_X, STOPY, P_UI_BIURKO, w=J.UI_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    for i, x in enumerate(UI_TELEFONY):
+        ui_telefon(st, t, x, i, dzwonia)
+    ui_wiatrak(st, t)
     rampa_b(st)

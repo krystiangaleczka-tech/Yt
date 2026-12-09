@@ -74,6 +74,30 @@ R_DLONI = 19  # promień dłoni na arkuszu ramienia (elipsa 15 × 19 wokół (56
 
 # ---------- arkusze: punkt arkusza → punkt w kadrze ----------
 
+_RONDO = {}
+
+
+def _rondo(hat, ch):
+    """Wiersz arkusza korpusu, na którym kończy się kapelusz (dół ronda): oś zgniatania kapelusza."""
+    if hat.name not in _RONDO:
+        al = np.asarray(hat.mips[0])[..., 3]
+        ys = np.where(al.max(axis=1) > 20)[0]
+        _RONDO[hat.name] = (ys.max() + 1) * ch / al.shape[0] if len(ys) else ch
+    return _RONDO[hat.name]
+
+
+def _hat_xy(korpus, hat, f, kapelusz, x, yy):
+    if kapelusz.get("sy", 1.0) == 1.0:
+        return x, yy
+    return korpus(korpus.kotw[0], _rondo(hat, f.ch))
+
+
+def _hat_anchor(hat, f, kapelusz, af):
+    if kapelusz.get("sy", 1.0) == 1.0:
+        return af[0] / f.cw, af[1] / f.ch
+    return af[0] / f.cw, _rondo(hat, f.ch) / f.ch
+
+
 class Geo:
     """Położenie wycinka: punkt (u, v) jego arkusza → punkt w kadrze wzorcowym. k — piksele kadru na piksel arkusza,
     kotw — punkt arkusza, który leży w (x, y); obrót i odbicie jak w Stage.put."""
@@ -401,7 +425,8 @@ class Uklad:
             self.dlonie[nazwa] = (*szk["przod"]["dlon"], p)
             body = f.siedzi if siedzi else f.body
             if hat is not None and kapelusz.get("gdzie") == "glowa":  # cień kapelusza na ścianę (korpus go zasłoni)
-                st.put(hat, x, yy, p, h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip, z=-0.001, **kw)
+                st.put(hat, *_hat_xy(korpus, hat, f, kapelusz, x, yy), p, h=f.ch * sc, anchor=_hat_anchor(hat, f, kapelusz, af), rot=rot,
+                       sx=flip, sy=kapelusz.get("sy", 1.0), z=-0.001, **kw)
             st.put(body, x, yy, p, h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip, **kw)
             if siedzi and nogi is not None:  # nogi zwieszone z siedziska do podłogi y=nogi (reżyser 28.11: „nie mają nóg”)
                 dl_nog = (f.stopa - J.BIODRO) * sc
@@ -412,9 +437,9 @@ class Uklad:
         if hat is not None:
             hn = kapelusz.get("nazwa", f"kapelusz ({nazwa})")
             kw_h = dict(kw, shadow=(2, 3, 2.5, 0.42))  # cień jak przy sklejaniu wycinanki
-            if kapelusz.get("gdzie") == "glowa":
-                self.put(hn, hat, x, yy, p, "rzecz", h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip,
-                         z=0.03, **kw_h)
+            if kapelusz.get("gdzie") == "glowa":  # sy < 1 — kapelusz zgnieciony z góry, skala pionowa wokół ronda (m200)
+                self.put(hn, hat, *_hat_xy(korpus, hat, f, kapelusz, x, yy), p, "rzecz", h=f.ch * sc, anchor=_hat_anchor(hat, f, kapelusz, af),
+                         rot=rot, sx=flip, sy=kapelusz.get("sy", 1.0), z=0.03, **kw_h)
                 self.relacje.append((hn, nazwa, "na głowie"))
                 szk["kapelusz"] = korpus
             elif kapelusz.get("gdzie") == "nad":  # kapelusz zjeżdża na nitce prosto nad głowę: ta sama pozycja i kąt co na

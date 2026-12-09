@@ -4057,11 +4057,11 @@ GB_W_X = 452  # Warren przed biurkiem, z lewej
 GB_POPIEL = (742, GB_BLAT_Y + 2)
 
 
-def gb_meble(st, t, fotel_x=GB_FOTEL_X, fotel_sx=1.0):
-    """Fotel za prezesem i biurko przed nim z popielniczką."""
+def gb_meble(st, t, fotel_x=GB_FOTEL_X, fotel_sx=1.0, fotel_dy=0.0):
+    """Fotel za prezesem i biurko przed nim z popielniczką; fotel_dy — fotel zjeżdża w dół (tonie)."""
     u = K.uk(st, t)
     fw, fh, _ = J.GB_FOTEL
-    u.put("fotel", J.fotel_gb(), fotel_x, STOPY, P_GB_FOTEL, "mebel", w=fw, anchor=(108 / fw, 1.0), sx=fotel_sx, shadow=(3, 5, 6, 0.3))
+    u.put("fotel", J.fotel_gb(), fotel_x, STOPY + fotel_dy, P_GB_FOTEL, "mebel", w=fw, anchor=(108 / fw, 1.0), sx=fotel_sx, shadow=(3, 5, 6, 0.3))
     u.put("biurko", J.biurko_gb(), GB_BIURKO_X, STOPY, P_GB_BIURKO, "mebel", w=J.GB_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
     st.put(J.popielniczka_gb(), *GB_POPIEL, P_GB_BIURKO + 0.002, w=70, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
     return gb_wentylator(st, t, GB_WENT[0], GB_BLAT_Y + 2, P_GB_BIURKO + 0.003, h=GB_WENT[1])
@@ -4884,3 +4884,348 @@ def s_wscieklosc(st, w, t, T):
         sc_ = 1 - 0.14 * abs(math.sin((t - t_gn1) * 14)) * (1 - pr(t, t_gn1, 0.8))
         rzecz_przed(st, t, "list", J.kulka_listu(), s, 34 * sc_, p_r + 0.003, chwyt=(0.5, 0.5), rot=8 * math.sin(t * 9), reka="tyl")
     koniec(st, w, t, extra=(1.02, 1.0, 0.98))
+
+
+# ---------------------------------------------------------------- akt II: przejęcie (gabinet prezesa, 1965)
+from scena import P_GB  # noqa: E402
+PJ_DRZWI = ((J.GB_DRZWI[0] + J.GB_DRZWI[2]) / 2, J.GB_DRZWI[3])  # próg drzwi gabinetu
+P_PJ_PROG = P_GB - 0.008  # rząd w progu: za ścianą, przed korytarzem (otwierające się skrzydło go odsłania)
+PJ_W_X = 470  # Warren z workiem przed lewym końcem biurka
+PJ_STOS = (632, GB_BLAT_Y + 2)  # stos akcji na blacie (zostaje do końca sekwencji)
+PJ_PREZES_DX = 232  # prezes ucieka zza biurka za jego prawy koniec, przed okno
+PJ_N = 18  # akcji w deszczu
+
+
+def pj_stos(st, k=1.0):
+    """Stos akcji na blacie (k 0..1 — ile już spadło)."""
+    if k > 0:
+        st.put(J.stos_akcji(), *PJ_STOS, P_GB_BIURKO + 0.0025, w=140, sy=max(0.05, k), anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+
+
+def pj_akcje(st, t, t0):
+    """Deszcz akcji z sufitu na biurko (od t0): każda spada kołysząc się; zwraca, ile już leży (0..1)."""
+    r = random.Random(77)
+    lezy = 0
+    for i in range(PJ_N):
+        ts = t0 + 0.022 * i + r.uniform(0, 0.03)
+        xl = r.uniform(570, 700)
+        sp = r.uniform(700, 820)
+        dl = (GB_BLAT_Y - 10 - 100) / sp
+        f = t - ts
+        if f < 0:
+            continue
+        if f >= dl:
+            lezy += 1
+            continue
+        y = 100 + sp * f
+        x = xl + 26 * math.sin(f * 7 + i) * (1 - f / dl)
+        st.put(J.akcja_papier(i % 3), x, y, P_GB_BIURKO - 0.003, w=46, anchor=(0.5, 0.5), rot=40 * math.sin(f * 6 + i * 1.7),
+               sy=0.55 + 0.45 * abs(math.cos(f * 5 + i)), shadow=(2, 3, 4, 0.25))
+    return lezy / PJ_N
+
+
+def s_przejecie(st, w, t, T):
+    """Skok do gabinetu w New Bedford (łącznik: Warren wchodzi drzwiami z lewej, z workiem akcji — kierunek koperty).
+    Od 1. klatki: wentylator mieli dym cygara, prezes w fotelu, drzwi z lewej się otwierają; w progu Warren W3 w kapeluszu z
+    jutowym workiem na plecach, wchodzi i idzie do biurka · »more shares« CIĘCIE: Warren wyrzuca akcje z worka w górę —
+    sypią się z sufitu na biurko, prezes zasłania głowę i wyskakuje z fotela na prawy koniec biurka · »took control«
+    CIĘCIE: Warren przechodzi za biurkiem, siada w fotelu prezesa i kręci się w nim dwa razy, potem rozpiera się z dłońmi
+    za głową · »fired« CIĘCIE: hak zza prawej kulisy łapie prezesa za kołnierz i ściąga go ze sceny · po kwestii GAG:
+    z kieszonki prezesa wyleciał klinik monety — spada z góry na blat i toczy się pod ręce Warrena."""
+    k = "przejecie"
+    t_mo, t_tk, t_co, t_fi = sl(k, "more"), sl(k, "took"), sl(k, "control"), sl(k, "fired")
+    t_g = po_kw(k, 0.28)  # klinik spada
+    t_prog = 0.32  # krok z progu w pokój
+    t_staje = 1.15
+    t_rzut0, t_rzut1 = t_mo + 0.02, t_mo + 0.18  # wyrzut worka w górę
+    t_deszcz = t_mo + 0.1
+    t_wor = t_mo + 0.55  # odrzuca pusty worek
+    t_skok = t_mo + 0.5  # prezes wyskakuje z fotela
+    t_siad = t_tk + 0.34
+    t_krec0, t_krec1 = t_co + 0.08, t_co + 0.98
+    t_hak0, t_hak1 = t_fi, t_fi + 0.16  # hak wjeżdża i łapie
+    t_ciag0, t_ciag1 = t_fi + 0.2, t_fi + 0.68
+    t_klin_l = t_g + 0.16  # klinik ląduje na blacie
+    pan = lambda t_: ease(pr(t_, 0.0, t_staje))  # noqa: E731
+    jazda = lambda t_: ease(pr(t_, t_g - 0.2, 0.5))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(500, 560, pan(t_)), 420, lambda t_: lerp(1.08, 1.14, pan(t_))),
+          (t_mo, 720, 400, 1.45), (t_tk, 900, 440, 1.8),
+          (t_fi, lambda t_: lerp(960, 850, jazda(t_)), lambda t_: lerp(410, 450, jazda(t_)), lambda t_: lerp(1.35, 1.9, jazda(t_))))
+    gb_sc(st, t, w, drzwi_k=ease(pr(t, 0.02, 0.3)))
+    krec = ease_out(pr(t, t_krec0, t_krec1 - t_krec0))
+    kat = math.radians(720 * krec)
+    gb_meble(st, t, fotel_sx=math.copysign(max(0.08, abs(math.cos(kat))), math.cos(kat)))
+    gb_dym(st, t, gestosc=1.0)
+    lezy = pj_akcje(st, t, t_deszcz) if t >= t_deszcz else 0.0
+    pj_stos(st, lezy)
+
+    # ---- prezes: w fotelu → wyskakuje na prawy koniec biurka → hak ściąga go za prawą kulisę ----
+    skok = ease(pr(t, t_skok, 0.4))
+    zaslania = _plateau(t, t_deszcz + 0.08, t_skok - t_deszcz - 0.05, 0.1)
+    ciag = pr(t, t_ciag0, t_ciag1 - t_ciag0)
+    dx = PJ_PREZES_DX * skok + 900 * ciag * ciag
+    lean_p = 8 * zaslania + 26 * ease(pr(t, t_hak1, 0.12)) + 4 * math.sin(t * 31) * (t >= t_hak1) - 10 * _bump(t, t_skok, 0.2)
+    zlosc = ease(pr(t, t_co, 0.4))
+    p_przod = (lambda s_: w_zasiegu(s_, s_["punkt"](150, 40))) if zaslania > 0.5 else (
+        110 + 60 * math.sin(t * 23) if t >= t_hak1 else 20 + 30 * _bump(t, t_skok, 0.3))
+    p_tyl = (lambda s_: w_zasiegu(s_, s_["punkt"](130, 50), "tyl")) if zaslania > 0.5 else (
+        100 + 60 * math.sin(t * 19 + 1) if t >= t_hak1 else 0)
+    sp = None
+    if t < t_ciag1 + 0.3:
+        sp = gb_prezes(st, t, przod=p_przod, tyl=p_tyl, lean=lean_p, cygaro=True, lift=UM_PREZES_WSTAJE * skok + 8 * ciag, dx=dx,
+                       siedzi=skok < 0.5)
+        brwi(st, sp, t, ease(pr(t, t_mo, 0.2)) * (1 - zlosc))
+        brwi_gniew(st, sp, zlosc * (1 - ease(pr(t, t_hak1, 0.1))))
+        mrug(st, sp, t, 0.8)
+    # hak: zza prawej kulisy do kołnierza, łapie i ciągnie
+    if t >= t_hak0 and sp is not None:
+        kx, ky = sp["punkt"](150, 214)
+        wj = ease_out(pr(t, t_hak0, t_hak1 - t_hak0))
+        hx, hy = lerp(kx + 640, kx, wj), lerp(ky - 30, ky, ease(pr(t, t_hak0 + 0.08, t_hak1 - t_hak0 - 0.08)))
+        hw = J.HAK[0] * 0.5
+        st.put(J.hak_teatralny(), hx, hy, sp["p"] + 0.004, w=hw, anchor=(J.HAK_CHWYT[0] / J.HAK[0], J.HAK_CHWYT[1] / J.HAK[1]),
+               rot=-4 * wj * (1 - ciag), shadow=(3, 4, 5, 0.3))
+    # klinik: wylatuje z kieszonki przy szarpnięciu, wraca z góry po kwestii, toczy się po blacie pod ręce Warrena
+    kk = DL_H / J.MONETA_W
+    x0, y0, x1, y1 = J.klinik_box()
+    kh = (y1 - y0) * kk
+    if t_ciag0 + 0.04 <= t < t_ciag0 + 0.4 and sp is not None:
+        g = (t - t_ciag0 - 0.04) / 0.36
+        px_, py_ = sp["punkt"](186, 262)
+        st.put(J.klinik_monety(), px_ - 160 * g, py_ - 900 * g + 500 * g * g, sp["p"] + 0.002, h=kh, anchor=(0.5, 0.5), rot=-540 * g, shadow=None)
+    if t >= t_g:
+        g = pr(t, t_g, t_klin_l - t_g)
+        if t < t_klin_l:
+            xk, yk, rk = 880, lerp(-40, GB_BLAT_Y - kh / 2, g * g), -300 * g
+        else:
+            d = pr(t, t_klin_l, 0.5)
+            xk = lerp(880, 774, ease_out(d))
+            yk = GB_BLAT_Y - kh / 2 - 14 * abs(math.sin(math.pi * 2 * d)) * (1 - d)
+            rk = -300 - 360 * ease_out(d) + 8 * math.exp(-6 * max(0.0, t - t_klin_l - 0.5)) * math.sin((t - t_klin_l) * 30) * (d >= 1)
+        K.uk(st, t).put("klinik", J.klinik_monety(), xk, yk, P_GB_BIURKO + 0.003, "rzecz", h=kh, anchor=(0.5, 0.5), rot=rk, shadow=(2, 3, 4, 0.3))
+        if t_klin_l <= t < t_klin_l + 0.2:
+            nb_uderzenie(st, xk, GB_BLAT_Y - 4, P_GB_BIURKO + 0.003, t, t_klin_l, r=26)
+
+    # ---- Warren: próg → do biurka z workiem → wyrzut → za biurkiem do fotela → kręci się → rozpiera się ----
+    s = None
+    worek_pelny = t < t_rzut1
+    rzut = ease(pr(t, t_rzut0, t_rzut1 - t_rzut0)) * (1 - ease(pr(t, t_wor, 0.12)))
+
+    def w_tyl(s_):  # worek na plecach → wyrzut w górę i do przodu → ręka opada
+        if t >= t_wor + 0.1:
+            return 10
+        bark = s_["punkt"](140, 168)
+        gora = s_["punkt"](236, -40)
+        return w_zasiegu(s_, (lerp(bark[0], gora[0], rzut), lerp(bark[1], gora[1], rzut)), "tyl")
+
+    def w_przod(s_):
+        if t < t_tk:
+            gora = s_["punkt"](250, -30)
+            return w_zasiegu(s_, gora) if rzut > 0.5 else 24 + 20 * rzut
+        if t < t_krec1 + 0.1:
+            return 12
+        glowa = s_["punkt"](116, 92)  # dłonie splecione za głową
+        o = ease(pr(t, t_krec1 + 0.1, 0.3)) * (1 - ease(pr(t, t_g + 0.1, 0.3)))
+        sp_ = K.U.Uklad.dlon_z_kata(s_, 12)
+        return nie_przy_barku(s_, w_zasiegu(s_, (lerp(sp_[0], glowa[0], o), lerp(sp_[1], glowa[1], o))))
+
+    def w_tyl_f(s_):
+        glowa = s_["punkt"](110, 104)
+        o = ease(pr(t, t_krec1 + 0.1, 0.3)) * (1 - ease(pr(t, t_g + 0.1, 0.3)))
+        sp_ = K.U.Uklad.dlon_z_kata(s_, 10, "tyl")
+        return nie_przy_barku(s_, w_zasiegu(s_, (lerp(sp_[0], glowa[0], o), lerp(sp_[1], glowa[1], o)), "tyl"), "tyl")
+
+    if t < t_prog:
+        s = K.lalka(st, t, "Warren", "wb_warren3k", PJ_DRZWI[0] - 6 + 12 * pr(t, 0.0, t_prog), NB_W_H, y=PJ_DRZWI[1],
+                    rzad=rzad(st, t, "próg gabinetu", P_PJ_PROG), flip=1, wejscie=False, hop=6, przod=24, tyl=w_tyl)
+    elif t < t_tk:
+        xd, yd = na_plan(st, PJ_DRZWI[0] + 6, PJ_DRZWI[1], P_PJ_PROG, P.lalki)
+        hd = yd - na_plan(st, PJ_DRZWI[0] + 6, PJ_DRZWI[1] - NB_W_H, P_PJ_PROG, P.lalki)[1]
+        f = pr(t, t_prog, t_staje - t_prog)
+        s = K.lalka(st, t, "Warren", "wb_warren3k", lerp(xd, PJ_W_X, 1 - (1 - f) ** 1.4), lerp(hd, NB_W_H, f), y=lerp(yd, STOPY, f),
+                    flip=1, wejscie=False, hop=8 * (f < 1), lean=-4 * (f < 1) + 6 * rzut, przod=w_przod, tyl=w_tyl)
+    elif t < t_siad:  # za biurkiem do fotela (biurko zasłania nogi), w fotelu obraca się do gości
+        f = pr(t, t_tk, t_siad - 0.1 - t_tk)
+        s = K.lalka(st, t, "Warren", "wb_warren3k", lerp(PJ_W_X, GB_FOTEL_X - 12, ease(f)), NB_W_H, flip=1 if f < 1 else -1, wejscie=False,
+                    hop=9 * (f < 1), lean=-6 * (f < 1), przod=w_przod, tyl=10)
+    else:
+        lw = (-14 * ease(pr(t, t_g + 0.12, 0.25)) + 9 * ease(pr(t, t_krec1 + 0.1, 0.3)) * (1 - ease(pr(t, t_g + 0.05, 0.2))))
+        s = K.lalka(st, t, "Warren", "wb_warren3k", GB_FOTEL_X - 12, NB_W_H, y=K.y_siedzi("wb_warren3k", NB_W_H, GB_SIEDZ), siedzi=True,
+                    nogi=STOPY, flip=-math.cos(kat), wejscie=False, lift=14 * (1 - ease(pr(t, t_siad, 0.15))), lean=lw,
+                    przod=w_przod, tyl=w_tyl_f)
+        brwi(st, s, t, ease(pr(t, t_klin_l + 0.1, 0.15)))
+    mrug(st, s, t, 1.0)
+    # worek: na plecach → wyrzucony w górę (akcje wylatują) → pusty, odrzucony za plecy na podłogę
+    if s is not None and t < t_wor:
+        rzecz(st, t, "worek akcji", J.worek_akcji(worek_pelny), s, 110, chwyt=(0.5, 0.33 if worek_pelny else 0.48), reka="tyl", rot=lerp(28, 158, rzut),
+              z=-0.06 if rzut < 0.5 else 0.08)
+    elif t < t_wor + 0.5:
+        g = (t - t_wor) / 0.5
+        st.put(J.worek_akcji(False), PJ_W_X - 30 - 160 * g, lerp(330, STOPY + 160, g * g), P.lalki, h=110, anchor=(0.5, 0.48), rot=158 - 300 * g,
+               shadow=None)
+    if t_rzut0 + 0.06 <= t < t_rzut0 + 0.5 and s is not None:  # akcje wylatują z worka w górę, za górną krawędź kadru
+        hx, hy = s["tyl"]["dlon"]
+        for i in range(5):
+            g = (t - t_rzut0 - 0.06 - 0.03 * i) / 0.34
+            if 0 <= g < 1:
+                st.put(J.akcja_papier(i % 3), hx + 20 + (40 + 22 * i) * g, hy - 20 - 520 * g, P.lalki + 0.003, w=46, anchor=(0.5, 0.5),
+                       rot=200 * g * (1 if i % 2 else -1), shadow=None)
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt II: m200 (gabinet prezesa: dziesięciolecia później)
+M2_KAL = (566, 252)  # zrywany kalendarz na nitce: środek górnej krawędzi
+M2_KAL_W = 76
+M2_LATA = (1965, 1975, 1985, 1995, 2005, 2010)
+M2_TAB_W = 250  # tabliczka „$200,000,000,000”
+M2_TAB_X = GB_FOTEL_X - 12
+M2_TAB_DOL = 470  # dół tabliczki wiszącej na sznurkach nad blatem
+
+
+def pj_klinik(st, t):
+    """Klinik monety leży na blacie przed Warrenem (koniec „przejecie”)."""
+    kk = DL_H / J.MONETA_W
+    x0, y0, x1, y1 = J.klinik_box()
+    kh = (y1 - y0) * kk
+    K.uk(st, t).put("klinik", J.klinik_monety(), 774, GB_BLAT_Y - kh / 2, P_GB_BIURKO + 0.003, "rzecz", h=kh, anchor=(0.5, 0.5), rot=-660,
+                    shadow=(2, 3, 4, 0.3))
+
+
+def m2_tabliczka(st, t, yb, rot=0.0):
+    """Tabliczka „$200,000,000,000” na dwóch sznurkach z góry: yb — dół tabliczki."""
+    tab = J.tabliczka("$200,000,000,000", 34)
+    th = M2_TAB_W * tab.h / tab.w
+    p = P_GB_BIURKO + 0.004
+    st.put(tab, M2_TAB_X, yb, p, w=M2_TAB_W, anchor=(0.5, 1.0), rot=rot, shadow=(3, 5, 6, 0.35))
+    for dx in (-0.36, 0.36):
+        x = M2_TAB_X + dx * M2_TAB_W
+        st.line([(x, -300), (x + rot * 0.5, yb - th + 4)], p, width=1.2, color=(70, 56, 44), alpha=0.8)
+
+
+def s_m200(st, w, t, T):
+    """Ciąg „przejecie” (Warren w fotelu prezesa, klinik na blacie): od 1. klatki wentylator mieli dym, za szybą chodzą
+    krosna, Warren prostuje się znad klinika · »Decades later« na nitce zjeżdża zrywany kalendarz i zrzuca kartki z
+    latami 1965 → 2010, Warren wodzi za nimi wzrokiem i podpiera brodę · »two-hundred-billion-dollar« CIĘCIE: z góry
+    zjeżdża tabliczka „$200,000,000,000”, spłaszcza mu kapelusz i wpycha go za biurko — tabliczka zawisa nad blatem ·
+    po kwestii GAG: Warren wystawia głowę spod tabliczki jak żółw spod skorupy i rozgląda się."""
+    k = "m200"
+    t_de, t_ca, t_two, t_mi = sl(k, "decades"), sl(k, "called"), sl(k, "two"), sl(k, "mistake")
+    t_g = po_kw(k, 0.33)
+    t_kal = t_de + 0.02  # kalendarz zjeżdża
+    t_zryw = [t_kal + 0.32 + 0.2 * i for i in range(len(M2_LATA) - 1)]
+    t_hit = t_two + 0.16  # tabliczka uderza w kapelusz
+    t_dol = t_hit + 0.12  # tabliczka zawisa
+    t_skryty = t_dol + 0.2  # Warren schował się za biurkiem
+    naj = lambda t_: ease(pr(t_, 0.0, 0.8))  # od 1. klatki kamera dojeżdża do Warrena prostującego się nad klinikiem
+    plany(st, t, k, (None, lambda t_: lerp(780, 820, naj(t_)), lambda t_: lerp(410, 430, naj(t_)), lambda t_: lerp(1.42, 1.6, naj(t_))),
+          (t_two, 838, 468, 2.1))
+    gb_sc(st, t, w)
+    gb_meble(st, t)
+    gb_dym(st, t, gestosc=1.0)
+    pj_stos(st, 1.0)
+    pj_klinik(st, t)
+
+    # kalendarz na nitce: zjeżdża, kartki zrywają się i odlatują w lewo, zostaje „2010”
+    if t >= t_kal:
+        ky = M2_KAL[1] - 520 * (1 - back(clamp(pr(t, t_kal, 0.3)), 1.3))
+        kh = M2_KAL_W * J.KAL_Z[1] / J.KAL_Z[0]
+        kk = M2_KAL_W / J.KAL_Z[0]
+        st.line([(M2_KAL[0], -300), (M2_KAL[0], ky + 18 * kk)], P_GB + 0.002, width=1.1, color=(70, 56, 44), alpha=0.8)
+        kol = 2.5 * math.sin(max(0.0, t - t_kal) * 4) * math.exp(-1.2 * max(0.0, t - t_kal))
+        st.put(J.kalendarz_zrywany(), M2_KAL[0], ky, P_GB + 0.002, w=M2_KAL_W, anchor=(0.5, 0.0), rot=kol, shadow=(3, 4, 5, 0.3))
+        k0, l0, k1, l1 = J.KAL_Z_KARTKA
+        ile = sum(t >= tz for tz in t_zryw)
+        px_, py_ = M2_KAL[0] + (k0 - J.KAL_Z[0] / 2) * kk, ky + l0 * kk
+        st.put(J.kartka_kalendarza(M2_LATA[ile]), px_, py_, P_GB + 0.0025, w=(k1 - k0) * kk, anchor=(0.0, 0.0), rot=kol, shadow=None)
+        for i, tz in enumerate(t_zryw):  # zerwane kartki odlatują w lewo i opadają, kołysząc się
+            g = (t - tz) / 1.1
+            if 0 <= g < 1:
+                st.put(J.kartka_kalendarza(M2_LATA[i]), px_ - 150 * g - 20 * math.sin(g * 9), py_ + 380 * g * g + 20 * g, P_GB + 0.003,
+                       w=(k1 - k0) * kk, anchor=(0.0, 0.0), rot=-30 * g + 25 * math.sin(g * 11), sy=0.6 + 0.4 * abs(math.cos(g * 7)),
+                       alpha=1 - g ** 3, shadow=None)
+
+    # tabliczka: zjeżdża, uderza w kapelusz, wpycha Warrena za biurko, zawisa nad blatem i buja się na sznurkach
+    y_kap0 = 432.0  # czubek kapelusza siedzącego Warrena (zmierzony w klatce przed uderzeniem)
+    zgn = 0.45  # kapelusz po zgnieceniu (sy)
+    kap_h = 22.0
+    if t < t_hit:
+        yb = lerp(-120, y_kap0, pr(t, t_two, t_hit - t_two) ** 2) if t >= t_two else -400
+        nacisk = 0.0
+    else:
+        yb = lerp(y_kap0 + kap_h * (1 - zgn), M2_TAB_DOL, ease(pr(t, t_hit + 0.04, t_dol - t_hit - 0.04)))
+        nacisk = yb - y_kap0 - kap_h * (1 - zgn)
+        yb += 7 * math.exp(-5 * max(0.0, t - t_dol)) * math.sin(max(0.0, t - t_dol) * 16) * (t >= t_dol)
+    if t >= t_two:
+        m2_tabliczka(st, t, yb, rot=1.5 * math.sin(max(0.0, t - t_dol) * 5) * math.exp(-0.8 * max(0.0, t - t_dol)) * (t >= t_dol))
+    if t >= t_hit:
+        nb_uderzenie(st, M2_TAB_X, y_kap0 - 6, P_GB_BIURKO + 0.004, t, t_hit, r=34)
+
+    # Warren w fotelu
+    sq = lerp(1.0, zgn, ease(pr(t, t_hit, 0.05)))
+    skryj = ease(pr(t, t_dol, t_skryty - t_dol))
+    zolw = ease(pr(t, t_g, 0.45))
+    lift = -nacisk - 75 * skryj + 71 * zolw  # schowany: czubek pod blatem; żółw: czubek tuż pod tabliczką
+    rozgl = 4 * math.sin((t - t_g - 0.5) * 5) * pr(t, t_g + 0.45, 0.2)
+    prost = ease(pr(t, 0.0, 0.45))
+    broda = _plateau(t, t_ca - 0.05, t_two - t_ca - 0.05, 0.25)
+    lean = -14 * (1 - prost) + 5 * ease(pr(t, t_kal + 0.1, 0.3)) * (1 - broda) - 6 * broda + rozgl
+
+    def w_przod(s_):
+        sp_ = K.U.Uklad.dlon_z_kata(s_, 12)
+        c = s_["punkt"](170, 186)  # dłoń pod brodą
+        return nie_przy_barku(s_, w_zasiegu(s_, (lerp(sp_[0], c[0], broda), lerp(sp_[1], c[1], broda))))
+
+    s = K.lalka(st, t, "Warren", "wb_warren3k", GB_FOTEL_X - 12, NB_W_H, y=K.y_siedzi("wb_warren3k", NB_W_H, GB_SIEDZ), siedzi=True,
+                nogi=STOPY, flip=-1, wejscie=False, lean=lean, lift=lift, przod=w_przod, tyl=10, kapelusz={"gdzie": "glowa", "sy": sq})
+    brwi(st, s, t, max(1 - ease(pr(t, 0.0, 0.4)), ease(pr(t, t_kal + 0.1, 0.2)) * (1 - broda), zolw))
+    mrug(st, s, t, 0.9)
+    mrug(st, s, t, t_g + 0.75)
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt II: tonie (gabinet prezesa: pętla 2)
+def s_tonie(st, w, t, T):
+    """PĘTLA 2 (pytanie, bez gagu). Ciąg „m200” (Warren z głową spod tabliczki): od 1. klatki tabliczka odjeżdża na
+    sznurkach w górę, Warren prostuje się w fotelu, kapelusz wraca do kształtu; kamera szarpnięciem w plan ogólny
+    gabinetu, światło gaśnie · »sinking mill« CIĘCIE (okno): za szybą tkalnia przechyla się jak tonący statek, krosna
+    zjeżdżają · »dragging him under« CIĘCIE: Warren łapie się krawędzi biurka, fotel zjeżdża z nim w dół o piętro —
+    dłonie zsuwają się z blatu i znikają za biurkiem; zostaje puste biurko i przechylona tkalnia."""
+    k = "tonie"
+    t_si, t_dr, t_un = sl(k, "sinking"), sl(k, "dragging"), sl(k, "under")
+    t_zjazd0, t_zjazd1 = t_dr + 0.12, t_un + 0.45
+    szarp0 = lambda t_: back(clamp(pr(t_, 0.0, 0.3)), 1.3)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(838, 800, szarp0(t_)), lambda t_: lerp(468, 400, szarp0(t_)), lambda t_: lerp(2.1, 1.25, szarp0(t_))),
+          (t_si, 940, 300, 1.75), (t_dr, 830, 478, 1.85))
+    przechyl = -11 * ease(pr(t, t_si + 0.05, 1.3)) + 0.8 * math.sin(max(0.0, t - t_si) * 2.2) * ease(pr(t, t_si, 0.6))
+    gb_sc(st, t, w, przechyl=przechyl)
+    # fotel opada najpierw o kawałek (Warren wisi na krawędzi blatu, oczy nad blatem), na »under« palce się zsuwają
+    zjazd = 0.12 * back(clamp(pr(t, t_zjazd0, 0.22)), 1.4) + 0.88 * ease(pr(t, t_un, t_zjazd1 - t_un)) ** 1.4
+    DOL = 330  # o piętro w dół
+    gb_meble(st, t, fotel_dy=DOL * zjazd + 2 * math.sin(t * 37) * pr(t, t_dr, 0.2) * (1 - zjazd))
+    gb_dym(st, t, gestosc=1.0)
+    pj_stos(st, 1.0)
+    pj_klinik(st, t)
+    # tabliczka odjeżdża w górę (koniec „m200”)
+    if t < 0.6:
+        m2_tabliczka(st, t, M2_TAB_DOL - 700 * ease(pr(t, 0.0, 0.55)) ** 1.6)
+
+    wstaje = ease(pr(t, 0.08, 0.4))
+    lapie = ease(pr(t, t_dr - 0.1, 0.18))
+    lift = -30 * (1 - wstaje) - DOL * zjazd
+    sq = lerp(0.45, 1.0, ease(pr(t, 0.12, 0.3)))
+    lean = -8 * lapie * (1 - zjazd) + 2.5 * math.sin(t * 29) * lapie * (1 - zjazd)
+
+    def chwyt(dx):
+        def f(s_):
+            spocz = K.U.Uklad.dlon_z_kata(s_, 10 if dx < 0 else 12, "przod" if dx < 0 else "tyl")
+            cel = (GB_FOTEL_X - 12 - 30 + dx, GB_BLAT_Y - 7)  # palce na krawędzi blatu przed nim (nad blatem, obok klinika)
+            c = (lerp(spocz[0], cel[0], lapie), lerp(spocz[1], cel[1], lapie))
+            return w_zasiegu(s_, c, "przod" if dx < 0 else "tyl")
+        return f
+
+    s = K.lalka(st, t, "Warren", "wb_warren3k", GB_FOTEL_X - 12, NB_W_H, y=K.y_siedzi("wb_warren3k", NB_W_H, GB_SIEDZ), siedzi=True,
+                nogi=STOPY + DOL * zjazd, flip=-1, wejscie=False, lean=lean, lift=lift, przod=chwyt(-4), tyl=chwyt(24),
+                kapelusz={"gdzie": "glowa", "sy": sq})
+    brwi(st, s, t, max(1 - ease(pr(t, 0.2, 0.4)), ease(pr(t, t_si + 0.2, 0.3))))
+    mrug(st, s, t, 1.1)
+    koniec(st, w, t, dim=lerp(1.0, 0.74, ease(pr(t, 0.2, 1.2))))

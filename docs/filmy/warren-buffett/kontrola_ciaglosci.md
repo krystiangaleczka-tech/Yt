@@ -220,6 +220,84 @@ Błędów: 0.
 - wyjście: tabliczka „$31,500” w trawniku, Warren z kluczami
 - OK
 
+## 47. berkshire — skok: data „New Bedford, 1962”; Warren wychodzi z domu w prawo, tu wchodzi w kadr z lewej
+
+- wejście: Warren z teczką przed bramą fabryki
+- wyjście: szyld przekrzywiony, Warren pociera kapelusz
+- OK
+
+## 48. niedopalek — ciąg
+
+- wejście: Warren przed bramą
+- wyjście: komin bucha czarnym kłębem, Warren kaszle
+- OK
+
+## 49. stanton — skok: dym z komina przechodzi w dym cygara prezesa (przedmiot); data „1964”
+
+- wejście: prezes za biurkiem w kłębach cygara, Warren przed biurkiem
+- wyjście: prezes wskazuje cygarem, Warren z teczką
+- OK
+
+## 50. umowa — ciąg
+
+- wejście: prezes za biurkiem, Warren przed nim
+- wyjście: uścisk zakończony, Warren z palcami jak wachlarz
+- OK
+
+## 51. list — skok: kierunek — koperta wylatuje z gabinetu prezesa w prawo i wpada przez szparę w drzwiach w Omaha z lewej
+
+- wejście: koperta w locie przez szparę
+- wyjście: Warren z listem „$11 3/8” w rękach
+- OK
+
+## 52. dluto — skok: równolegle w gabinecie w New Bedford (kwestia „He had chiseled…”) — ten sam prezes przy biurku
+
+- wejście: prezes z dłutem nad wielką monetą
+- wyjście: klinik w kieszeni prezesa, moneta z wycięciem w kopercie
+- OK
+
+## 53. wscieklosc — skok: z powrotem w biurze w Omaha — moneta z wycięciem z koperty prezesa (przedmiot)
+
+- wejście: Warren z monetą przy oku
+- wyjście: Warren z parą z uszu, czajnik gwiżdże
+- OK
+
+## 54. przejecie — skok: Warren wchodzi drzwiami gabinetu w New Bedford z lewej, z workiem akcji (kierunek koperty)
+
+- wejście: prezes za biurkiem, Warren wchodzi z workiem
+- wyjście: Warren w fotelu prezesa, klinik u jego stóp, prezesa nie ma
+- OK
+
+## 55. m200 — ciąg
+
+- wejście: Warren w fotelu prezesa
+- wyjście: Warren z głową spod tabliczki
+- OK
+
+## 56. tonie — ciąg
+
+- wejście: Warren w fotelu, tabliczka odjechała w górę
+- wyjście: fotel zjechał o piętro, hala za szybą przechylona
+- OK
+
+## 57. mlyn_traci — skok: data „1967”; przemiana młody → dojrzały za bramą fabryki
+
+- wejście: jesień przed bramą fabryki
+- wyjście: Warren z cieknącym workiem idzie w prawo, gołębie dziobią monety
+- OK
+
+## 58. float — skok: worek monet przechodzi przez cięcie — Warren wchodzi drzwiami z lewej z workiem
+
+- wejście: Warren z workiem w drzwiach biura z beczką
+- wyjście: beczka dryfuje, Warren trzyma ją za obręcz
+- OK
+
+## 59. beczka — ciąg
+
+- wejście: beczka osiadła, Warren przy niej
+- wyjście: beczka pełna, Warren wraca z pustym wiadrem
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji
