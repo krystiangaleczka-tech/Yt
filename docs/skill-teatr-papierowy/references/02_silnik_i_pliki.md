@@ -112,8 +112,11 @@ s = K.lalka(st, t, "Warren", "wb_warren4", x, h=300, rzad="lalki", y=STOPY, flip
   niż zgięta ręka (inaczej ręka go mija i kontrola układu zgłasza błąd).
 - `rzad(st, t, nazwa, p)` — własny rząd układu (lalka za stołem, w drzwiach, za rowerem): kontrola wie, kto za czym stoi.
 - `mrug(st, s, t, t0)`, `brwi(st, s, t, k)` (dodatnie `k` unosi brwi), `gwiazdki(...)`.
-- `podpis(w, t, "Rose Blumkin", x, y, t0, dur)` — tabliczka na nitce **w przestrzeni ekranu** (nie świata): przy jeździe
-  kamery licz `x` z położenia kamery.
+- `podpis(w, t, "Rose Blumkin", x, y, t0, dur)` — tabliczka na nitce w punkcie **świata** `(x, y)` na planie
+  `P.rekwizyty + 0.02` (bliżej kamery niż lalki, więc przy jeździe i zbliżeniu przesuwa się mocniej niż lalka);
+  silnik dosuwa ją do kadru (`scena._w_kadrze`), żeby nie wystawała za krawędź. Zjeżdża przez 0,9 s od `t0`, po `dur` s
+  odjeżdża w górę (0,6 s). Żeby wisiała nad lalką albo zwierzęciem, sprawdź położenie na arkuszu — `x` lalki nie daje
+  tego samego `x` na ekranie.
 - `koniec(st, w, t, extra=ŚWIATŁO_MIEJSCA)` — zawsze ostatnia linia funkcji ujęcia: światło miejsca i zawieszki.
 
 ### `render.py`

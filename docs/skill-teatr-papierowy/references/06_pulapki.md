@@ -21,7 +21,7 @@ Każdy wiersz to błąd z tego filmu (akty 1–3) i sposób, który go usunął.
 | Chłopiec na rowerze znika za stosem gazet | zła kolejność rzędów | stos za rowerem (`P_PO_STOS < P_PO_ROWER`), rower za bohaterem; kamera przesunięta, żeby nic go nie zakrywało |
 | Postać tła ucięta krawędzią kadru | stoi przy brzegu planu | przesuń postać albo plan kamery (drukarz x 200, plan B x 740) |
 | Worek w połowie za rampą | rzecz na ziemi na planie lalek, `y` > 690 | podnieś albo daj na plan przed rampą (albo świadomie — wpisz w odstępstwa) |
-| Tabliczka „ucieka” z kadru przy jeździe | `podpis` jest w przestrzeni ekranu, a liczyłeś go w świecie | licz `x` z położenia kamery w chwili gagu |
+| Tabliczka „ucieka” z kadru przy jeździe albo wisi daleko od tego, kto „mówi” | `podpis` stoi w świecie na planie bliższym niż lalki (paralaksa), a zjeżdża 0,9 s | `x` z położenia kamery w chwili gagu i z arkusza; `t0` tak, żeby była na dole, póki postać/zwierzę jest w kadrze („woof.” nad biegnącym psem: `t0 = po_kw − 0,3`) |
 | Pusta krawędź kadru (góra) | dekoracja węższa/niższa niż plan kamery | ściana i podłoga szersze niż najszerszy plan; `render.py kontrola` |
 
 ## Ruch i czas
