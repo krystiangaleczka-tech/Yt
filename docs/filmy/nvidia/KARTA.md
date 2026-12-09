@@ -145,7 +145,7 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 
 - Dekoracji na każde 2 minuty: **≥ 7** (limit ≥ 4) · każda lokacja ma własną paletę i własne wnętrze · ta sama dekoracja stoi najwyżej ok. 28 s pod rząd · ZERO arkuszy/mebli z poprzednich filmów (Wytyczne 1.33).
 
-## 6. Kontrole i produkcja (stan na 9.12.2026 — v3.1 rozbity szablon otwarcia 1–20 + 69/69 unikalnych długości)
+## 6. Kontrole i produkcja (stan na 9.12.2026 — v3.2 zero szpar na stołach, większe obiekty, naprawa cache tekstur na_zywo i 22 markery reżysera)
 
 | Kontrola | Narzędzie | Wynik |
 |---|---|---|
@@ -154,13 +154,13 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 | Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z `431` kwestiami innych filmów kanału |
 | Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · `29` dekoracji w filmie, min. `7`, śr. `10,8` w oknie 120 s, maks. `27,3 s` (`sc_nasdaq99` od `3:08.9`) |
 | Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, +22 nowe rekwizyty w v3, `jensen_mlody_o`, 3 nowe wielowarstwowe dekoracje `dennys_zewn`, `nasdaq_parkiet`, `autostrada_cuda`) |
-| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (`PRZEMIANY` dla `hak_pytanie`, `dennys_wyjscie`, `valentine_grozba`, `alex_prad`, `tatuaz_placz`) |
+| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (`PRZEMIANY` dla `hak_pytanie`, `dennys_wyjscie`, `valentine_grozba`, `tokio_ratunek`, `alex_prad`, `tatuaz_placz`) |
 | Układ sceny (dłonie/meble) | `SZKIC=1 output/nvidia/kontrola_ukladu.py --krok 3` | **0 błędów** we wszystkich sprawdzonych klatkach (`krok 3`) |
 | Test „końca świata” | `SZKIC=1 output/nvidia/render.py kontrola` | **69/69 OK**, **0 pustek** (0 px magenty) |
 | Kontrola ruchu | `PROCESY=3 output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** na 69/69 ujęciach (`pierwsza zmiana ≤ 0,5 s`, wyrównane ćwiartki) |
-| Arkusze v3.1, pełne klatki i reżyseria indywidualna | Wizualna kontrola arkusza otwarcia `1..6` (`ark_v31_open`), 4 arkuszy v3 i pełnych klatek `1280×720` | 38 ujęć napisanych indywidualnie od nowa; otwarcie `1..6` ustawione pod `WYCINEK` (`nv1_mlot @ 0,9 s`, `ikos_sejf @ 2,2 s`); naprawiono odbicie napisów przy `napis=True` (`_nv_tekst` w `rek_img`), centrowanie wiatraka nad `kWh` i kolizje lamp/zawieszek |
-| Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`444,0 s` oba, rev. `632`); w scenach `POWAGA` zero gagów i komicznych akcentów |
-| Studio i podgląd na żywo | `studio_film.py` + `kontrola_filmu.py nvidia --studio --podglad` | Projekt `prj_3e463b82f9a14a0e`, oś 69 ujęć (`444,0 s`), klatki v1 wysłane (rew. `629`), ciągłość `0/0/0`, podgląd WebGL `na_zywo.py` **69/69** (`wersja 31`), wszystkie ujęcia się rysują |
+| Arkusze v3.2, pełne klatki i 22 markery reżysera | Wizualna kontrola pełnych klatek `1280×720` + weryfikacja WebGL `1527` wycinków (`659/659` PNG) | W `output/nvidia/na_zywo.py` `_HASH` zmieniony na `WeakKeyDictionary` z kontrolą proporcji i bezwarunkowym `_HASH.clear()` w `przeladuj()`, co wyeliminowało podmienianie/rozciąganie i odbijanie tekstur w Studio WebGL (`0` błędnych proporcji na `1527` wycinkach, `659/659` PNG na dysku); `uklad.py` (`POWIERZCHNIE` `v=17/15`) + `uklad_nv.py` (`K.na_blacie`, `K.blat_y`, `_dol_rek`) usunęły szpary nad blatami w 69 ujęciach i powiększyły obiekty stołowe (+20–35 %); wdrożone i sprawdzone na klatkach `1280×720` wszystkie 22 markery i 3 uwagi reżysera (m.in. 3-etapowa choreografia `tokio_ratunek` z rzutem czeku, drżeniem i upadkiem, wyrzut kart i łyk kawy w `dennys_tabliczka`, żywe lampy zielona/fioletowa poza napisem w `sc_nasdaq99`, ostre `licznik_prad` `kWh`, wyrównane do kabli `pad_saturn`, `odmowa_powod` z `lustro=True` bez odbitego `BUMPGATE $196M`, ostre tabliczki/tablice `blur=0`, `helm_piksel`) |
+| Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`444,0 s` oba); w scenach `POWAGA` zero gagów i komicznych akcentów |
+| Studio i podgląd na żywo | `studio_film.py` + `kontrola_filmu.py nvidia --studio --podglad` | Projekt `prj_3e463b82f9a14a0e`, oś 69 ujęć (`444,0 s`), klatki v1 wysłane (rew. `777`), ciągłość `0/0/0`, podgląd WebGL `na_zywo.py` **69/69** (`wersja 1`, `0/1527` rozjazdów tekstur), `kontrola_filmu.py --studio --podglad` `[OK]` poza lektorem PC |
 
 ## 7. Pakiet dla reżysera (lektor + render końcowy)
 

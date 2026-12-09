@@ -84,12 +84,11 @@ def s_bump_dym(st, w, t, T):
     kam(st, t, 43, CX, CY + 6, lerp(1.06, 1.14, pr(t, 0, T)), pf=P.rekwizyty, drg=3.0)
     K.mebel(st, t, "stol_b", "biurko_lab", 640, h=180)
     for idx, lx in enumerate((480, 640, 800)):
-        st.put(J.rek("laptop_dym"), lx, STOPY - 180, P.rekwizyty - 0.01, h=78, anchor=(0.5, 1.0),
-               shadow=(3, 4, 6, 0.35), z=0.05)
-        plomien(st, t, lx, STOPY - 214, h=52, seed=81 + idx)
-        dym(st, t, lx, STOPY - 255, skala=1.05, seed=81 + idx)
+        _, by, p_b = K.na_blacie(st, t, f"lap_bd_{idx}", "laptop_dym", "stol_b", lx, h=106)
+        plomien(st, t, lx, by - 50, p=p_b + 0.003, h=58, seed=81 + idx)
+        dym(st, t, lx, by - 96, p=p_b + 0.002, skala=1.05, seed=81 + idx)
         if t < 1.2 + idx * 0.4:
-            iskry(st, t, 0.35 + idx * 0.35, lx, STOPY - 230, seed=85 + idx, col=(1.0, 0.7, 0.35))
+            iskry(st, t, 0.35 + idx * 0.35, lx, by - 65, p=p_b + 0.004, seed=85 + idx, col=(1.0, 0.7, 0.35))
     zawieszka_czas(st, t, "July 2008 · Bumpgate", t0=0.0, trwanie=2.8, x=290)
     swiatlo(st, w, t)
 
@@ -183,8 +182,7 @@ def s_powrot_2009(st, w, t, T):
     sc_toronto09(st, t)
     kam(st, t, 48, CX, CY + 6, lerp(1.06, 1.16, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_t2", "biurko_lab", 660, h=180)
-    st.put(J.rek("monitor_crt", tekst="FREE GPU?"), 690, STOPY - 180, P.rekwizyty - 0.01, h=118, anchor=(0.5, 1.0),
-           shadow=(4, 5, 6, 0.35), z=0.05)
+    K.na_blacie(st, t, "mon_p09", "monitor_crt", "biurko_t2", 690, h=148, tekst="FREE GPU?", blur=0)
     t_e = sl("powrot_2009", "email")
     hx = lerp(240, 510, ease_out(pr(t, 0.0, 0.48)))
     szk = K.lalka(st, t, "hinton", "hinton", hx, h=320, flip=1, przod=22 + math.sin(t * 14) * 14, tyl=-8)
@@ -207,8 +205,7 @@ def s_hinton_cytat(st, w, t, T):
     sc_toronto09(st, t)
     kam(st, t, 49, 635, CY + 6, lerp(1.36, 1.50, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_t2", "biurko_lab", 660, h=180)
-    st.put(J.rek("monitor_crt", tekst="1,000 BUYERS"), 690, STOPY - 180, P.rekwizyty - 0.01, h=132,
-           anchor=(0.5, 1.0), shadow=(4, 5, 6, 0.35), z=0.08)
+    K.na_blacie(st, t, "mon_hc", "monitor_crt", "biurko_t2", 690, h=158, tekst="1,000 BUYERS", blur=0, z=0.08)
     szk = K.lalka(st, t, "hinton", "hinton", 510, h=320, flip=1, przod=30 + math.sin(t * 5) * 10, tyl=-6)
     mrug(st, szk, t, 2.0)
     # migające miniaturowe zielone ikony GPU w obu szkłach okularów Hintona
@@ -231,10 +228,8 @@ def s_odmowa_powod(st, w, t, T):
     drg = 12.0 * max(0.0, 1.0 - abs(t - t_no) * 4.0) if t >= t_no else 0.0
     kam(st, t, 50, CX, CY + 10, lerp(1.18, 1.28, pr(t, 0, T)), pf=P.rekwizyty, drg=drg)
     K.mebel(st, t, "biurko_odm", "biurko_lab", 640, h=180)
-    st.put(J.rek("sterta_rachunkow"), 495, STOPY - 180, P.rekwizyty - 0.01, h=110, anchor=(0.5, 1.0),
-           shadow=(4, 5, 6, 0.38), z=0.06)
-    st.put(J.rek("sterta_rachunkow"), 790, STOPY - 180, P.rekwizyty - 0.01, h=120, anchor=(0.5, 1.0),
-           sx=-1.0, shadow=(4, 5, 6, 0.38), z=0.06)
+    K.na_blacie(st, t, "rach_l", "sterta_rachunkow", "biurko_odm", 495, h=142, blur=0, z=0.06)
+    K.na_blacie(st, t, "rach_r", "sterta_rachunkow", "biurko_odm", 790, h=150, lustro=True, sx=1.0, blur=0, z=0.06)
     if t < t_no:
         k = ease_out(pr(t, 0.0, min(t_no, 1.1)))
         st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), lerp(-140, 640, k), 385, P.rekwizyty + 0.01, h=86,
@@ -254,8 +249,7 @@ def s_hinton_studenci(st, w, t, T):
     sc_toronto09(st, t)
     kam(st, t, 51, CX, CY + 6, lerp(1.04, 1.12, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_t3", "biurko_lab", 470, h=180)
-    st.put(J.rek("koperta_gpu", tekst="NO"), 510, STOPY - 180, P.rekwizyty, h=58, anchor=(0.5, 1.0), rot=-8,
-           shadow=(3, 4, 5, 0.35), z=0.1)
+    K.na_blacie(st, t, "kop_no", "koperta_gpu", "biurko_t3", 510, h=86, tekst="NO", rot=-8, blur=0, z=0.1)
     sh = K.lalka(st, t, "hinton", "hinton", 380, h=318, flip=1, przod=38 + math.sin(t * 4) * 10, tyl=28)
     mrug(st, sh, t, 1.6)
     k_in = ease_out(pr(t, 0.3, 1.8))
@@ -277,17 +271,16 @@ def s_alex_zakup(st, w, t, T):
     sa = K.lalka(st, t, "alex", "alex", 520, h=314, flip=1,
                  przod=44 + math.sin(t * 10) * 16, tyl=12)
     mrug(st, sa, t, 2.0)
-    st.put(J.rek("obudowa_pc"), 735, STOPY - 180, P.rekwizyty - 0.015, h=175, anchor=(0.5, 1.0),
-           shadow=(5, 7, 9, 0.42), z=0.05)
-    for idx, dy in enumerate((-48, 8)):
+    _, by, p_b = K.na_blacie(st, t, "pc_zak", "obudowa_pc", "biurko_a", 735, h=205, shadow=(5, 7, 9, 0.42))
+    for idx, dy in enumerate((-120, -56)):
         k_c = back(pr(t, 0.1 + idx * 0.45, max(0.85, t_g) + idx * 0.45), 1.3)
-        st.put(J.rek("karta_zielona", tekst="GTX 580"), lerp(885, 725, k_c), lerp(215, STOPY - 255 + dy, k_c),
-               P.rekwizyty + 0.005, h=52, shadow=(3, 4, 6, 0.35), z=0.14 + idx * 0.02)
+        st.put(J.rek("karta_zielona", tekst="GTX 580"), lerp(885, 725, k_c), lerp(215, by + dy, k_c),
+               p_b + 0.005, h=64, anchor=(0.5, 0.5), blur=0, shadow=(3, 4, 6, 0.35), z=0.14 + idx * 0.02)
     on_k = ease_out(pr(t, max(1.4, t_g + 0.7), min(T, t_g + 1.4)))
     if on_k > 0.02:
-        for wy in (STOPY - 295, STOPY - 242):
-            st.put(J.rek("wiatrak_gpu"), 713, wy, P.rekwizyty + 0.01, h=42, rot=t * 720 * on_k, shadow=None, z=0.2)
-        st.put(J.glow(), 735, STOPY - 265, P.rekwizyty + 0.015, w=300, mode="add",
+        for wy in (by - 135, by - 72):
+            st.put(J.rek("wiatrak_gpu"), 713, wy, p_b + 0.006, h=50, anchor=(0.5, 0.5), rot=t * 720 * on_k, shadow=None, z=0.2)
+        st.put(J.glow(), 735, by - 105, p_b + 0.008, w=320, anchor=(0.5, 0.5), mode="add",
                alpha=0.35 * on_k, shadow=None, tint=(0.45, 1.0, 0.55), z=0.25)
     zawieszka_czas(st, t, "Toronto, 2012", t0=0.0, trwanie=2.3, x=280)
     swiatlo(st, w, t)
@@ -302,16 +295,15 @@ def s_alex_prad(st, w, t, T):
     sh_b = math.sin(t * 42) * 3.0
     K.mebel(st, t, "biurko_a", "stolik_sypialnia", 720 + sh_b, h=180)
     K.lalka(st, t, "alex", "alex", 520, h=314, flip=1, przod=36 + math.sin(t * 10) * 10, tyl=-6)
-    st.put(J.rek("obudowa_pc"), 735 + sh_b, STOPY - 180, P.rekwizyty - 0.015, h=175, anchor=(0.5, 1.0),
-           shadow=(5, 7, 9, 0.42), z=0.05)
-    for wy in (STOPY - 295, STOPY - 242):
-        st.put(J.rek("wiatrak_gpu"), 713 + sh_b, wy, P.rekwizyty + 0.005, h=42, rot=t * 960, shadow=None, z=0.14)
-    st.put(J.glow(), 735, STOPY - 265, P.rekwizyty + 0.01, w=340, mode="add",
+    _, by, p_b = K.na_blacie(st, t, "pc_prad", "obudowa_pc", "biurko_a", 735 + sh_b, h=205, shadow=(5, 7, 9, 0.42))
+    for wy in (by - 135, by - 72):
+        st.put(J.rek("wiatrak_gpu"), 711 + sh_b, wy, p_b + 0.004, h=50, anchor=(0.5, 0.5), rot=t * 960, shadow=None, z=0.14)
+    st.put(J.glow(), 735, by - 105, p_b + 0.006, w=340, anchor=(0.5, 0.5), mode="add",
            alpha=0.35 + 0.12 * math.sin(t * 18), shadow=None, tint=(0.45, 1.0, 0.55), z=0.16)
-    dym(st, t, 735, STOPY - 355, skala=1.2, seed=99)
-    st.put(J.rek("licznik_prad"), 985, 290, P.rekwizyty, h=106, anchor=(0.5, 0.5),
-           shadow=(4, 5, 6, 0.35), z=0.2)
-    st.put(J.rek("wiatrak_gpu"), 985, 278, P.rekwizyty + 0.005, h=44, anchor=(0.5, 0.5),
+    dym(st, t, 735, by - 195, p=p_b + 0.002, skala=1.2, seed=99)
+    st.put(J.rek("licznik_prad"), 985, 282, P.rekwizyty, h=138, anchor=(0.5, 0.5),
+           blur=0, shadow=(4, 5, 6, 0.35), z=0.2)
+    st.put(J.rek("wiatrak_gpu"), 985, 265, P.rekwizyty + 0.005, h=54, anchor=(0.5, 0.5),
            rot=t * 980, shadow=None, z=0.22)
     tx = lerp(1240, 1020, ease_out(pr(t, max(0.3, t_p - 0.6), t_p + 0.5)))
     szk_t = K.lalka(st, t, "tata", "tata_o" if t > t_p + 0.3 else "tata", tx, h=316, flip=-1, przod=54, tyl=-6)
@@ -329,7 +321,7 @@ def s_alex_cuda(st, w, t, T):
         lane_x = CX + ((idx - 2.5) * lerp(28, 120, kf * kf))
         st.put(J.rek("karta_zielona", tekst=""), lane_x, lerp(342, STOPY - 24, kf * kf),
                P.rekwizyty + 0.015, h=max(16.0, lerp(18, 66, kf * kf)), shadow=(3, 5, 7, 0.35), z=0.22)
-    tabliczka_akcent(st, "CUDA · DEEP LEARNING", CX, 165, styl="zielony", h=58, z=0.35)
+    tabliczka_akcent(st, "CUDA · DEEP LEARNING", CX, 218, styl="zielony", h=58, z=0.35)
     swiatlo(st, w, t)
 
 
@@ -385,10 +377,10 @@ def s_dally_cytat(st, w, t, T):
     for idx in range(4):
         k_c = back(pr(t, idx * 0.12, 0.42 + idx * 0.14), 1.2)
         st.put(J.rek("karta_zielona", tekst="CUDA READY"), lerp(1280, 620 + idx * 120, k_c), 565 - (idx % 2) * 32,
-               P.rekwizyty, h=82, shadow=(4, 5, 7, 0.38), z=0.15 + idx * 0.01)
+               P.rekwizyty, h=96, blur=0, shadow=(4, 5, 7, 0.38), z=0.15 + idx * 0.01)
     # duży zegar historii z obracającą się wskazówką
     zx, zy = 875, 295
-    st.put(J.rek("zegar_historia"), zx, zy, P.rekwizyty + 0.01, h=145, shadow=(4, 6, 8, 0.38), z=0.25)
+    st.put(J.rek("zegar_historia"), zx, zy, P.rekwizyty + 0.01, h=165, blur=0, shadow=(4, 6, 8, 0.38), z=0.25)
     ang = math.radians(lerp(-90, 270, ease_out(pr(t, max(0.3, t_10 - 0.2), t_10 + 0.65))))
     st.line([(zx, zy), (zx + 46 * math.cos(ang), zy + 46 * math.sin(ang))], P.rekwizyty + 0.02,
             width=5, color=J.CZERWIEN, z=0.28)
@@ -437,10 +429,12 @@ def s_dgx_niesie(st, w, t, T):
     sj = K.lalka(st, t, "jensen", "jensen", jx, h=320, flip=1, hop=abs(math.sin(t * 7)) * 7 * (1 if t < 2.2 else 0),
                  przod=46, tyl=36)
     mrug(st, sj, t, 2.8)
-    sx = lerp(jx + 115, 700, ease_out(pr(t, 1.8, 2.6)))
-    sy = lerp(475, STOPY - 180, ease_out(pr(t, 1.8, 2.6)))
-    st.put(J.rek("skrzynia_dgx", tekst="DGX-1"), sx, sy, P.rekwizyty + 0.01, h=112, anchor=(0.5, 1.0),
-           shadow=(4, 6, 8, 0.4), z=0.25)
+    by, p_b = K.blat_y(st, t, "stol_oai")
+    k_put = ease_out(pr(t, 1.8, 2.6))
+    sx = lerp(jx + 115, 700, k_put)
+    sy = lerp(475, by, k_put)
+    st.put(J.rek("skrzynia_dgx", tekst="DGX-1"), sx, sy, p_b, h=142,
+           anchor=(0.5, K._dol_rek("skrzynia_dgx")), blur=0, shadow=(4, 6, 8, 0.4), z=0.25)
     zawieszka_czas(st, t, "San Francisco, 2016 · OpenAI", t0=0.0, trwanie=3.0, x=350)
     swiatlo(st, w, t)
 
@@ -454,8 +448,7 @@ def s_dgx_ilya(st, w, t, T):
     ix = lerp(1180, 920, ease_out(pr(t, 0.0, 1.2)))
     si = K.lalka(st, t, "ilya", "ilya", ix, h=314, flip=-1, przod=48, tyl=-6)
     mrug(st, si, t, 1.8)
-    st.put(J.rek("skrzynia_dgx", tekst="DGX-1"), 700, STOPY - 180, P.rekwizyty + 0.01, h=114, anchor=(0.5, 1.0),
-           shadow=(4, 6, 8, 0.4), z=0.25)
+    K.na_blacie(st, t, "dgx_il", "skrzynia_dgx", "stol_oai", 700, h=144, tekst="DGX-1", blur=0, z=0.25)
     t_r = sl("dgx_ilya", "refused")
     if t < t_r + 1.0:
         al = max(0.0, 0.85 * (1.0 - pr(t, t_r, t_r + 1.0)))
@@ -474,10 +467,9 @@ def s_dgx_podpis(st, w, t, T):
     szk = K.lalka(st, t, "jensen", "jensen", 480, h=320, flip=1, przod=54 + math.sin(t * 14) * 10, tyl=-6)
     K.lalka(st, t, "ilya", "ilya", 920, h=314, flip=-1, przod=24, tyl=-6)
     K.rzecz_w_dloni(st, t, "flam_dgx", "flamaster", szk, h=32, rot=-12)
-    st.put(J.rek("skrzynia_dgx", tekst="DGX-1"), 700, STOPY - 180, P.rekwizyty + 0.01, h=140, anchor=(0.5, 1.0),
-           shadow=(4, 6, 8, 0.4), z=0.25)
+    K.na_blacie(st, t, "dgx_pod", "skrzynia_dgx", "stol_oai", 700, h=166, tekst="DGX-1", blur=0, z=0.25)
     k_sig = back(pr(t, 0.0, 0.48), 1.2)
-    tabliczka_akcent(st, "TO THE FUTURE OF COMPUTING", 700, lerp(-80, 290, k_sig), styl="zielony", h=52, z=0.4)
+    tabliczka_akcent(st, "TO THE FUTURE OF COMPUTING", 700, lerp(-80, 290, k_sig), styl="zielony", h=56, z=0.4)
     st.put(J.glow(J.NEON_ZIEL, 420), 700, 440, P.rekwizyty + 0.03, h=max(24.0, 380 * ease_out(pr(t, 0.0, 0.6))),
            mode="add", alpha=0.38, shadow=None, z=0.45)
     swiatlo(st, w, t)
@@ -536,17 +528,61 @@ def s_splity_480(st, w, t, T):
 
 
 def s_dennys_tabliczka(st, w, t, T):
-    """Dzienna loża Denny's 2023 przy palmach · paruje dzbanek kawy · zjeżdża mosiężna plakietka $1 TRILLION BOOTH."""
+    """Dzienna loża Denny's 2023 przy palmach · kawa blisko Jensena · rzut kart w tył za kadr i łyk kawy pod tabliczką."""
     sc_dennys93(st, t, dzien=True)
     kam(st, t, 65, CX, CY + 6, lerp(1.04, 1.12, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "stolik_d23", "blat_diner", 640, h=176)
-    st.put(J.rek("dzbanek"), 640, STOPY - 176, P.rekwizyty, h=72, anchor=(0.5, 1.0), shadow=(3, 4, 5, 0.35), z=0.1)
-    para(st, t, 640, STOPY - 248, P.rekwizyty, n=5, wys=85, szer=16, seed=120)
-    sj = K.lalka(st, t, "jensen", "jensen", 440, h=318, flip=1, przod=44, tyl=-6)
+    by, p_b = K.blat_y(st, t, "stolik_d23")
+    # fazy ruchu Jensena: trzyma karty -> odmach do tyłu i rzut (3.1..3.75) -> sięga po kawę (3.75..4.35) -> pije (4.35..7.2)
+    if t < 3.10:
+        j_przod = 44 + math.sin(t * 4) * 5
+        j_lean = 0.0
+    elif t < 3.75:
+        kt = pr(t, 3.10, 3.60)
+        j_przod = lerp(44, -110, math.sin(kt * math.pi))
+        j_lean = -8 * math.sin(kt * math.pi)
+    elif t < 4.35:
+        kr = ease_out(pr(t, 3.75, 4.35))
+        j_przod = (lerp(420, 535, kr), lerp(485, by - 44, kr))
+        j_lean = 4 * kr
+    elif t < 5.35:
+        kl = ease_out(pr(t, 4.35, 5.20))
+        j_przod = (lerp(535, 488, kl), lerp(by - 44, 466, kl))
+        j_lean = lerp(4, -6, kl)
+    elif t < 6.45:
+        j_przod = (488, 466 + math.sin((t - 5.35) * 6) * 4)
+        j_lean = -6.0
+    else:
+        kd = ease_out(pr(t, 6.45, 7.35))
+        j_przod = (lerp(488, 535, kd), lerp(466, by - 44, kd))
+        j_lean = lerp(-6, 0, kd)
+    sj = K.lalka(st, t, "jensen", "jensen", 440, h=318, flip=1, lean=j_lean, przod=j_przod, tyl=-6)
     mrug(st, sj, t, 1.6)
+    # 3 karty NVDA w dłoni -> wyrzucone w tył poza lewy brzeg kadru
+    if t < 3.10:
+        K.rzecz_w_dloni(st, t, "karty_d", "bilet_ipo", sj, h=64, tekst="NVDA", rot=-12)
+        hx, hy = sj["przod"]["dlon"]
+        for off_r, dx_c in ((8, 6), (22, 12)):
+            st.put(J.rek("bilet_ipo", tekst="NVDA"), hx + dx_c, hy - 3, sj["p"], h=64,
+                   anchor=(0.5, 0.5), rot=off_r, blur=0, shadow=(2, 3, 4, 0.3), z=0.07)
+    elif t < 3.95:
+        kt = pr(t, 3.10, 3.78)
+        for ci in range(3):
+            kx = lerp(415, -210 - ci * 45, kt)
+            ky = lerp(445, 195 + ci * 28, kt) - math.sin(kt * math.pi) * 85
+            st.put(J.rek("bilet_ipo", tekst="NVDA"), kx, ky, sj["p"] + 0.01, h=64, anchor=(0.5, 0.5),
+                   rot=-360 * kt - ci * 25, blur=0, shadow=(2, 3, 5, 0.32), z=0.12 + ci * 0.01)
+    # kawa przysunięta blisko Jensena na stole (zero szpary) -> do ręki i łyk
+    if t < 4.35:
+        K.na_blacie(st, t, "dzbanek_tab", "dzbanek", "stolik_d23", 535, h=98)
+        para(st, t, 535, by - 92, p_b + 0.002, n=5, wys=85, szer=16, seed=120)
+    else:
+        rot_k = -28.0 * pr(t, 4.45, 5.20) if t < 6.45 else lerp(-28.0, 0.0, pr(t, 6.45, 7.20))
+        hx_k, hy_k = K.rzecz_w_dloni(st, t, "kawa_j", "dzbanek", sj, h=92, chwyt=(0.82, 0.45), rot=rot_k)
+        para(st, t, hx_k - 18, hy_k - 42, sj["p"] + 0.01, n=4, wys=70, szer=12, seed=120)
     k_pl = back(pr(t, 0.3, 1.4), 1.3)
-    st.put(J.rek("plakietka"), 640, lerp(-110, 235, k_pl), P.rekwizyty + 0.01, h=110,
-           rot=math.sin(t * 2.5) * 2.0, shadow=(4, 6, 8, 0.4), z=0.35)
+    st.put(J.rek("plakietka"), 640, lerp(-110, 235, k_pl), P.rekwizyty + 0.01, h=118,
+           rot=math.sin(t * 2.5) * 2.0, blur=0, shadow=(4, 6, 8, 0.4), z=0.35)
     zawieszka_czas(st, t, "East San Jose, 2023", t0=0.0, trwanie=2.5, x=280)
     swiatlo(st, w, t)
 
@@ -559,11 +595,11 @@ def s_klamra_koniec(st, w, t, T):
     k_in = ease_out(pr(t, 0.0, 0.65))
     y_stol = lerp(STOPY + 190, STOPY, k_in)
     K.mebel(st, t, "stol_fin", "biurko_lab", 640, h=176, y=y_stol)
-    st.put(J.rek("gablota_plakietka", tekst="2009: NO"), lerp(140, 505, k_in), y_stol - 176, P.rekwizyty, h=132,
-           anchor=(0.5, 1.0), rot=-3, shadow=(4, 5, 6, 0.38), z=0.15)
-    st.put(J.rek("skrzynia_dgx", tekst="AI ERA"), lerp(1140, 770, k_in), y_stol - 176, P.rekwizyty + 0.01, h=136,
-           anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.4), z=0.2)
-    st.put(J.glow(J.NEON_ZIEL, 280), 770, STOPY - 225, P.rekwizyty + 0.015, h=300 * k_in + 40, mode="add",
+    K.na_blacie(st, t, "gab_fin", "gablota_plakietka", "stol_fin", lerp(140, 505, k_in), h=156,
+                tekst="2009: NO", rot=-3, blur=0, z=0.15)
+    _, by, p_b = K.na_blacie(st, t, "dgx_fin", "skrzynia_dgx", "stol_fin", lerp(1140, 770, k_in), h=162,
+                             tekst="AI ERA", blur=0, z=0.2)
+    st.put(J.glow(J.NEON_ZIEL, 280), 770, by - 50, p_b + 0.005, h=300 * k_in + 40, mode="add",
            alpha=0.32 + 0.1 * math.sin(t * 4), shadow=None, z=0.25)
     if t < T * 0.45:
         papiery_deszcz(st, t, P.rekwizyty - 0.01, n=8, seed=199)

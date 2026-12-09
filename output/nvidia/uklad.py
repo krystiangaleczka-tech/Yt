@@ -66,10 +66,10 @@ NAZWY_RZEDOW = {"korytarz": "korytarz (za ścianą)", "sciana": "ściana", "drzw
                 "posadzka": "posadzka przed wszystkimi"}
 
 # powierzchnie mebli w układzie arkusza zestaw_bc.MEBLE: nazwa → (u od, u do, v)
-POWIERZCHNIE = {"blat_diner": {"blat": (0, 420, 12)}, "biurko_mahon": {"blat": (0, 480, 10)},
-                "stol_shoji": {"blat": (0, 460, 10)}, "biurko_lab": {"blat": (0, 460, 10)},
-                "podium_targi": {"blat": (0, 380, 10)}, "stolik_sypialnia": {"blat": (0, 420, 10)},
-                "stol_openai": {"blat": (0, 520, 10)}}
+POWIERZCHNIE = {"blat_diner": {"blat": (0, 420, 17)}, "biurko_mahon": {"blat": (0, 480, 15)},
+                "stol_shoji": {"blat": (0, 460, 15)}, "biurko_lab": {"blat": (0, 460, 15)},
+                "podium_targi": {"blat": (0, 380, 15)}, "stolik_sypialnia": {"blat": (0, 420, 15)},
+                "stol_openai": {"blat": (0, 520, 15)}}
 
 LOKIEC_V = 120  # staw łokciowy na arkuszu ramienia (bark v = 26, dłoń v = 232): ramię 94, przedramię 112
 R_DLONI = 19  # promień dłoni na arkuszu ramienia (elipsa 15 × 19 wokół (56, 230))

@@ -21,6 +21,7 @@ import sys
 import threading
 import time
 import traceback
+import weakref
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -51,7 +52,7 @@ PAMIEC = DANE / "ujecia"
 LEKTOR = HERE / "lektor_en"
 GOTOWE = {}
 LOCK = threading.RLock()
-_HASH = {}  # id(Sprite), poziom mipmapy → (plik PNG, rozmiar)
+_HASH = weakref.WeakKeyDictionary()  # Sprite -> {lvl: (plik PNG, rozmiar)}
 
 
 def r3(v):
@@ -59,8 +60,8 @@ def r3(v):
 
 
 def _plik_wycinka(spr, lvl):
-    key = (id(spr), lvl)
-    if key not in _HASH:
+    by_lvl = _HASH.setdefault(spr, {})
+    if lvl not in by_lvl:
         mip = spr.mips[lvl]
         h = hashlib.sha1(mip.tobytes() + repr(mip.size).encode()).hexdigest()[:16]
         out = WYCINKI / f"{h}.png"
@@ -71,8 +72,11 @@ def _plik_wycinka(spr, lvl):
             tmp = out.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_bytes(buf.getvalue())
             tmp.replace(out)
-        _HASH[key] = (out.name, mip.size)
-    return _HASH[key]
+        assert abs((spr.w / max(1, spr.h)) / (mip.size[0] / max(1, mip.size[1])) - 1.0) < 0.12, (
+            f"Zła proporcja wycinka {spr.name}: {spr.w}x{spr.h} vs {mip.size}"
+        )
+        by_lvl[lvl] = (out.name, mip.size)
+    return by_lvl[lvl]
 
 
 def eksport(i):
@@ -203,8 +207,7 @@ def przeladuj(zmienione):
                 if m in sys.modules:
                     importlib.reload(sys.modules[m])
             render = sys.modules["render"]
-            if {"zestaw", "zestaw_nv", "papier"} & set(zmienione):
-                _HASH.clear()
+            _HASH.clear()
             STAN.update(kod=STAN["kod"] + 1, stan="gotowe", blad="", moduly=sorted(zmienione), podpis=podpis())
             biezace = render.ODN[STAN["numer"] - 1]
             ujecie(biezace)  # ujęcie z osobnej strony liczy się od razu, reszta na żądanie i w tle

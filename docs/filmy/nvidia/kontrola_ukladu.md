@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o firmie NVIDIA
 
-Ujęć: 16, błędów razem: 0.
+Ujęć: 17, błędów razem: 0.
 
 # d00_11 hak_pytanie — 20 klatek (co 3.) — błędów: 0
 
@@ -36,7 +36,8 @@ Ujęć: 16, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| czek_tok: w dłoni | 0 / 7 | 0 |  |
+| czek_tok: w dłoni | 0 / 3 | 0 |  |
+| czek_j: w dłoni | 0 / 27 | 0 |  |
 
 
 # d01_16 ikos_wyscig — 23 klatek (co 3.) — błędów: 0
@@ -115,4 +116,13 @@ Ujęć: 16, błędów razem: 0.
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | igla_t: w dłoni | 0 / 21 | 0 |  |
+
+
+# d04_14 dennys_tabliczka — 31 klatek (co 3.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| karty_d: w dłoni | 0 / 13 | 0 |  |
+| jensen: dłoń (przednia) sięga celu | 0 / 16 | 0 |  |
+| kawa_j: w dłoni | 0 / 13 | 0 |  |
 

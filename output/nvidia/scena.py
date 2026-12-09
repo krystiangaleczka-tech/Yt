@@ -167,7 +167,7 @@ def zawieszka_czas(st, t, tekst, t0=0.0, trwanie=2.8, x=280, y=92):
     spr = Z0.tag(tekst, 34)
     p = P.rekwizyty + 0.02
     x_, y_ = _w_kadrze(st, x, y, p, spr.w * 46 / spr.h, wys=46)
-    Z0.hang(st, spr, x_, y_, p, k, t, 90 + len(tekst), drop=420, sway=1.5, h=46, shadow=(4, 6, 6, 0.4))
+    Z0.hang(st, spr, x_, y_, p, k, t, 90 + len(tekst), drop=420, sway=1.5, h=46, shadow=(4, 6, 6, 0.4), blur=0)
 
 
 def podpis(st, t, tekst, x, y, t0=0.4, trwanie=2.4):
@@ -186,14 +186,14 @@ def okrzyk(st, t, tekst, x, y, t0, trwanie=1.6, styl="czerwony"):
     spr = _tag_czerwony(tekst) if styl == "czerwony" else (_tag_zielony(tekst) if styl == "zielony" else Z0.tag(tekst, 36))
     p = P.rekwizyty + 0.025
     x_, y_ = _w_kadrze(st, x, y, p, spr.w * 48 / spr.h, wys=48)
-    Z0.hang(st, spr, x_, y_, p, k, t, 140 + len(tekst), drop=360, sway=1.8, h=48, shadow=(4, 6, 6, 0.45))
+    Z0.hang(st, spr, x_, y_, p, k, t, 140 + len(tekst), drop=360, sway=1.8, h=48, shadow=(4, 6, 6, 0.45), blur=0)
 
 
 def tabliczka_akcent(st, tekst, x, y, styl="zielony", h=56, rot=0.0, p=None, z=0.35):
     """Stała papierowa tabliczka na obiekcie lub wykresie (zero plastikowego HUD)."""
     spr = _tag_zielony(tekst) if styl == "zielony" else (_tag_czerwony(tekst) if styl == "czerwony" else Z0.tag(tekst, 36))
     st.put(spr, x, y, P.rekwizyty + 0.01 if p is None else p, h=h, anchor=(0.5, 0.5), rot=rot,
-           shadow=(4, 6, 6, 0.4), z=z)
+           shadow=(4, 6, 6, 0.4), blur=0, z=z)
 
 
 def zegar_na_nitce(st, t, x=1040, y=130, napis="30 DAYS", zjazd=1.0):
@@ -201,7 +201,7 @@ def zegar_na_nitce(st, t, x=1040, y=130, napis="30 DAYS", zjazd=1.0):
     p = P.rekwizyty + 0.015
     x_, y_ = _w_kadrze(st, x, y, p, 145, wys=86)
     Z0.hang(st, J.rek("zegar_30", tekst=napis), x_, y_, p, zjazd, t, 303, drop=360, sway=1.2, h=86,
-            shadow=(4, 6, 7, 0.42))
+            shadow=(4, 6, 7, 0.42), blur=0)
 
 
 @lru_cache(None)
@@ -332,8 +332,8 @@ def _staw_sciane(st, nazwa, podloze="drewno", rampa_k=1.0):
     rampa(st, rampa_k)
 
 
-def _lampa_i_swiatlo(st, t, x, styl="biuro", kolor=(1.0, 0.86, 0.56), seed=760, alpha=0.28):
-    J.hang(st, J.lampa_nv(styl), x, 58, P.miasto + 0.03, 1.0, t, seed, h=68, drop=240, sway=0.55)
+def _lampa_i_swiatlo(st, t, x, styl="biuro", kolor=(1.0, 0.86, 0.56), seed=760, alpha=0.28, klosz_tint=None):
+    J.hang(st, J.lampa_nv(styl), x, 58, P.miasto + 0.03, 1.0, t, seed, h=68, drop=240, sway=0.55, tint=klosz_tint)
     st.put(J.glow(), x, 118, P.miasto + 0.032, w=420, anchor=(0.5, 0.5), mode="add",
            alpha=alpha, shadow=None, tint=kolor)
 
@@ -403,7 +403,7 @@ def sc_hala12(st, t, napis_tab="AI COMPANY", skresl="GAMING ONLY", postep=1.0):
     st.put(J.tablica_kredowa_nv("hala"), CX, 285, P.wzgorza, h=290, anchor=(0.5, 0.5), shadow=(4, 6, 8, 0.35))
     if napis_tab or skresl:
         spr = _tablica_tekst(napis_tab, skresl, postep > 0.5)
-        st.put(spr, CX, 285, P.wzgorza + 0.004, h=220, anchor=(0.5, 0.5), shadow=None)
+        st.put(spr, CX, 285, P.wzgorza + 0.004, h=220, anchor=(0.5, 0.5), blur=0, shadow=None)
     _lampa_i_swiatlo(st, t, 360, styl="hala", kolor=(0.82, 1.0, 0.86), seed=765, alpha=0.24)
     _lampa_i_swiatlo(st, t, 920, styl="hala", kolor=(0.82, 1.0, 0.86), seed=766, alpha=0.24)
 
@@ -440,12 +440,12 @@ def sc_sequoia93(st, t):
     st.put(J.gory_kalifornia_nv(), 300, oy1 + 10, P.gory, h=200, anchor=(0.5, 1.0), shadow=None)
     st.put(J.chmura_nv(0), 220 + math.sin(t * 0.4) * 14, oy0 + 75, P.gory + 0.002, h=70, shadow=None)
     _staw_sciane(st, "sequoia93", podloze="drewno")
-    # zegar na ścianie po prawej
-    zx, zy = 1045, 220
-    st.put(J.licznik_prad() if False else J.rek("licznik_prad"), zx, zy, P.miasto + 0.02, h=96, anchor=(0.5, 0.5), shadow=(3, 4, 5, 0.3))
+    # zegar na ścianie po prawej (większy i ostry z wyraźnym napisem kWh)
+    zx, zy = 1045, 210
+    st.put(J.rek("licznik_prad"), zx, zy, P.miasto + 0.02, h=142, anchor=(0.5, 0.5), blur=0, shadow=(3, 4, 5, 0.3))
     sek = math.floor(t)
     a = math.radians(sek * 6 - 90)
-    st.line([(zx, zy), (zx + 28 * math.cos(a), zy + 28 * math.sin(a))], P.miasto + 0.022, width=2.2, color=(40, 34, 30))
+    st.line([(zx, zy), (zx + 44 * math.cos(a), zy + 44 * math.sin(a))], P.miasto + 0.022, width=3.0, color=(40, 34, 30))
     _lampa_i_swiatlo(st, t, 760, styl="biuro", kolor=(1.0, 0.9, 0.65), seed=768, alpha=0.25)
 
 
@@ -482,16 +482,16 @@ def sc_tokio96(st, t, swit=False):
 
 
 def sc_nasdaq99(st, t):
-    """Arena targów 3D i parkiet Nasdaq 1999–2000: szmaragdowo-purpurowe strefy, wiszące reflektory, konfetti."""
+    """Arena targów 3D i parkiet Nasdaq 1999–2000: szmaragdowo-purpurowe strefy, wiszące reflektory poza tekstem."""
     _staw_sciane(st, "nasdaq99", podloze="biuro_wykl")
-    _lampa_i_swiatlo(st, t, 360, styl="hala", kolor=(0.52, 1.0, 0.58), seed=771, alpha=0.30)
-    _lampa_i_swiatlo(st, t, 920, styl="hala", kolor=(0.82, 0.56, 1.0), seed=772, alpha=0.30)
+    _lampa_i_swiatlo(st, t, 165, styl="hala", kolor=(0.32, 1.0, 0.45), seed=771, alpha=0.38, klosz_tint=(0.62, 1.0, 0.70))
+    _lampa_i_swiatlo(st, t, 1060, styl="hala", kolor=(0.78, 0.34, 1.0), seed=772, alpha=0.38, klosz_tint=(0.88, 0.62, 1.0))
 
 
 def sc_stanford04(st, t):
     """Sala wykładowa Stanforda 2004: słoneczne okna, osobna zielona tablica kredowa BrookGPU z ramą, podłoga dębowa."""
     _staw_sciane(st, "stanford04", podloze="drewno")
-    st.put(J.tablica_kredowa_nv("stanford"), CX, 285, P.wzgorza, h=290, anchor=(0.5, 0.5), shadow=(4, 6, 8, 0.35))
+    st.put(J.tablica_kredowa_nv("stanford"), CX, 285, P.wzgorza, h=290, anchor=(0.5, 0.5), blur=0, shadow=(4, 6, 8, 0.35))
     _lampa_i_swiatlo(st, t, 460, styl="biuro", kolor=(1.0, 0.92, 0.72), seed=773, alpha=0.20)
 
 

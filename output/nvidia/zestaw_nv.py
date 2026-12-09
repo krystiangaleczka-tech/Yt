@@ -569,7 +569,7 @@ def rek_img(key, tekst="", lustro=False):
         for ang in range(0, 360, 60):
             r = math.radians(ang)
             parts.append((_band((70, 68), (70 + 36 * math.cos(r), 68 + 36 * math.sin(r)), 5), (96, 168, 112)))
-        parts.append(_tekst_m(tekst or "GTX 580", 24, (192, 68), NEON_ZIEL))
+        parts.append(_tekst_m(tekst or "GTX 580", 24, (184, 68), NEON_ZIEL))
     elif key == "trojkat_dx":
         w, h = 320, 280
         parts = [
@@ -660,7 +660,7 @@ def rek_img(key, tekst="", lustro=False):
             (rbox(6, 6, 254, 114), (222, 240, 218), dict(edge=2)),
             (rbox(14, 14, 246, 22), (56, 124, 72)),
             (rbox(14, 98, 246, 106), (56, 124, 72)),
-            _tekst_p(tekst or "$2 MILLION", 28, (130, 60), (28, 82, 44)),
+            _tekst_p(tekst or "$2 MILLION", 32, (130, 60), (28, 82, 44)),
         ]
     elif key == "pudelko":
         col = (118, 62, 148) if ("3dfx" in tekst or "VOODOO" in tekst) else (58, 152, 82)
@@ -692,7 +692,7 @@ def rek_img(key, tekst="", lustro=False):
             (poly([(12, 12), (244, 14), (250, 188), (10, 186)]), (246, 240, 226), dict(edge=3, kind="gnieciony")),
             (ell(204, 146, 28, 26), (138, 104, 72)),  # ślad kubka kawy na serwetce!
             (ell(204, 146, 21, 19), (246, 240, 226)),
-            _tekst_p(tekst or "NVIDIA", 34, (124, 96), SZMARAGD),
+            _tekst_p(tekst or "NVIDIA", 38, (124, 96), SZMARAGD),
         ]
     elif key == "dzbanek":
         w, h = 120, 140
@@ -755,11 +755,12 @@ def rek_img(key, tekst="", lustro=False):
             (poly([(110, 34), (154, 39), (110, 44)]), (220, 226, 234)),
         ]
     elif key == "licznik_prad":
-        w, h = 140, 140
+        w, h = 220, 220
         parts = [
-            (ell(70, 70, 62, 62), (236, 240, 242), dict(edge=2)),
-            (ell(70, 70, 52, 52), (222, 226, 230), dict(edge=1)),
-            _tekst_m("kWh", 18, (70, 102), CZERWIEN),
+            (ell(110, 110, 100, 100), (236, 240, 242), dict(edge=3)),
+            (ell(110, 110, 84, 84), (218, 224, 230), dict(edge=2)),
+            (rbox(56, 134, 164, 182), (244, 246, 248), dict(edge=1)),
+            _tekst_m("kWh", 36, (110, 158), CZERWIEN),
         ]
     elif key == "autko_lab":
         w, h = 160, 90
@@ -874,11 +875,11 @@ def rek_img(key, tekst="", lustro=False):
             parts.append((rbox(28, cy, 102, cy + 14), ZLOTO, dict(edge=1)))
         parts.append(_tekst_m("MARGIN", 16, (65, 130), GRANAT))
     elif key == "zegar_historia":
-        w, h = 190, 190
+        w, h = 220, 220
         parts = [
-            (ell(95, 95, 86, 86), KREM, dict(edge=3)),
-            (ell(95, 95, 72, 72), (222, 216, 198), dict(edge=1)),
-            _tekst_p("+10 YRS", 24, (95, 62), SZMARAGD),
+            (ell(110, 110, 100, 100), KREM, dict(edge=3)),
+            (ell(110, 110, 84, 84), (246, 244, 232), dict(edge=1)),
+            _tekst_m("+10 YRS", 28, (110, 68), (24, 96, 48)),
         ]
     elif key == "krzeslo_puste":
         w, h = 120, 190
@@ -889,11 +890,17 @@ def rek_img(key, tekst="", lustro=False):
             (rbox(18, 168, 102, 182), (44, 48, 56), dict(edge=2)),
         ]
     elif key == "helm_piksel":
-        w, h = 110, 88
+        w, h = 160, 128
         parts = [
-            (rbox(14, 10, 96, 54), (72, 156, 232), dict(edge=2)),
-            (rbox(8, 50, 102, 78), (44, 96, 168), dict(edge=2)),
-            (rbox(32, 34, 78, 62), (238, 226, 126), dict(edge=1)),
+            (rbox(32, 8, 128, 26), (92, 178, 246), dict(edge=2)),
+            (rbox(20, 22, 140, 68), (58, 138, 218), dict(edge=2)),
+            (rbox(12, 62, 148, 112), (42, 92, 162), dict(edge=2)),
+            (rbox(12, 78, 44, 120), (36, 78, 142), dict(edge=2)),
+            (rbox(116, 78, 148, 120), (36, 78, 142), dict(edge=2)),
+            (rbox(28, 46, 132, 58), ZLOTO, dict(edge=1)),
+            (rbox(38, 60, 122, 88), (28, 44, 52), dict(edge=1)),
+            (rbox(44, 66, 80, 82), NEON_ZIEL),
+            (rbox(84, 66, 116, 82), (168, 250, 132)),
         ]
     elif key == "kalendarz_kartka":
         w, h = 120, 140
@@ -922,15 +929,15 @@ def rek_img(key, tekst="", lustro=False):
         parts = [
             (rbox(8, 8, 202, 152), (44, 48, 56), dict(edge=2)),
             (rbox(22, 22, 188, 138), (22, 46, 34), dict(edge=1)),
-            _tekst_m(tekst or "$100", 42, (105, 82), NEON_ZIEL),
+            _tekst_m(tekst or "$100", 48, (105, 82), NEON_ZIEL),
         ]
     elif key == "sterta_rachunkow":
-        w, h = 250, 150
+        w, h = 300, 180
         parts = []
-        for idx, (dx, dy) in enumerate([(-22, 18), (18, 12), (-8, 0), (14, -14), (0, -26)]):
-            parts.append((rbox(50 + dx, 58 + dy, 200 + dx, 124 + dy),
+        for idx, (dx, dy) in enumerate([(-26, 22), (22, 14), (-10, 0), (16, -16), (0, -30)]):
+            parts.append((rbox(58 + dx, 68 + dy, 242 + dx, 148 + dy),
                           GAZETA if idx % 2 == 0 else (244, 212, 206), dict(edge=2)))
-        parts.append(_tekst_m("BUMPGATE $196M", 18, (125, 76), CZERWIEN))
+        parts.append(_tekst_m("BUMPGATE $196M", 26, (150, 92), CZERWIEN))
     elif key == "pudelko_pol":
         w, h = 110, 130
         parts = [
