@@ -213,7 +213,7 @@ def _tablica_tekst(napis, skresl, po):
         d.line([(120, 66), (500, 66)], fill=J.CZERWIEN, width=9)
         J._txt(im, 310, 156, napis, sz=50, fill=(32, 124, 58), serif=True)
     else:
-        J._txt(im, 310, 118, skresl, sz=44, fill=(44, 48, 54), serif=True)
+        J._txt(im, 310, 118, skresl or napis, sz=44, fill=(44, 48, 54), serif=True)
     return Sprite(im, f"nv-tabt-{abs(hash((napis, skresl, po))) % 99999}", rim=0, clean=False, crop=False)
 
 
@@ -520,6 +520,51 @@ def sc_tatuaz17(st, t):
     _staw_sciane(st, "tatuaz17", podloze="drewno")
     for lx, s0 in ((360, 775), (920, 776)):
         _lampa_i_swiatlo(st, t, lx, styl="diner", kolor=(1.0, 0.64, 0.86), seed=s0, alpha=0.28)
+
+
+def sc_dennys_zewn(st, t):
+    """Zewnętrzna fasada nocnego baru Denny's 1993: palmy Kalifornii na P.niebo/P.gory, ciepłe okna i zaparkowane auta."""
+    st.put(J.niebo_nv("noc_kal"), CX, CY, P.niebo, w=2200, anchor=(0.5, 0.5), shadow=None)
+    st.put(J.gory_kalifornia_nv(), CX, 385, P.gory, h=200, anchor=(0.5, 1.0), shadow=None, tint=(0.45, 0.50, 0.68))
+    for px in (250, 1040):
+        st.put(J.palma_nv(), px, 410, P.gory + 0.005, h=270, anchor=(0.5, 1.0),
+               rot=1.4 * math.sin(t * 1.4 + px), tint=(0.38, 0.44, 0.58), shadow=None)
+    st.put(J.ksiezyc_nv(), 1010, 115, P.gory - 0.004, h=84, anchor=(0.5, 0.5), shadow=None)
+    for ox0, oy0, ox1, oy1 in [_okno_prost(o) for o in J.DINER_ZEWN_OKNA]:
+        _plama(st, ox0 - 10, oy0 - 10, ox1 + 10, oy1 + 10, P.gory + 0.01, (246, 186, 98))
+    _staw_sciane(st, "dennys_zewn", podloze="asfalt_noc")
+    st.put(J.auto_retro_nv((74, 102, 134)), 340, STOPY - 6, P.rekwizyty - 0.02, h=110, anchor=(0.5, 1.0),
+           shadow=(5, 7, 9, 0.42), z=0.05)
+    st.put(J.auto_retro_nv((142, 68, 62)), 960, STOPY - 4, P.rekwizyty - 0.02, h=114, anchor=(0.5, 1.0),
+           sx=-1.0, shadow=(5, 7, 9, 0.42), z=0.05)
+    blink = 0.85 + 0.15 * math.sin(t * 9.0)
+    tabliczka_akcent(st, "DENNY'S · 24H", CX, 128, styl="czerwony", h=54, p=P.miasto + 0.025, z=0.35)
+    st.put(J.glow(), CX, 128, P.miasto + 0.03, w=520, anchor=(0.5, 0.5), mode="add",
+           alpha=0.32 * blink, shadow=None, tint=(1.0, 0.72, 0.36))
+
+
+def sc_nasdaq_parkiet(st, t):
+    """Dedykowany parkiet giełdowy Nasdaq 1999: granatowe kolumny, złoty pasek i migające reflektory."""
+    _staw_sciane(st, "nasdaq_parkiet", podloze="drewno")
+    for lx, s0 in ((185, 781), (1095, 782)):
+        _lampa_i_swiatlo(st, t, lx, styl="hala", kolor=(1.0, 0.90, 0.54), seed=s0, alpha=0.28)
+
+
+def sc_autostrada_cuda(st, t, ruch=0.0):
+    """10-pasmowa perspektywiczna autostrada obwodów CUDA (akt III pusta vs akt IV rozświetlona pędem neuronów)."""
+    _staw_sciane(st, "autostrada_cuda", podloze="autostrada")
+    st.put(J.glow(), CX, 200, P.miasto + 0.02, w=680, anchor=(0.5, 0.5), mode="add",
+           alpha=0.18 + 0.24 * ruch, shadow=None, tint=(0.45, 1.0, 0.58))
+    if ruch > 0:
+        for k in range(28):
+            f = (t * (1.25 + 0.3 * (k % 3)) + k * 0.17) % 1.0
+            lane = (k % 9) - 4
+            xx = CX + lane * lerp(22, 108, f * f)
+            yy = lerp(338, STOPY - 26, f * f)
+            ww = lerp(10, 44, f * f)
+            st.put(Z0.prop("kulka"), xx, yy, P.rekwizyty + 0.02, h=ww, anchor=(0.5, 0.5),
+                   alpha=0.88 * ruch, tint=(0.45, 1.0, 0.58) if k % 3 else (1.0, 0.92, 0.45),
+                   shadow=None, z=0.15 + f * 0.2)
 
 
 def swiatlo(st, w, t, dim=1.0, extra=(1.0, 1.0, 1.0)):

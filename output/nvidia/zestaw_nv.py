@@ -111,7 +111,9 @@ def _txt(im, x, y, txt, sz=24, fill=KREM, anchor="mm", stroke=0, sfill=(20, 22, 
 
 def _tekst_p(txt, size, xy, kolor=TUSZ, anchor="mm"):
     """Napis z papieru w czcionce szeryfowej kanału (Baskerville) wycinany w stack()."""
-    return (glyphs(txt, size, FONT_PL, PL_IDX, xy, anchor), kolor, dict(kind="gladki", rough=0.4))
+    fn = glyphs(txt, size, FONT_PL, PL_IDX, xy, anchor)
+    fn._nv_tekst = ("p", txt, size, xy, anchor, kolor)
+    return (fn, kolor, dict(kind="gladki", rough=0.4))
 
 
 def _tekst_m(txt, size, xy, kolor=TUSZ, anchor="mm"):
@@ -119,6 +121,7 @@ def _tekst_m(txt, size, xy, kolor=TUSZ, anchor="mm"):
     def fn(d, s):
         f = _font(size * s, weight=800)
         d.text((xy[0] * s, xy[1] * s), txt, font=f, fill=255, anchor=anchor)
+    fn._nv_tekst = ("m", txt, size, xy, anchor, kolor)
     return (fn, kolor, dict(kind="gladki", rough=0.35))
 
 
@@ -250,6 +253,7 @@ LALKI = {
 LALKI["kelnerka_o"] = dict(LALKI["kelnerka"], usta="o")
 LALKI["tata_o"] = dict(LALKI["tata"], usta="o")
 LALKI["jensen_o"] = dict(LALKI["jensen"], usta="o")
+LALKI["jensen_mlody_o"] = dict(LALKI["jensen_mlody"], usta="o")
 
 
 def spec(key):
@@ -775,14 +779,189 @@ def rek_img(key, tekst="", lustro=False):
     elif key == "lza_pap":
         w, h = 36, 52
         parts = [(poly([(18, 4), (32, 32), (26, 46), (10, 46), (4, 32)]), (136, 204, 246), dict(edge=2, kind="gladki"))]
+    elif key == "obudowa_pc":
+        w, h = 230, 260
+        parts = [
+            (rbox(12, 10, 218, 250), (42, 46, 54), dict(edge=2)),
+            (rbox(26, 26, 178, 234), (24, 34, 42), dict(edge=2)),
+            (rbox(36, 44, 166, 152), (48, 86, 62), dict(edge=1)),  # płyta główna
+            (rbox(44, 168, 158, 192), (32, 36, 42), dict(edge=1)),
+            (rbox(188, 48, 206, 66), NEON_ZIEL, dict(edge=1)),  # przycisk POWER
+            (rbox(188, 88, 206, 198), (74, 80, 92), dict(edge=1)),
+        ]
+    elif key == "wiatrak_gpu":
+        w, h = 84, 84
+        parts = [
+            (ell(42, 42, 36, 36), (34, 38, 44), dict(edge=2)),
+            (poly([(42, 8), (52, 38), (32, 38)]), NEON_ZIEL),
+            (poly([(76, 42), (46, 52), (46, 32)]), NEON_ZIEL),
+            (poly([(42, 76), (32, 46), (52, 46)]), NEON_ZIEL),
+            (poly([(8, 42), (38, 32), (38, 52)]), NEON_ZIEL),
+            (ell(42, 42, 10, 10), ZLOTO, dict(edge=1)),
+        ]
+    elif key == "rachunek_dlugi":
+        w, h = 130, 290
+        parts = [(rbox(10, 8, 120, 282), (244, 238, 222), dict(edge=2))]
+        for ry in range(44, 258, 28):
+            parts.append((rect(22, ry, 86, 6), CZERWIEN if ry > 180 else (120, 128, 142)))
+        parts.append(_tekst_m("BILL $$$", 22, (65, 28), CZERWIEN))
+    elif key == "pad_saturn":
+        w, h = 150, 96
+        parts = [
+            (poly([(18, 46), (44, 20), (106, 20), (132, 46), (124, 78), (94, 72), (56, 72), (26, 78)]),
+             (66, 72, 84), dict(edge=2)),
+            (rbox(32, 38, 54, 56), (34, 38, 46), dict(edge=1)),
+            (rbox(38, 32, 48, 62), (34, 38, 46), dict(edge=1)),
+            (ell(96, 40, 8, 8), SZMARAGD),
+            (ell(112, 34, 8, 8), BURSZTYN),
+            (ell(104, 54, 8, 8), (92, 152, 222)),
+        ]
+    elif key == "telefon_baza":
+        w, h = 150, 110
+        parts = [
+            (poly([(16, 98), (34, 42), (116, 42), (134, 98)]), (46, 44, 48), dict(edge=2)),
+            (rbox(36, 24, 56, 44), ZLOTO, dict(edge=1)),
+            (rbox(94, 24, 114, 44), ZLOTO, dict(edge=1)),
+            (ell(75, 72, 22, 18), (228, 222, 206), dict(edge=1)),
+        ]
+    elif key == "dlon_dlugopis":
+        w, h = 170, 140
+        parts = [
+            (poly([(96, 118), (156, 86), (166, 108), (116, 134)]), SKORA_AZJA, dict(edge=2)),
+            (rbox(68, 70, 132, 118), SKORA_AZJA, dict(edge=2)),
+            (poly([(12, 12), (96, 86), (86, 98), (4, 22)]), (44, 54, 76), dict(edge=2)),
+            (poly([(4, 22), (12, 12), (2, 8)]), NEON_ZIEL),
+        ]
+    elif key == "dzwon_nasdaq":
+        w, h = 180, 190
+        parts = [
+            (rbox(26, 20, 154, 42), DREWN_CIEM, dict(edge=2)),
+            (poly([(48, 42), (132, 42), (146, 138), (34, 138)]), ZLOTO, dict(edge=3)),
+            (ell(90, 146, 16, 16), _shade(ZLOTO, 0.72), dict(edge=2)),
+            _tekst_p("NASDAQ", 20, (90, 92), TUSZ),
+        ]
+    elif key == "mlotek_ipo":
+        w, h = 150, 90
+        parts = [
+            (rbox(40, 44, 142, 62), DREWN_JASN, dict(edge=2)),
+            (rbox(14, 14, 58, 76), DREWN_CIEM, dict(edge=2)),
+        ]
+    elif key == "tasma_fabryka":
+        w, h = 680, 110
+        parts = [
+            (rbox(12, 22, 668, 86), (72, 78, 90), dict(edge=2)),
+            (rbox(24, 16, 656, 36), (44, 48, 56), dict(edge=2)),
+        ]
+        for rx in range(52, 650, 74):
+            parts.append((ell(rx, 58, 18, 18), (142, 150, 162), dict(edge=1)))
+    elif key == "waga_baza":
+        w, h = 160, 210
+        parts = [
+            (rbox(24, 182, 136, 202), DREWN_CIEM, dict(edge=2)),
+            (rbox(70, 26, 90, 184), ZLOTO, dict(edge=2)),
+            (ell(80, 24, 14, 14), _shade(ZLOTO, 0.8), dict(edge=2)),
+        ]
+    elif key == "waga_belka":
+        w, h = 280, 48
+        parts = [
+            (rbox(10, 14, 270, 32), ZLOTO, dict(edge=2)),
+            (ell(140, 23, 12, 12), DREWN_CIEM, dict(edge=1)),
+        ]
+    elif key == "monety_stos":
+        w, h = 130, 150
+        parts = [(poly([(12, 118), (118, 118), (104, 142), (26, 142)]), (136, 144, 156), dict(edge=2))]
+        for cy in range(98, 28, -16):
+            parts.append((rbox(28, cy, 102, cy + 14), ZLOTO, dict(edge=1)))
+        parts.append(_tekst_m("MARGIN", 16, (65, 130), GRANAT))
+    elif key == "zegar_historia":
+        w, h = 190, 190
+        parts = [
+            (ell(95, 95, 86, 86), KREM, dict(edge=3)),
+            (ell(95, 95, 72, 72), (222, 216, 198), dict(edge=1)),
+            _tekst_p("+10 YRS", 24, (95, 62), SZMARAGD),
+        ]
+    elif key == "krzeslo_puste":
+        w, h = 120, 190
+        parts = [
+            (rbox(26, 14, 94, 98), (74, 82, 96), dict(edge=2)),
+            (rbox(52, 96, 68, 168), (52, 56, 66), dict(edge=1)),
+            (rbox(22, 102, 98, 122), (88, 96, 112), dict(edge=2)),
+            (rbox(18, 168, 102, 182), (44, 48, 56), dict(edge=2)),
+        ]
+    elif key == "helm_piksel":
+        w, h = 110, 88
+        parts = [
+            (rbox(14, 10, 96, 54), (72, 156, 232), dict(edge=2)),
+            (rbox(8, 50, 102, 78), (44, 96, 168), dict(edge=2)),
+            (rbox(32, 34, 78, 62), (238, 226, 126), dict(edge=1)),
+        ]
+    elif key == "kalendarz_kartka":
+        w, h = 120, 140
+        parts = [
+            (rbox(10, 8, 110, 38), CZERWIEN, dict(edge=2)),
+            (rbox(10, 34, 110, 132), GAZETA, dict(edge=2)),
+            _tekst_m(tekst or "M1", 34, (60, 84), GRANAT),
+        ]
+    elif key == "kula_quads":
+        w, h = 230, 230
+        parts = [(ell(115, 115, 102, 102), (48, 148, 86), dict(edge=3))]
+        for r0, col0 in ((78, NEON_ZIEL), (52, (148, 238, 122))):
+            parts.append((ell(105, 102, r0, r0), col0, dict(edge=1)))
+        for ang in range(0, 180, 45):
+            parts.append((rbox(22, 112, 208, 118), (224, 250, 204)))
+    elif key == "prasa_dgx":
+        w, h = 360, 120
+        parts = [
+            (rbox(12, 14, 348, 96), (62, 68, 78), dict(edge=3)),
+            (rbox(26, 86, 334, 112), ZLOTO, dict(edge=2)),
+        ]
+        if tekst != " ":
+            parts.append(_tekst_m(tekst or "250 SERVERS -> 1", 22, (180, 52), KREM))
+    elif key == "ekran_kurs":
+        w, h = 210, 160
+        parts = [
+            (rbox(8, 8, 202, 152), (44, 48, 56), dict(edge=2)),
+            (rbox(22, 22, 188, 138), (22, 46, 34), dict(edge=1)),
+            _tekst_m(tekst or "$100", 42, (105, 82), NEON_ZIEL),
+        ]
+    elif key == "sterta_rachunkow":
+        w, h = 250, 150
+        parts = []
+        for idx, (dx, dy) in enumerate([(-22, 18), (18, 12), (-8, 0), (14, -14), (0, -26)]):
+            parts.append((rbox(50 + dx, 58 + dy, 200 + dx, 124 + dy),
+                          GAZETA if idx % 2 == 0 else (244, 212, 206), dict(edge=2)))
+        parts.append(_tekst_m("BUMPGATE $196M", 18, (125, 76), CZERWIEN))
+    elif key == "pudelko_pol":
+        w, h = 110, 130
+        parts = [
+            (poly([(14, 12), (96, 26), (82, 118), (12, 112)]), (112, 58, 138), dict(edge=2)),
+            _tekst_m("3DFX", 22, (52, 68), ZLOTO),
+        ]
+    elif key == "gablota_plakietka":
+        w, h = 220, 150
+        parts = [
+            (rbox(10, 10, 210, 140), DREWN_CIEM, dict(edge=3)),
+            (rbox(24, 24, 196, 126), (236, 228, 208), dict(edge=2)),
+            (rbox(44, 48, 176, 102), CZERWIEN, dict(edge=2)),
+            _tekst_m(tekst or "2009: NO", 24, (110, 75), KREM),
+        ]
     else:
         w, h = 150, 90
         parts = [(rbox(6, 6, 144, 84), SZMARAGD, dict(edge=2)), _tekst_p(tekst or key.upper(), 20, (75, 45), KREM)]
 
-    im = stack(w, h, parts, seed=300 + len(key) * 11 + len(tekst))
     if lustro:
-        im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    return im
+        geom = [p for p in parts if not hasattr(p[0], "_nv_tekst")]
+        txts = [p for p in parts if hasattr(p[0], "_nv_tekst")]
+        im = stack(w, h, geom, seed=300 + len(key) * 11 + len(tekst)).transpose(Image.FLIP_LEFT_RIGHT)
+        if txts:
+            new_txts = []
+            for p in txts:
+                kind, txt_s, sz, (tx, ty), anc, col = p[0]._nv_tekst
+                anc_f = anc.replace("l", "X").replace("r", "l").replace("X", "r") if isinstance(anc, str) else anc
+                new_txts.append((_tekst_p if kind == "p" else _tekst_m)(txt_s, sz, (w - tx, ty), col, anc_f))
+            im.alpha_composite(stack(w, h, new_txts, seed=400 + len(key) * 11 + len(tekst)))
+        return im
+    return stack(w, h, parts, seed=300 + len(key) * 11 + len(tekst))
 
 
 @lru_cache(None)
@@ -867,6 +1046,14 @@ def podloze_nv(rodzaj="drewno"):
         parts = [(rect(0, 0, w, h), (156, 168, 162), dict(edge=0, shade=0.14))]
         for x in range(0, w, 200):
             parts.append((rect(x, 0, 4, h), (120, 146, 132)))
+    elif rodzaj == "asfalt_noc":
+        parts = [(rect(0, 0, w, h), (38, 42, 52), dict(edge=0, shade=0.16, kind="gnieciony"))]
+        for x in range(180, w, 320):
+            parts.append((rect(x, 12, 16, h - 24), (178, 144, 58)))
+    elif rodzaj == "autostrada":
+        parts = [(rect(0, 0, w, h), (22, 34, 38), dict(edge=0, shade=0.14, kind="gnieciony"))]
+        for x in range(120, w, 190):
+            parts.append((rect(x, 0, 5, h), (54, 158, 92)))
     else:  # drewno_gabinet / sypialnia / loft / tatuaz
         col = (128, 94, 66) if rodzaj == "drewno" else (112, 82, 58)
         parts = [(rect(0, 0, w, h), col, dict(edge=0, shade=0.16))]
@@ -1019,9 +1206,26 @@ def plama_nv():
     return Sprite(im, "nv-plama", rim=0, clean=False, pad=0)
 
 
+@lru_cache(None)
+def auto_retro_nv(kolor=(68, 96, 128)):
+    """Sylwetka zaparkowanego auta z lat 90. pod barem Denny's (340 × 150)."""
+    w, h = 340, 150
+    parts = [
+        (rbox(18, 66, 322, 118), kolor, dict(edge=2)),
+        (poly([(68, 66), (108, 22), (232, 22), (274, 66)]), _shade(kolor, 1.15), dict(edge=2)),
+        (poly([(82, 62), (114, 30), (166, 30), (166, 62)]), (246, 206, 128)),
+        (poly([(176, 62), (176, 30), (224, 30), (258, 62)]), (246, 206, 128)),
+        (ell(82, 118, 28, 28), (36, 38, 44), dict(edge=2)),
+        (ell(258, 118, 28, 28), (36, 38, 44), dict(edge=2)),
+        (ell(314, 88, 10, 12), (255, 224, 134)),
+    ]
+    return Sprite(stack_d(w, h, parts, seed=721 + sum(kolor)), f"nv-auto-{sum(kolor)}", rim=2, clean=False)
+
+
 # Okna ścian (w układzie arkusza 2200 × 820 → scena wycina je, by prześwitywało niebo i plany dalekie!)
 TORONTO_OKNO = (860, 140, 1340, 500)
 DINER_OKNO = (360, 120, 1840, 470)
+DINER_ZEWN_OKNA = [(580, 290, 980, 490), (1220, 290, 1620, 490)]
 SEQUOIA_OKNO = (320, 120, 820, 460)
 BIURO96_DRZWI = (1620, 230, 1840, 700)
 TOKIO_OKNO = (620, 120, 1580, 540)
@@ -1178,6 +1382,48 @@ def sciana_nv(nazwa):
             parts.append((rbox(fx, 290, fx + 120, 450), (238, 230, 212), dict(edge=2)))
             parts.append((ell(fx + 60, 370, 30, 34), SZMARAGD))
             parts.append((ell(fx + 60, 370, 20, 24), (238, 230, 212)))
+
+    elif nazwa == "dennys_zewn":
+        # Zewnętrzna fasada nocnego przydrożnego baru Denny's z wyciętymi ciepłymi oknami
+        parts = [
+            (rect(0, 0, w, h), (38, 46, 68), dict(edge=0, shade=0.14)),
+            (rect(0, 180, w, 460), (186, 168, 140), dict(edge=2)),
+            (rect(0, 168, w, 34), CZERWIEN, dict(edge=2)),
+            (rbox(562, 274, 998, 506), (118, 56, 48), dict(edge=2)),
+            (rbox(1202, 274, 1638, 506), (118, 56, 48), dict(edge=2)),
+            (rbox(1020, 290, 1180, 650), (114, 78, 54), dict(edge=2)),
+            (rect(0, 640, w, h - 640), (74, 78, 88), dict(edge=2)),
+        ]
+        okna = DINER_ZEWN_OKNA
+
+    elif nazwa == "nasdaq_parkiet":
+        # Osobny parkiet giełdowy Nasdaq 1999 (granat + mosiądz, zero fioletowych gór 3dfx)
+        parts = [
+            (rect(0, 0, w, h), (32, 44, 74), dict(edge=0, shade=0.15, contrast=0.75)),
+            (rect(0, 520, w, h - 520), (88, 62, 44), dict(edge=2)),
+            (rect(0, 508, w, 18), ZLOTO, dict(edge=1)),
+            (rbox(540, 128, 1660, 260), (22, 30, 52), dict(edge=2)),
+            _tekst_m("NASDAQ · NVDA $12 · MARKETSITE", 34, (1100, 194), NEON_ZIEL),
+        ]
+        for gx in range(320, 1900, 390):
+            parts.append((rect(gx, 0, 22, 510), (54, 72, 108), dict(edge=1)))
+
+    elif nazwa == "autostrada_cuda":
+        # 10-pasmowa perspektywiczna autostrada obwodów CUDA (akt III pusta vs akt IV zalana ruchem)
+        parts = [
+            (rect(0, 0, w, h), (18, 32, 36), dict(edge=0, shade=0.14, kind="gnieciony")),
+            (rect(0, 320, w, 6), (52, 146, 86)),
+            (poly([(0, 720), (860, 326), (1340, 326), (2200, 720)]), (28, 52, 46), dict(edge=2)),
+        ]
+        for ln in range(11):
+            u_top = 860 + ln * 48
+            u_bot = 60 + ln * 208
+            parts.append((poly([(u_top - 2, 326), (u_top + 2, 326), (u_bot + 4, 720), (u_bot - 4, 720)]),
+                          (58, 174, 98) if ln in (0, 5, 10) else (44, 118, 72)))
+        parts += [
+            (rbox(760, 175, 1440, 265), (34, 48, 46), dict(edge=2)),
+            _tekst_m("CUDA · 10-LANE HIGHWAY", 30, (1100, 220), NEON_ZIEL),
+        ]
 
     else:  # stol_detal_*: papierowy blat roboczy do zbliżeń-detali (zero czarnej pustki!)
         col = (44, 76, 62) if nazwa != "detal_wykres" else (232, 226, 208)

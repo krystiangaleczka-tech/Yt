@@ -42,13 +42,13 @@ Błędów: 0.
 
 ## 12. hak_most — skok: ściemnienie w czasie (prolog → Akt I bez kurtyny), zawieszka EAST SAN JOSE, 1993
 
-- wejście: nocna loża Denny's
-- wyjście: para z kawy i 3 założycieli
+- wejście: zewnętrzny neon nocnego Denny's z zaparkowanymi autami
+- wyjście: kamera zbliża się w ciepłe okno baru
 - OK
 
-## 13. dennys_trojka — ciąg
+## 13. dennys_trojka — skok: z zewnętrznego okna Denny's przechodzimy do nocnej loży ze stolikiem
 
-- wejście: ta sama nocna loża Denny's z trójką założycieli
+- wejście: nocna loża Denny's z trójką założycieli
 - wyjście: podpisy trzech założycieli
 - OK
 

@@ -178,6 +178,15 @@ Uwaga reżysera: *„popraw ten film cały, bo źle wygląda — zrob krytykę i
 | Neonowe plastikowe pudełka HUD (`_baner`) zamiast kartoników + zasłanianie szyldów przez centralne lampy | Ząbkowane papierowe tabliczki `Z0.tag()` + nitki `Z0.hang()` (`_w_kadrze`), ciepłe wiszące lampy po bokach napisów (`DENNY'S · 24H`, `TATTOO · NVDA $100`) i wariantowe miniatury z kartoników bez HUD-u | Zamiast ramek HUD — kartoniki `Z0.tag()` w `Stage`, a lampy nadpisujące światło nigdy na osi napisu (Wytyczne 1.36) |
 | Brak `st.focus`, martwe atrybuty `st.tint`/`st.vignette`, płaskie plany kamer i sztuczne pompowanie zoomu (`wej`) + 34 błędy późnego startu ruchu | Prawdziwe `st.focus = pf`, paralaksa `truck=0.6`, światła przez `st.grade` / `st.dim` / `glow(mode="add")`, usunięte pompowanie zoomu i dodana prawdziwa akcja od `t=0` w 34 ujęciach (ruch `0` błędów, `0` uwag); naprawiony także błąd `Stage.put(w=..., h=...)` w `_plama` (prześwit w oknie OpenAI) | Przy `Stage.put()` na prostokąt o innych proporcjach podawać `w` + `sy` zamiast `w` + `h`; start każdego ujęcia budować akcją w kadrze od `t=0` (Wytyczne 1.35, 1.36) |
 
+## 9.12.2026 — NVIDIA v3: audyt retencji YouTube Studio, 69/69 unikalnych długości ujęć i przepisanie 38 ujęć
+
+Analiza eksportu YouTube Studio (`Paper_Theatre`: 5 długich filmów + 7 Shortsów) wykazała, że długie wciągające ujęcia z wieloma akcjami (np. *Bonnie & Clyde* `34 linii/ujęcie`, AVD `2:03`; *Joulupukki* `19,90%` retencji przy `67 liniach/ujęcie`), ale na zimnym ruchu po pierwszym dniu AVD spada do `0:27–0:58`, więc o wyniku decyduje pierwsza minuta i brak szablonowości montażu (`14_ORYGINALNOSC.md`):
+
+| Co było nie tak w v2 | Jak poprawiono w v3 | Zasada na przyszłość |
+|---|---|---|
+| Zbliżone długości ujęć (powtarzalne czasy bazowe) oraz w 38 ujęciach szablonowe „wykres/napis z lalką obok” | Każde z 69 ujęć otrzymało **własną, unikalną długość (`0,8–10,8 s`, `len(set) == 69`)**, skrócono `zap_1..5` (`0,8–1,6 s`), a 38 ujęć napisano indywidualnie od zera z użyciem 22 nowych rekwizytów i 3 wielowarstwowych dekoracji (`dennys_zewn`, `nasdaq_parkiet`, `autostrada_cuda`) | Żadne dwa ujęcia w jednym filmie nie mogą mieć identycznego czasu trwania (`69/69` unikalnych); otwierające 5 ujęć zacieśnione w szybkim montażu pod pierwsze 45 s (`14_ORYGINALNOSC.md`) |
+| `rek_img(..., lustro=True)` w `zestaw_nv.py` odbijało cały obraz razem z napisami (`BILL $$$` na dłoni odwróconej w lewo), a `st.put` bez `anchor=(0.5, 0.5)` przesuwało śmigło pod `kWh` | Rozdzielono geometrię i tekst w `rek_img` (`_nv_tekst`), jawnie przekazano `anchor=(0.5, 0.5)` na nakładanych warstwach oraz rozstawiono lampy i zawieszki z dala od napisów na dekoracjach | Gdy `rzecz_w_dloni(..., napis=True)` obraca kształt dla lalki z prawej, wolno odbić wyłącznie geometrię bez warstwy napisu; nakładane wskaźniki zawsze z `anchor=(0.5, 0.5)` |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie

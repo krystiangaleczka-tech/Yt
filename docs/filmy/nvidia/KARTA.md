@@ -145,22 +145,22 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 
 - Dekoracji na każde 2 minuty: **≥ 7** (limit ≥ 4) · każda lokacja ma własną paletę i własne wnętrze · ta sama dekoracja stoi najwyżej ok. 28 s pod rząd · ZERO arkuszy/mebli z poprzednich filmów (Wytyczne 1.33).
 
-## 6. Kontrole i produkcja (stan na 9.12.2026 — przebudowa v2 teatr papierowy 2.5D)
+## 6. Kontrole i produkcja (stan na 9.12.2026 — przebudowa v3 pod retencję i 69/69 unikalnych długości)
 
 | Kontrola | Narzędzie | Wynik |
 |---|---|---|
-| Rytm rozpiski i tempo | `docs/filmy/nvidia/ujecia/dane.py` | **0 uwag** · 69 ujęć, `7:18.1`, śr. `6,35 s/ujęcie` (cel 5,0–6,5 s), Z+D `30,4 %`, 0 cięć w środku ujęcia |
+| Rytm rozpiski, tempo i unikalność | `docs/filmy/nvidia/ujecia/dane.py` | **0 uwag** · 69 ujęć, `7:21.0` (`441,0 s`), śr. `6,39 s/ujęcie` (cel 5,0–6,5 s), Z+D `30,4 %`, **69/69 unikalnych długości ujęć (`0,8–10,8 s`)** |
 | Ciągłość księgi świata | `kontrola_ksiegi.py` + Studio `/continuity/check` | **0 / 0 / 0** (waga 3 / 2 / 1) |
-| Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z innymi filmami kanału |
-| Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · 26 dekoracji w filmie, min. 6, śr. `9,8` w oknie 2 min, maks. `22,3 s` z rzędu (`sc_openai16`) |
-| Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, 26 wariantów lalek, 7 mebli, 13 ścian + 15 scen) |
-| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (cięcie + w ujęciu, `PRZEMIANY` dla `dennys_wyjscie`, `tatuaz_placz`) |
+| Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z `431` kwestiami innych filmów kanału |
+| Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · `29` dekoracji w filmie, min. `7`, śr. `10,7` w oknie 120 s, maks. `27,3 s` (`sc_nasdaq99` od `3:04.2`) |
+| Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, +22 nowe rekwizyty w v3, `jensen_mlody_o`, 3 nowe wielowarstwowe dekoracje `dennys_zewn`, `nasdaq_parkiet`, `autostrada_cuda`) |
+| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (`PRZEMIANY` dla `hak_pytanie`, `dennys_wyjscie`, `valentine_grozba`, `alex_prad`, `tatuaz_placz`) |
 | Układ sceny (dłonie/meble) | `SZKIC=1 output/nvidia/kontrola_ukladu.py --krok 3` | **0 błędów** we wszystkich sprawdzonych klatkach (`krok 3`) |
 | Test „końca świata” | `SZKIC=1 output/nvidia/render.py kontrola` | **69/69 OK**, **0 pustek** (0 px magenty) |
-| Kontrola ruchu | `PROCESY=3 output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** na 69/69 ujęciach (ruch otwierający ≤ 0,5 s, wyrównane ćwiartki) |
-| Arkusze v2, full-res i miniatury | Wizualna kontrola 4 arkuszy (`ark_v2_1..4`), 4 pełnych klatek `1280×720` i `miniatura_{A,B,C}` | Naprawiono prześwit `_plama` w oknie OpenAI (`w`+`sy`), szerokość Golden Gate (`1480 px`), boczne lampy (`DENNY'S · 24H`, `TATTOO · NVDA $100`) i przebudowano miniatury Test & Compare w stylu v2 |
-| Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`438,1 s` oba); w scenach `POWAGA` zero gagów i komicznych akcentów |
-| Studio i podgląd na żywo | `studio_film.py` + `kontrola_filmu.py nvidia --studio --podglad` | Projekt `prj_3e463b82f9a14a0e`, oś 69 ujęć (`438,1 s`), klatki v2 wysłane (rew. 297), ciągłość `0/0/0`, podgląd WebGL `na_zywo.py` **69/69** (`wersja 11`), wszystkie ujęcia się rysują |
+| Kontrola ruchu | `PROCESY=3 output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** na 69/69 ujęciach (`pierwsza zmiana ≤ 0,5 s`, wyrównane ćwiartki) |
+| Arkusze v3, pełne klatki i reżyseria indywidualna | Wizualna kontrola 4 arkuszy (`ark_v3_1..4`) i pełnych klatek `1280×720` | 38 ujęć napisanych indywidualnie od nowa; naprawiono lustrzane odbicie napisu przy `napis=True` (`_nv_tekst` w `rek_img`, `BILL $$$`), centrowanie wiatraka nad `kWh`, odstęp zawieszki nad bannerem autostrady CUDA, rozstaw lamp na `nasdaq_parkiet` oraz skalę prasy `DGX-1` |
+| Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`441,0 s` oba, rev. `444`); w scenach `POWAGA` zero gagów i komicznych akcentów |
+| Studio i podgląd na żywo | `studio_film.py` + `kontrola_filmu.py nvidia --studio --podglad` | Projekt `prj_3e463b82f9a14a0e`, oś 69 ujęć (`441,0 s`), klatki v1 wysłane (rew. `441`), ciągłość `0/0/0`, podgląd WebGL `na_zywo.py` **69/69** (`wersja 28`), wszystkie ujęcia się rysują |
 
 ## 7. Pakiet dla reżysera (lektor + render końcowy)
 

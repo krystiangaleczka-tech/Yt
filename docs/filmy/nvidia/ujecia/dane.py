@@ -19,11 +19,52 @@ TEMPO_EN = 2.64
 ODDECH_DOM = 0.45
 ODDECH_HAK = 0.35
 ODDECH = {"zap_1": 0.15, "kurtyna": 0.25}
-PAUZA_PO = {"ujecie": 1.0, "beat": 1.1, "scena": 1.2, "akt": 1.25}
-PAUZA_PO_AKT = {0: {"ujecie": 0.95, "beat": 1.0, "scena": 1.1, "akt": 1.15}}
-HAK_PAUZA = 0.95
-PAUZA_UJ = {}
-WYDLUZ = {}
+PAUZA_PO = {"ujecie": 0.90, "beat": 1.0, "scena": 1.1, "akt": 1.2}
+PAUZA_PO_AKT = {0: {"ujecie": 0.85, "beat": 0.95, "scena": 1.05, "akt": 1.1}}
+HAK_PAUZA = 0.85
+PAUZA_UJ = {
+    "hak_dym": 0.45,
+    "hak_wykres": 0.55,
+    "hak_pytanie": 0.50,
+    "hak_most": 0.60,
+    "dennys_nazwa": 0.65,
+    "dennys_wyjscie": 0.55,
+    "valentine_tel": 0.55,
+    "nv1_kwadraty": 0.60,
+    "nv1_mlot": 0.65,
+    "riva_przychod": 0.65,
+    "sega_sprzedaz": 0.60,
+    "stanford_haki": 0.70,
+    "cuda_koszt": 0.55,
+    "wallstreet_bunt": 0.55,
+    "odmowa_powod": 0.65,
+    "alex_cuda": 0.60,
+    "email_ai": 0.55,
+}
+WYDLUZ = {
+    "hak_sypialnia": 1.4,
+    "dennys_trojka": 1.6,
+    "zwolnienia_96": 1.9,
+    "tokio_spowiedz": 1.1,
+    "tokio_ratunek": 2.1,
+    "ikos_sejf": 1.2,
+    "riva_premiera": 1.6,
+    "ipo_dzwon": 1.8,
+    "geforce_gpu": 1.4,
+    "dfx_krol": 1.5,
+    "dfx_wyscig": 1.9,
+    "dfx_korona": 2.2,
+    "priem_odchodzi": 2.3,
+    "bump_dym": 1.3,
+    "bump_sec": 2.0,
+    "krach_80": 2.4,
+    "alex_zakup": 1.7,
+    "dgx_budowa": 2.5,
+    "dgx_niesie": 2.6,
+    "tatuaz_100": 1.7,
+    "splity_480": 2.2,
+    "klamra_koniec": 2.3,
+}
 BEZ_NAGRAN = [False]
 
 SLOWNIE = {
@@ -67,25 +108,25 @@ AKTY = [
     (0, "The Refused Card", "Zapowiedź 5 × ~1 s, kurtyna, hak: odmówiony e-mail 2009, sypialnia 2012, wykres ImageNet i pytanie osi.", [
         ("Zapowiedź i kurtyna", "Teatr papierowy", [
             ("Zapowiedź (5 × ~1 s)", [
-                ("zap_1", "PP", "naj", 0.9,
-                 "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 0,5 s iskry na uderzeniu.",
+                ("zap_1", "PP", "naj", 0.8,
+                 "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 0,4 s iskry na uderzeniu.",
                  'Lektor EN: "In 2009, a struggling graphics maker refused one free card — and almost missed AI."'),
-                ("zap_2", "PP", "naj", 1.2,
+                ("zap_2", "PP", "naj", 1.3,
                  "0,0 s skrót „ikos_sejf”: gigantyczna szafa IKOS zjeżdża na sejf; 0,7 s kłapie na banknoty.",
                  "Uderzenie zwiastuna."),
-                ("zap_3", "PP", "szarp", 0.9,
+                ("zap_3", "PP", "szarp", 1.0,
                  "0,0 s skrót „dfx_korona”: złota korona Voodoo spada ze stołu; 0,5 s zielony błysk GeForce.",
                  "Uderzenie zwiastuna."),
-                ("zap_4", "PP", "szarp", 1.2,
+                ("zap_4", "PP", "szarp", 1.4,
                  "0,0 s skrót „bump_dym”: laptopy w ciemnym laboratorium strzelają iskrami; 0,6 s jasny dym rośnie.",
                  "Uderzenie zwiastuna."),
-                ("zap_5", "PP", "naj", 1.8,
-                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,2 s wyciemnienie.",
+                ("zap_5", "PP", "naj", 1.6,
+                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,35 s szybkie wyciemnienie.",
                  "Uderzenie i cisza pod kurtynę."),
             ]),
             ("Kurtyna startu", [
-                ("kurtyna", "TYT", "stat", 2.9,
-                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,4 s widać gabinet w Toronto i migający monitor CRT; 2,0 s profesor sięga klawiatury.",
+                ("kurtyna", "TYT", "stat", 2.5,
+                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,3 s widać gabinet w Toronto i migający monitor CRT; 1,7 s profesor sięga klawiatury.",
                  'Lektor EN: "Yet somehow, they built the whole empire."'),
             ]),
         ]),
@@ -95,24 +136,24 @@ AKTY = [
                  "0,0 s kursor miga na monitorze w Toronto (2009), starszy profesor pisze; 2,4 s wciska ENTER i koperta „FREE GPU?” wystrzeliwuje w prawo za kadr.",
                  'Lektor EN: "In 2009, a Toronto professor emailed Nvidia asking for one free card."'),
                 ("hak_dym", "PP", "szarp", None,
-                 "0,0 s jasny dym bucha z laptopów w ciemnym biurze Santa Clara, koperta wpada z lewej; 3,6 s wielka czerwona pieczątka „DENIED” wali w monitor i odbija kopertę w lewo.",
-                 'Lektor EN: "Inside a headquarters choking on crisis, someone stamped back a cold no."'),
+                 "0,0 s jasny dym bucha z laptopów w ciemnym biurze Santa Clara, koperta wpada z lewej; 2,9 s wielka czerwona pieczątka „DENIED” wali w monitor i odbija kopertę w lewo.",
+                 'Lektor EN: "Inside a crisis headquarters, someone stamped back a cold no."'),
             ]),
             ("Sypialnia i wybuch 2012", [
                 ("hak_sypialnia", "PŚ", "naj", None,
                  "0,0 s zawieszka „TORONTO, 2012”, dwie zielone karty GTX 580 ryczą w otwartym PC; 2,8 s śnieg za oknem topi się i spływa, a licznik prądu na ścianie wiruje jak śmigło.",
                  'Lektor EN: "By 2012, his students bought two gaming cards and cooked their bedroom."'),
                 ("hak_wykres", "D", "naj", None,
-                 "0,0 s siatka wykresu „IMAGENET 2012” świeci na ciemnym tle, słupki gigantów stoją nisko; 2,2 s szmaragdowy słupek „ALEXNET” strzela w górę i rozbija ramkę.",
-                 'Lektor EN: "That bedroom rig shattered the world\'s biggest AI contest overnight."'),
+                 "0,0 s siatka wykresu „IMAGENET 2012” świeci na ciemnym tle, słupki gigantów stoją nisko; 1,7 s szmaragdowy słupek „ALEXNET” strzela w górę i rozbija ramkę.",
+                 'Lektor EN: "That bedroom rig shattered ImageNet overnight."'),
             ]),
             ("Pytanie i pomost 1993", [
                 ("hak_pytanie", "Z", "naj", None,
-                 "0,0 s wykres odbija się na ekranie przed Jensenem w czarnej kurtce; 2,2 s upuszcza marker, a nad głową kołysze się czerwona pieczątka „NO” ze znakiem zapytania.",
-                 'Lektor EN: "Why was a company that refused a $500 card suddenly ready?"'),
+                 "0,0 s wykres odbija się na ekranie przed Jensenem w czarnej kurtce; 1,8 s upuszcza marker, a nad głową kołysze się czerwona pieczątka „NO” ze znakiem zapytania.",
+                 'Lektor EN: "Why was the firm that refused $500 suddenly ready?"'),
                 ("hak_most", "PO", "pan", None,
-                 "0,0 s neon przydrożnego baru rozbłyska w nocy, z góry zjeżdża zawieszka „EAST SAN JOSE, 1993”; 2,6 s kamera sunie do czerwonej loży z parującym dzbankiem kawy.",
-                 'Lektor EN: "The bizarre answer starts in 1993, inside a loud roadside diner."'),
+                 "0,0 s neon przydrożnego baru rozbłyska w nocy, z góry zjeżdża zawieszka „EAST SAN JOSE, 1993”; 2,0 s kamera sunie w głąb parkingu prosto w ciepłe okno nocnego Denny's.",
+                 'Lektor EN: "That answer starts inside a loud 1993 diner."'),
             ]),
         ]),
     ]),
@@ -123,8 +164,8 @@ AKTY = [
                  "0,0 s para unosi się z kawy, młody Jensen, Chris Malachowsky i Curtis Priem pochylają się nad serwetką; 1,8 s zjeżdżają podpisy trójki i tabliczka „$40,000”.",
                  'Lektor EN: "Jensen Huang, Chris Malachowsky, and Curtis Priem pooled $40,000 at Denny\'s."'),
                 ("dennys_nazwa", "D", "naj", None,
-                 "0,0 s dłoń z długopisem skreśla „NVISION” na serwetce; 2,4 s pisze „INVIDIA” → „NVIDIA”, a kropla kawy spada na słowo i barwi je szmaragdowym blaskiem.",
-                 'Lektor EN: "They wanted rivals green with envy — picking Latin invidia for Nvidia."'),
+                 "0,0 s dłoń z długopisem skreśla „NVISION” na serwetce; 1,8 s pisze „INVIDIA” → „NVIDIA”, a kropla kawy spada na słowo i barwi je szmaragdowym blaskiem.",
+                 'Lektor EN: "They chose Latin invidia — turning rivals green."'),
                 ("dennys_wyjscie", "PŚ", "jaz", None,
                  "0,0 s trójka zrywa się z loży z serwetką i rusza energicznie w prawo za kadr; 3,2 s dzbanek trzęsie się od pośpiechu, kelnerka zastyga ze znakiem „?!”",
                  'Lektor EN: "All three quit their jobs to put 3D graphics inside home computers."'),
@@ -133,8 +174,8 @@ AKTY = [
         ("Pitch w Sequoia Capital", "Gabinet Dona Valentine'a 1993 (Podejście 1)", [
             ("Telefon i katastrofa", [
                 ("valentine_tel", "PŚ", "naj", None,
-                 "0,0 s telefon drga na mahoniowym biurku, Don Valentine z podpisem podnosi czarną słuchawkę; 2,6 s ze słuchawki wyskakuje dymek „GIVE HIM MONEY!”.",
-                 'Lektor EN: "Jensen\'s former boss Wilf Corrigan called venture legend Don Valentine directly."'),
+                 "0,0 s telefon drga na mahoniowym biurku, Don Valentine z podpisem podnosi czarną słuchawkę; 1,9 s ze słuchawki wyskakuje dymek „GIVE HIM MONEY!”.",
+                 'Lektor EN: "Wilf Corrigan called Don Valentine: fund this team."'),
                 ("valentine_pitch", "PP", "szarp", None,
                  "0,0 s młody Jensen wchodzi z lewej ze stosem kartek biznesplanu; 1,8 s potyka się i wyrzuca kartki w powietrze — opadają zygzakiem wokół kamiennego Valentine'a.",
                  'Lektor EN: "Jensen later admitted he bombed the pitch, scattering half-written pages everywhere."'),
@@ -152,8 +193,8 @@ AKTY = [
                  "0,0 s na ciemnej tablicy układają się błyszczące zielone kwadraty tworząc gładką kulę; 2,6 s Curtis i Chris dumnie kiwają głowami przy schemacie.",
                  'Lektor EN: "Instead of triangles, Nvidia gambled everything on curved squares called quads."'),
                 ("nv1_mlot", "PP", "szarp", None,
-                 "0,0 s nad zielonymi kwadratami pojawia się ciemny cień z góry; 2,1 s gigantyczny stalowy trójkąt „DIRECTX” spada z hukiem i rozgniata kwadraty na drzazgi.",
-                 'Lektor EN: "Then Microsoft built DirectX strictly on triangles, turning Nvidia\'s squares to junk."'),
+                 "0,0 s nad zielonymi kwadratami pojawia się ciemny cień z góry; 1,7 s gigantyczny stalowy trójkąt „DIRECTX” spada z hukiem i rozgniata kwadraty na drzazgi.",
+                 'Lektor EN: "Microsoft built DirectX on triangles — crushing quads."'),
                 ("nv1_polki", "PP", "odj", None,
                  "0,0 s w ciasnym biurze Santa Clara 1996 sypią się zwrócone pudełka NV1; 2,8 s nad drzwiami na nitce spada zegar i przeskakuje z 90 na „30 DAYS”.",
                  'Lektor EN: "Developers walked away, Sega\'s console deal collapsed, and cash ran nearly dry."'),
@@ -187,8 +228,8 @@ AKTY = [
                  "0,0 s na ciemnym stole 1997 wjeżdża błyszcząca zielona karta „RIVA 128” z trójkątami; 2,6 s taśma wyrzuca kolumnę pudełek z tabliczką „1,000,000 SOLD”.",
                  'Lektor EN: "In August 1997, the triangle-powered RIVA 128 sold one million chips fast."'),
                 ("riva_przychod", "D", "naj", None,
-                 "0,0 s detal wykresu kwartalnego na ciemnym tle: słupek stoi na „$5.5M”; 2,2 s wystrzeliwuje czterokrotnie w górę do „$23.5M” z zielonymi iskrami.",
-                 'Lektor EN: "Quarterly revenue rocketed from $5.5 million to $23.5 million in four months."'),
+                 "0,0 s detal wykresu kwartalnego na ciemnym tle: słupek stoi na „$5.5M”; 1,8 s wystrzeliwuje czterokrotnie w górę do „$23.5M” z zielonymi iskrami.",
+                 'Lektor EN: "Revenue rocketed from $5.5 million to $23.5 million."'),
                 ("riva_zegar", "Z", "odj", None,
                  "0,0 s zbliżenie na tykający zegar „30 DAYS” w biurze, czyjaś ręka sięga wyłącznika; 2,8 s Jensen chwyta dłoń i wiesza zegar jeszcze wyżej z uśmiechem.",
                  'Lektor EN: "Nvidia survived — yet Jensen kept reminding everyone they were thirty days from ruin."'),
@@ -202,8 +243,8 @@ AKTY = [
                  "0,0 s parkiet Nasdaq (zawieszka „JANUARY 22, 1999”), dzwon bije; 2,2 s wielka tablica rozbłyska „NVDA · $12” i spada prospekt SEC S-1 z liczbą „$92.7M”.",
                  'Lektor EN: "In January 1999, Nvidia hit Nasdaq at $12 after $92.7 million in sales."'),
                 ("sega_sprzedaz", "PŚ", "naj", None,
-                 "0,0 s gabinet w Tokio: urzędnik Segi zadowolony podbija kwit „$5M → $15M” i wychodzi w prawo; 2,9 s za oknem za jego plecami zielony wykres przebija dach.",
-                 'Lektor EN: "Sega cashed out its $5 million lifeline for $15 million, decades too early."'),
+                 "0,0 s gabinet w Tokio: urzędnik Segi zadowolony podbija kwit „$5M → $15M” i wychodzi w prawo; 2,1 s za oknem za jego plecami zielony wykres przebija dach.",
+                 'Lektor EN: "Sega cashed out $15 million — decades too early."'),
                 ("geforce_gpu", "D", "naj", None,
                  "0,0 s detal płyty głównej 1999: spocony CPU ugina się pod stosem wielokątów; 2,2 s zjeżdża lśniący chip „GEFORCE 256 · GPU” i lekko podnosi ciężar jedną ręką.",
                  'Lektor EN: "Months later, GeForce 256 coined the word GPU, lifting math off CPUs."'),
@@ -231,8 +272,8 @@ AKTY = [
                  "0,0 s sala na Stanfordzie (zawieszka „STANFORD, 2004”), Ian Buck z podpisem wpina kable do stosu kart graficznych; 2,5 s tablica za nim rozświetla się napisem „BROOK GPU”.",
                  'Lektor EN: "At Stanford, PhD student Ian Buck hacked gaming cards to run science."'),
                 ("stanford_haki", "Z", "naj", None,
-                 "0,0 s zbliżenie na tablicę: wzory matematyczne zakładają śmieszne pikselowe hełmy i wskakują w kartę; 2,9 s Ian Buck kręci głową i ściera kredę.",
-                 'Lektor EN: "Scientists hated disguising physics equations as fake video-game pixels just to compute."'),
+                 "0,0 s zbliżenie na tablicę: wzory matematyczne zakładają śmieszne pikselowe hełmy i wskakują w kartę; 2,1 s Ian Buck kręci głową i ściera kredę.",
+                 'Lektor EN: "Scientists hated hiding physics as fake video pixels."'),
                 ("buck_rekrutacja", "PŚ", "jaz", None,
                  "0,0 s drzwi Stanforda otwierają się z lewej, wchodzi dojrzały Jensen w czarnej skórzanej kurtce; 2,4 s ściska rękę Iana Bucka i obaj wychodzą w prawo z kartą.",
                  'Lektor EN: "Jensen hired Buck in 2004 and pitched an idea everyone called crazy."'),
@@ -249,8 +290,8 @@ AKTY = [
                  "0,0 s zawieszka „2006 · CUDA”, okrągły wafel krzemowy lśni na ciemnym stole; 2,2 s w każdy kwadracik chipu wpada z góry szmaragdowy rdzeń „CUDA”.",
                  'Lektor EN: "In November 2006, CUDA embedded general-computing silicon inside every consumer graphics chip."'),
                 ("cuda_koszt", "PP", "odj", None,
-                 "0,0 s w laboratorium gracz w słuchawkach ogląda pudełko z tabliczką „CUDA?”; 2,6 s obok stos złotych monet na wadze marży zjeżdża gwałtownie w dół.",
-                 'Lektor EN: "Gamers never requested it, scientists lacked money, and Nvidia\'s profit margins bled."'),
+                 "0,0 s w laboratorium gracz w słuchawkach ogląda pudełko z tabliczką „CUDA?”; 1,9 s obok stos złotych monet na wadze marży zjeżdża gwałtownie w dół.",
+                 'Lektor EN: "Gamers never requested it, and profit margins bled."'),
                 ("cuda_brak_klienta", "PO", "pan", None,
                  "0,0 s szeroka szmaragdowa autostrada obwodów ciągnie się w głąb ciemnej sceny; 2,4 s jedzie po niej jeden malutki papierowy samochodzik „LAB” w pustce.",
                  'Lektor EN: "Jensen spent hundreds of millions building a ten-lane highway with zero traffic."'),
@@ -268,8 +309,8 @@ AKTY = [
                  "0,0 s scena poważna bez gagów: wielki ścienny wykres giełdowy w ciemnym biurze; 2,0 s czerwona linia leci pionowo w dół z napisem „-80%”, inżynierowie nieruchomieją.",
                  'Lektor EN: "When the 2008 crash struck, Nvidia\'s stock plunged nearly 80% in months."'),
                 ("wallstreet_bunt", "PP", "szarp", None,
-                 "0,0 s z lewej wchodzi zwarty rząd czterech analityków Wall Street w garniturach; 2,3 s podnoszą wysokie czerwone tabliczki „KILL CUDA!” w stronę Jensena.",
-                 'Lektor EN: "Furious Wall Street analysts demanded Jensen kill CUDA and cut research immediately."'),
+                 "0,0 s z lewej wchodzi zwarty rząd analityków Wall Street w garniturach; 1,8 s podnoszą wysokie czerwone tabliczki „KILL CUDA!” w stronę Jensena.",
+                 'Lektor EN: "Wall Street analysts demanded Jensen kill CUDA now."'),
                 ("samotny_cuda", "Z", "naj", None,
                  "0,0 s scena poważna bez gagów: analitycy odchodzą w mrok; 2,2 s zbliżenie na samotnego Jensena podkreślającego zielone „CUDA”, nad nim tyka zegar „30 DAYS”.",
                  'Lektor EN: "Jensen refused, keeping CUDA inside every single chip despite Wall Street\'s rage."'),
@@ -284,8 +325,8 @@ AKTY = [
                  "0,0 s zbliżenie na monitor CRT z tekstem „1,000 RESEARCHERS · 1 FREE CARD?”; 2,6 s w okularach Hintona migają setki małych ikon kart graficznych.",
                  'Lektor EN: "He told a thousand machine-learning researchers to buy Nvidia — surely one was free?"'),
                 ("odmowa_powod", "PŚ", "szarp", None,
-                 "0,0 s koperta wpada z lewej na biurko zasypane rachunkami Bumpgate w Santa Clara; 2,7 s dłoń w pośpiechu wali pieczątką „NO” i odrzuca ją w lewo.",
-                 'Lektor EN: "Counting every dollar after the crash, Nvidia barely noticed and said no."'),
+                 "0,0 s koperta wpada z lewej na biurko zasypane rachunkami Bumpgate w Santa Clara; 2,1 s dłoń w pośpiechu wali pieczątką „NO” i odrzuca ją w lewo.",
+                 'Lektor EN: "Bleeding cash after the crash, Nvidia said no."'),
                 ("hinton_studenci", "PP", "naj", None,
                  "0,0 s odbita koperta z pieczątką „NO” spada na biurko w Toronto, Hinton wzrusza ramionami; 2,4 s z prawej wchodzą młodzi Alex Krizhevsky i Ilya Sutskever z podpisami.",
                  'Lektor EN: "Hinton shrugged and sent two students — Alex Krizhevsky and Ilya Sutskever — shopping."'),
@@ -302,8 +343,8 @@ AKTY = [
                  "0,0 s komputer trzęsie biurkiem, fale ciepła unoszą się na ciemnej ścianie, śnieg za oknem spływa; 2,8 s tata zagląda w drzwiach z długim rachunkiem „ELECTRIC BILL”.",
                  'Lektor EN: "Training ran so hot that his parents quietly paid a massive electric bill."'),
                 ("alex_cuda", "D", "naj", None,
-                 "0,0 s detal szmaragdowej autostrady CUDA znanej z aktu III; 2,1 s zamiast jednego auta nagle pędzą tysiące świetlnych impulsów neuronowych rozświetlając układ.",
-                 'Lektor EN: "Their secret engine was CUDA — the empty highway Wall Street wanted dead."'),
+                 "0,0 s detal szmaragdowej autostrady CUDA znanej z aktu III; 1,6 s zamiast jednego auta nagle pędzą tysiące świetlnych impulsów neuronowych rozświetlając układ.",
+                 'Lektor EN: "Their engine was CUDA — a highway analysts hated."'),
                 ("alex_wygrana", "D", "naj", None,
                  "0,0 s detal tablicy wyników „IMAGENET 2012”: błąd spada gwałtownie; 2,4 s zielony puchar „ALEXNET” rozbija rekord, małe lalki rywali upuszczają notatki.",
                  'Lektor EN: "AlexNet crushed the 2012 ImageNet contest, making older AI methods instantly obsolete."'),
@@ -312,8 +353,8 @@ AKTY = [
         ("Zwrot w jedną noc", "Nowoczesna hala Santa Clara (Podejście 3) → Detal DGX-1", [
             ("NVIDIA = AI", [
                 ("email_ai", "PP", "naj", None,
-                 "0,0 s ciemno-szmaragdowa hala w Santa Clara 2012, Jensen stoi przed białą tablicą; 2,2 s szybkim ruchem ściera „GAMING ONLY” i pisze wielkimi literami „AI COMPANY”.",
-                 'Lektor EN: "Jensen read the news and pivoted all of Nvidia to deep learning overnight."'),
+                 "0,0 s ciemno-szmaragdowa hala w Santa Clara 2012, Jensen stoi przed białą tablicą; 1,6 s szybkim ruchem ściera „GAMING ONLY” i pisze wielkimi literami „AI COMPANY”.",
+                 'Lektor EN: "Jensen read that victory and pivoted overnight."'),
                 ("dally_cytat", "PŚ", "pan", None,
                  "0,0 s w hali zjeżdżają w rzędach dziesiątki zielonych kart „CUDA READY”; 2,4 s profesor Bill Dally z podpisem przesuwa zegar historii o „+10 YEARS” naprzód.",
                  'Lektor EN: "Stanford\'s Bill Dally said without Jensen\'s CUDA bet, AI would lag ten years."'),
@@ -370,8 +411,8 @@ CIAGLOSC_UJEC = {
     "hak_sypialnia": ("skok: skok 3 lata naprzód, zawieszka TORONTO, 2012 i huk wiatraków", "sypialnia w Toronto", "dwie karty GTX 580 grzeją"),
     "hak_wykres": ("skok: zielony blask kart GTX 580 przechodzi w zielony słupek ImageNet", "ciemna tablica wyników", "słupek ALEXNET bije rywali"),
     "hak_pytanie": ("skok: ten sam wykres ImageNet wyświetla się przed Jensenem w hali", "Jensen w hali 2012", "pieczątka NO obok karty"),
-    "hak_most": ("skok: ściemnienie w czasie (prolog → Akt I bez kurtyny), zawieszka EAST SAN JOSE, 1993", "nocna loża Denny's", "para z kawy i 3 założycieli"),
-    "dennys_trojka": ("ciąg", "ta sama nocna loża Denny's z trójką założycieli", "podpisy trzech założycieli"),
+    "hak_most": ("skok: ściemnienie w czasie (prolog → Akt I bez kurtyny), zawieszka EAST SAN JOSE, 1993", "zewnętrzny neon nocnego Denny's z zaparkowanymi autami", "kamera zbliża się w ciepłe okno baru"),
+    "dennys_trojka": ("skok: z zewnętrznego okna Denny's przechodzimy do nocnej loży ze stolikiem", "nocna loża Denny's z trójką założycieli", "podpisy trzech założycieli"),
     "dennys_nazwa": ("skok: cięcie na detal serwetki leżącej przed trójką", "serwetka NVISION", "zmiana na NVIDIA"),
     "dennys_wyjscie": ("skok: powrót do loży Denny's; cała trójka wychodzi w prawo", "trójka wstaje ze stolika", "kelnerka patrzy na pusty stolik"),
     "valentine_tel": ("skok: dzwonek telefonu przenosi do gabinetu Sequoia Capital 1993", "Valentine przy mahoniowym biurku", "podnosi słuchawkę"),
@@ -432,7 +473,10 @@ CIAGLOSC_UJEC = {
 
 # Przemiana stroju / wieku / wyrazu twarzy (Wytyczne 1.35)
 PRZEMIANY = {
+    "hak_pytanie": [("jensen", "jensen_o")],
     "dennys_wyjscie": [("kelnerka", "kelnerka_o")],
+    "valentine_grozba": [("jensen_mlody", "jensen_mlody_o")],
+    "alex_prad": [("tata", "tata_o")],
     "tatuaz_placz": [("jensen", "jensen_o")],
 }
 WEJSCIA_W_UJECIU = {
@@ -541,8 +585,9 @@ def slowa_nagrania(dzwiek):
 
 def ujecia(akt=None):
     """Płaska lista ujęć: (akt, nr w akcie, klucz, kadr, ruch, sekundy, opis, dźwięk).
-    Pilnuje różnicy ≥ 0,25 s między sąsiednimi ujęciami i braku 3 ujęć z rzędu w przedziale 0,6 s."""
-    out, prev, prev2 = [], None, None
+    Pilnuje różnicy ≥ 0,25 s między sąsiednimi ujęciami, braku 3 ujęć z rzędu w przedziale 0,6 s
+    oraz unikalnej długości każdego z 69 ujęć (brak powtarzających się czasów szablonu)."""
+    out, prev, prev2, uzyte = [], None, None, set()
     for n, _, _, sceny in AKTY:
         k = 0
         for si, (_, _, beaty) in enumerate(sceny):
@@ -555,11 +600,20 @@ def ujecia(akt=None):
                                    else "scena" if si < len(sceny) - 1 else "akt")
                         start, mowa = okno_kwestii(dzwiek, hak)
                         pauza = PAUZA_UJ.get(klucz, HAK_PAUZA if hak else PAUZA_PO_AKT.get(n, PAUZA_PO)[granica])
-                        sec = round(start + mowa + pauza + WYDLUZ.get(klucz, 0.0), 1)
-                        if prev is not None and abs(sec - prev) < 0.25:
-                            sec = round(prev + 0.3, 1)
-                        if prev is not None and prev2 is not None and max(sec, prev, prev2) - min(sec, prev, prev2) < 0.6:
-                            sec = round(max(sec, prev, prev2) + 0.4, 1)
+                        baza = round(start + mowa + pauza + WYDLUZ.get(klucz, 0.0), 1)
+                        sec = baza
+                        kroki = [0] + [s * d for d in range(1, 35) for s in (-1, 1)]
+                        for krok in kroki:
+                            kand = round(baza + krok * 0.1, 1)
+                            if kand < 3.1 or kand > 10.9 or kand in uzyte:
+                                continue
+                            if prev is not None and abs(kand - prev) < 0.25:
+                                continue
+                            if prev is not None and prev2 is not None and max(kand, prev, prev2) - min(kand, prev, prev2) < 0.6:
+                                continue
+                            sec = kand
+                            break
+                    uzyte.add(round(sec, 1))
                     prev2, prev = prev, sec
                     if akt is None or akt == n:
                         out.append((n, k, klucz, kadr, ruch, sec, opis, dzwiek))
