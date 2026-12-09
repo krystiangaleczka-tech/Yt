@@ -141,3 +141,87 @@ Błędów: 0.
 - wejście: student pod drzwiami, Graham przy tablicy
 - wyjście: student w pierwszej ławce z ręką w górze
 - OK
+
+## 34. graham — ciąg
+
+- wejście: ta sama sala: student w pierwszej ławce, Graham przy tablicy
+- wyjście: most na tablicy, ciężarówka trąbi
+- OK
+
+## 35. geico_drzwi — skok: data „Washington, 1951”; pociąg wjeżdża z lewej
+
+- wejście: pusta ulica w zimową sobotę
+- wyjście: student pod szyldem przed zamkniętymi drzwiami
+- OK
+
+## 36. zamkniete — ciąg
+
+- wejście: student pod drzwiami
+- wyjście: kartka „CLOSED” przed nosem studenta
+- OK
+
+## 37. wozny — ciąg
+
+- wejście: student pod drzwiami, kartka „CLOSED” na sznurku
+- wyjście: drzwi zamknięte, kartka kołysze się
+- OK
+
+## 38. szoste_pietro — skok: szóste piętro tego samego budynku — student wchodzi drzwiami z lewej, za nim woźny z miotłą
+
+- wejście: student i woźny w drzwiach biura, mężczyzna przy biurku
+- wyjście: zmrok za oknem, woźny śpi wsparty o miotłę
+- OK
+
+## 39. za_darmo — skok: data „New York, 1951”; wejście przez drzwi — wychodzi z biura GEICO w prawo, wchodzi drzwiami gabinetu z lewej
+
+- wejście: student w birecie wchodzi do gabinetu, Graham za biurkiem
+- wyjście: kartka „$0” na biurku Grahama
+- OK
+
+## 40. odmowa — ciąg
+
+- wejście: student przed biurkiem, Graham za biurkiem, kartka „$0”
+- wyjście: pieczątka „OVERVALUED” na czole studenta
+- OK
+
+## 41. carnegie — skok: data „Omaha, 1952”; przemiana student → młody inwestor na skoku daty
+
+- wejście: Warren W3 przy mównicy w sali kursu
+- wyjście: kartka z przemówieniem na głowie słuchacza
+- OK
+
+## 42. dyplom — skok: kartka, która wyfrunęła na kursie, przelatuje przez cięcie i wpada w ramkę na ścianie biura (przedmiot)
+
+- wejście: ściana małego biura, dyplom w locie
+- wyjście: dyplom kursu na ścianie, szuflada dopchnięta kolanem
+- OK
+
+## 43. spolka — skok: data „1956”; Warren wchodzi do salonu drzwiami z lewej
+
+- wejście: salon, przy stole siedmioro wspólników
+- wyjście: stos kopert na stole, Warren przy stole
+- OK
+
+## 44. sto_dolarow — ciąg
+
+- wejście: stos kopert, Warren przy stole
+- wyjście: banknot „$100” przyklepany na szczycie stosu
+- OK
+
+## 45. dom_b — skok: data „1958”; auto z kartonami wjeżdża z lewej
+
+- wejście: auto z kartonami podjeżdża pod dom
+- wyjście: dzieci przy huśtawce, żona z lampą na ścieżce, Warren za autem z serwetką na dachu
+- OK
+
+## 46. cena_znasz — ciąg
+
+- wejście: Warren za autem z serwetką na dachu, żona z lampą na ścieżce, dzieci przy huśtawce
+- wyjście: tabliczka „$31,500” w trawniku, Warren z kluczami
+- OK
+
+## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
+
+- wejście: mały dom nocą wśród rezydencji
+- wyjście: rezydencje wyrosły, drzwi uchylone, magazyn na wycieraczce
+- OK

@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 19, błędów razem: 0.
+Ujęć: 31, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -190,3 +190,162 @@ Ujęć: 19, błędów razem: 0.
 | Warren: dłoń (przednia) sięga celu | 0 / 60 | 0 |  |
 | książka: w dłoni | 0 / 74 | 0 |  |
 | Graham: dłoń (przednia) sięga celu | 0 / 29 | 0 |  |
+
+# d02_01 graham — 194 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| student 1: dłoń (przednia) sięga celu | 0 / 194 | 0 |  |
+| student 2: dłoń (przednia) sięga celu | 0 / 194 | 0 |  |
+| student 3: dłoń (przednia) sięga celu | 0 / 194 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 194 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 194 | 0 |  |
+| książka: w dłoni | 0 / 67 | 127 — punkt poza kadrem (127) |  |
+| kreda: w dłoni | 0 / 153 | 0 |  |
+| Graham: dłoń (przednia) sięga celu | 0 / 176 | 0 |  |
+| banknot: w dłoni | 0 / 8 | 0 |  |
+| 40 centów: w dłoni | 0 / 8 | 0 |  |
+
+# d02_03 zamkniete — 91 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 51 | 0 |  |
+| Warren: dłoń na klamce | 0 / 23 | 0 |  |
+
+# d02_04 wozny — 115 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 75 | 0 |  |
+| Warren: pięść uderza w skrzydło | 0 / 8 | 0 |  |
+| woźny: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
+| miotła: w dłoni | 0 / 35 | 0 |  |
+
+# d02_05 szoste_pietro — 151 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| dyrektor: dłoń (tylna) sięga celu | 0 / 151 | 0 |  |
+| dyrektor: dłoń (przednia) sięga celu | 0 / 151 | 0 |  |
+| ołówek: w dłoni | 0 / 36 | 0 |  |
+| woźny: dłoń (tylna) sięga celu | 0 / 140 | 0 |  |
+| woźny: dłoń (przednia) sięga celu | 0 / 140 | 0 |  |
+| miotła: w dłoni | 0 / 51 | 89 — punkt poza kadrem (89) |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 82 | 0 |  |
+| Warren: dłoń na wykresie | 0 / 12 | 0 |  |
+
+# d02_06 za_darmo — 129 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Graham: dłoń (tylna) sięga celu | 0 / 129 | 0 |  |
+| Graham: dłoń (przednia) sięga celu | 0 / 129 | 0 |  |
+| gazeta: w dłoni | 0 / 26 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 119 | 0 |  |
+| kartka $0: w dłoni | 0 / 78 | 0 |  |
+| Warren: dłoń na kartce | 0 / 3 | 0 |  |
+
+# d02_07 odmowa — 122 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Graham: dłoń (tylna) sięga celu | 0 / 122 | 0 |  |
+| Graham: dłoń (przednia) sięga celu | 0 / 122 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 122 | 0 |  |
+| Graham: palec na kartce | 0 / 19 | 0 |  |
+
+# d02_08 carnegie — 184 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| słuchacz w 1. rzędzie: dłoń (przednia) sięga celu | 0 / 160 | 0 |  |
+| łysy słuchacz: dłoń (przednia) sięga celu | 0 / 184 | 0 |  |
+| słuchaczka w kapeluszu: dłoń (przednia) sięga celu | 0 / 184 | 0 |  |
+| słuchaczka: dłoń (przednia) sięga celu | 0 / 184 | 0 |  |
+| słuchacz w 3. rzędzie: dłoń (przednia) sięga celu | 0 / 184 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 184 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 184 | 0 |  |
+| kartka z przemówieniem: w dłoni | 0 / 130 | 24 — punkt poza kadrem (24) |  |
+
+# d02_09 dyplom — 124 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 124 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 124 | 0 |  |
+| dyplomy uczelni: w dłoni | 0 / 12 | 79 — punkt poza kadrem (79) |  |
+| Warren: dłoń na rogu ramy | 0 / 7 | 0 |  |
+| Warren: dłoń na szufladzie | 0 / 5 | 0 |  |
+
+# d02_10 spolka — 156 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| siostra: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| przyjaciel: dłoń (tylna) sięga celu | 0 / 156 | 0 |  |
+| przyjaciel: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| matka przyjaciela: dłoń (tylna) sięga celu | 0 / 156 | 0 |  |
+| matka przyjaciela: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| szwagier: dłoń (tylna) sięga celu | 0 / 156 | 0 |  |
+| szwagier: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| prawnik: dłoń (tylna) sięga celu | 0 / 156 | 0 |  |
+| prawnik: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| ciotka: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| przyjaciel: dłoń na kopercie | 0 / 97 | 0 |  |
+| matka przyjaciela: dłoń na kopercie | 0 / 97 | 0 |  |
+| szwagier: dłoń na kopercie | 0 / 100 | 0 |  |
+| prawnik: dłoń na kopercie | 0 / 100 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 91 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 91 | 0 |  |
+| teść: dłoń (przednia) sięga celu | 0 / 45 | 0 |  |
+
+# d02_11 sto_dolarow — 105 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| siostra: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| przyjaciel: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
+| przyjaciel: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| matka przyjaciela: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
+| matka przyjaciela: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| szwagier: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
+| szwagier: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| prawnik: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
+| prawnik: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| ciotka: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 105 | 0 |  |
+| portfel: w dłoni | 0 / 49 | 0 |  |
+| banknot $100: w dłoni | 0 / 31 | 0 |  |
+| Warren: dłoń na banknocie | 0 / 8 | 0 |  |
+
+# d02_12 dom_b — 146 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| żona: dłoń (przednia) sięga celu | 0 / 87 | 0 |  |
+| lampa w dłoni żony: w dłoni | 0 / 84 | 3 — punkt poza kadrem (3) |  |
+| klucze w dłoni żony: w dłoni | 0 / 84 | 3 — punkt poza kadrem (3) |  |
+| córka: dłoń (przednia) sięga celu | 0 / 65 | 0 |  |
+| karton w rękach: córka: w dłoni | 0 / 54 | 2 — punkt poza kadrem (2) |  |
+| syn: dłoń (przednia) sięga celu | 0 / 56 | 0 |  |
+| karton w rękach: syn: w dłoni | 0 / 54 | 2 — punkt poza kadrem (2) |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 67 | 0 |  |
+| serwetka: w dłoni | 0 / 11 | 0 |  |
+| ołówek: w dłoni | 0 / 14 | 31 — punkt poza kadrem (31) |  |
+
+# d02_13 cena_znasz — 86 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 86 | 0 |  |
+| żona: dłoń (tylna) sięga celu | 0 / 86 | 0 |  |
+| żona: dłoń (przednia) sięga celu | 0 / 86 | 0 |  |
+| córka: dłoń (przednia) sięga celu | 0 / 86 | 0 |  |
+| lampa w dłoni żony: w dłoni | 0 / 86 | 0 |  |
+| klucze w dłoni żony: w dłoni | 0 / 67 | 0 |  |
+| ołówek: w dłoni | 0 / 67 | 0 |  |
+| żona: dłoń przy serwetce | 0 / 2 | 0 |  |
+| serwetka w dłoni żony: w dłoni | 0 / 19 | 0 |  |
+| klucze w dłoni Warrena: w dłoni | 0 / 19 | 0 |  |

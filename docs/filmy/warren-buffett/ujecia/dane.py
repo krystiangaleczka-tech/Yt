@@ -489,8 +489,8 @@ CIAGLOSC_UJEC = {
  "sto_dolarow": ("ciąg", "stos kopert, Warren przy stole",
   "banknot „$100” przyklepany na szczycie stosu"),
  "dom_b": ("skok: data „1958”; auto z kartonami wjeżdża z lewej", "auto z kartonami podjeżdża pod dom",
-  "rodzina na trawniku, Warren z serwetką przy aucie"),
- "cena_znasz": ("ciąg", "Warren z serwetką, żona obok",
+  "dzieci przy huśtawce, żona z lampą na ścieżce, Warren za autem z serwetką na dachu"),
+ "cena_znasz": ("ciąg", "Warren za autem z serwetką na dachu, żona z lampą na ścieżce, dzieci przy huśtawce",
   "tabliczka „$31,500” w trawniku, Warren z kluczami"),
  "berkshire": ("skok: data „New Bedford, 1962”; Warren wychodzi z domu w prawo, tu wchodzi w kadr z lewej", "Warren z teczką przed bramą fabryki",
   "szyld przekrzywiony, Warren pociera kapelusz"),
@@ -587,6 +587,8 @@ WEJSCIA_W_UJECIU = {
  "wozny": ["woźny", "Warren"],  # woźny staje w uchylonych drzwiach i odchodzi za ścianę holu; student wchodzi do środka
  "szoste_pietro": ["Warren", "woźny"],  # student staje w progu za otwierającym się skrzydłem, woźny wchodzi w otwór drzwi zza ściany korytarza
  "za_darmo": ["Warren"],  # student staje w progu gabinetu za otwierającym się skrzydłem drzwi
+ "spolka": ["Warren"],  # staje w progu salonu za otwierającym się skrzydłem drzwi i idzie za krzesłami do stołu
+ "dom_b": ["Warren", "żona", "córka", "syn"],  # wysiadają z auta drugą stroną (wynurzają się zza karoserii)
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "zostal": ["Warren W5 (z uchylonych drzwi)"],

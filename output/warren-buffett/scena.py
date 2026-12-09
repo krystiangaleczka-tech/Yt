@@ -2172,6 +2172,8 @@ def parkiet_sc(st, t, w, pekla=0.0, osuwa=0.0, kurz_t0=None, tablice=(True, True
 
 # ---------- dom przy Farnam Street w Omaha (b_dom, b_pytanie, b_why; akt IV: najbogatszy_b, zostal) ----------
 
+OM_DRZEWO = (300, 545, 320)  # młode drzewo w ogródku w 1958: x pnia, dół (na trawniku), wysokość
+OM_HUSTAWKA_L = 150  # długość lin huśtawki: od zaczepu na konarze do deski
 DOM_B = (640, 492, 420)  # skromny dom: x środka, dół, szerokość (arkusz 760 × 560, plan P_DOM) — wyraźnie mniejszy od rezydencji
 P_DOM = P.miasto + 0.004
 REZYDENCJE = ((150, 0), (1130, 1))  # rezydencje sąsiadów: (x, wariant), szerokość REZ_W, dół 500
@@ -2197,17 +2199,21 @@ def rez_okna(n, rosna=0.0):
 
 
 def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, foto=0.0, palik=0.0, zraszacz_k=0.0, otwor=False,
-             latarnie=True, swiatlo_domu=1.0):
+             latarnie=True, swiatlo_domu=1.0, rok=2008, hustawka=0.0):
     """Ulica w Omaha z domem przy Farnam Street (księga: „dom”): skromny jasny dom ze szklanym gankiem między dwiema
     rezydencjami sąsiadów, drzewa za domami, trawnik, chodnik z latarniami. pora "noc" (2008: księżyc, gwiazdy, w rezydencjach
     migają okna — przyjęcie) albo "rano" (słońce nisko, chmury; okna rezydencji gasną po kolei, gdy okna_k → 0).
     rosna 0..1 albo (lewa, prawa) — rezydencje rosną w górę „jak na drożdżach”; tv 0..1 — w oknie domu niebieskie światło
     telewizora; drzwi_k 0..1 — drzwi domu otwierają się (wnętrze, skrzydło na zawiasie po lewej); foto 0..1 — za oknem
     zjeżdża sepiowe zdjęcie młodej rodziny; palik 0..1 — z trawnika wychyla się tabliczka „$31,500”; zraszacz_k 0..1 — zraszacz
-    kręci się na trawniku; otwor — okno domu wycięte (za nim wnętrze: Warren w oknie, zdjęcie, telewizor)."""
+    kręci się na trawniku; otwor — okno domu wycięte (za nim wnętrze: Warren w oknie, zdjęcie, telewizor).
+    rok < 1990 (1958, pora "dzien"): ten sam dom, ale zamiast rezydencji parterowe domki sąsiadów tej samej skali, drzewa
+    za domami mniejsze, w ogródku z lewej młode drzewo z huśtawką na konarze (hustawka — kąt huśtawki w °, + w prawo).
+    Zwraca środek deski huśtawki (x, y, kąt) albo None."""
     noc = pora == "noc"
     tn = (0.66, 0.7, 0.86) if noc else None
-    niebo_b(st, "noc" if noc else "ranek")
+    lata50 = rok < 1990
+    niebo_b(st, "noc" if noc else ("dzien" if pora == "dzien" else "ranek"))
     if noc:
         ksiezyc_b(st, t, 1.0, 1030, 30)
         gwiazdy(st, t, 1.0, seed=41, n=14, obszar=(60, 1220, 10, 150))
@@ -2215,9 +2221,12 @@ def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, f
         slonce_b(st, t, 1.0, 470, 34, h=110)
         chmury_b(st, t)
     for n, (x, v, hh) in enumerate(((430, 0, 400), (860, 1, 380))):
-        st.put(J.drzewo_wb(v), x, 490, P.miasto - 0.012, h=hh, anchor=(0.5, 1.0), rot=0.6 * noise(t, 700 + n, 0.3), tint=tn,
-               shadow=(3, 4, 6, 0.25))
+        st.put(J.drzewo_wb(v), x, 490, P.miasto - 0.012, h=hh * (0.8 if lata50 else 1.0), anchor=(0.5, 1.0), rot=0.6 * noise(t, 700 + n, 0.3),
+               tint=tn, shadow=(3, 4, 6, 0.25))
     for n, (x, v) in enumerate(REZYDENCJE):
+        if lata50:  # 1958: skromne domki sąsiadów (rezydencje wyrosną później)
+            st.put(J.bungalow58(v), x + (40 if n == 0 else -40), 500, P.miasto, w=560, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3))
+            continue
         rn = rosna if isinstance(rosna, (int, float)) else rosna[n]
         sy = 1.0 + 0.9 * ease(clamp(rn))
         st.put(J.rezydencja(v), x, 500, P.miasto, w=REZ_W, anchor=(0.5, 1.0), sy=sy, tint=tn, shadow=(4, 6, 8, 0.3))
@@ -2260,6 +2269,18 @@ def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, f
     if palik > 0:  # tabliczka wychyla się zza trawnika (plan tuż za trawnikiem)
         Z0.rise(st, J.tabliczka_palik(), 470, 528, P.droga - 0.003, palik, t, 730, h=170, wob=0.4)
     st.put(J.trawnik(), CX, 720, P.droga, w=2200, anchor=(0.5, 1.0), shadow=None, tint=tn)
+    siedzisko = None
+    if lata50:  # młode drzewo w ogródku, na konarze huśtawka
+        dx_, dy_, dh_ = OM_DRZEWO
+        sw_, sh_, (zu, zv) = J.DRZEWO_MLODE
+        k_ = dh_ / sh_
+        st.put(J.drzewo_mlode(), dx_, dy_, P.droga + 0.004, h=dh_, anchor=(131 / sw_, 1.0), rot=0.5 * noise(t, 707, 0.3), shadow=(3, 4, 6, 0.25))
+        zx, zy = dx_ + (zu - 131) * k_, dy_ - (sh_ - zv) * k_
+        L = OM_HUSTAWKA_L
+        a = math.radians(hustawka)
+        st.put(J.hustawka(), zx, zy, P.droga + 0.005, h=L * J.HUSTAWKA[1] / (J.HUSTAWKA[1] - 10), anchor=(0.5, 0.0), rot=-hustawka,
+               shadow=(2, 3, 4, 0.3))
+        siedzisko = (zx + L * math.sin(a), zy + L * math.cos(a), hustawka)
     if zraszacz_k > 0:  # zraszacz kręci się na trawniku: krople lecą łukiem w kręcącym się kierunku
         zx, zy = 860, 530
         st.put(J.zraszacz(), zx, zy, P.droga + 0.003, h=26, anchor=(0.5, 1.0), shadow=None)
@@ -2277,6 +2298,7 @@ def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, f
                 st.put(J.glow(), lx + (1 if n else -1) * 20, 262, P.droga + 0.007, w=190, anchor=(0.5, 0.5), mode="add", alpha=0.5,
                        shadow=None, tint=(1.0, 0.86, 0.6))
     rampa(st, bk(w, 0.6, 0.6))
+    return siedzisko
 
 
 # ---------- okienko drive-thru o poranku, 2008 (b_sniadanie) ----------
@@ -2780,4 +2802,301 @@ def gabinet_gr_sc(st, t, w, drzwi_k=0.0, t_ruch=None):
     rx, rh = GR_REGAL
     st.put(J.regal_gr(), rx, 700, P_GR + 0.004, h=rh, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
     st.put(J.popiersie_gr(), rx + 40, 700 - rh + 4, P_GR + 0.005, h=104, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.35))
+    rampa_b(st)
+
+
+# ---------- akt II: sala kursu przemawiania, Omaha 1952 (carnegie) ----------
+
+P_KU = P.lalki - 0.03  # ściana sali tuż za lalkami
+KU_REFLEKTOR = (300, 312)  # oś głowicy reflektora na statywie (między oknami, pod zegarem)
+KU_CEL = (946, 404)  # dokąd świeci reflektor: twarz mówcy przy mównicy
+
+
+def reflektor_k(t):
+    """Jasność reflektora, który drga od 1. klatki: szybkie migotanie i krótkie przygaśnięcia."""
+    return 0.82 + 0.1 * math.sin(t * 37) * math.sin(t * 13.3) - 0.22 * max(0.0, math.sin(t * 5.1) - 0.86) / 0.14
+
+
+def kurs_sc(st, t, w):
+    """Sala kursu przemawiania, Omaha 1952 (księga: „omaha52”; paleta: mięta lat 50., ciemny turkus, jasny dąb, musztarda):
+    miętowa ściana z boazerią z jasnego dębu, dwa okna wieczorem z żaluzjami, zegar (wpół do ósmej); z prawej ciemnoturkusowa
+    kurtyna z lambrekinem i musztardową frędzlą, nad nią transparent „PUBLIC SPEAKING · EVENING COURSE”; między oknami
+    reflektor na statywie świeci na mównicę — od 1. klatki drga: głowica się trzęsie, snop migocze. Podest, mównicę,
+    krzesła i lalki stawia ujęcie."""
+    st.put(J.kurs_sciana(), J.KU_X0, J.KU_Y0, P_KU, w=2000, anchor=(0.0, 0.0), shadow=None)
+    k0, l0, k1, l1 = J.KU_KOTARA
+    st.put(J.kotara_kurs(), k0, l0, P_KU + 0.002, w=k1 - k0, anchor=(0.0, 0.0), shadow=(4, 6, 8, 0.35))
+    tx, ty = 980, 104
+    for dx in (-232, 232):  # sznurki transparentu do sufitu
+        st.line([(tx + dx, -40), (tx + dx, ty + 4)], P_KU + 0.004, width=1.6, color=(70, 60, 50))
+    st.put(J.transparent_kurs(), tx, ty, P_KU + 0.005, w=520, anchor=(0.5, 0.0), rot=0.4 * math.sin(t * 1.3), shadow=(3, 5, 6, 0.3))
+    rx, ry = KU_REFLEKTOR
+    st.put(J.reflektor_statyw(), rx, 700, P_KU + 0.006, h=440, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    k = reflektor_k(t)
+    kat = math.degrees(math.atan2(KU_CEL[1] - ry, KU_CEL[0] - rx))
+    drga = 1.1 * math.sin(t * 31) + 0.6 * math.sin(t * 47)
+    st.put(J.reflektor_glowa(), rx, ry, P_KU + 0.007, w=150, anchor=(80 / 170, 50 / 100), rot=kat + drga, shadow=(3, 5, 6, 0.3))
+    a = math.radians(kat + drga)
+    lx, ly = rx + math.cos(a) * 70, ry + math.sin(a) * 70  # soczewka
+    dl = math.hypot(KU_CEL[0] - lx, KU_CEL[1] - ly) * 1.25
+    st.put(J.snop_kurs(), lx, ly, P.lalki + 0.03, w=dl, anchor=(0.0, 0.5), rot=kat + drga, mode="add", alpha=0.27 * k, shadow=None)
+    st.put(J.glow(), KU_CEL[0], KU_CEL[1], P.lalki + 0.03, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.2 * k, shadow=None,
+           tint=(1.0, 0.92, 0.74))
+    rampa_b(st)
+
+
+# ---------- akt II: małe biuro w Omaha, 1952–1964 (dyplom) ----------
+
+P_B64 = P.lalki - 0.03  # ściana biura tuż za lalkami
+B64_WENT = (1010, 0.0)  # wentylator na biurku: x podstawy (y = blat)
+
+
+def wentylator(st, t, x, y, p, h=110, t0=0.0):
+    """Oscylujący wentylator na blacie: głowica obraca się w lewo i w prawo (klatka zwęża się w profilu), łopatki się
+    kręcą. (x, y) — środek stopy na blacie."""
+    k = h / 110
+    st.put(J.wentylator_noga(), x, y, p, h=80 * k, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    kat = 62 * math.sin((t - t0) * 1.9)  # obrót głowicy
+    sx = max(0.28, math.cos(math.radians(kat)))
+    gx, gy = x + 8 * k * math.sin(math.radians(kat)), y - 74 * k - 30 * k
+    st.put(J.wentylator_lopatki(), gx, gy, p + 0.0002, w=82 * k, sx=sx, anchor=(0.5, 0.5), rot=0, shadow=None, alpha=0.85)
+    st.put(J.wentylator_lopatki(), gx, gy, p + 0.0003, w=82 * k, sx=sx, anchor=(0.5, 0.5), rot=(t * 900) % 120, shadow=None, alpha=0.5)
+    st.put(J.wentylator_klatka(), gx, gy, p + 0.0004, w=86 * k, sx=sx, anchor=(0.5, 0.5), shadow=(2, 3, 4, 0.25))
+
+
+def biuro64_sc(st, t, w):
+    """Małe biuro w Omaha, 1952–1964 (księga: „omaha52”; paleta: gołębioszary, szarozielona stal, zielone linoleum, ochra):
+    gołębioszara ściana z grafitową listwą, z lewej drzwi z matową szybą i mosiężną szparą na listy, kalendarz „1952”.
+    Biurko, szufladę, ramę, maszynę, wentylator i lalki stawia ujęcie."""
+    st.put(J.biuro64_sciana(), J.B64_X0, J.B64_Y0, P_B64, w=2000, anchor=(0.0, 0.0), shadow=None)
+    rampa_b(st)
+
+
+# ---------- akt II: salon w Omaha, 1956 (spolka, sto_dolarow) ----------
+
+P_SA = P.lalki - 0.03  # ściana salonu tuż za lalkami
+P_SA_SKRZ = P_SA - 0.003  # skrzydło drzwi w otworze ściany
+P_SA_DRZWI = P_SA - 0.006  # lalka w drzwiach: za ścianą, przed przedpokojem
+P_SA_PRZED = P_SA - 0.012  # jasny przedpokój za drzwiami
+P_SA_LAMPA = P_SA + 0.004  # lampa z wysięgnikiem: przed ścianą, za aktorami
+SA_LAMPA = (400, 704, 1.05, 110)  # stopa lampy (x, y), skala arkusza, długość przewodu klosza
+SA_LAMPA_KAT, SA_LAMPA_OKRES = 9.0, 1.9  # klosz kołysze się od 1. klatki: amplituda (°) i okres (s)
+
+
+def lampa_salon(st, t):
+    """Lampa stojąca z wysięgnikiem: klosz na długim przewodzie kołysze się nad stołem od 1. klatki, stożek światła i jego
+    plama na stole chodzą za nim, a cień klosza przesuwa się po tapecie. Zwraca (x, y) wylotu klosza i kąt (°, + w prawo)."""
+    x, y, k, L = SA_LAMPA
+    kat = SA_LAMPA_KAT * math.sin(2 * math.pi * t / SA_LAMPA_OKRES + 0.6)
+    a = math.radians(kat)
+    sw, sh, (fx, fy), (ux, uy) = J.LAMPA_LUK
+    st.put(J.lampa_luk(), x, y, P_SA_LAMPA, w=sw * k, anchor=(fx / sw, 1.0), shadow=(3, 5, 6, 0.3))
+    px, py = x + (ux - fx) * k, y - (fy - uy) * k  # ucho wysięgnika
+    ex, ey = px + L * math.sin(a), py + L * math.cos(a)
+    st.line([(px, py), (ex, ey)], P_SA_LAMPA + 0.0005, width=2.2, color=(40, 36, 34))
+    st.put(J.glow(), px - 50 + 1.7 * L * math.sin(a), py + L + 20, P_SA + 0.001, w=150, sy=0.6, anchor=(0.5, 0.5), shadow=None,
+           tint=(0.12, 0.08, 0.07), alpha=0.32)  # cień klosza na tapecie
+    st.put(J.klosz_luk(), ex, ey, P_SA_LAMPA + 0.001, h=76, anchor=(0.5, 0.0), rot=-kat, shadow=(3, 5, 6, 0.3))
+    mx, my = ex + 64 * math.sin(a), ey + 64 * math.cos(a)
+    st.put(J.snop_lampy(), mx, my, P_SA_LAMPA + 0.0008, w=300, anchor=(0.5, 0.0), rot=-kat, mode="add", alpha=0.34, shadow=None)
+    return mx, my, kat
+
+
+def salon_plama(st, t, lampa, y_blat, p):
+    """Plama światła lampy na blacie (pod kołyszącym się kloszem) — na planie stołu, dodawana."""
+    mx, my, kat = lampa
+    xp = mx + (y_blat - my) * math.tan(math.radians(kat))
+    st.put(J.glow(), xp, y_blat, p, w=300, sy=0.42, anchor=(0.5, 0.5), mode="add", alpha=0.3, shadow=None, tint=(1.0, 0.88, 0.62))
+    return xp
+
+
+def salon_sc(st, t, w, drzwi_k=0.0, t_lampa=None):
+    """Salon w Omaha, 1956 (księga: „omaha56”; paleta: przygaszony koral, tik, oliwkowe zasłony, krem): tapeta w atomowe
+    gwiazdki, z lewej drzwi z tiku na jasny przedpokój (drzwi_k — skrzydło się otwiera), okno wieczorem z oliwkowymi
+    zasłonami, zegar-słońce; lampa z wysięgnikiem, której klosz kołysze się od 1. klatki (t_lampa — czas lampy: w ciągu
+    następne ujęcie podaje czas od początku sceny). Stół, krzesła, koperty i lalki stawia ujęcie. Zwraca lampę
+    (wylot klosza i kąt) dla plamy światła na blacie."""
+    d0, e0, d1, e1 = J.SA_DRZWI
+    plama(st, d0 - 160, e0 - 60, d1 + 160, e1 + 30, P_SA_PRZED, (236, 214, 158))
+    plama(st, d0 - 160, 646, d1 + 160, e1 + 30, P_SA_PRZED + 0.0005, (142, 112, 82))  # podłoga przedpokoju
+    st.put(J.glow(), (d0 + d1) / 2, e0 + 60, P_SA_PRZED + 0.001, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.3, shadow=None,
+           tint=(1.0, 0.92, 0.72))
+    st.put(J.drzwi_salon(), d0, e1, P_SA_SKRZ, h=e1 - e0, anchor=(0.0, 1.0), sx=geico_skrzydlo(drzwi_k), shadow=(2, 3, 4, 0.3),
+           tint=(1.0, 1.0, 1.0) if drzwi_k < 0.5 else (0.74, 0.7, 0.68))
+    st.put(J.salon_sciana(), J.SA_X0, J.SA_Y0, P_SA, w=2000, anchor=(0.0, 0.0), shadow=(4, 6, 8, 0.35))
+    lampa = lampa_salon(st, t if t_lampa is None else t_lampa)
+    rampa_b(st)
+    return lampa
+
+
+# ---------- akt II: przędzalnia Berkshire Hathaway w New Bedford, zima 1962 (berkshire, niedopalek) ----------
+
+P_NB = P.miasto + 0.1  # hala przędzalni za chodnikiem
+NB_X, NB_Y = 600, 640  # środek bramy (x) i dół hali na scenie
+NB_SK = 0.92  # skala arkusza hali: nad dachem pas nieba z kominami i dymem
+NB_KOMIN = (1040, 560, 500)  # wysoki komin za halą: x, dół, wysokość
+NB_KOMIN2 = (150, 420, 330)  # niższy komin kotłowni za lewym skrzydłem hali
+NB_SZYLD_W = 352  # szerokość szyldu nad bramą (arkusz 440 × 76 w skali 0,8)
+
+
+def nb_pkt(u, v):
+    """Punkt arkusza hali (u, v) na scenie."""
+    return NB_X + (u - J.FABRYKA_NB[0] / 2) * NB_SK, NB_Y + (v - J.FABRYKA_NB[1]) * NB_SK
+
+
+def nb_brama():
+    x0, y0, x1, y1 = J.NB_BRAMA
+    return (*nb_pkt(x0, y0), *nb_pkt(x1, y1))
+
+
+def nb_wylot(komin=NB_KOMIN):
+    """Wylot komina (x, y) na scenie."""
+    x, y, h = komin
+    return x, y - (J.KOMIN_NB[1] - J.KOMIN_NB[2]) * h / J.KOMIN_NB[1]
+
+
+def nb_szyld_sruby():
+    """Lewa i prawa śruba szyldu nad bramą (na scenie, szyld w poziomie)."""
+    sw, sh, (lx, ly), (rx, ry) = J.SZYLD_NB
+    k = NB_SZYLD_W / sw
+    x0, y0 = NB_X - NB_SZYLD_W / 2, nb_pkt(0, J.NB_SZYLD_Y)[1]
+    return (x0 + lx * k, y0 + ly * k), (x0 + rx * k, y0 + ry * k)
+
+
+def dym(st, t, x, y, p, n=5, wys=180, dryf=90, okres=2.6, alpha=0.5, seed=0, h=40, kolor=(0.62, 0.6, 0.62)):
+    """Dym z komina: kłęby unoszą się, wiatr znosi je w prawo, rosną i rzedną."""
+    for j in range(n):
+        f = (t / okres + j / n + 0.17 * seed) % 1.0
+        st.put(Z0.prop("kulka"), x + dryf * f * f + 8 * math.sin(f * 6 + j), y - wys * f, p, h=h * (0.6 + 1.6 * f), anchor=(0.5, 0.5),
+               alpha=alpha * (1 - f) ** 0.8, tint=kolor, shadow=None)
+
+
+def nb_czolenka(st, t, p, seed=0):
+    """Krosna w oknach hali stukają: w każdym oknie czółenko przelatuje szarpnięciem od ramy do ramy i stoi chwilę."""
+    for i, (x0, y0, x1, y1) in enumerate(J.NB_OKNA):
+        okres = 0.55 + 0.17 * ((i * 7 + seed) % 5) / 4
+        f = (t / okres + 0.37 * i) % 1.0
+        g = ease(clamp(f / 0.22)) if f < 0.5 else 1 - ease(clamp((f - 0.5) / 0.22))
+        a, b = nb_pkt(x0 + 18, y0 + 27), nb_pkt(x1 - 18, y0 + 27)
+        st.put(Z0.prop("kulka"), lerp(a[0], b[0], g), a[1], p, w=12 * NB_SK, sy=0.4, anchor=(0.5, 0.5), tint=(0.96, 0.92, 0.84), shadow=None)
+
+
+def nb_sc(st, t, w, szyld_rot=0.0, szyld=True, komin_kaszel=0.0, dym_czarny=0.0, rok=1962):
+    """Przędzalnia Berkshire Hathaway w New Bedford (księga: „mlyn”; paleta: cegła wołowej krwi, sadza, granit, bursztynowe
+    okna, żelazo w zieleni butelkowej; zima 1962 — szare niebo): długa ceglana hala z rzędami okien, w których od 1. klatki
+    stukają krosna (czółenka), wieża schodowa, w głębi sine hale nad zatoką; za halą wysoki komin i niższy komin kotłowni —
+    od 1. klatki dym; łukowa brama z szyldem „BERKSHIRE HATHAWAY” (szyld_rot — przechył w ° wokół prawej śruby, + zgodnie
+    z zegarem w dół w lewo… tu ujemny: lewy koniec opada); granitowy chodnik i bruk. komin_kaszel 0..1 — komin się kurczy
+    w kaszlu; dym_czarny 0..1 — z wylotu bucha czarny kłąb."""
+    niebo_b(st, "zima")
+    chmury_b(st, t, 0.7, tint=(0.82, 0.84, 0.88))
+    st.put(J.mlyny_dal(), 640, 330, P.miasto, w=2200, anchor=(0.5, 1.0), shadow=None, tint=(0.86, 0.88, 0.94), haze=0.35)  # nad dachem hali sine wieże i kominy
+    for n, (kx, ky, kh) in enumerate((NB_KOMIN2, NB_KOMIN)):
+        sq = 1 - 0.12 * komin_kaszel * (n == 1)
+        st.put(J.komin_nb(), kx, ky, P_NB - 0.006 + 0.001 * n, h=kh * sq, anchor=(0.5, 1.0), sx=1 + 0.16 * komin_kaszel * (n == 1), shadow=(3, 4, 6, 0.3))
+        wx, wy = nb_wylot((kx, ky, kh * sq))
+        dym(st, t, wx, wy, P_NB - 0.007 + 0.001 * n, n=5, wys=120 if n else 90, dryf=240 if n else 160, alpha=0.55, seed=n, h=44 if n else 30)  # zimowy wiatr kładzie dym
+        if n == 1 and dym_czarny > 0:
+            dym(st, t, wx, wy, P_NB - 0.0045, n=7, wys=70, dryf=380, okres=1.6, alpha=0.95 * dym_czarny, seed=5, h=110, kolor=(0.16, 0.15, 0.16))
+            for j, (dx, dy, r) in enumerate(((0, -30, 90), (-40, -60, 70), (44, -70, 80))):  # kłąb bucha z wylotu
+                st.put(Z0.prop("kulka"), wx + dx * (0.6 + 0.4 * dym_czarny), wy + dy * dym_czarny, P_NB - 0.0044, h=r * (0.4 + 0.8 * dym_czarny),
+                       anchor=(0.5, 0.5), alpha=0.95 * dym_czarny, tint=(0.14, 0.13, 0.14), shadow=None)
+    st.put(J.fabryka_nb(), NB_X, NB_Y, P_NB, w=J.FABRYKA_NB[0] * NB_SK, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3))
+    nb_czolenka(st, t, P_NB + 0.001)
+    if szyld:
+        sw, sh, _, (rx, ry) = J.SZYLD_NB
+        (_, _), (px, py) = nb_szyld_sruby()
+        st.put(J.szyld_nb(), px, py, P_NB + 0.003, w=NB_SZYLD_W, anchor=(rx / sw, ry / sh), rot=szyld_rot, shadow=(3, 4, 6, 0.35))
+    plama(st, -400, NB_Y - 6, 1700, 704, P.droga, (164, 160, 152))  # granitowe płyty chodnika pod murem
+    st.line([(-400, NB_Y + 14), (1700, NB_Y + 14)], P.droga + 0.001, width=1.6, color=(124, 120, 114), alpha=0.8)
+    for x in range(-380, 1700, 150):  # spoiny płyt, zbiegają się lekko ku murowi
+        st.line([(x, NB_Y - 6), (x - 14, 704)], P.droga + 0.001, width=1.6, color=(124, 120, 114), alpha=0.8)
+    rampa_b(st)
+
+
+# ---------- akt II: gabinet prezesa przędzalni w New Bedford, 1964 (stanton, umowa, dluto, przejecie, m200, tonie) ----------
+
+P_GB = P.lalki - 0.06  # ściana gabinetu
+P_GB_HALA = P_GB - 0.02  # tkalnia za wewnętrznym oknem
+P_GB_KORYTARZ = P_GB - 0.012  # korytarz za drzwiami
+P_GB_SKRZ = P_GB - 0.004  # skrzydło drzwi w otworze
+P_GB_BIURKO = P.lalki + 0.02  # biurko przed prezesem
+P_GB_FOTEL = P.lalki - 0.012  # fotel za prezesem
+GB_BIURKO_X = 780  # środek biurka
+GB_BLAT_Y = STOPY - J.GB_BIURKO[1]  # wierzch blatu
+GB_FOTEL_X = 850  # kolumna fotela (siedzisko nad nią)
+GB_WENT = (968, 130)  # mosiężny wentylator na prawym końcu biurka: x stopy, wysokość
+GB_PIVOT = ((J.GB_OKNO[0] + J.GB_OKNO[2]) / 2, (J.GB_OKNO[1] + J.GB_OKNO[3]) / 2)  # środek okna: oś przechyłu tkalni
+
+
+def gb_hala_pkt(u, v, kat=0.0):
+    """Punkt arkusza tkalni (u, v) na scenie przy przechyle tkalni o kąt (°, + zgodnie z zegarem) wokół środka okna."""
+    x0, y0 = J.GB_HALA_POZ
+    dx, dy = x0 + u - GB_PIVOT[0], y0 + v - GB_PIVOT[1]
+    a = math.radians(kat)
+    return GB_PIVOT[0] + dx * math.cos(a) - dy * math.sin(a), GB_PIVOT[1] + dx * math.sin(a) + dy * math.cos(a)
+
+
+def gb_wentylator(st, t, x, y, p, h=130):
+    """Mosiężny wentylator na biurku prezesa (te same arkusze co w Omaha, ale cały w mosiądzu i większy): głowica obraca się
+    w lewo i w prawo, łopatki się kręcą. Zwraca kąt głowicy (°; > 0 — dmucha w lewo, na gości). (x, y) — środek stopy."""
+    k = h / 110
+    mos = tuple(v / 255 for v in J.MOSIADZ)
+    st.put(J.wentylator_noga(), x, y, p, h=80 * k, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3), tint=(0.45, 0.4, 0.36))
+    kat = 55 * math.sin(t * 1.5 + 0.8)
+    sx = max(0.28, math.cos(math.radians(kat)))
+    gx, gy = x + 8 * k * math.sin(math.radians(kat)), y - 74 * k - 30 * k
+    st.put(J.wentylator_lopatki(), gx, gy, p + 0.0002, w=82 * k, sx=sx, anchor=(0.5, 0.5), rot=0, shadow=None, alpha=0.85, tint=mos)
+    st.put(J.wentylator_lopatki(), gx, gy, p + 0.0003, w=82 * k, sx=sx, anchor=(0.5, 0.5), rot=(t * 900) % 120, shadow=None, alpha=0.5, tint=mos)
+    st.put(J.wentylator_klatka(), gx, gy, p + 0.0004, w=86 * k, sx=sx, anchor=(0.5, 0.5), shadow=(2, 3, 4, 0.25), tint=mos)
+    return kat
+
+
+def gb_dym(st, t, gestosc=1.0, p=P.lalki - 0.025, wiatr=0.0):
+    """Dym cygar w gabinecie: szerokie, rzadkie kłęby wiszą nad biurkiem i powoli płyną; wiatr (−1..1) — wentylator
+    przegania je w lewo."""
+    for j in range(7):
+        f = (t * 0.06 + j / 7) % 1.0
+        x = 1000 - 900 * f - 120 * wiatr * math.sin(j)
+        y = 300 + 60 * math.sin(j * 1.3 + t * 0.4) + 14 * (j % 3)
+        st.put(Z0.prop("kulka"), x, y, p, h=120 + 30 * (j % 3), sx=1.9, anchor=(0.5, 0.5), alpha=0.14 * gestosc * math.sin(math.pi * f),
+               tint=(0.88, 0.86, 0.82), shadow=None)
+
+
+def gb_krosna(st, t, kat=0.0):
+    """Krosna w tkalni za oknem chodzą: czółenko przelatuje szarpnięciem przez osnowę, belka batanu dobija wątek."""
+    for i, (u, vb, k) in enumerate(J.GB_KROSNA):
+        okres = 0.62 + 0.11 * ((i * 5) % 4)
+        f = (t / okres + 0.29 * i) % 1.0
+        g = ease(clamp(f / 0.2)) if f < 0.5 else 1 - ease(clamp((f - 0.5) / 0.2))
+        x, y = gb_hala_pkt(u + lerp(-46, 46, g) * k, vb - 66 * k, kat)
+        st.put(Z0.prop("kulka"), x, y, P_GB_HALA + 0.001, w=14 * k, sy=0.45, anchor=(0.5, 0.5), rot=kat, tint=(0.97, 0.94, 0.86), shadow=None)
+        dob = 5 * k * _bump01((f % 0.5) / 0.5)
+        a_ = gb_hala_pkt(u - 50 * k, vb - 58 * k + dob, kat)
+        b_ = gb_hala_pkt(u + 50 * k, vb - 58 * k + dob, kat)
+        st.line([a_, b_], P_GB_HALA + 0.0008, width=max(1.5, 4 * k), color=(60, 46, 36))
+
+
+def _bump01(f):
+    return max(0.0, 1 - abs(f - 0.3) / 0.12)
+
+
+def gb_sc(st, t, w, drzwi_k=0.0, przechyl=0.0):
+    """Gabinet prezesa przędzalni w New Bedford, 1964 (księga: „gabinet64”; paleta: ciemny dąb, bordowa skóra, tynk
+    pożółkły od cygar, mosiądz): tynk z zaciekami dymu nad dębową boazerią, z lewej drzwi na korytarz (drzwi_k 0..1 —
+    skrzydło otwiera się na zawiasie z lewej), obraz statku wielorybniczego w złoconej ramie, z prawej wewnętrzne okno na
+    tkalnię — od 1. klatki chodzą w niej krosna (przechyl — tkalnia przechyla się jak tonący statek, °); nad biurkiem
+    wiszą kłęby dymu cygar. Biurko z mosiężnym wentylatorem, fotel, rekwizyty i lalki stawia ujęcie."""
+    x0, y0 = J.GB_HALA_POZ
+    hw, hh = J.GB_HALA
+    st.put(J.gabinet_hala(), GB_PIVOT[0], GB_PIVOT[1], P_GB_HALA, w=hw, anchor=((GB_PIVOT[0] - x0) / hw, (GB_PIVOT[1] - y0) / hh),
+           rot=przechyl, shadow=None)
+    gb_krosna(st, t, przechyl)
+    d0, e0, d1, e1 = J.GB_DRZWI
+    plama(st, d0 - 4, e0 - 4, d1 + 4, e1, P_GB_KORYTARZ, (150, 128, 96))  # korytarz w ciepłym półmroku
+    st.put(J.gabinet_sciana(), J.GB_X0, J.GB_Y0, P_GB, w=2000, anchor=(0.0, 0.0), shadow=None)
+    st.put(J.gabinet_okno(), J.GB_OKNO[0], J.GB_OKNO[1], P_GB + 0.001, w=J.GB_OKNO[2] - J.GB_OKNO[0], anchor=(0.0, 0.0), shadow=(2, 3, 4, 0.3))
+    k = ease(clamp(drzwi_k))
+    st.put(J.gabinet_drzwi(), d0, e1, P_GB_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
+    gb_dym(st, t)
     rampa_b(st)

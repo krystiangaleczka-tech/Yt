@@ -2,7 +2,7 @@
 
 Wytyczne 1.35; skrypt `output/warren-buffett/kontrola_ruchu.py`. Ruch w ćwiartkach ujęcia (% ruchu całego ujęcia, bez klatek cięć) i pierwsza zmiana w kadrze w sekundach.
 
-Błędów: 0. Uwag: 0.
+Błędów: 1. Uwag: 0.
 
 | # | ujęcie | 1. ćw. | 2. ćw. | 3. ćw. | 4. ćw. | pierwsza zmiana (s) | ocena |
 |---|---|---|---|---|---|---|---|
@@ -29,3 +29,17 @@ Błędów: 0. Uwag: 0.
 | 31 | odrzucony | 18 | 5 | 40 | 37 | 0.08 | OK |
 | 32 | columbia | 73 | 7 | 12 | 7 | 0.17 | OK |
 | 33 | przyjety | 47 | 44 | 8 | 2 | 0.33 | OK |
+| 34 | graham | 63 | 11 | 21 | 5 | 0.17 | OK |
+| 35 | geico_drzwi | 58 | 3 | 29 | 9 | 0.08 | OK |
+| 36 | zamkniete | 40 | 39 | 16 | 5 | 0.08 | OK |
+| 37 | wozny | 32 | 25 | 23 | 21 | 0.25 | OK |
+| 38 | szoste_pietro | 17 | 34 | 17 | 32 | 0.17 | OK |
+| 39 | za_darmo | 40 | 35 | 19 | 6 | 0.33 | OK |
+| 40 | odmowa | 22 | 11 | 42 | 25 | 0.08 | OK |
+| 41 | carnegie | 54 | 11 | 26 | 9 | 0.25 | OK |
+| 42 | dyplom | 38 | 35 | 13 | 14 | 0.25 | OK |
+| 43 | spolka | 24 | 62 | 7 | 7 | 0.08 | OK |
+| 44 | sto_dolarow | 32 | 11 | 27 | 30 | 0.08 | OK |
+| 45 | dom_b | 59 | 5 | 19 | 17 | 0.08 | OK |
+| 46 | cena_znasz | 18 | 21 | 51 | 10 | 0.17 | OK |
+| 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

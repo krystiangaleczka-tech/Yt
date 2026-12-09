@@ -2592,3 +2592,1095 @@ def s_odmowa(st, w, t, T):
     if t >= t_g:
         zez(st, s, ease(pr(t, t_g, 0.14)))
     koniec(st, w, t, extra=LATO51)
+
+
+# ---------------------------------------------------------------- akt II: kurs przemawiania, Omaha 1952
+
+from scena import kurs_sc  # noqa: E402
+
+KAM_KU_SALA = (640, 380, 1.0)
+KAM_KU_NAJAZD = (700, 392, 1.12)
+KAM_KU_MOWNICA = (905, 488, 1.75)
+KAM_KU_PULPIT = (878, 462, 3.0)
+KAM_KU_LOT = (700, 400, 1.18)
+KU_STOI = 654  # linia stóp mówcy na podeście (pas deski na wierzchu: 646–660)
+KU_MOWNICA_X, KU_MOWNICA_Y = 872, 658
+KU_PULPIT = (KU_MOWNICA_X - J.MOWNICA[0] / 2 + 4, KU_MOWNICA_Y - J.MOWNICA[1] + 4, 142, 20)  # lewy górny róg pulpitu, długość, spadek
+KU_PULPIT_KAT = math.degrees(math.atan2(KU_PULPIT[3], KU_PULPIT[2]))
+KU_W_X, KU_W_KUC_X, KU_W_H = 962, 922, 300
+KU_KUC_BIODRO = 610  # biodro mówcy w przysiadzie za mównicą
+KU_BANKNOT_X = 832
+# słuchacze: nazwa, lalka, x, wysokość, bliżej (pełny rząd) czy dalej, wariant krzesła
+KU_SLUCHACZE = (("słuchacz w 1. rzędzie", "wb_kurs1", 652, 272, True, 0), ("łysy słuchacz", "wb_kurs3", 604, 256, False, 1),
+                ("słuchaczka w kapeluszu", "wb_kurs2", 452, 264, True, 2), ("słuchaczka", "wb_kurs4", 414, 250, False, 0),
+                ("słuchacz w 3. rzędzie", "wb_kurs5", 238, 268, True, 1))
+
+
+def ku_pulpit_y(x):
+    x0, y0, dl, sp = KU_PULPIT
+    return y0 + (x - x0) * sp / dl
+
+
+def sluchacz(st, t, spec, lean=0.0, hop=0.0, przod=None, tyl=12):
+    """Słuchacz kursu na składanym krześle, zwrócony w prawo, ku mównicy; dłonie na kolanach."""
+    nazwa, key, x, h, blisko, v = spec
+    u = K.uk(st, t)
+    podl = STOPY if blisko else STOPY - 12
+    rz = rzad(st, t, "widownia" if blisko else "widownia dal", P.lalki + (0.024 if blisko else 0.002))  # aktorzy: P.lalki + 0,01
+    hc = 0.47 * h  # siedzisko na ¼ wzrostu
+    u.put(f"krzesło: {nazwa}", J.krzeslo_skl(v), x - 6, podl, u.p(rz) - 0.001, "mebel", h=hc, anchor=(82 / 145, 1.0), shadow=(3, 4, 6, 0.3))
+    seat = podl - hc * (J.KRZ_SKL[1] - J.KRZ_SKL[2]) / J.KRZ_SKL[1]
+    return K.lalka(st, t, nazwa, key, x, h, rzad=rz, y=K.y_siedzi(key, h, seat), siedzi=True, nogi=podl, flip=1, wejscie=False,
+                   lean=lean, hop=hop, przod=przod if przod is not None else (lambda s_: w_zasiegu(s_, (s_["x"] + 46, seat - 6))), tyl=tyl)
+
+
+def oczy_drzemka(st, szk):
+    """Zamknięte oczy (drzemka, ziewanie): oko zakryte skórą, powieka jako łuk."""
+    if szk is None:
+        return
+    j = _jedn(szk)
+    for x0, x1, yy in ((130, 144, 124), (164, 178, 122)):
+        x, y = szk["punkt"]((x0 + x1) / 2 + 2, yy + 3.5)
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=12 * j, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.02)
+        st.line([szk["punkt"](x0, yy + 2), szk["punkt"]((x0 + x1) / 2 + 1, yy + 5), szk["punkt"](x1, yy + 2)], szk["p"] + 0.0005,
+                width=max(1.2, 2.6 * j), color=(40, 30, 28))
+
+
+def usta_otwarte(st, szk, k):
+    """Szeroko otwarte usta (ziewnięcie, krzyk): ciemny owal pod nosem, k 0..1."""
+    if szk is None or k <= 0:
+        return
+    j = _jedn(szk)
+    x, y = szk["punkt"](170, 164)
+    st.put(Z0.prop("kulka"), x, y, szk["p"], h=(4 + 12 * k) * j, sx=0.8, anchor=(0.5, 0.5), tint=(0.34, 0.1, 0.1), shadow=None, z=0.03)
+
+
+def kaszel(st, szk, t, t0, n=2):
+    """Kaszel: przed ustami trzy krótkie kreski rozchodzą się i gasną, n razy co 0,22 s."""
+    if szk is None:
+        return
+    j = _jedn(szk)
+    for i in range(n):
+        a = t0 + 0.22 * i
+        if a <= t < a + 0.24:
+            f = (t - a) / 0.24
+            x, y = szk["punkt"](200 + 14 * f, 164)
+            for dy in (-9, 0, 9):
+                L = (8 + 10 * f) * j
+                st.line([(x, y + dy * j), (x + L, y + dy * j * 1.7)], szk["p"] + 0.001, width=max(1.2, 2.6 * j), color=(70, 58, 50), alpha=1 - f)
+
+
+def kolana(st, szk, t, k):
+    """Kolana stukają (strach): po obu stronach kolan migają nawiasy drżenia."""
+    if szk is None or k <= 0.05 or int(t * 16) % 2:
+        return
+    ky = szk["yy"] - 0.25 * KU_W_H
+    for s_ in (-1, 1):
+        cx = szk["x"] + s_ * 22
+        st.line([(cx, ky - 10), (cx + s_ * 6, ky), (cx, ky + 10)], szk["p"] + 0.002, width=2.4, color=(70, 58, 50), alpha=k)
+
+
+def warren3(st, t, x, y=KU_STOI, lean=0.0, hop=0.0, lift=0.0, siedzi=False, nogi=None, przod=None, tyl=None, rz="lalki"):
+    """Warren W3 (młody inwestor, 1952) zwrócony w lewo, ku sali; domyślnie trzyma kartkę oburącz przed piersią."""
+    if przod is None:
+        przod = lambda s_: w_zasiegu(s_, (s_["bark_przod"][0] - 40, s_["bark_przod"][1] + 58))  # noqa: E731
+    if tyl is None:
+        tyl = lambda s_: w_zasiegu(s_, (s_["bark_tyl"][0] - 44, s_["bark_tyl"][1] + 62), "tyl")  # noqa: E731
+    return K.lalka(st, t, "Warren", "wb_warren3", x, KU_W_H, rzad=rz, y=y, flip=-1, wejscie=False, lean=lean, hop=hop, lift=lift,
+                   siedzi=siedzi, nogi=nogi, przod=przod, tyl=tyl)
+
+
+def _catmull(pts, s):
+    """Punkt na gładkiej krzywej przez punkty pts (Catmull-Rom), s 0..1."""
+    n = len(pts) - 1
+    f = clamp(s) * n
+    i = min(int(f), n - 1)
+    u_ = f - i
+    p0, p1, p2, p3 = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, n)]
+    return tuple(0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * u_ + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * u_ ** 2
+                        + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * u_ ** 3) for c in range(2))
+
+
+def kartka_ptak(st, x, y, p, rozwarcie, tilt=0.0, h=70):
+    """Kartka z przemówieniem jako ptak: dwie połówki zgięte w V wokół grzbietu (x, y); rozwarcie — kąt między skrzydłami
+    (40 wąskie V, 160 prawie płasko, ponad 180 — skrzydła opadają, jak czapka na głowie)."""
+    for i, s_ in ((0, -1), (1, 1)):
+        st.put(J.kartka_mowa_pol(i), x, y, p + 0.0002 * i, h=h, anchor=(1.0 if i == 0 else 0.0, 1.0), rot=s_ * rozwarcie / 2 + tilt,
+               shadow=(3, 5, 5, 0.3), tint=(1.0, 1.0, 1.0) if i else (0.9, 0.9, 0.88))
+
+
+def s_carnegie(st, w, t, T):
+    """ZWROT (strach przed mówieniem). Skok (gabinet Grahama → Omaha, 1952; zawieszka „Omaha, 1952”; student przemienia się
+    w młodego inwestora W3): sala kursu przemawiania wieczorem — miętowe ściany, transparent „PUBLIC SPEAKING”, ciemnoturkusowa
+    kurtyna; Warren przy mównicy na podeście czyta z kartki, reflektor na statywie od 1. klatki drga i migocze, słuchacz
+    w pierwszym rzędzie przeciąga się i ziewa, potem drzemie; kamera najeżdża · »terrified« CIĘCIE: przy mównicy kolana mu
+    stukają, kartka w dłoniach drży · »public speaking« łysy słuchacz kaszle, Warren podskakuje i chowa się w przysiadzie
+    za mównicą · »hundred dollars« CIĘCIE: pulpit z bliska, znad pulpitu zerkają okulary — na nitce zjeżdża banknot „$100”
+    i ląduje na pulpicie; Warren powoli wstaje · po kwestii GAG (CIĘCIE: sala): kartka z przemówieniem trzepocze mu
+    w dłoniach jak ptak, wyfruwa, robi kółko nad salą i siada śpiącemu słuchaczowi na głowie; ten budzi się z uniesionymi
+    brwiami."""
+    k = "carnegie"
+    t_te, t_pu, t_hu, t_co = sl(k, "terrified"), sl(k, "public"), sl(k, "hundred"), sl(k, "course")
+    t_g = po_kw(k, 0.0)
+    t_kaszel = t_pu - 0.02
+    t_chowa = t_pu + 0.34
+    t_ban, t_lad = t_hu + 0.05, t_hu + 0.6
+    t_wstaje = t_co - 0.5
+    t_trzep = t_g + 0.12  # kartka trzepocze w dłoniach
+    t_lot0 = t_g + 0.34  # wyfruwa
+    t_land = T - 0.42  # siada na głowie
+    najazd = lambda t_: ease(pr(t_, 0.0, t_te))  # noqa: E731
+    plany(st, t, k, (None, *(lambda t_, i=i: lerp(KAM_KU_SALA[i], KAM_KU_NAJAZD[i], najazd(t_)) for i in range(3))),
+          ("terrified", *KAM_KU_MOWNICA), ("hundred", *KAM_KU_PULPIT), (t_g, *KAM_KU_LOT))
+    kurs_sc(st, t, w)
+    podpis(w, t, "Omaha, 1952", 640, 40, 0.0, 1.5)
+    u = K.uk(st, t)
+    rz_po = rzad(st, t, "podest", P.lalki + 0.006)  # za mówcą
+    u.put("podest", J.podest_kurs(), 1220, STOPY, u.p(rz_po), "mebel", w=J.PODEST[0], anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    rz_mo = rzad(st, t, "mównica", P.lalki + 0.016)  # przed mówcą
+    u.put("mównica", J.mownica_kurs(), KU_MOWNICA_X, KU_MOWNICA_Y, u.p(rz_mo), "mebel", h=J.MOWNICA[1], anchor=(0.5, 1.0),
+          shadow=(3, 5, 6, 0.3))
+
+    # banknot „$100” zjeżdża na nitce na pulpit i zostaje na nim (nitka odjeżdża w górę)
+    if t >= t_ban:
+        f = ease_out(pr(t, t_ban, t_lad - t_ban))
+        yb = lerp(ku_pulpit_y(KU_BANKNOT_X) - 460, ku_pulpit_y(KU_BANKNOT_X) + 1, f)
+        bw = 80
+        bh = bw * 86 / 200
+        u.put("banknot $100", J.banknot(0, "100"), KU_BANKNOT_X, yb, u.p(rz_mo) + 0.002, "rzecz", w=bw, anchor=(0.5, 1.0),
+              rot=KU_PULPIT_KAT * f, shadow=(2, 3, 4, 0.3))
+        odjazd = ease(pr(t, t_lad + 0.12, 0.4))
+        if odjazd < 1:
+            dol = yb - bh - 2 - 360 * odjazd
+            st.line([(KU_BANKNOT_X, dol - 700), (KU_BANKNOT_X, dol)], u.p(rz_mo) + 0.002, width=1.6, color=(60, 48, 40))
+
+    # słuchacze: pierwszy rząd ziewa i zasypia (budzi go kartka), łysy kaszle, reszta słucha
+    yk = _plateau(t, 0.05, 1.0, 0.3)
+    budzi = ease(pr(t, t_land + 0.1, 0.2))
+    s1 = sluchacz(st, t, KU_SLUCHACZE[0], lean=(3 + 2 * math.sin(t * 2.2)) * (1 - yk) * (t < t_land) - 4 * yk - 3 * budzi,
+                  hop=10 * _bump(t, t_land + 0.1, 0.14),
+                  przod=(20 + 140 * yk) if yk > 0.02 else ((lambda s_: w_zasiegu(s_, (lerp(s_["x"] + 46, s_["x"] + 30, budzi),
+                                                                                       lerp(s_["yy"] - 88, s_["punkt"](186, 84)[1], budzi))))
+                                                             if budzi > 0 else None),
+                  tyl=12 + 130 * yk)
+    spi = 0.2 <= t < t_land + 0.06
+    if spi:
+        oczy_drzemka(st, s1)
+    usta_otwarte(st, s1, yk)
+    if t >= t_land + 0.06:
+        brwi(st, s1, t, ease(pr(t, t_land + 0.06, 0.12)))
+    kaszle = _bump(t, t_kaszel + 0.06, 0.12) + _bump(t, t_kaszel + 0.28, 0.12)
+    reka_ust = _plateau(t, t_kaszel - 0.12, 0.62, 0.1)
+    s3 = sluchacz(st, t, KU_SLUCHACZE[1], lean=9 * kaszle,
+                  przod=(lambda s_: w_zasiegu(s_, s_["punkt"](188, 172))) if reka_ust > 0.5 else None)
+    kaszel(st, s3, t, t_kaszel)
+    s2 = sluchacz(st, t, KU_SLUCHACZE[2], lean=1.2 * math.sin(t * 1.4 + 1))
+    s4 = sluchacz(st, t, KU_SLUCHACZE[3], lean=1.0 * math.sin(t * 1.2 + 2))
+    s5 = sluchacz(st, t, KU_SLUCHACZE[4], lean=1.4 * math.sin(t * 1.1 + 3))
+
+    # Warren: czyta z kartki; od »terrified« drży; po kaszlu podskakuje i chowa się za mównicą; po banknocie wstaje
+    y_kuc = K.y_siedzi("wb_warren3", KU_W_H, KU_KUC_BIODRO)
+    drzy = _plateau(t, t_te, t_chowa - t_te, 0.06)
+    kartka_drz = 7 * math.sin(t * 61) * drzy + 1.5 * math.sin(t * 3.1)
+    if t < t_chowa:
+        szk = warren3(st, t, KU_W_X + 2.4 * math.sin(t * 74) * drzy, hop=7 * _bump(t, t_kaszel + 0.16, 0.12), lean=1.5 * math.sin(t * 1.7))
+        brwi(st, szk, t, ease(pr(t, t_te, 0.15)))
+        kolana(st, szk, t, drzy)
+    elif t < t_wstaje:  # schowany za mównicą w przysiadzie, kartkę przyciska do piersi (pod pulpitem, przy kolumnie)
+        szk = warren3(st, t, KU_W_KUC_X, y=y_kuc, siedzi=True, nogi=KU_STOI, lean=-5 + 1.5 * math.sin(t * 9) * (t < t_hu),
+                      przod=lambda s_: w_zasiegu(s_, (s_["bark_przod"][0] - 24, s_["bark_przod"][1] + 66)),
+                      tyl=lambda s_: w_zasiegu(s_, (s_["bark_tyl"][0] - 30, s_["bark_tyl"][1] + 70), "tyl"))
+        brwi(st, szk, t, 1.0)
+        kartka_drz = 2.0 * math.sin(t * 23)
+    else:  # wstaje
+        wst = ease(pr(t, t_wstaje, 0.45))
+        szk = warren3(st, t, lerp(KU_W_KUC_X, KU_W_X, wst), y=lerp(y_kuc, KU_STOI, wst), lean=-5 * (1 - wst) + 1.2 * math.sin(t * 1.7))
+        brwi(st, szk, t, 1.0 - 0.6 * ease(pr(t, t_wstaje + 0.5, 0.3)) + ease(pr(t, t_trzep, 0.1)))
+        kartka_drz = 1.5 * math.sin(t * 3.1)
+    if t < t_trzep:
+        rzecz(st, t, "kartka z przemówieniem", J.kartka_mowa(), szk, 66, chwyt=(0.5, 0.97), rot=kartka_drz)
+    elif szk is not None:
+        # GAG: kartka trzepocze w dłoniach jak ptak, wyfruwa, robi kółko nad salą i siada słuchaczowi na głowie
+        hx, hy = szk["przod"]["dlon"]
+        glowa = s1["punkt"](156, 66) if s1 is not None else (690, 430)
+        pts = [(hx, hy - 30), (hx - 80, hy - 130), (760, 250), (560, 220), (400, 290), (440, 380), (580, 360), (glowa[0], glowa[1] - 70), glowa]
+        s_lot = ease(pr(t, t_lot0, t_land - t_lot0))
+        x_, y_ = _catmull(pts, s_lot) if t >= t_lot0 else (hx, hy - 30)
+        trzep = 46 + 34 * math.sin(t * 28)
+        rozw = lerp(trzep, 280, ease(pr(t, t_land - 0.08, 0.12)))  # siada: skrzydła opadają po bokach głowy
+        if t >= t_lot0 and s_lot < 1:
+            x2, y2 = _catmull(pts, min(1.0, s_lot + 0.02))
+            tilt = clamp(math.degrees(math.atan2(y2 - y_, x2 - x_ + 1e-6)) * 0.0 + (x2 - x_) * 0.6, -18, 18)
+        else:
+            tilt = 0.0
+        p_ptak = (s1["p"] + 0.002) if (t >= t_land - 0.08 and s1 is not None) else P.lalki + 0.032
+        kartka_ptak(st, x_, y_, p_ptak, rozw, tilt=tilt, h=lerp(70, 50, ease(pr(t, t_land - 0.08, 0.12))))
+        for s_ in (s2, s3, s4, s5):  # słuchacze, nad którymi przelatuje, unoszą brwi
+            if s_ is not None and t_lot0 <= t < t_land:
+                gx, gy = s_["punkt"](152, 90)
+                brwi(st, s_, t, clamp(1.6 - math.hypot(x_ - gx, y_ - gy) / 140))
+    koniec(st, w, t, extra=(1.04, 0.98, 0.9))
+
+
+# ---------------------------------------------------------------- akt II: małe biuro w Omaha, 1952
+
+from scena import P_B64, biuro64_sc, wentylator  # noqa: E402
+
+KAM_B64_RAMA = (800, 380, 2.0)
+KAM_B64_BIURKO = (790, 440, 1.45)
+B64_BIURKO_X0 = 742  # lewy brzeg arkusza biurka (uchwyty szuflad); korpus od 760
+B64_BLAT = STOPY - J.B64_BIURKO[1]  # 508
+B64_SZUF_Y = B64_BLAT + J.B64_SZUFLADY[0][0]  # góra górnej szuflady (538)
+B64_RAMA = (760, 250)  # gwóźdź / środek górnej krawędzi ramy
+B64_W_X, B64_W_H = 668, 300
+B64_OTWOR = (18, 22, 88, 116)  # otwór ramy na arkuszu 124 × 160
+
+
+def b64_rama_pkt(u_, v_, rot):
+    """Punkt arkusza ramy (124 × 160) w kadrze, gdy rama wisi na gwoździe w B64_RAMA obrócona o rot."""
+    dx, dy = u_ - 62, v_
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return B64_RAMA[0] + c * dx - s * dy, B64_RAMA[1] + s * dx + c * dy
+
+
+def b64_pchniecie(dx):
+    """Gdzie dłoń pcha szufladę wysuniętą o dx: górna krawędź skrzynki, nie dalej niż do brzegu biurka."""
+    return min(B64_BIURKO_X0 + 2 - dx + 44, B64_BIURKO_X0 + 10), B64_SZUF_Y + 4
+
+
+def b64_rama(st, u, rot, dyplom=True, p=None):
+    """Rama na ścianie biura (wisi w B64_RAMA, obrót rot wokół gwoździa); dyplom=True — w środku dyplom kursu."""
+    p = P_B64 + 0.004 if p is None else p
+    u.put("rama", J.rama64(), B64_RAMA[0], B64_RAMA[1], p, "dekoracja", w=124, anchor=(0.5, 0.0), rot=rot, shadow=(3, 5, 6, 0.35))
+    if dyplom:
+        ox, oy, ow, oh = B64_OTWOR
+        u.put("dyplom kursu", J.dyplom_kursu(), B64_RAMA[0], B64_RAMA[1], p + 0.0005, "rzecz", w=ow, anchor=(0.5, -oy / oh), rot=rot, shadow=None)
+
+
+def s_dyplom(st, w, t, T):
+    """Skok przedmiotem (kartka, która na kursie odfrunęła jak ptak, wlatuje z lewej przez cięcie): małe biuro w Omaha —
+    gołębioszara ściana, kalendarz „1952”, na stalowym biurku maszyna do pisania i wentylator, który od 1. klatki obraca
+    głowicę; Warren W3 stoi przy biurku i patrzy w górę: kartka trzepocze i układa się w pustej ramie na ścianie ·
+    »only diploma« z lewej wpada gwóźdź i przybija ją do ściany — błysk, kartka staje się dyplomem kursu, rama przekrzywia
+    się i kołysze · »office wall« CIĘCIE (biurko): Warren prostuje ramę, a dyplomy uczelni („NEBRASKA”, „COLUMBIA”) wrzuca
+    do wysuniętej szuflady i zasuwa ją dłonią · po kwestii GAG: szuflada się nie domyka — Warren dopycha ją kolanem."""
+    k = "dyplom"
+    t_on, t_of = sl(k, "only"), sl(k, "office")
+    t_g = po_kw(k, 0.0)
+    t_lad = t_on - 0.25  # kartka siada w ramie
+    t_gw = t_on + 0.05  # gwóźdź uderza
+    t_pros0, t_pros1 = t_of + 0.12, t_of + 0.4  # prostuje ramę
+    t_upusc = t_of + 0.5  # dyplomy uczelni wpadają do szuflady
+    t_zasuw0, t_zasuw1 = t_of + 0.6, t_of + 0.8  # zasuwa szufladę dłonią — staje 24 px przed końcem
+    t_kolano = max(t_g + 0.45, t_zasuw1 + 0.4)  # patrzy na wystającą szufladę, potem dopycha ją kolanem
+    plany(st, t, k, (None, *KAM_B64_RAMA), ("office", *KAM_B64_BIURKO))
+    biuro64_sc(st, t, w)
+    u = K.uk(st, t)
+
+    # rama: pusta, po gwoździu przekrzywiona i kołysze się; Warren ją prostuje
+    if t < t_gw:
+        rot = 0.0
+    else:
+        d = t - t_gw
+        rot = 6.0 + 5.0 * math.exp(-d * 4.5) * math.sin(d * 20)
+        rot *= 1 - ease(pr(t, t_pros0, t_pros1 - t_pros0))
+    b64_rama(st, u, rot, dyplom=t >= t_gw)
+
+    # kartka z kursu wlatuje z lewej jak ptak i układa się w otworze ramy (składa skrzydła w płaską kartkę)
+    if t < t_gw:
+        ox, oy, ow, oh = B64_OTWOR
+        cel = (B64_RAMA[0], B64_RAMA[1] + oy + oh)
+        pts = [(470, 340), (560, 410), (620, 310), (700, 340), (cel[0], cel[1] - 50), cel]
+        s_ = ease(pr(t, 0.0, t_lad))
+        x_, y_ = _catmull(pts, s_)
+        sklada = ease(pr(t, t_lad - 0.35, 0.35))
+        rozw = lerp(46 + 34 * math.sin(t * 28), 0.0, sklada)
+        x2, y2 = _catmull(pts, min(1.0, s_ + 0.02))
+        tilt = clamp((x2 - x_) * 0.6, -18, 18) * (1 - sklada)
+        kartka_ptak(st, x_, y_, P_B64 + 0.006, rozw, tilt=tilt, h=lerp(80, oh, sklada))
+    # gwóźdź wpada z lewej, wbija się w górną krawędź dyplomu; błysk
+    gw_x, gw_y = B64_RAMA[0], B64_RAMA[1] + B64_OTWOR[1] + 6
+    if t_gw - 0.14 <= t < t_gw:
+        f = (t - (t_gw - 0.14)) / 0.14
+        hx, hy = lerp(gw_x - 230, gw_x - 14, f), lerp(gw_y - 70, gw_y, f)
+        st.line([(hx, hy), (hx + 16, hy + 5)], P_B64 + 0.008, width=2.4, color=(120, 120, 126))
+        st.put(Z0.prop("kulka"), hx, hy, P_B64 + 0.0082, h=7, anchor=(0.5, 0.5), tint=(0.45, 0.45, 0.48), shadow=None)
+    elif t >= t_gw:
+        nx, ny = b64_rama_pkt(62, B64_OTWOR[1] + 6, rot)
+        st.put(Z0.prop("kulka"), nx, ny, P_B64 + 0.006, h=7, anchor=(0.5, 0.5), tint=(0.45, 0.45, 0.48), shadow=(1, 1, 2, 0.4))
+        blysk(st, nx, ny, P_B64 + 0.01, t, t_gw, r=180)
+
+    # biurko z boku: środkowa szuflada wysunięta; maszyna do pisania, wentylator
+    rz_b = rzad(st, t, "biurko", P.lalki + 0.016)  # przed aktorami (P.lalki + 0,01)
+    if t < t_zasuw0:
+        dx = 100.0
+    elif t < t_kolano:
+        dx = lerp(100.0, 24.0, ease_out(pr(t, t_zasuw0, t_zasuw1 - t_zasuw0)))
+    else:
+        dx = lerp(24.0, 0.0, ease(pr(t, t_kolano, 0.08)))
+    drga = 2.0 * _bump(t, t_zasuw1, 0.08) + 3.0 * _bump(t, t_kolano + 0.08, 0.08)
+    u.put("szuflada", J.szuflada64(), B64_BIURKO_X0 + 2 - dx + drga, B64_SZUF_Y, u.p(rz_b) - 0.002, "mebel", w=200, anchor=(0.0, 0.0),
+          shadow=(2, 3, 4, 0.3))
+    u.put("biurko", J.biurko64(), B64_BIURKO_X0, STOPY, u.p(rz_b), "mebel", w=J.B64_BIURKO[0], anchor=(0.0, 1.0), shadow=(4, 6, 8, 0.35))
+    u.put("maszyna do pisania", J.maszyna64(), 890, B64_BLAT + 2, u.p(rz_b) + 0.001, "rzecz", w=122, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    wentylator(st, t, 1012, B64_BLAT + 2, u.p(rz_b) + 0.002)
+    if t_kolano + 0.06 <= t < t_kolano + 0.3:  # szuflada trzasnęła: kreski uderzenia przy froncie
+        f = (t - t_kolano - 0.06) / 0.24
+        for dy in (-14, 0, 14):
+            x0 = B64_BIURKO_X0 - 10 - 10 * f
+            st.line([(x0, B64_SZUF_Y + 26 + dy * (1 + 0.4 * f)), (x0 - 16, B64_SZUF_Y + 26 + dy * (1.3 + 0.4 * f))], u.p(rz_b) + 0.003,
+                    width=2.4, color=(60, 54, 50), alpha=1 - f)
+
+    # Warren: patrzy, jak kartka wlatuje; przy gwoździu się wzdryga; prostuje ramę, wrzuca dyplomy do szuflady, zasuwa ją,
+    # dopycha kolanem i otrzepuje dłonie
+    kolano = _bump(t, t_kolano + 0.04, 0.1)
+    x_w = B64_W_X + 22 * ease(pr(t, t_kolano - 0.12, 0.12)) * (1 - ease(pr(t, t_kolano + 0.3, 0.3)))
+    rama_rog = b64_rama_pkt(4, 150, rot)
+
+    def przod(s_):
+        if t_pros0 - 0.12 <= t < t_pros1 + 0.1:
+            return w_zasiegu(s_, rama_rog)
+        if t_zasuw0 - 0.1 <= t < t_zasuw1 + 0.05:
+            return w_zasiegu(s_, b64_pchniecie(dx))  # dłoń na górnej krawędzi szuflady
+        return w_zasiegu(s_, (s_["x"] + 36, s_["yy"] - 112 + 6 * _bump(t, t_kolano + 0.5, 0.15)))
+
+    upusc = ease(pr(t, t_upusc - 0.25, 0.22))
+    def tyl(s_):
+        a_ = (s_["x"] + 26, s_["yy"] - 120)
+        b_ = (B64_BIURKO_X0 + 2 - 100 + 50, B64_SZUF_Y - 30)
+        return w_zasiegu(s_, (lerp(a_[0], b_[0], upusc), lerp(a_[1], b_[1], upusc)) if t < t_upusc + 0.15 else a_, "tyl")
+    szk = K.lalka(st, t, "Warren", "wb_warren3", x_w, B64_W_H, flip=1, wejscie=False, przod=przod, tyl=tyl,
+                  lean=-3 * _bump(t, t_gw + 0.03, 0.12) + 4 * kolano + 2 * ease(pr(t, t_upusc - 0.3, 0.2)) * (1 - ease(pr(t, t_upusc + 0.2, 0.3)))
+                  + 8 * _plateau(t, t_zasuw0 - 0.18, t_zasuw1 - t_zasuw0 + 0.24, 0.12),
+                  hop=6 * kolano + 4 * _bump(t, t_gw + 0.03, 0.1))
+    brwi(st, szk, t, ease(pr(t, 0.1, 0.2)) * (1 - ease(pr(t, t_of, 0.2))) + _plateau(t, t_zasuw1 + 0.04, t_kolano - t_zasuw1 - 0.08, 0.08)
+         + _bump(t, t_kolano + 0.5, 0.3))
+    if szk is not None and t_pros0 <= t < t_pros1:
+        u.kontakt((*szk["przod"]["dlon"], szk["p"]), (*rama_rog, szk["p"]), "Warren: dłoń na rogu ramy", 6.0)
+    if szk is not None and t_zasuw0 + 0.02 <= t < t_zasuw1:
+        u.kontakt((*szk["przod"]["dlon"], szk["p"]), (*b64_pchniecie(dx), szk["p"]), "Warren: dłoń na szufladzie", 6.0)
+    if t < t_upusc:
+        rzecz(st, t, "dyplomy uczelni", J.dyplomy_uczelni(), szk, 54, chwyt=(0.5, 0.15), reka="tyl", napis=True)
+    else:  # wpadają do szuflady i jadą z nią
+        f = ease_out(pr(t, t_upusc, 0.14))
+        hx, hy = (B64_BIURKO_X0 + 2 - 100 + 50, B64_SZUF_Y - 30 + 0.15 * 54)
+        y_d = lerp(hy - 0.15 * 54 + 54, B64_SZUF_Y + 46, f)
+        u.put("dyplomy uczelni", J.dyplomy_uczelni(), hx + (100 - dx) + drga, y_d, u.p(rz_b) - 0.0025, "rzecz", h=54, anchor=(0.5, 1.0),
+              shadow=None)
+    koniec(st, w, t, extra=(1.02, 1.0, 0.98))
+
+
+# ---------------------------------------------------------------- akt II: salon w Omaha, 1956 (spolka, sto_dolarow)
+from scena import P_SA, P_SA_DRZWI, salon_plama, salon_sc  # noqa: E402
+
+KAM_SA_POKOJ = (470, 400, 1.15)  # salon od drzwi: drzwi, okno z lampą, lewa część stołu
+KAM_SA_WJAZD = (470, 400, 1.08)  # pierwsza klatka: kamera wjeżdża do salonu przed otwarciem drzwi
+KAM_SA_PAN = (700, 410, 1.15)  # panorama za Warrenem do stołu
+KAM_SA_STOL = (840, 470, 1.5)  # stół: wszyscy wspólnicy, stos kopert, klosz nad stołem
+SA_BLAT = STOPY - J.SA_STOL[2]  # tylna krawędź wierzchu blatu (dłonie na stole)
+SA_STOS = (J.SA_STOL[0], SA_BLAT + 9)  # podstawa stosu kopert: środek, dół
+SA_W_X, SA_W_H = 806, 300  # Warren za stołem, za stosem
+SA_KOP_W, SA_KOP_SY, SA_KOP_KROK = 64, 0.42, 5.5  # koperta leżąca: szerokość, spłaszczenie, przyrost stosu
+SA_KOP_H = SA_KOP_W * J.KOPERTA_SP[1] / J.KOPERTA_SP[0] * SA_KOP_SY  # wysokość leżącej koperty w kadrze
+SA_STOS_JIT = ((0, -2.0), (-5, 3.0), (4, -1.5), (-3, 2.5), (6, -3.0), (-6, 1.5), (2, -2.5), (0, 1.0))  # przesunięcie i obrót kolejnych kopert
+# wspólnicy: nazwa, lalka, x, wysokość, zwrot, mebel (krzesło / fotel / stoi)
+SA_WSPOLNICY = (("siostra", "wb_doris", 492, 256, 1, "krzeslo"), ("przyjaciel", "wb_peterson", 610, 270, 1, "krzeslo"),
+                ("matka przyjaciela", "wb_peterson_m", 694, 258, 1, "krzeslo"), ("szwagier", "wb_wood", 918, 272, -1, "krzeslo"),
+                ("prawnik", "wb_monen", 1000, 266, -1, "krzeslo"), ("teść", "wb_thompson", 1082, 284, -1, "stoi"),
+                ("ciotka", "wb_alice", 1170, 254, -1, "fotel"))
+
+
+def sa_stos_pkt(n):
+    """Miejsce n-tej koperty na stosie: (x środka, y spodu, obrót)."""
+    dx, rot = SA_STOS_JIT[n % len(SA_STOS_JIT)]
+    return SA_STOS[0] + dx, SA_STOS[1] - SA_KOP_KROK * n, rot
+
+
+def sa_seat(h):
+    return STOPY - 0.26 * h  # siedzisko krzesła i fotela: ¼ wzrostu nad podłogą
+
+
+def sa_wspolnik(st, t, spec, lean=0.0, hop=0.0, przod=None, tyl=None):
+    """Wspólnik przy stole: na krześle z tiku, w fotelu albo stojący (rząd za siedzącymi); dłonie domyślnie na stole
+    (za stołem) albo na kolanach (przy końcach stołu)."""
+    nazwa, key, x, h, f, mebel = spec
+    u = K.uk(st, t)
+    if mebel == "stoi":
+        rz = rzad(st, t, "za siedzącymi", P.lalki + 0.002)
+        return K.lalka(st, t, nazwa, key, x, h, rzad=rz, flip=f, wejscie=False, lean=lean, hop=hop,
+                       przod=8 if przod is None else przod, tyl=-4 if tyl is None else tyl)
+    seat = sa_seat(h)
+    if mebel == "krzeslo":
+        hc = 0.26 * h * J.KRZ_TIK[1] / (J.KRZ_TIK[1] - J.KRZ_TIK[2])
+        u.put(f"krzesło: {nazwa}", J.krzeslo_tik(), x - 4 * f, STOPY, P.lalki + 0.009, "mebel", h=hc, anchor=(56 / J.KRZ_TIK[0], 1.0), sx=f,
+              shadow=(3, 4, 6, 0.3))
+    else:
+        hf = 0.26 * h * J.FOTEL_TIK[1] / (J.FOTEL_TIK[1] - J.FOTEL_TIK[2])
+        u.put(f"fotel: {nazwa}", J.fotel_tik(), x - 6 * f, STOPY, P.lalki + 0.009, "mebel", h=hf, anchor=(80 / J.FOTEL_TIK[0], 1.0), sx=f,
+              shadow=(3, 4, 6, 0.3))
+    przy_stole = J.SA_STOL[0] - J.SA_STOL[1] / 2 < x < J.SA_STOL[0] + J.SA_STOL[1] / 2
+    if przod is None:
+        przod = (lambda s_: w_zasiegu(s_, (s_["x"] + 34 * f, SA_BLAT - 2))) if przy_stole else (lambda s_: w_zasiegu(s_, (s_["x"] + 44 * f, seat - 6)))
+    if tyl is None:
+        tyl = (lambda s_: w_zasiegu(s_, (s_["x"] + 20 * f, SA_BLAT), "tyl")) if przy_stole else 12
+    return K.lalka(st, t, nazwa, key, x, h, y=K.y_siedzi(key, h, seat), siedzi=True, nogi=STOPY, flip=f, wejscie=False, lean=lean, hop=hop,
+                   przod=przod, tyl=tyl)
+
+
+def sa_koperta(st, u, nazwa, v, x, y, p, rot=0.0, lezy=1.0, w=None):
+    """Koperta wspólnika: lezy 1 — płasko na stole (spłaszczona), 0 — stoi w dłoni (pełna)."""
+    w = SA_KOP_W if w is None else w
+    u.put(nazwa, J.koperta_sp(v), x, y, p, "rzecz", w=w, sy=lerp(1.0, SA_KOP_SY, lezy), anchor=(0.5, 1.0), rot=rot, shadow=(2, 3, 3, 0.3))
+
+
+def sa_warren(st, t, x, rz, y=STOPY, h=SA_W_H, lean=0.0, hop=0.0, przod=None, tyl=None, krok=0.0):
+    """Warren W3 w salonie, zwrócony w prawo; krok > 0 — idzie (ręce w rytm kroku); domyślnie dłonie na stole."""
+    mach = 14 * krok * math.sin(t * 9)
+    if przod is None:
+        przod = (10 + mach) if krok else (lambda s_: w_zasiegu(s_, (s_["x"] + 30, SA_BLAT - 2)))
+    if tyl is None:
+        tyl = (6 - mach) if krok else (lambda s_: w_zasiegu(s_, (s_["x"] + 18, SA_BLAT), "tyl"))
+    return K.lalka(st, t, "Warren", "wb_warren3", x, h, rzad=rz, y=y, flip=1, wejscie=False, lean=lean, hop=hop, przod=przod, tyl=tyl)
+
+
+def sa_ruch_kopert(t, t_pa, t_fa):
+    """Gdzie jest każda koperta w chwili t (stan, x, y spodu, obrót, leży, rząd: 'stol' albo 'dlon') i gdzie jest dłoń, która
+    ją trzyma albo pcha (albo None). Przyjaciele od »partnership«: matka przyjaciela i szwagier kładą koperty na stos, przyjaciel
+    i prawnik pchają swoje po blacie — suną i wskakują na stos; rodzina od »family«: siostra, teść i ciotka wyciągają koperty
+    z kieszeni i rzucają je na stos jak karty. Zwraca listę (spec, stan, koperta, dłoń, n na stosie, chwila lądowania,
+    rodzaj ruchu, jego początek)."""
+    plan = {1: ("sunie", t_pa + 0.29, 2), 2: ("kladzie", t_pa + 0.05, 0), 3: ("kladzie", t_pa + 0.17, 1), 4: ("sunie", t_pa + 0.41, 3),
+            0: ("rzuca", t_fa, 4), 6: ("rzuca", t_fa + 0.1, 5), 5: ("rzuca", t_fa + 0.2, 6)}
+    out = []
+    for i, spec in enumerate(SA_WSPOLNICY):
+        nazwa, key, x, h, f, mebel = spec
+        rodzaj, ts, n = plan[i]
+        sx_, sy_, srot = sa_stos_pkt(n)
+        if rodzaj in ("kladzie", "sunie"):
+            xr, yr = x + 58 * f, SA_STOS[1]
+            if rodzaj == "kladzie":
+                t_l = ts + 0.34
+                if t < ts + 0.1:
+                    kop = (xr, yr, 0.0)
+                elif t < t_l:
+                    g = ease(pr(t, ts + 0.1, 0.24))
+                    kop = (lerp(xr, sx_, g), lerp(yr, sy_, g) - 18 * math.sin(math.pi * g), srot * g)
+                else:
+                    kop = (sx_, sy_, srot)
+                trzyma = t < t_l
+            else:
+                t_p, t_l = ts + 0.12, ts + 0.5
+                if t < ts:
+                    kop = (xr, yr, 0.0)
+                elif t < t_p:
+                    kop = (xr + 20 * f * ease(pr(t, ts, 0.12)), yr, 0.0)
+                elif t < ts + 0.42:
+                    g = ease_out(pr(t, t_p, 0.3))
+                    kop = (lerp(xr + 20 * f, sx_ - 12 * f, g), yr, 0.0)
+                elif t < t_l:
+                    g = ease(pr(t, ts + 0.42, 0.08))
+                    kop = (lerp(sx_ - 12 * f, sx_, g), lerp(yr, sy_, g) - 6 * math.sin(math.pi * g), srot * g)
+                else:
+                    kop = (sx_, sy_, srot)
+                trzyma = t < t_p
+            stan = "stos" if t >= t_l else "stol"
+            dlon = (kop[0] - 26 * f, kop[1] - SA_KOP_H + 2) if trzyma else None
+            out.append((spec, stan, (*kop, 1.0, "stol"), dlon, n, t_l, rodzaj, ts))
+        else:  # z kieszeni: sięga, wyciąga, zamach, rzut łukiem na stos
+            seat = sa_seat(h)
+            if mebel == "stoi":
+                bark_y = STOPY - (J.STOPA - 222) * h / J.FIG_H
+                kiesz, piers = (x - 4 * f, bark_y + 44), (x + 30 * f, bark_y + 22)
+            else:
+                kiesz, piers = (x + 22 * f, seat - 12), (x + 44 * f, seat - 52)
+            t_w, t_r = ts + 0.15, ts + 0.5  # dłoń w kieszeni; rzut
+            t_l = t_r + 0.42
+            if t < t_w:
+                out.append((spec, "kieszen", None, None, n, t_l, rodzaj, ts))
+                continue
+            if t < t_r:
+                g = ease(pr(t, t_w, 0.25))
+                zam = ease(pr(t, t_w + 0.27, 0.08))
+                hx, hy = lerp(kiesz[0], piers[0], g) - 12 * f * zam, lerp(kiesz[1], piers[1], g) - 6 * zam
+                kop = (hx + 22 * f, hy + 10, -24 * f * g, 0.0, "dlon")
+                out.append((spec, "dlon", kop, (hx, hy), n, t_l, rodzaj, ts))
+                continue
+            if t < t_l:
+                s_ = pr(t, t_r, 0.42)
+                x0_, y0_ = piers[0] + 22 * f, piers[1] + 10
+                xk, yk = lerp(x0_, sx_, s_), lerp(y0_, sy_, s_) - 110 * 4 * s_ * (1 - s_)
+                kop = (xk, yk, lerp(-24 * f, srot - 360 * f, s_), ease(s_), "stol")
+                out.append((spec, "leci", kop, None, n, t_l, rodzaj, ts))
+                continue
+            out.append((spec, "stos", (sx_, sy_, srot, 1.0, "stol"), None, n, t_l, rodzaj, ts))
+    return out
+
+
+def sa_dlon_rzutu(t, spec, ts):
+    """Dłoń rodzinnego wspólnika (siostra, teść, ciotka) w chwili t: odpoczynek → kieszeń → pierś → zamach → rzut → odpoczynek."""
+    nazwa, key, x, h, f, mebel = spec
+    seat = sa_seat(h)
+    if mebel == "stoi":
+        bark_y = STOPY - (J.STOPA - 222) * h / J.FIG_H
+        spocz, kiesz, piers = None, (x - 4 * f, bark_y + 44), (x + 30 * f, bark_y + 22)
+    else:
+        spocz, kiesz, piers = (x + 44 * f, seat - 6), (x + 22 * f, seat - 12), (x + 44 * f, seat - 52)
+    t_w, t_r = ts + 0.15, ts + 0.5
+    if t < ts:
+        return spocz
+    if t < t_w:
+        a_ = spocz if spocz else (x + 10 * f, bark_y + 90)
+        g = ease(pr(t, ts, 0.15))
+        return (lerp(a_[0], kiesz[0], g), lerp(a_[1], kiesz[1], g))
+    if t < t_r:
+        g = ease(pr(t, t_w, 0.25))
+        zam = ease(pr(t, t_w + 0.27, 0.08))
+        return (lerp(kiesz[0], piers[0], g) - 12 * f * zam, lerp(kiesz[1], piers[1], g) - 6 * zam)
+    g = ease_out(pr(t, t_r, 0.12))  # wyrzut ku stosowi
+    wr = ease(pr(t, t_r + 0.25, 0.4))
+    cel = (piers[0] + 40 * f, piers[1] - 14)
+    a_ = (lerp(piers[0] - 12 * f, cel[0], g), lerp(piers[1] - 6, cel[1], g))
+    b_ = spocz if spocz else (x + 10 * f, bark_y + 90)
+    return (lerp(a_[0], b_[0], wr), lerp(a_[1], b_[1], wr))
+
+
+def s_spolka(st, w, t, T):
+    """ZWROT (własna spółka). Skok (małe biuro 1952 → salon 1956; zawieszka „1956” zjeżdża nad stół): salon w Omaha
+    wieczorem — koralowa tapeta w atomowe gwiazdki, okno z oliwkowymi zasłonami, zegar-słońce; od 1. klatki klosz lampy
+    z wysięgnikiem kołysze się nad stołem, światło i cień klosza chodzą po tapecie i blacie; przy stole z tiku czeka
+    siedmioro wspólników · »1956« drzwi z lewej się otwierają, w progu Warren W3, wchodzi i idzie za krzesłami do stołu,
+    kamera jedzie za nim · »partnership« CIĘCIE (stół): przyjaciele oddają koperty — matka przyjaciela i szwagier kładą je
+    na środku stołu, przyjaciel i prawnik pchają swoje po blacie, a te suną i wskakują na stos · »family and friends«
+    siostra, ciotka i teść wyciągają koperty z kieszeni i rzucają je na stos."""
+    k = "spolka"
+    t_56, t_pa, t_fa = sl(k, "1956"), sl(k, "partnership"), sl(k, "family")
+    t_g = po_kw(k, 0.0)
+    pan = lambda t_: ease(pr(t_, 1.0, 1.9))  # noqa: E731
+    wjazd = lambda t_: ease_out(pr(t_, 0.0, 1.0))  # od 1. klatki: kamera powoli wjeżdża do salonu  # noqa: E731
+    kam_0 = lambda t_: tuple(lerp(KAM_SA_WJAZD[i], KAM_SA_POKOJ[i], wjazd(t_)) for i in range(3))  # noqa: E731
+    kam_a = lambda t_: tuple(lerp(kam_0(t_)[i], KAM_SA_PAN[i], pan(t_)) for i in range(3))  # noqa: E731
+    plany(st, t, k, (None, *(lambda t_, i=i: kam_a(t_)[i] for i in range(3))), ("partnership", *KAM_SA_STOL))
+    t_drzwi = t_56 - 0.22
+    lampa = salon_sc(st, t, w, drzwi_k=ease(pr(t, t_drzwi, 0.3)))
+    podpis(w, t, "1956", J.SA_STOL[0], 40, t_56 - 0.12, t_pa - t_56 - 0.3)
+    u = K.uk(st, t)
+    rz_st = rzad(st, t, "stół", P.lalki + 0.016)  # przed siedzącymi (P.lalki + 0,01)
+    u.put("stół", J.stol_tik(), J.SA_STOL[0], STOPY, u.p(rz_st), "mebel", w=J.SA_STOL[1], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    salon_plama(st, t, lampa, SA_BLAT + 8, u.p(rz_st) + 0.004)
+
+    # koperty i wspólnicy
+    ruch = sa_ruch_kopert(t, t_pa, t_fa)
+    t_wej = t_56 + 0.12
+    for i, (spec, stan, kop, dlon, n, t_l, rodzaj, ts) in enumerate(ruch):
+        nazwa, key, x, h, f, mebel = spec
+        hop = 4 * _bump(t, t_wej + 0.15 + 0.05 * i, 0.12) + 3 * _bump(t, t_l + 0.06, 0.1) * (stan == "stos")
+        lean = 1.5 * math.sin(t * 1.7 + i) - 2 * f * ease(pr(t, t_g + 0.1 + 0.05 * i, 0.3))  # lean · zwrot: pochylenie w przód
+        przod = None
+        if rodzaj in ("kladzie", "sunie"):  # przyjaciele: dłoń na kopercie, potem wraca na blat
+            if dlon is not None:
+                przod = (lambda s_, d=dlon: w_zasiegu(s_, d))
+                if rodzaj == "kladzie":
+                    lean += 9 * f * ease(pr(t, ts + 0.04, 0.12))
+            else:
+                t_pusc = t_l if rodzaj == "kladzie" else ts + 0.12
+                pusc = (sa_stos_pkt(n)[0] - 26 * f, sa_stos_pkt(n)[1] - SA_KOP_H + 2) if rodzaj == "kladzie" else (x + 52 * f, SA_STOS[1] - SA_KOP_H + 2)
+                odd = ease(pr(t, t_pusc, 0.25))
+                przod = (lambda s_, f=f, odd=odd, a_=pusc: w_zasiegu(s_, (lerp(a_[0], s_["x"] + 34 * f, odd), lerp(a_[1], SA_BLAT - 2, odd))))
+                if rodzaj == "kladzie":
+                    lean += 9 * f * (1 - odd)
+        else:  # rodzina: kieszeń, rzut
+            d_ = sa_dlon_rzutu(t, spec, ts)
+            if d_ is not None:
+                przod = (lambda s_, d=d_: w_zasiegu(s_, d))
+            lean += 5 * f * _bump(t, ts + 0.56, 0.16)
+        szk = sa_wspolnik(st, t, spec, lean=lean, hop=hop, przod=przod)
+        if szk is None:
+            continue
+        if nazwa in ("siostra", "matka przyjaciela"):
+            brwi(st, szk, t, _plateau(t, t_wej + 0.1, 0.9, 0.15))
+        mrug(st, szk, t, 2.1 + 0.37 * i)
+        if kop is not None:
+            kx, ky, krot, lezy, gdzie = kop
+            p_k = u.p(rz_st) + 0.003 if gdzie == "stol" else szk["p"] + 0.0006
+            sa_koperta(st, u, f"koperta: {nazwa}", i, kx, ky, p_k, rot=krot, lezy=lezy, w=lerp(52, SA_KOP_W, lezy))
+            if dlon is not None and stan == "stol":
+                u.kontakt((*szk["przod"]["dlon"], szk["p"]), (*dlon, szk["p"]), f"{nazwa}: dłoń na kopercie", 6.0)
+
+    # Warren: drzwi się otwierają, staje w progu, wchodzi i idzie za krzesłami do stołu; staje za stosem
+    t_staje = t_wej + 1.6
+    if t >= t_drzwi - 0.25:
+        if t < t_wej:  # w progu: za ścianą, przed przedpokojem — odsłania go otwierające się skrzydło
+            sa_warren(st, t, (J.SA_DRZWI[0] + J.SA_DRZWI[2]) / 2 - 10 + 10 * pr(t, t_drzwi, 0.4), rzad(st, t, "drzwi salonu", P_SA_DRZWI),
+                      y=704, hop=5, krok=1.0)
+        else:
+            rz_w = rzad(st, t, "za siedzącymi (Warren)", P.lalki + 0.006)
+            x0_, y0_, h0_ = _na_lalki_h(kam_a(t_wej), (J.SA_DRZWI[0] + J.SA_DRZWI[2]) / 2, 704, SA_W_H, P_SA_DRZWI)
+            f = pr(t, t_wej, t_staje - t_wej)
+            if f < 1:
+                sa_warren(st, t, lerp(x0_, SA_W_X, ease(f)), rz_w, y=lerp(y0_, STOPY, min(1.0, f * 4)), h=lerp(h0_, SA_W_H, min(1.0, f * 4)),
+                          hop=7 * abs(math.sin(t * 9)), krok=1.0)
+            else:
+                szw = sa_warren(st, t, SA_W_X, rz_w, lean=2 * math.sin(t * 1.3), hop=3 * _bump(t, t_staje + 0.05, 0.12))
+                mrug(st, szw, t, t_staje + 0.6)
+                brwi(st, szw, t, _plateau(t, t_l_max(ruch) + 0.05, 0.8, 0.15))
+    koniec(st, w, t, extra=(1.05, 0.98, 0.9))
+
+
+def t_l_max(ruch):
+    return max(r[5] for r in ruch)
+
+
+KAM_SA_DETAL = (806, 530, 2.3)  # stos kopert, Warren za nim, sąsiedzi przy brzegach kadru
+KAM_SA_DETAL2 = (806, 540, 2.6)
+KAM_SA_STOS = (802, 560, 3.4)  # sam stos i dłonie
+SA_BANKNOT_W = 66
+
+
+def sa_spokoj(st, t, u, rz_st, brwi_na=None):
+    """Stół po zbiórce (ciąg „spolka”): siedem kopert na stosie, wspólnicy siedzą z dłońmi na stole i na kolanach, teść
+    stoi. brwi_na — chwila, w której matka przyjaciela i szwagier unoszą brwi."""
+    for i, spec in enumerate(SA_WSPOLNICY):
+        szk = sa_wspolnik(st, t, spec, lean=1.5 * math.sin((t + 6.5) * 1.7 + i) - 2 * spec[4])
+        if szk is not None and brwi_na is not None and spec[0] in ("matka przyjaciela", "szwagier"):
+            brwi(st, szk, t, _plateau(t, brwi_na, 0.9, 0.15))
+        mrug(st, szk, t, 0.7 + 0.41 * i)
+
+
+def s_sto_dolarow(st, w, t, T):
+    """Ciąg „spolka” (ten sam salon, ta sama chwila; klosz lampy kołysze się dalej, plama światła chodzi po stosie): detal —
+    stos kopert, za nim Warren; kamera najeżdża · »put in« Warren wyjmuje z kieszeni marynarki portfel, otwiera go i wyciąga
+    jeden banknot · »hundred dollars« CIĘCIE (sam stos): kładzie banknot „$100” na szczycie stosu · po kwestii GAG: banknot
+    zsuwa się ze stosu, Warren łapie go dłonią, wsuwa z powrotem i przyklepuje dwa razy."""
+    k = "sto_dolarow"
+    t_pu, t_hu = sl(k, "put"), sl(k, "hundred")
+    t_g = po_kw(k, 0.0)
+    najazd = lambda t_: ease_out(pr(t_, 0.0, t_hu))  # od 1. klatki  # noqa: E731
+    plany(st, t, k, (None, *(lambda t_, i=i: lerp(KAM_SA_DETAL[i], KAM_SA_DETAL2[i], najazd(t_)) for i in range(3))), ("hundred", *KAM_SA_STOS))
+    T0 = _UJ["spolka"][5]
+    lampa = salon_sc(st, t, w, drzwi_k=1.0, t_lampa=t + T0)
+    u = K.uk(st, t)
+    rz_st = rzad(st, t, "stół", P.lalki + 0.016)
+    u.put("stół", J.stol_tik(), J.SA_STOL[0], STOPY, u.p(rz_st), "mebel", w=J.SA_STOL[1], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    salon_plama(st, t, lampa, SA_BLAT + 8, u.p(rz_st) + 0.004)
+    sa_spokoj(st, t, u, rz_st, brwi_na=t_hu + 0.45)
+
+    # czasy Warrena
+    t_kiesz, t_wyj = 0.05, 0.35  # dłoń do kieszeni marynarki; wyciąga portfel
+    t_otw = t_pu  # otwiera portfel
+    t_bn0, t_bn1 = t_pu + 0.08, t_pu + 0.38  # druga dłoń sięga do portfela; wyciąga banknot i unosi go
+    t_kl0, t_kl1 = t_hu + 0.06, t_hu + 0.36  # kładzie banknot na stosie
+    t_chowa0, t_chowa1 = t_hu + 0.1, t_hu + 0.5  # portfel wraca do kieszeni
+    t_zs0, t_zs1 = t_g + 0.3, t_g + 0.52  # banknot zsuwa się ze stosu
+    t_lap = t_g + 0.48  # dłoń łapie banknot
+    t_wsuw1 = t_lap + 0.2  # wsuwa go z powrotem na szczyt
+    klep = (t_wsuw1 + 0.12, t_wsuw1 + 0.28)  # dwa klepnięcia
+    t_pusc = klep[1] + 0.12
+
+    bark_y = STOPY - (J.STOPA - 222) * SA_W_H / J.FIG_H
+    kiesz = (SA_W_X + 4, bark_y + 46)
+    trzym = (SA_W_X + 40, bark_y + 42)  # portfel przed piersią
+    otw = ease(pr(t, t_otw, 0.15))
+    szczyt = sa_stos_pkt(7)
+    bw = SA_BANKNOT_W
+    ZS_DX, ZS_DY, ZS_ROT = 34, 9, 14  # banknot zsuwa się w prawo i przechyla przez krawędź stosu
+    # banknot: w portfelu → w dłoni (uniesiony) → na stosie → zsuwa się → wsunięty → przyklepany
+    pat = max(_bump(t, klep[0], 0.06), _bump(t, klep[1], 0.06))
+    if t < t_zs0:
+        b_x, b_y, b_rot = szczyt[0], szczyt[1] + 1.5 * pat, szczyt[2]
+    elif t < t_lap:
+        g = ease(pr(t, t_zs0, t_zs1 - t_zs0))
+        b_x, b_y, b_rot = lerp(szczyt[0], szczyt[0] + ZS_DX, g), lerp(szczyt[1], szczyt[1] + ZS_DY, g), lerp(szczyt[2], ZS_ROT, g)
+    else:
+        g = ease(pr(t, t_lap + 0.04, t_wsuw1 - t_lap - 0.04))
+        g_l = ease(pr(t_lap, t_zs0, t_zs1 - t_zs0))
+        z_ = (szczyt[0] + ZS_DX * g_l, szczyt[1] + ZS_DY * g_l)
+        b_x, b_y, b_rot = lerp(z_[0], szczyt[0], g), lerp(z_[1], szczyt[1], g) + 1.5 * pat, lerp(lerp(szczyt[2], ZS_ROT, g_l), szczyt[2], g)
+    lezy_pkt = (b_x - bw * 0.36, b_y - SA_KOP_H + 3)  # dłoń kładąca banknot trzyma go za lewy koniec
+
+    def przod(s_):
+        if t < t_kiesz:
+            return w_zasiegu(s_, (s_["x"] + 30, SA_BLAT - 2))
+        if t < t_wyj:
+            g = ease(pr(t, t_kiesz, t_wyj - t_kiesz))
+            return w_zasiegu(s_, (lerp(s_["x"] + 30, kiesz[0], g), lerp(SA_BLAT - 2, kiesz[1], g)))
+        if t < t_chowa0:
+            g = ease(pr(t, t_wyj, 0.25))
+            return w_zasiegu(s_, (lerp(kiesz[0], trzym[0], g), lerp(kiesz[1], trzym[1], g)))
+        if t < t_chowa1:
+            g = ease(pr(t, t_chowa0, 0.22))
+            r_ = ease(pr(t, t_chowa0 + 0.22, 0.18))
+            a_ = (lerp(trzym[0], kiesz[0], g), lerp(trzym[1], kiesz[1], g))
+            return w_zasiegu(s_, (lerp(a_[0], s_["x"] + 30, r_), lerp(a_[1], SA_BLAT - 2, r_)))
+        spocz = (s_["x"] + 30, SA_BLAT - 2)
+        if t < t_zs0 + 0.06:
+            return w_zasiegu(s_, spocz)
+        if t < t_lap:  # rzuca się za banknotem
+            g = ease(pr(t, t_zs0 + 0.06, t_lap - t_zs0 - 0.06))
+            return w_zasiegu(s_, (lerp(spocz[0], chwyt[0], g), lerp(spocz[1], chwyt[1], g)))
+        if t < t_pusc:  # na banknocie: wsuwa go i klepie
+            return w_zasiegu(s_, (chwyt[0], chwyt[1] - unies))
+        g = ease(pr(t, t_pusc, 0.3))
+        return w_zasiegu(s_, (lerp(chwyt[0], spocz[0], g), lerp(chwyt[1], spocz[1], g)))
+
+    # banknot łapany i klepany przednią dłonią za górną krawędź (z jego przechyłem) — tylna chowa się za tułowiem
+    r_b = math.radians(b_rot)
+    gx, gy = 6, -(SA_KOP_H - 2)
+    chwyt = (b_x + gx * math.cos(r_b) - gy * math.sin(r_b), b_y + gx * math.sin(r_b) + gy * math.cos(r_b))
+    unies = 10 * max(_bump(t, klep[0] - 0.07, 0.07), _bump(t, klep[1] - 0.07, 0.07))  # dłoń unosi się do klepnięcia
+
+    def b_dlon():
+        """Dłoń z banknotem (tylna) w chwili t: wyjmuje go z portfela i kładzie na stosie."""
+        slot = (trzym[0] + 22, trzym[1] - 8)
+        pokaz = (SA_W_X + 44, bark_y + 10)
+        spocz = (SA_W_X + 18, SA_BLAT)
+        if t < t_bn0:
+            return spocz
+        if t < t_bn0 + 0.15:
+            g = ease(pr(t, t_bn0, 0.15))
+            return (lerp(SA_W_X + 18, slot[0], g), lerp(SA_BLAT, slot[1], g))
+        if t < t_kl0:
+            g = ease(pr(t, t_bn0 + 0.15, t_bn1 - t_bn0 - 0.15))
+            return (lerp(slot[0], pokaz[0], g), lerp(slot[1], pokaz[1], g) + 2 * math.sin(t * 6) * g)
+        if t < t_kl1:
+            g = ease(pr(t, t_kl0, t_kl1 - t_kl0))
+            return (lerp(pokaz[0], lezy_pkt[0], g), lerp(pokaz[1], lezy_pkt[1], g) - 14 * math.sin(math.pi * g))
+        g = ease(pr(t, t_kl1, 0.3))
+        return (lerp(lezy_pkt[0], spocz[0], g), lerp(lezy_pkt[1], spocz[1], g))
+
+    bd = b_dlon()
+    szw = sa_warren(st, t, SA_W_X, rzad(st, t, "za siedzącymi (Warren)", P.lalki + 0.006),
+                    lean=2 * math.sin((t + T0) * 1.3) + 4 * _plateau(t, t_bn0, t_bn1 - t_bn0, 0.1) + 5 * ease(pr(t, t_kl0, 0.2)) * (1 - ease(pr(t, t_kl1, 0.25)))
+                    + 6 * _plateau(t, t_zs0 + 0.06, t_pusc - t_zs0, 0.1),
+                    hop=3 * _bump(t, t_zs1, 0.1), przod=przod, tyl=lambda s_: w_zasiegu(s_, bd, "tyl"))
+    brwi(st, szw, t, _plateau(t, t_bn1, t_hu - t_bn1, 0.15) * 0.6 + _plateau(t, t_zs0 + 0.05, t_pusc - t_zs0, 0.08))
+    mrug(st, szw, t, t_pusc + 0.25)
+
+    # stos: siedem kopert; przy klepnięciu lekko się ugina
+    for n in range(7):
+        x_, y_, r_ = sa_stos_pkt(n)
+        sa_koperta(st, u, f"koperta {n + 1} na stosie", (0, 6, 1, 2, 3, 4, 5)[n], x_, y_ + 1.2 * pat * n / 6, u.p(rz_st) + 0.003 + 0.0001 * n, rot=r_)
+    # portfel w przedniej dłoni (zamknięty: złożony do połowy; otwiera się na »put in«)
+    if szw is not None and t_wyj - 0.05 <= t < t_chowa0 + 0.22:
+        rzecz(st, t, "portfel", J.portfel(), szw, 22, chwyt=(0.2, 0.6), sx=lerp(0.5, 1.0, otw) * (1 - ease(pr(t, t_chowa0, 0.18)) * 0.5))
+    # banknot „$100”: wyłania się z portfela, w uniesionej dłoni, kładziony płasko na szczycie stosu
+    p_b = u.p(rz_st) + 0.0042
+    if szw is not None and t_bn0 + 0.15 <= t < t_kl1:
+        lez = ease(pr(t, t_kl0 + 0.12, t_kl1 - t_kl0 - 0.12))
+        hx, hy = szw["tyl"]["dlon"]
+        u.put("banknot $100", J.banknot(0, "100"), hx, hy, p_b if lez > 0.3 else szw["p"] + 0.0008, "rzecz", w=lerp(46, bw, lez),
+              sy=lerp(1.0, SA_KOP_SY, lez), anchor=(0.14, lerp(0.5, 0.8, lez)), rot=lerp(-10, b_rot, lez), shadow=(2, 3, 3, 0.3))
+        u.dotyka("banknot $100", (hx, hy, szw["p"]), "banknot $100: w dłoni", 3.0)
+    elif t >= t_kl1:
+        u.put("banknot $100", J.banknot(0, "100"), b_x, b_y, p_b, "rzecz", w=bw, sy=SA_KOP_SY, anchor=(0.5, 1.0), rot=b_rot, shadow=(2, 3, 3, 0.3))
+    if szw is not None and t_lap <= t < t_pusc and unies < 0.5:  # dłoń leży na banknocie (nie w zamachu klepnięcia)
+        u.kontakt((*szw["przod"]["dlon"], szw["p"]), (*chwyt, szw["p"]), "Warren: dłoń na banknocie", 12.0)
+    koniec(st, w, t, extra=(1.05, 0.98, 0.9))
+
+
+# ---------- akt II: dom przy Farnam Street w 1958, dzień (dom_b, cena_znasz) ----------
+from scena import OM_DRZEWO, OM_HUSTAWKA_L  # noqa: E402,F401
+
+DB_AUTO, DB_AUTO_H = 860, 190  # auto Buffettów parkuje na prawo od ścieżki: tył auta przy ścieżce, dach — blat do rachunków
+DB_ZA_Y = PASY["postoj"][1] - 6  # stopy za autem (po stronie domu)
+DB_PROG = DROGA_Y - 12 - 214  # próg domu na trawniku (skala 0,34; jak w „b_pytanie”)
+DB_W_X, DB_W_H = 836, 230  # Warren za autem, przy tylnej części dachu (kartony stoją na przedniej)
+DB_S_X, DB_S_H = 800, 218  # żona wysiada przed Warrenem
+DB_C_X, DB_C_H, DB_Y_X, DB_Y_H = 742, 140, 704, 130  # córka i syn wysiadają z tyłu
+DB_ZONA_STOP = (614, 622)  # żona z lampą zatrzymuje się na ścieżce
+DB_DZIECI_STOP = ((676, 556), (640, 568))  # córka i syn na ścieżce przed żoną (cięcie na »Omaha«)
+DB_SERWETKA_X = 822  # serwetka na tylnej części dachu auta
+KLUCZE_CHWYT = (0.29, 0.1)  # klucze trzymane za obręcz kółka (w środku kółka jest dziurka)
+DB_TABLICZKA = (470, 528)  # tabliczka „$31,500” — to samo miejsce i ta sama tabliczka co w haku (omaha_sc, palik)
+
+
+def db_skala(y):
+    """Skala lalki idącej w głąb trawnika: 1 za autem, 0,34 w progu domu (ta sama perspektywa ścieżki co w „b_pytanie”)."""
+    return lerp(1.0, 78 / 230, clamp((DB_ZA_Y - y) / (DB_ZA_Y - DB_PROG)))
+
+
+def db_rzad(st, t, nazwa, y):
+    """Rząd lalki na trawniku: za autem albo na trawniku — głębiej (wyżej w kadrze) wcześniej w kolejności rysowania,
+    zawsze przed młodym drzewem i huśtawką (P.droga + 0,004…0,005)."""
+    if y > 650:
+        return rzad(st, t, f"za autem: {nazwa}", PASY["postoj"][0] - 0.006)
+    return rzad(st, t, f"trawnik: {nazwa}", P.droga + 0.0062 + 0.00004 * (y - 500))
+
+
+def db_hustawka(tt, siada):
+    """Kąt huśtawki (°) w chwili tt od początku „dom_b”: od 1. klatki pusta kołysze się na wietrze, od `siada` córka się
+    huśta — wahania rosną."""
+    a = 5 * math.sin(tt * 2.2)
+    if tt > siada:
+        a = lerp(a, 17 * math.sin((tt - siada) * 3.3), ease(pr(tt, siada, 1.0)))
+    return a
+
+
+def db_auto(st, t, x, jedzie=0.0, silnik=0.0):
+    """Auto Buffettów (1958: gołębi błękit, kremowy dach) na pasie postoju, na przedniej części dachu dwa kartony jeden na
+    drugim (tylna zostaje wolna — Warren liczy na niej na serwetce); jedzie — podskakuje na
+    jezdni, silnik — drży na postoju („jakby chciało jechać”). Zwraca y wierzchu dachu."""
+    p, y = PASY["postoj"]
+    y -= 2.5 * abs(math.sin(t * 13)) * jedzie + 0.9 * abs(math.sin(t * 37)) * silnik
+    rot = 0.35 * math.sin(t * 29) * silnik
+    u = K.uk(st, t)
+    u.put("auto Buffettów", J.auto51(3), x, y, p, "pojazd", h=DB_AUTO_H, anchor=(0.5, 1.0), rot=rot, shadow=(4, 6, 8, 0.35))
+    k = DB_AUTO_H / J.AUTO51[1]
+    # cień pod podwoziem (między kołami): za karoserią, ale przed rodziną za autem — nie widać pod autem nóg wysiadających
+    plama(st, x + (40 - 260) * k, y - (200 - 160) * k, x + (490 - 260) * k, y - 2, p - 0.001, (58, 58, 62))
+    dach = y - (J.AUTO51[1] - 40) * k
+    for n, (dx, dy, v, r) in enumerate(((37, 0, 0, -1.0), (34, 44, 2, 1.5))):
+        u.put(f"karton na dachu {n + 1}", J.karton(v), x + dx, dach - dy + 1, p + 0.001 + 0.0002 * n, "rzecz", h=48, anchor=(0.5, 1.0),
+              rot=r + rot, shadow=(2, 3, 3, 0.3))
+    return dach
+
+
+def db_idzie(t, trasa):
+    """Położenie na trasie [(chwila, x, y), …] w chwili t (odcinki z łagodnym startem i hamowaniem) i czy postać idzie."""
+    if t <= trasa[0][0]:
+        return trasa[0][1], trasa[0][2], False
+    for (t0, x0, y0), (t1, x1, y1) in zip(trasa, trasa[1:]):
+        if t < t1:
+            g = ease(pr(t, t0, t1 - t0))
+            return lerp(x0, x1, g), lerp(y0, y1, g), (x0, y0) != (x1, y1)
+    return trasa[-1][1], trasa[-1][2], False
+
+
+def db_wysiada(t, t0):
+    """Wysiadanie drugą stroną: lalka wynurza się zza auta (sink 1 → 0)."""
+    return 1 - ease(pr(t, t0, 0.3))
+
+
+# trasy (czas od początku „dom_b”): żona i dzieci obchodzą tył auta i idą ścieżką; w „cena_znasz” żona wraca do auta
+DB_T_ZONA = [(2.8, DB_S_X, DB_ZA_Y), (3.6, 616, DB_ZA_Y), (4.5, *DB_ZONA_STOP)]
+DB_T_CORKA = [(2.65, DB_C_X, DB_ZA_Y), (3.35, 596, DB_ZA_Y), (4.6, *DB_DZIECI_STOP[0])]
+DB_T_SYN = [(2.75, DB_Y_X, DB_ZA_Y), (3.45, 574, DB_ZA_Y), (4.7, *DB_DZIECI_STOP[1])]
+
+
+def db_rodzina(st, t, tt, sied, t_om, warren_przod=None, warren_tyl=None, warren_lean=0.0, zona=None):
+    """Rodzina Buffettów w dniu przeprowadzki (tt — czas od początku „dom_b”; sied — deska huśtawki (x, y, kąt);
+    t_om — chwila »Omaha« na osi „dom_b”: dzieci rzucają kartony i biegną do huśtawki). zona — dict z kluczami trasa,
+    flip, przod (gag w „cena_znasz”). Zwraca szkielety (warren, zona, corka, syn) i miejsca rzuconych kartonów."""
+    u = K.uk(st, t)
+    out = {}
+    # Warren: wysiada za przednią szybą, przeciąga się, patrzy na dom; potem rachunki na dachu
+    sink = db_wysiada(tt, 2.35)
+    przeciaga = _plateau(tt, 2.75, 0.4, 0.15)
+    out["w"] = K.lalka(st, t, "Warren", "wb_warren3", DB_W_X, DB_W_H, rzad=db_rzad(st, t, "Warren", DB_ZA_Y), y=DB_ZA_Y, flip=-1,
+                       sink=sink, wejscie=False, lean=warren_lean - 3 * przeciaga,
+                       przod=warren_przod if warren_przod is not None else 8 + 150 * przeciaga,
+                       tyl=warren_tyl if warren_tyl is not None else 4 + 150 * przeciaga)
+    # żona: wysiada, z lampą przy piersi (przednia dłoń) i kluczami w tylnej obchodzi tył auta i staje na ścieżce
+    zt = zona or {}
+    x, y, idzie = db_idzie(tt, zt.get("trasa", DB_T_ZONA))
+    fl = zt.get("flip", -1 if tt < 4.65 else 1)  # na ścieżce odwraca się: Warren nie idzie
+    h = DB_S_H * db_skala(y)
+    s = K.lalka(st, t, "żona", "wb_susie", x, h, rzad=db_rzad(st, t, "żona", y), y=y, flip=fl, sink=db_wysiada(tt, 2.45), wejscie=False,
+                hop=5 * idzie, lean=1.2 * math.sin(tt * 1.6), przod=lambda s_, f=fl: (s_["x"] + 14 * f * s_["h"] / DB_S_H, s_["yy"] - 0.5 * s_["h"]),
+                tyl=zt.get("tyl", 8))
+    out["s"] = s
+    if s is not None:
+        rzecz(st, t, "lampa w dłoni żony", J.lampka58(), s, 64 * h / DB_S_H, chwyt=(0.5, 0.5))
+        if zt.get("klucze", True):
+            rzecz(st, t, "klucze w dłoni żony", J.klucze58(), s, 18 * h / DB_S_H, chwyt=KLUCZE_CHWYT, reka="tyl", z=-0.04)
+    # dzieci: wysiadają z tyłu z kartonami, idą ścieżką przed matką; na »Omaha« rzucają kartony i biegną do huśtawki
+    kartony = []
+    for nazwa, key, hb, trasa, sl_, dx_h, v in (("córka", "wb_corka", DB_C_H, DB_T_CORKA, 0, 20, 0), ("syn", "wb_syn", DB_Y_H, DB_T_SYN, 1, -38, 1)):
+        t_rzut = t_om + 0.08 + 0.06 * sl_
+        cel = (sied[0] + dx_h, OM_DRZEWO[1] + 4 + 3 * sl_)
+        t_bieg1 = t_rzut + 0.58 + 0.08 * sl_
+        tr = trasa + [(t_rzut + 0.06, *trasa[-1][1:]), (t_bieg1, *cel)]
+        x, y, idzie = db_idzie(tt, tr)
+        h = hb * db_skala(y)
+        biegnie = t_rzut < tt < t_bieg1
+        fl = -1 if tt < t_bieg1 + 0.1 or sl_ == 0 else 1
+        k_x = (trasa[-1][1] + 6 * fl, trasa[-1][2] + 2)
+        kartony.append((nazwa, v, k_x, t_rzut))
+        siedzi = sl_ == 0 and tt >= t_bieg1 + 0.25  # córka siada na huśtawce
+        if siedzi:
+            hs = hb * db_skala(cel[1])
+            sx_, sy_, sa_ = sied
+            szk = K.lalka(st, t, nazwa, key, sx_, hs, rzad=db_rzad(st, t, nazwa, cel[1]), y=K.y_siedzi(key, hs, sy_ - 4), flip=1, siedzi=True,
+                          wejscie=False, lean=-sa_, przod=(lambda s_, z_=sied: (z_[0] + 14 + 6 * math.sin(math.radians(-z_[2])), sy_ - 40 * hs / 81)), tyl=150)
+        else:
+            wsiada = sl_ == 0 and tt >= t_bieg1  # chwyta liny i podskakuje na deskę
+            przod = (lambda s_, f=fl: (s_["x"] + 18 * f * s_["sc"] * 3, s_["yy"] - 0.42 * s_["h"])) if tt < t_rzut else (60 + 80 * wsiada if biegnie or wsiada else 10)
+            szk = K.lalka(st, t, nazwa, key, x, h, rzad=db_rzad(st, t, nazwa, y), y=y, flip=fl, sink=db_wysiada(tt, 2.5 + 0.05 * sl_),
+                          wejscie=False, hop=(9 if biegnie else 4) * idzie + 6 * _bump(tt, t_bieg1 + 0.12, 0.12) * wsiada,
+                          lean=(-6 * fl if biegnie else 0.0), przod=przod, tyl=(-30 if biegnie else 4))
+        out["c" if sl_ == 0 else "y"] = szk
+        if szk is not None and tt < t_rzut:
+            rzecz(st, t, f"karton w rękach: {nazwa}", J.karton(v), szk, 34 * h / hb, chwyt=(0.5, 0.35))
+    return out, kartony
+
+
+def db_kartony_rzucone(st, t, tt, kartony):
+    """Kartony rzucone przez dzieci na ścieżkę: spadają i zostają na trawniku."""
+    u = K.uk(st, t)
+    for nazwa, v, (kx, ky), t_rzut in kartony:
+        if tt < t_rzut:
+            continue
+        g = ease(pr(tt, t_rzut, 0.16))
+        sk = db_skala(ky)
+        u.put(f"karton rzucony: {nazwa}", J.karton(v), kx, ky - 16 * sk * (1 - g) - 10 * sk * math.sin(math.pi * g), db_rzad_p(ky) + 0.0003, "rzecz",
+              h=34 * sk * (DB_C_H if nazwa == "córka" else DB_Y_H) / 140, anchor=(0.5, 1.0), rot=lerp(0, 8 if nazwa == "córka" else -10, g),
+              shadow=(2, 3, 3, 0.3))
+
+
+def db_rzad_p(y):
+    return PASY["postoj"][0] - 0.006 if y > 650 else P.droga + 0.0062 + 0.00004 * (y - 500)
+
+
+def s_dom_b(st, w, t, T):
+    """ZWROT (dom). Skok (salon 1956 → ten sam dom w 1958; zawieszka „1958”): dzień przy Farnam Street — ten sam skromny dom,
+    obok parterowe domki sąsiadów, w ogródku młode drzewo z huśtawką; od 1. klatki płyną chmury, pusta huśtawka kołysze się
+    na wietrze, kamera odjeżdża · z lewej wjeżdża błękitne auto z kremowym dachem, na dachu trzy kartony, i staje za ścieżką
+    (»1958«) · rodzina wysiada drugą stroną: Warren W3 przeciąga się i patrzy na dom, żona z lampą i kluczami, dzieci
+    z kartonami · »five-bedroom« CIĘCIE (ścieżka i auto): żona i dzieci idą ścieżką do domu, Warren zostaje przy aucie
+    i wyjmuje z kieszeni serwetkę i ołówek · »Omaha« CIĘCIE na inny plan (trawnik): dzieci rzucają kartony na ścieżkę
+    i biegną do huśtawki, córka wskakuje na deskę, syn ją rozhuśtuje; żona na ścieżce odwraca się do auta."""
+    k = "dom_b"
+    t_58, t_fi, t_om = sl(k, "1958"), sl(k, "five"), sl(k, "omaha")
+    odj = lambda t_: ease_out(pr(t_, 0.0, t_fi))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(740, 690, odj(t_)), lambda t_: lerp(440, 415, odj(t_)), lambda t_: lerp(1.3, 1.04, odj(t_))),
+          ("five", 730, 548, 1.7, P.auta), ("omaha", 440, 488, 2.25, P.droga))
+    siada = t_om + 0.08 + 0.58 + 0.25 + 0.05
+    sied = omaha_sc(st, t, w, pora="dzien", rok=1958, latarnie=False, okna_k=0.0, hustawka=db_hustawka(t, siada))
+    podpis(w, t, "1958", 640, 40, t_58 - 0.12, t_fi - t_58 - 0.3)
+    xa = lerp(-330, DB_AUTO, ease_out(pr(t, 0.0, 2.2)))
+    db_auto(st, t, xa, jedzie=1 - pr(t, 1.6, 0.6), silnik=1 - pr(t, 2.2, 0.35))
+
+    # Warren: po wyjściu wyjmuje serwetkę (przednia dłoń z kieszeni marynarki na dach), potem ołówek i zaczyna liczyć
+    t_s0, t_s1, t_o0 = t_fi + 0.3, t_fi + 0.75, t_fi + 0.95
+    w_przod = None
+    if t >= t_s0 - 0.3:
+        def w_przod(s_):
+            kiesz = s_["punkt"](185, 300)
+            dach = (DB_SERWETKA_X + 10, db_dach_y() - 3)
+            if t < t_s0:
+                g = ease(pr(t, t_s0 - 0.3, 0.3))
+                return w_zasiegu(s_, (lerp(s_["x"] - 20, kiesz[0], g), lerp(s_["yy"] - 0.45 * s_["h"], kiesz[1], g)))
+            if t < t_s1:
+                g = ease(pr(t, t_s0, t_s1 - t_s0))
+                return w_zasiegu(s_, (lerp(kiesz[0], dach[0], g), lerp(kiesz[1], dach[1], g) - 12 * math.sin(math.pi * g)))
+            if t < t_o0 + 0.3:
+                g = ease(pr(t, t_s1, 0.25)) * (1 - ease(pr(t, t_o0, 0.3)))
+                return w_zasiegu(s_, (lerp(dach[0], kiesz[0], 1 - g), lerp(dach[1], kiesz[1], 1 - g)))
+            return w_zasiegu(s_, db_pisze(t))
+    out, kartony = db_rodzina(st, t, t, sied, t_om, warren_przod=w_przod, warren_lean=4 * ease(pr(t, t_o0, 0.3)))
+    db_serwetka_olowek(st, t, t, out["w"], t_s0, t_s1, t_o0)
+    db_kartony_rzucone(st, t, t, kartony)
+    mrug(st, out["w"], t, 3.05)
+    brwi(st, out["s"], t, _plateau(t, 4.7, 1.0, 0.15))
+    for key_, t_m in (("c", 2.95), ("y", 3.3)):
+        mrug(st, out[key_], t, t_m)
+    koniec(st, w, t)
+
+
+def db_dach_y():
+    return PASY["postoj"][1] - (J.AUTO51[1] - 40) * DB_AUTO_H / J.AUTO51[1]
+
+
+def db_pisze(t):
+    """Grafit ołówka na serwetce: krótkie zakrętasy w rzędach (cel przedniej dłoni Warrena)."""
+    return (DB_SERWETKA_X + 8 + 7 * math.sin(t * 21), db_dach_y() - 6 + 1.5 * math.sin(t * 7.3))
+
+
+def db_wiersze(tt):
+    """Ile wierszy rachunku jest już na serwetce (tt — czas od początku „dom_b”): co 0,75 s wiersz, trzeci z sumą."""
+    return int(clamp((tt - 4.4) / 0.75, 0, 3))
+
+
+def db_serwetka_olowek(st, t, tt, szw, t_s0, t_s1, t_o0, serwetka_do=None, olowek_do=None):
+    """Serwetka: z kieszeni w dłoni na dach (leży płasko, przybywa na niej wierszy); ołówek w dłoni Warrena od t_o0 (t, tt —
+    czas ujęcia i czas od początku „dom_b”). serwetka_do — od tej chwili serwetki na dachu nie ma (zabiera ją żona);
+    olowek_do — od tej chwili ołówek leży na dachu (Warren dostał klucze)."""
+    if szw is None:
+        return
+    u = K.uk(st, t)
+    p_d = PASY["postoj"][0] + 0.0016
+    if t_s0 <= t < t_s1:
+        rzecz(st, t, "serwetka", J.serwetka(0), szw, 26, chwyt=(0.2, 0.5))
+    elif t >= t_s1 and (serwetka_do is None or t < serwetka_do):
+        u.put("serwetka", J.serwetka(db_wiersze(tt)), DB_SERWETKA_X, db_dach_y() + 1, p_d, "rzecz", w=46, sy=0.42, anchor=(0.5, 1.0), rot=-2,
+              shadow=(1, 2, 2, 0.3))
+    if olowek_do is not None and t >= olowek_do:
+        g = ease(pr(t, olowek_do, 0.15))
+        u.put("ołówek", J.olowek58(), DB_SERWETKA_X + 22, db_dach_y() - 3 * (1 - g), p_d + 0.0002, "rzecz", h=22, anchor=(0.5, 0.5),
+              rot=lerp(-30, -84, g), shadow=(1, 2, 2, 0.3))
+    elif t >= t_o0:
+        rzecz(st, t, "ołówek", J.olowek58(), szw, 22, chwyt=(0.5, 0.95), rot=-30)
+
+
+def s_cena_znasz(st, w, t, T):
+    """Ciąg „dom_b” (ten sam dzień przy domu; chmury płyną, córka huśta się na huśtawce, syn ją rozhuśtuje): od 1. klatki
+    kamera szarpnięciem doskakuje do Warrena — za autem pisze ołówkiem rachunek na serwetce położonej na dachu · »already«
+    stawia kreskę i pisze sumę, unosi brwi; żona z lampą wraca ścieżką do auta · »price« CIĘCIE: z góry spada tabliczka
+    „$31,500” (ta sama co w haku, w tym samym miejscu) i wbija się w trawnik, kamera drga od uderzenia · po kwestii GAG:
+    żona zabiera mu serwetkę spod ołówka i wkłada w dłoń klucze — ołówek upada na dach, Warren ogląda klucze i mruga."""
+    k = "cena_znasz"
+    T0 = _UJ["dom_b"][5]
+    tt = t + T0
+    t_al, t_pr = sl(k, "already"), sl(k, "price")
+    t_g = po_kw(k, 0.0)
+    t_om = sl("dom_b", "omaha")
+    t_fi = sl("dom_b", "five")
+    siada = t_om + 0.08 + 0.58 + 0.25 + 0.05
+    t_wbija = t_pr + 0.16  # tabliczka uderza w trawnik
+    trzes = 6 * _bump(t, t_wbija + 0.03, 0.1) * math.sin(t * 90)  # kamera drga od uderzenia
+    szarp = lambda t_: back(clamp(pr(t_, 0.0, 0.26)), 1.4)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(812, 830, szarp(t_)), lambda t_: lerp(512, 500, szarp(t_)), lambda t_: lerp(2.0, 2.65, szarp(t_)), P.auta),
+          ("price", 640, lambda t_: 474 + trzes, 2.1, 0.7))
+    sied = omaha_sc(st, t, w, pora="dzien", rok=1958, latarnie=False, okna_k=0.0, hustawka=db_hustawka(tt, siada))
+    db_auto(st, t, DB_AUTO)
+
+    # tabliczka „$31,500”: spada z góry i wbija się w trawnik (plan tuż za trawnikiem, jak w haku), chwieje się
+    if t >= t_pr:
+        g = pr(t, t_pr, t_wbija - t_pr)
+        y_ = lerp(-260, DB_TABLICZKA[1], g * g)
+        chw = 7 * math.exp(-5 * max(0.0, t - t_wbija)) * math.sin(max(0.0, t - t_wbija) * 26)
+        K.uk(st, t).put("tabliczka $31,500", J.tabliczka_palik(), DB_TABLICZKA[0], y_ + 10 * _bump(t, t_wbija + 0.04, 0.08), P.droga - 0.003,
+                        "rzecz", h=170, anchor=(0.5, 1.0), rot=chw, shadow=(3, 4, 6, 0.3))
+
+    # gag: żona przy aucie zabiera serwetkę i wkłada Warrenowi klucze
+    t_wraca0, t_wraca1 = 1.15, 2.45
+    t_siega, t_zamiana = t_g + 0.16, t_g + 0.36
+    t_odciaga = t_zamiana + 0.32
+    serw = (DB_SERWETKA_X - 2, db_dach_y() - 4)
+    zona_x = DB_SERWETKA_X - 58
+
+    def z_tyl(s_):
+        if t < t_siega:
+            return w_zasiegu(s_, (s_["x"] + 14, s_["yy"] - 0.34 * s_["h"]), "tyl")
+        if t < t_zamiana:  # dłoń dochodzi do serwetki i chwilę na niej leży
+            g = ease(pr(t, t_siega, t_zamiana - 0.07 - t_siega))
+            return w_zasiegu(s_, (lerp(s_["x"] + 14, serw[0], g), lerp(s_["yy"] - 0.34 * s_["h"], serw[1], g)), "tyl")
+        g = ease(pr(t, t_zamiana + 0.04, 0.3))
+        return w_zasiegu(s_, (lerp(serw[0], s_["x"] + 30, g), lerp(serw[1], s_["yy"] - 0.62 * s_["h"], g) - 10 * math.sin(math.pi * g)), "tyl")
+
+    def w_przod(s_):
+        if t < t_al - 0.12 or t_al + 0.3 <= t < t_zamiana:
+            return w_zasiegu(s_, db_pisze(tt))
+        if t < t_al + 0.3:  # unosi ołówek nad serwetką, liczy w myślach
+            return w_zasiegu(s_, (DB_SERWETKA_X + 2, db_dach_y() - 4 - 18 * _plateau(t, t_al - 0.12, 0.42, 0.1)))
+        g = ease(pr(t, t_zamiana + 0.06, 0.3))  # dostał klucze: unosi je przed oczy
+        twarz = s_["punkt"](150, 150)
+        return w_zasiegu(s_, (lerp(serw[0] + 10, twarz[0] - 34, g), lerp(serw[1], twarz[1] + 30, g)))
+
+    out, kartony = db_rodzina(st, t, tt, sied, t_om, warren_przod=w_przod, warren_lean=4.0,
+                              zona=dict(trasa=[(t_wraca0 + T0, *DB_ZONA_STOP), (t_wraca1 + T0, zona_x, DB_ZA_Y)], flip=1, tyl=z_tyl,
+                                        klucze=t < t_zamiana))
+    szw, zs = out["w"], out["s"]
+    db_serwetka_olowek(st, t, tt, szw, -1, -1, -1, serwetka_do=t_zamiana, olowek_do=t_zamiana)
+    if zs is not None and t >= t_zamiana:  # serwetka w dłoni żony
+        rzecz(st, t, "serwetka w dłoni żony", J.serwetka(3), zs, 24, chwyt=(0.3, 0.3), reka="tyl", z=-0.04)
+    if szw is not None and t >= t_zamiana:
+        rzecz(st, t, "klucze w dłoni Warrena", J.klucze58(), szw, 18, chwyt=KLUCZE_CHWYT)
+    if szw is not None and zs is not None and t_zamiana - 0.05 <= t < t_zamiana:
+        K.uk(st, t).kontakt((*zs["tyl"]["dlon"], zs["p"]), (*serw, zs["p"]), "żona: dłoń przy serwetce", 10.0)
+    db_kartony_rzucone(st, t, tt, kartony)
+    brwi(st, szw, t, _plateau(t, t_al - 0.1, 0.55, 0.1) + _plateau(t, t_zamiana + 0.1, 0.6, 0.1))
+    mrug(st, szw, t, t_zamiana + 0.5)
+    mrug(st, szw, t, t_zamiana + 0.72)
+    brwi(st, zs, t, _plateau(t, t_zamiana + 0.05, 0.6, 0.12))
+    mrug(st, out["c"], t, 0.8)
+    koniec(st, w, t)
