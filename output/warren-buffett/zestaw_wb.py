@@ -9428,3 +9428,296 @@ LALKI.update({
     "wb_stanton": dict(fryzura="siwe", wlosy=(206, 202, 196), siwe=True, wasy=True, stroj="kamizelka", gora=(58, 56, 64), dol=(58, 56, 64),
                        koszula=(240, 236, 226), krawat=None, mucha=(112, 30, 40), buty=(30, 24, 22), szer=1.16),
 })
+
+
+# ---------- list prezesa przędzalni, 1964 (list, wscieklosc, dluto) ----------
+
+KOPERTA_BH = (76, 38)
+LIST_BH = (280, 364)  # arkusz listu (rysowany ok. 3,5 raza mniejszy: w dłoni ok. 80 × 104)
+
+
+@lru_cache(None)
+def koperta_bh():
+    """Koperta przędzalni (76 × 38): kremowa, w lewym górnym rogu czerwony nadruk nadawcy, adres atramentem, znaczek."""
+    w, h = KOPERTA_BH
+    c = (240, 232, 212)
+    parts = [(rect(1, 1, w - 1, h - 1), c, dict(kind="gladki", edge=2)),
+             (poly([(2, 2), (w / 2, h * 0.5), (w - 2, 2)]), _shade(c, 0.9), dict(kind="gladki")),
+             (rect(w - 16, 4, w - 5, 15), (176, 52, 48), dict(kind="gladki", edge=1)), (rect(w - 14, 6, w - 7, 13), (214, 120, 96))]
+    im = stack(w, h, parts, seed=1240)
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(warstwa)
+    for y in (6, 9):  # nadruk nadawcy
+        d.line([(4, y), (24 - 4 * (y == 9), y)], fill=(150, 40, 40, 230), width=1)
+    for i, y in enumerate((23, 28)):  # adres
+        d.line([(x, y + 1.2 * math.sin(x * 0.6)) for x in np.arange(24 + 5 * i, w - 16 - 6 * i, 2)], fill=(52, 66, 130, 220), width=1)
+    im.alpha_composite(warstwa)
+    return Sprite(im, "koperta-bh", rim=1, clean=False)
+
+
+@lru_cache(None)
+def list_bh():
+    """List prezesa (280 × 364): nagłówek „BERKSHIRE HATHAWAY INC. · NEW BEDFORD, MASS.”, maszynopis w szarych wierszach,
+    na środku duża cena „$11 3/8”, podpis atramentem."""
+    w, h = LIST_BH
+    c = (246, 242, 230)
+    parts = [(rect(2, 2, w - 2, h - 2), c, dict(kind="gladki", edge=3)),
+             (glyphs("BERKSHIRE HATHAWAY INC.", 17, FONT_MASZ, 0, (w / 2, 30), "mm"), (150, 40, 40), dict(kind="gladki", rough=0.3)),
+             (glyphs("NEW BEDFORD, MASS.", 11, FONT_MASZ, 0, (w / 2, 48), "mm"), (150, 40, 40), dict(kind="gladki", rough=0.3)),
+             (rect(24, 58, w - 24, 60), (150, 40, 40)),
+             (glyphs("Dear Mr. Buffett,", 14, FONT_MASZ, 0, (26, 86), "lm"), INK, dict(kind="gladki", rough=0.3)),
+             (glyphs("$11 3/8", 54, FONT_MASZ, 0, (w / 2, 186), "mm"), INK, dict(kind="gladki", rough=0.4)),
+             (glyphs("per share", 14, FONT_MASZ, 0, (w / 2, 222), "mm"), INK, dict(kind="gladki", rough=0.3))]
+    im = stack(w, h, parts, seed=1242)
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(warstwa)
+    r = random.Random(1242)
+    for y in (108, 122, 136, 244, 258, 272):  # wiersze maszynopisu
+        d.line([(26, y), (w - 26 - r.uniform(0, 70), y)], fill=(120, 116, 110, 170), width=3)
+    pts = [(150 + 4 * i, 312 + 7 * math.sin(i * 1.3) - 0.4 * i) for i in range(24)]  # podpis
+    d.line(pts, fill=(40, 52, 110, 230), width=2)
+    im.alpha_composite(warstwa)
+    return Sprite(im, "list-bh", rim=2, clean=False)
+
+
+@lru_cache(None)
+def nozyk64():
+    """Nożyk do listów (70 × 12): chromowane ostrze zwężone w szpic, rączka z ciemnego drewna z mosiężną skuwką."""
+    w, h = 70, 12
+    parts = [(poly([(24, 3), (68, 6), (24, 9)]), B64_CHROM, dict(kind="gladki", edge=1)),
+             (rect(2, 2, 22, 10), (70, 44, 30), dict(edge=1)), (rect(20, 2, 26, 10), MOSIADZ, dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1244), "nozyk64", rim=1, clean=False)
+
+
+@lru_cache(None)
+def kalendarz64_rok(rok):
+    """Ochrowy nagłówek kalendarza ściennego w biurze w Omaha z rokiem (ściana ma namalowany „1952”); 100 × 42, kładzie się
+    na nagłówek z B64_KALENDARZ."""
+    k0, l0, k1, l1 = B64_KALENDARZ
+    w, h = k1 - k0, 42
+    parts = [(rect(0, 0, w, h), B64_OCHRA, dict(edge=1)), _tekst(rok, 26, (w / 2, 22), (60, 40, 30))]
+    return Sprite(stack(w, h, parts, seed=1246), f"kalendarz64-{rok}", rim=0, clean=False, pad=0, crop=False)
+
+
+MONETA_W = 200  # arkusz wielkiej monety (srebrny dolar), środek (100, 100), promień 96
+MONETA_KLIN = (-90.0, -45.0)  # wycinana ósemka: kąty (°, oś y w dół) — prawy górny klin, od strony prezesa
+
+
+def _moneta_wielka_im():
+    w = MONETA_W
+    c = (206, 206, 200)
+    parts = [(ell(100, 100, 96, 96), _shade(c, 0.78), dict(kind="gladki", edge=2)), (ell(100, 100, 86, 86), c, dict(kind="gladki")),
+             (ell(100, 100, 78, 78), _shade(c, 0.92), dict(kind="gladki")), (ell(100, 100, 74, 74), c, dict(kind="gladki")),
+             (glyphs("$1", 66, FONT_PL, PL_IDX, (100, 92), "mm"), _shade(c, 0.74), dict(kind="gladki", rough=0.3)),
+             (glyphs("ONE DOLLAR", 15, FONT_MASZ, 0, (100, 148), "mm"), _shade(c, 0.7), dict(kind="gladki", rough=0.2)),
+             (glyphs("LIBERTY", 14, FONT_MASZ, 0, (100, 44), "mm"), _shade(c, 0.7), dict(kind="gladki", rough=0.2))]
+    for i in range(13):  # gwiazdki w otoku
+        a = math.radians(200 + i * 140 / 12)
+        parts.append((ell(100 + 81 * math.cos(a), 100 + 81 * math.sin(a), 2.6, 2.6), _shade(c, 0.75)))
+    return stack(w, w, parts, seed=1250)
+
+
+def _klin_maska(w, odstep=0.0):
+    yy, xx = np.mgrid[0:w, 0:w]
+    kat = np.degrees(np.arctan2(yy - 100, xx - 100))
+    r = np.hypot(xx - 100, yy - 100)
+    a0, a1 = MONETA_KLIN
+    return (kat >= a0 - odstep) & (kat <= a1 + odstep) & (r <= 99)
+
+
+@lru_cache(None)
+def moneta_wielka(wycieta=False):
+    """Wielki srebrny dolar od frontu (200 × 200): otok, gwiazdki, „LIBERTY”, „$1”, „ONE DOLLAR”; wycieta — bez prawej
+    górnej ósemki (klin odcięty dłutem, brzegi cięcia lekko poszarpane)."""
+    im = _moneta_wielka_im()
+    if wycieta:
+        a = np.asarray(im).copy()
+        a[_klin_maska(MONETA_W, 1.5)] = 0
+        im = Image.fromarray(a, "RGBA")
+    return Sprite(im, f"moneta-wielka-{int(wycieta)}", rim=2, clean=False, pad=0, crop=False)
+
+
+def klinik_box():
+    """Prostokąt klina na arkuszu monety (x0, y0, x1, y1) — klinik leży dokładnie tam, gdzie był w monecie."""
+    ys, xs = np.where(_klin_maska(MONETA_W))
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+@lru_cache(None)
+def klinik_monety():
+    """Odcięta ósemka dolara: klin wycięty z arkusza monety (kawałek otoku, gwiazdek i „$1”)."""
+    a = np.asarray(_moneta_wielka_im()).copy()
+    a[~_klin_maska(MONETA_W)] = 0
+    x0, y0, x1, y1 = klinik_box()
+    return Sprite(Image.fromarray(a[y0:y1, x0:x1], "RGBA"), "klinik-monety", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def dluto():
+    """Dłuto ślusarskie (90 × 14): stalowy przecinak ze ściętym ostrzem (z prawej), drewniana rączka z obręczą (z lewej)."""
+    w, h = 90, 14
+    parts = [(poly([(34, 3), (80, 3), (88, 7), (80, 11), (34, 11)]), (150, 152, 160), dict(kind="gladki", edge=1)),
+             (rect(2, 1, 34, 13), (128, 86, 50), dict(edge=1)), (rect(28, 1, 34, 13), (90, 92, 98), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1252), "dluto", rim=1, clean=False)
+
+
+@lru_cache(None)
+def podstawka_monety():
+    """Drewniany klocek z wpustem (80 × 22): trzyma wielką monetę pionowo na biurku."""
+    w, h = 80, 22
+    parts = [(rect(0, 4, w, h), (112, 72, 44), dict(edge=2)), (rect(26, 0, 54, 8), (70, 44, 28), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1254), "podstawka-monety", rim=2, clean=False)
+
+
+# ---------- czajnik w biurze w Omaha, 1964 (list, wscieklosc) ----------
+
+CZAJNIK = (110, 100)  # arkusz czajnika z boku (dzióbek w lewo, ku Warrenowi); stopa na y 96
+CZAJNIK_DZIOB = (7, 33)  # wylot dzióbka na arkuszu (tu siedzi gwizdek)
+CZAJNIK_POKR = (62, 40)  # środek pokrywki na arkuszu
+CZAJNIK_KOLOR = (198, 120, 52)  # emalia: palona ochra — ciepła plama przy gołębioszarej ścianie
+
+
+@lru_cache(None)
+def czajnik64():
+    """Emaliowany czajnik z gwizdkiem, z boku (110 × 100): pękaty korpus, dzióbek w górę i w lewo, czarny bakelitowy kabłąk;
+    pokrywka i gwizdek osobno (podskakują, kiedy czajnik gwiżdże)."""
+    w, h = CZAJNIK
+    c = CZAJNIK_KOLOR
+    parts = [(poly([(30, 84), (31, 64), (16, 42), (5, 37), (4, 29), (13, 27), (24, 37), (44, 58), (42, 84)]), _shade(c, 0.92),
+              dict(kind="gladki", edge=2)),
+             (poly([(24, 96), (100, 96), (96, 70), (84, 50), (72, 42), (52, 42), (40, 50), (28, 70)]), c, dict(kind="gladki", edge=2)),
+             (poly([(26, 96), (98, 96), (97, 86), (25, 86)]), _shade(c, 0.72), dict(kind="gladki")),
+             (ell(80, 62, 3, 9), _shade(c, 1.25), dict(kind="gladki"))]  # odblask
+    im = stack(w, h, parts, seed=1260)
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(warstwa)
+    d.line([(44, 46), (46, 22), (62, 12), (78, 22), (80, 46)], fill=(30, 28, 30, 255), width=7, joint="curve")  # kabłąk
+    im.alpha_composite(warstwa)
+    return Sprite(im, "czajnik64", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def pokrywka64():
+    """Pokrywka czajnika (40 × 16): płaski dekiel z czarną gałką; środek dołu w (20, 14)."""
+    w, h = 40, 16
+    parts = [(ell(20, 13, 18, 4), _shade(CZAJNIK_KOLOR, 0.85), dict(kind="gladki", edge=2)), (ell(20, 6, 5, 5), (30, 28, 30), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1262), "pokrywka64", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gwizdek64():
+    """Chromowany gwizdek na dzióbek (20 × 12): kapturek z otworem; środek nasady w (4, 6), otwór z prawej."""
+    w, h = 20, 12
+    parts = [(poly([(1, 2), (14, 1), (19, 4), (19, 8), (14, 11), (1, 10)]), B64_CHROM, dict(kind="gladki", edge=1)),
+             (ell(15, 6, 2, 2), (40, 40, 44))]
+    return Sprite(stack(w, h, parts, seed=1264), "gwizdek64", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def plytka64():
+    """Elektryczna płytka pod czajnikiem (90 × 16): czarna obudowa na nóżkach, czerwona lampka (włączona)."""
+    w, h = 90, 16
+    parts = [(rect(2, 2, w - 2, 12), (44, 44, 48), dict(edge=2)), (rect(6, 12, 12, 16), (30, 30, 32)), (rect(w - 12, 12, w - 6, 16), (30, 30, 32)),
+             (ell(w - 14, 7, 3, 3), (226, 60, 40), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1266), "plytka64", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kulka_listu():
+    """List zgnieciony w kulkę (60 × 56): kremowy, kanciasty, z łamaniami i strzępem czerwonego nagłówka."""
+    w, h = 60, 56
+    r = random.Random(1268)
+    pts = [(30 + (24 + r.uniform(-5, 4)) * math.cos(math.radians(a)), 28 + (22 + r.uniform(-5, 4)) * math.sin(math.radians(a)))
+           for a in range(0, 360, 30)]
+    c = (240, 234, 216)
+    parts = [(poly(pts), c, dict(kind="gladki", edge=2)), (poly([(16, 20), (30, 12), (40, 22), (28, 30)]), _shade(c, 0.86), dict(kind="gladki")),
+             (poly([(30, 34), (46, 30), (44, 44), (32, 46)]), _shade(c, 0.8), dict(kind="gladki")), (rect(14, 34, 24, 36), (150, 40, 40))]
+    im = stack(w, h, parts, seed=1268)
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(warstwa)
+    for a, b in (((12, 26), (26, 22)), ((34, 14), (38, 26)), ((40, 34), (50, 28)), ((22, 40), (34, 36))):  # łamania
+        d.line([a, b], fill=(150, 140, 122, 200), width=1)
+    im.alpha_composite(warstwa)
+    return Sprite(im, "kulka-listu", rim=2, clean=False)
+
+
+@lru_cache(None)
+def maska_skory(key, v_od=60, v_do=208):
+    """Skóra twarzy i szyi lalki: arkusz korpusu (cw × ch) z samymi pikselami w barwie skóry między wierszami v_od i v_do —
+    nakładka rumieńca (tryb mul) kładzie się dokładnie na twarz, nie na włosy, okulary, kołnierz ani tło."""
+    f = figura(key)
+    im = f.body.mips[0].convert("RGBA")
+    if im.size != (f.cw, f.ch):
+        im = im.resize((f.cw, f.ch), Image.LANCZOS)
+    a = np.asarray(im).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    v = np.arange(f.ch)[:, None]
+    skora = (al > 128) & (r > 170) & (r - b > 35) & (r >= g) & (g > 120) & (v >= v_od) & (v <= v_do)
+    out = np.zeros((f.ch, f.cw, 4), np.uint8)
+    out[skora] = (255, 255, 255, 255)
+    return Sprite(Image.fromarray(out, "RGBA"), f"skora-{key}-{v_od}-{v_do}", rim=0, clean=False, pad=0, crop=False)
+
+
+# ---------- przejęcie przędzalni, 1965 (przejecie, m200, tonie) ----------
+
+HAK = (520, 90)  # arkusz haka sceny: drąg w prawo, zakrzywiony hak z lewej
+HAK_CHWYT = (46, 80)  # wnętrze zakrzywienia u dołu (tu wchodzi kołnierz)
+
+
+@lru_cache(None)
+def hak_teatralny():
+    """Hak zza kulis (520 × 90): długi drewniany drąg, na lewym końcu stalowy hak pasterski zagięty w dół i z powrotem."""
+    w, h = HAK
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(70, 24), (w - 4, 24)], fill=(120, 80, 44, 255), width=12)  # drąg
+    for x in range(90, w - 10, 46):  # słoje
+        d.line([(x, 21), (x + 22, 21)], fill=(96, 62, 34, 255), width=1)
+    d.line([(44, 26), (70, 24)], fill=(150, 150, 156, 255), width=9)  # szyjka haka do okucia
+    d.rectangle([62, 16, 84, 32], fill=(150, 150, 156, 255))  # okucie
+    d.arc([10, 22, 82, 94], 180, 270, fill=(150, 150, 156, 255), width=9)  # zakrzywienie: z góry w lewo
+    d.arc([10, 22, 82, 94], 90, 180, fill=(150, 150, 156, 255), width=9)  # i w dół
+    d.line([(46, 90), (64, 80)], fill=(150, 150, 156, 255), width=8)  # czubek wraca w prawo
+    im = im.filter(ImageFilter.GaussianBlur(0.5))
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(warstwa).arc([10, 22, 82, 94], 120, 250, fill=(210, 210, 216, 255), width=2)  # połysk stali
+    im.alpha_composite(warstwa)
+    return Sprite(im, "hak-teatralny", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def worek_akcji(pelny=True):
+    """Worek z akcjami (180 × 240): jutowy worek przewiązany sznurem, z wylotu sterczą trzy papierowe akcje, na boku „$”.
+    Pusty — sflaczały, bez akcji."""
+    w, h = 180, 240
+    c = (164, 132, 86)
+    if pelny:
+        parts = [(poly([(70, 70), (84, 6), (118, 10), (104, 74)]), (240, 232, 206), dict(kind="gladki", edge=2)),
+                 (poly([(80, 72), (60, 14), (92, 4), (106, 70)]), (236, 228, 200), dict(kind="gladki", edge=2)),
+                 (poly([(86, 72), (110, 18), (138, 30), (110, 78)]), (244, 236, 212), dict(kind="gladki", edge=2)),
+                 (rect(88, 26, 104, 30), (90, 130, 100)), (rect(70, 22, 84, 26), (90, 130, 100)),
+                 (ell(90, 160, 80, 76), c, dict(kind="gnieciony", edge=2)), (rect(70, 60, 110, 96), c), (rect(64, 78, 116, 88), (110, 70, 40)),
+                 _tekst("$", 70, (90, 168), (96, 66, 36))]
+    else:
+        parts = [(ell(90, 200, 62, 38), c, dict(kind="gnieciony", edge=2)), (poly([(70, 170), (60, 110), (120, 106), (112, 170)]), c, dict(kind="gnieciony")),
+                 (rect(62, 116, 118, 124), (110, 70, 40))]
+    return Sprite(stack(w, h, parts, seed=1270 + pelny), f"worek-akcji-{pelny}", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def stos_akcji():
+    """Niski stos papierowych akcji rzuconych na blat (200 × 50): kilkanaście arkuszy krzywo jeden na drugim."""
+    w, h = 200, 50
+    r = random.Random(1272)
+    parts = []
+    for i in range(14):
+        cx, cy = r.uniform(30, 170), 44 - i * 2.2 - r.uniform(0, 6)
+        a = math.radians(r.uniform(-14, 14))
+        dx, dy = 30 * math.cos(a), 30 * math.sin(a)
+        ex, ey = -6 * math.sin(a), 6 * math.cos(a)
+        c = [(240, 232, 206), (236, 228, 200), (244, 236, 212)][i % 3]
+        parts.append((poly([(cx - dx - ex, cy - dy - ey), (cx + dx - ex, cy + dy - ey), (cx + dx + ex, cy + dy + ey), (cx - dx + ex, cy - dy + ey)]), c,
+                      dict(kind="gladki", edge=1)))
+        parts.append((poly([(cx - dx * 0.8 - ex * 0.4, cy - dy * 0.8 - ey * 0.4), (cx + dx * 0.8 - ex * 0.4, cy + dy * 0.8 - ey * 0.4),
+                            (cx + dx * 0.8 - ex * 0.3, cy + dy * 0.8 - ey * 0.3), (cx - dx * 0.8 - ex * 0.3, cy - dy * 0.8 - ey * 0.3)]), (90, 130, 100)))
+    return Sprite(stack(w, h, parts, seed=1272), "stos-akcji", rim=2, clean=False, pad=0, crop=False)

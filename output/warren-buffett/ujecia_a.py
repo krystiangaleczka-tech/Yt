@@ -98,6 +98,14 @@ def w_zasiegu(s, cel, reka="przod"):
     return K.w_zasiegu(s, cel, reka=reka)
 
 
+def nie_przy_barku(s, c, reka="przod"):
+    """Cel dłoni nie bliżej barku, niż sięga zgięta ręka (|L1 − L2|): bliższy cel ręka mija, a kontrola układu go nie uzna."""
+    bx, by = s["bark_" + reka]
+    lo = abs(s["L"][0] - s["L"][1]) + 1.0
+    d = math.hypot(c[0] - bx, c[1] - by)
+    return c if d >= lo or d == 0 else (bx + (c[0] - bx) * lo / d, by + (c[1] - by) * lo / d)
+
+
 def _bump(t, t0, d=0.15):
     return max(0.0, 1.0 - abs(t - t0) / d)
 
@@ -3684,3 +3692,1195 @@ def s_cena_znasz(st, w, t, T):
     brwi(st, zs, t, _plateau(t, t_zamiana + 0.05, 0.6, 0.12))
     mrug(st, out["c"], t, 0.8)
     koniec(st, w, t)
+
+
+# ---------- akt II: przędzalnia Berkshire Hathaway w New Bedford, zima 1962 (berkshire, niedopalek) ----------
+from papier import CY  # noqa: E402
+from scena import NB_X, NB_Y, P_NB, nb_sc, nb_szyld_sruby, nb_wylot  # noqa: E402,F401
+
+NB_W_X, NB_W_H = 443, 240  # Warren W3 w kapeluszu pod lewą śrubą szyldu
+NB_BELA_H = 92
+NB_BELE = ((562, 650), (652, 650))  # dolne bele w bramie (środek, dół); górna leży na nich
+NB_BELA_GORA = (607, 650 - 0.87 * NB_BELA_H)
+NB_BELA_STOP = 896  # górna bela po stoczeniu się (x środka)
+NB_BELA_P = P.droga + 0.003
+NB_SRUBA_H = 26
+NB_SRUBA_LEZY = (540, 664)  # śruba po odbiciu od kapelusza leży na chodniku (plan chodnika)
+NB_SZYLD_KAT = -7.0  # szyld po przekrzywieniu (° — lewy koniec opadł)
+
+
+def na_plan(st, x, y, p1, p2):
+    """Punkt (x, y) planu p1 przeniesiony na plan p2 tak, żeby w kadrze tej klatki leżał w tym samym miejscu."""
+    c = st.cam
+    sx, sy = c.screen(x, y, p1)
+    g = c.mag(p2)
+    return (CX + p2 * ((sx - CX + c.ox) / (p2 * g) - (CX - c.X)), CY + p2 * ((sy - CY + c.oy) / (p2 * g) - (CY - c.Y)))
+
+
+def nb_szyld_kat(t, t_bk):
+    """Przechył szyldu: na »Berkshire« lewa śruba wyrywa się z muru, szyld opada lewym końcem i chwieje się na prawej."""
+    if t < t_bk:
+        return 0.0
+    d = t - t_bk
+    return NB_SZYLD_KAT * back(pr(t, t_bk, 0.28), 2.2) + 1.6 * math.sin(d * 13) * math.exp(-d * 3.2) * (d > 0.28)
+
+
+def nb_otwor(kat):
+    """Lewy otwór szyldu (gdzie tkwi wyrwana śruba) po obrocie o kąt wokół prawej śruby — plan szyldu."""
+    (lx, ly), (rx, ry) = nb_szyld_sruby()
+    a = math.radians(kat)
+    dx, dy = lx - rx, ly - ry
+    return rx + dx * math.cos(a) - dy * math.sin(a), ry + dx * math.sin(a) + dy * math.cos(a)
+
+
+def nb_bela(t, t_st):
+    """Górna bela: na »struggling« stacza się z dwóch dolnych przez prawą, spada na próg i toczy się w prawo po chodniku.
+    Zwraca (x, y dołu, obrót °, kurz 0..1 przy lądowaniu, toczy się)."""
+    r = NB_BELA_H / 2
+    gx, gy = NB_BELA_GORA
+    (px, py) = NB_BELE[1]
+    t0 = t_st + 0.12
+    if t < t0:
+        return gx, gy, 0.0, 0.0, False
+    # łuk po prawej beli: środek po okręgu promienia 2r wokół jej środka
+    a0 = math.atan2((gy - r) - (py - r), gx - px)
+    if t < t0 + 0.34:
+        a = lerp(a0, math.radians(-38), ease(pr(t, t0, 0.34)))
+        cx, cy = px + 2 * r * math.cos(a), (py - r) + 2 * r * math.sin(a)
+        return cx, cy + r, (cx - gx) / r * 57.3, 0.0, True
+    a = math.radians(-38)
+    x1, y1 = px + 2 * r * math.cos(a), (py - r) + 2 * r * math.sin(a) + r
+    t1 = t0 + 0.34
+    if t < t1 + 0.18:  # spada na próg
+        f = pr(t, t1, 0.18)
+        cx = x1 + 70 * f
+        return cx, lerp(y1, py, f * f), (cx - gx) / r * 57.3, 0.0, True
+    t2 = t1 + 0.18
+    x2 = x1 + 70
+    f = ease_out(pr(t, t2, 0.75))
+    cx = lerp(x2, NB_BELA_STOP, f)
+    hop = 10 * math.sin(math.pi * pr(t, t2, 0.16))
+    kolys = 2.5 * math.sin((t - t2 - 0.75) * 12) * math.exp(-(t - t2 - 0.75) * 4) if t > t2 + 0.75 else 0.0
+    return cx, py - hop, (cx - gx) / r * 57.3 + kolys, _bump(t, t2 + 0.05, 0.35), f < 1
+
+
+def nb_bele(st, t, t_st):
+    """Niesprzedane bele w bramie: dwie na progu, trzecia na nich (na »struggling« stacza się, za nią kurz)."""
+    for x, y in NB_BELE:
+        st.put(J.bela_nb(0), x, y, NB_BELA_P, h=NB_BELA_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.35))
+    cx, cy, rot, kurz, toczy = nb_bela(t, t_st)
+    x_lad = nb_bela(t_st + 0.12 + 0.34 + 0.18, t_st)[0]
+    if cx > x_lad:  # toczy się po chodniku i rozwija za sobą pas płótna
+        plama(st, x_lad, cy - 5, cx, cy, NB_BELA_P + 0.0005, (222, 210, 182))
+    st.put(J.bela_nb(0), cx, cy - NB_BELA_H / 2, NB_BELA_P + 0.001, h=NB_BELA_H, anchor=(0.5, 0.5), rot=rot, shadow=(3, 4, 6, 0.35))
+    for j in range(5):  # kurz spod beli: przy lądowaniu i w toczeniu
+        f = ((t - t_st) * 1.7 + j / 5) % 1.0
+        a = max(kurz, 0.6 * toczy * (t > t_st + 0.64))
+        if a > 0:
+            st.put(Z0.prop("kulka"), cx - 30 - 50 * f + 12 * math.sin(j * 2.1), cy - 8 - 34 * f, NB_BELA_P + 0.002, h=18 + 40 * f,
+                   anchor=(0.5, 0.5), alpha=0.55 * a * (1 - f), tint=(0.74, 0.7, 0.62), shadow=None)
+    return cx, cy
+
+
+def palce(st, szk, n, t_in=1.0):
+    """Liczenie na palcach: nad przednią dłonią prostuje się n palców (wąskie listki w barwie skóry, wachlarzem)."""
+    if szk is None or n <= 0:
+        return
+    j = _jedn(szk)
+    hx, hy = szk["przod"]["dlon"]
+    for i in range(n):
+        k = t_in if i == n - 1 else 1.0
+        a = math.radians(-27 + 18 * i) * szk["flip"]
+        L = 26 * j * (0.3 + 0.7 * k)
+        bx, by = hx + math.sin(a) * 9 * j, hy - math.cos(a) * 9 * j  # nasada palca na brzegu dłoni
+        x, y = bx + math.sin(a) * L * 0.5, by - math.cos(a) * L * 0.5
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=L, sx=8 * j / L, anchor=(0.5, 0.5), rot=math.degrees(a), tint=SKORA,
+               shadow=(1, 2, 2, 0.3), z=0.09)
+
+
+def nb_uderzenie(st, x, y, p, t, t0, dl=0.24, r=30):
+    """Stuk: krótkie promienie rozchodzą się wokół punktu uderzenia i gasną."""
+    if not t0 <= t < t0 + dl:
+        return
+    f = (t - t0) / dl
+    for kat in (-150, -110, -70, -30):
+        a = math.radians(kat)
+        r0, r1 = r * (0.5 + 0.6 * f), r * (1.0 + 0.9 * f)
+        st.line([(x + math.cos(a) * r0, y + math.sin(a) * r0), (x + math.cos(a) * r1, y + math.sin(a) * r1)], p, width=3.4,
+                color=(250, 240, 210), alpha=1 - f)
+
+
+def s_berkshire(st, w, t, T):
+    """ZWROT (młyn). Skok (dom w Omaha 1958 → New Bedford 1962; zawieszka „New Bedford, 1962”): zima, długa ceglana hala
+    przędzalni, nad dachem kominy — od 1. klatki dym kładzie się na wietrze, w oknach stukają czółenka krosien, kamera
+    najeżdża; Warren W3 w kapeluszu, z teczką, wchodzi w kadr z lewej i staje pod lewą śrubą szyldu (»1962«) · »cheap«
+    CIĘCIE (zbliżenie): liczy na palcach i kiwa głową · »struggling« CIĘCIE (brama): z trzech niesprzedanych bel w bramie
+    górna stacza się i wytacza na chodnik w kłębach kurzu · »Berkshire« lewa śruba wyrywa się z muru, szyld „BERKSHIRE
+    HATHAWAY” opada lewym końcem i chwieje się na prawej śrubie · gag po kwestii: śruba wysuwa się z szyldu i stuka
+    Warrena w kapelusz; Warren przysiada, mruga i pociera kapelusz."""
+    k = "berkshire"
+    t_62, t_ch, t_st, t_bk = sl(k, "nineteen"), sl(k, "cheap"), sl(k, "struggling"), sl(k, "berkshire")
+    t_g = po_kw(k, 0.3)
+    naj = lambda t_: ease_out(pr(t_, 0.0, t_ch))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(640, 560, naj(t_)), lambda t_: lerp(360, 400, naj(t_)), lambda t_: lerp(1.0, 1.15, naj(t_))),
+          ("cheap", 450, 575, 2.2), ("struggling", 600, 500, 1.45))
+    kat = nb_szyld_kat(t, t_bk)
+    nb_sc(st, t, w, szyld_rot=kat)
+    podpis(w, t, "New Bedford, 1962", 640, 40, t_62 - 0.12, t_ch - t_62 - 0.3)
+    nb_bele(st, t, t_st)
+    u = K.uk(st, t)
+
+    # Warren: wchodzi z lewej (od 1. klatki w marszu), staje pod lewą śrubą szyldu
+    idzie = pr(t, 0.0, 1.6)
+    x = lerp(-70, NB_W_X, 1 - (1 - idzie) ** 2)
+    krok = (idzie < 1) * (1 - ease(pr(t, 1.25, 0.35)))
+    # liczy na palcach (»cheap«): przednia dłoń przed piersią, co 0,3 s prostuje się kolejny palec; potem kiwa głową
+    t_p = [t_ch + 0.1 + 0.3 * i for i in range(4)]
+    liczy = ease(pr(t, t_ch - 0.05, 0.2)) * (1 - ease(pr(t, t_st - 0.2, 0.25)))
+    kiwa = 3.0 * (_bump(t, t_p[-1] + 0.4, 0.12) + _bump(t, t_p[-1] + 0.68, 0.12))
+    patrzy = -4 * ease(pr(t, t_bk + 0.1, 0.3))  # odchyla się i patrzy na szyld
+    stuk = t_g + 0.3  # chwila, gdy śruba trafia w kapelusz (dokładnie liczona niżej)
+    traf = _bump(t, stuk + 0.06, 0.12)
+    pociera = pr(t, stuk + 0.3, 0.2)
+    lean = 3 * krok + kiwa + patrzy * (1 - pociera) - 2 * traf
+
+    def nie_przy_barku(s_, c):
+        """Droga dłoni z dołu na kapelusz mija bark: cel nie bliżej barku, niż sięga zgięta ręka."""
+        bx, by = s_["bark_przod"]
+        lo = abs(s_["L"][0] - s_["L"][1]) + 1.0
+        d = math.hypot(c[0] - bx, c[1] - by)
+        return c if d >= lo or d == 0 else (bx + (c[0] - bx) * lo / d, by + (c[1] - by) * lo / d)
+
+    def przod(s_):
+        spocz = spocz_dloni(s_, -12 * math.sin(t * 9) * krok)
+        pierś = s_["punkt"](222, 300)
+        if liczy > 0:
+            return w_zasiegu(s_, (lerp(spocz[0], pierś[0], liczy), lerp(spocz[1], pierś[1], liczy)))
+        if pociera > 0:
+            kap = s_["punkt"](166, 44)
+            cel = (kap[0] + 6 * math.cos(t * 15), kap[1] + 3 * math.sin(t * 15))
+            return nie_przy_barku(s_, w_zasiegu(s_, (lerp(spocz[0], cel[0], pociera), lerp(spocz[1], cel[1], pociera))))
+        return spocz
+
+    s = K.lalka(st, t, "Warren", "wb_warren3k", x, NB_W_H, flip=1, lean=lean, sink=0.05 * traf, hop=7 * krok,
+                przod=przod, tyl=10 * math.sin(t * 9) * krok, wejscie=False)
+    rzecz(st, t, "teczka", J.teczka_nb(), s, 60, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+    n = sum(t >= tp for tp in t_p)
+    if liczy > 0.5 and n:
+        palce(st, s, n, ease(pr(t, t_p[n - 1], 0.12)))
+    mrug(st, s, t, 2.2)
+    mrug(st, s, t, stuk + 0.05)
+    mrug(st, s, t, stuk + 0.3)
+
+    # śruba: po »Berkshire« tkwi w lewym otworze szyldu, po kwestii wysuwa się, spada na kapelusz i odskakuje na chodnik
+    p_sz, p_sr = P_NB + 0.004, P.lalki + 0.02
+    if t >= t_bk:
+        ox, oy = nb_otwor(kat)
+        if t < t_g:  # wyrwana z muru, wisi w szyldzie
+            st.put(J.sruba(), ox, oy, p_sz, h=NB_SRUBA_H, anchor=(0.5, 0.15), rot=kat - 8 * ease(pr(t, t_g - 0.5, 0.5)), shadow=(2, 3, 3, 0.4))
+        else:
+            sx0, sy0 = na_plan(st, ox, oy, p_sz, p_sr)
+            kap = s["punkt"](160, 34)
+            g = 2600.0
+            d_spad = math.sqrt(max(1e-4, 2 * (kap[1] - sy0) / g))
+            if t < t_g + d_spad:
+                f = (t - t_g) / d_spad
+                st.put(J.sruba(), lerp(sx0, kap[0], f), sy0 + 0.5 * g * (t - t_g) ** 2, p_sr, h=NB_SRUBA_H, anchor=(0.5, 1.0),
+                       rot=kat + 40 * f, shadow=(2, 3, 3, 0.4))
+            else:  # odbija się od kapelusza w górę i w prawo (przed twarzą nie przelatuje) i spada na chodnik
+                lx, ly = na_plan(st, *NB_SRUBA_LEZY, P.droga + 0.004, p_sr)
+                vy0 = -320.0
+                d_odb = (-vy0 + math.sqrt(vy0 * vy0 + 2 * g * (ly - kap[1]))) / g
+                tau = t - (t_g + d_spad)
+                if tau < d_odb:
+                    bx = kap[0] + (lx - kap[0]) * tau / d_odb
+                    by = kap[1] + vy0 * tau + 0.5 * g * tau * tau
+                    st.put(J.sruba(), bx, by, p_sr, h=NB_SRUBA_H, anchor=(0.5, 0.5), rot=kat + 40 + 900 * tau, shadow=(2, 3, 3, 0.4))
+                else:
+                    st.put(J.sruba(), *NB_SRUBA_LEZY, P.droga + 0.004, h=NB_SRUBA_H, anchor=(0.5, 0.5), rot=90, shadow=(2, 2, 2, 0.4))
+            nb_uderzenie(st, kap[0], kap[1], p_sr, t, t_g + d_spad)
+            gwiazdki(st, s, t, k=_plateau(t, t_g + d_spad + 0.05, 0.5, 0.12), n=3, r=34)
+    koniec(st, w, t)
+
+
+def spocz_dloni(s_, kat):
+    """Dłoń przy kącie ręki `kat` (spoczynek w marszu)."""
+    return K.U.Uklad.dlon_z_kata(s_, kat)
+
+
+NB_NIEDOP = (522, 668)  # niedopałek cygara na chodniku (plan chodnika), tli się od 1. klatki
+NB_NIEDOP_H = 9
+
+
+def nb_po_berkshire(st, t):
+    """Stan po „berkshire”: bela leży na chodniku, śruba obok Warrena (szyld przekrzywiony stawia nb_sc)."""
+    for x, y in NB_BELE:
+        st.put(J.bela_nb(0), x, y, NB_BELA_P, h=NB_BELA_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.35))
+    r = NB_BELA_H / 2
+    x_lad = nb_bela(99.0 + 0.12 + 0.34 + 0.18, 99.0)[0]
+    plama(st, x_lad, NB_BELE[1][1] - 5, NB_BELA_STOP, NB_BELE[1][1], NB_BELA_P + 0.0005, (222, 210, 182))  # rozwinięty pas płótna
+    st.put(J.bela_nb(0), NB_BELA_STOP, NB_BELE[1][1] - r, NB_BELA_P + 0.001, h=NB_BELA_H, anchor=(0.5, 0.5),
+           rot=(NB_BELA_STOP - NB_BELA_GORA[0]) / r * 57.3, shadow=(3, 4, 6, 0.35))
+    st.put(J.sruba(), *NB_SRUBA_LEZY, P.droga + 0.004, h=NB_SRUBA_H, anchor=(0.5, 0.5), rot=90, shadow=(2, 2, 2, 0.4))
+
+
+def nitka_dymu(st, x, y, p, t, k=1.0, dl=46, seed=0):
+    """Cienka smużka dymu z tlącego się końca: trzy kłaczki wznoszą się i rozwiewają."""
+    for j in range(3):
+        f = (t * 0.9 + j / 3 + 0.3 * seed) % 1.0
+        st.put(Z0.prop("kulka"), x + 6 * math.sin(f * 7 + j) + 10 * f, y - dl * f, p, h=5 + 12 * f, anchor=(0.5, 0.5),
+               alpha=0.7 * k * (1 - f), tint=(0.84, 0.84, 0.86), shadow=None)
+
+
+def s_niedopalek(st, w, t, T):
+    """Ciąg „berkshire” (zbliżenie na Warrena pod szyldem): od 1. klatki dym z kominów, czółenka w oknach, u stóp
+    Warrena tli się niedopałek cygara; Warren kończy pocierać kapelusz i dostrzega smużkę dymu · »cigar« CIĘCIE: schyla
+    się i podnosi niedopałek z chodnika, ogląda go · »free« CIĘCIE (twarz): zaciąga się — żar rozbłyska — i zanosi
+    kaszlem · »throw« CIĘCIE szeroki plan: rzuca niedopałek przez ramię wysokim łukiem — ten wpada prosto w wylot
+    wysokiego komina · gag po kwestii: komin się krztusi, bucha czarnym kłębem i kaszle razem z Warrenem."""
+    k = "niedopalek"
+    t_st, t_cg, t_fr, t_pf, t_th = sl(k, "stocks"), sl(k, "cigar"), sl(k, "free"), sl(k, "puff"), sl(k, "throw")
+    t_g = po_kw(k, 0.3)
+    plany(st, t, k, (None, 470, 560, 2.1), ("cigar", 480, 585, 2.0), ("free", 455, 522, 2.9), ("throw", 700, 335, 1.0))
+    # gag: komin krztusi się (trzy szarpnięcia) i bucha czarnym kłębem
+    kaszle_k = [t_g + 0.26 * i for i in range(3)]
+    komin_k = max(_bump(t, tk + 0.06, 0.1) for tk in kaszle_k)
+    czarny = ease(pr(t, t_g, 0.25)) * (1 - 0.4 * pr(t, t_g + 1.0, 0.6))
+    nb_sc(st, t, w, szyld_rot=NB_SZYLD_KAT, komin_kaszel=komin_k, dym_czarny=czarny)
+    nb_po_berkshire(st, t)
+
+    # ruch: pociera kapelusz (do 0,5 s) · patrzy w dół na smużkę · schyla się po niedopałek · ogląda · do ust, zaciąga się,
+    # kaszle · zamach i rzut przez ramię
+    pociera = 1 - ease(pr(t, 0.3, 0.3))
+    patrzy = ease(pr(t, t_st, 0.35))
+    schyla = ease(pr(t, t_cg + 0.02, 0.38)) * (1 - ease(pr(t, t_cg + 0.62, 0.38)))
+    t_chwyt = t_cg + 0.42
+    ogl = ease(pr(t, t_cg + 0.62, 0.4)) * (1 - ease(pr(t, t_fr - 0.05, 0.22)))
+    usta = ease(pr(t, t_fr - 0.05, 0.22)) * (1 - ease(pr(t, t_th - 0.05, 0.12)))
+    zaciaga = _plateau(t, t_pf - 0.1, 0.3, 0.08)
+    kaszle_w = [t_pf + 0.3 + 0.24 * i for i in range(3)]
+    trzes = sum(_bump(t, tk + 0.05, 0.1) for tk in kaszle_w) + sum(_bump(t, tk + 0.05, 0.1) for tk in kaszle_k)
+    zamach = ease(pr(t, t_th - 0.02, 0.22))
+    t_rzut = t_th + 0.3
+    rzut = ease_out(pr(t, t_rzut - 0.08, 0.16))
+    # od 1. klatki: jeszcze oszołomiony po śrubie, otrząsa się jak pies (0,04–0,46 s)
+    otrzas = 6 * math.sin(math.pi * pr(t, 0.04, 0.42)) * math.sin(2 * math.pi * 5.5 * (t - 0.04))
+    lean = (-3 * patrzy * (1 - schyla) + 4 * patrzy + 24 * schyla + 3 * ogl - 3 * zaciaga + 4 * trzes - 6 * zamach * (1 - rzut)
+            + 8 * rzut * (1 - pr(t, t_rzut + 0.4, 0.3)) + otrzas)
+
+    cel_n = na_plan(st, *NB_NIEDOP, P.droga + 0.004, P.lalki)  # niedopałek na chodniku, przeniesiony na plan lalek
+
+    def przod(s_):
+        spocz = spocz_dloni(s_, 0)
+        if t < 0.6 and pociera > 0:
+            kap = s_["punkt"](166, 44)
+            cel = (kap[0] + 6 * math.cos(t * 15), kap[1] + 3 * math.sin(t * 15))
+            return w_zasiegu(s_, (lerp(spocz[0], cel[0], pociera), lerp(spocz[1], cel[1], pociera)))
+        if t < t_cg + 0.62:
+            cel = cel_n
+            g = ease(pr(t, t_cg + 0.05, 0.37)) * (1 - ease(pr(t, t_chwyt + 0.05, 0.35)))
+            return w_zasiegu(s_, (lerp(spocz[0], cel[0], g), lerp(spocz[1], cel[1], g)))
+        oko = s_["punkt"](232, 250)
+        warga = s_["punkt"](196, 166)
+        if t < t_th - 0.05:
+            a = w_zasiegu(s_, (lerp(spocz[0], oko[0], ogl), lerp(spocz[1], oko[1], ogl)))
+            return w_zasiegu(s_, (lerp(a[0], warga[0] + 4, usta), lerp(a[1], warga[1] + 6, usta)))
+        # zamach do tyłu nad ramię, rzut w przód i w górę
+        za = s_["punkt"](110, 120)
+        przed = s_["punkt"](300, 60)
+        if rzut <= 0:
+            a = w_zasiegu(s_, (lerp(warga[0], za[0], zamach), lerp(warga[1], za[1], zamach)))
+            return a
+        g = pr(t, t_rzut + 0.25, 0.5)
+        return w_zasiegu(s_, (lerp(lerp(za[0], przed[0], rzut), spocz[0], ease(g)), lerp(lerp(za[1], przed[1], rzut), spocz[1], ease(g))))
+
+    s = K.lalka(st, t, "Warren", "wb_warren3k", NB_W_X, NB_W_H, flip=1, lean=lean, sink=0.22 * schyla, przod=przod, tyl=0, wejscie=False)
+    rzecz(st, t, "teczka", J.teczka_nb(), s, 60, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+    mrug(st, s, t, 0.5)
+    mrug(st, s, t, 1.1)
+    if zaciaga > 0.5:
+        oczy_drzemka(st, s)
+    for tk in kaszle_w:
+        kaszel(st, s, t, tk, n=1)
+    for tk in kaszle_k:
+        kaszel(st, s, t, tk, n=1)
+
+    # niedopałek: tli się na chodniku · w dłoni (ogląda, w ustach) · w locie łukiem do wylotu komina
+    p_n = P.lalki + 0.02
+    if t < t_chwyt:
+        st.put(J.niedopalek(), *NB_NIEDOP, P.droga + 0.004, h=NB_NIEDOP_H, anchor=(0.5, 0.9), rot=-6, shadow=(1, 2, 2, 0.4))
+        nitka_dymu(st, NB_NIEDOP[0] + 14, NB_NIEDOP[1] - 4, P.droga + 0.004, t)
+    elif t < t_rzut:
+        hx, hy = s["przod"]["dlon"]
+        rot = -20 + 10 * ogl - 10 * usta
+        rzecz(st, t, "niedopałek", J.niedopalek(), s, NB_NIEDOP_H, chwyt=(0.3, 0.5), rot=rot)
+        zar = 0.35 + 0.65 * zaciaga
+        rr = math.radians(rot * s["flip"])
+        tx, ty = hx + math.cos(rr) * 0.7 * 37 * NB_NIEDOP_H / 9 * s["flip"], hy + math.sin(rr) * 0.7 * 37 * NB_NIEDOP_H / 9
+        st.put(Z0.prop("kulka"), tx, ty, s["p"] + 0.001, h=4 + 3 * zaciaga, anchor=(0.5, 0.5), tint=(1.0, 0.5 + 0.2 * zar, 0.2), alpha=zar,
+               shadow=None, z=0.1)
+        nitka_dymu(st, tx, ty - 3, s["p"] + 0.001, t, k=1 - zaciaga)
+        if zaciaga > 0 or t_pf < t < t_pf + 1.2:  # wypuszczony dym i kaszel: kłąb przed ustami
+            ux, uy = s["punkt"](205, 168)
+            f = pr(t, t_pf + 0.2, 1.0)
+            if f > 0:
+                st.put(Z0.prop("kulka"), ux + 40 * f, uy - 20 * f, s["p"] + 0.002, h=14 + 40 * f, anchor=(0.5, 0.5), alpha=0.6 * (1 - f),
+                       tint=(0.82, 0.82, 0.84), shadow=None)
+    else:
+        wx, wy = na_plan(st, *nb_wylot(), P_NB - 0.005, p_n)
+        hx, hy = w_zasiegu(s, s["punkt"](300, 60))  # dłoń w chwili wyrzutu
+        d = 0.75
+        f = pr(t, t_rzut, d)
+        if f < 1:
+            x = lerp(hx, wx, f)
+            y = lerp(hy, wy, f) - 230 * math.sin(math.pi * f) * (1 - 0.3 * f)
+            st.put(J.niedopalek(), x, y, p_n, h=15 * (1.0 - 0.3 * f), anchor=(0.5, 0.5), rot=720 * f, shadow=(1, 2, 2, 0.3))
+            for i in range(1, 9):  # smuga dymu za niedopałkiem rysuje łuk lotu
+                fi = f - 0.035 * i
+                if fi > 0:
+                    xi = lerp(hx, wx, fi)
+                    yi = lerp(hy, wy, fi) - 230 * math.sin(math.pi * fi) * (1 - 0.3 * fi)
+                    st.put(Z0.prop("kulka"), xi, yi, p_n, h=8 + 2.2 * i, anchor=(0.5, 0.5), alpha=0.75 * (1 - i / 9), tint=(0.9, 0.9, 0.92), shadow=None)
+        elif t < t_rzut + d + 0.3:  # iskierka w wylocie
+            g = pr(t, t_rzut + d, 0.3)
+            st.put(Z0.prop("kulka"), wx, wy - 4, p_n, h=8 + 10 * g, anchor=(0.5, 0.5), tint=(1.0, 0.7, 0.3), alpha=1 - g, shadow=None)
+    koniec(st, w, t)
+
+
+# ---------- gabinet prezesa 1964 (akt 2c) ----------
+
+from scena import gb_sc, gb_dym, gb_wentylator, P_GB_BIURKO, P_GB_FOTEL, GB_BIURKO_X, GB_BLAT_Y, GB_FOTEL_X, GB_WENT  # noqa: E402
+
+GB_SIEDZ = STOPY - J.GB_FOTEL[1] + J.GB_FOTEL[2]  # siedzisko fotela (fotel stoi kółkami na linii stóp)
+GB_ST_H = 290  # prezes (siedzi)
+GB_W_X = 452  # Warren przed biurkiem, z lewej
+GB_POPIEL = (742, GB_BLAT_Y + 2)
+
+
+def gb_meble(st, t, fotel_x=GB_FOTEL_X, fotel_sx=1.0):
+    """Fotel za prezesem i biurko przed nim z popielniczką."""
+    u = K.uk(st, t)
+    fw, fh, _ = J.GB_FOTEL
+    u.put("fotel", J.fotel_gb(), fotel_x, STOPY, P_GB_FOTEL, "mebel", w=fw, anchor=(108 / fw, 1.0), sx=fotel_sx, shadow=(3, 5, 6, 0.3))
+    u.put("biurko", J.biurko_gb(), GB_BIURKO_X, STOPY, P_GB_BIURKO, "mebel", w=J.GB_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    st.put(J.popielniczka_gb(), *GB_POPIEL, P_GB_BIURKO + 0.002, w=70, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    return gb_wentylator(st, t, GB_WENT[0], GB_BLAT_Y + 2, P_GB_BIURKO + 0.003, h=GB_WENT[1])
+
+
+def gb_prezes(st, t, przod=20, tyl=0, lean=0.0, cygaro=True, cygaro_rot=-10, wejscie=False, lift=0.0, dx=0.0, siedzi=True):
+    """Prezes w fotelu za biurkiem (zwrócony w lewo, do gości); cygaro w przedniej dłoni tli się i dymi. Wstaje: siedzi=False
+    i lift — tułów wyżej, nogi stoją za blatem (biurko je zasłania); dx — krok wzdłuż biurka."""
+    s = K.lalka(st, t, "prezes", "wb_stanton", GB_FOTEL_X - 12 + dx, GB_ST_H, y=K.y_siedzi("wb_stanton", GB_ST_H, GB_SIEDZ),
+                siedzi=siedzi, nogi=STOPY, flip=-1, lean=lean, przod=przod, tyl=tyl, wejscie=wejscie, lift=lift)
+    if cygaro and s is not None:
+        rzecz(st, t, "cygaro", J.rek("cygaro"), s, 13, chwyt=(0.3, 0.5), rot=cygaro_rot)
+        hx, hy = s["przod"]["dlon"]
+        a = math.radians(cygaro_rot * s["flip"])
+        L = 0.7 * 120 * 13 / 26
+        tx, ty = hx + math.cos(a) * L * s["flip"], hy + math.sin(a) * L * s["flip"] * s["flip"]
+        st.put(Z0.prop("kulka"), tx, ty, s["p"] + 0.001, h=4, anchor=(0.5, 0.5), tint=(1.0, 0.55, 0.2), alpha=0.8, shadow=None, z=0.1)
+        nitka_dymu(st, tx, ty - 2, s["p"] + 0.001, t, k=1.0, dl=60)
+    return s
+
+
+def gb_klab_przejscie(st, t, t1=0.9):
+    """Łącznik z „niedopalek”: czarny dym komina wypełnia kadr i rzednie, jaśniejąc w szary dym cygara; wentylator na
+    biurku od 1. klatki zwiewa go w lewo."""
+    k = 1 - ease(pr(t, 0.05, t1))
+    if k <= 0:
+        return
+    jas = ease(pr(t, 0.0, t1))
+    for j in range(9):
+        x = 140 + 140 * j + 30 * math.sin(j * 2.3) - (520 + 60 * (j % 3)) * t
+        y = 360 + 160 * math.sin(j * 1.7) - 90 * t
+        st.put(Z0.prop("kulka"), x, y, P.rekwizyty + 0.01, h=520 - 40 * (j % 3), sx=1.4, anchor=(0.5, 0.5), alpha=0.95 * k,
+               tint=(lerp(0.18, 0.7, jas), lerp(0.17, 0.69, jas), lerp(0.18, 0.68, jas)), shadow=None)
+
+
+def klab_z_ust(st, szk, t, t0, dl=1.2, h=40, dx=-1):
+    """Kłąb dymu wypuszczony z ust w chwili t0: rośnie, wznosi się, płynie w stronę dx, rzednie."""
+    f = pr(t, t0, dl)
+    if szk is None or not 0 < f < 1:
+        return
+    x, y = szk["punkt"](205, 166)
+    st.put(Z0.prop("kulka"), x + dx * 50 * f, y - 40 * f, szk["p"] + 0.003, h=h * (0.4 + 1.2 * f), sx=1.3, anchor=(0.5, 0.5),
+           alpha=0.7 * (1 - f), tint=(0.86, 0.86, 0.88), shadow=None)
+
+
+def kolko_dymu(st, x, y, p, t, t0, dl=1.6, r=14, dx=-90):
+    """Kółko dymu: elipsa płynie w stronę dx, rośnie i rzednie."""
+    f = pr(t, t0, dl)
+    if not 0 < f < 1:
+        return
+    cx, cy, rr = x + dx * f, y - 30 * f, r * (1 + 1.4 * f)
+    pts = [(cx + rr * 0.6 * math.cos(a / 12 * math.pi), cy + rr * math.sin(a / 12 * math.pi)) for a in range(25)]
+    st.line(pts, p, width=4.5 * (1 - 0.4 * f), color=(214, 212, 210), alpha=0.8 * (1 - f))
+
+
+def s_stanton(st, w, t, T):
+    """Skok (New Bedford, zima 1962 → gabinet prezesa przędzalni, 1964; łącznik: czarny dym komina wypełnia kadr i rzednie
+    w szary dym cygara; zawieszka „1964”): gabinet z dębową boazerią, za wewnętrznym oknem od 1. klatki chodzą krosna,
+    mosiężny wentylator na biurku obraca głowę i rozgania dym · prezes W kamizelce, siwy, w wysokim bordowym fotelu za
+    mahoniowym biurkiem zaciąga się cygarem i wypuszcza kłąb (»1964«); Warren W3 w kapeluszu, z teczką, stoi przed biurkiem
+    i krztusi się dymem · »mill's boss« CIĘCIE (prezes): zawieszka „Seabury Stanton”, prezes puszcza kółko dymu w stronę
+    Warrena · »sell« CIĘCIE na inny plan (obaj): prezes wskazuje cygarem na Warrena, dźga nim powietrze · »shares« Warren
+    przekłada teczkę do przedniej ręki i przyciska ją do piersi, unosi brwi."""
+    k = "stanton"
+    t_64, t_mb, t_sl, t_sh = sl(k, "nineteen"), sl(k, "mill's"), sl(k, "sell"), sl(k, "shares")
+    naj = lambda t_: ease_out(pr(t_, 0.0, t_mb))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(700, 760, naj(t_)), lambda t_: lerp(400, 440, naj(t_)), lambda t_: lerp(1.12, 1.3, naj(t_))),
+          ("mill's", 800, 465, 1.9), ("sell", 640, 480, 1.38))
+    gb_sc(st, t, w)
+    gb_meble(st, t)
+    gb_dym(st, t, gestosc=1.0 + 1.5 * (1 - ease(pr(t, 0.6, 2.0))))
+    podpis(w, t, "1964", 640, 40, t_64 - 0.12, t_mb - t_64 - 0.3)
+    podpis(w, t, "Seabury Stanton", 640, 40, t_mb + 0.05, t_sl - t_mb - 0.4)
+
+    # prezes: zaciąga się (do ust) i wypuszcza kłąb · rozparty · na »mill's boss« zaciąga się i puszcza kółko · na »sell«
+    # wskazuje cygarem na Warrena i dźga nim powietrze na »sell« i »shares«
+    t_kolko = t_mb + 0.55
+    do_ust = max(_plateau(t, -0.2, 0.55, 0.25), _plateau(t, t_kolko - 0.45, 0.3, 0.15))
+    wskaz = ease(pr(t, t_sl - 0.1, 0.22))
+    dzga = 8 * (_bump(t, t_sl + 0.15, 0.12) + _bump(t, t_sh + 0.05, 0.12))
+    lean_p = -4 * ease(pr(t, 0.7, 0.5)) * (1 - wskaz) + 9 * wskaz + 0.6 * dzga
+
+    def p_przod(s_):
+        spocz = s_["punkt"](238, 330)  # dłoń z cygarem oparta przed brzuchem
+        usta = s_["punkt"](196, 172)
+        cel = (lerp(spocz[0], usta[0] + 6 * s_["flip"], do_ust), lerp(spocz[1], usta[1] + 4, do_ust))
+        if wskaz > 0:
+            przod = (s_["x"] - 150 - dzga, s_["yy"] - 0.62 * s_["h"])
+            cel = (lerp(cel[0], przod[0], wskaz), lerp(cel[1], przod[1], wskaz))
+        return w_zasiegu(s_, cel)
+
+    sp = gb_prezes(st, t, przod=p_przod, tyl=lambda s_: s_["punkt"](150, 340), lean=lean_p, cygaro_rot=lerp(-10, 6, wskaz))
+    klab_z_ust(st, sp, t, 0.45, dl=1.4, h=70)
+    if sp is not None:
+        ux, uy = sp["punkt"](205, 166)
+        kolko_dymu(st, ux - 8, uy, sp["p"] + 0.003, t, t_kolko, dl=1.4, r=12, dx=-150)
+    mrug(st, sp, t, 1.9)
+    brwi(st, sp, t, _plateau(t, t_sl, 1.4, 0.15))
+
+    # Warren: krztusi się dymem · na »shares« przekłada teczkę do przedniej ręki i przyciska ją do piersi
+    t_prz = t_sh - 0.25
+    tul = ease(pr(t, t_prz + 0.12, 0.25))
+
+    def w_przod(s_):
+        spocz = spocz_dloni(s_, 8)
+        bok = s_["punkt"](180, 420)
+        piers = s_["punkt"](200, 300)
+        if t < t_prz:
+            return spocz
+        g = ease(pr(t, t_prz - 0.15, 0.27))
+        a = (lerp(spocz[0], bok[0], g), lerp(spocz[1], bok[1], g))
+        return w_zasiegu(s_, (lerp(a[0], piers[0], tul), lerp(a[1], piers[1], tul)))
+
+    def w_tyl(s_):
+        bok = s_["punkt"](170, 430)
+        if t < t_prz - 0.15:
+            return K.U.Uklad.dlon_z_kata(s_, 0, "tyl")
+        g = ease(pr(t, t_prz - 0.15, 0.2))
+        spocz = K.U.Uklad.dlon_z_kata(s_, 0, "tyl")
+        piers = s_["punkt"](186, 312)
+        a = (lerp(spocz[0], bok[0], g), lerp(spocz[1], bok[1], g))
+        return w_zasiegu(s_, (lerp(a[0], piers[0], tul), lerp(a[1], piers[1], tul)), reka="tyl")
+
+    kaszle = 3 * (_bump(t, 1.75, 0.1) + _bump(t, 1.97, 0.1))
+    s = K.lalka(st, t, "Warren", "wb_warren3k", GB_W_X, NB_W_H, flip=1, lean=kaszle - 3 * tul, przod=w_przod, tyl=w_tyl, wejscie=False)
+    if t < t_prz:
+        rzecz(st, t, "teczka", J.teczka_nb(), s, 60, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+    else:
+        rzecz(st, t, "teczka", J.teczka_nb(), s, 60, chwyt=(0.4, 0.02 + 0.43 * tul), reka="przod", z=0.08)  # u = 0,4: lewy słupek rączki, nie jej otwór
+    kaszel(st, s, t, 1.7, n=2)
+    mrug(st, s, t, 3.4)
+    brwi(st, s, t, _plateau(t, t_sh, 2.0, 0.15))
+    gb_klab_przejscie(st, t)
+    koniec(st, w, t)
+
+
+UM_TAB = (622, GB_BLAT_Y)  # tabliczka „$11.50” staje na blacie po stronie Warrena
+UM_TAB_H = 46
+UM_W_X = (500, 520)  # Warren: krok do biurka na »Eleven«, drugi krok — do brzegu blatu przed uściskiem
+UM_PREZES_WSTAJE = 60
+UM_UCISK = (600, 492)  # uścisk dłoni nad blatem (plan lalek)
+UM_TAB_P = P.lalki - 0.003  # tabliczka stoi na blacie za rękami (ręce przy uścisku i stuknięciu idą przed nią)  # o ile unosi się tułów prezesa, kiedy wstaje zza wysokiego biurka
+
+
+def palce_wachlarz(st, szk, k, drzy=0.0, t=0.0):
+    """Zmiażdżone palce rozkładają się wachlarzem nad przednią dłonią: pięć spłaszczonych palców, od złożonych (k=0) do
+    szerokiego wachlarza (k=1, z przestrzeleniem przy back); drzy — drżenie palców."""
+    if szk is None or k <= 0:
+        return
+    j = _jedn(szk)
+    hx, hy = szk["przod"]["dlon"]
+    for i in range(5):
+        a = math.radians((-80 + 40 * i) * k + drzy * 7 * math.sin(t * 40 + i * 1.7)) * szk["flip"]
+        L = (46 + 10 * (i == 2) - 8 * (i in (0, 4))) * j
+        bx, by = hx + math.sin(a) * 6 * j, hy - math.cos(a) * 6 * j
+        x, y = bx + math.sin(a) * L * 0.5, by - math.cos(a) * L * 0.5
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=L, sx=15 * j / L, anchor=(0.5, 0.5), rot=math.degrees(a), tint=SKORA,
+               shadow=(1, 2, 2, 0.3), z=0.09)
+
+
+def s_umowa(st, w, t, T):
+    """Ciąg „stanton” (gabinet prezesa): od 1. klatki wentylator mieli dym cygara, za szybą chodzą krosna; kamera
+    szarpnięciem doskakuje do Warrena, który robi krok ku biurku z teczką przy piersi · »Eleven and a half« CIĘCIE (obaj
+    nad biurkiem): z góry spada tabliczka „$11.50” i staje na blacie z hukiem, Warren stuka w nią palcem na »half« ·
+    prezes unosi brwi, zaciąga się, wypuszcza dym na tabliczkę i kiwa głową · »Fine« CIĘCIE (prezes): odkłada cygaro do
+    popielniczki i podnosi się zza biurka, kamera jedzie za jego ręką · »deal« uścisk dłoni nad wysokim biurkiem: prezes
+    przechyla się nad blatem, Warren sięga na palcach; prezes potrząsa trzy razy i miażdży mu palce · gag po kwestii:
+    kamera szarpnięciem do dłoni Warrena — zmiażdżone palce rozkładają się jak wachlarz i drżą."""
+    k = "umowa"
+    t_el, t_hf, t_fn, t_dl = sl(k, "eleven"), sl(k, "half"), sl(k, "fine"), sl(k, "deal")
+    t_g = po_kw(k, 0.05)
+    t_land = t_el + 0.2  # tabliczka uderza o blat
+    t_puf = t_hf + 0.25  # prezes zaciąga się
+    t_odklada = t_fn + 0.42  # cygaro leży w popielniczce
+    t_wst = t_odklada - 0.05  # prezes wstaje
+    t_puszcza = t_dl + 0.56  # koniec uścisku
+    t_wach = t_puszcza + 0.1
+
+    szarp0 = lambda t_: back(clamp(pr(t_, 0.0, 0.26)), 1.4)  # noqa: E731
+    jazda = lambda t_: ease(pr(t_, t_wst + 0.15, t_dl - t_wst - 0.35))  # noqa: E731
+    szarp1 = lambda t_: back(clamp(pr(t_, t_puszcza + 0.02, 0.26)), 1.4)  # noqa: E731
+    wh = {}
+
+    def kx(t_):
+        return lerp(lerp(800, 676, jazda(t_)), wh.get("x", 560), szarp1(t_))
+
+    def ky(t_):
+        return lerp(lerp(432, 460, jazda(t_)), wh.get("y", 470), szarp1(t_))
+
+    def km(t_):
+        return lerp(lerp(1.85, 1.5, jazda(t_)), 2.9, szarp1(t_))
+
+    # dłoń Warrena w gagu (cel kamery) — z poprzedniej klatki nie bierzemy: liczymy z pozycji, którą dłoń zajmie
+    wh["x"], wh["y"] = 556, 470
+    plany(st, t, k, (None, lambda t_: lerp(640, 545, szarp0(t_)), lambda t_: lerp(480, 440, szarp0(t_)), lambda t_: lerp(1.38, 1.9, szarp0(t_))),
+          ("eleven", 690, 452, 1.42), ("fine", kx, ky, km))
+    gb_sc(st, t, w)
+    went = gb_meble(st, t)  # noqa: F841
+    gb_dym(st, t, gestosc=1.0)
+
+    # tabliczka „$11.50”: spada z góry (nad kadrem) na blat, podskakuje i chwieje się
+    g = pr(t, t_el, t_land - t_el)
+    ty = lerp(-260, UM_TAB[1], g * g) - 10 * _bump(t, t_land + 0.07, 0.07)
+    chw = 6 * math.exp(-5 * max(0.0, t - t_land)) * math.sin(max(0.0, t - t_land) * 24) * (t > t_land)
+    stuki = [t_hf - 0.3, t_hf + 0.02]
+    chw += sum(2.5 * _bump(t, s_ + 0.04, 0.08) for s_ in stuki)
+    K.uk(st, t).put("tabliczka $11.50", J.tabliczka("$11.50", 60), UM_TAB[0], ty + 3, UM_TAB_P, "rzecz", h=UM_TAB_H,
+                    anchor=(0.5, 1.0), rot=chw, shadow=(3, 4, 5, 0.35))
+    nb_uderzenie(st, UM_TAB[0], UM_TAB[1] - 4, UM_TAB_P, t, t_land, r=40)
+
+    # ---- prezes ----
+    wstaje = ease(pr(t, t_wst, 0.5))
+    opusc = ease(pr(t, 0.0, 0.4))  # opuszcza cygaro wycelowane w Warrena (koniec „stanton”)
+    do_ust = _plateau(t, t_puf - 0.3, 0.35, 0.2)
+    kiwa = 3 * (_bump(t, t_hf + 0.95, 0.12) + _bump(t, t_hf + 1.2, 0.12))
+    reka_u = ease(pr(t, t_wst + 0.3, t_dl - t_wst - 0.3))  # wyciąga rękę nad biurkiem
+    pompa = (t_dl <= t < t_puszcza) * math.sin((t - t_dl) / (t_puszcza - t_dl) * 3 * 2 * math.pi)
+    miazdzy = _plateau(t, t_dl + 0.1, t_puszcza - t_dl - 0.1, 0.08)
+    # lalka zwrócona w lewo: ujemny lean — pochyla się do przodu (ku Warrenowi), dodatni — odchyla się w fotelu
+    lean_p = (lerp(9, 3, opusc) * (1 - wstaje) + 3 * _bump(t, t_land + 0.05, 0.15) - kiwa - 6 * wstaje * (1 - reka_u)
+              - 30 * reka_u * (1 - ease(pr(t, t_puszcza, 0.4))) + 4 * ease(pr(t, t_puszcza + 0.1, 0.4)))
+    ucisk = (UM_UCISK[0] + 3 * pompa, UM_UCISK[1] + 8 * pompa)
+    popiel_p = na_plan(st, GB_POPIEL[0] + 6, GB_POPIEL[1] - 8, P_GB_BIURKO + 0.003, P.lalki)
+
+    def p_przod(s_):
+        spocz = s_["punkt"](238, 330)
+        wskaz = (s_["x"] - 150, s_["yy"] - 0.62 * s_["h"])
+        cel = (lerp(wskaz[0], spocz[0], opusc), lerp(wskaz[1], spocz[1], opusc))
+        usta = s_["punkt"](196, 172)
+        cel = (lerp(cel[0], usta[0] - 6, do_ust), lerp(cel[1], usta[1] + 4, do_ust))
+        odk = _plateau(t, t_fn + 0.05, t_odklada - t_fn + 0.05, 0.3)
+        cel = (lerp(cel[0], popiel_p[0], odk), lerp(cel[1], popiel_p[1], odk))
+        if reka_u > 0:
+            puszcza = ease(pr(t, t_puszcza, 0.35))
+            u_ = (lerp(ucisk[0], spocz[0], puszcza), lerp(ucisk[1], spocz[1], puszcza))
+            cel = (lerp(cel[0], u_[0], reka_u), lerp(cel[1], u_[1], reka_u))
+        return w_zasiegu(s_, cel)
+
+    sp = gb_prezes(st, t, przod=p_przod, tyl=lambda s_: s_["punkt"](150, 340), lean=lean_p, cygaro=t < t_odklada,
+                   cygaro_rot=lerp(6, -10, opusc), lift=UM_PREZES_WSTAJE * wstaje, dx=-60 * wstaje, siedzi=wstaje < 0.5)
+    if t >= t_odklada:  # cygaro w popielniczce, dalej się tli
+        cx, cy = GB_POPIEL[0] + 6, GB_POPIEL[1] - 8
+        st.put(J.rek("cygaro"), cx, cy, P_GB_BIURKO + 0.003, h=13, anchor=(0.3, 0.5), rot=10, sx=-1, shadow=(1, 2, 2, 0.3))
+        nitka_dymu(st, cx - 22, cy - 4, P_GB_BIURKO + 0.003, t, dl=60)
+    klab_z_ust(st, sp, t, t_puf + 0.2, dl=1.3, h=60)
+    mrug(st, sp, t, t_land + 0.03)
+    mrug(st, sp, t, t_g + 0.6)
+    brwi(st, sp, t, _plateau(t, t_land + 0.1, 1.1, 0.12))
+
+    # ---- Warren ----
+    k1 = ease(pr(t, 0.05, 0.4))
+    k2 = ease(pr(t, t_fn + 0.7, 0.4))
+    x = lerp(lerp(GB_W_X, UM_W_X[0], k1), UM_W_X[1], k2)
+    krok = _bump(t, 0.25, 0.2) + _bump(t, t_fn + 0.9, 0.2)
+    stuka = sum(_bump(t, s_, 0.12) for s_ in stuki)
+    pokaz = _plateau(t, t_land + 0.05, t_hf + 0.35 - t_land, 0.25)
+    siega = ease(pr(t, t_dl - 0.45, 0.4)) * (1 - ease(pr(t, t_puszcza, 0.12)))
+    do_twarzy = ease(pr(t, t_puszcza, 0.18))
+    zbol = miazdzy
+    palce_k = back(clamp(pr(t, t_wach, 0.3)), 1.6)
+
+    def w_przod(s_):
+        spocz = spocz_dloni(s_, 8 - 14 * krok)
+        tab = na_plan(st, UM_TAB[0] - 36, UM_TAB[1] - UM_TAB_H - 2 + 6 * stuka, UM_TAB_P, P.lalki)  # stuka w górny brzeg
+        cel = (lerp(spocz[0], tab[0], pokaz), lerp(spocz[1], tab[1], pokaz))
+        cel = (lerp(cel[0], ucisk[0], siega), lerp(cel[1], ucisk[1], siega))
+        twarz = s_["punkt"](250, 60)  # dłoń uniesiona przed twarzą, nad tabliczką
+        cel = (lerp(cel[0], twarz[0], do_twarzy), lerp(cel[1], twarz[1], do_twarzy))
+        return w_zasiegu(s_, cel)
+
+    piers = lambda s_: s_["punkt"](200, 300)  # noqa: E731
+    s = K.lalka(st, t, "Warren", "wb_warren3k", x, NB_W_H, flip=1, lean=-3 + 3 * krok + 4 * pokaz + 6 * siega + 3 * do_twarzy,
+                lift=10 * siega, sink=0.03 * zbol, hop=4 * krok, przod=w_przod, tyl=piers, wejscie=False)
+    rzecz(st, t, "teczka", J.teczka_nb(), s, 60, chwyt=(0.5, 0.45), reka="tyl", z=0.08)
+    if zbol > 0.3:
+        oczy_drzemka(st, s)
+        usta_otwarte(st, s, 0.5 * zbol)
+    if t >= t_dl + 0.1 and t < t_puszcza:
+        nb_uderzenie(st, ucisk[0], ucisk[1], P.lalki + 0.01, t, t_dl + 0.12, dl=0.3, r=26)
+    palce_wachlarz(st, s, palce_k, drzy=1 - pr(t, t_wach + 0.3, 0.9), t=t)
+    brwi(st, s, t, _plateau(t, t_wach, 1.5, 0.12))
+    mrug(st, s, t, t_land + 0.02)
+    koniec(st, w, t)
+
+# ---------------------------------------------------------------- akt II: list prezesa w biurze w Omaha, 1964
+
+L64_MASZ_X = 830  # maszyna do pisania (w 1952 stała przy 890; Warren pisze na niej na stojąco)
+L64_W_X = 700
+L64_SZPARA = (155, 575)  # szpara na listy w drzwiach (plan ściany)
+L64_LAD = (788, B64_BLAT)  # koperta ląduje przy klawiszach i opiera się o maszynę
+L64_NOZ = (782, B64_BLAT - 1)  # nożyk leży na blacie
+L64_KOP_W = 40  # koperta w kadrze (76 × 38 → 40 × 20)
+L64_LIST_H = 104
+
+
+def b64_rok(st, rok):
+    """Kartka kalendarza z rokiem na namalowanym nagłówku „1952”."""
+    k0, l0, _, _ = J.B64_KALENDARZ
+    st.put(J.kalendarz64_rok(rok), k0, l0, P_B64 + 0.0005, w=100, anchor=(0.0, 0.0), shadow=None)
+
+
+CZ_X, CZ_H = 932, 64  # czajnik na elektrycznej płytce, na prawo od maszyny (od 1964; w 1952 go nie było)
+CZ_HZ = 3.0  # gwizd czajnika pulsuje 3 razy na sekundę (para z uszu Warrena w tym samym rytmie)
+
+
+def czajnik_puls(t, t0):
+    return 0.55 + 0.45 * abs(math.sin(math.pi * CZ_HZ * (t - t0)))
+
+
+def czajnik_b64(st, t, u, p, gwizd=0.0, t0=0.0, para_k=0.0):
+    """Emaliowany czajnik na elektrycznej płytce (lampka świeci). gwizd 0..1 (od t0) — pokrywka podskakuje, gwizdek drży,
+    z gwizdka bije para w lewo i w górę, przy gwizdku kreski dźwięku; para_k — cienka nitka pary, zanim zagwiżdże.
+    Zwraca otwór gwizdka (x, y)."""
+    k = CZ_H / J.CZAJNIK[1]
+    st.put(J.plytka64(), CZ_X + 6, B64_BLAT, p, w=58, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    g = gwizd * czajnik_puls(t, t0) if gwizd > 0 else 0.0
+    hop = 2.2 * g * abs(math.sin(2 * math.pi * 2 * CZ_HZ * (t - t0)))
+    by = B64_BLAT - 9 - hop
+    rot = 1.6 * g * math.sin((t - t0) * 53)
+    u.put("czajnik", J.czajnik64(), CZ_X, by, p + 0.0005, "rzecz", h=CZ_H, anchor=(0.5, 0.96), rot=rot, shadow=(2, 3, 4, 0.3))
+
+    def pk(sx, sy):
+        return CZ_X + (sx - 55) * k, by + (sy - 96) * k
+    lx, ly = pk(*J.CZAJNIK_POKR)
+    unies = 3.5 * g * abs(math.sin(2 * math.pi * 2 * CZ_HZ * (t - t0) + 0.9))
+    st.put(J.pokrywka64(), lx, ly + 2 - unies, p + 0.0006, h=16 * k, anchor=(0.5, 14 / 16), rot=9 * g * math.sin((t - t0) * 41),
+           shadow=None)
+    dx_, dy_ = pk(*J.CZAJNIK_DZIOB)
+    grot = -135 + 12 * g * math.sin((t - t0) * 71)
+    st.put(J.gwizdek64(), dx_, dy_, p + 0.0007, h=12 * k * 1.3, anchor=(0.2, 0.5), rot=grot, shadow=None)
+    ox, oy = dx_ + 11 * k * 1.3 * math.cos(math.radians(grot)), dy_ + 11 * k * 1.3 * math.sin(math.radians(grot))
+    if para_k > 0 and gwizd <= 0:
+        para(st, t, ox, oy, p + 0.0008, n=3, wys=40, szer=5, okres=1.3, alpha=0.3 * para_k, seed=4, h=7)
+    if gwizd > 0:
+        for j in range(7):  # strumień pary z gwizdka: w lewo i w górę, rośnie i rzednie
+            f = ((t - t0) / 0.5 + j / 7) % 1.0
+            if t - t0 < f * 0.5:
+                continue
+            a = g * (1 - f)
+            st.put(Z0.prop("kulka"), ox - 70 * f - 3 * (j % 3), oy - 34 * f - 30 * f * f, p + 0.0008, h=6 + 22 * f, anchor=(0.5, 0.5),
+                   alpha=min(0.85, 0.9 * a), tint=(1.0, 1.0, 1.0), shadow=None)
+        for i_ in range(3):  # kreski gwizdu nad gwizdkiem
+            r_ = 9 + 6 * i_ + 3 * ((t - t0) * 6 % 1)
+            pts = [(ox + r_ * math.cos(math.radians(a_)), oy + r_ * math.sin(math.radians(a_))) for a_ in range(-150, -60, 15)]
+            st.line(pts, p + 0.0009, width=1.6, color=(60, 44, 34), alpha=0.8 * g * (1 - i_ * 0.25))
+    return ox, oy
+
+
+def b64_biurko(st, t, u, masz_x=L64_MASZ_X, czajnik=None):
+    """Biurko z boku (szuflada domknięta), maszyna do pisania, wentylator obracający głowicę, czajnik na płytce (czajnik:
+    słownik argumentów czajnik_b64); zwraca rząd biurka."""
+    rz_b = rzad(st, t, "biurko", P.lalki + 0.016)
+    u.put("szuflada", J.szuflada64(), B64_BIURKO_X0 + 2, B64_SZUF_Y, u.p(rz_b) - 0.002, "mebel", w=200, anchor=(0.0, 0.0), shadow=(2, 3, 4, 0.3))
+    u.put("biurko", J.biurko64(), B64_BIURKO_X0, STOPY, u.p(rz_b), "mebel", w=J.B64_BIURKO[0], anchor=(0.0, 1.0), shadow=(4, 6, 8, 0.35))
+    u.put("maszyna do pisania", J.maszyna64(), masz_x, B64_BLAT + 2, u.p(rz_b) + 0.001, "rzecz", w=122, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    czajnik_b64(st, t, u, u.p(rz_b) + 0.001, **(czajnik or {}))
+    wentylator(st, t, 1012, B64_BLAT + 2, u.p(rz_b) + 0.002)
+    return rz_b
+
+
+def rzecz_przed(st, t, nazwa, spr, szk, h, p, chwyt=(0.5, 0.2), rot=0.0, reka="przod", napis=False, z=0.0, sy=1.0):
+    """Rzecz w dłoni narysowana na planie p bliżej widza (list przed maszyną do pisania): punkt chwytu przeniesiony na plan p
+    tak, żeby w kadrze leżał w dłoni, a wysokość przeliczona — rzecz ma w kadrze ten sam rozmiar co na planie lalki."""
+    if szk is None:
+        return None
+    u = K.uk(st, t)
+    hx, hy = szk[reka]["dlon"]
+    x, y = na_plan(st, hx, hy, szk["p"], p)
+    h_ = h * st.cam.mag(szk["p"]) / st.cam.mag(p)
+    sx = szk["flip"]
+    if napis and szk["flip"] < 0:
+        chwyt, sx = (1 - chwyt[0], chwyt[1]), 1
+    u.put(nazwa, spr, x, y, p, "rzecz", h=h_, anchor=chwyt, rot=rot * szk["flip"], sx=sx, sy=sy, z=z)
+    u.dotyka(nazwa, (hx, hy, szk["p"]), f"{nazwa}: w dłoni", 3.0)
+    return hx, hy
+
+
+def brwi_gniew(st, szk, k=1.0):
+    """Zmarszczone brwi (złość): kreski nad oczami opadają ku nasadzie nosa (k 0..1)."""
+    if szk is None or k <= 0:
+        return
+    for u_, v_, s_ in ((137, 124, 1), (171, 122, -1)):
+        a = szk["punkt"](u_ - 11 * s_, v_ - 18)
+        b = szk["punkt"](u_ + 11 * s_, v_ - 18 + 7 * k)
+        st.line([a, b], szk["p"] + 0.0005, width=max(1.6, 3.6 * szk["sc"] * 1.6), color=(54, 36, 28), alpha=min(1.0, 3 * k))
+
+
+def s_list(st, w, t, T):
+    """ZWROT. Skok kierunkiem (koperta z gabinetu prezesa leci w prawo — tu wpada z lewej): małe biuro w Omaha, 1964
+    (kalendarz „1964”); od 1. klatki wentylator obraca głowicę, Warren W3 pisze na stojąco na maszynie, kamera najeżdża ·
+    »written offer« klapka szpary w drzwiach odskakuje, koperta wystrzeliwuje łukiem przez pokój nad głową Warrena i
+    ląduje mu przy klawiszach · »arrived« Warren chwyta nożyk i jednym ruchem rozcina kopertę, pasek papieru odfruwa,
+    nożyk ląduje na blacie, Warren wyjmuje złożony list i rozkłada go przed sobą · »three-eighths« CIĘCIE (zbliżenie):
+    w liście „$11 3/8” — Warren przysuwa list do okularów i marszczy brwi; list zaczyna mu drżeć w ręce."""
+    k = "list"
+    t_wr, t_ar, t_th = sl(k, "written"), sl(k, "arrived"), sl(k, "three")
+    t_wyl = t_wr - 0.04  # koperta wyskakuje ze szpary
+    t_lad = t_wr + 0.46  # ląduje przy klawiszach
+    t_chw = t_lad + 0.16  # Warren chwyta kopertę (tylna ręka) i nożyk (przednia)
+    t_tnie0, t_tnie1 = t_ar, t_ar + 0.28
+    t_rzut = t_tnie1 + 0.06  # nożyk odrzucony na blat
+    t_wyj0, t_wyj1 = t_rzut + 0.08, t_rzut + 0.45  # wyjmuje złożony list
+    t_rozl = t_wyj1 + 0.16  # list rozłożony
+    naj1 = lambda t_: ease_out(pr(t_, 0.0, 1.3))  # noqa: E731  # od 1. klatki najazd na pokój (drzwi zostają w kadrze)
+    naj2 = lambda t_: ease(pr(t_, t_lad + 0.05, t_th - t_lad - 0.1))  # noqa: E731  # po wylądowaniu koperty — do Warrena
+    plany(st, t, k, (None, lambda t_: lerp(lerp(500, 560, naj1(t_)), 700, naj2(t_)), lambda t_: lerp(440, 430, naj2(t_)),
+                     lambda t_: lerp(lerp(1.06, 1.16, naj1(t_)), 1.55, naj2(t_))),
+          ("three", 786, 466, 3.0))
+    biuro64_sc(st, t, w)
+    b64_rok(st, "1964")
+    u = K.uk(st, t)
+    b64_rama(st, u, 0.0)  # dyplom kursu wisi tam, gdzie go w 1952 przybił gwóźdź
+    rz_b = b64_biurko(st, t, u)
+    p_r = u.p(rz_b) + 0.0015  # rzeczy na blacie
+
+    # klapka szpary odskakuje, kiedy koperta przez nią przelatuje
+    kl = _bump(t, t_wyl + 0.05, 0.14)
+    sx0, sy0 = L64_SZPARA
+    st.put(Z0.prop("kulka"), sx0, sy0 - 5, P_B64 + 0.001, h=14, sx=5.2, sy=1.0 - 0.8 * kl, anchor=(0.5, 0.0), tint=(0.78, 0.64, 0.36),
+           shadow=None)
+
+    # koperta: przez szparę, łukiem nad Warrenem, ląduje przy klawiszach i opiera się o maszynę
+    kop_h = L64_KOP_W * J.KOPERTA_BH[1] / J.KOPERTA_BH[0]
+    if t_wyl <= t < t_lad:
+        f = (t - t_wyl) / (t_lad - t_wyl)
+        ax, ay = na_plan(st, sx0, sy0, P_B64, p_r)
+        bx, by = L64_LAD[0], L64_LAD[1] - kop_h / 2
+        x_ = lerp(ax, bx, f)
+        y_ = lerp(ay, by, f) - 300 * math.sin(math.pi * f)
+        st.put(J.koperta_bh(), x_, y_, p_r, w=L64_KOP_W, anchor=(0.5, 0.5), rot=-720 * f * (1 - 0.15 * f), shadow=(2, 3, 4, 0.35))
+    elif t_lad <= t < t_chw:
+        d_ = t - t_lad
+        rot = -18 * ease_out(clamp(d_ / 0.1)) + 4 * math.exp(-8 * d_) * math.sin(d_ * 30)
+        st.put(J.koperta_bh(), L64_LAD[0], L64_LAD[1], p_r, w=L64_KOP_W, anchor=(0.9, 1.0), rot=rot, shadow=(2, 3, 4, 0.35))
+    if t_lad <= t < t_lad + 0.2:
+        nb_uderzenie(st, L64_LAD[0] - 10, L64_LAD[1] - 12, p_r, t, t_lad, r=26)
+
+    # Warren: pisze na maszynie · podskakuje, kiedy koperta ląduje · bierze kopertę i nożyk, tnie, odrzuca nożyk, wyjmuje list
+    klaw = na_plan(st, 800, 482, p_r, P.lalki)
+    pisze = 1 - ease(pr(t, t_lad - 0.02, 0.1))
+    stuk1 = abs(math.sin(t * 22)) * pisze
+    stuk2 = abs(math.sin(t * 22 + 1.6)) * pisze
+    wzdryga = _bump(t, t_lad + 0.05, 0.12)
+    kop_lad = na_plan(st, L64_LAD[0] - 8, L64_LAD[1] - 12, p_r, P.lalki)
+    noz_lad = na_plan(st, L64_NOZ[0] - 18, L64_NOZ[1] - 4, p_r, P.lalki)
+    bierze = ease(pr(t, t_chw - 0.12, 0.12))
+    trzyma = ease(pr(t, t_chw, 0.16))
+    przed = lambda s_: s_["punkt"](236, 232)  # noqa: E731  # koperta przed piersią, na lewo od maszyny
+    tnie = ease(pr(t, t_tnie0, t_tnie1 - t_tnie0))
+    wyjmuje = ease(pr(t, t_wyj0, t_wyj1 - t_wyj0))
+    rozl = ease(pr(t, t_wyj1, t_rozl - t_wyj1))
+    czyta = lambda s_: s_["punkt"](300, 150)  # noqa: E731  # list przed twarzą
+    blizej = ease(pr(t, t_th + 0.35, 0.3))
+    drzy = pr(t, t_th + 0.75, 0.6)
+    gniew = ease(pr(t, t_th + 0.2, 0.3))
+
+    def w_tyl(s_):
+        k_ = (klaw[0] + 14, klaw[1] + 4 - 5 * stuk2)
+        if t < t_chw - 0.12:
+            return w_zasiegu(s_, (k_[0], k_[1] - 10 * wzdryga), "tyl")
+        a = (lerp(k_[0], kop_lad[0], bierze), lerp(k_[1], kop_lad[1], bierze))
+        p_ = przed(s_)
+        c = (lerp(a[0], p_[0], trzyma), lerp(a[1], p_[1], trzyma))
+        opusc = ease(pr(t, t_wyj1, 0.3))  # z kopertą w dół, kiedy list wyszedł
+        spocz = K.U.Uklad.dlon_z_kata(s_, 10, "tyl")
+        return w_zasiegu(s_, (lerp(c[0], spocz[0], opusc), lerp(c[1], spocz[1], opusc)), "tyl")
+
+    def w_przod(s_):
+        k_ = (klaw[0], klaw[1] - 5 * stuk1)
+        if t < t_chw - 0.12:
+            return w_zasiegu(s_, (k_[0], k_[1] - 12 * wzdryga))
+        a = (lerp(k_[0], noz_lad[0], bierze), lerp(k_[1], noz_lad[1], bierze))
+        p_ = przed(s_)
+        nad = (p_[0] - 34 + 46 * tnie, p_[1] - 16)  # ostrze idzie wzdłuż górnej krawędzi koperty
+        c = (lerp(a[0], nad[0], trzyma), lerp(a[1], nad[1], trzyma))
+        if t >= t_rzut:
+            wyrzut = _bump(t, t_rzut, 0.08)
+            c = (c[0] + 12 * wyrzut, c[1] - 10 * wyrzut)
+            z_kop = (p_[0] - 4, p_[1] - 14 - 40 * wyjmuje)  # chwyta list wystający z koperty i wyciąga go w górę
+            c = (lerp(c[0], z_kop[0], ease(pr(t, t_rzut + 0.02, 0.1))), lerp(c[1], z_kop[1], ease(pr(t, t_rzut + 0.02, 0.1))))
+            cz = czyta(s_)
+            cz = (cz[0] - 10 * blizej + 2 * drzy * math.sin(t * 47), cz[1] + 1.5 * drzy * math.sin(t * 61))
+            c = (lerp(c[0], cz[0], rozl), lerp(c[1], cz[1], rozl))
+        c = w_zasiegu(s_, c)
+        bx, by = s_["bark_przod"]  # dłoń z nożykiem przy kopercie tuż przy piersi: nie bliżej barku, niż sięga zgięta ręka
+        lo = abs(s_["L"][0] - s_["L"][1]) + 1.0
+        d = math.hypot(c[0] - bx, c[1] - by)
+        return c if d >= lo or d == 0 else (bx + (c[0] - bx) * lo / d, by + (c[1] - by) * lo / d)
+
+    s = K.lalka(st, t, "Warren", "wb_warren3", L64_W_X, B64_W_H, flip=1, wejscie=False, przod=w_przod, tyl=w_tyl,
+                lean=6 * pisze - 3 * wzdryga + 3 * blizej, hop=5 * wzdryga)
+    brwi(st, s, t, _plateau(t, t_lad, 0.7, 0.1))
+    brwi_gniew(st, s, gniew)
+    mrug(st, s, t, 0.9)
+    mrug(st, s, t, t_th + 0.1)
+
+    # koperta w tylnej dłoni; nożyk w przedniej, potem na blacie
+    if t >= t_chw:
+        rzecz(st, t, "koperta", J.koperta_bh(), s, kop_h, chwyt=(0.12, 0.5), reka="tyl", z=0.08, rot=-6 * (1 - trzyma))
+        if t_tnie1 - 0.02 <= t < t_tnie1 + 0.5 and s is not None:  # odcięty pasek papieru odfruwa
+            f = (t - t_tnie1 + 0.02) / 0.52
+            hx, hy = s["tyl"]["dlon"]
+            st.line([(hx + 4 + 50 * f + dx_, hy - 11 - 40 * f + 160 * f * f + 3 * math.sin(dx_ * 0.3 + t * 20)) for dx_ in range(0, 32, 4)],
+                    s["p"] + 0.002, width=2.2, color=(240, 232, 212), alpha=1 - f * f)
+    if t < t_chw:
+        st.put(J.nozyk64(), *L64_NOZ, p_r, w=40, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.35))
+    elif t < t_rzut:
+        rzecz(st, t, "nożyk", J.nozyk64(), s, 40 * 12 / 64, chwyt=(0.2, 0.5), z=0.1)
+    else:  # odrzucony nożyk leci łukiem z dłoni na blat
+        g = pr(t, t_rzut, 0.22)
+        ax, ay = na_plan(st, *s["przod"]["dlon"], s["p"], p_r) if s is not None and g < 1 else L64_NOZ
+        x_ = lerp(ax, L64_NOZ[0], ease_out(g))
+        y_ = lerp(ay, L64_NOZ[1], ease_out(g)) - 40 * math.sin(math.pi * g)
+        st.put(J.nozyk64(), x_, y_, p_r, w=40, anchor=(0.5, 1.0), rot=-260 * (1 - g), shadow=(1, 2, 2, 0.35))
+    # list: złożony wychodzi z koperty, rozkłada się, przed twarzą
+    if t >= t_rzut + 0.06 and s is not None:
+        sy = lerp(0.3, 1.0, rozl)
+        rzecz_przed(st, t, "list", J.list_bh(), s, L64_LIST_H, p_r + 0.003, chwyt=(0.08, 0.3), napis=True, sy=sy)  # złożony: sy
+    koniec(st, w, t, extra=(1.02, 1.0, 0.98))
+
+
+# ---------------------------------------------------------------- akt II: dłuto (gabinet prezesa, 1964)
+DL_H = 60  # wielka moneta w kadrze (promień otoku ok. 29 px)
+DL_C = (690, GB_BLAT_Y - 8 - DL_H * 96 / 200)  # środek monety stojącej w podstawce na biurku
+DL_P = P_GB_BIURKO - 0.002  # rzeczy na biurku za frontem blatu (to, co spada niżej blatu, chowa biurko)
+DL_KOP = (636, GB_BLAT_Y + 1)  # koperta stoi otwarta na brzegu biurka, z lewej od podstawki
+DL_PREZES_DX = -60  # prezes stoi przy biurku (jak po uścisku w „umowa”)
+
+
+def iskry(st, x, y, p, t, t0, n=12, dl=0.32, seed=0):
+    """Snop iskier z punktu uderzenia: krótkie jasne kreski rozlatują się w górę i na boki, opadają i gasną."""
+    f = (t - t0) / dl
+    if not 0 <= f < 1:
+        return
+    r = random.Random(seed)
+    for _ in range(n):
+        a = math.radians(r.uniform(-170, -10))
+        v = r.uniform(140, 320)
+        d0, d1 = v * dl * max(0.0, f - 0.12), v * dl * f
+        g = 420 * (dl * f) ** 2
+        p0 = (x + math.cos(a) * d0, y + math.sin(a) * d0 + g * 0.8)
+        p1 = (x + math.cos(a) * d1, y + math.sin(a) * d1 + g)
+        st.line([p0, p1], p, width=2.4 * (1 - 0.5 * f), color=(255, 226, 140), alpha=1 - f * f)
+
+
+def s_dluto(st, w, t, T):
+    """Skok równoległy (gabinet w New Bedford, kiedy w Omaha czyta się list): od 1. klatki wentylator mieli dym, za szybą
+    chodzą krosna; kamera szarpnięciem doskakuje do biurka — prezes stoi z cygarem w zębach, przystawia dłuto pionowo do
+    górnego brzegu wielkiego srebrnego dolara w drewnianej podstawce i bierze zamach młotkiem · »chiseled« uderza: iskry
+    (jeszcze dwa razy) · »eighth« CIĘCIE bliżej: ósemka monety odskakuje i brzęczy na blacie; prezes odkłada narzędzia,
+    chowa klinik do kieszonki kamizelki, robi krok w lewo · »dollar« wrzuca monetę z wycięciem do koperty · po kwestii
+    klepie się po kieszonce i puszcza kółko dymu."""
+    k = "dluto"
+    t_ch, t_e, t_d = sl(k, "chiseled"), sl(k, "eighth"), sl(k, "dollar")
+    t_g = po_kw(k, 0.1)
+    uderz = [t_ch + 0.28, t_ch + 0.72, t_ch + 1.08]
+    t_klin = t_e + 0.04  # klin odskakuje
+    t_odl = t_e + 0.12  # odkłada narzędzia
+    t_klin_b, t_kiesz = t_e + 0.42, t_e + 0.72  # bierze klinik z blatu, klinik w kieszonce
+    t_mon0, t_mon1 = t_kiesz + 0.12, t_d + 0.12  # przednia dłoń wyjmuje monetę z podstawki, puszcza ją nad kopertą
+    szarp0 = lambda t_: back(clamp(pr(t_, 0.0, 0.26)), 1.4)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(640, 724, szarp0(t_)), lambda t_: lerp(440, 436, szarp0(t_)), lambda t_: lerp(1.3, 2.6, szarp0(t_))),
+          ("eighth", 704, 468, 2.2))
+    gb_sc(st, t, w)
+    gb_meble(st, t)
+    gb_dym(st, t, gestosc=1.0)
+    u = K.uk(st, t)
+
+    R = DL_H * 96 / J.MONETA_W
+    kk = DL_H / J.MONETA_W
+    st.put(J.podstawka_monety(), DL_C[0], GB_BLAT_Y + 1, DL_P - 0.0005, w=56, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    drga = sum(2.0 * _bump(t, ud + 0.02, 0.08) for ud in uderz)
+    wbite = 4 * sum(ease(pr(t, ud, 0.05)) for ud in uderz)  # o ile dłuto weszło w monetę
+    ostrze = (DL_C[0], DL_C[1] - R + wbite)  # dłuto pionowo na górnym brzegu (linia cięcia klina)
+    chwyt_dl = (ostrze[0], ostrze[1] - 62)  # rączka dłuta (dłuto 80 px)
+    obuch = (ostrze[0], ostrze[1] - 76)  # koniec rączki — tu trafia młotek
+    if t < t_mon0 + 0.1:
+        u.put("moneta", J.moneta_wielka(t >= t_klin), DL_C[0] + drga, DL_C[1], DL_P, "rzecz", h=DL_H, anchor=(0.5, 0.5), rot=drga,
+              shadow=(2, 3, 4, 0.3))
+    x0, y0, x1, y1 = J.klinik_box()
+    kl_c0 = (DL_C[0] + ((x0 + x1) / 2 - 100) * kk, DL_C[1] + ((y0 + y1) / 2 - 100) * kk)  # środek klina w monecie
+    kl_lez = (734, GB_BLAT_Y - (y1 - y0) * kk / 2 + 3)
+    if t_klin <= t < t_klin_b:
+        f = pr(t, t_klin, 0.26)
+        x_ = lerp(kl_c0[0], kl_lez[0], f)
+        y_ = lerp(kl_c0[1], kl_lez[1], f) - 40 * math.sin(math.pi * f) - 5 * _bump(t, t_klin + 0.32, 0.06)
+        u.put("klinik", J.klinik_monety(), x_, y_, DL_P, "rzecz", h=(y1 - y0) * kk, anchor=(0.5, 0.5), rot=180 * f, shadow=(2, 3, 4, 0.3))
+
+    # prezes stoi; przednia dłoń trzyma dłuto, tylna młotek (zamach w górę, uderzenie w koniec rączki)
+    zamach = 0.0
+    for i, ud in enumerate(uderz):
+        k_ = 1.0 if i == 0 else 0.7
+        zamach = max(zamach, k_ * ease(pr(t, ud - (0.8 if i == 0 else 0.3), (0.62 if i == 0 else 0.22))) * (1 - ease_out(pr(t, ud - 0.06, 0.06))))
+    odklada = ease(pr(t, t_odl, 0.2))
+    krok = ease(pr(t, t_mon0, 0.3))  # krok w lewo, nad kopertę
+    lean_p = -8 * (1 - odklada) + 3 * drga - 3 * krok * (1 - ease(pr(t, t_mon1 + 0.1, 0.3))) + 3 * ease(pr(t, t_g, 0.3))
+    m_rot = lerp(-90, -25, zamach)  # młotek: rączka w prawo, obuch w lewo; w zamachu obuch w górę
+    a_m = math.radians(m_rot)
+    m_dl = 39.2  # od dłoni do środka obucha (młotek 52 px)
+    glowa = (obuch[0] + 2, obuch[1] - 9)
+    m_reka = (glowa[0] - m_dl * math.sin(math.radians(-90)), glowa[1] + m_dl * math.cos(math.radians(-90)))
+    m_reka = (m_reka[0] + 6 * zamach, m_reka[1] - 34 * zamach)
+
+    def p_przod(s_):  # dłuto · odkłada je · klinik z blatu do kieszonki · moneta z podstawki nad kopertę · klepie kieszonkę
+        cel = chwyt_dl
+        lezy_d = (760, GB_BLAT_Y - 6)
+        cel = (lerp(cel[0], lezy_d[0], odklada), lerp(cel[1], lezy_d[1], odklada))
+        kl = (kl_lez[0], kl_lez[1])
+        kiesz = s_["punkt"](186, 262)
+        b = ease(pr(t, t_klin_b - 0.16, 0.16))
+        c = (lerp(cel[0], kl[0], b), lerp(cel[1], kl[1], b))
+        d = ease(pr(t, t_klin_b + 0.04, t_kiesz - t_klin_b - 0.04))
+        c = (lerp(c[0], kiesz[0], d), lerp(c[1], kiesz[1], d))
+        m = (DL_C[0] + 10, DL_C[1] - R + 2)
+        e = ease(pr(t, t_kiesz + 0.02, t_mon0 - t_kiesz))
+        c = (lerp(c[0], m[0], e), lerp(c[1], m[1], e))
+        nad = (DL_KOP[0] + 10, DL_KOP[1] - 40)
+        g = ease(pr(t, t_mon0 + 0.08, t_mon1 - t_mon0 - 0.08))
+        c = (lerp(c[0], nad[0], g), lerp(c[1], nad[1], g))
+        klep = 5 * (_bump(t, t_g + 0.15, 0.08) + _bump(t, t_g + 0.4, 0.08))
+        h_ = ease(pr(t, t_mon1 + 0.08, 0.3))
+        c = (lerp(c[0], kiesz[0], h_), lerp(c[1], kiesz[1] - klep, h_))
+        return w_zasiegu(s_, c)
+
+    def p_tyl(s_):  # młotek · odkłada go na blat za sobą · dłoń wraca
+        lezy_m = (822, GB_BLAT_Y - 8)
+        c = (lerp(m_reka[0], lezy_m[0], odklada), lerp(m_reka[1], lezy_m[1], odklada))
+        spocz = s_["punkt"](150, 340)
+        e = ease(pr(t, t_odl + 0.25, 0.25))
+        return w_zasiegu(s_, (lerp(c[0], spocz[0], e), lerp(c[1], spocz[1], e)), "tyl")
+
+    sp = gb_prezes(st, t, przod=p_przod, tyl=p_tyl, lean=lean_p, cygaro=False, lift=UM_PREZES_WSTAJE, dx=DL_PREZES_DX - 34 * krok, siedzi=False)
+    if sp is not None:  # cygaro w zębach: żar i smużka
+        ux_, uy_ = sp["punkt"](192, 170)
+        st.put(J.rek("cygaro"), ux_, uy_, sp["p"] + 0.002, h=12, anchor=(0.04, 0.5), rot=12, sx=-1, shadow=None)
+        nitka_dymu(st, ux_ - 44, uy_ + 6, sp["p"] + 0.002, t, dl=50)
+        kolko_dymu(st, ux_ - 6, uy_, sp["p"] + 0.003, t, t_g + 0.55, dl=1.2, r=10, dx=-120)
+    brwi_gniew(st, sp, 0.7 * (1 - odklada))
+    mrug(st, sp, t, t_e + 0.3)
+    mrug(st, sp, t, t_g + 0.45)
+
+    # narzędzia w dłoniach, potem na blacie
+    if t < t_odl + 0.2:
+        rzecz(st, t, "dłuto", J.dluto(), sp, 14 * 80 / 90, chwyt=(0.2, 0.5), rot=90 * (sp["flip"] if sp else 1), sx=1, z=0.09)
+        rzecz(st, t, "młotek", J.mlotek(), sp, 52, chwyt=(0.5, 0.92), reka="tyl", rot=m_rot * (sp["flip"] if sp else 1), sx=1, z=-0.04)
+    else:
+        st.put(J.dluto(), 760, GB_BLAT_Y - 1, DL_P, w=80, anchor=(0.5, 1.0), shadow=(1, 2, 3, 0.3))
+        st.put(J.mlotek(), 822, GB_BLAT_Y - 1, DL_P, h=52, anchor=(0.5, 0.92), rot=-90, shadow=(2, 3, 4, 0.3))
+    for i, ud in enumerate(uderz):
+        iskry(st, ostrze[0], ostrze[1], DL_P + 0.001, t, ud, n=14 if i == 0 else 9, seed=i)
+        nb_uderzenie(st, obuch[0], obuch[1] - 4, DL_P + 0.001, t, ud, r=22)
+    # klinik w dłoni do kieszonki; moneta z wycięciem w dłoni nad kopertą i do środka
+    if t_klin_b <= t < t_kiesz and sp is not None:
+        rzecz(st, t, "klinik", J.klinik_monety(), sp, (y1 - y0) * kk, chwyt=(0.5, 0.5), z=0.09, sx=1)
+    if t_mon0 + 0.1 <= t < t_mon1 and sp is not None:
+        rzecz(st, t, "moneta", J.moneta_wielka(True), sp, DL_H, chwyt=(0.4, 0.04), z=0.09, sx=1)  # u = 0,4: otok obok wyciętego klina
+    kop_p = P_GB_BIURKO + 0.004
+    if t >= t_mon1:  # spada w kopertę (niżej blatu chowa ją biurko)
+        f = pr(t, t_mon1, 0.18)
+        cx0 = DL_KOP[0] + 10 + DL_H * (0.5 - 0.4)
+        cy0 = DL_KOP[1] - 40 - DL_H * 0.04 + DL_H / 2
+        if f < 1:
+            st.put(J.moneta_wielka(True), cx0, lerp(cy0, DL_KOP[1] + DL_H, f * f), DL_P, h=DL_H, anchor=(0.5, 0.5), shadow=None)
+    wob = 5 * math.exp(-7 * max(0.0, t - t_mon1 - 0.12)) * math.sin(max(0.0, t - t_mon1 - 0.12) * 28) * (t > t_mon1 + 0.12)
+    st.put(J.koperta_bh(), DL_KOP[0], DL_KOP[1], kop_p, w=L64_KOP_W, anchor=(0.5, 1.0), rot=wob, shadow=(2, 3, 4, 0.3))
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt II: wściekłość (biuro w Omaha, 1964)
+WS_LIST = (800, B64_BLAT)  # list oparty o maszynę do pisania (stoi na blacie, pochylony w prawo)
+WS_LIST_ROT = 7
+WS_KOP_W = 40
+
+
+def para_z_uszu(st, s, t, t0, puls=None, k=1.0):
+    """Para bucha z obu uszu lalki (od t0): kłęby lecą w bok i w górę, rosną i rzedną; puls(t) — siła w rytmie gwizdu."""
+    if s is None or t < t0 or k <= 0:
+        return
+    sc = s["sc"] / 0.489
+    for u_, kier in ((104, -1), (200, 1)):
+        ex, ey = s["punkt"](u_, 136)
+        kier *= s["flip"]
+        for j in range(5):
+            f = ((t - t0) / 0.45 + j / 5) % 1.0
+            if t - t0 < f * 0.45:
+                continue
+            a = k * (1 - f) * (1.0 if puls is None else puls(t - f * 0.45)) * (1 + 0.6 * (1 - pr(t - f * 0.45, t0, 0.3)))
+            st.put(Z0.prop("kulka"), ex + kier * (8 + 56 * f) * sc, ey - (4 + 26 * f * f) * sc, s["p"] + 0.0012, h=(9 + 22 * f) * sc,
+                   anchor=(0.5, 0.5), alpha=min(0.9, 0.95 * a), tint=(1.0, 1.0, 1.0), shadow=None)
+
+
+def rumieniec(st, s, k, key="wb_warren3"):
+    """Twarz czerwienieje od szyi w górę (k 0..1): maska skóry lalki w trybie mul, przycięta od dołu do wiersza v."""
+    if s is None or k <= 0:
+        return
+    g, f = s["korpus"], J.figura(key)
+    v_od = int(round(lerp(200, 60, k) / 10) * 10)
+    st.put(J.maska_skory(key, v_od), g.x, g.y, g.p, h=f.ch * g.k, anchor=(g.kotw[0] / f.cw, g.kotw[1] / f.ch), rot=g.rot, sx=g.sx,
+           mode="mul", tint=(1.0, 0.44, 0.36), alpha=0.55 + 0.25 * k, shadow=None, z=0.03)
+
+
+def s_wscieklosc(st, w, t, T):
+    """Skok z powrotem do biura w Omaha (łącznik: moneta z wycięciem z koperty prezesa). Od 1. klatki: Warren potrząsa
+    odwróconą kopertą (list zwisa mu z tylnej ręki), wyskakuje z niej wielka moneta z wyciętą ósemką — puszcza kopertę,
+    łapie monetę i patrzy przez wycięcie jak przez lunetę (oko w szczelinie, drugie zmrużone); czajnik na płytce zaczyna
+    parować · »made« opuszcza monetę (wypada mu z ręki), twarz czerwienieje od szyi w górę, podnosi list · »mad« CIĘCIE:
+    para bucha mu z uszu, gniecie list oburącz w kulkę · po kwestii GAG: czajnik zaczyna gwizdać razem z nim — para z
+    uszu w rytmie gwizdu."""
+    k = "wscieklosc"
+    t_ma, t_md = sl(k, "made"), sl(k, "mad", 2)
+    t_g = po_kw(k, 0.2)  # gwizd
+    t_wyp0, t_wyp1 = 0.06, 0.2  # moneta wyskakuje z koperty
+    t_kop = 0.15  # puszcza kopertę
+    t_lap = 0.26  # łapie monetę
+    t_oko0, t_oko1 = 0.32, 0.6  # do oka
+    t_pusc = t_ma + 0.18  # puszcza monetę
+    t_pod0, t_pod1 = t_ma + 0.1, t_ma + 0.5  # tylna ręka podnosi list przed pierś
+    t_chw = t_md - 0.1  # przednia dłoń chwyta list
+    t_gn0, t_gn1 = t_md + 0.02, t_md + 0.32  # gniecie
+    naj = lambda t_: ease(pr(t_, 0.0, 1.2))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(716, 736, naj(t_)), lambda t_: lerp(452, 456, naj(t_)), lambda t_: lerp(2.5, 2.9, naj(t_))),
+          (t_md, 812, 456, 2.5))
+    biuro64_sc(st, t, w)
+    b64_rok(st, "1964")
+    u = K.uk(st, t)
+    b64_rama(st, u, 0.0)
+    rz_b = b64_biurko(st, t, u, czajnik=dict(gwizd=ease(pr(t, t_g, 0.12)), t0=t_g, para_k=ease(pr(t, 0.0, 2.0))))
+    p_r = u.p(rz_b) + 0.0015
+
+    oko = lambda s_: s_["punkt"](171, 122)  # noqa: E731  # przednie oko
+    CHW = (0.96, 0.55)  # moneta trzymana za prawy brzeg otoku
+    SZCZ = (0.615, 0.223)  # środek wyciętego klina na arkuszu monety
+    trz = lambda s_: (oko(s_)[0] + (CHW[0] - SZCZ[0]) * DL_H, oko(s_)[1] + (CHW[1] - SZCZ[1]) * DL_H)  # noqa: E731
+    otrz = 5 * math.sin(2 * math.pi * 7 * t) * (1 - pr(t, 0.0, t_kop))  # potrząsa kopertą od 1. klatki
+    gniew = ease(pr(t, t_ma, 0.3))
+    drzy = pr(t, t_md, 0.2)
+    gn = ease(pr(t, t_gn0, t_gn1 - t_gn0))
+    LW, LH = L64_LIST_H * J.LIST_BH[0] / J.LIST_BH[1], L64_LIST_H
+
+    def w_tyl(s_):  # list: zwisa w opuszczonej ręce → przed pierś → gnieciony → pięść z kulką drży
+        spocz = K.U.Uklad.dlon_z_kata(s_, 10, "tyl")
+        g = s_["punkt"](214, 196)
+        o = ease(pr(t, t_pod0, t_pod1 - t_pod0))
+        c = (lerp(spocz[0], g[0], o) + 4 * gn, lerp(spocz[1], g[1], o) + 1.5 * drzy * math.sin(t * 57))
+        piesc = s_["punkt"](236, 176)  # pięść z kulką uniesiona, drży w rytmie gwizdu
+        o = ease(pr(t, t_gn1 + 0.05, 0.25))
+        trz_ = 3 * ease(pr(t, t_g, 0.1)) * math.sin(2 * math.pi * 2 * CZ_HZ * (t - t_g))
+        c = (lerp(c[0], piesc[0], o), lerp(c[1], piesc[1], o) + trz_)
+        return w_zasiegu(s_, c, "tyl")
+
+    def w_przod(s_):
+        g = s_["punkt"](262, 200)  # koperta otworem w dół, nad piersią
+        c = (g[0], g[1] + otrz)
+        lap = s_["punkt"](262, 246)  # łapie monetę niżej
+        o = ease(pr(t, t_kop, t_lap - t_kop))
+        c = (lerp(c[0], lap[0], o), lerp(c[1], lap[1], o) + 5 * _bump(t, t_lap, 0.1))
+        o = ease(pr(t, t_oko0, t_oko1 - t_oko0))
+        c = (lerp(c[0], trz(s_)[0], o), lerp(c[1], trz(s_)[1], o))
+        nad = s_["punkt"](290, 290)  # opuszcza monetę
+        o = ease(pr(t, t_ma, t_pusc - t_ma))
+        c = (lerp(c[0], nad[0], o), lerp(c[1], nad[1], o))
+        if s_.get("tyl"):
+            hx, hy = s_["tyl"]["dlon"]  # prawy brzeg listu w tylnej dłoni; przy gnieceniu obie dłonie się schodzą
+            lc = (hx + 0.72 * LW * (1 - gn), hy + 0.36 * LH * (1 - gn) - 4 * gn)
+            o = ease(pr(t, t_pusc + 0.06, t_chw - t_pusc - 0.06))
+            c = (lerp(c[0], lc[0], o), lerp(c[1], lc[1], o))
+        c = (c[0] + 2 * drzy * math.sin(t * 61), c[1] + 2 * drzy * math.sin(t * 47))
+        return nie_przy_barku(s_, w_zasiegu(s_, c))
+
+    s = K.lalka(st, t, "Warren", "wb_warren3", L64_W_X, B64_W_H, flip=1, wejscie=False, przod=w_przod, tyl=w_tyl,
+                lean=4 * ease(pr(t, t_oko0, 0.3)) * (1 - ease(pr(t, t_ma, 0.3))) + 2 * drzy * math.sin(t * 39),
+                hop=3 * _bump(t, t_md, 0.12))
+    brwi_gniew(st, s, gniew)
+    rumieniec(st, s, ease(pr(t, t_ma + 0.02, 0.6)))
+    if s is not None and t_oko1 - 0.05 <= t < t_ma + 0.1:  # przez szczelinę: wielkie oko, drugie zmrużone
+        ox, oy = oko(s)
+        zrenica = 2.2 * math.sin((t - t_oko1) * 9)
+        st.put(Z0.prop("kulka"), ox, oy, s["p"], h=11, anchor=(0.5, 0.5), tint=(0.97, 0.96, 0.93), shadow=None, z=0.045)
+        st.put(Z0.prop("kulka"), ox + zrenica, oy + 0.5, s["p"], h=5.5, anchor=(0.5, 0.5), tint=(0.12, 0.1, 0.1), shadow=None, z=0.046)
+        zx, zy = s["punkt"](137, 124)
+        st.put(Z0.prop("kulka"), zx, zy, s["p"], h=15 * s["sc"] * 1.6, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.02)  # zmrużone
+    mrug(st, s, t, t_ma + 0.45)
+    para_z_uszu(st, s, t, t_md, puls=(lambda t_: czajnik_puls(t_, t_g) if t_ >= t_g else 1.0), k=1.0)
+
+    kop_h = WS_KOP_W * J.KOPERTA_BH[1] / J.KOPERTA_BH[0]
+    if s is not None:
+        # koperta w przedniej dłoni, otworem w dół; puszczona spada za dolną krawędź kadru
+        if t < t_kop:
+            rzecz(st, t, "koperta", J.koperta_bh(), s, kop_h, chwyt=(0.12, 0.5), z=0.08, rot=96)
+        elif t < t_kop + 0.6:
+            g = (t - t_kop) / 0.6
+            hx, hy = s["punkt"](262, 200)
+            st.put(J.koperta_bh(), hx + 6 - 40 * g, hy + kop_h * 0.5 + 700 * g * g, s["p"], h=kop_h, anchor=(0.12, 0.5), rot=96 + 200 * g, z=0.06,
+                   shadow=None)
+        # moneta: wyskakuje z koperty, w dłoni do oka, wypada z ręki za dolną krawędź kadru
+        if t < t_lap:
+            g = pr(t, t_wyp0, t_wyp1 - t_wyp0)
+            kx, ky = s["punkt"](262, 200)
+            kx, ky = kx + 4, ky + 0.85 * WS_KOP_W
+            px_, py_ = s["przod"]["dlon"]
+            cx_, cy_ = px_ - (CHW[0] - 0.5) * DL_H, py_ - (CHW[1] - 0.5) * DL_H
+            if g > 0:
+                sk = lerp(0.5, 1.0, back(g, 1.6))
+                st.put(J.moneta_wielka(True), lerp(kx, cx_, ease_out(pr(t, t_wyp0, t_lap - t_wyp0))), lerp(ky, cy_, pr(t, t_wyp0, t_lap - t_wyp0) ** 2), s["p"],
+                       h=DL_H * sk, anchor=(0.5, 0.5), rot=-90 * (1 - g), z=0.07, shadow=None)
+        elif t < t_pusc:
+            rzecz(st, t, "moneta", J.moneta_wielka(True), s, DL_H, chwyt=CHW, z=0.09, sx=1)
+        elif t < t_pusc + 0.6:
+            g = (t - t_pusc) / 0.6
+            nx, ny = s["punkt"](290, 290)
+            cx0, cy0 = nx - (CHW[0] - 0.5) * DL_H, ny - (CHW[1] - 0.5) * DL_H
+            st.put(J.moneta_wielka(True), cx0 - 20 * g, cy0 + 800 * g * g, s["p"], h=DL_H, anchor=(0.5, 0.5), rot=-140 * g, z=0.07, shadow=None)
+    # list w tylnej dłoni: zwisa → przed piersią → zgnieciony oburącz w kulkę
+    if t < t_gn1:
+        sz = lerp(1.0, 0.28, gn)
+        rot = lerp(-8, 0, ease(pr(t, t_pod0, t_pod1 - t_pod0))) + 12 * gn * math.sin(t * 50)
+        rzecz_przed(st, t, "list", J.list_bh(), s, LH * sz, p_r + 0.003, chwyt=(lerp(0.1, 0.5, gn), lerp(0.08, 0.5, gn)), rot=rot,
+                    reka="tyl", napis=True, sy=lerp(1.0, 0.85, gn))
+    else:
+        sc_ = 1 - 0.14 * abs(math.sin((t - t_gn1) * 14)) * (1 - pr(t, t_gn1, 0.8))
+        rzecz_przed(st, t, "list", J.kulka_listu(), s, 34 * sc_, p_r + 0.003, chwyt=(0.5, 0.5), rot=8 * math.sin(t * 9), reka="tyl")
+    koniec(st, w, t, extra=(1.02, 1.0, 0.98))
