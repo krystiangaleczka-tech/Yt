@@ -298,6 +298,18 @@ Błędów: 0.
 - wyjście: beczka pełna, Warren wraca z pustym wiadrem
 - OK
 
+## 60. munger — skok: wiadro z beczki przechodzi w kubełek z lodem przy stoliku (przedmiot); wejście przez drzwi restauracji
+
+- wejście: Warren przy stoliku, Munger podchodzi
+- wyjście: niedopałek zgaszony w popielniczce
+- OK
+
+## 61. wspaniale — ciąg
+
+- wejście: Warren i Munger przy stoliku
+- wyjście: Munger z tabliczką „NO.”, pudełko czekoladek na stole
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

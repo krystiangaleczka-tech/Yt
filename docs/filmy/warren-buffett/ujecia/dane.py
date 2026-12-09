@@ -595,6 +595,7 @@ WEJSCIA_W_UJECIU = {
  "mlyn_traci": ["Warren"],  # wchodzi z workiem w otwarte drzwi ubezpieczalni i znika w sieni
  "float": ["Warren"],  # staje w progu za otwierającym się skrzydłem drzwi biura i wchodzi
  "beczka": ["Warren"],  # wybiega z wiadrem drzwiami do sieni i wraca tą samą drogą
+ "munger": ["Munger"],  # staje w progu restauracji za otwierającym się skrzydłem drzwi i idzie do stolika
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "zostal": ["Warren W5 (z uchylonych drzwi)"],

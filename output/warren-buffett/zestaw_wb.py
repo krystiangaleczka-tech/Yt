@@ -10183,3 +10183,286 @@ def wiadro_ub(pelne=False):
     else:
         parts.append((ell(45, 40, 36, 6), (70, 72, 76)))
     return Sprite(stack(90, 110, parts, seed=1346 + pelne), f"wiadro-ub-{pelne}", rim=1, clean=False, pad=0, crop=False)
+
+
+# ---------- restauracja w Omaha wieczorem (munger, wspaniale) ----------
+# Księga: miejsce „firmy” — stolik w restauracji w Omaha wieczorem. Paleta: bordo ścian ze złotym adamaszkiem, ciemny
+# orzech boazerii, mosiądz kinkietów, biel obrusu, czerwone szkło świecy, srebro kubełka; za drzwiami granat wieczoru.
+RE_BORDO = (104, 30, 40)
+RE_ZLOTO = (200, 160, 88)
+RE_ORZECH = (78, 50, 34)
+RE_OBRUS = (244, 240, 230)
+RE_SREBRO = (196, 200, 204)
+RE_GRANAT = (36, 44, 82)
+RE_X0, RE_Y0 = -360, -240  # lewy górny róg ściany w świecie (arkusz 2000 × 940, 1 px = 1 px kadru)
+RE_DRZWI = (90, 300, 250, 700)  # otwór drzwi na ulicę: x0, y0, x1, y1
+RE_OBRAZ = (560, 130, 760, 290)  # obraz w złotej ramie nad stolikiem
+RE_KINKIETY = (420, 900)  # x kinkietów (klosz na y 250)
+RE_KINKIET_Y = 250
+RE_BOAZERIA_Y = 430  # górna krawędź boazerii (listwa)
+RE_STOL = (280, 172)  # stolik dla dwojga: szerokość, wysokość arkusza (blat na górze, na y 12) — blat na wysokości łokci siedzących
+RE_STOL_BLAT = 12
+RE_KRZ = (220, 400, 224)  # krzesło od frontu (jak krzesła rozmów w Chicago): szerokość, wysokość arkusza, siedzisko (y)
+RE_KUBELEK = (90, 130)  # kubełek z lodem: arkusz (dno na dole, szyjka butelki u góry)
+RE_STOJAK = (80, 200)  # mosiężny trójnóg kubełka: pierścień na y 6
+
+
+@lru_cache(None)
+def re_sciana():
+    """Ściana restauracji (2000 × 940): bordo ze złotym adamaszkiem, orzechowy gzyms ze złotą linią, orzechowa boazeria
+    z płycinami pod listwą; z lewej otwór drzwi na ulicę (wycięty) w orzechowej opasce; nad stolikiem obraz w złotej ramie
+    (wieczorna prerii z rzeką); dwa mosiężne kinkiety z kloszami."""
+    w, h = 2000, 940
+    U = lambda x: x - RE_X0  # noqa: E731
+    V = lambda y: y - RE_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), RE_BORDO, dict(edge=0, shade=0.08, contrast=0.25)),
+             (rect(0, V(-70), w, V(10)), RE_ORZECH, dict(edge=2, shade=0.1)), (rect(0, V(10), w, V(16)), RE_ZLOTO, dict(edge=1)),
+             (rect(0, V(RE_BOAZERIA_Y), w, h), RE_ORZECH, dict(edge=0, shade=0.08)),
+             (rect(0, V(RE_BOAZERIA_Y - 10), w, V(RE_BOAZERIA_Y + 6)), _shade(RE_ORZECH, 1.25), dict(edge=2)),
+             (rect(0, V(RE_BOAZERIA_Y + 6), w, V(RE_BOAZERIA_Y + 10)), RE_ZLOTO, dict(edge=0))]
+    for x in range(-340, 1640, 170):  # płyciny boazerii
+        parts.append((rect(U(x + 18), V(RE_BOAZERIA_Y + 36), U(x + 152), V(650)), _shade(RE_ORZECH, 1.12), dict(edge=2)))
+    d0, e0, d1, e1 = RE_DRZWI
+    parts += [(rect(U(d0 - 22), V(e0 - 30), U(d1 + 22), V(e1)), _shade(RE_ORZECH, 0.9), dict(edge=2)),
+              (rect(U(d0 - 34), V(e0 - 44), U(d1 + 34), V(e0 - 26)), _shade(RE_ORZECH, 1.2), dict(edge=2))]
+    o0, p0, o1, p1 = RE_OBRAZ
+    parts += [(rect(U(o0 - 16), V(p0 - 16), U(o1 + 16), V(p1 + 16)), RE_ZLOTO, dict(edge=2, shade=0.15)),
+              (rect(U(o0), V(p0), U(o1), V(p1)), (232, 170, 110), dict(edge=0)),  # niebo o zachodzie
+              (poly([(U(o0), V(p1 - 50)), (U(o0 + 60), V(p1 - 74)), (U(o0 + 130), V(p1 - 58)), (U(o1), V(p1 - 80)), (U(o1), V(p1)), (U(o0), V(p1))]),
+               (112, 104, 62)),  # preria
+              (poly([(U(o0 + 70), V(p1)), (U(o0 + 110), V(p1 - 40)), (U(o0 + 128), V(p1 - 40)), (U(o0 + 120), V(p1))]), (150, 176, 186)),  # rzeka
+              (ell(U(o1 - 50), V(p0 + 50), 22, 22), (246, 214, 140))]  # słońce
+    for x in RE_KINKIETY:  # kinkiety: mosiężna rozeta i ramię, plisowany klosz
+        y = RE_KINKIET_Y
+        parts += [(ell(U(x), V(y + 70), 12, 16), RE_ZLOTO, dict(edge=1)), (_band((U(x), V(y + 66)), (U(x), V(y + 22)), 6), RE_ZLOTO),
+                  (poly([(U(x - 26), V(y + 26)), (U(x - 16), V(y - 14)), (U(x + 16), V(y - 14)), (U(x + 26), V(y + 26))]), (246, 222, 176),
+                   dict(edge=1, kind="gladki"))]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        zl = RE_ZLOTO + (64,)
+        for j, y in enumerate(range(V(40), V(RE_BOAZERIA_Y - 30), 120)):  # adamaszek: romby z liliami, rząd co drugi przesunięty
+            for x in range(-60 + 60 * (j % 2), w + 60, 120):
+                d.polygon([(x, y - 34), (x + 20, y), (x, y + 34), (x - 20, y)], outline=zl, width=3)
+                d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=zl)
+                for s in (-1, 1):
+                    d.arc([x + s * 18 - 14, y - 26, x + s * 18 + 14, y + 2], 0, 360, fill=RE_ZLOTO + (40,), width=2)
+        for x in RE_KINKIETY:  # plisy klosza
+            for k in range(-2, 3):
+                d.line([(U(x + 8 * k), V(RE_KINKIET_Y - 12)), (U(x + 11 * k), V(RE_KINKIET_Y + 24))], fill=(200, 170, 120, 120), width=2)
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1360, detale=detale)
+    a = np.asarray(im.getchannel("A")).copy()
+    a[V(e0):V(e1), U(d0):U(d1)] = 0  # otwór drzwi
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "re-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def re_ulica():
+    """Widok przez drzwi na wieczorną ulicę (200 × 420): granatowe niebo jaśniejące ku dołowi, naprzeciw ceglana kamienica
+    z dwoma żółtymi oknami, latarnia z kulą światła, chodnik."""
+    w, h = 200, 420
+    parts = [(rect(0, 0, w, h), RE_GRANAT, dict(edge=0, shade=0.2)), (rect(0, 220, w, h), (52, 60, 98), dict(edge=0)),
+             (rect(20, 60, w, 380), (96, 52, 46), dict(edge=2)), (rect(44, 110, 92, 176), (236, 196, 110), dict(edge=1)),
+             (rect(120, 110, 168, 176), (236, 196, 110), dict(edge=1)), (rect(44, 230, 92, 296), (70, 50, 52), dict(edge=1)),
+             (rect(120, 230, 168, 296), (236, 196, 110), dict(edge=1)), (rect(0, 380, w, h), (92, 92, 100), dict(edge=1)),
+             (rect(28, 120, 34, 400), (40, 40, 46), dict(edge=1)), (ell(31, 112, 14, 14), (252, 232, 170), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1361), "re-ulica", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def re_drzwi():
+    """Skrzydło drzwi od środka (160 × 400): orzech, duża szyba z granatem wieczoru i odbiciem, mosiężna płytka i klamka
+    po prawej (zawias po lewej)."""
+    w, h = RE_DRZWI[2] - RE_DRZWI[0], RE_DRZWI[3] - RE_DRZWI[1]
+    parts = [(rect(0, 0, w, h), RE_ORZECH, dict(edge=2, shade=0.1)), (rect(18, 20, w - 18, 250), (58, 70, 112), dict(kind="gladki", edge=2)),
+             (poly([(30, 36), (60, 36), (36, 140), (26, 140)]), (120, 134, 170), dict(kind="gladki")),  # odblask na szybie
+             (rect(18, 274, w - 18, h - 22), _shade(RE_ORZECH, 1.15), dict(edge=1)),
+             (rect(w - 34, 180, w - 14, 230), RE_ZLOTO, dict(edge=1)), (rect(w - 30, 210, w - 6, 218), RE_ZLOTO, dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1362), "re-drzwi", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def stolik_re():
+    """Stolik z boku (280 × 172): biały obrus z krótkim spadem (do y 44) i fałdami, blat na y 12; pod obrusem orzechowa kolumna
+    i krzyżowa stopa (pod stolikiem widać podłogę)."""
+    w, h = RE_STOL
+    b = RE_STOL_BLAT
+    d = 44  # dół spadu obrusa: krótki, spod niego widać uda siedzących
+    parts = [(rect(w / 2 - 14, d - 8, w / 2 + 14, h - 14), RE_ORZECH, dict(edge=2)),
+             (poly([(w / 2 - 96, h), (w / 2 - 60, h - 16), (w / 2 + 60, h - 16), (w / 2 + 96, h)]), RE_ORZECH, dict(edge=2)),
+             (ell(w / 2, b, w / 2 - 4, 12), _shade(RE_OBRUS, 0.92), dict(kind="gladki", edge=1)),
+             (poly([(4, b)] + [(4 + (w - 8) * u / 16, d + 6 * math.sin(u * math.pi / 2)) for u in range(17)] + [(w - 4, b)]), RE_OBRUS,
+              dict(kind="gladki", edge=2, shade=0.08))]
+    for x in (w * 0.18, w * 0.41, w * 0.62, w * 0.82):  # fałdy obrusa
+        parts.append((poly([(x - 3, b + 14), (x + 3, b + 14), (x + 7, d - 2), (x - 5, d - 2)]), _shade(RE_OBRUS, 0.86)))
+    return Sprite(stack(w, h, parts, seed=1363), "stolik-re", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def krzeslo_re():
+    """Krzesło restauracyjne od frontu (220 × 400): orzechowe słupki oparcia z gałkami, wygięta górna listwa, oparcie
+    i siedzisko (y 224) obite bordo z mosiężnymi ćwiekami, oskrzynia, cztery nogi — siedzisko widać po obu stronach lalki."""
+    w, h, s = RE_KRZ
+    c = _shade(RE_ORZECH, 1.12)
+    tap = _shade(RE_BORDO, 1.25)
+    parts = [(rect(18, 10, 38, s + 20), c, dict(edge=2)), (rect(182, 10, 202, s + 20), c, dict(edge=2)),
+             (ell(28, 10, 12, 10), c, dict(edge=1)), (ell(192, 10, 12, 10), c, dict(edge=1)),
+             (poly([(20, 30)] + [(20 + 180 * u / 10, 30 - 14 * math.sin(math.pi * u / 10)) for u in range(11)] + [(200, 52), (20, 52)]), c, dict(edge=2)),
+             (rect(38, 56, 182, 156), tap, dict(edge=2)),
+             (rect(8, s - 10, 212, s + 14), tap, dict(edge=2)), (rect(14, s + 14, 206, s + 30), c, dict(edge=2)),
+             (rect(20, s + 30, 38, h), c, dict(edge=1)), (rect(182, s + 30, 200, h), c, dict(edge=1)),
+             (rect(50, s + 30, 62, h - 6), _shade(c, 0.8), dict(edge=1)), (rect(158, s + 30, 170, h - 6), _shade(c, 0.8), dict(edge=1))]
+    for x in range(46, 180, 16):  # ćwieki obicia oparcia
+        parts.append((ell(x, 60, 3, 3), RE_ZLOTO))
+    return Sprite(stack(w, h, parts, seed=1364), "krzeslo-re", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kubelek_lod():
+    """Srebrny kubełek z lodem (90 × 130), ten sam kształt co ocynkowane wiadro z beczki: zwężony ku dołowi, dwa
+    pierścienie uszu, z lodu wystaje szyjka butelki w złotej folii."""
+    w, h = RE_KUBELEK
+    parts = [(rect(36, 0, 54, 40), (40, 70, 52), dict(edge=1)), (rect(34, 0, 56, 18), (214, 180, 90), dict(edge=1, kind="gladki")),
+             (poly([(8, 60), (82, 60), (72, 128), (18, 128)]), RE_SREBRO, dict(edge=2, kind="gladki", shade=0.2)),
+             (rect(6, 56, 84, 64), _shade(RE_SREBRO, 1.1), dict(edge=1)), (rect(14, 96, 76, 100), _shade(RE_SREBRO, 0.82)),
+             (lambda d, s: d.arc([0, 70 * s, 14 * s, 88 * s], 90, 270, fill=255, width=int(3 * s)), (150, 154, 160)),
+             (lambda d, s: d.arc([76 * s, 70 * s, 90 * s, 88 * s], 270, 90, fill=255, width=int(3 * s)), (150, 154, 160))]
+    for x, y in ((22, 52), (36, 48), (60, 50), (70, 54)):  # kostki lodu nad brzegiem
+        parts.append((rect(x - 7, y - 6, x + 7, y + 6), (226, 236, 242), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1365), "kubelek-lod", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def stojak_kubelka():
+    """Mosiężny trójnóg pod kubełek (80 × 200): pierścień u góry (y 6), trzy nogi rozchodzące się do podłogi."""
+    w, h = RE_STOJAK
+    parts = [(rect(4, 2, 76, 12), RE_ZLOTO, dict(edge=1)), (_band((10, 10), (2, 198), 5), RE_ZLOTO), (_band((70, 10), (78, 198), 5), RE_ZLOTO),
+             (_band((40, 10), (40, 198), 5), _shade(RE_ZLOTO, 0.85)), (rect(10, 120, 70, 126), _shade(RE_ZLOTO, 0.9), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1366), "stojak-kubelka", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def swieca_re():
+    """Świeca w czerwonym kulistym szkle z siatką (40 × 50); płomień i poświatę dokłada ujęcie."""
+    parts = [(ell(20, 30, 18, 18), (176, 34, 40), dict(edge=1, kind="gladki", shade=0.2)), (rect(8, 44, 32, 50), (60, 20, 24), dict(edge=1)),
+             (ell(20, 14, 12, 4), (120, 24, 30))]
+    im = stack(40, 50, parts, seed=1367)
+    d = ImageDraw.Draw(im)
+    for k in range(-3, 4):  # siatka na szkle
+        d.line([(20 + 5 * k - 4, 14), (20 + 6 * k + 4, 46)], fill=(90, 20, 24, 150), width=1)
+    for y in (22, 30, 38):
+        d.line([(4, y), (36, y)], fill=(90, 20, 24, 110), width=1)
+    return Sprite(im, "swieca-re", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def popielniczka_re():
+    """Szklana popielniczka (90 × 28): gruba okrągła misa z rowkami na cygaro, zielonkawe szkło."""
+    c = (190, 210, 206)
+    parts = [(ell(45, 17, 42, 10), c, dict(edge=1, kind="gladki")), (ell(45, 14, 32, 6), _shade(c, 0.72), dict(kind="gladki")),
+             (rect(6, 8, 16, 14), _shade(c, 0.85), dict(edge=1)), (rect(74, 8, 84, 14), _shade(c, 0.85), dict(edge=1)),
+             (rect(14, 20, 76, 28), _shade(c, 0.9), dict(edge=1))]
+    return Sprite(stack(90, 28, parts, seed=1368), "popielniczka-re", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def taca_re(pusta=False):
+    """Srebrna taca kelnera (150 × 90): krążek tacy na dole (y 80), na nim dwa kieliszki wina i karafka; pusta=True —
+    sama taca (pudełko czekoladek stawia na niej ujęcie)."""
+    if pusta:
+        return Sprite(stack(150, 90, [(ell(75, 82, 72, 8), RE_SREBRO, dict(edge=1, kind="gladki"))], seed=1371), "taca-re-pusta", rim=1, clean=False,
+                      pad=0, crop=False)
+    parts = [(ell(75, 82, 72, 8), RE_SREBRO, dict(edge=1, kind="gladki")),
+             (poly([(30, 30), (50, 30), (46, 52), (34, 52)]), (220, 228, 232), dict(edge=1, kind="gladki")), (rect(39, 52, 41, 76), (200, 206, 210)),
+             (poly([(30, 40), (50, 40), (46, 52), (34, 52)]), (150, 30, 44)),
+             (poly([(96, 30), (116, 30), (112, 52), (100, 52)]), (220, 228, 232), dict(edge=1, kind="gladki")), (rect(105, 52, 107, 76), (200, 206, 210)),
+             (poly([(96, 40), (116, 40), (112, 52), (100, 52)]), (150, 30, 44)),
+             (rect(68, 6, 78, 30), (210, 220, 224), dict(edge=1, kind="gladki")), (ell(73, 54, 16, 22), (150, 30, 44), dict(edge=1))]
+    return Sprite(stack(150, 90, parts, seed=1369), "taca-re", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def lupa(oko=False):
+    """Lupa (150 × 76): ciemny drewniany trzonek z lewej, mosiężna obręcz (środek 108, 38, promień 34) z bladoniebieskim
+    szkłem; oko=True — w szkle wielkie powiększone oko (białko, piwna tęczówka, źrenica, rzęsy)."""
+    parts = [(_band((4, 40), (70, 39), 12), (70, 44, 32)), (rect(66, 32, 76, 46), RE_ZLOTO, dict(edge=1)),
+             (ell(108, 38, 36, 36), RE_ZLOTO, dict(edge=1)), (ell(108, 38, 30, 30), (206, 226, 236), dict(kind="gladki"))]
+    if oko:
+        parts += [(ell(108, 40, 26, 16), (250, 248, 242), dict(kind="gladki", edge=1)), (ell(110, 40, 12, 12), (128, 92, 50)),
+                  (ell(110, 40, 6, 6), (20, 16, 14)), (ell(106, 35, 3, 3), (255, 255, 255))]
+    im = stack(150, 76, parts, seed=1370 + oko)
+    d = ImageDraw.Draw(im)
+    d.arc([86, 20, 130, 46], 200, 340, fill=(255, 255, 255, 170), width=2)  # odblask
+    if oko:
+        for k in range(-2, 3):
+            d.line([(108 + 9 * k, 25), (108 + 11 * k, 19)], fill=(30, 24, 20, 230), width=2)
+    return Sprite(im, f"lupa-{oko}", rim=1, clean=False, pad=0, crop=False)
+
+
+LUPA_TRZONEK = (14 / 150, 40 / 76)  # chwyt lupy w ułamkach arkusza
+LUPA_SZKLO = (108, 38)
+
+
+LALKI.update({
+    # Charlie Munger ok. 1970: wyższy i szczuplejszy od Warrena, ciemne zaczesane włosy z siwizną, okulary w grubych oprawkach,
+    # brązowy garnitur (inny niż stalowy Warrena), bordowy krawat
+    "wb_munger": dict(fryzura="zaczesane", wlosy=(70, 62, 58), skronie=(176, 172, 168), okulary_duze=True, stroj="garnitur",
+                      gora=(132, 100, 70), dol=(132, 100, 70), koszula=(244, 240, 230), krawat=(120, 34, 44), buty=(34, 26, 22), szer=0.92,
+                      ziarno="munger"),
+    # kelner: biała marynarka, czarne spodnie, czarna mucha
+    "wb_kelner": dict(fryzura="zaczesane", wlosy=(40, 32, 28), stroj="garnitur", gora=(240, 236, 226), dol=(32, 30, 34), koszula=(250, 248, 242),
+                      krawat=None, mucha=(24, 22, 26), buty=(22, 20, 20), szer=0.94, ziarno="kelner"),
+})
+
+
+# pudełko czekoladek (wspaniale → sees, czekoladki, przekazanie): białe pudełko z czerwoną wstążką, bez logo
+PUD = (160, 80, 34)  # arkusz dna: szerokość, wysokość, górna krawędź przedniej ścianki (nad nią wierzch, od y 10)
+PUD_W = 70  # szerokość pudełka w kadrze na stoliku
+PUD_KREM = (246, 242, 232)
+PUD_WSTAZKA = (186, 36, 44)
+
+
+@lru_cache(None)
+def pudelko_dno(otwarte=False):
+    """Pudełko czekoladek widziane z boku i lekko z góry (160 × 80): przednia ścianka (y 34–80) kremowa z pionowym pasem
+    czerwonej wstążki; otwarte — na wierzchu (y 10–34) brązowe wnętrze z rzędem pralinek w złotych papilotkach."""
+    w, h, f = PUD
+    parts = [(rect(2, f, w - 2, h - 2), PUD_KREM, dict(edge=2, kind="gladki", shade=0.12)),
+             (rect(w / 2 - 9, f, w / 2 + 9, h - 2), PUD_WSTAZKA, dict(edge=1))]
+    if otwarte:
+        parts += [(poly([(10, 10), (w - 10, 10), (w - 2, f), (2, f)]), (74, 44, 32), dict(edge=1))]
+        for i in range(6):  # pralinki: ciemne i mleczne na przemian, w papilotkach
+            x = 22 + i * 23
+            parts += [(ell(x, f - 6, 11, 6), (206, 166, 84), dict(edge=1)),
+                      (ell(x, f - 10, 9, 8), (64, 36, 26) if i % 2 == 0 else (138, 92, 58), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1372 + otwarte), f"pudelko-dno-{otwarte}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def pudelko_wieko(wnetrze=False):
+    """Wieko pudełka (160 × 34): z zewnątrz kremowe z czerwoną wstążką i kokardą; od środka wyłożone złotym papierem."""
+    w, h = PUD[0], PUD[2] - 2
+    if wnetrze:
+        parts = [(rect(2, 2, w - 2, h - 2), (214, 180, 100), dict(edge=2, kind="gladki", shade=0.15)), (rect(10, 8, w - 10, h - 8), (232, 206, 140))]
+    else:
+        parts = [(poly([(10, 4), (w - 10, 4), (w - 2, h - 2), (2, h - 2)]), PUD_KREM, dict(edge=2, kind="gladki", shade=0.1)),
+                 (poly([(w / 2 - 9, 4), (w / 2 + 9, 4), (w / 2 + 11, h - 2), (w / 2 - 11, h - 2)]), PUD_WSTAZKA, dict(edge=1)),
+                 (ell(w / 2 - 14, 12, 14, 8), PUD_WSTAZKA, dict(edge=1)), (ell(w / 2 + 14, 12, 14, 8), PUD_WSTAZKA, dict(edge=1)),
+                 (ell(w / 2, 13, 6, 6), _shade(PUD_WSTAZKA, 0.8), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1374 + wnetrze), f"pudelko-wieko-{wnetrze}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def tabliczka_no():
+    """Tabliczka Mungera „NO.” (130 × 190): biała karta z czarną ramką i grubym napisem, drewniany trzonek (chwyt u dołu)."""
+    w, h = 130, 190
+    f = ImageFont.truetype(FONT_PL, 2 * 56, index=PL_IDX)  # noqa: F841
+    parts = [(rect(w / 2 - 7, 96, w / 2 + 7, h), (150, 112, 74), dict(edge=2)), (rect(2, 2, w - 2, 104), (36, 32, 30), dict(kind="gladki", edge=2)),
+             (rect(9, 9, w - 9, 97), (248, 246, 240), dict(kind="gladki")), (glyphs("NO.", 56, FONT_PL, PL_IDX, (w / 2, 54), "mm"), (30, 26, 24))]
+    return Sprite(stack(w, h, parts, seed=1376), "tabliczka-no", rim=2, clean=False, pad=0, crop=False)
+
+
+TABL_NO_CHWYT = (0.5, 170 / 190)

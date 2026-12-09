@@ -484,3 +484,329 @@ def s_beczka(st, w, t, T):
                 st.put(J.moneta(j % 3 == 0), UI_RANT[0] + (j - 5.5) * 13, UI_RANT[1] - 4 - 110 * 4 * f_ * (1 - f_), P_UI_BECZKA + 0.001, h=21,
                        anchor=(0.5, 0.5), sx=math.cos(t * 30 + j), shadow=None)
     koniec(st, w, t, extra=UI_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: restauracja w Omaha wieczorem (munger, wspaniale)
+from papier import noise  # noqa: E402,F401
+from scena import P_RE, P_RE_PROG, P_RE_ULICA, RE_KUBELEK_X, re_sc, re_swieca  # noqa: E402,F401
+from ujecia_a import Z0, nitka_dymu  # noqa: E402
+
+RE_SWIATLO = (1.06, 0.97, 0.86)  # wieczór: ciepłe światło kinkietów i świecy
+RE_STOL_X = 670
+RE_BLAT_Y = STOPY - J.RE_STOL[1] + J.RE_STOL_BLAT  # linia blatu (rzeczy na obrusie)
+RE_W_X, RE_M_X = 816, 526  # Warren siedzi z prawej (przodem w lewo), Munger z lewej (przodem w prawo)
+RE_W_H, RE_M_H = 300, 314
+RE_KRZ_H = 250
+RE_SIEDZ_Y = STOPY - RE_KRZ_H + J.RE_KRZ[2] * RE_KRZ_H / J.RE_KRZ[1]
+RE_DRZWI_X = (J.RE_DRZWI[0] + J.RE_DRZWI[2]) / 2
+RE_POPIEL_X = 604  # popielniczka bliżej Mungera
+RE_SWIECA_X = 684
+RE_LUPA_X = 764  # lupa odłożona na obrus przy dłoni Warrena
+RE_NIEDOP = (474, 671)  # niedopałek na podłodze pod stolikiem (pod lupą, kiedy Warren leży)
+NIEDOP_H = 10
+NIEDOP_DL = 60 * NIEDOP_H / 16  # długość niedopałka w kadrze
+KAM_RE_A = (640, 360, 1.0)
+KAM_RE_B = (672, 450, 1.7)
+KAM_RE_C = (690, 566, 2.2)
+KAM_RE_D = (672, 486, 1.9)
+
+
+def restauracja(st, t, w, drzwi_k=0.0, popielniczka=True):
+    """Restauracja i stolik: tło (scena.re_sc), dwa krzesła naprzeciw siebie, stolik z obrusem przed lalkami, na obrusie
+    świeca w czerwonym szkle i szklana popielniczka. Zwraca rząd stolika."""
+    re_sc(st, t, w, drzwi_k=drzwi_k)
+    u = K.uk(st, t)
+    p_s = rzad(st, t, "stolik", P.lalki + 0.015)
+    for kto, x in (("Mungera", RE_M_X), ("Warrena", RE_W_X)):
+        u.put(f"krzesło {kto}", J.krzeslo_re(), x, STOPY, P.lalki - 0.004, "mebel", h=RE_KRZ_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    u.put("stolik", J.stolik_re(), RE_STOL_X, STOPY, u.p(p_s), "mebel", w=J.RE_STOL[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    re_swieca(st, t, RE_SWIECA_X, RE_BLAT_Y + 2, u.p(p_s) + 0.002)
+    if popielniczka:
+        u.put("popielniczka", J.popielniczka_re(), RE_POPIEL_X, RE_BLAT_Y + 3, u.p(p_s) + 0.002, "rzecz", w=64, anchor=(0.5, 1.0),
+              shadow=(2, 3, 3, 0.3))
+    return p_s
+
+
+def kelner(st, t, x, flip=1, krok=True):
+    """Kelner w białej marynarce za stolikami: tacę z kieliszkami niesie wysoko na dłoni."""
+    s = K.lalka(st, t, "kelner", "wb_kelner", x, 296, rzad=rzad(st, t, "za stolikiem", P.lalki - 0.012), flip=flip, wejscie=False,
+                hop=6 if krok else 0, lean=3 * flip, przod=lambda s_: w_zasiegu(s_, s_["punkt"](240, 70)),
+                tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, -8 * math.sin(t * 9), "tyl"))
+    rzecz(st, t, "taca", J.taca_re(), s, 54, chwyt=(0.5, 0.95), z=0.05)
+    return s
+
+
+def koniec_niedopalka(wx, wy, rot, flip=-1):
+    """Tlący się koniec niedopałka trzymanego w ustach (wargi wx, wy; obrót rot; zwrócony w stronę flip)."""
+    r = math.radians(rot)
+    return wx + flip * NIEDOP_DL * 0.95 * math.cos(r), wy + flip * NIEDOP_DL * 0.95 * math.sin(r)
+
+
+def s_munger(st, w, t, T):
+    """ZWROT · Munger. Skok (biuro z beczką → restauracja w Omaha wieczorem): wiadro z beczki przechodzi w srebrny kubełek
+    z lodem na trójnogu (to samo miejsce w kadrze) · od 1. klatki świeca w czerwonym szkle migocze, z prawej przechodzi
+    kelner z tacą, Warren W4 czeka przy stoliku, drzwi z lewej się otwierają i wchodzi nimi Munger · »Charlie« CIĘCIE
+    na stolik: Munger siada naprzeciw Warrena, podpis „Charlie Munger” · »pushed« Munger pochyla się nad stołem i dźga
+    palcem powietrze przed Warrenem, Warren cofa się na oparcie, po czym nurkuje pod stolik · »stop« CIĘCIE pod stolik:
+    Warren leży pod stolikiem i wypatruje przez lupę niedopałków, w szkle wielkie oko; trafia jeden, podnosi go i wynurza
+    się z nim w ustach · »cigar« CIĘCIE: przy stoliku Warren odkłada lupę i pochyla się z niedopałkiem do świecy, żeby go
+    odpalić — Munger wyjmuje mu niedopałek z ust i gasi go w popielniczce, kręcąc; żar gaśnie, ostatnia smużka; Warren
+    patrzy na popielniczkę żałośnie."""
+    k = "munger"
+    t_ch, t_pu, t_st, t_hu, t_ci = (sl(k, s_) for s_ in ("Charlie", "pushed", "stop", "hunting", "cigar"))
+    plany(st, t, k, (None, *KAM_RE_A), (t_ch, *KAM_RE_B), (t_st, *KAM_RE_C), (t_ci, *KAM_RE_D))
+    t_wej, t_dojdzie = 0.42, t_ch - 0.02
+    p_s = restauracja(st, t, w, drzwi_k=ease(pr(t, 0.0, 0.4)) * (1 - ease(pr(t, 0.95, 0.4))))
+    podpis(w, t, "Charlie Munger", 330, 120, t_ch + 0.05, 1.9)
+
+    # kelner: od 1. klatki przechodzi za stolikiem w prawo, z tacą wysoko
+    xk = lerp(1010, 1500, pr(t, 0.0, 1.5))
+    if xk < 1420:
+        kelner(st, t, xk)
+
+    # Warren: czeka · »pushed« cofa się na oparcie · nurkuje pod stolik (jeszcze w planie stolika) · pod stolikiem lupa,
+    # trafia niedopałek, podnosi go · wynurza się z niedopałkiem w ustach · »cigar« pochyla się do świecy · niedopałek
+    # mu zabrano: zostaje chwilę pochylony, potem siada żałośnie
+    cofa = _plateau(t, t_pu, t_st - 0.34 - t_pu, 0.15)
+    szuka = _plateau(t, t_st - 0.34, t_ci - 0.12 - (t_st - 0.34), 0.3)
+    prost = ease(pr(t, t_ci - 0.38, 0.4))
+    t_trafia = t_hu + 0.12
+    skan = math.sin((t - t_st) * 7.5) * (1 - ease(pr(t, t_trafia - 0.1, 0.15)))
+    t_podnosi = t_trafia + 0.25
+    t_bierze, t_gasi = t_ci + 0.48, t_ci + 0.74
+    do_swiecy = ease(pr(t, t_ci + 0.02, 0.25)) * (1 - ease(pr(t, t_bierze + 0.25, 0.4)))
+    zal = ease(pr(t, t_gasi + 0.1, 0.4))
+    pykniecie = _plateau(t, t_ci + 0.27, 0.22, 0.06)  # zaciąga się przy płomieniu: żar rozbłyska
+
+    def w_przod(s_):  # dłoń z lupą; po wynurzeniu spoczywa na obrusie przy lupie
+        sp = (RE_LUPA_X + 10, RE_BLAT_Y - 6)
+        if szuka > 0.01 and t < t_ci:
+            oko = s_["punkt"](150, 124)
+            c = (oko[0] - 48 + 22 * skan, oko[1] + 26)
+            g = min(1.0, szuka * 1.4)
+            return nie_przy_barku(s_, w_zasiegu(s_, (lerp(sp[0], c[0], g), lerp(sp[1], c[1], g))))
+        return nie_przy_barku(s_, w_zasiegu(s_, sp))
+
+    def w_tyl(s_):  # dłoń po niedopałek i do ust
+        sp = K.U.Uklad.dlon_z_kata(s_, 6, "tyl")
+        if t < t_trafia:
+            return sp
+        c0 = (RE_NIEDOP[0] + 6, RE_NIEDOP[1] - 4)
+        if t < t_podnosi:
+            g = ease(min(1.0, (t - t_trafia) / 0.15))
+            return w_zasiegu(s_, (lerp(sp[0], c0[0], g), lerp(sp[1], c0[1], g)), "tyl")
+        warga = s_["punkt"](196, 166)
+        f = ease(pr(t, t_podnosi, t_ci - 0.05 - t_podnosi))
+        g = 1 - ease(pr(t, t_ci + 0.02, 0.25))
+        c = (lerp(c0[0], warga[0] - 6, f), lerp(c0[1], warga[1] + 4, f))
+        return w_zasiegu(s_, (lerp(sp[0], c[0], g), lerp(sp[1], c[1], g)), "tyl")
+
+    w_lean = -(64 * szuka * (1 - prost) + 22 * do_swiecy + 6 * zal - 10 * cofa)  # zwrócony w lewo: w przód to obrót w lewo
+    sw = K.lalka(st, t, "Warren", "wb_warren4", RE_W_X, RE_W_H, y=K.y_siedzi("wb_warren4", RE_W_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=-1, wejscie=False, lean=w_lean, przod=w_przod, tyl=w_tyl)
+    warga = sw["punkt"](196, 166)
+    mrug(st, sw, t, 0.7)
+    mrug(st, sw, t, t_pu + 0.6)
+    if t_trafia < t < t_ci:
+        brwi(st, sw, t, ease(pr(t, t_trafia, 0.12)))
+    if t_bierze < t < t_gasi + 0.2:
+        brwi(st, sw, t, 1.0)
+    if szuka > 0.01 and t < t_ci:  # lupa: w szkle wielkie oko, kiedy zagląda; po wynurzeniu leży na obrusie
+        rzecz(st, t, "lupa", J.lupa(szuka > 0.6), sw, 44, chwyt=J.LUPA_TRZONEK, rot=-10, z=0.06)
+    elif t >= t_ci:
+        K.uk(st, t).put("lupa", J.lupa(), RE_LUPA_X, RE_BLAT_Y + 2, K.uk(st, t).p(p_s) + 0.002, "rzecz", h=30, anchor=(0.5, 0.9), sy=0.5,
+                        shadow=(2, 3, 3, 0.3))
+
+    # Munger: w progu → krok w salę → do krzesła; siada na »Charlie«; »pushed« pochyla się i dźga palcem; »cigar« sięga
+    # po niedopałek do ust Warrena (pochylonego nad świecą) i gasi go w popielniczce
+    pcha = _plateau(t, t_pu - 0.05, t_st - 0.3 - t_pu, 0.2)
+    dzga = 10 * math.sin((t - t_pu) * 26) * pcha
+    siega = ease(pr(t, t_ci + 0.2, t_bierze - t_ci - 0.2))
+    nad_pop = ease(pr(t, t_bierze, t_gasi - t_bierze))
+    wraca = ease(pr(t, t_gasi + 0.5, 0.4))
+    krec = math.sin((t - t_gasi) * 30) * _plateau(t, t_gasi, 0.5, 0.05)
+    m_lean = 4 * (t < t_dojdzie) + 10 * pcha + 16 * siega * (1 - nad_pop) + 8 * nad_pop * (1 - wraca)
+
+    def m_przod(s_):
+        sp = (s_["x"] + 60, RE_BLAT_Y - 6)
+        if pcha > 0:
+            c = (s_["x"] + 150 + dzga, RE_BLAT_Y - 70)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], pcha), lerp(sp[1], c[1], pcha)))
+        if t < t_ci + 0.2:
+            return w_zasiegu(s_, sp)
+        if t < t_bierze:
+            c = (warga[0] - 4, warga[1] + 3)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], siega), lerp(sp[1], c[1], siega)))
+        c0 = m_dlon_bierze[0] or warga
+        c1 = (RE_POPIEL_X + 8 * krec, RE_BLAT_Y - 8)
+        h = (lerp(c0[0], c1[0], nad_pop), lerp(c0[1], c1[1], nad_pop) - 30 * math.sin(math.pi * nad_pop))
+        return w_zasiegu(s_, (lerp(h[0], sp[0], wraca), lerp(h[1], sp[1], wraca)))
+
+    m_dlon_bierze = [None]
+    if t >= t_bierze:  # gdzie były usta Warrena w chwili wyjęcia (ręka rusza stamtąd)
+        m_dlon_bierze[0] = (warga[0] - 4, warga[1] + 3)
+    if t < t_wej:  # w progu: odsłania go otwierające się skrzydło
+        sm = K.lalka(st, t, "Munger", "wb_munger", RE_DRZWI_X - 14 + 18 * pr(t, 0.0, t_wej), RE_M_H, rzad=rzad(st, t, "próg restauracji", P_RE_PROG),
+                     flip=1, wejscie=False, hop=7, lean=4, przod=30, tyl=-10)
+    elif t < t_ch:
+        x0_, y0_, h0_ = _na_lalki_h(KAM_RE_A, RE_DRZWI_X + 4, STOPY, RE_M_H, P_RE_PROG)
+        f = pr(t, t_wej, t_dojdzie - t_wej)
+        sm = K.lalka(st, t, "Munger", "wb_munger", lerp(x0_, RE_M_X + 6, 1 - (1 - f) ** 1.3), RE_M_H * lerp(h0_ / RE_M_H, 1.0, f),
+                     y=lerp(y0_, STOPY, f), flip=1, wejscie=False, hop=7 * (f < 1), lean=4, przod=30 * math.sin(t * 9), tyl=-30 * math.sin(t * 9))
+    else:
+        sm = K.lalka(st, t, "Munger", "wb_munger", RE_M_X, RE_M_H, y=K.y_siedzi("wb_munger", RE_M_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                     flip=1, wejscie=False, lift=16 * (1 - ease(pr(t, t_ch, 0.2))), lean=m_lean, przod=m_przod,
+                     tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 40, RE_BLAT_Y - 4), "tyl"))
+    mrug(st, sm, t, 1.9)
+    mrug(st, sm, t, 3.6)
+
+    # niedopałek: na podłodze pod stolikiem · w dłoni Warrena · w ustach (przy świecy żar rozbłyska) · w dłoni Mungera ·
+    # zgnieciony w popielniczce, żar gaśnie
+    u = K.uk(st, t)
+    if t < t_podnosi:
+        u.put("niedopałek", J.niedopalek(), *RE_NIEDOP, P.lalki + 0.004, "rzecz", h=NIEDOP_H, anchor=(0.5, 0.9), rot=-6, shadow=(1, 2, 2, 0.4))
+        nitka_dymu(st, RE_NIEDOP[0] - 14, RE_NIEDOP[1] - 4, P.lalki + 0.004, t, dl=30)
+    elif t < t_ci + 0.02:
+        rzecz(st, t, "niedopałek", J.niedopalek(), sw, NIEDOP_H, chwyt=(0.3, 0.5), reka="tyl", rot=-10, z=0.05)
+    elif t < t_bierze:
+        rot = 6 + w_lean
+        u.put("niedopałek", J.niedopalek(), warga[0] + 2, warga[1] + 2, sw["p"] + 0.002, "rzecz", h=NIEDOP_H, anchor=(0.05, 0.5), sx=-1,
+              rot=rot, shadow=(1, 2, 2, 0.3))
+        tx, ty = koniec_niedopalka(warga[0] + 2, warga[1] + 2, rot)
+        zar = 0.5 + 0.5 * pykniecie
+        st.put(Z0.prop("kulka"), tx, ty, sw["p"] + 0.003, h=4 + 3 * pykniecie, anchor=(0.5, 0.5), tint=(1.0, 0.5 + 0.2 * zar, 0.2), alpha=zar,
+               shadow=None)
+        nitka_dymu(st, tx, ty - 3, sw["p"] + 0.003, t, k=0.6 + 0.4 * pykniecie, dl=36)
+    elif t < t_gasi:
+        rzecz(st, t, "niedopałek", J.niedopalek(), sm, NIEDOP_H, chwyt=(0.6, 0.5), rot=60 * nad_pop, z=0.05)
+        hx, hy = sm["przod"]["dlon"]
+        nitka_dymu(st, hx + 16, hy - 8, sm["p"] + 0.003, t, k=0.7, dl=30)
+    else:
+        u.put("niedopałek", J.niedopalek(), RE_POPIEL_X + 6, RE_BLAT_Y - 4, u.p(p_s) + 0.003, "rzecz",
+              h=NIEDOP_H * (1 - 0.25 * ease(pr(t, t_gasi, 0.4))), anchor=(0.5, 0.8), rot=80 + 10 * krec, shadow=None)
+        f = pr(t, t_gasi + 0.4, 1.2)
+        if f < 1:
+            nitka_dymu(st, RE_POPIEL_X + 4, RE_BLAT_Y - 10, u.p(p_s) + 0.004, t, k=1 - f, dl=40)
+    koniec(st, w, t, extra=RE_SWIATLO)
+
+
+PUD_X = 728  # pudełko czekoladek na obrusie (postawione przez kelnera)
+KAM_WS_A = (700, 430, 1.35)
+KAM_WS_B = (690, 500, 2.3)
+KAM_WS_C = (672, 470, 1.75)
+
+
+def pudelko(st, t, x, y, p, otw=0.0, nazwa="pudełko czekoladek"):
+    """Pudełko czekoladek stojące dnem na y: otw 0..1 — wieko unosi się na zawiasie z tyłu (do połowy kantem, potem
+    staje dęba wnętrzem do widza), odsłaniając rząd pralinek."""
+    u = K.uk(st, t)
+    sc = J.PUD_W / J.PUD[0]
+    u.put(nazwa, J.pudelko_dno(otw > 0.02), x, y, p, "rzecz", w=J.PUD_W, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    zawias = y - (J.PUD[1] - 10) * sc
+    if otw < 0.5:
+        sy = 1 - 2 * otw
+        if sy > 0.04:
+            st.put(J.pudelko_wieko(False), x, zawias, p + 0.0005, w=J.PUD_W, sy=sy, anchor=(0.5, 0.0), shadow=None)
+    else:
+        sy = (2 * otw - 1) * 1.3
+        if sy > 0.04:
+            st.put(J.pudelko_wieko(True), x, zawias, p - 0.0005, w=J.PUD_W, sy=sy, anchor=(0.5, 1.0), shadow=None)
+    return zawias
+
+
+def s_wspaniale(st, w, t, T):
+    """Ciąg „munger” (ten sam stolik): od 1. klatki świeca migocze, Warren siedzi struty nad popielniczką ze zgniecionym
+    niedopałkiem; z prawej wchodzi kelner z tacą, na tacy białe pudełko z czerwoną wstążką · »Instead« Munger unosi palec
+    jak nauczyciel · kelner pochyla się i stawia pudełko na obrusie przed Warrenem, odchodzi · »wonderful« CIĘCIE
+    (bliżej): Munger sięga przez stół i otwiera przed nim pudełko — rząd pralinek w złotych papilotkach · »fair« Warren
+    zagląda do pudełka i kiwa głową · po kwestii GAG (szerzej): ręka Warrena pełznie jeszcze do popielniczki
+    po niedopałek — Munger podnosi tabliczkę „NO.”; Warren zamiera i cofa rękę."""
+    k = "wspaniale"
+    t_in, t_wo, t_fa = sl(k, "Instead"), sl(k, "wonderful"), sl(k, "fair")
+    t_g = po_kw(k, 0.35)
+    plany(st, t, k, (None, *KAM_WS_A), (t_wo, *KAM_WS_B), (t_g - 0.05, *KAM_WS_C))
+    p_s = restauracja(st, t, w)
+    u = K.uk(st, t)
+
+    # kelner: wchodzi z prawej z pudełkiem na tacy, staje za krzesłem Warrena, pochyla się i stawia pudełko, odchodzi w prawo
+    t_stoi, t_poloz, t_odch = 0.95, 1.12, 1.32
+    x_stoi = 904
+    if t < t_odch:
+        xk = lerp(1336, x_stoi, ease_out(pr(t, 0.0, t_stoi)))
+        fl = -1
+    else:
+        xk = lerp(x_stoi, 1500, pr(t, t_odch, 1.3))
+        fl = 1
+    opusc = _plateau(t, t_stoi - 0.05, t_odch + 0.05 - (t_stoi - 0.05), 0.17)
+    pud_y = RE_BLAT_Y + 2
+    if xk < 1420:
+        def k_przod(s_):
+            g = s_["punkt"](240, 70)
+            return w_zasiegu(s_, (lerp(g[0], PUD_X, opusc), lerp(g[1], pud_y + 7, opusc)))
+        sk = K.lalka(st, t, "kelner", "wb_kelner", xk, 296, rzad=rzad(st, t, "za stolikiem", P.lalki - 0.012), flip=fl, wejscie=False,
+                     hop=6 * (t < t_stoi or t > t_odch), lean=-14 * opusc + 3 * fl * (1 - opusc), przod=k_przod,
+                     tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, -8 * math.sin(t * 9) * (1 - opusc), "tyl"))
+        rzecz(st, t, "taca", J.taca_re(True), sk, 54, chwyt=(0.5, 0.95), z=0.05)
+        if t < t_poloz:
+            hx, hy = sk["przod"]["dlon"]
+            pudelko(st, t, hx, hy - 7, (u.p(p_s) + 0.003) if opusc > 0.6 else sk["p"] + 0.006)
+    otw = ease(pr(t, t_wo + 0.2, 0.35))
+    if t >= t_poloz:
+        zawias = pudelko(st, t, PUD_X, pud_y, u.p(p_s) + 0.003, otw)
+    else:
+        zawias = pud_y - (J.PUD[1] - 10) * J.PUD_W / J.PUD[0]
+
+    # Munger: »Instead« palec w górę · »wonderful« sięga przez stół i unosi wieko · po kwestii podnosi tabliczkę „NO.”
+    palec = _plateau(t, t_in - 0.3, t_poloz - (t_in - 0.3), 0.2)
+    siega = _plateau(t, t_wo, 1.0, 0.2)
+    t_no = t_g + 0.28
+    tabl = back(pr(t, t_no, 0.25), 1.6)
+
+    def m_przod(s_):
+        sp = (s_["x"] + 60, RE_BLAT_Y - 6)
+        if palec > 0:
+            g = s_["punkt"](262, 120)
+            return w_zasiegu(s_, (lerp(sp[0], g[0], palec), lerp(sp[1], g[1] - 20 * math.sin((t - t_in) * 14) * (t > t_in), palec)))
+        if siega > 0:
+            c = (PUD_X - J.PUD_W * 0.35, lerp(zawias + 6, zawias - 24, otw))
+            return w_zasiegu(s_, (lerp(sp[0], c[0], siega), lerp(sp[1], c[1], siega)))
+        return w_zasiegu(s_, sp)
+
+    def m_tyl(s_):
+        sp = (s_["x"] + 40, RE_BLAT_Y - 4)
+        c = (s_["x"] + 26, 392)  # tabliczka nad głową
+        return w_zasiegu(s_, (lerp(sp[0], c[0], tabl), lerp(sp[1], c[1], tabl)), "tyl")
+
+    sm = K.lalka(st, t, "Munger", "wb_munger", RE_M_X, RE_M_H, y=K.y_siedzi("wb_munger", RE_M_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=1, wejscie=False, lean=4 * palec + 18 * siega - 3 * tabl, przod=m_przod, tyl=m_tyl)
+    if tabl > 0.02:
+        rzecz(st, t, "tabliczka „NO.”", J.tabliczka_no(), sm, 104, chwyt=J.TABL_NO_CHWYT, reka="tyl", z=0.07, napis=True)
+    mrug(st, sm, t, 0.3)
+    mrug(st, sm, t, 2.5)
+    if tabl > 0:
+        brwi(st, sm, t, -0.7 * min(1.0, tabl))
+
+    # Warren: struty · pudełko: brwi w górę · »fair« zagląda i kiwa głową · gag: ręka pełznie do popielniczki, zamiera
+    # pod tabliczką i wraca
+    zaglada = _plateau(t, t_fa - 0.1, t_g - (t_fa - 0.1), 0.2)
+    kiwa = sum(_bump(t, t_fa + 0.25 + 0.28 * i, 0.12) for i in range(3))
+    pelznie = ease(pr(t, t_g, 0.35)) * (1 - ease(pr(t, t_no + 0.35, 0.4)))
+    zamiera = t_no + 0.05 < t < t_no + 0.35
+    w_lean = -(6 * (1 - zaglada) * (1 - pelznie) + 14 * zaglada + 5 * kiwa + 26 * pelznie)
+
+    def w_przod(s_):
+        sp = (RE_LUPA_X + 10, RE_BLAT_Y - 6)
+        c = (RE_POPIEL_X + 10, RE_BLAT_Y - 12 + 3 * math.sin(t * 30) * (not zamiera) * pelznie)
+        return w_zasiegu(s_, (lerp(sp[0], c[0], pelznie), lerp(sp[1], c[1], pelznie)))
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", RE_W_X, RE_W_H, y=K.y_siedzi("wb_warren4", RE_W_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=-1, wejscie=False, lean=w_lean, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 6, "tyl"))
+    mrug(st, sw, t, 0.9)
+    if otw > 0:
+        brwi(st, sw, t, ease(pr(t, t_wo + 0.45, 0.15)) * (1 - ease(pr(t, t_g - 0.2, 0.2))))
+    if t > t_no:
+        brwi(st, sw, t, ease(pr(t, t_no, 0.1)))
+    u.put("lupa", J.lupa(), RE_LUPA_X, RE_BLAT_Y + 2, u.p(p_s) + 0.002, "rzecz", h=30, anchor=(0.5, 0.9), sy=0.5, shadow=(2, 3, 3, 0.3))
+    u.put("niedopałek", J.niedopalek(), RE_POPIEL_X + 6, RE_BLAT_Y - 4, u.p(p_s) + 0.003, "rzecz", h=NIEDOP_H * 0.75, anchor=(0.5, 0.8), rot=80,
+          shadow=None)
+    koniec(st, w, t, extra=RE_SWIATLO)

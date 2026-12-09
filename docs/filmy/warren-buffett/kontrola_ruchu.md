@@ -55,4 +55,6 @@ Błędów: 1. Uwag: 0.
 | 57 | mlyn_traci | 40 | 7 | 14 | 38 | 0.17 | OK |
 | 58 | float | 26 | 33 | 21 | 19 | 0.17 | OK |
 | 59 | beczka | 63 | 3 | 3 | 30 | 0.08 | OK |
+| 60 | munger | 21 | 21 | 38 | 19 | 0.08 | OK |
+| 61 | wspaniale | 32 | 34 | 20 | 14 | 0.17 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

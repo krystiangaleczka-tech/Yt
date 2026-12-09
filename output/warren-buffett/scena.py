@@ -3200,3 +3200,47 @@ def ui_sc(st, t, w, drzwi_k=0.0, dzwonia=True):
         ui_telefon(st, t, x, i, dzwonia)
     ui_wiatrak(st, t)
     rampa_b(st)
+
+
+# ---------- restauracja w Omaha wieczorem (munger, wspaniale) ----------
+P_RE = P.lalki - 0.06  # ściana restauracji
+P_RE_ULICA = P_RE - 0.012  # wieczorna ulica za drzwiami
+P_RE_PROG = P_RE - 0.006  # lalki w progu: za ścianą, przed ulicą
+P_RE_SKRZ = P_RE - 0.004  # skrzydło drzwi w otworze
+RE_KUBELEK_X = 360  # kubełek z lodem na trójnogu — w kadrze tam, gdzie w „beczce” wisiało wiadro
+RE_STOJAK_H = 150
+
+
+def re_swiatla(st, t, p=P_RE + 0.001):
+    """Kinkiety: ciepła poświata wokół kloszy, lekko pulsuje (żarówki na starej instalacji)."""
+    for i, x in enumerate(J.RE_KINKIETY):
+        k = 0.92 + 0.08 * math.sin(t * 2.3 + i * 1.7)
+        st.put(J.glow(), x, J.RE_KINKIET_Y + 6, p, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.34 * k, shadow=None, tint=(1.0, 0.8, 0.55))
+
+
+def re_swieca(st, t, x, y, p, alpha=1.0):
+    """Świeca w czerwonym szkle na obrusie (dno na y): płomyk migocze, wokół ciepła poświata."""
+    st.put(J.swieca_re(), x, y, p, h=34, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3), alpha=alpha)
+    mig = 0.8 + 0.2 * noise(t, 1360, 9) + 0.1 * math.sin(t * 23)
+    st.put(J.flame(2 + int(t * 12) % 2), x + 1.5 * math.sin(t * 17), y - 25, p + 0.0005, h=16 * mig, anchor=(0.5, 1.0),
+           rot=6 * noise(t, 1361, 7), shadow=None, alpha=alpha)
+    st.put(J.glow(), x, y - 30, p + 0.001, w=170 * mig, anchor=(0.5, 0.5), mode="add", alpha=0.42 * mig * alpha, shadow=None,
+           tint=(1.0, 0.7, 0.42))
+
+
+def re_sc(st, t, w, drzwi_k=0.0):
+    """Restauracja w Omaha wieczorem (księga: „firmy”; paleta: bordo ze złotym adamaszkiem, ciemny orzech, mosiądz, biel
+    obrusu, czerwone szkło świecy, srebro kubełka): ściana z obrazem nad stolikiem i dwoma kinkietami, z lewej drzwi na
+    wieczorną ulicę (drzwi_k 0..1 — skrzydło otwiera się na zawiasie z lewej), przy drzwiach kubełek z lodem na trójnogu.
+    Stolik, krzesła, świecę i lalki stawia ujęcie."""
+    d0, e0, d1, e1 = J.RE_DRZWI
+    st.put(J.re_ulica(), (d0 + d1) / 2, e1, P_RE_ULICA, w=(d1 - d0) + 40, anchor=(0.5, 1.0), shadow=None)
+    st.put(J.glow(), d0 + 24, e0 + 120, P_RE_ULICA + 0.001, w=120, anchor=(0.5, 0.5), mode="add", alpha=0.5, shadow=None, tint=(1.0, 0.9, 0.6))
+    st.put(J.re_sciana(), J.RE_X0, J.RE_Y0, P_RE, w=2000, anchor=(0.0, 0.0), shadow=None)
+    k = ease(clamp(drzwi_k))
+    st.put(J.re_drzwi(), d0, e1, P_RE_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
+    re_swiatla(st, t)
+    st.put(J.stojak_kubelka(), RE_KUBELEK_X, STOPY, P.lalki - 0.008, h=RE_STOJAK_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    st.put(J.kubelek_lod(), RE_KUBELEK_X, STOPY - RE_STOJAK_H + 4, P.lalki - 0.007, w=J.RE_KUBELEK[0], anchor=(0.5, 70 / 130),
+           shadow=(2, 3, 4, 0.3))
+    rampa_b(st)
