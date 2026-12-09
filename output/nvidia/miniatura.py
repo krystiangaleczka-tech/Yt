@@ -26,68 +26,70 @@ from papier import CX, CY, Stage  # noqa: E402
 OUT = HERE / "publikacja"
 
 
-def _naglowek_pap(st, tekst, styl="czerwony", x=CX, y=92, h=88):
+def _naglowek_pap(st, tekst, styl="czerwony", x=CX, y=90, h=96):
     """Wycinana z gniecionego kartonu tabliczka tytułowa w układzie Stage (z cieniem i fakturą papieru)."""
     SW.tabliczka_akcent(st, tekst, x, y, styl=styl, h=h, p=J.P.rekwizyty + 0.03, z=0.45)
 
 
 def miniatura_a():
-    """Wariant A: OpenAI 2016 vs odmowa 2009 — Jensen z DGX-1, podbita karta DENIED · THEY SAID NO?!"""
+    """Wariant A: ciemne kontrastowe tło, duży Jensen, ogromne DENIED na 1 GPU i $3T nad DGX-1."""
     st = Stage(1.0, seed=901)
     st.T = 6.0
-    SW.sc_openai16(st, 3.0, drzwi_k=0.75)
+    SW.sc_biuro08(st, 3.0, czerwien=0.28)
     SW.rampa(st)
     SW.kam(st, 3.0, 901, CX, CY, 1.0, pf=J.P.lalki, drift=0.0)
-    # Lewa strona: odrzucona karta z 2009 z czerwoną pieczątką DENIED
-    st.put(J.glow(), 310, 440, J.P.rekwizyty - 0.02, w=420, mode="add", alpha=0.35, shadow=None,
-           tint=(1.0, 0.28, 0.25))
-    st.put(J.rek("karta_zielona", tekst="1 FREE GPU"), 310, 505, J.P.rekwizyty, h=190, rot=-7,
-           shadow=(6, 8, 10, 0.4), z=0.2)
-    SW.tabliczka_akcent(st, "DENIED", 315, 345, styl="czerwony", h=74, rot=-10, p=J.P.rekwizyty + 0.02, z=0.35)
-    # Prawa strona: Jensen w skórzanej kurtce ze skrzynią DGX-1
-    st.put(J.glow(), 920, 430, J.P.rekwizyty - 0.02, w=480, mode="add", alpha=0.38, shadow=None,
+    # Lewa strona: odrzucona karta 1 GPU pod wielką czerwoną pieczątką DENIED
+    st.put(J.glow(), 305, 460, J.P.rekwizyty - 0.02, w=450, mode="add", alpha=0.40, shadow=None,
+           tint=(1.0, 0.25, 0.22))
+    st.put(J.rek("karta_zielona", tekst="1 GPU"), 305, 510, J.P.rekwizyty, h=205, rot=-7,
+           blur=0, shadow=(6, 8, 10, 0.42), z=0.2)
+    SW.tabliczka_akcent(st, "DENIED", 305, 318, styl="czerwony", h=94, rot=-10, p=J.P.rekwizyty + 0.02, z=0.38)
+    # Prawa strona: duży Jensen w skórzanej kurtce + skrzynia DGX-1 + wielki napis $3T
+    st.put(J.glow(), 950, 440, J.P.rekwizyty - 0.02, w=520, mode="add", alpha=0.42, shadow=None,
            tint=(0.42, 1.0, 0.56))
-    K.lalka(st, 3.0, "jensen", "jensen", 740, h=460, y=736, flip=1, przod=48, tyl=18)
-    st.put(J.rek("skrzynia_dgx", tekst="DGX-1 · $3T"), 1035, 480, J.P.rekwizyty + 0.02, h=188, rot=4,
-           shadow=(6, 8, 10, 0.42), z=0.4)
+    K.lalka(st, 3.0, "jensen", "jensen", 680, h=520, y=736, flip=1, przod=54, tyl=18)
+    st.put(J.rek("skrzynia_dgx", tekst="DGX-1"), 1015, 505, J.P.rekwizyty + 0.02, h=215, rot=4,
+           blur=0, shadow=(6, 8, 10, 0.45), z=0.4)
+    SW.tabliczka_akcent(st, "$3T", 1015, 325, styl="zielony", h=88, rot=4, p=J.P.rekwizyty + 0.025, z=0.44)
     _naglowek_pap(st, "THEY SAID NO?!", styl="czerwony")
     SW.swiatlo(st, SW.stan(0), 3.0, dim=1.0)
     return st.render()
 
 
 def miniatura_b():
-    """Wariant B: 30 DAYS LEFT — młody Jensen przy sejfie $3M i czerwonym zegarze 30 DAYS."""
+    """Wariant B: 30 DAYS LEFT — duży młody Jensen przy sejfie $3M i ogromnym zegarze 30 DAYS."""
     st = Stage(1.0, seed=902)
     st.T = 6.0
     SW.sc_biuro08(st, 3.0, czerwien=0.72)
     SW.rampa(st)
     SW.kam(st, 3.0, 902, CX, CY, 1.0, pf=J.P.lalki, drift=0.0)
-    K.lalka(st, 3.0, "jensen_mlody", "jensen_o", 355, h=460, y=736, flip=1, przod=65, tyl=-10)
-    st.put(J.rek("sejf_nv", tekst="$3M LEFT"), 695, 695, J.P.rekwizyty, h=305, anchor=(0.5, 1.0),
-           shadow=(6, 9, 11, 0.42), z=0.2)
-    st.put(J.rek("zegar_30", tekst="30 DAYS"), 965, 420, J.P.rekwizyty + 0.02, h=230, rot=6,
-           shadow=(6, 9, 11, 0.42), z=0.35)
+    K.lalka(st, 3.0, "jensen_mlody", "jensen_mlody_o", 335, h=510, y=736, flip=1, przod=68, tyl=-10)
+    st.put(J.rek("sejf_nv", tekst="$3M LEFT"), 680, 695, J.P.rekwizyty, h=315, anchor=(0.5, 1.0),
+           blur=0, shadow=(6, 9, 11, 0.42), z=0.2)
+    st.put(J.rek("zegar_30", tekst="30 DAYS"), 970, 405, J.P.rekwizyty + 0.02, h=245, rot=6,
+           blur=0, shadow=(6, 9, 11, 0.42), z=0.35)
     _naglowek_pap(st, "30 DAYS LEFT", styl="czerwony")
     SW.swiatlo(st, SW.stan(0), 3.0, dim=1.0)
     return st.render()
 
 
 def miniatura_c():
-    """Wariant C: TWO $500 CARDS — dwie karty GTX 580 w sypialni Toronto 2012 i szmaragdowy słupek $3T."""
+    """Wariant C: TWO $500 CARDS — duży Alex, dwie świecące karty GTX 580 i czytelny słupek $3T."""
     st = Stage(1.0, seed=903)
     st.T = 6.0
     SW.sc_sypialnia12(st, 3.0, topnieje=0.75)
     SW.rampa(st)
     SW.kam(st, 3.0, 903, CX, CY, 1.0, pf=J.P.lalki, drift=0.0)
-    st.put(J.glow(), 410, 470, J.P.rekwizyty - 0.02, w=480, mode="add", alpha=0.38, shadow=None,
+    st.put(J.glow(), 430, 470, J.P.rekwizyty - 0.02, w=500, mode="add", alpha=0.40, shadow=None,
            tint=(0.45, 1.0, 0.58))
-    K.lalka(st, 3.0, "alex", "alex", 250, h=450, y=736, flip=1, przod=42, tyl=-14)
-    st.put(J.rek("karta_zielona", tekst="GTX 580"), 510, 395, J.P.rekwizyty + 0.01, h=172, rot=-7,
-           shadow=(5, 7, 9, 0.4), z=0.25)
-    st.put(J.rek("karta_zielona", tekst="GTX 580"), 540, 545, J.P.rekwizyty + 0.02, h=172, rot=5,
-           shadow=(5, 7, 9, 0.4), z=0.3)
-    st.put(SW.slupek_pap(240, 420, J.NEON_ZIEL, "$3T", "AI BOOM"), 960, 695, J.P.rekwizyty + 0.01, h=420,
-           anchor=(0.5, 1.0), shadow=(6, 9, 11, 0.42), z=0.25)
+    K.lalka(st, 3.0, "alex", "alex", 245, h=495, y=736, flip=1, przod=46, tyl=-14)
+    st.put(J.rek("karta_zielona", tekst="GTX 580"), 530, 385, J.P.rekwizyty + 0.01, h=185, rot=-7,
+           blur=0, shadow=(5, 7, 9, 0.4), z=0.25)
+    st.put(J.rek("karta_zielona", tekst="GTX 580"), 555, 550, J.P.rekwizyty + 0.02, h=185, rot=5,
+           blur=0, shadow=(5, 7, 9, 0.4), z=0.3)
+    st.put(SW.slupek_pap(260, 440, J.NEON_ZIEL, "$3T", ""), 975, 695, J.P.rekwizyty + 0.01, h=440,
+           anchor=(0.5, 1.0), blur=0, shadow=(6, 9, 11, 0.42), z=0.25)
+    SW.tabliczka_akcent(st, "$3T AI", 975, 295, styl="zloto", h=74, p=J.P.rekwizyty + 0.03, z=0.4)
     _naglowek_pap(st, "TWO $500 CARDS", styl="zielony")
     SW.swiatlo(st, SW.stan(0), 3.0, dim=1.0)
     return st.render()

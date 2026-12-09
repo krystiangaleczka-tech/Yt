@@ -523,26 +523,32 @@ def mebel(key):
 def rek_img(key, tekst="", lustro=False):
     if key == "koperta_gpu":
         w, h = 220, 140
+        txt_e = tekst or "FREE GPU?"
+        sz_e = 34 if len(txt_e) <= 6 else (30 if len(txt_e) <= 9 else 24)
         parts = [
             (rbox(6, 6, 214, 134), GAZETA, dict(edge=2)),
             (poly([(8, 8), (110, 74), (212, 8), (212, 14), (110, 82), (8, 14)]), _shade(GAZETA, 0.85)),
             (rbox(168, 18, 198, 48), CZERWIEN, dict(edge=1)),
-            _tekst_p(tekst or "FREE GPU?", 21, (110, 102), GRANAT),
+            _tekst_p(txt_e, sz_e, (110, 102), GRANAT),
         ]
     elif key == "pieczatka":
         w, h = 250, 116
+        txt_p = tekst or "DENIED"
+        sz_p = 48 if len(txt_p) <= 6 else 36
         parts = [
             (rbox(8, 12, 242, 104), CZERWIEN, dict(edge=3, kind="gnieciony")),
             (rbox(18, 22, 232, 94), _shade(CZERWIEN, 0.82), dict(edge=1)),
-            _tekst_m(tekst or "DENIED", 34, (125, 58), (252, 242, 228)),
+            _tekst_m(txt_p, sz_p, (125, 58), (252, 242, 228)),
         ]
     elif key == "zegar_30":
-        w, h = 250, 136
+        w, h = 270, 146
+        txt_z = tekst or "30 DAYS"
+        sz_z = 46 if len(txt_z) <= 7 else 36
         parts = [
-            (rbox(6, 8, 244, 128), (54, 58, 68), dict(edge=2)),
-            (rbox(18, 20, 232, 116), (26, 28, 36), dict(edge=2, kind="gladki")),
-            (rbox(24, 26, 226, 36), CZERWIEN),
-            _tekst_m(tekst or "30 DAYS", 36, (125, 72), (248, 98, 84)),
+            (rbox(6, 8, 264, 138), (54, 58, 68), dict(edge=2)),
+            (rbox(18, 20, 252, 126), (26, 28, 36), dict(edge=2, kind="gladki")),
+            (rbox(24, 26, 246, 38), CZERWIEN),
+            _tekst_m(txt_z, sz_z, (135, 78), (248, 98, 84)),
         ]
     elif key == "karta_nv1":
         w, h = 340, 180
@@ -569,7 +575,9 @@ def rek_img(key, tekst="", lustro=False):
         for ang in range(0, 360, 60):
             r = math.radians(ang)
             parts.append((_band((70, 68), (70 + 36 * math.cos(r), 68 + 36 * math.sin(r)), 5), (96, 168, 112)))
-        parts.append(_tekst_m(tekst or "GTX 580", 24, (184, 68), NEON_ZIEL))
+        txt_k = tekst or "GTX 580"
+        sz_k = 32 if len(txt_k) <= 7 else (26 if len(txt_k) <= 8 else 22)
+        parts.append(_tekst_m(txt_k, sz_k, (186, 68), NEON_ZIEL))
     elif key == "trojkat_dx":
         w, h = 320, 280
         parts = [
@@ -640,11 +648,13 @@ def rek_img(key, tekst="", lustro=False):
         ]
     elif key == "monitor_crt":
         w, h = 230, 200
+        txt_m = tekst or "EMAIL"
+        sz_m = 38 if len(txt_m) <= 6 else (26 if len(txt_m) <= 9 else 22)
         parts = [
             (rbox(10, 10, 220, 158), (218, 210, 192), dict(edge=2, shade=0.12)),
             (rbox(26, 24, 204, 138), (34, 52, 58), dict(edge=2, kind="gladki")),
             (rbox(68, 158, 162, 192), (184, 176, 160), dict(edge=2)),
-            _tekst_m(tekst or "EMAIL", 22, (115, 80), NEON_ZIEL),
+            _tekst_m(txt_m, sz_m, (115, 80), NEON_ZIEL),
         ]
     elif key == "dokument":
         w, h = 210, 260
@@ -762,6 +772,20 @@ def rek_img(key, tekst="", lustro=False):
             (rbox(56, 134, 164, 182), (244, 246, 248), dict(edge=1)),
             _tekst_m("kWh", 36, (110, 158), CZERWIEN),
         ]
+    elif key == "zegar_biurowy":
+        w, h = 220, 220
+        parts = [
+            (ell(110, 110, 100, 100), (94, 56, 36), dict(edge=3)),
+            (ell(110, 110, 88, 88), (186, 148, 72), dict(edge=2)),
+            (ell(110, 110, 78, 78), (242, 236, 218), dict(edge=2, kind="gladki")),
+            (_band((110, 110), (74, 84), 6), (48, 36, 28)),
+            (ell(110, 110, 8, 8), (146, 108, 42)),
+        ]
+        for ang in range(0, 360, 30):
+            r = math.radians(ang)
+            rm = 66 if ang % 90 == 0 else 68
+            sz_dot = 5 if ang % 90 == 0 else 3
+            parts.append((ell(110 + rm * math.cos(r), 110 + rm * math.sin(r), sz_dot, sz_dot), (58, 44, 34)))
     elif key == "autko_lab":
         w, h = 160, 90
         parts = [
@@ -1156,10 +1180,8 @@ def tablica_kredowa_nv(typ="stanford"):
     ]
     if typ == "stanford":
         parts += [
-            _tekst_p("BROOK GPU · STANFORD 2004", 34, (w // 2, 78), (236, 240, 226)),
-            _tekst_p("stream float4 A -> kernel(pixel)", 24, (w // 2, 160), (210, 228, 214)),
-            _tekst_p("f(x, y) = GPU_parallel(matrix)", 24, (w // 2, 220), (210, 228, 214)),
-            _tekst_p("128 cores >> 1 CPU", 26, (w // 2, 286), (242, 230, 174)),
+            _tekst_p("BROOK GPU", 62, (w // 2, 130), (242, 246, 232)),
+            _tekst_p("MATH -> PIXELS", 46, (w // 2, 245), (186, 246, 198)),
         ]
     return Sprite(stack_d(w, h, parts, seed=700 + len(typ)), f"nv-tab-{typ}", rim=2, clean=False, crop=False)
 

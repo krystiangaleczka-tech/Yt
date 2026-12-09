@@ -12,8 +12,8 @@ set JEZYK=en
 set SILNIK=chatterbox
 set TEATR=1
 set ZIARNA=42
-set TEATR_TEMPO=1.06
-set PAUZY_SKALA=0.85
+set TEATR_TEMPO=1.08
+set PAUZY_SKALA=0.65
 set PYTHONIOENCODING=utf-8
 
 set "LEKTOR_ENHANCE=%CD%\.venv-enhance\Scripts\python.exe"

@@ -49,82 +49,85 @@ def po_kw(klucz, d=0.18):
 def s_kurtyna(st, w, t, T):
     """Snappy 2,5 s otwarcie · Toronto 2009 · Hinton pisze przy migającym monitorze CRT i sięga klawiatury."""
     sc_toronto09(st, t)
-    kam(st, t, 1, lerp(610, 640, ease_out(pr(t, 0, T))), CY + 4, lerp(1.04, 1.16, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 1, lerp(610, 660, ease_out(pr(t, 0, T))), CY + 4, lerp(1.06, 1.24, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_tor", "biurko_lab", 660, h=180)
     kursor = "_" if int(t * 5) % 2 == 0 else ""
-    _, by, p_b = K.na_blacie(st, t, "mon_kur", "monitor_crt", "biurko_tor", 685, h=150, tekst=f"GPU?{kursor}", blur=0)
-    szk = K.lalka(st, t, "hinton", "hinton", 510, h=320, flip=1,
-                  przod=lerp(24, 64, ease_out(pr(t, max(0.8, T - 0.9), T - 0.1))) + math.sin(t * 14) * 10, tyl=-8)
-    mrug(st, szk, t, 1.3)
+    _, by, p_b = K.na_blacie(st, t, "mon_kur", "monitor_crt", "biurko_tor", 685, h=156, tekst=f"GPU?{kursor}", blur=0)
+    szk = K.lalka(st, t, "hinton", "hinton", 510, h=320, flip=1, lean=4 * ease_out(pr(t, 0.2, T)),
+                  przod=lerp(24, 68, ease_out(pr(t, max(0.6, T - 0.8), T - 0.1))) + math.sin(t * 16) * 12, tyl=-8)
+    mrug(st, szk, t, 1.1)
     st.put(J.glow(), 685, by - 75, p_b + 0.004, w=240, mode="add",
            alpha=0.18 + 0.08 * math.sin(t * 10), shadow=None, tint=(0.45, 1.0, 0.55), z=0.12)
     swiatlo(st, w, t)
 
 
 def s_hak_email(st, w, t, T):
-    """Ciąg 'kurtyna' · pisanie słowo po słowie na ekranie CRT · ENTER · koperta FREE GPU? wystrzeliwuje w prawo."""
+    """Ciąg 'kurtyna' · zbliżenie na CRT i kopertę FREE GPU? · ENTER · koperta wystrzeliwuje w prawo."""
     sc_toronto09(st, t)
-    kam(st, t, 2, lerp(615, 670, ease_out(pr(t, 0, T))), CY - 10, lerp(1.22, 1.38, ease_out(pr(t, 0, T))), pf=P.lalki)
+    kam(st, t, 2, lerp(605, 705, ease_out(pr(t, 0, T))), CY - 12, lerp(1.22, 1.56, ease_out(pr(t, 0, T))), pf=P.lalki)
     K.mebel(st, t, "biurko_tor", "biurko_lab", 660, h=180)
-    t_send = sl("hak_email", "emailed")
-    txt_prog = "1 FREE?" if t < 0.75 else ("1 FREE GPU?" if t < t_send else "SENT!")
-    _, by, p_b = K.na_blacie(st, t, "mon_he", "monitor_crt", "biurko_tor", 685, h=154, tekst=txt_prog, blur=0)
+    t_send = sl("hak_email", "asked")
+    txt_prog = "FREE?" if t < 0.75 else ("1 GPU?" if t < t_send else "SENT!")
+    _, by, p_b = K.na_blacie(st, t, "mon_he", "monitor_crt", "biurko_tor", 685, h=162, tekst=txt_prog, blur=0)
     hit = pr(t, t_send - 0.08, t_send + 0.35)
     szk = K.lalka(st, t, "hinton", "hinton", 510, h=320, flip=1,
-                  przod=26 + math.sin(t * 18) * (18 if t < t_send else 2) + hit * 38,
-                  lean=4 * hit, tyl=-10)
-    mrug(st, szk, t, 2.2)
-    zawieszka_czas(st, t, "Toronto, 2009", t0=0.0, trwanie=2.4, x=280)
+                  przod=28 + math.sin(t * 18) * (18 if t < t_send else 2) + hit * 42,
+                  lean=5 * hit + 2 * math.sin(t * 7), tyl=-10 + math.cos(t * 16) * 14 * (1 if t < t_send else 0))
+    mrug(st, szk, t, 1.8)
+    zawieszka_czas(st, t, "Toronto, 2009", t0=0.0, trwanie=2.1, x=300)
     if t < t_send:
-        k_pop = ease_out(pr(t, 0.0, 0.45))
-        st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), 685, lerp(by - 20, by - 115, k_pop), p_b + 0.005, h=86,
+        k_pop = ease_out(pr(t, 0.0, 0.40))
+        st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), 685, lerp(by - 20, by - 122, k_pop), p_b + 0.005, h=106,
                rot=-5, blur=0, shadow=(3, 5, 7, 0.35), z=0.35)
     else:
-        k = ease(pr(t, t_send, min(T - 0.25, t_send + 1.35)))
+        k = ease(pr(t, t_send, min(T - 0.2, t_send + 1.1)))
         ex = lerp(700, 1460, k)
-        ey = by - 110 - math.sin(k * math.pi) * 95
+        ey = by - 115 - math.sin(k * math.pi) * 90
         for tr in range(1, 4):
             kt = max(0.0, k - tr * 0.07)
-            st.put(J.Z0.prop("kulka"), lerp(700, 1460, kt), by - 110 - math.sin(kt * math.pi) * 95,
+            st.put(J.Z0.prop("kulka"), lerp(700, 1460, kt), by - 115 - math.sin(kt * math.pi) * 90,
                    p_b, h=max(4.0, 14 - tr * 3), alpha=0.55 * (1 - k), tint=(0.95, 0.96, 0.90), shadow=None)
-        st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), ex, ey, p_b + 0.005, h=96, rot=-15 * k,
+        st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), ex, ey, p_b + 0.005, h=114, rot=-15 * k,
                blur=0, shadow=(4, 6, 8, 0.4), z=0.4)
     swiatlo(st, w, t)
 
 
 def s_hak_dym(st, w, t, T):
-    """Dymiące laboratorium Santa Clara 2009 · koperta wpada z lewej · ciężka pieczątka DENIED ją odrzuca."""
-    sc_biuro08(st, t, czerwien=0.55)
+    """Dymiące laboratorium Santa Clara 2009 · wyraźny baner kryzysu 2009 (-80%) · punch-in zoom na stempel DENIED."""
+    sc_biuro08(st, t, czerwien=0.65)
     t_no = sl("hak_dym", "no")
-    drg = 12.0 * max(0.0, 1.0 - abs(t - t_no) * 4.0) if t >= t_no else 0.0
-    kam(st, t, 3, CX, CY + 6, lerp(1.04, 1.12, pr(t, 0, T)), pf=P.lalki, drg=drg)
+    drg = 14.0 * max(0.0, 1.0 - abs(t - t_no) * 4.0) if t >= t_no else 0.0
+    k_zoom = ease_out(pr(t, t_no, min(T, t_no + 0.50))) if t >= t_no else 0.0
+    sc_cam = lerp(1.06, 1.34, ease_out(pr(t, 0.0, max(0.8, t_no * 0.85)))) + 0.16 * k_zoom
+    kam(st, t, 3, lerp(CX, 650, k_zoom), lerp(CY + 6, CY - 16, k_zoom), sc_cam, pf=P.lalki, drg=drg)
     K.mebel(st, t, "biuro_hq", "biurko_lab", 660, h=180)
     for idx_l, lx in enumerate((500, 660, 820)):
-        _, by, p_b = K.na_blacie(st, t, f"lap_hd_{idx_l}", "laptop_dym", "biuro_hq", lx, h=104)
+        _, by, p_b = K.na_blacie(st, t, f"lap_hd_{idx_l}", "laptop_dym", "biuro_hq", lx, h=106)
         plomien(st, t, lx, by - 46, p=p_b + 0.003, h=54, seed=int(lx))
         dym(st, t, lx, by - 92, p=p_b + 0.002, skala=1.05, seed=int(lx))
-    szk = K.lalka(st, t, "inzynier", "inzynier1", 435, h=312, flip=1, przod=30 + math.sin(t * 7) * 14, tyl=-12)
-    mrug(st, szk, t, 1.6)
+    tabliczka_akcent(st, "2009 CRISIS · -80%", CX, lerp(-50, 175, back(pr(t, 0.0, 0.48), 1.25)), styl="czerwony", h=64, z=0.42)
+    szk = K.lalka(st, t, "inzynier", "inzynier1", 435, h=312, flip=1, przod=32 + math.sin(t * 7) * 14, tyl=-12)
+    mrug(st, szk, t, 1.4)
     if t < t_no:
-        k = ease_out(pr(t, 0.0, min(t_no, 1.3)))
+        k = ease_out(pr(t, 0.0, min(t_no, 1.15)))
         st.put(J.rek("koperta_gpu", tekst="FREE GPU?"), lerp(-140, 660, k), 360 - math.sin(k * math.pi) * 40,
-               P.rekwizyty + 0.005, h=86, rot=8 * (1 - k), shadow=(4, 6, 8, 0.4), z=0.35)
+               P.rekwizyty + 0.005, h=96, rot=8 * (1 - k), shadow=(4, 6, 8, 0.4), z=0.35)
     else:
-        k_out = ease(pr(t, t_no + 0.25, T - 0.2))
+        k_out = ease(pr(t, t_no + 0.25, T - 0.15))
         st.put(J.rek("koperta_gpu", tekst="NO!"), lerp(660, -180, k_out), 360 - math.sin(k_out * math.pi) * 110,
-               P.rekwizyty + 0.005, h=86, rot=-380 * k_out, shadow=(4, 6, 8, 0.4), z=0.35)
+               P.rekwizyty + 0.005, h=96, rot=-380 * k_out, shadow=(4, 6, 8, 0.4), z=0.35)
         k_st = back(pr(t, t_no, t_no + 0.28), 1.4)
-        st.put(J.rek("pieczatka", tekst="DENIED"), 660, lerp(-120, 330, k_st), P.rekwizyty + 0.02, h=112, rot=-8,
+        st.put(J.rek("pieczatka", tekst="DENIED"), 660, lerp(-120, 330, k_st), P.rekwizyty + 0.02, h=136, rot=-8,
                shadow=(5, 7, 9, 0.45), z=0.5)
         iskry(st, t, t_no + 0.15, 660, 350, seed=9, col=(1.0, 0.55, 0.4))
     swiatlo(st, w, t)
 
 
 def s_hak_sypialnia(st, w, t, T):
-    """Sypialnia w Toronto 2012 · otwarta obudowa PC z dwoma wirującymi GTX 580 · topniejący śnieg · śmigło licznika."""
+    """Sypialnia w Toronto 2012 · dynamiczny najazd na świecące GTX 580 i wirujący licznik kWh."""
     top = pr(t, 0.2, T)
     sc_sypialnia12(st, t, topnieje=top)
-    kam(st, t, 4, lerp(605, 675, pr(t, 0, T)), CY + 6, lerp(1.06, 1.18, pr(t, 0, T)), pf=P.lalki, drg=2.4 * top)
+    kam(st, t, 4, lerp(610, 735, ease_out(pr(t, 0, T))), CY + 4, lerp(1.08, 1.38, pr(t, 0, T)), pf=P.lalki, drg=2.4 * top)
     K.mebel(st, t, "biurko_syp", "stolik_sypialnia", 735, h=180)
     szk = K.lalka(st, t, "alex", "alex", lerp(360, 470, ease_out(pr(t, 0.0, 0.5))), h=314, flip=1,
                   przod=36 + math.sin(t * 11) * 14, tyl=12)
@@ -183,13 +186,14 @@ def s_hak_wykres(st, w, t, T):
 def s_hak_pytanie(st, w, t, T):
     """Zbliżenie na Jensena · wykres odbity przed nim · upuszcza flamaster · czerwona pieczątka NO? + HOW?!"""
     sc_hala12(st, t, napis_tab="IMAGENET 2012", skresl="IMAGENET 2012", postep=0.0)
-    kam(st, t, 6, CX, CY + 12, lerp(1.32, 1.48, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 6, CX, CY + 12, lerp(1.36, 1.60, pr(t, 0, T)), pf=P.lalki)
     t_ref = sl("hak_pytanie", "refused")
     jest_o = t >= t_ref
     szk = K.lalka(st, t, "jensen", "jensen_o" if jest_o else "jensen",
                   lerp(560, 595, ease_out(pr(t, 0.0, 0.45))), h=330, flip=1,
+                  lean=-8 * pr(t, t_ref, t_ref + 0.30),
                   przod=lerp(58, -18, ease(pr(t, max(0.2, t_ref - 0.1), t_ref + 0.45))), tyl=-10)
-    mrug(st, szk, t, 1.5)
+    mrug(st, szk, t, 1.4)
     if t < t_ref + 0.1:
         K.rzecz_w_dloni(st, t, "flamaster", "flamaster", szk, h=32, rot=-18)
     else:
@@ -197,7 +201,7 @@ def s_hak_pytanie(st, w, t, T):
         st.put(J.rek("flamaster"), 665, lerp(455, STOPY - 24, kd), P.rekwizyty, h=32,
                rot=lerp(-18, 84, kd), shadow=(3, 4, 5, 0.35), z=0.2)
     k_no = back(pr(t, 0.0, 0.48), 1.3)
-    st.put(J.rek("pieczatka", tekst="NO?"), 835, lerp(-90, 265, k_no), P.rekwizyty + 0.01, h=82,
+    st.put(J.rek("pieczatka", tekst="NO?"), 835, lerp(-90, 265, k_no), P.rekwizyty + 0.01, h=102,
            rot=8 * math.sin(t * 4.2), shadow=(4, 6, 8, 0.4), z=0.35)
     okrzyk(st, t, "HOW?!", 430, 215, sl("hak_pytanie", "ready"), trwanie=1.4, styl="zielony")
     swiatlo(st, w, t)
@@ -215,28 +219,32 @@ def s_hak_most(st, w, t, T):
 # ─── AKT I: THREE STRANGERS AND A BROKEN SHAPE (1993–1997) ───
 
 def s_dennys_trojka(st, w, t, T):
-    """Ciąg 'hak_most': loża Denny's · trzech założycieli przy parującym dzbanku · podpisy i $40,000."""
+    """Ciąg 'hak_most': dynamiczny zoom-in na dzbanek kawy, serwetkę i żywo gestykulującą trójkę założycieli."""
     sc_dennys93(st, t, dzien=False)
-    kam(st, t, 8, CX, CY + 12, lerp(1.12, 1.24, pr(t, 0, T)), pf=P.lalki)
+    kz = ease_out(pr(t, 0.0, T))
+    kam(st, t, 8, lerp(CX, 650, kz), lerp(CY + 8, CY + 24, kz), lerp(1.10, 1.54, kz), pf=P.lalki)
     K.mebel(st, t, "stolik_den", "blat_diner", 640, h=176)
-    _, by, p_b = K.na_blacie(st, t, "serwetka_den", "serwetka", "stolik_den", 585, h=78, tekst="3D CHIP", blur=0)
-    K.na_blacie(st, t, "dzbanek_den", "dzbanek", "stolik_den", 735, h=98)
-    para(st, t, 735, by - 92, p_b + 0.002, n=5, wys=85, szer=16, seed=32)
-    s1 = K.lalka(st, t, "jensen_mlody", "jensen_mlody", 455, h=314, flip=1, przod=26 + math.sin(t * 6) * 10, tyl=-6)
-    s2 = K.lalka(st, t, "malachowsky", "malachowsky", 825, h=314, flip=-1, przod=22 + math.cos(t * 5) * 10, tyl=-6)
-    K.lalka(st, t, "priem", "priem", 955, h=310, flip=-1, przod=16 + math.sin(t * 5.5) * 8, tyl=-8)
+    _, by, p_b = K.na_blacie(st, t, "serwetka_den", "serwetka", "stolik_den", 585, h=86, tekst="3D CHIP", blur=0)
+    K.na_blacie(st, t, "dzbanek_den", "dzbanek", "stolik_den", 735, h=104)
+    para(st, t, 735, by - 98, p_b + 0.002, n=5, wys=85, szer=16, seed=32)
+    s1 = K.lalka(st, t, "jensen_mlody", "jensen_mlody", 455, h=314, flip=1,
+                 lean=6 * math.sin(t * 4.0), przod=38 + math.sin(t * 9) * 18, tyl=-6 + math.cos(t * 6) * 10)
+    s2 = K.lalka(st, t, "malachowsky", "malachowsky", 825, h=314, flip=-1,
+                 lean=-5 * math.cos(t * 3.5), przod=34 + math.cos(t * 8) * 18, tyl=-6 + math.sin(t * 6) * 10)
+    K.lalka(st, t, "priem", "priem", 955, h=310, flip=-1,
+            lean=-4 * math.sin(t * 3.2), przod=26 + math.sin(t * 7.5) * 14, tyl=-8)
     mrug(st, s1, t, 1.1)
     mrug(st, s2, t, 2.3)
-    podpis(st, t, "Jensen Huang", 440, 170, t0=sl("dennys_trojka", "Jensen"), trwanie=2.2)
-    podpis(st, t, "Malachowsky & Priem", 885, 170, t0=sl("dennys_trojka", "Chris"), trwanie=2.2)
-    okrzyk(st, t, "$40,000", 640, 250, sl("dennys_trojka", "40,000"), trwanie=1.6, styl="zielony")
+    podpis(st, t, "Jensen Huang", 440, 170, t0=sl("dennys_trojka", "Jensen"), trwanie=1.9)
+    podpis(st, t, "Malachowsky & Priem", 885, 170, t0=sl("dennys_trojka", "Chris"), trwanie=1.9)
+    okrzyk(st, t, "$40,000", 640, 250, sl("dennys_trojka", "40,000"), trwanie=1.5, styl="zielony")
     swiatlo(st, w, t)
 
 
 def s_dennys_nazwa(st, w, t, T):
     """Detal serwetki · dłoń z długopisem skreśla NVISION i pisze NVIDIA · kropla kawy barwi szmaragdem."""
     sc_detal_nv1(st, t)
-    kam(st, t, 9, CX, CY, lerp(1.06, 1.24, pr(t, 0, T)), pf=P.rekwizyty)
+    kam(st, t, 9, CX, CY, lerp(1.12, 1.40, pr(t, 0, T)), pf=P.rekwizyty)
     t_inv = sl("dennys_nazwa", "invidia")
     txt = "NVISION" if t < t_inv - 0.35 else ("INVIDIA" if t < t_inv + 0.45 else "NVIDIA")
     sx_n = lerp(180, CX, ease_out(pr(t, 0.0, 0.45)))
@@ -263,25 +271,26 @@ def s_dennys_nazwa(st, w, t, T):
 
 
 def s_dennys_wyjscie(st, w, t, T):
-    """Loża Denny's · trójka biegnie w prawo · zaskoczona kelnerka z miną 'O' woła CHECK?!"""
+    """Loża Denny's · szybka ucieczka trójki w prawo · punch-in zoom na zszokowaną kelnerkę z miną 'O' i CHECK?!"""
     sc_dennys93(st, t, dzien=False)
-    kam(st, t, 10, lerp(615, 665, pr(t, 0, T)), CY + 6, 1.06, pf=P.lalki)
+    kz = ease_out(pr(t, min(1.5, T * 0.42), T - 0.1))
+    kam(st, t, 10, lerp(620, 410, kz), lerp(CY + 6, CY - 8, kz), lerp(1.06, 1.46, kz), pf=P.lalki)
     K.mebel(st, t, "stolik_den", "blat_diner", 540, h=176)
-    K.na_blacie(st, t, "dzbanek_wyj", "dzbanek", "stolik_den", 555 + math.sin(t * 26) * 4, h=98)
-    mv = ease_out(pr(t, 0.0, T - 0.4))
-    K.lalka(st, t, "jensen_mlody", "jensen_mlody", lerp(480, 1380, mv), h=312, flip=1, hop=abs(math.sin(t * 11)) * 14, przod=38, tyl=-22)
-    K.lalka(st, t, "malachowsky", "malachowsky", lerp(620, 1460, mv), h=312, flip=1, hop=abs(math.sin(t * 11 + 1)) * 14, przod=34, tyl=-18)
-    K.lalka(st, t, "priem", "priem", lerp(740, 1520, mv), h=310, flip=1, hop=abs(math.sin(t * 11 + 2)) * 14, przod=30, tyl=-16)
-    K.lalka(st, t, "kelnerka", "kelnerka_o" if t > 1.2 else "kelnerka", lerp(210, 270, ease_out(pr(t, 0.0, 0.45))), h=304, flip=1,
-            przod=52 * pr(t, 0.2, 1.5), tyl=15 * pr(t, 0.2, 1.5))
-    okrzyk(st, t, "CHECK?!", 285, 220, po_kw("dennys_wyjscie", -0.2), trwanie=1.3)
+    K.na_blacie(st, t, "dzbanek_wyj", "dzbanek", "stolik_den", 555 + math.sin(t * 26) * 4, h=102)
+    mv = ease_out(pr(t, 0.0, min(2.1, T * 0.55)))
+    K.lalka(st, t, "jensen_mlody", "jensen_mlody", lerp(480, 1400, mv), h=312, flip=1, hop=abs(math.sin(t * 14)) * 16, przod=42, tyl=-22)
+    K.lalka(st, t, "malachowsky", "malachowsky", lerp(620, 1480, mv), h=312, flip=1, hop=abs(math.sin(t * 14 + 1)) * 16, przod=38, tyl=-18)
+    K.lalka(st, t, "priem", "priem", lerp(740, 1540, mv), h=310, flip=1, hop=abs(math.sin(t * 14 + 2)) * 16, przod=34, tyl=-16)
+    K.lalka(st, t, "kelnerka", "kelnerka_o" if t > 1.0 else "kelnerka", lerp(210, 295, ease_out(pr(t, 0.0, 0.45))), h=304, flip=1,
+            lean=-6 * kz, przod=60 * pr(t, 0.2, 1.3), tyl=22 * pr(t, 0.2, 1.3))
+    okrzyk(st, t, "CHECK?!", 315, 220, po_kw("dennys_wyjscie", -0.35), trwanie=1.3)
     swiatlo(st, w, t)
 
 
 def s_valentine_tel(st, w, t, T):
     """Gabinet Sequoia 1993 · drgający telefon z kablem na biurku · Don Valentine podnosi słuchawkę → GIVE HIM MONEY!"""
     sc_sequoia93(st, t)
-    kam(st, t, 11, CX + 30, CY + 10, lerp(1.12, 1.26, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 11, lerp(CX + 30, 665, pr(t, 0, T)), CY + 10, lerp(1.18, 1.46, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_seq", "biurko_mahon", 740, h=184)
     drg_tel = math.sin(t * 42) * 3.5 * (1.0 if t < 0.7 else 0.25)
     _, by, p_b = K.na_blacie(st, t, "tel_baza", "telefon_baza", "biurko_seq", 595 + drg_tel, h=94)
@@ -291,8 +300,8 @@ def s_valentine_tel(st, w, t, T):
     mrug(st, szk, t, 1.9)
     hx, hy = K.rzecz_w_dloni(st, t, "sluchawka", "sluchawka", szk, h=52, rot=20)
     st.line([(595, by - 36), (585, by - 8), (hx, hy)], p_b + 0.004, width=3.0, color=(42, 36, 32), z=0.18)
-    podpis(st, t, "Don Valentine · Sequoia", 780, 165, t0=sl("valentine_tel", "Don"), trwanie=2.2)
-    okrzyk(st, t, "GIVE HIM MONEY!", 480, 235, sl("valentine_tel", "called"), trwanie=1.8, styl="zielony")
+    podpis(st, t, "Don Valentine · Sequoia", 780, 165, t0=sl("valentine_tel", "Don"), trwanie=2.0)
+    okrzyk(st, t, "GIVE HIM MONEY!", 480, 235, sl("valentine_tel", "called"), trwanie=1.6, styl="zielony")
     swiatlo(st, w, t)
 
 
@@ -323,7 +332,7 @@ def s_valentine_pitch(st, w, t, T):
 def s_valentine_grozba(st, w, t, T):
     """Zbliżenie (Z) Sequoia · czek $2 MILLION · Valentine dźga palcem DON'T LOSE IT! · spocony Jensen cofa się w minie O."""
     sc_sequoia93(st, t)
-    kam(st, t, 13, 620, CY + 10, lerp(1.36, 1.50, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 13, 610, CY + 10, lerp(1.40, 1.62, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "biurko_seq", "biurko_mahon", 740, h=184)
     t_w = sl("valentine_grozba", "warned")
     kw = pr(t, t_w, t_w + 0.35)
@@ -391,7 +400,7 @@ def s_nv1_mlot(st, w, t, T):
     sc_detal_nv1(st, t)
     t_hit = sl("nv1_mlot", "triangles")
     drg = 18.0 * max(0.0, 1.0 - abs(t - t_hit) * 3.0) if t >= t_hit else 0.0
-    kam(st, t, 16, CX, CY + 6, lerp(1.06, 1.14, pr(t, 0, T)), pf=P.rekwizyty, drg=drg)
+    kam(st, t, 16, CX, CY + 6, lerp(1.06, 1.38, ease_out(pr(t, 0, T))), pf=P.rekwizyty, drg=drg)
     sp = K.lalka(st, t, "priem", "priem", 270, h=312, flip=1, lean=-14 * pr(t, t_hit, t_hit + 0.3), przod=70 * pr(t, t_hit, t_hit + 0.3), tyl=40 * pr(t, t_hit, t_hit + 0.3))
     sm = K.lalka(st, t, "malachowsky", "malachowsky", 1010, h=312, flip=-1, lean=14 * pr(t, t_hit, t_hit + 0.3), przod=70 * pr(t, t_hit, t_hit + 0.3), tyl=40 * pr(t, t_hit, t_hit + 0.3))
     if t >= t_hit + 0.1:
@@ -494,7 +503,7 @@ def s_tokio_ratunek(st, w, t, T):
     """Ciąg 'tokio_spowiedz' · Irimajiri rzuca ciężki czek $5 MILLION na ręce Jensena, Jensen drży pod ciężarem i upada na ziemię."""
     sc_tokio96(st, t, swit=True)
     drg = 11.0 * max(0.0, 1.0 - abs(t - 6.35) * 3.8) if t >= 6.1 else (3.5 * max(0.0, 1.0 - abs(t - 1.55) * 5.0) if t >= 1.45 else 0.0)
-    kam(st, t, 21, CX, CY + 10, lerp(1.22, 1.30, pr(t, 0, T)), pf=P.lalki, drg=drg)
+    kam(st, t, 21, CX, CY + 10, lerp(1.14, 1.40, pr(t, 0, T)), pf=P.lalki, drg=drg)
     K.mebel(st, t, "stol_tok", "stol_shoji", 640, h=124)
     k_throw = ease_out(pr(t, 0.15, 0.65))
     k_fly = pr(t, 0.55, 1.55)
@@ -680,7 +689,7 @@ def s_geforce_gpu(st, w, t, T):
     st.put(J.rek("cpu_box", tekst="CPU"), 420 + cpu_sh, 540, P.rekwizyty, h=145, shadow=(4, 6, 8, 0.38), z=0.15)
     k_in = back(pr(t, 0.0, 0.85), 1.3)
     gx = lerp(1380, 825, k_in)
-    st.put(J.rek("karta_zielona", tekst="GEFORCE 256"), gx, 510, P.rekwizyty + 0.01, h=162,
+    st.put(J.rek("karta_zielona", tekst="GEFORCE"), gx, 510, P.rekwizyty + 0.01, h=168,
            shadow=(5, 7, 10, 0.42), z=0.25)
     # wieża wielokątów przelatuje znad CPU i unosi się nad GPU
     tx = lerp(420, 825, k_lift)
@@ -694,9 +703,9 @@ def s_geforce_gpu(st, w, t, T):
 
 
 def s_dfx_krol(st, w, t, T):
-    """Arena 3D 1999 · buńczuczny Król Voodoo macha z wysokiego podium · skromne zielone stoisko NVIDII po lewej."""
+    """Arena 3D 1999 · dynamiczny najazd na buńczucznego Króla Voodoo i skromne stoisko NVIDII."""
     sc_nasdaq99(st, t)
-    kam(st, t, 30, lerp(690, 610, pr(t, 0, T)), CY + 6, lerp(1.04, 1.12, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 30, lerp(610, 770, ease_out(pr(t, 0, T))), CY + 6, lerp(1.06, 1.38, ease_out(pr(t, 0, T))), pf=P.lalki)
     K.mebel(st, t, "pod_dfx", "podium_targi", lerp(1120, 880, ease_out(pr(t, 0.0, 0.45))), h=205)
     by_p, _ = K.blat_y(st, t, "pod_dfx")
     sk = K.lalka(st, t, "dfx_krol", "dfx_krol", 880, h=328, y=by_p, flip=-1,
@@ -704,20 +713,20 @@ def s_dfx_krol(st, w, t, T):
     mrug(st, sk, t, 2.0)
     # skromne zielone stoisko NVIDII po lewej wjeżdża z Jensenem
     kx_nv = lerp(120, 340, ease_out(pr(t, 0.0, 0.75)))
-    st.put(J.rek("karta_zielona", tekst="NVIDIA"), kx_nv + 75, STOPY - 90, P.rekwizyty, h=76,
+    st.put(J.rek("karta_zielona", tekst="NVIDIA"), kx_nv + 75, STOPY - 90, P.rekwizyty, h=84,
            shadow=(4, 5, 7, 0.35), z=0.18)
     sj = K.lalka(st, t, "jensen_mlody", "jensen_mlody", kx_nv, h=312, flip=1, przod=34 + math.sin(t * 7) * 14, tyl=-6)
     mrug(st, sj, t, 1.4)
-    podpis(st, t, "3dfx · King of Voodoo", 880, 120, t0=sl("dfx_krol", "3dfx"), trwanie=2.4)
+    podpis(st, t, "3dfx · King of Voodoo", 880, 120, t0=sl("dfx_krol", "3dfx"), trwanie=2.2)
     swiatlo(st, w, t)
 
 
 def s_dfx_wyscig(st, w, t, T):
-    """Ciąg 'dfx_krol' · taśma 6 MONTHS zasypuje arenę · podium 3dfx trzęsie się · spóźnione pudełko pęka na pół."""
+    """Ciąg 'dfx_krol', PŚ · taśma 6 MONTHS zasypuje arenę · podium 3dfx trzęsie się · pudełko pęka na pół."""
     sc_nasdaq99(st, t)
     t_st = sl("dfx_wyscig", "stumbled")
     drg = 9.0 * pr(t, t_st, T)
-    kam(st, t, 31, CX, CY + 6, lerp(1.06, 1.14, pr(t, 0, T)), pf=P.lalki, drg=drg * 0.45)
+    kam(st, t, 31, CX, CY + 6, lerp(1.22, 1.46, pr(t, 0, T)), pf=P.lalki, drg=drg * 0.45)
     K.mebel(st, t, "pod_dfx", "podium_targi", 880 + math.sin(t * 32) * drg, h=205)
     by_p, _ = K.blat_y(st, t, "pod_dfx")
     sk = K.lalka(st, t, "dfx_krol", "dfx_krol", 880 + math.sin(t * 32) * drg, h=328, y=by_p, flip=-1,
@@ -738,21 +747,21 @@ def s_dfx_wyscig(st, w, t, T):
 
 
 def s_dfx_korona(st, w, t, T):
-    """Ciąg 'dfx_wyscig': grudzień 2000 · korona Voodoo spada na umowę $70 MILLION."""
+    """Ciąg 'dfx_wyscig', Z · zbliżenie na stół: korona Voodoo spada na umowę $70 MILLION."""
     sc_nasdaq99(st, t)
     t_70 = sl("dfx_korona", "70")
     drg = 12.0 * max(0.0, 1.0 - abs(t - t_70) * 3.5) if t >= t_70 else 0.0
-    kam(st, t, 32, CX, CY + 6, lerp(1.06, 1.16, pr(t, 0, T)), pf=P.lalki, drg=drg)
+    kam(st, t, 32, CX, CY + 22, lerp(1.32, 1.58, pr(t, 0, T)), pf=P.lalki, drg=drg)
     K.mebel(st, t, "stol_um", "biurko_lab", 640, h=176)
     K.lalka(st, t, "jensen_mlody", "jensen_mlody", 340, h=314, flip=1, przod=38, tyl=-6)
     K.lalka(st, t, "dfx_krol", "dfx_krol", lerp(880, 1380, ease(pr(t, 0.3, T - 0.5))), h=320, flip=1, przod=20, tyl=10)
-    _, by, p_b = K.na_blacie(st, t, "czek_dfx", "czek", "stol_um", 640, h=102, tekst="$70 MILLION", blur=0, z=0.15)
+    _, by, p_b = K.na_blacie(st, t, "czek_dfx", "czek", "stol_um", 640, h=112, tekst="$70 MILLION", blur=0, z=0.15)
     k_kor = ease(pr(t, 0.0, 0.75))
-    st.put(J.rek("korona"), 640, lerp(-40, by - 94, k_kor), p_b + 0.008, h=116, rot=lerp(0, 22, k_kor),
+    st.put(J.rek("korona"), 640, lerp(-40, by - 102, k_kor), p_b + 0.008, h=124, rot=lerp(0, 22, k_kor),
            shadow=(4, 6, 8, 0.4), z=0.3)
     st.put(J.glow(J.NEON_ZIEL, 480), 640, 380, P.rekwizyty + 0.03, h=460, mode="add", alpha=0.28 * k_kor, shadow=None, z=0.35)
     iskry(st, t, t_70 + 0.1, 640, 440, seed=65)
-    zawieszka_czas(st, t, "December 2000", t0=0.0, trwanie=2.5, x=260)
+    zawieszka_czas(st, t, "December 2000", t0=0.0, trwanie=2.3, x=280)
     swiatlo(st, w, t)
 
 
@@ -782,9 +791,9 @@ def s_priem_odchodzi(st, w, t, T):
 
 
 def s_stanford_buck(st, w, t, T):
-    """Sala Stanforda 2004 · Ian Buck przy biurku z kartami GPU przed zieloną tablicą kredową BrookGPU."""
+    """Sala Stanforda 2004 · Ian Buck przy biurku z kartami GPU przed czytelną tablicą BROOK GPU."""
     sc_stanford04(st, t)
-    kam(st, t, 34, CX, CY + 6, lerp(1.04, 1.12, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 34, CX, CY + 2, lerp(1.12, 1.30, pr(t, 0, T)), pf=P.lalki)
     K.mebel(st, t, "stolik_st", "stolik_sypialnia", 740, h=176)
     szk = K.lalka(st, t, "buck", "buck", lerp(260, 500, ease_out(pr(t, 0.0, 0.48))), h=312, flip=1, przod=38 + math.sin(t * 6) * 14, tyl=-6)
     mrug(st, szk, t, 1.8)
@@ -792,17 +801,17 @@ def s_stanford_buck(st, w, t, T):
     by, p_b = K.blat_y(st, t, "stolik_st")
     for idx in range(3):
         st.put(J.rek("karta_zielona", tekst="GPU"), 670 + idx * 72, lerp(-80, by - idx * 14, k_g),
-               p_b + 0.001 * idx, h=84, anchor=(0.5, K._dol_rek("karta_zielona")), rot=-8 + idx * 6,
+               p_b + 0.001 * idx, h=86, anchor=(0.5, K._dol_rek("karta_zielona")), rot=-8 + idx * 6,
                blur=0, shadow=(3, 4, 5, 0.35), z=0.1 + idx * 0.01)
-    zawieszka_czas(st, t, "Stanford, 2004", t0=0.0, trwanie=2.5, x=260)
-    podpis(st, t, "Ian Buck · PhD Student", 510, 175, t0=sl("stanford_buck", "Ian"), trwanie=2.3)
+    zawieszka_czas(st, t, "Stanford, 2004", t0=0.0, trwanie=2.3, x=280)
+    podpis(st, t, "Ian Buck · PhD Student", 330, 112, t0=sl("stanford_buck", "Ian"), trwanie=2.1)
     swiatlo(st, w, t)
 
 
 def s_stanford_haki(st, w, t, T):
-    """Ciąg 'stanford_buck' · równania zakładają pikselowe hełmy do PIXEL HACK · Ian Buck kręci głową i ściera tablicę."""
+    """Ciąg 'stanford_buck' · równania zakładają pikselowe hełmy do HACK · Ian Buck kręci głową i ściera tablicę."""
     sc_stanford04(st, t)
-    kam(st, t, 35, 650, CY - 10, lerp(1.24, 1.36, pr(t, 0, T)), pf=P.lalki)
+    kam(st, t, 35, 650, CY - 10, lerp(1.34, 1.54, pr(t, 0, T)), pf=P.lalki)
     k_wipe = ease(pr(t, T - 1.2, T - 0.1))
     sb = K.lalka(st, t, "buck", "buck", 505, h=312, flip=1, lean=-5 * math.sin(t * 5),
                  przod=54 + k_wipe * 28 + math.sin(t * 12) * 14 * k_wipe, tyl=-6)
@@ -813,7 +822,7 @@ def s_stanford_haki(st, w, t, T):
         ty = 340 - math.sin(kf * math.pi) * 65
         tabliczka_akcent(st, txt, tx, ty, styl="zielony", h=52, z=0.25)
         st.put(J.rek("helm_piksel"), tx, ty - 38, P.rekwizyty + 0.015, h=64, blur=0, shadow=(2, 3, 4, 0.3), z=0.28)
-    st.put(J.rek("karta_zielona", tekst="PIXEL HACK"), 885, 425, P.rekwizyty + 0.02, h=110,
+    st.put(J.rek("karta_zielona", tekst="HACK"), 885, 425, P.rekwizyty + 0.02, h=116,
            blur=0, shadow=(4, 6, 8, 0.38), z=0.3)
     if k_wipe > 0.05:
         K.rzecz_w_dloni(st, t, "gabka_st", "karton", sb, h=36)

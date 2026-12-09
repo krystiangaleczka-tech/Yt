@@ -201,11 +201,11 @@ def generuj():
         if k in ("hak_email", "powrot_2009"):
             for kt in range(6):
                 _add(buf, _tick(0.03, 1900 + (kt % 3) * 180), a + 0.3 + kt * 0.18, pan=-0.1, gain=0.12)
-            t_e = sl(k, "email")
+            t_e = sl("hak_email", "asked") if k == "hak_email" else sl(k, "email")
             _add(buf, _whoosh(0.45, up=True), a + t_e, pan=0.3, gain=0.32)
         elif k in ("hak_dym", "odmowa_powod"):
             _add(buf, _whoosh(0.35, up=False), a + 0.05, pan=-0.35, gain=0.25)
-            t_no = sl(k, "denied") if k == "hak_dym" else sl(k, "no")
+            t_no = sl(k, "no")
             _add(buf, _stamp(), a + t_no, pan=0.0, gain=0.45)
         elif k in ("hak_sypialnia", "alex_zakup", "alex_prad"):
             _add(buf, _fan(min(T - 0.3, 4.5), f0=126.0 if k == "alex_prad" else 112.0), a + 0.2, pan=0.1, gain=0.24)
@@ -317,7 +317,7 @@ def generuj():
             _add(buf, _boom(0.55, 140, 34), a + t_b, gain=0.48)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_b + 0.08, gain=0.32)
         elif k == "dgx_niesie":
-            _add(buf, _stamp(0.28), a + 2.5, pan=0.1, gain=0.38)
+            _add(buf, _stamp(0.28), a + min(2.3, T * 0.55), pan=0.1, gain=0.38)
         elif k == "dgx_ilya":
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + sl("dgx_ilya", "refused"), gain=0.28)
         elif k == "dgx_podpis":

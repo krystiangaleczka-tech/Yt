@@ -16,58 +16,66 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 LEKTOR = REPO / "output/nvidia/lektor_en"
 TEMPO_EN = 2.64
-ODDECH_DOM = 0.45
-ODDECH_HAK = 0.35
-ODDECH = {"zap_1": 0.15, "kurtyna": 0.25, "dennys_nazwa": 0.25, "valentine_tel": 0.30, "nv1_kwadraty": 0.35}
-PAUZA_PO = {"ujecie": 0.90, "beat": 1.0, "scena": 1.1, "akt": 1.2}
-PAUZA_PO_AKT = {0: {"ujecie": 0.85, "beat": 0.95, "scena": 1.05, "akt": 1.1}}
-HAK_PAUZA = 0.85
+ODDECH_DOM = 0.25
+ODDECH_HAK = 0.20
+ODDECH = {"zap_1": 0.10, "kurtyna": 0.15, "hak_email": 0.20, "dennys_trojka": 0.20,
+          "dennys_nazwa": 0.20, "dennys_wyjscie": 0.20, "valentine_tel": 0.22, "nv1_kwadraty": 0.25}
+PAUZA_PO = {"ujecie": 0.55, "beat": 0.65, "scena": 0.75, "akt": 0.85}
+PAUZA_PO_AKT = {0: {"ujecie": 0.45, "beat": 0.55, "scena": 0.65, "akt": 0.70}}
+HAK_PAUZA = 0.45
 PAUZA_UJ = {
-    "hak_dym": 0.66,
-    "hak_sypialnia": 0.55,
-    "hak_wykres": 0.48,
-    "hak_pytanie": 0.76,
-    "hak_most": 0.36,
-    "dennys_nazwa": 0.40,
-    "valentine_tel": 0.47,
-    "valentine_grozba": 0.50,
-    "nv1_kwadraty": 0.48,
-    "nv1_mlot": 0.65,
-    "riva_przychod": 0.65,
-    "sega_sprzedaz": 0.60,
-    "stanford_haki": 0.70,
-    "cuda_koszt": 0.55,
-    "wallstreet_bunt": 0.55,
-    "odmowa_powod": 0.65,
-    "alex_cuda": 0.60,
-    "email_ai": 0.55,
+    "hak_email": 0.30,
+    "hak_dym": 0.45,
+    "hak_sypialnia": 0.40,
+    "hak_wykres": 0.35,
+    "hak_pytanie": 0.45,
+    "hak_most": 0.30,
+    "dennys_trojka": 0.30,
+    "dennys_nazwa": 0.30,
+    "dennys_wyjscie": 0.25,
+    "valentine_tel": 0.35,
+    "valentine_grozba": 0.40,
+    "nv1_kwadraty": 0.35,
+    "nv1_mlot": 0.45,
+    "riva_przychod": 0.45,
+    "sega_sprzedaz": 0.40,
+    "dfx_krol": 0.30,
+    "dfx_wyscig": 0.35,
+    "dfx_korona": 0.40,
+    "stanford_haki": 0.45,
+    "cuda_koszt": 0.40,
+    "wallstreet_bunt": 0.40,
+    "odmowa_powod": 0.45,
+    "alex_cuda": 0.45,
+    "email_ai": 0.40,
+    "dgx_ilya": 0.35,
+    "dgx_podpis": 0.30,
 }
 WYDLUZ = {
-    "hak_email": 1.0,
-    "dennys_trojka": 2.7,
-    "dennys_wyjscie": 0.4,
-    "valentine_pitch": 1.5,
-    "nv1_porty": 0.5,
-    "zwolnienia_96": 1.9,
-    "tokio_spowiedz": 1.1,
-    "tokio_ratunek": 2.1,
-    "ikos_sejf": 1.2,
-    "riva_premiera": 1.6,
-    "ipo_dzwon": 1.8,
-    "geforce_gpu": 1.4,
-    "dfx_krol": 1.5,
-    "dfx_wyscig": 1.9,
-    "dfx_korona": 2.2,
-    "priem_odchodzi": 2.3,
-    "bump_dym": 1.3,
-    "bump_sec": 2.0,
-    "krach_80": 2.4,
-    "alex_zakup": 1.7,
-    "dgx_budowa": 2.5,
-    "dgx_niesie": 2.6,
-    "tatuaz_100": 1.7,
-    "splity_480": 2.2,
-    "klamra_koniec": 2.3,
+    "valentine_pitch": 1.6,
+    "nv1_porty": 1.0,
+    "zwolnienia_96": 2.2,
+    "tokio_spowiedz": 1.5,
+    "tokio_ratunek": 2.2,
+    "ikos_sejf": 1.8,
+    "riva_premiera": 1.7,
+    "ipo_dzwon": 2.0,
+    "geforce_gpu": 1.8,
+    "priem_odchodzi": 2.4,
+    "bump_dym": 1.9,
+    "bump_sec": 2.2,
+    "krach_80": 2.5,
+    "hinton_cytat": 2.3,
+    "hinton_studenci": 2.1,
+    "alex_zakup": 2.3,
+    "alex_prad": 2.4,
+    "alex_wygrana": 2.0,
+    "dally_cytat": 2.5,
+    "dgx_budowa": 0.4,
+    "tatuaz_100": 2.2,
+    "splity_480": 2.5,
+    "dennys_tabliczka": 2.2,
+    "klamra_koniec": 2.4,
 }
 BEZ_NAGRAN = [False]
 
@@ -129,16 +137,16 @@ AKTY = [
                  "Uderzenie i cisza pod kurtynę."),
             ]),
             ("Kurtyna startu", [
-                ("kurtyna", "TYT", "stat", 3.4,
-                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,5 s widać gabinet w Toronto i migający monitor CRT; 2,4 s profesor sięga klawiatury.",
+                ("kurtyna", "TYT", "stat", 2.5,
+                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,4 s widać gabinet w Toronto i migający monitor CRT; 1,8 s profesor sięga klawiatury.",
                  'Lektor EN: "Yet somehow, they built the whole empire."'),
             ]),
         ]),
         ("Odmówiona karta (2009–2012)", "Toronto 2009 → Santa Clara 2009 → Toronto 2012", [
             ("E-mail i odmowa", [
                 ("hak_email", "Z", "naj", None,
-                 "0,0 s kursor miga na monitorze w Toronto (2009), starszy profesor pisze; 2,4 s wciska ENTER i koperta „FREE GPU?” wystrzeliwuje w prawo za kadr.",
-                 'Lektor EN: "In 2009, a Toronto professor emailed Nvidia asking for one free card."'),
+                 "0,0 s kursor miga na monitorze w Toronto (2009), starszy profesor pisze; 1,8 s wciska ENTER i koperta „FREE GPU?” wystrzeliwuje w prawo za kadr.",
+                 'Lektor EN: "In 2009, a Toronto professor asked Nvidia for one free card."'),
                 ("hak_dym", "PP", "szarp", None,
                  "0,0 s jasny dym bucha z laptopów w ciemnym biurze Santa Clara, koperta wpada z lewej; 2,9 s wielka czerwona pieczątka „DENIED” wali w monitor i odbija kopertę w lewo.",
                  'Lektor EN: "Inside a crisis headquarters, someone stamped back a cold no."'),
@@ -164,15 +172,15 @@ AKTY = [
     (1, "Three Strangers and a Broken Shape", "Denny's 1993, fatalny pitch w Sequoia, pułapka kwadratów NV1, zwolnienia i 5 milionów z Tokio, emulator IKOS za $1M i RIVA 128.", [
         ("Diner w East San Jose", "Denny's 1993 (Podejście 1: nocna loża)", [
             ("Założenie przy kawie", [
-                ("dennys_trojka", "PP", "naj", None,
-                 "0,0 s para unosi się z kawy, młody Jensen, Chris Malachowsky i Curtis Priem pochylają się nad serwetką; 1,8 s zjeżdżają podpisy trójki i tabliczka „$40,000”.",
+                ("dennys_trojka", "PŚ", "naj", None,
+                 "0,0 s para unosi się z kawy, kamera szybko najeżdża na dzbanek i serwetkę trójki założycieli; 1,4 s zjeżdżają podpisy i tabliczka „$40,000”.",
                  'Lektor EN: "Jensen Huang, Chris Malachowsky, and Curtis Priem pooled $40,000 at Denny\'s."'),
                 ("dennys_nazwa", "D", "naj", None,
                  "0,0 s dłoń z długopisem skreśla „NVISION” na serwetce; 1,8 s pisze „INVIDIA” → „NVIDIA”, a kropla kawy spada na słowo i barwi je szmaragdowym blaskiem.",
                  'Lektor EN: "They chose Latin invidia — turning rivals green."'),
                 ("dennys_wyjscie", "PŚ", "jaz", None,
-                 "0,0 s trójka zrywa się z loży z serwetką i rusza energicznie w prawo za kadr; 3,2 s dzbanek trzęsie się od pośpiechu, kelnerka zastyga ze znakiem „?!”",
-                 'Lektor EN: "All three quit their jobs to put 3D graphics inside home computers."'),
+                 "0,0 s trójka zrywa się z loży z serwetką i biegnie w prawo za kadr; 2,2 s kamera robi szybki najazd na zszokowaną kelnerkę z tabliczką „CHECK?!”",
+                 'Lektor EN: "All three quit their jobs to build 3D gaming chips."'),
             ]),
         ]),
         ("Pitch w Sequoia Capital", "Gabinet Dona Valentine'a 1993 (Podejście 1)", [
@@ -257,13 +265,13 @@ AKTY = [
         ("Pojedynek z 3dfx", "Neonowa arena targów 3D 1999–2000 (Podejście 3)", [
             ("Upadek króla Voodoo", [
                 ("dfx_krol", "PP", "pan", None,
-                 "0,0 s neonowa arena targów 3D: wielki prezes 3dfx z podpisem i złotą koroną „VOODOO” błyszczy na wysokim podium; 2,5 s po lewej rozstawia się małe stoisko NVIDII.",
+                 "0,0 s neonowa arena targów 3D: kamera zbliża się na podium wielkiego prezesa 3dfx w koronie „VOODOO”; 2,2 s po lewej rozstawia się stoisko NVIDII.",
                  'Lektor EN: "One rival ruled 3D gaming like royalty: 3dfx, makers of Voodoo cards."'),
-                ("dfx_wyscig", "PP", "jaz", None,
-                 "0,0 s z lewej z linii NVIDII co 0,8 s wyskakują zielone pudełka „6 MONTHS”; 2,6 s podium 3dfx trzęsie się, a ich spóźnione pudełko pęka na pół.",
+                ("dfx_wyscig", "PŚ", "jaz", None,
+                 "0,0 s z lewej z linii NVIDII co 0,8 s wyskakują zielone pudełka „6 MONTHS”; 2,2 s podium 3dfx trzęsie się, a ich spóźnione pudełko pęka na pół.",
                  'Lektor EN: "Nvidia shipped faster chips every six months until 3dfx stumbled and cracked."'),
-                ("dfx_korona", "PP", "szarp", None,
-                 "0,0 s podium 3dfx chyli się i złota korona spada prosto na stół z umową SEC „$70 MILLION”; 2,5 s zielone światło zalewa scenę, rywal znika za kulisą.",
+                ("dfx_korona", "Z", "szarp", None,
+                 "0,0 s zbliżenie na stół: złota korona Voodoo spada prosto na umowę SEC „$70 MILLION”; 2,1 s zielone światło zalewa scenę, rywal znika za kulisą.",
                  'Lektor EN: "In December 2000, Nvidia bought 3dfx\'s patents for $70 million in cash."'),
                 ("priem_odchodzi", "PŚ", "odj", None,
                  "0,0 s biuro Santa Clara: Curtis Priem wrzuca plik akcji do pudła „CHARITY” z uśmiechem; 2,8 s macha na pożegnanie i wychodzi w lewo pod zegarem „30 DAYS”.",
@@ -363,21 +371,21 @@ AKTY = [
                  "0,0 s w hali zjeżdżają w rzędach dziesiątki zielonych kart „CUDA READY”; 2,4 s profesor Bill Dally z podpisem przesuwa zegar historii o „+10 YEARS” naprzód.",
                  'Lektor EN: "Stanford\'s Bill Dally said without Jensen\'s CUDA bet, AI would lag ten years."'),
                 ("dgx_budowa", "D", "naj", None,
-                 "0,0 s detal na ciemnym stole: 250 malutkich szarych serwerów wjeżdża z obu stron; 2,5 s z błyskiem sprasowują się w jedną czarno-złotą skrzynię „DGX-1”.",
-                 'Lektor EN: "Nvidia engineered the DGX-1: eight chips packing 250 servers inside one box."'),
+                 "0,0 s detal na ciemnym stole: 250 malutkich szarych serwerów wjeżdża z obu stron; 2,0 s z błyskiem sprasowują się w jedną czarno-złotą skrzynię „DGX-1”.",
+                 'Lektor EN: "Nvidia packed 250 servers inside one DGX-1 box."'),
             ]),
         ]),
         ("Klamra 2016: OpenAI", "Jasny loft OpenAI w San Francisco (Podejście 2)", [
             ("Osobista dostawa i dedykacja", [
                 ("dgx_niesie", "PP", "jaz", None,
-                 "0,0 s jasny loft OpenAI (zawieszka „SAN FRANCISCO, 2016”), drzwi otwierają się z lewej; 1,9 s wchodzi Jensen niosąc ciężką skrzynię DGX-1 oburącz i stawia ją na stole.",
-                 'Lektor EN: "In August 2016, Jensen personally hand-delivered the very first DGX-1 to OpenAI."'),
+                 "0,0 s jasny loft OpenAI (zawieszka „SAN FRANCISCO, 2016”), drzwi otwierają się z lewej; 1,8 s wchodzi Jensen niosąc ciężką skrzynię DGX-1 oburącz i stawia ją na stole.",
+                 'Lektor EN: "In 2016, Jensen hand-delivered the first DGX-1 straight to OpenAI."'),
                 ("dgx_ilya", "PŚ", "naj", None,
-                 "0,0 s z prawej podchodzi Ilya Sutskever i ściska dłoń Jensena nad DGX-1; 2,7 s nad stołem na chwilę miga echo pieczątki „NO”, którą blask skrzyni przykrywa.",
-                 'Lektor EN: "Waiting there was Ilya Sutskever — the same student refused back in 2009."'),
+                 "0,0 s z prawej podchodzi Ilya Sutskever i ściska dłoń Jensena nad DGX-1; 2,1 s nad stołem na chwilę miga echo pieczątki „NO”, którą blask skrzyni przykrywa.",
+                 'Lektor EN: "Ilya Sutskever waited inside — the student refused in 2009."'),
                 ("dgx_podpis", "Z", "naj", None,
-                 "0,0 s zbliżenie na pokrywę DGX-1: dłoń Jensena z czarnym flamastrem kreśli dedykację „TO THE FUTURE OF COMPUTING”; 2,8 s skrzynia rozbłyska szmaragdowym światłem.",
-                 'Lektor EN: "Jensen signed the lid in marker: to the future of computing and humanity."'),
+                 "0,0 s zbliżenie na pokrywę DGX-1: dłoń Jensena z czarnym flamastrem kreśli dedykację „TO THE FUTURE”; 2,6 s skrzynia rozbłyska szmaragdowym światłem.",
+                 'Lektor EN: "Jensen signed the lid: to the future of computing."'),
             ]),
         ]),
         ("Cena obsesji i klamra", "Salon tatuażu 2017 → Wykres 2024 → Denny's 2023 → Hala", [
@@ -605,12 +613,13 @@ def ujecia(akt=None):
                                    else "scena" if si < len(sceny) - 1 else "akt")
                         start, mowa = okno_kwestii(dzwiek, hak)
                         pauza = PAUZA_UJ.get(klucz, HAK_PAUZA if hak else PAUZA_PO_AKT.get(n, PAUZA_PO)[granica])
+                        min_sec = round(start + mowa + 0.25, 1)
                         baza = round(start + mowa + pauza + WYDLUZ.get(klucz, 0.0), 1)
                         sec = baza
-                        kroki = [0] + [s * d for d in range(1, 35) for s in (-1, 1)]
+                        kroki = [0] + [s * d for d in range(1, 55) for s in (-1, 1)]
                         for krok in kroki:
                             kand = round(baza + krok * 0.1, 1)
-                            if kand < 3.1 or kand > 10.9 or kand in uzyte:
+                            if kand < max(2.8, min_sec) or kand > 10.6 or kand in uzyte:
                                 continue
                             if prev is not None and abs(kand - prev) < 0.25:
                                 continue

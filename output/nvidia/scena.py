@@ -199,8 +199,8 @@ def tabliczka_akcent(st, tekst, x, y, styl="zielony", h=56, rot=0.0, p=None, z=0
 def zegar_na_nitce(st, t, x=1040, y=130, napis="30 DAYS", zjazd=1.0):
     """Mechaniczny zegar 30 DAYS wiszący na brązowej nitce (motyw przewodni filmu!)."""
     p = P.rekwizyty + 0.015
-    x_, y_ = _w_kadrze(st, x, y, p, 145, wys=86)
-    Z0.hang(st, J.rek("zegar_30", tekst=napis), x_, y_, p, zjazd, t, 303, drop=360, sway=1.2, h=86,
+    x_, y_ = _w_kadrze(st, x, y, p, 190, wys=110)
+    Z0.hang(st, J.rek("zegar_30", tekst=napis), x_, y_, p, zjazd, t, 303, drop=360, sway=1.2, h=110,
             shadow=(4, 6, 7, 0.42), blur=0)
 
 
@@ -227,9 +227,10 @@ def slupek_pap(w, h, col, txt="", top_txt=""):
     ]
     if txt:
         fg = J.GRANAT if col[1] > 150 else J.KREM
-        parts.append(J._tekst_m(txt, 22, (w / 2, h / 2), fg))
+        sz_t = 32 if len(txt) <= 6 else 25
+        parts.append(J._tekst_m(txt, sz_t, (w / 2, h / 2), fg))
     if top_txt:
-        parts.append(J._tekst_p(top_txt, 19, (w / 2, 28), J.GRANAT if col[1] > 150 else J.KREM))
+        parts.append(J._tekst_p(top_txt, 26, (w / 2, 28), J.GRANAT if col[1] > 150 else J.KREM))
     return Sprite(J.stack(w, h, parts, seed=850 + w + h + col[0]),
                   f"nv-slp-{w}-{h}-{col[0]}-{abs(hash((txt, top_txt))) % 9999}", rim=2, clean=False, crop=False)
 
@@ -440,9 +441,9 @@ def sc_sequoia93(st, t):
     st.put(J.gory_kalifornia_nv(), 300, oy1 + 10, P.gory, h=200, anchor=(0.5, 1.0), shadow=None)
     st.put(J.chmura_nv(0), 220 + math.sin(t * 0.4) * 14, oy0 + 75, P.gory + 0.002, h=70, shadow=None)
     _staw_sciane(st, "sequoia93", podloze="drewno")
-    # zegar na ścianie po prawej (większy i ostry z wyraźnym napisem kWh)
+    # klasyczny zegar gabinetowy na ścianie po prawej (zero kWh z Toronto 2012!)
     zx, zy = 1045, 210
-    st.put(J.rek("licznik_prad"), zx, zy, P.miasto + 0.02, h=142, anchor=(0.5, 0.5), blur=0, shadow=(3, 4, 5, 0.3))
+    st.put(J.rek("zegar_biurowy"), zx, zy, P.miasto + 0.02, h=142, anchor=(0.5, 0.5), blur=0, shadow=(3, 4, 5, 0.3))
     sek = math.floor(t)
     a = math.radians(sek * 6 - 90)
     st.line([(zx, zy), (zx + 44 * math.cos(a), zy + 44 * math.sin(a))], P.miasto + 0.022, width=3.0, color=(40, 34, 30))
