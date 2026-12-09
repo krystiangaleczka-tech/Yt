@@ -2,18 +2,18 @@
 
 Ujęć: 16, błędów razem: 0.
 
-# d00_11 hak_pytanie — 18 klatek (co 3.) — błędów: 0
+# d00_11 hak_pytanie — 20 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | flamaster: w dłoni | 0 / 10 | 0 |  |
 
 
-# d01_04 valentine_tel — 16 klatek (co 3.) — błędów: 0
+# d01_04 valentine_tel — 15 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| sluchawka: w dłoni | 0 / 16 | 0 |  |
+| sluchawka: w dłoni | 0 / 15 | 0 |  |
 
 
 # d01_11 zwolnienia_96 — 33 klatek (co 3.) — błędów: 0
@@ -25,11 +25,11 @@ Ujęć: 16, błędów razem: 0.
 | karton_2: w dłoni | 0 / 10 | 23 — punkt poza kadrem (23) |  |
 
 
-# d01_12 tokio_wejscie — 23 klatek (co 3.) — błędów: 0
+# d01_12 tokio_wejscie — 24 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| kontrakt_nv2: w dłoni | 0 / 23 | 0 |  |
+| kontrakt_nv2: w dłoni | 0 / 24 | 0 |  |
 
 
 # d01_14 tokio_ratunek — 34 klatek (co 3.) — błędów: 0
@@ -39,11 +39,11 @@ Ujęć: 16, błędów razem: 0.
 | czek_tok: w dłoni | 0 / 7 | 0 |  |
 
 
-# d01_16 ikos_wyscig — 24 klatek (co 3.) — błędów: 0
+# d01_16 ikos_wyscig — 23 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| rulon_ik: w dłoni | 0 / 24 | 0 |  |
+| rulon_ik: w dłoni | 0 / 23 | 0 |  |
 
 
 # d02_02 sega_sprzedaz — 17 klatek (co 3.) — błędów: 0
@@ -67,18 +67,18 @@ Ujęć: 16, błędów razem: 0.
 | pud_cuda: w dłoni | 0 / 16 | 0 |  |
 
 
-# d03_08 samotny_cuda — 22 klatek (co 3.) — błędów: 0
+# d03_08 samotny_cuda — 23 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| flam_sam: w dłoni | 0 / 22 | 0 |  |
+| flam_sam: w dłoni | 0 / 23 | 0 |  |
 
 
-# d04_02 alex_prad — 29 klatek (co 3.) — błędów: 0
+# d04_02 alex_prad — 22 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| rach_prad: w dłoni | 0 / 29 | 0 |  |
+| rach_prad: w dłoni | 0 / 22 | 0 |  |
 
 
 # d04_04 alex_wygrana — 29 klatek (co 3.) — błędów: 0
@@ -89,11 +89,11 @@ Ujęć: 16, błędów razem: 0.
 | not_1: w dłoni | 0 / 5 | 0 |  |
 
 
-# d04_05 email_ai — 14 klatek (co 3.) — błędów: 0
+# d04_05 email_ai — 15 klatek (co 3.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| flam_ai: w dłoni | 0 / 14 | 0 |  |
+| flam_ai: w dłoni | 0 / 15 | 0 |  |
 
 
 # d04_10 dgx_podpis — 21 klatek (co 3.) — błędów: 0

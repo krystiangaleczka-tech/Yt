@@ -3,8 +3,8 @@
 Źródło: szkic A „One Free Card” (wybrany 8.12.2026 — pierwszy długi film według zasad Oryginalność + Tempo z 8.12.2026).
 Fakty i źródła (4 rodzaje: książki, podcasty/relacje, dokumenty SEC, prasa z epoki): ../KARTA.md.
 Od tej chwili jedynym źródłem ujęć, kwestii, czasów i ciągłości jest ten plik.
-- 69 ujęć, ok. 7:15, średnio ~6,2 s na ujęcie (cel 5,0–6,5 s), 0 cięć w środku ujęcia,
-- 5 ujęć zapowiedzi po ~1 s (0,9 / 1,2 / 0,9 / 1,2 / 1,8 s), lektor od 1. sekundy,
+- 69 ujęć, ok. 7:24, średnio ~6,43 s na ujęcie (cel 5,0–6,5 s), 0 cięć w środku ujęcia,
+- 5 ujęć zapowiedzi o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s) + kurtyna 3,4 s, lektor od 1. sekundy,
 - Z + D ≥ 30 %, 1–2 konkretne akcje w ujęciu na słowach lektora, sceny poważne bez gagów.
 """
 import json
@@ -18,19 +18,20 @@ LEKTOR = REPO / "output/nvidia/lektor_en"
 TEMPO_EN = 2.64
 ODDECH_DOM = 0.45
 ODDECH_HAK = 0.35
-ODDECH = {"zap_1": 0.15, "kurtyna": 0.25}
+ODDECH = {"zap_1": 0.15, "kurtyna": 0.25, "dennys_nazwa": 0.25, "valentine_tel": 0.30, "nv1_kwadraty": 0.35}
 PAUZA_PO = {"ujecie": 0.90, "beat": 1.0, "scena": 1.1, "akt": 1.2}
 PAUZA_PO_AKT = {0: {"ujecie": 0.85, "beat": 0.95, "scena": 1.05, "akt": 1.1}}
 HAK_PAUZA = 0.85
 PAUZA_UJ = {
-    "hak_dym": 0.45,
-    "hak_wykres": 0.55,
-    "hak_pytanie": 0.50,
-    "hak_most": 0.60,
-    "dennys_nazwa": 0.65,
-    "dennys_wyjscie": 0.55,
-    "valentine_tel": 0.55,
-    "nv1_kwadraty": 0.60,
+    "hak_dym": 0.66,
+    "hak_sypialnia": 0.55,
+    "hak_wykres": 0.48,
+    "hak_pytanie": 0.76,
+    "hak_most": 0.36,
+    "dennys_nazwa": 0.40,
+    "valentine_tel": 0.47,
+    "valentine_grozba": 0.50,
+    "nv1_kwadraty": 0.48,
     "nv1_mlot": 0.65,
     "riva_przychod": 0.65,
     "sega_sprzedaz": 0.60,
@@ -42,8 +43,11 @@ PAUZA_UJ = {
     "email_ai": 0.55,
 }
 WYDLUZ = {
-    "hak_sypialnia": 1.4,
-    "dennys_trojka": 1.6,
+    "hak_email": 1.0,
+    "dennys_trojka": 2.7,
+    "dennys_wyjscie": 0.4,
+    "valentine_pitch": 1.5,
+    "nv1_porty": 0.5,
     "zwolnienia_96": 1.9,
     "tokio_spowiedz": 1.1,
     "tokio_ratunek": 2.1,
@@ -105,28 +109,28 @@ POWAGA = {"zwolnienia_96", "tokio_wejscie", "tokio_spowiedz", "tokio_ratunek", "
 
 # (akt, tytuł, opis, [(scena, miejsce, [(beat, [(klucz, kadr, ruch, sec, opis, dzwiek), ...]), ...]), ...])
 AKTY = [
-    (0, "The Refused Card", "Zapowiedź 5 × ~1 s, kurtyna, hak: odmówiony e-mail 2009, sypialnia 2012, wykres ImageNet i pytanie osi.", [
+    (0, "The Refused Card", "Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s), kurtyna 3,4 s, hak: odmówiony e-mail 2009, sypialnia 2012, wykres ImageNet i pytanie osi.", [
         ("Zapowiedź i kurtyna", "Teatr papierowy", [
-            ("Zapowiedź (5 × ~1 s)", [
-                ("zap_1", "PP", "naj", 0.8,
-                 "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 0,4 s iskry na uderzeniu.",
+            ("Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s)", [
+                ("zap_1", "PP", "naj", 2.4,
+                 "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 1,1 s iskry na uderzeniu.",
                  'Lektor EN: "In 2009, a struggling graphics maker refused one free card — and almost missed AI."'),
-                ("zap_2", "PP", "naj", 1.3,
-                 "0,0 s skrót „ikos_sejf”: gigantyczna szafa IKOS zjeżdża na sejf; 0,7 s kłapie na banknoty.",
+                ("zap_2", "PP", "naj", 0.6,
+                 "0,0 s skrót „ikos_sejf”: gigantyczna szafa IKOS zjeżdża na sejf; 0,3 s kłapie na banknoty.",
                  "Uderzenie zwiastuna."),
-                ("zap_3", "PP", "szarp", 1.0,
-                 "0,0 s skrót „dfx_korona”: złota korona Voodoo spada ze stołu; 0,5 s zielony błysk GeForce.",
+                ("zap_3", "PP", "szarp", 2.1,
+                 "0,0 s skrót „dfx_korona”: złota korona Voodoo spada ze stołu; 1,1 s zielony błysk GeForce.",
                  "Uderzenie zwiastuna."),
-                ("zap_4", "PP", "szarp", 1.4,
-                 "0,0 s skrót „bump_dym”: laptopy w ciemnym laboratorium strzelają iskrami; 0,6 s jasny dym rośnie.",
+                ("zap_4", "PP", "szarp", 1.1,
+                 "0,0 s skrót „bump_dym”: laptopy w ciemnym laboratorium strzelają iskrami; 0,5 s jasny dym rośnie.",
                  "Uderzenie zwiastuna."),
-                ("zap_5", "PP", "naj", 1.6,
-                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,35 s szybkie wyciemnienie.",
+                ("zap_5", "PP", "naj", 1.8,
+                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,45 s szybkie wyciemnienie.",
                  "Uderzenie i cisza pod kurtynę."),
             ]),
             ("Kurtyna startu", [
-                ("kurtyna", "TYT", "stat", 2.5,
-                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,3 s widać gabinet w Toronto i migający monitor CRT; 1,7 s profesor sięga klawiatury.",
+                ("kurtyna", "TYT", "stat", 3.4,
+                 "0,0 s kurtyna z tytułem rozsuwa się ostro; 0,5 s widać gabinet w Toronto i migający monitor CRT; 2,4 s profesor sięga klawiatury.",
                  'Lektor EN: "Yet somehow, they built the whole empire."'),
             ]),
         ]),

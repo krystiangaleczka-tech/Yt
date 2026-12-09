@@ -53,8 +53,8 @@ PRESET = os.environ.get("PRESET", "medium")
 
 # 5 skrótów zapowiedzi (żadne z haka — Wytyczne 1.26!): (klucz źródłowy, sekunda startu)
 WYCINEK = {
-    "zap_1": ("nv1_mlot", 1.8),
-    "zap_2": ("ikos_sejf", 2.0),
+    "zap_1": ("nv1_mlot", 0.9),
+    "zap_2": ("ikos_sejf", 2.2),
     "zap_3": ("dfx_korona", 1.0),
     "zap_4": ("bump_dym", 1.8),
     "zap_5": ("dgx_niesie", 1.6),
