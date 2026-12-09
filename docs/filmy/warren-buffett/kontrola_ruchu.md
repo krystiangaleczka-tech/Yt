@@ -57,4 +57,6 @@ Błędów: 1. Uwag: 0.
 | 59 | beczka | 63 | 3 | 3 | 30 | 0.08 | OK |
 | 60 | munger | 21 | 21 | 38 | 19 | 0.08 | OK |
 | 61 | wspaniale | 32 | 34 | 20 | 14 | 0.17 | OK |
+| 62 | sees | 64 | 9 | 10 | 17 | 0.08 | OK |
+| 63 | czekoladki | 18 | 16 | 34 | 32 | 0.08 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

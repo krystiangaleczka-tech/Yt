@@ -10466,3 +10466,147 @@ def tabliczka_no():
 
 
 TABL_NO_CHWYT = (0.5, 170 / 190)
+
+
+# ---------- fabryka czekoladek, 1972 (sees, czekoladki) ----------
+# Księga: miejsce „firmy” — fabryka czekoladek (taśma, polewarka, bez logo). Paleta: miętowe kafle, kakaowa boazeria
+# z kremowym pasem, nierdzewna stal maszyn, miedź kotła i rur, czekolada; jasne okna fabryczne u góry.
+FC_MIETA = (184, 214, 194)
+FC_KAKAO = (106, 68, 48)
+FC_KREM = (238, 230, 210)
+FC_STAL = (178, 184, 188)
+FC_MIEDZ = (184, 110, 62)
+FC_CZEKOLADA = (84, 48, 32)
+FC_NADZIENIE = (228, 198, 150)
+FC_X0, FC_Y0 = -700, -240  # arkusz 2400 × 940 (kamera wchodzi z Warrenem zza lewej kulisy)
+FC_OKNA = ((-540, -300), (-120, 120), (300, 540), (720, 960), (1140, 1380))  # okna fabryczne u góry: x0, x1 (y 40–210)
+FC_POL_X = 360  # polewarka nad tylną taśmą
+FC_POL = (220, 390, 142)  # arkusz polewarki: szerokość, wysokość, spód korpusu (stąd leje się czekolada)
+FC_KOCIOL_X = 80
+
+
+@lru_cache(None)
+def fc_sciana():
+    """Ściana fabryki czekoladek (2400 × 940): miętowe kafle z fugami, u góry rząd okien fabrycznych z mlecznymi szybkami
+    w stalowych szprosach, kremowy pas i kakaowe kafle boazerii; miedziana rura z kotła biegnie do lejka polewarki."""
+    w, h = 2400, 940
+    U = lambda x: x - FC_X0  # noqa: E731
+    V = lambda y: y - FC_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), FC_MIETA, dict(edge=0, shade=0.05, contrast=0.2)),
+             (rect(0, V(430), w, h), FC_KAKAO, dict(edge=0, shade=0.06)), (rect(0, V(424), w, V(440)), FC_KREM, dict(edge=1))]
+    for x0, x1 in FC_OKNA:
+        parts += [(rect(U(x0 - 10), V(30), U(x1 + 10), V(220)), (120, 128, 132), dict(edge=2)),
+                  (rect(U(x0), V(40), U(x1), V(210)), (226, 236, 236), dict(kind="gladki", edge=0))]
+    py = 236  # rura: pozioma pod oknami, od kotła do polewarki, i w dół do lejka
+    parts += [(rect(U(FC_KOCIOL_X), V(py - 9), U(FC_POL_X), V(py + 9)), FC_MIEDZ, dict(edge=2, kind="gladki")),
+              (rect(U(FC_POL_X - 9), V(py - 9), U(FC_POL_X + 9), V(330)), FC_MIEDZ, dict(edge=2, kind="gladki")),
+              (rect(U(FC_POL_X - 14), V(py - 14), U(FC_POL_X + 14), V(py + 14)), _shade(FC_MIEDZ, 0.85), dict(edge=1)),
+              (rect(U(FC_KOCIOL_X - 9), V(py - 9), U(FC_KOCIOL_X + 9), V(708 - 300 + 4)), FC_MIEDZ, dict(edge=2, kind="gladki")),  # do pokrywy kotła (stoi na podłodze, y 708)
+              (rect(U(FC_KOCIOL_X - 14), V(py - 14), U(FC_KOCIOL_X + 14), V(py + 14)), _shade(FC_MIEDZ, 0.85), dict(edge=1))]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        for y in range(V(-40), V(424), 34):  # fugi kafli
+            d.line([(0, y), (w, y)], fill=(236, 244, 238, 120), width=2)
+        for j, y in enumerate(range(V(-40), V(424), 34)):
+            for x in range(17 * (j % 2), w, 34):
+                d.line([(x, y), (x, y + 34)], fill=(236, 244, 238, 90), width=2)
+        for y in range(V(440), h, 40):
+            d.line([(0, y), (w, y)], fill=_shade(FC_KAKAO, 0.8) + (140,), width=2)
+            for x in range(0, w, 40):
+                d.line([(x, y), (x, y + 40)], fill=_shade(FC_KAKAO, 0.8) + (110,), width=2)
+        for x0, x1 in FC_OKNA:  # szprosy okien
+            for x in range(U(x0), U(x1), 40):
+                d.line([(x, V(40)), (x, V(210))], fill=(120, 128, 132, 230), width=3)
+            for y in (V(96), V(152)):
+                d.line([(U(x0), y), (U(x1), y)], fill=(120, 128, 132, 230), width=3)
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1380, detale=detale)
+    return Sprite(im, "fc-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kociol_fc():
+    """Miedziany kocioł do topienia czekolady na nóżkach (220 × 300): misa z nitami, pokrywa z wylotem rury, mieszadło."""
+    w, h = 220, 300
+    parts = [(rect(30, 200, 44, 300), FC_STAL, dict(edge=1)), (rect(176, 200, 190, 300), FC_STAL, dict(edge=1)),
+             (ell(110, 150, 100, 80), FC_MIEDZ, dict(edge=2, kind="gladki", shade=0.2)), (rect(10, 70, 210, 150), FC_MIEDZ, dict(edge=2, kind="gladki", shade=0.15)),
+             (ell(110, 70, 100, 18), _shade(FC_MIEDZ, 1.15), dict(edge=2)), (rect(100, 0, 120, 60), FC_STAL, dict(edge=1)),
+             (ell(110, 70, 80, 12), FC_CZEKOLADA, dict(edge=1))]
+    for x in range(24, 200, 22):
+        parts.append((ell(x, 84, 3, 3), _shade(FC_MIEDZ, 0.7)))
+    return Sprite(stack(w, h, parts, seed=1381), "kociol-fc", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def polewarka_fc():
+    """Polewarka (220 × 390): miedziany lejek u góry, korpus z nierdzewnej stali z nitami i manometrem, od spodu (y 142)
+    leje się czekolada na taśmę; dwie wysokie nogi rozkroczone nad taśmą."""
+    w, h, sp = FC_POL
+    parts = [(rect(14, sp, 30, h), FC_STAL, dict(edge=1)), (rect(190, sp, 206, h), FC_STAL, dict(edge=1)),
+             (poly([(70, 0), (150, 0), (128, 40), (92, 40)]), FC_MIEDZ, dict(edge=2, kind="gladki")),
+             (rect(8, 40, 212, sp), FC_STAL, dict(edge=2, kind="gladki", shade=0.18)), (rect(8, sp - 14, 212, sp), _shade(FC_STAL, 0.8), dict(edge=1)),
+             (ell(170, 80, 20, 20), (246, 244, 236), dict(edge=2)), (rect(60, 60, 130, 110), _shade(FC_STAL, 1.08), dict(edge=1))]
+    for x in range(18, 210, 24):
+        parts.append((ell(x, 48, 3, 3), _shade(FC_STAL, 0.65)))
+    im = stack(w, h, parts, seed=1382)
+    d = ImageDraw.Draw(im)
+    d.line([(170, 80), (180, 68)], fill=(170, 30, 30, 255), width=3)  # wskazówka manometru
+    return Sprite(im, "polewarka-fc", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def strumien_fc(i=0):
+    """Strumień czekolady z polewarki (60 × 90): falująca brązowa zasłona, u dołu rozlewa się; i — klatka falowania."""
+    w, h = 60, 90
+    r = random.Random(1383 + i)
+    lewa = [(6 + 4 * math.sin(y / 9 + i), y) for y in range(0, h - 8, 6)]
+    prawa = [(54 + 4 * math.sin(y / 11 + i * 1.7), y) for y in range(h - 8, -1, -6)]
+    parts = [(poly(lewa + [(0, h), (w, h)] + prawa), FC_CZEKOLADA, dict(edge=1, kind="gladki"))]
+    for k in range(3):
+        x = r.uniform(14, 46)
+        parts.append((_band((x, 4), (x + r.uniform(-3, 3), h - 14), 3), _shade(FC_CZEKOLADA, 1.4)))
+    return Sprite(stack(w, h, parts, seed=1384 + i), f"strumien-fc-{i}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def tasma_fc(dl, wys):
+    """Taśma transportowa (dl × wys): na górze jasny pas taśmy na rolkach, pod nim stalowa rama, nogi do podłogi co ok. 220 px."""
+    parts = [(rect(0, 8, dl, 30), FC_STAL, dict(edge=2, kind="gladki")), (rect(0, 0, dl, 9), (232, 230, 222), dict(edge=1, kind="gladki"))]
+    n = max(2, round(dl / 220) + 1)
+    for i in range(n):
+        x = 10 + (dl - 36) * i / (n - 1)
+        parts.append((rect(x, 28, x + 16, wys), _shade(FC_STAL, 0.9), dict(edge=1)))
+    for x in range(10, dl, 60):
+        parts.append((ell(x + 8, 19, 6, 6), _shade(FC_STAL, 0.72)))
+    return Sprite(stack(dl, wys, parts, seed=1385 + dl % 97), f"tasma-fc-{dl}-{wys}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def pralinka(polana=True):
+    """Pralinka (36 × 26): polana — kopułka ciemnej czekolady z jaśniejszym zawijasem; niepolana — kremowe nadzienie
+    z orzechem na czubku."""
+    if polana:
+        parts = [(ell(18, 18, 16, 12), FC_CZEKOLADA, dict(edge=1, kind="gladki")), (rect(2, 18, 34, 26), FC_CZEKOLADA, dict(edge=1)),
+                 (_band((10, 12), (26, 10), 3), _shade(FC_CZEKOLADA, 1.6))]
+    else:
+        parts = [(ell(18, 18, 15, 11), FC_NADZIENIE, dict(edge=1, kind="gladki")), (rect(3, 18, 33, 26), FC_NADZIENIE, dict(edge=1)),
+                 (ell(18, 8, 6, 5), (150, 104, 60), dict(edge=1))]
+    return Sprite(stack(36, 26, parts, seed=1386 + polana), f"pralinka-{polana}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def karton_fc():
+    """Tekturowy karton wysyłkowy (180 × 120) z otwartymi klapami, na pudełka czekoladek."""
+    c = (186, 150, 104)
+    parts = [(rect(10, 20, 170, 120), c, dict(edge=2, shade=0.12)), (poly([(10, 20), (0, 0), (40, 0), (50, 20)]), _shade(c, 1.1), dict(edge=2)),
+             (poly([(170, 20), (180, 0), (140, 0), (130, 20)]), _shade(c, 1.1), dict(edge=2)), (rect(10, 52, 170, 60), _shade(c, 0.85))]
+    return Sprite(stack(180, 120, parts, seed=1387), "karton-fc", rim=2, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # cukierniczka w fabryce czekoladek: biały fartuch i papierowa czapeczka
+    "wb_cukierniczka": dict(kobieta=True, fryzura="kok", wlosy=(120, 80, 52), kapelusz="papierowa", kapelusz_kolor=(246, 244, 238), stroj="sukienka",
+                            gora=(246, 244, 238), dol=(246, 244, 238), fartuch=(236, 232, 222), buty=(236, 232, 226), szer=0.96, ziarno="cukierniczka"),
+})

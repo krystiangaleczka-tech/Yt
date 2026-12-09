@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 46, błędów razem: 0.
+Ujęć: 48, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -544,3 +544,25 @@ Ujęć: 46, błędów razem: 0.
 | Warren: dłoń (przednia) sięga celu | 0 / 120 | 0 |  |
 | taca: w dłoni | 0 / 30 | 29 — punkt poza kadrem (29) |  |
 | tabliczka „NO.”: w dłoni | 0 / 29 | 0 |  |
+
+
+# d03_06 sees — 146 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| cukierniczka: dłoń (tylna) sięga celu | 0 / 146 | 0 |  |
+| cukierniczka: dłoń (przednia) sięga celu | 0 / 146 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 146 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 146 | 0 |  |
+| pudełko czekoladek: w dłoni | 0 / 146 | 0 |  |
+
+
+# d03_07 czekoladki — 112 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| cukierniczka: dłoń (tylna) sięga celu | 0 / 112 | 0 |  |
+| cukierniczka: dłoń (przednia) sięga celu | 0 / 112 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 112 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 112 | 0 |  |
+| pudełko czekoladek: w dłoni | 0 / 45 | 0 |  |

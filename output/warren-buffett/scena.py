@@ -3244,3 +3244,72 @@ def re_sc(st, t, w, drzwi_k=0.0):
     st.put(J.kubelek_lod(), RE_KUBELEK_X, STOPY - RE_STOJAK_H + 4, P.lalki - 0.007, w=J.RE_KUBELEK[0], anchor=(0.5, 70 / 130),
            shadow=(2, 3, 4, 0.3))
     rampa_b(st)
+
+
+# ---------- fabryka czekoladek, 1972 (sees, czekoladki) ----------
+P_FC = P.lalki - 0.06  # ściana fabryki
+P_FC_KOCIOL = P.lalki - 0.04
+P_FC_TYL = P.lalki - 0.02  # tylna taśma z pralinkami i polewarka (za lalkami)
+P_FC_PRZOD = P.lalki + 0.015  # przednia taśma z pudełkami (przed lalkami, na wysokości bioder)
+P_FC_KARTON = P.lalki + 0.02
+FC_TYL = (130, 1000, 520)  # tylna taśma: x0, x1, górna krawędź
+FC_PRZOD = (-60, 600, 600)  # przednia taśma: x0, x1 (koniec, zsyp do kartonu), górna krawędź
+FC_PRAL_CO = 40  # odstęp pralinek na taśmie
+FC_PUD_CO = 170  # odstęp pudełek na taśmie
+FC_KARTON_X, FC_KARTON_Y = 690, 612  # karton: środek, górna krawędź
+FC_ZSYP = ((600, 600), (662, 634))  # zsyp z końca przedniej taśmy do kartonu
+FC_POL_SPOD = STOPY - J.FC_POL[1] + J.FC_POL[2]  # spód polewarki (stąd leje się czekolada)
+
+
+def fc_pudelko(st, x, y, p, rot=0.0):
+    """Zamknięte pudełko czekoladek (dno + wieko ze wstążką), stoi dnem na y."""
+    sc = J.PUD_W / J.PUD[0]
+    st.put(J.pudelko_dno(False), x, y, p, w=J.PUD_W, anchor=(0.5, 1.0), rot=rot, shadow=(2, 3, 3, 0.3))
+    d, a = (J.PUD[1] - 10) * sc, math.radians(rot)  # zawias wieka obraca się razem z dnem (wokół jego dolnej krawędzi)
+    st.put(J.pudelko_wieko(False), x + math.sin(a) * d, y - math.cos(a) * d, p + 0.0005, w=J.PUD_W, anchor=(0.5, 0.0), rot=rot, shadow=None)
+
+
+def fc_na_zsypie(f):
+    """Punkt i obrót pudełka zsuwającego się z końca taśmy do kartonu (f 0..1)."""
+    (x0, y0), (x1, y1) = FC_ZSYP
+    return lerp(x0, x1 + 20, f), lerp(y0, y1 + 40, f * f), 28 * min(1.0, f * 2)
+
+
+def fc_sc(st, t, w, pos_tyl=0.0, pos_przod=0.0, w_kartonie=0, drzenie=0.0, bez_pudelek=()):
+    """Fabryka czekoladek, 1972 (księga: „firmy”; paleta: miętowe kafle, kakaowa boazeria, stal, miedź, czekolada):
+    ściana z oknami fabrycznymi, z lewej miedziany kocioł i rura do polewarki; tylna taśma wiezie pralinki pod polewarką
+    (pos_tyl — przesuw taśmy w px; przed polewarką jasne nadzienie, za nią polane), z polewarki leje się czekolada;
+    przednia taśma (przed lalkami) wiezie zamknięte pudełka (pos_przod) i zsypuje je do kartonu; w kartonie kopiec
+    w_kartonie pudełek, drzenie 0..1 — pudełka w kartonie brzęczą. bez_pudelek — numery pudełek, których nie rysować."""
+    st.put(J.fc_sciana(), J.FC_X0, J.FC_Y0, P_FC, w=2400, anchor=(0.0, 0.0), shadow=None)
+    st.put(J.kociol_fc(), J.FC_KOCIOL_X, STOPY, P_FC_KOCIOL, h=300, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    x0, x1, yt = FC_TYL
+    st.put(J.tasma_fc(x1 - x0, STOPY - yt), x0, yt, P_FC_TYL, w=x1 - x0, anchor=(0.0, 0.0), shadow=(3, 4, 6, 0.3))
+    n = int((x1 - x0) / FC_PRAL_CO)
+    for i in range(n):
+        x = x0 + 10 + (pos_tyl + i * FC_PRAL_CO) % (x1 - x0 - 20)
+        st.put(J.pralinka(x > J.FC_POL_X + 4), x, yt + 1, P_FC_TYL + 0.001, w=22, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+    st.put(J.polewarka_fc(), J.FC_POL_X, STOPY, P_FC_TYL + 0.002, h=J.FC_POL[1], anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    st.put(J.strumien_fc(int(t * 12) % 3), J.FC_POL_X, FC_POL_SPOD - 2, P_FC_TYL + 0.003, w=40, sy=(yt - FC_POL_SPOD + 6) / 60, anchor=(0.5, 0.0),
+           shadow=None)
+    x0, x1, yp = FC_PRZOD
+    st.put(J.tasma_fc(x1 - x0, STOPY - yp), x0, yp, P_FC_PRZOD, w=x1 - x0, anchor=(0.0, 0.0), shadow=(3, 4, 6, 0.3))
+    st.line(list(FC_ZSYP), P_FC_PRZOD + 0.001, width=10, color=J.FC_STAL)
+    dl = x1 - x0 + 120  # pudełko jedzie do końca taśmy, potem zsypuje się (120 px drogi) i znika w kartonie
+    for j in range(int(dl / FC_PUD_CO) + 1):
+        if j in bez_pudelek:
+            continue
+        s = (pos_przod + j * FC_PUD_CO) % dl
+        x = x0 + s
+        if x <= x1 - 8:
+            fc_pudelko(st, x, yp + 1, P_FC_PRZOD + 0.002)
+        else:
+            px, py, rot = fc_na_zsypie((x - (x1 - 8)) / 128)
+            fc_pudelko(st, px, py, P_FC_PRZOD + 0.002, rot=rot)
+    for k in range(w_kartonie):  # kopiec pudełek wystaje z kartonu; drżą, kiedy brzęczą
+        dx = (k % 3 - 1) * 46 + (k // 3) * 20
+        dy = -(k // 3) * 14
+        dr = drzenie * 3 * math.sin(t * 60 + k * 1.3)
+        fc_pudelko(st, FC_KARTON_X + dx + dr, FC_KARTON_Y + 14 + dy - abs(dr), P_FC_KARTON - 0.001 - 0.0001 * k, rot=(k % 2 * 2 - 1) * 6 + 2 * dr)
+    st.put(J.karton_fc(), FC_KARTON_X, STOPY + 14, P_FC_KARTON, h=STOPY + 20 - FC_KARTON_Y, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    rampa_b(st)

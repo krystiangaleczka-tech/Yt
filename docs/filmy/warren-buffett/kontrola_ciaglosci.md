@@ -310,6 +310,18 @@ Błędów: 0.
 - wyjście: Munger z tabliczką „NO.”, pudełko czekoladek na stole
 - OK
 
+## 62. sees — skok: pudełko czekoladek z restauracji przechodzi przez cięcie (przedmiot); data „1972”
+
+- wejście: fabryka czekoladek, taśma rusza
+- wyjście: polewarka nad rzędami pralinek, Warren przy taśmie
+- OK
+
+## 63. czekoladki — ciąg
+
+- wejście: Warren przy taśmie
+- wyjście: Warren z pudełkami w ramionach, usta pełne czekoladek
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

@@ -810,3 +810,252 @@ def s_wspaniale(st, w, t, T):
     u.put("niedopałek", J.niedopalek(), RE_POPIEL_X + 6, RE_BLAT_Y - 4, u.p(p_s) + 0.003, "rzecz", h=NIEDOP_H * 0.75, anchor=(0.5, 0.8), rot=80,
           shadow=None)
     koniec(st, w, t, extra=RE_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: fabryka czekoladek See's, 1972 (sees, czekoladki)
+from scena import FC_KARTON_X, FC_PRZOD, FC_TYL, P_FC_KARTON, P_FC_PRZOD, P_FC_TYL, fc_na_zsypie, fc_pudelko, fc_sc  # noqa: E402
+from ujecia_a import SKORA, _jedn, lot  # noqa: E402
+
+FC_SWIATLO = (1.0, 1.0, 0.98)
+FC_V = 60  # prędkość taśm (px/s)
+FC_W_X = 540  # Warren staje między taśmami, za polewarką
+FC_W_H = 300
+FC_CUK_X = 820  # cukierniczka za tylną taśmą
+FC_TABL_X = 540
+SEES_T = 6.1  # długość „sees” (taśmy w „czekoladkach” jadą dalej od tej chwili)
+
+
+def pudelko_w_dloni(st, t, s, otw=1.0, reka="przod"):
+    """Otwarte pudełko czekoladek w dłoni (trzymane od spodu): dno przez rzecz(), wieko stoi na zawiasie z tyłu."""
+    h = J.PUD_W * J.PUD[1] / J.PUD[0]
+    rzecz(st, t, "pudełko czekoladek", J.pudelko_dno(otw > 0.02), s, h, chwyt=(0.5, 0.95), reka=reka, z=0.06)
+    hx, hy = s[reka]["dlon"]
+    zawias = hy - (0.95 - 10 / J.PUD[1]) * h
+    if otw >= 0.5:
+        st.put(J.pudelko_wieko(True), hx, zawias, s["p"] + 0.0055, w=J.PUD_W, sy=(2 * otw - 1) * 1.3, anchor=(0.5, 1.0), shadow=None)
+    elif 1 - 2 * otw > 0.04:  # wieko opada na zawiasie i zamyka pudełko
+        st.put(J.pudelko_wieko(False), hx, zawias, s["p"] + 0.0055, w=J.PUD_W, sy=1 - 2 * otw, anchor=(0.5, 0.0), shadow=None)
+    return hx, hy
+
+
+def cukierniczka(st, t):
+    """Cukierniczka za tylną taśmą przegląda polane pralinki: dłonie przesuwają się nad taśmą."""
+    def przod(s_):
+        return w_zasiegu(s_, nie_przy_barku(s_, (FC_CUK_X - 50 + 14 * math.sin(t * 2.6), FC_TYL[2] - 8 - 6 * abs(math.sin(t * 2.6)))))
+    return K.lalka(st, t, "cukierniczka", "wb_cukierniczka", FC_CUK_X, 286, rzad=rzad(st, t, "za taśmą", P_FC_TYL - 0.01), flip=-1,
+                   wejscie=False, lean=-5, przod=przod, tyl=lambda s_: w_zasiegu(s_, (FC_CUK_X - 30, FC_TYL[2] - 6), "tyl"))
+
+
+def s_sees(st, w, t, T):
+    """Skok (restauracja → fabryka czekoladek, 1972): otwarte pudełko z restauracji przechodzi przez cięcie — od
+    1. klatki w dłoniach Warrena W4, który idzie przez halę; taśmy jadą, polewarka leje czekoladę na pralinki,
+    cukierniczka przegląda polane · »1972« CIĘCIE szeroko: Warren wchodzi z pudełkiem między taśmy, podpis „1972” ·
+    »twenty« CIĘCIE: nad taśmą zjeżdża na łańcuchach tabliczka „$25,000,000”, Warren zadziera głowę · »See's«
+    CIĘCIE: polewarka leje czekoladę na rzędy pralinek, Warren przy taśmie pochyla się nad nimi."""
+    k = "sees"
+    t_19, t_tw, t_se = sl(k, "nineteen"), sl(k, "twenty"), sl(k, "see's")
+    fw = 1 - (1 - pr(t, 0.0, 2.7)) ** 1.4
+    wx = lambda t_: lerp(-110, FC_W_X, 1 - (1 - pr(t_, 0.0, 2.7)) ** 1.4)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: wx(t_) - 10, 478, 1.75), (t_19, 640, 380, 1.05), (t_tw, 560, 330, 1.45), (t_se, 400, 480, 2.1))
+    fc_sc(st, t, w, pos_tyl=FC_V * t, pos_przod=FC_V * t)
+    podpis(w, t, "1972", 300, 110, t_19 + 0.05, 1.6)
+    cukierniczka(st, t)
+
+    # tabliczka „$25,000,000” zjeżdża na łańcuchach nad taśmę i kołysze się
+    g = pr(t, t_tw + 0.05, 0.45)
+    if g > 0:
+        ty = lerp(-160, 214, back(g, 1.4))
+        rot = 4 * math.sin((t - t_tw) * 5) * math.exp(-(t - t_tw) * 1.2)
+        for dx in (-110, 110):
+            st.line([(FC_TABL_X + dx, ty - 40), (FC_TABL_X + dx * 0.9, -400)], P_FC_TYL - 0.004, width=3, color=(90, 92, 96))
+        K.uk(st, t).put("tabliczka „$25,000,000”", J.tabliczka("$25,000,000", 54, (246, 240, 226), (40, 30, 26), (176, 40, 44)), FC_TABL_X, ty,
+                        P_FC_TYL - 0.003, "rzecz", w=280, anchor=(0.5, 0.5), rot=rot, shadow=(3, 4, 6, 0.3))
+
+    patrzy = ease(pr(t, t_tw + 0.3, 0.25)) * (1 - ease(pr(t, t_se - 0.1, 0.2)))
+    pochyla = ease(pr(t, t_se + 0.1, 0.4))
+    idzie = fw < 0.995
+    fl = -1 if t >= t_se else 1  # przy polewarce odwraca się do niej (w lewo) i pochyla w przód
+    lean = 3 * idzie - 7 * patrzy - 10 * pochyla
+
+    def przod(s_):
+        return w_zasiegu(s_, (s_["x"] + 46 * fl, STOPY - 152 - 3 * abs(math.sin(t * 9)) * idzie))
+
+    def tyl(s_):
+        return w_zasiegu(s_, (s_["x"] + 28 * fl, STOPY - 150), "tyl")
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", wx(t), FC_W_H, flip=fl, wejscie=False, hop=7 * idzie, lean=lean, przod=przod, tyl=tyl)
+    pudelko_w_dloni(st, t, sw)
+    mrug(st, sw, t, 1.6)
+    mrug(st, sw, t, t_se + 0.9)
+    if patrzy > 0:
+        brwi(st, sw, t, patrzy)
+    koniec(st, w, t, extra=FC_SWIATLO)
+
+
+def pudelko_luzem(st, x, y, p, otw=0.0, rot=0.0):
+    """Pudełko czekoladek bez układu (w stosie na rękach, w locie): stoi dnem na y; otw 0..1 — wieko staje dęba."""
+    sc = J.PUD_W / J.PUD[0]
+    st.put(J.pudelko_dno(otw > 0.02), x, y, p, w=J.PUD_W, anchor=(0.5, 1.0), rot=rot, shadow=(2, 3, 3, 0.3))
+    d, a = (J.PUD[1] - 10) * sc, math.radians(rot)
+    zx, zy = x + math.sin(a) * d, y - math.cos(a) * d  # zawias obraca się razem z dnem
+    if otw < 0.5:
+        if 1 - 2 * otw > 0.04:
+            st.put(J.pudelko_wieko(False), zx, zy, p + 0.0005, w=J.PUD_W, sy=1 - 2 * otw, anchor=(0.5, 0.0), rot=rot, shadow=None)
+    elif (2 * otw - 1) > 0.03:
+        st.put(J.pudelko_wieko(True), zx, zy, p - 0.0005, w=J.PUD_W, sy=(2 * otw - 1) * 1.3, anchor=(0.5, 1.0), rot=rot, shadow=None)
+
+
+def tasma_droga(t, t_de, v_max=320.0):
+    """Przesuw taśm od początku ujęcia (px): stała prędkość FC_V, od »decades« rozpędza się do v_max."""
+    def v(u):
+        return FC_V + (v_max - FC_V) * ease(pr(u, t_de, 0.35))
+    n = max(1, int(t * 120))
+    return sum(v((i + 0.5) * t / n) for i in range(n)) * t / n
+
+
+CZ_LOT = (0.1, 0.25)  # od »decades«: pudełka odbijają się od pełnego kartonu i lecą Warrenowi w ramiona (0,25 s lotu)
+CZ_WEZ = (0.55, 0.8, 1.05)  # od »decades«: dłoń bierze pralinkę z tylnej taśmy (0,22 s): do pudełka, do pudełka, do ust
+CZ_DL = 0.22
+CZ_ZLOTO = (1.0, 0.84, 0.42)  # monety złote (moneta srebrna z odcieniem)
+
+
+def s_czekoladki(st, w, t, T):
+    """Ciąg „sees” (ta sama hala, taśmy jadą dalej): od 1. klatki taśmy jadą, polewarka leje czekoladę; Warren prostuje
+    się znad pralinek, odwraca do przedniej taśmy, zamyka pudełko i stawia je między pudełkami · »chocolate« jego pudełko
+    zjeżdża z końca taśmy zsypem do kartonu · »paying« CIĘCIE (bliżej kartonu): pudełka w kartonie brzęczą jak skarbonki
+    i sypią złotymi monetami, Warren unosi brwi · »decades« CIĘCIE (szerzej): taśmy przyspieszają, na wiszącej tabliczce
+    lecą lata 1972 → 2020; karton jest pełny — pudełka odbijają się od kopca i lecą Warrenowi w ramiona, górne otwiera się ·
+    po kwestii GAG: Warren pakuje pralinki z tylnej taśmy do otwartego pudełka — dwie do pudełka, trzecia do ust."""
+    k = "czekoladki"
+    t_pa, t_de = sl(k, "paying"), sl(k, "decades")
+    plany(st, t, k, (None, 600, 520, 1.85), (t_pa, 680, 550, 2.3), (t_de, 600, 500, 1.7))
+    d = tasma_droga(t, t_de)
+    t_wpada = 0.82 + 0.75  # pudełko Warrena znika w kartonie
+    w_k = 3 + (t >= t_wpada) + (t >= sl(k, "back")) + int(4 * pr(t, t_de, 0.9))
+    fc_sc(st, t, w, pos_tyl=FC_V * SEES_T + d, pos_przod=FC_V * SEES_T + d, w_kartonie=w_k, drzenie=pr(t, t_pa, 0.1))
+    sc_ = cukierniczka(st, t)
+    if t >= t_de:
+        podpis(w, t, str(1972 + int(round(48 * ease(pr(t, t_de + 0.15, 1.0))))), 300, 110, t_de, 9.0)
+
+    # złote monety sypią się z pudełek w kartonie: od »paying« łukami w górę i w dół za krawędź kadru
+    for i in range(22):
+        t0 = t_pa + 0.08 + i * (0.1 if i < 12 else 0.07)
+        dx = ((i * 37) % 7 - 3) * 12
+        strona = 1 if i % 2 else -1
+        pt = lot(t, t0, 0.7, (FC_KARTON_X + dx, 600), (FC_KARTON_X + dx * 3 + strona * (110 + (i % 4) * 30), 790), 130 + (i % 3) * 45)
+        if pt:
+            st.put(J.moneta(0), pt[0], pt[1], P_FC_KARTON + 0.004, h=20, anchor=(0.5, 0.5), rot=700 * pt[2] * strona, tint=CZ_ZLOTO,
+                   shadow=(2, 3, 3, 0.3))
+
+    # Warren: prostuje się, odwraca, zamyka pudełko i stawia je na taśmie; potem łapie pudełka i pakuje pralinki
+    x = FC_W_X
+    fl = -1 if t < 0.18 else 1
+    otw = 1 - ease(pr(t, 0.2, 0.22))
+    stawia = ease(pr(t, 0.42, 0.26))
+    t_pusc = 0.72
+    wraca = ease(pr(t, t_pusc, 0.23))
+    lap = [t_de + a + 0.25 for a in CZ_LOT]
+    n_lap = sum(t >= c for c in lap)
+    lean = -10 * (1 - ease(pr(t, 0.0, 0.18))) + 5 * stawia * (1 - wraca) - sum(3 * _bump(t, c, 0.12) for c in lap)
+    spocz = (x + 34, STOPY - 136)
+    stos = (x + 38, STOPY - 142)  # tylna dłoń pod stosem pudełek
+    pod_stosem = (stos[0] + 30, stos[1] - 4)  # przednia dłoń podtrzymuje stos z prawej
+    tasma = (x + 110, FC_TYL[2] - 8)  # pralinki z tylnej taśmy, z prawej od stosu
+    nad_pud = (stos[0] + 46, stos[1] - 35 * 2 - 10)  # z prawej nad otwartym pudełkiem (obok wieka)
+    t_g = g_ = 0.0
+    g = ease(pr(t, t_de, 0.2))
+
+    def przod(s_):
+        if t < t_pusc:
+            c = (lerp(x + 46 * fl, 586, stawia), lerp(STOPY - 152, 598, stawia))
+        elif t < t_de:
+            c = (lerp(586, spocz[0], wraca), lerp(598, spocz[1], wraca))
+        else:
+            c = (lerp(spocz[0], pod_stosem[0], g), lerp(spocz[1], pod_stosem[1], g))
+            for j, a in enumerate(CZ_WEZ):
+                f = pr(t, t_de + a, CZ_DL)
+                if 0 < f < 1 or (j == 2 and f >= 1):
+                    if j == 2 and f >= 1:  # wpycha pralinkę, potem dłoń zostaje pod brodą, a on żuje
+                        usta = s_["punkt"](170, 164)
+                        e = ease(pr(t, t_de + a + CZ_DL + 0.06, 0.12))
+                        c = nie_przy_barku(s_, (lerp(usta[0] + 4, usta[0] + 22, e), lerp(usta[1], usta[1] + 16, e)))
+                    elif f < 0.4:
+                        e = ease(f / 0.4)
+                        c = (lerp(pod_stosem[0], tasma[0], e), lerp(pod_stosem[1], tasma[1], e))
+                    elif j < 2:
+                        e = ease((f - 0.4) / 0.6)
+                        c = (lerp(tasma[0], nad_pud[0], e), lerp(tasma[1], nad_pud[1], e))
+                    else:  # nad wiekiem do ust
+                        usta = s_["punkt"](170, 164)
+                        e = (f - 0.4) / 0.6
+                        gora = (nad_pud[0] - 8, usta[1] - 16)
+                        if e < 0.5:
+                            c = (lerp(tasma[0], gora[0], ease(e / 0.5)), lerp(tasma[1], gora[1], ease(e / 0.5)))
+                        else:
+                            c = (lerp(gora[0], usta[0] + 4, ease((e - 0.5) / 0.5)), lerp(gora[1], usta[1], ease((e - 0.5) / 0.5)))
+                        c = nie_przy_barku(s_, c)
+                    break
+        return w_zasiegu(s_, c)
+
+    def tyl(s_):
+        if t < t_pusc:
+            c = (lerp(x + 28 * fl, 572, stawia), lerp(STOPY - 150, 600, stawia))
+        elif t < t_de:
+            c = (x + 22, STOPY - 136)
+        else:
+            c = (lerp(x + 22, stos[0], g), lerp(STOPY - 136, stos[1], g))
+        return w_zasiegu(s_, c, "tyl")
+
+    do_ust = t >= t_de + CZ_WEZ[2] + 0.4 * CZ_DL  # łokieć w przód, kiedy dłoń idzie do ust (nie przeskakuje za głowę)
+    sw = K.lalka(st, t, "Warren", "wb_warren4", x, FC_W_H, flip=fl, wejscie=False, lean=lean, przod=przod, tyl=tyl,
+                 lokiec=("przod" if do_ust else "dol", "dol"))
+    if t < t_pusc:
+        pudelko_w_dloni(st, t, sw, otw)
+    else:  # jego pudełko jedzie do końca taśmy i zsuwa się zsypem do kartonu
+        xb = 586 + FC_V * (t - t_pusc)
+        if xb <= FC_PRZOD[1] - 8:
+            fc_pudelko(st, xb, FC_PRZOD[2] + 1, P_FC_PRZOD + 0.0025)
+        elif t < t_wpada:
+            px, py, rot = fc_na_zsypie(min(1.0, ((t - t_pusc - 0.1) / 0.75) ** 1.6))
+            fc_pudelko(st, px, py, P_FC_PRZOD + 0.0025, rot=rot)
+
+    # pudełka odbite od kopca lecą w ramiona; górne, złapane, otwiera się
+    h = J.PUD_W * J.PUD[1] / J.PUD[0]
+    for j, a in enumerate(CZ_LOT):
+        pt = lot(t, t_de + a, 0.25, (FC_KARTON_X - 6, 586), (stos[0], stos[1] + 2 - 35 * j), 90)
+        if pt:
+            pudelko_luzem(st, pt[0], pt[1], P_FC_KARTON + 0.003, rot=-300 * pt[2] * (1 - pt[2]))
+    p_stos = sw["p"] + 0.0057
+    if n_lap:
+        hx, hy = sw["tyl"]["dlon"]
+        rzecz(st, t, "pudełko czekoladek", J.pudelko_dno(False), sw, h, chwyt=(0.5, 0.95), reka="tyl", z=0.06)
+        st.put(J.pudelko_wieko(False), hx, hy - (0.95 - 10 / J.PUD[1]) * h, sw["p"] + 0.0055, w=J.PUD_W, anchor=(0.5, 0.0), shadow=None)
+        if n_lap > 1:
+            pudelko_luzem(st, hx, hy + 0.05 * h - 35, p_stos, otw=ease(pr(t, lap[1] + 0.02, 0.14)))
+
+    # pralinka w dłoni: od taśmy nad otwarte pudełko (puszczona, wpada do środka) albo do ust; policzek wypchany, Warren żuje
+    for j, a in enumerate(CZ_WEZ):
+        f = pr(t, t_de + a, CZ_DL)
+        if 0.4 <= f < 1 or (j == 2 and 1 <= f and t < t_de + a + CZ_DL + 0.06):
+            px, py = sw["przod"]["dlon"]
+            st.put(J.pralinka(True), px, py, sw["p"] + 0.006, w=26, anchor=(0.5, 0.6), shadow=None)
+        if j < 2 and n_lap > 1:
+            pt = lot(t, t_de + a + CZ_DL, 0.12, nad_pud, (stos[0] + 14, stos[1] - 35 + 8), 6)
+            if pt:
+                st.put(J.pralinka(True), pt[0], pt[1], p_stos - 0.0002, w=26, anchor=(0.5, 0.6), shadow=None)
+    t_usta = t_de + CZ_WEZ[2] + CZ_DL + 0.06
+    if t >= t_usta:
+        jd = _jedn(sw)
+        cx, cy = sw["punkt"](186, 160)
+        zuj = 1 + 0.14 * math.sin((t - t_usta) * 22)
+        r = 30 * jd * zuj * min(1.0, (t - t_usta) / 0.06)
+        st.put(Z0.prop("kulka"), cx, cy, sw["p"], h=r + 1.6, anchor=(0.5, 0.5), tint=(0.8, 0.66, 0.55), shadow=None, z=0.029)
+        st.put(Z0.prop("kulka"), cx, cy, sw["p"], h=r, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.03)
+    if t_pa + 0.15 <= t < t_de:
+        brwi(st, sw, t, ease(pr(t, t_pa + 0.15, 0.2)))
+    elif t >= t_usta:  # żuje i unosi brwi z zadowolenia
+        brwi(st, sw, t, 0.7 * ease(pr(t, t_usta, 0.15)))
+    mrug(st, sw, t, 1.2)
+    if t >= t_usta + 0.05:
+        brwi(st, sc_, t, ease(pr(t, t_usta + 0.05, 0.2)))
+    koniec(st, w, t, extra=FC_SWIATLO)
