@@ -166,6 +166,18 @@ który reżyser zatwierdził 8.12 („podoba mi się akt 1”).
 | Analiza 8.12 o Shortsach: statyczne sceny po 7–10 s, zaczepka zdradzała puentę przed obrazem, za dużo rozmycia, koniec na kurtynie | — | 20–30 s, twarde cięcie na puencie, zaczepka nie wyprzedza obrazu, scena duża (Publikacja → Shortsy; rozdział 12, etapy 4, 6 i 7) |
 | Analiza 8.12: „10 mln — utrzymanie w YPP”, „nigdy nie oznaczaj Made for Kids”, „pełny łuk to wymóg polityki” | Sprawdzone na stronach YouTube 8.12 | 10 mln to próg przychodu z Shortsów, wejście: 8 000 h albo 20 mln; „dla dzieci” zgodnie z prawdą (COPPA); polityka mówi o „distinct storyline”, nie o łuku (Oryginalność 1, 7 i 8) |
 
+## 9.12.2026 — NVIDIA: krytyka v1 i przebudowa v2 na pełny teatr papierowy 2.5D
+
+Uwaga reżysera: *„popraw ten film cały, bo źle wygląda — zrob krytykę i po wyciągnięciu wniosków popraw go”*. Porównanie klatek NVIDIA v1 ze wzorcem kanału („Warren Buffett”, „Joulupukki”, „Bonnie and Clyde”) ujawniło siedem przyczyn słabszej jakości i doprowadziło do pełnej przebudowy v2 całego warstwy wizualnej i animacyjnej (`zestaw_nv.py`, `scena.py`, `uklad.py`, `uklad_nv.py`, `render.py`, `ujecia_a.py`, `ujecia_b.py`, `miniatura.py`):
+
+| Co było nie tak w v1 | Jak poprawiono w v2 | Zasada na przyszłość |
+|---|---|---|
+| Płaskie wektorowe tła (`ImageDraw.rectangle()`), brak faktury gniecionego kartonu i cienia | Wszystkie ściany, niebo, meble i 28 rekwizytów przebudowane przez `stack()` / `stack_d()` (`gnieciony`, `edge=2`, `shade`) z pamięcią na dysku | Każdy element sceny z warstwowego kartonu `stack()`, zero surowych prostokątów `ImageDraw` (Wytyczne 1.36) |
+| Zamurowane wnętrza bez głębi tła i brak drewnianej rampy z przodu sceny | Wycięte otwory okien (`_wytnij_okna`), za nimi warstwy na `P.niebo` / `P.gory` (Golden Gate, panorama Tokio, wzgórza Kalifornii, niebo Toronto), otwierane skrzydła drzwi na zawiasach i drewniana rampa `Z0.stage_floor()` (`RAMPA=676`, `STOPY=708`) | Każde wnętrze ma wycięte okna/drzwi grające dalszym planem oraz drewnianą rampę teatru (Wytyczne 1.36) |
+| Kreskówkowe twarze z białkami oczu i zbyt płaskie sylwetki lalek | Profil 3/4 z doklejonym papierowym nosem, drobne ciemne oczy bez białek, rumieniec, warianty zaskoczenia (`_o`), mruganie (`mrug`), większa skala postaci (`h=310–330`), złożone fałdy kurtyny `Z0.kurtyna(-1/+1)` | Twarz wyłącznie w stylistyce kanału (profil 3/4, brak białek oczu), naturalne mruganie i rekwizyty przez `uklad_nv.rzecz_w_dloni` (Wytyczne 1.36) |
+| Neonowe plastikowe pudełka HUD (`_baner`) zamiast kartoników + zasłanianie szyldów przez centralne lampy | Ząbkowane papierowe tabliczki `Z0.tag()` + nitki `Z0.hang()` (`_w_kadrze`), ciepłe wiszące lampy po bokach napisów (`DENNY'S · 24H`, `TATTOO · NVDA $100`) i wariantowe miniatury z kartoników bez HUD-u | Zamiast ramek HUD — kartoniki `Z0.tag()` w `Stage`, a lampy nadpisujące światło nigdy na osi napisu (Wytyczne 1.36) |
+| Brak `st.focus`, martwe atrybuty `st.tint`/`st.vignette`, płaskie plany kamer i sztuczne pompowanie zoomu (`wej`) + 34 błędy późnego startu ruchu | Prawdziwe `st.focus = pf`, paralaksa `truck=0.6`, światła przez `st.grade` / `st.dim` / `glow(mode="add")`, usunięte pompowanie zoomu i dodana prawdziwa akcja od `t=0` w 34 ujęciach (ruch `0` błędów, `0` uwag); naprawiony także błąd `Stage.put(w=..., h=...)` w `_plama` (prześwit w oknie OpenAI) | Przy `Stage.put()` na prostokąt o innych proporcjach podawać `w` + `sy` zamiast `w` + `h`; start każdego ujęcia budować akcją w kadrze od `t=0` (Wytyczne 1.35, 1.36) |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie

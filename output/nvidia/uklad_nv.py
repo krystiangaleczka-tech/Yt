@@ -16,12 +16,16 @@ def uk(st, t):
     return u if u is not None and u.st is st else U.Uklad(st, t, RZEDY)
 
 
-def lalka(st, t, nazwa, key, x, h=305, **kw):
+def lalka(st, t, nazwa, key, x, h=312, **kw):
     return uk(st, t).lalka(nazwa, key, x, h, **kw)
 
 
 def mebel(st, t, nazwa, key, x, h=175, y=STOPY, rzad="przod", glebia=0.0, k=1.0):
     return uk(st, t).mebel(nazwa, key, x, h, y=y, rzad=rzad, glebia=glebia, k=k)
+
+
+def na(st, t, nazwa, key, mebel_n, fu, h, pow_="blat", **kw):
+    return uk(st, t).na(nazwa, key, mebel_n, pow_, fu, h, **kw)
 
 
 def rzecz_w_dloni(st, t, nazwa, key, szk, h, tekst="", chwyt=(0.5, 0.5), rot=0.0, reka="przod", z=0.08, napis=False):
@@ -35,4 +39,5 @@ def rzecz_w_dloni(st, t, nazwa, key, szk, h, tekst="", chwyt=(0.5, 0.5), rot=0.0
     if lustro:
         chwyt = (1 - chwyt[0], chwyt[1])
     u.put(nazwa, spr, hx, hy, szk["p"], "rzecz", h=h, anchor=chwyt, rot=rot * szk["flip"], sx=sx, z=z)
+    u.dotyka(nazwa, (hx, hy, szk["p"]), f"{nazwa}: w dłoni", 3.0)
     return (hx, hy)

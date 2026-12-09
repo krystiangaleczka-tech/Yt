@@ -295,7 +295,7 @@ class Uklad:
             self.st.put(spr, x, y, p, **kw)
 
     # ---- meble i rzeczy ----
-    def mebel(self, nazwa, key, x, h, rzad="przod", k=1.0, seed=130, y=712, wob=0.0, glebia=0.0):
+    def mebel(self, nazwa, key, x, h, rzad="przod", k=1.0, seed=130, y=708, wob=0.0, glebia=0.0):
         """Mebel wyrasta od dołu (jak Z0.rise) w swoim rzędzie; zwraca położenie arkusza (do blatów)."""
         ark = ark_mebel(key)
         p = self.p(rzad, glebia)

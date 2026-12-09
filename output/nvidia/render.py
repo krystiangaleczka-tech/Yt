@@ -92,22 +92,22 @@ def opis_na_osi(klucz, opis):
 
 
 def _kurtyna_overlay(st, t, T):
-    """Ostra kurtyna startu rozsuwająca się na gabinet w Toronto 2009 (Wytyczne 1.26)."""
-    k = ease(swiat.pr(t, 0.12, 0.58))
-    if k >= 0.999:
+    """Prawdziwa czerwona kurtyna z fałdami i złotą frędzlą Z0.kurtyna(-1/+1) rozsuwająca się ostro w 0,48 s."""
+    k = 1.0 - ease(swiat.pr(t, 0.08, 0.48))
+    if k <= 0.002:
         return
-    im_k = Z.paper(760, 820, (124, 24, 30), seed=901)
-    d = ImageDraw.Draw(im_k)
-    for fx in range(40, 760, 90):
-        d.rectangle([fx, 0, fx + 26, 820], fill=(96, 16, 22))
-    d.rectangle([0, 770, 760, 820], fill=Z.ZLOTO)
-    spr = Z.Sprite(im_k, "nv-kurtyna", rim=0, clean=False, crop=False)
-    off = k * 720
-    st.put(spr, 310 - off, 360, Z.P.rampa + 0.02, h=820, z=1.2)
-    st.put(spr, 970 + off, 360, Z.P.rampa + 0.02, h=820, sx=-1, z=1.2)
-    if k < 0.7:
-        tyt = swiat._baner("HOW REFUSING ONE FREE GPU BUILT A $3T EMPIRE", col=(16, 24, 38), fg=Z.NEON_ZIEL, obrys=Z.ZLOTO)
-        st.put(tyt, 640, 320 - k * 360, Z.P.rampa + 0.03, h=64, alpha=max(0.0, 1.0 - k * 1.5), z=1.3)
+    p = 0.975
+    a0, ax, ay = st.cam.screen(0, 0, p), st.cam.screen(1, 0, p), st.cam.screen(0, 1, p)
+    x0, kx, y0 = a0[0], ax[0] - a0[0], a0[1]
+    szer = 700
+    for strona in (-1, 1):
+        przes = (1.0 - ease(k)) * (szer + 60)
+        brzeg = 640 + 30 * strona * -1 + strona * przes
+        wx, wy = (brzeg - x0) / kx, (-70 - y0) / (ay[1] - a0[1])
+        st.put(Z.Z0.kurtyna(strona), wx, wy, p, w=szer / kx,
+               anchor=(1.0 if strona < 0 else 0.0, 0.0),
+               rot=0.5 * Z.noise(t, 300 + strona, 0.6) * (1 - k * 0.5),
+               sx=0.86 + 0.14 * ease(k), blur=0, shadow=(8 * strona, 0, 14, 0.45))
 
 
 def uloz(t, void=None):
@@ -131,11 +131,13 @@ def uloz(t, void=None):
         si = swiat.I[src_k]
         T_src = SCENES[si][1] - SCENES[si][0]
         st = Stage(od + dt, seed=si)
+        st.T = T_src
         uklad_nv.uk(st, od + dt)
         st.void = void
         FNS[si](st, swiat.stan(si), min(T_src - 0.05, od + dt), T_src)
     else:
         ta = czas_akcji(idx, dt)
+        st.T = SZKIC_CZAS[idx][0]
         FNS[idx](st, swiat.stan(idx), ta, SZKIC_CZAS[idx][0])
 
     if klucz in KURTYNA_START:

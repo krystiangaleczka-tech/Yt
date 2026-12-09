@@ -812,6 +812,13 @@ nawet po 4–7 s.
   nie wpadają pięcioma kopertami, tylko zasypują skrzynkę górą; przestrach to podskok i drżenie z rękami na głowie, nie
   sam podskok.
 
+### 1.36 Pełna jakość teatru papierowego 2.5D — zakaz płaskich teł, białek oczu i HUD-ów (reżyser 9.12.2026)
+
+Nowy film Paper Theatre nie może schodzić wizualnie poniżej wzorca „Warrena Buffetta” / „Joulupukki” / „Bonnie and Clyde”:
+- **Materiał zamiast płaskiego wektora**: ściany, niebo, meble i rekwizyty powstają wyłącznie przez wielowarstwowe `stack()` / `stack_d()` (gnieciony papier, krawędzie `edge=2`, cieniowanie `shade`), nigdy jako surowe prostokąty `ImageDraw.rectangle()`.
+- **Wycięte okna, drewniana rampa i prawdziwe 2.5D**: okna i drzwi wycina się w warstwie ściany, by na dalszych planach (`P.niebo`, `P.gory`) pracowało niebo i panorama za oknem; stopy lalek i spody mebli kryje drewniana rampa (`stage_floor()`, `RAMPA`/`STOPY`); kamera używa wózka bocznego z paralaksą (`truck=0.6`, `dx=slide`) oraz głębi ostrości (`st.focus = pf`) — **bez** sztucznego pompowania zoomu na starcie ani nieistniejących atrybutów typu `st.tint` / `st.vignette` (używaj `st.grade` / `st.dim` / `glow(..., mode="add")`).
+- **Twarz w profilu 3/4 i tabliczki wycinane**: lalka w stylu kanału ma profil 3/4 z doklejonym nosem z papieru, drobne ciemne oczy bez białych twardzówek, rumieniec, osobne warianty min (`_o`), mruganie (`mrug`) i gwiazdki; okrzyki, podpisy i zegary wiszą jako ząbkowane papierowe kartoniki `Z0.tag()` + `Z0.hang()` (`_w_kadrze`), nigdy jako plastikowe neony HUD.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -1225,6 +1232,7 @@ i błędy znalezione w kontroli.
 | Joulupukki, próbka 2 (4.12, reżyser) | mama z ręcznikiem weszła na kozła, którego biła, i go zasłaniała; taca gospodarza ginęła za kozłami; gospodarz pojawiał się na saniach bez skoku; kilka kopert do skrzynki zamiast góry listów; Mikołaj tylko podskakiwał ze strachu | 1.35 (akcja na widoku, gag rośnie do obrazu) |
 | Miniaturki Joulupukki (4.12, reżyser i ocena z rozmowy) | postacie za małe, „szczególnie ta z Mikołajem”; biały kubek ginął na białym futrze kozła; „MULLED WINE?!” bez napięcia; C z trzema napisami naraz; B bez reniferów, zaprzęg ma jechać w lewo; czerwień ginęła w różowym zachodzie i na czerwonych saniach; tabliczka zasłaniała Mikołaja | 5.7 |
 | Analiza wklejona przez reżysera (8.12, ocena całych filmów) | zapowiedź z 10 migawek po 0,4–0,7 s nieczytelna na telefonie; cięcia planu ukryte w ujęciu (do 4 w jednym) i za dużo akcji naraz; ten sam pokój przez 30–40 s; jasny dym i para na jasnym oknie; puste przebitki i martwe przejścia; wejście po cięciu nie z tej strony, w którą postać wyszła | 1.2, 1.9, 1.26, 1.35; Podręcznik → Rytm, „Tempo i obraz długiego filmu” |
+| NVIDIA, krytyka i przebudowa v2 całego filmu (9.12, reżyser: „popraw ten film cały, bo źle wygląda”) | pierwsza wersja miała płaskie tła z prostokątów `ImageDraw`, brak okien i drewnianej rampy, kreskówkowe twarze z białkami oczu, neonowe ramki HUD zamiast kartoników `Z0.tag()`, martwe atrybuty `st.tint`/`st.vignette`, brak `st.focus` i sztuczne pompowanie zoomu zamiast paralaksy; dodatkowo odkryty w detalu OpenAI błąd `Stage.put(w=..., h=...)` (ignorujący `w`, gdy podane jest `h`) oraz zasłanianie szyldów przez centralne lampy → pełna przebudowa v2 zestawu, scen, lalek, ujęć i miniatur na teatr papierowy 2.5D + naturalny ruch otwierający od `t=0` w 34 ujęciach (0 błędów, 0 uwag) | 1.36 (nowa), 1.35 |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

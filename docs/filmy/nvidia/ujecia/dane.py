@@ -430,8 +430,11 @@ CIAGLOSC_UJEC = {
     "klamra_koniec": ("skok: loża Denny's → symboliczna klamra pieczątki NO i zegara 30 DAYS w hali", "tablica NVIDIA $3 TRILLION", "pieczątka 2009: NO obok AI ERA i zegara"),
 }
 
-# Przemiana stroju / wieku (Wytyczne 1.35): Jensen w koszuli (jensen_mlody) → Jensen w czarnej kurtce (jensen) tylko na skoku w 2004
-PRZEMIANY = {}
+# Przemiana stroju / wieku / wyrazu twarzy (Wytyczne 1.35)
+PRZEMIANY = {
+    "dennys_wyjscie": [("kelnerka", "kelnerka_o")],
+    "tatuaz_placz": [("jensen", "jensen_o")],
+}
 WEJSCIA_W_UJECIU = {
     "valentine_pitch": ["jensen_mlody"],
     "tokio_wejscie": ["jensen_mlody"],

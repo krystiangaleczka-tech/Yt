@@ -65,6 +65,7 @@ def _plik_wycinka(spr, lvl):
         h = hashlib.sha1(mip.tobytes() + repr(mip.size).encode()).hexdigest()[:16]
         out = WYCINKI / f"{h}.png"
         if not out.exists():  # alfa wymnożona zostaje w pliku: przeglądarka wczytuje go bez przeliczania
+            WYCINKI.mkdir(parents=True, exist_ok=True)
             buf = io.BytesIO()
             mip.save(buf, "PNG", compress_level=1)
             tmp = out.with_suffix(f".{os.getpid()}.tmp")

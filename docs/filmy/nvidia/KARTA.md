@@ -145,22 +145,22 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 
 - Dekoracji na każde 2 minuty: **≥ 7** (limit ≥ 4) · każda lokacja ma własną paletę i własne wnętrze · ta sama dekoracja stoi najwyżej ok. 28 s pod rząd · ZERO arkuszy/mebli z poprzednich filmów (Wytyczne 1.33).
 
-## 6. Kontrole i produkcja (stan na 8.12.2026)
+## 6. Kontrole i produkcja (stan na 9.12.2026 — przebudowa v2 teatr papierowy 2.5D)
 
 | Kontrola | Narzędzie | Wynik |
 |---|---|---|
 | Rytm rozpiski i tempo | `docs/filmy/nvidia/ujecia/dane.py` | **0 uwag** · 69 ujęć, `7:18.1`, śr. `6,35 s/ujęcie` (cel 5,0–6,5 s), Z+D `30,4 %`, 0 cięć w środku ujęcia |
 | Ciągłość księgi świata | `kontrola_ksiegi.py` + Studio `/continuity/check` | **0 / 0 / 0** (waga 3 / 2 / 1) |
-| Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z innymi filmami kanału (431 porównanych kwestii) |
-| Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · 27 wariantów dekoracji, min. 6 w każdym oknie 2 min, maks. `22,3 s` z rzędu |
-| Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, 23 lalki, 7 mebli, 16 dekoracji) |
-| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (cięcie + w ujęciu) |
-| Układ sceny (dłonie/meble) | `output/nvidia/kontrola_ukladu.py` | **0 błędów** |
-| Test „końca świata” | `SZKIC=1 render.py kontrola` | **0 pustek** (0 px magenty na 69 ujęciach) |
-| Kontrola ruchu | `output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** (ruch od ≤ 0,5 s w każdym ujęciu) |
-| Arkusze klatek | Wizualna kontrola 4 arkuszy + poprawek | Obejrzano wszystkie 69 ujęć; naprawiono `rect()`, wagę czcionki `Montserrat` (`800`), `_papier_tlo` i klamrę końcową |
+| Oryginalność języka | `scripts/powtorzenia_kwestii.py nvidia` | **0 par** z innymi filmami kanału |
+| Różnorodność scenografii | `output/nvidia/kontrola_scenografii.py` | **0 błędów** · 26 dekoracji w filmie, min. 6, śr. `9,8` w oknie 2 min, maks. `22,3 s` z rzędu (`sc_openai16`) |
+| Obce wycinki i meble | `scripts/kontrola_filmu.py nvidia` | **0 obcych** — 100 % własny zestaw (`zestaw_nv.py`, 26 wariantów lalek, 7 mebli, 13 ścian + 15 scen) |
+| Ciągłość klatek i cięć | `output/nvidia/kontrola_ciaglosci.py` | **0 błędów** na wszystkich 69 ujęciach (cięcie + w ujęciu, `PRZEMIANY` dla `dennys_wyjscie`, `tatuaz_placz`) |
+| Układ sceny (dłonie/meble) | `SZKIC=1 output/nvidia/kontrola_ukladu.py --krok 3` | **0 błędów** we wszystkich sprawdzonych klatkach (`krok 3`) |
+| Test „końca świata” | `SZKIC=1 output/nvidia/render.py kontrola` | **69/69 OK**, **0 pustek** (0 px magenty) |
+| Kontrola ruchu | `PROCESY=3 output/nvidia/kontrola_ruchu.py` | **0 błędów, 0 uwag** na 69/69 ujęciach (ruch otwierający ≤ 0,5 s, wyrównane ćwiartki) |
+| Arkusze v2, full-res i miniatury | Wizualna kontrola 4 arkuszy (`ark_v2_1..4`), 4 pełnych klatek `1280×720` i `miniatura_{A,B,C}` | Naprawiono prześwit `_plama` w oknie OpenAI (`w`+`sy`), szerokość Golden Gate (`1480 px`), boczne lampy (`DENNY'S · 24H`, `TATTOO · NVDA $100`) i przebudowano miniatury Test & Compare w stylu v2 |
 | Dźwięk (`a2` + `a3`) | `dzwiek_baza.py` + `efekty.py` | Wgrane do Studio (`438,1 s` oba); w scenach `POWAGA` zero gagów i komicznych akcentów |
-| Podgląd na żywo w Studio | `output/nvidia/na_zywo.py` (projekt `prj_3e463b82f9a14a0e`) | Działa (WebGL 24 kl./s, 69/69 ujęć) |
+| Studio i podgląd na żywo | `studio_film.py` + `kontrola_filmu.py nvidia --studio --podglad` | Projekt `prj_3e463b82f9a14a0e`, oś 69 ujęć (`438,1 s`), klatki v2 wysłane (rew. 297), ciągłość `0/0/0`, podgląd WebGL `na_zywo.py` **69/69** (`wersja 11`), wszystkie ujęcia się rysują |
 
 ## 7. Pakiet dla reżysera (lektor + render końcowy)
 
