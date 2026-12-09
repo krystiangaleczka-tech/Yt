@@ -1071,6 +1071,7 @@ PO_W_H = 300
 PO_DR_X = 200  # drukarz przy pierwszej wieży
 PO_RE_X = 1010  # reporter za pierwszym biurkiem
 PO_STOS0 = 8
+PO_WPADA = (-0.12, 0.76)  # łącznik skoku: lot pierwszej strony z lewej na stos (od, do); koniec w przerwie między gazetami ze składarki
 PO_SEPIA = (1.03, 0.93, 0.78)  # chłopiec z 1943 — wspomnienie w barwie starej fotografii
 PO_ROWER_H = 130
 PO_PODLOGA = 668  # podłoga przejazdu w głębi za Warrenem (koła i łapy nad rampą)
@@ -1088,7 +1089,8 @@ def po_pies_x(t, t_po):
 
 def s_post(st, w, t, T):
     """PĘTLA · Skok (fabryka czekoladek → Waszyngton 1973): od 1. klatki prasa chodzi — rola się odwija, walce kręcą,
-    wstęga biegnie przez wieże, a składarka wyrzuca z lewej złożone gazety na stos · »nineteen« zawieszka
+    wstęga biegnie przez wieże, a składarka wyrzuca z lewej złożone gazety na stos; łącznik: z lewej wpada w kadr świeża
+    gazeta — pierwsza strona koziołkuje nad prasą i kładzie się płasko na stosie · »nineteen« zawieszka
     „Washington, 1973” · »bought« CIĘCIE szerzej: z prawej, od redakcji, wchodzi Warren z teczką i staje przy stosie;
     drukarz przeciera wieżę, reporter stuka w maszynę · »Washington« bierze ze stosu gazetę i rozkłada ją — »Post«
     pierwsza strona do widza (winieta nieczytelna) · »delivered« CIĘCIE: przez halę przejeżdża chłopiec z 1943 na tym
@@ -1102,7 +1104,18 @@ def s_post(st, w, t, T):
     zabrane = 1 if t >= t_bierze + 0.15 else 0
     t_rzut = t_de + 0.2
     rulon = t >= t_rzut + 0.4
-    po_sc(st, t, w, stos0=PO_STOS0, zabrane=zabrane)
+    lezy = t >= PO_WPADA[1]  # strona, która wpadła w kadr, jest od tej chwili warstwą stosu
+    po_sc(st, t, w, stos0=PO_STOS0 - 1 + lezy, zabrane=zabrane)
+    n_str = PO_STOS0 - 1 + po_wyrzucone(PO_WPADA[1])  # warstwa stosu, na którą spada
+    y_str = po_stos_y(n_str) + 1
+    p_str = P_PO_STOS + 0.001 + 0.00002 * n_str + 0.00001  # nad złożoną gazetą tej warstwy, pod następnymi
+    pt = lot(t, PO_WPADA[0], PO_WPADA[1] - PO_WPADA[0], (-90, 470), (J.PO_STOL[0] + 6, y_str), wys=90)
+    if pt:  # koziołkuje (odwraca się w locie) i przy lądowaniu kładzie się płasko
+        sy = lerp(1.0, 0.04, ease(clamp((pt[2] - 0.82) / 0.18)))
+        st.put(J.gazeta_po_strona(), pt[0], pt[1] - 75 * sy, p_str, h=150, sx=math.cos(2 * math.pi * pt[2]), sy=sy, anchor=(0.5, 0.5),
+               rot=(1 - pt[2]) * (-30 + 8 * math.sin(5 * pt[2])), shadow=(2, 3, 4, 0.3))
+    elif lezy:
+        st.put(J.gazeta_po_strona(), J.PO_STOL[0] + 6, y_str, p_str, h=150, sy=0.04, anchor=(0.5, 1.0), shadow=None)
     podpis(w, t, "Washington, 1973", 420, 100, t_19, 2.4)
     u = K.uk(st, t)
 
@@ -1197,5 +1210,5 @@ def s_post(st, w, t, T):
         if xp < 1700:
             u.put("pies", J.pies_wb(int(t * 10) % 2, siwy=True), xp, PO_PODLOGA + 2 - 10 * abs(math.sin(t * 15)), u.p(p_r) - 0.0005, "zwierze", h=52,
                   anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
-        podpis(w, t, "woof.", 520, 330, t_gag + 0.2, 0.7)
+        podpis(w, t, "woof.", 905, 548, t_gag - 0.3, 1.15)  # nad drogą psa (plan tabliczki bliżej niż pies), póki on biegnie
     koniec(st, w, t, extra=PO_SWIATLO)

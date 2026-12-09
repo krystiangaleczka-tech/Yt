@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 48, błędów razem: 0.
+Ujęć: 49, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -566,3 +566,19 @@ Ujęć: 48, błędów razem: 0.
 | Warren: dłoń (tylna) sięga celu | 0 / 112 | 0 |  |
 | Warren: dłoń (przednia) sięga celu | 0 / 112 | 0 |  |
 | pudełko czekoladek: w dłoni | 0 / 45 | 0 |  |
+
+
+# d03_08 post — 196 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| drukarz: dłoń (tylna) sięga celu | 0 / 196 | 0 |  |
+| drukarz: dłoń (przednia) sięga celu | 0 / 196 | 0 |  |
+| reporter: dłoń (tylna) sięga celu | 0 / 196 | 0 |  |
+| reporter: dłoń (przednia) sięga celu | 0 / 196 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 196 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 196 | 0 |  |
+| teczka: w dłoni | 0 / 136 | 60 — punkt poza kadrem (60) |  |
+| gazeta: w dłoni | 0 / 106 | 0 |  |
+| chłopiec (1943): dłoń (tylna) sięga celu | 0 / 63 | 0 |  |
+| chłopiec (1943): dłoń (przednia) sięga celu | 0 / 63 | 0 |  |

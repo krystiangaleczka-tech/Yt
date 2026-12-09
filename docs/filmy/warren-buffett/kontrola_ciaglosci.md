@@ -322,6 +322,12 @@ Błędów: 0.
 - wyjście: Warren z pudełkami w ramionach, usta pełne czekoladek
 - OK
 
+## 64. post — skok: data „Washington, 1973”; gazeta z prasy wpada w kadr z lewej
+
+- wejście: prasa w ruchu, stos gazet
+- wyjście: chłopiec i siwy pies znikają za prawą kulisą, Warren z gazetą
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji
