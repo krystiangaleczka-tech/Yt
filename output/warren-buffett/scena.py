@@ -2564,3 +2564,220 @@ def columbia_sc(st, t, w, drzwi_k=0.0, kreda_k=1.0, za="sala"):
     for x0 in (CX, CX + 2000):
         st.put(J.posadzka_wb("deski"), x0, 604, P.droga, w=2200, anchor=(0.5, 0.0), shadow=None)
     rampa_b(st, (CX, CX + 2000))
+
+
+# ---------- siedziba GEICO w Waszyngtonie, zimowa sobota 1951 (akt II: geico_drzwi, zamkniete, wozny; akt IV: geico96) ----------
+# Fasada stoi tuż za lalkami (P_GEICO), żeby drzwi były w skali lalek: student sięga klamki, woźny staje w otworze. Otwór
+# drzwi jest w arkuszu wycięty, a za fasadą stoją skrzydło (P_GEICO_SKRZ), lalki we wnętrzu (P_GEICO_IN) i ciemny hol — kto
+# wchodzi do środka, znika za ścianą, a zamknięte skrzydło go zasłania (jak drzwi domu w „b_pytanie”).
+
+P_GEICO = P.lalki - 0.03
+P_GEICO_SKRZ = P_GEICO - 0.003
+P_GEICO_IN = P_GEICO - 0.006
+GEICO_SF = 360 / 394  # skala arkusza fasady (1100 × 1300): otwór drzwi 394 px arkusza = 360 px kadru (student h 290)
+GEICO_X = 760  # oś drzwi w kadrze
+GEICO_Y = STOPY + 26 * GEICO_SF  # dół arkusza (próg 26 px arkusza): drzwi zaczynają się na linii stóp
+GEICO_X0 = GEICO_X - 370 * GEICO_SF  # lewa krawędź fasady (≈ 422); z lewej widać pustą ulicę w głąb
+GEICO_KAMIENICE = ((70, 0), (330, 1))  # kamienice w głębi ulicy: (x, wariant), szerokość 300, dół 566 (plan P.miasto)
+GEICO_TOR_Y = 300  # tor na nitce nad dachami kamienic (plan P.gory): po nim jedzie pociąg
+GEICO_LATARNIA = 520  # zgaszona latarnia przed lewą częścią fasady
+
+
+def geico_pkt(u, v):
+    """Punkt (u, v) arkusza fasady GEICO w kadrze (plan P_GEICO)."""
+    return GEICO_X0 + u * GEICO_SF, GEICO_Y - (1300 - v) * GEICO_SF
+
+
+def geico_otwor():
+    """Otwór drzwi GEICO w kadrze (x0, y0, x1, y1), plan P_GEICO."""
+    x0, y0 = geico_pkt(*J.GEICO_DRZWI[:2])
+    x1, y1 = geico_pkt(*J.GEICO_DRZWI[2:])
+    return x0, y0, x1, y1
+
+
+def geico_skrzydlo(drzwi_k):
+    """Szerokość skrzydła (ułamek arkusza) przy otwarciu drzwi_k 0..1: skrzydło zwęża się ku zawiasowi po lewej."""
+    return max(0.05, 1 - 0.95 * ease(clamp(drzwi_k)))
+
+
+def geico_klamka(drzwi_k=0.0):
+    """Klamka skrzydła w kadrze (plan P_GEICO_SKRZ)."""
+    x0, y0, x1, y1 = geico_otwor()
+    s = (y1 - y0) / 394
+    return x0 + J.GEICO_KLAMKA[0] * s * geico_skrzydlo(drzwi_k), y0 + J.GEICO_KLAMKA[1] * s
+
+
+def geico_szyld():
+    """Środek szyldu nad portalem w kadrze (plan P_GEICO)."""
+    return geico_pkt(*J.GEICO_SZYLD)
+
+
+def pociag_geico(st, t, x, h=80):
+    """Malutki pociąg na torze nad dachami (bez ojca w oknie) z pióropuszem pary z komina parowozu."""
+    st.put(J.pociag(False), x, GEICO_TOR_Y + 2, P.gory + 0.005, h=h, anchor=(0.5, 1.0), shadow=(3, 4, 5, 0.3))
+    wd = h * 1000 / 220
+    kx, ky = x + (60 / 1000 - 0.5) * wd, GEICO_TOR_Y + 2 - (220 - 20) / 220 * h
+    for j in range(8):  # pióropusz pary bucha z komina i zostaje z tyłu (pociąg jedzie w prawo); szarawy, żeby odciął się od nieba
+        f = (t * 1.3 + j / 8) % 1.0
+        st.put(Z0.prop("kulka"), kx - 110 * f, ky - 8 - 70 * f - 10 * math.sin(f * 6 + j), P.gory + 0.0045, h=18 + 46 * f, anchor=(0.5, 0.5),
+               alpha=0.9 * (1 - f) ** 0.7, tint=(0.8, 0.81, 0.84), shadow=(2, 3, 4, 0.2))
+
+
+def snieg_geico(st, t, wiatr=1.0, n=44, seed=51, x0=-520.0, x1=1560.0, p=None):
+    """Śnieg z bibuły nad całą ulicą GEICO (od dachów w głębi po drzwi): szerszy pas niż `snieg`, bo kamera jeździ od
+    lewego krańca ulicy (x ok. −250) po fasadę; płatki niesie wiatr w prawo."""
+    p = P.rekwizyty - 0.01 if p is None else p
+    r = random.Random(seed)
+    for i in range(n):
+        v, xa, f0, sz = r.uniform(0.14, 0.24), r.uniform(x0, x1), r.random(), r.uniform(7, 11)
+        f = (t * v + f0) % 1.0
+        x = x0 + (xa - x0 + wiatr * f * 160 + 18 * math.sin(t * 1.3 + i)) % (x1 - x0)
+        st.put(Z0.prop("kulka"), x, -40 + f * 800, p, h=sz, anchor=(0.5, 0.5), tint=(1.0, 1.0, 1.0), shadow=None)
+
+
+def geico_sc(st, t, w, drzwi_k=0.0, pociag_x=None, szyld_dy=0.0, szyld_rot=0.0, pora="zima", wiatr=1.0):
+    """Siedziba ubezpieczalni w Waszyngtonie, zimowa sobota 1951 (księga: „geico”): zimowe niebo; w głębi z lewej pusta
+    ulica — chodnik pod śniegiem, dwie kamienice ze śniegiem na dachach, kopuła Kapitolu na nitce i tor na nitce nad dachami,
+    po którym przejeżdża malutki pociąg z pióropuszem pary (pociag_x — x środka); z prawej, tuż za lalkami, kamienna fasada
+    z portalem: szyld „GEICO” nad drzwiami (szyld_dy, szyld_rot — podskakuje, kiedy ktoś wali w drzwi), skrzydło w wyciętym
+    otworze (drzwi_k 0..1 — otwiera się do środka, za nim ciemny hol), zgaszona latarnia, zaspy pod ścianą, śnieg sypie
+    z wiatrem (wiatr). pora "lato" — te same drzwi latem (akt IV, „geico96”): bez śniegu, słońce."""
+    zima = pora == "zima"
+    niebo_b(st, "zima" if zima else "dzien")
+    if not zima:
+        slonce_b(st, t, 1.0, x=300, y=30, h=120)
+    tn = (0.86, 0.89, 0.98) if zima else (1.0, 1.0, 1.0)
+    J.hang(st, J.kapitol(), 210, 70, P.gory, 1.0, t, 1131, h=130, drop=380, sway=0.6, strings=(0.3, 0.7), tint=tn)
+    st.line([(-300, GEICO_TOR_Y), (1480, GEICO_TOR_Y)], P.gory + 0.004, width=2.0, color=(70, 56, 44), alpha=0.8)  # tor na nitce
+    for xx in (-160, 420):
+        st.line([(xx, -220), (xx, GEICO_TOR_Y)], P.gory + 0.004, width=1.1, color=(70, 56, 44), alpha=0.6)
+    if pociag_x is not None:
+        pociag_geico(st, t, pociag_x)
+    for x, v in GEICO_KAMIENICE:
+        st.put(J.kamienica_wb(v), x, 566, P.miasto, w=300, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3), tint=tn)
+        if zima:  # śnieg na dachu (gzyms kamienicy 40..70 arkusza)
+            st.put(J.zaspa_wb(1 + v), x, 566 - 300 * 520 / 640 + 6, P.miasto + 0.001, w=312, sy=0.5, anchor=(0.5, 1.0), shadow=None)
+    st.put(J.chodnik_wb((222, 226, 232) if zima else (176, 168, 152)), CX, 566, P.droga, w=2200, anchor=(0.5, 0.0), shadow=None, tint=tn)
+    x0, y0, x1, y1 = geico_otwor()
+    # hol za drzwiami (szerszy niż otwór: przy każdej kamerze wypełnia otwór) i lampa pod sufitem holu
+    plama(st, x0 - 140, y0 - 40, x1 + 140, y1 + 30, P_GEICO - 0.012, (64, 54, 48))
+    st.put(J.glow(), (x0 + x1) / 2 + 30, y0 + 40, P_GEICO - 0.011, w=260, anchor=(0.5, 0.5), mode="add", alpha=0.3, shadow=None,
+           tint=(1.0, 0.82, 0.5))
+    st.put(J.drzwi_geico(), x0, y1, P_GEICO_SKRZ, h=y1 - y0, anchor=(0.0, 1.0), sx=geico_skrzydlo(drzwi_k), shadow=(2, 3, 4, 0.3),
+           tint=tn if drzwi_k < 0.5 else (0.6, 0.56, 0.56))
+    st.put(J.geico_fasada(), GEICO_X0, GEICO_Y, P_GEICO, w=1100 * GEICO_SF, anchor=(0.0, 1.0), shadow=(4, 6, 8, 0.35), tint=tn)
+    sx_, sy_ = geico_szyld()
+    st.put(J.szyld_geico(), sx_, sy_ - szyld_dy, P_GEICO + 0.002, w=300, anchor=(0.5, 0.5), rot=szyld_rot, shadow=(3, 5, 6, 0.4))
+    st.put(J.latarnia_wb(True), GEICO_LATARNIA, 700, P_GEICO + 0.01, h=330, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3), tint=tn)
+    if zima:
+        for x, v in ((GEICO_X0 + 110, 0), (x1 + 190, 2), (x1 + 520, 3)):  # zaspy pod ścianą (przy drzwiach odgarnięte)
+            st.put(J.zaspa_wb(v), x, 704, P_GEICO + 0.004, w=230, sy=2.2, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.25))
+        snieg_geico(st, t, wiatr)
+    rampa_b(st, (CX, CX + 2000))
+
+
+# ---------- biuro na szóstym piętrze GEICO, zimowa sobota 1951 (szoste_pietro) ----------
+
+P_B6 = P.lalki - 0.03  # ściana biura tuż za lalkami (jak fasada GEICO): mała paralaksa przy cięciach
+P_B6_SKRZ = P_B6 - 0.003  # skrzydło drzwi w otworze ściany
+P_B6_DRZWI = P_B6 - 0.006  # lalki w drzwiach: za ścianą, przed korytarzem
+P_B6_KOR = P_B6 - 0.012  # jasny korytarz za drzwiami
+P_B6_SNIEG = P.miasto + 0.06  # śnieg za oknem: przed dachami, za ścianą
+B6_ZEGAR = (470, 150, 300)  # zegar z wahadłem: x osi, góra, wysokość (plan ściany) — między drzwiami a oknem, poza planem rozmowy
+B6_KAMIENICE = ((610, 0), (890, 1), (1170, 0))  # dachy pod oknem: (x, wariant), szerokość 300, dół 700 (plan P.miasto)
+
+
+def b6_zegar_pkt(u, v):
+    """Punkt (u, v) arkusza zegara z wahadłem w kadrze (plan ściany)."""
+    zx, zy, zh = B6_ZEGAR
+    s = zh / J.ZEGAR6[1]
+    return zx + (u - J.ZEGAR6[0] / 2) * s, zy + v * s
+
+
+def biuro6_sc(st, t, w, drzwi_k=0.0, zmrok=0.0, minuty=760.0, wahadlo=0.0, wiatr=0.6):
+    """Biuro na szóstym piętrze siedziby GEICO, zimowa sobota 1951 (księga: „geico”; paleta: orzech, krem w pasy, bordo,
+    mosiądz): za oknem zimowe niebo (zmrok 0..1 — zapada zmierzch, wszystko za oknem sinieje), kopuła Kapitolu na nitce nad
+    dachami kamienic pod śniegiem, prószy śnieg; ściana w kremowe pasy nad boazerią z orzecha, bordowe zasłony przy oknie;
+    zegar z wahadłem (minuty — godzina na tarczy w minutach od północy, wahadlo — kąt wahadła); z lewej drzwi na jasny
+    korytarz (drzwi_k — skrzydło się otwiera), nad nimi nadświetle „GEICO · 6”. Biurko, lampkę, papiery i lalki stawia
+    ujęcie."""
+    niebo_b(st, "zima")
+    if zmrok > 0:
+        st.put(J.niebo_wb("zmrok"), CX, CY, P.niebo + 0.001, w=1760, anchor=(0.5, 0.5), shadow=None, alpha=clamp(zmrok))
+    tn = tuple(lerp(a, b, clamp(zmrok)) for a, b in zip((0.86, 0.89, 0.98), (0.46, 0.48, 0.62)))
+    J.hang(st, J.kapitol(), 880, 330, P.gory, 1.0, t, 1161, h=150, drop=380, sway=0.4, strings=(0.3, 0.7), tint=tn)
+    for x, v in B6_KAMIENICE:
+        st.put(J.kamienica_wb(v), x, 700, P.miasto, w=300, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3), tint=tn)
+        st.put(J.zaspa_wb(1 + v), x, 700 - 300 * 520 / 640 + 6, P.miasto + 0.001, w=312, sy=0.5, anchor=(0.5, 1.0), shadow=None,
+               tint=tn)
+    snieg_geico(st, t, wiatr, n=34, seed=61, x0=480.0, x1=1320.0, p=P_B6_SNIEG)
+    d0, e0, d1, e1 = J.B6_DRZWI
+    plama(st, d0 - 160, e0 - 60, d1 + 160, e1 + 30, P_B6_KOR, (226, 214, 186))
+    plama(st, d0 - 160, 596, d1 + 160, e1 + 30, P_B6_KOR + 0.0005, (150, 116, 84))  # boazeria korytarza
+    st.put(J.glow(), (d0 + d1) / 2 + 20, e0 + 20, P_B6_KOR + 0.001, w=320, anchor=(0.5, 0.5), mode="add", alpha=0.28, shadow=None,
+           tint=(1.0, 0.86, 0.6))
+    st.put(J.drzwi_geico(), d0, e1, P_B6_SKRZ, h=e1 - e0, anchor=(0.0, 1.0), sx=geico_skrzydlo(drzwi_k), shadow=(2, 3, 4, 0.3),
+           tint=(1.0, 1.0, 1.0) if drzwi_k < 0.5 else (0.7, 0.66, 0.64))
+    st.put(J.biuro6_sciana(), J.B6_X0, J.B6_Y0, P_B6, w=2000, anchor=(0.0, 0.0), shadow=(4, 6, 8, 0.35))
+    x0, y0, x1, y1 = J.B6_OKNO
+    for xx, sx in ((x0 - 42, 1), (x1 + 42, -1)):
+        st.put(J.zaslona6(), xx, y0 - 40, P_B6 + 0.004, h=y1 - y0 + 66, anchor=(0.5, 0.0), sx=sx, shadow=(3, 5, 7, 0.35))
+    # zegar: ciemne wnętrze skrzynki i wahadło za wyciętym okienkiem, skrzynka, wskazówki
+    zx, zy, zh = B6_ZEGAR
+    s = zh / J.ZEGAR6[1]
+    o0, p0, o1, p1 = J.ZEGAR6_OKNO
+    a0, b0 = b6_zegar_pkt(o0, p0)
+    a1, b1 = b6_zegar_pkt(o1, p1)
+    plama(st, a0 - 2, b0 - 2, a1 + 2, b1 + 2, P_B6 + 0.002, (46, 32, 24))
+    ox, oy = b6_zegar_pkt(*J.ZEGAR6_OS)
+    st.put(J.wahadlo6(), ox, oy, P_B6 + 0.003, h=190 * s, anchor=(0.5, 0.0), rot=wahadlo, shadow=(2, 3, 3, 0.3))
+    st.put(J.zegar6(), zx, zy, P_B6 + 0.004, h=zh, anchor=(0.5, 0.0), shadow=(3, 5, 7, 0.35))
+    tx, ty = b6_zegar_pkt(*J.ZEGAR6_TARCZA[:2])
+    tr = J.ZEGAR6_TARCZA[2] * s
+    for dl, kat, gr in ((0.5, (minuty / 60.0 % 12) * 30, 3.4), (0.8, minuty % 60 * 6, 2.4)):
+        a = math.radians(kat - 90)
+        st.line([(tx, ty), (tx + dl * tr * math.cos(a), ty + dl * tr * math.sin(a))], P_B6 + 0.005, width=gr, color=(30, 28, 26))
+    rampa_b(st)
+
+
+# ---------------------------------------------------------------- akt II: gabinet Grahama na Wall Street, 1951
+P_GR = P.lalki - 0.03  # ściana gabinetu tuż za lalkami (jak w biurze GEICO)
+P_GR_SKRZ = P_GR - 0.003  # skrzydło drzwi w otworze ściany
+P_GR_DRZWI = P_GR - 0.006  # lalki w drzwiach: za ścianą, przed sekretariatem
+P_GR_KOR = P_GR - 0.012  # jasny sekretariat za drzwiami
+P_GR_ULICA = P.miasto + 0.04  # auta za oknem: przed fasadą, za ścianą
+GR_REGAL = (466, 400)  # regał przy ścianie: x środka, wysokość (dół na 700)
+# ruch uliczny za oknem: (wariant auta, 3 = autobus; start w pętli; px/s; kierunek; dół kół; szerokość)
+GR_RUCH = ((0, 1290.0, 290, 1, 600, 300), (1, 1850.0, 230, -1, 614, 300), (3, 930.0, 150, 1, 600, 360), (2, 1100.0, 270, -1, 614, 300))
+GR_PETLA = (-640.0, 2600.0)  # pętla aut: od lewej krawędzi, długość (daleko poza oknem przy każdej kamerze)
+
+
+def gabinet_gr_sc(st, t, w, drzwi_k=0.0, t_ruch=None):
+    """Gabinet Benjamina Grahama na Wall Street, czerwiec 1951 (księga: „wall_street”; paleta: łupkowy błękit, mahoń,
+    zielona skóra, kość słoniowa): za łukowym oknem fasada z piaskowca w kolumnach i ulica, po której od 1. klatki jadą
+    w obie strony żółta taksówka, czarny sedan, zielony sedan z kremowym dachem i autobus (t_ruch — czas ruchu: w ciągu
+    następne ujęcie podaje czas od początku sceny, żeby auta jechały dalej, a nie od nowa); z lewej drzwi na jasny
+    sekretariat (drzwi_k — skrzydło się otwiera), mahoniowy regał z popiersiem filozofa, nad fotelem oprawiony akt akcji.
+    Biurko, fotel, plakietkę, papiery i lalki stawia ujęcie."""
+    niebo_b(st, "dzien")
+    st.put(J.fasada_ws(), 780, 700, P.miasto, w=1700, anchor=(0.5, 1.0), shadow=None)
+    tr = t if t_ruch is None else t_ruch
+    x0, petla = GR_PETLA
+    for i, (v, start, v_px, kier, y, sz) in enumerate(GR_RUCH):
+        s = (start + v_px * tr) % petla
+        x = x0 + s if kier > 0 else x0 + petla - s
+        spr = J.autobus51() if v == 3 else J.auto51(v)
+        st.put(spr, x, y + 1.5 * math.sin(tr * 9 + i), P_GR_ULICA + (0.004 if kier < 0 else 0.0) + 0.0005 * i, w=sz, anchor=(0.5, 1.0),
+               sx=kier, shadow=(3, 4, 6, 0.3))
+    d0, e0, d1, e1 = J.GR_DRZWI
+    plama(st, d0 - 160, e0 - 60, d1 + 160, e1 + 30, P_GR_KOR, (230, 224, 206))
+    plama(st, d0 - 160, 610, d1 + 160, e1 + 30, P_GR_KOR + 0.0005, (124, 118, 112))  # posadzka sekretariatu
+    st.put(J.glow(), (d0 + d1) / 2 + 20, e0 + 30, P_GR_KOR + 0.001, w=320, anchor=(0.5, 0.5), mode="add", alpha=0.26, shadow=None,
+           tint=(1.0, 0.92, 0.74))
+    st.put(J.drzwi_gr(), d0, e1, P_GR_SKRZ, h=e1 - e0, anchor=(0.0, 1.0), sx=geico_skrzydlo(drzwi_k), shadow=(2, 3, 4, 0.3),
+           tint=(1.0, 1.0, 1.0) if drzwi_k < 0.5 else (0.72, 0.68, 0.66))
+    st.put(J.gabinet_gr_sciana(), J.GR_X0, J.GR_Y0, P_GR, w=2000, anchor=(0.0, 0.0), shadow=(4, 6, 8, 0.35))
+    rx, rh = GR_REGAL
+    st.put(J.regal_gr(), rx, 700, P_GR + 0.004, h=rh, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    st.put(J.popiersie_gr(), rx + 40, 700 - rh + 4, P_GR + 0.005, h=104, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.35))
+    rampa_b(st)

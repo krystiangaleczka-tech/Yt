@@ -584,7 +584,9 @@ WEJSCIA_W_UJECIU = {
  "cola": ["Warren"],  # wybiega z drzwi sklepu dziadka
  "cola_butelki": ["dziadek"],  # podaje sześciopak w drzwiach sklepu i wraca do środka
  "flipper": ["Warren", "kolega"],  # wtaczają flipper drzwiami zakładu
- "wozny": ["woźny (z otwieranych drzwi)"],
+ "wozny": ["woźny", "Warren"],  # woźny staje w uchylonych drzwiach i odchodzi za ścianę holu; student wchodzi do środka
+ "szoste_pietro": ["Warren", "woźny"],  # student staje w progu za otwierającym się skrzydłem, woźny wchodzi w otwór drzwi zza ściany korytarza
+ "za_darmo": ["Warren"],  # student staje w progu gabinetu za otwierającym się skrzydłem drzwi
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "zostal": ["Warren W5 (z uchylonych drzwi)"],

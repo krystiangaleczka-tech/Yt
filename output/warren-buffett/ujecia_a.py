@@ -21,6 +21,7 @@ from scena import (B50_DRZWI, B50_ZEGAR, BUDKA, COL_DRZWI, COL_DW, CX, DOM_B, DR
                    P_DOM, P_SKLEP, SKLEP_B, STOPY, SZEREG, TABLICA42, TABLICE_PARKIET, Z0, ark_pkt, biuro42_sc, biuro50_sc, blysk,
                    budka_pkt, clamp, columbia_sc, dom_drzwi, dom_okno, drive_sc, ease, ease_out, ganek, kam, kuchenka_blat,
                    kuchnia_sc, kurz, lerp, noise, omaha_sc, papiery, papiery_deszcz, para, parkiet_sc, plama, podpis, pr, PLOT_43,
+                   P_GEICO, P_GEICO_IN, P_GEICO_SKRZ, geico_klamka, geico_otwor, geico_sc, P_B6, P_B6_DRZWI, biuro6_sc, P_GR_DRZWI, gabinet_gr_sc,
                    sklep_drzwi, sklep_sc, swiatlo, tablica42_pkt, waszyngton_sc, zaklad_sc, zawieszki)
 
 _UJ = {u[2]: u for u in ujecia()}
@@ -1660,8 +1661,9 @@ WOLNE_MIEJSCE = 2305  # wolne miejsce w pierwszej ławce (tu siada Warren w „p
 GRAHAM_X = 2470  # Graham przy lewym końcu tablicy
 
 
-def sala(st, t, graham_flip=1.0, kreda_t=None, graham_przod=None, graham_lift=0.0):
-    """Ławki z trzema studentami (od 1. klatki, w sali za drzwiami) i Graham przy tablicy."""
+def sala(st, t, graham_flip=1.0, kreda_t=None, graham_przod=None, graham_lift=0.0, graham=True):
+    """Ławki z trzema studentami (od 1. klatki, w sali za drzwiami) i Graham przy tablicy (graham=False: Grahama stawia
+    ujęcie — akt II, „graham”, w którym idzie do katedry)."""
     u = K.uk(st, t)
     p_l = rzad(st, t, "ławki", P.lalki + 0.015)
     for n, x in enumerate(LAWKI):
@@ -1669,6 +1671,8 @@ def sala(st, t, graham_flip=1.0, kreda_t=None, graham_przod=None, graham_lift=0.
     for nazwa, key, x in STUDENCI:
         K.lalka(st, t, nazwa, key, x, 280, y=K.y_siedzi(key, 280, LAWKA_SIEDZ), siedzi=True, nogi=STOPY, flip=1, wejscie=False,
                 przod=lambda s_: w_zasiegu(s_, (s_["x"] + 50, STOPY - 100)), tyl=10)
+    if not graham:
+        return None
     g = K.lalka(st, t, "Graham", "wb_graham", GRAHAM_X, 300, flip=graham_flip, wejscie=False, lift=graham_lift,
                 przod=graham_przod if graham_przod is not None else (
                     (lambda s_: w_zasiegu(s_, (GRAHAM_X + 60 + 6 * math.sin(t * 9), 250 + 4 * (int(t / 0.4) % 2)))) if graham_flip > 0 else 20),
@@ -1769,3 +1773,822 @@ def s_przyjety(st, w, t, T):
     if pyta and g:
         podpis(w, t, "?", GRAHAM_X, 340, t_g, 2.0)  # nad Grahamem, który pyta
     koniec(st, w, t)
+
+
+# ================================================================ AKT II: Uczeń Grahama (1950–1964)
+
+def _plan_na_plan(cam, x, y, p_z, p_na):
+    """Punkt (x, y) planu p_z przeniesiony na plan p_na tak, że przy kamerze cam wypada w tym samym miejscu ekranu."""
+    a0, ax, ay = cam.screen(0, 0, p_na), cam.screen(1, 0, p_na), cam.screen(0, 1, p_na)
+    sx, sy = cam.screen(x, y, p_z)
+    return (sx - a0[0]) / (ax[0] - a0[0]), (sy - a0[1]) / (ay[1] - a0[1])
+
+
+def _z_lalek(kam, x, y, p_na):
+    """Punkt planu lalek przy kamerze kam = (x, y, m) → ten sam ślad na ekranie na planie p_na (np. na tablicy)."""
+    return _plan_na_plan(Cam(*kam, P.lalki), x, y, P.lalki, p_na)
+
+
+def _skala(cam, p_z, p_na):
+    """Ile razy rzecz na planie p_z jest większa na ekranie niż ta sama liczba pikseli na planie p_na."""
+    return (cam.screen(1, 0, p_z)[0] - cam.screen(0, 0, p_z)[0]) / (cam.screen(1, 0, p_na)[0] - cam.screen(0, 0, p_na)[0])
+
+
+def na_lalki_teraz(st, x, y, p_z):
+    """Punkt planu p_z (tablica, ściana) na planie lalek przy kamerze tej klatki (z dryfem kamery)."""
+    return _plan_na_plan(st.cam, x, y, p_z, P.lalki)
+
+
+# ---------------------------------------------------------------- akt II: sala Columbii, 1951 (graham)
+# Graham przechodzi z miejsca, w którym skończył „przyjety”, na katedrę pod prawą częścią tablicy (tej części sali akt I nie
+# pokazał), bo dolny brzeg tablicy jest dla lalki stojącej na podłodze za wysoko (zasięg ręki 93 px, brzeg tablicy y 360).
+# Rzeczy na tablicy (banknot, „=”, monety na półce, most) stoją na planie tablicy; ich miejsca liczy się z kamery planu,
+# w którym dłoń ich dotyka (_z_lalek), tak jak drzwi Columbii w akcie I (_na_lalki).
+
+KATEDRA = (2720, 820, 100)  # katedra: lewa krawędź, szerokość, wysokość (plan lalek, tuż za lalkami)
+KAT_Y = STOPY - KATEDRA[2] + 6  # linia stóp na blacie katedry
+GX1, GX2, GXB = 2780, 2845, 2745  # Graham na katedrze: przy banknocie, przy monetach i „=”, cofnięty (odsłania „$1 = 40¢”)
+KAM_G1 = (2700, 385, 1.3)  # koniec jazdy za Grahamem: Graham na katedrze, z lewej Warren w ławce, z prawej most kredą
+KAM_G2 = (2850, 390, 1.9)  # »dollar«: dolny pas tablicy, Graham od pasa
+KAM_G3 = (3200, 230, 1.5)  # »margin of safety«: most na tablicy, Graham z lewej
+P_TABL = P.miasto + 0.006  # rzeczy na tablicy i na jej półce (przed tablicą, za lalkami)
+BILL = _z_lalek(KAM_G2, GX1 + 52, 322, P_TABL)  # środek przypiętego banknotu „$1” (w lalkach 2780..2884)
+EQ = _z_lalek(KAM_G2, GX2 + 61, 330, P_TABL)  # środek znaku „=” kredą, w odstępie między banknotem a monetami
+MONETY = _z_lalek(KAM_G2, GX2 + 88, 351, P_TABL)  # dół stosiku 40 centów na półce tablicy
+KREDA_POL = _z_lalek(KAM_G2, GX2 - 20, 351, P_TABL)  # kreda odłożona na półkę pod banknotem
+STUK = _z_lalek(KAM_G1, GX1 + 55, 318, P_TABL)  # »idea«: tu stuka kredą (zostają kropki)
+H_BILL_L = 44  # banknot w dłoni (plan lalek); na tablicy ta sama wielkość na ekranie przy KAM_G2
+H_BILL = H_BILL_L * _skala(Cam(*KAM_G2, P.lalki), P.lalki, P_TABL)
+H_MON_L = 30
+H_MON = H_MON_L * _skala(Cam(*KAM_G2, P.lalki), P.lalki, P_TABL)
+_STOPA = _z_lalek(KAM_G2, 2995, 330, P_TABL)  # podstawa lewego filara mostu (na prawo od monet)
+MOST_W = 560  # szerokość mostu na tablicy (plan tablicy); arkusz 940 × 430
+MOST_X0 = _STOPA[0] - (J.MOST_FILARY[0][0] + 30) * MOST_W / 940  # lewa krawędź arkusza mostu
+MOST_Y = 342  # dół mostu (nad półką tablicy)
+MOST_POMOST_Y = MOST_Y - (430 - J.MOST_POMOST[0]) * MOST_W / 940  # górna krawędź pomostu: po niej jedzie ciężarówka
+
+
+def katedra(st, t):
+    x0, w_, h_ = KATEDRA
+    K.uk(st, t).put("katedra", J.katedra(), x0 + w_ / 2, STOPY, P.lalki - 0.006, "mebel", w=w_, h=h_, anchor=(0.5, 1.0),
+                    shadow=(3, 4, 6, 0.3))
+
+
+def most_na_tablicy(st, t, ozyl=0.0):
+    """Most kredą na prawej części tablicy (od zawsze — akt I tej części tablicy nie pokazał); ozyl 0..1 — ożywa:
+    błysk, wypełnia się kamieniem i lekko odstaje od tablicy (cień)."""
+    k = 1.0 + 0.04 * math.sin(math.pi * min(1.0, ozyl * 2.5)) if 0 < ozyl < 0.4 else 1.0
+    if ozyl < 1:
+        st.put(J.most_kreda(False), MOST_X0 + MOST_W / 2, MOST_Y, P_TABL, w=MOST_W * k, anchor=(0.5, 1.0), shadow=None, alpha=1 - ozyl)
+    if ozyl > 0:
+        st.put(J.most_kreda(True), MOST_X0 + MOST_W / 2, MOST_Y, P_TABL + 0.001, w=MOST_W * k, anchor=(0.5, 1.0),
+               shadow=(4, 6, 8, 0.4 * ozyl), alpha=ozyl)
+
+
+def s_graham(st, w, t, T):
+    """AKT II · Uczeń Grahama. Ciąg „przyjety”: w sali student w pierwszej ławce z ręką w górze, Graham pyta salę (zawieszka
+    „?” odjeżdża) · od 1. klatki student opuszcza rękę, a Graham odwraca się do tablicy i idzie na katedrę pod jej prawą
+    częścią (kamera jedzie za nim; tam od zawsze wisi most narysowany kredą) · »idea« stuka kredą w tablicę (trzy kropki,
+    pył) · odwraca się do sali z kredą w górze, potem odkłada kredę na półkę i wyjmuje z kieszeni banknot · »dollar«
+    CIĘCIE: przypina do tablicy banknot „$1” (czerwona pinezka) · »forty cents« przesuwa się w prawo i kładzie na półce
+    stosik czterdziestu centów, bierze kredę z półki i rysuje „=” między banknotem a monetami · »leave« cofa się w lewo
+    (odsłania „$1 = 40¢”), pokazuje równanie dłonią i wskazuje kredą most · »margin of safety« CIĘCIE: most na tablicy
+    ożywa (błysk, wypełnia się kamieniem), z lewej wjeżdża na niego malutka ciężarówka · gag po kwestii: ciężarówka staje
+    na środku, trąbi („HONK!”) i podskakuje — most nawet nie drgnie."""
+    t_id, t_do, t_fo, t_le, t_ma = (sl("graham", s_) for s_ in ("idea", "dollar", "forty", "leave", "margin"))
+    t_g = po_kw("graham", 0.25)
+    t_cofa = t_fo + 1.0  # po „=” cofa się w lewo
+    plany(st, t, "graham", (None, lambda t_: lerp(2200, KAM_G1[0], ease(pr(t_, 0.1, 0.8))),
+                            lambda t_: lerp(430, KAM_G1[1], ease(pr(t_, 0.1, 0.8))), lambda t_: lerp(1.35, KAM_G1[2], ease(pr(t_, 0.1, 0.8)))),
+          ("dollar", *KAM_G2), ("margin", *KAM_G3))
+    columbia_sc(st, t, w, za="korytarz")
+    sala(st, t, graham=False)
+    katedra(st, t)
+    u = K.uk(st, t)
+    # student z pierwszej ławki (koniec gagu „przyjety”): ręka z góry opada na pulpit, książka w tylnej dłoni
+    opada = ease(pr(t, 0.0, 0.3))
+    s = K.lalka(st, t, "Warren", "wb_warren2", WOLNE_MIEJSCE, 290, y=K.y_siedzi("wb_warren2", 290, LAWKA_SIEDZ), siedzi=True, nogi=STOPY,
+                flip=1, wejscie=False,
+                przod=lambda s_: w_zasiegu(s_, (lerp(s_["x"] + 16, s_["x"] + 40, opada), lerp(s_["bark_przod"][1] - 100, STOPY - 100, opada))),
+                tyl=lambda s_: w_zasiegu(s_, (s_["x"] - 40, s_["yy"] - 180), "tyl"))
+    rzecz(st, t, "książka", J.ksiazka_wb(), s, 70, chwyt=(0.5, 0.8), reka="tyl", napis=True)
+    # Graham: obrót do tablicy, przejście, wejście na katedrę
+    if t < 0.12:
+        gx, gy, flip, hop = GRAHAM_X, STOPY, -1, 0.0
+    elif t < 0.6:
+        gx, gy, flip, hop = lerp(GRAHAM_X, KATEDRA[0] + 10, ease(pr(t, 0.12, 0.48))), STOPY, 1, 9.0
+    elif t < 0.75:
+        f = ease(pr(t, 0.6, 0.15))
+        gx, gy, flip, hop = lerp(KATEDRA[0] + 10, GX1, f), lerp(STOPY, KAT_Y, f) - 24 * math.sin(math.pi * f), 1, 0.0
+    elif t < t_do + 0.4:
+        gx, gy, flip, hop = GX1, KAT_Y, (-1 if 1.25 <= t < 2.0 else 1), 0.0
+    elif t < t_le:  # krok w prawo do monet i „=”
+        gx, gy, flip, hop = lerp(GX1, GX2, ease(pr(t, t_do + 0.4, 0.3))), KAT_Y, 1, 5.0 * (pr(t, t_do + 0.4, 0.3) < 1)
+    else:  # cofa się w lewo, przodem do tablicy: odsłania „$1 = 40¢”
+        gx, gy, flip, hop = lerp(GX2, GXB, ease(pr(t, t_cofa, 0.4))), KAT_Y, 1, 4.0 * (pr(t, t_cofa, 0.4) < 1)
+    # chwile czynności dłonią
+    t_odklada, t_kieszen, t_pin = 2.05, 2.35, t_do + 0.15
+    t_mon0, t_mon1 = t_fo - 0.25, t_fo + 0.1  # z kieszeni na półkę
+    t_bierze = t_fo + 0.35  # kreda z półki
+    t_eq0, t_eq1 = t_fo + 0.6, t_fo + 0.9  # dwie kreski „=”
+    t_wskaz = t_ma - 0.4  # wskazuje kredą most
+    kreda_w_dloni = t < t_odklada + 0.12 or t >= t_bierze
+    pkt = lambda xy: na_lalki_teraz(st, *xy, P_TABL)
+
+    def przod(s_):
+        x, y = s_["x"], s_["yy"]
+        if t < 0.75:
+            return 20
+        if t < 1.25:  # trzy stuknięcia kredą
+            sx_, sy_ = pkt(STUK)
+            return w_zasiegu(s_, (sx_ + 12 * (int((t - 0.8) / 0.16) % 3), sy_ - 8 * _bump(t, 0.88, 0.06)))
+        if t < 2.0:  # do sali: kreda w górze
+            return w_zasiegu(s_, (x - 40, y - 260))
+        if t < t_odklada + 0.15:  # odkłada kredę na półkę
+            return w_zasiegu(s_, pkt(KREDA_POL))
+        if t < t_kieszen + 0.2:  # do wewnętrznej kieszeni marynarki
+            return w_zasiegu(s_, s_["punkt"](140, 330))
+        if t < t_do:  # z banknotem ku tablicy
+            return w_zasiegu(s_, (x + 40, y - 230))
+        if t < t_pin + 0.2:  # przyciska banknot do tablicy
+            bx, by = pkt(BILL)
+            return w_zasiegu(s_, (bx, by + 8 - 4 * _bump(t, t_pin, 0.08)))
+        if t < t_mon0 + 0.1:  # do kieszeni kamizelki po monety
+            return w_zasiegu(s_, s_["punkt"](150, 380))
+        if t < t_mon1 + 0.1:  # kładzie monety na półce
+            mx, my = pkt(MONETY)
+            return w_zasiegu(s_, (mx, lerp(y - 220, my - 10, ease(pr(t, t_mon0 + 0.1, t_mon1 - t_mon0 - 0.1)))))
+        if t < t_bierze + 0.1:  # bierze kredę z półki
+            return w_zasiegu(s_, pkt(KREDA_POL))
+        if t < t_eq1 + 0.1:  # rysuje „=”: dwie kreski od lewej do prawej
+            ex, ey = pkt(EQ)
+            dy_ = -7 if t < (t_eq0 + t_eq1) / 2 else 7
+            f = pr(t, t_eq0 if dy_ < 0 else (t_eq0 + t_eq1) / 2, (t_eq1 - t_eq0) / 2)
+            return w_zasiegu(s_, (ex - 14 + 28 * f, ey + dy_))
+        if t < t_wskaz:  # otwarta dłoń z kredą pokazuje równanie
+            ex, ey = pkt(EQ)
+            return w_zasiegu(s_, (ex, ey + 40))
+        return w_zasiegu(s_, (x + 300, y - 245))  # kredą jak wskaźnikiem w stronę mostu (poziomo, pod banknotem)
+
+    g = K.lalka(st, t, "Graham", "wb_graham", gx, 300, y=gy, flip=flip, wejscie=False, hop=hop, lean=6 * (0.8 <= t < 1.25) - 5 * ease(pr(t, t_cofa, 0.3)),
+                lift=8 * _bump(t, 0.68, 0.07), przod=przod, tyl=10)
+    if g and kreda_w_dloni:
+        rzecz(st, t, "kreda", J.kreda_patyk(), g, 9, chwyt=(0.3, 0.5), rot=-30)
+    # rzeczy na tablicy
+    if t >= 0.82:  # kropki po stuknięciach
+        for j in range(min(3, 1 + int((t - 0.82) / 0.16))):
+            st.put(Z0.prop("kulka"), STUK[0] + 10 * j, STUK[1] + 4 * (j % 2), P_TABL, h=6, anchor=(0.5, 0.5), tint=(0.95, 0.95, 0.9), shadow=None)
+        for j, t0 in enumerate((0.88, 1.04, 1.2)):
+            blysk(st, STUK[0] + 10 * j, STUK[1], P_TABL + 0.001, t, t0, r=60, kolor=(1.0, 1.0, 0.95), dl=0.1)
+    if t_odklada + 0.12 <= t < t_bierze:
+        st.put(J.kreda_patyk(), KREDA_POL[0], KREDA_POL[1], P_TABL, h=9 / _skala(st.cam, P_TABL, P.lalki) * 1.0, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+    if g and t_kieszen + 0.1 <= t < t_do:  # banknot w dłoni (przed tablicą)
+        rzecz(st, t, "banknot", J.banknot(0, "1"), g, H_BILL_L, chwyt=(0.5, 0.75), napis=True)
+    if t >= t_do:  # banknot na tablicy; pinezka od chwili przypięcia
+        st.put(J.banknot(0, "1"), BILL[0], BILL[1], P_TABL, h=H_BILL, anchor=(0.5, 0.5), rot=-3, shadow=(2, 3, 3, 0.3))
+        if t >= t_pin:
+            st.put(Z0.prop("kulka"), BILL[0], BILL[1] - H_BILL * 0.38, P_TABL + 0.001, h=8 * (1 + 0.5 * _bump(t, t_pin, 0.08)), anchor=(0.5, 0.5),
+                   tint=(0.85, 0.15, 0.12), shadow=(1, 2, 2, 0.4))
+    if g and t_mon0 + 0.05 <= t < t_mon1:  # 40 centów w dłoni
+        rzecz(st, t, "40 centów", J.monety_stos(4), g, H_MON_L, chwyt=(0.5, 0.5))
+    if t >= t_mon1:  # stosik na półce
+        st.put(J.monety_stos(4), MONETY[0], MONETY[1] - 2 * _bump(t, t_mon1 + 0.05, 0.05), P_TABL, h=H_MON, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.35))
+    for n_, (a, b) in enumerate(((t_eq0, (t_eq0 + t_eq1) / 2), ((t_eq0 + t_eq1) / 2, t_eq1))):  # „=” kredą, kreska po kresce
+        f = pr(t, a, b - a)
+        if f > 0:
+            y_ = EQ[1] + (-7 if n_ == 0 else 7) * 0.62
+            st.line([(EQ[0] - 9, y_), (EQ[0] - 9 + 18 * f, y_)], P_TABL + 0.001, width=3.2, color=J.KREDA, alpha=0.95)
+    # most: od zawsze na tablicy; po stuknięciu w podstawę ożywa na cięciu »margin«
+    most_na_tablicy(st, t, ozyl=ease(pr(t, t_ma, 0.35)))
+    if t >= t_ma:
+        blysk(st, MOST_X0 + MOST_W / 2, MOST_Y - 120, P_TABL + 0.002, t, t_ma, r=520, kolor=(1.0, 1.0, 0.9), dl=0.18)
+        t_wj, t_stop = t_ma + 0.25, t_g - 0.05
+        f = ease_out(pr(t, t_wj, t_stop - t_wj))
+        cx = lerp(MOST_X0 - 10, MOST_X0 + MOST_W * 0.5, f)
+        skok = 10 * (_bump(t, t_g + 0.35, 0.1) + _bump(t, t_g + 0.6, 0.1))
+        st.put(J.ciezarowka_kreda(), cx, MOST_POMOST_Y - skok, P_TABL + 0.003, h=26, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.4),
+               rot=2 * math.sin(t * 30) * (f < 1))
+        if t >= t_g:  # „HONK!” nad ciężarówką (zawieszka na planie rekwizytów nad punktem tablicy)
+            hx, hy = _plan_na_plan(st.cam, cx, MOST_POMOST_Y - 60, P_TABL, P.rekwizyty + 0.02)
+            podpis(w, t, "HONK!", hx, hy - 60, t_g, 0.9)
+    if t < 0.8:  # „?” z końca „przyjety” odjeżdża w górę
+        podpis(w, t, "?", GRAHAM_X, 340, -1.0, 1.0)
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt II: siedziba GEICO w Waszyngtonie, zimowa sobota 1951
+# Fasada stoi tuż za lalkami (scena.P_GEICO), więc drzwi są w skali lalek; klamkę i miejsce uderzeń na skrzydle (plan skrzydła
+# w otworze) przelicza się na plan lalek kamerą tej klatki (na_lalki_teraz). Kto wchodzi do środka, przechodzi w otworze
+# na rząd za fasadą (P_GEICO_IN) w tym samym miejscu ekranu i znika za ścianą; skrzydło zamyka się za nim.
+
+ZIMA = (0.9, 0.94, 1.05)  # chłodne światło zimowej soboty
+GEICO_STUD_X = 760  # student przed drzwiami GEICO (zwrócony w prawo): przednia dłoń sięga klamki także przy odchyleniu (zasięg 97 px)
+STUD_H = 290
+KAM_CHODNIK = (700, 545, 1.6)  # „geico_drzwi” do »1951«: zamknięte drzwi i chodnik (szyld nad kadrem); kamera jedzie za gazetą
+KAM_ULICA = (640, 360, 1.0)  # »1951«: pusta ulica w głąb z lewej, fasada z szyldem z prawej
+KAM_TOR = (330, 360, 1.3)  # »train«: dachy w głębi, tor na nitce (plan ostrości kamienic), z lewej wchodzi student
+KAM_SZYLD = (720, 400, 1.45)  # »insurance company«: student pod szyldem przed drzwiami
+KAM_KLAMKA = (790, 480, 2.1)  # „zamkniete”: twarz studenta i klamka (szyld cały nad kadrem)
+KAM_DRZWI = (760, 400, 1.25)  # „wozny” do »janitor«: student przed drzwiami, nad nimi szyld
+KAM_SZPARA = (790, 470, 1.6)  # »janitor«: szpara w drzwiach — woźny mruży oczy, miotła stoi na progu; szyld cały u góry kadru
+UDERZENIE = (840, 520)  # tu pięść wali w skrzydło (plan skrzydła): prosto przed barkiem, pod kartką „CLOSED”
+WOZNY_X = 818  # woźny za uchylonym skrzydłem: twarz w szparze (zwrócony w lewo)
+
+
+def _nos(x, h=STUD_H, key="wb_warren2"):
+    """Czubek nosa lalki stojącej prosto, zwróconej w prawo (tu zjeżdża kartka „CLOSED”)."""
+    f = J.figura(key)
+    sc = h / f.wys
+    return x + (186 - 150) * f.s["szer"] * sc, STOPY - (f.stopa - 140) * sc
+
+
+KARTKA_H = 48
+# kartka „CLOSED” wisi tuż przed czubkiem nosa: lewy górny róg przy nosie, oczy studenta nad kartką (widać, jak na nią
+# patrzy i mruga), a woźny w szparze drzwi patrzy znad niej; punkt zawieszenia = środek górnej krawędzi
+KARTKA = (_nos(GEICO_STUD_X)[0] + KARTKA_H * 220 / 110 / 2 + 2, _nos(GEICO_STUD_X)[1] - 2)
+
+
+def kartka_closed(st, t, k=1.0, rot0=0.0):
+    J.hang(st, J.kartka_closed(), KARTKA[0], KARTKA[1], P.lalki + 0.02, k, t, 1141, drop=360, h=KARTKA_H, sway=0.4, rot0=rot0,
+           shadow=(3, 4, 5, 0.35))
+
+
+def gazeta_wiatr(st, t, t0, dl, x0, x1, y, p=None, h=54, seed=4, lot=0.0):
+    """Gazeta niesiona wiatrem: w chwili t0 jest w x0, w dl s dociera do x1, koziołkując i podskakując po chodniku
+    (lot > 0 — podmuch podrywa ją na wysokość piersi i fruwa)."""
+    f = (t - t0) / dl
+    if not 0 <= f <= 1:
+        return
+    p = P.lalki + 0.012 if p is None else p
+    hop = abs(math.sin(f * math.pi * 4)) * 24 + lot * 30 * math.sin(f * 9)
+    st.put(J.gazeta("SNOW", seed), lerp(x0, x1, f), y - hop, p, h=h, anchor=(0.5, 0.5), rot=-640 * f,
+           sx=0.6 + 0.4 * math.cos(t * 7), shadow=(3, 4, 4, 0.3))  # w 1. klatce rozłożona (sx 1), potem się przewraca
+
+
+def mruzy(st, szk, k=1.0):
+    """Zmrużone oczy: powieki (plamki w barwie skóry) zasłaniają górną część oczu."""
+    if szk is None or k <= 0:
+        return
+    for u_, v_ in ((137, 124), (171, 122)):
+        x, y = szk["punkt"](u_, v_ - 4 * k)
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=15 * szk["sc"] * 1.6, sy=0.8, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.02)
+
+
+def student_geico(st, t, x, rz="lalki", y=STOPY, h=STUD_H, lean=0.0, hop=0.0, lift=0.0, przod=10, tyl=6, krok=0.0):
+    """Student W2 przed GEICO (zwrócony w prawo); krok > 0 — idzie: ręce wahają się w rytm kroku."""
+    mach = 14 * krok * math.sin(t * 9)
+    return K.lalka(st, t, "Warren", "wb_warren2", x, h, rzad=rz, y=y, flip=1, wejscie=False, lean=lean, hop=hop, lift=lift,
+                   przod=przod if not isinstance(przod, (int, float)) else przod + mach, tyl=tyl if not isinstance(tyl, (int, float)) else tyl - mach)
+
+
+def s_geico_drzwi(st, w, t, T):
+    """ZWROT (zamknięte drzwi). Skok (sala Columbii → Waszyngton, zimowa sobota 1951): od 1. klatki kamera jedzie za gazetą,
+    którą wiatr niesie po zaśnieżonym chodniku pod zamkniętymi drzwiami, pada śnieg · »1951« CIĘCIE: pusta ulica — z lewej w głąb kamienice ze
+    śniegiem na dachach i kopuła Kapitolu, z prawej kamienna fasada z szyldem „GEICO” (sama nazwa); zawieszka
+    „Washington, 1951”; gazeta przelatuje przez kadr · »train« CIĘCIE: nad dachami po torze na nitce wjeżdża z lewej malutki
+    pociąg z pióropuszem pary, z lewej wchodzi student (przyjechał pociągiem) · »insurance company« CIĘCIE: student dochodzi
+    pod szyld, staje przed zamkniętymi drzwiami i zadziera głowę na szyld."""
+    t_19, t_tr, t_in = (sl("geico_drzwi", s_) for s_ in ("1951", "train", "insurance"))
+    plany(st, t, "geico_drzwi", (None, lambda t_: KAM_CHODNIK[0] - 120 + 130 * t_, *KAM_CHODNIK[1:]), ("1951", *KAM_ULICA),
+          ("train", *KAM_TOR, P.miasto), ("insurance", *KAM_SZYLD))
+    px = -330 + 470 * (t - t_tr)  # na cięciu »train« parowóz wjeżdża zza lewej krawędzi
+    geico_sc(st, t, w, pociag_x=px if t >= t_tr - 0.05 and px < 1500 else None)
+    gazeta_wiatr(st, t, -0.6, 4.0, 120, 1500, 652)
+    podpis(w, t, "Washington, 1951", 560, 40, t_19, t_in - t_19 + 0.6)  # nad fasadą: kopuła Kapitolu zostaje odsłonięta
+    if t >= t_tr:  # od »train« wchodzi z lewej, na »insurance« dochodzi pod szyld i staje przed drzwiami
+        idzie = pr(t, t_tr, 2.65)
+        x = lerp(-200, GEICO_STUD_X, 1 - (1 - idzie) ** 1.35)
+        patrzy = ease(pr(t, t_tr + 2.75, 0.3)) * (1 - ease(pr(t, T - 0.9, 0.35)))  # zadziera głowę na szyld
+        student_geico(st, t, x, hop=7 * (idzie < 1), krok=1.0 if idzie < 1 else 0.0, lean=-8 * patrzy)
+    koniec(st, w, t, extra=ZIMA)
+
+
+def s_zamkniete(st, w, t, T):
+    """Ciąg „geico_drzwi”: student przed zamkniętymi drzwiami pod szyldem, pada śnieg, zawieszka z datą odjeżdża · od 1. klatki
+    podmuch niesie gazetę na wysokości piersi, student sięga klamki · »door« szarpie klamkę raz za razem, odchylając się
+    (kamera drga) — drzwi ani drgną · »locked« puszcza klamkę · gag po kwestii: na sznurku zjeżdża mu przed nos kartka
+    „CLOSED”; student powoli mruga."""
+    t_do, t_lo = sl("zamkniete", "door"), sl("zamkniete", "locked")
+    t_g = po_kw("zamkniete", 0.25)
+    szarpy = [t_do + 0.2 * n for n in range(4)]
+    drga = sum(_bump(t, s_ + 0.05, 0.07) for s_ in szarpy)
+    plany(st, t, "zamkniete", (None, lambda t_: KAM_KLAMKA[0] + 6 * drga * math.sin(t_ * 70), KAM_KLAMKA[1], KAM_KLAMKA[2]))
+    geico_sc(st, t, w)
+    gazeta_wiatr(st, t, -0.5, 2.4, 300, 1300, 560, lot=1.0)
+    podpis(w, t, "Washington, 1951", 560, 40, -0.9, 0.9)
+    kx, ky = na_lalki_teraz(st, *geico_klamka(), P_GEICO_SKRZ)
+    szarp = sum(_bump(t, s_ + 0.05, 0.08) for s_ in szarpy)
+    puszcza = ease(pr(t, t_lo + 0.15, 0.3))
+    siega = ease(pr(t, 0.0, t_do - 0.05))
+
+    def przod(s_):
+        if puszcza >= 1:
+            return 10
+        x0_, y0_ = s_["x"] + 24, s_["yy"] - 110  # dłoń przy biodrze
+        if t < t_do - 0.05:  # sięga klamki od 1. klatki
+            return w_zasiegu(s_, (lerp(x0_, kx, siega), lerp(y0_, ky, siega)))
+        return w_zasiegu(s_, (lerp(kx, x0_, puszcza), lerp(ky, y0_, puszcza)))
+    s = student_geico(st, t, GEICO_STUD_X, lean=-4.5 * szarp, przod=przod)
+    if s and t_do - 0.05 <= t < t_lo + 0.15:  # dłoń na klamce (skrzydło ani drgnie)
+        K.uk(st, t).kontakt((*s["przod"]["dlon"], s["p"]), (*geico_klamka(), P_GEICO_SKRZ), "Warren: dłoń na klamce", 4.0)
+    if t >= t_g:  # GAG: kartka „CLOSED” zjeżdża na sznurku przed nos
+        kartka_closed(st, t, pr(t, t_g, 0.55))
+    mrug(st, s, t, t_g + 0.9, 0.3)
+    koniec(st, w, t, extra=ZIMA)
+
+
+def s_wozny(st, w, t, T):
+    """AKCJA. Ciąg „zamkniete”: student przed drzwiami, przed nosem kartka „CLOSED” na sznurku · od 1. klatki wiatr niesie
+    gazetę po chodniku, a student wali pięścią w drzwi raz za razem (kamera drga przy każdym uderzeniu) — szyld nad drzwiami
+    podskakuje, kartka się trzęsie; jedno uderzenie dokładnie na »pounded« · »janitor« CIĘCIE: drzwi się uchylają, w szparze woźny w uniformie z miotłą
+    mruży oczy; student zastyga z pięścią w górze · »in« woźny otwiera drzwi na oścież i odsuwa się w głąb, student wchodzi
+    do środka, mijając kartkę — kartka kołysze się na sznurku; skrzydło zamyka się za nimi, szyld podskakuje ostatni raz."""
+    t_po, t_ja, t_in = (sl("wozny", s_) for s_ in ("pounded", "janitor", "in"))
+    walenie = [t_po + 0.21 * n for n in range(-3, 5)]  # wali od 1. klatki; jedno uderzenie dokładnie na »pounded«
+    t_uchyla, t_otwiera, t_wchodzi, t_zamyka = t_ja - 0.07, t_in - 0.2, t_in - 0.05, t_in + 0.8
+    jolt = sum(_bump(t, p_ + 0.02, 0.05) for p_ in walenie)  # kamera stoi, ale drga przy każdym uderzeniu
+    plany(st, t, "wozny", (None, lambda t_: KAM_DRZWI[0] + 4 * jolt, *KAM_DRZWI[1:]), ("janitor", *KAM_SZPARA))
+    uchyl = 0.47 * ease(pr(t, t_uchyla, 0.25))
+    drzwi = lerp(uchyl, 1.0, ease(pr(t, t_otwiera, 0.3))) * (1 - ease(pr(t, t_zamyka, 0.35)))
+    trzask = t_zamyka + 0.35
+    dy = sum(14 * _bump(t, p_ + 0.03, 0.07) for p_ in walenie) + 18 * _bump(t, trzask + 0.03, 0.08)
+    rot = sum((3 if n % 2 else -3) * _bump(t, p_ + 0.03, 0.08) for n, p_ in enumerate(walenie)) + 4 * _bump(t, trzask + 0.04, 0.1)
+    geico_sc(st, t, w, drzwi_k=drzwi, szyld_dy=dy, szyld_rot=rot)
+    gazeta_wiatr(st, t, -0.4, 3.2, 150, 1500, 652)
+    u = K.uk(st, t)
+    # woźny: od uchylenia za skrzydłem (twarz w szparze), na »in« odsuwa się w prawo, w głąb, za ścianę
+    if t_uchyla <= t < t_otwiera + 0.45:
+        wx = lerp(WOZNY_X, 960, ease(pr(t, t_otwiera, 0.4)))
+        g = K.lalka(st, t, "woźny", "wb_wozny", wx, 300, rzad=rzad(st, t, "hol GEICO", P_GEICO_IN), flip=-1, wejscie=False,
+                    hop=6 * (0 < pr(t, t_otwiera, 0.4) < 1),
+                    przod=lambda s_: w_zasiegu(s_, (s_["x"] - 26, STOPY - 175)), tyl=8)
+        rzecz(st, t, "miotła", J.miotla(), g, 270, chwyt=(0.5, 0.35))  # miotła stoi na progu: witki w szparze drzwi
+        mruzy(st, g, ease(pr(t, t_ja + 0.12, 0.15)) * (1 - ease(pr(t, t_otwiera - 0.1, 0.1))))
+    # student: wali pięścią, zastyga, wchodzi
+    ux, uy = na_lalki_teraz(st, *UDERZENIE, P_GEICO_SKRZ)
+
+    def piesc(s_):
+        bx, by = s_["bark_przod"]
+        up = (bx + 16, by + 22)  # zamach: pięść cofnięta pod bark (pod kartką, widać ją)
+        if t < walenie[0] - 0.105:  # od 1. klatki unosi pięść do zamachu
+            f = ease(pr(t, 0.0, walenie[0] - 0.105))
+            return w_zasiegu(s_, (lerp(s_["x"] + 24, up[0], f), lerp(s_["yy"] - 110, up[1], f)))
+        if t < walenie[-1] + 0.105:
+            ph = ((t - walenie[0]) / 0.21) % 1.0
+            a = clamp((min(ph, 1 - ph) - 0.1) / 0.4) ** 0.8  # przy uderzeniu pięść chwilę leży na skrzydle (±0,02 s), potem zamach
+            return w_zasiegu(s_, (lerp(ux, up[0], a), lerp(uy, up[1], a)))
+        if t < t_wchodzi:  # zastyga z pięścią w górze
+            return w_zasiegu(s_, up)
+        return 10
+    if t < t_wchodzi:
+        s = student_geico(st, t, GEICO_STUD_X, przod=piesc, lean=4 * sum(_bump(t, p_, 0.08) for p_ in walenie))
+        if s and any(abs(t - p_) < 0.02 for p_ in walenie):
+            u.kontakt((*s["przod"]["dlon"], s["p"]), (*UDERZENIE, P_GEICO_SKRZ), "Warren: pięść uderza w skrzydło", 4.0)
+    else:  # wchodzi: w otworze przechodzi na rząd za fasadą (to samo miejsce ekranu) i znika za ścianą
+        f = pr(t, t_wchodzi, 1.0)
+        x = lerp(GEICO_STUD_X, 990, ease(f))
+        if f < 1:
+            if x < 768:
+                student_geico(st, t, x, hop=7, krok=1.0)
+            else:
+                xi, yi = _plan_na_plan(st.cam, x, STOPY, P.lalki, P_GEICO_IN)
+                student_geico(st, t, xi, rz=rzad(st, t, "hol GEICO", P_GEICO_IN), y=yi, h=STUD_H * _skala(st.cam, P.lalki, P_GEICO_IN),
+                              hop=7, krok=1.0)
+    # kartka „CLOSED”: trzęsie się od uderzeń, a kiedy student przechodzi przez nią, kołysze się na sznurku
+    dt = t - (t_wchodzi + 0.1)
+    rot0 = 3 * math.sin(t * 40) * sum(_bump(t, p_, 0.1) for p_ in walenie) + (20 * math.exp(-0.6 * dt) * math.sin(6.0 * dt) if dt > 0 else 0.0)
+    kartka_closed(st, t, 1.0, rot0)
+    koniec(st, w, t, extra=ZIMA)
+
+
+# ---------------------------------------------------------------- akt II: biuro na szóstym piętrze GEICO (szoste_pietro)
+
+KAM6_POKOJ = (640, 380, 1.0)  # od 1. klatki: cały pokój — drzwi z lewej, zegar, okno, biurko z dyrektorem
+KAM6_DYREKTOR = (1040, 450, 2.0)  # »executive«: dyrektor nad papierami, za nim okno ze śniegiem i bordowa zasłona
+KAM6_ROZMOWA = (905, 470, 1.75)  # »talked«: obaj przy biurku (zegar poza kadrem)
+KAM6_ZEGAR = (600, 290, 2.5)  # »four hours«: zegar i skraj okna (woźny za lewą krawędzią kadru) …
+KAM6_ODJAZD = (600, 390, 1.12)  # … i odjazd na cały pokój: woźny w drzwiach, obaj przy biurku
+B6_BIURKO = (880, 340)  # biurko przy oknie: x środka, szerokość (arkusz 520 × 300)
+B6_BIURKO_Y = STOPY - B6_BIURKO[1] * 300 / 520 + J.BIURKO6_BLAT * B6_BIURKO[1] / 520  # linia blatu
+B6_STUD_X, B6_DYR_X = 680, 1080  # student przy lewym końcu biurka (przodem w prawo), dyrektor przy prawym (przodem w lewo)
+B6_DRZWI_X = 250  # oś otworu drzwi: tu student staje w progu
+B6_WOZNY_X = 262  # woźny w drzwiach (zwrócony w prawo, do pokoju)
+B6_STOS = (985, 26)  # plik papierów dyrektora na blacie: x, wysokość
+B6_LAMPA = (965, 64)  # lampka na blacie (w zasięgu dyrektora): x, wysokość
+B6_KARTKA_H = 46  # kartki raportu (raport6, 120 × 84)
+B6_KARTKI = ((1, 850, 0.15), (0, 922, 0.45))  # kartki, które dyrektor przesuwa po blacie: wariant, dokąd, start po »talked«
+B6_GODZINA = 12 * 60 + 40  # zegar na początku: 12:40; po »four hours« pędzi o cztery godziny, do 16:40 (zmierzch)
+
+
+def _plateau(t, t0, dl, r=0.2):
+    """1 w [t0, t0 + dl], łagodne zbocza r s."""
+    return clamp((t - t0) / r) * clamp((t0 + dl - t) / r)
+
+
+def _wahadlo6(t, t0, dl, szybciej=6.0, okres=1.5, amp=10.0):
+    """Kąt wahadła zegara: zwykły chód, a od t0 przez dl s chodzi `szybciej` razy szybciej (zegar pędzi)."""
+    n = 240
+    dt = t / n
+    faza = sum(dt * (1 + (szybciej - 1) * _plateau((i + 0.5) * dt, t0, dl)) for i in range(n))
+    return amp * math.sin(2 * math.pi * faza / okres)
+
+
+def oczy_zamkniete(st, szk, k=1.0):
+    """Zamknięte oczy (sen): powieki w barwie skóry zasłaniają oczy, na nich krótka ciemna kreska."""
+    if szk is None or k <= 0:
+        return
+    for u_, v_ in ((137, 124), (171, 122)):
+        x, y = szk["punkt"](u_, v_)
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=15 * szk["sc"] * 1.6, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.02, alpha=k)
+        st.line([szk["punkt"](u_ - 7, v_ + 1), szk["punkt"](u_ + 7, v_ + 1)], szk["p"] + 0.0005, width=max(1.2, 2.2 * szk["sc"] * 1.6),
+                color=(64, 44, 34), alpha=k)
+
+
+def litery_z(st, szk, t, t0, n=3, co=0.4, p=None):
+    """Słownik znaków (1.20): „Z” unoszą się po kolei znad głowy śpiącego i bledną."""
+    if szk is None:
+        return
+    gx, gy = szk["punkt"](152, 40)
+    p = P_B6 + 0.01 if p is None else p
+    for i in range(n):
+        f = (t - (t0 + co * i)) / 1.1
+        if 0 <= f <= 1:
+            st.put(J.litera_z(), gx + 20 + 50 * f + 6 * math.sin(f * 7), gy - 10 - 100 * f, p, h=26 + 18 * f, anchor=(0.5, 0.5),
+                   alpha=min(1.0, 6 * f) * (1 - f) ** 0.4, rot=-12 + 22 * f, shadow=(2, 3, 3, 0.35))
+
+
+def s_szoste_pietro(st, w, t, T):
+    """ZWROT (cztery godziny). Skok (drzwi GEICO → szóste piętro tego samego budynku, nadświetle „GEICO · 6”): od 1. klatki za
+    oknem prószy śnieg, wahadło zegara chodzi, drzwi z lewej się otwierają — w progu student, wchodzi do pokoju i idzie do
+    krzesła, za nim w drzwiach staje woźny z miotłą; przy oknie za biurkiem dyrektor w koszuli z podwiniętymi rękawami pisze,
+    pochylony nad papierami · »executive« CIĘCIE: dyrektor podnosi głowę znad papierów i unosi brwi; podpis „GEICO
+    executive” · »talked« CIĘCIE: student siada naprzeciw, dyrektor przesuwa ku niemu po blacie kartki z wykresem i tabelą,
+    student przyciąga wykres do siebie, obaj gestykulują · »four hours« CIĘCIE: zegar pędzi (wskazówki obracają się o cztery
+    godziny, wahadło przyspiesza), za oknem zapada zmrok; kamera odjeżdża na cały pokój, dyrektor zapala lampkę, obaj wciąż
+    rozmawiają · po kwestii GAG: woźny w drzwiach zasypia na stojąco, wsparty o miotłę, nad głową unoszą się „Z”."""
+    k = "szoste_pietro"
+    t_ex, t_ta, t_fo = (sl(k, s_) for s_ in ("executive", "talked", "four"))
+    t_g = po_kw(k, 0.25)
+    t_lampa = t_fo + 0.85
+    odj = lambda t_: ease(pr(t_, t_fo + 0.35, 0.8))  # noqa: E731
+    plany(st, t, k, (None, *KAM6_POKOJ), ("executive", *KAM6_DYREKTOR), ("talked", *KAM6_ROZMOWA),
+          ("four", *(lambda t_, i=i: lerp(KAM6_ZEGAR[i], KAM6_ODJAZD[i], odj(t_)) for i in range(3))))
+    zmrok = ease(pr(t, t_fo + 0.15, 1.4))
+    biuro6_sc(st, t, w, drzwi_k=ease(pr(t, 0.0, 0.3)), zmrok=zmrok, minuty=B6_GODZINA + 240 * ease(pr(t, t_fo + 0.05, 1.5)),
+              wahadlo=_wahadlo6(t, t_fo + 0.05, 1.5))
+    u = K.uk(st, t)
+    p_b = rzad(st, t, "biurko", P.lalki + 0.015)
+    meble = (0.8, 0.72, 0.68)  # krzesła biurowe w tonie orzecha
+    u.put("biurko", J.biurko6(), B6_BIURKO[0], STOPY, u.p(p_b), "mebel", w=B6_BIURKO[1], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    u.put("krzesło studenta", J.krzeslo_wb(1), B6_STUD_X - 10, STOPY, P.lalki - 0.004, "mebel", h=KRZ_B, anchor=(0.5, 1.0),
+          shadow=(3, 4, 6, 0.3), tint=meble)
+    u.put("krzesło dyrektora", J.krzeslo_wb(1), B6_DYR_X + 10, STOPY, P.lalki - 0.004, "mebel", h=KRZ_B, anchor=(0.5, 1.0), sx=-1,
+          shadow=(3, 4, 6, 0.3), tint=meble)
+    swieci = t >= t_lampa
+    u.put("lampka", J.lampa6(swieci), B6_LAMPA[0], B6_BIURKO_Y, u.p(p_b) + 0.001, "rzecz", h=B6_LAMPA[1], anchor=(0.5, 1.0),
+          shadow=(2, 3, 3, 0.3))
+    if swieci:
+        st.put(J.glow(), B6_LAMPA[0], B6_BIURKO_Y - 36, u.p(p_b) + 0.0012, w=460, anchor=(0.5, 0.5), mode="add",
+               alpha=0.34 * ease(pr(t, t_lampa, 0.15)), shadow=None, tint=(1.0, 0.85, 0.55))
+    u.put("plik papierów", J.plik_dok(), B6_STOS[0], B6_BIURKO_Y, u.p(p_b) + 0.002, "rzecz", h=B6_STOS[1], anchor=(0.5, 1.0),
+          shadow=(2, 3, 3, 0.3))
+    top = B6_BIURKO_Y
+
+    # dyrektor: pisze pochylony; na »executive« prostuje się i unosi brwi; od »talked« przesuwa kartki i gestykuluje;
+    # przy zmierzchu sięga do lampki i ją zapala
+    pochyl = 1 - ease_out(pr(t, t_ex + 0.12, 0.3))
+    pchniecia = [t_ta + s_ for _, _, s_ in B6_KARTKI]
+    gest_d = 0.5 - 0.5 * math.cos(2 * math.pi * (t - t_ta - 0.9) / 0.9)
+
+    def dyr_przod(s_):
+        if t < t_ex + 0.12:  # pisze ołówkiem po pliku
+            return w_zasiegu(s_, (B6_STOS[0] + 6 * math.sin(t * 21), top - B6_STOS[1] - 4 + 2 * math.sin(t * 33)))
+        oprze = (s_["x"] - 52, top - 8)  # dłoń wsparta na blacie
+        if t < pchniecia[0] - 0.12:
+            return w_zasiegu(s_, oprze)
+        for tp in pchniecia:  # pchnięcie kartki: dłoń zza prawej krawędzi kartki przesuwa się w lewo i wraca
+            if tp - 0.12 <= t < tp + 0.28:
+                f = ease(pr(t, tp - 0.12, 0.3))
+                return w_zasiegu(s_, (lerp(B6_STOS[0] + 30, 950, f), top - 20))
+        if t_lampa - 0.25 <= t < t_lampa + 0.3:  # sięga do włącznika lampki
+            f = ease(pr(t, t_lampa - 0.25, 0.25)) * (1 - ease(pr(t, t_lampa + 0.08, 0.22)))
+            return w_zasiegu(s_, (lerp(oprze[0], B6_LAMPA[0] + 18, f), lerp(oprze[1], top - 8, f)))
+        if t < t_ta + 0.9:
+            return w_zasiegu(s_, oprze)
+        bx, by = s_["bark_przod"]  # mówi: dłoń raz unosi się przed piersią, raz stuka w kartkę z tabelą
+        return w_zasiegu(s_, (lerp(B6_KARTKI[1][1] + 34, bx - 46, gest_d), lerp(top - 14, by + 4, gest_d)))
+    lean_d = -16 * pochyl - 6 * sum(_bump(t, tp + 0.05, 0.25) for tp in pchniecia) - 3 * gest_d * (t > t_ta + 0.9)
+    d = K.lalka(st, t, "dyrektor", "wb_dyrektor", B6_DYR_X, 290, y=K.y_siedzi("wb_dyrektor", 290, KRZ_B_Y), siedzi=True, nogi=STOPY,
+                flip=-1, wejscie=False, lean=lean_d, przod=dyr_przod,
+                tyl=lambda s_: w_zasiegu(s_, (s_["x"] - 30, top - 4), "tyl"))
+    if t < t_ex + 0.12:  # pisze; prostując się, odkłada ołówek na plik
+        rzecz(st, t, "ołówek", J.olowek(0), d, 8, chwyt=(0.8, 0.5), rot=40)
+    else:
+        u.put("ołówek", J.olowek(0), B6_STOS[0] - 6, top - B6_STOS[1], u.p(p_b) + 0.0025, "rzecz", h=8, anchor=(0.5, 1.0), rot=-3,
+              shadow=(2, 2, 2, 0.3))
+    if t >= t_ex + 0.25:
+        brwi(st, d, t, ease(pr(t, t_ex + 0.3, 0.15)) * (1 - 0.7 * ease(pr(t, t_ta - 0.4, 0.3))))
+    mrug(st, d, t, t_ta + 1.25)
+    podpis(w, t, "GEICO executive", B6_DYR_X - 20, 300, t_ex + 0.3, t_ta - t_ex - 0.7)
+
+    # kartki przesuwane po blacie (dyrektor wysuwa je z pliku i pcha ku środkowi); wykres student przyciąga potem do siebie
+    t_ciag = t_ta + 0.75
+    kartki_x = []
+    for i, (v, dokad, s_) in enumerate(B6_KARTKI):
+        tp = t_ta + s_
+        x = lerp(B6_STOS[0], dokad, ease_out(pr(t, tp, 0.45))) - (60 * ease(pr(t, t_ciag, 0.4)) if i == 0 else 0.0)
+        kartki_x.append(x if t >= tp - 0.12 else None)
+
+    # student: od 1. klatki w progu, wchodzi do pokoju i idzie do krzesła; na »talked« siada, przyciąga wykres, gestykuluje
+    gest_s = 0.5 - 0.5 * math.cos(2 * math.pi * (t - t_ta - 1.35) / 0.9 + math.pi)
+    if t < 0.3:  # w progu: rząd za ścianą, przed korytarzem — odsłania go otwierające się skrzydło
+        s = student_geico(st, t, lerp(B6_DRZWI_X - 15, B6_DRZWI_X, pr(t, 0.0, 0.3)), rz=rzad(st, t, "drzwi biura", P_B6_DRZWI), hop=7,
+                          krok=1.0)
+    elif t < t_ta:  # krok z progu w pokój (to samo miejsce na ekranie) i do krzesła
+        x0_, y0_, h0_ = _na_lalki_h(KAM6_POKOJ, B6_DRZWI_X, STOPY, STUD_H, P_B6_DRZWI)
+        f = pr(t, 0.3, t_ta - 0.45)
+        s = student_geico(st, t, lerp(x0_, B6_STUD_X, 1 - (1 - f) ** 1.35), y=lerp(y0_, STOPY, f), h=lerp(h0_, STUD_H, f),
+                          hop=7 * (f < 1), krok=1.0 if f < 1 else 0.0)
+    else:
+        siega = ease(pr(t, t_ciag - 0.25, 0.2)) * (1 - ease(pr(t, t_ciag + 0.4, 0.25)))
+        chwyt = t_ciag - 0.05 <= t < t_ciag + 0.45
+
+        def stud_przod(s_):
+            if t < t_ciag - 0.25:
+                return w_zasiegu(s_, (s_["x"] + 50, top - 6))
+            if t < t_ciag + 0.45:  # sięga do lewej krawędzi wykresu i ciągnie go do siebie
+                return w_zasiegu(s_, (kartki_x[0] - 26, top - 18))
+            bx, by = s_["bark_przod"]  # mówi: dłoń raz unosi się przed piersią, raz wskazuje wykres
+            return w_zasiegu(s_, (lerp(kartki_x[0] - 26, bx + 44, gest_s), lerp(top - 18, by + 6, gest_s)))
+        s = K.lalka(st, t, "Warren", "wb_warren2", B6_STUD_X, STUD_H, y=K.y_siedzi("wb_warren2", STUD_H, KRZ_B_Y), siedzi=True, nogi=STOPY,
+                    flip=1, wejscie=False, lift=16 * (1 - ease(pr(t, t_ta, 0.2))), lean=12 * siega + 3 * gest_s * (t > t_ta + 1.35),
+                    przod=stud_przod, tyl=10)
+        if s and chwyt:
+            u.kontakt((*s["przod"]["dlon"], s["p"]), (kartki_x[0] - 26, top - 18, s["p"]), "Warren: dłoń na wykresie", 4.0)
+    mrug(st, s, t, t_ta + 1.6)
+    for (v, dokad, s_), x in zip(B6_KARTKI, kartki_x):
+        if x is not None:
+            u.put(f"kartka {v}", J.raport6(v), x, top, u.p(p_b) + 0.003, "rzecz", h=B6_KARTKA_H, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+
+    # woźny: za studentem staje w drzwiach z miotłą i patrzy; po kwestii zasypia na stojąco, wsparty o miotłę („Z” nad głową)
+    if t >= 0.42:  # wchodzi w otwór zza ściany korytarza, kiedy student już wyszedł z progu
+        f = ease_out(pr(t, 0.42, 0.75))
+        wx = lerp(B6_WOZNY_X - 74, B6_WOZNY_X, f)
+        spi = ease(pr(t, t_g, 0.3))
+        lean_w = 7 * spi + 1.5 * math.sin((t - t_g) * 3.2) * spi
+        g = K.lalka(st, t, "woźny", "wb_wozny", wx, 300, rzad=rzad(st, t, "drzwi biura", P_B6_DRZWI), flip=1, wejscie=False,
+                    hop=6 * (f < 1), lean=lean_w, przod=lambda s_: w_zasiegu(s_, (wx + 62, 500)),
+                    tyl=lambda s_: w_zasiegu(s_, (wx + 60, 494), "tyl"))  # kij przed twarzą: śpiąc, opiera o niego głowę
+        rzecz(st, t, "miotła", J.miotla(), g, 270, chwyt=(0.5, 0.23))
+        mrug(st, g, t, t_g - 0.55, 0.22)  # klei mu się oko
+        oczy_zamkniete(st, g, spi)
+        litery_z(st, g, t, t_g + 0.12)
+    koniec(st, w, t, dim=lerp(1.0, 0.84, zmrok), extra=tuple(lerp(a, b, zmrok) for a, b in zip(ZIMA, (1.0, 0.92, 0.86))))
+
+
+
+# ---------------------------------------------------------------- akt II: gabinet Grahama na Wall Street, 1951 (za_darmo, odmowa)
+# Student staje przy lewym końcu biurka, Graham siedzi w fotelu za biurkiem, zwrócony w lewo; kartka „$0” stoi na blacie
+# między nimi: student kładzie ją pochylony, Graham dosięga jej palcem (zasięg ręki ok. 97 px).
+
+LATO51 = (1.04, 1.0, 0.94)  # ciepłe czerwcowe światło
+KAM_GR_POKOJ = (640, 380, 1.0)  # od 1. klatki: cały gabinet — drzwi, regał, okno z ruchem ulicznym, Graham za biurkiem …
+KAM_GR_NAJAZD = (720, 405, 1.16)  # … i najazd do »work«
+KAM_GR_BIURKO = (950, 465, 1.9)  # »work for Graham«: student przy biurku, Graham w fotelu, plakietka z nazwiskiem
+KAM_GR_KARTKA = (915, 470, 2.3)  # „odmowa”: obie twarze, palec Grahama na kartce
+KAM_GR_TWARZ = (792, 446, 5.0)  # »joked«: twarz studenta (krzywy uśmiech, pieczątka, zez); fotel Grahama za prawą krawędzią
+GR_BIURKO = (1040, 360, 380)  # biurko: x środka, szerokość arkusza 560 × 300 w kadrze, szerokość po rozciągnięciu (lewy róg 850)
+GR_BIURKO_Y = STOPY - GR_BIURKO[1] * 300 / 560 + J.BIURKO_GR_BLAT * GR_BIURKO[1] / 560  # linia, na której stoją rzeczy
+GR_STUD_X, GR_GRAHAM_X = 790, 1000  # student przed lewym rogiem biurka (850); Graham w fotelu
+GR_GRAHAM_H = 300
+GR_FOTEL_H = 290
+GR_FOTEL_Y = STOPY - GR_FOTEL_H + J.FOTEL_GR[2] * GR_FOTEL_H / J.FOTEL_GR[1]  # siedzisko fotela
+GR_KARTKA = (915, 880, 40)  # kartka „$0”: tu ją kładzie student, tu odsuwa ją Graham (lewy róg biurka 850); wysokość
+GR_PLAKIETKA = (1118, 22)  # plakietka „BENJAMIN GRAHAM”: x, wysokość
+GR_GAZETA_H = 96
+GR_GAZETA_X = GR_GRAHAM_X - 72  # tu Graham opuszcza gazetę na blat (dłoń przy lewym brzegu) i tu ją kładzie płasko
+GR_DRZWI_X = (J.GR_DRZWI[0] + J.GR_DRZWI[2]) / 2  # oś otworu drzwi: tu student staje w progu
+
+
+def absolwent(st, t, x, rz="lalki", y=STOPY, h=STUD_H, lean=0.0, hop=0.0, lift=0.0, przod=10, tyl=6, krok=0.0):
+    """Student W2 w birecie (absolwent Columbii 1951, zwrócony w prawo); krok > 0 — idzie: ręce wahają się w rytm kroku."""
+    mach = 14 * krok * math.sin(t * 9)
+    return K.lalka(st, t, "Warren", "wb_warren2_biret", x, h, rzad=rz, y=y, flip=1, wejscie=False, lean=lean, hop=hop, lift=lift,
+                   przod=przod if not isinstance(przod, (int, float)) else przod + mach, tyl=tyl if not isinstance(tyl, (int, float)) else tyl - mach)
+
+
+def _jedn(szk):
+    """Ile pikseli planu ma jednostka arkusza głowy lalki (odstęp oczu na arkuszu: 34 j.)."""
+    (ax, ay), (bx, by) = szk["punkt"](137, 124), szk["punkt"](171, 122)
+    return math.hypot(bx - ax, by - ay) / math.hypot(34, 2)
+
+
+def usmiech_krzywy(st, szk, k=1.0):
+    """Krzywy uśmiech (żart z samego siebie): od przedniego kącika ust kreska podjeżdża w górę, obok fałdka policzka."""
+    if szk is None or k <= 0:
+        return
+    j = _jedn(szk)
+    st.line([szk["punkt"](175, 160.5), szk["punkt"](180, 157 - 2 * k), szk["punkt"](183, 152 - 3 * k)], szk["p"] + 0.0005,
+            width=max(1.4, 3 * j), color=(40, 30, 28), alpha=min(1.0, 3 * k))
+    st.line([szk["punkt"](186, 148 - 2 * k), szk["punkt"](189, 154 - 2 * k)], szk["p"] + 0.0005, width=max(1.0, 1.8 * j),
+            color=(150, 96, 80), alpha=0.8 * min(1.0, 3 * k))
+
+
+def zez(st, szk, k=1.0):
+    """Zez (gag): źrenice zjeżdżają do nosa i w górę — lalka patrzy na własne czoło."""
+    if szk is None or k <= 0:
+        return
+    j = _jedn(szk)
+    for (x0, x1, yy), cel in (((130, 144, 124), 143), ((164, 178, 122), 166)):
+        x, y = szk["punkt"]((x0 + x1) / 2 + 2, yy + 3.5)
+        st.put(Z0.prop("kulka"), x, y, szk["p"], h=11 * j, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.02)
+        st.line([szk["punkt"](x0, yy), szk["punkt"](x1, yy)], szk["p"] + 0.0005, width=max(1.2, 3 * j), color=(40, 30, 28))
+        px, py = szk["punkt"](lerp((x0 + x1) / 2 + 2, cel, k), yy + 3.5 - 6.5 * k)
+        st.put(Z0.prop("kulka"), px, py, szk["p"], h=8.5 * j, anchor=(0.5, 0.5), tint=(0.16, 0.12, 0.11), shadow=None, z=0.03)
+
+
+def s_za_darmo(st, w, t, T):
+    """ZWROT (odmowa). Skok (biuro GEICO w Waszyngtonie → Nowy Jork, czerwiec 1951; zawieszka „New York, 1951” zjeżdża od
+    1. klatki): gabinet Grahama na Wall Street — za łukowym oknem fasada z piaskowca, ulicą od 1. klatki jadą w obie strony
+    taksówka, sedany i autobus; regał z popiersiem, Graham w zielonym fotelu za biurkiem czyta gazetę z kursami; kamera
+    najeżdża · »graduating« drzwi z lewej się otwierają (Graham opuszcza gazetę i kładzie ją na blacie), w progu student
+    w birecie z kartką w dłoni, wchodzi i idzie do biurka · »work for Graham« CIĘCIE: student staje przy biurku, Graham
+    w fotelu, na blacie plakietka „BENJAMIN GRAHAM” · »for free« student pochyla się i stawia na blacie kartkę „$0”;
+    Graham pochyla się nad kartką, unosi brwi i patrzy na studenta."""
+    k = "za_darmo"
+    t_gr, t_wo, t_ff = sl(k, "graduating"), sl(k, "work"), sl(k, "for", 2)
+    najazd = lambda t_: ease(pr(t_, 0.0, t_wo))  # noqa: E731
+    plany(st, t, k, (None, *(lambda t_, i=i: lerp(KAM_GR_POKOJ[i], KAM_GR_NAJAZD[i], najazd(t_)) for i in range(3))),
+          ("work", *KAM_GR_BIURKO))
+    t_drzwi = t_gr - 0.3
+    gabinet_gr_sc(st, t, w, drzwi_k=ease(pr(t, t_drzwi, 0.3)))
+    podpis(w, t, "New York, 1951", 780, 40, 0.0, 1.5)
+    u = K.uk(st, t)
+    p_b = rzad(st, t, "biurko", P.lalki + 0.015)
+    top = GR_BIURKO_Y
+    u.put("biurko", J.biurko_gr(), GR_BIURKO[0], STOPY, u.p(p_b), "mebel", w=GR_BIURKO[1], sx=GR_BIURKO[2] / GR_BIURKO[1], anchor=(0.5, 1.0),
+          shadow=(4, 6, 8, 0.35))
+    u.put("fotel", J.fotel_gr(), GR_GRAHAM_X + 12, STOPY, P.lalki - 0.004, "mebel", h=GR_FOTEL_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    u.put("plakietka", J.tabliczka_gr(), GR_PLAKIETKA[0], top, u.p(p_b) + 0.003, "rzecz", h=GR_PLAKIETKA[1], anchor=(0.5, 1.0),
+          shadow=(2, 3, 3, 0.3))
+
+    # Graham: czyta gazetę zasłaniającą twarz; kiedy drzwi skrzypią, opuszcza ją na blat i kładzie płasko; po »for free«
+    # pochyla się nad kartką, unosi brwi i patrzy na studenta
+    t_op = t_drzwi + 0.05
+    opusc = ease(pr(t, t_op, 0.3))
+    t_plask = t_op + 0.34
+    plask = ease(pr(t, t_plask, 0.25))
+    t_patrzy = t_ff + 0.2
+    pochyl = ease(pr(t, t_patrzy, 0.25)) * (1 - ease(pr(t, t_patrzy + 0.85, 0.3)))
+    gaz = {}
+
+    def g_przod(s_):
+        bx, by = s_["bark_przod"]
+        if t < t_plask:  # trzyma gazetę: przed twarzą, potem opuszczoną na blat
+            cel = (lerp(bx - 64, GR_GAZETA_X, opusc), lerp(by - 58, top - GR_GAZETA_H / 2, opusc) + 2 * math.sin(t * 5) * (1 - opusc))
+            gaz["cel"] = cel
+            return w_zasiegu(s_, cel)
+        return w_zasiegu(s_, (s_["x"] - 50 - 22 * pochyl, top - 8))  # dłoń wsparta na blacie
+
+    def g_tyl(s_):
+        if t < t_plask and "cel" in gaz:  # druga dłoń na drugim brzegu gazety
+            return w_zasiegu(s_, (gaz["cel"][0] + 0.76 * GR_GAZETA_H * 260 / 180, gaz["cel"][1]), "tyl")
+        return w_zasiegu(s_, (s_["x"] - 42 - 22 * pochyl, top - 3), "tyl")  # druga dłoń płasko na blacie (dalej, kiedy się pochyla)
+    g = K.lalka(st, t, "Graham", "wb_graham", GR_GRAHAM_X, GR_GRAHAM_H, y=K.y_siedzi("wb_graham", GR_GRAHAM_H, GR_FOTEL_Y), siedzi=True,
+                nogi=STOPY, flip=-1, wejscie=False, lean=-11 * pochyl + 1.5 * math.sin(t * 2.1), przod=g_przod, tyl=g_tyl)
+    if g and t < t_plask:
+        rzecz(st, t, "gazeta", J.gazeta_gr(), g, GR_GAZETA_H, chwyt=(0.88, 0.5))
+    if t >= t_plask:  # gazeta pochyla się i kładzie płasko na blacie (tam, gdzie ją opuścił)
+        u.put("gazeta", J.gazeta_gr(), GR_GAZETA_X, top + 4, u.p(p_b) + 0.001, "rzecz", h=GR_GAZETA_H, anchor=(0.88, 1.0), sx=-1,
+              sy=lerp(1.0, 0.1, plask), shadow=(2, 3, 3, 0.3))
+    if t >= t_patrzy + 0.1:
+        brwi(st, g, t, ease(pr(t, t_patrzy + 0.15, 0.15)))
+    mrug(st, g, t, 1.75)
+    mrug(st, g, t, t_patrzy + 1.0)
+
+    # student: w progu za otwierającym się skrzydłem, z kartką „$0”; wchodzi i idzie do biurka; na »for free« stawia kartkę
+    t_wej, t_staje = t_gr + 0.02, t_wo - 0.2
+    t_kl = t_ff  # kartka staje na blacie
+    kart_h = GR_KARTKA[2]
+    poloz = ease(pr(t, t_kl - 0.35, 0.35))
+    cofa = ease(pr(t, t_kl + 0.12, 0.3))
+
+    def s_przod(s_):
+        piers = (s_["x"] + 26, s_["yy"] - 200)  # kartka przed piersią, przed lewym rogiem biurka
+        if t < t_kl:
+            return w_zasiegu(s_, (lerp(piers[0], GR_KARTKA[0], poloz), lerp(piers[1], top - kart_h * 0.4, poloz)))
+        return w_zasiegu(s_, (lerp(GR_KARTKA[0], s_["x"] + 22, cofa), lerp(top - kart_h * 0.4, s_["yy"] - 112, cofa)))
+    s = None
+    if t >= t_drzwi - 0.3:
+        if t < t_wej:  # w progu: rząd za ścianą, przed sekretariatem — odsłania go otwierające się skrzydło
+            s = absolwent(st, t, GR_DRZWI_X - 8 + 8 * pr(t, t_drzwi, 0.4), rz=rzad(st, t, "drzwi gabinetu", P_GR_DRZWI), hop=6, krok=1.0,
+                          przod=s_przod)
+        elif t < t_staje:  # krok z progu w pokój (ten sam punkt ekranu) i do biurka
+            kam_w = tuple(lerp(KAM_GR_POKOJ[i], KAM_GR_NAJAZD[i], najazd(t_wej)) for i in range(3))
+            x0_, y0_, h0_ = _na_lalki_h(kam_w, GR_DRZWI_X, STOPY, STUD_H, P_GR_DRZWI)
+            f = pr(t, t_wej, t_staje - t_wej)
+            s = absolwent(st, t, lerp(x0_, GR_STUD_X, 1 - (1 - f) ** 1.3), y=lerp(y0_, STOPY, f), h=lerp(h0_, STUD_H, f), hop=7 * (f < 1),
+                          krok=1.0, przod=s_przod)
+        else:  # przy biurku; na »for free« pochyla się i stawia kartkę, potem prostuje się z nadzieją w oczach
+            s = absolwent(st, t, GR_STUD_X, lean=19 * poloz * (1 - cofa), hop=5 * _bump(t, t_kl + 0.55, 0.15), przod=s_przod)
+    if s is not None:
+        if t < t_kl:
+            rzecz(st, t, "kartka $0", J.kartka_zero(), s, kart_h, chwyt=(0.5, 0.6), napis=True,
+                  p=u.p(p_b) + 0.003 if poloz > 0.5 else None)
+        if t_kl - 0.03 <= t < t_kl + 0.08:
+            u.kontakt((*s["przod"]["dlon"], s["p"]), (GR_KARTKA[0], top - kart_h * 0.4, s["p"]), "Warren: dłoń na kartce", 5.0)
+    if t >= t_kl:
+        u.put("kartka $0", J.kartka_zero(), GR_KARTKA[0], top, u.p(p_b) + 0.003, "rzecz", h=kart_h, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    mrug(st, s, t, t_wo + 0.5)
+    koniec(st, w, t, extra=LATO51)
+
+
+GR_STEMPEL_H = 19  # odcisk „OVERVALUED” na czole: wysokość w jednostkach arkusza głowy (czoło między biretem a brwiami)
+
+
+def s_odmowa(st, w, t, T):
+    """Ciąg „za_darmo” (ten sam gabinet, ta sama chwila; ulicą za oknem jadą dalej te same auta): zbliżenie — z lewej
+    student w birecie, z prawej Graham w fotelu, między nimi na blacie kartka „$0”; od 1. klatki Graham sięga do niej
+    palcem · »said no« jednym palcem odsuwa kartkę z powrotem ku studentowi (kamera szarpie się za kartką) i kręci głową,
+    student mruga · »joked« CIĘCIE: twarz studenta, uśmiecha się krzywo i wzrusza ramionami · »overvalued« z góry na
+    nitce spada pieczątka i stempluje mu czoło: „OVERVALUED” · po kwestii GAG: student zezuje na pieczątkę na własnym
+    czole."""
+    k = "odmowa"
+    t_no, t_jo, t_ov = sl(k, "said"), sl(k, "joked"), sl(k, "overvalued")
+    t_g = po_kw(k, 0.25)
+    t_pch = t_no + 0.02  # palec pcha kartkę
+    t_hit = t_ov + 0.14  # pieczątka uderza w czoło
+    drga = _bump(t, t_hit + 0.03, 0.12)
+    plany(st, t, k, (None, lambda t_: KAM_GR_KARTKA[0] - 30 * ease(pr(t_, t_pch, 0.12)), KAM_GR_KARTKA[1],
+                     lambda t_: lerp(2.08, KAM_GR_KARTKA[2], ease_out(pr(t_, 0.0, t_pch)))),  # dojazd do kartki aż do »said no«
+          ("joked", lambda t_: KAM_GR_TWARZ[0] + 5 * _bump(t_, t_hit + 0.03, 0.12) * math.sin(t_ * 90), KAM_GR_TWARZ[1], KAM_GR_TWARZ[2]))
+    gabinet_gr_sc(st, t, w, drzwi_k=1.0, t_ruch=t + _UJ["za_darmo"][5])
+    u = K.uk(st, t)
+    p_b = rzad(st, t, "biurko", P.lalki + 0.015)
+    top = GR_BIURKO_Y
+    u.put("biurko", J.biurko_gr(), GR_BIURKO[0], STOPY, u.p(p_b), "mebel", w=GR_BIURKO[1], sx=GR_BIURKO[2] / GR_BIURKO[1], anchor=(0.5, 1.0),
+          shadow=(4, 6, 8, 0.35))
+    u.put("fotel", J.fotel_gr(), GR_GRAHAM_X + 12, STOPY, P.lalki - 0.004, "mebel", h=GR_FOTEL_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    u.put("plakietka", J.tabliczka_gr(), GR_PLAKIETKA[0], top, u.p(p_b) + 0.003, "rzecz", h=GR_PLAKIETKA[1], anchor=(0.5, 1.0),
+          shadow=(2, 3, 3, 0.3))
+    u.put("gazeta", J.gazeta_gr(), GR_GAZETA_X, top + 4, u.p(p_b) + 0.001, "rzecz", h=GR_GAZETA_H, anchor=(0.88, 1.0), sx=-1, sy=0.1,
+          shadow=(2, 3, 3, 0.3))
+
+    # kartka „$0”: odsunięta jednym palcem od lewego rogu biurka ku studentowi
+    kart_h = GR_KARTKA[2]
+    kart_w = kart_h * 120 / 84
+    kx = lerp(GR_KARTKA[0], GR_KARTKA[1], ease_out(pr(t, t_pch, 0.32)))
+    u.put("kartka $0", J.kartka_zero(), kx, top, u.p(p_b) + 0.003, "rzecz", h=kart_h, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+
+    # Graham: od 1. klatki pochyla się i sięga palcem do prawego brzegu kartki, pcha ją, kręci głową, opiera się w fotelu
+    siega = ease(pr(t, 0.0, 0.5))  # od 1. klatki pochyla się i sięga palcem do kartki; na »said no« pcha
+    cofa = ease(pr(t, t_pch + 0.4, 0.35))
+    palec = (kx + kart_w / 2 + 3, top - kart_h * 0.45)
+
+    def g_przod(s_):
+        oprze = (s_["x"] - 50, top - 8)
+        if t < t_pch + 0.4:
+            cel = (lerp(oprze[0], palec[0], siega), lerp(oprze[1], palec[1], siega))
+        else:
+            cel = (lerp(palec[0], oprze[0], cofa), lerp(palec[1], oprze[1], cofa))
+        bx, by = s_["bark_przod"]  # w połowie pochylenia bark schodzi nad dłoń: ręka nie złoży się ciaśniej niż łokieć
+        d, dmin = math.hypot(cel[0] - bx, cel[1] - by), abs(s_["L"][0] - s_["L"][1]) + 1.5
+        if 0 < d < dmin:
+            cel = (bx + (cel[0] - bx) * dmin / d, by + (cel[1] - by) * dmin / d)
+        return w_zasiegu(s_, cel)
+    kreci = math.sin((t - t_pch) * 18) * _plateau(t, t_pch + 0.1, 0.5, 0.12)  # kręci głową: „nie”
+    g = K.lalka(st, t, "Graham", "wb_graham", GR_GRAHAM_X, GR_GRAHAM_H, y=K.y_siedzi("wb_graham", GR_GRAHAM_H, GR_FOTEL_Y), siedzi=True,
+                nogi=STOPY, flip=-1, wejscie=False, lean=-12 * siega * (1 - cofa) + 3.5 * kreci + 4 * cofa, przod=g_przod,
+                tyl=lambda s_: w_zasiegu(s_, (s_["x"] - 42, top - 3), "tyl"))
+    if g and 0.5 <= t < t_pch + 0.36:
+        u.kontakt((*g["przod"]["dlon"], g["p"]), (*palec, g["p"]), "Graham: palec na kartce", 6.0)
+    mrug(st, g, t, t_pch + 0.62)
+
+    # student: przy biurku; kartka wraca, mruga; na »joked« krzywy uśmiech i wzruszenie ramion; pieczątka; zez
+    wzrusza = _bump(t, t_jo + 0.55, 0.22)
+    odrzut = _bump(t, t_hit + 0.06, 0.16)
+    s = absolwent(st, t, GR_STUD_X, lean=-5 * odrzut + 3 * _bump(t, t_pch + 0.3, 0.2), lift=9 * wzrusza - 4 * odrzut,
+                  przod=lambda s_: w_zasiegu(s_, (s_["x"] + 22, s_["yy"] - 112)), tyl=6)
+    mrug(st, s, t, t_pch + 0.36)
+    if t >= t_jo + 0.08:
+        usmiech_krzywy(st, s, ease(pr(t, t_jo + 0.08, 0.2)))
+    mrug(st, s, t, t_hit + 0.02, 0.2)  # mruży przy uderzeniu
+    if s is not None:
+        j = _jedn(s)
+        cx, cy = s["punkt"](154, 99)  # środek czoła pod biretem
+        if t >= t_hit:  # odcisk na czole (jedzie z głową)
+            u.put("odcisk OVERVALUED", J.stempel("OVERVALUED"), cx, cy, s["p"] + 0.0006, "rzecz", h=GR_STEMPEL_H * j, anchor=(0.5, 0.5), rot=-6,
+                  shadow=None)
+            blysk(st, cx, cy, s["p"] + 0.003, t, t_hit, r=150, kolor=(1.0, 0.55, 0.5), dl=0.12)
+        # pieczątka na nitce: spada z góry kadru, stempluje, odjeżdża w górę
+        if t_hit - 0.3 <= t < t_hit + 0.6:
+            spada = ease(pr(t, t_hit - 0.3, 0.3)) ** 2
+            wraca = ease(pr(t, t_hit + 0.12, 0.45))
+            dy = (1 - spada) * 260 + wraca * 300
+            ph = GR_STEMPEL_H * j * 362 / 80 * 150 / 74  # podstawa pieczątki (74 z 78 px arkusza) tak szeroka jak odcisk (362 × 80)
+            px, py = cx, cy + GR_STEMPEL_H * j / 2 - dy
+            st.line([(px, py - ph - 400), (px, py - ph + 4)], s["p"] + 0.01, width=1.6, color=(60, 48, 40))
+            st.put(J.pieczatka(), px, py, s["p"] + 0.01, h=ph, anchor=(0.5, 1.0), rot=-6, shadow=(4, 6, 6, 0.35))
+    if t >= t_g:
+        zez(st, s, ease(pr(t, t_g, 0.14)))
+    koniec(st, w, t, extra=LATO51)

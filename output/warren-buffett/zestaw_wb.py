@@ -6076,14 +6076,23 @@ def _korpus_img(s, seed_spec=None):  # noqa: F811 — sweter w serek, krzaczaste
 _ramie_img_wb0 = _ramie_img
 
 
-def _ramie_img(s):  # noqa: F811 — rękawy za dużej marynarki zachodzą na dłoń
+def _ramie_img(s):  # noqa: F811 — rękawy za dużej marynarki zachodzą na dłoń; rękawy koszuli podwinięte nad łokieć
     im = _ramie_img_wb0(s)
-    if not s.get("za_duzy"):
+    if not s.get("za_duzy") and not s.get("podwiniete"):
         return im
     k = s["szer"]
     w, h = im.size
     X = lambda x: w / 2 + (x - 55) * k
     im = im.copy()
+    if s.get("podwiniete"):  # gołe przedramię od łokcia (LOKIEC_V 120) do dłoni, wałek podwiniętego rękawa przy łokciu
+        a = np.asarray(im.getchannel("A")).copy()
+        a[124:212, :] = 0
+        im.putalpha(Image.fromarray(a))
+        rek = s["rekaw"] or s["koszula"]
+        im.alpha_composite(stack(w, h, [(poly([(X(39), 118), (X(71), 118), (X(68), 216), (X(42), 216)]), s["skora"], dict(kind="gladki", contrast=0.6)),
+                                         (poly([(X(31), 102), (X(79), 102), (X(78), 128), (X(32), 128)]), _shade(rek, 0.93), dict(edge=2))], seed=38))
+    if not s.get("za_duzy"):
+        return im
     im.alpha_composite(stack(w, h, [(poly([(X(34), 190), (X(76), 190), (X(79), 228), (X(31), 228)]), s["gora"], dict(edge=2))], seed=37))
     return im
 
@@ -6163,7 +6172,8 @@ def _okna_siatka(parts, x0, y0, kol, rzedy, dx, dy, ow, oh, rama, szyba, swiatlo
 def niebo_wb(pora="dzien"):
     """Niebo tego filmu (2200 × 1000): pionowy przejaw barwy z kartonu, z ziarnem; pora: dzien, noc, swit, ranek, upal."""
     gora, dol = {"dzien": ((118, 168, 214), (214, 226, 232)), "noc": ((18, 22, 48), (60, 62, 100)), "swit": ((92, 112, 168), (246, 188, 150)),
-                 "ranek": ((150, 190, 226), (250, 226, 188)), "upal": ((120, 170, 210), (246, 230, 180))}[pora]
+                 "ranek": ((150, 190, 226), (250, 226, 188)), "upal": ((120, 170, 210), (246, 230, 180)),
+                 "zima": ((138, 154, 178), (212, 218, 228)), "zmrok": ((40, 48, 82), (128, 116, 140))}[pora]
     w, h = 2200, 1000
     im = Image.new("RGBA", (w, h))
     a = np.linspace(0, 1, h)[:, None, None]
@@ -6196,14 +6206,15 @@ def slonce_wb():
 
 
 @lru_cache(None)
-def banknot(v=0):
-    """Banknot dolarowy bez portretu i napisów urzędowych: zieleń, owal, cyfra."""
+def banknot(v=0, nominal="100"):
+    """Banknot dolarowy bez portretu i napisów urzędowych: zieleń, owal, cyfra nominału w rogach (akt II: „1” u Grahama)."""
     w, h = 200, 86
     c = [(150, 176, 140), (160, 184, 150), (140, 168, 132)][v % 3]
+    rozm = 16 if len(nominal) > 1 else 24
     parts = [(rect(2, 2, w - 2, h - 2), c, dict(kind="gladki", edge=2)), (rect(10, 10, w - 10, h - 10), _shade(c, 0.82)),
              (rect(14, 14, w - 14, h - 14), c), (ell(100, 43, 30, 26), _shade(c, 0.7)), _tekst("$", 34, (100, 44), (232, 240, 226)),
-             _tekst("100", 16, (30, 22), _shade(c, 0.5)), _tekst("100", 16, (170, 66), _shade(c, 0.5))]
-    return Sprite(stack(w, h, parts, seed=720 + v), f"banknot-{v}", rim=2, clean=False)
+             _tekst(nominal, rozm, (30, 22 + (rozm - 16) // 3), _shade(c, 0.5)), _tekst(nominal, rozm, (170, 66 - (rozm - 16) // 3), _shade(c, 0.5))]
+    return Sprite(stack(w, h, parts, seed=720 + v), f"banknot-{v}" if nominal == "100" else f"banknot-{v}-{nominal}", rim=2, clean=False)
 
 
 @lru_cache(None)
@@ -7568,3 +7579,689 @@ def za_drzwiami_col():
 def plama_wb():
     """Biały prostokąt (64 × 36) — barwę daje tint (wnętrze za otwartymi drzwiami, smuga)."""
     return Sprite(Image.new("RGBA", (64, 36), (255, 255, 255, 255)), "plama-wb", rim=0, clean=False, pad=0)
+
+
+# ---------- akt II: sala Grahama 1951 (graham) — katedra pod tablicą, most kredą ----------
+
+KREDA = (232, 232, 222)
+
+
+@lru_cache(None)
+def katedra():
+    """Drewniana katedra pod prawą częścią tablicy (900 × 110): blat z listwą, płyciny frontu. Stoi w części sali, której
+    akt I nie pokazał (kamery „columbia” i „przyjety” kończą się na x ≈ 2700 planu lalek)."""
+    w, h = 900, 110
+    c = (138, 100, 66)
+    parts = [(rect(0, 0, w, 18), _shade(c, 1.12), dict(edge=2)), (rect(8, 18, w - 8, h), c, dict(edge=2, shade=0.15))]
+    for x in range(30, w - 100, 145):
+        parts.append((rect(x, 34, x + 112, h - 14), _shade(c, 0.9), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1100), "katedra", rim=2, clean=False, crop=False)
+
+
+def _kreda_linie(d, s, linie, gr=9):
+    for pts in linie:
+        d.line([(x * s, y * s) for x, y in pts], fill=255, width=int(gr * s), joint="curve")
+
+
+def _luk_kreda(x0, x1, y0, yg, n=14):
+    """Łuk mostu od (x0, y0) do (x1, y0) ze szczytem na yg (półelipsa)."""
+    cx, rx = (x0 + x1) / 2, (x1 - x0) / 2
+    return [(cx - rx * math.cos(math.pi * i / n), y0 - (y0 - yg) * math.sin(math.pi * i / n)) for i in range(n + 1)]
+
+
+MOST_FILARY = ((40, 120), (300, 380), (560, 640), (820, 900))  # filary mostu kredą (x od–do na arkuszu 940 × 430)
+MOST_POMOST = (132, 168)  # pomost: góra i dół na arkuszu (ciężarówka jedzie po y = 132)
+
+
+@lru_cache(None)
+def most_kreda(ozyl=False):
+    """Masywny most narysowany kredą na tablicy (940 × 430): pomost z balustradą, cztery grube filary, łuki.
+    ozyl=True — ten sam most „ożywiony”: wypełniony kamieniem, z kredowym konturem (Graham stuka w niego kredą)."""
+    w, h = 940, 430
+    g0, g1 = MOST_POMOST
+    linie = [[(10, g0), (930, g0)], [(10, g1), (930, g1)], [(10, g0 - 34), (930, g0 - 34)]]
+    linie += [[(x, g0 - 34), (x, g0)] for x in range(20, 930, 46)]
+    for a, b in MOST_FILARY:
+        linie += [[(a, g1), (a, 420)], [(b, g1), (b, 420)], [(a - 14, 420), (b + 14, 420)]]
+        linie += [[(a + 10, y), (b - 10, y)] for y in range(g1 + 60, 420, 60)]
+    for (a0, b0), (a1, b1) in zip(MOST_FILARY, MOST_FILARY[1:]):
+        linie.append(_luk_kreda(b0, a1, 420, g1 + 40))
+    parts = []
+    if ozyl:
+        kam = (150, 146, 138)
+        parts.append((rect(10, g0, 930, g1), _shade(kam, 1.08), dict(edge=0)))
+        for a, b in MOST_FILARY:
+            parts.append((rect(a, g1, b, 420), kam, dict(edge=0, shade=0.15)))
+        for (a0, b0), (a1, b1) in zip(MOST_FILARY, MOST_FILARY[1:]):
+            parts.append((poly([(b0, g1)] + _luk_kreda(b0, a1, 420, g1 + 40) + [(a1, g1)]), _shade(kam, 0.94), dict(edge=0)))
+    parts.append((lambda d, s: _kreda_linie(d, s, linie), KREDA, dict(kind="gladki", rough=0.8)))
+    return Sprite(stack(w, h, parts, seed=1102 + ozyl), f"most-kreda-{ozyl}", rim=0, clean=False, crop=False)
+
+
+@lru_cache(None)
+def ciezarowka_kreda():
+    """Malutka ciężarówka kredą (200 × 120, przodem w prawo): skrzynia, kabina, dwa koła — wypełniona, z konturem."""
+    w, h = 200, 120
+    linie = [[(8, 18), (120, 18), (120, 88), (8, 88), (8, 18)], [(120, 40), (160, 40), (190, 66), (190, 88), (120, 88)],
+             [(130, 48), (156, 48), (174, 66), (130, 66), (130, 48)]]
+    parts = [(rect(8, 18, 120, 88), (196, 92, 70), dict(edge=0)), (poly([(120, 40), (160, 40), (190, 66), (190, 88), (120, 88)]), (220, 190, 90)),
+             (lambda d, s: _kreda_linie(d, s, linie, 6), KREDA, dict(kind="gladki", rough=0.6)),
+             (ell(44, 96, 18, 18), (60, 60, 64)), (ell(160, 96, 18, 18), (60, 60, 64)), (ell(44, 96, 7, 7), KREDA), (ell(160, 96, 7, 7), KREDA)]
+    return Sprite(stack(w, h, parts, seed=1104), "ciezarowka-kreda", rim=1, clean=False, crop=False)
+
+
+@lru_cache(None)
+def kreda_patyk():
+    """Kawałek kredy (60 × 18) — leży na półce tablicy albo w dłoni Grahama."""
+    w, h = 60, 18
+    parts = [(rect(2, 3, w - 2, h - 3), KREDA, dict(kind="gladki", edge=1)), (rect(w - 12, 3, w - 2, h - 3), _shade(KREDA, 0.9))]
+    return Sprite(stack(w, h, parts, seed=1106), "kreda-patyk", rim=1, clean=False)
+
+
+@lru_cache(None)
+def monety_stos(n=4):
+    """Stosik monet (dziesięciocentówki) widziany z boku (70 × 14·n): n krążków jeden na drugim."""
+    w, h = 70, 14 * n + 4
+    parts = []
+    for i in range(n):
+        y = h - 2 - 14 * (i + 1)
+        parts += [(rect(4 + (i % 2) * 2, y, 64 + (i % 2) * 2, y + 13), (176, 176, 172), dict(kind="gladki", edge=1)),
+                  (rect(8 + (i % 2) * 2, y + 4, 60 + (i % 2) * 2, y + 6), (214, 214, 208))]
+    return Sprite(stack(w, h, parts, seed=1108 + n), f"monety-stos-{n}", rim=1, clean=False)
+
+
+
+# ---------- akt II: siedziba GEICO w Waszyngtonie, zimowa sobota 1951 (geico_drzwi, zamkniete, wozny) ----------
+
+GEICO_DRZWI = (260, 880, 480, 1274)  # otwór drzwi na arkuszu fasady (x0, y0, x1, y1)
+GEICO_SZYLD = (370, 800)  # środek pasa pod szyld nad portalem (arkusz fasady)
+
+
+@lru_cache(None)
+def geico_fasada():
+    """Fasada siedziby ubezpieczalni (1100 × 1300): jasny wapień w poziome fugi, cokół, portal z wyciętym otworem drzwi
+    (GEICO_DRZWI; skrzydło, hol i lalki we wnętrzu stoją za fasadą), gzyms nad parterem ze śniegiem, okna parteru i dwóch
+    pięter z zaspami na parapetach."""
+    w, h = 1100, 1300
+    kam = (198, 192, 180)
+    parts = [(rect(0, 0, w, h), kam, dict(edge=0, shade=0.1, contrast=0.7))]
+    for y in range(40, h - 120, 44):
+        parts.append((rect(0, y, w, y + 3), _shade(kam, 0.84)))
+    parts.append((rect(0, h - 120, w, h), _shade(kam, 0.8), dict(edge=2)))
+    x0, y0, x1, y1 = GEICO_DRZWI
+    parts += [(rect(x0 - 50, y0 - 140, x1 + 50, h), _shade(kam, 0.9), dict(edge=3)), (rect(x0 - 24, y0 - 30, x1 + 24, h), _shade(kam, 1.05), dict(edge=2)),
+              (rect(x0, y0, x1, y1), (46, 40, 38), dict(edge=0, kind="gladki")), (rect(x0 - 40, h - 26, x1 + 40, h), _shade(kam, 0.75), dict(edge=2))]
+
+    def okno(x, y, ow, oh):
+        parts.extend([(rect(x - 10, y - 10, x + ow + 10, y + oh + 14), _shade(kam, 0.78), dict(edge=2)), (rect(x, y, x + ow, y + oh), (62, 70, 84), dict(kind="gladki")),
+                      (rect(x + ow / 2 - 3, y, x + ow / 2 + 3, y + oh), _shade(kam, 0.86)),
+                      (rect(x - 14, y + oh + 6, x + ow + 14, y + oh + 22), (244, 246, 250), dict(edge=1))])
+    for x in (640, 860):
+        okno(x, 780, 150, 250)
+    for y in (90, 380):
+        for x in (90, 330, 640, 880):
+            okno(x, y, 130, 200)
+    parts += [(rect(0, 660, w, 692), _shade(kam, 1.08), dict(edge=2)), (rect(0, 646, w, 664), (244, 246, 250), dict(edge=1))]
+    im = stack_d(w, h, parts, seed=1120)
+    a = np.asarray(im.getchannel("A")).copy()  # otwór drzwi wycięty: za nim skrzydło, hol i lalki we wnętrzu
+    a[y0:y1, x0:x1] = 0
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "geico-fasada", rim=0, clean=False, pad=0, crop=False)
+
+
+GEICO_KLAMKA = (190, 205)  # klamka na arkuszu skrzydła
+
+
+@lru_cache(None)
+def drzwi_geico():
+    """Skrzydło drzwi wejściowych (220 × 394): ciemny dąb, matowa szyba w górnej połowie, mosiężna klamka po prawej."""
+    w, h = 220, 394
+    c = (92, 62, 44)
+    parts = [(rect(0, 0, w, h), c, dict(edge=2)), (rect(22, 22, w - 22, 186), (178, 190, 198), dict(kind="gladki")),
+             (rect(22, 212, w - 22, h - 22), _shade(c, 1.1), dict(edge=1)), (ell(GEICO_KLAMKA[0], GEICO_KLAMKA[1], 12, 12), GOLD, dict(edge=1)),
+             (rect(GEICO_KLAMKA[0] - 30, GEICO_KLAMKA[1] - 4, GEICO_KLAMKA[0], GEICO_KLAMKA[1] + 4), GOLD)]
+    return Sprite(stack(w, h, parts, seed=1122), "drzwi-geico", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def szyld_geico():
+    """Szyld nad wejściem (520 × 110): ciemnozielona płyta w mosiężnej ramce, nazwa GEICO jasnymi literami — sama nazwa,
+    bez znaku firmowego (KARTA, zasady obrazu)."""
+    w, h = 520, 110
+    parts = [(rect(0, 0, w, h), (176, 140, 70), dict(edge=2)), (rect(9, 9, w - 9, h - 9), (40, 70, 56), dict(kind="gladki")),
+             (glyphs("G E I C O", 60, FONT_PL, PL_IDX, (w / 2, h / 2 + 3), "mm"), (236, 222, 176), dict(kind="gladki", rough=0.4))]
+    return Sprite(stack(w, h, parts, seed=1124), "szyld-geico", rim=2, clean=False)
+
+
+@lru_cache(None)
+def kartka_closed():
+    """Kartka „CLOSED” (220 × 110) — zjeżdża na sznurku przed nos studenta."""
+    w, h = 220, 110
+    parts = [(rect(3, 3, w - 3, h - 3), (246, 242, 230), dict(kind="gladki", edge=3)),
+             (glyphs("CLOSED", 42, FONT_PL, PL_IDX, (w / 2, h / 2 + 3), "mm"), (176, 36, 36), dict(kind="gladki", rough=0.5))]
+    return Sprite(stack(w, h, parts, seed=1126), "kartka-closed", rim=2, clean=False)
+
+
+@lru_cache(None)
+def zaspa_wb(v=0):
+    """Pas zaspy śnieżnej (600 × 70) pod ścianą i na krawędzi chodnika."""
+    w, h = 600, 70
+    r = random.Random(1128 + v)
+    pts = [(0, h)] + [(x, h - 24 - r.uniform(0, 30)) for x in range(0, w + 1, 40)] + [(w, h)]
+    return Sprite(stack(w, h, [(poly(pts), (242, 245, 250), dict(kind="gladki", edge=1, shade=0.12))], seed=1129 + v), f"zaspa-{v}", rim=1, clean=False)
+
+
+LALKI.update({
+    # GEICO 1951: woźny w uniformie i czapce (w 1996 ten sam, siwy), pracownik z szóstego piętra w koszuli z szelkami
+    "wb_wozny": dict(fryzura="krotkie", wlosy=(92, 82, 72), wasy=True, kapelusz="czapka", kapelusz_kolor=(60, 68, 92), stroj="kamizelka",
+                     gora=(82, 90, 112), dol=(82, 90, 112), koszula=(224, 220, 206), krawat=None, buty=(40, 34, 30), szer=1.06, nogi=-8),
+    "wb_dyrektor": dict(fryzura="zaczesane", wlosy=(76, 64, 54), stroj="koszula", gora=(240, 238, 230), dol=(70, 66, 72),
+                        koszula=(240, 238, 230), krawat=(64, 84, 132), szelki=(92, 62, 48), buty=(36, 30, 28), szer=1.0,
+                        podwiniete=True),
+})
+
+
+# ---------- akt II: biuro na szóstym piętrze GEICO, 1951 (szoste_pietro) — orzech, krem w pasy, bordowe zasłony ----------
+
+ORZECH = (104, 68, 44)  # boazeria z orzecha
+BORDO = (116, 38, 42)  # zasłony
+MOSIADZ = (196, 160, 90)
+B6_X0, B6_Y0 = -360, -240  # lewy górny róg arkusza ściany w kadrze (arkusz 2000 × 940, 1 px arkusza = 1 px kadru)
+B6_OKNO = (700, 140, 1060, 560)  # okno w kadrze (x0, y0, x1, y1): szyby wycięte
+B6_SZPROS = 336  # środek poprzeczki okna (y w kadrze)
+B6_DRZWI = (147, 330, 354, 700)  # otwór drzwi w kadrze (skrzydło drzwi_geico 220 × 394 w wysokości 370)
+
+
+@lru_cache(None)
+def biuro6_sciana():
+    """Ściana biura na szóstym piętrze (2000 × 940; 1 px arkusza = 1 px kadru na planie ściany): kremowa tapeta w pasy nad
+    boazerią z orzecha, listwa krzesłowa, cokół; okno w ościeżu z orzecha, z białą ramą, poprzeczką, szprosem
+    i parapetem — szyby wycięte (za nimi zimowe niebo, Kapitol i dachy), dwie smugi odblasku; z lewej otwór drzwi na
+    korytarz (wycięty: skrzydło, korytarz i lalki w drzwiach stoją za ścianą) w opasce z orzecha, nad nim matowe
+    nadświetle ze złotym napisem „GEICO · 6” (to samo miejsce, szóste piętro)."""
+    w, h = 2000, 940
+    U = lambda x: x - B6_X0  # noqa: E731
+    V = lambda y: y - B6_Y0  # noqa: E731
+    krem = (222, 206, 172)
+    parts = [(rect(0, 0, w, h), krem, dict(edge=0, shade=0.1, contrast=0.6))]
+    for x in range(0, w, 56):
+        parts.append((rect(x, 0, x + 18, V(450)), _shade(krem, 0.93)))
+    parts += [(rect(0, V(450), w, h), ORZECH, dict(edge=0, shade=0.12)), (rect(0, V(444), w, V(466)), _shade(ORZECH, 1.22), dict(edge=2))]
+    for x in range(14, w, 170):
+        parts += [(rect(x, V(488), x + 142, V(636)), _shade(ORZECH, 0.84), dict(edge=2)), (rect(x + 10, V(498), x + 132, V(626)), _shade(ORZECH, 1.08), dict(edge=1))]
+    parts.append((rect(0, V(652), w, h), _shade(ORZECH, 0.68), dict(edge=2)))
+    # okno: lambrekin z orzecha, ościeże, biała rama z poprzeczką i szprosem, parapet
+    x0, y0, x1, y1 = B6_OKNO
+    cx = (x0 + x1) / 2
+    rama = (236, 230, 214)
+    parts += [(rect(U(x0 - 34), V(y0 - 34), U(x1 + 34), V(y1 + 6)), _shade(ORZECH, 0.92), dict(edge=3)),
+              (rect(U(x0 - 6), V(y0 - 6), U(x1 + 6), V(y1)), rama, dict(edge=2)),
+              (rect(U(x0 - 60), V(y0 - 74), U(x1 + 60), V(y0 - 30)), _shade(ORZECH, 1.1), dict(edge=3)),
+              (rect(U(x0 - 46), V(y1), U(x1 + 46), V(y1 + 24)), _shade(ORZECH, 1.2), dict(edge=2))]
+    # drzwi: opaska z orzecha, nadświetle z napisem
+    d0, e0, d1, e1 = B6_DRZWI
+    parts += [(rect(U(d0 - 24), V(e0 - 112), U(d1 + 24), V(e1)), _shade(ORZECH, 0.8), dict(edge=3)),
+              (rect(U(d0), V(e0 - 92), U(d1), V(e0 - 14)), (204, 208, 204), dict(kind="gladki", edge=1)),
+              (glyphs("GEICO · 6", 34, FONT_PL, PL_IDX, (U((d0 + d1) / 2), V(e0 - 52)), "mm"), (196, 150, 62), dict(kind="gladki", rough=0.4))]
+    im = stack_d(w, h, parts, seed=1140)
+    a = np.asarray(im.getchannel("A")).copy()
+    rgb = np.asarray(im.convert("RGB")).copy()
+    # szyby: cztery tafle między ramą (16 px), poprzeczką (14 px) i szprosem (10 px) — wycięte; dwie smugi odblasku
+    yy, xx = np.mgrid[0:h, 0:w]
+    tafle = np.zeros((h, w), bool)
+    for (px0, px1) in ((x0 + 16, cx - 5), (cx + 5, x1 - 16)):
+        for (py0, py1) in ((y0 + 16, B6_SZPROS - 7), (B6_SZPROS + 7, y1 - 16)):
+            tafle[int(V(py0)):int(V(py1)), int(U(px0)):int(U(px1))] = True
+    a[tafle] = 0
+    for c0 in (U(x0) + V(y0) + 120, U(x0) + V(y0) + 360):
+        smuga = tafle & (xx + yy > c0) & (xx + yy < c0 + 46)
+        a[smuga] = 34
+        rgb[smuga] = (255, 255, 255)
+    a[V(e0):V(e1), U(d0):U(d1)] = 0  # otwór drzwi
+    im = Image.fromarray(np.dstack([rgb, a]).astype(np.uint8), "RGBA")
+    return Sprite(im, "biuro6-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+ZEGAR6 = (180, 460)  # arkusz zegara z wahadłem
+ZEGAR6_TARCZA = (90, 112, 66)  # środek i promień tarczy na arkuszu
+ZEGAR6_OKNO = (40, 208, 140, 404)  # okienko wahadła na arkuszu (wycięte: za nim ciemne wnętrze skrzynki i wahadło)
+ZEGAR6_OS = (90, 196)  # zawieszenie wahadła na arkuszu
+
+
+@lru_cache(None)
+def zegar6():
+    """Zegar ścienny z wahadłem (180 × 460): skrzynka z ciemnego orzecha z frontonem, mosiężna obwódka kremowej tarczy
+    z kreskami godzin (wskazówki rysuje scena), przeszklone okienko wahadła wycięte (wahadło i ciemne wnętrze za skrzynką),
+    cokół z sopelkiem."""
+    w, h = ZEGAR6
+    c = _shade(ORZECH, 0.78)
+    tx, ty, tr = ZEGAR6_TARCZA
+    o0, p0, o1, p1 = ZEGAR6_OKNO
+    parts = [(poly([(4, 40), (90, 0), (176, 40)]), c, dict(edge=2)), (rect(10, 36, 170, 424), c, dict(edge=2, shade=0.14)),
+             (rect(26, 196, 154, 414), _shade(c, 1.18), dict(edge=2)), (ell(tx, ty, tr + 12, tr + 12), MOSIADZ, dict(edge=2)),
+             (ell(tx, ty, tr, tr), (246, 240, 222), dict(kind="gladki")), (rect(20, 424, 160, 446), c, dict(edge=2)),
+             (poly([(70, 446), (110, 446), (90, 460)]), c, dict(edge=1))]
+    for k in range(12):
+        an = math.radians(k * 30)
+        r_ = 5 if k % 3 else 8
+        parts.append((ell(tx + (tr - 12) * math.sin(an), ty - (tr - 12) * math.cos(an), r_, r_), (40, 36, 34)))
+    im = stack(w, h, parts, seed=1142)
+    a = np.asarray(im.getchannel("A")).copy()
+    a[p0:p1, o0:o1] = 0
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "zegar6", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def wahadlo6():
+    """Wahadło zegara (40 × 190): mosiężny pręt i soczewka; zawieszenie na środku górnej krawędzi."""
+    w, h = 40, 190
+    parts = [(rect(17, 0, 23, 160), (150, 120, 64)), (ell(20, 162, 18, 18), MOSIADZ, dict(edge=2)), (ell(15, 157, 6, 6), (236, 214, 150))]
+    return Sprite(stack(w, h, parts, seed=1144), "wahadlo6", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def zaslona6():
+    """Bordowa zasłona (150 × 560) w fałdach, zebrana mosiężnym sznurem z chwostem; dla prawej strony scena odbija ją."""
+    w, h = 150, 560
+    parts = [(poly([(0, 0), (150, 0), (128, 300), (150, 560), (0, 560)]), BORDO, dict(edge=2, shade=0.15))]
+    for i, x in enumerate(range(14, 140, 26)):
+        parts.append((poly([(x, 0), (x + 10, 0), (x * 0.86 + 8, 300), (x + 10, 560), (x, 560), (x * 0.86, 300)]), _shade(BORDO, 0.78)))
+    parts += [(rect(0, 290, 132, 304), MOSIADZ, dict(edge=1)), (poly([(120, 296), (134, 296), (140, 350), (114, 350)]), MOSIADZ, dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1146), "zaslona6", rim=2, clean=False)
+
+
+BIURKO6_BLAT = 20  # górna krawędź blatu na arkuszu biurka (rzeczy stoją dnem na tej linii)
+
+
+@lru_cache(None)
+def biurko6():
+    """Biurko dyrektora z ciemnego orzecha (520 × 300): gruby blat z mosiężną listwą, dwie szafki z szufladami
+    i mosiężnymi uchwytami, płycina pośrodku."""
+    w, h = 520, 300
+    c = _shade(ORZECH, 0.92)
+    parts = [(rect(0, BIURKO6_BLAT, w, 56), _shade(c, 1.12), dict(edge=2)), (rect(0, 50, w, 56), MOSIADZ),
+             (rect(14, 56, 178, 300), c, dict(edge=2, shade=0.14)), (rect(342, 56, 506, 300), c, dict(edge=2, shade=0.14)),
+             (rect(178, 56, 342, 230), _shade(c, 0.82), dict(edge=2)), (rect(196, 76, 324, 210), _shade(c, 0.95), dict(edge=1))]
+    for y in (84, 156, 228):
+        for x in (28, 356):
+            parts += [(rect(x, y, x + 136, y + 60), _shade(c, 1.06), dict(edge=1)), (rect(x + 53, y + 26, x + 83, y + 33), MOSIADZ)]
+    return Sprite(stack(w, h, parts, seed=1148), "biurko6", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def lampa6(swieci=False):
+    """Lampka biurowa (130 × 150): mosiężna stopa i trzonek, klosz z zielonego szkła; świecąca — spód klosza jasny."""
+    w, h = 130, 150
+    parts = [(ell(65, 140, 46, 10), MOSIADZ, dict(edge=2)), (rect(60, 60, 70, 140), MOSIADZ, dict(edge=1)),
+             (poly([(6, 66), (24, 26), (106, 26), (124, 66)]), (44, 104, 76), dict(edge=2, kind="gladki")),
+             (rect(10, 62, 120, 72), (252, 238, 180) if swieci else (40, 70, 54), dict(kind="gladki"))]
+    return Sprite(stack(w, h, parts, seed=1150 + swieci), f"lampa6-{swieci}", rim=2, clean=False)
+
+
+@lru_cache(None)
+def raport6(v=0):
+    """Kartka raportu ubezpieczalni (120 × 84): rubryki cyfr albo słupki wykresu (v 0 — tabela, 1 — słupki, 2 — notatki)."""
+    w, h = 120, 84
+    parts = [(rect(2, 2, w - 2, h - 2), (246, 242, 230), dict(kind="gladki", edge=2))]
+    if v == 1:
+        parts += [(rect(14 + 18 * i, 70 - 10 * i - 4 * (i % 2), 26 + 18 * i, 72), (60, 110, 80)) for i in range(5)]
+    else:
+        parts += [(rect(12, 12 + 11 * i, w - 16 - (14 * (i % 3) if v else 0), 15 + 11 * i), (90, 90, 110)) for i in range(6)]
+        if v == 0:
+            parts.append((rect(62, 10, 64, 74), (90, 90, 110)))
+    return Sprite(stack(w, h, parts, seed=1152 + v), f"raport6-{v}", rim=2, clean=False)
+
+
+@lru_cache(None)
+def litera_z():
+    """Litera „Z” wycięta z granatowego papieru (słownik znaków 1.20: sen) — unosi się nad głową śpiącego; ciemna, żeby
+    odcięła się i od kremowej ściany, i od jasnego korytarza."""
+    w, h = 90, 100
+    parts = [(glyphs("Z", 92, FONT_PL, PL_IDX, (w / 2, h / 2 + 4), "mm"), (52, 58, 88), dict(kind="gladki", edge=3, rough=0.5))]
+    return Sprite(stack(w, h, parts, seed=1154), "litera-z", rim=2, clean=False)
+
+
+# ---------- akt II: gabinet Grahama na Wall Street, 1951 (za_darmo, odmowa) — łupkowy błękit, mahoń, zielona skóra,
+# kość słoniowa; za łukowym oknem fasada z piaskowca, po ulicy jadą taksówka, sedany i autobus ----------
+
+LUPEK = (92, 110, 128)  # ściany gabinetu
+MAHON = (114, 52, 38)  # regał, biurko, drzwi, cokół
+SKORA_GR = (52, 98, 76)  # zielona skóra fotela i blatu
+KOSC = (234, 226, 204)  # gzyms, pilastry, opaski
+PIASKOWIEC = (214, 192, 152)  # fasada po drugiej stronie ulicy
+GR_X0, GR_Y0 = -360, -240  # lewy górny róg arkusza ściany (2000 × 940, 1 px arkusza = 1 px kadru na planie ściany)
+GR_OKNO = (640, 130, 920, 590)  # okno: x0, wierzchołek łuku, x1, parapet (szyby wycięte)
+GR_LUK = (780, 270, 140)  # łuk okna: środek i promień
+GR_SZCZEBEL = 430  # poprzeczka dolnej części okna (y w kadrze)
+GR_PILASTRY = (604, 956)  # osie pilastrów przy oknie
+GR_DRZWI = (120, 320, 318, 700)  # otwór drzwi (skrzydło drzwi_gr 198 × 380 w wysokości 380)
+GR_AKT = (1030, 186, 1214, 318)  # oprawiony akt akcji na ścianie nad fotelem Grahama
+
+
+@lru_cache(None)
+def gabinet_gr_sciana():
+    """Ściana gabinetu Grahama (2000 × 940; 1 px arkusza = 1 px kadru na planie ściany): tynk w łupkowym błękicie,
+    gzyms z ząbkami i listwa krzesłowa w kości słoniowej, ciemniejsza lamperia, mahoniowy cokół; okno zamknięte łukiem
+    między dwoma żłobkowanymi pilastrami, w opasce z kluczem — szyby wycięte (za nimi fasada z piaskowca i ulica), białe
+    szczebliny z wachlarzem w łuku, kamienny parapet, dwie smugi odblasku; z lewej otwór drzwi (wycięty) w opasce
+    z trójkątnym naczółkiem; nad fotelem oprawiony akt akcji w złotej ramie (zielona gilosza)."""
+    w, h = 2000, 940
+    U = lambda x: x - GR_X0  # noqa: E731
+    V = lambda y: y - GR_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), LUPEK, dict(edge=0, shade=0.1, contrast=0.6)),
+             (rect(0, V(462), w, V(652)), _shade(LUPEK, 0.84), dict(edge=0, shade=0.1)),
+             (rect(0, V(448), w, V(464)), KOSC, dict(edge=2)),
+             (rect(0, V(652), w, h), _shade(MAHON, 0.8), dict(edge=2)),
+             (rect(0, V(12), w, V(56)), KOSC, dict(edge=2)), (rect(0, V(2), w, V(16)), _shade(KOSC, 0.9), dict(edge=1))]
+    for x in range(0, w, 22):
+        parts.append((rect(x, V(56), x + 11, V(66)), _shade(KOSC, 0.92)))
+    for cx in GR_PILASTRY:  # żłobkowane pilastry z głowicą i bazą
+        parts += [(rect(U(cx - 17), V(66), U(cx + 17), V(652)), KOSC, dict(edge=2)),
+                  (rect(U(cx - 25), V(66), U(cx + 25), V(90)), _shade(KOSC, 1.03), dict(edge=2)),
+                  (rect(U(cx - 23), V(626), U(cx + 23), V(652)), _shade(KOSC, 1.03), dict(edge=2))]
+        for dx in (-8, 0, 8):
+            parts.append((rect(U(cx + dx - 1.5), V(100), U(cx + dx + 1.5), V(616)), _shade(KOSC, 0.82)))
+    # okno: opaska z kluczem, rama (szyby wytnie maska), parapet
+    x0, y0, x1, y1 = GR_OKNO
+    lx, ly, lr = GR_LUK
+    rama = (244, 241, 232)
+    parts += [(rect(U(x0 - 24), V(ly), U(x1 + 24), V(y1)), KOSC, dict(edge=2)), (ell(U(lx), V(ly), lr + 24, lr + 24), KOSC, dict(edge=2)),
+              (rect(U(x0), V(ly), U(x1), V(y1)), rama), (ell(U(lx), V(ly), lr, lr), rama),
+              (poly([(U(lx - 15), V(y0 - 28)), (U(lx + 15), V(y0 - 28)), (U(lx + 20), V(y0 + 8)), (U(lx - 20), V(y0 + 8))]), _shade(KOSC, 0.94),
+               dict(edge=2)),
+              (rect(U(x0 - 34), V(y1), U(x1 + 34), V(y1 + 18)), _shade(KOSC, 0.96), dict(edge=2))]
+    # drzwi: opaska z naczółkiem
+    d0, e0, d1, e1 = GR_DRZWI
+    dc = (d0 + d1) / 2
+    parts += [(rect(U(d0 - 22), V(e0 - 22), U(d1 + 22), V(e1)), KOSC, dict(edge=2)),
+              (poly([(U(d0 - 34), V(e0 - 20)), (U(d1 + 34), V(e0 - 20)), (U(dc), V(e0 - 76))]), KOSC, dict(edge=2)),
+              (poly([(U(d0 - 12), V(e0 - 30)), (U(d1 + 12), V(e0 - 30)), (U(dc), V(e0 - 64))]), _shade(KOSC, 0.9))]
+    # oprawiony akt akcji: złota rama, kremowy papier w zielonej giloszy, winieta, wiersze
+    a0, b0, a1, b1 = GR_AKT
+    parts += [(rect(U(a0), V(b0), U(a1), V(b1)), (196, 160, 84), dict(edge=2)),
+              (rect(U(a0 + 12), V(b0 + 12), U(a1 - 12), V(b1 - 12)), (238, 232, 210), dict(kind="gladki", edge=1)),
+              (rect(U(a0 + 20), V(b0 + 20), U(a1 - 20), V(b1 - 20)), (92, 140, 108), dict(kind="gladki")),
+              (rect(U(a0 + 26), V(b0 + 26), U(a1 - 26), V(b1 - 26)), (240, 236, 218), dict(kind="gladki")),
+              (ell(U((a0 + a1) / 2), V(b0 + 56), 18, 18), (92, 140, 108)),
+              (rect(U(a0 + 44), V(b0 + 84), U(a1 - 44), V(b0 + 87)), (120, 116, 110)),
+              (rect(U(a0 + 54), V(b0 + 93), U(a1 - 54), V(b0 + 96)), (120, 116, 110))]
+    im = stack_d(w, h, parts, seed=1160)
+    a = np.asarray(im.getchannel("A")).copy()
+    rgb = np.asarray(im.convert("RGB")).copy()
+    yy, xx = np.mgrid[0:h, 0:w]
+    X, Y = xx + GR_X0, yy + GR_Y0  # współrzędne kadru
+    m = 12  # szerokość ramy
+    tafle = (((X - lx) ** 2 + (Y - ly) ** 2 <= (lr - m) ** 2) & (Y <= ly)) | ((X >= x0 + m) & (X <= x1 - m) & (Y >= ly) & (Y <= y1 - m))
+    szczebel = (np.abs(X - lx) < 5) | (np.abs(Y - ly) < 6) | (np.abs(Y - GR_SZCZEBEL) < 6)
+    for kat in (45, 135):  # promienie wachlarza w łuku
+        r_ = math.radians(kat)
+        szczebel |= (np.abs((X - lx) * math.sin(r_) + (Y - ly) * math.cos(r_)) < 4) & (Y <= ly)
+    tafle &= ~szczebel
+    a[tafle] = 0
+    for c0 in (x0 + y0 + 230, x0 + y0 + 470):
+        smuga = tafle & (X + Y > c0) & (X + Y < c0 + 44)
+        a[smuga] = 34
+        rgb[smuga] = (255, 255, 255)
+    a[V(e0):V(e1), U(d0):U(d1)] = 0  # otwór drzwi
+    im = Image.fromarray(np.dstack([rgb, a]).astype(np.uint8), "RGBA")
+    return Sprite(im, "gabinet-gr-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def drzwi_gr():
+    """Skrzydło drzwi gabinetu (198 × 380): mahoń, sześć płycin, mosiężna gałka po prawej (zawias po lewej)."""
+    w, h = 198, 380
+    c = MAHON
+    parts = [(rect(0, 0, w, h), c, dict(edge=2, shade=0.12))]
+    for (py0, py1) in ((18, 110), (126, 250), (266, 362)):
+        for (px0, px1) in ((18, 92), (106, 180)):
+            parts += [(rect(px0, py0, px1, py1), _shade(c, 0.82), dict(edge=2)), (rect(px0 + 8, py0 + 8, px1 - 8, py1 - 8), _shade(c, 1.08), dict(edge=1))]
+    parts += [(ell(178, 196, 9, 9), MOSIADZ, dict(edge=1)), (rect(172, 206, 184, 224), _shade(MOSIADZ, 0.8))]
+    return Sprite(stack(w, h, parts, seed=1162), "drzwi-gr", rim=2, clean=False, crop=False)
+
+
+REGAL_GR = (260, 560)  # arkusz regału
+
+
+@lru_cache(None)
+def regal_gr():
+    """Regał z mahoniu (260 × 560): gzyms, cztery półki z książkami (grzbiety ze złotymi paskami, stosik leżących, jedna
+    oparta ukośnie), na dole szafka z dwojgiem drzwiczek. Grzbiety rysowane wprost na arkuszu (Wytyczne 1.33)."""
+    w, h = REGAL_GR
+    c = MAHON
+    przegrody = ((36, 140), (152, 246), (258, 352), (364, 458))
+    parts = [(rect(8, 22, w - 8, h), _shade(c, 0.62), dict(shade=0.15)),
+             (rect(0, 0, w, 26), _shade(c, 1.1), dict(edge=2)), (rect(4, 26, w - 4, 36), _shade(c, 0.9)),
+             (rect(8, 22, 24, h), c, dict(edge=1)), (rect(w - 24, 22, w - 8, h), c, dict(edge=1))]
+    for _, y in przegrody:
+        parts.append((rect(16, y, w - 16, y + 12), c, dict(edge=1)))
+    parts += [(rect(16, 470, w - 16, h - 14), c, dict(edge=2)), (rect(24, 480, 126, h - 24), _shade(c, 1.1), dict(edge=1)),
+              (rect(134, 480, w - 24, h - 24), _shade(c, 1.1), dict(edge=1)), (ell(118, 515, 4, 4), MOSIADZ), (ell(142, 515, 4, 4), MOSIADZ),
+              (rect(0, h - 14, w, h), _shade(c, 0.85), dict(edge=2))]
+
+    def detale(d, im):
+        r = random.Random(1164)
+        kolory = [(124, 40, 36), (40, 54, 94), (48, 86, 60), (176, 130, 54), (180, 156, 116), (44, 40, 42), (222, 208, 172)]
+        zloto = (214, 180, 96, 230)
+        for i, (y0, y1) in enumerate(przegrody):
+            x = 26.0
+            while x < w - 34:
+                c_ = _shade(r.choice(kolory), r.uniform(0.82, 1.06))
+                if i == 1 and abs(x - 120) < 10:  # stosik leżących książek
+                    for k in range(4):
+                        bw = r.uniform(46, 62)
+                        d.rectangle([x, y1 - 11 * (k + 1), x + bw, y1 - 11 * k - 1], fill=_shade(r.choice(kolory), 0.95) + (255,),
+                                    outline=(30, 24, 22, 255))
+                    x += 66
+                    continue
+                if i == 2 and abs(x - 170) < 9:  # książka oparta ukośnie
+                    bh = (y1 - y0) * 0.78
+                    d.polygon([(x, y1), (x + 13, y1), (x + 13 + bh * 0.34, y1 - bh * 0.94), (x + bh * 0.34, y1 - bh * 0.94)], fill=c_ + (255,),
+                              outline=(30, 24, 22, 255))
+                    x += 13 + bh * 0.34 + 2
+                    continue
+                bw, bh = r.uniform(9, 16), (y1 - y0) * r.uniform(0.62, 0.9)
+                d.rectangle([x, y1 - bh, x + bw - 2, y1], fill=c_ + (255,), outline=_shade(c_, 0.62) + (255,))
+                for yb in (y1 - bh + 7, y1 - 9):
+                    d.line([(x + 2, yb), (x + bw - 4, yb)], fill=zloto, width=2)
+                x += bw
+    return Sprite(stack_d(w, h, parts, seed=1165, detale=detale), "regal-gr", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def popiersie_gr():
+    """Gipsowe popiersie brodatego filozofa (110 × 150) na regale Grahama — miłośnika klasyków: cokolik, udrapowane ramiona,
+    głowa z brodą i lokami, profil w prawo."""
+    w, h = 110, 150
+    c = (232, 228, 216)
+    parts = [(rect(30, 124, 82, 150), _shade(c, 0.9), dict(edge=2)), (rect(24, 118, 88, 128), c, dict(edge=1)),
+             (poly([(12, 120), (24, 92), (56, 82), (90, 92), (100, 120)]), c, dict(edge=2, kind="gladki")),
+             (poly([(30, 96), (62, 116), (58, 100), (84, 94)]), _shade(c, 0.88)),
+             (rect(46, 70, 64, 90), _shade(c, 0.95)),
+             (ell(56, 44, 24, 28), c, dict(edge=2, kind="gladki")), (poly([(76, 40), (88, 52), (78, 56)]), c),
+             (poly([(40, 56), (76, 58), (72, 82), (56, 92), (42, 80)]), _shade(c, 0.93), dict(edge=1)),
+             (ell(50, 24, 22, 12), _shade(c, 0.9))]
+    im = stack(w, h, parts, seed=1166)
+    d = ImageDraw.Draw(im)
+    for (u_, v_) in ((44, 66), (52, 74), (60, 70), (48, 82), (62, 80)):  # loki brody
+        d.arc([u_ - 5, v_ - 5, u_ + 5, v_ + 5], 0, 300, fill=(170, 164, 152, 230), width=2)
+    d.line([(64, 42), (74, 42)], fill=(120, 116, 108, 230), width=2)  # oko w profilu
+    return Sprite(im, "popiersie-gr", rim=2, clean=False)
+
+
+BIURKO_GR_BLAT = 16  # linia, na której stoją rzeczy na blacie (środek widocznej skóry), na arkuszu biurka
+
+
+@lru_cache(None)
+def biurko_gr():
+    """Biurko Grahama (560 × 300): blat z zielonej skóry widoczny z lekka z góry, mahoniowa krawędź z listwą, dwie szafki
+    z szufladami i żłobkowanymi narożnikami, mosiężne uchwyty-kabłąki, płycina ze środkową szufladą, stopki-kule."""
+    w, h = 560, 300
+    c = MAHON
+    parts = [(poly([(12, 4), (w - 12, 4), (w, 26), (0, 26)]), SKORA_GR, dict(edge=1, kind="gladki")),
+             (poly([(26, 9), (w - 26, 9), (w - 18, 21), (18, 21)]), _shade(SKORA_GR, 1.18)),
+             (poly([(30, 11), (w - 30, 11), (w - 24, 19), (24, 19)]), SKORA_GR),
+             (rect(0, 26, w, 54), _shade(c, 1.08), dict(edge=2)), (rect(0, 46, w, 52), _shade(c, 0.8)),
+             (rect(14, 54, 190, 286), c, dict(edge=2, shade=0.14)), (rect(w - 190, 54, w - 14, 286), c, dict(edge=2, shade=0.14)),
+             (rect(190, 54, w - 190, 206), _shade(c, 0.8), dict(edge=2)), (rect(206, 66, w - 206, 104), _shade(c, 1.04), dict(edge=1)),
+             (rect(206, 116, w - 206, 194), _shade(c, 0.94), dict(edge=1)), (rect(w / 2 - 14, 80, w / 2 + 14, 86), MOSIADZ)]
+    for x in (14, 176, w - 190, w - 28):  # żłobkowane narożniki szafek
+        parts += [(rect(x, 54, x + 14, 286), _shade(c, 1.12), dict(edge=1)), (rect(x + 6, 62, x + 8, 278), _shade(c, 0.78))]
+    for y in (64, 138, 212):
+        for x in (32, w - 172):
+            parts += [(rect(x, y, x + 140, y + 64), _shade(c, 1.05), dict(edge=1)),
+                      (poly([(x + 54, y + 26), (x + 86, y + 26), (x + 82, y + 38), (x + 58, y + 38)]), MOSIADZ, dict(edge=1))]
+    for x in (40, 164, w - 164, w - 40):
+        parts.append((ell(x, 290, 14, 10), _shade(c, 0.85), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1168), "biurko-gr", rim=2, clean=False, crop=False)
+
+
+FOTEL_GR = (240, 460, 292)  # arkusz fotela Grahama: szerokość, wysokość, siedzisko (y od góry)
+
+
+@lru_cache(None)
+def fotel_gr():
+    """Fotel Grahama z zielonej skóry (240 × 460): wysokie oparcie pikowane guzikami, obwiedzione mosiężnymi ćwiekami,
+    zwinięte podłokietniki, mahoniowe nogi; siedzisko na y = 292."""
+    w, h, sy = FOTEL_GR
+    c = SKORA_GR
+    obrys = [(26, 300), (22, 40), (48, 8), (120, 0), (192, 8), (218, 40), (214, 300)]
+    parts = [(poly(obrys), c, dict(edge=2, shade=0.14))]
+    for j, y in enumerate(range(46, 260, 44)):
+        for x in range(60 + 22 * (j % 2), 190, 44):
+            parts.append((ell(x, y, 5, 5), _shade(c, 0.62)))
+    parts += [(rect(8, sy - 8, w - 8, sy + 30), _shade(c, 1.12), dict(edge=2)),
+              (rect(2, 206, 48, sy + 4), _shade(c, 0.94), dict(edge=2)), (ell(25, 206, 23, 16), _shade(c, 1.08), dict(edge=2)),
+              (rect(w - 48, 206, w - 2, sy + 4), _shade(c, 0.94), dict(edge=2)), (ell(w - 25, 206, 23, 16), _shade(c, 1.08), dict(edge=2)),
+              (rect(28, sy + 30, 44, h), MAHON, dict(edge=1)), (rect(w - 44, sy + 30, w - 28, h), MAHON, dict(edge=1))]
+    for i in range(len(obrys) - 1):  # ćwieki wzdłuż oparcia
+        (ax, ay), (bx, by) = obrys[i], obrys[i + 1]
+        n = max(1, int(math.hypot(bx - ax, by - ay) / 16))
+        for k in range(n):
+            f = k / n
+            parts.append((ell(ax + (bx - ax) * f + (6 if ax < 120 else -6) * (i in (0, 5)), ay + (by - ay) * f + 6, 3, 3), MOSIADZ))
+    return Sprite(stack(w, h, parts, seed=1169), "fotel-gr", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def tabliczka_gr():
+    """Plakietka na biurku (320 × 56): mahoniowa podstawka i mosiężna płytka z nazwiskiem „BENJAMIN GRAHAM”."""
+    w, h = 320, 56
+    parts = [(poly([(6, 10), (w - 6, 10), (w, h), (0, h)]), _shade(MAHON, 0.9), dict(edge=2)),
+             (rect(14, 14, w - 14, h - 8), MOSIADZ, dict(edge=1, kind="gladki")),
+             _tekst("BENJAMIN GRAHAM", 21, (w / 2, 32), (44, 32, 24))]
+    return Sprite(stack(w, h, parts, seed=1171), "tabliczka-gr", rim=2, clean=False)
+
+
+@lru_cache(None)
+def kartka_zero():
+    """Kartka „$0” (120 × 84): student kładzie ją Grahamowi na biurku — będzie pracował za darmo."""
+    w, h = 120, 84
+    parts = [(rect(2, 2, w - 2, h - 2), (248, 246, 238), dict(kind="gladki", edge=2)), _tekst("$0", 60, (w / 2, h / 2 + 3), (34, 38, 46))]
+    return Sprite(stack(w, h, parts, seed=1172), "kartka-zero", rim=2, clean=False)
+
+
+@lru_cache(None)
+def gazeta_gr():
+    """Rozłożona gazeta finansowa (260 × 180): belka nagłówka bez winiety (D5), cztery kolumny tabel kursów drobnym drukiem."""
+    w, h = 260, 180
+    parts = [(rect(2, 2, w - 2, h - 2), (236, 230, 212), dict(kind="gladki", edge=2)), (rect(14, 12, w - 14, 28), (64, 60, 56)),
+             (rect(w / 2 - 1, 4, w / 2 + 1, h - 4), (196, 190, 172))]
+    im = stack(w, h, parts, seed=1173)
+    d = ImageDraw.Draw(im)
+    r = random.Random(1173)
+    for col in range(4):
+        cx0 = 16 + col * 58 + (6 if col >= 2 else 0)
+        for row in range(18):
+            y = 38 + row * 7.4
+            d.line([(cx0, y), (cx0 + r.uniform(26, 44), y)], fill=(110, 106, 100, 220), width=2)
+    return Sprite(im, "gazeta-gr", rim=2, clean=False)
+
+
+@lru_cache(None)
+def fasada_ws():
+    """Fasada z piaskowca po drugiej stronie ulicy (1700 × 720): rząd wielkich kolumn z głowicami, wysokie okna z naczółkami
+    między nimi, belkowanie z gzymsem, boniowany parter."""
+    w, h = 1700, 720
+    c = PIASKOWIEC
+    parts = [(rect(0, 60, w, h), c, dict(edge=0, shade=0.12)), (rect(0, 30, w, 62), _shade(c, 1.06), dict(edge=2)),
+             (rect(0, 62, w, 120), _shade(c, 0.94), dict(edge=1)), (rect(0, 112, w, 124), _shade(c, 1.05))]
+    for x in range(40, w, 170):  # okna między kolumnami
+        parts += [(rect(x + 52, 196, x + 118, 560), _shade(c, 0.86), dict(edge=1)), (rect(x + 58, 204, x + 112, 552), (58, 70, 88)),
+                  (rect(x + 83, 204, x + 87, 552), (200, 196, 186)), (rect(x + 58, 370, x + 112, 376), (200, 196, 186)),
+                  (poly([(x + 44, 192), (x + 126, 192), (x + 85, 162)]), _shade(c, 1.04), dict(edge=1))]
+    for x in range(40, w + 60, 170):  # kolumny (między oknami)
+        parts += [(rect(x - 30, 136, x + 30, 640), _shade(c, 1.08), dict(edge=2, shade=0.1)),
+                  (rect(x - 42, 124, x + 42, 148), _shade(c, 1.12), dict(edge=2)), (ell(x - 34, 140, 8, 8), _shade(c, 0.9)),
+                  (ell(x + 34, 140, 8, 8), _shade(c, 0.9)), (rect(x - 38, 630, x + 38, 650), _shade(c, 1.1), dict(edge=2))]
+        for dx in (-16, -5, 6, 17):
+            parts.append((rect(x + dx - 1.5, 156, x + dx + 1.5, 622), _shade(c, 0.86)))
+    for y in range(652, h, 22):  # boniowanie parteru
+        parts.append((rect(0, y, w, y + 4), _shade(c, 0.8)))
+    return Sprite(stack_d(w, h, parts, seed=1174), "fasada-ws", rim=0, clean=False, pad=0, crop=False)
+
+
+AUTO51 = (520, 200)  # arkusz auta z 1951 (przodem w prawo); koła na y 160, r 34
+
+
+@lru_cache(None)
+def auto51(v=0):
+    """Auto z 1951 r. z boku (520 × 200, przodem w prawo): zaokrąglona karoseria, chromowane zderzaki i listwa, kołpaki.
+    v0 — żółta taksówka z szachownicą na boku i lampką na dachu (bez napisu: jedzie w obie strony), v1 — czarny sedan,
+    v2 — butelkowa zieleń z kremowym dachem."""
+    w, h = AUTO51
+    kol = ((240, 194, 52), (34, 34, 40), (52, 96, 78))[v]
+    dach = (232, 226, 206) if v == 2 else kol
+    parts = [(poly([(8, 124), (30, 98), (150, 90), (196, 42), (330, 38), (392, 86), (500, 98), (516, 126), (512, 162), (10, 162)]), kol,
+              dict(edge=2, shade=0.1)),
+             (poly([(196, 42), (330, 38), (338, 50), (190, 54)]), dach, dict(edge=1)),
+             (poly([(208, 54), (276, 52), (276, 88), (176, 90)]), (150, 178, 196)), (poly([(288, 52), (328, 50), (374, 86), (288, 88)]), (150, 178, 196)),
+             (rect(40, 118, 492, 122), (214, 214, 210)), (rect(2, 140, 34, 152), (214, 214, 210), dict(edge=1)),
+             (rect(492, 138, 520, 150), (214, 214, 210), dict(edge=1)), (ell(506, 112, 6, 9), (250, 240, 196)),
+             (ell(118, 160, 36, 36), (24, 24, 26)), (ell(412, 160, 36, 36), (24, 24, 26)),
+             (ell(118, 160, 15, 15), (206, 206, 204)), (ell(412, 160, 15, 15), (206, 206, 204))]
+    if v == 0:  # szachownica i lampka na dachu
+        parts += [(rect(234, 26, 292, 40), (250, 244, 214), dict(edge=1))]
+        for k in range(20):
+            parts.append((rect(150 + 14 * k, 124 + 7 * (k % 2), 164 + 14 * k, 131 + 7 * (k % 2)), (30, 30, 34)))
+    return Sprite(stack(w, h, parts, seed=1175 + v), f"auto51-{v}", rim=2, clean=False, crop=False)
+
+
+AUTOBUS51 = (700, 280)  # arkusz autobusu (przodem w prawo); koła na y 236
+
+
+@lru_cache(None)
+def autobus51():
+    """Autobus miejski z 1951 r. (700 × 280, przodem w prawo): zielony dół, kremowy pas okien, zaokrąglony dach, bez napisów."""
+    w, h = AUTOBUS51
+    ziel, krem = (56, 108, 84), (232, 226, 206)
+    parts = [(poly([(6, 40), (34, 10), (660, 10), (694, 44), (694, 236), (6, 236)]), ziel, dict(edge=2, shade=0.1)),
+             (rect(8, 50, 692, 132), krem, dict(edge=1)), (rect(8, 150, 692, 156), (214, 214, 210))]
+    for x in range(28, 600, 84):
+        parts.append((rect(x, 60, x + 66, 122), (92, 112, 126)))
+    parts += [(poly([(618, 58), (676, 58), (688, 128), (618, 128)]), (150, 178, 196)), (ell(682, 196, 7, 9), (250, 240, 196)),
+              (ell(140, 236, 38, 38), (24, 24, 26)), (ell(570, 236, 38, 38), (24, 24, 26)),
+              (ell(140, 236, 16, 16), (206, 206, 204)), (ell(570, 236, 16, 16), (206, 206, 204))]
+    return Sprite(stack(w, h, parts, seed=1178), "autobus51", rim=2, clean=False, crop=False)
+
+
+_kapelusz_wb1 = _kapelusz
+
+
+def _kapelusz(s, parts):  # noqa: F811 — biret absolwenta (1951)
+    if s["kapelusz"] == "biret":  # czapeczka, kwadratowa deska widziana z ukosa, guzik, sznurek i chwost z tyłu głowy
+        c = s["kapelusz_kolor"]
+        zloto = (214, 170, 60)
+        parts += [(poly([(116, 88), (190, 86), (188, 60), (118, 62)]), c, dict(edge=2)),  # zsunięty ku tyłowi: widać czoło
+                  (poly([(90, 62), (150, 48), (214, 58), (156, 74)]), _shade(c, 1.3), dict(edge=2, kind="gladki")),
+                  (ell(152, 60, 5, 4), zloto), (poly([(152, 59), (100, 64), (100, 68), (152, 62)]), zloto),
+                  (poly([(97, 66), (104, 66), (106, 96), (95, 96)]), zloto), (ell(100, 100, 6, 8), zloto)]
+    else:
+        _kapelusz_wb1(s, parts)
+
+
+LALKI.update({
+    # absolwent Columbii 1951 (za_darmo, odmowa): ten sam student W2, na głowie biret
+    "wb_warren2_biret": dict(LALKI["wb_warren2"], kapelusz="biret", kapelusz_kolor=(34, 34, 40)),
+})
