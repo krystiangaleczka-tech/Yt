@@ -7036,16 +7036,17 @@ def gazeta_rulon():
 
 
 @lru_cache(None)
-def pies_wb(faza=0):
-    """Kudłaty terier w biegu (240 × 160): faza 0/1 — nogi."""
+def pies_wb(faza=0, siwy=False):
+    """Kudłaty terier w biegu (240 × 160): faza 0/1 — nogi; siwy — ten sam pies trzydzieści lat później (1973): sierść
+    posiwiała, łaty szare."""
     w, h = 240, 160
-    c, c2 = (214, 196, 160), (120, 86, 60)
+    c, c2 = ((214, 196, 160), (120, 86, 60)) if not siwy else ((214, 212, 204), (150, 146, 140))
     nogi = [(60, 100, 40, 156), (90, 100, 110, 156), (160, 100, 150, 156), (186, 100, 206, 156)] if faza == 0 else [(70, 100, 70, 156), (96, 100, 96, 156), (166, 100, 176, 156), (190, 100, 184, 156)]
     parts = [(_band((a, b), (c_, d_), 12), c2) for a, b, c_, d_ in nogi]
     parts += [(_kolka([(70, 80), (110, 74), (150, 76), (180, 84)], 34), c, dict(edge=2, kind="gnieciony", contrast=1.5)), (_band((40, 70), (12, 40), 10), c),
               (_kolka([(204, 60), (224, 70)], 24), c, dict(edge=2)), (ell(226, 50, 10, 16), c2), (ell(216, 58, 4, 4), (24, 20, 18)), (ell(236, 72, 6, 5), (24, 20, 18)),
               (ell(130, 80, 20, 16), c2)]
-    return Sprite(stack(w, h, parts, seed=916 + faza), f"pies-wb-{faza}", rim=2, clean=False)
+    return Sprite(stack(w, h, parts, seed=916 + faza), f"pies-wb-{faza}{'-siwy' if siwy else ''}", rim=2, clean=False)
 
 
 @lru_cache(None)
@@ -10609,4 +10610,224 @@ LALKI.update({
     # cukierniczka w fabryce czekoladek: biały fartuch i papierowa czapeczka
     "wb_cukierniczka": dict(kobieta=True, fryzura="kok", wlosy=(120, 80, 52), kapelusz="papierowa", kapelusz_kolor=(246, 244, 238), stroj="sukienka",
                             gora=(246, 244, 238), dol=(246, 244, 238), fartuch=(236, 232, 222), buty=(236, 232, 226), szer=0.96, ziarno="cukierniczka"),
+})
+
+
+# ---------- drukarnia i redakcja gazety w Waszyngtonie, 1973 (post) ----------
+# Księga: miejsce „post” — prasa drukarska, stos gazet, winieta nieczytelna (D5). Paleta lat 70.: musztardowe malowane
+# pustaki, oliwkowa lamperia z pomarańczowym pasem, ciemnozielona stal prasy, czarna farba drukarska, papier gazetowy;
+# szarozielone stalowe biurka redakcji pod świetlówkami.
+PO_MUSZTARDA = (210, 178, 100)
+PO_OLIWKA = (96, 102, 70)
+PO_POMARANCZ = (204, 110, 50)
+PO_STAL = (70, 92, 88)
+PO_FARBA = (32, 32, 36)
+PO_BIURKO = (152, 160, 150)
+PO_X0, PO_Y0 = -560, -240  # arkusz ściany 2600 × 940
+PO_ROLA = (-40, 600, 84)  # rola papieru: x, y środka, promień
+PO_WIEZE = (150, 330)  # wieże drukujące: x środka (arkusz PO_WIEZA, stoją na podłodze y 708)
+PO_WIEZA = (160, 330)
+PO_WALCE = (520, 586, 32)  # walce w oknie wieży (okno y 474–628): y górnego i dolnego, promień
+PO_SKL = (500, 150, 380)  # składarka: x środka, szerokość, wysokość (trójkątny lej u góry, wylot z prawej)
+PO_WYLOT = (578, 525)  # wylot złożonych gazet ze składarki (nad stosem)
+PO_STOL = (690, 190, 120)  # stół pod stosem gazet: x środka, szerokość, wysokość
+PO_GAZ = (150, 10)  # złożona gazeta z boku (na stosie, w locie)
+PO_BIURKA = (1040, 1380, 1720)  # biurka redakcji: x środka (arkusz 250 × 150)
+PO_LAMPY = (1040, 1380, 1720)  # świetlówki nad biurkami (y 150)
+PO_ZEGAR = (1210, 150)
+
+
+@lru_cache(None)
+def po_sciana():
+    """Ściana drukarni i redakcji (2600 × 940): musztardowe pustaki w półcegłę, oliwkowa lamperia z pomarańczowym pasem,
+    pod sufitem szara rura wentylacji; w redakcji korkowa tablica z przypiętymi kartkami."""
+    w, h = 2600, 940
+    U = lambda x: x - PO_X0  # noqa: E731
+    V = lambda y: y - PO_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), PO_MUSZTARDA, dict(edge=0, shade=0.06, contrast=0.25)),
+             (rect(0, V(452), w, h), PO_OLIWKA, dict(edge=0, shade=0.08)), (rect(0, V(436), w, V(452)), PO_POMARANCZ, dict(edge=1)),
+             (rect(0, V(20), w, V(64)), (150, 150, 146), dict(edge=2, kind="gladki", shade=0.2)),
+             (rect(U(1500), V(236), U(1660), V(352)), (176, 132, 84), dict(edge=2, kind="gnieciony"))]
+    r = random.Random(1390)
+    for i in range(6):  # kartki na tablicy (bez czytelnego pisma)
+        x, y = U(1512 + (i % 3) * 48), V(248 + (i // 3) * 54)
+        parts.append((rect(x, y, x + 38, y + 44), (240, 236, 222) if i % 2 else (236, 220, 150), dict(edge=1, kind="gladki")))
+        parts.append((ell(x + 19, y + 4, 4, 4), (200, 40, 40)))
+    for x in range(-500, 2000, 140):  # obejmy rury
+        parts.append((rect(U(x), V(16), U(x + 10), V(68)), (110, 110, 108), dict(edge=1)))
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        for j, y in enumerate(range(V(64), V(436), 30)):  # spoiny pustaków
+            d.line([(0, y), (w, y)], fill=_shade(PO_MUSZTARDA, 0.82) + (130,), width=2)
+            for x in range(30 * (j % 2), w, 60):
+                d.line([(x, y), (x, y + 30)], fill=_shade(PO_MUSZTARDA, 0.82) + (110,), width=2)
+        for y in range(V(500), h, 48):
+            d.line([(0, y), (w, y)], fill=_shade(PO_OLIWKA, 0.8) + (90,), width=2)
+        for k in range(14):  # smugi farby drukarskiej nad prasą
+            x = r.uniform(U(-300), U(560))
+            y = r.uniform(V(300), V(440))
+            d.line([(x, y), (x + r.uniform(-8, 8), y + r.uniform(30, 90))], fill=(40, 40, 44, 60), width=r.randint(3, 7))
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1391, detale=detale)
+    return Sprite(im, "po-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rola_po():
+    """Rola papieru gazetowego od czoła (180 × 180): słoje nawiniętego papieru, tuleja, czerwona kreska (widać obrót)."""
+    w = h = 180
+    parts = [(ell(90, 90, 86, 86), GAZETA, dict(edge=2, kind="gladki")), (ell(90, 90, 22, 22), (150, 120, 84), dict(edge=2)),
+             (ell(90, 90, 10, 10), (60, 50, 40)), (_band((90, 76), (90, 8), 5), (190, 60, 50))]
+    im = stack(w, h, parts, seed=1392)
+    d = ImageDraw.Draw(im)
+    for rr in range(30, 84, 9):
+        d.ellipse([90 - rr, 90 - rr, 90 + rr, 90 + rr], outline=(200, 192, 170, 200), width=1)
+    return Sprite(im, "rola-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def wieza_po():
+    """Wieża drukująca z boku (160 × 330): ciemnozielone płyty z nitami, okno, w którym kręcą się walce (rysowane osobno),
+    u góry daszek z kałamarzem farby, u dołu podstawa."""
+    w, h = PO_WIEZA
+    parts = [(rect(0, 20, w, h), PO_STAL, dict(edge=2, kind="gladki", shade=0.16)), (rect(-6 + 6, 0, w, 26), _shade(PO_STAL, 1.18), dict(edge=2)),
+             (rect(24, 96, w - 24, 250), (24, 26, 28), dict(edge=1)), (rect(0, h - 30, w, h), _shade(PO_STAL, 0.72), dict(edge=2)),
+             (rect(30, 6, 130, 22), PO_FARBA, dict(edge=1))]
+    for x in range(10, w, 24):
+        parts += [(ell(x, 36, 3, 3), _shade(PO_STAL, 0.6)), (ell(x, h - 40, 3, 3), _shade(PO_STAL, 0.6))]
+    return Sprite(stack(w, h, parts, seed=1393), "wieza-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def walec_po():
+    """Walec drukarski od czoła (80 × 80): stal, czarny pierścień farby, piasta i jasna kreska (widać obrót)."""
+    parts = [(ell(40, 40, 38, 38), PO_FARBA, dict(edge=1)), (ell(40, 40, 31, 31), (170, 176, 176), dict(edge=1, kind="gladki")),
+             (ell(40, 40, 9, 9), (80, 84, 86)), (_band((40, 31), (40, 12), 5), (236, 236, 230))]
+    return Sprite(stack(80, 80, parts, seed=1394), "walec-po", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kolo_po():
+    """Koło zębate na boku wieży (110 × 110)."""
+    parts = []
+    for k in range(14):
+        a = 2 * math.pi * k / 14
+        parts.append((_band((55 + 42 * math.cos(a), 55 + 42 * math.sin(a)), (55 + 53 * math.cos(a), 55 + 53 * math.sin(a)), 11), _shade(PO_STAL, 1.3)))
+    parts += [(ell(55, 55, 45, 45), _shade(PO_STAL, 1.3), dict(edge=2)), (ell(55, 55, 30, 30), _shade(PO_STAL, 1.1), dict(edge=1)),
+              (ell(55, 55, 10, 10), PO_FARBA)]
+    for k in range(4):
+        a = 2 * math.pi * k / 4
+        parts.append((ell(55 + 20 * math.cos(a), 55 + 20 * math.sin(a), 5, 5), _shade(PO_STAL, 0.8)))
+    return Sprite(stack(110, 110, parts, seed=1395), "kolo-po", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def skladarka_po():
+    """Składarka (150 × 380): u góry jasny trójkątny lej, przez który wstęga papieru zjeżdża i składa się wpół, korpus
+    z nitami, z prawej czarny wylot złożonych gazet (y 180–214 arkusza)."""
+    _, w, h = PO_SKL
+    parts = [(poly([(40, 0), (110, 0), (75, 130)]), (196, 200, 196), dict(edge=2, kind="gladki")),
+             (rect(0, 120, w, h), PO_STAL, dict(edge=2, kind="gladki", shade=0.16)), (rect(0, h - 30, w, h), _shade(PO_STAL, 0.72), dict(edge=2)),
+             (rect(w - 34, 180, w, 214), (20, 20, 22), dict(edge=1)), (rect(20, 230, 90, 290), _shade(PO_STAL, 1.15), dict(edge=1))]
+    for x in range(10, w, 24):
+        parts.append((ell(x, 134, 3, 3), _shade(PO_STAL, 0.6)))
+    return Sprite(stack(w, h, parts, seed=1396), "skladarka-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def stol_po():
+    """Stalowy stół odbiorczy pod stos gazet (190 × 150): blat z rantem, cztery nogi z poprzeczką."""
+    w, h = PO_STOL[1], PO_STOL[2]
+    parts = [(rect(10, 16, 24, h), (110, 116, 112), dict(edge=1)), (rect(w - 24, 16, w - 10, h), (110, 116, 112), dict(edge=1)),
+             (rect(10, h - 40, w - 10, h - 30), (110, 116, 112), dict(edge=1)), (rect(0, 0, w, 18), (150, 156, 150), dict(edge=2, kind="gladki"))]
+    return Sprite(stack(w, h, parts, seed=1397), "stol-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gazeta_zlozona():
+    """Złożona gazeta z boku (150 × 10): papier gazetowy, ciemna krawędź druku."""
+    w, h = PO_GAZ
+    parts = [(rect(0, 0, w, h), GAZETA, dict(edge=1, kind="gladki")), (rect(0, h - 3, w, h), (150, 146, 134))]
+    return Sprite(stack(w, h, parts, seed=1398), "gazeta-zlozona", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gazeta_po_strona():
+    """Pierwsza strona gazety z 1973 (220 × 300) bez czytelnej winiety (D5): u góry gruby gotycki zawijas zamiast tytułu,
+    pod nim linie, czarne belki nagłówka, szare zdjęcie i szpalty drobnego druku."""
+    w, h = 220, 300
+    parts = [(rect(2, 2, w - 2, h - 2), GAZETA, dict(kind="gladki", edge=2)), (rect(12, 52, w - 12, 55), PO_FARBA), (rect(12, 60, w - 12, 61), PO_FARBA),
+             (rect(14, 70, w - 14, 86), PO_FARBA), (rect(14, 92, w - 60, 104), PO_FARBA), (rect(14, 116, 128, 196), (120, 118, 112), dict(edge=1)),
+             (ell(70, 150, 26, 22), (90, 88, 84)), (rect(40, 170, 100, 196), (96, 94, 90))]
+    im = stack(w, h, parts, seed=1399)
+    d = ImageDraw.Draw(im)
+    r = random.Random(1399)
+    x = 18
+    while x < w - 24:  # winieta: gotyckie kreski bez liter
+        sz = r.uniform(12, 18)
+        d.polygon([(x, 44), (x + 3, 16), (x + sz * 0.6, 12), (x + sz, 18), (x + sz * 0.8, 44)], fill=PO_FARBA + (255,))
+        d.line([(x - 2, 20), (x + sz * 0.5, 10)], fill=PO_FARBA + (255,), width=2)
+        x += sz + r.uniform(2, 5)
+    for col, (x0, x1, y0) in enumerate(((136, 206, 116), (14, 66, 206), (76, 136, 206), (146, 206, 206))):
+        for y in range(y0, h - 14, 7):
+            d.line([(x0, y), (x0 + r.uniform(0.7, 1.0) * (x1 - x0), y)], fill=(110, 106, 100, 220), width=2)
+    return Sprite(im, "gazeta-po-strona", rim=2, clean=False)
+
+
+@lru_cache(None)
+def biurko_po():
+    """Stalowe biurko redakcyjne z lat 70. (250 × 150): szarozielony blat, szafka z trzema szufladami z prawej."""
+    w, h = 250, 150
+    parts = [(rect(0, 0, w, 16), _shade(PO_BIURKO, 1.08), dict(edge=2, kind="gladki")), (rect(150, 16, 240, h), PO_BIURKO, dict(edge=2, kind="gladki")),
+             (rect(12, 16, 28, h), _shade(PO_BIURKO, 0.85), dict(edge=1)), (rect(28, 16, 150, 60), _shade(PO_BIURKO, 0.92), dict(edge=1))]
+    for y in (30, 70, 110):
+        parts += [(rect(156, y, 234, y + 34), _shade(PO_BIURKO, 1.04), dict(edge=1)), (rect(184, y + 14, 206, y + 19), (70, 70, 72))]
+    return Sprite(stack(w, h, parts, seed=1400), "biurko-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def maszyna_po():
+    """Elektryczna maszyna do pisania z lat 70. (110 × 70): oliwkowa obudowa, czarna klawiatura, wkręcona kartka."""
+    w, h = 110, 70
+    parts = [(rect(28, 0, 82, 30), (246, 244, 236), dict(edge=1, kind="gladki")), (rect(4, 24, 106, 46), (120, 126, 84), dict(edge=2, kind="gladki")),
+             (rect(0, 44, 110, 70), (132, 138, 92), dict(edge=2, kind="gladki")), (rect(12, 50, 98, 62), (40, 40, 42), dict(edge=1)),
+             (ell(100, 34, 5, 5), PO_POMARANCZ)]
+    return Sprite(stack(w, h, parts, seed=1401), "maszyna-po", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def swietlowka_po():
+    """Świetlówka (300 × 90): dwa pręty pod sufit, blaszana oprawa, mleczna rura świetlna od spodu."""
+    w, h = 300, 90
+    parts = [(rect(40, 0, 46, 60), (120, 120, 118)), (rect(254, 0, 260, 60), (120, 120, 118)),
+             (rect(0, 58, w, 76), (190, 192, 188), dict(edge=2, kind="gladki")), (rect(10, 74, w - 10, 88), (250, 252, 240), dict(edge=1, kind="gladki"))]
+    return Sprite(stack(w, h, parts, seed=1402), "swietlowka-po", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def zegar_po():
+    """Okrągły zegar ścienny (100 × 100): czarna obręcz, biała tarcza z kreskami godzin (wskazówki rysowane osobno)."""
+    parts = [(ell(50, 50, 48, 48), (40, 40, 42), dict(edge=2)), (ell(50, 50, 40, 40), (246, 244, 236), dict(edge=1, kind="gladki"))]
+    for k in range(12):
+        a = 2 * math.pi * k / 12
+        parts.append((_band((50 + 32 * math.cos(a), 50 + 32 * math.sin(a)), (50 + 37 * math.cos(a), 50 + 37 * math.sin(a)), 3), (40, 40, 42)))
+    return Sprite(stack(100, 100, parts, seed=1403), "zegar-po", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rama_po():
+    """Czarna ramka (250 × 330) na oprawioną pierwszą stronę na ścianie redakcji."""
+    w, h = 250, 330
+    parts = [(rect(0, 0, w, h), (34, 32, 30), dict(edge=2, kind="gladki")), (rect(14, 14, w - 14, h - 14), (226, 222, 210), dict(kind="gladki"))]
+    return Sprite(stack(w, h, parts, seed=1404), "rama-po", rim=2, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # drukarz w czapce złożonej z gazety, w fartuchu poplamionym farbą; reporter w musztardowej koszuli z szerokim krawatem
+    "wb_drukarz73": dict(fryzura="krotkie", wlosy=(70, 54, 40), kapelusz="papierowa", kapelusz_kolor=GAZETA, stroj="koszula",
+                         gora=(176, 96, 56), dol=(70, 66, 62), koszula=(176, 96, 56), fartuch=(120, 116, 108), szer=1.0, ziarno="drukarz73"),
+    "wb_reporter73": dict(fryzura="krotkie", wlosy=(96, 66, 40), stroj="koszula", gora=(214, 178, 84), dol=(110, 84, 60), koszula=(214, 178, 84),
+                          krawat=(120, 60, 36), wasy=True, szer=0.96, ziarno="reporter73"),
 })

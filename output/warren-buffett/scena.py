@@ -3313,3 +3313,103 @@ def fc_sc(st, t, w, pos_tyl=0.0, pos_przod=0.0, w_kartonie=0, drzenie=0.0, bez_p
         fc_pudelko(st, FC_KARTON_X + dx + dr, FC_KARTON_Y + 14 + dy - abs(dr), P_FC_KARTON - 0.001 - 0.0001 * k, rot=(k % 2 * 2 - 1) * 6 + 2 * dr)
     st.put(J.karton_fc(), FC_KARTON_X, STOPY + 14, P_FC_KARTON, h=STOPY + 20 - FC_KARTON_Y, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
     rampa_b(st)
+
+
+# ---------------------------------------------------------------- drukarnia i redakcja gazety, Waszyngton 1973 (post)
+P_PO = P.lalki - 0.07  # ściana
+P_PO_BIURKA = P.lalki - 0.035  # biurka redakcji (reporter siedzi za nimi)
+P_PO_PRASA = P.lalki - 0.03  # rola, wieże drukujące, składarka
+P_PO_DRUKARZ = P.lalki - 0.022  # drukarz przed prasą
+P_PO_ROWER = P.lalki - 0.003  # przejazd chłopca na rowerze i psa (za Warrenem, przed stosem, prasą i biurkami)
+P_PO_STOS = P.lalki - 0.006  # stół ze stosem gazet (Warren stoi przy nim z prawej)
+PO_V = 220.0  # px/s: wstęga papieru biegnie przez prasę
+PO_CO = 0.42  # co ile sekund składarka wyrzuca gazetę
+PO_LOT = 0.3  # lot gazety z wylotu na stos
+PO_GRUB = 4.5  # grubość złożonej gazety na stosie
+PO_WSTEGA = ((-40, 516), (70, 553), (150, 553), (330, 553), (420, 553), (482, 334), (520, 334))  # droga wstęgi: rola → walce → lej składarki
+
+
+def po_stos_y(n):
+    """Górna krawędź stosu n gazet na stole."""
+    return STOPY - J.PO_STOL[2] - n * PO_GRUB
+
+
+def po_wyrzucone(t, t0=0.0):
+    """Ile gazet doleciało na stos od chwili t0 (składarka wyrzuca jedną co PO_CO s)."""
+    return max(0, int((t - t0 - PO_LOT) / PO_CO) + 1) if t >= t0 + PO_LOT else 0
+
+
+def _po_punkt(s):
+    """Punkt na drodze wstęgi w odległości s od roli."""
+    for (x0, y0), (x1, y1) in zip(PO_WSTEGA, PO_WSTEGA[1:]):
+        d = math.hypot(x1 - x0, y1 - y0)
+        if s <= d:
+            return x0 + (x1 - x0) * s / d, y0 + (y1 - y0) * s / d
+        s -= d
+    return PO_WSTEGA[-1]
+
+
+def po_sc(st, t, w, stos0=8, zabrane=0, druk=True):
+    """Drukarnia i redakcja gazety w Waszyngtonie, 1973 (księga: „post”; paleta lat 70.: musztardowe pustaki, oliwkowa
+    lamperia z pomarańczowym pasem, ciemnozielona stal, czarna farba, papier gazetowy): z lewej rola papieru, dwie wieże
+    drukujące z walcami i składarka z lejem — wstęga biegnie przez walce, składarka co PO_CO s wyrzuca złożoną gazetę na
+    stos na stalowym stole; z prawej redakcja: trzy stalowe biurka z maszynami do pisania pod świetlówkami, zegar ścienny,
+    korkowa tablica, oprawiona pierwsza strona. stos0 — gazet na stosie w 1. klatce, zabrane — ile zdjęto ze stosu."""
+    st.put(J.po_sciana(), J.PO_X0, J.PO_Y0, P_PO, w=2600, anchor=(0.0, 0.0), shadow=None)
+    zx, zy = J.PO_ZEGAR
+    st.put(J.zegar_po(), zx, zy, P_PO + 0.001, w=90, anchor=(0.5, 0.5), shadow=(2, 3, 4, 0.3))
+    for kat, dl, gr in ((300 + t * 0.1, 26, 4), (90 + t * 6, 34, 2)):  # wskazówki: godzinowa, sekundnik
+        a = math.radians(kat - 90)
+        st.line([(zx, zy), (zx + dl * math.cos(a), zy + dl * math.sin(a))], P_PO + 0.0015, width=gr, color=(40, 40, 42) if gr > 2 else (190, 50, 40))
+    st.put(J.rama_po(), 880, 300, P_PO + 0.001, h=170, anchor=(0.5, 0.5), shadow=(3, 4, 6, 0.3))
+    st.put(J.gazeta_po_strona(), 880, 300, P_PO + 0.0015, h=148, anchor=(0.5, 0.5), shadow=None)
+    for i, x in enumerate(J.PO_LAMPY):  # świetlówki: zimne światło, jedna lekko mruga (stara oprawa)
+        st.put(J.swietlowka_po(), x, 166, P_PO_BIURKA - 0.002, w=300, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.25))
+        k = 0.9 + (0.1 * (math.sin(t * 37) > 0.6) if i == 1 else 0.0)
+        st.put(J.glow(), x, 176, P_PO_BIURKA - 0.0015, w=520, sy=0.5, anchor=(0.5, 0.5), mode="add", alpha=0.22 * k, shadow=None, tint=(0.86, 1.0, 0.94))
+    for i, x in enumerate(J.PO_BIURKA):
+        st.put(J.biurko_po(), x, STOPY, P_PO_BIURKA, w=250, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+        top = STOPY - 150
+        st.put(J.maszyna_po(), x - 40, top + 2, P_PO_BIURKA + 0.001, w=88, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+        for j in range(3 + i % 2):
+            st.put(J.gazeta_zlozona(), x + 72 + (j % 2) * 3, top + 1 - j * 4, P_PO_BIURKA + 0.001, w=80, sy=0.5, anchor=(0.5, 1.0), shadow=None)
+    # prasa: rola na kozłach, wieże z walcami i kołami zębatymi, wstęga papieru, składarka
+    rx, ry, rr = J.PO_ROLA
+    for dx in (-70, 70):
+        st.line([(rx + dx, STOPY), (rx, ry)], P_PO_PRASA - 0.001, width=14, color=J._shade(J.PO_STAL, 0.85))
+    v = PO_V if druk else 0.0
+    st.put(J.rola_po(), rx, ry, P_PO_PRASA, w=2 * rr, anchor=(0.5, 0.5), rot=math.degrees(v * t / rr), shadow=(3, 4, 6, 0.3))
+    for xw in J.PO_WIEZE:
+        st.put(J.wieza_po(), xw, STOPY, P_PO_PRASA, h=J.PO_WIEZA[1], anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+        st.put(J.kolo_po(), xw - 34, STOPY - 280, P_PO_PRASA + 0.0008, w=66, anchor=(0.5, 0.5), rot=math.degrees(v * t / 60), shadow=(2, 2, 3, 0.3))
+    pts = list(PO_WSTEGA)
+    st.line(pts, P_PO_PRASA + 0.0005, width=7, color=J.GAZETA)
+    L = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+    for k in range(int(L / 46)):  # zadrukowane pola biegną po wstędze
+        x, y = _po_punkt((v * t + k * 46) % L)
+        st.put(Z0.prop("kulka"), x, y, P_PO_PRASA + 0.0006, w=7, sy=0.5, anchor=(0.5, 0.5), tint=(0.3, 0.3, 0.32), shadow=None)
+    y1, y2, rw = J.PO_WALCE
+    for xw in J.PO_WIEZE:
+        st.put(J.walec_po(), xw, y1, P_PO_PRASA + 0.001, w=2 * rw, anchor=(0.5, 0.5), rot=-math.degrees(v * t / rw), shadow=None)
+        st.put(J.walec_po(), xw, y2, P_PO_PRASA + 0.001, w=2 * rw, anchor=(0.5, 0.5), rot=math.degrees(v * t / rw), shadow=None)
+    sx_, sw_, sh_ = J.PO_SKL
+    st.put(J.skladarka_po(), sx_, STOPY, P_PO_PRASA + 0.002, h=sh_, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    # stół i stos złożonych gazet; świeże gazety lecą z wylotu na stos
+    tx, tw, th = J.PO_STOL
+    st.put(J.stol_po(), tx, STOPY, P_PO_STOS, w=tw, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    n = stos0 + (po_wyrzucone(t) if druk else 0) - zabrane
+    for i in range(n):
+        st.put(J.gazeta_zlozona(), tx + 4 * math.sin(i * 2.3), po_stos_y(i) + 1, P_PO_STOS + 0.001 + 0.00002 * i, w=J.PO_GAZ[0], sy=0.45,
+               rot=1.2 * math.sin(i * 1.7), anchor=(0.5, 1.0), shadow=None)
+    if druk:
+        k = int(t / PO_CO)
+        for j in (k - 1, k):
+            t0 = j * PO_CO
+            f = (t - t0) / PO_LOT
+            if 0 <= f < 1 and j >= 0:
+                n_ = stos0 + j - zabrane
+                x0, y0 = J.PO_WYLOT
+                x = lerp(x0, tx, ease_out(f))
+                y = lerp(y0, po_stos_y(n_) + 1, f * f) - 14 * math.sin(math.pi * f)
+                st.put(J.gazeta_zlozona(), x, y, P_PO_STOS + 0.0012, w=J.PO_GAZ[0], sy=0.8, rot=-10 * (1 - f), anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    rampa_b(st, xs=(CX, CX + 1200))

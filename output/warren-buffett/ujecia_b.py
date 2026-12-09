@@ -1059,3 +1059,143 @@ def s_czekoladki(st, w, t, T):
     if t >= t_usta + 0.05:
         brwi(st, sc_, t, ease(pr(t, t_usta + 0.05, 0.2)))
     koniec(st, w, t, extra=FC_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: drukarnia i redakcja gazety, Waszyngton 1973 (post)
+from scena import P_PO_BIURKA, P_PO_DRUKARZ, P_PO_ROWER, P_PO_STOS, po_sc, po_stos_y, po_wyrzucone  # noqa: E402
+from ujecia_a import ROWER_ARK, rower, rower_pkt  # noqa: E402
+
+PO_SWIATLO = (1.0, 0.98, 0.93)
+PO_W_X = 800  # Warren staje z prawej przy stosie gazet
+PO_W_H = 300
+PO_DR_X = 200  # drukarz przy pierwszej wieży
+PO_RE_X = 1010  # reporter za pierwszym biurkiem
+PO_STOS0 = 8
+PO_SEPIA = (1.03, 0.93, 0.78)  # chłopiec z 1943 — wspomnienie w barwie starej fotografii
+PO_ROWER_H = 130
+PO_PODLOGA = 668  # podłoga przejazdu w głębi za Warrenem (koła i łapy nad rampą)
+PO_KOLO_Y = PO_PODLOGA - 70 * PO_ROWER_H / 270  # środek kół roweru
+
+
+def po_rower_x(t, t_de):
+    """x środka roweru: od »delivered« wjeżdża zza lewej kulisy i przejeżdża przez całą halę w prawo."""
+    return lerp(260, 1560, pr(t, t_de + 0.05, 1.4))
+
+
+def po_pies_x(t, t_po):
+    return lerp(250, 1560, pr(t, t_po - 0.05, 1.15))
+
+
+def s_post(st, w, t, T):
+    """PĘTLA · Skok (fabryka czekoladek → Waszyngton 1973): od 1. klatki prasa chodzi — rola się odwija, walce kręcą,
+    wstęga biegnie przez wieże, a składarka wyrzuca z lewej złożone gazety na stos · »nineteen« zawieszka
+    „Washington, 1973” · »bought« CIĘCIE szerzej: z prawej, od redakcji, wchodzi Warren z teczką i staje przy stosie;
+    drukarz przeciera wieżę, reporter stuka w maszynę · »Washington« bierze ze stosu gazetę i rozkłada ją — »Post«
+    pierwsza strona do widza (winieta nieczytelna) · »delivered« CIĘCIE: przez halę przejeżdża chłopiec z 1943 na tym
+    samym rowerze z koszykiem gazet (w barwie starej fotografii), rzuca zwiniętą gazetę na stos; Warren opuszcza gazetę
+    i odwraca się za nim · po kwestii GAG: za rowerem biegnie ten sam pies, już siwy („woof.”)."""
+    k = "post"
+    t_19, t_bo, t_wa, t_po_, t_de = sl(k, "nineteen"), sl(k, "bought"), sl(k, "washington"), sl(k, "post"), sl(k, "delivered")
+    t_gag = po_kw(k, 0.0)
+    plany(st, t, k, (None, 440, 500, 1.5), (t_bo, 740, 470, 1.4), (t_de, 900, 450, 1.25))
+    t_bierze = t_wa - 0.05  # dłoń na stosie
+    zabrane = 1 if t >= t_bierze + 0.15 else 0
+    t_rzut = t_de + 0.2
+    rulon = t >= t_rzut + 0.4
+    po_sc(st, t, w, stos0=PO_STOS0, zabrane=zabrane)
+    podpis(w, t, "Washington, 1973", 420, 100, t_19, 2.4)
+    u = K.uk(st, t)
+
+    # drukarz przeciera wieżę szmatą; reporter stuka w maszynę — obaj podnoszą wzrok za rowerem
+    xb = po_rower_x(t, t_de)
+    def dr_przod(s_):
+        return w_zasiegu(s_, (s_["x"] + 50 + 10 * math.cos(t * 7), STOPY - 220 + 8 * math.sin(t * 7)))
+    sdr = K.lalka(st, t, "drukarz", "wb_drukarz73", PO_DR_X, 296, rzad=rzad(st, t, "przed prasą", P_PO_DRUKARZ), flip=1, wejscie=False,
+                  przod=dr_przod, tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 14, STOPY - 140), "tyl"))
+    if abs(xb - PO_DR_X) < 260 or t >= t_gag:
+        brwi(st, sdr, t, 0.8)
+    top = STOPY - 150
+    p_re = rzad(st, t, "za biurkiem", P_PO_BIURKA - 0.004)
+    y_re = K.y_siedzi("wb_reporter73", 280, STOPY - 110)
+    stuk = (t * 9) % 1 < 0.5 and not (abs(xb - PO_RE_X) < 300)
+    def re_przod(s_):
+        return w_zasiegu(s_, (PO_RE_X - 48 + (6 if stuk else 0), top - 20 - (4 if stuk else 0)))
+    def re_tyl(s_):
+        return w_zasiegu(s_, (PO_RE_X - 66 - (6 if not stuk else 0), top - 18), "tyl")
+    sre = K.lalka(st, t, "reporter", "wb_reporter73", PO_RE_X, 280, rzad=p_re, y=y_re, siedzi=True, nogi=STOPY, flip=-1, wejscie=False,
+                  przod=re_przod, tyl=re_tyl)
+    if abs(xb - PO_RE_X) < 300 or abs(po_pies_x(t, t_gag) - PO_RE_X) < 300:
+        brwi(st, sre, t, 0.9)
+
+    # Warren: wchodzi z prawej z teczką, bierze gazetę ze stosu i rozkłada ją; potem patrzy za chłopcem i psem
+    wx = lerp(1180, PO_W_X, 1 - (1 - pr(t, t_bo - 0.35, 1.05)) ** 1.5)
+    idzie = t_bo - 0.35 < t < t_bo + 0.68
+    fl = 1 if t >= t_de and po_rower_x(t, t_de) > PO_W_X + 20 else -1  # odwraca się za chłopcem
+    bierze = ease(pr(t, t_bierze - 0.25, 0.25)) * (1 - ease(pr(t, t_bierze + 0.15, 0.2)))
+    rozklada = ease(pr(t, t_bierze + 0.2, 0.22))
+    opuszcza = ease(pr(t, t_de + 0.1, 0.3))
+    top_stosu = po_stos_y(PO_STOS0 + po_wyrzucone(t) - zabrane)
+    czyta = (wx - 70, STOPY - 176)  # gazeta przed piersią, twarz nad nią widać
+    w_dol = (wx - 40 * fl, STOPY - 150)
+
+    def w_przod(s_):
+        if t < t_bierze + 0.15:
+            spocz = (s_["x"] - 30, STOPY - 150 - 3 * abs(math.sin(t * 9)) * idzie)
+            return w_zasiegu(s_, (lerp(spocz[0], 752, bierze), lerp(spocz[1], top_stosu + 2, bierze)))
+        c = (lerp(752, czyta[0], rozklada), lerp(top_stosu, czyta[1], rozklada))
+        if opuszcza > 0:
+            c = (lerp(c[0], w_dol[0], opuszcza), lerp(c[1], w_dol[1], opuszcza))
+        return w_zasiegu(s_, nie_przy_barku(s_, c))
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", wx, PO_W_H, flip=fl, wejscie=False, hop=7 * idzie, lean=(-3 if idzie else 0),
+                 przod=w_przod, tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 6 * fl, STOPY - 150), "tyl"))
+    rzecz(st, t, "teczka", J.teczka_nb(), sw, 60, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+    if t >= t_bierze + 0.15:  # gazeta w dłoni: złożona, rozkłada się do pierwszej strony
+        g = rozklada
+        if g < 0.5:
+            rzecz(st, t, "gazeta", J.gazeta_zlozona(), sw, 10, chwyt=(0.85, 0.5), napis=True)
+        else:
+            hx, hy = sw["przod"]["dlon"]
+            h_g = 130 * (0.4 + 0.6 * ease((g - 0.5) / 0.5))
+            rzecz(st, t, "gazeta", J.gazeta_po_strona(), sw, h_g, chwyt=(0.92, 0.25) if fl < 0 else (0.08, 0.25), napis=True,
+                  rot=-8 * opuszcza)
+    if t_bo + 0.8 < t < t_de:
+        mrug(st, sw, t, t_po_ + 0.5)
+    if t >= t_rzut + 0.35:
+        brwi(st, sw, t, 0.8 * ease(pr(t, t_rzut + 0.35, 0.15)))
+
+    # chłopiec z 1943 na rowerze (wspomnienie, sepia); rzuca zwiniętą gazetę na stos
+    p_r = rzad(st, t, "przejazd", P_PO_ROWER)
+    if xb < 1700 and t >= t_de:
+        s_ = PO_ROWER_H / ROWER_ARK[1]
+        rx = xb - 120 * s_
+        ry = PO_KOLO_Y + 1.5 * math.sin(t * 30)
+        rower(st, t, "rower", rx, ry, PO_ROWER_H, u.p(p_r) - 0.001, kreci=1.0)
+        siod = rower_pkt(150, 68, rx, ry, 0, s_)
+        kier = rower_pkt(335, 48, rx, ry, 0, s_)
+        kosz = rower_pkt(370, 70, rx, ry, 0, s_)
+
+        def b_przod(s2):
+            if t_rzut - 0.22 <= t < t_rzut:
+                return w_zasiegu(s2, kosz)
+            if t_rzut <= t < t_rzut + 0.2:
+                return w_zasiegu(s2, (s2["x"] + 30, s2["yy"] - 40))
+            return w_zasiegu(s2, kier)
+        K.lalka(st, t, "chłopiec (1943)", "wb_warren1", siod[0] + 6, 200, rzad=p_r, y=K.y_siedzi("wb_warren1", 200, siod[1]), siedzi=True,
+                nogi=PO_KOLO_Y - 2, wejscie=False, lean=22, przod=b_przod, tyl=lambda s2: w_zasiegu(s2, kier, "tyl"), glebia=0.4, tint=PO_SEPIA)
+    a = rower_pkt(370, 30, po_rower_x(t_rzut, t_de) - 120 * PO_ROWER_H / 270, PO_KOLO_Y, 0, PO_ROWER_H / 270)
+    cel = (J.PO_STOL[0] - 30, po_stos_y(PO_STOS0 + po_wyrzucone(t_rzut + 0.4) - 1))
+    pt = lot(t, t_rzut, 0.4, a, cel, wys=110)
+    if pt:
+        st.put(J.gazeta_rulon(), pt[0], pt[1], lerp(u.p(p_r), P_PO_STOS + 0.002, pt[2]), h=16, anchor=(0.5, 0.5), rot=-700 * pt[2], shadow=None)
+    elif rulon:
+        st.put(J.gazeta_rulon(), cel[0], po_stos_y(PO_STOS0 + po_wyrzucone(t) - 1) + 1, P_PO_STOS + 0.0016, h=16, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+
+    # po kwestii: ten sam pies, już siwy, biegnie za rowerem
+    if t >= t_gag - 0.05:
+        xp = po_pies_x(t, t_gag)
+        if xp < 1700:
+            u.put("pies", J.pies_wb(int(t * 10) % 2, siwy=True), xp, PO_PODLOGA + 2 - 10 * abs(math.sin(t * 15)), u.p(p_r) - 0.0005, "zwierze", h=52,
+                  anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+        podpis(w, t, "woof.", 520, 330, t_gag + 0.2, 0.7)
+    koniec(st, w, t, extra=PO_SWIATLO)
