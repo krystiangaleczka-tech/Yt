@@ -444,7 +444,7 @@ CIAGLOSC_UJEC = {
     "riva_przychod": ("skok: licznik sprzedaży → taśma sumatora w biurze Santa Clara", "taśma $5M", "taśma $87M"),
     "riva_zegar": ("skok: z sumatora w górę na zegar 30 DAYS w tym samym biurze", "zegar 30 DAYS", "zawieszony wyżej, zostaje na ścianie"),
     "ipo_dzwon": ("skok: tykanie zegara przechodzi w dzwon Nasdaq 1999", "arena Nasdaq, NVDA $12", "bilet IPO i raport S-1"),
-    "sega_sprzedaz": ("skok: konfetti IPO 1999 przenosi do gabinetu Segi sprzedającej akcje", "Irimajiri przy stole w Tokio", "słupek NVDA rośnie po sprzedaży"),
+    "sega_sprzedaz": ("skok: konfetti IPO 1999 przenosi do sali zarządu Segi sprzedającej akcje", "urzędnik Segi przy stole w Tokio, 1999", "wykres NVDA przebija ramę okna po sprzedaży"),
     "geforce_gpu": ("skok: zielony wykres przechodzi w premierę chipu GeForce 256", "detal GeForce 256", "CPU przekazuje trójkąt do GPU"),
     "dfx_krol": ("skok: chip GeForce 256 wjeżdża na arenę targów 3D przeciw 3dfx", "Król 3dfx na podium, Jensen po lewej", "zaczyna się starcie"),
     "dfx_wyscig": ("ciąg", "ta sama arena targów 3D — wyścig co 6 miesięcy", "podium 3dfx zaczyna się chwiać"),

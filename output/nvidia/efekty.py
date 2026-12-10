@@ -190,7 +190,8 @@ def generuj():
             elif k in ("tokio_wejscie", "tokio_spowiedz", "tokio_ratunek"):
                 _add(buf, _paper(0.32, seed=120 + i), a + 1.2, pan=0.0, gain=0.18)
                 if k == "tokio_ratunek":
-                    _add(buf, _chime((392, 493.88, 587.33), 1.1), a + sl("tokio_ratunek", "5"), gain=0.18)
+                    _add(buf, _paper(0.25, seed=137), a + sl("tokio_ratunek", "five"), pan=0.15, gain=0.14)
+                    _add(buf, _chime((392, 493.88, 587.33), 1.1), a + sl("tokio_ratunek", "lifeline"), gain=0.18)
             elif k == "krach_80":
                 _add(buf, _boom(0.65, 88, 28), a + 0.5, gain=0.32)
             elif k == "samotny_cuda":
@@ -267,9 +268,10 @@ def generuj():
             _add(buf, _bell(1.5, 920.0), a + 0.15, gain=0.38)
             _add(buf, _bell(1.3, 920.0), a + 0.55, gain=0.30)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 0.7, gain=0.22)
-        elif k == "sega_sprzedaz":
-            _add(buf, _whoosh(0.6, up=True), a + 0.3, pan=0.3, gain=0.22)
-            _add(buf, _paper(0.28, seed=450), a + 0.8, gain=0.20)
+        elif k == "sega_sprzedaz":  # pieczątka SOLD na „cashed”, wykres przebija ramę okna na „decades”
+            _add(buf, _stamp(0.24), a + sl("sega_sprzedaz", "cashed"), pan=0.15, gain=0.3)
+            _add(buf, _whoosh(0.6, up=True), a + sl("sega_sprzedaz", "decades"), pan=-0.1, gain=0.22)
+            _add(buf, _boom(0.3, 150, 70), a + sl("sega_sprzedaz", "decades") + 0.75, pan=-0.1, gain=0.2)
         elif k == "geforce_gpu":
             _add(buf, _whoosh(0.45, up=True), a + 0.35, pan=0.3, gain=0.28)
             _add(buf, _chime((493.88, 659.25, 783.99), 0.8), a + sl("geforce_gpu", "GPU"), gain=0.24)

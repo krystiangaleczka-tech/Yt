@@ -237,6 +237,10 @@ LALKI = {
     "inzynierka": dict(kobieta=True, wlosy=(70, 46, 34), fryzura="fala", stroj="sukienka", gora=(150, 110, 150),
                        dol=(70, 66, 84), kolnierzyk=(236, 232, 224), rekaw=(150, 110, 150), okulary=True, szer=0.94,
                        ziarno="inzk"),
+    # urzędnik Segi sprzedający akcje NVIDII (sega_sprzedaz 1999): młody, granatowy garnitur, czerwony krawat
+    "urzednik_sega": dict(skora=SKORA_AZJA, wlosy=(30, 28, 32), fryzura="zaczesane", stroj="garnitur", gora=(40, 48, 70),
+                          dol=(36, 42, 62), koszula=(244, 244, 246), krawat=(186, 40, 44), rekaw=(40, 48, 70), szer=0.96,
+                          ziarno="urzs"),
     # likwidator w hali zamykanej firmy (ikos_sejf 1996): szara kurtka robocza, siwy, wąsy, okulary, bordowy krawat
     "likwidator": dict(wlosy=(150, 146, 140), fryzura="krotkie", siwe=True, wasy=True, okulary=True, stroj="kurtka",
                        gora=(112, 106, 92), dol=(66, 64, 62), koszula=(222, 216, 200), krawat=(128, 48, 44), kurtka=True,
