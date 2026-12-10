@@ -264,10 +264,11 @@ def generuj():
         elif k == "riva_premiera":
             _add(buf, _whoosh(0.45, up=True), a + 0.05, pan=-0.2, gain=0.28)
             _add(buf, _chime((440, 554, 659, 880), 0.9), a + sl("riva_premiera", "million"), gain=0.28)
-        elif k == "ipo_dzwon":
-            _add(buf, _bell(1.5, 920.0), a + 0.15, gain=0.38)
-            _add(buf, _bell(1.3, 920.0), a + 0.55, gain=0.30)
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 0.7, gain=0.22)
+        elif k == "ipo_dzwon":  # gielda: trzy uderzenia dzwonu, NVDA · $12 zapala się na „public”, akcje lecą na „twelve”
+            for d_i, u in enumerate((0.25, 0.7, 1.15)):
+                _add(buf, _bell(1.4 - 0.1 * d_i, 920.0), a + u, pan=0.45, gain=0.36 - 0.04 * d_i)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + sl("ipo_dzwon", "public"), gain=0.22)
+            _add(buf, _paper(0.5, seed=199), a + sl("ipo_dzwon", "twelve") + 0.05, pan=0.3, gain=0.2)
         elif k == "sega_sprzedaz":  # pieczątka SOLD na „cashed”, wykres przebija ramę okna na „decades”
             _add(buf, _stamp(0.24), a + sl("sega_sprzedaz", "cashed"), pan=0.15, gain=0.3)
             _add(buf, _whoosh(0.6, up=True), a + sl("sega_sprzedaz", "decades"), pan=-0.1, gain=0.22)

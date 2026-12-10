@@ -237,6 +237,10 @@ LALKI = {
     "inzynierka": dict(kobieta=True, wlosy=(70, 46, 34), fryzura="fala", stroj="sukienka", gora=(150, 110, 150),
                        dol=(70, 66, 84), kolnierzyk=(236, 232, 224), rekaw=(150, 110, 150), okulary=True, szer=0.94,
                        ziarno="inzk"),
+    # makler na sali giełdowej (ipo_dzwon 1999, splity_480 2024): żółta marynarka maklera, granatowy krawat
+    "makler": dict(wlosy=(120, 82, 52), fryzura="krotkie", stroj="kurtka", kurtka=True, gora=(232, 190, 46),
+                   dol=(58, 60, 70), koszula=(244, 244, 240), krawat=(40, 58, 120), rekaw=(232, 190, 46), szer=1.04,
+                   ziarno="makl"),
     # urzędnik Segi sprzedający akcje NVIDII (sega_sprzedaz 1999): młody, granatowy garnitur, czerwony krawat
     "urzednik_sega": dict(skora=SKORA_AZJA, wlosy=(30, 28, 32), fryzura="zaczesane", stroj="garnitur", gora=(40, 48, 70),
                           dol=(36, 42, 62), koszula=(244, 244, 246), krawat=(186, 40, 44), rekaw=(40, 48, 70), szer=0.96,
