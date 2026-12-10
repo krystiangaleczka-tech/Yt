@@ -89,7 +89,7 @@ SWIAT = {
          "costume": "ciemna bluza z kapturem", "namedIn": od("hinton_studenci")},
         {"name": "Ilya Sutskever", "aliases": ["Sutskever"], "role": "Student Hintona i współzałożyciel OpenAI",
          "costume": "granatowa koszula, krótkie włosy", "namedIn": od("hinton_studenci")},
-        {"name": "Bill Dally", "aliases": ["Dally"], "role": "Profesor Stanforda i główny naukowiec NVIDIA",
+        {"name": "Bill Dally", "aliases": ["Dally"], "role": "Główny naukowiec NVIDIA (od 2009; wcześniej profesor Stanforda)",
          "costume": "ciemna marynarka akademicka", "namedIn": od("dally_cytat")},
     ],
     "props": [
@@ -156,6 +156,7 @@ SWIAT = {
         {"id": "D1", "text": "Pierwszy film według zasad 8.12.2026: średnio 5–6,5 s na ujęcie, 0 cięć wewnątrz ujęcia, zapowiedź 5 × ~1 s, 4 rodzaje źródeł (książki, podcasty, dokumenty SEC, prasa), test pięciu filmów zaliczony.", "at": "2026-12-08", "by": "reżyser / wykonawca"},
         {"id": "D2", "text": "Wybrany szkic A „One Free Card” (ironia błędów i odmowy 2009 → 2012 → 2016) zamiast przesyconego na YouTube kąta „How Sega Saved Nvidia”.", "at": "2026-12-08", "by": "wykonawca"},
         {"id": "D3", "text": "Sceny poważne (zwolnienia 1996, spowiedź w Tokio 1996, krach -80% i samotna obrona CUDA 2008) w całości bez gagów i akcentów muzycznych.", "at": "2026-12-08", "by": "reżyser (zasada 8.12)"},
+        {"id": "D5", "text": "Przegląd scenariusza i weryfikacja faktów (10.12.2026): 33 kwestie poprawione. Usunięte twierdzenia bez potwierdzenia w źródłach (cytat Dally'ego o 10 latach, $1M i $3M przy emulatorze, 9 miesięcy zamiast 2 lat, lot do Tokio i tytuł prezesa Segi, rok 2017 przy tatuażu, '250 serwerów w skrzyni', 'akcje warte biliony', 'Ilya odrzucony w 2009'); poprawione kwoty i przypisania (rundę $2M dały Sequoia i Sutter Hill; 3dfx za $70M plus akcje; spadek akcji ponad 80% w rok; przychód $5M → $87M wg SEC S-1); kwestie przepisane tak, żeby dało się je zagrać w prawdziwych miejscach. Źródła: Witt 'The Thinking Machine' i The New Yorker 2023, Tae Kim 'The Nvidia Way', Acquired (10.2023), SEC S-1/424B4 1999, Fortune 16.11.2017, przemówienie J. Huanga na NTU 2023, IEEE Spectrum i CHM (AlexNet), wywiad B. Dally'ego (MarketScreener).", "at": "2026-12-10", "by": "wykonawca (na prośbę reżysera)"},
         {"id": "D4", "text": "Bez kurtyn aktów (film ~7:15); ostre cięcia na gotowe dekoracje z akcją od pierwszej klatki, jedno ściemnienie w czasie po haku.", "at": "2026-12-08", "by": "wytyczne 1.26 / 1.35"},
     ],
 }

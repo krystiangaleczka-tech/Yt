@@ -104,6 +104,46 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 - **Sporne albo legendarne → jak powie lektor:** dokładne kwoty przychodu i odpisów podajemy zgodnie z SEC (`$92.7 million`, `$70 million`, `$196 million`), a słynną anegdotę o Valentine'ie i e-mailu Hintona podajemy jako relację ich samych („Huang later recalled…”, „Hinton recalled…”).
 - **Inscenizacja wymyślona przez nas (gagi wizualne):** czerwona pieczątka `DENIED` spadająca z nitki, trójkąt DirectX miażdżący kwadraty, szafa IKOS zjadająca sejf, śnieg topniejący za oknem w Toronto i licznik prądu wirujący jak śmigło, licznik `30 DAYS` na nitce, papierowe łzy w salonie tatuażu. Lektor nigdy nie przypisuje postaciom zmyślonych cytatów.
 
+### 2a. Weryfikacja faktów i poprawki kwestii (10.12.2026, przegląd scenariusza)
+
+Tabela powyżej to stan po szkicu Gemini. Przy przeglądzie każde twierdzenie lektora sprawdzono w niezależnych źródłach
+(wyszukiwanie w sieci, 10.12.2026). Kwestie zmienione w `ujecia/dane.py` (decyzja D5 w księdze świata):
+
+| Było | Jest | Dlaczego (źródło) |
+|---|---|---|
+| Valentine wired $2 million | Sequoia backed them anyway | runda $2M to Sequoia $1M + Sutter Hill $1M (relacje inwestorów); groźba „lose my money, I'll kill you” zostaje |
+| laid off 60%, under forty engineers | lay off about half of his hundred employees | potwierdzone „half of its 100 employees” (86Box, historia RIVA 128); 60 % i „<40” bez potwierdzenia |
+| flew to Tokyo, Sega president | went to face Sega's boss | Irimajiri był w 1996 r. prezesem i CEO Sega of America, prezesem Segi od 1998 (Wikipedia, nippon.com); miejsce spotkania niepotwierdzone |
+| NV2 chip failed, begged | NV2 was the wrong design, asked Sega to cancel — but still pay | słowa Jensena (przemówienie NTU 2023, Tom's Hardware, BGR) |
+| Down to $3M, $1M IKOS emulator | bought a giant chip emulator from a company about to shut down | emulator i firma na skraju zamknięcia: Jensen w Acquired (10.2023); kwot i nazwy nie potwierdził żaden dostępny tekst |
+| two years into nine months | skipped the prototype and went straight to the factory | „went straight to production… hadn't seen a prototype” (Acquired, PC Gamer, Moneywise) |
+| sold one million chips fast | shipped — a million sold in four months | ~1 mln w 4 miesiące (Moneywise, Wikipedia RIVA 128) |
+| revenue $5.5M → $23.5M | sales jumped from $5 million to $87 million | SEC S-1: przychód z produktów 9 mies. do IX 1997 $5,2M → 9 mies. do X 1998 $86,8M |
+| hit Nasdaq at $12 after $92.7M | went public at $12 a share | 3,5 mln akcji po $12, 22.01.1999 (prospekt 424B4, sec.gov) |
+| GeForce 256 coined the word GPU | was sold as the world's first GPU | nazwę „GPU” wymyślono wcześniej; NVIDIA reklamowała GeForce 256 jako pierwszy GPU |
+| 3dfx patents for $70M in cash | what was left of 3dfx for $70M plus stock | $70M gotówki + 1 mln akcji (komunikat 15.12.2000) |
+| CUDA embedded general-computing silicon… | launched CUDA — and started building it into every gaming chip | kwestia do wypowiedzenia; fakt bez zmian (G80, XI 2006) |
+| plunged nearly 80% in months | lost over 80% in a year | ok. $39 (X 2007) → ok. $6 (XI 2008) |
+| analysts demanded kill CUDA now | Investors called CUDA a money pit and wanted it gone | brak źródła na konkretne żądanie analityków; presja inwestorów opisana ogólnie |
+| That crisis explains Hinton's email | That was the year Hinton's email arrived | związek przyczynowy był naszą interpretacją |
+| parents quietly paid a massive electric bill | Hinton later joked: we paid for the cards — his parents paid for the electricity | słowa Hintona (36Kr, The New Yorker 2023) |
+| making older methods instantly obsolete | won ImageNet 2012 with 15% errors — the runner-up made 26% | 15,3 % wobec 26,2 % (Krizhevsky i in., 2012) |
+| pivoted overnight | bet the whole company on AI | „overnight” bez źródła |
+| Dally: AI would lag ten years | Bill Dally: the GPUs had the power — CUDA unlocked it | cytatu o 10 latach nie znaleziono; ten jest potwierdzony (wywiad Dally'ego, MarketScreener) |
+| packed 250 servers inside one box | squeezed the power of 250 servers into one box | 250 serwerów to porównanie wydajności NVIDII, nie zawartość skrzyni |
+| Ilya — the student refused in 2009 | Hinton's student from that bedroom win | odmówiono Hintonowi, nie Ilyi |
+| passed $100 in 2017 | promised: if the stock hit $100… | 2017 to rok wywiadu w Fortune, nie tatuażu (data tatuażu niepewna: 2014 lub wcześniej) |
+| shares worth trillions | 480 — in a company worth trillions | 480 akcji to ok. $60 tys., biliony to wartość firmy |
+| bronze plaque | plaque | materiału nie potwierdzono |
+| hook: refused $500, built the whole empire | said no… suddenly ready for AI; most of AI runs on its chips | jaśniejsze pytanie haka i obietnica |
+| finał: thirty-day clock never stopped | never killed CUDA, and never stopped the thirty-day clock | puenta łączy oba wątki osi |
+
+Potwierdzone i bez zmian: Denny's i $40 000, „invidia”, telefon Corrigana, porty Sega Saturn i kwadraty NV1, trójkąty
+DirectX, $5M od Segi i sprzedaż za $15M, mantra „thirty days”, odejście Priema i darowizny (Fortune 2024), Ian Buck
+i BrookGPU, CUDA XI 2006, Bumpgate i odpis $196M, e-mail Hintona i odmowa (Witt, The New Yorker 2023), dwie GTX 580
+w sypialni, DGX-1 dla OpenAI z dedykacją, tatuaż za $100 i płacz przy dzieciach (Fortune 16.11.2017), 480 akcji
+z jednej akcji IPO, tabliczka w Denny's (IX 2023).
+
 ## 3. Szkice i opakowanie
 
 - Szkice: `docs/filmy/nvidia/szkice/{a,b,c}/szkic.json` (budowa i kontrole: `szkice/buduj_szkice.py`, podsumowanie: `szkice/SZKICE.md`).
