@@ -11282,3 +11282,220 @@ def gr_paszcza():
              (poly([(16, 6), (24, 6), (20, 20)]), (246, 242, 230)), (poly([(40, 7), (48, 7), (44, 21)]), (246, 242, 230)),
              (poly([(20, 32), (26, 32), (23, 22)]), (246, 242, 230)), (poly([(38, 34), (44, 34), (41, 24)]), (246, 242, 230))]
     return Sprite(stack(66, 40, parts, seed=1898), "gr-paszcza", rim=1, clean=False, pad=0, crop=False)
+
+
+# ---------- hala młyna w New Bedford, 1985 (koniec_mlyna) ----------
+# Paleta: zimna — wyblakła cegła, mleczne światło dzienne z wysokich okien (smugi z kurzem), szarozielone płachty na krosnach,
+# żeliwo w szarości; ciepłe są już tylko lampy nad ostatnim pracującym rzędem.
+HK_CEGLA, HK_OKNO, HK_RAMA, HK_SUFIT = (124, 104, 100), (204, 214, 222), (58, 64, 70), (66, 70, 78)
+HK_POSADZKA, HK_PLACHTA, HK_ZELAZO = (100, 94, 88), (172, 180, 166), (46, 52, 56)
+HK_X0, HK_Y0 = -560, -240  # lewy górny róg tła (2400 × 1000)
+HK_PODLOGA = 540  # podstawa tylnej ściany
+HK_OKNA = tuple(range(-500, 1900, 180))  # środki okien na tylnej ścianie (świat) — daleko: małe
+HK_KR = (250, 200)  # arkusz krosna bez płachty
+HK_KR_BATAN = (104, 186 - 95 * 1.6)  # środek bidła na arkuszu krosna (k = 1.6, x = 104, dół 186)
+HK_KR_KOLO = (104 + 62 * 1.6, 186 - 50 * 1.6)  # oś koła zamachowego
+
+
+@lru_cache(None)
+def hk_tlo():
+    """Tło hali (2400 × 1000): sufit z kratownicami, daleka tylna ściana z wyblakłej cegły z rzędem wąskich, zaokrąglonych
+    okien (mleczne światło, szprosy), posadzka z szarych desek; pod ścianą trzy najdalsze rzędy krosien pod płachtami
+    (warstwa detali)."""
+    w, h = 2400, 1000
+    U = lambda x: x - HK_X0  # noqa: E731
+    V = lambda y: y - HK_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, V(HK_PODLOGA)), HK_CEGLA, dict(edge=0, shade=0.06, contrast=0.3)),
+             (rect(0, 0, w, V(110)), HK_SUFIT, dict(edge=0, shade=0.05)),
+             (rect(0, V(HK_PODLOGA), w, h), HK_POSADZKA, dict(edge=0, shade=0.1, contrast=0.3))]
+    for x in HK_OKNA:
+        parts += [(rect(U(x) - 46, V(290), U(x) + 46, V(486)), HK_RAMA, dict(edge=1)), (ell(U(x), V(290), 46, 42), HK_RAMA, dict(edge=1)),
+                  (rect(U(x) - 39, V(290), U(x) + 39, V(480)), HK_OKNO, dict(kind="gladki", edge=0)), (ell(U(x), V(290), 39, 35), HK_OKNO, dict(kind="gladki"))]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        for y in range(V(110), V(HK_PODLOGA), 10):  # spoiny cegieł
+            d.line([(0, y), (w, y)], fill=_shade(HK_CEGLA, 0.82) + (110,), width=2)
+        for x in HK_OKNA:  # szprosy
+            d.line([(U(x), V(256)), (U(x), V(480))], fill=HK_RAMA + (255,), width=4)
+            for yy in range(320, 480, 40):
+                d.line([(U(x) - 39, V(yy)), (U(x) + 39, V(yy))], fill=HK_RAMA + (255,), width=4)
+        for x in range(0, w, 100):  # kratownica sufitu
+            d.line([(x, V(110)), (x + 50, V(60))], fill=_shade(HK_SUFIT, 0.7) + (255,), width=4)
+            d.line([(x + 50, V(60)), (x + 100, V(110))], fill=_shade(HK_SUFIT, 0.7) + (255,), width=4)
+        d.rectangle([0, V(56), w, V(64)], fill=_shade(HK_SUFIT, 0.6) + (255,))
+        d.rectangle([0, V(106), w, V(116)], fill=_shade(HK_SUFIT, 0.6) + (255,))
+        for y in range(V(HK_PODLOGA) + 8, h, 18):  # deski
+            d.line([(0, y), (w, y)], fill=_shade(HK_POSADZKA, 0.8) + (130,), width=2)
+        for k, (y, ww) in enumerate(((538, 40), (546, 52), (556, 66))):  # najdalsze rzędy krosien pod płachtami
+            c = _shade(HK_PLACHTA, 0.74 + 0.07 * k)
+            for x in range(-30 + 25 * k, w, int(ww * 1.45)):
+                hh = ww * 0.62
+                d.polygon([(x, V(y)), (x + 2, V(y) - hh + 6), (x + 6, V(y) - hh), (x + ww * 0.72, V(y) - hh), (x + ww * 0.8, V(y) - hh - 4),
+                           (x + ww - 2, V(y) - hh + 8), (x + ww, V(y))], fill=c + (255,), outline=_shade(c, 0.75) + (255,))
+                for f in (0.25, 0.5, 0.75):
+                    d.line([(x + ww * f, V(y) - hh + 2), (x + ww * f + 2, V(y))], fill=_shade(c, 0.85) + (255,), width=2)
+        im.alpha_composite(warstwa)
+    return Sprite(stack_d(w, h, parts, seed=1900, detale=detale), "hk-tlo", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_plachta(i=0):
+    """Krosno pod płachtą (240 × 180): szarozielone płótno zarzucone na kanciastą ramę — płaski wierzch, zaokrąglone
+    rogi, wybrzuszenie koła zamachowego z prawej, płótno opada fałdami do podłogi i układa się na niej falbaną; i — wariant."""
+    w, h = 240, 180
+    r = random.Random(1910 + i)
+    c = HK_PLACHTA
+    zarys = [(10, h), (12, 52), (22, 36), (150, 34 + r.uniform(-3, 3)), (176, 36), (184, 52), (212, 56), (230, 76), (232, 112), (226, h)]
+    parts = [(poly(zarys), c, dict(edge=2, shade=0.16)),
+             (poly([(184, 52), (212, 56), (230, 76), (232, 112), (196, 116), (182, 84)]), _shade(c, 1.06), dict(edge=1))]
+    for k in range(6):  # fałdy od rogów i krawędzi wierzchu do podłogi
+        x = 22 + k * 34 + r.uniform(-6, 6)
+        parts.append((poly([(x, 40), (x + 7, 40), (x + 14 + r.uniform(-6, 6), h - 4), (x + 2, h - 4)]), _shade(c, 0.82)))
+    parts += [(poly([(4, h), (10, h - 14), (40, h - 8), (80, h - 16), (130, h - 8), (180, h - 15), (232, h - 10), (238, h)]), _shade(c, 0.9), dict(edge=1)),
+              (_band((12, 104), (230, 110), 3), (120, 108, 86))]
+    return Sprite(stack(w, h, parts, seed=1911 + i), f"hk-plachta-{i}", rim=1, clean=False, pad=0, crop=False)
+
+
+def _krosno_hk(parts, x, yb, k):
+    """Krosno jak w tkalni z 1964 (_krosno), ale bez bidła i bez szprych koła — te rusza scena (hk_batan, hk_kolo)."""
+    ram = HK_ZELAZO
+    parts += [(rect(x - 60 * k, yb - 112 * k, x + 60 * k, yb - 104 * k), ram, dict(edge=1)),
+              (rect(x - 60 * k, yb - 110 * k, x - 52 * k, yb), ram, dict(edge=1)), (rect(x + 52 * k, yb - 110 * k, x + 60 * k, yb), ram, dict(edge=1)),
+              (rect(x - 50 * k, yb - 44 * k, x + 50 * k, yb - 30 * k), (226, 216, 190), dict(edge=1)),
+              (rect(x - 58 * k, yb - 14 * k, x + 58 * k, yb), _shade(ram, 0.8), dict(edge=1)),
+              (ell(x + 62 * k, yb - 50 * k, 24 * k, 24 * k), ram, dict(edge=1)), (ell(x + 62 * k, yb - 50 * k, 18 * k, 18 * k), (84, 76, 66))]
+
+
+@lru_cache(None)
+def hk_krosno():
+    """Pracujące krosno bez płachty (250 × 200, k = 1.6): żeliwna rama, nawój płótna, koło zamachowe; osnowa cienkimi nitkami."""
+    w, h = HK_KR
+    parts = []
+    _krosno_hk(parts, 104, 186, 1.6)
+
+    def detale(d, im):
+        for i in range(13):
+            xx = 104 - 48 * 1.6 + i * 8 * 1.6
+            d.line([(xx, 186 - 104 * 1.6), (xx, 186 - 44 * 1.6)], fill=(232, 224, 200, 190), width=1)
+    return Sprite(stack_d(w, h, parts, seed=1912, detale=detale), "hk-krosno", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_batan():
+    """Bidło (płocha) krosna (170 × 22): dębowa listwa z grzebieniem stalowych zębów (z nich wystaje nitka przy gagu)."""
+    w, h = 170, 22
+    parts = [(rect(0, 0, w, 10), (98, 70, 46), dict(edge=1)), (rect(0, 10, w, 14), (150, 152, 150))]
+    im = stack(w, h, parts, seed=1913)
+    d = ImageDraw.Draw(im)
+    for x in range(4, w - 2, 6):
+        d.line([(x, 12), (x, 21)], fill=(170, 172, 170, 255), width=2)
+    return Sprite(im, "hk-batan", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_czolenko():
+    """Czółenko (48 × 12): drewniane, zaostrzone z obu końców, z jasnym nawojem wątku pośrodku."""
+    parts = [(poly([(0, 6), (10, 1), (38, 1), (48, 6), (38, 11), (10, 11)]), (168, 120, 70), dict(edge=1)), (rect(18, 3, 30, 9), (238, 230, 210))]
+    return Sprite(stack(48, 12, parts, seed=1914), "hk-czolenko", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_kolo():
+    """Szprychy koła zamachowego (80 × 80) — obracają się na osi."""
+    w = h = 80
+    parts = [(ell(40, 40, 8, 8), HK_ZELAZO)]
+    for a in range(0, 360, 60):
+        parts.append((_band((40, 40), (40 + 36 * math.cos(math.radians(a)), 40 + 36 * math.sin(math.radians(a))), 4), HK_ZELAZO))
+    return Sprite(stack(w, h, parts, seed=1915), "hk-kolo", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_lampa(swieci=True):
+    """Lampa hali (70 × 44): emaliowany klosz, pod nim żarówka — ciepła, gdy świeci, szara po zgaszeniu."""
+    parts = [(poly([(10, 30), (60, 30), (48, 8), (22, 8)]), (64, 80, 74), dict(edge=1)), (rect(32, 0, 38, 10), (40, 40, 42)),
+             (ell(35, 32, 11, 9), (252, 226, 160) if swieci else (120, 118, 112))]
+    return Sprite(stack(70, 44, parts, seed=1916 + swieci), f"hk-lampa-{int(swieci)}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_blask():
+    """Ciepła plama światła lampy (240 × 140): miękka elipsa."""
+    a = Image.new("L", (240, 140), 0)
+    ImageDraw.Draw(a).ellipse([30, 20, 210, 120], fill=255)
+    a = a.filter(ImageFilter.GaussianBlur(26))
+    im = Image.new("RGBA", (240, 140), (255, 214, 140, 0))
+    im.putalpha(a)
+    return Sprite(im, "hk-blask", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_smuga():
+    """Smuga dziennego światła z wysokiego okna (360 × 900): skośny pas, miękkie brzegi, jaśniejszy u góry."""
+    w, h = 360, 900
+    a = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(a).polygon([(20, 0), (150, 0), (340, h), (170, h)], fill=255)
+    a = a.filter(ImageFilter.GaussianBlur(16))
+    grad = np.linspace(1.0, 0.35, h)[:, None]
+    a = Image.fromarray((np.asarray(a) * grad).astype(np.uint8))
+    im = Image.new("RGBA", (w, h), (236, 240, 244, 0))
+    im.putalpha(a)
+    return Sprite(im, "hk-smuga", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_pylek():
+    """Pyłek kurzu w smudze (10 × 10): jasna, miękka kropka."""
+    a = Image.new("L", (10, 10), 0)
+    ImageDraw.Draw(a).ellipse([2, 2, 8, 8], fill=255)
+    a = a.filter(ImageFilter.GaussianBlur(1.2))
+    im = Image.new("RGBA", (10, 10), (250, 248, 240, 0))
+    im.putalpha(a)
+    return Sprite(im, "hk-pylek", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_slup():
+    """Żeliwny słup hali (70 × 900): trzon z głowicą u góry i stopą u dołu."""
+    parts = [(rect(22, 0, 48, 900), HK_ZELAZO, dict(edge=2, shade=0.2)), (rect(8, 0, 62, 24), _shade(HK_ZELAZO, 1.1), dict(edge=1)),
+             (rect(12, 870, 58, 900), _shade(HK_ZELAZO, 1.1), dict(edge=1))]
+    return Sprite(stack(70, 900, parts, seed=1917), "hk-slup", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_skrzynka():
+    """Rozdzielnia na słupie (150 × 200): szara stalowa skrzynka z nitami, żółty trójkąt z błyskawicą, szczelina dźwigni
+    z lewej (oś dźwigni na (10, 100))."""
+    w, h = 150, 200
+    c = (128, 134, 132)
+    parts = [(rect(0, 0, w, h), c, dict(edge=2, shade=0.14)), (rect(10, 12, w - 10, h - 12), _shade(c, 1.06), dict(edge=1)),
+             (poly([(75, 30), (105, 82), (45, 82)]), (236, 196, 52), dict(edge=1)),
+             (poly([(80, 42), (68, 62), (78, 62), (70, 76), (86, 54), (76, 54)]), (30, 28, 28)),
+             (rect(4, 40, 16, 160), (34, 34, 36))]
+    im = stack(w, h, parts, seed=1918)
+    d = ImageDraw.Draw(im)
+    for x, y in ((14, 16), (w - 14, 16), (14, h - 16), (w - 14, h - 16)):
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(84, 88, 88, 255))
+    return Sprite(im, "hk-skrzynka", rim=1, clean=False, pad=0, crop=False)
+
+
+HK_SKRZ_OS = (10, 100)  # oś dźwigni na arkuszu skrzynki
+
+
+@lru_cache(None)
+def hk_dzwignia():
+    """Dźwignia wyłącznika (90 × 20): stalowy pręt od osi (x 0) do czerwonej rękojeści na końcu."""
+    parts = [(rect(0, 7, 70, 13), (150, 154, 156), dict(edge=1)), (ell(4, 10, 7, 7), (60, 60, 62)),
+             (poly([(64, 2), (88, 4), (90, 16), (64, 18)]), (184, 36, 40), dict(edge=1))]
+    return Sprite(stack(90, 20, parts, seed=1919), "hk-dzwignia", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def hk_nitka():
+    """Zerwana nitka wątku (12 × 170): czerwona (odcina się od jasnej osnowy), lekko skręcona — wisi z zębów płochy
+    (zaczep u góry)."""
+    im = Image.new("RGBA", (12, 170), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.line([(6, 0), (7, 50), (4, 110), (7, 168)], fill=(176, 36, 40, 255), width=4, joint="curve")
+    return Sprite(im, "hk-nitka", rim=0, clean=False, pad=0, crop=False)

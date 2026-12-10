@@ -340,6 +340,12 @@ Błędów: 0.
 - wyjście: sędzia unosi rękę pani B, niedźwiedź za linami
 - OK
 
+## 67. koniec_mlyna — skok: data „1985” zjeżdża na nitce
+
+- wejście: hala, ostatni rząd krosien stuka
+- wyjście: ciemna hala, krosno z nitką w zębach
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

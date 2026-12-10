@@ -1501,3 +1501,78 @@ def s_grizzly(st, w, t, T):
     brwi(st, sw, t, _plateau(t, t_mrs + 0.5, 1.4, 0.15))
     mrug(st, sw, t, 1.9)
     koniec(st, w, t, extra=RG_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: hala młyna, 1985 (koniec_mlyna)
+from scena import HK_SWIATLO, hk_sc, hk_uchwyt  # noqa: E402
+
+KM_W_X = (-60, 600, 970)  # Warren: za kulisą, między krosnami, przy wyłączniku
+
+
+def km_faza(t, t_off, dl=0.7):
+    """Przebyte cykle bidła krosna: 3 na sekundę do t_off, potem bieg gaśnie przez dl s."""
+    if t < t_off:
+        return 3.0 * t
+    d = min(t - t_off, dl)
+    return 3.0 * (t_off + d - d * d / (2 * dl))
+
+
+def km_faza_ostatnie(t, t_off, t_st, dl=0.45):
+    """Ostatnie krosno: po wyłączeniu bije jeszcze wolniej (1,5 cyklu/s), od t_st stęka i staje w dl s."""
+    f = 3.0 * min(t, t_off) + 1.5 * clamp(t - t_off, 0, t_st - t_off)
+    if t > t_st:
+        d = min(t - t_st, dl)
+        f += 1.5 * (d - d * d / (2 * dl))
+    return f
+
+
+def km_w_x(t, t_tw, t_he):
+    x = lerp(KM_W_X[0], KM_W_X[1], ease(pr(t, t_tw - 0.05, 1.4)))
+    return lerp(x, KM_W_X[2], ease(pr(t, t_he, 0.6)))
+
+
+def s_koniec_mlyna(st, w, t, T):
+    """Ciąg „młyn” (koniec) · Skok (ring z listu → hala 1985): od 1. klatki kurz wiruje w smugach światła z wysokich okien,
+    ostatni rząd krosien jeszcze stuka (bidła biją, czółenka przelatują, koła się kręcą), reszta pod płachtami; kamera
+    powoli odjeżdża · »nineteen« zawieszka „1985” · »twenty« CIĘCIE: z lewej wchodzi Warren i idzie wzdłuż pracujących
+    krosien · »he finally« idzie do rozdzielni na słupie i chwyta dźwignię · »shut« CIĘCIE (dźwignia): ściąga dźwignię
+    w dół — krosna stają, lampy gasną rzędami od najdalszego, hala ciemnieje, kamera odjeżdża na całą halę · Warren
+    puszcza dźwignię, ogląda się na ostatnie krosno · po kwestii GAG (kamera do krosna): ostatnie krosno, które biło
+    jeszcze wolniej, stęka, drży i zamiera — z zębów płochy zwisa zerwana nitka."""
+    k = "koniec_mlyna"
+    t_19, t_tw, t_he, t_sh, t_dn = sl(k, "nineteen"), sl(k, "twenty"), sl(k, "he"), sl(k, "shut"), sl(k, "down")
+    t_gag = po_kw(k, 0.3)
+    t_off = t_sh + 0.25  # dźwignia na dole: krosna tracą napęd
+    t_st = t_gag - 0.3  # ostatnie krosno stęka
+    plany(st, t, k, (None, lambda t_: lerp(730, 640, pr(t_, 0.0, t_tw)), 400,
+                     lambda t_: lerp(1.34, 1.14, pr(t_, 0.0, t_tw))),  # odjazd z przesunięciem od 1. klatki, równym tempem
+          (t_tw, lambda t_: clamp(km_w_x(t_, t_tw, t_he) + 60, 470, 830), 470, 1.4),
+          (t_sh, lambda t_: lerp(lerp(990, 640, ease(pr(t_, t_dn, 1.0))), 520, ease(pr(t_, t_gag - 0.4, 0.4))),
+           lambda t_: lerp(lerp(470, 420, ease(pr(t_, t_dn, 1.0))), 515, ease(pr(t_, t_gag - 0.4, 0.4))),
+           lambda t_: lerp(lerp(1.9, 1.1, ease(pr(t_, t_dn, 1.0))), 2.5, ease(pr(t_, t_gag - 0.4, 0.4)))))
+    pociag = ease(pr(t, t_sh + 0.02, 0.28))
+
+    def lampa(t0):
+        if t < t0:
+            return 1.0
+        return 0.0 if t > t0 + 0.14 or int((t - t0) * 40) % 2 else 1.0  # mrugnie i gaśnie
+    lampy = (lampa(t_off + 0.25), lampa(t_off + 0.55), lampa(t_off + 0.85))
+    fazy = (km_faza(t, t_off), km_faza_ostatnie(t, t_off, t_st), km_faza(t, t_off + 0.1))
+    hk_sc(st, t, w, fazy=fazy, lampy=lampy, pociag=pociag, drzy=_plateau(t, t_st, 0.42, 0.06), nitka_t0=t_st + 0.42,
+          smuga_k=ease(pr(t, t_off + 0.85, 0.6)))
+    podpis(w, t, "1985", 330, 236, t_19, 2.0)
+
+    xw = km_w_x(t, t_tw, t_he)
+    idzie = t_tw - 0.05 < t < t_tw + 1.35 or t_he < t < t_he + 0.6
+    chwyta = ease(pr(t, t_he + 0.4, 0.3)) * (1 - ease(pr(t, t_off + 0.45, 0.25)))
+
+    def w_przod(s_):
+        c = spocz_dloni(s_, 8)
+        u = hk_uchwyt(pociag)
+        return w_zasiegu(s_, nie_przy_barku(s_, (lerp(c[0], u[0], chwyta), lerp(c[1], u[1], chwyta))))
+    ogl = t > t_off + 1.0
+    sw = K.lalka(st, t, "Warren", "wb_warren4", xw, 300, flip=-1 if ogl else 1, wejscie=False, hop=7 * idzie,
+                 lean=(-3 if idzie else 0) + 6 * chwyta * pociag + (-3 if ogl else 0), przod=w_przod, tyl=4)
+    mrug(st, sw, t, t_tw + 1.6)
+    mrug(st, sw, t, t_off + 1.4)
+    koniec(st, w, t, dim=1 - 0.4 * ease(pr(t, t_off + 0.25, 0.9)), extra=HK_SWIATLO)

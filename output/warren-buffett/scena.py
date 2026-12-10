@@ -3490,3 +3490,106 @@ def rg_sc(st, t, w, dzwon=(), flesze=1.0, omiata=0.0):
     st.put(J.rg_dzwon(), bx, by, P_RG_RING + 0.0002, w=70, anchor=(0.5, 0.5), rot=4 * math.sin(t * 60) * uderz, shadow=(2, 3, 4, 0.3))
     st.put(J.rg_mloteczek(), bx + 38, by + 32, P_RG_RING + 0.0003, w=56, anchor=(0.0, 0.5), rot=-138 + 25 * (1 - uderz), shadow=None)
     rampa_b(st, xs=(CX,))
+
+
+# ---------- hala młyna w New Bedford, 1985 (koniec_mlyna) ----------
+
+P_HK_TLO = P.lalki - 0.11  # tło: ściana z oknami, najdalsze rzędy pod płachtami
+P_HK_R3 = P.lalki - 0.07  # dalszy rząd krosien pod płachtami
+P_HK_R2 = P.lalki - 0.05  # bliższy rząd pod płachtami
+P_HK_SMUGA = P.lalki - 0.04  # smugi światła z okien (z kurzem)
+P_HK_R1 = P.lalki - 0.03  # ostatni pracujący rząd krosien
+P_HK_SLUP = P.lalki - 0.012  # żeliwne słupy; na prawym rozdzielnia z dźwignią
+HK_R3 = (560, 150, (-260, 0, 260, 520, 780, 1040, 1300, 1560))  # podstawa, szerokość, x
+HK_R2 = (598, 190, (-300, 20, 340, 660, 980, 1300))
+HK_R1 = (644, 230, (220, 520, 820))  # pracujące krosna; środkowe (520) — ostatnie
+HK_LAMPY = ((P_HK_R3, 300, (0, 520, 1040)), (P_HK_R2, 340, (180, 820, 1300)), (P_HK_R1, 392, (220, 520, 820)))  # plan, y, x
+HK_SMUGI = (-90, 380, 760)  # lewy górny róg smug (u góry przy oknach); środkowa pada na ostatnie krosno
+HK_SLUPY = (40, 1110)
+HK_SKRZ = (1140, 485, 120)  # rozdzielnia: środek, szerokość
+HK_SWIATLO = (0.93, 0.97, 1.05)
+
+
+def hk_kr_pkt(x, u, v, w=None):
+    """Punkt arkusza krosna (u, v) w świecie dla krosna o środku arkusza x stojącego na podstawie rzędu HK_R1."""
+    s = (w or HK_R1[1]) / J.HK_KR[0]
+    return x + (u - J.HK_KR[0] / 2) * s, HK_R1[0] - (J.HK_KR[1] - v) * s
+
+
+def hk_os():
+    """Oś dźwigni wyłącznika w świecie."""
+    cx, cy, ww = HK_SKRZ
+    s = ww / 150
+    return cx - 75 * s + J.HK_SKRZ_OS[0] * s, cy - 100 * s + J.HK_SKRZ_OS[1] * s
+
+
+def hk_rot(pociag):
+    """Obrót dźwigni: 0 — w górze po lewej (praca), 1 — w dole po lewej (wyłączone)."""
+    return 225 - 90 * pociag
+
+
+def hk_uchwyt(pociag):
+    """Środek czerwonej rękojeści dźwigni w świecie."""
+    ox, oy = hk_os()
+    a = math.radians(hk_rot(pociag))
+    d = 76 * HK_SKRZ[2] / 150 * 1.1
+    return ox + d * math.cos(a), oy + d * math.sin(a)
+
+
+def hk_sc(st, t, w, fazy=(0.0, 0.0, 0.0), lampy=(1.0, 1.0, 1.0), pociag=0.0, drzy=0.0, nitka_t0=None, smuga_k=0.0):
+    """Hala młyna w New Bedford, 1985 (księga: „mlyn” — hala 1985, krosna pod płachtami, smugi światła; paleta zimna:
+    wyblakła cegła, mleczne okna, szarozielone płachty, żeliwo; ciepłe tylko lampy nad ostatnim rzędem): tło z oknami,
+    dwa rzędy krosien pod płachtami, smugi światła z wirującym kurzem, ostatni rząd pracujących krosien (fazy — przebyte
+    cykle bidła każdego krosna: bidło bije, czółenko przelatuje, koło się kręci), lampy rzędami (lampy — jasność rzędów
+    od dalszego), słupy i rozdzielnia z dźwignią (pociag 0..1), drzy — drżenie ostatniego krosna, nitka_t0 — od tej chwili
+    z zębów płochy ostatniego krosna zwisa zerwana nitka; smuga_k — smuga światła na ostatnim krośnie jaśnieje (0..1)."""
+    st.put(J.hk_tlo(), J.HK_X0, J.HK_Y0, P_HK_TLO, w=2400, anchor=(0.0, 0.0), shadow=None)
+    for (yb, ww, xs), p in ((HK_R3, P_HK_R3), (HK_R2, P_HK_R2)):
+        for i, x in enumerate(xs):
+            st.put(J.hk_plachta(i % 3), x, yb, p, w=ww, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    for (p, y, xs), b in zip(HK_LAMPY, lampy):
+        for x in xs:
+            plama(st, x - 1, -260, x + 1, y - 18, p - 0.0004, (40, 40, 42))
+            st.put(J.hk_lampa(b > 0.5), x, y, p - 0.0003, w=60, anchor=(0.5, 0.5), shadow=None)
+            if b > 0:
+                st.put(J.hk_blask(), x, y + 8, p - 0.0002, w=110, anchor=(0.5, 0.5), shadow=None, alpha=0.8 * b)
+    for j, x0 in enumerate(HK_SMUGI):
+        st.put(J.hk_smuga(), x0, 150, P_HK_SMUGA, w=300, sy=0.66, anchor=(0.0, 0.0), shadow=None, alpha=0.42 + 0.33 * smuga_k * (j == 1))
+        for n in range(9):  # kurz wiruje w smudze
+            v = (0.05 * t + n * 0.137 + j * 0.31) % 1.0
+            u = 0.25 + 0.5 * ((n * 0.618 + j * 0.2) % 1.0)
+            xa, xb = x0 + lerp(20, 170, v) * 300 / 360, x0 + lerp(150, 340, v) * 300 / 360
+            px = lerp(xa, xb, u) + 9 * math.cos(t * 1.6 + n * 2.1)
+            py = 150 + v * 900 * 0.66 * 300 / 360 + 9 * math.sin(t * 1.6 + n * 2.1)
+            st.put(J.hk_pylek(), px, py, P_HK_SMUGA + 0.0002, w=7, anchor=(0.5, 0.5), shadow=None, alpha=0.75 * math.sin(math.pi * v))
+    yb, ww, xs = HK_R1
+    s = ww / J.HK_KR[0]
+    for i, (x, f) in enumerate(zip(xs, fazy)):
+        dx, dr = (2.5 * math.sin(t * 47) * drzy, 1.2 * math.sin(t * 39) * drzy) if i == 1 else (0.0, 0.0)
+        st.put(J.hk_krosno(), x + dx, yb, P_HK_R1, w=ww, anchor=(0.5, 1.0), rot=dr, shadow=(3, 4, 6, 0.3))
+        kx, ky = hk_kr_pkt(x + dx, *J.HK_KR_KOLO)
+        st.put(J.hk_kolo(), kx, ky, P_HK_R1 + 0.0003, w=64 * s, anchor=(0.5, 0.5), rot=180 * f, shadow=None)
+        bx, by = hk_kr_pkt(x + dx, *J.HK_KR_BATAN)
+        bij = 0.5 - 0.5 * math.cos(2 * math.pi * f)
+        st.put(J.hk_batan(), bx, by + 10 * bij, P_HK_R1 + 0.0004, w=166 * s, anchor=(0.5, 0.5), rot=2.5 * bij * (1 if i % 2 else -1), shadow=None)
+        u = f % 2.0
+        tri = u if u < 1 else 2 - u
+        cx, cy = hk_kr_pkt(x + dx, 104 - 62 + 124 * ease(tri), 186 - 70 * 1.6)
+        st.put(J.hk_czolenko(), cx, cy, P_HK_R1 + 0.0002, w=48 * s, anchor=(0.5, 0.5), shadow=None)
+        if i == 1 and nitka_t0 is not None and t >= nitka_t0:
+            k = t - nitka_t0
+            st.put(J.hk_nitka(), bx + 26 * s, by + 10 * bij + 9 * s, P_HK_R1 + 0.0005, h=150 * s * min(1.0, k / 0.12), anchor=(0.5, 0.0),
+                   rot=26 * math.exp(-2.2 * k) * math.sin(k * 7) - 4, shadow=None)
+    if smuga_k > 0:  # dzienne światło kładzie się na ostatnim krośnie (ta sama smuga, przed krosnem)
+        st.put(J.hk_smuga(), HK_SMUGI[1], 150, P_HK_R1 + 0.0008, w=300, sy=0.66, anchor=(0.0, 0.0), shadow=None, alpha=0.3 * smuga_k)
+    b1 = lampy[2]
+    if b1 > 0:
+        for x in xs:
+            st.put(J.hk_blask(), x, yb + 22, P_HK_R1 + 0.001, w=300, sy=0.5, anchor=(0.5, 0.5), shadow=None, alpha=0.5 * b1)
+    for x in HK_SLUPY:
+        st.put(J.hk_slup(), x, STOPY, P_HK_SLUP, h=900, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    cx, cy, ww = HK_SKRZ
+    st.put(J.hk_skrzynka(), cx, cy, P_HK_SLUP + 0.0005, w=ww, anchor=(0.5, 0.5), shadow=(3, 4, 6, 0.35))
+    ox, oy = hk_os()
+    st.put(J.hk_dzwignia(), ox, oy, P_HK_SLUP + 0.0008, w=90 * ww / 150 * 1.1, anchor=(4 / 90, 0.5), rot=hk_rot(pociag), shadow=(2, 3, 4, 0.3))
+    rampa_b(st, xs=(CX,))
