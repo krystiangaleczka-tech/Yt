@@ -299,7 +299,7 @@ AKTY = [
         ("Zakład na CUDA", "Ciemny stół krzemowy 2006 (Podejście 2) → Laboratorium", [
             ("Darmowy krzem", [
                 ("cuda_wafel", "D", "naj", None,
-                 "0,0 s detal w hali czystej fabryki (żółte światło litografii, zawieszka „NOVEMBER 2006”): wafel krzemowy na stoliku pod głowicą maszyny; od 2,5 s na „launched” głowica przeskakuje od kostki do kostki i w każdą wstawia limonkowy rdzeń CUDA, coraz szybciej; 5,2 s na „every gaming chip” wszystkie kostki wafla świecą.",
+                 "0,0 s detal w hali czystej fabryki (białe panele w żółtym świetle litografii, zawieszka „NOVEMBER 2006”): wafel krzemowy w stalowym uchwycie, nad nim bramownica z głowicą; od 2,5 s na „launched” głowica skacze od kostki do kostki i w każdą wstawia limonkowy rdzeń CUDA, coraz szybciej; 5,2 s na „every gaming chip” wszystkie kostki wafla świecą, głowica odjeżdża, kolumna sygnalizacyjna zapala zielone.",
                  'Lektor EN: "In November 2006, Nvidia launched CUDA — and started building it into every gaming chip."'),
                 ("cuda_koszt", "PP", "odj", None,
                  "0,0 s to samo laboratorium (chip na płycie G80 świeci, na pudełku CUDA SOFTWARE cenówka $0 · FREE): gracz w słuchawkach przy stanowisku testowym ogląda pudełko GeForce 8800 z naklejką CUDA; 0,6 s na „never requested” wzrusza ramionami, nad głową „?”, i odkłada pudełko na biurko; 2,5 s na „margins” wskazówka zegara MARGIN spada z zielonego pola na czerwone; 2,9 s na „bled” z czerwonego pola ściekają krople farby, kamera lekko szarpie i odjeżdża.",

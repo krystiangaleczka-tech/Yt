@@ -339,10 +339,14 @@ def generuj():
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 0.9), a + t_in + 0.05, pan=-0.15, gain=0.22)
             _add(buf, _paper(0.2, seed=511), a + t_f - 0.25, pan=0.3, gain=0.16)
             _add(buf, _stamp(0.12), a + t_f, pan=0.25, gain=0.26)
-        elif k == "cuda_wafel":
-            t_c = sl("cuda_wafel", "CUDA")
-            _add(buf, _boom(0.4, 110, 42), a + t_c, gain=0.35)
-            _add(buf, _spark(0.4, seed=520), a + t_c + 0.1, gain=0.28)
+        elif k == "cuda_wafel":  # fab06: szum maszyny, głowica stuka w kostki coraz szybciej od „launched”, akord na „every”
+            _add(buf, _fan(min(T - 0.2, 6.0), f0=120.0), a + 0.1, pan=0.0, gain=0.08)
+            t_la, t_ev = sl("cuda_wafel", "launched"), sl("cuda_wafel", "every")
+            n_k = 57  # kostek na waflu (miejsca/fab06.N)
+            for n in range(n_k):
+                _add(buf, _tick(0.025, 1500 + 7 * n), a + t_la + (t_ev - t_la - 0.15) * (n / n_k) ** 0.5, pan=-0.2 + 0.4 * (n % 7) / 6,
+                     gain=0.1 if n < 8 else 0.06)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.3), a + t_ev, gain=0.26)
         elif k == "cuda_koszt":  # hq06: pudełko stuka o biurko, wskazówka MARGIN zjeżdża na „margins”, krople kapią na „bled”
             _add(buf, _tick(0.06, 420), a + sl("cuda_koszt", "never") + 1.2, pan=0.55, gain=0.2)
             _add(buf, _whoosh(0.45, up=False), a + sl("cuda_koszt", "margins"), pan=0.5, gain=0.22)
