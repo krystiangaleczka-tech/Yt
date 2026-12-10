@@ -466,13 +466,25 @@ def generuj():
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_d + 0.08, gain=0.3)
             for d_i in range(4):
                 _add(buf, _tick(0.03, 2200 + 120 * d_i), a + sl("dgx_budowa", "box") - 0.1 + 0.08 * d_i, pan=0.1, gain=0.08)
-        elif k == "dgx_niesie":
-            _add(buf, _stamp(0.28), a + min(2.3, T * 0.55), pan=0.1, gain=0.38)
-        elif k == "dgx_ilya":
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + sl("dgx_ilya", "refused"), gain=0.28)
-        elif k == "dgx_podpis":
-            _add(buf, _paper(0.55, seed=710), a + 0.5, gain=0.20)
-            _add(buf, _chime((523.25, 783.99, 1046.5, 1318.5), 1.4), a + 1.8, gain=0.30)
+        elif k == "dgx_niesie":  # openai16: drzwi skrzypią, ciężkie kroki z DGX-1, łup skrzyni o stół na „DGX-1”, karteczka #1 na „first”
+            t_je, t_dg = sl("dgx_niesie", "Jensen"), sl("dgx_niesie", "g")
+            _add(buf, _whoosh(0.5, up=False), a + t_je - 0.9, pan=-0.7, gain=0.14)
+            for stp in range(6):
+                _add(buf, _stamp(0.2), a + t_je - 0.3 + stp * 0.4, pan=-0.6 + 0.12 * stp, gain=0.2)
+            _add(buf, _paper(0.15, seed=702), a + sl("dgx_niesie", "first"), pan=0.0, gain=0.12)
+            _add(buf, _boom(0.4, 110, 45), a + t_dg + 0.15, pan=0.0, gain=0.34)
+            _add(buf, _stamp(0.3), a + t_dg + 0.15, pan=0.0, gain=0.3)
+        elif k == "dgx_ilya":  # kroki Ilyi z prawej, uścisk dłoni na „Hinton's”, karta ALEXNET rozjaśnia się na „bedroom”
+            for stp in range(4):
+                _add(buf, _stamp(0.18), a + 0.3 + stp * 0.3, pan=0.6 - 0.1 * stp, gain=0.16)
+            _add(buf, _paper(0.2, seed=711), a + sl("dgx_ilya", "Hinton's") - 0.1, pan=0.0, gain=0.14)
+            _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + sl("dgx_ilya", "bedroom"), pan=0.4, gain=0.2)
+        elif k == "dgx_podpis":  # marker skrzypi po pokrywie (dwie linijki), podpis, złoty dzwonek na „computing”
+            t_si, t_co = sl("dgx_podpis", "signed"), sl("dgx_podpis", "computing")
+            for m_i in range(int((t_co - t_si) / 0.09)):
+                _add(buf, _tick(0.03, 2900 + 160 * (m_i % 3)), a + t_si + 0.09 * m_i, pan=-0.1, gain=0.05)
+            _add(buf, _paper(0.3, seed=710), a + t_co + 0.25, gain=0.14)
+            _add(buf, _chime((523.25, 783.99, 1046.5, 1318.5), 1.4), a + t_co + 0.4, gain=0.28)
         elif k == "tatuaz_100":
             _add(buf, _buzz_tattoo(1.4), a + 1.2, pan=0.2, gain=0.20)
         elif k == "tatuaz_placz":
