@@ -11499,3 +11499,325 @@ def hk_nitka():
     d = ImageDraw.Draw(im)
     d.line([(6, 0), (7, 50), (4, 110), (7, 168)], fill=(176, 36, 40, 255), width=4, joint="curve")
     return Sprite(im, "hk-nitka", rim=0, clean=False, pad=0, crop=False)
+
+
+# ---------- akt III–IV: gabinet Warrena w Omaha (1988: cola88, cwierc; ten sam gabinet w 2006 i 2026) ----------
+# Paleta (inna niż biura 1952, 1964, 1967 i gabinet Grahama): szałwiowa zieleń tapety w pasy, miodowy dąb boazerii
+# i opasek, orzechowe biurko, koniakowa skóra fotela, mosiądz, czerwone akcenty (proporczyk, kapsle).
+GW_SZALWIA = (128, 138, 102)  # tapeta
+GW_MIOD = (178, 134, 82)  # miodowy dąb boazerii, opasek, ram
+GW_ORZECH = (92, 62, 44)  # orzech biurka i postumentu
+GW_KONIAK = (166, 104, 58)  # skóra fotela
+GW_BEZ = (222, 210, 182)  # beżowy plastik telefonu
+GW_X0, GW_Y0 = -360, -240
+GW_DRZWI = (90, 296, 270, 700)  # otwór drzwi na korytarz (wycięty); skrzydło osobno, zawias z lewej
+GW_OKNO = (846, 120, 1206, 432)  # okno na miasto (wycięte); rama ze szprosami i podciągniętą żaluzją osobno
+GW_DYPLOM = (414, 236)  # środek ramki z dyplomem kursu (sam dyplom kładzie scena)
+GW_BIURKO = (1000, 140)  # długie biurko od frontu: szerokość, wysokość (prawy koniec za kadrem)
+GW_FOTEL = (230, 330)  # fotel z wysokim oparciem, od frontu
+GW_TICKER = (120, 160)  # ticker pod szklanym kloszem: szerokość, wysokość; szczelina taśmy (TICKER_SZCZ) na arkuszu
+GW_TICKER_SZCZ = (104, 128)
+GW_TICKER_KOLO = (56, 78)  # oś koła z czcionkami pod kloszem
+GW_POSTUMENT = (96, 250)
+GW_TASMA_TXT = "KO 41¾   KO 42   KO 41¾   KO 42¼   "  # ułamki tylko z Latin-1 (są w każdej czcionce napisów)
+
+
+@lru_cache(None)
+def gw_sciana():
+    """Ściana gabinetu (2000 × 940; 1 px arkusza = 1 px kadru): szałwiowa tapeta w wąskie pasy, gzyms i listwa
+    z miodowego dębu, boazeria w płyciny do wysokości blatu; z lewej otwór drzwi na korytarz (wycięty) w szerokiej
+    opasce, między drzwiami a oknem ramka z dyplomem kursu (orzechowa rama, kremowe passe-partout); z prawej okno na
+    miasto (wycięte) z parapetem."""
+    w, h = 2000, 940
+    U = lambda x: x - GW_X0  # noqa: E731
+    V = lambda y: y - GW_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), GW_SZALWIA, dict(edge=0, shade=0.06, contrast=0.3)),
+             (rect(0, V(-40), w, V(24)), GW_MIOD, dict(edge=2, shade=0.1)), (rect(0, V(24), w, V(32)), _shade(GW_MIOD, 0.78), dict(edge=1)),
+             (rect(0, V(452), w, h), GW_MIOD, dict(edge=2, shade=0.1)), (rect(0, V(444), w, V(458)), _shade(GW_MIOD, 0.8), dict(edge=2)),
+             (rect(0, V(672), w, h), _shade(GW_ORZECH, 0.9), dict(edge=2))]
+    for x in range(-340, 1640, 140):  # płyciny boazerii
+        parts += [(rect(U(x + 14), V(476), U(x + 126), V(652)), _shade(GW_MIOD, 1.1), dict(edge=1)),
+                  (rect(U(x + 26), V(488), U(x + 114), V(640)), _shade(GW_MIOD, 0.9), dict(edge=1))]
+    d0, e0, d1, e1 = GW_DRZWI
+    parts += [(rect(U(d0 - 24), V(e0 - 24), U(d1 + 24), V(e1)), GW_MIOD, dict(edge=2)),
+              (rect(U(d0 - 36), V(e0 - 42), U(d1 + 36), V(e0 - 20)), _shade(GW_MIOD, 0.84), dict(edge=2))]
+    o0, p0, o1, p1 = GW_OKNO
+    parts += [(rect(U(o0 - 24), V(p0 - 24), U(o1 + 24), V(p1 + 16)), GW_MIOD, dict(edge=2)),
+              (rect(U(o0 - 40), V(p1 + 10), U(o1 + 40), V(p1 + 28)), _shade(GW_MIOD, 0.84), dict(edge=2))]
+    dx, dy = GW_DYPLOM
+    parts += [(rect(U(dx - 62), V(dy - 78), U(dx + 62), V(dy + 78)), GW_ORZECH, dict(edge=2)),
+              (rect(U(dx - 52), V(dy - 68), U(dx + 52), V(dy + 68)), (236, 228, 206), dict(kind="gladki", edge=1))]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        for x in range(0, w, 26):  # pasy tapety: wąski ciemniejszy i cienka złotawa nitka
+            d.rectangle([x, V(32), x + 9, V(444)], fill=_shade(GW_SZALWIA, 0.9) + (90,))
+            d.line([(x + 17, V(32)), (x + 17, V(444))], fill=(196, 182, 120, 70), width=1)
+        r = random.Random(1950)
+        for x in range(0, w, 8):  # słoje boazerii
+            d.line([(x, V(462)), (x + r.uniform(-3, 3), V(672))], fill=_shade(GW_MIOD, 0.82) + (55,), width=1)
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1950, detale=detale)
+    a = np.asarray(im.getchannel("A")).copy()
+    a[V(e0):V(e1), U(d0):U(d1)] = 0  # otwór drzwi
+    a[V(p0):V(p1), U(o0):U(o1)] = 0  # otwór okna
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "gw-sciana", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_widok(pora="dzien"):
+    """Widok z okna gabinetu (520 × 420, większy od otworu): Omaha z wysokiego piętra — niebo, w dole ulica dachów,
+    w głębi wieżowce w chłodnych szarościach, jeden wyższy, ciemny. pora: "dzien" (1988: jasny błękit)."""
+    w, h = 520, 420
+    niebo = (172, 202, 226)
+    parts = [(rect(0, 0, w, h), niebo, dict(edge=0, shade=0.05))]
+    bud = [(20, 250, 70, (150, 160, 176)), (96, 214, 54, (128, 138, 156)), (160, 120, 62, (84, 92, 108)), (236, 236, 80, (156, 164, 178)),
+           (330, 196, 58, (122, 132, 150)), (400, 260, 90, (146, 154, 170)), (470, 230, 60, (130, 140, 158))]
+    for x, y, bw, c in bud:  # wieżowce w głębi
+        parts.append((rect(x, y, x + bw, h), c, dict(edge=1)))
+    parts += [(rect(160, 104, 222, 120), _shade((84, 92, 108), 1.2), dict(edge=1)), (rect(189, 70, 193, 104), (70, 76, 90))]  # wyższa wieża z masztem
+    parts.append((rect(0, 330, w, h), (112, 100, 92), dict(edge=1, shade=0.08)))  # dachy niższych domów
+
+    def detale(d_, im):
+        d = ImageDraw.Draw(im)
+        for x, y, bw, c in bud:  # rzędy okien
+            for yy in range(y + 10, 330, 14):
+                for xx in range(x + 6, x + bw - 6, 12):
+                    d.rectangle([xx, yy, xx + 6, yy + 6], fill=_shade(c, 1.18) + (255,))
+        for x in range(0, w, 34):  # kominy i attyki niskich dachów
+            d.rectangle([x + 8, 318 - (x * 7) % 16, x + 20, 332], fill=(96, 86, 80, 255))
+    return Sprite(stack_d(w, h, parts, seed=1952, detale=detale), f"gw-widok-{pora}", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_chmura(i=0):
+    """Papierowa chmurka (160 × 60) za oknem."""
+    r = random.Random(1954 + i)
+    parts = [(ell(80, 40, 70, 18), (246, 246, 240), dict(edge=1))]
+    for k in range(3):
+        parts.append((ell(40 + 40 * k + r.uniform(-6, 6), 30 - r.uniform(0, 8), 26 + r.uniform(0, 8), 20 + r.uniform(0, 6)), (246, 246, 240), dict(edge=1)))
+    return Sprite(stack(160, 60, parts, seed=1954 + i), f"gw-chmura-{i}", rim=1, clean=False, pad=0)
+
+
+@lru_cache(None)
+def gw_okno():
+    """Rama okna gabinetu (360 × 312, wymiar otworu): miodowy dąb, krzyż szprosów na cztery szyby, u góry podciągnięta
+    żaluzja (kremowy pakiet listewek) ze sznurkiem i chwostem; na szybach refleksy."""
+    o0, p0, o1, p1 = GW_OKNO
+    w, h = o1 - o0, p1 - p0
+    c = GW_MIOD
+    parts = [(rect(0, 0, w, 12), c, dict(edge=1)), (rect(0, h - 12, w, h), c, dict(edge=1)), (rect(0, 0, 12, h), c, dict(edge=1)),
+             (rect(w - 12, 0, w, h), c, dict(edge=1)), (rect(0, h * 0.56 - 4, w, h * 0.56 + 4), c, dict(edge=1)),
+             (rect(w / 2 - 4, 0, w / 2 + 4, h), c, dict(edge=1)),
+             (rect(8, 8, w - 8, 44), (232, 226, 206), dict(edge=2)), (rect(8, 44, w - 8, 50), (196, 188, 166), dict(edge=1)),
+             (rect(w - 40, 50, w - 37, 150), (200, 192, 170)), (ell(w - 38.5, 156, 5, 8), (200, 192, 170), dict(edge=1))]
+    im = stack(w, h, parts, seed=1956)
+    warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(warstwa)
+    for y in range(14, 44, 6):  # listewki żaluzji
+        d.line([(10, y), (w - 10, y)], fill=(170, 160, 136, 200), width=1)
+    for i in range(4):  # refleksy
+        cx = (i % 2) * w / 2 + w / 4
+        cy = 50 + (i // 2) * (h * 0.56 - 50) + (h * 0.56 - 50) / 2 if i < 2 else h * 0.56 + (h * 0.44) / 2
+        d.line([(cx - 40, cy + 34), (cx + 14, cy - 40)], fill=(255, 255, 250, 64), width=6)
+        d.line([(cx - 6, cy + 38), (cx + 34, cy - 16)], fill=(255, 255, 250, 44), width=3)
+    im.alpha_composite(warstwa)
+    return Sprite(im, "gw-okno", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_drzwi():
+    """Skrzydło drzwi gabinetu (180 × 404): orzech w dwie płyciny, w górnej matowa szyba, mosiężna klamka po prawej
+    (zawias po lewej)."""
+    w, h = GW_DRZWI[2] - GW_DRZWI[0], GW_DRZWI[3] - GW_DRZWI[1]
+    parts = [(rect(0, 0, w, h), GW_ORZECH, dict(edge=2, shade=0.12)), (rect(22, 22, w - 22, 186), (220, 222, 210), dict(kind="gladki", edge=2)),
+             (rect(22, 216, w - 22, h - 24), _shade(GW_ORZECH, 1.14), dict(edge=1)), (rect(34, 228, w - 34, h - 36), _shade(GW_ORZECH, 0.9), dict(edge=1)),
+             (rect(w - 34, h * 0.5 - 4, w - 12, h * 0.5 + 4), MOSIADZ, dict(edge=1)), (ell(w - 24, h * 0.5, 8, 8), MOSIADZ, dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1958), "gw-drzwi", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def gw_proporzec():
+    """Czerwony filcowy proporczyk drużyny z Nebraski (230 × 76) na drewnianym drążku, biały napis „NEBRASKA”."""
+    w, h = 230, 76
+    parts = [(rect(0, 4, 12, 72), (120, 84, 52), dict(edge=1)), (poly([(10, 6), (228, 38), (10, 70)]), (190, 36, 40), dict(edge=2)),
+             _tekst("NEBRASKA", 17, (90, 39), (246, 240, 228))]
+    return Sprite(stack(w, h, parts, seed=1960), "gw-proporzec", rim=2, clean=False, pad=0)
+
+
+@lru_cache(None)
+def gw_biurko():
+    """Długie biurko od frontu (1000 × 140): orzech, gruby blat z zieloną skórzaną wstawką na krawędzi, z lewej kontener
+    trzech szuflad z mosiężnymi uchwytami, dalej płyciny, cokół."""
+    w, h = GW_BIURKO
+    c = GW_ORZECH
+    parts = [(rect(8, 16, w - 8, h), c, dict(edge=2, shade=0.12)), (rect(0, 0, w, 18), _shade(c, 1.28), dict(edge=2)),
+             (rect(4, 2, w - 4, 6), SKORA_GR, dict(edge=0)), (rect(0, h - 12, w, h), _shade(c, 0.66), dict(edge=2)),
+             (rect(18, 24, 158, h - 14), _shade(c, 1.12), dict(edge=1))]
+    for k in range(3):
+        y0 = 28 + k * 32
+        parts += [(rect(26, y0, 150, y0 + 28), c, dict(edge=1)), (rect(72, y0 + 12, 104, y0 + 17), MOSIADZ, dict(edge=1))]
+    for x0 in range(176, w - 20, 170):
+        parts += [(rect(x0, 28, x0 + 150, h - 18), _shade(c, 0.84), dict(edge=1)), (rect(x0 + 12, 40, x0 + 138, h - 30), _shade(c, 0.96), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1962), "gw-biurko", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def gw_fotel():
+    """Fotel gabinetowy z wysokim oparciem, od frontu (230 × 330): koniakowa skóra pikowana guzikami, mosiężne ćwieki
+    wzdłuż brzegu, poręcze, kolumna i krzyżak na kółkach (dół zasłania biurko)."""
+    w, h = GW_FOTEL
+    c = GW_KONIAK
+    parts = [(poly([(30, 210), (24, 30), (50, 6), (180, 6), (206, 30), (200, 210)]), c, dict(edge=2, shade=0.16)),
+             (rect(0, 150, 36, 214), _shade(c, 0.86), dict(edge=2)), (rect(194, 150, 230, 214), _shade(c, 0.86), dict(edge=2)),
+             (rect(14, 206, 216, 236), _shade(c, 1.08), dict(edge=2)), (rect(108, 236, 122, 300), (60, 56, 54), dict(edge=1)),
+             (poly([(115, 296), (20, 316), (22, 324), (115, 306), (208, 324), (210, 316)]), (60, 56, 54), dict(edge=1))]
+    for y in range(40, 200, 34):
+        for x in range(56 + (y // 34) % 2 * 18, 180, 36):
+            parts.append((ell(x, y, 4, 4), _shade(c, 0.66)))
+    im = stack(w, h, parts, seed=1964)
+    d = ImageDraw.Draw(im)
+    for y in range(36, 206, 14):  # ćwieki wzdłuż boków oparcia
+        for x in (30, 200):
+            d.ellipse([x - 2.5, y - 2.5, x + 2.5, y + 2.5], fill=MOSIADZ + (255,))
+    return Sprite(im, "gw-fotel", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def gw_telefon():
+    """Aparat z klawiszami (96 × 46), beżowy plastik z lat 80.; widełki na (48, 10) — tam leży słuchawka."""
+    w, h = 96, 46
+    parts = [(poly([(8, 44), (88, 44), (80, 12), (16, 12)]), GW_BEZ, dict(edge=2, kind="gladki")),
+             (rect(30, 20, 66, 40), _shade(GW_BEZ, 0.9), dict(edge=1))]
+    for r in range(4):
+        for k in range(3):
+            parts.append((rect(34 + k * 11, 22 + r * 4.6, 41 + k * 11, 25 + r * 4.6), (92, 86, 80)))
+    parts += [(rect(18, 6, 28, 14), _shade(GW_BEZ, 0.76)), (rect(68, 6, 78, 14), _shade(GW_BEZ, 0.76))]
+    return Sprite(stack(w, h, parts, seed=1966), "gw-telefon", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_sluchawka():
+    """Słuchawka (100 × 26), beżowa: grzbiet z dwiema muszlami."""
+    parts = [(poly([(14, 8), (86, 8), (92, 4), (98, 12), (94, 24), (78, 22), (74, 14), (26, 14), (22, 22), (6, 24), (2, 12), (8, 4)]),
+              _shade(GW_BEZ, 0.96), dict(edge=2, kind="gladki"))]
+    return Sprite(stack(100, 26, parts, seed=1967), "gw-sluchawka", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_postument():
+    """Orzechowy postument pod ticker (96 × 250): toczona kolumna, szeroka stopa, płyta u góry."""
+    w, h = GW_POSTUMENT
+    c = GW_ORZECH
+    parts = [(rect(4, 0, w - 4, 16), _shade(c, 1.24), dict(edge=2)), (rect(30, 16, w - 30, h - 26), c, dict(edge=2, shade=0.14)),
+             (rect(22, 40, w - 22, 52), _shade(c, 1.16), dict(edge=1)), (rect(22, h - 60, w - 22, h - 46), _shade(c, 1.16), dict(edge=1)),
+             (rect(0, h - 26, w, h), _shade(c, 0.8), dict(edge=2))]
+    return Sprite(stack(w, h, parts, seed=1968), "gw-postument", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def gw_ticker():
+    """Ticker giełdowy pod szklanym kloszem (120 × 160): czarna żeliwna podstawa ze złotymi liniami na nóżkach,
+    mosiężny mechanizm, rolka papieru; szczelina taśmy z prawej (GW_TICKER_SZCZ). Koło z czcionkami rysuje scena,
+    klosz — gw_klosz (przed kołem)."""
+    w, h = GW_TICKER
+    parts = [(poly([(8, 160), (16, 130), (104, 130), (112, 160)]), (34, 32, 34), dict(edge=2)),
+             (rect(10, 124, 110, 136), (50, 48, 50), dict(edge=1)), (rect(18, 112, 104, 126), MOSIADZ, dict(edge=1)),
+             (rect(98, 124, 112, 132), (24, 22, 24)),  # szczelina
+             (ell(80, 92, 16, 16), (244, 240, 226), dict(edge=1)), (ell(80, 92, 5, 5), MOSIADZ),  # rolka taśmy
+             (rect(40, 96, 46, 114), MOSIADZ, dict(edge=1)), (rect(66, 96, 72, 114), MOSIADZ, dict(edge=1))]
+    im = stack(w, h, parts, seed=1970)
+    d = ImageDraw.Draw(im)
+    for x in (18, 102):
+        d.line([(x, 158), (x + (4 if x < 60 else -4), 134)], fill=(200, 164, 92, 255), width=2)
+    return Sprite(im, "gw-ticker", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_klosz():
+    """Szklany klosz tickera (104 × 116): przejrzysty dzwon z gałką, refleks na lewym boku."""
+    w, h = 104, 116
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 14, w - 4, h - 2], radius=46, fill=(220, 236, 240, 46), outline=(236, 246, 248, 170), width=2)
+    d.rectangle([4, 60, w - 4, h - 2], fill=(220, 236, 240, 46))
+    d.line([(4, 60), (4, h - 2)], fill=(236, 246, 248, 170), width=2)
+    d.line([(w - 4, 60), (w - 4, h - 2)], fill=(236, 246, 248, 170), width=2)
+    d.ellipse([w / 2 - 9, 0, w / 2 + 9, 18], fill=(196, 214, 220, 200), outline=(236, 246, 248, 200))
+    d.arc([14, 22, 60, 96], 180, 250, fill=(255, 255, 255, 170), width=5)
+    d.line([(16, 60), (16, 100)], fill=(255, 255, 255, 120), width=4)
+    return Sprite(im, "gw-klosz", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_kolo():
+    """Koło z czcionkami tickera (40 × 40): mosiężna tarcza z czterema szprychami i ciemnym wieńcem."""
+    parts = [(ell(20, 20, 19, 19), (60, 56, 52), dict(edge=1)), (ell(20, 20, 15, 15), MOSIADZ, dict(edge=1)),
+             (rect(18, 4, 22, 36), (96, 80, 50)), (rect(4, 18, 36, 22), (96, 80, 50)), (ell(20, 20, 4, 4), (60, 56, 52))]
+    return Sprite(stack(40, 40, parts, seed=1972), "gw-kolo", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def _gw_tasma_pelna():
+    """Cała taśma z kursami (dł. 1400 × 24): kremowy papier, ciemny druk notowań Coca-Coli."""
+    from PIL import ImageFont
+    w, h = 1400, 24
+    im = Image.new("RGBA", (w, h), (244, 238, 218, 255))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(FONT_PL, 16, index=PL_IDX)
+    x = w - 14  # od czoła taśmy (prawy koniec) w lewo: czoło kończy się pełnym notowaniem i marginesem
+    while x > 0:
+        x -= int(d.textlength(GW_TASMA_TXT, font=f))
+        d.text((x, 3), GW_TASMA_TXT.rstrip() + "   ", font=f, fill=(46, 40, 36, 255))
+    d.line([(0, 0), (w, 0)], fill=(200, 192, 170, 255), width=1)
+    d.line([(0, h - 1), (w, h - 1)], fill=(200, 192, 170, 255), width=1)
+    return im
+
+
+@lru_cache(None)
+def gw_tasma(n):
+    """Wysunięty kawałek taśmy (n × 24, n co 8 px): czoło taśmy — pierwsze notowania z prawej."""
+    im = _gw_tasma_pelna()
+    n = max(8, min(im.width, int(n)))
+    return Sprite(im.crop((im.width - n, 0, im.width, im.height)), f"gw-tasma-{n}", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_kosz():
+    """Wiklinowy kosz na taśmę (120 × 86) z kłębem skręconej taśmy na wierzchu."""
+    w, h = 120, 86
+    parts = [(poly([(6, 22), (114, 22), (102, 86), (18, 86)]), (176, 140, 88), dict(edge=2, shade=0.1)), (rect(2, 18, 118, 28), (150, 116, 70), dict(edge=1))]
+    im = stack(w, h, parts, seed=1974)
+    d = ImageDraw.Draw(im)
+    for y in range(34, 84, 9):  # splot wikliny
+        d.line([(12, y), (108, y)], fill=(130, 98, 58, 200), width=2)
+    r = random.Random(1975)
+    for _ in range(9):  # pętle taśmy
+        cx, cy = r.uniform(26, 94), r.uniform(4, 22)
+        d.arc([cx - 18, cy - 10, cx + 18, cy + 10], r.uniform(0, 180), r.uniform(200, 360), fill=(244, 238, 218, 255), width=5)
+    return Sprite(im, "gw-kosz", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_butelka_otwarta():
+    """Butelka bez kapsla (44 × 140), pełna — jak butelka(True), z gołą szyjką."""
+    w, h = 44, 140
+    szklo = (98, 132, 112)
+    parts = [(poly([(16, 6), (28, 6), (30, 40), (40, 70), (38, 136), (6, 136), (4, 70), (14, 40)]), szklo, dict(kind="gladki", edge=2)),
+             (poly([(8, 70), (36, 70), (35, 132), (9, 132)]), (66, 36, 30)), (rect(15, 4, 29, 9), _shade(szklo, 1.2), dict(edge=1)),
+             (rect(10, 50, 14, 120), (190, 214, 200))]
+    return Sprite(stack(w, h, parts, seed=1976), "gw-butelka-otwarta", rim=2, clean=False)
+
+
+@lru_cache(None)
+def gw_kapsel():
+    """Kapsel (20 × 9): czerwony, ząbkowany brzeg."""
+    im = Image.new("RGBA", (20, 9), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 1, 18, 6], fill=(200, 44, 40, 255))
+    for x in range(2, 19, 3):
+        d.polygon([(x, 6), (x + 1.5, 9), (x + 3, 6)], fill=(170, 36, 34, 255))
+    d.line([(3, 2), (17, 2)], fill=(236, 120, 110, 255), width=1)
+    return Sprite(im, "gw-kapsel", rim=0, clean=False, pad=0, crop=False)

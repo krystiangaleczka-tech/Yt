@@ -1576,3 +1576,206 @@ def s_koniec_mlyna(st, w, t, T):
     mrug(st, sw, t, t_tw + 1.6)
     mrug(st, sw, t, t_off + 1.4)
     koniec(st, w, t, dim=1 - 0.4 * ease(pr(t, t_off + 0.25, 0.9)), extra=HK_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: gabinet w Omaha, 1988 (cola88)
+from scena import (GW_BIURKO_X, GW_BLAT_Y, GW_FOTEL_X, GW_SIEDZ, GW_SZCZ, GW_TELEFON_X, P_GW_BIURKO, P_GW_FOTEL, P_GW_PROG,  # noqa: E402
+                   P_GW_TICKER, P_GW_ZA, gw_sc, gw_tasma, gw_ticker)
+
+GW_W_H = 290  # Warren W4 w fotelu
+GW_CH_H = 205  # chłopiec W1 (wywołanie z 1936)
+GW_DRZWI_X = (J.GW_DRZWI[0] + J.GW_DRZWI[2]) / 2
+GW_SKRZ_X = (1430, 1004)  # skrzynka butelek wjeżdża po blacie z prawej i staje przed Warrenem
+GW_SKRZ_W = 180
+GW_CH_X = 605  # chłopiec staje przed biurkiem (za nim opada taśma tickera)
+GW_PODAJE = (662, 512)  # nad blatem: butelka przechodzi z ręki do ręki
+GW_STUK = (668, 498)  # stuknięcie butelkami
+KAM_GW_C = (440, 470, 1.32)
+
+
+def gw_meble(st, t, sluchawka=True):
+    """Fotel za Warrenem, długie biurko i telefon na blacie (sluchawka — leży na widełkach)."""
+    u = K.uk(st, t)
+    fw, fh = J.GW_FOTEL
+    u.put("fotel", J.gw_fotel(), GW_FOTEL_X, STOPY, P_GW_FOTEL, "mebel", w=fw, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    u.put("biurko", J.gw_biurko(), GW_BIURKO_X, STOPY, P_GW_BIURKO, "mebel", w=J.GW_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    st.put(J.gw_telefon(), GW_TELEFON_X, GW_BLAT_Y, P_GW_BIURKO + 0.002, w=96, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    if sluchawka:
+        st.put(J.gw_sluchawka(), GW_TELEFON_X, GW_BLAT_Y - 38, P_GW_BIURKO + 0.003, w=100, anchor=(0.5, 0.5), shadow=(2, 3, 3, 0.25))
+
+
+def gw_warren(st, t, flip=1, przod=None, tyl=None, lean=0.0):
+    """Warren W4 w fotelu za biurkiem (nogi pod blatem)."""
+    return K.lalka(st, t, "Warren", "wb_warren4", GW_FOTEL_X, GW_W_H, rzad=rzad(st, t, "za biurkiem", P_GW_ZA),
+                   y=K.y_siedzi("wb_warren4", GW_W_H, GW_SIEDZ), siedzi=True, nogi=STOPY, flip=flip, lean=lean, przod=przod, tyl=tyl,
+                   wejscie=False)
+
+
+def gw_skrzynka(st, t, t0, n=6):
+    """Skrzynka butelek z czerwonymi kapslami: od t0 wjeżdża po blacie z prawej, staje z podskokiem, butelki dzwonią."""
+    f = ease_out(pr(t, t0, 0.45))
+    if f <= 0:
+        return
+    x = lerp(GW_SKRZ_X[0], GW_SKRZ_X[1], f)
+    drg = math.exp(-6 * max(0.0, t - t0 - 0.45)) * (t > t0 + 0.45)
+    st.put(J.skrzynka_butelek(n), x, GW_BLAT_Y + 2, P_GW_BIURKO + 0.002, w=GW_SKRZ_W, anchor=(0.5, 1.0),
+           rot=-4 * drg * math.sin((t - t0) * 30), shadow=(3, 4, 5, 0.3))
+
+
+def gw_tasma_stan(t, t_co):
+    """Taśma tickera: (długość, kąt). Do »Coca-Cola« pełznie ze szczeliny; na »Coca-Cola« ticker ją wyrzuca — sztywny
+    język strzela do przodu, potem opada czołem na blat."""
+    dl = 60 + 22 * min(t, t_co)
+    if t < t_co:
+        return dl, 22.0
+    dl = min(200.0, dl + 200 * ease_out(pr(t, t_co, 0.45)))  # czoło nie dochodzi do fotela: taśma nie zasłania Warrena
+    rot = lerp(lerp(22.0, -4.0, ease_out(pr(t, t_co, 0.3))), 40.0, ease(pr(t, t_co + 0.5, 1.4)))
+    return dl, rot
+
+
+def s_cola88(st, w, t, T):
+    """Pętla 3 · cola wraca · Skok (hala młyna → gabinet Warrena w Omaha; zawieszka „1988”): szałwiowy gabinet, z lewej
+    drzwi, ticker pod szklanym kloszem na postumencie, na ścianie dyplom kursu i proporczyk z Nebraski, za oknem
+    płyną chmury; od 1. klatki taśma tickera pełznie ze szczeliny, a kamera dojeżdża · Warren W4 w koniakowym fotelu za
+    długim orzechowym biurkiem · »1988« po blacie wjeżdża z prawej skrzynka butelek z czerwonymi kapslami, staje
+    z podskokiem, Warren unosi brwi · »started buying« podnosi słuchawkę i mówi · »Coca-Cola« CIĘCIE (ticker): ticker
+    wyrzuca taśmę z kursami „KO 41¾” — sztywny język, potem czoło opada na blat · »sold« CIĘCIE (drzwi i biurko):
+    drzwi się otwierają, w progu stoi chłopiec z 1936 z sześciopakiem i butelką, podbiega do biurka · »six« podaje
+    Warrenowi butelkę przez blat · po kwestii GAG: obaj jednym ruchem zrywają kapsle (lecą w górę) i stukają się."""
+    k = "cola88"
+    t_19, t_st, t_co, t_so, t_six = sl(k, "nineteen"), sl(k, "started"), sl(k, "coca"), sl(k, "sold"), sl(k, "six")
+    t_gag = po_kw(k, 0.14)
+    kam_c = lambda t_: (lerp(KAM_GW_C[0], 620, ease(pr(t_, t_gag - 0.25, 0.4))), lerp(KAM_GW_C[1], 490, ease(pr(t_, t_gag - 0.25, 0.4))),  # noqa: E731
+                        lerp(KAM_GW_C[2], 1.8, ease(pr(t_, t_gag - 0.25, 0.4))))
+    plany(st, t, k, (None, lambda t_: lerp(590, 780, pr(t_, 0.0, t_co)), lambda t_: lerp(440, 452, pr(t_, 0.0, t_co)),
+                     lambda t_: lerp(1.3, 1.45, pr(t_, 0.0, t_co))),  # najazd od 1. klatki, równym tempem
+          (t_co, lambda t_: lerp(450, 500, pr(t_, t_co, t_so - t_co)), 410, 2.2),
+          (t_so, lambda t_: kam_c(t_)[0], lambda t_: kam_c(t_)[1], lambda t_: kam_c(t_)[2]))
+    drzwi = ease(pr(t, t_so, 0.22)) * (t >= t_so)
+    gw_sc(st, t, w, drzwi_k=drzwi)
+    kolo = int(t * 6) / 12 + (3.0 * max(0.0, min(t, t_so) - t_co))  # stuka skokami, na »Coca-Cola« wiruje
+    gw_ticker(st, t, kolo)
+    dl, rot = gw_tasma_stan(t, t_co)
+    gw_tasma(st, t, dl, rot)
+    t_sl0, t_sl1 = t_st - 0.1, t_st + 0.15  # ręka do słuchawki, słuchawka do ucha
+    w_rozmowie = t_sl1 <= t < t_so
+    gw_meble(st, t, sluchawka=not (t_sl1 <= t < t_so))
+    gw_skrzynka(st, t, t_19 + 0.02)
+    podpis(w, t, "1988", 1026, 290, t_19 - 0.05, 1.5)
+
+    # Warren: przy biurku, zwrócony w prawo (skrzynka, telefon) · od »sold« zwrócony w lewo, do drzwi
+    lewo = t >= t_so
+    t_daje = t_six + 0.22  # butelka przechodzi z ręki chłopca do ręki Warrena
+    t_pop = t_gag  # kapsle w górę
+    t_stuk = t_gag + 0.4
+    do_stuku = ease(pr(t, t_gag + 0.12, 0.26)) * (1 - 0.6 * ease(pr(t, t_stuk + 0.15, 0.3)))
+    podskok_pop = 8 * _bump(t, t_pop, 0.08)
+
+    def w_przod(s_):
+        blat = (s_["x"] + 70 * s_["flip"], GW_BLAT_Y - 14)
+        if not lewo:
+            if t < t_sl0:
+                return w_zasiegu(s_, blat)
+            sl_ = (GW_TELEFON_X, GW_BLAT_Y - 38)
+            ucho = s_["punkt"](178, 150)
+            if t < t_sl1:
+                g = ease(pr(t, t_sl0, 0.12))
+                c = (lerp(blat[0], sl_[0], g), lerp(blat[1], sl_[1], g))
+                g2 = ease(pr(t, t_sl0 + 0.12, 0.13))
+                return w_zasiegu(s_, nie_przy_barku(s_, (lerp(c[0], ucho[0], g2), lerp(c[1], ucho[1], g2))))
+            return w_zasiegu(s_, nie_przy_barku(s_, ucho))
+        siega = ease(pr(t, t_six - 0.05, 0.22))
+        cel = (lerp(blat[0], GW_PODAJE[0] + 8, siega), lerp(blat[1], GW_PODAJE[1], siega))
+        cof = ease(pr(t, t_daje + 0.05, 0.25))
+        cel = (lerp(cel[0], GW_PODAJE[0] + 40, cof), lerp(cel[1], GW_PODAJE[1] + 6, cof))
+        cel = (lerp(cel[0], GW_STUK[0] + 7, do_stuku), lerp(cel[1], GW_STUK[1], do_stuku) - podskok_pop)
+        return w_zasiegu(s_, nie_przy_barku(s_, cel))
+
+    lean_w = (-2 if not lewo else 0) + 3 * math.sin(t * 9) * (t_sl1 + 0.3 < t < t_co) - 4 * _plateau(t, t_19 + 0.4, 0.6, 0.15)
+    sw = gw_warren(st, t, flip=-1 if lewo else 1, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 0, "tyl"), lean=lean_w)
+    if sw is not None:
+        if w_rozmowie:
+            rzecz(st, t, "słuchawka", J.gw_sluchawka(), sw, 15, chwyt=(0.5, 0.5), rot=-70, z=0.1)
+            hx, hy = sw["przod"]["dlon"]
+            sp = [(GW_TELEFON_X - 30 + (hx - GW_TELEFON_X + 30) * i / 14 + 5 * math.sin(i * 2.2), lerp(GW_BLAT_Y - 24, hy + 18, i / 14) + 14 * math.sin(math.pi * i / 14))
+                  for i in range(15)]
+            st.line(sp, P_GW_BIURKO + 0.0025, width=3, color=(206, 194, 166))
+            if t_sl1 + 0.25 < t < t_co:
+                usta_otwarte(st, sw, 0.3 * abs(math.sin(t * 14)))
+        if t >= t_daje:
+            rzecz(st, t, "butelka", J.gw_butelka_otwarta() if t >= t_pop else J.butelka(True), sw, 50, chwyt=(0.5, 0.6),
+                  rot=-14 * _bump(t, t_stuk, 0.2))
+        brwi(st, sw, t, _plateau(t, t_19 + 0.45, 0.8, 0.12) + _plateau(t, t_so + 0.2, 0.7, 0.12))
+        mrug(st, sw, t, 0.5)
+        mrug(st, sw, t, t_so + 1.0)
+        if t >= t_stuk:
+            usmiech_krzywy(st, sw, ease(pr(t, t_stuk, 0.2)))
+
+    # chłopiec W1: w progu, kiedy skrzydło się otwiera · podbiega do biurka · podaje butelkę przez blat · wyjmuje drugą
+    # z sześciopaku · kapsel w górę i stuknięcie
+    sb = None
+    if t >= t_so:
+        t_bieg = t_so + 0.28
+        po_druga = ease(pr(t, t_daje + 0.1, 0.18))  # ręka do sześciopaku
+        z_druga = ease(pr(t, t_daje + 0.3, 0.2))  # i z drugą butelką przed siebie
+
+        def ch_przod(s_):
+            if t < t_bieg + 0.4:
+                return spocz_dloni(s_, 20)
+            podaje = ease(pr(t, t_bieg + 0.4, 0.2))
+            sp_ = spocz_dloni(s_, 20)
+            cel = (lerp(sp_[0], GW_PODAJE[0] - 6, podaje), lerp(sp_[1], GW_PODAJE[1], podaje))
+            szesc = s_["tyl"]["dlon"]
+            cel = (lerp(cel[0], szesc[0] + 6, po_druga), lerp(cel[1], szesc[1] - 20, po_druga))
+            przed = (GW_PODAJE[0] - 40, GW_PODAJE[1] + 10)
+            cel = (lerp(cel[0], przed[0], z_druga), lerp(cel[1], przed[1], z_druga))
+            cel = (lerp(cel[0], GW_STUK[0] - 7, do_stuku), lerp(cel[1], GW_STUK[1], do_stuku) - podskok_pop)
+            return w_zasiegu(s_, nie_przy_barku(s_, cel))
+
+        def ch_tyl(s_):
+            return K.U.Uklad.dlon_z_kata(s_, 12, "tyl")
+
+        if t < t_bieg:
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", GW_DRZWI_X - 6, GW_CH_H, rzad=rzad(st, t, "próg gabinetu", P_GW_PROG), flip=1,
+                         wejscie=False, przod=ch_przod, tyl=ch_tyl)
+        else:
+            x0_, y0_, h0_ = _na_lalki_h((KAM_GW_C[0], KAM_GW_C[1], KAM_GW_C[2] * (1 + 0.025 * (t_bieg - t_so) / 4)), GW_DRZWI_X - 6, STOPY,
+                                        GW_CH_H, P_GW_PROG)
+            f = ease_out(pr(t, t_bieg, 0.42))
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", lerp(x0_, GW_CH_X, f), lerp(h0_, GW_CH_H, f), y=lerp(y0_, STOPY, min(1.0, f * 3)),
+                         flip=1, wejscie=False, hop=7 * (f < 1), lean=-4 * (f < 1), przod=ch_przod, tyl=ch_tyl)
+        if sb is not None:
+            rzecz(st, t, "sześciopak", J.szesciopak(), sb, 56, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+            if t < t_daje:
+                rzecz(st, t, "butelka", J.butelka(True), sb, 50, chwyt=(0.5, 0.6))
+            elif t >= t_daje + 0.2:
+                rzecz(st, t, "butelka chłopca", J.gw_butelka_otwarta() if t >= t_pop else J.butelka(True), sb, 50, chwyt=(0.5, 0.6),
+                      rot=14 * _bump(t, t_stuk, 0.2))
+            mrug(st, sb, t, t_so + 0.6)
+            if t >= t_stuk:
+                usmiech_krzywy(st, sb, ease(pr(t, t_stuk, 0.2)))
+
+    # gag: kapsle strzelają w górę i spadają na blat; przy stuknięciu iskierka
+    for szk, dx in ((sw, 70), (sb, -80)):
+        if szk is None or t < t_pop:
+            continue
+        hx, hy = szk["przod"]["dlon"]
+        a = (hx, hy - 50 * 0.6 - 2)
+        lt = lot(t, t_pop, 0.55, a, (a[0] + dx, GW_BLAT_Y - 4), wys=110)
+        if lt is not None:
+            st.put(J.gw_kapsel(), lt[0], lt[1], P.lalki + 0.012, w=14, anchor=(0.5, 0.5), rot=900 * lt[2] * (1 if dx > 0 else -1), shadow=None)
+        elif t > t_pop + 0.55 and t < t_pop + 0.55 + 10:
+            st.put(J.gw_kapsel(), a[0] + dx, GW_BLAT_Y - 4, P_GW_BIURKO + 0.004, w=14, anchor=(0.5, 1.0), shadow=None)
+        if t < t_pop + 0.16:
+            st.put(Z0.prop("kulka"), a[0], a[1] - 4, P.lalki + 0.011, h=10 + 60 * pr(t, t_pop, 0.16), anchor=(0.5, 0.5),
+                   alpha=0.7 * (1 - pr(t, t_pop, 0.16)), tint=(0.95, 0.93, 0.9), shadow=None)
+    if t_stuk <= t < t_stuk + 0.32:
+        f = pr(t, t_stuk, 0.32)
+        cx, cy = GW_STUK[0], GW_STUK[1] - 24
+        for i in range(8):
+            an = math.radians(i * 45 + 10)
+            r0, r1 = 8 + 22 * f, 20 + 34 * f
+            st.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)), (cx + r1 * math.cos(an), cy + r1 * math.sin(an))], P.lalki + 0.012,
+                    width=5, color=(255, 252, 236), alpha=1 - f * f)
+        st.put(J.glow(), cx, cy, P.lalki + 0.0115, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.75 * (1 - f), tint=(1.0, 0.95, 0.75), shadow=None)
+    koniec(st, w, t)

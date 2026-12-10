@@ -346,6 +346,12 @@ Błędów: 0.
 - wyjście: ciemna hala, krosno z nitką w zębach
 - OK
 
+## 68. cola88 — skok: data „1988”
+
+- wejście: gabinet, skrzynka butelek wjeżdża na biurko
+- wyjście: Warren i chłopiec stukają się butelkami
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

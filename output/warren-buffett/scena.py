@@ -3593,3 +3593,70 @@ def hk_sc(st, t, w, fazy=(0.0, 0.0, 0.0), lampy=(1.0, 1.0, 1.0), pociag=0.0, drz
     ox, oy = hk_os()
     st.put(J.hk_dzwignia(), ox, oy, P_HK_SLUP + 0.0008, w=90 * ww / 150 * 1.1, anchor=(4 / 90, 0.5), rot=hk_rot(pociag), shadow=(2, 3, 4, 0.3))
     rampa_b(st, xs=(CX,))
+
+
+# ---------- akt III–IV: gabinet Warrena w Omaha (1988: cola88, cwierc; ten sam gabinet w 2006 i 2026) ----------
+P_GW = P.lalki - 0.06  # ściana gabinetu
+P_GW_WIDOK = P_GW - 0.03  # miasto za oknem
+P_GW_KORYTARZ = P_GW - 0.012  # korytarz za drzwiami
+P_GW_PROG = P_GW - 0.006  # lalki w progu: za ścianą, przed korytarzem
+P_GW_SKRZ = P_GW - 0.004  # skrzydło drzwi w otworze
+P_GW_FOTEL = P.lalki - 0.03  # fotel za Warrenem
+P_GW_ZA = P.lalki - 0.02  # rząd Warrena za biurkiem
+P_GW_BIURKO = P.lalki - 0.01  # biurko (przed nim, na planie lalek, staje gość)
+P_GW_TICKER = P.lalki - 0.007  # postument z tickerem z lewej od biurka: przed biurkiem (taśma kładzie się na blat), za gościem
+GW_BIURKO_X = 940  # środek biurka (lewy koniec 440, prawy za kadrem)
+GW_BLAT_Y = STOPY - J.GW_BIURKO[1] + 6  # linia, na której stoją rzeczy na blacie
+GW_FOTEL_X = 700  # fotel i Warren za biurkiem
+GW_SIEDZ = STOPY - J.GW_FOTEL[1] + 220  # siedzisko fotela
+GW_TELEFON_X = 832
+GW_TICKER_X = 340
+GW_TICKER_Y = STOPY - J.GW_POSTUMENT[1]  # spód tickera = wierzch postumentu
+GW_SZCZ = (GW_TICKER_X - J.GW_TICKER[0] / 2 + J.GW_TICKER_SZCZ[0], GW_TICKER_Y - J.GW_TICKER[1] + J.GW_TICKER_SZCZ[1])
+GW_KOLO = (GW_TICKER_X - J.GW_TICKER[0] / 2 + J.GW_TICKER_KOLO[0], GW_TICKER_Y - J.GW_TICKER[1] + J.GW_TICKER_KOLO[1])
+GW_CHMURY = ((0, 900, 150, 14.0), (1, 1080, 210, 9.0), (2, 760, 250, 11.0))  # (wzór, x startu, y, px/s)
+
+
+def gw_tasma(st, t, dl, rot, kolo_v=1.0):
+    """Taśma tickera: wysunięty kawałek długości dl (czoło — pierwsze notowania — z prawej) wychodzi ze szczeliny pod kątem
+    rot (° w dół); ogon chowa się za podstawą tickera. Koło z czcionkami pod kloszem obraca się z prędkością kolo_v."""
+    sx, sy = GW_SZCZ
+    n = int(max(8, dl + 24) // 8 * 8)
+    a = math.radians(rot)
+    st.put(J.gw_tasma(n), sx - 24 * math.cos(a), sy - 24 * math.sin(a), P_GW_TICKER + 0.0004, w=n, anchor=(0.0, 0.5), rot=rot,
+           shadow=(2, 3, 3, 0.25))
+
+
+def gw_ticker(st, t, kolo_obr=0.0):
+    """Postument, ticker pod kloszem i koło z czcionkami (kolo_obr — przebyte obroty; ticker stuka skokami)."""
+    st.put(J.gw_postument(), GW_TICKER_X, STOPY, P_GW_TICKER, w=J.GW_POSTUMENT[0], anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    st.put(J.gw_ticker(), GW_TICKER_X, GW_TICKER_Y, P_GW_TICKER + 0.0006, w=J.GW_TICKER[0], anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    st.put(J.gw_kolo(), GW_KOLO[0], GW_KOLO[1], P_GW_TICKER + 0.0007, w=40, anchor=(0.5, 0.5), rot=360 * kolo_obr, shadow=None)
+    st.put(J.gw_klosz(), GW_TICKER_X, GW_TICKER_Y - J.GW_TICKER[1] + 124, P_GW_TICKER + 0.0008, w=104, anchor=(0.5, 1.0), shadow=None)
+
+
+def gw_sc(st, t, w, drzwi_k=0.0, pora="dzien", dyplom=True):
+    """Gabinet Warrena w Omaha (księga: „biuro88”; paleta: szałwiowa tapeta w pasy, miodowy dąb, orzech, koniakowa skóra,
+    mosiądz, czerwień proporczyka): z lewej drzwi na korytarz (drzwi_k 0..1 — skrzydło otwiera się na zawiasie z lewej),
+    na ścianie dyplom kursu w orzechowej ramie i czerwony proporczyk z Nebraski, z prawej okno na Omahę — od 1. klatki
+    płyną za nim chmury. Ticker, meble, rekwizyty i lalki stawia ujęcie (gw_ticker, gw_meble)."""
+    o0, p0, o1, p1 = J.GW_OKNO
+    st.put(J.gw_widok(pora), (o0 + o1) / 2, (p0 + p1) / 2 + 30, P_GW_WIDOK, w=520, anchor=(0.5, 0.5), shadow=None)
+    for i, x0, y, v in GW_CHMURY:
+        x = (x0 + v * t - 700) % 560 + 700
+        st.put(J.gw_chmura(i), x, y, P_GW_WIDOK + 0.001, w=150 - 20 * i, anchor=(0.5, 0.5), shadow=None)
+    d0, e0, d1, e1 = J.GW_DRZWI
+    plama(st, d0 - 4, e0 - 4, d1 + 4, e1, P_GW_KORYTARZ, (204, 196, 176))  # korytarz: jasne światło jarzeniówek
+    plama(st, d0 - 4, e1 - 64, d1 + 4, e1, P_GW_KORYTARZ + 0.0002, (132, 112, 96))  # wykładzina korytarza
+    plama(st, d0 - 4, e1 - 70, d1 + 4, e1 - 64, P_GW_KORYTARZ + 0.0003, (236, 230, 214))  # listwa
+    plama(st, d0 + 52, e0 + 70, d1 - 36, e0 + 150, P_GW_KORYTARZ + 0.0003, (150, 160, 140))  # oprawiona rycina na ścianie korytarza
+    plama(st, d0 + 58, e0 + 76, d1 - 42, e0 + 144, P_GW_KORYTARZ + 0.0004, (226, 222, 204))
+    st.put(J.gw_sciana(), J.GW_X0, J.GW_Y0, P_GW, w=2000, anchor=(0.0, 0.0), shadow=None)
+    st.put(J.gw_okno(), o0, p0, P_GW + 0.001, w=o1 - o0, anchor=(0.0, 0.0), shadow=(2, 3, 4, 0.3))
+    if dyplom:
+        st.put(J.dyplom_kursu(), *J.GW_DYPLOM, P_GW + 0.001, w=88, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.25))
+    st.put(J.gw_proporzec(), 548, 196, P_GW + 0.001, w=210, anchor=(0.0, 0.5), rot=4, shadow=(2, 3, 3, 0.3))
+    k = ease(clamp(drzwi_k))
+    st.put(J.gw_drzwi(), d0, e1, P_GW_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
+    rampa_b(st)
+
