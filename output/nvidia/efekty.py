@@ -441,10 +441,16 @@ def generuj():
         elif k == "hinton_studenci":
             _add(buf, _stamp(0.18), a + 0.35, pan=-0.2, gain=0.24)
             _add(buf, _paper(0.28, seed=650), a + 1.8, pan=0.35, gain=0.18)
-        elif k == "alex_cuda":
-            for p_i in range(7):
-                _add(buf, _chime((587.33 + p_i * 65, 880 + p_i * 95), 0.32), a + 0.2 + p_i * 0.65,
-                     pan=-0.4 + p_i * 0.13, gain=0.18)
+        elif k == "alex_cuda":  # autostrada nocą: pojedyncze przejazdy od „engine”, gęsty szum ruchu od „CUDA”, podmuch na „analysts”
+            t_en, t_cu, t_an = sl("alex_cuda", "engine"), sl("alex_cuda", "CUDA"), sl("alex_cuda", "analysts")
+            for p_i in range(4):
+                _add(buf, _whoosh(0.5, up=True), a + t_en + 0.2 * p_i + 0.4, pan=-0.2 + 0.15 * p_i, gain=0.14)
+            _add(buf, _fan(max(0.5, T - t_cu - 0.1), f0=96.0), a + t_cu, pan=0.0, gain=0.12)
+            for p_i in range(8):
+                _add(buf, _whoosh(0.35, up=True), a + t_cu + 0.25 * p_i, pan=-0.6 + 0.17 * p_i, gain=0.09)
+            _add(buf, _whoosh(0.7, up=True), a + t_an, pan=0.4, gain=0.26)
+            _add(buf, _paper(0.4, seed=171), a + t_an + 0.1, pan=0.5, gain=0.18)
+            _add(buf, _chime((587.33, 880.0), 0.4), a + t_cu, pan=0.3, gain=0.1)
         elif k in ("email_ai", "dally_cytat"):
             _add(buf, _whoosh(0.45, up=True), a + 0.8, gain=0.24)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 1.4, gain=0.26)

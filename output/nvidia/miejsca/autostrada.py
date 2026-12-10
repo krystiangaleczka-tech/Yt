@@ -240,3 +240,70 @@ def s_cuda_brak_klienta(st, w, t, T):
         hx, hy = jen["przod"]["dlon"]
         st.put(KL.spr("zegarek", zegarek_kl()), hx + 6, hy - 6, jen["p"] + 0.003, h=14, anchor=(0.5, 0.5), shadow=None)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.06, 0.94, 0.98))
+
+
+@KL.klocek
+def auto_swiatlo(seed=1625):
+    """Świetlne auto od frontu (arkusz 120 × 84): ciemna karoseria, szyba, reflektory, na dachu limonkowy kogut ALEXNET."""
+    w, h = 120, 84
+    parts = [(KL.R(30, 0, 90, 18), (150, 208, 58), dict(edge=1)), (KL.R(24, 18, 96, 44), (40, 44, 56), dict(edge=2)),
+             (KL.R(32, 22, 88, 40), (90, 130, 170), dict(edge=1)), (KL.R(6, 40, 114, 74), (36, 40, 52), dict(edge=2, shade=0.2)),
+             (KL.E(24, 56, 11, 9), (250, 246, 210), dict(edge=1)), (KL.E(96, 56, 11, 9), (250, 246, 210), dict(edge=1)),
+             (KL.R(12, 74, 30, 84), (20, 20, 24)), (KL.R(90, 74, 108, 84), (20, 20, 24))]
+    im = KL.sklej(w, h, parts, seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (60, 9), "ALEXNET", 11, (24, 40, 20), waga=900))
+
+
+def _auta(t, t0_ruch):
+    """Rozkład aut: (chwila wjazdu, pas) — najpierw pojedyncze, od „CUDA” gęsty ruch."""
+    out = [(t0_ruch + 0.2 * k, pas) for k, pas in enumerate((6, 5, 7, 6))]
+    out += [(t0_ruch + 0.75 + 0.05 * k, (5, 7, 2, 6, 9, 4, 8, 1, 5, 3, 7, 0, 6)[k % 13]) for k in range(66)]
+    return out
+
+
+def auto_na_pasie(st, t, t_wj, pas, dl=0.85):
+    """Auto jedzie od horyzontu ku widzowi pasem `pas` (przyspiesza), za nim smuga światła."""
+    q = (t - t_wj) / dl
+    if not 0.0 <= q <= 1.0:
+        return
+    y = HORYZONT + 40 + 400 * q ** 1.7
+    f = (y - HORYZONT) / DROGA_H
+    x, sz = _x_pasa(pas, y), 10 + 200 * f
+    yt = HORYZONT + 40 + 400 * max(0.0, q - 0.18) ** 1.7
+    st.line([(_x_pasa(pas, yt), yt), (x, y)], P_DROGA + 0.003, width=2 + 10 * f, color=(150, 255, 120), alpha=0.35)
+    st.put(KL.spr("auto ALEXNET", auto_swiatlo()), x, y, P_DROGA + 0.004 + 0.001 * f, w=sz, anchor=(0.5, 1.0), shadow=None)
+    for dx in (-0.3, 0.3):
+        st.put(W.J.glow(), x + dx * sz, y - sz * 0.33, P_DROGA + 0.005, w=sz * 0.9, anchor=(0.5, 0.5), mode="add", alpha=0.5, shadow=None,
+               tint=(1.0, 0.98, 0.8))
+
+
+def s_alex_cuda(st, w, t, T):
+    """D nocą przy budce: na „engine” od horyzontu nadjeżdżają pierwsze świetlne auta ALEXNET, na „CUDA” ruch gęstnieje,
+    napis CUDA TOLL rozbłyska; na „analysts hated” podmuch aut porywa wbitą w ziemię tabliczkę KILL CUDA! z kadru."""
+    t_en, t_cu, t_ha = sl("alex_cuda", "engine"), sl("alex_cuda", "CUDA"), sl("alex_cuda", "analysts")
+    A.kadr(st, t, T, "D", na=(950, 560), ruch_="dojazd", seed=111, wstrzas=[(t_ha + 0.1, 5)])
+    scena(st, w, t, noc=True, pasy=[1.0] * 10)
+    for t_wj, pas in _auta(t, t_en):
+        auto_na_pasie(st, t, t_wj, pas)
+    jar = A.gladko(A.okno(t, t_cu, t_cu + 0.3))
+    if jar > 0:
+        st.put(W.J.glow(), X_BUDKA + 15, W.STOPY - 4 - 300 + 56, W.P_LALKI - 0.011, w=260, anchor=(0.5, 0.5), mode="add",
+               alpha=0.75 * jar * (0.85 + 0.15 * math.sin(t * 9)), shadow=None, tint=(0.8, 1.0, 0.7))
+    # tabliczka KILL CUDA! wbita przy budce (porzucona przez analityków): drży w podmuchach, na „hated” odlatuje
+    zw = sys_zarzad().tabliczka_kill()
+    x0, y0 = 1000, W.STOPY - 2
+    if t < t_ha:
+        drz = A.okno(t, t_cu, t_cu + 0.4)
+        st.put(KL.spr("tabliczka KILL CUDA! przy budce", zw), x0, y0, W.P_LALKI - 0.01, h=128, anchor=(0.5, 1.0),
+               rot=-8 + 5 * drz * math.sin(t * 23), shadow=(3, 5, 5, 0.4))
+    else:
+        q = A.okno(t, t_ha, t_ha + 0.9)
+        st.put(KL.spr("tabliczka KILL CUDA! przy budce", zw), x0 + 520 * q, y0 - 60 - 380 * q + 120 * q * q, W.P_LALKI - 0.01, h=128,
+               anchor=(0.5, 0.5), rot=-8 + 600 * q, shadow=(3, 8, 6, 0.3))
+    W.swiatlo(st, w, t, dim=0.92, extra=(0.92, 1.0, 1.06))
+
+
+def sys_zarzad():
+    """Klocki sali zarządu 2008 (tabliczka KILL CUDA! z wallstreet_bunt)."""
+    import importlib
+    return importlib.import_module("zarzad08")
