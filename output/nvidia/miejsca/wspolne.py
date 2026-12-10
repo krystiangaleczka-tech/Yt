@@ -151,12 +151,20 @@ def na_meblu(st, t, nazwa, img, mebel_n, fu, h, pow_="blat", **kw):
     return K.uk(st, t).na(nazwa, ark(nazwa, img), mebel_n, pow_, fu, h, **kw)
 
 
-def w_dloni(st, t, nazwa, img, szk, chwyt, h, rot=0.0, reka="przod", z=0.08, **kw):
-    """Rzecz z klocka w dłoni: punkt chwytu (ułamek arkusza) w dłoni lalki."""
+def w_dloni(st, t, nazwa, img, szk, chwyt, h, rot=0.0, reka="przod", z=0.08, napis=True, **kw):
+    """Rzecz z klocka w dłoni: punkt chwytu (ułamek arkusza) w dłoni lalki. napis — rzecz z napisem nie odbija się
+    lustrzanie, gdy lalka patrzy w lewo (czytelny HYDRO BILL, GTX 580); chwyt przechodzi na drugą stronę arkusza."""
     if szk is None:
         return None
-    a = ark(nazwa, img)
-    return K.uk(st, t).w_dloni(nazwa, a, szk, (a.x0 + chwyt[0] * a.ws, a.y0 + chwyt[1] * a.hs), h, rot, reka=reka, z=z, **kw)
+    u = K.uk(st, t)
+    hx, hy = szk[reka]["dlon"]
+    fl = szk["flip"]
+    lustro = napis and fl < 0
+    kotw = ((1 - chwyt[0]) if lustro else chwyt[0], chwyt[1])
+    u.put(nazwa, KL.spr(nazwa, img), hx, hy, szk["p"] + 0.002, "rzecz", h=h, anchor=kotw, rot=rot * (1 if fl >= 0 else -1),
+          sx=1.0 if napis else fl, z=z, **kw)
+    u.dotyka(nazwa, (hx, hy, szk["p"]), f"{nazwa}: w dłoni", 3.0)
+    return hx, hy
 
 
 def ekran(st, img, geo, prost, p, nazwa="ekran", alpha=1.0, mode="over"):
@@ -224,3 +232,96 @@ def klawiatura(w=170, h=30, kolor=(214, 208, 192), seed=307):
         for x in range(10 + r * 3, w - 14, 12):
             parts.append((KL.R(x, y, x + 9, y + 6), KL.sh(kolor, 1.08), dict(kind="gladki", rough=0.5, cien=0.25)))
     return KL.sklej(w, h + 2, parts, seed)
+
+
+@KL.klocek
+def karta_gpu(w=240, h=74, oslona=(36, 36, 40), pasek=(186, 190, 198), napis="", wentylatory=1, seed=313):
+    """Karta graficzna z boku: płytka, osłona z paskiem, wentylator(y), złącze na dole i śledź z lewej."""
+    parts = [(KL.R(10, h * 0.72, w - 8, h * 0.86), (36, 96, 58), dict(kind="gladki", edge=1)),
+             (KL.R(16, h * 0.86, w * 0.62, h - 1), (206, 170, 70), dict(kind="gladki", rough=0.5, cien=0.2)),
+             (KL.R(0, 0, 12, h * 0.9), (176, 178, 184), dict(edge=1)),
+             (KL.R(12, 2, w - 4, h * 0.74), oslona, dict(edge=2, shade=0.2)),
+             (KL.R(12, h * 0.3, w - 4, h * 0.4), pasek, dict(kind="gladki", rough=0.7, cien=0.2))]
+    for i in range(wentylatory):
+        cx = w * (0.78 if wentylatory == 1 else 0.3 + 0.42 * i)
+        parts += [(KL.E(cx, h * 0.38, h * 0.3, h * 0.3), KL.sh(oslona, 0.7), dict(edge=1)),
+                  (KL.E(cx, h * 0.38, h * 0.09, h * 0.09), pasek, dict(kind="gladki"))]
+    im = KL.sklej(w, h, parts, seed)
+    if napis:
+        KL.warstwa(im, lambda d: KL.napis(d, (w * 0.36, h * 0.18), napis, h * 0.15, (220, 222, 226), waga=800))
+    return im
+
+
+def wentylator(st, t, geo_karty, w, h, p, obroty=0.0, wentylatory=1):
+    """Łopatki wentylatora karty (kreski obracające się z prędkością `obroty` obrotów na sekundę)."""
+    for i in range(wentylatory):
+        cx = w * (0.78 if wentylatory == 1 else 0.3 + 0.42 * i)
+        x, y = geo_karty(cx, h * 0.38)
+        r = h * 0.27 * geo_karty.k
+        for j in range(5):
+            a = t * obroty * 2 * math.pi + j * 2 * math.pi / 5
+            st.line([(x + math.cos(a) * r * 0.3, y + math.sin(a) * r * 0.3), (x + math.cos(a) * r, y + math.sin(a) * r)], p + 0.001,
+                    width=1.6, color=(150, 152, 160), alpha=0.8, z=0.05)
+
+
+@KL.klocek
+def pieczatka(h=90, raczka=(120, 78, 48), guma=(180, 40, 36), seed=317):
+    """Pieczątka: drewniana rączka z gałką, stopka, czerwona guma (chwyt w ułamku (0,5; 0,25))."""
+    w = int(h * 0.8)
+    parts = [(KL.E(w / 2, h * 0.14, w * 0.22, h * 0.13), raczka, dict(edge=1)),
+             (KL.R(w / 2 - w * 0.1, h * 0.2, w / 2 + w * 0.1, h * 0.62), raczka, dict(edge=1, shade=0.2)),
+             (KL.R(w * 0.06, h * 0.62, w * 0.94, h * 0.86), KL.sh(raczka, 0.85), dict(edge=2)),
+             (KL.R(w * 0.1, h * 0.86, w * 0.9, h), guma, dict(kind="gladki"))]
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def zegar30(d=150, seed=319):
+    """Zegar 30 DAYS (motyw przewodni: firma zawsze 30 dni od bankructwa): tarcza i tabliczka pod spodem;
+    wskazówki rysuje scena (zegar30_wskazowki)."""
+    from PIL import Image
+    tarcza = KL.zegar_tarcza(d, obudowa=(48, 42, 38), tarcza=(238, 230, 210), seed=seed)
+    tab = KL.sklej(int(d * 1.1), int(d * 0.32), [(KL.R(0, 0, d * 1.1, d * 0.32), (176, 52, 44), dict(edge=2))], seed + 1)
+    KL.warstwa(tab, lambda dr: KL.napis(dr, (d * 0.55, d * 0.16), "30 DAYS", d * 0.17, (250, 240, 224), waga=900))
+    im = Image.new("RGBA", (int(d * 1.1) + 4, int(d * 1.42) + 4), (0, 0, 0, 0))
+    im.alpha_composite(tarcza, (int(d * 0.05) + 1, 0))
+    im.alpha_composite(tab, (1, int(d * 1.08)))
+    return im
+
+
+def zegar30_wskazowki(st, t, x, y, d, p, tempo=1.0):
+    """Wskazówki zegara 30 DAYS: (x, y) — środek tarczy w kadrze, d — średnica w kadrze; sekundnik tyka co sekundę."""
+    sek = math.floor(t * tempo) + A.gladko(min(1.0, (t * tempo % 1.0) / 0.12))
+    for dl, kat, gr, kol in ((0.28, 300 + t * 2, 3.2, (40, 34, 30)), (0.38, 60 + t * 6, 2.4, (40, 34, 30)),
+                             (0.42, sek * 6, 1.2, (180, 44, 36))):
+        a = math.radians(kat)
+        st.line([(x, y), (x + math.sin(a) * d * dl, y - math.cos(a) * d * dl)], p + 0.001, width=gr, color=kol, alpha=0.95,
+                z=0.06)
+
+
+@KL.klocek
+def wydruk_wynikow(w=150, h=200, wyniki=(29.6, 27.0, 26.2, 15.3), naglowek="IMAGENET 2012", seed=331):
+    """Kartka z wynikami konkursu: nagłówek i słupki błędu (najniższy zielony — AlexNet)."""
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (246, 244, 236), dict(kind="gladki", edge=1, contrast=0.4))], seed)
+
+    def rys(d):
+        KL.napis(d, (w / 2, h * 0.09), naglowek, h * 0.07, (40, 40, 44), waga=800)
+        n = len(wyniki)
+        for i, v in enumerate(wyniki):
+            x0 = w * 0.12 + i * w * 0.78 / n
+            x1 = x0 + w * 0.78 / n * 0.7
+            y1 = h * 0.88
+            y0 = y1 - h * 0.66 * v / 32.0
+            d.rectangle([x0, y0, x1, y1], fill=(60, 170, 90) if v == min(wyniki) else (170, 170, 176))
+        d.line([(w * 0.1, h * 0.88), (w * 0.92, h * 0.88)], fill=(40, 40, 44), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def ramka_koperty(w=230, h=170, rama=(160, 120, 64), seed=337):
+    """Oprawiona koperta z czerwonym NO z 2009 (pamiątka w finale)."""
+    im = KL.rama(w, h, rama, motyw="brak", tlo=(228, 220, 200), seed=seed).copy()
+    k = koperta(stempel=True)
+    k = k.resize((int(w * 0.66), int(w * 0.66 * k.size[1] / k.size[0])))
+    im.alpha_composite(k, (int((w - k.size[0]) / 2), int((h - k.size[1]) / 2)))
+    return im

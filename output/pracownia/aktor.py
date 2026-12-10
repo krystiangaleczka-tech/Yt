@@ -142,11 +142,12 @@ PLAN = {"PO": 1.0, "PP": 1.06, "PS": 1.24, "PB": 1.46, "Z": 1.72, "D": 2.2}
 
 
 def kadr(st, t, T, typ="PS", na=(CX, CY), do=None, typ_do=None, ruch_="dojazd", pf=0.81, seed=0, od=0.0, przez=None,
-         truck=0.6, drift=1.0):
+         truck=0.6, drift=1.0, wstrzas=()):
     """Kamera z typu planu (PO, PP, PS, PB, Z, D) i celu, zawsze w ruchu (zasada 20 %/10 s), bez cięć:
     ruch_ — "dojazd" (powoli bliżej), "odjazd", "stoi" (tylko oddech kamery), "panorama" (z `na` do `do`),
     "przejazd" (z `na`/`typ` do `do`/`typ_do` w czasie od → od+przez: zmiana planu w ujęciu ruchem kamery).
-    Cel (x, y) leży na planie pf (plan ostrości)."""
+    Cel (x, y) leży na planie pf (plan ostrości). wstrzas — [(chwila, siła px)]: krótkie szarpnięcie kamery (uderzenie,
+    huk), gaśnie w 0,35 s."""
     m0 = PLAN[typ]
     k = okno(t, 0.0, T)
     x, y = na
@@ -165,6 +166,11 @@ def kadr(st, t, T, typ="PS", na=(CX, CY), do=None, typ_do=None, ruch_="dojazd", 
     strona = 1.0 if seed % 2 == 0 else -1.0
     dx = strona * 16.0 * drift * (k - 0.5) + 5.0 * drift * noise(t, 91 + seed, 0.14) + 1.6 * drift * noise(t, 93 + seed, 0.3)
     dy = 1.6 * drift * noise(t, 92 + seed, 0.19)
+    for t0, sila in wstrzas:
+        if t0 <= t < t0 + 0.35:
+            g = sila * (1 - (t - t0) / 0.35) ** 2
+            dx += g * math.sin((t - t0) * 70)
+            dy += 0.7 * g * math.cos((t - t0) * 83)
     st.cam = Cam(x=x, y=y, m=m, pf=pf, truck=truck, dx=dx, dy=dy, trucky=0.0)
     st.focus = pf
     return x, y, m
