@@ -273,9 +273,14 @@ def generuj():
             _add(buf, _stamp(0.24), a + sl("sega_sprzedaz", "cashed"), pan=0.15, gain=0.3)
             _add(buf, _whoosh(0.6, up=True), a + sl("sega_sprzedaz", "decades"), pan=-0.1, gain=0.22)
             _add(buf, _boom(0.3, 150, 70), a + sl("sega_sprzedaz", "decades") + 0.75, pan=-0.1, gain=0.2)
-        elif k == "geforce_gpu":
-            _add(buf, _whoosh(0.45, up=True), a + 0.35, pan=0.3, gain=0.28)
-            _add(buf, _chime((493.88, 659.25, 783.99), 0.8), a + sl("geforce_gpu", "GPU"), gain=0.24)
+        elif k == "geforce_gpu":  # gracz99: karta wjeżdża z prawej i klika w gnieździe, trójkąty przeskakują, CPU odetchnął
+            t_gf = sl("geforce_gpu", "GeForce")
+            _add(buf, _whoosh(0.45, up=False), a + t_gf - 0.3, pan=0.4, gain=0.24)
+            _add(buf, _stamp(0.12), a + t_gf + 0.7, pan=0.05, gain=0.28)
+            _add(buf, _chime((493.88, 659.25, 783.99), 0.8), a + sl("geforce_gpu", "first"), gain=0.22)
+            for tr_i in range(4):
+                _add(buf, _tick(0.05, 900 + 120 * tr_i), a + sl("geforce_gpu", "taking") + 0.22 * tr_i + 0.3, pan=0.1, gain=0.16)
+            _add(buf, _chime((587.33, 739.99, 880.0), 0.7), a + sl("geforce_gpu", "math"), gain=0.16)
         elif k in ("dfx_krol", "dfx_wyscig", "dfx_korona"):
             if k == "dfx_wyscig":
                 for bx in range(4):
