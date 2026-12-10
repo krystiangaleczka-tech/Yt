@@ -122,6 +122,21 @@ def deko(st, nazwa, img, x, y, h=None, w=None, p=P_DEKO, anchor=(0.5, 0.0), rot=
     u.put(nazwa, KL.spr(nazwa, img, rim=rim), x, y, p, "dekoracja", anchor=anchor, rot=rot, shadow=cien, **kw)
 
 
+def y_siedzi(key, h, y_siedziska):
+    """Linia stóp lalki siedzącej (korpus bez nóg), przy której biodro leży na wysokości y_siedziska."""
+    f = J.figura(key)
+    return y_siedziska + (f.stopa - J.BIODRO) * h / f.wys
+
+
+def wstaje(key, t, t0, y_siedziska, h=312, dl=0.3, nogi=False):
+    """Lalka wstaje z siedziska w chwili t0: słownik y/siedzi/nogi do lalki (**wstaje(...)); przed t0 siedzi.
+    nogi — siedząca ma nogi zwieszone do podłogi (False: biodra zasłania przód siedziska, stolik albo lada)."""
+    k = A.gladko(A.okno(t, t0, t0 + dl))
+    ys = y_siedzi(key, h, y_siedziska)
+    siedzi = k < 0.5
+    return dict(y=ys + (STOPY - ys) * k, siedzi=siedzi, nogi=STOPY if (siedzi and nogi) else None)
+
+
 def mebel(st, t, nazwa, key, klocek, x, h, rzad="przod", glebia=0.0, y=STOPY):
     """Mebel z klocka (arkusz, powierzchnie) na podłodze sceny: rejestr w układzie, wysuwa się jak każdy mebel."""
     img, pows = klocek
