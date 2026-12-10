@@ -432,8 +432,12 @@ def generuj():
             _add(buf, _whoosh(0.35, up=True), a + t_w - 0.05, pan=-0.2, gain=0.24)
             _add(buf, _boom(0.35, 120, 50), a + t_w + 0.15, gain=0.26)
             _add(buf, _paper(0.2, seed=160), a + sl("wallstreet_bunt", "gone") - 0.05, pan=-0.2, gain=0.14)
-        elif k == "hinton_cytat":
-            _add(buf, _tick(0.04, 1750), a + 0.5, gain=0.16)
+        elif k == "hinton_cytat":  # nips09: szmer sali, klik pilota i przejście slajdu na „buy”, cichy śmiech sali (szmer) na „free”
+            _add(buf, _rain(T - 0.2, seed=91), a + 0.1, pan=0.0, gain=0.025)  # szmer sali
+            t_b = sl("hinton_cytat", "buy")
+            _add(buf, _tick(0.03, 2400), a + t_b - 0.02, pan=-0.3, gain=0.2)
+            _add(buf, _whoosh(0.25, up=True), a + t_b, pan=0.2, gain=0.14)
+            _add(buf, _chime((659.25, 783.99), 0.5), a + sl("hinton_cytat", "free") + 0.2, pan=-0.2, gain=0.12)
         elif k == "hinton_studenci":
             _add(buf, _stamp(0.18), a + 0.35, pan=-0.2, gain=0.24)
             _add(buf, _paper(0.28, seed=650), a + 1.8, pan=0.35, gain=0.18)
