@@ -1779,3 +1779,145 @@ def s_cola88(st, w, t, T):
                     width=5, color=(255, 252, 236), alpha=1 - f * f)
         st.put(J.glow(), cx, cy, P.lalki + 0.0115, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.75 * (1 - f), tint=(1.0, 0.95, 0.75), shadow=None)
     koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt III: gabinet w Omaha, 1988 (cwierc)
+CW_RZAD = tuple(1122 + 34 * i for i in range(5))  # pięć butelek w rzędzie na blacie, z prawej od skrzynki
+CW_W_X = 186  # Warren w otwartych drzwiach (toast za chłopcem, który wyszedł na korytarz)
+CW_W_H = 290
+CW_SKALA_X = 286  # podziałka wisi przy opasce drzwi
+
+
+def cw_tasma(t):
+    """Taśma z cola88 pełznie dalej: czoło sunie po blacie (długość rośnie, kąt maleje, czoło zostaje na blacie)."""
+    dl = 200 + 6 * t
+    return dl, math.degrees(math.asin(min(1.0, 128.6 / dl)))
+
+
+def cw_skok(t, i, t0):
+    """Butelka i (od prawej w skrzynce) wyskakuje ze skrzynki w t0 i staje w rzędzie: (x, y spodu, obrót, f) albo None."""
+    sk = GW_SKRZ_W / 260
+    j = 5 - i  # wylatują od prawej
+    a = (GW_SKRZ_X[1] - GW_SKRZ_W / 2 + (45 + 38 * j) * sk, GW_BLAT_Y + 2 - 170 * sk + 60 * sk)
+    b = (CW_RZAD[i], GW_BLAT_Y + 2)
+    lt = lot(t, t0, 0.3, a, b, wys=80)
+    if lt is None:
+        return None
+    return lt[0], lt[1], 360 * lt[2], lt[2]
+
+
+def s_cwierc(st, w, t, T):
+    """Ciąg (gabinet 1988): od 1. klatki taśma tickera pełznie po blacie, zbliżenie na Warrena, który pije colę z butelki;
+    chłopiec wybiega w lewo, do drzwi, i znika z kadru · »five Cokes« CIĘCIE (blat): ze skrzynki wyskakuje pięć butelek i staje rzędem obok niej ·
+    »called himself« CIĘCIE (drzwi): Warren stoi w otwartych drzwiach i unosi butelkę jak do toastu za chłopcem
+    · »one-quarter« jego sylwetka napełnia się od stóp do ćwierci ciemną colą z bąbelkami, obok zjeżdża na nitce
+    podziałka jak na termometrze, „¼” zakreśla się na czerwono · po kwestii GAG: z ucha ulatuje mu bąbelek i pęka."""
+    k = "cwierc"
+    t_fi, t_ca, t_on = sl(k, "five"), sl(k, "called"), sl(k, "one")
+    t_gag = po_kw(k, 0.08)
+    kam_c = lambda t_: (lerp(215, 196, ease(pr(t_, t_gag - 0.2, 0.35))), lerp(520, 446, ease(pr(t_, t_gag - 0.2, 0.35))),  # noqa: E731
+                        lerp(1.75, 2.4, ease(pr(t_, t_gag - 0.2, 0.35))))
+    plany(st, t, k, (None, lambda t_: lerp(620, 666, pr(t_, 0.0, t_fi)), lambda t_: lerp(462, 452, pr(t_, 0.0, t_fi)),
+                     lambda t_: lerp(2.05, 2.3, pr(t_, 0.0, t_fi))),  # najazd od 1. klatki
+          (t_fi, lambda t_: lerp(1080, 1120, pr(t_, t_fi, t_ca - t_fi)), 505, 2.2),
+          (t_ca, lambda t_: kam_c(t_)[0], lambda t_: kam_c(t_)[1], lambda t_: kam_c(t_)[2]))
+    przy_drzwiach = t >= t_ca
+    gw_sc(st, t, w, drzwi_k=1.0)
+    gw_ticker(st, t, int(t * 6) / 12)
+    gw_tasma(st, t, *cw_tasma(t))
+    gw_meble(st, t)
+    for xk in (GW_STUK[0] - 87, GW_STUK[0] + 77):  # kapsle zerwane przy stuknięciu (cola88) leżą na blacie
+        st.put(J.gw_kapsel(), xk, GW_BLAT_Y - 4, P_GW_BIURKO + 0.004, w=14, anchor=(0.5, 1.0), shadow=None)
+    t_sk = [t_fi + 0.04 + 0.14 * n for n in range(5)]  # kolejne butelki wylatują co 0,14 s
+    wyszlo = sum(1 for t0 in t_sk if t >= t0)
+    gw_skrzynka(st, t + 10.0, -10.0, n=6 - wyszlo)  # skrzynka stoi na blacie od początku (wjechała w cola88)
+    for n, t0 in enumerate(t_sk):
+        i = 4 - n  # pierwsza ląduje najdalej z prawej
+        sk = cw_skok(t, i, t0)
+        if sk is not None:
+            st.put(J.butelka(True), sk[0], sk[1], P_GW_BIURKO + 0.003, h=52, anchor=(0.5, 1.0), rot=sk[2], shadow=None)
+        elif t > t0:
+            drg = math.exp(-9 * (t - t0 - 0.3)) * math.sin((t - t0 - 0.3) * 40)
+            st.put(J.butelka(True), CW_RZAD[i], GW_BLAT_Y + 2, P_GW_BIURKO + 0.003, h=52, anchor=(0.5, 1.0), rot=5 * drg,
+                   shadow=(2, 3, 3, 0.3))
+
+    if not przy_drzwiach:
+        # zbliżenie: Warren w fotelu, zwrócony w lewo (jak przy stuknięciu), pije od 1. klatki, na »five« odstawia butelkę
+        pije = 1 - ease(pr(t, t_fi - 0.35, 0.3))
+
+        def w_przod(s_):
+            usta = s_["punkt"](200, 172)
+            blat = (s_["x"] - 60, GW_BLAT_Y - 24)
+            return w_zasiegu(s_, nie_przy_barku(s_, (lerp(blat[0], usta[0] - 4, pije), lerp(blat[1], usta[1] + 6, pije))))
+        sw = gw_warren(st, t, flip=-1, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 0, "tyl"), lean=-3 * pije)
+        rzecz(st, t, "butelka", J.gw_butelka_otwarta(), sw, 50, chwyt=(0.5, 0.6), rot=-105 * pije)
+        mrug(st, sw, t, 0.6)
+        # chłopiec (stał przed biurkiem przy stuknięciu) od 1. klatki wybiega w lewo, do drzwi — wychodzi z kadru
+        xb = GW_CH_X - 640 * pr(t, 0.0, 0.9)
+        if xb > 60:
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", xb, GW_CH_H, flip=-1, wejscie=False, hop=8, lean=-5,
+                         przod=lambda s_: spocz_dloni(s_, 25 * math.sin(t * 14)), tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 12, "tyl"))
+            rzecz(st, t, "sześciopak", J.szesciopak(), sb, 56, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+            rzecz(st, t, "butelka chłopca", J.gw_butelka_otwarta(), sb, 50, chwyt=(0.5, 0.6))
+    else:
+        # w drzwiach: toast w stronę korytarza · sylwetka napełnia się colą do ćwierci · bąbelek z ucha
+        t_toast = t_ca + 0.05
+        unosi = ease(pr(t, t_toast, 0.3))
+        stuk = 3 * _bump(t, t_toast + 0.38, 0.1)
+
+        def w_przod(s_):
+            sp_ = spocz_dloni(s_, 10)
+            gora = (s_["x"] - 78, s_["yy"] - 0.9 * CW_W_H - stuk)
+            return w_zasiegu(s_, nie_przy_barku(s_, (lerp(sp_[0], gora[0], unosi), lerp(sp_[1], gora[1], unosi))))
+        sw = K.lalka(st, t, "Warren", "wb_warren4", CW_W_X, CW_W_H, flip=-1, wejscie=False, przod=w_przod,
+                     tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 4, "tyl"), lean=-2 * unosi)
+        rzecz(st, t, "butelka", J.gw_butelka_otwarta(), sw, 50, chwyt=(0.5, 0.6), rot=-12 * unosi)
+        if sw is not None:
+            f = J.figura("wb_warren4")
+            nap = ease(pr(t, t_on, 0.6))
+            q = int(round(25 * nap))
+            if q > 0:
+                faza = int(t * 9) % 6 if q == 25 else 0  # po napełnieniu poziom faluje
+                st.put(J.gw_cola_sylwetka("wb_warren4", q, faza), sw["x"], sw["yy"], sw["p"], h=f.ch * sw["sc"], anchor=(0.5, f.stopa / f.ch),
+                       rot=sw["rot"], sx=sw["flip"], z=0.01, shadow=None)
+                poziom = f.stopa - q / 100.0 * f.wys
+                for j, (u, v) in enumerate(J.gw_cola_babelki_pkt("wb_warren4")):
+                    vv = v - ((t * 60 + j * 23) % 80)  # bąbelki wznoszą się i rodzą od nowa przy dnie
+                    vv = vv if vv > poziom + 6 else vv + 80
+                    if vv <= poziom + 6 or vv > f.stopa - 4:
+                        continue
+                    bx, by = sw["korpus"](u, vv)
+                    st.put(J.gw_babel(), bx, by, sw["p"], h=(6 + 3 * (j % 3)) * sw["sc"] * 2, anchor=(0.5, 0.5), shadow=None, z=0.012)
+            # podziałka zjeżdża na nitce przy opasce drzwi; „¼” zakreśla się, kiedy cola dojdzie do kreski
+            zj = back(pr(t, t_on - 0.12, 0.3), 1.4)
+            if zj > 0:
+                yb = STOPY - (1 - zj) * 330
+                st.put(J.gw_podzialka(), CW_SKALA_X, yb, P.lalki + 0.004, h=CW_W_H + 6, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+                st.line([(CW_SKALA_X, yb - CW_W_H - 6 + 2), (CW_SKALA_X, -400)], P.lalki + 0.004, width=1.5, color=(70, 66, 60))
+                if nap >= 1:
+                    sk_ = (CW_W_H + 6) / 300
+                    yq = yb - 6 * sk_ - 2 * sk_ * (300 - 20) / 8
+                    st.put(J.gw_obwodka(), CW_SKALA_X + 14 * sk_, yq, P.lalki + 0.0045,
+                           h=30 * back(pr(t, t_on + 0.6, 0.2), 1.6), anchor=(0.5, 0.5), shadow=None)
+            brwi(st, sw, t, _plateau(t, t_on + 0.1, 0.9, 0.12) + _plateau(t, t_gag + 0.5, 0.6, 0.1))
+            mrug(st, sw, t, t_ca + 1.1)
+            usmiech_krzywy(st, sw, ease(pr(t, t_toast + 0.3, 0.2)) * (1 - ease(pr(t, t_gag + 0.45, 0.1))))
+            # gag: bąbelek wylatuje z ucha, rośnie, wznosi się i pęka nad głową
+            ux, uy = sw["punkt"](132, 140)
+            fb = pr(t, t_gag, 0.5)
+            if 0 < fb < 1:
+                st.put(J.gw_babel(), ux - 6 * fb + 3 * math.sin(t * 20), uy - 70 * fb, sw["p"] + 0.004, h=10 + 26 * back(fb, 1.3),
+                       anchor=(0.5, 0.5), shadow=None)
+            fp = pr(t, t_gag + 0.5, 0.22)
+            if 0 < fp < 1:
+                cx, cy = ux - 6, uy - 70
+                for i in range(8):
+                    an = math.radians(i * 45)
+                    r0, r1 = 6 + 18 * fp, 14 + 26 * fp
+                    st.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)), (cx + r1 * math.cos(an), cy + r1 * math.sin(an))],
+                            sw["p"] + 0.004, width=3.5, color=(120, 62, 36), alpha=1 - fp)
+                for i in range(5):  # kropelki coli rozpryskują się
+                    an = math.radians(30 + i * 72)
+                    st.put(Z0.prop("kulka"), cx + (10 + 30 * fp) * math.cos(an), cy + (10 + 30 * fp) * math.sin(an) + 30 * fp * fp,
+                           sw["p"] + 0.004, h=7, anchor=(0.5, 0.5), tint=(0.45, 0.22, 0.13), alpha=1 - fp, shadow=None)
+    koniec(st, w, t)

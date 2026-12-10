@@ -11821,3 +11821,87 @@ def gw_kapsel():
         d.polygon([(x, 6), (x + 1.5, 9), (x + 3, 6)], fill=(170, 36, 34, 255))
     d.line([(3, 2), (17, 2)], fill=(236, 120, 110, 255), width=1)
     return Sprite(im, "gw-kapsel", rim=0, clean=False, pad=0, crop=False)
+
+
+GW_COLA = (112, 52, 30)  # cola w sylwetce: rudawy brąz (odcina się od orzecha i wykładziny)
+
+
+@lru_cache(None)
+def gw_cola_sylwetka(key, q, faza=0):
+    """Sylwetka lalki key napełniona colą do q % wysokości (od stóp): dolna część arkusza korpusu w barwie coli,
+    poziom faluje (faza 0..5), u góry pasek kremowej pianki, wzdłuż lewego brzegu nóg jasny refleks jak na szkle;
+    reszta przezroczysta. Kładzie się dokładnie na korpus (ta sama kotwica i skala)."""
+    f = figura(key)
+    al = np.asarray(f.body.mips[0].getchannel("A")).astype(np.float32) / 255.0
+    r = al.shape[0] / f.ch
+    hgt, wid = al.shape
+    xs = np.arange(wid, dtype=np.float32)[None, :]
+    ys = np.arange(hgt, dtype=np.float32)[:, None]
+    row = (f.stopa - q / 100.0 * f.wys) * r + 6 * r * np.sin(xs / (18 * r) + faza * math.pi / 3)
+    m = np.where(ys >= row, al, 0.0)
+    rgb = np.zeros((hgt, wid, 3), np.float32)
+    k = np.clip((ys - row) / max(1.0, (q / 100.0 * f.wys * r)), 0, 1)
+    for i, c in enumerate(GW_COLA):
+        rgb[..., i] = c * (1.0 - 0.3 * k)  # ciemniej ku dołowi
+    piana = (ys >= row) & (ys < row + 8 * r)
+    rgb[np.broadcast_to(piana, (hgt, wid))] = (240, 226, 198)
+    lewy = np.roll(al, int(7 * r), axis=1) < 0.5  # refleks: pas tuż przy lewym brzegu każdej nogawki
+    refl = (al > 0.5) & lewy & (ys >= row + 8 * r)
+    rgb[refl] = rgb[refl] * 0.4 + np.array((236, 170, 130), np.float32) * 0.6
+    im = Image.fromarray(np.dstack([rgb, m * 0.95 * 255]).clip(0, 255).astype(np.uint8), "RGBA")
+    return Sprite(im, f"gw-cola-{key}-{q}-{faza}", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_babel():
+    """Bąbelek coli (48 × 48): przezroczysty, bursztynowy brzeg, biały odblask."""
+    im = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([3, 3, 45, 45], fill=(176, 104, 60, 70), outline=(120, 62, 36, 235), width=3)
+    d.arc([10, 9, 36, 35], 200, 280, fill=(255, 255, 250, 240), width=4)
+    d.ellipse([30, 30, 35, 35], fill=(255, 255, 250, 200))
+    return Sprite(im, "gw-babel", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_cola_babelki_pkt(key):
+    """Punkty (u, v) arkusza korpusu w nogach lalki (alfa > 0,8), z których rosną bąbelki coli."""
+    f = figura(key)
+    al = np.asarray(f.body.mips[0].getchannel("A")).astype(np.float32) / 255.0
+    r = al.shape[0] / f.ch
+    rnd = random.Random(1980)
+    out = []
+    v_lo, v_hi = f.stopa - 0.24 * f.wys, f.stopa - 8
+    for _ in range(400):
+        u, v = rnd.uniform(0, f.cw), rnd.uniform(v_lo, v_hi)
+        if al[min(al.shape[0] - 1, int(v * r)), min(al.shape[1] - 1, int(u * r))] > 0.8:
+            out.append((u, v))
+        if len(out) >= 14:
+            break
+    return tuple(out)
+
+
+@lru_cache(None)
+def gw_podzialka():
+    """Papierowa podziałka jak na termometrze (56 × 300): kremowy pasek z kreskami co ósmą część, dłuższe przy ¼, ½, ¾
+    i u góry, z ułamkami; na górze uszko na nitkę. Dół paska = stopy, góra = czubek głowy."""
+    w, h = 84, 300
+    parts = [(rect(4, 6, 80, h), (244, 238, 220), dict(edge=2)), (ell(42, 6, 7, 7), (200, 190, 170), dict(edge=1))]
+    for i in range(9):
+        y = h - 6 - i * (h - 20) / 8
+        dl = 26 if i % 2 == 0 else 14
+        parts.append((rect(4, y - 2, 4 + dl, y + 2), (60, 50, 44)))
+    for i, txt in ((2, "¼"), (4, "½"), (6, "¾")):
+        y = h - 6 - i * (h - 20) / 8
+        parts.append(_tekst(txt, 26, (56, y), (60, 50, 44)))
+    return Sprite(stack(w, h, parts, seed=1982), "gw-podzialka", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_obwodka():
+    """Czerwone kółko obwiedzione ołówkiem (40 × 32) — zakreśla „¼” na podziałce."""
+    im = Image.new("RGBA", (40, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([3, 3, 37, 29], outline=(196, 40, 40, 255), width=3)
+    d.arc([1, 5, 35, 31], 200, 330, fill=(196, 40, 40, 255), width=2)
+    return Sprite(im, "gw-obwodka", rim=0, clean=False, pad=0, crop=False)

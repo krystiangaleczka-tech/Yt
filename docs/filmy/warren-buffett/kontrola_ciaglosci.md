@@ -352,6 +352,12 @@ Błędów: 0.
 - wyjście: Warren i chłopiec stukają się butelkami
 - OK
 
+## 69. cwierc — ciąg
+
+- wejście: Warren z butelką przy biurku (zbliżenie, chłopiec poza kadrem)
+- wyjście: bąbelek pęka nad uchem Warrena
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji
