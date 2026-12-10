@@ -598,6 +598,7 @@ WEJSCIA_W_UJECIU = {
  "munger": ["Munger"],  # staje w progu restauracji za otwierającym się skrzydłem drzwi i idzie do stolika
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
+ "naprzeciwko": ["wnuk 1", "wnuk 2"],  # wychodzą w próg salonu za otwierającym się skrzydłem drzwi; po trzaśnięciu zostają za szybą
  "zostal": ["Warren W5 (z uchylonych drzwi)"],
  "przekazanie": ["Greg Abel (staje w drzwiach gabinetu)"],
 }

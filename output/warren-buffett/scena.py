@@ -3660,3 +3660,89 @@ def gw_sc(st, t, w, drzwi_k=0.0, pora="dzien", dyplom=True):
     st.put(J.gw_drzwi(), d0, e1, P_GW_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3))
     rampa_b(st)
 
+
+
+# ---------- akt III: ulica z dwoma sklepami naprzeciw siebie, Omaha 1989–1992 (naprzeciwko, kupil_tez) ----------
+P_UM = P.lalki - 0.06  # fasady obu sklepów
+P_UM_NIEBO = P_UM - 0.08
+P_UM_ULICA = P_UM - 0.01  # ulica w głąb (ściany boczne wchodzą pod fasady)
+P_UM_WNETRZE = P_UM - 0.009  # salon za drzwiami
+P_UM_AUTA = P_UM - 0.007
+P_UM_PROG = P_UM - 0.005  # lalki w progu salonu: za skrzydłem
+P_UM_SKRZ = P_UM - 0.003  # skrzydło drzwi salonu w otworze
+P_UM_SZYLD = P_UM - 0.002  # szyld „MRS. B'S” za attyką sklepu naprzeciwko
+UM_SZYLD_X = 1236
+UM_SZYLD_Y = (J.UM_P_DACH + 8, 90)  # górna krawędź tablicy: schowana za attyką → wysunięta
+UM_RUCH = ((0, False, 0.0, 4.2), (2, True, 1.6, 4.8), (1, False, 2.9, 4.2), (3, True, 4.1, 4.8))  # (wzór, przodem?, faza, s przejazdu)
+
+
+def um_auta(st, t):
+    """Auta na ulicy w głąb od 1. klatki: od tyłu prawym pasem odjeżdżają do słońca, przodem lewym pasem nadjeżdżają
+    i znikają za rampą. Skala z odległości (wysokość na ziemi), daleko bledną w mgiełce."""
+    vx, vy = J.UM_VP
+    for v, przod, faza, dur in UM_RUCH:
+        s = ((t + faza) % (2 * dur)) / dur  # co drugi przejazd pas jest pusty (ruch nie jest taśmą)
+        if s > 1.0:
+            continue
+        if przod:
+            s = 1.0 - s
+        y = vy + (850 - vy) / (1 + 9 * s)
+        f = (y - vy) / (720 - vy)
+        if f < 0.16:
+            continue
+        x = vx + (-60 if przod else 60) * f
+        w = 104 * f
+        st.put(J.um_auto(v, przod), x, y, P_UM_AUTA + 0.0001 * f, w=w, anchor=(0.5, 1.0), shadow=None, alpha=min(1.0, (f - 0.16) / 0.12))
+
+
+def um_szyld_1937(st, t, uderzenie_t=None):
+    """Szyld „SINCE 1937” wisi na dwóch łańcuszkach pod gzymsem salonu i kołysze się od 1. klatki; po trzaśnięciu drzwiami
+    (uderzenie_t) bije mocniej i gaśnie."""
+    x, y = J.UM_SZYLD_L
+    rot = 3.0 * math.sin(t * 2.2)
+    if uderzenie_t is not None and t >= uderzenie_t:
+        d = t - uderzenie_t
+        rot += 16 * math.exp(-d * 2.6) * math.sin(d * 13)
+    a = math.radians(rot)
+    for dx in (-51, 51):
+        ex, ey = x + dx * math.cos(a) - 8 * math.sin(a) * 0, y + 24 + dx * math.sin(a)
+        st.line([(x + dx, y), (ex, ey)], P_UM + 0.001, 2.5, (58, 50, 46), 1.0, z=0)
+    st.put(J.um_szyld_1937(), x, y + 16, P_UM + 0.0012, w=150, anchor=(0.5, 0.0), rot=rot, shadow=(2, 3, 4, 0.3))
+
+
+def um_sc(st, t, w, drzwi_k=0.0, szyld_k=0.0, swiatlo=0.0, kartka=1.0, uderzenie_t=None):
+    """Ulica z dwoma sklepami naprzeciw siebie (księga: „ulica_meble”; paleta złotej godziny): z lewej salon meblowy
+    z czerwonej cegły z tablicą „FURNITURE MART” na dachu i wiszącym szyldem „SINCE 1937” nad drzwiami (drzwi_k 0..1 —
+    skrzydło na zawiasie z prawej otwiera się), z prawej kremowy sklep z morską markizą — pusty lokal z kartką „FOR RENT”
+    (kartka 0..1), szyld „MRS. B'S” wysuwa się zza attyki (szyld_k 0..1), witryny się zapalają (swiatlo 0..1). Między nimi
+    ulica w głąb, nisko słońce, auta jeżdżą od 1. klatki."""
+    st.put(J.um_niebo(), 640 - 1300, -300, P_UM_NIEBO, w=2600, anchor=(0.0, 0.0), shadow=None)
+    st.put(J.um_ulica(), J.UM_ULICA_X0, J.UM_ULICA_Y0, P_UM_ULICA, w=400, anchor=(0.0, 0.0), shadow=None)
+    um_auta(st, t)
+    d0, e0, d1, e1 = J.UM_DRZWI_L
+    plama(st, d0 - 4, e0 - 4, d1 + 4, e1, P_UM_WNETRZE, (240, 214, 168))  # salon: ciepłe światło lamp
+    plama(st, d0 - 4, e1 - 50, d1 + 4, e1, P_UM_WNETRZE + 0.0002, (150, 96, 70))  # dywan
+    plama(st, d0 + 20, e1 - 130, d1 - 50, e1 - 70, P_UM_WNETRZE + 0.0003, (96, 120, 150))  # kanapa w głębi
+    plama(st, d0 + 20, e1 - 150, d1 - 50, e1 - 126, P_UM_WNETRZE + 0.0004, (80, 104, 134))
+    k = ease(clamp(drzwi_k))
+    st.put(J.um_drzwi_l(), d1, e1, P_UM_SKRZ, w=(d1 - d0), sx=max(0.08, 1 - 0.92 * k), anchor=(1.0, 1.0), shadow=(3, 4, 6, 0.3))
+    ys = lerp(UM_SZYLD_Y[0], UM_SZYLD_Y[1], ease(clamp(szyld_k)))
+    if szyld_k > 0:
+        kol = math.sin(t * 2.6) * 1.6 * clamp(szyld_k * 2)
+        st.put(J.um_szyld_mrsb(), UM_SZYLD_X, ys, P_UM_SZYLD, w=340, anchor=(0.5, 0.0), rot=kol, shadow=(3, 4, 6, 0.3))
+    st.put(J.um_fasada_l(), J.UM_L[0], J.UM_L_Y0, P_UM, w=J.UM_L[1] - J.UM_L[0], anchor=(0.0, 0.0), shadow=None)
+    st.put(J.um_fasada_p(), J.UM_P[0], J.UM_P_Y0, P_UM, w=J.UM_P[1] - J.UM_P[0], anchor=(0.0, 0.0), shadow=None)
+    if swiatlo > 0:  # witryny się zapalają: ciepłe światło, w nim sylwetki kanap i lamp
+        s_ = clamp(swiatlo)
+        for x0, y0, x1, y1 in J.UM_OKNA_P:
+            plama(st, x0, y0, x1, y1, P_UM + 0.0005, (255, 214, 140), alpha=0.62 * s_)
+            for xs in range(int(x0) + 14, int(x1) - 90, 128):
+                plama(st, xs, y1 - 58, xs + 92, y1 - 8, P_UM + 0.0006, (120, 70, 52), alpha=0.8 * s_)
+                plama(st, xs + 4, y1 - 82, xs + 88, y1 - 54, P_UM + 0.0006, (104, 60, 46), alpha=0.8 * s_)
+            if x1 - x0 > 200:
+                plama(st, x1 - 60, y0 + 40, x1 - 26, y0 + 70, P_UM + 0.0006, (255, 240, 200), alpha=s_)
+                plama(st, x1 - 45, y0 + 70, x1 - 41, y1 - 8, P_UM + 0.0006, (90, 70, 60), alpha=s_)
+    if kartka > 0:
+        st.put(J.um_kartka(), 1286, 420, P_UM + 0.0008, w=120, anchor=(0.5, 0.5), rot=-3, shadow=(1, 2, 3, 0.3), alpha=clamp(kartka))
+    um_szyld_1937(st, t, uderzenie_t)
+    rampa_b(st, xs=(CX, CX + 1600))

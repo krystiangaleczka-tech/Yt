@@ -358,6 +358,18 @@ Błędów: 0.
 - wyjście: bąbelek pęka nad uchem Warrena
 - OK
 
+## 70. naprzeciwko — skok: data „1989”; wózek pani B wjeżdża z lewej przed jej sklep
+
+- wejście: pani B na wózku przed sklepem, wnukowie w drzwiach
+- wyjście: szyld „MRS. B'S” po drugiej stronie ulicy
+- OK
+
+## 71. kupil_tez — ciąg
+
+- wejście: ta sama ulica, pani B przy swoim nowym sklepie
+- wyjście: Warren skacze na jednej nodze, pani B z czekiem
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

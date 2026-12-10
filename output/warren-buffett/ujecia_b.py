@@ -1921,3 +1921,201 @@ def s_cwierc(st, w, t, T):
                     st.put(Z0.prop("kulka"), cx + (10 + 30 * fp) * math.cos(an), cy + (10 + 30 * fp) * math.sin(an) + 30 * fp * fp,
                            sw["p"] + 0.004, h=7, anchor=(0.5, 0.5), tint=(0.45, 0.22, 0.13), alpha=1 - fp, shadow=None)
     koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt III: sklep naprzeciwko, 1989 (naprzeciwko)
+from scena import P_UM_PROG, P_UM_SKRZ, um_sc  # noqa: E402
+from ujecia_a import _na_lalki, brwi_gniew  # noqa: E402
+
+UM_B_X = 520  # wózek pani B staje przed salonem, tuż przy drzwiach (wózek przodem w prawo)
+UM_B2_X = 1060  # wózek pani B przed nowym sklepem po drugiej stronie ulicy
+UM_WNUK_H = 255  # wnukowie w progu (plan za fasadą)
+UM_WNUKI = (("wnuk 1", "wb_wnuk89a", 318), ("wnuk 2", "wb_wnuk89b", 384))
+KAM_UM_C = (440, 500, 2.1)
+
+
+def um_krawedz_skrz(k):
+    """x wolnej krawędzi skrzydła drzwi salonu (plan skrzydła) przy otwarciu k 0..1 (zawias z prawej)."""
+    d0, _, d1, _ = J.UM_DRZWI_L
+    return d1 - (d1 - d0) * max(0.08, 1 - 0.92 * ease(clamp(k)))
+
+
+def s_naprzeciwko(st, w, t, T):
+    """AKCJA · pani B · Skok (gabinet 1988 → ulica 1989, złota godzina): od 1. klatki auta jeżdżą ulicą w głąb, szyld
+    „SINCE 1937” kołysze się nad drzwiami salonu; kamera płynie w prawo; z lewej wjeżdża wózek pani B (łącznik), zawieszka
+    „Omaha, 1989” · »ninety-five« pani B na wózku przed salonem, podpis „Mrs. B, 95” · »fell out« CIĘCIE (bliżej):
+    drzwi salonu się otwierają, w progu dwaj wnukowie w garniturach wymachują rękami i krzyczą; ona zadziera nos ·
+    »quit« CIĘCIE (blisko): sięga ręką za siebie i pcha skrzydło — drzwi trzaskają, szyld bije o łańcuszki, wnukowie
+    zostają za szybą · »rival store« CIĘCIE (szeroko na drugą stronę ulicy): pani B przejeżdża przez zebrę, nad attyką
+    pustego sklepu wyrasta szyld „MRS. B'S”, kartka „FOR RENT” znika, witryny się zapalają; pani B staje przed nowym
+    sklepem i obraca się przodem do salonu."""
+    k = "naprzeciwko"
+    t_95, t_fe, t_qu, t_ri = sl(k, "ninety"), sl(k, "fell"), sl(k, "quit"), sl(k, "rival")
+    t_pcha = t_qu + 0.3  # dłoń na krawędzi skrzydła
+    t_trzask = t_pcha + 0.16
+    t_odj = t_ri + 0.15  # pani B rusza przez ulicę
+    t_staje = t_ri + 1.55
+    t_obrot = t_staje + 0.3
+
+    def kam_c_x(t_):
+        return KAM_UM_C[0] + 6 * _bump(t_, t_trzask + 0.04, 0.14) * math.sin(t_ * 90)
+    plany(st, t, k, (None, lambda t_: lerp(430, 560, pr(t_, 0.0, t_fe)), 400, 1.12), (t_fe, 430, 455, 1.6), (t_qu, kam_c_x, KAM_UM_C[1], KAM_UM_C[2]),
+          (t_ri, lambda t_: lerp(1000, 1060, pr(t_, t_ri, T - t_ri)), 390, 1.22))
+    otw = ease(pr(t, t_fe - 0.05, 0.3)) * 0.75 if t < t_pcha else None
+    if otw is None:
+        otw = 0.75 * (1 - ease_out(pr(t, t_pcha, t_trzask - t_pcha)))
+    szyld = clamp((t - t_ri - 0.1) / 0.7)
+    szyld = 0 if szyld <= 0 else min(1.06, back(szyld, 1.4))
+    um_sc(st, t, w, drzwi_k=otw, szyld_k=szyld, swiatlo=pr(t, t_ri + 0.7, 0.5), kartka=1 - pr(t, t_ri + 0.6, 0.3),
+          uderzenie_t=t_trzask)
+    podpis(w, t, "Omaha, 1989", 300, 180, 0.15, 2.0)
+    podpis(w, t, "Mrs. B, 95", 330, 300, t_95 + 0.05, 1.4)
+
+    # wnukowie: od »fell out« w progu za otwartym skrzydłem; wymachują rękami i krzyczą; trzask — odskakują, zostają za szybą
+    if t_fe - 0.05 <= t < t_ri:
+        odsk = _bump(t, t_trzask + 0.08, 0.2)
+        krzyk = 1 - pr(t, t_trzask, 0.1)
+        for i, (nm, key, x) in enumerate(UM_WNUKI):
+            fz = t * 9 + 1.7 * i
+
+            def wp(s_, fz=fz):
+                return K.U.Uklad.dlon_z_kata(s_, lerp(30, 150 + 18 * math.sin(fz), krzyk), "przod")
+
+            def wt(s_, fz=fz):
+                return K.U.Uklad.dlon_z_kata(s_, lerp(14, 120 + 22 * math.sin(fz + 1.4), krzyk), "tyl")
+            s = K.lalka(st, t, nm, key, x, UM_WNUK_H, rzad=rzad(st, t, "próg salonu", P_UM_PROG - 0.0004 * i), flip=1, wejscie=False,
+                        przod=wp, tyl=wt, lean=-6 * odsk + 3 * math.sin(fz * 0.5) * krzyk, hop=4 * abs(math.sin(fz * 0.5)) * krzyk)
+            brwi_gniew(st, s, krzyk)
+            usta_otwarte(st, s, (0.4 + 0.4 * abs(math.sin(fz))) * krzyk)
+            if not krzyk:
+                brwi(st, s, t, 1.0)
+
+    # pani B na wózku: wjeżdża z lewej, staje przy drzwiach; »quit« pcha skrzydło ręką za siebie; »rival store« jedzie przez
+    # zebrę na drugą stronę i obraca się przodem do salonu
+    if t < t_odj:
+        xb = lerp(-300, UM_B_X, ease_out(pr(t, 0.0, 2.1)))
+    else:
+        xb = lerp(UM_B_X, UM_B2_X, ease(pr(t, t_odj, t_staje - t_odj)))
+    droga = xb + 300 if t < t_odj else UM_B_X + 300 + (xb - UM_B_X)
+    jedzie = (t < 2.1) or (t_odj <= t < t_staje)
+    flip = 1 if t < t_obrot else -1
+    sieg = _plateau(t, t_pcha - 0.22, t_trzask - t_pcha + 0.3, 0.12)
+
+    def pb_tyl(s_):
+        if sieg <= 0:
+            return None
+        kk = (KAM_UM_C[0], KAM_UM_C[1], KAM_UM_C[2] * (1 + 0.025 * min(1.0, (t - t_qu) / 4.0)))
+        ex = um_krawedz_skrz(otw)
+        cel = _na_lalki(kk, ex, J.UM_DRZWI_L[3] - 170, P_UM_SKRZ)
+        sp = K.U.Uklad.dlon_z_kata(s_, 10, "tyl")
+        return w_zasiegu(s_, (lerp(sp[0], cel[0], sieg), lerp(sp[1], cel[1], sieg)), "tyl")
+    sb, _ = pani_b_na_wozku(st, t, xb, STOPY, FM_WOZ_W, FM_B_H, P.lalki, flip=flip, droga=droga,
+                            lean=(5 if jedzie else 0) - 5 * _plateau(t, t_fe + 0.3, t_qu - t_fe - 0.3, 0.2),
+                            tyl=(pb_tyl if sieg > 0 else None))
+    if t_fe + 0.3 < t < t_qu + 0.2:
+        brwi_gniew(st, sb, 0.6)
+    if t_trzask <= t < t_trzask + 0.28:  # trzask: kreski wokół ościeżnicy
+        k_ = pr(t, t_trzask, 0.28)
+        d0, e0, d1, e1 = J.UM_DRZWI_L
+        for i in range(6):
+            a = math.radians(-70 + 28 * i)
+            cx, cy = d0 - 10, (e0 + e1) / 2 - 40
+            r0, r1 = 30 + 40 * k_, 60 + 60 * k_
+            st.line([(cx + r0 * math.cos(a + math.pi), cy + r0 * math.sin(a + math.pi) * 1.6),
+                     (cx + r1 * math.cos(a + math.pi), cy + r1 * math.sin(a + math.pi) * 1.6)], P_UM_SKRZ + 0.004, 5, (60, 40, 36), 1 - k_, z=0)
+
+
+# ---------------------------------------------------------------- akt III: kupił i ten, 1992 (kupil_tez)
+KT_W_X = (500, 890)  # Warren przechodzi przez zebrę z lewej i staje przed nosem wózka
+KT_NAJAZD = 60  # o ile pani B podjeżdża wózkiem (przednie koło na palcach Warrena)
+RAMPA_Y = 676  # górna krawędź rampy (scena.RAMPA)
+
+
+def s_kupil_tez(st, w, t, T):
+    """ZWROT · pani B, Warren · Ciąg (ta sama ulica): od 1. klatki auta jeżdżą, szyld „MRS. B'S” kołysze się nad attyką,
+    witryny świecą; pani B czeka na wózku przed nowym sklepem przodem do salonu · »bought« CIĘCIE: z lewej przez zebrę
+    idzie Warren z otwartą książeczką czekową, zawieszka „1992”; staje przed nosem wózka, wyrywa czek · »too« podaje go
+    pani B; ona bierze, ogląda, krzywo się uśmiecha · po kwestii GAG (szarpnięcie kamery): pani B rusza wózkiem —
+    przednie koło wjeżdża Warrenowi na palce (wózek podskakuje), „AW!”; cofa się, a Warren skacze na jednej nodze,
+    trzymając się za kolano; ona macha czekiem."""
+    k = "kupil_tez"
+    t_bo, t_on, t_to, t_kw = sl(k, "bought"), sl(k, "one"), sl(k, "too"), po_kw(k)
+    t_staje = t_on + 0.1
+    t_wyrywa = t_staje + 0.12
+    t_bierze = t_to + 0.25
+    t_rusza = t_kw + 0.05
+    t_naj = t_rusza + 0.22  # przednie koło na palcach
+    t_cofa = t_naj + 0.3
+    xw = lerp(KT_W_X[0], KT_W_X[1], ease_out(pr(t, t_bo, t_staje - t_bo)))
+
+    def kam_c_x(t_):
+        return 930 + 14 * _bump(t_, t_naj + 0.03, 0.16) * math.sin(t_ * 80)
+    plany(st, t, k, (None, lambda t_: lerp(1160, 1080, pr(t_, 0.0, t_bo)), 420, 1.3),
+          (t_bo, lambda t_: lerp(KT_W_X[0], KT_W_X[1], ease_out(pr(t_, t_bo, t_staje - t_bo))) + 120, 470, 1.7),
+          (t_naj, kam_c_x, lambda t_: 545 - 10 * _bump(t_, t_naj + 0.03, 0.16), 2.0))
+    um_sc(st, t, w, drzwi_k=0.0, szyld_k=1.0, swiatlo=1.0, kartka=0.0)
+    podpis(w, t, "1992", 640, 250, t_bo + 0.05, 1.6)
+
+    # pani B: czeka przodem do salonu; bierze czek; rusza — koło na palcach (wózek podskakuje) — cofa się
+    jazda = KT_NAJAZD * ease(pr(t, t_rusza, t_naj - t_rusza)) * (1 - ease(pr(t, t_cofa, 0.35)))
+    xb = UM_B2_X - jazda
+    podsk = 12 * _bump(t, t_naj, 0.12)
+    ma_czek = t >= t_bierze
+    macha = _plateau(t, t_cofa + 0.1, 3.0, 0.15)
+
+    def pb_przod(s_):
+        bierze = _plateau(t, t_to + 0.05, t_bierze - t_to + 0.2, 0.15)
+        x0, y0 = s_["punkt"](230, 260)
+        if macha > 0:
+            return w_zasiegu(s_, (x0 - 20 + 8 * math.sin(t * 16), y0 - 70 * macha))
+        if bierze > 0:
+            return w_zasiegu(s_, (lerp(x0, xw + 70, bierze), lerp(y0, STOPY - 196, bierze)))
+        return None
+    sb, kier = pani_b_na_wozku(st, t, xb, STOPY - podsk, FM_WOZ_W, FM_B_H, P.lalki, flip=-1, droga=-jazda,
+                               lean=-4 * _bump(t, t_naj, 0.2) + 3 * macha,
+                               przod=lambda s_: pb_przod(s_) or w_zasiegu(s_, J_kier(xb, STOPY - podsk)))
+    if ma_czek:
+        rzecz(st, t, "czek", J.czek_b(), sb, 26, chwyt=(0.15, 0.5), rot=-10 + 12 * math.sin(t * 16) * macha, napis=True)
+    if t_bierze + 0.2 < t:
+        usmiech_krzywy(st, sb, 1.0)
+
+    # Warren: od »bought« idzie przez zebrę z książeczką; wyrywa czek i podaje; po najeździe skacze na jednej nodze
+    if t >= t_bo:
+        idzie = t < t_staje
+        boli = t >= t_naj
+        skok = abs(math.sin((t - t_naj) * 11)) if boli else 0.0
+        poda = _plateau(t, t_to - 0.05, t_bierze - t_to + 0.12, 0.14)
+
+        def w_przod(s_):
+            if boli:
+                return w_zasiegu(s_, s_["punkt"](200, 470))  # trzyma się za kolano
+            c = spocz_dloni(s_, 10)
+            wy = _plateau(t, t_wyrywa, 0.25, 0.08)
+            c = (c[0] + 18 * wy, c[1] - 40 - 10 * wy)
+            return w_zasiegu(s_, (lerp(c[0], xw + 70, poda), lerp(c[1], STOPY - 196, poda)))
+
+        def w_tyl(s_):
+            return w_zasiegu(s_, (s_["x"] + 30, STOPY - 160), "tyl")
+        sw = K.lalka(st, t, "Warren", "wb_warren4", xw - 18 * ease_out(pr(t, t_naj, 0.15)), 300, flip=1, wejscie=False,
+                     hop=(7 * idzie) + ((16 + 22 * (1 - pr(t, t_naj, 0.3))) * skok if boli else 0), lean=(-3 if idzie else 0) + (10 + 6 * math.sin((t - t_naj) * 11) if boli else 0),
+                     przod=w_przod, tyl=w_tyl)
+        rzecz(st, t, "książeczka czekowa", J.ksiazeczka_czekowa(), sw, 34, chwyt=(0.3, 0.6), reka="tyl", rot=-8, napis=True)
+        if t_wyrywa <= t < t_bierze and not boli:
+            rzecz(st, t, "czek (Warren)", J.czek_b(), sw, 26, chwyt=(0.15, 0.5), rot=-6, napis=True)
+        if boli:
+            oczy_drzemka(st, sw)
+            usta_otwarte(st, sw, 0.7)
+            podpis(w, t, "AW!", xw - 40, 300, t_naj, 1.4)
+        if t_naj <= t < t_naj + 0.3:  # najazd: kreski uderzenia nad przednim kołem (stopa za rampą)
+            k_ = pr(t, t_naj, 0.3)
+            kx = fm_wozek_pkt(*J.FM_WOZ_KOLA[1][:2], xb, STOPY, FM_WOZ_W, -1)[0] - 20
+            for i in range(5):
+                a_ = math.radians(-160 + 35 * i)
+                r0, r1 = 26 + 30 * k_, 50 + 50 * k_
+                st.line([(kx + r0 * math.cos(a_), RAMPA_Y - 6 + r0 * math.sin(a_)), (kx + r1 * math.cos(a_), RAMPA_Y - 6 + r1 * math.sin(a_))],
+                        P.lalki + 0.002, 5, (60, 40, 36), 1 - k_, z=0)
+
+
+def J_kier(cx, y):
+    """Rączka kierownicy wózka pani B przodem w lewo (cx — środek wózka, y — podłoga pod kołami)."""
+    return fm_wozek_pkt(*J.FM_WOZ_KIER, cx, y, FM_WOZ_W, -1)

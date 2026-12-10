@@ -65,4 +65,6 @@ Błędów: 1. Uwag: 1.
 | 67 | koniec_mlyna | 26 | 33 | 19 | 22 | 0.08 | OK |
 | 68 | cola88 | 34 | 29 | 26 | 11 | 0.08 | OK |
 | 69 | cwierc | 59 | 15 | 14 | 13 | 0.08 | OK |
+| 70 | naprzeciwko | 49 | 14 | 23 | 13 | 0.08 | OK |
+| 71 | kupil_tez | 39 | 23 | 5 | 32 | 0.08 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

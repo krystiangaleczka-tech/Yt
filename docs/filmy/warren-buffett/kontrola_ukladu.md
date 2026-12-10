@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 54, błędów razem: 0.
+Ujęć: 56, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -641,3 +641,28 @@ Ujęć: 54, błędów razem: 0.
 | butelka: w dłoni | 0 / 111 | 45 — punkt poza kadrem (45) |  |
 | sześciopak: w dłoni | 0 / 8 | 11 — punkt poza kadrem (11) |  |
 | butelka chłopca: w dłoni | 0 / 10 | 9 — punkt poza kadrem (9) |  |
+
+
+# d03_14 naprzeciwko — 211 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| pani B: dłoń (tylna) sięga celu | 0 / 211 | 0 |  |
+| pani B: dłoń (przednia) sięga celu | 0 / 211 | 0 |  |
+| wnuk 1: dłoń (tylna) sięga celu | 0 / 83 | 0 |  |
+| wnuk 1: dłoń (przednia) sięga celu | 0 / 83 | 0 |  |
+| wnuk 2: dłoń (tylna) sięga celu | 0 / 83 | 0 |  |
+| wnuk 2: dłoń (przednia) sięga celu | 0 / 83 | 0 |  |
+
+
+# d03_15 kupil_tez — 88 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| pani B: dłoń (tylna) sięga celu | 0 / 88 | 0 |  |
+| pani B: dłoń (przednia) sięga celu | 0 / 88 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 66 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 66 | 0 |  |
+| książeczka czekowa: w dłoni | 0 / 66 | 0 |  |
+| czek (Warren): w dłoni | 0 / 10 | 0 |  |
+| czek: w dłoni | 0 / 33 | 0 |  |

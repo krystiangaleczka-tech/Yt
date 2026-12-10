@@ -11905,3 +11905,294 @@ def gw_obwodka():
     d.ellipse([3, 3, 37, 29], outline=(196, 40, 40, 255), width=3)
     d.arc([1, 5, 35, 31], 200, 330, fill=(196, 40, 40, 255), width=2)
     return Sprite(im, "gw-obwodka", rim=0, clean=False, pad=0, crop=False)
+
+
+# ---------- akt III: ulica z dwoma sklepami naprzeciw siebie, Omaha 1989–1992 (naprzeciwko, kupil_tez) ----------
+# Paleta (złota godzina — żadna inna ulica filmu nie ma tego światła): brzoskwiniowe niebo, nisko słońce na końcu ulicy,
+# czerwona cegła salonu meblowego, kremowy tynk sklepu naprzeciwko z morską markizą w pasy, fioletowoszary asfalt.
+# Kadr wzorcowy: fasady stoją na linii UM_BAZA (za chodnikiem), między nimi ulica ucieka do punktu zbiegu UM_VP.
+UM_CEGLA = (164, 92, 68)
+UM_TYNK = (234, 218, 186)
+UM_MORSKI = (46, 124, 118)
+UM_ASFALT = (98, 90, 104)
+UM_CHODNIK = (208, 192, 168)
+UM_VP = (640, 440)  # punkt zbiegu ulicy w głąb (horyzont na wysokości oczu lalek)
+UM_SLONCE = (640, 402, 36)  # nisko słońce na końcu ulicy: x, y, promień
+UM_BAZA = 640  # linia, na której fasady stoją na chodniku
+UM_L = (-560, 470)  # fasada salonu meblowego: x od–do
+UM_L_DACH = 170  # górna krawędź muru salonu (nad nią gzyms i tablica na dachu)
+UM_DRZWI_L = (276, 310, 456, 640)  # otwór drzwi salonu (wycięty; skrzydło na zawiasie z prawej)
+UM_OKNA_L = ((-520, 300, -90, 590), (-50, 300, 226, 590))
+UM_SZYLD_L = (366, 184)  # punkt zawieszenia szyldu „SINCE 1937” pod gzymsem (środek między łańcuszkami)
+UM_P = (810, 1760)  # fasada sklepu naprzeciwko
+UM_P_DACH = 236  # górna krawędź attyki (sklep niższy od salonu: nad nim wyrasta szyld)
+UM_DRZWI_P = (986, 356, 1126, 640)
+UM_OKNA_P = ((836, 366, 960, 600), (1150, 366, 1420, 600), (1446, 366, 1700, 600))
+UM_MARKIZA = (826, 286, 1704, 334)  # markiza w pasy: x od–do, y góry i dołu (falbana pod spodem)
+UM_ROG = ((470, 170), (810, 236))  # narożniki fasad przy ulicy: x, góra muru
+UM_GLEBIA = 0.8  # jaka część drogi do punktu zbiegu widać ściany boczne ulicy
+
+
+def um_pas(y):
+    """Ulica w głąb na wysokości y (na ziemi): (x lewego krawężnika, x prawego krawężnika, szerokość pasa ruchu)."""
+    f = max(0.0, (y - UM_VP[1]) / (720 - UM_VP[1]))
+    return UM_VP[0] - 120 * f, UM_VP[0] + 120 * f, 120 * f
+
+
+@lru_cache(None)
+def um_niebo():
+    """Niebo złotej godziny (2600 × 980, od y −300 do 680 sceny): u góry brzoskwinia, przy horyzoncie jasne złoto, smugi chmur
+    i nisko słońce nad końcem ulicy (jedyne ciało niebieskie)."""
+    w, h = 2600, 980
+    a = np.zeros((h, w, 4), np.uint8)
+    k = np.clip(np.linspace(0, 1.4, h), 0, 1)[:, None]
+    for i, (c0, c1) in enumerate(zip((214, 128, 112), (252, 222, 166))):
+        a[..., i] = (c0 + (c1 - c0) * k ** 0.9).astype(np.uint8)
+    a[..., 3] = 255
+    im = Image.fromarray(a, "RGBA")
+    r = random.Random(1990)
+    sx, sy, sr = UM_SLONCE[0] + w / 2 - 640, UM_SLONCE[1] + 300, UM_SLONCE[2]
+    warstwy = [[("e", (x, y, 170, 10), (244, 170, 146, 170)), ("e", (x - 10, y + 5, 100, 7), (255, 214, 170, 150))]
+               for x, y in ((r.uniform(0, w), r.uniform(80, 560)) for _ in range(12))]  # smugi chmur, podświetlone od dołu
+    warstwy += [[("e", (sx, sy, sr * 3.2, sr * 3.2), (255, 236, 190, 45))], [("e", (sx, sy, sr * 2, sr * 2), (255, 238, 194, 70))],
+                [("e", (sx, sy, sr, sr), (255, 242, 200, 255))]]
+    for wars in warstwy:  # każda warstwa nakładana z przezroczystością (ImageDraw na RGBA podmienia piksele zamiast mieszać)
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        for _, (x, y, rx, ry), c in wars:
+            d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=c)
+        im = Image.alpha_composite(im, lay)
+    return Sprite(im, "um-niebo", rim=0, clean=False, pad=0, crop=False)
+
+
+UM_ULICA_X0, UM_ULICA_Y0 = 440, 150
+
+
+@lru_cache(None)
+def um_ulica():
+    """Ulica w głąb (400 × 600 od (440, 150) sceny): na końcu sylwetki dalekich domów w mgiełce, ściany boczne obu sklepów
+    uciekające do punktu zbiegu (rzędy okien), chodniki, fioletowoszary asfalt z żółtą przerywaną linią, przed rampą zebra."""
+    w, h = 400, 600
+    U = lambda x: x - UM_ULICA_X0  # noqa: E731
+    V = lambda y: y - UM_ULICA_Y0  # noqa: E731
+    vx, vy = UM_VP
+    g = UM_GLEBIA
+    (lx, lt), (px, pt) = UM_ROG
+    lfx, pfx = lx + (vx - lx) * g, px + (vx - px) * g
+    ltf, ptf = lt + (vy - lt) * g, pt + (vy - pt) * g
+    bf = UM_BAZA + (vy - UM_BAZA) * g
+    parts = []
+    r = random.Random(1992)
+    x = U(lfx - 10)
+    while x < U(pfx + 10):  # daleka zabudowa na końcu ulicy
+        bw = r.uniform(8, 18)
+        parts.append((rect(x, V(vy - r.uniform(14, 46)), x + bw, V(bf)), (190, 132, 130), dict(edge=1)))
+        x += bw + r.uniform(0, 3)
+    parts += [(poly([(U(lx), V(UM_BAZA)), (U(lfx), V(bf)), (U(pfx), V(bf)), (U(px), V(UM_BAZA)), (U(px), V(720)), (U(lx), V(720))]), _shade(UM_CHODNIK, 0.8), dict(edge=0)),
+              (poly([(U(lx - 16), V(lt)), (U(lx - 16), V(UM_BAZA)), (U(lfx), V(bf)), (U(lfx), V(ltf))]), _shade(UM_CEGLA, 0.72), dict(edge=1, shade=0.1)),
+              (poly([(U(px + 16), V(pt)), (U(px + 16), V(UM_BAZA)), (U(pfx), V(bf)), (U(pfx), V(ptf))]), _shade(UM_TYNK, 0.74), dict(edge=1, shade=0.1))]
+    a0, b0, _ = um_pas(720)
+    a1, b1, _ = um_pas(bf)
+    parts += [(poly([(U(a0), V(720)), (U(b0), V(720)), (U(b1), V(bf)), (U(a1), V(bf))]), UM_ASFALT, dict(edge=1, shade=0.06))]
+
+    def detale(d_, im):
+        d = ImageDraw.Draw(im)
+        for i in range(1, 9):  # okna na ścianach bocznych: pionowe paski zbiegające się do punktu zbiegu
+            f = (i / 9) ** 1.25 * g
+            for xc, top, c in ((lx, lt, (250, 206, 140)), (px, pt, (236, 214, 166))):
+                xx = xc + (vx - xc) * f
+                y0 = top + (vy - top) * f + 70 * (1 - f / g * 0.7)
+                y1 = UM_BAZA + (vy - UM_BAZA) * f - 60 * (1 - f / g * 0.7)
+                ww = 7 * (1 - f / g * 0.75)
+                if y1 > y0:
+                    d.rectangle([U(xx) - ww, V(y0), U(xx) + ww, V(y1)], fill=c + (255,))
+        for i in range(10):  # przerywana linia środkowa
+            f0, f1 = (i / 10) ** 1.7, ((i + 0.45) / 10) ** 1.7
+            y0, y1 = 720 - (720 - bf) * f0, 720 - (720 - bf) * f1
+            d.line([(U(vx), V(y0)), (U(vx), V(y1))], fill=(236, 196, 70, 255), width=max(1, int(7 * (1 - f0))))
+        for j in range(7):  # zebra: pasy wzdłuż ulicy, od krawężnika do krawężnika
+            for yy0, yy1 in ((646, 700),):
+                xa, xb, _ = um_pas(yy0)
+                xc, xd, _ = um_pas(yy1)
+                u0, u1 = (j + 0.2) / 7, (j + 0.7) / 7
+                d.polygon([(U(xa + (xb - xa) * u0), V(yy0)), (U(xa + (xb - xa) * u1), V(yy0)), (U(xc + (xd - xc) * u1), V(yy1)),
+                           (U(xc + (xd - xc) * u0), V(yy1))], fill=(240, 234, 222, 255))
+    return Sprite(stack_d(w, h, parts, seed=1993, detale=detale), "um-ulica", rim=0, clean=False, pad=0, crop=False)
+
+
+UM_L_Y0 = 40
+
+
+@lru_cache(None)
+def um_fasada_l():
+    """Salon meblowy (1030 × 720 od (−560, 40) sceny): czerwona cegła, kremowy gzyms, na dachu czerwona tablica
+    „FURNITURE MART”, dwie szerokie witryny z kanapami i metkami za szybą, otwór drzwi (wycięty), chodnik."""
+    X0, Y0 = UM_L[0], UM_L_Y0
+    w, h = UM_L[1] - X0, 760 - Y0
+    U = lambda x: x - X0  # noqa: E731
+    V = lambda y: y - Y0  # noqa: E731
+    parts = [(rect(0, V(UM_L_DACH), w, V(UM_BAZA)), UM_CEGLA, dict(edge=2, shade=0.1)),
+             (rect(U(-210), V(14 + Y0), U(420), V(UM_L_DACH - 14)), (246, 238, 220), dict(edge=2)),
+             (rect(U(-200), V(22 + Y0), U(410), V(UM_L_DACH - 22)), (178, 40, 44), dict(edge=1)),
+             _tekst("FURNITURE MART", 58, (U(105), V((Y0 + UM_L_DACH) / 2 + 2)), (250, 244, 228)),
+             (rect(U(-160), V(UM_L_DACH - 14), U(-148), V(UM_L_DACH)), (70, 60, 56)), (rect(U(360), V(UM_L_DACH - 14), U(372), V(UM_L_DACH)), (70, 60, 56)),
+             (rect(0, V(UM_L_DACH - 14), w, V(UM_L_DACH + 12)), (232, 214, 180), dict(edge=2)),
+             (rect(0, V(UM_BAZA), w, h), UM_CHODNIK, dict(edge=1, shade=0.08)), (rect(0, V(UM_BAZA), w, V(UM_BAZA + 6)), _shade(UM_CHODNIK, 0.8))]
+    for x0, y0, x1, y1 in UM_OKNA_L:
+        parts += [(rect(U(x0) - 10, V(y0) - 10, U(x1) + 10, V(y1) + 10), (232, 214, 180), dict(edge=2)),
+                  (rect(U(x0), V(y0), U(x1), V(y1)), (84, 70, 72), dict(edge=1))]
+        for i, xs in enumerate(range(x0 + 16, x1 - 110, 140)):  # kanapy za szybą z metkami
+            c = FM_KANAPY[(i + x0 // 7) % len(FM_KANAPY)]
+            parts += [(rect(U(xs), V(y1 - 100), U(xs + 120), V(y1 - 46)), c, dict(edge=1)), (rect(U(xs), V(y1 - 132), U(xs + 120), V(y1 - 96)), _shade(c, 0.86), dict(edge=1)),
+                      (rect(U(xs + 46), V(y1 - 166), U(xs + 78), V(y1 - 146)), (250, 246, 230), dict(edge=1))]
+    d0, e0, d1, e1 = UM_DRZWI_L
+    parts += [(rect(U(d0) - 14, V(e0) - 16, U(d1) + 14, V(e1)), (232, 214, 180), dict(edge=2))]
+
+    def detale(d_, im):
+        d = ImageDraw.Draw(im)
+        for y in range(V(UM_L_DACH + 24), V(UM_BAZA), 14):  # spoiny cegieł
+            d.line([(0, y), (w, y)], fill=_shade(UM_CEGLA, 0.8) + (110,), width=1)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lay)
+        for x0, y0, x1, y1 in UM_OKNA_L:  # odblask zachodu na szybach (warstwa mieszana, nie podmiana pikseli)
+            dl.polygon([(U(x0) + 60, V(y0)), (U(x0) + 120, V(y0)), (U(x0) + 50, V(y1)), (U(x0) - 10, V(y1))], fill=(255, 220, 160, 60))
+        im.alpha_composite(lay)
+    im = stack_d(w, h, parts, seed=1994, detale=detale)
+    a = np.asarray(im.getchannel("A")).copy()
+    a[V(e0):V(e1), U(d0):U(d1)] = 0
+    im.putalpha(Image.fromarray(a))
+    return Sprite(im, "um-fasada-l", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def um_drzwi_l():
+    """Skrzydło drzwi salonu (180 × 330, zawias z prawej): mosiężna rama, duża szyba (półprzezroczysta — przez nią widać
+    wnętrze i ludzi), poprzeczka-klamka."""
+    w, h = UM_DRZWI_L[2] - UM_DRZWI_L[0], UM_DRZWI_L[3] - UM_DRZWI_L[1]
+    im = stack(w, h, [(rect(0, 0, w, h), MOSIADZ, dict(edge=2)), (rect(16, h * 0.53 - 5, w - 16, h * 0.53 + 5), _shade(MOSIADZ, 0.78), dict(edge=1))], seed=1995)
+    a = np.asarray(im).copy()
+    a[14:h - 16, 14:w - 14] = (150, 170, 176, 96)  # szyba
+    a[int(h * 0.53) - 5:int(h * 0.53) + 5, 16:w - 16] = np.asarray(im)[int(h * 0.53) - 5:int(h * 0.53) + 5, 16:w - 16]
+    im = Image.fromarray(a, "RGBA")
+    ImageDraw.Draw(im).line([(30, h - 40), (w - 50, 30)], fill=(255, 240, 210, 120), width=8)
+    return Sprite(im, "um-drzwi-l", rim=1, clean=False, pad=0, crop=False)
+
+
+UM_P_Y0 = 150
+
+
+@lru_cache(None)
+def um_fasada_p():
+    """Sklep naprzeciwko (950 × 610 od (810, 150) sceny): kremowy tynk, attyka, morska markiza w białe pasy nad witrynami
+    i drzwiami, chodnik. Witryny ciemne (pusty lokal); światło w nich zapala scena."""
+    X0, Y0 = UM_P[0], UM_P_Y0
+    w, h = UM_P[1] - X0, 760 - Y0
+    U = lambda x: x - X0  # noqa: E731
+    V = lambda y: y - Y0  # noqa: E731
+    parts = [(rect(0, V(UM_P_DACH), w, V(UM_BAZA)), UM_TYNK, dict(edge=2, shade=0.08)),
+             (rect(0, V(UM_P_DACH - 12), w, V(UM_P_DACH + 12)), _shade(UM_TYNK, 0.84), dict(edge=2)),
+             (rect(0, V(UM_BAZA), w, h), UM_CHODNIK, dict(edge=1, shade=0.08)), (rect(0, V(UM_BAZA), w, V(UM_BAZA + 6)), _shade(UM_CHODNIK, 0.8))]
+    for x0, y0, x1, y1 in UM_OKNA_P:
+        parts += [(rect(U(x0) - 9, V(y0) - 9, U(x1) + 9, V(y1) + 9), _shade(UM_TYNK, 0.8), dict(edge=2)),
+                  (rect(U(x0), V(y0), U(x1), V(y1)), (70, 74, 84), dict(edge=1))]
+    d0, e0, d1, e1 = UM_DRZWI_P
+    parts += [(rect(U(d0) - 9, V(e0) - 9, U(d1) + 9, V(e1)), _shade(UM_TYNK, 0.8), dict(edge=2)),
+              (rect(U(d0), V(e0), U(d1), V(e1)), UM_MORSKI, dict(edge=1)), (rect(U(d0) + 16, V(e0) + 16, U(d1) - 16, V(e0) + 150), (84, 96, 104), dict(edge=1)),
+              (rect(U(d0) + 16, V(e0) + 200, U(d1) - 16, V(e1) - 24), _shade(UM_MORSKI, 0.84), dict(edge=1)), (ell(U(d1) - 18, V((e0 + e1) / 2 + 10), 7, 7), MOSIADZ)]
+    mx0, my0, mx1, my1 = UM_MARKIZA
+    n = int((mx1 - mx0) // 54)
+    sz = (mx1 - mx0) / n
+    for i in range(n):  # markiza w pasy
+        x0 = U(mx0) + i * sz
+        parts.append((poly([(x0, V(my0)), (x0 + sz, V(my0)), (x0 + sz + 4, V(my1)), (x0 + 4, V(my1))]), UM_MORSKI if i % 2 == 0 else (246, 242, 232), dict(edge=1)))
+    for i in range(2 * n):  # falbana markizy
+        x0 = U(mx0) + i * sz / 2
+        parts.append((ell(x0 + sz / 4 + 4, V(my1), sz / 4, 9), UM_MORSKI if (i // 2) % 2 == 0 else (246, 242, 232), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=1996), "um-fasada-p", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def um_szyld_mrsb():
+    """Szyld „MRS. B'S” (340 × 360): biała tablica z czerwonymi literami w czerwonej ramie z żarówkami, na dwóch stalowych
+    słupkach (dół słupków — spód arkusza, chowa się za attyką)."""
+    w, h = 340, 360
+    parts = [(rect(62, 118, 76, h), (92, 96, 100), dict(edge=1)), (rect(264, 118, 278, h), (92, 96, 100), dict(edge=1)),
+             (rect(0, 0, w, 126), (196, 40, 44), dict(edge=2)), (rect(12, 12, w - 12, 114), (250, 246, 236), dict(edge=1)),
+             _tekst("MRS. B'S", 64, (w / 2, 64), (196, 40, 44))]
+    im = stack(w, h, parts, seed=1997)
+    d = ImageDraw.Draw(im)
+    for x in range(14, w - 8, 22):
+        for y in (6, 120):
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(255, 238, 160, 255))
+    return Sprite(im, "um-szyld-mrsb", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def um_szyld_1937():
+    """Wiszący szyld salonu (150 × 90): kremowa tablica w ciemnej ramie, „SINCE 1937”, u góry dwa uszka na łańcuszki
+    (w 24 i 126 px)."""
+    w, h = 150, 90
+    parts = [(rect(0, 10, w, h), (58, 44, 40), dict(edge=2)), (rect(8, 18, w - 8, h - 8), (244, 232, 206), dict(edge=1)),
+             _tekst("SINCE", 18, (w / 2, 36), (178, 40, 44)), _tekst("1937", 28, (w / 2, 62), (58, 44, 40)),
+             (ell(24, 8, 6, 6), (58, 44, 40)), (ell(w - 24, 8, 6, 6), (58, 44, 40))]
+    return Sprite(stack(w, h, parts, seed=1998), "um-szyld-1937", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def um_kartka():
+    """Kartka „FOR RENT” w pustej witrynie (120 × 70)."""
+    w, h = 120, 70
+    parts = [(rect(0, 0, w, h), (246, 240, 222), dict(kind="gladki", edge=1)), _tekst("FOR", 20, (w / 2, 22), (180, 40, 40)),
+             _tekst("RENT", 26, (w / 2, 48), (180, 40, 40))]
+    return Sprite(stack(w, h, parts, seed=2003), "um-kartka", rim=1, clean=False, pad=0, crop=False)
+
+
+UM_AUTA = ((150, 40, 44), (226, 222, 210), (60, 84, 120), (120, 124, 120))
+
+
+@lru_cache(None)
+def um_auto(v=0, przod=False):
+    """Auto z końca lat 80. od tyłu albo od przodu (120 × 86): kanciaste nadwozie, szyba, światła (tył — czerwone,
+    przód — żółte reflektory i chromowany grill), tablica, opony."""
+    c = UM_AUTA[v % 4]
+    w, h = 120, 86
+    parts = [(rect(6, 74, 28, 86), (30, 28, 30)), (rect(92, 74, 114, 86), (30, 28, 30)),
+             (poly([(22, 8), (98, 8), (106, 34), (14, 34)]), _shade(c, 0.86), dict(edge=2)), (poly([(28, 12), (92, 12), (98, 32), (22, 32)]), (70, 80, 96), dict(edge=1)),
+             (rect(2, 32, 118, 76), c, dict(edge=2, shade=0.1)), (rect(2, 66, 118, 76), (60, 60, 64), dict(edge=1))]
+    if przod:
+        parts += [(rect(8, 42, 30, 56), (255, 236, 160), dict(edge=1)), (rect(90, 42, 112, 56), (255, 236, 160), dict(edge=1)),
+                  (rect(36, 42, 84, 58), (196, 196, 200), dict(edge=1)), (rect(48, 60, 72, 68), (240, 236, 220), dict(edge=1))]
+    else:
+        parts += [(rect(6, 42, 30, 54), (220, 50, 40), dict(edge=1)), (rect(90, 42, 114, 54), (220, 50, 40), dict(edge=1)),
+                  (rect(46, 50, 74, 62), (240, 236, 220), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=1999 + v + 10 * przod), f"um-auto-{v}-{int(przod)}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def czek_b():
+    """Czek (90 × 40): jasnozielony papier, linie, kwota w ramce, podpis."""
+    w, h = 90, 40
+    im = stack(w, h, [(rect(0, 0, w, h), (214, 232, 206), dict(kind="gladki", edge=1)), (rect(56, 8, 84, 18), (246, 250, 240), dict(edge=1))], seed=2001)
+    d = ImageDraw.Draw(im)
+    for y in (14, 24):
+        d.line([(6, y), (50, y)], fill=(90, 110, 90, 255), width=1)
+    d.line([(40, 33), (50, 28), (58, 34), (70, 28), (84, 32)], fill=(40, 50, 110, 255), width=2)
+    return Sprite(im, "czek-b", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ksiazeczka_czekowa():
+    """Książeczka czekowa (96 × 50), otwarta: ciemnozielona okładka, na niej blok jasnozielonych czeków."""
+    w, h = 96, 50
+    parts = [(rect(0, 4, w, h), (34, 66, 50), dict(edge=2)), (rect(6, 0, w - 6, h - 8), (214, 232, 206), dict(kind="gladki", edge=1)),
+             (rect(10, 30, w - 10, 33), (120, 140, 120))]
+    return Sprite(stack(w, h, parts, seed=2002), "ksiazeczka-czekowa", rim=1, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # wnukowie pani B, 1989: starszy w granatowym garniturze z wąsem, młodszy w szarym, w okularach
+    "wb_wnuk89a": dict(fryzura="krotkie", wlosy=(70, 52, 40), wasy=True, stroj="garnitur", gora=(46, 56, 96), dol=(46, 56, 96),
+                       koszula=(236, 236, 230), krawat=(170, 40, 48), krawat_szeroki=(170, 40, 48), buty=(36, 30, 28), szer=1.02, ziarno="wnuk89a"),
+    "wb_wnuk89b": dict(fryzura="zaczesane", wlosy=(120, 86, 54), okulary=True, stroj="garnitur", gora=(130, 130, 136), dol=(130, 130, 136),
+                       koszula=(226, 232, 244), krawat=(46, 96, 70), krawat_szeroki=(46, 96, 70), buty=(50, 36, 28), szer=0.98, ziarno="wnuk89b"),
+})
