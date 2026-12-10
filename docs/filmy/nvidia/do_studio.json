@@ -25,5 +25,100 @@
     "docs/filmy/nvidia/ujecia/ksiega.py"
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T13:31",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 1,
+   "summary": "Akt I od nowa w szybkiej pracowni: 19 ujęć (13–31) w 7 miejscach (dennys93, sequoia93, lab95, sklep, biuro96, likwidacja96, sega) — dennys_trojka, dennys_nazwa, dennys_wyjscie, valentine_tel, valentine_pitch, valentine_grozba, nv1_porty, nv1_kwadraty, nv1_mlot, nv1_polki, zwolnienia_96, tokio_wejscie, tokio_spowiedz, tokio_ratunek, ikos_sejf, ikos_wyscig, riva_premiera, riva_przychod, riva_zegar; przy okazji sega_sprzedaz (Akt II, ta sama sala)",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika i skilla, poziom filmu o Buffecie, dużo szybciej. Każde ujęcie w umeblowanym miejscu z paletą (PLAN_MIEJSC); przyczyna i skutek widoczne na każde słowo klucz; nowe lalki: sprzedawca, inżynierka, likwidator, urzędnik Segi; nowe klocki: szafa emulatora, schemat, blacha falista. aktor.siega: wyprzedzenie i przestrzał nie wyciągają ręki poza ramię. Czeki bez kwot tam, gdzie źródła ich nie potwierdzają (KARTA §2a); $5 MILLION Segi i $15M ze sprzedaży — Tae Kim, The Nvidia Way.\n\nWynik kontroli: kontrola_ukladu 0 błędów (wszystkie przebudowane ujęcia, w tym Akt I co 2.–3. klatkę); kontrola_ciaglosci Aktu I 0 na cięciach i w ujęciach (stary hinton_cytat czeka na nips09); kontrola_ksiegi 0/0/0 we wszystkich jednostkach; kontrola_rytmu 0 uwag; kontrola_scenografii: 31 dekoracji, w oknie 2 min min. 8, najdłużej jedna 20,9 s (sega)",
+   "files": [
+    "output/nvidia/miejsca/dennys93.py",
+    "output/nvidia/miejsca/sequoia93.py",
+    "output/nvidia/miejsca/lab95.py",
+    "output/nvidia/miejsca/sklep.py",
+    "output/nvidia/miejsca/biuro96.py",
+    "output/nvidia/miejsca/likwidacja96.py",
+    "output/nvidia/miejsca/sega.py",
+    "output/nvidia/miejsca/hq12.py",
+    "output/nvidia/miejsca/wspolne.py",
+    "output/nvidia/zestaw_nv.py",
+    "output/nvidia/efekty.py",
+    "output/pracownia/klocki.py",
+    "output/pracownia/aktor.py",
+    "docs/filmy/nvidia/ujecia/dane.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T13:31",
+  "wyslane": null,
+  "act": "act_01",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt I przebudowany w całości (19 ujęć, 7 miejsc). Arkusze klatek obejrzane po każdym miejscu: twarze odsłonięte, rzeczy w dłoniach i na meblach, napisy czytelne (RIVA 128 w dwóch wierszach, DIRECTX 36 pt, kwit $5M → $15M ze strzałką rysowaną). Sceny poważne (zwolnienia_96, tokio_*) bez gagów, ciemniejsze światło. Do oceny reżysera: rytm Tokio (spowiedź 8,7 s w zbliżeniu), gaszenie hali w ikos_sejf (świecą tylko diody), ukłon Jensena z czekiem.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
  }
 ]
