@@ -315,10 +315,10 @@ AKTY = [
                  "0,0 s kawiarnia (kawowy brąz, czarna tablica z menu kredą, okno na letnią ulicę, miedziane lampy, zawieszka „JULY 2008”): troje klientów siedzi przy okrągłych stolikach i pisze na laptopach, z kubków unosi się para; na „solder” spody laptopów czerwienieją; 4,0 s na „sparked” z laptopów sypią się iskry i bucha dym, klienci odskakują z rękami w górze, kamera szarpie; 5,2 s na „failures” ekrany gasną z czerwonym X, klientka wstaje, student odgania dym.",
                  'Lektor EN: "In July 2008, defective solder inside laptop chips sparked mass hardware failures."'),
                 ("bump_sec", "D", "naj", None,
-                 "0,0 s detal na biurku parkietu maklerskiego (w tle rozmyte czerwone ekrany): wydruk „FORM 10-Q · NVIDIA CORP.” z linijką LAPTOP REPAIRS; 4,4 s na „million” czerwony stempel −$196 MILLION uderza w papier, kamera szarpie; 5,9 s na „broken laptops” czerwony marker podkreśla LAPTOP REPAIRS.",
+                 "0,0 s detal na biurku parkietu maklerskiego (w tle rozmyte czerwone ekrany i pasek notowań): z drukarki wysuwa się wydruk „FORM 10-Q · NVIDIA CORP.”, linijka po linijce, aż do LAPTOP REPAIRS … $ ???; 4,4 s na „million” z góry spada pieczątka i odbija czerwony stempel −$196 MILLION, kamera szarpie; 5,9 s na „broken laptops” czerwony marker podkreśla LAPTOP REPAIRS, potem obrysowuje odcisk stempla.",
                  'Lektor EN: "SEC filings revealed a brutal $196 million charge to fix broken laptops."'),
                 ("krach_80", "PP", "odj", None,
-                 "0,0 s scena poważna bez gagów: ten sam parkiet maklerski (granat garniturów, czerwień spadków), wielka tablica z wykresem NVDA; 2,1 s na „crash hit” tablica czerwienieje; 4,0 s na „lost” linia NVDA spada stromo i na „eighty percent” zapala się −80%; maklerzy nieruchomieją, jeden zdejmuje okulary; kamera powoli odjeżdża.",
+                 "0,0 s scena poważna bez gagów: ten sam parkiet maklerski (granat ścian i garniturów, na prawym biurku wydruk 10-Q ze stemplem −$196 MILLION), wielka tablica NASDAQ · NVDA z zielonym wykresem; makler w żółtej marynarce pokazuje tablicę, analityk czyta raport; 2,1 s na „crash hit” tablica i pasek notowań czerwienieją; 4,0 s na „lost” linia NVDA spada stromo do listopada 2008 i na „eighty percent” zapala się −80%; maklerzy nieruchomieją, makler łapie się za potylicę, analityk w okularach powoli je zdejmuje; 6,8 s na tablicy 52-WEEK LOW; kamera powoli odjeżdża.",
                  'Lektor EN: "Then the 2008 crash hit, and Nvidia\'s stock lost over 80% in a year."'),
                 ("wallstreet_bunt", "PP", "szarp", None,
                  "0,0 s sala zarządu NVIDII (ciemne drewno, deszcz za oknem, zegar 30 DAYS na ścianie): Jensen u szczytu długiego stołu; z lewej wchodzi trzech analityków w garniturach; 1,8 s na „money pit” pierwszy wskazuje Jensena; 2,9 s na „wanted it gone” unoszą czerwone tabliczki KILL CUDA!, kamera szarpie.",
@@ -486,6 +486,7 @@ CIAGLOSC_UJEC = {
 # Przemiana stroju / wieku / wyrazu twarzy (Wytyczne 1.35)
 PRZEMIANY = {
     "tatuaz_placz": [("jensen", "jensen_o")],
+    "krach_80": [("analityk2", "analityk2_bez")],  # zdejmuje okulary po −80% (okulary osobnym wycinkiem w dłoni)
 }
 WEJSCIA_W_UJECIU = {
     "valentine_pitch": ["jensen_mlody"],
@@ -493,7 +494,7 @@ WEJSCIA_W_UJECIU = {
     "ikos_sejf": ["jensen_mlody"],
     "dfx_krol": ["jensen_mlody"],
     "buck_rekrutacja": ["jensen"],
-    "wallstreet_bunt": ["an_0", "an_1", "an_2"],
+    "wallstreet_bunt": ["analityk1", "analityk2", "analityk3"],
     "hinton_studenci": ["alex", "ilya"],
     "alex_prad": ["tata"],
     "dgx_niesie": ["jensen"],
@@ -504,7 +505,8 @@ WEJSCIA_NA_CIECIU = {
     "nv1_kwadraty": ["malachowsky"],  # stał przy tablicy poza kadrem detalu karty; panorama go odsłania
     "dally_cytat": ["dally"],
     "buck_rekrutacja": ["jensen"],
-    "wallstreet_bunt": ["an_0", "an_1", "an_2"],
+    "krach_80": ["makler", "analityk1", "analityk2", "analityk3"],  # stali na parkiecie poza kadrem detalu drukarki (bump_sec)
+    "wallstreet_bunt": ["analityk1", "analityk2", "analityk3"],
     "samotny_cuda": [],
     "dgx_ilya": ["ilya"],
     "alex_prad": ["tata"],

@@ -192,8 +192,10 @@ def generuj():
                 if k == "tokio_ratunek":
                     _add(buf, _paper(0.25, seed=137), a + sl("tokio_ratunek", "five"), pan=0.15, gain=0.14)
                     _add(buf, _chime((392, 493.88, 587.33), 1.1), a + sl("tokio_ratunek", "lifeline"), gain=0.18)
-            elif k == "krach_80":
-                _add(buf, _boom(0.65, 88, 28), a + 0.5, gain=0.32)
+            elif k == "krach_80":  # wallstreet08: głuchy cios na „crash hit”, niski pomruk spadku na „lost”, cios na „eighty”
+                _add(buf, _boom(0.65, 88, 28), a + sl("krach_80", "crash"), gain=0.32)
+                _add(buf, _whoosh(0.8, up=False), a + sl("krach_80", "lost"), pan=0.0, gain=0.16)
+                _add(buf, _boom(0.8, 70, 24), a + sl("krach_80", "eighty"), gain=0.34)
             elif k == "samotny_cuda":
                 _add(buf, _paper(0.28, seed=150), a + 0.3, pan=-0.4, gain=0.12)
             continue
@@ -377,10 +379,17 @@ def generuj():
             for f_i, pan_ in enumerate((-0.55, 0.05, 0.6)):
                 _add(buf, _whoosh(0.3, up=False), a + t_fa + 0.08 * f_i, pan=pan_, gain=0.12)
             _add(buf, _paper(0.3, seed=611), a + t_fa + 0.15, pan=0.05, gain=0.16)
-        elif k == "bump_sec":
-            t_196 = sl("bump_sec", "196")
-            _add(buf, _stamp(0.35), a + t_196, gain=0.52)
-            _add(buf, _boom(0.45, 95, 32), a + t_196, gain=0.38)
+        elif k == "bump_sec":  # wallstreet08: drukarka wysuwa 10-Q, stempel −$196 MILLION na „million”, marker skrzypi na „broken”
+            _add(buf, _fan(2.0, f0=240.0), a + 0.2, pan=0.3, gain=0.07)
+            t_m = sl("bump_sec", "million")
+            _add(buf, _whoosh(0.3, up=False), a + t_m - 0.3, pan=0.2, gain=0.18)
+            _add(buf, _stamp(0.35), a + t_m, gain=0.52)
+            _add(buf, _boom(0.45, 95, 32), a + t_m, gain=0.38)
+            t_b = sl("bump_sec", "broken")
+            for m_i in range(6):
+                _add(buf, _tick(0.03, 3100 + 200 * (m_i % 2)), a + t_b + 0.08 * m_i, pan=0.2, gain=0.06)
+            for m_i in range(10):
+                _add(buf, _tick(0.03, 3000 + 150 * (m_i % 3)), a + t_b + 1.4 + 0.08 * m_i, pan=0.2, gain=0.05)
         elif k == "wallstreet_bunt":
             for stp in range(3):
                 _add(buf, _stamp(0.2), a + 0.3 + stp * 0.35, pan=-0.3 + stp * 0.2, gain=0.28)

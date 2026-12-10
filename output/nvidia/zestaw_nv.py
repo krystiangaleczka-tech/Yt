@@ -282,6 +282,7 @@ LALKI = {
 }
 # Warianty z zaskoczoną buzią „O” (wytyczne 1.20 — zero zmiany lalki na inną, tylko ten sam ziarno_spec!)
 LALKI["kelnerka_o"] = dict(LALKI["kelnerka"], usta="o")
+LALKI["analityk2_bez"] = dict(LALKI["analityk2"], okulary=False)  # wallstreet08: zdjął okulary (krach_80), okulary osobnym wycinkiem
 LALKI["dfx_krol_bez"] = dict(LALKI["dfx_krol"], korona=False)  # targi99: korona osobnym wycinkiem (przekrzywia się i spada)
 LALKI["tata_o"] = dict(LALKI["tata"], usta="o")
 LALKI["jensen_o"] = dict(LALKI["jensen"], usta="o")
