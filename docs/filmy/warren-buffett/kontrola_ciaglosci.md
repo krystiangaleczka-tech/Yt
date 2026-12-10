@@ -328,6 +328,12 @@ Błędów: 0.
 - wyjście: chłopiec i siwy pies znikają za prawą kulisą, Warren z gazetą
 - OK
 
+## 65. pani_b — skok: data „Omaha, 1983”; wózek pani B wjeżdża z lewej
+
+- wejście: hala z kanapami, klienci
+- wyjście: Warren rozprostowuje palce, pani B na wózku
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

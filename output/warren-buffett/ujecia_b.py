@@ -1212,3 +1212,138 @@ def s_post(st, w, t, T):
                   anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
         podpis(w, t, "woof.", 905, 548, t_gag - 0.3, 1.15)  # nad drogą psa (plan tabliczki bliżej niż pies), póki on biegnie
     koniec(st, w, t, extra=PO_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: sklep meblowy pani B, Omaha 1983 (pani_b)
+from scena import FM_ALEJKA_Y, FM_K1_W, FM_K2_W, FM_K2_Y, FM_PODLOGA, P_FM_ALEJKA, P_FM_K1, P_FM_K2, fm_sc, fm_siedzisko  # noqa: E402
+from ujecia_a import nb_uderzenie, oczy_drzemka, palce_wachlarz, usmiech_krzywy, usta_otwarte  # noqa: E402
+
+FM_SWIATLO = (1.0, 0.97, 0.92)
+FM_W_X = 724  # Warren staje przed nosem wózka
+FM_B_X = 560  # środek wózka pani B po zatrzymaniu
+FM_WOZ_W = 200  # szerokość wózka w świecie
+FM_B_H = 240  # pani B (drobna) — wysokość lalki stojącej
+FM_KL = (300, 270)  # klientka na rdzawej kanapie bliższego rzędu: x, h
+FM_KT = (815, 171)  # klient na winnej kanapie dalszego rzędu: x, h
+FM_SP_X = 960  # sprzedawca z metką przy kanapie bliższego rzędu
+FM_UCISK = (632, 548)  # uścisk dłoni nad nosem wózka
+
+
+def fm_wozek_pkt(u, v, cx, y, w, flip=1):
+    """Punkt arkusza wózka (u, v) w świecie: cx — środek arkusza, y — podłoga pod kołami, w — szerokość."""
+    s = w / J.FM_WOZ[0]
+    return cx + (u - J.FM_WOZ[0] / 2) * s * flip, y - (J.FM_WOZ[1] - v) * s
+
+
+def fm_wozek(st, t, nazwa, cx, y, w, p, flip=1, droga=0.0):
+    """Wózek elektryczny pani B bokiem; kółka obracają się z przejechaną drogą (px)."""
+    s = w / J.FM_WOZ[0]
+    u = K.uk(st, t)
+    u.put(nazwa, J.wozek_b(), cx, y, p, "pojazd", w=w, anchor=(0.5, 1.0), sx=flip, shadow=(3, 4, 6, 0.3))
+    for (ku, kv, r) in J.FM_WOZ_KOLA:
+        kx, ky = fm_wozek_pkt(ku, kv, cx, y, w, flip)
+        st.put(J.kolo_wozka(), kx, ky, p + 0.0004, w=2 * r * s, anchor=(0.5, 0.5), rot=math.degrees(droga / (r * s)) * flip, shadow=None)
+
+
+def pani_b_na_wozku(st, t, cx, y, w, h, p, flip=1, droga=0.0, lean=0.0, przod=None, tyl=None, rzad_nazwa="wózek pani B"):
+    """Pani B siedzi na wózku: wózek, a przed nim lalka (biodro na siedzisku, stopy na podeście, ręce na kierownicy)."""
+    pr_ = rzad(st, t, rzad_nazwa, p)
+    fm_wozek(st, t, "wózek pani B", cx, y, w, K.uk(st, t).p(pr_) - 0.001, flip, droga)
+    sx, sy = fm_wozek_pkt(*J.FM_WOZ_SIEDZ, cx, y, w, flip)
+    nogi = fm_wozek_pkt(*J.FM_WOZ_STOPY, cx, y, w, flip)[1]
+    kier = fm_wozek_pkt(*J.FM_WOZ_KIER, cx, y, w, flip)
+    przod = przod or (lambda s_: w_zasiegu(s_, kier))
+    tyl = tyl or (lambda s_: w_zasiegu(s_, (kier[0] - 6 * flip, kier[1] + 2), "tyl"))
+    s = K.lalka(st, t, "pani B", "wb_blumkin83", sx + 4 * flip, h, rzad=pr_, y=K.y_siedzi("wb_blumkin83", h, sy), siedzi=True, nogi=nogi,
+                flip=flip, wejscie=False, lean=lean, przod=przod, tyl=tyl)
+    return s, kier
+
+
+def s_pani_b(st, w, t, T):
+    """ZWROT · pani B · Skok (drukarnia 1973 → Omaha 1983): od 1. klatki tylną alejką między rzędami kanap przemyka z lewej
+    czerwony wózek pani B (łącznik), klientka i klient podskakują na kanapach, sprawdzając sprężyny, sprzedawca macha metką;
+    baner „SALE” i metki kołyszą się pod sufitem · »nineteen« zawieszka „Omaha, 1983” · »bought« CIĘCIE: z prawej wchodzi
+    Warren — mija sprzedawcę, który wyciąga za nim metkę · »Rose« z lewej wjeżdża pani B na wózku, hamuje tuż przed nim
+    (Warren odskakuje, klientka przestaje podskakiwać), podpis „Rose Blumkin, »Mrs. B«” · »on a« Warren podaje rękę ·
+    »handshake« CIĘCIE (bliżej): uścisk nad nosem wózka — tym razem to ona miażdży mu palce, trzy potrząśnięcia, ona się
+    uśmiecha, on mruży oczy · po kwestii GAG: Warren unosi dłoń — palce rozkładają się jak wachlarz i drżą, drugi raz
+    w życiu (pierwszy: „umowa”, 1964)."""
+    k = "pani_b"
+    t_19, t_bo, t_ro, t_on, t_ha = sl(k, "nineteen"), sl(k, "bought"), sl(k, "rose"), sl(k, "on"), sl(k, "handshake")
+    plany(st, t, k, (None, 640, 470, lambda t_: 1.28 + 0.1 * ease(pr(t_, 0.0, 2.5))), (t_bo, 640, 480, 1.5), (t_ha, 660, 520, 2.4))
+    fm_sc(st, t, w)
+    podpis(w, t, "Omaha, 1983", 400, 240, t_19, 2.4)
+    t_stop = t_ro + 0.45  # wózek staje przed Warrenem
+    t_puszcza = t_ha + 0.55  # koniec uścisku
+    t_wach = t_puszcza + 0.15
+    podpis(w, t, 'Rose Blumkin, "Mrs. B"', 470, 330, t_ro + 0.2, 1.7)
+
+    # tylna alejka: pani B przemyka z lewej w 1. sekundzie (łącznik skoku)
+    if t < 1.25:
+        xf = lerp(420, 1560, pr(t, 0.0, 1.25))
+        sf = FM_WOZ_W * 0.7
+        pani_b_na_wozku(st, t, xf, FM_ALEJKA_Y, sf, FM_B_H * 0.7, P_FM_ALEJKA, droga=xf - 420, lean=6, rzad_nazwa="tylna alejka")
+
+    # klienci podskakują na kanapach (sprawdzają sprężyny); klientka przestaje, kiedy przejeżdża pani B
+    stop_kl = ease(pr(t, t_ro + 0.1, 0.2))
+    x, h = FM_KL
+    _, ys = fm_siedzisko(x, STOPY, FM_K1_W)
+    skl = K.lalka(st, t, "klientka", "wb_klientka83", x, h, rzad=rzad(st, t, "na kanapie", P_FM_K1 + 0.002), y=K.y_siedzi("wb_klientka83", h, ys),
+                  siedzi=True, nogi=STOPY, flip=1, wejscie=False, lift=9 * abs(math.sin(t * 6.5)) * (1 - stop_kl), przod=25, tyl=12)
+    brwi(st, skl, t, stop_kl)
+    x, h = FM_KT
+    _, ys = fm_siedzisko(x, FM_K2_Y, FM_K2_W)
+    K.lalka(st, t, "klient", "wb_klient83", x, h, rzad=rzad(st, t, "na dalszej kanapie", P_FM_K2 + 0.002), y=K.y_siedzi("wb_klient83", h, ys),
+            siedzi=True, nogi=FM_K2_Y, flip=-1, wejscie=False, lift=6 * abs(math.sin(t * 5.7 + 1.0)) * (1 - stop_kl), przod=30, tyl=10)
+
+    # Warren: wchodzi z prawej, odskakuje przed wózkiem, podaje rękę, miażdżone palce, wachlarz
+    xw = lerp(1200, FM_W_X, ease(pr(t, t_bo - 0.1, 1.1)))
+    idzie = t_bo - 0.1 < t < t_bo + 0.95
+    siega = ease(pr(t, t_on, 0.45)) * (1 - ease(pr(t, t_puszcza, 0.12)))
+    do_twarzy = ease(pr(t, t_puszcza, 0.2))
+    pompa = (t_ha <= t < t_puszcza) * math.sin((t - t_ha) / (t_puszcza - t_ha) * 3 * 2 * math.pi)
+    miazdzy = _plateau(t, t_ha + 0.1, t_puszcza - t_ha - 0.1, 0.08)
+    ucisk = (FM_UCISK[0] + 3 * pompa, FM_UCISK[1] + 9 * pompa)
+    odskok = _bump(t, t_stop + 0.05, 0.25)
+
+    # sprzedawca: macha metką; wyciąga ją za Warrenem, który go minął; unosi brwi, kiedy wjeżdża pani B
+    podsuwa = _plateau(t, t_bo + 0.6, 0.6, 0.2)  # Warren już go minął: sprzedawca wyciąga metkę za nim
+
+    def sp_przod(s_):
+        c = (s_["x"] - lerp(70, 100, podsuwa) + 14 * math.sin(t * 9) * (1 - podsuwa), lerp(STOPY - 236 + 10 * math.cos(t * 9), STOPY - 224, podsuwa))
+        return w_zasiegu(s_, nie_przy_barku(s_, c))
+    ssp = K.lalka(st, t, "sprzedawca", "wb_sprzedawca83", FM_SP_X, 296, rzad=rzad(st, t, "przy kanapie", P.lalki - 0.006),
+                  flip=-1, wejscie=False, przod=sp_przod, tyl=6, lean=4 * _bump(t, t_stop, 0.3) - 6 * podsuwa)
+    rzecz(st, t, "metka", J.metka_fm("$299"), ssp, 30, chwyt=(0.12, 0.5), napis=True)
+    brwi(st, ssp, t, _plateau(t, t_ro + 0.2, 1.4, 0.2))
+
+    def w_przod(s_):
+        c = spocz_dloni(s_, 8)
+        c = (lerp(c[0], ucisk[0], siega), lerp(c[1], ucisk[1], siega))
+        twarz = s_["punkt"](250, 150)
+        c = (lerp(c[0], twarz[0], do_twarzy), lerp(c[1], twarz[1], do_twarzy))
+        return w_zasiegu(s_, c)
+    sw = K.lalka(st, t, "Warren", "wb_warren4", xw, 300, flip=-1, wejscie=False, hop=7 * idzie, sink=0.03 * miazdzy,
+                 lean=(-3 if idzie else 0) + 8 * odskok - 12 * siega + 3 * do_twarzy, przod=w_przod, tyl=4)
+    if miazdzy > 0.3:
+        oczy_drzemka(st, sw)
+        usta_otwarte(st, sw, 0.5 * miazdzy)
+    brwi(st, sw, t, max(odskok, _plateau(t, t_wach, 1.2, 0.12)))
+    palce_wachlarz(st, sw, back(clamp(pr(t, t_wach, 0.3)), 1.6), drzy=1 - pr(t, t_wach + 0.3, 0.9), t=t)
+    mrug(st, sw, t, t_bo + 1.3)
+
+    # pani B: wjeżdża z lewej, hamuje z przestrzałem, puszcza kierownicę i ściska mu dłoń
+    if t >= t_ro - 0.15:
+        xb = lerp(-200, FM_B_X, back(clamp(pr(t, t_ro - 0.15, 0.75)), 1.3))
+        reka = ease(pr(t, t_on + 0.15, 0.5)) * (1 - ease(pr(t, t_puszcza + 0.1, 0.3)))
+
+        def b_przod(s_):
+            kier = fm_wozek_pkt(*J.FM_WOZ_KIER, xb, FM_PODLOGA, FM_WOZ_W)
+            return w_zasiegu(s_, (lerp(kier[0], ucisk[0], reka), lerp(kier[1], ucisk[1], reka)))
+        sb, _ = pani_b_na_wozku(st, t, xb, FM_PODLOGA, FM_WOZ_W, FM_B_H, P.lalki + 0.004, droga=xb + 200,
+                                lean=10 * _bump(t, t_stop, 0.2) + 6 * reka + 2 * pompa, przod=b_przod)
+        usmiech_krzywy(st, sb, _plateau(t, t_ha, 1.6, 0.15))
+        mrug(st, sb, t, t_stop + 0.5)
+        if t_ha + 0.1 <= t < t_puszcza:
+            nb_uderzenie(st, ucisk[0], ucisk[1], P.lalki + 0.01, t, t_ha + 0.12, dl=0.3, r=26)
+    koniec(st, w, t, extra=FM_SWIATLO)

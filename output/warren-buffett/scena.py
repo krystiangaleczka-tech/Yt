@@ -3413,3 +3413,39 @@ def po_sc(st, t, w, stos0=8, zabrane=0, druk=True):
                 y = lerp(y0, po_stos_y(n_) + 1, f * f) - 14 * math.sin(math.pi * f)
                 st.put(J.gazeta_zlozona(), x, y, P_PO_STOS + 0.0012, w=J.PO_GAZ[0], sy=0.8, rot=-10 * (1 - f), anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
     rampa_b(st, xs=(CX, CX + 1200))
+
+
+# ---------- sklep meblowy pani B w Omaha, 1983 (pani_b) ----------
+
+P_FM = P.lalki - 0.09  # tło hali
+P_FM_BANER = P.lalki - 0.075  # baner i metki pod sufitem
+P_FM_K2 = P.lalki - 0.05  # dalszy rząd kanap
+P_FM_ALEJKA = P.lalki - 0.035  # tylna alejka między rzędami
+P_FM_K1 = P.lalki - 0.015  # bliższy rząd kanap
+FM_K2_Y, FM_K2_W = 572, 190
+FM_K1_W = 300
+FM_ALEJKA_Y = 612
+FM_PODLOGA = 668  # podłoga przejazdu wózka nad rampą (rampa zasłania ok. 30 px nad STOPY)
+FM_RZAD2 = ((-150, 3), (130, 4), (420, 1), (860, 5), (1110, 2), (1380, 0))  # dalszy rząd: x, barwa (środkiem przejście 515–765)
+FM_RZAD1 = ((-160, 4), (300, 0), (1060, 2), (1400, 3))  # bliższy rząd: x, barwa (środkiem przejście 450–910)
+
+
+def fm_siedzisko(x, y_podlogi, w):
+    """Górna krawędź siedziska kanapy (x, y) o szerokości w stojącej na y_podlogi."""
+    return x, y_podlogi - (J.FM_KAN[1] - J.FM_KAN[2]) * w / J.FM_KAN[0]
+
+
+def fm_sc(st, t, w):
+    """Hala sklepu meblowego pani B w Omaha, 1983 (księga: „sklep_b”; paleta: brzoskwiniowa daleka ściana, kremowy sufit
+    z panelami w kratce, turkusowa wykładzina, kanapy rdza/złoto/awokado/brąz/krem/wino): tło z rzędami kanap po horyzont,
+    dwa rzędy kanap-wycinków (dalszy i bliższy, środkiem przejście), pod sufitem baner „SALE” i dwie metki na nitkach,
+    kołyszą się od 1. klatki."""
+    st.put(J.fm_tlo(), J.FM_X0, J.FM_Y0, P_FM, w=2600, anchor=(0.0, 0.0), shadow=None)
+    J.hang(st, J.baner_fm("SALE"), 640, 266, P_FM_BANER, 1.0, t, 1852, h=66, sway=0.8, strings=(0.12, 0.88), shadow=(3, 4, 6, 0.3))
+    for x, txt, sd in ((262, "$199", 1853), (1030, "$99", 1854)):
+        J.hang(st, J.metka_fm(txt), x, 290, P_FM_BANER + 0.001, 1.0, t, sd, h=40, sway=1.6, shadow=(2, 3, 4, 0.3))
+    for x, c in FM_RZAD2:
+        st.put(J.kanapa_fm(c), x, FM_K2_Y, P_FM_K2, w=FM_K2_W, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    for x, c in FM_RZAD1:
+        st.put(J.kanapa_fm(c), x, STOPY, P_FM_K1, w=FM_K1_W, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    rampa_b(st, xs=(CX,))

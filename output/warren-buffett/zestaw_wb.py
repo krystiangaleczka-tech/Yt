@@ -10831,3 +10831,175 @@ LALKI.update({
     "wb_reporter73": dict(fryzura="krotkie", wlosy=(96, 66, 40), stroj="koszula", gora=(214, 178, 84), dol=(110, 84, 60), koszula=(214, 178, 84),
                           krawat=(120, 60, 36), wasy=True, szer=0.96, ziarno="reporter73"),
 })
+
+
+# ---------- sklep meblowy pani B w Omaha, 1983 (pani_b; wózek wraca w grizzly, naprzeciwko, kupil_tez) ----------
+# Paleta hali (księga: „sklep_b”): brzoskwiniowa daleka ściana, kremowy sufit z panelami w kratce, turkusowa wykładzina,
+# kanapy w barwach przełomu lat 70. i 80. (rdza, złoto, awokado, brąz, krem, wino), czerwony wózek pani B.
+FM_BRZOSKWINIA = (232, 186, 152)
+FM_SUFIT = (236, 230, 212)
+FM_KRATKA = (176, 170, 156)
+FM_WYKLADZINA = (58, 104, 112)
+FM_ALEJKA = (88, 134, 138)
+FM_KANAPY = ((186, 88, 52), (206, 158, 60), (122, 136, 62), (124, 86, 58), (222, 206, 178), (150, 62, 74))
+FM_CENY = ("$299", "$149", "$399", "$199", "$249", "$349")
+FM_WOZEK = (190, 44, 46)
+FM_X0, FM_Y0 = -560, -240  # lewy górny róg tła (2600 × 940)
+FM_ZB = (640, 352)  # punkt zbiegu perspektywy (koniec środkowej alejki)
+FM_HOR = 372  # linia podłogi przy dalekiej ścianie
+FM_KAN = (300, 160, 88)  # arkusz kanapy: szerokość, wysokość, górna krawędź siedziska
+FM_WOZ = (280, 190)  # arkusz wózka (bokiem, przodem w prawo); koła osobno
+FM_WOZ_KOLA = ((78, 160, 30), (226, 166, 24))  # tylne i przednie koło: środek (u, v), promień
+FM_WOZ_SIEDZ = (80, 86)  # siedzisko (u, v)
+FM_WOZ_STOPY = (160, 130)  # podest pod stopami
+FM_WOZ_KIER = (212, 48)  # rączka kierownicy
+
+
+def _kanapa_czesci(x, y, w, c, cena=None, detal=True):
+    """Kanapa od frontu w arkuszu: dół-środek w (x, y), szerokość w (wysokość w × 160/300); oparcie z poduchami, trzy
+    poduchy siedziska, poręcze, nóżki; cena na metce przy poręczy."""
+    s = w / FM_KAN[0]
+    X = lambda u: x + (u - 150) * s  # noqa: E731
+    Y = lambda v: y - (160 - v) * s  # noqa: E731
+    jasna, ciemna = _shade(c, 1.12), _shade(c, 0.78)
+    e = dict(edge=1 if detal else 0, shade=0.1)
+    parts = [(rect(X(24), Y(18), X(276), Y(98)), c, e),
+             (rect(X(10), Y(96), X(290), Y(146)), ciemna, e),
+             (rect(X(0), Y(52), X(44), Y(146)), c, e), (rect(X(256), Y(52), X(300), Y(146)), c, e),
+             (ell(X(22), Y(54), 22 * s, 9 * s), jasna), (ell(X(278), Y(54), 22 * s, 9 * s), jasna)]
+    for i in range(3):  # poduchy oparcia i siedziska
+        x0 = 46 + i * 70
+        parts.append((rect(X(x0), Y(28), X(x0 + 66), Y(86)), jasna if detal else c, dict(edge=1 if detal else 0)))
+        parts.append((rect(X(x0 - 2), Y(FM_KAN[2]), X(x0 + 68), Y(112)), jasna, dict(edge=1 if detal else 0)))
+    if detal:
+        for u in (24, 276):
+            parts.append((rect(X(u - 5), Y(146), X(u + 5), Y(160)), (60, 42, 30)))
+    if cena and detal:
+        parts.append((rect(X(262), Y(98), X(298), Y(122)), (248, 246, 238), dict(edge=1, kind="gladki")))
+        parts.append((glyphs(cena, 11 * s, FONT_PL, PL_IDX, (X(280), Y(110)), "mm"), (180, 30, 34), dict(kind="gladki", rough=0.4)))
+    return parts
+
+
+@lru_cache(None)
+def fm_tlo():
+    """Tło hali (2600 × 940): sufit z kremowych paneli w kratce zbiegającej się w głąb, brzoskwiniowa daleka ściana,
+    turkusowa wykładzina z jaśniejszą alejką środkiem, rzędy malutkich kanap aż po horyzont (rysowane w warstwie detali —
+    każdy kawałek papieru to płótno całego tła, a kanap jest ponad sto)."""
+    w, h = 2600, 940
+    U = lambda x: x - FM_X0  # noqa: E731
+    V = lambda y: y - FM_Y0  # noqa: E731
+    zx, zy = FM_ZB
+    parts = [(rect(0, 0, w, V(FM_HOR - 40)), FM_SUFIT, dict(edge=0, shade=0.05, contrast=0.2)),
+             (rect(0, V(FM_HOR - 44), w, V(FM_HOR + 2)), FM_BRZOSKWINIA, dict(edge=0, shade=0.05)),
+             (rect(0, V(FM_HOR), w, h), FM_WYKLADZINA, dict(edge=0, shade=0.08, contrast=0.3)),
+             (poly([(U(zx - 20), V(FM_HOR)), (U(zx + 20), V(FM_HOR)), (U(zx + 300), h), (U(zx - 300), h)]), FM_ALEJKA, dict(edge=0))]
+    ys = [V(FM_HOR - 44) - V(FM_HOR - 44) * (j / 9) ** 1.8 for j in range(10)]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        for j in range(1, 8):  # świecące panele sufitu, rząd po rzędzie w głąb
+            for i in range(-12, 13, 3):
+                k = 46 + 254 * (j / 9) ** 1.8
+                xa, xb = U(zx) + i * k, U(zx) + (i + 1) * k
+                d.rectangle([xa + 2, ys[min(9, j + 1)] + 2, xb - 2, ys[j] - 2], fill=(252, 250, 238, 150))
+        for j in range(1, 9):  # kratka sufitu
+            d.line([(0, ys[j]), (w, ys[j])], fill=FM_KRATKA + (210,), width=max(1, int(5 * (j / 9) ** 1.8)))
+        for i in range(-14, 15):
+            d.line([(U(zx) + i * 46, ys[0]), (U(zx) + i * 300, 0)], fill=FM_KRATKA + (210,), width=2)
+        r = random.Random(1830)
+        for k in range(5):  # rzędy kanap po horyzont (bliższe rzędy są wycinkami przed tłem)
+            y = V(FM_HOR + 10 + 12 * k + 6 * k * k)
+            ww = 24 + 16 * k + 5 * k * k
+            dx = ww * 1.5
+            x = U(zx) - ww - int(U(zx) / dx + 1) * dx
+            while x < w + ww:
+                if abs(x - U(zx)) > ww * 0.95 + 12 * k:
+                    c = r.choice(FM_KANAPY)
+                    s = ww / 300
+                    X = lambda u: x + (u - 150) * s  # noqa: E731
+                    Y = lambda v: y - (160 - v) * s  # noqa: E731
+                    d.rectangle([X(24), Y(18), X(276), Y(98)], fill=c + (255,), outline=_shade(c, 0.7) + (255,))
+                    d.rectangle([X(10), Y(88), X(290), Y(146)], fill=_shade(c, 0.82) + (255,))
+                    d.rectangle([X(0), Y(52), X(44), Y(146)], fill=_shade(c, 1.08) + (255,))
+                    d.rectangle([X(256), Y(52), X(300), Y(146)], fill=_shade(c, 1.08) + (255,))
+                    d.line([(X(10), Y(146)), (X(290), Y(146))], fill=(30, 50, 54, 160), width=max(1, int(4 * s)))
+                x += dx
+        im.alpha_composite(warstwa)
+    im = stack_d(w, h, parts, seed=1831, detale=detale)
+    return Sprite(im, "fm-tlo", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kanapa_fm(i):
+    """Kanapa od frontu (300 × 160) w barwie FM_KANAPY[i], z metką ceny przy prawej poręczy."""
+    w, h = FM_KAN[0], FM_KAN[1]
+    parts = _kanapa_czesci(150, 160, 300, FM_KANAPY[i % len(FM_KANAPY)], cena=FM_CENY[i % len(FM_CENY)])
+    return Sprite(stack(w, h, parts, seed=1840 + i), f"kanapa-fm-{i}", rim=2, clean=False, crop=False)
+
+
+@lru_cache(None)
+def baner_fm(txt="SALE"):
+    """Baner pod sufitem (czerwone litery na kremowym płótnie z czerwoną lamówką)."""
+    f = ImageFont.truetype(FONT_PL, 120, index=PL_IDX)
+    tw = int(f.getlength(txt) / 2)
+    w, h = tw + 120, 110
+    parts = [(rect(4, 4, w - 4, h - 4), (196, 36, 40), dict(kind="gladki", edge=3)), (rect(14, 14, w - 14, h - 14), (246, 238, 218), dict(kind="gladki")),
+             (glyphs(txt, 60, FONT_PL, PL_IDX, (w / 2, h / 2 + 2), "mm"), (196, 36, 40), dict(kind="gladki", rough=0.5))]
+    return Sprite(stack(w, h, parts, seed=1850), f"baner-fm-{txt}", rim=2, clean=False)
+
+
+@lru_cache(None)
+def metka_fm(txt="$299"):
+    """Metka ceny na sznurku (kartonik z dziurką), którą macha sprzedawca."""
+    w, h = 96, 60
+    parts = [(poly([(14, 4), (92, 4), (92, 56), (14, 56), (2, 30)]), (248, 244, 230), dict(kind="gladki", edge=2)),
+             (ell(16, 30, 4, 4), (90, 80, 70)),
+             (glyphs(txt, 24, FONT_PL, PL_IDX, (54, 31), "mm"), (180, 30, 34), dict(kind="gladki", rough=0.4))]
+    return Sprite(stack(w, h, parts, seed=1851), f"metka-fm-{txt}", rim=1, clean=False)
+
+
+@lru_cache(None)
+def wozek_b():
+    """Wózek elektryczny pani B bokiem, przodem w prawo (280 × 190, bez kół): czerwony podest z błotnikiem, siedzisko
+    z oparciem z czarnego skaju, chromowana kolumna kierownicy, druciany koszyk z przodu, reflektor."""
+    w, h = FM_WOZ
+    c = FM_WOZEK
+    chrom = (196, 198, 204)
+    skaj = (52, 40, 38)
+    parts = [(poly([(26, 124), (246, 124), (262, 146), (250, 158), (30, 158), (18, 140)]), c, dict(edge=2, shade=0.14)),
+             (ell(78, 150, 42, 26), _shade(c, 0.86), dict(edge=1)),
+             (rect(60, 96, 104, 126), (64, 60, 62), dict(edge=1)),
+             (rect(34, 80, 124, 100), skaj, dict(edge=2, shade=0.2)), (rect(28, 26, 52, 98), skaj, dict(edge=2, shade=0.2)),
+             (_band((40, 98), (40, 24), 4), chrom),
+             (_band((228, 128), (206, 50), 10), chrom), (_band((192, 48), (230, 46), 9), (36, 34, 36)),
+             (rect(230, 74, 276, 114), (204, 206, 210), dict(edge=1)), (rect(236, 80, 270, 108), _shade(c, 0.5)),
+             (ell(262, 132, 9, 7), (252, 236, 160))]
+    im = stack(w, h, parts, seed=1860)
+    d = ImageDraw.Draw(im)
+    for x in range(238, 272, 8):  # druciany koszyk
+        d.line([(x, 76), (x, 112)], fill=(150, 152, 158, 230), width=2)
+    return Sprite(im, "wozek-b", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def kolo_wozka():
+    """Kółko wózka (100 × 100): czarna opona, szary kołpak, biała kreska — widać, że się kręci."""
+    parts = [(ell(50, 50, 48, 48), (34, 32, 34), dict(edge=1)), (ell(50, 50, 26, 26), (176, 178, 184), dict(edge=1)),
+             (ell(50, 50, 8, 8), (90, 90, 96)), (_band((50, 30), (50, 8), 6), (240, 238, 232))]
+    return Sprite(stack(100, 100, parts, seed=1861), "kolo-wozka", rim=1, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # pani B (Rose Blumkin, 89 lat w 1983): drobna, siwy kok, okulary, śliwkowa sukienka z białym kołnierzykiem
+    "wb_blumkin83": dict(kobieta=True, fryzura="kok", wlosy=(214, 210, 204), siwe=True, okulary=True, stroj="sukienka",
+                         gora=(104, 56, 92), dol=(104, 56, 92), kolnierzyk=(246, 244, 238), buty=(40, 32, 30), szer=0.86, ziarno="blumkin83"),
+    # sprzedawca w beżowym garniturze z szerokim krawatem i wąsem; klienci w strojach z początku lat 80.
+    "wb_sprzedawca83": dict(fryzura="fala", wlosy=(96, 64, 40), wasy=True, stroj="garnitur", gora=(168, 132, 88), dol=(168, 132, 88),
+                            koszula=(240, 228, 196), krawat=(130, 54, 40), krawat_szeroki=(130, 54, 40), buty=(70, 46, 30), szer=1.0,
+                            ziarno="sprzedawca83"),
+    "wb_klientka83": dict(kobieta=True, fryzura="loki", wlosy=(160, 100, 60), stroj="sukienka", gora=(170, 140, 200), dol=(170, 140, 200),
+                          kolnierzyk=(250, 246, 240), buty=(60, 40, 36), szer=0.95, ziarno="klientka83"),
+    "wb_klient83": dict(fryzura="krotkie", wlosy=(60, 44, 34), wasy=True, okulary_duze=True, stroj="koszula", gora=(214, 168, 96),
+                        dol=(96, 70, 52), koszula=(214, 168, 96), krawat=None, buty=(50, 36, 28), szer=1.08, ziarno="klient83"),
+})
