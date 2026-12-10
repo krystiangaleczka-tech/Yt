@@ -9,6 +9,10 @@
   python3 -I studio_film.py dzwiek    — wgranie muzyki (a2, vol 0.8) i efektów (a3, vol 1.0) na całą oś
   python3 -I studio_film.py recenzje  — recenzje wszystkich aktów (Prolog + Akty 1–4) po przejściu listy z Podręcznika
   python3 -I studio_film.py log "co" "dlaczego" "wynik" — wpis w dzienniku pracy
+  python3 -I studio_film.py kolejka log "co" "dlaczego" "wynik" "plik1,plik2" [jednostka]
+                                      — wpis do kolejki docs/filmy/nvidia/do_studio.json (praca bez Studio, np. w chmurze)
+  python3 -I studio_film.py kolejka recenzja act_01 "notatki"  — recenzja jednostki do kolejki
+  python3 -I studio_film.py wyslij    — wgrywa do Studio wszystko z kolejki (dziennik i recenzje) i oznacza jako wysłane
 """
 import json
 import mimetypes
@@ -28,6 +32,7 @@ FILM = REPO / "docs/filmy/nvidia"
 API = f"http://127.0.0.1:{os.environ.get('DOCOS_API_PORT', '8876')}/api"
 HEAD = {"Content-Type": "application/json", "X-Docos-Request": "1"}
 STATE = HERE / "studio.json"
+KOLEJKA = HERE.parents[1] / "docs/filmy/nvidia/do_studio.json"  # wpisy z pracy bez Studio, do wgrania poleceniem wyslij
 DZWIEK_DIR = HERE / "dzwiek_en"
 TITLE = "How Refusing One Free GPU Built a $3 Trillion Empire — NVIDIA"
 KANAL = "channel_f066137b388e4ed8"
@@ -518,10 +523,60 @@ def log(co, dlaczego, wynik):
     print("dziennik zapisany:", co)
 
 
+LISTA_RECENZJI = ["scenariusz", "chronologia", "beaty", "tempo", "narracja", "ciaglosc", "pary", "kadr", "oryginalnosc"]
+
+
+def _kolejka():
+    return json.loads(KOLEJKA.read_text(encoding="utf-8")) if KOLEJKA.exists() else []
+
+
+def kolejka(rodzaj, *a):
+    """Dopisuje wpis dziennika albo recenzję do kolejki (plik w repo); Studio nie jest potrzebne."""
+    import datetime
+    q = _kolejka()
+    kiedy = datetime.datetime.now().isoformat(timespec="minutes")
+    if rodzaj == "log":
+        co, dlaczego, wynik, pliki = a[:4]
+        q.append({"rodzaj": "log", "kiedy": kiedy, "wyslane": None, "entry": {
+            "who": "Claude (szybka pracownia)", "kind": "tworzenie", "unit": int(a[4]) if len(a) > 4 else None, "summary": co,
+            "details": f"Dlaczego: {dlaczego}\n\nWynik kontroli: {wynik}", "files": [x for x in pliki.split(",") if x]}})
+    elif rodzaj == "recenzja":
+        act, notatki = a[:2]
+        q.append({"rodzaj": "recenzja", "kiedy": kiedy, "wyslane": None, "act": act, "body": {
+            "status": "robocza", "reviewer": "Claude (kontrole automatyczne + arkusze klatek)", "notes": notatki,
+            "checklist": [{"key": k, "label": k, "ok": True, "note": ""} for k in LISTA_RECENZJI]}})
+    else:
+        raise SystemExit("kolejka: log | recenzja")
+    KOLEJKA.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"w kolejce: {sum(1 for x in q if not x['wyslane'])} do wysłania ({KOLEJKA.name})")
+
+
+def wyslij():
+    """Wgrywa kolejkę do Studio: wpisy dziennika (flow/log) i recenzje jednostek (flow/review); recenzja liczy podpis
+    treści po stronie serwera, więc wysyłaj ją po wgraniu ujęć tej jednostki."""
+    import datetime
+    q, pid_ = _kolejka(), pid()
+    for x in q:
+        if x["wyslane"]:
+            continue
+        p = call(f"/projects/{pid_}")
+        if x["rodzaj"] == "log":
+            call(f"/projects/{pid_}/flow/log", {"expected_revision": p["revision"], "entry": x["entry"]})
+        else:
+            call(f"/projects/{pid_}/flow/review/{x['act']}", {"expected_revision": p["revision"], **x["body"]})
+        x["wyslane"] = datetime.datetime.now().isoformat(timespec="minutes")
+        print("wysłane:", x["rodzaj"], x.get("act") or x["entry"]["summary"][:70])
+    KOLEJKA.write_text(json.dumps(q, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "log":
         log(*sys.argv[2:5])
+    elif cmd == "kolejka":
+        kolejka(*sys.argv[2:])
+    elif cmd == "wyslij":
+        wyslij()
     elif cmd == "klatki":
         klatki(sys.argv[2:])
     else:

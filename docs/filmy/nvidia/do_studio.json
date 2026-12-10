@@ -1,0 +1,29 @@
+[
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T12:28",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 0,
+   "summary": "Prolog i klamra od nowa w szybkiej pracowni: 16 ujęć w 8 miejscach (centrum24, toronto09, hq09, sypialnia12, florencja12, hq12, dennys_zewn93) — kurtyna, hak_* ×6, hak_most, powrot_2009, odmowa_powod, hinton_studenci, alex_zakup, alex_prad, alex_wygrana, email_ai, dally_cytat, klamra_koniec",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika i skilla, poziom filmu o Buffecie, dużo szybciej. Każde ujęcie w prawdziwym, umeblowanym miejscu z paletą (PLAN_MIEJSC), lalki rig 1.37 z minami, ręce do celów, kamera bez cięć.\n\nWynik kontroli: kontrola_ksiegi 0/0/0 we wszystkich jednostkach; kontrola_rytmu 0 uwag; kontrola_ukladu 0 błędów w 16 ujęciach (po poprawkach zasięgu dłoni w email_ai, alex_zakup, alex_wygrana, odmowa_powod); kontrola_scenografii: 28 dekoracji, w oknie 2 min min. 7, okna poniżej minimum: brak",
+   "files": [
+    "output/nvidia/miejsca/centrum24.py",
+    "output/nvidia/miejsca/toronto09.py",
+    "output/nvidia/miejsca/hq09.py",
+    "output/nvidia/miejsca/sypialnia12.py",
+    "output/nvidia/miejsca/florencja12.py",
+    "output/nvidia/miejsca/hq12.py",
+    "output/nvidia/miejsca/dennys_zewn93.py",
+    "output/nvidia/miejsca/wspolne.py",
+    "output/pracownia/klocki.py",
+    "output/pracownia/aktor.py",
+    "docs/filmy/nvidia/PLAN_MIEJSC.md",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ }
+]
