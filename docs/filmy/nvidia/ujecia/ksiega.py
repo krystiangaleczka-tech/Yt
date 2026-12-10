@@ -108,7 +108,7 @@ SWIAT = {
     ],
     "props": [
         {"id": "koperta_no", "name": "Koperta FREE GPU i pieczątka DENIED/NO", "owner": "Geoffrey Hinton", "place": "toronto09",
-         "seeded": ref("hak_email"), "uses": [ref("hak_dym"), ref("powrot_2009"), ref("odmowa_powod"), ref("hinton_studenci"), ref("dgx_ilya"), ref("klamra_koniec")]},
+         "seeded": ref("hak_email"), "uses": [ref("hak_dym"), ref("powrot_2009"), ref("odmowa_powod"), ref("hinton_studenci"), ref("klamra_koniec")]},
         {"id": "gtx580", "name": "Dwie karty GeForce GTX 580", "owner": "Alex Krizhevsky", "place": "sypialnia12",
          "seeded": ref("hak_sypialnia"), "uses": [ref("alex_zakup"), ref("alex_prad")]},
         {"id": "serwetka", "name": "Serwetka Denny's", "owner": "Jensen Huang", "place": "dennys93",
@@ -131,6 +131,10 @@ SWIAT = {
          "seeded": ref("dgx_budowa"), "uses": [ref("dgx_niesie"), ref("dgx_ilya"), ref("dgx_podpis")]},
         {"id": "bilet_ipo", "name": "Bilet IPO $12 → 480 akcji", "owner": "Jensen Huang", "place": "gielda",
          "seeded": ref("ipo_dzwon"), "uses": [ref("splity_480")]},
+        {"id": "kill_cuda", "name": "Tabliczki protestu KILL CUDA!", "owner": "Analitycy z Wall Street", "place": "zarzad08",
+         "seeded": ref("wallstreet_bunt"), "uses": [ref("samotny_cuda"), ref("alex_cuda")]},
+        {"id": "karta_alexnet", "name": "Karta ALEXNET 15% z tablicy wyników", "owner": "Alex Krizhevsky", "place": "florencja12",
+         "seeded": ref("alex_wygrana"), "uses": [ref("dgx_ilya")]},
     ],
     "resources": [],
     "rules": [
@@ -142,7 +146,7 @@ SWIAT = {
     "events": [],
     "threads": [
         {"id": "t_karta", "title": "Odmówiona darmowa karta (2009 → 2012 → 2016)", "setup": [ref("hak_email")],
-         "clues": [ref("hak_dym"), ref("powrot_2009"), ref("odmowa_powod"), ref("hinton_studenci"), ref("alex_zakup")],
+         "clues": [ref("hak_dym"), ref("powrot_2009"), ref("odmowa_powod"), ref("hinton_studenci"), ref("alex_zakup"), ref("alex_wygrana")],
          "payoff": [ref("dgx_ilya")], "open": False},
         {"id": "t_zegar", "title": "Mechaniczny zegar 30 DAYS (paranoja przetrwania)", "setup": [ref("nv1_polki")],
          "clues": [ref("riva_zegar"), ref("samotny_cuda")],
@@ -174,6 +178,7 @@ SWIAT = {
         {"id": "D6", "text": "Akt I od nowa w prawdziwych miejscach (szybka pracownia): ekran mówi to samo co lektor po D5 — emulator bez nazwy i kwot (szafa kupiona w hali firmy, która się zamyka), czek Sequoia bez kwoty, sala zarządu Segi z zawieszką SEGA, 1996 (bez Tokio), przychód $5M → $87M na taśmie sumatora, tablica DESIGN → PROTOTYPE → FACTORY zamiast kalendarza 9 miesięcy; sklep komputerowy dla zwrotów NV1 (1995) i premiery RIVA 128 (1997).", "at": "2026-12-10", "by": "wykonawca"},
         {"id": "D7", "text": "Akt II od nowa w miejscach z PLAN_MIEJSC: IPO w sali maklerów 1999 (na ekranie tylko NVDA · $12 i data, bez $92.7M, którego lektor po D5 nie mówi); GeForce 256 w otwartym PC w pokoju gracza (CPU pod stosem trójkątów, karta je przejmuje); pojedynek z 3dfx w hali targów gier (tron, stoisko NVIDII, pudełka 6 MONTHS, korona na umowie $70M + STOCK); pożegnanie Priema w auli uczelni z pudłem CHARITY i czekiem darowizny bez kwoty (Fortune 2024) zamiast biura Santa Clara, więc zegar 30 DAYS nie występuje w priem_odchodzi.", "at": "2026-12-10", "by": "wykonawca"},
         {"id": "D8", "text": "Akt III od nowa w miejscach z PLAN_MIEJSC: laboratorium Stanforda 2004 (Buck i stos kart na taśmach, maska PIXELS na wzorze F = m·a, Jensen rysuje GPU → SCIENCE), laboratorium NVIDII 2006 (silniczek CUDA w chipie G80, cenówka $0 · FREE, zegar MARGIN), fabryka (rdzeń CUDA w każdej kostce wafla), pusta dziesięciopasmowa autostrada o zmierzchu z bramką CUDA, kawiarnia z dymiącymi laptopami (lipiec 2008), parkiet maklerski 2008 (10-Q z −$196 MILLION, −80% na tablicy), sala zarządu w deszczu (KILL CUDA!, samotny Jensen pod zegarem 30 DAYS). hinton_cytat przeniesiony z gabinetu w Toronto na salę NIPS w Vancouver 2009, gdzie Hinton namawiał badaczy do kupna kart NVIDII.", "at": "2026-12-10", "by": "wykonawca"},
+        {"id": "D9", "text": "Akt IV od nowa w miejscach z PLAN_MIEJSC: sala NIPS w Vancouver 2009 (hinton_cytat), nocna autostrada CUDA pełna aut ALEXNET, podmuch porywa porzuconą tabliczkę KILL CUDA! z zarzad08 (alex_cuda), laboratorium sprzętu 2016 z prasą, która zgniata stos ×250 serwerów w jedną skrzynię DGX-1 (dgx_budowa), loft OpenAI w San Francisco 2016 (DGX-1 z kokardą, Ilya, karta ALEXNET 15% na tablicy, dedykacja TO THE FUTURE OF COMPUTING AND HUMANITY wg Fortune 2024), salon tatuażu bez roku (D5) z notowaniem NVDA $100 w telefonie i dorosłymi dziećmi Jensena (w 2016–2017 byli dorośli), sala maklerów 2024 z podziałami akcji 2:1 (2000, 2001, 2006), 3:2 (2007), 4:1 (2021), 10:1 (2024) = 480 akcji i kapitalizacją $3 TRILLION (czerwiec 2024), dzienna loża Denny's 2023 z tabliczką THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY (Fortune, Tom's Hardware 26.09.2023).", "at": "2026-12-10", "by": "wykonawca"},
         {"id": "D4", "text": "Bez kurtyn aktów (film ~7:15); ostre cięcia na gotowe dekoracje z akcją od pierwszej klatki, jedno ściemnienie w czasie po haku.", "at": "2026-12-08", "by": "wytyczne 1.26 / 1.35"},
     ],
 }
