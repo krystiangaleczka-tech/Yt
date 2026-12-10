@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 63, błędów razem: 0.
+Ujęć: 68, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -732,3 +732,45 @@ Ujęć: 63, błędów razem: 0.
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | Warren: dłoń (przednia) sięga celu | 0 / 58 | 0 |  |
+
+
+# d04_10 przekazanie — 206 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 206 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 206 | 0 |  |
+| płaszcz: w dłoni | 0 / 100 | 0 |  |
+| Greg Abel: dłoń (przednia) sięga celu | 0 / 86 | 0 |  |
+| klucze: w dłoni | 0 / 84 | 0 |  |
+| cola: w dłoni | 0 / 25 | 0 |  |
+
+
+# d04_12 kula — 110 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 110 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 110 | 0 |  |
+
+
+# d04_13 zbocze — 151 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 68 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 68 | 0 |  |
+
+
+# d04_14 b_koniec — 134 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 22 | 0 |  |
+
+
+# d04_15 obraczki — 72 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (przednia) sięga celu | 0 / 72 | 0 |  |

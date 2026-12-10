@@ -3003,6 +3003,7 @@ PK_G_H = 304
 PK_G_PROG = 178  # Greg staje w otworze drzwi (plan progu)
 PK_G_X = 412  # Greg w pokoju, przed lewym końcem biurka (z prawej od tickera)
 PK_KLUCZE_H = 34
+from ujecia_a import KLUCZE_CHWYT  # noqa: E402
 KAM_PK_B = (440, 440, 1.6)  # »ninety-five«: Warren wstaje, płaszcz z kołka; drzwi i lewy koniec biurka
 KAM_PK_C = (468, 470, 2.0)  # »Greg Abel«: klucze z ręki do ręki; pudełko i cola na blacie
 PK_WYBUCHY = ((0.0, 930, 240), (0.22, 1112, 214), (0.46, 1020, 320))  # konfetti nad miastem: (dt od »New Year's«, x, y)
@@ -3161,7 +3162,7 @@ def s_przekazanie(st, w, t, T):
     if plaszcz:
         rzecz(st, t, "płaszcz", J.plaszcz_wb(), sw, PK_PLASZCZ_H, chwyt=J.PLASZCZ_CHWYT, reka="tyl", z=-0.004)
     if klucze_w:
-        rzecz(st, t, "klucze", J.klucze58(), sw, PK_KLUCZE_H, chwyt=(0.28, 0.27), rot=6 * math.sin(t * 11))
+        rzecz(st, t, "klucze", J.klucze58(), sw, PK_KLUCZE_H, chwyt=KLUCZE_CHWYT, rot=6 * math.sin(t * 11))
     if t >= t_cola + 0.12:
         rzecz(st, t, "cola", J.butelka(True), sw, 46, chwyt=(0.5, 0.6))
     if t >= t_pral + 0.12 and sw is not None:  # czekoladka przyciśnięta kciukiem do butelki
@@ -3180,8 +3181,8 @@ def s_przekazanie(st, w, t, T):
                 sp = (s_["x"] + 36, s_["yy"] - 190)
             if dlon_g > 0:
                 c = (PK_W_ODDAJE - 46, 516)
-                return w_zasiegu(s_, (lerp(sp[0], c[0], dlon_g), lerp(sp[1], c[1], dlon_g)))
-            return sp
+                sp = (lerp(sp[0], c[0], dlon_g), lerp(sp[1], c[1], dlon_g))
+            return nie_przy_barku(s_, w_zasiegu(s_, sp))
         if t < t_gwej:
             f = pr(t, t_gw, t_gs - t_gw)
             sg = K.lalka(st, t, "Greg Abel", "wb_abel", lerp(20, PK_G_PROG, 1 - (1 - f) ** 1.4), PK_G_H, rzad=rzad(st, t, "próg gabinetu", P_GW_PROG),
@@ -3193,7 +3194,524 @@ def s_przekazanie(st, w, t, T):
                          y=lerp(y0_, STOPY, f), flip=1, wejscie=False, hop=6 * (f < 1), przod=g_przod, tyl=10)
         mrug(st, sg, t, t_gs + 0.3)
         if t >= t_bierze_g:
-            rzecz(st, t, "klucze", J.klucze58(), sg, PK_KLUCZE_H, chwyt=(0.28, 0.27), rot=8 * math.sin(t * 9) * (1 - pr(t, t_bierze_g, 0.8)))
+            rzecz(st, t, "klucze", J.klucze58(), sg, PK_KLUCZE_H, chwyt=KLUCZE_CHWYT, rot=8 * math.sin(t * 9) * (1 - pr(t, t_bierze_g, 0.8)))
         if t >= t_bierze_g + 0.2:
             usmiech_krzywy(st, sg, ease(pr(t, t_bierze_g + 0.2, 0.2)))
     koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt IV: pusta scena teatru (smierc)
+# Sam teatr papierowy bez dekoracji (POWAGA, bez gagu): czarna ściana sceny, ciemne deski, czarne kulisy po bokach, nad
+# sceną ruszt — dwa sztankiety na linach i dwa worki ze śniegiem (snop reflektora przechodzi między nimi). Pośrodku krzesło: na oparciu czerwony sweter Warrena,
+# na siedzisku butelka coli. Z góry snop reflektora (jak w pustej hali, kr_snop), od 1. klatki lekko drży.
+from scena import rampa_b, reflektor_k  # noqa: E402
+
+P_SM_TLO = P.lalki - 0.1
+P_SM_RUSZT = P.lalki - 0.05
+P_SM_PODLOGA = P.lalki - 0.03
+P_SM_KULISY = P.lalki + 0.03
+SM_KRZ = (640, 260)  # krzesło: x środka, wysokość (arkusz krzeslo_wb 220 × 400, siedzisko na y 224)
+SM_SIEDZ_Y = STOPY - SM_KRZ[1] + 224 * SM_KRZ[1] / 400
+SM_WOREK = (640, 96)  # środek między dwoma workami ze śniegiem na drugim sztankiecie (snop przechodzi między nimi), y sztankietu
+SM_WORKI = (380, 900)
+SM_ZE_WORKA_Y = SM_WOREK[1] + 60  # skąd sypie się śnieg (dno worka)
+KAM_SM_B = (640, 540, 1.9)  # »died«: krzesło ze swetrem, reflektor przygasa
+KAM_SM_C = (640, 362, 1.1)  # »ninety-six«: cała scena z rusztem, z worka sypie się śnieg
+
+
+def sm_scena(st, t, w):
+    """Pusta scena teatru: tło, deski, ruszt z dwoma workami śniegu, kulisy, rampa."""
+    plama(st, -900, -600, 2200, 800, P_SM_TLO, (24, 22, 26))
+    plama(st, -900, 430, 2200, 800, P_SM_TLO + 0.0005, (30, 27, 30))  # dolna część ściany: o ton jaśniejsza
+    st.put(J.podloga((58, 44, 36)), 640, 588, P_SM_PODLOGA, w=2600, anchor=(0.5, 0.0), shadow=None)
+    for y in (40, SM_WOREK[1]):  # sztankiety i liny
+        plama(st, -700, y, 2000, y + 8, P_SM_RUSZT, (46, 42, 44))
+        for x in range(-560, 1900, 220):
+            st.line([(x, -300), (x + 4, y)], P_SM_RUSZT - 0.0005, width=2, color=(70, 64, 58))
+    for i, xw in enumerate(SM_WORKI):
+        st.put(J.worek_sniegu(), xw, SM_WOREK[1] - 30, P_SM_RUSZT + 0.0005, w=300, anchor=(0.5, 0.0), rot=0.6 * math.sin(t * 0.8 + i),
+               shadow=(2, 3, 4, 0.3))
+    for x0, x1, kr in ((-600, 226, 226), (1054, 1900, 1054)):  # czarne kulisy z oświetloną krawędzią
+        plama(st, x0, -300, x1, 760, P_SM_KULISY, (16, 15, 18))
+        plama(st, kr - 4, -300, kr + 4, 760, P_SM_KULISY + 0.0002, (52, 48, 46))
+    rampa_b(st)
+
+
+def sm_snieg(st, t, t0, n=70):
+    """Papierowy śnieg z dwóch worków na ruszcie: od t0 płatki wysypują się z dna worków i rozchodzą na boki, opadają z wahaniem."""
+    if t < t0:
+        return
+    r = random.Random(2612)
+    for i in range(n):
+        start, v, u, sz, fa = r.uniform(0, 2.4), r.uniform(150, 230), r.uniform(-1, 1), r.uniform(8, 13), r.uniform(0, 6.3)
+        s = t - t0 - start
+        if s < 0:
+            continue
+        y = SM_ZE_WORKA_Y + v * s
+        if y > STOPY + 20:
+            continue
+        x = SM_WORKI[i % 2] + u * (90 + 150 * min(1.0, s / 1.6)) + 18 * math.sin(t * 1.8 + fa)
+        p = P.lalki + 0.012 if i % 3 else P.lalki - 0.008
+        st.put(J.konfetti(4), x, y, p, w=sz, sx=max(0.2, abs(math.cos(t * 4 + fa))), rot=fa * 57 + 120 * s, shadow=None, tint=(0.96, 0.96, 1.0))
+
+
+def s_smierc(st, w, t, T):
+    """PĘTLA 5 · POWAGA · Skok (bez daty): pusta scena teatru, pośrodku krzesło — na oparciu czerwony sweter Warrena,
+    na siedzisku butelka coli · od 1. klatki reflektor nad krzesłem lekko drży, kamera wolno dojeżdża · »died« CIĘCIE:
+    krzesło ze swetrem; reflektor przygasa do połowy · »ninety-six« CIĘCIE: cała scena — z worków na ruszcie zaczyna
+    sypać papierowy śnieg. Bez gagu."""
+    k = "smierc"
+    t_d, t_n = sl(k, "died"), sl(k, "ninety")
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / t_d)) ** 2  # noqa: E731
+    plany(st, t, k, (None, 640, lambda t_: 410 + 50 * jazda(t_), lambda t_: 1.0 + 0.34 * jazda(t_)), ("died", *KAM_SM_B), ("ninety", *KAM_SM_C))
+    sm_scena(st, t, w)
+    u = K.uk(st, t)
+    x, h = SM_KRZ
+    u.put("krzesło", J.krzeslo_wb(0), x, STOPY, P.lalki - 0.004, "mebel", h=h, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.35), tint=(0.62, 0.58, 0.58))
+    sk = h / 400
+    u.put("sweter na oparciu", J.sweter_na_oparciu(), x, STOPY - h + 20 * sk, P.lalki - 0.003, "rzecz", w=220 * sk, anchor=(0.5, 0.1),
+          shadow=(2, 3, 4, 0.35), tint=(0.8, 0.74, 0.74))
+    u.put("cola na krześle", J.butelka(True), x + 32, SM_SIEDZ_Y + 3, P.lalki - 0.002, "rzecz", h=58, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35))
+    gasnie = 1 - 0.5 * ease(pr(t, t_d + 0.1, 1.0))
+    drga = 5 * math.sin(t * 13) * math.sin(t * 7.1)
+    mig = reflektor_k(t) / 0.82  # stary reflektor drży: migocze i na chwilę przygasa (jak na kursie przemawiania)
+    kr_snop(st, t, x + drga, gasnie * mig)
+    sm_snieg(st, t, t_n + 0.05)
+    koniec(st, w, t, extra=(0.92, 0.92, 1.0))
+
+
+# ---------------------------------------------------------------- akt IV: długie zbocze zimą (kula, zbocze)
+# Stok (arkusz zb_stok) leży tuż za lalkami: płaski szczyt z lewej, zaokrąglona krawędź, długi spadek w prawo. Za nim
+# dalekie wzgórza, w dole na równinie miniatury dekoracji z całego filmu (sklep dziadka, młyn, beczka, salon meblowy),
+# na stoku świerki. Od 1. klatki wiatr niesie płatki śniegu. Chłopiec W1 w zimowym płaszczyku i czerwonych rękawiczkach.
+ZB_X0, ZB_Y0 = -500, 470  # lewy górny róg arkusza stoku w świecie
+P_ZB_STOK = P.lalki - 0.002
+P_ZB_WZG = P.miasto - 0.06
+P_ZB_DOL = P.miasto
+ZB_B_X = -60  # chłopiec na szczycie
+ZB_B_H = 200
+ZB_KRAWEDZ_X = 150  # tu chłopiec kładzie śnieżkę (krawędź stoku)
+ZB_R0 = 26  # śnieżka ulepiona: promień
+ZB_ROSNIE = 0.045  # przyrost promienia na piksel drogi
+ZB_KULA_W = 57 / 60  # kula zajmuje tyle szerokości arkusza śnieżki
+ZB_DEKORACJE = (("sklep dziadka", "sklep_dziadka", 600, 130), ("młyn", "fabryka_nb", 1000, 150),
+                ("beczka", "beczka_ub", 1400, 90), ("salon meblowy", "um_fasada_l", 1850, 140))  # (nazwa, wycinek, x, wysokość) — na stoku
+ZB_SWIERKI = ((-420, 0, 210), (330, 3, 170), (800, 5, 190), (1200, 2, 180), (1620, 6, 200), (2100, 1, 190), (2500, 4, 200),
+              (2900, 3, 180), (3300, 5, 210), (3700, 2, 190))
+ZB_KULA_X0 = 0  # tu chłopiec kładzie śnieżkę (zbocze, plan B)
+ZB_PCHA = (2.55, 3.4)  # pchanie po płaskim aż do krawędzi
+ZB_V0, ZB_A, ZB_VMAX = 176.0, 800.0, 950.0  # stoczenie: prędkość po pchnięciu, przyspieszenie, prędkość graniczna (px/s)
+
+
+def zb_y(x):
+    """Wierzch stoku w świecie nad punktem x."""
+    return ZB_Y0 + J.zb_wierzch(x - ZB_X0)
+
+
+def zb_platki(st, t, n=60, seed=1936):
+    """Płatki śniegu niesione wiatrem w prawo i w dół — zawsze w kadrze (wokół punktu, na który patrzy kamera)."""
+    c = st.cam
+    m = c.m
+    r = random.Random(seed)
+    for i in range(n):
+        u0, v0, vx, vy, sz, fa = r.random(), r.random(), r.uniform(0.18, 0.3), r.uniform(0.08, 0.16), r.uniform(7, 12), r.uniform(0, 6.3)
+        u = (u0 + t * vx) % 1.0
+        v = (v0 + t * vy + 0.03 * math.sin(t * 2 + fa)) % 1.0
+        x = c.x + (u - 0.5) * 1400 / m
+        y = c.y + (v - 0.5) * 800 / m
+        st.put(Z0.prop("kulka"), x, y, P.lalki + 0.03, h=sz / max(0.6, m) * 1.3, anchor=(0.5, 0.5), tint=(1.0, 1.0, 1.0), shadow=None)
+
+
+def zb_sc(st, t, w):
+    """Długie zbocze zimą: niebo, słońce za mgłą, wzgórza, równina z miniaturami dekoracji filmu, świerki, stok."""
+    plama(st, -3000, -2000, 5000, 3000, P.niebo, (198, 212, 230))
+    plama(st, -3000, 300, 5000, 3000, P.niebo + 0.0005, (218, 226, 238))
+    st.put(J.zb_wzgorza(), -1200, 640, P_ZB_WZG, w=J.ZB_WZGORZA_W, anchor=(0.0, 1.0), shadow=None)
+    plama(st, -3000, 620, 5000, 3000, P_ZB_WZG + 0.001, (192, 204, 224))  # dolina w dole: w cieniu, ciemniejsza od stoku
+    u = K.uk(st, t)
+    for nazwa, f, x, h in ZB_DEKORACJE:  # papierowe dekoracje z całego filmu stoją wzdłuż stoku, przyprószone śniegiem
+        sp = getattr(J, f)()
+        pol = h * sp.w / sp.h / 2  # stopa dekoracji równo z wierzchem stoku po stronie dolnej (żaden róg nie wisi w powietrzu)
+        u.put(nazwa, sp, x, zb_y(x + pol) + 3, P_ZB_STOK - 0.003, "dekoracja", h=h, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.25),
+              tint=(0.9, 0.92, 1.0))
+    for x, v, h in ZB_SWIERKI:
+        st.put(J.swierk(v), x, zb_y(x) + 14, P_ZB_STOK - 0.004, h=h, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.25))
+    st.put(J.zb_stok(), ZB_X0, ZB_Y0, P_ZB_STOK, w=J.ZB_STOK[0], anchor=(0.0, 0.0), shadow=None)
+
+
+def zb_chlopiec(st, t, x=ZB_B_X, przod=None, tyl=None, lean=0.0, hop=0.0, flip=1, sink=0.0):
+    """Chłopiec W1 zimą na szczycie stoku; czerwone rękawiczki na dłoniach."""
+    s = K.lalka(st, t, "Warren", "wb_warren1_zima", x, ZB_B_H, y=zb_y(x) + 2, flip=flip, wejscie=False, lean=lean, hop=hop, sink=sink,
+                przod=przod, tyl=tyl)
+    if s is not None:
+        for reka, dz in (("tyl", -0.003), ("przod", 0.003)):
+            hx, hy = s[reka]["dlon"]
+            st.put(J.rekawiczka(), hx, hy, P.lalki + dz, h=15, anchor=(0.5, 0.45), sx=s["flip"], shadow=None)
+    return s
+
+
+def zb_w_dloniach(st, t, s, r, pat=0.0):
+    """Cele dłoni dla śnieżki o promieniu r trzymanej przed piersią: przednia na wierzchu (klepie), tylna pod spodem."""
+    c = (s["x"] + (30 + r) * s["flip"], s["yy"] - 112)
+    return (c[0], c[1] - r - 2 + pat), (c[0] - 4 * s["flip"], c[1] + r + 2), c
+
+
+def s_kula(st, w, t, T):
+    """Skok (łącznik: papierowy śnieg z rusztu przechodzi w śnieg na zboczu): długie zbocze zimą · od 1. klatki wiatr
+    niesie płatki śniegu · »once said« na szczycie zbocza chłopiec W1 nabiera śniegu i lepi śnieżkę · »snowball« CIĘCIE:
+    śnieżka rośnie mu w rękach."""
+    k = "kula"
+    t_on, t_sn = sl(k, "once"), sl(k, "snowball")
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / t_sn)) ** 3  # noqa: E731  (najszybciej od 1. klatki)
+    plany(st, t, k, (None, lambda t_: 260 - 100 * jazda(t_), lambda t_: 430 - 10 * jazda(t_), lambda t_: 1.2 + 0.25 * jazda(t_)),
+          ("snowball", -10, 404, 2.6))
+    zb_sc(st, t, w)
+    nabiera = _plateau(t, t_on, 0.45, 0.15)
+    r = 0.0 if t < t_on + 0.4 else lerp(8, 14, ease(pr(t, t_on + 0.4, t_sn - t_on - 0.4))) + (12 * ease(pr(t, t_sn + 0.05, 0.6)) if t >= t_sn else 0)
+    pat = 6 * abs(math.sin(t * 9)) * (1 - ease(pr(t, t_sn + 0.7, 0.2))) if r > 0 else 0.0
+    stan = {}
+
+    trze = 6 * math.sin(t * 15) * (1 - ease(pr(t, t_on - 0.35, 0.25)))  # od 1. klatki rozciera zmarznięte dłonie
+
+    def przod(s_):
+        if t < t_on - 0.1:
+            return w_zasiegu(s_, (s_["x"] + 24 * s_["flip"], s_["yy"] - 112 + trze))
+        if nabiera > 0 and r == 0:
+            return w_zasiegu(s_, (s_["x"] + 40, s_["yy"] - 10))
+        if r > 0:
+            stan["s"] = s_
+            return w_zasiegu(s_, zb_w_dloniach(st, t, s_, r, pat)[0])
+        return w_zasiegu(s_, (s_["x"] + 14, s_["yy"] - 80))
+
+    def tyl(s_):
+        if t < t_on - 0.1:
+            return w_zasiegu(s_, (s_["x"] + 20 * s_["flip"], s_["yy"] - 106 - trze), "tyl")
+        if nabiera > 0 and r == 0:
+            return w_zasiegu(s_, (s_["x"] + 30, s_["yy"] - 8), "tyl")
+        if r > 0:
+            return w_zasiegu(s_, zb_w_dloniach(st, t, s_, r)[1], "tyl")
+        return w_zasiegu(s_, (s_["x"] + 4, s_["yy"] - 80), "tyl")
+    sb = zb_chlopiec(st, t, przod=przod, tyl=tyl, lean=16 * nabiera, sink=0.05 * nabiera)
+    mrug(st, sb, t, 0.4)
+    mrug(st, sb, t, t_sn + 1.0)
+    if sb is not None and r > 0:
+        c = zb_w_dloniach(st, t, sb, r)[2]
+        K.uk(st, t).put("śnieżka", J.sniezka(), c[0], c[1], P.lalki + 0.0015, "rzecz", w=2 * r / ZB_KULA_W, anchor=(0.5, 0.5), rot=20 * math.sin(t * 3),
+                        shadow=(1, 2, 2, 0.25))
+    zb_platki(st, t)
+    koniec(st, w, t, extra=(0.96, 0.98, 1.04))
+
+
+def zb_kula_x(t):
+    """Droga śnieżki w zboczu: leży, pchana po płaskim do krawędzi, potem toczy się sama coraz szybciej."""
+    a, b = ZB_PCHA
+    if t < a:
+        return ZB_KULA_X0
+    if t < b:
+        return lerp(ZB_KULA_X0, ZB_KRAWEDZ_X, ease(pr(t, a, b - a)))
+    tau = t - b
+    t_v = (ZB_VMAX - ZB_V0) / ZB_A
+    if tau < t_v:
+        return ZB_KRAWEDZ_X + ZB_V0 * tau + 0.5 * ZB_A * tau * tau
+    return ZB_KRAWEDZ_X + ZB_V0 * t_v + 0.5 * ZB_A * t_v * t_v + ZB_VMAX * (tau - t_v)
+
+
+def zb_kula_r(x):
+    return ZB_R0 + ZB_ROSNIE * max(0.0, x - ZB_KULA_X0)
+
+
+def zb_na_stoku(x, r):
+    """Środek kuli o promieniu r leżącej na stoku nad punktem x (odległość od pochyłej linii = r)."""
+    s = (zb_y(x + 4) - zb_y(x - 4)) / 8
+    return x, zb_y(x) - r * math.sqrt(1 + s * s) + 3
+
+
+def zb_kula(st, t, x, r, oddala=0.0):
+    """Śnieżka na stoku: obrót z przebytej drogi, rowek za nią, pył śniegu spod spodu."""
+    cx, cy = zb_na_stoku(x, r)
+    rot = math.degrees(math.log(r / ZB_R0) / ZB_ROSNIE) if x > ZB_KULA_X0 else 0.0
+    xx, kon = ZB_KULA_X0, x - r * 0.5
+    while xx < kon:  # ślad: wciśnięty w śnieg pas, coraz szerszy (kula rośnie)
+        x2 = min(kon, xx + 40)
+        y1, y2 = zb_y(xx), zb_y(x2)
+        dl = math.hypot(x2 - xx, y2 - y1) + 4
+        gr = 3 + zb_kula_r(xx) * 0.16
+        st.put(J.plama_wb(), (xx + x2) / 2, (y1 + y2) / 2 + gr * 0.4, P_ZB_STOK + 0.0005, w=dl, sy=gr / (dl * 36 / 64), anchor=(0.5, 0.5),
+               rot=math.degrees(math.atan2(y2 - y1, x2 - xx)), tint=(0.8, 0.85, 0.94), alpha=0.75, shadow=None)
+        xx = x2
+    K.uk(st, t).put("śnieżka", J.sniezka(), cx, cy, P.lalki + 0.0015, "rzecz", w=2 * r / ZB_KULA_W, anchor=(0.5, 0.5), rot=rot, shadow=(2, 4, 4, 0.3))
+    if x > ZB_KRAWEDZ_X:  # pył spod kuli: rozpryskuje się w tył i w górę
+        rnd = random.Random(int(t * 24))
+        for _ in range(10):
+            a = rnd.uniform(0, 1)
+            st.put(Z0.prop("kulka"), cx - r * (0.6 + 0.9 * a), zb_y(cx - r * 0.6) - 4 - r * 0.7 * a * rnd.uniform(0.4, 1.0), P.lalki + 0.002,
+                   h=rnd.uniform(4, 9) * (1 - 0.5 * a) + r * 0.04, anchor=(0.5, 0.5), tint=(1.0, 1.0, 1.0), shadow=None,
+                   alpha=1 - 0.7 * a)
+    return cx, cy
+
+
+def zb_oddech(st, t, s, t0):
+    """Para z ust na mrozie: biała chmurka rośnie, unosi się i odpływa z wiatrem w prawo."""
+    if s is None or not (t0 <= t < t0 + 0.9):
+        return
+    k = (t - t0) / 0.9
+    x, y = s["punkt"](178, 160)
+    st.put(J.chmura_wb(1), x + s["flip"] * (14 + 36 * k), y - 4 - 20 * k, P.lalki + 0.01, w=22 + 46 * k, sx=s["flip"], anchor=(0.5, 0.5),
+           tint=(1.0, 1.0, 1.0), alpha=0.9 * (1 - k * k) * min(1.0, k * 8), shadow=None)  # obłoczek pary z ust
+
+
+def s_zbocze(st, w, t, T):
+    """Ciąg: chłopiec stawia śnieżkę na śniegu i chucha w rękawiczki przy »important« · »wet snow« CIĘCIE: pcha śnieżkę po
+    płaskim szczycie do krawędzi, ta przechyla się i rusza w dół · »really long hill« CIĘCIE: kamera jedzie z kulą, która
+    toczy się w prawo, rośnie i mija papierowe dekoracje z całego filmu (sklep dziadka, młyn, beczka, salon meblowy)."""
+    k = "zbocze"
+    t_im, t_wet, t_re = sl(k, "important"), sl(k, "wet"), sl(k, "really")
+    xk = zb_kula_x(t)
+    rk = zb_kula_r(xk)
+    jd = pr(t, t_re, T - t_re)
+    auto = lambda t_, t0: 1 + 0.025 * min(1.0, (t_ - t0) / 4)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: -10 + 10 * ease(t_ / t_wet), 404, lambda t_: (2.62 - 0.32 * ease(t_ / t_wet)) / auto(t_, 0.0)),
+          ("wet", 40, 430, 1.55),
+          ("really", lambda t_: zb_kula_x(t_) + 230 / (1.2 - 0.25 * pr(t_, t_re, T - t_re)), lambda t_: zb_na_stoku(zb_kula_x(t_), zb_kula_r(zb_kula_x(t_)))[1] - 40,
+           lambda t_: (1.2 - 0.25 * pr(t_, t_re, T - t_re)) / auto(t_, t_re)))
+    zb_sc(st, t, w)
+    a, b = ZB_PCHA
+    stawia = ease(pr(t, 0.3, 0.45))
+    chucha = _plateau(t, t_im - 0.12, 1.1, 0.18)
+    pcha = _plateau(t, a - 0.15, b - a + 0.15, 0.15)
+    bx = ZB_B_X if t < a - 0.3 else (lerp(ZB_B_X, xk - rk - 34, ease(pr(t, a - 0.3, 0.3))) if t < a else min(xk - rk - 34, ZB_KRAWEDZ_X - rk - 30))
+    idzie = a - 0.3 < t < b
+    # kula przed postawieniem: w dłoniach przy piersi, potem w dół na śnieg przed chłopcem
+    stan = {}
+
+    def przod(s_):
+        if t < 0.75:
+            c = zb_w_dloniach(st, t, s_, ZB_R0)[2]
+            cel_dol = zb_na_stoku(ZB_KULA_X0, ZB_R0)
+            stan["c"] = (lerp(c[0], cel_dol[0], stawia), lerp(c[1], cel_dol[1], stawia))
+            return w_zasiegu(s_, (stan["c"][0] - 4 * s_["flip"], stan["c"][1] - ZB_R0 - 2))
+        if chucha > 0:
+            return w_zasiegu(s_, s_["punkt"](186, 166))
+        if pcha > 0:
+            c = zb_na_stoku(xk, rk)
+            return w_zasiegu(s_, (c[0] - rk * 0.8, c[1] - rk * 0.3))
+        return 16
+
+    def tyl(s_):
+        if t < 0.75:
+            c = stan.get("c") or zb_w_dloniach(st, t, s_, ZB_R0)[2]
+            return w_zasiegu(s_, (c[0] - 6 * s_["flip"], c[1] + ZB_R0 + 2), "tyl")
+        if chucha > 0:
+            return w_zasiegu(s_, s_["punkt"](176, 172), "tyl")
+        if pcha > 0:
+            c = zb_na_stoku(xk, rk)
+            return w_zasiegu(s_, (c[0] - rk * 0.85, c[1] + rk * 0.2), "tyl")
+        return 8
+    lean = 18 * stawia * (1 - ease(pr(t, 0.75, 0.25))) + 14 * pcha
+    sb = zb_chlopiec(st, t, x=bx, przod=przod, tyl=tyl, lean=lean, hop=6 * idzie, sink=0.04 * stawia * (t < 0.9))
+    for t0 in (t_im + 0.05, t_im + 0.55):
+        zb_oddech(st, t, sb, t0)
+    mrug(st, sb, t, 1.9)
+    if t < 0.75:
+        c = stan.get("c") or zb_na_stoku(ZB_KULA_X0, ZB_R0)
+        K.uk(st, t).put("śnieżka", J.sniezka(), c[0], c[1], P.lalki + 0.0015, "rzecz", w=2 * ZB_R0 / ZB_KULA_W, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.25))
+    else:
+        zb_kula(st, t, xk, rk)
+    zb_platki(st, t)
+    koniec(st, w, t, extra=(0.96, 0.98, 1.04))
+
+
+# ---------------------------------------------------------------- akt IV: dom przy Farnam Street zimą 2026, zmierzch (b_koniec, obraczki)
+# PUENTA. Ten sam dom co w prologu i „zostal”, rezydencje sąsiadów tak samo wyrośnięte, ale zima i zmierzch: niebo „zmrok”,
+# śnieg na dachu, na parapetach i na trawniku, z komina idzie dym, w rezydencjach spokojne światła, latarnie świecą.
+# Śnieżka ze zbocza (łącznik) wtacza się z lewej i staje na trawniku; tabliczka „#3” wbija się w śnieg; w oknie zapala się
+# lampa i siwy Warren W5 siada przy parapecie. W „obraczki” zbliżenie na parapet przy jego dłoni: dwie obrączki błyskają.
+from scena import DOM_B, P_DOM, dom_okno, okna_swiatla, rez_okna, REZYDENCJE, REZ_W, ark_pkt, niebo_b, rampa, bk, dom_drzwi, noise, CX  # noqa: E402,F811
+
+BK_TN = (0.6, 0.62, 0.8)  # zmierzch: chłodne światło na domach, drzewach i trawniku
+BK_SNIEG = (0.8, 0.84, 1.0)  # śnieg o zmierzchu: niebieskawy
+BK_KULA_X = (-260, 452)  # śnieżka: skąd się wtacza i gdzie staje (plan trawnika)
+BK_KULA_R = 46
+BK_TRAWNIK_Y = 516  # wierzch śniegu na trawniku (plan P.droga)
+P_BK_KULA = P.droga + 0.008
+BK_TABL = (722, BK_TRAWNIK_Y + 22)  # tabliczka „#3”: x, dół palika (wbity w śnieg)
+BK_TABL_H = 92
+P_BK_TABL = P.droga + 0.004
+BK_W_H = 120  # Warren za oknem (jak w „b_pytanie”)
+BK_OKNO_M = 3.6  # »ever made«: plan okna (okno, lampa, Warren przy parapecie, u dołu kadru czubek tabliczki)
+
+
+def bk_platki(st, t, n=46, seed=2026, dp=0.03):
+    """Śnieg pada spokojnie (lekki wiatr w prawo) — zawsze w kadrze, przed domem."""
+    c = st.cam
+    m = c.m
+    r = random.Random(seed)
+    for i in range(n):
+        u0, v0, vx, vy, sz, fa = r.random(), r.random(), r.uniform(0.01, 0.04), r.uniform(0.07, 0.12), r.uniform(6, 11), r.uniform(0, 6.3)
+        u = (u0 + t * vx + 0.012 * math.sin(t * 1.3 + fa)) % 1.0
+        v = (v0 + t * vy) % 1.0
+        st.put(Z0.prop("kulka"), c.x + (u - 0.5) * 1400 / m, c.y + (v - 0.5) * 800 / m, c.pf + dp, h=sz / max(0.6, m) * 1.3,
+               anchor=(0.5, 0.5), tint=(0.92, 0.94, 1.0), shadow=None)
+
+
+def bk_dym(st, t):
+    """Dym z komina: szare kłęby rosną, unoszą się i odpływają w prawo (od 1. klatki)."""
+    x, y, wd = DOM_B
+    kx, ky = ark_pkt((760, 560), 495, 0, x, y, wd=wd)
+    for i in range(6):
+        f = (t / 2.4 + i / 6) % 1.0
+        st.put(J.chmura_wb(i % 3), kx + 6 + 50 * f + 6 * math.sin(t * 1.7 + i), ky - 6 - 110 * f, P_DOM - 0.001, w=18 + 56 * f,
+               anchor=(0.5, 0.5), tint=(0.66, 0.66, 0.76), alpha=0.75 * (1 - f) * min(1.0, f * 6), shadow=None, sx=1 if i % 2 else -1)
+
+
+def bk_sc(st, t, w, lampa=0.0, latarnie=1.0):
+    """Ulica w Omaha zimą 2026 o zmierzchu (dom przy Farnam Street); lampa 0..1 — w oknie domu zapala się światło;
+    latarnie 0..1 — latarnie uliczne się zapalają (zmierzch)."""
+    niebo_b(st, "zmrok")
+    for n, (x, v, hh) in enumerate(((430, 0, 400), (860, 1, 380))):  # te same drzewa za domami, ciemne na tle zmierzchu
+        st.put(J.drzewo_wb(v), x, 490, P.miasto - 0.012, h=hh, anchor=(0.5, 1.0), rot=0.6 * noise(t, 700 + n, 0.3), tint=(0.3, 0.32, 0.46),
+               shadow=(3, 4, 6, 0.25))
+    for n, (x, v) in enumerate(REZYDENCJE):
+        st.put(J.rezydencja(v), x, 500, P.miasto, w=REZ_W, anchor=(0.5, 1.0), sy=1.9, tint=BK_TN, shadow=(4, 6, 8, 0.3))
+        okna_swiatla(st, t, rez_okna(n, 1.0), P.miasto + 0.001, k=1.0, seed=3 * n + 50, mig=0.15, w=84, alpha=0.45)
+    x, y, wd = DOM_B
+    ox0, oy0, ox1, oy1 = dom_okno()
+    cx = (ox0 + ox1) / 2
+    plama(st, ox0 - 4, oy0 - 4, ox1 + 4, oy1 + 4, P_DOM - 0.006, (70, 52, 40))
+    swiatlo_ = lerp(0.3, 1.0, lampa)
+    st.put(J.wnetrze_dom_wb(True), cx, oy1 + 4, P_DOM - 0.005, w=(ox1 - ox0) * 1.3, anchor=(0.5, 1.0), shadow=None,
+           tint=(swiatlo_ * 0.9, swiatlo_ * 0.86, lerp(0.42, 0.8, lampa)))
+    if lampa > 0:  # lampa w pokoju: ciepłe światło za szybą
+        st.put(J.glow(), cx + 16, oy0 + 10, P_DOM - 0.004, w=170, anchor=(0.5, 0.5), mode="add", alpha=0.55 * lampa, shadow=None,
+               tint=(1.0, 0.8, 0.5))
+    st.put(J.dom_wb(False, True), x, y, P_DOM, w=wd, anchor=(0.5, 1.0), tint=BK_TN, shadow=(4, 6, 8, 0.3))
+    st.put(J.szyba_dom_wb(lampa > 0.5), x, y, P_DOM + 0.001, w=wd, anchor=(0.5, 1.0), shadow=None, tint=BK_TN if lampa < 0.5 else None)
+    st.put(J.snieg_dom_wb(), x, y, P_DOM + 0.0015, w=wd, anchor=(0.5, 1.0), tint=BK_SNIEG, shadow=None)
+    dx0, dy0, dx1, dy1 = dom_drzwi()
+    st.put(J.drzwi_dom_wb(), dx0, dy1, P_DOM + 0.012, h=dy1 - dy0, anchor=(0.0, 1.0), tint=BK_TN, shadow=(2, 3, 4, 0.3))
+    lx, ly = ark_pkt((760, 560), J.DOM_WB_DRZWI[2] + 24, J.DOM_WB_DRZWI[1] + 22, x, y, wd=wd)  # lampka przy drzwiach
+    st.put(J.glow(), lx, ly, P_DOM + 0.002, w=90, anchor=(0.5, 0.5), mode="add", alpha=0.45, shadow=None, tint=(1.0, 0.85, 0.55))
+    bk_dym(st, t)
+    st.put(J.trawnik(), CX, 720, P.droga, w=2200, anchor=(0.5, 1.0), shadow=None, tint=BK_TN)
+    st.put(J.zaspa(5, 2200, 120), CX, 574, P.droga + 0.001, w=2200, anchor=(0.5, 1.0), tint=BK_SNIEG, shadow=None)  # śnieg na trawniku
+    if lampa > 0:  # ciepła plama światła z okna na śniegu
+        st.put(J.glow(), cx + 30, BK_TRAWNIK_Y + 6, P.droga + 0.002, w=260, sy=0.35, anchor=(0.5, 0.5), mode="add", alpha=0.3 * lampa,
+               shadow=None, tint=(1.0, 0.8, 0.5))
+    for n, lx in enumerate((300, 980)):
+        st.put(J.latarnia_wb(), lx, 616, P.droga + 0.006, h=360, anchor=(0.5, 1.0), sx=1 if n else -1, tint=BK_TN, shadow=(3, 4, 6, 0.3))
+        if latarnie > 0:
+            st.put(J.glow(), lx + (1 if n else -1) * 20, 262, P.droga + 0.007, w=190, anchor=(0.5, 0.5), mode="add", alpha=0.5 * latarnie,
+                   shadow=None, tint=(1.0, 0.86, 0.6))
+    rampa(st, bk(w, 0.6, 0.6))
+
+
+def bk_kula(st, t, t0, dl=1.1):
+    """Śnieżka ze zbocza wtacza się z lewej (hamuje w śniegu) i staje na trawniku; obrót z przebytej drogi."""
+    a, b = BK_KULA_X
+    f = ease_out(pr(t, t0, dl))
+    x = lerp(a, b, f)
+    rot = math.degrees((x - a) / BK_KULA_R)
+    K.uk(st, t).put("śnieżka", J.sniezka(), x, BK_TRAWNIK_Y - BK_KULA_R + 6, P_BK_KULA, "rzecz", w=2 * BK_KULA_R / ZB_KULA_W, anchor=(0.5, 0.5),
+                    rot=rot, tint=BK_SNIEG, shadow=(3, 5, 6, 0.35))
+    if t0 < t < t0 + dl:  # pył śniegu spod kuli
+        rnd = random.Random(int(t * 24))
+        for _ in range(8):
+            q = rnd.random()
+            st.put(Z0.prop("kulka"), x - BK_KULA_R * (0.4 + q), BK_TRAWNIK_Y - 2 - 30 * q * rnd.random(), P_BK_KULA + 0.001, h=5 + 5 * (1 - q),
+                   anchor=(0.5, 0.5), tint=(0.9, 0.92, 1.0), alpha=(1 - q) * (1 - f), shadow=None)
+
+
+def bk_tabliczka(st, t, t0):
+    """Tabliczka „#3” spada z góry i wbija się palikiem w śnieg (drży i staje); pył śniegu przy uderzeniu."""
+    if t < t0:
+        return
+    f = pr(t, t0, 0.16)
+    x, y = BK_TABL
+    yy = lerp(y - 320, y, f * f)
+    rot = 7 * math.sin((t - t0 - 0.16) * 26) * math.exp(-(t - t0 - 0.16) * 6) if f >= 1 else 0.0
+    K.uk(st, t).put("tabliczka #3", J.tabliczka_palik("#3"), x, yy, P_BK_TABL, "rzecz", h=BK_TABL_H, anchor=(0.5, 1.0), rot=rot,
+                    tint=(0.86, 0.86, 0.96), shadow=(3, 4, 5, 0.35))
+    if f >= 1 and t < t0 + 0.6:
+        g = pr(t, t0 + 0.16, 0.44)
+        for e in (-1, 1):
+            for j in range(3):
+                st.put(Z0.prop("kulka"), x + e * (8 + 26 * g + 6 * j), y - 22 - 18 * math.sin(math.pi * g) * (1 - 0.25 * j), P_BK_TABL + 0.001,
+                       h=6 + 3 * j, anchor=(0.5, 0.5), tint=(0.9, 0.92, 1.0), alpha=1 - g, shadow=None)
+
+
+BK_W_DLON = -10  # siedząc ma oczy pod poprzeczką ramy okna; dłoń Warrena na parapecie: x względem środka okna (lewa szyba, obok obrączek)
+BK_OBRACZKI = (-25, -18)  # obrączki na parapecie: x względem środka okna
+
+
+def bk_warren(st, t, t0):
+    """Siwy Warren W5 od t0 wchodzi do okna z lewej (zza ściany domu; z prawej za oknem jest już niebo nad gankiem), siada
+    przy parapecie i obraca się twarzą w lewo, ku trawnikowi; przednia dłoń kładzie się na parapecie."""
+    ox0, oy0, ox1, oy1 = dom_okno()
+    cx = (ox0 + ox1) / 2
+    rzad(st, t, "w domu", P_DOM - 0.002)
+    idzie = ease(pr(t, t0, 0.4))
+    siada = ease(pr(t, t0 + 0.4, 0.2))
+    reka = ease(pr(t, t0 + 0.5, 0.15))
+
+    def przod(s_):
+        if reka <= 0:
+            return 20
+        sp = spocz_dloni(s_, 20)
+        cel = (cx + BK_W_DLON, oy1 - 3)
+        return w_zasiegu(s_, (lerp(sp[0], cel[0], reka), lerp(sp[1], cel[1], reka)))
+
+    sw = K.lalka(st, t, "Warren", "wb_warren5", lerp(cx - 66, cx + 16, idzie), BK_W_H, rzad="w domu", y=oy1 + 70 + 18 * siada,
+                 flip=1 if siada <= 0 else -1,
+                 hop=4 * (0 < idzie < 1), wejscie=False, przod=przod, tyl=10, tint=(1.0, 0.9, 0.8))
+    plama(st, ox0, oy1 - 3, ox1, oy1 + 2, P_DOM - 0.0015, (120, 88, 64))  # parapet od środka (deska)
+    return sw
+
+
+def s_b_koniec(st, w, t, T):
+    """PUENTA · skok (łącznik: śnieżka ze zbocza toczy się pod dom, z lewej) · ten sam dom zimą 2026 o zmierzchu, od
+    1. klatki: śnieg pada, z komina idzie dym · »that house« śnieżka wtacza się z lewej i staje na trawniku · »third best«
+    CIĘCIE: tabliczka „#3” wbija się w śnieg · »ever made« w oknie zapala się lampa, siwy Warren siada przy parapecie."""
+    k = "b_koniec"
+    t_th, t_3, t_ev = sl(k, "that"), sl(k, "third"), sl(k, "ever")
+    ox0, oy0, ox1, oy1 = dom_okno()
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / t_3)) ** 3  # noqa: E731  (od 1. klatki, najszybciej na początku)
+    plany(st, t, k, (None, lambda t_: 610 + 50 * jazda(t_), lambda t_: 296 + 10 * jazda(t_), lambda t_: 1.3 + 0.16 * jazda(t_), P_DOM),
+          ("third", 640, 400, 2.3, P_DOM), ("ever", (ox0 + ox1) / 2 - 10, (oy0 + oy1) / 2 + 14, BK_OKNO_M, P_DOM))
+    lampa = ease(pr(t, t_ev + 0.15, 0.2))
+    bk_sc(st, t, w, lampa, latarnie=ease(pr(t, 0.04, 0.2)) * (0.7 + 0.3 * (t > 0.16)))  # latarnie zapalają się (mrugnięcie)
+    bk_kula(st, t, t_th - 0.1)
+    bk_tabliczka(st, t, t_3 + 0.12)
+    if t >= t_ev:
+        sw = bk_warren(st, t, t_ev + 0.35)
+        mrug(st, sw, t, t_ev + 1.2)
+    bk_platki(st, t)
+    koniec(st, w, t, extra=(0.96, 0.96, 1.04))
+
+
+def s_obraczki(st, w, t, T):
+    """Ciąg „b_koniec”: Warren przy parapecie · »top two« CIĘCIE: zbliżenie na parapet przy jego dłoni (obok dłoni leżą dwie
+    obrączki) · »Wedding rings« obie obrączki błyskają; twarde cięcie zaraz po błysku (PAUZA_UJ)."""
+    k = "obraczki"
+    t_top, t_we = sl(k, "top"), sl(k, "wedding")
+    ox0, oy0, ox1, oy1 = dom_okno()
+    cx = (ox0 + ox1) / 2
+    dojazd = lambda t_: 1 - (1 - min(1.0, t_ / t_top)) ** 3  # noqa: E731  od 1. klatki kamera dojeżdża do okna
+    plany(st, t, k, (None, lambda t_: cx - 10 - 2 * dojazd(t_), lambda t_: (oy0 + oy1) / 2 + 14 - 4 * dojazd(t_),
+                     lambda t_: BK_OKNO_M * (1.02 + 0.3 * dojazd(t_)), P_DOM),
+          ("top", lambda t_: cx - 12, lambda t_: oy1 - 12, lambda t_: 6.2 + 0.5 * (1 - (1 - min(1.0, (t_ - t_top) / 2.0)) ** 2), P_DOM))
+    bk_sc(st, t, w, 1.0)
+    bk_kula(st, t, -5.0)
+    bk_tabliczka(st, t, -5.0)
+    sw = bk_warren(st, t, -5.0)
+    mrug(st, sw, t, 0.5)
+    ry = oy1 - 2.5
+    for i, rx in enumerate(cx + d for d in BK_OBRACZKI):
+        K.uk(st, t).put(f"obrączka {i + 1}", J.obraczka(i), rx, ry, P_DOM - 0.0013, "rzecz", w=7, anchor=(0.5, 1.0), shadow=(0.5, 0.8, 1, 0.4))
+        b = _bump(t, t_we + 0.12 * i, 0.4)  # błysk: poświata i czteroramienna gwiazdka nad obrączką
+        if b > 0:
+            st.put(J.glow(), rx, ry - 2.5, P_DOM - 0.0012, w=26 * b, anchor=(0.5, 0.5), mode="add", alpha=0.9 * b, shadow=None, tint=(1.0, 0.9, 0.6))
+            d = 9 * b
+            st.line([(rx - d, ry - 3), (rx + d, ry - 3)], P_DOM - 0.0011, width=0.8, color=(255, 246, 210), alpha=b)
+            st.line([(rx, ry - 3 - d), (rx, ry - 3 + d * 0.6)], P_DOM - 0.0011, width=0.8, color=(255, 246, 210), alpha=b)
+    bk_platki(st, t, n=30)
+    koniec(st, w, t, extra=(0.96, 0.96, 1.04))

@@ -423,3 +423,39 @@ Błędów: 0.
 - wejście: puste krzesło w reflektorze
 - wyjście: Warren z dłonią na oparciu krzesła
 - OK
+
+## 81. przekazanie — skok: data „1.01.2026”
+
+- wejście: gabinet, konfetti za oknem, Warren przy biurku
+- wyjście: Greg Abel z kluczami, Warren z colą i czekoladką
+- OK
+
+## 82. smierc — skok: bez daty — pusta scena teatru, na krześle sweter i butelka coli
+
+- wejście: pusta scena, reflektor nad krzesłem
+- wyjście: śnieg sypie się z rusztu, reflektor przygaszony
+- OK
+
+## 83. kula — skok: śnieg z rusztu sceny przechodzi w śnieg na zboczu (przedmiot)
+
+- wejście: szczyt zbocza zimą, chłopiec lepi śnieżkę
+- wyjście: chłopiec z dużą śnieżką na szczycie
+- OK
+
+## 84. zbocze — ciąg
+
+- wejście: chłopiec ze śnieżką na szczycie
+- wyjście: śnieżka toczy się w prawo w dół zbocza
+- OK
+
+## 85. b_koniec — skok: śnieżka ze zbocza toczy się pod dom (przedmiot, kierunek)
+
+- wejście: dom zimą o zmierzchu, śnieżka wtacza się z lewej
+- wyjście: Warren przy parapecie, tabliczka „#3” w śniegu
+- OK
+
+## 86. obraczki — ciąg
+
+- wejście: Warren przy parapecie
+- wyjście: dwie obrączki błyskają na parapecie; kurtyna
+- OK

@@ -601,6 +601,7 @@ WEJSCIA_W_UJECIU = {
  "naprzeciwko": ["wnuk 1", "wnuk 2"],  # wychodzą w próg salonu za otwierającym się skrzydłem drzwi; po trzaśnięciu zostają za szybą
  "rozdaje_b": ["tragarz"],  # »charity«: w progu gabinetu ciągnie na linie wózki ze stosami akcji i wychodzi za lewą framugę (Wytyczne 1.6)
  "zostal": ["Warren"],  # wychyla się zza uchylonych drzwi po magazyn i znika za nimi, zanim się zamkną
+ "b_koniec": ["Warren"],  # wchodzi do okna z głębi pokoju (zza ściany domu) i siada przy parapecie
  "przekazanie": ["Greg Abel"],  # »handed«: wchodzi z korytarza w otwór drzwi, potem krok w pokój po klucze
 }
 

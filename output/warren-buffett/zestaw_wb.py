@@ -12649,3 +12649,143 @@ def konfetti(v=0):
     """Listek konfetti (14 × 9) w jednym z kolorów KONFETTI_KOL."""
     return Sprite(stack(14, 9, [(rect(1, 1, 13, 8), KONFETTI_KOL[v % len(KONFETTI_KOL)], dict(kind="gladki", edge=0))], seed=2165 + v),
                   f"konfetti-{v}", rim=0, clean=False, pad=0, crop=False)
+
+
+# ---------- akt IV: pusta scena teatru (smierc) ----------
+# Księga: „pusta scena” — sam teatr papierowy bez dekoracji: czarna ściana sceny, deski, czarne kulisy, nad sceną ruszt
+# ze sztankietami i worek ze śniegiem. Paleta: czerń i grafit, ciepłe światło reflektora, jedyny kolor — czerwony
+# sweter Warrena na oparciu krzesła i zielonkawe szkło coli.
+SWETER_WB = (132, 60, 52)  # sweter W5 (zestaw lalek: sweter_v)
+
+
+@lru_cache(None)
+def sweter_na_oparciu():
+    """Czerwony sweter z dekoltem w serek przewieszony przez oparcie krzesła (220 × 200, szerokość jak krzeslo_wb):
+    tułów zwisa z górnej poprzeczki (y 30–60 krzesła) do połowy oparcia, rękawy opadają po bokach."""
+    w, h = 220, 200
+    c = SWETER_WB
+    parts = [(poly([(30, 20), (190, 20), (198, 132), (22, 132)]), c, dict(edge=2, shade=0.16)),
+             (poly([(84, 20), (110, 70), (136, 20)]), _shade(c, 0.7), dict(edge=1)),
+             (rect(22, 120, 198, 138), _shade(c, 0.85), dict(edge=1)),
+             (poly([(22, 34), (4, 46), (2, 186), (24, 190), (34, 60)]), _shade(c, 0.92), dict(edge=2)),
+             (poly([(198, 34), (216, 46), (218, 186), (196, 190), (186, 60)]), _shade(c, 0.92), dict(edge=2)),
+             (rect(2, 176, 24, 192), _shade(c, 0.8)), (rect(196, 176, 218, 192), _shade(c, 0.8))]
+    return Sprite(stack(w, h, parts, seed=2171), "sweter-na-oparciu", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def worek_sniegu():
+    """Worek ze śniegiem na sztankiecie (360 × 70): płócienne koryto zawieszone na dwóch linkach, z dna wystaje
+    papierowy śnieg."""
+    w, h = 360, 70
+    plotno = (176, 168, 150)
+    parts = [(_band((20, 0), (40, 40), 3), (60, 56, 52)), (_band((340, 0), (320, 40), 3), (60, 56, 52)),
+             (poly([(20, 30), (340, 30), (320, 58), (40, 58)]), plotno, dict(edge=2, shade=0.18)),
+             (rect(60, 54, 300, 64), (236, 236, 232))]
+    return Sprite(stack(w, h, parts, seed=2173), "worek-sniegu", rim=1, clean=False, pad=0, crop=False)
+
+
+# ---------- akt IV: długie zbocze zimą (kula, zbocze) ----------
+# Księga: „zbocze” — długi stok pod bladym zimowym niebem, w dole równina z miniaturami dekoracji całego filmu.
+# Paleta: biel i chłodne błękity śniegu, sine wzgórza, ciemna zieleń świerków; jedyne ciepłe barwy — brązowy płaszcz
+# chłopca i czerwone rękawiczki.
+ZB_STOK = (4400, 1000)  # arkusz stoku: szerokość, wysokość; płaski szczyt do x 700 (wierzch na y 40), dalej w dół 0,17
+ZB_SPAD = 0.17
+LALKI.update({
+    # Warren W1 zimą (1936): kaszkiet, brązowy wełniany płaszczyk, długie spodnie, czerwone rękawiczki stawia ujęcie
+    "wb_warren1_zima": dict(LALKI["wb_warren1"], stroj="plaszcz", gora=(110, 74, 54), dol=(86, 76, 70), kolnierzyk=(150, 120, 92),
+                            szelki=None, szorty=False, podkolanowki=None, buty=(50, 36, 28), ziarno="warren1z"),
+})
+
+
+def zb_wierzch(u):
+    """Wierzch stoku na arkuszu ZB_STOK w kolumnie u (łagodnie zaokrąglona krawędź szczytu między u 560 a 840)."""
+    if u <= 560:
+        return 40.0
+    if u >= 840:
+        return 40.0 + ZB_SPAD * (u - 700)
+    f = (u - 560) / 280
+    return 40.0 + ZB_SPAD * 140 * f * f
+
+
+@lru_cache(None)
+def zb_stok():
+    """Długi stok (3800 × 900): płaski szczyt, zaokrąglona krawędź i długi spadek w prawo; biel z chłodnym cieniem,
+    smugi zawianego śniegu wzdłuż zbocza, kilka sinych kęp."""
+    w, h = ZB_STOK
+    top = [(u, zb_wierzch(u)) for u in range(0, w + 1, 20)]
+    parts = [(poly(top + [(w, h), (0, h)]), (236, 240, 247), dict(edge=2, shade=0.08))]
+    r = random.Random(2177)
+    for _ in range(26):  # smugi wzdłuż zbocza (sastrugi)
+        u = r.uniform(100, w - 200)
+        d = r.uniform(30, 160)
+        y = zb_wierzch(u) + d
+        parts.append((_band((u, y), (u + r.uniform(140, 320), y + ZB_SPAD * 200 + r.uniform(-6, 6)), r.uniform(3, 6)), (208, 218, 234)))
+    return Sprite(stack(w, h, parts, seed=2179), "zb-stok", rim=2, clean=False, pad=0, crop=False)
+
+
+ZB_WZGORZA_W = 5200
+
+
+@lru_cache(None)
+def zb_wzgorza():
+    """Dalekie wzgórza (ZB_WZGORZA_W × 280): sine grzbiety pod śniegiem, ciemniejsze pasma lasu u podnóża."""
+    w, h = ZB_WZGORZA_W, 280
+    r = random.Random(2181)
+    pts = [(0, h)]
+    for u in range(0, w + 1, 60):
+        pts.append((u, 90 + 50 * math.sin(u / 380) + 30 * math.sin(u / 157 + 1) + r.uniform(-6, 6)))
+    pts.append((w, h))
+    las = [(0, h)] + [(u, 210 + 14 * math.sin(u / 90) + r.uniform(-8, 8)) for u in range(0, w + 1, 30)] + [(w, h)]
+    parts = [(poly(pts), (206, 216, 232), dict(edge=1, shade=0.06)), (poly(las), (150, 166, 184), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2183), "zb-wzgorza", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def sniezka():
+    """Śnieżka (120 × 120): biała kula z błękitnym cieniem z prawej u dołu, grudki i ciemna gałązka — widać, jak się toczy."""
+    w = h = 120
+    parts = [(ell(60, 60, 57, 57), (244, 246, 250), dict(edge=2, shade=0.1)), (ell(72, 74, 40, 36), (214, 224, 238)),
+             (ell(44, 40, 16, 14), (252, 252, 254)), (ell(30, 78, 8, 7), (222, 230, 242), dict(edge=1)),
+             (ell(84, 30, 7, 6), (222, 230, 242), dict(edge=1)), (_band((70, 52), (96, 44), 3), (96, 74, 58)),
+             (ell(52, 92, 3, 3), (120, 110, 100))]
+    return Sprite(stack(w, h, parts, seed=2185), "sniezka", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def snieg_dom_wb():
+    """Śnieg na domu (arkusz 760 × 560, jak dom_wb): czapa na dachu i na kominie, na daszku ganku, na parapetach okien
+    i zaspa pod ścianą — kładzie się na arkusz domu tą samą kotwicą (sam dom zostaje bez zmian)."""
+    w, h = 760, 560
+    r = random.Random(2191)
+    dol = [(664 - i * 32, 150 + r.uniform(-5, 7)) for i in range(20)] + [(36, 152)]
+    parts = [(poly([(36, 152), (188, 34), (512, 34), (664, 152)] + dol), (240, 244, 250), dict(kind="gladki", edge=2, contrast=0.6)),
+             (rect(464, 0, 526, 12), (240, 244, 250), dict(kind="gladki", edge=2)),
+             (poly([(612, 294), (680, 244), (748, 294), (712, 298), (680, 292), (646, 298)]), (240, 244, 250), dict(kind="gladki", edge=2))]
+    for x0, y0, x1, y1 in ((140, 200, 240, 300), (290, 200, 390, 300), (440, 200, 540, 300), (140, 380, 240, 480), DOM_WB_OKNO, (640, 330, 720, 470)):
+        x1_ = min(x1 + 10, DOM_WB_OKNO[0] - 10) if (x0, y0) == (440, 200) else x1 + 10  # parapet nie wchodzi na okno DOM_WB_OKNO
+        parts.append((rect(x0 - 10, y1 + 6, x1_, y1 + 14), (240, 244, 250), dict(kind="gladki", edge=1)))
+    zaspa_ = [(80, 532)] + [(u, 500 + r.uniform(-8, 8)) for u in range(80, 741, 40)] + [(740, 532)]
+    parts.append((poly(zaspa_), (236, 240, 248), dict(kind="gladki", edge=2, contrast=0.6)))
+    return Sprite(stack(w, h, parts, seed=2193), "snieg-dom-wb", rim=1, clean=False, crop=False)
+
+
+@lru_cache(None)
+def obraczka(v=0):
+    """Złota obrączka leżąca płasko (40 × 24, widziana z ukosa): pierścień z jasnym odblaskiem na górnym łuku."""
+    w, h = 40, 24
+    zloto = (222, 178, 84) if v == 0 else (210, 166, 76)
+
+    def pierscien(d, s):
+        d.ellipse([2 * s, 2 * s, (w - 2) * s, (h - 2) * s], fill=255)
+        d.ellipse([9 * s, 8 * s, (w - 9) * s, (h - 7) * s], fill=0)
+    parts = [(pierscien, zloto, dict(kind="gladki", edge=1)), (_band((12, 6), (24, 4), 2), (255, 244, 200))]
+    return Sprite(stack(w, h, parts, seed=2195 + v), f"obraczka-{v}", rim=1, clean=False)
+
+
+@lru_cache(None)
+def rekawiczka():
+    """Czerwona dziana rękawiczka z jednym palcem (30 × 34) i białym ściągaczem."""
+    parts = [(ell(15, 15, 12, 13), (186, 46, 46), dict(edge=1)), (ell(4, 17, 5, 7), (186, 46, 46), dict(edge=1)),
+             (rect(5, 24, 25, 33), (236, 232, 222), dict(edge=1))]
+    return Sprite(stack(30, 34, parts, seed=2187), "rekawiczka", rim=1, clean=False, pad=0, crop=False)
