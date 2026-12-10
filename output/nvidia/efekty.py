@@ -330,15 +330,26 @@ def generuj():
             _add(buf, _stamp(0.08), a + 1.5, pan=-0.6, gain=0.18)
             _add(buf, _paper(0.35, seed=507), a + sl("buck_rekrutacja", "pitched") - 0.1, pan=-0.55, gain=0.2)
             _add(buf, _stamp(0.14), a + sl("buck_rekrutacja", "crazy"), pan=0.45, gain=0.24)
-        elif k == "cuda_pomysl":
-            _add(buf, _paper(0.25, seed=500 + i), a + 0.4, gain=0.16)
-            _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + 1.2, gain=0.24)
+        elif k == "cuda_pomysl":  # hq06: koło zębate terkocze na „science”, silniczek klika w chip i chip dźwięczy na „inside”,
+            # cenówka plaska o pudełko na „free”
+            t_s, t_in, t_f = sl("cuda_pomysl", "science"), sl("cuda_pomysl", "inside"), sl("cuda_pomysl", "free")
+            for z_i in range(6):
+                _add(buf, _tick(0.03, 1900 + 80 * (z_i % 2)), a + t_s + 0.06 * z_i, pan=-0.3, gain=0.09)
+            _add(buf, _tick(0.06, 560), a + t_in, pan=-0.15, gain=0.26)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 0.9), a + t_in + 0.05, pan=-0.15, gain=0.22)
+            _add(buf, _paper(0.2, seed=511), a + t_f - 0.25, pan=0.3, gain=0.16)
+            _add(buf, _stamp(0.12), a + t_f, pan=0.25, gain=0.26)
         elif k == "cuda_wafel":
             t_c = sl("cuda_wafel", "CUDA")
             _add(buf, _boom(0.4, 110, 42), a + t_c, gain=0.35)
             _add(buf, _spark(0.4, seed=520), a + t_c + 0.1, gain=0.28)
-        elif k == "cuda_koszt":
-            _add(buf, _whoosh(0.5, up=False), a + 0.6, pan=0.3, gain=0.22)
+        elif k == "cuda_koszt":  # hq06: pudełko stuka o biurko, wskazówka MARGIN zjeżdża na „margins”, krople kapią na „bled”
+            _add(buf, _tick(0.06, 420), a + sl("cuda_koszt", "never") + 1.2, pan=0.55, gain=0.2)
+            _add(buf, _whoosh(0.45, up=False), a + sl("cuda_koszt", "margins"), pan=0.5, gain=0.22)
+            t_b = sl("cuda_koszt", "bled")
+            _add(buf, _boom(0.3, 120, 50), a + t_b, pan=0.5, gain=0.22)
+            for d_i in range(4):
+                _add(buf, _tick(0.04, 700 - 40 * d_i), a + t_b + 0.25 + 0.18 * d_i, pan=0.5, gain=0.12)
         elif k == "cuda_brak_klienta":
             _add(buf, _fan(min(T - 0.2, 3.5), f0=92.0), a + 0.15, pan=0.0, gain=0.16)
         elif k == "bump_dym":
