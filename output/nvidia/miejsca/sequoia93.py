@@ -172,7 +172,7 @@ def s_valentine_tel(st, w, t, T):
     daleko = lambda szk: (szk["x"] + 92, szk["yy"] - 312 * 0.86)
     miedzy = lambda a, b, k: (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
     if t < t_bierze:
-        tyl = A.siega(wid, t, t_bierze - 0.35, t_bierze, kat0=8)
+        tyl = A.siega(wid, t, t_bierze - 0.35, t_bierze, kat0=8, reka="tyl")
     elif t < t_fund:
         k = A.ruch(A.okno(t, t_bierze, t_bierze + 0.35), 0.06, 0.05)
         tyl = lambda szk: miedzy(wid, ucho(szk), k)

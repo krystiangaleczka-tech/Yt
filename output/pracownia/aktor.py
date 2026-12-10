@@ -95,6 +95,12 @@ def siega(cel, t, t0, t1, t2=None, t3=None, kat0=6.0, reka="przod", luk=14.0):
         c = cel(szk) if callable(cel) else cel
         x = a[0] + (c[0] - a[0]) * k
         y = a[1] + (c[1] - a[1]) * k - luk * math.sin(math.pi * clamp(k))
+        if not 0.0 <= k <= 1.0:  # wyprzedzenie i przestrzał nie wyciągają ręki dłuższej niż ramię (cel poza zasięgiem
+            S_ = szk["bark_" + reka]  # między nimi zostaje błędem kontroli)
+            dx, dy = x - S_[0], y - S_[1]
+            d, L = math.hypot(dx, dy), sum(szk["L"]) - 0.8
+            if d > L:
+                x, y = S_[0] + dx * L / d, S_[1] + dy * L / d
         return (x, y)
     return f
 

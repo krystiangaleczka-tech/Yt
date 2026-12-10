@@ -233,6 +233,10 @@ LALKI = {
                       dol=(60, 64, 76), koszula=(232, 232, 228), krawat=None, rekaw=(232, 232, 228), szer=0.98, ziarno="inz2"),
     "gracz": dict(wlosy=(136, 94, 54), fryzura="krecone", sluchawki=True, stroj="koszula", gora=(184, 80, 62),
                   dol=(58, 68, 92), koszula=(184, 80, 62), krawat=None, rekaw=(184, 80, 62), szer=0.94, ziarno="gracz"),
+    # inżynierka NVIDII 1996 (zwolnienia_96 — wynosi karton razem z dwoma inżynierami)
+    "inzynierka": dict(kobieta=True, wlosy=(70, 46, 34), fryzura="fala", stroj="sukienka", gora=(150, 110, 150),
+                       dol=(70, 66, 84), kolnierzyk=(236, 232, 224), rekaw=(150, 110, 150), okulary=True, szer=0.94,
+                       ziarno="inzk"),
     # sprzedawca w sklepie komputerowym (nv1_polki 1995, riva_premiera 1997): kamizelka sklepu, żółty krawat jak cenówki
     "sprzedawca": dict(wlosy=(92, 62, 40), fryzura="zaczesane", wasy=True, stroj="kamizelka", gora=(44, 108, 128),
                        dol=(62, 64, 72), koszula=(238, 234, 222), krawat=(226, 186, 60), rekaw=(238, 234, 222), szer=1.02,

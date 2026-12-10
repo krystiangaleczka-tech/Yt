@@ -340,3 +340,54 @@ def ramka_koperty(w=230, h=170, rama=(160, 120, 64), seed=337):
     k = k.resize((int(w * 0.66), int(w * 0.66 * k.size[1] / k.size[0])))
     im.alpha_composite(k, (int((w - k.size[0]) / 2), int((h - k.size[1]) / 2)))
     return im
+
+
+# ---------- szafa emulatora chipów (likwidacja96 → biuro96) ----------
+EMU_DIODY = [(0.18 + 0.16 * (i % 5), 0.16 + 0.07 * (i // 5)) for i in range(20)]  # diody (ułamki arkusza)
+
+
+@KL.klocek
+def szafa_emulatora(w=230, h=430, seed=341):
+    """Wielka czarna szafa emulatora chipów (1996): panel diod u góry, kratki, szczelina na schemat; diody zapala scena
+    (EMU_DIODY), kartkę SOLD i czek kładzie scena."""
+    parts = [(KL.R(0, 0, w, h), (34, 36, 40), dict(edge=3, shade=0.25)), (KL.R(14, 14, w - 14, h * 0.48), (22, 24, 28), dict(kind="gladki", edge=1)),
+             (KL.R(w * 0.2, h * 0.53, w * 0.8, h * 0.56), (10, 10, 12)), (KL.R(0, h - 16, w, h), (20, 20, 22))]
+    for k in range(5):
+        y = h * (0.62 + 0.065 * k)
+        parts.append((KL.R(22, y, w - 22, y + h * 0.035), (52, 54, 60), dict(edge=1)))
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        for u, v in EMU_DIODY:
+            d.ellipse([u * w - 4, v * h - 4, u * w + 4, v * h + 4], fill=(30, 70, 40, 255))
+        KL.napis(d, (w / 2, h * 0.43), "EMULATOR", 20, (150, 156, 166), waga=800)
+    return KL.warstwa(im, rys)
+
+
+SZCZELINA_EMU = (0.5, 0.545)  # szczelina na schemat (ułamki arkusza)
+
+
+def diody_emulatora(st, geo, t, p, tempo=4.0, alpha=0.9, seed=0):
+    """Mrugające diody szafy emulatora (geo — położenie szafy z W.mebel/K.uk)."""
+    for i, (u, v) in enumerate(EMU_DIODY):
+        on = (int(t * tempo + i * 0.37 + seed) * 7 + i * 3) % 5 < 2
+        if not on:
+            continue
+        x, y = geo(u * 230, v * 430)
+        st.put(J.glow(), x, y, p, w=16, anchor=(0.5, 0.5), mode="add", alpha=alpha, shadow=None,
+               tint=(0.4, 1.0, 0.45) if i % 4 else (1.0, 0.5, 0.3))
+
+
+@KL.klocek
+def schemat(w=90, h=64, seed=343):
+    """Niebieska kartka schematu chipu (blueprint)."""
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (52, 92, 170), dict(kind="gladki", edge=1, contrast=0.4))], seed)
+
+    def rys(d):
+        for x in range(10, w - 8, 14):
+            d.line([(x, 8), (x, h - 8)], fill=(200, 220, 250, 150), width=1)
+        for y in range(10, h - 8, 12):
+            d.line([(8, y), (w - 8, y)], fill=(200, 220, 250, 150), width=1)
+        d.rectangle([w * 0.35, h * 0.3, w * 0.65, h * 0.7], outline=(240, 246, 255, 255), width=2)
+        KL.napis(d, (w / 2, h * 0.5), "RIVA", 11, (240, 246, 255), waga=900)
+    return KL.warstwa(im, rys)
