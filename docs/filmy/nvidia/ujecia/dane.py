@@ -501,6 +501,7 @@ WEJSCIA_W_UJECIU = {
 }
 WEJSCIA_NA_CIECIU = {
     "valentine_pitch": ["jensen_mlody"],
+    "nv1_kwadraty": ["malachowsky"],  # stał przy tablicy poza kadrem detalu karty; panorama go odsłania
     "dally_cytat": ["dally"],
     "buck_rekrutacja": ["jensen"],
     "wallstreet_bunt": ["an_0", "an_1", "an_2"],
