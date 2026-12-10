@@ -312,10 +312,27 @@ def generuj():
             t_aw = sl("priem_odchodzi", "away")
             for s_i in range(6):
                 _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + t_aw + 0.55 + 0.32 * s_i, pan=-0.1 - 0.12 * s_i, gain=0.12 - 0.012 * s_i)
-        elif k in ("stanford_buck", "stanford_haki", "buck_rekrutacja", "cuda_pomysl"):
+        elif k == "stanford_buck":  # stanford04: wtyk klika w stos na „hacked”, diody kart zapalają się po kolei, planety na „science”
+            t_h = sl("stanford_buck", "hacked")
+            _add(buf, _tick(0.06, 640), a + t_h, pan=0.15, gain=0.26)
+            for d_i in range(4):
+                _add(buf, _tick(0.035, 1500 + 110 * d_i), a + t_h + 0.08 * d_i + 0.05, pan=0.2, gain=0.1)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + sl("stanford_buck", "science"), pan=0.45, gain=0.2)
+        elif k == "stanford_haki":  # kroki do tablicy, maska rozkładana szeleści i pac o tablicę na „hiding”
+            for s_i in range(3):
+                _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + 0.1 + 0.27 * s_i, pan=0.1 - 0.2 * s_i, gain=0.12)
+            t_hid = sl("stanford_haki", "hiding")
+            _add(buf, _paper(0.3, seed=505), a + t_hid - 0.5, pan=-0.35, gain=0.18)
+            _add(buf, _tick(0.06, 380), a + t_hid + 0.1, pan=-0.3, gain=0.24)
+        elif k == "buck_rekrutacja":  # kroki Jensena z kulisy, uścisk dłoni, szkic szeleści na „pitched”, okrzyk CRAZY!
+            for s_i in range(4):
+                _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.1 + 0.32 * s_i, pan=-0.9 + 0.1 * s_i, gain=0.13)
+            _add(buf, _stamp(0.08), a + 1.5, pan=-0.6, gain=0.18)
+            _add(buf, _paper(0.35, seed=507), a + sl("buck_rekrutacja", "pitched") - 0.1, pan=-0.55, gain=0.2)
+            _add(buf, _stamp(0.14), a + sl("buck_rekrutacja", "crazy"), pan=0.45, gain=0.24)
+        elif k == "cuda_pomysl":
             _add(buf, _paper(0.25, seed=500 + i), a + 0.4, gain=0.16)
-            if k == "cuda_pomysl":
-                _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + 1.2, gain=0.24)
+            _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + 1.2, gain=0.24)
         elif k == "cuda_wafel":
             t_c = sl("cuda_wafel", "CUDA")
             _add(buf, _boom(0.4, 110, 42), a + t_c, gain=0.35)

@@ -253,6 +253,10 @@ LALKI = {
     "sprzedawca": dict(wlosy=(92, 62, 40), fryzura="zaczesane", wasy=True, stroj="kamizelka", gora=(44, 108, 128),
                        dol=(62, 64, 72), koszula=(238, 234, 222), krawat=(226, 186, 60), rekaw=(238, 234, 222), szer=1.02,
                        ziarno="sprz"),
+    # naukowczyni na Stanfordzie (stanford_haki, buck_rekrutacja 2004): biały fartuch laboratoryjny, siwiejące włosy, okulary
+    "naukowczyni": dict(kobieta=True, wlosy=(150, 130, 112), fryzura="fala", okulary=True, stroj="kurtka", kurtka=True,
+                        gora=(236, 236, 232), dol=(70, 74, 88), koszula=(150, 60, 64), kolnierzyk=(236, 236, 232),
+                        rekaw=(236, 236, 232), szer=0.96, ziarno="nauk"),
     "kelnerka": dict(kobieta=True, wlosy=(196, 148, 82), fryzura="fala", fartuch=True, stroj="sukienka",
                      gora=(192, 86, 82), dol=(174, 72, 70), kolnierzyk=(244, 240, 230), pas=(240, 232, 214),
                      rekaw=(192, 86, 82), szer=0.92, ziarno="kel"),
