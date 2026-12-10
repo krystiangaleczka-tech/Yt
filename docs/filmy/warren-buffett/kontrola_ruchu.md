@@ -73,3 +73,6 @@ Błędów: 0. Uwag: 1.
 | 75 | rozdaje_b | 41 | 5 | 2 | 51 | 0.08 | OK |
 | 76 | jeden_procent | 22 | 64 | 1 | 13 | 0.08 | OK |
 | 77 | najbogatszy_b | 50 | 3 | 47 | 0 | 0.33 | OK |
+| 78 | zostal | 72 | 1 | 23 | 3 | 0.33 | OK |
+| 79 | krzeslo | 74 | 26 | 0 | 0 | 0.08 | OK |
+| 80 | architekt | 69 | 26 | 5 | 0 | 0.08 | OK |

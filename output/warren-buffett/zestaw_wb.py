@@ -10469,6 +10469,18 @@ def tabliczka_no():
 TABL_NO_CHWYT = (0.5, 170 / 190)
 
 
+@lru_cache(None)
+def tabliczka_no_tyl():
+    """Tabliczka Mungera „NO.” od tyłu (130 × 190, jak tabliczka_no): szara tektura w czarnej ramce, trzonek przyklejony
+    taśmą wzdłuż tyłu karty — odwrócona tabliczka na pustym fotelu (krzeslo, architekt)."""
+    w, h = 130, 190
+    tektura = (176, 164, 140)
+    parts = [(rect(2, 2, w - 2, 104), (36, 32, 30), dict(kind="gladki", edge=2)), (rect(8, 8, w - 8, 98), tektura, dict(edge=1, shade=0.1)),
+             (rect(w / 2 - 7, 22, w / 2 + 7, h), (150, 112, 74), dict(edge=2)), (rect(w / 2 - 16, 30, w / 2 + 16, 42), (214, 200, 150)),
+             (rect(w / 2 - 16, 74, w / 2 + 16, 86), (214, 200, 150))]
+    return Sprite(stack(w, h, parts, seed=1377), "tabliczka-no-tyl", rim=2, clean=False, pad=0, crop=False)
+
+
 # ---------- fabryka czekoladek, 1972 (sees, czekoladki) ----------
 # Księga: miejsce „firmy” — fabryka czekoladek (taśma, polewarka, bez logo). Paleta: miętowe kafle, kakaowa boazeria
 # z kremowym pasem, nierdzewna stal maszyn, miedź kotła i rur, czekolada; jasne okna fabryczne u góry.

@@ -405,3 +405,21 @@ Błędów: 0.
 - wejście: mały dom nocą wśród rezydencji
 - wyjście: rezydencje wyrosły, drzwi uchylone, magazyn na wycieraczce
 - OK
+
+## 78. zostal — ciąg
+
+- wejście: drzwi uchylone, magazyn na wycieraczce
+- wyjście: okno ciemne, fajerwerki u sąsiadów
+- OK
+
+## 79. krzeslo — skok: data „2023”
+
+- wejście: pusta sala, puste krzesło przy stole na scenie
+- wyjście: tabliczka „NO.” odwrócona na krześle w reflektorze
+- OK
+
+## 80. architekt — ciąg
+
+- wejście: puste krzesło w reflektorze
+- wyjście: Warren z dłonią na oparciu krzesła
+- OK

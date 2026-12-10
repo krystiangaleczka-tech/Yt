@@ -600,7 +600,7 @@ WEJSCIA_W_UJECIU = {
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "naprzeciwko": ["wnuk 1", "wnuk 2"],  # wychodzą w próg salonu za otwierającym się skrzydłem drzwi; po trzaśnięciu zostają za szybą
  "rozdaje_b": ["tragarz"],  # »charity«: w progu gabinetu ciągnie na linie wózki ze stosami akcji i wychodzi za lewą framugę (Wytyczne 1.6)
- "zostal": ["Warren W5 (z uchylonych drzwi)"],
+ "zostal": ["Warren"],  # wychyla się zza uchylonych drzwi po magazyn i znika za nimi, zanim się zamkną
  "przekazanie": ["Greg Abel (staje w drzwiach gabinetu)"],
 }
 

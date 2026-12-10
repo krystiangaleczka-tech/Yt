@@ -2780,3 +2780,207 @@ def s_jeden_procent(st, w, t, T):
             st.put(Z0.prop("kulka"), szx + e * (RB_SZUFLADA[1] / 2 + 6 + 20 * f), RB_SZUF_Y + 30, P_GW_BIURKO + 0.005, h=10 + 14 * f,
                    anchor=(0.5, 0.5), alpha=0.6 * (1 - f), tint=(0.9, 0.86, 0.8), shadow=None)
     koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt IV: dom przy Farnam Street nocą 2008 (zostal)
+from ujecia_a import iskry  # noqa: E402,F401
+from scena import DOM_B, ark_prost  # noqa: E402
+
+KAM_ZO = (700, 300, 1.7, P_DOM)  # plan pełny domu: drzwi z wycieraczką, okna, pas nieba nad dachem między rezydencjami
+ZO_W_H = 78  # Warren w drzwiach domu (jak w „b_pytanie”)
+ZO_MAG_H = 34
+ZO_FAJERWERKI = ((0.0, 772, 146, (1.0, 0.42, 0.36)), (0.18, 636, 128, (1.0, 0.86, 0.4)), (0.36, 712, 168, (0.5, 0.95, 0.6)))  # (od gagu, x, y, barwa)
+ZO_OKNA = ((140, 200, 240, 300), (290, 200, 390, 300), (440, 200, 540, 300), (140, 380, 240, 480), J.DOM_WB_OKNO, (640, 330, 720, 470))
+ZO_CIEMNA_SZYBA = (34, 38, 60)
+
+
+def zo_okna_gasna(st, t, t0):
+    """Okna domu gasną jedno po drugim od t0 (szybko, w 0,3 s; ostatnie — okno z telewizorem): ciemne szyby w ramach."""
+    x, y, wd = DOM_B
+    for n, (x0, y0, x1, y1) in enumerate(ZO_OKNA):
+        if t < t0 + 0.06 * n:
+            continue
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        for q in ((x0, y0, cx - 3, cy - 3), (cx + 3, y0, x1, cy - 3), (x0, cy + 3, cx - 3, y1), (cx + 3, cy + 3, x1, y1)):
+            a0, b0, a1, b1 = ark_prost((760, 560), q, x, y, wd=wd)
+            plama(st, a0, b0, a1, b1, P_DOM + 0.0008, ZO_CIEMNA_SZYBA)
+
+
+def fajerwerk(st, t, t0, x, y, p, kolor, seed=0, n=16, r=120, dl=0.9):
+    """Fajerwerk nad dachem: od t0 − 0,3 s raca leci w górę z iskrzącym ogonem, w t0 rozkwita kulą iskier, które opadają i gasną."""
+    if t0 - 0.3 <= t < t0:  # raca
+        f = (t - t0 + 0.3) / 0.3
+        yy = lerp(y + 230, y, ease_out(f))
+        st.line([(x, yy), (x + 2, yy + 34)], p, width=3, color=(255, 236, 190), alpha=0.9)
+        return
+    f = (t - t0) / dl
+    if not 0 <= f < 1:
+        return
+    c = tuple(int(255 * v) for v in kolor)
+    st.put(J.glow(), x, y, p - 0.0005, w=260 + 160 * f, anchor=(0.5, 0.5), mode="add", alpha=0.6 * (1 - f) ** 2, tint=kolor, shadow=None)
+    rr = random.Random(seed)
+    for i in range(n):
+        a = 2 * math.pi * i / n + rr.uniform(-0.12, 0.12)
+        d1 = r * ease_out(min(1.0, f * 1.6)) * rr.uniform(0.85, 1.05)
+        d0 = max(0.0, d1 - 34 * (1 - f))
+        g = 70 * f * f
+        p0 = (x + math.cos(a) * d0, y + math.sin(a) * d0 + g)
+        p1 = (x + math.cos(a) * d1, y + math.sin(a) * d1 + g)
+        st.line([p0, p1], p, width=3.4 * (1 - 0.5 * f), color=c, alpha=1 - f * f)
+        if f > 0.35 and i % 2 == 0:  # migoczące kropki na końcach
+            st.put(Z0.prop("kulka"), p1[0], p1[1], p, h=7, anchor=(0.5, 0.5), tint=kolor, alpha=(1 - f) * (0.5 + 0.5 * math.sin(t * 40 + i)),
+                   shadow=None)
+
+
+def s_zostal(st, w, t, T):
+    """Ciąg „najbogatszy_b”: ten sam dom nocą, rezydencje wyrosły, drzwi uchylone, na wycieraczce magazyn · od 1. klatki:
+    w rezydencjach migają okna, bliższym pasem przejeżdża biała limuzyna · »stayed« drzwi otwierają się szerzej, Warren W5
+    w swetrze schyla się po magazyn, wraca do środka i zamyka drzwi · po kwestii GAG: nad rezydencją obok strzelają
+    fajerwerki, a w jego oknie gaśnie światło."""
+    k = "zostal"
+    t_st = sl(k, "stayed")
+    t_g = po_kw(k, 0.06)
+    dx0, dy0, dx1, dy1 = dom_drzwi()
+    xd = (dx0 + dx1) / 2
+    odj = lambda t_: 1 - (1 - min(1.0, t_ / 0.7)) ** 2  # noqa: E731  od zbliżenia na drzwi z „najbogatszy_b” do planu pełnego
+    plany(st, t, k, (None, lambda t_: lerp(xd + 20, KAM_ZO[0], odj(t_)), lambda t_: lerp(430, KAM_ZO[1], odj(t_)),
+                     lambda t_: lerp(2.23, KAM_ZO[2], odj(t_)), P_DOM))
+    t_otw, t_bierze, t_zam = t_st - 0.4, t_st + 0.05, t_st + 0.62
+    drzwi = lerp(0.22, 0.8, ease(pr(t, t_otw, 0.2))) * (1 - ease(pr(t, t_zam, 0.22)))
+    t_ciemno = t_g + 0.2  # ostatnie okno gaśnie 0,7 s przed cięciem (Wytyczne 1.35)
+    swiatlo = 1.0 if t < t_ciemno + 0.3 else 0.0  # okno z telewizorem gaśnie ostatnie
+    omaha_sc(st, t, w, pora="noc", rosna=1.0, tv=swiatlo, drzwi_k=drzwi, swiatlo_domu=swiatlo)
+    plama(st, -700, -900, 1980, -30, P.niebo, (30, 33, 56))  # nocne niebo wyżej (jak w „najbogatszy_b”)
+    limuzyna(st, t, LIMO_LEWA, v=0, tint=NOC, nazwa="limuzyna (lewa)")
+    limuzyna(st, t, LIMO_PRAWA, v=0, tint=NOC, nazwa="limuzyna (prawa)")
+    przejezdza_limo(st, t, -1.1, 2.4, tint=NOC)
+    sedan(st, t, 640, pas="postoj", warren=False, tint=NOC)
+    if t >= t_ciemno:
+        zo_okna_gasna(st, t, t_ciemno)
+    for i, (dt, x, y, kol) in enumerate(ZO_FAJERWERKI):  # strzelają zza prawej rezydencji
+        fajerwerk(st, t, t_g + dt, x, y, P.miasto - 0.02, kol, seed=31 + i, r=54, n=14)
+    # Warren: w drzwiach, kiedy skrzydło się otwiera · schyla się po magazyn · prostuje się i cofa, drzwi się zamykają
+    mag = ((dx0 + dx1) / 2 + 8, dy1 + 8)
+    w_drzwiach = t_otw + 0.05 <= t < t_zam + 0.24
+    if t < t_bierze + 0.1:
+        K.uk(st, t).put("magazyn", J.magazyn(), mag[0], mag[1], P_DOM + 0.013, "rzecz", h=ZO_MAG_H, anchor=(0.5, 1.0), rot=8, tint=NOC,
+                        shadow=(2, 3, 3, 0.35))
+    if w_drzwiach:
+        schyla = _plateau(t, t_bierze - 0.12, 0.3, 0.1)
+        rzad(st, t, "drzwi domu", P_DOM + 0.010)
+
+        def w_przod(s_):
+            sp = spocz_dloni(s_, 20)
+            cel = (mag[0] - 4, mag[1] - 10)
+            return w_zasiegu(s_, (lerp(sp[0], cel[0], schyla), lerp(sp[1], cel[1], schyla)))
+        szk = K.lalka(st, t, "Warren", "wb_warren5", xd - 4, ZO_W_H, rzad="drzwi domu", y=dy1 - 2, flip=1, lean=26 * schyla, wejscie=False,
+                      przod=w_przod, tyl=10, tint=(0.92, 0.82, 0.72))
+        if szk is not None and t >= t_bierze + 0.1:
+            rzecz(st, t, "magazyn", J.magazyn(), szk, ZO_MAG_H * 0.9, chwyt=(0.5, 0.5), rot=-10, tint=NOC)
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt IV: pusta hala 2023 (krzeslo, architekt)
+# Ta sama hala co w „oracle” i „tysiace”, ale pusta i ciemna (POWAGA: bez gagu): trybuny bez ludzi, kotara w półmroku,
+# bez chodnika i tabliczki „ORACLE”; przy stole został jeden fotel — Mungera — i jego mikrofon. Na siedzisku, oparta
+# o oparcie, leży odwrócona tabliczka „NO.” (widać tył: szarą tekturę i trzonek). Z góry snop reflektora (plan przed
+# stołem, mode add), w snopie unoszą się pyłki.
+from ujecia_a import oczy_zamkniete  # noqa: E402
+
+KR_CIEMNO = (0.46, 0.44, 0.54)  # półmrok pustej sali: stół, fotel i lalka poza snopem
+KR_FOTEL_X = HA_M_X + 6  # fotel Mungera (jak w hala())
+KR_TABL_H = 96
+KR_SNOP_W = 420
+P_KR_SNOP = P.lalki + 0.02  # snop przed stołem: rozjaśnia stół, fotel, tabliczkę i lalkę
+P_KR_TABL = P.lalki - 0.002  # tabliczka na siedzisku: przed oparciem fotela, za lalką
+KR_W_X = 990  # Warren staje za stołem obok fotela (»architect«: dłoń na oparciu)
+KR_OPARCIE = (KR_FOTEL_X - 38, 496)  # lewy bark oparcia fotela (dłoń Warrena)
+
+
+def kr_swiatlo(x, snop_x):
+    """Ile snopu pada na punkt x (1 — w środku, 0 — w półmroku)."""
+    return clamp(1.2 - abs(x - snop_x) / 170.0, 0.0, 1.0)
+
+
+def kr_snop(st, t, x, k=1.0):
+    """Snop reflektora z góry: stożek od sufitu do podłogi, plama światła na blacie i siedzisku, pyłki wolno opadają."""
+    a = k * (1 + 0.04 * math.sin(t * 1.7))
+    st.put(J.rg_reflektor(), x, STOPY + 10, P_KR_SNOP, w=KR_SNOP_W, sy=2.3, anchor=(0.5, 1.0), mode="add", alpha=0.5 * a, shadow=None)
+    st.put(J.glow(), x, HA_BLAT_Y - 10, P_KR_SNOP + 0.001, w=380, sy=0.45, anchor=(0.5, 0.5), mode="add", alpha=0.3 * a, shadow=None,
+           tint=(1.0, 0.92, 0.76))
+    r = random.Random(2023)
+    for i in range(22):
+        y0, u, sz, fa = r.uniform(0, 1), r.uniform(-1, 1), r.uniform(4, 8), r.uniform(0, 6.3)
+        f = (y0 + t * r.uniform(0.02, 0.05)) % 1.0
+        y = lerp(120, 660, f)
+        pol = 0.5 * KR_SNOP_W * (0.2 + 0.76 * (y + 150) / 870) * 0.8
+        px = x + u * pol + 6 * math.sin(t * 0.9 + fa)
+        st.put(J.glow(), px, y, P_KR_SNOP + 0.002, w=sz, anchor=(0.5, 0.5), mode="add", shadow=None,
+               alpha=k * 0.7 * (0.6 + 0.4 * math.sin(t * 2.3 + fa)) * min(1.0, 4 * f, 4 * (1 - f)), tint=(1.0, 0.95, 0.8))
+
+
+def kr_hala(st, t, w, snop_x, snop_k=1.0):
+    """Pusta hala 2023: tło hali w półmroku, fotel Mungera z odwróconą tabliczką „NO.”, stół z jednym mikrofonem, snop."""
+    hala_sc(st, t, w, tlum=0.0, flesze=0.0, swiatlo=0.5, chodnik=False, fala=0.0)
+    u = K.uk(st, t)
+    p_s = rzad(st, t, "stół", P.lalki + 0.015)
+    u.put("fotel Mungera", J.ha_fotel(), KR_FOTEL_X, STOPY, P.lalki - 0.004, "mebel", h=HA_FOTEL_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3),
+          tint=KR_CIEMNO)
+    u.put("tabliczka „NO.”", J.tabliczka_no_tyl(), KR_FOTEL_X - 2, HA_SIEDZ_Y + 2, P_KR_TABL, "rzecz", h=KR_TABL_H, anchor=(0.5, 1.0), rot=-5,
+          shadow=(2, 3, 4, 0.35), tint=KR_CIEMNO)
+    u.put("stół", J.ha_stol(), HA_STOL_X, STOPY, u.p(p_s), "mebel", w=J.HA_STOL[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35), tint=KR_CIEMNO)
+    u.put("mikrofon Mungera", J.ha_mikrofon(), HA_MIKROFONY[1], HA_BLAT_Y + 3, u.p(p_s) + 0.002, "rzecz", h=70, anchor=(0.5, 1.0),
+          shadow=(2, 3, 3, 0.3), tint=KR_CIEMNO)
+    kr_snop(st, t, snop_x, snop_k)
+    return p_s
+
+
+KAM_KR_B = (1100, 500, 1.9)  # »Charlie Munger«: fotel w snopie
+KAM_KR_C = (KR_FOTEL_X, 520, 2.9)  # »one hundred«: odwrócona tabliczka na siedzisku
+
+
+def s_krzeslo(st, w, t, T):
+    """POWAGA · Skok (łącznik: data „2023”): ta sama hala, ale pusta i w półmroku; przy stole jeden fotel · od 1. klatki
+    snop reflektora wolno sunie po stole, w snopie opadają pyłki · »2023« na nitce zjeżdża data · »Charlie Munger« CIĘCIE:
+    snop dojeżdża do fotela Mungera i staje · »one hundred« CIĘCIE: na siedzisku odwrócona tabliczka „NO.”. Bez gagu."""
+    k = "krzeslo"
+    t_tw, t_ch, t_one = sl(k, "twenty"), sl(k, "charlie"), sl(k, "one")
+    plany(st, t, k, (None, lambda t_: 800 + 70 * ease(pr(t_, 0.0, t_ch)), 400, 1.06), ("charlie", *KAM_KR_B), ("one", *KAM_KR_C))
+    snop_x = lerp(800, KR_FOTEL_X, ease_out(pr(t, 0.0, t_ch + 0.6)))
+    kr_hala(st, t, w, snop_x)
+    podpis(w, t, "2023", 560, 226, t_tw - 0.05, 1.3)
+    koniec(st, w, t, extra=(0.9, 0.92, 1.0))
+
+
+def s_architekt(st, w, t, T):
+    """POWAGA · Ciąg „krzeslo”: odwrócona tabliczka na fotelu w snopie · od 1. klatki kamera odjeżdża od fotela, snop
+    powoli przesuwa się po stole w lewo · »called him« z lewej, z półmroku, wchodzi Warren W5 i staje za stołem w kręgu
+    światła obok fotela · »architect« CIĘCIE: kładzie dłoń na oparciu fotela; po kwestii zamyka oczy."""
+    k = "architekt"
+    t_ar = sl(k, "architect")
+    m0 = KAM_KR_C[2] * (1 + 0.025 * min(1.0, (_UJ["krzeslo"][5] - sl("krzeslo", "one")) / 4.0))
+    od = lambda t_: ease_out(pr(t_, 0.0, 0.9))  # noqa: E731
+    plany(st, t, k, (None, lambda t_: lerp(KAM_KR_C[0], 1060, od(t_)), lambda t_: lerp(KAM_KR_C[1], 500, od(t_)),
+                     lambda t_: lerp(m0, 1.85, od(t_)) / (1 + 0.025 * min(1.0, t_ / 4.0))), ("architect", 1050, 500, 2.4))
+    snop_x = lerp(KR_FOTEL_X, 1072, ease(pr(t, 0.5, 1.8)))
+    kr_hala(st, t, w, snop_x)
+    # Warren: z półmroku wchodzi z lewej i staje za stołem obok fotela; »architect« dłoń na oparciu; po kwestii zamyka oczy
+    t_wej, t_stoi = 0.62, 2.0
+    if t >= t_wej:
+        idzie = pr(t, t_wej, t_stoi - t_wej)
+        x = lerp(680, KR_W_X, 1 - (1 - idzie) ** 1.6)
+        dlon = ease(pr(t, t_ar + 0.05, 0.35))
+
+        def przod(s_):
+            sp = 10
+            if dlon <= 0:
+                return sp
+            cel = w_zasiegu(s_, KR_OPARCIE)
+            return cel if dlon >= 1 else w_zasiegu(s_, (lerp(s_["x"] + 20, KR_OPARCIE[0], dlon), lerp(s_["yy"] - 110, KR_OPARCIE[1], dlon)))
+        jasn = kr_swiatlo(x, snop_x)
+        tn = tuple(lerp(a, 1.0, jasn) for a in KR_CIEMNO)
+        sw = K.lalka(st, t, "Warren", "wb_warren5", x, 290, flip=1, wejscie=False, hop=4 * (idzie < 1), przod=przod, tyl=6,
+                     tint=tn)
+        if t >= t_ar + 1.0:
+            oczy_zamkniete(st, sw, ease(pr(t, t_ar + 1.0, 0.3)))
+    koniec(st, w, t, extra=(0.9, 0.92, 1.0))
