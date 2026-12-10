@@ -5,6 +5,7 @@
   python3 -I render.py kontrola [1,2,3]        — test „końca świata” (płótno magenta)
   python3 -I render.py klipy [1,2,3] <katalog> — klipy mp4 (FILM=1 dla renderu końcowego)
 """
+import importlib
 import math
 import os
 import re
@@ -18,6 +19,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 sys.path.append(str(HERE.parent / "pierwszy-cesarz"))
+sys.path.insert(0, str(HERE / "miejsca"))
+sys.path.insert(0, str(HERE.parent / "pracownia"))
 
 import dane  # noqa: E402
 import papier  # noqa: E402
@@ -38,7 +41,21 @@ elif os.environ.get("ROZDZIELCZOSC"):
 
 UJ = ujecia()
 KOL = swiat.KOL
-FNS = [getattr(ujecia_a, "s_" + k, None) or getattr(ujecia_b, "s_" + k, None) for k in KOL]
+# miejsca szybkiej pracowni (Podręcznik rozdz. 15): jeden plik na miejsce w miejsca/, ujęcia s_<klucz>; ujęcia jeszcze
+# nieprzeniesione grają ze starych ujecia_a/b
+MIEJSCA = sorted(p.stem for p in (HERE / "miejsca").glob("*.py") if p.stem != "wspolne")
+_MIEJSCA = [importlib.import_module(m) for m in MIEJSCA]
+
+
+def _fn(k):
+    for m in _MIEJSCA:
+        f = getattr(m, "s_" + k, None)
+        if f is not None:
+            return f
+    return getattr(ujecia_a, "s_" + k, None) or getattr(ujecia_b, "s_" + k, None)
+
+
+FNS = [_fn(k) for k in KOL]
 ODN = [f"d{a:02d}_{k:02d}" for a, k, *_ in UJ]
 
 SCENES, _t = [], 0.0

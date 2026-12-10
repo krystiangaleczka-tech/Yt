@@ -36,9 +36,16 @@ WYCINKI = DANE / "wycinki"
 STRONA = HERE.parent / "pierwszy-cesarz" / "na_zywo" / "podglad.html"  # ta sama strona podglądu
 # kolejność przeładowania: moduł i wszystko, co z niego korzysta (wycinki w zestaw.py budują się od nowa tylko wtedy,
 # gdy zmienił się zestaw.py albo papier.py — zmiana samego ujęcia liczy się w ułamek sekundy)
-MODULY = ["papier", "zestaw", "zestaw_nv", "dane", "scena", "uklad", "uklad_nv", "ujecia_a", "ujecia_b", "render"]  # uklad: 28.11
+# miejsca szybkiej pracowni (miejsca/*.py) i jej klocki (output/pracownia) przeładowują się jak ujęcia (10.12.2026)
+MIEJSCA = sorted(p.stem for p in (HERE / "miejsca").glob("*.py") if p.stem != "wspolne")
+MODULY = ["papier", "zestaw", "zestaw_nv", "dane", "scena", "uklad", "uklad_nv", "klocki", "aktor", "wspolne", *MIEJSCA,
+          "ujecia_a", "ujecia_b", "render"]  # uklad: 28.11
 SILNIK = HERE.parent / "pierwszy-cesarz"  # papier.py i zestaw.py — silnik wspólny z „Pierwszym cesarzem”
-PLIKI = {m: (DOCS if m == "dane" else SILNIK if m in ("papier", "zestaw") else HERE) / f"{m}.py" for m in MODULY}
+PRACOWNIA = HERE.parent / "pracownia"
+PLIKI = {m: (DOCS if m == "dane" else SILNIK if m in ("papier", "zestaw") else PRACOWNIA if m in ("klocki", "aktor")
+             else HERE / "miejsca" if m == "wspolne" or m in MIEJSCA else HERE) / f"{m}.py" for m in MODULY}
+sys.path.insert(0, str(HERE / "miejsca"))
+sys.path.insert(0, str(PRACOWNIA))
 
 import render  # noqa: E402
 

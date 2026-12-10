@@ -123,13 +123,29 @@ def ark_rek(key):
     return Ark(J.rek(key), J.rek_img(key))
 
 
+# meble z klocków szybkiej pracowni (output/pracownia/klocki.py): klucz → arkusz; powierzchnie trafiają do POWIERZCHNIE
+MEBLE_IMG = {}
+
+
+def rejestruj_mebel(key, img, powierzchnie):
+    """Mebel z klocka: arkusz i jego powierzchnie (blat, półki, siedzisko) pod kluczem `key` (raz na proces)."""
+    if key not in MEBLE_IMG:
+        MEBLE_IMG[key] = img
+        POWIERZCHNIE[key] = dict(powierzchnie)
+    return key
+
+
 def _mebel_img(key):
+    if key in MEBLE_IMG:
+        return MEBLE_IMG[key]
     w, h, parts = J.MEBLE[key]
     return Z0.stack(w, h, parts, seed=211 + len(key) * 13)
 
 
 @lru_cache(None)
 def ark_mebel(key):
+    if key in MEBLE_IMG:
+        return Ark(Sprite(MEBLE_IMG[key], f"nv-mebel-{key}", rim=2, clean=False), MEBLE_IMG[key])
     return Ark(J.mebel(key), _mebel_img(key))
 
 
