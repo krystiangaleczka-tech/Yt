@@ -120,5 +120,95 @@
     }
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T18:27",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 2,
+   "summary": "Akt II od nowa w szybkiej pracowni: 7 ujęć (32–38) w 5 miejscach (gielda, sega, gracz99, targi99, rpi) — ipo_dzwon, sega_sprzedaz, geforce_gpu, dfx_krol, dfx_wyscig, dfx_korona, priem_odchodzi",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika, poziom filmu o Buffecie. Decyzja D7: IPO bez kwoty 92,7 mln (lektor jej nie mówi), GeForce w otwartym PC gracza, pojedynek z 3dfx w hali targów (korona osobnym wycinkiem spada na umowę 70 mln + akcje), pożegnanie Priema w auli z czekiem bez kwoty (zamiast biura z zegarem 30 DAYS). Kalendarz na kratownicy zrzuca kartki co pół roku — rytm „every six months” widać, a nie tylko słychać.\n\nWynik kontroli: kontrola_ksiegi 0/0/0; kontrola rytmu 0 uwag (69 ujęć, 7:02.9); kontrola_ukladu 0 błędów we wszystkich 7 ujęciach (po poprawkach: twarz Jensena i stos pudełek w dfx_wyscig, zasięg rąk w sega_sprzedaz, akcje za lalkami w ipo_dzwon); kontrola_ciaglosci ipo_dzwon..priem_odchodzi: 0 na cięciach i w ujęciach; kontrola_scenografii: 31 dekoracji, w oknie 2 min min. 8, okna poniżej minimum: brak",
+   "files": [
+    "output/nvidia/miejsca/gielda.py",
+    "output/nvidia/miejsca/sega.py",
+    "output/nvidia/miejsca/gracz99.py",
+    "output/nvidia/miejsca/targi99.py",
+    "output/nvidia/miejsca/rpi.py",
+    "output/nvidia/zestaw_nv.py",
+    "output/nvidia/efekty.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T18:27",
+  "wyslane": null,
+  "act": "act_02",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt II przebudowany w całości (7 ujęć, 5 miejsc). Arkusze klatek obejrzane po każdym miejscu: twarze odsłonięte, napisy czytelne (NVDA · $12, GEFORCE 256 · GPU, 6 MONTHS, ASSETS · $70M + STOCK, DONATION · HUNDREDS OF MILLIONS), każda akcja na słowie lektora (public, GeForce/first/math, royalty, stumbled/cracked, bought/seventy, sold/giving/away). Do oceny reżysera: tempo wsypywania akcji w priem_odchodzi (1 s) i czy kalendarz w hali targów nie odciąga wzroku od króla 3dfx. Zostaje: ujęcia Aktów III–IV jeszcze na starym kodzie.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
  }
 ]

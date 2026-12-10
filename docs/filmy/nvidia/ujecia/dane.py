@@ -274,7 +274,7 @@ AKTY = [
                  "0,0 s zbliżenie: przed podium stolik z umową w złotej ramce „ASSETS · $70M + STOCK”, nad sceną kalendarz DEC 2000, za stolikiem król 3dfx bez berła (berło leży na podium); 2,0 s na „bought” złota korona zsuwa mu się z głowy i spada na róg ramki umowy, kamera szarpie; 5,9 s na „seventy million” snopy reflektorów zielenieją, zielone światło zalewa scenę, król wstaje i znika za kotarą z prawej, tron zostaje pusty.",
                  'Lektor EN: "In December 2000, Nvidia bought what was left of 3dfx for $70 million plus stock."'),
                 ("priem_odchodzi", "PŚ", "odj", None,
-                 "0,0 s aula uczelni (cegła, gotyckie okna, mównica, ławki): Curtis Priem przy wielkim pudle z napisem „CHARITY”; 1,8 s na „sold” z uśmiechem wysypuje do pudła plik akcji NVDA; 4,4 s na „giving” z pudła wyrasta na sztalugę wielki czek darowizny; 5,9 s na „away” macha na pożegnanie i wychodzi w lewo.",
+                 "0,0 s aula uczelni (cegła, okna z łukiem na dęby kampusu, mównica z mikrofonem, oparcia ławek na przodzie): Curtis Priem z plikiem akcji NVDA przy wielkim kartonowym pudle „CHARITY”; 1,8 s na „sold” z uśmiechem wsypuje akcje do pudła; 4,4 s na „giving” z pudła wyrasta czek „DONATION · PAY TO CHARITY · HUNDREDS OF MILLIONS” (bez kwoty) i staje na sztaludze, kamera odjeżdża; 5,9 s na „away” Priem odwraca się, macha na pożegnanie i wychodzi w lewo; aula zostaje z czekiem na sztaludze.",
                  'Lektor EN: "Co-founder Curtis Priem sold his shares by 2006, giving hundreds of millions away."'),
             ]),
         ]),

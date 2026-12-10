@@ -325,7 +325,7 @@ def s_dfx_krol(st, w, t, T):
     """PP, panorama w lewo: król 3dfx na tronie, pudełka VOODOO; na „royalty” unosi berło; na „3dfx” z lewej wyrasta
     stoisko NVIDII, młody Jensen wchodzi z pudełkiem GEFORCE i stawia je na ladzie."""
     t_roy, t_3d, t_vo = sl("dfx_krol", "royalty"), sl("dfx_krol", "x"), sl("dfx_krol", "Voodoo")
-    A.kadr(st, t, T, "PS", na=(960, 420), do=(640, 410), typ_do="PP", ruch_="panorama", od=t_roy + 0.4, przez=1.6, seed=93)
+    A.kadr(st, t, T, "PS", na=(960, 420), do=(640, 410), typ_do="PP", ruch_="przejazd", od=t_roy + 0.4, przez=1.6, seed=93)
     scena(st, w, t, stoisko=A.ruch(A.okno(t, t_3d - 0.3, t_3d + 0.3), 0.0, 0.05))
     kalendarz(st, t, 0)
     pudla_voodoo(st, t)

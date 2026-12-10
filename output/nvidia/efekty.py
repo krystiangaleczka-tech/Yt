@@ -173,7 +173,7 @@ def generuj():
             _add(buf, _chime((440, 554, 659), 0.7), a + 0.2, gain=0.2)
 
         # 3. Motyw tykającego zegara 30 DAYS w odpowiednich scenach
-        if k in ("nv1_polki", "zwolnienia_96", "ikos_sejf", "riva_zegar", "priem_odchodzi", "samotny_cuda", "klamra_koniec"):
+        if k in ("nv1_polki", "zwolnienia_96", "ikos_sejf", "riva_zegar", "samotny_cuda", "klamra_koniec"):  # priem_odchodzi: bez zegara (D7)
             step_t = 0.65 if powaga else 0.5
             tt = 0.2
             idx_t = 0
@@ -302,6 +302,16 @@ def generuj():
             t_70 = sl("dfx_korona", "seventy")
             _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.4)
             _add(buf, _chime((493.88, 622.25, 739.99), 0.9), a + t_70 + 0.05, gain=0.2)
+        elif k == "priem_odchodzi":  # rpi: akcje szeleszczą w pudle na „sold”, czek wyrasta na „giving”, kroki na „away”
+            t_sold = sl("priem_odchodzi", "sold")
+            for p_i in range(3):
+                _add(buf, _paper(0.3, seed=410 + p_i), a + t_sold + 0.1 + 0.3 * p_i, pan=0.15, gain=0.18)
+            t_g = sl("priem_odchodzi", "giving")
+            _add(buf, _whoosh(0.5, up=True), a + t_g, pan=0.3, gain=0.2)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_g + 0.7, pan=0.35, gain=0.2)
+            t_aw = sl("priem_odchodzi", "away")
+            for s_i in range(6):
+                _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + t_aw + 0.55 + 0.32 * s_i, pan=-0.1 - 0.12 * s_i, gain=0.12 - 0.012 * s_i)
         elif k in ("stanford_buck", "stanford_haki", "buck_rekrutacja", "cuda_pomysl"):
             _add(buf, _paper(0.25, seed=500 + i), a + 0.4, gain=0.16)
             if k == "cuda_pomysl":
