@@ -354,8 +354,17 @@ def generuj():
             _add(buf, _boom(0.3, 120, 50), a + t_b, pan=0.5, gain=0.22)
             for d_i in range(4):
                 _add(buf, _tick(0.04, 700 - 40 * d_i), a + t_b + 0.25 + 0.18 * d_i, pan=0.5, gain=0.12)
-        elif k == "cuda_brak_klienta":
-            _add(buf, _fan(min(T - 0.2, 3.5), f0=92.0), a + 0.15, pan=0.0, gain=0.16)
+        elif k == "cuda_brak_klienta":  # autostrada: wiatr, lampki pasów pykają od lewej na „ten”, krzak szeleści, tyk zegarka
+            _add(buf, _fan(min(T - 0.2, 5.5), f0=70.0), a + 0.1, pan=0.0, gain=0.12)
+            t_ten = sl("cuda_brak_klienta", "ten")
+            for l_i in range(10):
+                _add(buf, _tick(0.04, 900 + 60 * l_i), a + t_ten + 0.11 * l_i, pan=-0.8 + 0.16 * l_i, gain=0.13)
+            t_z = sl("cuda_brak_klienta", "zero")
+            for b_i in range(5):
+                _add(buf, _paper(0.16, seed=530 + b_i), a + t_z + 0.28 * b_i, pan=-0.9 + 0.4 * b_i, gain=0.12)
+            t_tr = sl("cuda_brak_klienta", "traffic")
+            for z_i in range(3):
+                _add(buf, _tick(0.02, 2400), a + t_tr + 0.2 + 0.5 * z_i, pan=0.55, gain=0.08)
         elif k == "bump_dym":
             for sp_i in range(4):
                 _add(buf, _spark(0.4, seed=600 + sp_i), a + 0.3 + sp_i * 1.1, pan=-0.35 + sp_i * 0.25, gain=0.32)

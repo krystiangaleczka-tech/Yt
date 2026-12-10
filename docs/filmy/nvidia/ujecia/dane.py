@@ -305,7 +305,7 @@ AKTY = [
                  "0,0 s to samo laboratorium (chip na płycie G80 świeci, na pudełku CUDA SOFTWARE cenówka $0 · FREE): gracz w słuchawkach przy stanowisku testowym ogląda pudełko GeForce 8800 z naklejką CUDA; 0,6 s na „never requested” wzrusza ramionami, nad głową „?”, i odkłada pudełko na biurko; 2,5 s na „margins” wskazówka zegara MARGIN spada z zielonego pola na czerwone; 2,9 s na „bled” z czerwonego pola ściekają krople farby, kamera lekko szarpie i odjeżdża.",
                  'Lektor EN: "Gamers never requested it, and profit margins bled."'),
                 ("cuda_brak_klienta", "PO", "pan", None,
-                 "0,0 s dziesięciopasmowa autostrada o różowym zmierzchu, pusta: nad drogą bramka z zielonym napisem CUDA, przy budce poboru stoi Jensen; kamera jedzie od bramki do budki; 2,9 s na „ten lane” pasy zapalają się kolejno od lewej; 4,4 s na „zero traffic” przez wszystkie pasy przetacza się suchy krzak, Jensen zerka na zegarek.",
+                 "0,0 s dziesięciopasmowa autostrada o różowym zmierzchu, pusta: nad drogą bramownica z wielkim zielonym drogowskazem CUDA i zgaszonymi lampkami nad pasami, z lewej na poboczu tablica CUDA ROUTE · NO WAIT, z prawej budka poboru CUDA TOLL · $0, przy niej stoi Jensen; kamera sunie od bramownicy ku budce; 2,9 s na „ten lane” lampki i światła w osi pasów zapalają się kolejno od lewej, Jensen się uśmiecha; 4,4 s na „zero traffic” przez wszystkie pasy przetacza się suchy krzak, Jensen podnosi nadgarstek i zerka na zegarek.",
                  'Lektor EN: "Jensen spent hundreds of millions building a ten-lane highway with zero traffic."'),
             ]),
         ]),
