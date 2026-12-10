@@ -249,10 +249,14 @@ def generuj():
         elif k == "nv1_polki":
             for p_i in range(5):
                 _add(buf, _stamp(0.18), a + 0.25 + p_i * 0.22, pan=0.1, gain=0.22)
-        elif k == "ikos_sejf":
-            t_m = sl("ikos_sejf", "IKOS")
-            _add(buf, _whoosh(0.5, up=False), a + 0.2, pan=0.25, gain=0.24)
-            _add(buf, _boom(0.5, 120, 34), a + t_m, pan=0.25, gain=0.44)
+        elif k == "ikos_sejf":  # likwidacja96: kartka SOLD klaska na szafę, główny wyłącznik, lampy gasną od prawej
+            t_em, t_sh = sl("ikos_sejf", "emulator"), sl("ikos_sejf", "shut")
+            _add(buf, _paper(0.3, seed=63), a + t_em - 0.25, pan=0.2, gain=0.22)
+            _add(buf, _stamp(0.22), a + t_em, pan=0.15, gain=0.34)
+            _add(buf, _boom(0.35, 160, 60), a + t_sh, pan=0.45, gain=0.36)
+            _add(buf, _spark(0.3, seed=96), a + t_sh + 0.02, pan=0.45, gain=0.22)
+            for l_i, dt_ in enumerate((0.02, 0.17, 0.37)):
+                _add(buf, _tick(0.05, 420 - 60 * l_i), a + t_sh + dt_, pan=0.4 - 0.35 * l_i, gain=0.2)
         elif k == "ikos_wyscig":
             for m_i in range(8):
                 _add(buf, _tick(0.04, 1100 + m_i * 90), a + 0.25 + m_i * (T - 0.8) / 8.0, gain=0.15)

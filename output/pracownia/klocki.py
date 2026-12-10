@@ -227,7 +227,7 @@ def spr(nazwa, im, rim=2, crop=True, pad=2):
 def sciana(w, h, kolor, wzor="gladka", wzor_kolor=None, gzyms=None, cokol=None, boazeria=None, otwory=(), seed=1,
            x0=0, y0=0, opaska=None, fuga=None):
     """Ściana sceny jako jeden arkusz w układzie kadru (x0, y0 — gdzie leży lewy górny róg arkusza).
-    wzor: gladka | pasy | kratka | cegla | kafle | panele | bloki | romby | kamien | beton | akustyczne
+    wzor: gladka | pasy | kratka | cegla | kafle | panele | bloki | romby | kamien | beton | akustyczne | blacha (falista, z rdzą)
     gzyms: (y, barwa) — listwa pod sufitem; cokol: (y, barwa) — listwa przypodłogowa od y do dołu;
     boazeria: (y, barwa, styl) — od y w dół; styl: plyciny | listwy | kafle | gladka;
     otwory: [(rodzaj, (x0, y0, x1, y1)), …] w układzie kadru — rodzaj okno | drzwi | luk | otwor; opaska: barwa opasek."""
@@ -274,6 +274,10 @@ def sciana(w, h, kolor, wzor="gladka", wzor_kolor=None, gzyms=None, cokol=None, 
         det.append(("sloje", None))
     elif wzor in ("pasy", "kratka", "romby"):
         det.append((wzor, None))
+    elif wzor == "blacha":  # arkusze blachy falistej (po 300 px) z grzbietami co 24 px; zacieki rdzy rysuje det
+        for x in range(0, w, 300):
+            parts.append((R(x + 1, gora_wzoru, x + 299, dol_wzoru), mix(kolor, wk, r.uniform(0.0, 0.45)), dict(kind="gladki", contrast=0.45, cien=0.25)))
+        det.append(("blacha", None))
     elif wzor == "beton":
         det.append(("beton", None))
     if gzyms:
@@ -337,6 +341,18 @@ def sciana(w, h, kolor, wzor="gladka", wzor_kolor=None, gzyms=None, cokol=None, 
                     d.ellipse([x, y, x + rr.randint(2, 5), y + rr.randint(2, 5)], fill=sh(kolor, 0.8) + (70,))
                 for y in range(int(gora_wzoru) + 120, int(dol_wzoru), 240):
                     d.line([(0, y), (w, y)], fill=sh(kolor, 0.82) + (90,), width=2)
+            elif co == "blacha":
+                for x in range(0, w, 24):
+                    d.rectangle([x + 2, gora_wzoru, x + 8, dol_wzoru], fill=mix(kolor, (250, 246, 236), 0.35) + (70,))
+                    d.rectangle([x + 14, gora_wzoru, x + 21, dol_wzoru], fill=sh(kolor, 0.7) + (80,))
+                for x in range(0, w, 300):
+                    for y in range(int(gora_wzoru) + 14, int(dol_wzoru), 120):
+                        d.ellipse([x + 6, y, x + 11, y + 5], fill=sh(kolor, 0.55) + (200,))
+                for _ in range(w // 70):  # zacieki rdzy spod nitów
+                    x = rr.randrange(w)
+                    y = rr.uniform(gora_wzoru, max(gora_wzoru + 1, dol_wzoru - 120))
+                    dl = rr.uniform(40, 160)
+                    d.polygon([(x - 4, y), (x + 4, y), (x + 2, y + dl), (x - 1, y + dl)], fill=(150, 82, 40, rr.randint(50, 110)))
             elif co == "kropki":
                 for y in range(int(gora_wzoru) + 8, int(dol_wzoru), 9):
                     for x in range((y // 9) % 2 * 4 + 4, w, 9):

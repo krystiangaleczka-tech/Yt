@@ -124,7 +124,7 @@ AKTY = [
                  "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 1,1 s iskry na uderzeniu.",
                  'Lektor EN: "In 2009, a struggling graphics maker refused one free card — and almost missed AI."'),
                 ("zap_2", "PP", "naj", 0.6,
-                 "0,0 s skrót „ikos_sejf”: gigantyczna szafa IKOS zjeżdża na sejf; 0,3 s kłapie na banknoty.",
+                 "0,0 s skrót „ikos_sejf”: likwidator w pustej hali unosi kartkę SOLD; 0,3 s kartka SOLD klaska na szafę emulatora.",
                  "Uderzenie zwiastuna."),
                 ("zap_3", "PP", "szarp", 2.1,
                  "0,0 s skrót „dfx_korona”: złota korona Voodoo spada ze stołu; 1,1 s zielony błysk GeForce.",
@@ -413,7 +413,7 @@ AKTY = [
 # Zapis ciągłości każdego ujęcia (Wytyczne 1.35): klucz → ("ciąg" | "skok: łącznik", wejście, wyjście)
 CIAGLOSC_UJEC = {
     "zap_1": ("skok: zimne otwarcie na ruchu; lektor mówi od 1. sekundy", "siatka kwadratów NV1", "stalowy trójkąt DirectX"),
-    "zap_2": ("skok: rytm uderzeń zapowiedzi (szafa IKOS)", "sejf $3M w biurze", "szafa IKOS zjeżdża"),
+    "zap_2": ("skok: rytm uderzeń zapowiedzi (szafa emulatora)", "ostatnia szafa emulatora w hali", "kartka SOLD na szafie"),
     "zap_3": ("skok: rytm uderzeń zapowiedzi (korona 3dfx)", "arena 3D 1999", "korona 3dfx spada"),
     "zap_4": ("skok: rytm uderzeń zapowiedzi (dym Bumpgate)", "ciemne lab 2008", "laptopy dymią"),
     "zap_5": ("skok: finał zapowiedzi, ściemnienie pod kurtynę", "loft OpenAI", "ściemnienie pod kurtynę"),

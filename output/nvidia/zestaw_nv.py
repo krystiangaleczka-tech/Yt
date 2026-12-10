@@ -237,6 +237,10 @@ LALKI = {
     "inzynierka": dict(kobieta=True, wlosy=(70, 46, 34), fryzura="fala", stroj="sukienka", gora=(150, 110, 150),
                        dol=(70, 66, 84), kolnierzyk=(236, 232, 224), rekaw=(150, 110, 150), okulary=True, szer=0.94,
                        ziarno="inzk"),
+    # likwidator w hali zamykanej firmy (ikos_sejf 1996): szara kurtka robocza, siwy, wąsy, okulary, bordowy krawat
+    "likwidator": dict(wlosy=(150, 146, 140), fryzura="krotkie", siwe=True, wasy=True, okulary=True, stroj="kurtka",
+                       gora=(112, 106, 92), dol=(66, 64, 62), koszula=(222, 216, 200), krawat=(128, 48, 44), kurtka=True,
+                       rekaw=(112, 106, 92), szer=1.06, ziarno="likw"),
     # sprzedawca w sklepie komputerowym (nv1_polki 1995, riva_premiera 1997): kamizelka sklepu, żółty krawat jak cenówki
     "sprzedawca": dict(wlosy=(92, 62, 40), fryzura="zaczesane", wasy=True, stroj="kamizelka", gora=(44, 108, 128),
                        dol=(62, 64, 72), koszula=(238, 234, 222), krawat=(226, 186, 60), rekaw=(238, 234, 222), szer=1.02,
