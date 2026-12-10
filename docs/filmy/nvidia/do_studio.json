@@ -210,5 +210,96 @@
     }
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T19:20",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 3,
+   "summary": "Akt III od nowa: 12 ujęć w 8 miejscach (stanford04, hq06, fab06, autostrada, kawiarnia08, wallstreet08, zarzad08)",
+   "details": "Dlaczego: Decyzja D8: każde ujęcie w prawdziwym miejscu z PLAN_MIEJSC, rekwizyty-bohaterowie (maska PIXELS, silniczek CUDA w chipie G80, wafel z rdzeniami CUDA, pusta autostrada CUDA, wydruk 10-Q z −$196 MILLION, tablica −80%, tabliczki KILL CUDA!, CUDA podkreślone pod zegarem 30 DAYS); dźwięki zsynchronizowane ze słowem lektora; sceny poważne (krach_80, samotny_cuda) bez gagów\n\nWynik kontroli: kontrola układu: 0 błędów we wszystkich 12 ujęciach; kontrola ciągłości: 0 na cięciach i w ujęciach; księga: 0/0/0; rytm: 0 uwag",
+   "files": [
+    "output/nvidia/miejsca/stanford04.py",
+    "output/nvidia/miejsca/hq06.py",
+    "output/nvidia/miejsca/fab06.py",
+    "output/nvidia/miejsca/autostrada.py",
+    "output/nvidia/miejsca/kawiarnia08.py",
+    "output/nvidia/miejsca/wallstreet08.py",
+    "output/nvidia/miejsca/zarzad08.py",
+    "output/nvidia/efekty.py",
+    "output/nvidia/zestaw_nv.py",
+    "docs/filmy/nvidia/ujecia/dane.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T19:20",
+  "wyslane": null,
+  "act": "act_03",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt III narysowany od nowa w miejscach z PLAN_MIEJSC. Kontrole: układ 0, ciągłość 0/0 (krach_80: maklerzy poza kadrem detalu drukarki — wejście na cięciu; okulary analityka — przemiana), księga 0/0/0, rytm 0 uwag. Do oceny reżysera: tempo krach_80 (9,7 s, scena poważna) i chwila, gdy głowa Jensena zasłania literę C przy podkreślaniu w samotny_cuda.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
  }
 ]
