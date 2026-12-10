@@ -81,11 +81,11 @@ class Geo:
     """Położenie wycinka: punkt (u, v) jego arkusza → punkt w kadrze wzorcowym. k — piksele kadru na piksel arkusza,
     kotw — punkt arkusza, który leży w (x, y); obrót i odbicie jak w Stage.put."""
 
-    def __init__(self, x, y, k, kotw, rot=0.0, sx=1.0, p=0.8):
-        self.x, self.y, self.k, self.kotw, self.rot, self.sx, self.p = x, y, k, kotw, rot, sx, p
+    def __init__(self, x, y, k, kotw, rot=0.0, sx=1.0, p=0.8, sy=1.0):
+        self.x, self.y, self.k, self.kotw, self.rot, self.sx, self.p, self.sy = x, y, k, kotw, rot, sx, p, sy
 
     def __call__(self, u, v):
-        dx, dy = _off((u - self.kotw[0]) * self.k * self.sx, (v - self.kotw[1]) * self.k, self.rot)
+        dx, dy = _off((u - self.kotw[0]) * self.k * self.sx, (v - self.kotw[1]) * self.k * self.sy, self.rot)
         return self.x + dx, self.y + dy
 
 
@@ -254,6 +254,89 @@ def _ik(S, T, L1, L2, strona, flip):
 
 # ---------- układ ----------
 
+# ---------- rig 1.37: lalka żyje w bezruchu, ma cztery miny, mówi tylko w kadrze ----------
+
+def _faza(seed, n):
+    """Ziarno → faza 0..2π i ułamek 0..1 (każda lalka oddycha i przestępuje w swoim rytmie)."""
+    r = ((seed * 2654435761 + n * 40503) % 100003) / 100003.0
+    return r * 2 * math.pi, r
+
+
+def bezruch(t, seed):
+    """Ruch żywej lalki, która stoi: (oddech — skala korpusu w pionie, ciężar — stopnie, skinienie — stopnie głowy,
+    kołysanie rąk — stopnie). Wytyczne 1.37: oddech ±0,8 % co 3–4 s, ciężar ±1° co 4–7 s, skinienia ±1,5°, ręce 1–2 px."""
+    f_o, u_o = _faza(seed, 1)
+    f_c, u_c = _faza(seed, 2)
+    f_g, u_g = _faza(seed, 3)
+    t_o = 3.0 + u_o  # okres oddechu 3–4 s
+    t_c = 2 * (4.0 + 3.0 * u_c)  # przeniesienie ciężaru co 4–7 s (pół okresu)
+    t_g = 2.6 + 1.4 * u_g
+    o = math.sin(2 * math.pi * t / t_o + f_o)
+    c = math.sin(2 * math.pi * t / t_c + f_c)
+    c = math.copysign(abs(c) ** 0.6, c)  # dłużej stoi na jednej nodze, szybciej przenosi ciężar
+    g = math.sin(2 * math.pi * t / t_g + f_g) * (0.55 + 0.45 * math.sin(2 * math.pi * t / (3.1 * t_g) + f_c))
+    return 0.008 * o, 1.0 * c, 1.5 * g, 0.8 * o
+
+
+def mrugniecia(seed, t, dl=0.12):
+    """Czy lalka ma teraz zamknięte oczy: mrugnięcie samo co 2–5 s (kolejne odstępy z ziarna)."""
+    tt, n = 0.4 + 1.8 * _faza(seed, 7)[1], 0
+    while tt <= t:
+        if t < tt + dl:
+            return True
+        n += 1
+        tt += 2.0 + 3.0 * _faza(seed, 10 + n)[1]
+    return False
+
+
+def mina_w(mina, t):
+    """Mina w chwili t: str albo [(od, mina), ...]. Zwraca (mina, poprzednia, postęp przejścia 0..1; 0,15 s)."""
+    if isinstance(mina, str) or mina is None:
+        return mina or "neutral", None, 1.0
+    akt, pop, t0 = "neutral", None, -9.0
+    for od, m in sorted(mina, key=lambda x: x[0]):
+        if t >= od:
+            pop, akt, t0 = akt, m, od
+    k = clamp((t - t0) / 0.15)
+    return akt, (pop if k < 1 else None), k
+
+
+def mowi_w(mowi, t):
+    """Usta otwarte w mowie: mowi — [(od, do), ...] albo (od, do); ~6 sylab na sekundę, nie w równym takcie."""
+    if not mowi:
+        return False
+    przedzialy = [mowi] if isinstance(mowi[0], (int, float)) else mowi
+    for a, b in przedzialy:
+        if a <= t < b:
+            f = (t - a) * 6.2
+            return (math.sin(f * 2 * math.pi) + 0.6 * math.sin(f * 2.7 * math.pi + 1.3)) > 0.15
+    return False
+
+
+def mowi_kiwa(mowi, t):
+    """Kiwanie głową w rytm mówienia (stopnie)."""
+    if not mowi:
+        return 0.0
+    przedzialy = [mowi] if isinstance(mowi[0], (int, float)) else mowi
+    for a, b in przedzialy:
+        if a <= t < b:
+            return 2.2 * math.sin((t - a) * 2 * math.pi * 1.7) * clamp((t - a) / 0.2) * clamp((b - t) / 0.2)
+    return 0.0
+
+
+def ruch(k, antyc=0.08, przestrzal=0.06):
+    """Ruch z przyspieszeniem (Wytyczne 1.37): k 0..1 → droga 0..1 z przygotowaniem (cofnięcie o `antyc` drogi),
+    rozbiegiem, hamowaniem, przestrzałem o `przestrzal` i osiadaniem. Stała prędkość tylko maszyny i pojazdy."""
+    k = clamp(k)
+    if k < 0.18:
+        return -antyc * math.sin(math.pi * k / 0.18 / 2) ** 2 if antyc else ease(k / 0.18) * 0.0
+    if k < 0.8:
+        q = (k - 0.18) / 0.62
+        return -antyc + (1 + przestrzal + antyc) * ease(q)
+    q = (k - 0.8) / 0.2
+    return 1 + przestrzal * (1 - ease(q))
+
+
 class Uklad:
     """Rejestr obiektów jednej klatki: kto jest w jakim rzędzie, z czego się składa (wycinki Stage), do czego jest
     przyczepiony i co trzeba sprawdzić."""
@@ -343,8 +426,13 @@ class Uklad:
     # ---- lalka ----
     def lalka(self, nazwa, key, x, h=300, rzad="lalki", y=SW.STOPY, flip=1.0, lean=0.0, sink=0.0, lift=0.0, hop=0.0, k=1.0,
               wejscie=True, przod=0.0, tyl=0.0, lokiec=("dol", "dol"), glebia=0.0, kapelusz=None, siedzi=False, nogi=None, tint=None,
-              alpha=1.0, shadow=True, blur=None):
+              alpha=1.0, shadow=True, blur=None, mina="neutral", mowi=None, zywa=True, mrugaj=True, oczy=None, kiwa=0.0,
+              twarz_zakryta=False):
         """Lalka na patyczku (te same liczby co scena.lalka: wejście zza rampy, chwianie, obrót), ale:
+        - rig 1.37: korpus oddycha, przenosi ciężar, głowa (osobny wycinek) kiwa się, oczy same mrugają (zywa=False
+          wyłącza bezruch); mina — "neutral" | "radosc" | "zdziwienie" | "zlosc" albo [(od, mina), ...] (przejście
+          0,15 s); mowi — [(od, do), ...]: usta i kiwanie w rytm mowy (tylko postać, która mówi w kadrze);
+          oczy="zamkniete" — zamknięte na stałe; kiwa — dodatkowy obrót głowy (stopnie: skinienie, zwieszona głowa);
         - ręce z łokciem: przod / tyl to kąt w stopniach (0 — opuszczona, 90 — przed siebie) albo cel dłoni (x, y)
           w kadrze, albo funkcja szkieletu zwracająca cel (cel liczony z położenia korpusu w tej klatce);
         - kapelusz osobno: None — lalka jak w zestawie; {"gdzie": "glowa"} albo {"gdzie": "dlon", "chwyt": (u, v),
@@ -364,10 +452,13 @@ class Uklad:
         f = J.figura(cialo)
         sc = h / f.wys
         yy = y + (1 - back(k, 1.2)) * h * 1.1 + ease(sink) * h * 1.12 - lift - abs(math.sin(x / 26.0)) * hop
-        rot = 0.5 * noise(t, seed, 0.45) + lean + settle((k - 0.75) / 0.25 if k < 1 else 0, 1.5, 3)
+        ziarno = seed + 7 * sum(map(ord, nazwa))
+        odd, ciez, glowa_kat, rece_kat = bezruch(t, ziarno) if zywa else (0.0, 0.0, 0.0, 0.0)
+        rot = 0.3 * noise(t, seed, 0.45) + lean + ciez + settle((k - 0.75) / 0.25 if k < 1 else 0, 1.5, 3)
         flip = math.copysign(max(abs(flip), 0.035), flip)
         af = (f.cw / 2, f.stopa)
-        korpus = Geo(x, yy, sc, af, rot, flip, p)
+        sy_o = 1.0 + odd
+        korpus = Geo(x, yy, sc, af, rot, flip, p, sy=sy_o)
         kk = f.s["szer"]
         szk = dict(korpus=korpus, punkt=lambda u, v: korpus(f.cw / 2 + (u - 150) * kk, v), p=p, flip=flip, rot=rot, sc=sc,
                    x=x, yy=yy, h=h, k=k)
@@ -385,6 +476,7 @@ class Uklad:
                 if callable(cel):
                     cel = cel(szk)
                 if isinstance(cel, (int, float)):
+                    cel = cel + rece_kat * (1 if name == "przod" else -1)
                     r1 = rot - flip * cel
                     r2 = r1 - flip * 6  # ręka opuszczona albo uniesiona — lekko zgięta w łokciu
                     E = (S_[0] + _off(0, L1, r1)[0], S_[1] + _off(0, L1, r1)[1])
@@ -400,16 +492,35 @@ class Uklad:
                        z=z + 0.001, **kw)
                 szk[name] = dict(bark=S_, lokiec=E, dlon=Hd, r1=r1, r2=r2)
             self.dlonie[nazwa] = (*szk["przod"]["dlon"], p)
-            body = f.siedzi if siedzi else f.body
             if hat is not None and kapelusz.get("gdzie") == "glowa":  # cień kapelusza na ścianę (korpus go zasłoni)
                 st.put(hat, x, yy, p, h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip, z=-0.001, **kw)
-            st.put(body, x, yy, p, h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip, **kw)
+            # tułów oddycha (skala w pionie od stóp), głowa na szyi kiwa się osobno (skinienia, mowa)
+            st.put(f.tulow(bool(siedzi)), x, yy, p, h=f.ch * sc * sy_o, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot,
+                   sx=flip, **kw)
+            mn, pop, km = mina_w(mina, t)
+            zamk = oczy == "zamkniete" or (mrugaj and zywa and oczy is None and mn != "radosc" and mrugniecia(ziarno, t))
+            usta = "mowi" if mowi_w(mowi, t) else None
+            szyja_u = f.cw / 2 + (151 - 150) * f.s["szer"]
+            gx, gy = korpus(szyja_u, J.SZYJA_V)
+            g_rot = rot + flip * (glowa_kat + mowi_kiwa(mowi, t) + kiwa)
+            ga = (szyja_u / f.cw, J.SZYJA_V / f.ch)
+            if pop is not None:  # przejście miny 0,15 s: nowa głowa nachodzi na poprzednią
+                st.put(f.glowa(pop, "zamkniete" if zamk else "otwarte", usta), gx, gy, p, h=f.ch * sc, anchor=ga,
+                       rot=g_rot, sx=flip, z=0.002, **kw)
+            kw_g = dict(kw, alpha=kw["alpha"] * (km if pop is not None else 1.0))
+            st.put(f.glowa(mn, "zamkniete" if zamk else "otwarte", usta), gx, gy, p, h=f.ch * sc, anchor=ga, rot=g_rot,
+                   sx=flip, z=0.003, **kw_g)
+            glowa_geo = Geo(gx, gy, sc, (szyja_u, J.SZYJA_V), g_rot, flip, p)
+            szk["glowa"] = glowa_geo
+            szk["punkt_g"] = lambda u, v: glowa_geo(f.cw / 2 + (u - 150) * kk, v)
             if siedzi and nogi is not None:  # nogi zwieszone z siedziska do podłogi y=nogi (reżyser 28.11: „nie mają nóg”)
                 dl_nog = (f.stopa - J.BIODRO) * sc
                 biodro = yy - dl_nog
                 if nogi > biodro + 4:
                     st.put(f.nogi, x, nogi, p, h=f.ch * sc, anchor=(af[0] / f.cw, af[1] / f.ch), rot=rot, sx=flip,
                            sy=min(1.0, (nogi - biodro) / dl_nog), z=-0.002, **kw)
+        if not twarz_zakryta:
+            self.kontrole.append(("twarz", f"{nazwa}: twarz odsłonięta", (nazwa, szk["glowa"], f.cw / 2, kk, p)))
         if hat is not None:
             hn = kapelusz.get("nazwa", f"kapelusz ({nazwa})")
             kw_h = dict(kw, shadow=(2, 3, 2.5, 0.42))  # cień jak przy sklejaniu wycinanki

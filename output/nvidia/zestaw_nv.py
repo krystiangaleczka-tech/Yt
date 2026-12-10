@@ -287,8 +287,9 @@ def _wlosy_przod(s, parts):
                             (150, 92), (124, 106)]), h, dict(edge=2)))
 
 
-def _korpus_img(s, seed_spec=None):
-    """Lalka papierowa w stylu Paper Theatre: nogi, tułów z gniecionego kartonu, szyja, głowa 3/4 z nosem."""
+def _korpus_img(s, seed_spec=None, twarz=True, skaluj=True):
+    """Lalka papierowa w stylu Paper Theatre: nogi, tułów z gniecionego kartonu, szyja, głowa 3/4 z nosem.
+    twarz=False — sam arkusz bez oczu, brwi, okularów i ust (rig 1.37: twarz rysuje _twarz() dla każdej miny)."""
     L = s["nogi"]
     w, h = FIG_W, FIG_H + L
     Y = lambda y: y + L if y >= BIODRO else y
@@ -368,19 +369,6 @@ def _korpus_img(s, seed_spec=None):
     zi = src.get("ziarno") or str(sorted(src.items()))
     im = stack(w, h, parts, seed=(sum(map(ord, zi)) * 13) % 997 + 17)
     d = ImageDraw.Draw(im)
-    ink = TUSZ + (235,)
-    hair = s["wlosy"]
-    # oczy-kreski i brwi bez białych piłeczek!
-    for x0, x1, yy in ((130, 144, 124), (164, 178, 122)):
-        d.line([(x0 - 2, yy - 9), (x1 + 2, yy - 11 if x0 > 150 else yy - 10)], fill=_shade(hair, 0.8) + (240,), width=4)
-        d.line([(x0, yy), (x1, yy)], fill=ink, width=3)
-        d.ellipse([(x0 + x1) / 2 - 3.5 + 2, yy - 1, (x0 + x1) / 2 + 3.5 + 2, yy + 7], fill=ink)
-    if s.get("okulary"):
-        oc = s.get("okulary_kolor", (36, 30, 28)) + (240,)
-        for cx in (137, 171):
-            d.ellipse([cx - 13, 112, cx + 13, 136], outline=oc, width=3)
-        d.line([(150, 122), (158, 122)], fill=oc, width=3)
-    d.line([(184, 128), (190, 140)], fill=_shade(sk, 0.75) + (200,), width=2)
     # miękki rumieniec papierowy
     blush = Image.new("L", (w, h), 0)
     ImageDraw.Draw(blush).ellipse([160, 136, 184, 152], fill=72 if s["kobieta"] else 38)
@@ -388,17 +376,96 @@ def _korpus_img(s, seed_spec=None):
     tint = Image.new("RGBA", (w, h), (220, 110, 100, 0))
     tint.putalpha(blush)
     im.alpha_composite(tint)
-    if s.get("usta") == "o":
-        d.ellipse([163, 158, 179, 178], fill=(74, 28, 28, 245), outline=ink, width=2)
-    elif s["kobieta"]:
-        d.line([(164, 162), (176, 161)], fill=(180, 44, 52, 240), width=5)
-    elif not (s.get("broda") or s.get("wasy")):
-        d.line([(162, 162), (176, 160)], fill=ink, width=3)
     if st in ("garnitur", "kurtka") and not s["kobieta"]:
         for yy in (316, 360, 404):
             d.ellipse([146, yy, 154, yy + 8], fill=_shade(g, 0.55) + (230,))
-    if s["szer"] != 1.0:
+    if twarz:
+        _twarz(im, s, "zdziwienie" if s.get("usta") == "o" else "neutral")
+    if skaluj and s["szer"] != 1.0:
         im = im.resize((round(w * s["szer"]), h), Image.LANCZOS)
+    return im
+
+
+MINY = ("neutral", "radosc", "zdziwienie", "zlosc")
+SZYJA_V = 200  # obrót głowy (skinienia) wokół szyi: punkt (151, SZYJA_V) arkusza korpusu
+
+
+def _twarz(im, s, mina="neutral", oczy="otwarte", usta=None):
+    """Oczy-kreski, brwi, okulary i usta na arkuszu korpusu (Wytyczne 1.37: cztery miny, mrugnięcie, mowa).
+    mina: neutral · radosc (oczy-łuki, uśmiech) · zdziwienie (brwi w górę, „O”) · zlosc (brwi w dół, usta w podkówkę);
+    oczy: otwarte | zamkniete (mrugnięcie); usta: None (z miny) | "mowi" (otwarte w mowie)."""
+    d = ImageDraw.Draw(im)
+    ink = TUSZ + (235,)
+    sk = s["skora"]
+    brew = _shade(s["wlosy"], 0.8) + (240,)
+    dy_b = {"neutral": 0, "radosc": -3, "zdziwienie": -8, "zlosc": 2}[mina]
+    for x0, x1, yy in ((130, 144, 124), (164, 178, 122)):
+        lewe = x0 < 150
+        if mina == "zlosc":  # brwi ściągnięte ku nosowi (wewnętrzny koniec niżej)
+            a, b = ((x0 - 2, yy - 13), (x1 + 2, yy - 6)) if lewe else ((x0 - 2, yy - 6), (x1 + 2, yy - 14))
+            d.line([a, b], fill=brew, width=5)
+        elif mina == "zdziwienie":  # brwi wysoko, w łuk
+            d.line([(x0 - 2, yy - 9 + dy_b), ((x0 + x1) / 2, yy - 13 + dy_b), (x1 + 2, yy - 10 + dy_b)], fill=brew, width=4)
+        else:
+            d.line([(x0 - 2, yy - 9 + dy_b), (x1 + 2, yy - (11 if not lewe else 10) + dy_b)], fill=brew, width=4)
+        sx = (x0 + x1) / 2 + 2
+        if oczy == "zamkniete":  # powieka w dół: łuk bez źrenicy
+            d.line([(x0, yy + 1), (sx, yy + 4), (x1, yy + 1)], fill=ink, width=3)
+        elif mina == "radosc":  # oczy-łuki w górę (uśmiech oczami)
+            d.line([(x0, yy + 4), (sx, yy - 1), (x1, yy + 4)], fill=ink, width=3)
+        elif mina == "zdziwienie":
+            d.line([(x0, yy - 2), (x1, yy - 2)], fill=ink, width=3)
+            d.ellipse([sx - 4.5, yy, sx + 4.5, yy + 9], fill=ink)
+        elif mina == "zlosc":
+            d.line([(x0, yy + 1), (x1, yy + 1)], fill=ink, width=3)
+            d.ellipse([sx - 3.5, yy + 1, sx + 3.5, yy + 7], fill=ink)
+        else:
+            d.line([(x0, yy), (x1, yy)], fill=ink, width=3)
+            d.ellipse([sx - 3.5, yy - 1, sx + 3.5, yy + 7], fill=ink)
+    if s.get("okulary"):
+        oc = s.get("okulary_kolor", (36, 30, 28)) + (240,)
+        for cx in (137, 171):
+            d.ellipse([cx - 13, 112, cx + 13, 136], outline=oc, width=3)
+        d.line([(150, 122), (158, 122)], fill=oc, width=3)
+    d.line([(184, 128), (190, 140)], fill=_shade(sk, 0.75) + (200,), width=2)
+    zarost = s.get("broda") or s.get("wasy")
+    if usta == "mowi":
+        d.ellipse([164, 157 + 2 * bool(zarost), 177, 169 + 2 * bool(zarost)], fill=(74, 28, 28, 245), outline=ink, width=2)
+    elif mina == "zdziwienie":
+        d.ellipse([163, 158, 179, 178], fill=(74, 28, 28, 245), outline=ink, width=2)
+    elif zarost:
+        if mina == "radosc":
+            d.line([(158, 166), (168, 171), (180, 164)], fill=ink, width=3)
+    elif mina == "radosc":
+        d.line([(159, 158), (164, 165), (171, 167), (179, 159)], fill=(180, 44, 52, 240) if s["kobieta"] else ink, width=4)
+    elif mina == "zlosc":
+        d.line([(161, 166), (169, 162), (177, 166)], fill=ink, width=3)
+    elif s["kobieta"]:
+        d.line([(164, 162), (176, 161)], fill=(180, 44, 52, 240), width=5)
+    else:
+        d.line([(162, 162), (176, 160)], fill=ink, width=3)
+    return im
+
+
+def _z_rantem(img, rim=2):
+    """Grubość papieru (jasna krawędź od światła, ciemna po przeciwnej) nałożona na cały arkusz PRZED pocięciem
+    na głowę i tułów — cięcie przez szyję nie dostaje własnej krawędzi (szwu)."""
+    a = np.asarray(img.convert("RGBA")).astype(np.float32) / 255.0
+    al, rgb = a[..., 3], a[..., :3].copy()
+    hi = np.clip(al - np.roll(al, (rim, rim), (0, 1)), 0, 1)[..., None]
+    lo = np.clip(al - np.roll(al, (-rim, -rim), (0, 1)), 0, 1)[..., None]
+    rgb = rgb + (np.array([1.0, 0.95, 0.84], np.float32) - rgb) * hi * 0.55
+    rgb = rgb * (1 - 0.45 * lo)
+    return Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def _wiersze(img, od, do):
+    """Kopia arkusza z alfą tylko w wierszach [od, do)."""
+    im = img.copy()
+    a = np.asarray(im.getchannel("A")).copy()
+    a[:max(0, od)] = 0
+    a[do:] = 0
+    im.putalpha(Image.fromarray(a))
     return im
 
 
@@ -436,6 +503,36 @@ class Figura:
         self.dlon = DLON[1] - RAMIE_ZAWIAS[1]
         self._siedzi = None
         self._nogi = None
+        self._baza = None
+        self._tulow = {}
+        self._glowy = {}
+
+    # ---- rig 1.37: tułów i głowa osobno (skinienia), głowa w wariantach miny, mrugnięcia i mowy ----
+    def _arkusz_bazy(self):
+        if self._baza is None:
+            self._baza = _korpus_img(self.s, twarz=False, skaluj=False)
+        return self._baza
+
+    def _szer(self, im):
+        k = self.s["szer"]
+        return im if k == 1.0 else im.resize((round(im.size[0] * k), im.size[1]), Image.LANCZOS)
+
+    def tulow(self, siedzi=False):
+        """Tułów z nogami bez głowy (od szyi w dół, z zakładką pod głową); siedzi — bez nóg."""
+        if siedzi not in self._tulow:
+            im = _z_rantem(self._szer(self._arkusz_bazy()))
+            im = _wiersze(im, SZYJA_V - 4, BIODRO + 10 if siedzi else im.size[1])
+            self._tulow[siedzi] = Sprite(im, f"nv-tulow-{self.key}-{int(siedzi)}", rim=0, clean=False, crop=False)
+        return self._tulow[siedzi]
+
+    def glowa(self, mina="neutral", oczy="otwarte", usta=None):
+        """Głowa z szyją (do SZYJA_V + 4) w wariancie miny; arkusz tej samej wielkości co korpus (crop=False)."""
+        kl = (mina, oczy, usta)
+        if kl not in self._glowy:
+            im = _twarz(self._arkusz_bazy().copy(), self.s, mina, oczy, usta)
+            im = _wiersze(_z_rantem(self._szer(im)), 0, SZYJA_V + 4)
+            self._glowy[kl] = Sprite(im, f"nv-glowa-{self.key}-{mina}-{oczy}-{usta}", rim=0, clean=False, crop=False)
+        return self._glowy[kl]
 
     @property
     def siedzi(self):
