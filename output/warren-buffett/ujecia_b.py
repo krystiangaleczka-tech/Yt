@@ -31,3 +31,1893 @@ def s_najbogatszy_b(st, w, t, T):
         K.uk(st, t).put("magazyn", J.magazyn(), (dx0 + dx1) / 2 + 8, y, P_DOM + 0.013, "rzecz", h=34, anchor=(0.5, 1.0),
                         rot=lerp(40, 8, f), tint=NOC, shadow=(2, 3, 3, 0.35))
     koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt III: młyn jesienią 1967 (mlyn_traci)
+from ujecia_a import (NB_W_H, _bump, _plateau, brwi, na_plan, nie_przy_barku, po_kw, podpis, rzad, rzecz, spocz_dloni,  # noqa: E402,F401
+                      mrug, w_zasiegu)
+from scena import NB_SK, NB_X, NB_Y, P_NB, STOPY, back, clamp, ease_out, nb_brama, nb_pkt, nb_sc, plama  # noqa: E402,F401
+
+P_MT = P.droga + 0.004  # rząd Warrena na chodniku przed murem (jak bele w bramie): stopy widać nad rampą
+MT_Y0, MT_Y = 650, 658  # stopy: w bramie i na chodniku
+MT_DZ = nb_pkt(1075, 425)  # dziura w murze między bramą a oknem parteru (plan hali)
+MT_STOI = 716  # Warren stoi przy dziurze z workiem
+MT_WOR_H = 64
+P_UB = P_NB + 0.02  # ubezpieczalnia przed prawym skrzydłem hali
+UB_X, UB_SK = 1240, 1.49  # środek fasady, skala arkusza (drzwi na wzrost Warrena)
+P_UB_PROG = P_UB - 0.003  # rząd w progu: za fasadą, przed ciemną sienią
+
+
+def ub_drzwi():
+    dx0, dy0, dx1, dy1 = J.UB_DRZWI
+    x0 = UB_X - J.UB[0] * UB_SK / 2
+    y0 = NB_Y - J.UB[1] * UB_SK
+    return x0 + dx0 * UB_SK, y0 + dy0 * UB_SK, x0 + dx1 * UB_SK, y0 + dy1 * UB_SK
+
+
+def ubezpieczalnia_sc(st, t, drzwi_k=0.0):
+    """Ubezpieczalnia z jasnego wapienia przed prawym skrzydłem hali; drzwi uchylają się do środka (drzwi_k 0..1)."""
+    x0, y0, x1, y1 = ub_drzwi()
+    plama(st, x0, y0, x1, y1, P_UB - 0.006, (40, 34, 30))  # ciemna sień za drzwiami
+    st.put(J.ubezpieczalnia(), UB_X, NB_Y, P_UB, w=J.UB[0] * UB_SK, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.3))
+    st.put(J.drzwi_ub(), x0, y1, P_UB - 0.001, w=(x1 - x0), h=(y1 - y0), anchor=(0.0, 1.0), sx=max(0.08, math.cos(drzwi_k * 1.35)),
+           shadow=None, tint=lerp(1.0, 0.7, drzwi_k))
+
+
+def mt_okna_czas(t_los):
+    """Okna gasną jedno po drugim od prawego skrzydła do lewego (»losing mill«)."""
+    o = sorted(range(len(J.NB_OKNA)), key=lambda i: -J.NB_OKNA[i][0] - 0.3 * J.NB_OKNA[i][1])
+    n = len(o)
+    return {i: t_los + 0.1 + 1.6 * r / n for r, i in enumerate(o)}
+
+
+def s_mlyn_traci(st, w, t, T):
+    """AKT III · Maszyna z młyna. Skok (gabinet prezesa → New Bedford jesienią 1967; przemiana W3 → W4 w cieniu bramy):
+    od 1. klatki liście lecą przez kadr, z kominów idzie rzadki dym, w oknach stukają krosna; z ciemnej bramy wychodzi
+    dojrzały Warren W4 z pustym workiem i idzie w prawo pod dziurę w murze · »1967« CIĘCIE (plan ogólny): nad bramę zjeżdża
+    zawieszka „1967”; Warren staje pod dziurą, rozwiera worek i stuka knykciem w mur · »took cash« CIĘCIE (dziura): z dziury
+    sypią się monety prosto do worka, worek pęcznieje, Warren unosi brwi i zawiązuje go · »losing mill« CIĘCIE (plan ogólny):
+    w oknach hali gasną krosna, jedno po drugim od prawego skrzydła, dym z kominów rzednie i staje; Warren idzie w prawo
+    z ciężkim workiem · »insurance company« CIĘCIE: Warren dochodzi do biura z jasnego wapienia z szyldem „INSURANCE”,
+    otwiera drzwi i wchodzi · po kwestii GAG: worek przeciekał — za Warrenem ścieżka monet, zlatują gołębie i dziobią."""
+    k = "mlyn_traci"
+    t_67, t_tk, t_los, t_ins = sl(k, "1967"), sl(k, "took"), sl(k, "losing"), sl(k, "insurance")
+    t_g = po_kw(k, 0.05)
+    t_stuk = (t_tk - 0.5, t_tk - 0.28)  # dwa stuknięcia w mur
+    t_sypie0, t_sypie1 = t_tk + 0.05, t_tk + 1.15  # monety lecą z dziury
+    t_wiaz = t_los - 0.12  # zawiązuje worek
+    t_idzie = t_los + 0.1
+    t_cieknie = t_los + 0.55
+    dx0, dy0, dx1, dy1 = ub_drzwi()
+    x_drzwi = dx0 + 30  # przed drzwiami
+    t_dojdzie = t_ins + 0.75
+    t_otw = t_dojdzie + 0.05
+    t_wch = t_otw + 0.3
+    plany(st, t, k, (None, lambda t_: lerp(612, 650, ease(pr(t_, 0.0, t_67))), 520, lambda t_: lerp(1.75, 1.85, pr(t_, 0.0, t_67)), P_MT),
+          (t_67, 640, 420, 1.12, P_MT), (t_tk, MT_DZ[0] - 24, 528, 2.3, P_MT), (t_los, 640, 360, 1.0, P_MT),
+          (t_ins, lambda t_: lerp(1010, 1050, ease(pr(t_, t_ins, 1.4))), 548, 1.45, P_MT))
+    gas = mt_okna_czas(t_los)
+    nb_sc(st, t, w, pora="jesien", zgas=lambda i: ease(pr(t, gas[i], 0.14)), dym_k=1 - ease(pr(t, t_los + 0.5, 1.2)))
+    st.put(J.dziura_muru(), MT_DZ[0], MT_DZ[1], P_NB + 0.002, w=42, anchor=(0.5, 0.5), shadow=None)
+    ubezpieczalnia_sc(st, t, drzwi_k=ease(pr(t, t_otw, 0.3)))
+    podpis(w, t, "1967", 640, 70, t_67 - 0.1, t_tk - t_67 - 0.35)
+    rz = rzad(st, t, "chodnik przed młynem", P_MT)
+
+    # Warren: z bramy pod dziurę → stoi z workiem → idzie w prawo do drzwi ubezpieczalni → wchodzi
+    if t < t_idzie:
+        f = pr(t, 0.0, 1.6)
+        x = lerp(604, MT_STOI, ease(f))
+        y = lerp(MT_Y0, MT_Y, ease(f))
+        krok = (f < 1) * 1.0
+    elif t < t_dojdzie:
+        f = pr(t, t_idzie, t_dojdzie - t_idzie)
+        x, y, krok = lerp(MT_STOI, x_drzwi, f), MT_Y, 1.0
+    else:
+        x, y, krok = x_drzwi, MT_Y, 0.0
+    ciezar = ease(pr(t, t_sypie0 + 0.3, 0.8))  # pełny worek ciągnie w dół
+    sypie = t_sypie0 <= t < t_sypie1
+    pelny = 0 if t < t_sypie0 + 0.3 else (1 if t < t_sypie0 + 0.75 else 2)
+    otwarty = t < t_wiaz
+    lean = 4 * krok * (t > 1.5) - 3 * ciezar * (t >= t_idzie) + 2 * _bump(t, t_stuk[0], 0.08) + 2 * _bump(t, t_stuk[1], 0.08)
+
+    hx, hy = na_plan(st, MT_DZ[0], MT_DZ[1] + 8, P_NB, P_MT)  # wylot dziury na rzędzie Warrena
+    wyl = (hx, hy + 48 + 6 * ciezar)  # środek wylotu worka pod dziurą
+
+    def przod(s_):
+        sp = spocz_dloni(s_, 14 * math.sin(t * 9) * krok)
+        if otwarty and t >= 1.1:  # trzyma dalszy brzeg wylotu
+            k_ = ease(pr(t, 1.1, 0.35))
+            c = (wyl[0] + 16, wyl[1])
+            return w_zasiegu(s_, (lerp(sp[0], c[0], k_), lerp(sp[1], c[1], k_)))
+        return w_zasiegu(s_, (sp[0] + 4, sp[1] - 6 * ciezar))
+
+    def tyl(s_):
+        sp = K.U.Uklad.dlon_z_kata(s_, -10 * math.sin(t * 9) * krok, "tyl")
+        if otwarty and t >= 1.1:
+            k_ = ease(pr(t, 1.1, 0.35))
+            c = (wyl[0] - 16, wyl[1])
+            stuk = max(_bump(t, t_stuk[0], 0.1), _bump(t, t_stuk[1], 0.1))
+            if stuk > 0:  # puka knykciem w mur obok dziury
+                c = (lerp(c[0], hx - 6, stuk), lerp(c[1], hy - 30, stuk))
+            return w_zasiegu(s_, (lerp(sp[0], c[0], k_), lerp(sp[1], c[1], k_)), "tyl")
+        return sp
+
+    if t < t_wch:
+        s = K.lalka(st, t, "Warren", "wb_warren4", x, NB_W_H, y=y, rzad=rz, flip=1, wejscie=False, lean=lean, hop=7 * krok,
+                    sink=0.03 * ciezar * (t < t_idzie), przod=przod, tyl=tyl)
+    else:  # krok w próg: rząd za fasadą (otwór drzwi go odsłania), dalej w głąb sieni — znika za ścianą
+        xp, yp = na_plan(st, x_drzwi, MT_Y, P_MT, P_UB_PROG)
+        hp = yp - na_plan(st, x_drzwi, MT_Y - NB_W_H, P_MT, P_UB_PROG)[1]
+        f = pr(t, t_wch, 0.7)
+        s = K.lalka(st, t, "Warren", "wb_warren4", xp + 150 * f, hp, y=lerp(yp, dy1, ease(pr(t, t_wch, 0.2))),
+                    rzad=rzad(st, t, "próg ubezpieczalni", P_UB_PROG), flip=1, wejscie=False, lean=4 - 3 * ciezar, hop=7 * (f < 1),
+                    przod=przod, tyl=tyl)
+    if s is not None:
+        if otwarty:
+            if t >= 1.1:
+                rzecz(st, t, "worek monet", J.worek_monet(pelny, True), s, MT_WOR_H, chwyt=(0.8, 0.13), z=0.06)
+            else:
+                rzecz(st, t, "worek monet", J.worek_monet(0, False), s, MT_WOR_H * 0.8, chwyt=(0.5, 0.1), z=0.06)
+        else:
+            rzecz(st, t, "worek monet", J.worek_monet(2, False), s, MT_WOR_H, chwyt=(0.5, 0.1), z=0.06)
+        brwi(st, s, t, _plateau(t, t_sypie0 + 0.2, 0.7, 0.15))
+        mrug(st, s, t, 0.8)
+        mrug(st, s, t, t_ins + 0.3)
+
+    # monety z dziury: strumień od rantu dziury do wylotu worka (za workiem — znikają w nim)
+    if t_sypie0 <= t < t_sypie1 + 0.4:
+        for j in range(26):
+            t0 = t_sypie0 + j * (t_sypie1 - t_sypie0) / 26
+            g = (t - t0) / 0.36
+            if 0 <= g < 1:
+                xx = hx + 4 * math.sin(j * 2.3) + 10 * g * math.sin(j)
+                yy = hy - 2 + (wyl[1] + 6 - hy) * g * g - 10 * g * (1 - g)
+                st.put(J.moneta(j % 3 == 0), xx, yy, P_MT + 0.0005, h=11, anchor=(0.5, 0.5), sx=math.cos(t * 30 + j), shadow=None)
+
+    # ślad monet z dziurawego worka (od »losing« co 0,16 s) i gołębie
+    if t >= t_cieknie:
+        n = int(min(t, t_dojdzie) - t_cieknie) * 0 + int((min(t, t_dojdzie) - t_cieknie) / 0.16)
+        for j in range(n + 1):
+            td = t_cieknie + j * 0.16
+            if td > min(t, t_dojdzie):
+                break
+            xd = lerp(MT_STOI, x_drzwi, pr(td, t_idzie, t_dojdzie - t_idzie)) - 8
+            g = clamp((t - td) / 0.22)
+            yy = lerp(MT_Y - 70, MT_Y - 2, g * g)
+            st.put(J.moneta(j % 3 == 0), xd + 3 * math.sin(j * 1.7), yy, P_MT - 0.0005, h=19, anchor=(0.5, 0.5), sy=1 if g < 1 else 0.5,
+                   shadow=None)
+    for j, (xg, tz) in enumerate(((880, 0.0), (960, 0.18), (1030, 0.32))):
+        f = pr(t, t_g + tz, 0.5)
+        if f > 0:
+            dz = math.sin(t * 7 + j * 2) > 0.2 and f >= 1
+            st.put(J.golab(dz), lerp(xg - 260, xg, f), lerp(200, MT_Y, f ** 1.6) - 10 * math.sin(f * math.pi) * (f < 1), P_MT - 0.0004, h=60,
+                   anchor=(30 / 64, 50 / 52), rot=-18 * (1 - f) * (f < 1), shadow=(2, 3, 3, 0.25))
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt III: biuro ubezpieczalni w Omaha, 1967 (float, beczka)
+from scena import P_UI_PROG, ui_sc  # noqa: E402
+from ujecia_a import _na_lalki_h, mrug  # noqa: E402,F811
+
+UI_SWIATLO = (1.03, 1.0, 0.95)  # jesienne światło przez żaluzje
+UI_W_H = 300
+UI_DRZWI_X = (J.UI_DRZWI[0] + J.UI_DRZWI[2]) / 2
+UI_BECZKA_X = 650
+P_UI_BECZKA = P.lalki - 0.004  # beczka za Warrenem (dłoń na obręczy przed nią)
+UI_WOR_H = MT_WOR_H * UI_W_H / NB_W_H  # worek w tej samej skali względem Warrena co pod młynem
+UI_WOR_X = 478  # worek stoi przy beczce
+KAM_UI_A0, KAM_UI_A1 = (640, 360, 1.0), (590, 400, 1.12)
+KAM_UI_B = (620, 446, 1.36)
+
+
+def ui_beczka(st, t, pelna=0, dx=0.0, dy=0.0, rot=0.0):
+    u = K.uk(st, t)
+    u.put("beczka", J.beczka_ub(pelna), UI_BECZKA_X + dx, STOPY - dy, P_UI_BECZKA, "mebel", h=J.UI_BECZKA[1], anchor=(0.5, 1.0), rot=rot,
+          shadow=(4, 6 + dy * 0.2, 8 + dy * 0.1, 0.35 * (1 - min(dy, 90) / 180)))
+
+
+def ui_obrecz(i, dx=0.0, dy=0.0, strona=-1):
+    """Punkt na lewym (strona −1) brzegu obręczy i beczki stojącej w (UI_BECZKA_X + dx, STOPY − dy)."""
+    yo = J.UI_OBRECZE[i]
+    return UI_BECZKA_X + dx + strona * (J.ui_beczka_hw(yo) + 2), STOPY - dy - J.UI_BECZKA[1] + yo
+
+
+UI_W_X, UI_W_CIAG = 380, 26  # Warren przy beczce; o ile beczka pociąga go w prawo
+UI_PLYWA = (46, 108)  # beczka na końcu »float«: przesunięcie w prawo i wysokość nad podłogą (bujanie w fazie z końcem ujęcia)
+
+
+def ui_bob(t, T):
+    return 7 * math.sin((t - T) * 5.2)
+
+
+def ui_kolys(t, T):
+    return 3.5 * math.sin((t - T) * 3.4)
+
+
+def s_float(st, w, t, T):
+    """ZWROT · pieniądze z beczki. Skok (brama młyna jesienią → biuro ubezpieczalni w Omaha, 1967): od 1. klatki dzwonią
+    na zmianę dwa czerwone telefony, pod sufitem kręci się wiatrak, drzwi z lewej się otwierają · »Insurance« w progu
+    staje Warren W4 z ciężkim workiem monet spod młyna, wchodzi i idzie do wielkiej dębowej beczki pośrodku biura, pochyla
+    się i stawia worek obok niej · »float« CIĘCIE (bliżej): nad beczkę zjeżdża tabliczka „FLOAT”, Warren prostuje się
+    i na nią patrzy · po kwestii GAG: beczka odrywa się od podłogi i kołysze jak boja, dryfując w prawo — Warren łapie ją
+    za obręcz i daje się pociągnąć na palce."""
+    k = "float"
+    t_ins, t_fl = sl(k, "Insurance"), sl(k, "float")
+    t_g = po_kw(k, 0.1)
+    t_drzwi = 0.0
+    t_wej, t_stoi = t_ins - 0.15, t_ins + 0.65
+    t_poloz = t_stoi + 0.35
+    t_chw = t_g + 0.4
+    naj = lambda t_: ease(pr(t_, 0.0, t_fl))  # noqa: E731
+    kam_a = lambda t_: tuple(lerp(KAM_UI_A0[i], KAM_UI_A1[i], naj(t_)) for i in range(3))  # noqa: E731
+    plany(st, t, k, (None, *(lambda t_, i=i: kam_a(t_)[i] for i in range(3))), (t_fl, *KAM_UI_B))
+    ui_sc(st, t, w, drzwi_k=ease(pr(t, t_drzwi, 0.4)))
+    podpis(w, t, "FLOAT", 640, 40, t_fl - 0.05, 5.0)
+
+    # beczka: stoi; po kwestii odrywa się od podłogi, kołysze jak boja i dryfuje w prawo
+    g = pr(t, t_g, 0.7)
+    dy = UI_PLYWA[1] * back(g, 1.3) + ui_bob(t, T) * min(1.0, g * 2)
+    dx = UI_PLYWA[0] * ease(pr(t, t_g + 0.2, min(1.0, T - t_g - 0.3)))
+    rot = ui_kolys(t, T) * min(1.0, g * 2)
+    ui_beczka(st, t, 0, dx, dy, rot)
+
+    # Warren: w progu (rząd za ścianą) → krok w biuro i do beczki → pochyla się, stawia worek → prostuje się, patrzy na
+    # tabliczkę → łapie beczkę za obręcz, ciągnie go na palce
+    pochyl = _plateau(t, t_stoi, t_poloz + 0.12 - t_stoi, 0.25)
+    chwyc = ease(pr(t, t_chw - 0.2, 0.25))
+    ciag = ease(pr(t, t_chw + 0.05, 0.45))
+    cel_obr = ui_obrecz(2, dx, dy)
+
+    def przod(s_):
+        sp = spocz_dloni(s_, 14 * math.sin(t * 9) * (t < t_stoi))
+        if t < t_poloz:  # trzyma worek; przy beczce opuszcza go do podłogi
+            c = (UI_WOR_X, STOPY - UI_WOR_H * 0.9)
+            return w_zasiegu(s_, (lerp(sp[0] + 4, c[0], pochyl), lerp(sp[1], c[1], pochyl)))
+        if chwyc > 0:
+            return w_zasiegu(s_, (lerp(sp[0], cel_obr[0], chwyc), lerp(sp[1], cel_obr[1], chwyc)))
+        return sp
+
+    def tyl(s_):
+        return K.U.Uklad.dlon_z_kata(s_, -10 * math.sin(t * 9) * (t < t_stoi) + 10 * ciag, "tyl")
+
+    x_stoi = UI_W_X
+    s = None
+    lean = 4 * (t < t_stoi) + 24 * pochyl + 10 * ciag + 2 * math.sin((t - T) * 6) * ciag
+    if t < t_wej:  # w progu: odsłania go otwierające się skrzydło
+        s = K.lalka(st, t, "Warren", "wb_warren4", UI_DRZWI_X - 10 + 16 * pr(t, 0.0, t_wej), UI_W_H, rzad=rzad(st, t, "próg biura", P_UI_PROG),
+                    flip=1, wejscie=False, lean=lean, hop=7, przod=przod, tyl=tyl)
+    else:
+        x0_, y0_, h0_ = _na_lalki_h(kam_a(t_wej), UI_DRZWI_X + 6, STOPY, UI_W_H, P_UI_PROG)
+        f = pr(t, t_wej, t_stoi - t_wej)
+        s = K.lalka(st, t, "Warren", "wb_warren4", lerp(x0_, x_stoi, 1 - (1 - f) ** 1.3) + UI_W_CIAG * ciag, UI_W_H * lerp(h0_ / UI_W_H, 1.0, f),
+                    y=lerp(y0_, STOPY, f), flip=1, wejscie=False, lean=lean, hop=7 * (f < 1), lift=14 * ciag, przod=przod, tyl=tyl)
+    if s is not None:
+        if t < t_poloz:
+            rzecz(st, t, "worek monet", J.worek_monet(2, False), s, UI_WOR_H, chwyt=(0.5, 0.1), z=0.06)
+        brwi(st, s, t, ease(pr(t, t_g + 0.05, 0.2)))
+        mrug(st, s, t, 0.9)
+        mrug(st, s, t, t_fl + 0.3)
+    if t >= t_poloz:
+        K.uk(st, t).put("worek monet", J.worek_monet(2, False), UI_WOR_X, STOPY, P.lalki + 0.003, "rzecz", h=UI_WOR_H, anchor=(0.5, 1.0),
+                        shadow=(2, 3, 4, 0.3))
+    koniec(st, w, t, extra=UI_SWIATLO)
+
+
+UI_BX = UI_BECZKA_X + UI_PLYWA[0]  # beczka osiadła tam, dokąd dopłynęła
+UI_RANT = (UI_BX, STOPY - J.UI_BECZKA[1] + J.UI_BECZKA_WYLOT[1])  # środek wylotu beczki
+UI_KRAN = (UI_BX, STOPY - J.UI_BECZKA[1] + J.UI_KRANIK[1])  # wylot kranika
+UI_KLIENCI = (("klientka", "wb_klientka67", 830, 0.0), ("robotnik", "wb_robotnik67", 960, 0.25), ("emeryt", "wb_emeryt67", 1090, 0.5))
+KAM_BE_A = (790, 440, 1.45)  # klienci wchodzą z prawej i wrzucają monety
+UI_KL_ZA = 500  # klienci zaczynają w prawej kulisie (poza sceną), o tyle na prawo od swojego miejsca
+KAM_BE_B = (800, 560, 1.7)  # »years later«: kranik, ręce klientów
+KAM_BE_C = (700, 420, 2.0)  # »money in between«: pełna beczka
+KAM_BE_D = (560, 420, 1.3)  # »invested«: całe biuro, drzwi
+
+
+def _rzut(st, t, t0, x0, y0, x1, y1, h=60, dl=0.42, p=None, rozmiar=22, j=0):
+    """Moneta w locie z (x0, y0) do (x1, y1) łukiem o wysokości h; znika, kiedy doleci (wpada do beczki)."""
+    f = (t - t0) / dl
+    if 0 <= f < 1:
+        st.put(J.moneta(j % 3 == 0), lerp(x0, x1, f), lerp(y0, y1, f) - 4 * h * f * (1 - f), p or P.lalki + 0.004, h=rozmiar, anchor=(0.5, 0.5),
+               sx=math.cos(t * 26 + j), shadow=None)
+
+
+def s_beczka(st, w, t, T):
+    """Ciąg „float” (to samo biuro, ta sama chwila; telefony dzwonią dalej, wiatrak się kręci): od 1. klatki beczka osiada
+    na podłodze, Warren puszcza obręcz i staje na piętach · »Customers pay« z prawej wchodzą jeden za drugim trzej klienci
+    (kobieta w kapelusiku, robotnik w kaszkiecie, starszy pan w okularach) i w biegu rzucają monety łukiem do beczki ·
+    »years later« CIĘCIE (kranik): ci sami klienci lata później — kobieta z bandażem na głowie, robotnik w kołnierzu
+    ortopedycznym, starszy pan o kuli — stoją w kolejce z wyciągniętymi dłońmi, z kranika kapie po jednej monecie ·
+    »money in between« CIĘCIE: beczka pełna po brzegi, srebro skrzy się, monety zsuwają się z kopca · »invested« CIĘCIE
+    (całe biuro): Warren zanurza w beczce ocynkowane wiadro, wyciąga je pełne i wybiega z nim drzwiami · po kwestii GAG:
+    beczka sama dopełnia się do brzegów — monety wyskakują ze środka — zanim Warren wróci drzwiami z pustym wiadrem; staje
+    i unosi brwi."""
+    k = "beczka"
+    t_cu, t_ye, t_mo, t_in = sl(k, "Customers"), sl(k, "years"), sl(k, "money"), sl(k, "invested")
+    t_g = po_kw(k, 0.1)
+    plany(st, t, k, (None, *KAM_BE_A), (t_ye, *KAM_BE_B), (t_mo, *KAM_BE_C), (t_in, *KAM_BE_D))
+    ui_sc(st, t, w, drzwi_k=1.0)
+    u = K.uk(st, t)
+    lata = t >= t_ye
+
+    # beczka: osiada (ostatnie centymetry z »float«); pełni się od rzutów; Warren czerpie wiadro; sama się dopełnia
+    osiad = ease(pr(t, 0.05, 0.32) ** 1.6)
+    dy = UI_PLYWA[1] * (1 - osiad) + ui_bob(t, 0.0) * (1 - ease(pr(t, 0.0, 0.2))) + 5 * _bump(t, 0.4, 0.08)
+    rot = ui_kolys(t, 0.0) * (1 - ease(pr(t, 0.0, 0.3)))
+    t_czerp, t_wyn = t_in + 0.06, t_in + 0.3  # wiadro w beczce, wiadro wyciągnięte (pełne)
+    t_wyb0, t_wyb1 = t_wyn + 0.02, t_wyn + 0.52  # bieg do drzwi
+    t_dop0, t_dop1 = t_wyb1 - 0.1, t_wyb1 + 0.35  # beczka sama się dopełnia
+    if t < t_cu + 1.0:
+        pelna = 0
+    elif t < t_mo:
+        pelna = 1
+    elif t < t_wyn or t >= t_dop1:
+        pelna = 2
+    else:
+        pelna = 1
+    ui_beczka(st, t, pelna, UI_PLYWA[0], dy, rot)
+
+    # Warren: trzyma obręcz, aż beczka osiądzie; staje obok worka; z wiadrem czerpie i wybiega drzwiami; wraca z pustym
+    x_w = UI_W_X + UI_W_CIAG
+    pusc = ease(pr(t, 0.3, 0.2))
+    t_wraca0, t_wraca1 = t_dop1 - 0.05, t_dop1 + 0.35
+    czerp = _plateau(t, t_in, t_wyn - t_in, 0.12) if t < t_wyb0 else 0.0
+
+    def w_przod(s_):
+        sp = spocz_dloni(s_, 18 * math.sin(t * 14) * (t_wyb0 <= t < t_wyb1 or t_wraca0 <= t < t_wraca1))
+        if t < 0.5:  # dłoń na obręczy, póki beczka nie osiądzie
+            c = ui_obrecz(2, UI_PLYWA[0], dy)
+            return w_zasiegu(s_, (lerp(c[0], sp[0], pusc), lerp(c[1], sp[1], pusc)))
+        if t_in <= t < t_wyb0:  # wiadro nad wylotem beczki i w dół, do monet
+            c = (UI_RANT[0] - 46, UI_RANT[1] - 40 + 34 * czerp)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], min(1.0, pr(t, t_in, 0.12) * 1.0)), lerp(sp[1], c[1], min(1.0, pr(t, t_in, 0.12)))))
+        return sp
+
+    def w_tyl(s_):
+        return K.U.Uklad.dlon_z_kata(s_, -14 * math.sin(t * 14) * (t_wyb0 <= t < t_wyb1 or t_wraca0 <= t < t_wraca1), "tyl")
+
+    s = None
+    lift = UI_W_CIAG and 14 * (1 - pusc)
+    lean = 10 * (1 - pusc) + 22 * czerp
+    if t < t_wyb0:
+        s = K.lalka(st, t, "Warren", "wb_warren4", x_w, UI_W_H, flip=1, wejscie=False, lean=lean, lift=lift, przod=w_przod, tyl=w_tyl)
+    elif t < t_wyb1:  # biegnie w lewo do drzwi (przed workiem), w progu przechodzi na rząd za ścianą i znika w sieni
+        f = pr(t, t_wyb0, t_wyb1 - t_wyb0)
+        if f < 0.7:
+            s = K.lalka(st, t, "Warren", "wb_warren4", lerp(x_w, UI_DRZWI_X + 6, ease(f / 0.7)), UI_W_H, flip=-1, wejscie=False, lean=-8, hop=9,
+                        przod=w_przod, tyl=w_tyl)
+        else:
+            xp, yp, hp = _na_lalki_h(KAM_BE_D, UI_DRZWI_X + 6, STOPY, UI_W_H, P.lalki)
+            g2 = (f - 0.7) / 0.3
+            x_p, y_p = UI_DRZWI_X + 6, STOPY
+            s = K.lalka(st, t, "Warren", "wb_warren4", x_p - 90 * g2, UI_W_H, y=y_p, rzad=rzad(st, t, "próg biura", P_UI_PROG), flip=-1,
+                        wejscie=False, lean=-8, hop=9, przod=w_przod, tyl=w_tyl)
+    elif t >= t_wraca0:  # wraca z sieni z pustym wiadrem, staje przy worku i patrzy na pełną beczkę
+        f = pr(t, t_wraca0, t_wraca1 - t_wraca0)
+        if f < 0.3:
+            s = K.lalka(st, t, "Warren", "wb_warren4", UI_DRZWI_X - 90 + 96 * f / 0.3, UI_W_H, rzad=rzad(st, t, "próg biura", P_UI_PROG), flip=1,
+                        wejscie=False, hop=9, przod=w_przod, tyl=w_tyl)
+        else:
+            s = K.lalka(st, t, "Warren", "wb_warren4", lerp(UI_DRZWI_X + 6, x_w - 40, ease_out((f - 0.3) / 0.7)), UI_W_H, flip=1, wejscie=False,
+                        hop=9 * (f < 1), lean=-4 * (f >= 1), przod=w_przod, tyl=w_tyl)
+    if s is not None:
+        if t_in <= t < t_wraca0 + 1:
+            pelne = t_wyn <= t < t_wraca0
+            rzecz(st, t, "wiadro", J.wiadro_ub(pelne), s, 70, chwyt=(0.5, 0.04), z=0.06)
+        mrug(st, s, t, 1.2)
+        if t >= t_wraca1 - 0.1:
+            brwi(st, s, t, ease(pr(t, t_wraca1 - 0.1, 0.15)))
+    u.put("worek monet", J.worek_monet(2, False), UI_WOR_X, STOPY, P.lalki + 0.003, "rzecz", h=UI_WOR_H, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+
+    # klienci: wchodzą z prawej i w biegu rzucają monety; lata później z urazami stoją z wyciągniętymi dłońmi pod kranikiem
+    rzuty = {"klientka": (t_cu + 0.05, t_cu + 0.65, t_cu + 1.2), "robotnik": (t_cu + 0.35, t_cu + 0.95, t_cu + 1.45),
+             "emeryt": (t_cu + 0.7, t_cu + 1.3)}
+    krople = (t_ye + 0.3, t_ye + 0.85, t_ye + 1.4)
+    for i, (imie, key, xk, t0) in enumerate(UI_KLIENCI):
+        if lata:
+            key = key + "_gips"
+            x, krok = xk, 0.0
+        else:
+            f = pr(t, t0, 0.95)
+            x, krok = lerp(xk + UI_KL_ZA, xk, ease_out(f)), (f < 1) * 1.0
+        rz = rzuty.get(imie, ())
+
+        def k_przod(s_, rz=rz, i=i):
+            sp = spocz_dloni(s_, 14 * math.sin(t * 9 + i) * krok)
+            if not lata:
+                b = max([_bump(t, tr, 0.16) for tr in rz] + [0.0])
+                if b > 0:  # zamach do rzutu: dłoń w górę i w przód
+                    bx, by = s_["bark_przod"]
+                    return w_zasiegu(s_, (lerp(sp[0], bx - 60, b), lerp(sp[1], by - 70, b)))
+                return sp
+            if i == 0:  # pierwsza w kolejce: dłoń złożona w łódkę pod kranikiem
+                return w_zasiegu(s_, (UI_KRAN[0] + 12, UI_KRAN[1] + 24))
+            bx, by = s_["bark_przod"]  # reszta kolejki wyciąga dłonie przed siebie
+            return w_zasiegu(s_, (bx - 70, by + 50 + 6 * math.sin(t * 3 + i)))
+
+        def k_tyl(s_, i=i):
+            if lata and i == 2:  # starszy pan opiera się na kuli
+                bx, by = s_["bark_tyl"]
+                return w_zasiegu(s_, (bx + 6, by + 96), "tyl")
+            return K.U.Uklad.dlon_z_kata(s_, -10 * math.sin(t * 9 + i) * krok, "tyl")
+        lean_k = (10 if i == 0 else 4) * lata
+        c = K.lalka(st, t, imie, key, x, UI_W_H * (0.94 if i == 0 else 1.0), flip=-1, wejscie=False, lean=lean_k, hop=7 * krok,
+                    przod=k_przod, tyl=k_tyl)
+        if c is not None:
+            if lata and i == 2:
+                rzecz(st, t, "kula", J.kula_ortop(), c, 150, chwyt=J.KULA_UCHWYT, reka="tyl", z=0.05)
+            if lata and i == 0 and t >= krople[0] + 0.12:
+                mrug(st, c, t, krople[1] + 0.2)
+        if not lata:  # monety w locie z dłoni do beczki
+            for j, tr in enumerate(rz):
+                f_ = pr(tr, t0, 0.95)
+                xr = lerp(xk + UI_KL_ZA, xk, ease_out(f_)) - 50
+                _rzut(st, t, tr + 0.02, xr, STOPY - 0.8 * UI_W_H, UI_RANT[0] + 8 * j, UI_RANT[1] + 4, h=50 + 15 * i, p=P_UI_BECZKA + 0.002,
+                      j=j + 3 * i)
+    if lata and t < t_mo:  # z kranika kapie po monecie do złożonej dłoni
+        for j, tk in enumerate(krople):
+            g_ = (t - tk) / 0.18
+            if g_ >= 0:
+                yk = lerp(UI_KRAN[1] + 2, UI_KRAN[1] + 20, min(1.0, g_ * g_))
+                st.put(J.moneta(j == 1), UI_KRAN[0] + 10, yk, P.lalki + 0.006, h=22, anchor=(0.5, 0.5), sx=1 if g_ >= 1 else math.cos(t * 30),
+                       sy=0.5 if g_ >= 1 else 1, shadow=None)
+                break  # w dłoni widać tylko ostatnią (poprzednią chowa do kieszeni)
+
+    # pełna beczka: srebro skrzy się, monety zsuwają się z kopca
+    if t_mo <= t < t_in or t >= t_dop1:
+        for j in range(3):
+            f_ = ((t - t_mo) / 0.9 + j / 3) % 1.0
+            xs = UI_RANT[0] + (-1 if j % 2 else 1) * lerp(20, 104, f_)
+            ys = UI_RANT[1] - 22 * (1 - f_) + 30 * max(0.0, f_ - 0.8) ** 2 * 25
+            st.put(J.moneta(j == 0), xs, ys, P_UI_BECZKA + 0.001, h=14, anchor=(0.5, 0.5), rot=600 * f_ * (-1 if j % 2 else 1), shadow=None)
+        for j in range(4):  # błyski
+            f_ = ((t * 1.7 + j * 0.37) % 1.0)
+            if f_ < 0.25:
+                a_ = math.sin(f_ / 0.25 * math.pi)
+                xb, yb = UI_RANT[0] - 60 + 40 * j, UI_RANT[1] - 18 + 6 * (j % 2)
+                st.line([(xb - 9 * a_, yb), (xb + 9 * a_, yb)], P_UI_BECZKA + 0.002, width=2, color=(255, 252, 236))
+                st.line([(xb, yb - 9 * a_), (xb, yb + 9 * a_)], P_UI_BECZKA + 0.002, width=2, color=(255, 252, 236))
+    if t_dop0 <= t < t_dop1 + 0.2:  # monety wyskakują ze środka beczki i opadają na kopiec
+        for j in range(12):
+            f_ = (t - t_dop0 - j * 0.03) / 0.38
+            if 0 <= f_ < 1:
+                st.put(J.moneta(j % 3 == 0), UI_RANT[0] + (j - 5.5) * 13, UI_RANT[1] - 4 - 110 * 4 * f_ * (1 - f_), P_UI_BECZKA + 0.001, h=21,
+                       anchor=(0.5, 0.5), sx=math.cos(t * 30 + j), shadow=None)
+    koniec(st, w, t, extra=UI_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: restauracja w Omaha wieczorem (munger, wspaniale)
+from papier import noise  # noqa: E402,F401
+from scena import P_RE, P_RE_PROG, P_RE_ULICA, RE_KUBELEK_X, re_sc, re_swieca  # noqa: E402,F401
+from ujecia_a import Z0, nitka_dymu  # noqa: E402
+
+RE_SWIATLO = (1.06, 0.97, 0.86)  # wieczór: ciepłe światło kinkietów i świecy
+RE_STOL_X = 670
+RE_BLAT_Y = STOPY - J.RE_STOL[1] + J.RE_STOL_BLAT  # linia blatu (rzeczy na obrusie)
+RE_W_X, RE_M_X = 816, 526  # Warren siedzi z prawej (przodem w lewo), Munger z lewej (przodem w prawo)
+RE_W_H, RE_M_H = 300, 314
+RE_KRZ_H = 250
+RE_SIEDZ_Y = STOPY - RE_KRZ_H + J.RE_KRZ[2] * RE_KRZ_H / J.RE_KRZ[1]
+RE_DRZWI_X = (J.RE_DRZWI[0] + J.RE_DRZWI[2]) / 2
+RE_POPIEL_X = 604  # popielniczka bliżej Mungera
+RE_SWIECA_X = 684
+RE_LUPA_X = 764  # lupa odłożona na obrus przy dłoni Warrena
+RE_NIEDOP = (474, 671)  # niedopałek na podłodze pod stolikiem (pod lupą, kiedy Warren leży)
+NIEDOP_H = 10
+NIEDOP_DL = 60 * NIEDOP_H / 16  # długość niedopałka w kadrze
+KAM_RE_A = (640, 360, 1.0)
+KAM_RE_B = (672, 450, 1.7)
+KAM_RE_C = (690, 566, 2.2)
+KAM_RE_D = (672, 486, 1.9)
+
+
+def restauracja(st, t, w, drzwi_k=0.0, popielniczka=True):
+    """Restauracja i stolik: tło (scena.re_sc), dwa krzesła naprzeciw siebie, stolik z obrusem przed lalkami, na obrusie
+    świeca w czerwonym szkle i szklana popielniczka. Zwraca rząd stolika."""
+    re_sc(st, t, w, drzwi_k=drzwi_k)
+    u = K.uk(st, t)
+    p_s = rzad(st, t, "stolik", P.lalki + 0.015)
+    for kto, x in (("Mungera", RE_M_X), ("Warrena", RE_W_X)):
+        u.put(f"krzesło {kto}", J.krzeslo_re(), x, STOPY, P.lalki - 0.004, "mebel", h=RE_KRZ_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    u.put("stolik", J.stolik_re(), RE_STOL_X, STOPY, u.p(p_s), "mebel", w=J.RE_STOL[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    re_swieca(st, t, RE_SWIECA_X, RE_BLAT_Y + 2, u.p(p_s) + 0.002)
+    if popielniczka:
+        u.put("popielniczka", J.popielniczka_re(), RE_POPIEL_X, RE_BLAT_Y + 3, u.p(p_s) + 0.002, "rzecz", w=64, anchor=(0.5, 1.0),
+              shadow=(2, 3, 3, 0.3))
+    return p_s
+
+
+def kelner(st, t, x, flip=1, krok=True):
+    """Kelner w białej marynarce za stolikami: tacę z kieliszkami niesie wysoko na dłoni."""
+    s = K.lalka(st, t, "kelner", "wb_kelner", x, 296, rzad=rzad(st, t, "za stolikiem", P.lalki - 0.012), flip=flip, wejscie=False,
+                hop=6 if krok else 0, lean=3 * flip, przod=lambda s_: w_zasiegu(s_, s_["punkt"](240, 70)),
+                tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, -8 * math.sin(t * 9), "tyl"))
+    rzecz(st, t, "taca", J.taca_re(), s, 54, chwyt=(0.5, 0.95), z=0.05)
+    return s
+
+
+def koniec_niedopalka(wx, wy, rot, flip=-1):
+    """Tlący się koniec niedopałka trzymanego w ustach (wargi wx, wy; obrót rot; zwrócony w stronę flip)."""
+    r = math.radians(rot)
+    return wx + flip * NIEDOP_DL * 0.95 * math.cos(r), wy + flip * NIEDOP_DL * 0.95 * math.sin(r)
+
+
+def s_munger(st, w, t, T):
+    """ZWROT · Munger. Skok (biuro z beczką → restauracja w Omaha wieczorem): wiadro z beczki przechodzi w srebrny kubełek
+    z lodem na trójnogu (to samo miejsce w kadrze) · od 1. klatki świeca w czerwonym szkle migocze, z prawej przechodzi
+    kelner z tacą, Warren W4 czeka przy stoliku, drzwi z lewej się otwierają i wchodzi nimi Munger · »Charlie« CIĘCIE
+    na stolik: Munger siada naprzeciw Warrena, podpis „Charlie Munger” · »pushed« Munger pochyla się nad stołem i dźga
+    palcem powietrze przed Warrenem, Warren cofa się na oparcie, po czym nurkuje pod stolik · »stop« CIĘCIE pod stolik:
+    Warren leży pod stolikiem i wypatruje przez lupę niedopałków, w szkle wielkie oko; trafia jeden, podnosi go i wynurza
+    się z nim w ustach · »cigar« CIĘCIE: przy stoliku Warren odkłada lupę i pochyla się z niedopałkiem do świecy, żeby go
+    odpalić — Munger wyjmuje mu niedopałek z ust i gasi go w popielniczce, kręcąc; żar gaśnie, ostatnia smużka; Warren
+    patrzy na popielniczkę żałośnie."""
+    k = "munger"
+    t_ch, t_pu, t_st, t_hu, t_ci = (sl(k, s_) for s_ in ("Charlie", "pushed", "stop", "hunting", "cigar"))
+    plany(st, t, k, (None, *KAM_RE_A), (t_ch, *KAM_RE_B), (t_st, *KAM_RE_C), (t_ci, *KAM_RE_D))
+    t_wej, t_dojdzie = 0.42, t_ch - 0.02
+    p_s = restauracja(st, t, w, drzwi_k=ease(pr(t, 0.0, 0.4)) * (1 - ease(pr(t, 0.95, 0.4))))
+    podpis(w, t, "Charlie Munger", 330, 120, t_ch + 0.05, 1.9)
+
+    # kelner: od 1. klatki przechodzi za stolikiem w prawo, z tacą wysoko
+    xk = lerp(1010, 1500, pr(t, 0.0, 1.5))
+    if xk < 1420:
+        kelner(st, t, xk)
+
+    # Warren: czeka · »pushed« cofa się na oparcie · nurkuje pod stolik (jeszcze w planie stolika) · pod stolikiem lupa,
+    # trafia niedopałek, podnosi go · wynurza się z niedopałkiem w ustach · »cigar« pochyla się do świecy · niedopałek
+    # mu zabrano: zostaje chwilę pochylony, potem siada żałośnie
+    cofa = _plateau(t, t_pu, t_st - 0.34 - t_pu, 0.15)
+    szuka = _plateau(t, t_st - 0.34, t_ci - 0.12 - (t_st - 0.34), 0.3)
+    prost = ease(pr(t, t_ci - 0.38, 0.4))
+    t_trafia = t_hu + 0.12
+    skan = math.sin((t - t_st) * 7.5) * (1 - ease(pr(t, t_trafia - 0.1, 0.15)))
+    t_podnosi = t_trafia + 0.25
+    t_bierze, t_gasi = t_ci + 0.48, t_ci + 0.74
+    do_swiecy = ease(pr(t, t_ci + 0.02, 0.25)) * (1 - ease(pr(t, t_bierze + 0.25, 0.4)))
+    zal = ease(pr(t, t_gasi + 0.1, 0.4))
+    pykniecie = _plateau(t, t_ci + 0.27, 0.22, 0.06)  # zaciąga się przy płomieniu: żar rozbłyska
+
+    def w_przod(s_):  # dłoń z lupą; po wynurzeniu spoczywa na obrusie przy lupie
+        sp = (RE_LUPA_X + 10, RE_BLAT_Y - 6)
+        if szuka > 0.01 and t < t_ci:
+            oko = s_["punkt"](150, 124)
+            c = (oko[0] - 48 + 22 * skan, oko[1] + 26)
+            g = min(1.0, szuka * 1.4)
+            return nie_przy_barku(s_, w_zasiegu(s_, (lerp(sp[0], c[0], g), lerp(sp[1], c[1], g))))
+        return nie_przy_barku(s_, w_zasiegu(s_, sp))
+
+    def w_tyl(s_):  # dłoń po niedopałek i do ust
+        sp = K.U.Uklad.dlon_z_kata(s_, 6, "tyl")
+        if t < t_trafia:
+            return sp
+        c0 = (RE_NIEDOP[0] + 6, RE_NIEDOP[1] - 4)
+        if t < t_podnosi:
+            g = ease(min(1.0, (t - t_trafia) / 0.15))
+            return w_zasiegu(s_, (lerp(sp[0], c0[0], g), lerp(sp[1], c0[1], g)), "tyl")
+        warga = s_["punkt"](196, 166)
+        f = ease(pr(t, t_podnosi, t_ci - 0.05 - t_podnosi))
+        g = 1 - ease(pr(t, t_ci + 0.02, 0.25))
+        c = (lerp(c0[0], warga[0] - 6, f), lerp(c0[1], warga[1] + 4, f))
+        return w_zasiegu(s_, (lerp(sp[0], c[0], g), lerp(sp[1], c[1], g)), "tyl")
+
+    w_lean = -(64 * szuka * (1 - prost) + 22 * do_swiecy + 6 * zal - 10 * cofa)  # zwrócony w lewo: w przód to obrót w lewo
+    sw = K.lalka(st, t, "Warren", "wb_warren4", RE_W_X, RE_W_H, y=K.y_siedzi("wb_warren4", RE_W_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=-1, wejscie=False, lean=w_lean, przod=w_przod, tyl=w_tyl)
+    warga = sw["punkt"](196, 166)
+    mrug(st, sw, t, 0.7)
+    mrug(st, sw, t, t_pu + 0.6)
+    if t_trafia < t < t_ci:
+        brwi(st, sw, t, ease(pr(t, t_trafia, 0.12)))
+    if t_bierze < t < t_gasi + 0.2:
+        brwi(st, sw, t, 1.0)
+    if szuka > 0.01 and t < t_ci:  # lupa: w szkle wielkie oko, kiedy zagląda; po wynurzeniu leży na obrusie
+        rzecz(st, t, "lupa", J.lupa(szuka > 0.6), sw, 44, chwyt=J.LUPA_TRZONEK, rot=-10, z=0.06)
+    elif t >= t_ci:
+        K.uk(st, t).put("lupa", J.lupa(), RE_LUPA_X, RE_BLAT_Y + 2, K.uk(st, t).p(p_s) + 0.002, "rzecz", h=30, anchor=(0.5, 0.9), sy=0.5,
+                        shadow=(2, 3, 3, 0.3))
+
+    # Munger: w progu → krok w salę → do krzesła; siada na »Charlie«; »pushed« pochyla się i dźga palcem; »cigar« sięga
+    # po niedopałek do ust Warrena (pochylonego nad świecą) i gasi go w popielniczce
+    pcha = _plateau(t, t_pu - 0.05, t_st - 0.3 - t_pu, 0.2)
+    dzga = 10 * math.sin((t - t_pu) * 26) * pcha
+    siega = ease(pr(t, t_ci + 0.2, t_bierze - t_ci - 0.2))
+    nad_pop = ease(pr(t, t_bierze, t_gasi - t_bierze))
+    wraca = ease(pr(t, t_gasi + 0.5, 0.4))
+    krec = math.sin((t - t_gasi) * 30) * _plateau(t, t_gasi, 0.5, 0.05)
+    m_lean = 4 * (t < t_dojdzie) + 10 * pcha + 16 * siega * (1 - nad_pop) + 8 * nad_pop * (1 - wraca)
+
+    def m_przod(s_):
+        sp = (s_["x"] + 60, RE_BLAT_Y - 6)
+        if pcha > 0:
+            c = (s_["x"] + 150 + dzga, RE_BLAT_Y - 70)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], pcha), lerp(sp[1], c[1], pcha)))
+        if t < t_ci + 0.2:
+            return w_zasiegu(s_, sp)
+        if t < t_bierze:
+            c = (warga[0] - 4, warga[1] + 3)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], siega), lerp(sp[1], c[1], siega)))
+        c0 = m_dlon_bierze[0] or warga
+        c1 = (RE_POPIEL_X + 8 * krec, RE_BLAT_Y - 8)
+        h = (lerp(c0[0], c1[0], nad_pop), lerp(c0[1], c1[1], nad_pop) - 30 * math.sin(math.pi * nad_pop))
+        return w_zasiegu(s_, (lerp(h[0], sp[0], wraca), lerp(h[1], sp[1], wraca)))
+
+    m_dlon_bierze = [None]
+    if t >= t_bierze:  # gdzie były usta Warrena w chwili wyjęcia (ręka rusza stamtąd)
+        m_dlon_bierze[0] = (warga[0] - 4, warga[1] + 3)
+    if t < t_wej:  # w progu: odsłania go otwierające się skrzydło
+        sm = K.lalka(st, t, "Munger", "wb_munger", RE_DRZWI_X - 14 + 18 * pr(t, 0.0, t_wej), RE_M_H, rzad=rzad(st, t, "próg restauracji", P_RE_PROG),
+                     flip=1, wejscie=False, hop=7, lean=4, przod=30, tyl=-10)
+    elif t < t_ch:
+        x0_, y0_, h0_ = _na_lalki_h(KAM_RE_A, RE_DRZWI_X + 4, STOPY, RE_M_H, P_RE_PROG)
+        f = pr(t, t_wej, t_dojdzie - t_wej)
+        sm = K.lalka(st, t, "Munger", "wb_munger", lerp(x0_, RE_M_X + 6, 1 - (1 - f) ** 1.3), RE_M_H * lerp(h0_ / RE_M_H, 1.0, f),
+                     y=lerp(y0_, STOPY, f), flip=1, wejscie=False, hop=7 * (f < 1), lean=4, przod=30 * math.sin(t * 9), tyl=-30 * math.sin(t * 9))
+    else:
+        sm = K.lalka(st, t, "Munger", "wb_munger", RE_M_X, RE_M_H, y=K.y_siedzi("wb_munger", RE_M_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                     flip=1, wejscie=False, lift=16 * (1 - ease(pr(t, t_ch, 0.2))), lean=m_lean, przod=m_przod,
+                     tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 40, RE_BLAT_Y - 4), "tyl"))
+    mrug(st, sm, t, 1.9)
+    mrug(st, sm, t, 3.6)
+
+    # niedopałek: na podłodze pod stolikiem · w dłoni Warrena · w ustach (przy świecy żar rozbłyska) · w dłoni Mungera ·
+    # zgnieciony w popielniczce, żar gaśnie
+    u = K.uk(st, t)
+    if t < t_podnosi:
+        u.put("niedopałek", J.niedopalek(), *RE_NIEDOP, P.lalki + 0.004, "rzecz", h=NIEDOP_H, anchor=(0.5, 0.9), rot=-6, shadow=(1, 2, 2, 0.4))
+        nitka_dymu(st, RE_NIEDOP[0] - 14, RE_NIEDOP[1] - 4, P.lalki + 0.004, t, dl=30)
+    elif t < t_ci + 0.02:
+        rzecz(st, t, "niedopałek", J.niedopalek(), sw, NIEDOP_H, chwyt=(0.3, 0.5), reka="tyl", rot=-10, z=0.05)
+    elif t < t_bierze:
+        rot = 6 + w_lean
+        u.put("niedopałek", J.niedopalek(), warga[0] + 2, warga[1] + 2, sw["p"] + 0.002, "rzecz", h=NIEDOP_H, anchor=(0.05, 0.5), sx=-1,
+              rot=rot, shadow=(1, 2, 2, 0.3))
+        tx, ty = koniec_niedopalka(warga[0] + 2, warga[1] + 2, rot)
+        zar = 0.5 + 0.5 * pykniecie
+        st.put(Z0.prop("kulka"), tx, ty, sw["p"] + 0.003, h=4 + 3 * pykniecie, anchor=(0.5, 0.5), tint=(1.0, 0.5 + 0.2 * zar, 0.2), alpha=zar,
+               shadow=None)
+        nitka_dymu(st, tx, ty - 3, sw["p"] + 0.003, t, k=0.6 + 0.4 * pykniecie, dl=36)
+    elif t < t_gasi:
+        rzecz(st, t, "niedopałek", J.niedopalek(), sm, NIEDOP_H, chwyt=(0.6, 0.5), rot=60 * nad_pop, z=0.05)
+        hx, hy = sm["przod"]["dlon"]
+        nitka_dymu(st, hx + 16, hy - 8, sm["p"] + 0.003, t, k=0.7, dl=30)
+    else:
+        u.put("niedopałek", J.niedopalek(), RE_POPIEL_X + 6, RE_BLAT_Y - 4, u.p(p_s) + 0.003, "rzecz",
+              h=NIEDOP_H * (1 - 0.25 * ease(pr(t, t_gasi, 0.4))), anchor=(0.5, 0.8), rot=80 + 10 * krec, shadow=None)
+        f = pr(t, t_gasi + 0.4, 1.2)
+        if f < 1:
+            nitka_dymu(st, RE_POPIEL_X + 4, RE_BLAT_Y - 10, u.p(p_s) + 0.004, t, k=1 - f, dl=40)
+    koniec(st, w, t, extra=RE_SWIATLO)
+
+
+PUD_X = 728  # pudełko czekoladek na obrusie (postawione przez kelnera)
+KAM_WS_A = (700, 430, 1.35)
+KAM_WS_B = (690, 500, 2.3)
+KAM_WS_C = (672, 470, 1.75)
+
+
+def pudelko(st, t, x, y, p, otw=0.0, nazwa="pudełko czekoladek"):
+    """Pudełko czekoladek stojące dnem na y: otw 0..1 — wieko unosi się na zawiasie z tyłu (do połowy kantem, potem
+    staje dęba wnętrzem do widza), odsłaniając rząd pralinek."""
+    u = K.uk(st, t)
+    sc = J.PUD_W / J.PUD[0]
+    u.put(nazwa, J.pudelko_dno(otw > 0.02), x, y, p, "rzecz", w=J.PUD_W, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    zawias = y - (J.PUD[1] - 10) * sc
+    if otw < 0.5:
+        sy = 1 - 2 * otw
+        if sy > 0.04:
+            st.put(J.pudelko_wieko(False), x, zawias, p + 0.0005, w=J.PUD_W, sy=sy, anchor=(0.5, 0.0), shadow=None)
+    else:
+        sy = (2 * otw - 1) * 1.3
+        if sy > 0.04:
+            st.put(J.pudelko_wieko(True), x, zawias, p - 0.0005, w=J.PUD_W, sy=sy, anchor=(0.5, 1.0), shadow=None)
+    return zawias
+
+
+def s_wspaniale(st, w, t, T):
+    """Ciąg „munger” (ten sam stolik): od 1. klatki świeca migocze, Warren siedzi struty nad popielniczką ze zgniecionym
+    niedopałkiem; z prawej wchodzi kelner z tacą, na tacy białe pudełko z czerwoną wstążką · »Instead« Munger unosi palec
+    jak nauczyciel · kelner pochyla się i stawia pudełko na obrusie przed Warrenem, odchodzi · »wonderful« CIĘCIE
+    (bliżej): Munger sięga przez stół i otwiera przed nim pudełko — rząd pralinek w złotych papilotkach · »fair« Warren
+    zagląda do pudełka i kiwa głową · po kwestii GAG (szerzej): ręka Warrena pełznie jeszcze do popielniczki
+    po niedopałek — Munger podnosi tabliczkę „NO.”; Warren zamiera i cofa rękę."""
+    k = "wspaniale"
+    t_in, t_wo, t_fa = sl(k, "Instead"), sl(k, "wonderful"), sl(k, "fair")
+    t_g = po_kw(k, 0.35)
+    plany(st, t, k, (None, *KAM_WS_A), (t_wo, *KAM_WS_B), (t_g - 0.05, *KAM_WS_C))
+    p_s = restauracja(st, t, w)
+    u = K.uk(st, t)
+
+    # kelner: wchodzi z prawej z pudełkiem na tacy, staje za krzesłem Warrena, pochyla się i stawia pudełko, odchodzi w prawo
+    t_stoi, t_poloz, t_odch = 0.95, 1.12, 1.32
+    x_stoi = 904
+    if t < t_odch:
+        xk = lerp(1336, x_stoi, ease_out(pr(t, 0.0, t_stoi)))
+        fl = -1
+    else:
+        xk = lerp(x_stoi, 1500, pr(t, t_odch, 1.3))
+        fl = 1
+    opusc = _plateau(t, t_stoi - 0.05, t_odch + 0.05 - (t_stoi - 0.05), 0.17)
+    pud_y = RE_BLAT_Y + 2
+    if xk < 1420:
+        def k_przod(s_):
+            g = s_["punkt"](240, 70)
+            return w_zasiegu(s_, (lerp(g[0], PUD_X, opusc), lerp(g[1], pud_y + 7, opusc)))
+        sk = K.lalka(st, t, "kelner", "wb_kelner", xk, 296, rzad=rzad(st, t, "za stolikiem", P.lalki - 0.012), flip=fl, wejscie=False,
+                     hop=6 * (t < t_stoi or t > t_odch), lean=-14 * opusc + 3 * fl * (1 - opusc), przod=k_przod,
+                     tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, -8 * math.sin(t * 9) * (1 - opusc), "tyl"))
+        rzecz(st, t, "taca", J.taca_re(True), sk, 54, chwyt=(0.5, 0.95), z=0.05)
+        if t < t_poloz:
+            hx, hy = sk["przod"]["dlon"]
+            pudelko(st, t, hx, hy - 7, (u.p(p_s) + 0.003) if opusc > 0.6 else sk["p"] + 0.006)
+    otw = ease(pr(t, t_wo + 0.2, 0.35))
+    if t >= t_poloz:
+        zawias = pudelko(st, t, PUD_X, pud_y, u.p(p_s) + 0.003, otw)
+    else:
+        zawias = pud_y - (J.PUD[1] - 10) * J.PUD_W / J.PUD[0]
+
+    # Munger: »Instead« palec w górę · »wonderful« sięga przez stół i unosi wieko · po kwestii podnosi tabliczkę „NO.”
+    palec = _plateau(t, t_in - 0.3, t_poloz - (t_in - 0.3), 0.2)
+    siega = _plateau(t, t_wo, 1.0, 0.2)
+    t_no = t_g + 0.28
+    tabl = back(pr(t, t_no, 0.25), 1.6)
+
+    def m_przod(s_):
+        sp = (s_["x"] + 60, RE_BLAT_Y - 6)
+        if palec > 0:
+            g = s_["punkt"](262, 120)
+            return w_zasiegu(s_, (lerp(sp[0], g[0], palec), lerp(sp[1], g[1] - 20 * math.sin((t - t_in) * 14) * (t > t_in), palec)))
+        if siega > 0:
+            c = (PUD_X - J.PUD_W * 0.35, lerp(zawias + 6, zawias - 24, otw))
+            return w_zasiegu(s_, (lerp(sp[0], c[0], siega), lerp(sp[1], c[1], siega)))
+        return w_zasiegu(s_, sp)
+
+    def m_tyl(s_):
+        sp = (s_["x"] + 40, RE_BLAT_Y - 4)
+        c = (s_["x"] + 26, 392)  # tabliczka nad głową
+        return w_zasiegu(s_, (lerp(sp[0], c[0], tabl), lerp(sp[1], c[1], tabl)), "tyl")
+
+    sm = K.lalka(st, t, "Munger", "wb_munger", RE_M_X, RE_M_H, y=K.y_siedzi("wb_munger", RE_M_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=1, wejscie=False, lean=4 * palec + 18 * siega - 3 * tabl, przod=m_przod, tyl=m_tyl)
+    if tabl > 0.02:
+        rzecz(st, t, "tabliczka „NO.”", J.tabliczka_no(), sm, 104, chwyt=J.TABL_NO_CHWYT, reka="tyl", z=0.07, napis=True)
+    mrug(st, sm, t, 0.3)
+    mrug(st, sm, t, 2.5)
+    if tabl > 0:
+        brwi(st, sm, t, -0.7 * min(1.0, tabl))
+
+    # Warren: struty · pudełko: brwi w górę · »fair« zagląda i kiwa głową · gag: ręka pełznie do popielniczki, zamiera
+    # pod tabliczką i wraca
+    zaglada = _plateau(t, t_fa - 0.1, t_g - (t_fa - 0.1), 0.2)
+    kiwa = sum(_bump(t, t_fa + 0.25 + 0.28 * i, 0.12) for i in range(3))
+    pelznie = ease(pr(t, t_g, 0.35)) * (1 - ease(pr(t, t_no + 0.35, 0.4)))
+    zamiera = t_no + 0.05 < t < t_no + 0.35
+    w_lean = -(6 * (1 - zaglada) * (1 - pelznie) + 14 * zaglada + 5 * kiwa + 26 * pelznie)
+
+    def w_przod(s_):
+        sp = (RE_LUPA_X + 10, RE_BLAT_Y - 6)
+        c = (RE_POPIEL_X + 10, RE_BLAT_Y - 12 + 3 * math.sin(t * 30) * (not zamiera) * pelznie)
+        return w_zasiegu(s_, (lerp(sp[0], c[0], pelznie), lerp(sp[1], c[1], pelznie)))
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", RE_W_X, RE_W_H, y=K.y_siedzi("wb_warren4", RE_W_H, RE_SIEDZ_Y), siedzi=True, nogi=STOPY,
+                 flip=-1, wejscie=False, lean=w_lean, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 6, "tyl"))
+    mrug(st, sw, t, 0.9)
+    if otw > 0:
+        brwi(st, sw, t, ease(pr(t, t_wo + 0.45, 0.15)) * (1 - ease(pr(t, t_g - 0.2, 0.2))))
+    if t > t_no:
+        brwi(st, sw, t, ease(pr(t, t_no, 0.1)))
+    u.put("lupa", J.lupa(), RE_LUPA_X, RE_BLAT_Y + 2, u.p(p_s) + 0.002, "rzecz", h=30, anchor=(0.5, 0.9), sy=0.5, shadow=(2, 3, 3, 0.3))
+    u.put("niedopałek", J.niedopalek(), RE_POPIEL_X + 6, RE_BLAT_Y - 4, u.p(p_s) + 0.003, "rzecz", h=NIEDOP_H * 0.75, anchor=(0.5, 0.8), rot=80,
+          shadow=None)
+    koniec(st, w, t, extra=RE_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: fabryka czekoladek See's, 1972 (sees, czekoladki)
+from scena import FC_KARTON_X, FC_PRZOD, FC_TYL, P_FC_KARTON, P_FC_PRZOD, P_FC_TYL, fc_na_zsypie, fc_pudelko, fc_sc  # noqa: E402
+from ujecia_a import SKORA, _jedn, lot  # noqa: E402
+
+FC_SWIATLO = (1.0, 1.0, 0.98)
+FC_V = 60  # prędkość taśm (px/s)
+FC_W_X = 540  # Warren staje między taśmami, za polewarką
+FC_W_H = 300
+FC_CUK_X = 820  # cukierniczka za tylną taśmą
+FC_TABL_X = 540
+SEES_T = 6.1  # długość „sees” (taśmy w „czekoladkach” jadą dalej od tej chwili)
+
+
+def pudelko_w_dloni(st, t, s, otw=1.0, reka="przod"):
+    """Otwarte pudełko czekoladek w dłoni (trzymane od spodu): dno przez rzecz(), wieko stoi na zawiasie z tyłu."""
+    h = J.PUD_W * J.PUD[1] / J.PUD[0]
+    rzecz(st, t, "pudełko czekoladek", J.pudelko_dno(otw > 0.02), s, h, chwyt=(0.5, 0.95), reka=reka, z=0.06)
+    hx, hy = s[reka]["dlon"]
+    zawias = hy - (0.95 - 10 / J.PUD[1]) * h
+    if otw >= 0.5:
+        st.put(J.pudelko_wieko(True), hx, zawias, s["p"] + 0.0055, w=J.PUD_W, sy=(2 * otw - 1) * 1.3, anchor=(0.5, 1.0), shadow=None)
+    elif 1 - 2 * otw > 0.04:  # wieko opada na zawiasie i zamyka pudełko
+        st.put(J.pudelko_wieko(False), hx, zawias, s["p"] + 0.0055, w=J.PUD_W, sy=1 - 2 * otw, anchor=(0.5, 0.0), shadow=None)
+    return hx, hy
+
+
+def cukierniczka(st, t):
+    """Cukierniczka za tylną taśmą przegląda polane pralinki: dłonie przesuwają się nad taśmą."""
+    def przod(s_):
+        return w_zasiegu(s_, nie_przy_barku(s_, (FC_CUK_X - 50 + 14 * math.sin(t * 2.6), FC_TYL[2] - 8 - 6 * abs(math.sin(t * 2.6)))))
+    return K.lalka(st, t, "cukierniczka", "wb_cukierniczka", FC_CUK_X, 286, rzad=rzad(st, t, "za taśmą", P_FC_TYL - 0.01), flip=-1,
+                   wejscie=False, lean=-5, przod=przod, tyl=lambda s_: w_zasiegu(s_, (FC_CUK_X - 30, FC_TYL[2] - 6), "tyl"))
+
+
+def s_sees(st, w, t, T):
+    """Skok (restauracja → fabryka czekoladek, 1972): otwarte pudełko z restauracji przechodzi przez cięcie — od
+    1. klatki w dłoniach Warrena W4, który idzie przez halę; taśmy jadą, polewarka leje czekoladę na pralinki,
+    cukierniczka przegląda polane · »1972« CIĘCIE szeroko: Warren wchodzi z pudełkiem między taśmy, podpis „1972” ·
+    »twenty« CIĘCIE: nad taśmą zjeżdża na łańcuchach tabliczka „$25,000,000”, Warren zadziera głowę · »See's«
+    CIĘCIE: polewarka leje czekoladę na rzędy pralinek, Warren przy taśmie pochyla się nad nimi."""
+    k = "sees"
+    t_19, t_tw, t_se = sl(k, "nineteen"), sl(k, "twenty"), sl(k, "see's")
+    fw = 1 - (1 - pr(t, 0.0, 2.7)) ** 1.4
+    wx = lambda t_: lerp(-110, FC_W_X, 1 - (1 - pr(t_, 0.0, 2.7)) ** 1.4)  # noqa: E731
+    plany(st, t, k, (None, lambda t_: wx(t_) - 10, 478, 1.75), (t_19, 640, 380, 1.05), (t_tw, 560, 330, 1.45), (t_se, 400, 480, 2.1))
+    fc_sc(st, t, w, pos_tyl=FC_V * t, pos_przod=FC_V * t)
+    podpis(w, t, "1972", 300, 110, t_19 + 0.05, 1.6)
+    cukierniczka(st, t)
+
+    # tabliczka „$25,000,000” zjeżdża na łańcuchach nad taśmę i kołysze się
+    g = pr(t, t_tw + 0.05, 0.45)
+    if g > 0:
+        ty = lerp(-160, 214, back(g, 1.4))
+        rot = 4 * math.sin((t - t_tw) * 5) * math.exp(-(t - t_tw) * 1.2)
+        for dx in (-110, 110):
+            st.line([(FC_TABL_X + dx, ty - 40), (FC_TABL_X + dx * 0.9, -400)], P_FC_TYL - 0.004, width=3, color=(90, 92, 96))
+        K.uk(st, t).put("tabliczka „$25,000,000”", J.tabliczka("$25,000,000", 54, (246, 240, 226), (40, 30, 26), (176, 40, 44)), FC_TABL_X, ty,
+                        P_FC_TYL - 0.003, "rzecz", w=280, anchor=(0.5, 0.5), rot=rot, shadow=(3, 4, 6, 0.3))
+
+    patrzy = ease(pr(t, t_tw + 0.3, 0.25)) * (1 - ease(pr(t, t_se - 0.1, 0.2)))
+    pochyla = ease(pr(t, t_se + 0.1, 0.4))
+    idzie = fw < 0.995
+    fl = -1 if t >= t_se else 1  # przy polewarce odwraca się do niej (w lewo) i pochyla w przód
+    lean = 3 * idzie - 7 * patrzy - 10 * pochyla
+
+    def przod(s_):
+        return w_zasiegu(s_, (s_["x"] + 46 * fl, STOPY - 152 - 3 * abs(math.sin(t * 9)) * idzie))
+
+    def tyl(s_):
+        return w_zasiegu(s_, (s_["x"] + 28 * fl, STOPY - 150), "tyl")
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", wx(t), FC_W_H, flip=fl, wejscie=False, hop=7 * idzie, lean=lean, przod=przod, tyl=tyl)
+    pudelko_w_dloni(st, t, sw)
+    mrug(st, sw, t, 1.6)
+    mrug(st, sw, t, t_se + 0.9)
+    if patrzy > 0:
+        brwi(st, sw, t, patrzy)
+    koniec(st, w, t, extra=FC_SWIATLO)
+
+
+def pudelko_luzem(st, x, y, p, otw=0.0, rot=0.0):
+    """Pudełko czekoladek bez układu (w stosie na rękach, w locie): stoi dnem na y; otw 0..1 — wieko staje dęba."""
+    sc = J.PUD_W / J.PUD[0]
+    st.put(J.pudelko_dno(otw > 0.02), x, y, p, w=J.PUD_W, anchor=(0.5, 1.0), rot=rot, shadow=(2, 3, 3, 0.3))
+    d, a = (J.PUD[1] - 10) * sc, math.radians(rot)
+    zx, zy = x + math.sin(a) * d, y - math.cos(a) * d  # zawias obraca się razem z dnem
+    if otw < 0.5:
+        if 1 - 2 * otw > 0.04:
+            st.put(J.pudelko_wieko(False), zx, zy, p + 0.0005, w=J.PUD_W, sy=1 - 2 * otw, anchor=(0.5, 0.0), rot=rot, shadow=None)
+    elif (2 * otw - 1) > 0.03:
+        st.put(J.pudelko_wieko(True), zx, zy, p - 0.0005, w=J.PUD_W, sy=(2 * otw - 1) * 1.3, anchor=(0.5, 1.0), rot=rot, shadow=None)
+
+
+def tasma_droga(t, t_de, v_max=320.0):
+    """Przesuw taśm od początku ujęcia (px): stała prędkość FC_V, od »decades« rozpędza się do v_max."""
+    def v(u):
+        return FC_V + (v_max - FC_V) * ease(pr(u, t_de, 0.35))
+    n = max(1, int(t * 120))
+    return sum(v((i + 0.5) * t / n) for i in range(n)) * t / n
+
+
+CZ_LOT = (0.1, 0.25)  # od »decades«: pudełka odbijają się od pełnego kartonu i lecą Warrenowi w ramiona (0,25 s lotu)
+CZ_WEZ = (0.55, 0.8, 1.05)  # od »decades«: dłoń bierze pralinkę z tylnej taśmy (0,22 s): do pudełka, do pudełka, do ust
+CZ_DL = 0.22
+CZ_ZLOTO = (1.0, 0.84, 0.42)  # monety złote (moneta srebrna z odcieniem)
+
+
+def s_czekoladki(st, w, t, T):
+    """Ciąg „sees” (ta sama hala, taśmy jadą dalej): od 1. klatki taśmy jadą, polewarka leje czekoladę; Warren prostuje
+    się znad pralinek, odwraca do przedniej taśmy, zamyka pudełko i stawia je między pudełkami · »chocolate« jego pudełko
+    zjeżdża z końca taśmy zsypem do kartonu · »paying« CIĘCIE (bliżej kartonu): pudełka w kartonie brzęczą jak skarbonki
+    i sypią złotymi monetami, Warren unosi brwi · »decades« CIĘCIE (szerzej): taśmy przyspieszają, na wiszącej tabliczce
+    lecą lata 1972 → 2020; karton jest pełny — pudełka odbijają się od kopca i lecą Warrenowi w ramiona, górne otwiera się ·
+    po kwestii GAG: Warren pakuje pralinki z tylnej taśmy do otwartego pudełka — dwie do pudełka, trzecia do ust."""
+    k = "czekoladki"
+    t_pa, t_de = sl(k, "paying"), sl(k, "decades")
+    plany(st, t, k, (None, 600, 520, 1.85), (t_pa, 680, 550, 2.3), (t_de, 600, 500, 1.7))
+    d = tasma_droga(t, t_de)
+    t_wpada = 0.82 + 0.75  # pudełko Warrena znika w kartonie
+    w_k = 3 + (t >= t_wpada) + (t >= sl(k, "back")) + int(4 * pr(t, t_de, 0.9))
+    fc_sc(st, t, w, pos_tyl=FC_V * SEES_T + d, pos_przod=FC_V * SEES_T + d, w_kartonie=w_k, drzenie=pr(t, t_pa, 0.1))
+    sc_ = cukierniczka(st, t)
+    if t >= t_de:
+        podpis(w, t, str(1972 + int(round(48 * ease(pr(t, t_de + 0.15, 1.0))))), 300, 110, t_de, 9.0)
+
+    # złote monety sypią się z pudełek w kartonie: od »paying« łukami w górę i w dół za krawędź kadru
+    for i in range(22):
+        t0 = t_pa + 0.08 + i * (0.1 if i < 12 else 0.07)
+        dx = ((i * 37) % 7 - 3) * 12
+        strona = 1 if i % 2 else -1
+        pt = lot(t, t0, 0.7, (FC_KARTON_X + dx, 600), (FC_KARTON_X + dx * 3 + strona * (110 + (i % 4) * 30), 790), 130 + (i % 3) * 45)
+        if pt:
+            st.put(J.moneta(0), pt[0], pt[1], P_FC_KARTON + 0.004, h=20, anchor=(0.5, 0.5), rot=700 * pt[2] * strona, tint=CZ_ZLOTO,
+                   shadow=(2, 3, 3, 0.3))
+
+    # Warren: prostuje się, odwraca, zamyka pudełko i stawia je na taśmie; potem łapie pudełka i pakuje pralinki
+    x = FC_W_X
+    fl = -1 if t < 0.18 else 1
+    otw = 1 - ease(pr(t, 0.2, 0.22))
+    stawia = ease(pr(t, 0.42, 0.26))
+    t_pusc = 0.72
+    wraca = ease(pr(t, t_pusc, 0.23))
+    lap = [t_de + a + 0.25 for a in CZ_LOT]
+    n_lap = sum(t >= c for c in lap)
+    lean = -10 * (1 - ease(pr(t, 0.0, 0.18))) + 5 * stawia * (1 - wraca) - sum(3 * _bump(t, c, 0.12) for c in lap)
+    spocz = (x + 34, STOPY - 136)
+    stos = (x + 38, STOPY - 142)  # tylna dłoń pod stosem pudełek
+    pod_stosem = (stos[0] + 30, stos[1] - 4)  # przednia dłoń podtrzymuje stos z prawej
+    tasma = (x + 110, FC_TYL[2] - 8)  # pralinki z tylnej taśmy, z prawej od stosu
+    nad_pud = (stos[0] + 46, stos[1] - 35 * 2 - 10)  # z prawej nad otwartym pudełkiem (obok wieka)
+    t_g = g_ = 0.0
+    g = ease(pr(t, t_de, 0.2))
+
+    def przod(s_):
+        if t < t_pusc:
+            c = (lerp(x + 46 * fl, 586, stawia), lerp(STOPY - 152, 598, stawia))
+        elif t < t_de:
+            c = (lerp(586, spocz[0], wraca), lerp(598, spocz[1], wraca))
+        else:
+            c = (lerp(spocz[0], pod_stosem[0], g), lerp(spocz[1], pod_stosem[1], g))
+            for j, a in enumerate(CZ_WEZ):
+                f = pr(t, t_de + a, CZ_DL)
+                if 0 < f < 1 or (j == 2 and f >= 1):
+                    if j == 2 and f >= 1:  # wpycha pralinkę, potem dłoń zostaje pod brodą, a on żuje
+                        usta = s_["punkt"](170, 164)
+                        e = ease(pr(t, t_de + a + CZ_DL + 0.06, 0.12))
+                        c = nie_przy_barku(s_, (lerp(usta[0] + 4, usta[0] + 22, e), lerp(usta[1], usta[1] + 16, e)))
+                    elif f < 0.4:
+                        e = ease(f / 0.4)
+                        c = (lerp(pod_stosem[0], tasma[0], e), lerp(pod_stosem[1], tasma[1], e))
+                    elif j < 2:
+                        e = ease((f - 0.4) / 0.6)
+                        c = (lerp(tasma[0], nad_pud[0], e), lerp(tasma[1], nad_pud[1], e))
+                    else:  # nad wiekiem do ust
+                        usta = s_["punkt"](170, 164)
+                        e = (f - 0.4) / 0.6
+                        gora = (nad_pud[0] - 8, usta[1] - 16)
+                        if e < 0.5:
+                            c = (lerp(tasma[0], gora[0], ease(e / 0.5)), lerp(tasma[1], gora[1], ease(e / 0.5)))
+                        else:
+                            c = (lerp(gora[0], usta[0] + 4, ease((e - 0.5) / 0.5)), lerp(gora[1], usta[1], ease((e - 0.5) / 0.5)))
+                        c = nie_przy_barku(s_, c)
+                    break
+        return w_zasiegu(s_, c)
+
+    def tyl(s_):
+        if t < t_pusc:
+            c = (lerp(x + 28 * fl, 572, stawia), lerp(STOPY - 150, 600, stawia))
+        elif t < t_de:
+            c = (x + 22, STOPY - 136)
+        else:
+            c = (lerp(x + 22, stos[0], g), lerp(STOPY - 136, stos[1], g))
+        return w_zasiegu(s_, c, "tyl")
+
+    do_ust = t >= t_de + CZ_WEZ[2] + 0.4 * CZ_DL  # łokieć w przód, kiedy dłoń idzie do ust (nie przeskakuje za głowę)
+    sw = K.lalka(st, t, "Warren", "wb_warren4", x, FC_W_H, flip=fl, wejscie=False, lean=lean, przod=przod, tyl=tyl,
+                 lokiec=("przod" if do_ust else "dol", "dol"))
+    if t < t_pusc:
+        pudelko_w_dloni(st, t, sw, otw)
+    else:  # jego pudełko jedzie do końca taśmy i zsuwa się zsypem do kartonu
+        xb = 586 + FC_V * (t - t_pusc)
+        if xb <= FC_PRZOD[1] - 8:
+            fc_pudelko(st, xb, FC_PRZOD[2] + 1, P_FC_PRZOD + 0.0025)
+        elif t < t_wpada:
+            px, py, rot = fc_na_zsypie(min(1.0, ((t - t_pusc - 0.1) / 0.75) ** 1.6))
+            fc_pudelko(st, px, py, P_FC_PRZOD + 0.0025, rot=rot)
+
+    # pudełka odbite od kopca lecą w ramiona; górne, złapane, otwiera się
+    h = J.PUD_W * J.PUD[1] / J.PUD[0]
+    for j, a in enumerate(CZ_LOT):
+        pt = lot(t, t_de + a, 0.25, (FC_KARTON_X - 6, 586), (stos[0], stos[1] + 2 - 35 * j), 90)
+        if pt:
+            pudelko_luzem(st, pt[0], pt[1], P_FC_KARTON + 0.003, rot=-300 * pt[2] * (1 - pt[2]))
+    p_stos = sw["p"] + 0.0057
+    if n_lap:
+        hx, hy = sw["tyl"]["dlon"]
+        rzecz(st, t, "pudełko czekoladek", J.pudelko_dno(False), sw, h, chwyt=(0.5, 0.95), reka="tyl", z=0.06)
+        st.put(J.pudelko_wieko(False), hx, hy - (0.95 - 10 / J.PUD[1]) * h, sw["p"] + 0.0055, w=J.PUD_W, anchor=(0.5, 0.0), shadow=None)
+        if n_lap > 1:
+            pudelko_luzem(st, hx, hy + 0.05 * h - 35, p_stos, otw=ease(pr(t, lap[1] + 0.02, 0.14)))
+
+    # pralinka w dłoni: od taśmy nad otwarte pudełko (puszczona, wpada do środka) albo do ust; policzek wypchany, Warren żuje
+    for j, a in enumerate(CZ_WEZ):
+        f = pr(t, t_de + a, CZ_DL)
+        if 0.4 <= f < 1 or (j == 2 and 1 <= f and t < t_de + a + CZ_DL + 0.06):
+            px, py = sw["przod"]["dlon"]
+            st.put(J.pralinka(True), px, py, sw["p"] + 0.006, w=26, anchor=(0.5, 0.6), shadow=None)
+        if j < 2 and n_lap > 1:
+            pt = lot(t, t_de + a + CZ_DL, 0.12, nad_pud, (stos[0] + 14, stos[1] - 35 + 8), 6)
+            if pt:
+                st.put(J.pralinka(True), pt[0], pt[1], p_stos - 0.0002, w=26, anchor=(0.5, 0.6), shadow=None)
+    t_usta = t_de + CZ_WEZ[2] + CZ_DL + 0.06
+    if t >= t_usta:
+        jd = _jedn(sw)
+        cx, cy = sw["punkt"](186, 160)
+        zuj = 1 + 0.14 * math.sin((t - t_usta) * 22)
+        r = 30 * jd * zuj * min(1.0, (t - t_usta) / 0.06)
+        st.put(Z0.prop("kulka"), cx, cy, sw["p"], h=r + 1.6, anchor=(0.5, 0.5), tint=(0.8, 0.66, 0.55), shadow=None, z=0.029)
+        st.put(Z0.prop("kulka"), cx, cy, sw["p"], h=r, anchor=(0.5, 0.5), tint=SKORA, shadow=None, z=0.03)
+    if t_pa + 0.15 <= t < t_de:
+        brwi(st, sw, t, ease(pr(t, t_pa + 0.15, 0.2)))
+    elif t >= t_usta:  # żuje i unosi brwi z zadowolenia
+        brwi(st, sw, t, 0.7 * ease(pr(t, t_usta, 0.15)))
+    mrug(st, sw, t, 1.2)
+    if t >= t_usta + 0.05:
+        brwi(st, sc_, t, ease(pr(t, t_usta + 0.05, 0.2)))
+    koniec(st, w, t, extra=FC_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: drukarnia i redakcja gazety, Waszyngton 1973 (post)
+from scena import P_PO_BIURKA, P_PO_DRUKARZ, P_PO_ROWER, P_PO_STOS, po_sc, po_stos_y, po_wyrzucone  # noqa: E402
+from ujecia_a import ROWER_ARK, rower, rower_pkt  # noqa: E402
+
+PO_SWIATLO = (1.0, 0.98, 0.93)
+PO_W_X = 800  # Warren staje z prawej przy stosie gazet
+PO_W_H = 300
+PO_DR_X = 200  # drukarz przy pierwszej wieży
+PO_RE_X = 1010  # reporter za pierwszym biurkiem
+PO_STOS0 = 8
+PO_WPADA = (-0.12, 0.76)  # łącznik skoku: lot pierwszej strony z lewej na stos (od, do); koniec w przerwie między gazetami ze składarki
+PO_SEPIA = (1.03, 0.93, 0.78)  # chłopiec z 1943 — wspomnienie w barwie starej fotografii
+PO_ROWER_H = 130
+PO_PODLOGA = 668  # podłoga przejazdu w głębi za Warrenem (koła i łapy nad rampą)
+PO_KOLO_Y = PO_PODLOGA - 70 * PO_ROWER_H / 270  # środek kół roweru
+
+
+def po_rower_x(t, t_de):
+    """x środka roweru: od »delivered« wjeżdża zza lewej kulisy i przejeżdża przez całą halę w prawo."""
+    return lerp(260, 1560, pr(t, t_de + 0.05, 1.4))
+
+
+def po_pies_x(t, t_po):
+    return lerp(250, 1560, pr(t, t_po - 0.05, 1.15))
+
+
+def s_post(st, w, t, T):
+    """PĘTLA · Skok (fabryka czekoladek → Waszyngton 1973): od 1. klatki prasa chodzi — rola się odwija, walce kręcą,
+    wstęga biegnie przez wieże, a składarka wyrzuca z lewej złożone gazety na stos; łącznik: z lewej wpada w kadr świeża
+    gazeta — pierwsza strona koziołkuje nad prasą i kładzie się płasko na stosie · »nineteen« zawieszka
+    „Washington, 1973” · »bought« CIĘCIE szerzej: z prawej, od redakcji, wchodzi Warren z teczką i staje przy stosie;
+    drukarz przeciera wieżę, reporter stuka w maszynę · »Washington« bierze ze stosu gazetę i rozkłada ją — »Post«
+    pierwsza strona do widza (winieta nieczytelna) · »delivered« CIĘCIE: przez halę przejeżdża chłopiec z 1943 na tym
+    samym rowerze z koszykiem gazet (w barwie starej fotografii), rzuca zwiniętą gazetę na stos; Warren opuszcza gazetę
+    i odwraca się za nim · po kwestii GAG: za rowerem biegnie ten sam pies, już siwy („woof.”)."""
+    k = "post"
+    t_19, t_bo, t_wa, t_po_, t_de = sl(k, "nineteen"), sl(k, "bought"), sl(k, "washington"), sl(k, "post"), sl(k, "delivered")
+    t_gag = po_kw(k, 0.0)
+    plany(st, t, k, (None, 440, 500, 1.5), (t_bo, 740, 470, 1.4), (t_de, 900, 450, 1.25))
+    t_bierze = t_wa - 0.05  # dłoń na stosie
+    zabrane = 1 if t >= t_bierze + 0.15 else 0
+    t_rzut = t_de + 0.2
+    rulon = t >= t_rzut + 0.4
+    lezy = t >= PO_WPADA[1]  # strona, która wpadła w kadr, jest od tej chwili warstwą stosu
+    po_sc(st, t, w, stos0=PO_STOS0 - 1 + lezy, zabrane=zabrane)
+    n_str = PO_STOS0 - 1 + po_wyrzucone(PO_WPADA[1])  # warstwa stosu, na którą spada
+    y_str = po_stos_y(n_str) + 1
+    p_str = P_PO_STOS + 0.001 + 0.00002 * n_str + 0.00001  # nad złożoną gazetą tej warstwy, pod następnymi
+    pt = lot(t, PO_WPADA[0], PO_WPADA[1] - PO_WPADA[0], (-90, 470), (J.PO_STOL[0] + 6, y_str), wys=90)
+    if pt:  # koziołkuje (odwraca się w locie) i przy lądowaniu kładzie się płasko
+        sy = lerp(1.0, 0.04, ease(clamp((pt[2] - 0.82) / 0.18)))
+        st.put(J.gazeta_po_strona(), pt[0], pt[1] - 75 * sy, p_str, h=150, sx=math.cos(2 * math.pi * pt[2]), sy=sy, anchor=(0.5, 0.5),
+               rot=(1 - pt[2]) * (-30 + 8 * math.sin(5 * pt[2])), shadow=(2, 3, 4, 0.3))
+    elif lezy:
+        st.put(J.gazeta_po_strona(), J.PO_STOL[0] + 6, y_str, p_str, h=150, sy=0.04, anchor=(0.5, 1.0), shadow=None)
+    podpis(w, t, "Washington, 1973", 420, 100, t_19, 2.4)
+    u = K.uk(st, t)
+
+    # drukarz przeciera wieżę szmatą; reporter stuka w maszynę — obaj podnoszą wzrok za rowerem
+    xb = po_rower_x(t, t_de)
+    def dr_przod(s_):
+        return w_zasiegu(s_, (s_["x"] + 50 + 10 * math.cos(t * 7), STOPY - 220 + 8 * math.sin(t * 7)))
+    sdr = K.lalka(st, t, "drukarz", "wb_drukarz73", PO_DR_X, 296, rzad=rzad(st, t, "przed prasą", P_PO_DRUKARZ), flip=1, wejscie=False,
+                  przod=dr_przod, tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 14, STOPY - 140), "tyl"))
+    if abs(xb - PO_DR_X) < 260 or t >= t_gag:
+        brwi(st, sdr, t, 0.8)
+    top = STOPY - 150
+    p_re = rzad(st, t, "za biurkiem", P_PO_BIURKA - 0.004)
+    y_re = K.y_siedzi("wb_reporter73", 280, STOPY - 110)
+    stuk = (t * 9) % 1 < 0.5 and not (abs(xb - PO_RE_X) < 300)
+    def re_przod(s_):
+        return w_zasiegu(s_, (PO_RE_X - 48 + (6 if stuk else 0), top - 20 - (4 if stuk else 0)))
+    def re_tyl(s_):
+        return w_zasiegu(s_, (PO_RE_X - 66 - (6 if not stuk else 0), top - 18), "tyl")
+    sre = K.lalka(st, t, "reporter", "wb_reporter73", PO_RE_X, 280, rzad=p_re, y=y_re, siedzi=True, nogi=STOPY, flip=-1, wejscie=False,
+                  przod=re_przod, tyl=re_tyl)
+    if abs(xb - PO_RE_X) < 300 or abs(po_pies_x(t, t_gag) - PO_RE_X) < 300:
+        brwi(st, sre, t, 0.9)
+
+    # Warren: wchodzi z prawej z teczką, bierze gazetę ze stosu i rozkłada ją; potem patrzy za chłopcem i psem
+    wx = lerp(1180, PO_W_X, 1 - (1 - pr(t, t_bo - 0.35, 1.05)) ** 1.5)
+    idzie = t_bo - 0.35 < t < t_bo + 0.68
+    fl = 1 if t >= t_de and po_rower_x(t, t_de) > PO_W_X + 20 else -1  # odwraca się za chłopcem
+    bierze = ease(pr(t, t_bierze - 0.25, 0.25)) * (1 - ease(pr(t, t_bierze + 0.15, 0.2)))
+    rozklada = ease(pr(t, t_bierze + 0.2, 0.22))
+    opuszcza = ease(pr(t, t_de + 0.1, 0.3))
+    top_stosu = po_stos_y(PO_STOS0 + po_wyrzucone(t) - zabrane)
+    czyta = (wx - 70, STOPY - 176)  # gazeta przed piersią, twarz nad nią widać
+    w_dol = (wx - 40 * fl, STOPY - 150)
+
+    def w_przod(s_):
+        if t < t_bierze + 0.15:
+            spocz = (s_["x"] - 30, STOPY - 150 - 3 * abs(math.sin(t * 9)) * idzie)
+            return w_zasiegu(s_, (lerp(spocz[0], 752, bierze), lerp(spocz[1], top_stosu + 2, bierze)))
+        c = (lerp(752, czyta[0], rozklada), lerp(top_stosu, czyta[1], rozklada))
+        if opuszcza > 0:
+            c = (lerp(c[0], w_dol[0], opuszcza), lerp(c[1], w_dol[1], opuszcza))
+        return w_zasiegu(s_, nie_przy_barku(s_, c))
+
+    sw = K.lalka(st, t, "Warren", "wb_warren4", wx, PO_W_H, flip=fl, wejscie=False, hop=7 * idzie, lean=(-3 if idzie else 0),
+                 przod=w_przod, tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 6 * fl, STOPY - 150), "tyl"))
+    rzecz(st, t, "teczka", J.teczka_nb(), sw, 60, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+    if t >= t_bierze + 0.15:  # gazeta w dłoni: złożona, rozkłada się do pierwszej strony
+        g = rozklada
+        if g < 0.5:
+            rzecz(st, t, "gazeta", J.gazeta_zlozona(), sw, 10, chwyt=(0.85, 0.5), napis=True)
+        else:
+            hx, hy = sw["przod"]["dlon"]
+            h_g = 130 * (0.4 + 0.6 * ease((g - 0.5) / 0.5))
+            rzecz(st, t, "gazeta", J.gazeta_po_strona(), sw, h_g, chwyt=(0.92, 0.25) if fl < 0 else (0.08, 0.25), napis=True,
+                  rot=-8 * opuszcza)
+    if t_bo + 0.8 < t < t_de:
+        mrug(st, sw, t, t_po_ + 0.5)
+    if t >= t_rzut + 0.35:
+        brwi(st, sw, t, 0.8 * ease(pr(t, t_rzut + 0.35, 0.15)))
+
+    # chłopiec z 1943 na rowerze (wspomnienie, sepia); rzuca zwiniętą gazetę na stos
+    p_r = rzad(st, t, "przejazd", P_PO_ROWER)
+    if xb < 1700 and t >= t_de:
+        s_ = PO_ROWER_H / ROWER_ARK[1]
+        rx = xb - 120 * s_
+        ry = PO_KOLO_Y + 1.5 * math.sin(t * 30)
+        rower(st, t, "rower", rx, ry, PO_ROWER_H, u.p(p_r) - 0.001, kreci=1.0)
+        siod = rower_pkt(150, 68, rx, ry, 0, s_)
+        kier = rower_pkt(335, 48, rx, ry, 0, s_)
+        kosz = rower_pkt(370, 70, rx, ry, 0, s_)
+
+        def b_przod(s2):
+            if t_rzut - 0.22 <= t < t_rzut:
+                return w_zasiegu(s2, kosz)
+            if t_rzut <= t < t_rzut + 0.2:
+                return w_zasiegu(s2, (s2["x"] + 30, s2["yy"] - 40))
+            return w_zasiegu(s2, kier)
+        K.lalka(st, t, "chłopiec (1943)", "wb_warren1", siod[0] + 6, 200, rzad=p_r, y=K.y_siedzi("wb_warren1", 200, siod[1]), siedzi=True,
+                nogi=PO_KOLO_Y - 2, wejscie=False, lean=22, przod=b_przod, tyl=lambda s2: w_zasiegu(s2, kier, "tyl"), glebia=0.4, tint=PO_SEPIA)
+    a = rower_pkt(370, 30, po_rower_x(t_rzut, t_de) - 120 * PO_ROWER_H / 270, PO_KOLO_Y, 0, PO_ROWER_H / 270)
+    cel = (J.PO_STOL[0] - 30, po_stos_y(PO_STOS0 + po_wyrzucone(t_rzut + 0.4) - 1))
+    pt = lot(t, t_rzut, 0.4, a, cel, wys=110)
+    if pt:
+        st.put(J.gazeta_rulon(), pt[0], pt[1], lerp(u.p(p_r), P_PO_STOS + 0.002, pt[2]), h=16, anchor=(0.5, 0.5), rot=-700 * pt[2], shadow=None)
+    elif rulon:
+        st.put(J.gazeta_rulon(), cel[0], po_stos_y(PO_STOS0 + po_wyrzucone(t) - 1) + 1, P_PO_STOS + 0.0016, h=16, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+
+    # po kwestii: ten sam pies, już siwy, biegnie za rowerem
+    if t >= t_gag - 0.05:
+        xp = po_pies_x(t, t_gag)
+        if xp < 1700:
+            u.put("pies", J.pies_wb(int(t * 10) % 2, siwy=True), xp, PO_PODLOGA + 2 - 10 * abs(math.sin(t * 15)), u.p(p_r) - 0.0005, "zwierze", h=52,
+                  anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+        podpis(w, t, "woof.", 905, 548, t_gag - 0.3, 1.15)  # nad drogą psa (plan tabliczki bliżej niż pies), póki on biegnie
+    koniec(st, w, t, extra=PO_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: sklep meblowy pani B, Omaha 1983 (pani_b)
+from scena import FM_ALEJKA_Y, FM_K1_W, FM_K2_W, FM_K2_Y, FM_PODLOGA, P_FM_ALEJKA, P_FM_K1, P_FM_K2, fm_sc, fm_siedzisko  # noqa: E402
+from ujecia_a import nb_uderzenie, oczy_drzemka, palce_wachlarz, usmiech_krzywy, usta_otwarte  # noqa: E402
+
+FM_SWIATLO = (1.0, 0.97, 0.92)
+FM_W_X = 724  # Warren staje przed nosem wózka
+FM_B_X = 560  # środek wózka pani B po zatrzymaniu
+FM_WOZ_W = 200  # szerokość wózka w świecie
+FM_B_H = 240  # pani B (drobna) — wysokość lalki stojącej
+FM_KL = (300, 270)  # klientka na rdzawej kanapie bliższego rzędu: x, h
+FM_KT = (815, 171)  # klient na winnej kanapie dalszego rzędu: x, h
+FM_SP_X = 960  # sprzedawca z metką przy kanapie bliższego rzędu
+FM_UCISK = (632, 548)  # uścisk dłoni nad nosem wózka
+
+
+def fm_wozek_pkt(u, v, cx, y, w, flip=1):
+    """Punkt arkusza wózka (u, v) w świecie: cx — środek arkusza, y — podłoga pod kołami, w — szerokość."""
+    s = w / J.FM_WOZ[0]
+    return cx + (u - J.FM_WOZ[0] / 2) * s * flip, y - (J.FM_WOZ[1] - v) * s
+
+
+def fm_wozek(st, t, nazwa, cx, y, w, p, flip=1, droga=0.0):
+    """Wózek elektryczny pani B bokiem; kółka obracają się z przejechaną drogą (px)."""
+    s = w / J.FM_WOZ[0]
+    u = K.uk(st, t)
+    u.put(nazwa, J.wozek_b(), cx, y, p, "pojazd", w=w, anchor=(0.5, 1.0), sx=flip, shadow=(3, 4, 6, 0.3))
+    for (ku, kv, r) in J.FM_WOZ_KOLA:
+        kx, ky = fm_wozek_pkt(ku, kv, cx, y, w, flip)
+        st.put(J.kolo_wozka(), kx, ky, p + 0.0004, w=2 * r * s, anchor=(0.5, 0.5), rot=math.degrees(droga / (r * s)) * flip, shadow=None)
+
+
+def pani_b_na_wozku(st, t, cx, y, w, h, p, flip=1, droga=0.0, lean=0.0, przod=None, tyl=None, rzad_nazwa="wózek pani B"):
+    """Pani B siedzi na wózku: wózek, a przed nim lalka (biodro na siedzisku, stopy na podeście, ręce na kierownicy)."""
+    pr_ = rzad(st, t, rzad_nazwa, p)
+    fm_wozek(st, t, "wózek pani B", cx, y, w, K.uk(st, t).p(pr_) - 0.001, flip, droga)
+    sx, sy = fm_wozek_pkt(*J.FM_WOZ_SIEDZ, cx, y, w, flip)
+    nogi = fm_wozek_pkt(*J.FM_WOZ_STOPY, cx, y, w, flip)[1]
+    kier = fm_wozek_pkt(*J.FM_WOZ_KIER, cx, y, w, flip)
+    przod = przod or (lambda s_: w_zasiegu(s_, kier))
+    tyl = tyl or (lambda s_: w_zasiegu(s_, (kier[0] - 6 * flip, kier[1] + 2), "tyl"))
+    s = K.lalka(st, t, "pani B", "wb_blumkin83", sx + 4 * flip, h, rzad=pr_, y=K.y_siedzi("wb_blumkin83", h, sy), siedzi=True, nogi=nogi,
+                flip=flip, wejscie=False, lean=lean, przod=przod, tyl=tyl)
+    return s, kier
+
+
+def s_pani_b(st, w, t, T):
+    """ZWROT · pani B · Skok (drukarnia 1973 → Omaha 1983): od 1. klatki tylną alejką między rzędami kanap przemyka z lewej
+    czerwony wózek pani B (łącznik), klientka i klient podskakują na kanapach, sprawdzając sprężyny, sprzedawca macha metką;
+    baner „SALE” i metki kołyszą się pod sufitem · »nineteen« zawieszka „Omaha, 1983” · »bought« CIĘCIE: z prawej wchodzi
+    Warren — mija sprzedawcę, który wyciąga za nim metkę · »Rose« z lewej wjeżdża pani B na wózku, hamuje tuż przed nim
+    (Warren odskakuje, klientka przestaje podskakiwać), podpis „Rose Blumkin, »Mrs. B«” · »on a« Warren podaje rękę ·
+    »handshake« CIĘCIE (bliżej): uścisk nad nosem wózka — tym razem to ona miażdży mu palce, trzy potrząśnięcia, ona się
+    uśmiecha, on mruży oczy · po kwestii GAG: Warren unosi dłoń — palce rozkładają się jak wachlarz i drżą, drugi raz
+    w życiu (pierwszy: „umowa”, 1964)."""
+    k = "pani_b"
+    t_19, t_bo, t_ro, t_on, t_ha = sl(k, "nineteen"), sl(k, "bought"), sl(k, "rose"), sl(k, "on"), sl(k, "handshake")
+    plany(st, t, k, (None, 640, 470, lambda t_: 1.28 + 0.1 * ease(pr(t_, 0.0, 2.5))), (t_bo, 640, 480, 1.5), (t_ha, 660, 520, 2.4))
+    fm_sc(st, t, w)
+    podpis(w, t, "Omaha, 1983", 400, 240, t_19, 2.4)
+    t_stop = t_ro + 0.45  # wózek staje przed Warrenem
+    t_puszcza = t_ha + 0.55  # koniec uścisku
+    t_wach = t_puszcza + 0.15
+    podpis(w, t, 'Rose Blumkin, "Mrs. B"', 470, 330, t_ro + 0.2, 1.7)
+
+    # tylna alejka: pani B przemyka z lewej w 1. sekundzie (łącznik skoku)
+    if t < 1.25:
+        xf = lerp(420, 1560, pr(t, 0.0, 1.25))
+        sf = FM_WOZ_W * 0.7
+        pani_b_na_wozku(st, t, xf, FM_ALEJKA_Y, sf, FM_B_H * 0.7, P_FM_ALEJKA, droga=xf - 420, lean=6, rzad_nazwa="tylna alejka")
+
+    # klienci podskakują na kanapach (sprawdzają sprężyny); klientka przestaje, kiedy przejeżdża pani B
+    stop_kl = ease(pr(t, t_ro + 0.1, 0.2))
+    x, h = FM_KL
+    _, ys = fm_siedzisko(x, STOPY, FM_K1_W)
+    skl = K.lalka(st, t, "klientka", "wb_klientka83", x, h, rzad=rzad(st, t, "na kanapie", P_FM_K1 + 0.002), y=K.y_siedzi("wb_klientka83", h, ys),
+                  siedzi=True, nogi=STOPY, flip=1, wejscie=False, lift=9 * abs(math.sin(t * 6.5)) * (1 - stop_kl), przod=25, tyl=12)
+    brwi(st, skl, t, stop_kl)
+    x, h = FM_KT
+    _, ys = fm_siedzisko(x, FM_K2_Y, FM_K2_W)
+    K.lalka(st, t, "klient", "wb_klient83", x, h, rzad=rzad(st, t, "na dalszej kanapie", P_FM_K2 + 0.002), y=K.y_siedzi("wb_klient83", h, ys),
+            siedzi=True, nogi=FM_K2_Y, flip=-1, wejscie=False, lift=6 * abs(math.sin(t * 5.7 + 1.0)) * (1 - stop_kl), przod=30, tyl=10)
+
+    # Warren: wchodzi z prawej, odskakuje przed wózkiem, podaje rękę, miażdżone palce, wachlarz
+    xw = lerp(1200, FM_W_X, ease(pr(t, t_bo - 0.1, 1.1)))
+    idzie = t_bo - 0.1 < t < t_bo + 0.95
+    siega = ease(pr(t, t_on, 0.45)) * (1 - ease(pr(t, t_puszcza, 0.12)))
+    do_twarzy = ease(pr(t, t_puszcza, 0.2))
+    pompa = (t_ha <= t < t_puszcza) * math.sin((t - t_ha) / (t_puszcza - t_ha) * 3 * 2 * math.pi)
+    miazdzy = _plateau(t, t_ha + 0.1, t_puszcza - t_ha - 0.1, 0.08)
+    ucisk = (FM_UCISK[0] + 3 * pompa, FM_UCISK[1] + 9 * pompa)
+    odskok = _bump(t, t_stop + 0.05, 0.25)
+
+    # sprzedawca: macha metką; wyciąga ją za Warrenem, który go minął; unosi brwi, kiedy wjeżdża pani B
+    podsuwa = _plateau(t, t_bo + 0.6, 0.6, 0.2)  # Warren już go minął: sprzedawca wyciąga metkę za nim
+
+    def sp_przod(s_):
+        c = (s_["x"] - lerp(70, 100, podsuwa) + 14 * math.sin(t * 9) * (1 - podsuwa), lerp(STOPY - 236 + 10 * math.cos(t * 9), STOPY - 224, podsuwa))
+        return w_zasiegu(s_, nie_przy_barku(s_, c))
+    ssp = K.lalka(st, t, "sprzedawca", "wb_sprzedawca83", FM_SP_X, 296, rzad=rzad(st, t, "przy kanapie", P.lalki - 0.006),
+                  flip=-1, wejscie=False, przod=sp_przod, tyl=6, lean=4 * _bump(t, t_stop, 0.3) - 6 * podsuwa)
+    rzecz(st, t, "metka", J.metka_fm("$299"), ssp, 30, chwyt=(0.12, 0.5), napis=True)
+    brwi(st, ssp, t, _plateau(t, t_ro + 0.2, 1.4, 0.2))
+
+    def w_przod(s_):
+        c = spocz_dloni(s_, 8)
+        c = (lerp(c[0], ucisk[0], siega), lerp(c[1], ucisk[1], siega))
+        twarz = s_["punkt"](250, 150)
+        c = (lerp(c[0], twarz[0], do_twarzy), lerp(c[1], twarz[1], do_twarzy))
+        return w_zasiegu(s_, c)
+    sw = K.lalka(st, t, "Warren", "wb_warren4", xw, 300, flip=-1, wejscie=False, hop=7 * idzie, sink=0.03 * miazdzy,
+                 lean=(-3 if idzie else 0) + 8 * odskok - 12 * siega + 3 * do_twarzy, przod=w_przod, tyl=4)
+    if miazdzy > 0.3:
+        oczy_drzemka(st, sw)
+        usta_otwarte(st, sw, 0.5 * miazdzy)
+    brwi(st, sw, t, max(odskok, _plateau(t, t_wach, 1.2, 0.12)))
+    palce_wachlarz(st, sw, back(clamp(pr(t, t_wach, 0.3)), 1.6), drzy=1 - pr(t, t_wach + 0.3, 0.9), t=t)
+    mrug(st, sw, t, t_bo + 1.3)
+
+    # pani B: wjeżdża z lewej, hamuje z przestrzałem, puszcza kierownicę i ściska mu dłoń
+    if t >= t_ro - 0.15:
+        xb = lerp(-200, FM_B_X, back(clamp(pr(t, t_ro - 0.15, 0.75)), 1.3))
+        reka = ease(pr(t, t_on + 0.15, 0.5)) * (1 - ease(pr(t, t_puszcza + 0.1, 0.3)))
+
+        def b_przod(s_):
+            kier = fm_wozek_pkt(*J.FM_WOZ_KIER, xb, FM_PODLOGA, FM_WOZ_W)
+            return w_zasiegu(s_, (lerp(kier[0], ucisk[0], reka), lerp(kier[1], ucisk[1], reka)))
+        sb, _ = pani_b_na_wozku(st, t, xb, FM_PODLOGA, FM_WOZ_W, FM_B_H, P.lalki + 0.004, droga=xb + 200,
+                                lean=10 * _bump(t, t_stop, 0.2) + 6 * reka + 2 * pompa, przod=b_przod)
+        usmiech_krzywy(st, sb, _plateau(t, t_ha, 1.6, 0.15))
+        mrug(st, sb, t, t_stop + 0.5)
+        if t_ha + 0.1 <= t < t_puszcza:
+            nb_uderzenie(st, ucisk[0], ucisk[1], P.lalki + 0.01, t, t_ha + 0.12, dl=0.3, r=26)
+    koniec(st, w, t, extra=FM_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: ring z listu, 1983 (grizzly)
+from scena import P_RG_POZA, RG_PODLOGA, rg_sc  # noqa: E402
+
+RG_SWIATLO = (0.96, 0.95, 1.0)
+RG_W_X = (450, 540, 600, 760)  # Warren: swój narożnik, środek, zwarcie, ustępuje miejsca
+RG_N_X = (1080, 1040, 720)  # niedźwiedź: narożnik (w cieniu, skulony), przed wstaniem, zwarcie
+RG_N_H = 390
+RG_S_X = (690, 770, 520, 525)  # sędzia: środek, między zawodnikami, z boku zwarcia, przy pani B
+RG_B_X = 470  # środek wózka pani B po zatrzymaniu
+RG_POZA_N = (990, 800)  # niedźwiedź za linami (stopy na podłodze hali, pod falbaną)
+RG_PIESC = (454, 446)  # uniesiona pięść pani B
+
+
+def rg_ku(s_, reka, a, d):
+    """Cel dłoni pod kątem a od pionu w dół (0 — opuszczona, 90 — przed siebie, 180 — w górę), d px od barku."""
+    bx, by = s_["bark_" + reka]
+    return bx + math.copysign(1, s_["flip"]) * d * math.sin(math.radians(a)), by + d * math.cos(math.radians(a))
+
+
+def s_grizzly(st, w, t, T):
+    """AKCJA · wyobrażenie z listu (1983) · Skok (sklep pani B → ring): od 1. klatki po trybunach idzie fala, w tłumie
+    błyskają flesze, drugi snop reflektora omiata halę (gaśnie przy dzwonku), kamera powoli najeżdża; Warren w bordowym trykocie podskakuje w swoim narożniku z pięściami w górze, w prawym narożniku
+    w cieniu czai się coś dużego · »wrote« dzwonek rundy na słupku (trzy uderzenia, kamera szarpnięciem bliżej), Warren
+    wychodzi na środek i staje w pozycji zapaśnika, z cienia wypełza niedźwiedź · »wrestle« CIĘCIE: niedźwiedź staje na
+    tylnych łapach naprzeciw Warrena, sędzia daje znak · »grizzlies« ryk z otwartą paszczą, kamera szarpnięciem do niego ·
+    »than« zwarcie: łapy na barkach, ręce na piersi niedźwiedzia, sędzia odsuwa się w bok · »Mrs.« CIĘCIE (szeroko):
+    z lewej wjeżdża pani B na wózku, tak jak w sklepie — niedźwiedź puszcza Warrena, odwraca się i ucieka przez boczne
+    liny, Warren leci do przodu, ogląda się i z rękami w górze ustępuje jej miejsca · po kwestii GAG: sędzia unosi rękę
+    pani B (zwycięstwo), flesze błyskają gęściej, niedźwiedź zerka zza lin."""
+    k = "grizzly"
+    t_wr, t_wre, t_gr, t_th, t_mrs = sl(k, "wrote"), sl(k, "wrestle"), sl(k, "grizzlies"), sl(k, "than"), sl(k, "mrs")
+    t_gag = po_kw(k, 0.25)
+    plany(st, t, k, (None, lambda t_: 640 - 30 * ease(pr(t_, t_wr, 0.12)), 460,
+                     lambda t_: 1.1 + 0.05 * pr(t_, 0.0, t_wr) + 0.1 * ease(pr(t_, t_wr, 0.12))),
+          (t_wre, lambda t_: 770 + 50 * ease(pr(t_, t_gr, 0.1)) - 140 * ease(pr(t_, t_th, 0.5)), lambda t_: 470 - 10 * ease(pr(t_, t_gr, 0.1)),
+           lambda t_: 1.45 + 0.15 * ease(pr(t_, t_gr, 0.1))),
+          (t_mrs, 640, lambda t_: 430 + 30 * ease(pr(t_, t_gag, 0.12)), lambda t_: 1.05 + 0.25 * ease(pr(t_, t_gag, 0.12))))
+    rg_sc(st, t, w, dzwon=(t_wr, t_wr + 0.13, t_wr + 0.26), flesze=1.0 + 2.0 * pr(t, t_gag, 0.3), omiata=1 - ease(pr(t, t_wr, 0.4)))
+
+    zw = ease(pr(t, t_th, 0.4)) * (1 - ease(pr(t, t_mrs + 0.15, 0.12)))  # zwarcie (do »Mrs.«)
+    t_skok, dl_skok = t_mrs + 0.3, 0.65
+
+    # pani B: wjeżdża z lewej na »Mrs.«, hamuje z przestrzałem; po kwestii unosi pięść (sędzia trzyma ją za nadgarstek)
+    sb = None
+    if t >= t_mrs - 0.05:
+        xb = lerp(-200, RG_B_X, back(clamp(pr(t, t_mrs - 0.05, 0.75)), 1.3))
+        piesc = ease(pr(t, t_gag, 0.3))
+
+        def b_przod(s_):
+            kier = fm_wozek_pkt(*J.FM_WOZ_KIER, xb, RG_PODLOGA, FM_WOZ_W)
+            return w_zasiegu(s_, (lerp(kier[0], RG_PIESC[0], piesc), lerp(kier[1], RG_PIESC[1], piesc)))
+        sb, _ = pani_b_na_wozku(st, t, xb, RG_PODLOGA, FM_WOZ_W, FM_B_H, P.lalki + 0.004, droga=xb + 200,
+                                lean=10 * _bump(t, t_mrs + 0.7, 0.2) - 3 * piesc, przod=b_przod)
+        usmiech_krzywy(st, sb, _plateau(t, t_gag, 1.2, 0.15))
+        mrug(st, sb, t, t_mrs + 1.0)
+
+    # sędzia: środek ringu, znak na »wrestle«, odsuwa się w bok przy zwarciu, pochyla się i patrzy; po kwestii unosi rękę pani B
+    xs_ = lerp(RG_S_X[0], RG_S_X[1], ease(pr(t, t_wre - 0.05, 0.3)))
+    xs_ = lerp(xs_, RG_S_X[2], ease(pr(t, t_th, 0.5)))
+    xs_ = lerp(xs_, RG_S_X[3], ease(pr(t, t_gag - 0.3, 0.3)))
+    syg_up = ease(pr(t, t_wre + 0.05, 0.15)) * (1 - ease(pr(t, t_wre + 0.4, 0.06)))
+    syg_dol = _plateau(t, t_wre + 0.4, 0.4, 0.06)  # ręka w górze, potem tnie w dół między zawodników: „walka!”
+    pochyla = ease(pr(t, t_th + 0.5, 0.3)) * (1 - ease(pr(t, t_mrs + 0.1, 0.2)))
+    unosi = ease(pr(t, t_gag, 0.3))
+
+    def s_przod(s_):
+        c = rg_ku(s_, "przod", lerp(lerp(12, 175, syg_up), 25, syg_dol), 80)
+        c = (lerp(c[0], s_["punkt"](186, 520)[0], pochyla), lerp(c[1], s_["punkt"](186, 520)[1], pochyla))
+        return w_zasiegu(s_, (lerp(c[0], RG_PIESC[0] + 4, unosi), lerp(c[1], RG_PIESC[1] + 8, unosi)))
+
+    def s_tyl(s_):
+        c = rg_ku(s_, "tyl", 8, 80)
+        return w_zasiegu(s_, (lerp(c[0], s_["punkt"](160, 520)[0], pochyla), lerp(c[1], s_["punkt"](160, 520)[1], pochyla)), "tyl")
+    ss = K.lalka(st, t, "sędzia", "wb_sedzia83", xs_, 285, rzad=rzad(st, t, "za zapaśnikami", P.lalki - 0.006), flip=-1, wejscie=False,
+                 hop=5 * (t_th < t < t_th + 0.5 or t_wre - 0.05 < t < t_wre + 0.25), lean=-14 * pochyla - 4 * unosi, przod=s_przod, tyl=s_tyl)
+    brwi(st, ss, t, _plateau(t, t_mrs + 0.3, 0.9, 0.15))
+
+    # niedźwiedź: w cieniu prawego narożnika, wypełza na środek, na cięciu wstaje, ryczy, zwarcie, ucieka przez liny
+    wstaje = back(clamp(pr(t, t_wre, 0.35)), 1.3)
+    xn = lerp(RG_N_X[0], RG_N_X[1], ease(pr(t, 1.5, 0.9)))
+    xn = lerp(xn, RG_N_X[2], ease(pr(t, t_th, 0.4)))
+    ryk = _plateau(t, t_gr - 0.05, 0.5, 0.08)
+    cien = 1 - ease(pr(t, 1.4, 1.0))
+    tint = tuple(lerp(1.0, c, cien) for c in (0.3, 0.28, 0.4))
+    wb_bx = lerp(RG_W_X[0], RG_W_X[1], ease(pr(t, t_wr + 0.15, 0.7)))
+    wb_bx = lerp(wb_bx, RG_W_X[2], ease(pr(t, t_th, 0.4)))  # gdzie Warren (barki) — cel łap w zwarciu
+    pt = lot(t, t_skok, dl_skok, (RG_N_X[2], STOPY), RG_POZA_N, wys=230)
+    po_skoku = t > t_skok + dl_skok
+    if pt:
+        xn, yn, fl = pt[0], pt[1], 1
+        nrz = rzad(st, t, "na ringu (niedźwiedź)", P.lalki - 0.002) if pt[2] < 0.7 else rzad(st, t, "za linami", P_RG_POZA)
+    elif po_skoku:
+        xn, yn, fl = RG_POZA_N[0], RG_POZA_N[1], -1
+        nrz = rzad(st, t, "za linami", P_RG_POZA)
+    else:
+        yn, fl = STOPY, (1 if t > t_mrs + 0.25 else -1)
+        nrz = rzad(st, t, "na ringu (niedźwiedź)", P.lalki - 0.002)
+    strach = ease(pr(t, t_mrs + 0.12, 0.15))
+
+    def n_reka(reka):
+        def f_(s_):
+            if po_skoku:  # łapy na górnej linie
+                xr = 944 if reka == "przod" else 976
+                return w_zasiegu(s_, (xr, J.rg_lina_y("p", 2, xr) + 2), reka)
+            a = min(176, lerp(34 if reka == "przod" else 26, 166 if reka == "przod" else 150, wstaje) + 8 * ryk)
+            c = rg_ku(s_, reka, a, 110)
+            cel = (wb_bx + (16 if reka == "przod" else -12), 490)
+            c = (lerp(c[0], cel[0], zw), lerp(c[1], cel[1], zw))
+            c = (lerp(c[0], s_["bark_" + reka][0], 0), c[1])
+            up = rg_ku(s_, reka, 170, 115)
+            return w_zasiegu(s_, (lerp(c[0], up[0], strach), lerp(c[1], up[1], strach)), reka)
+        return f_
+    sn = K.lalka(st, t, "niedźwiedź", "wb_grizzly", xn, RG_N_H, rzad=nrz, y=yn, flip=fl, wejscie=False, tint=tint,
+                 sink=0.28 * (1 - wstaje), hop=6 * (1.4 < t < 2.4) + 8 * (t_th < t < t_th + 0.4),
+                 lean=(-38 * (1 - wstaje) + 8 * ryk - 6 * zw) * (1 if fl < 0 else -1) * (pt is None) + 25 * (pt is not None) * (1 - pt[2] if pt else 0)
+                 + (-5 if po_skoku else 0),
+                 przod=n_reka("przod"), tyl=n_reka("tyl"))
+    if sn is not None and ryk > 0.05:
+        px, py = sn["punkt"](*J.GR_PASZCZA_PKT)
+        st.put(J.gr_paszcza(), px, py, sn["p"] + 0.0005, h=40 * sn["sc"] * ryk, sx=math.copysign(1, sn["flip"]), anchor=(0.5, 0.3),
+               rot=sn["rot"], shadow=None, z=0.09)
+
+    # Warren: podskakuje w narożniku z pięściami w górze, po dzwonku pozycja zapaśnika na środku, zwarcie, zwolniony leci
+    # do przodu, ogląda się na pani B i z rękami w górze ustępuje jej miejsca
+    xw = lerp(RG_W_X[0], RG_W_X[1], ease(pr(t, t_wr + 0.15, 0.7)))
+    xw = lerp(xw, RG_W_X[2], ease(pr(t, t_th, 0.4)))
+    xw += 30 * ease(pr(t, t_mrs + 0.2, 0.3))
+    ustepuje = ease(pr(t, t_mrs + 0.55, 0.35))
+    xw = lerp(xw, RG_W_X[3], ustepuje)
+    w_flip = 1 if t < t_mrs + 0.5 else -1
+    kibicuje = 1 - ease(pr(t, t_wr, 0.25))
+    poleciał = _bump(t, t_mrs + 0.3, 0.25)
+
+    def w_reka(reka):
+        def f_(s_):
+            a = lerp(158 if reka == "przod" else 148, 82 if reka == "przod" else 66, 1 - kibicuje)
+            a = lerp(a, 165 if reka == "przod" else 155, ease(pr(t, t_mrs + 0.5, 0.25)))
+            a = lerp(a, 30, ease(pr(t, t_gag + 0.4, 0.4)))
+            c = rg_ku(s_, reka, a, lerp(82, 64, (1 - kibicuje) * (1 - ease(pr(t, t_mrs + 0.5, 0.25)))))
+            if sn is not None and zw > 0:
+                cel = sn["punkt"](206, 300) if reka == "przod" else sn["punkt"](222, 380)
+                c = (lerp(c[0], cel[0], zw), lerp(c[1], cel[1], zw))
+            return w_zasiegu(s_, nie_przy_barku(s_, c, reka), reka)
+        return f_
+    sw = K.lalka(st, t, "Warren", "wb_warren4_trykot", xw, 300, flip=w_flip, wejscie=False,
+                 lift=7 * abs(math.sin(t * 8)) * kibicuje, hop=6 * (t_wr + 0.15 < t < t_wr + 0.85 or t_mrs + 0.55 < t < t_mrs + 0.9),
+                 sink=0.035 * (1 - kibicuje) * (1 - ustepuje),
+                 lean=(7 * (1 - kibicuje) * (1 - ustepuje) + 10 * zw + 16 * poleciał) * (1 if w_flip > 0 else 0) + 6 * ustepuje * (w_flip < 0),
+                 przod=w_reka("przod"), tyl=w_reka("tyl"))
+    brwi(st, sw, t, _plateau(t, t_mrs + 0.5, 1.4, 0.15))
+    mrug(st, sw, t, 1.9)
+    koniec(st, w, t, extra=RG_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: hala młyna, 1985 (koniec_mlyna)
+from scena import HK_SWIATLO, hk_sc, hk_uchwyt  # noqa: E402
+
+KM_W_X = (-60, 600, 970)  # Warren: za kulisą, między krosnami, przy wyłączniku
+
+
+def km_faza(t, t_off, dl=0.7):
+    """Przebyte cykle bidła krosna: 3 na sekundę do t_off, potem bieg gaśnie przez dl s."""
+    if t < t_off:
+        return 3.0 * t
+    d = min(t - t_off, dl)
+    return 3.0 * (t_off + d - d * d / (2 * dl))
+
+
+def km_faza_ostatnie(t, t_off, t_st, dl=0.45):
+    """Ostatnie krosno: po wyłączeniu bije jeszcze wolniej (1,5 cyklu/s), od t_st stęka i staje w dl s."""
+    f = 3.0 * min(t, t_off) + 1.5 * clamp(t - t_off, 0, t_st - t_off)
+    if t > t_st:
+        d = min(t - t_st, dl)
+        f += 1.5 * (d - d * d / (2 * dl))
+    return f
+
+
+def km_w_x(t, t_tw, t_he):
+    x = lerp(KM_W_X[0], KM_W_X[1], ease(pr(t, t_tw - 0.05, 1.4)))
+    return lerp(x, KM_W_X[2], ease(pr(t, t_he, 0.6)))
+
+
+def s_koniec_mlyna(st, w, t, T):
+    """Ciąg „młyn” (koniec) · Skok (ring z listu → hala 1985): od 1. klatki kurz wiruje w smugach światła z wysokich okien,
+    ostatni rząd krosien jeszcze stuka (bidła biją, czółenka przelatują, koła się kręcą), reszta pod płachtami; kamera
+    powoli odjeżdża · »nineteen« zawieszka „1985” · »twenty« CIĘCIE: z lewej wchodzi Warren i idzie wzdłuż pracujących
+    krosien · »he finally« idzie do rozdzielni na słupie i chwyta dźwignię · »shut« CIĘCIE (dźwignia): ściąga dźwignię
+    w dół — krosna stają, lampy gasną rzędami od najdalszego, hala ciemnieje, kamera odjeżdża na całą halę · Warren
+    puszcza dźwignię, ogląda się na ostatnie krosno · po kwestii GAG (kamera do krosna): ostatnie krosno, które biło
+    jeszcze wolniej, stęka, drży i zamiera — z zębów płochy zwisa zerwana nitka."""
+    k = "koniec_mlyna"
+    t_19, t_tw, t_he, t_sh, t_dn = sl(k, "nineteen"), sl(k, "twenty"), sl(k, "he"), sl(k, "shut"), sl(k, "down")
+    t_gag = po_kw(k, 0.3)
+    t_off = t_sh + 0.25  # dźwignia na dole: krosna tracą napęd
+    t_st = t_gag - 0.3  # ostatnie krosno stęka
+    plany(st, t, k, (None, lambda t_: lerp(730, 640, pr(t_, 0.0, t_tw)), 400,
+                     lambda t_: lerp(1.34, 1.14, pr(t_, 0.0, t_tw))),  # odjazd z przesunięciem od 1. klatki, równym tempem
+          (t_tw, lambda t_: clamp(km_w_x(t_, t_tw, t_he) + 60, 470, 830), 470, 1.4),
+          (t_sh, lambda t_: lerp(lerp(990, 640, ease(pr(t_, t_dn, 1.0))), 520, ease(pr(t_, t_gag - 0.4, 0.4))),
+           lambda t_: lerp(lerp(470, 420, ease(pr(t_, t_dn, 1.0))), 515, ease(pr(t_, t_gag - 0.4, 0.4))),
+           lambda t_: lerp(lerp(1.9, 1.1, ease(pr(t_, t_dn, 1.0))), 2.5, ease(pr(t_, t_gag - 0.4, 0.4)))))
+    pociag = ease(pr(t, t_sh + 0.02, 0.28))
+
+    def lampa(t0):
+        if t < t0:
+            return 1.0
+        return 0.0 if t > t0 + 0.14 or int((t - t0) * 40) % 2 else 1.0  # mrugnie i gaśnie
+    lampy = (lampa(t_off + 0.25), lampa(t_off + 0.55), lampa(t_off + 0.85))
+    fazy = (km_faza(t, t_off), km_faza_ostatnie(t, t_off, t_st), km_faza(t, t_off + 0.1))
+    hk_sc(st, t, w, fazy=fazy, lampy=lampy, pociag=pociag, drzy=_plateau(t, t_st, 0.42, 0.06), nitka_t0=t_st + 0.42,
+          smuga_k=ease(pr(t, t_off + 0.85, 0.6)))
+    podpis(w, t, "1985", 330, 236, t_19, 2.0)
+
+    xw = km_w_x(t, t_tw, t_he)
+    idzie = t_tw - 0.05 < t < t_tw + 1.35 or t_he < t < t_he + 0.6
+    chwyta = ease(pr(t, t_he + 0.4, 0.3)) * (1 - ease(pr(t, t_off + 0.45, 0.25)))
+
+    def w_przod(s_):
+        c = spocz_dloni(s_, 8)
+        u = hk_uchwyt(pociag)
+        return w_zasiegu(s_, nie_przy_barku(s_, (lerp(c[0], u[0], chwyta), lerp(c[1], u[1], chwyta))))
+    ogl = t > t_off + 1.0
+    sw = K.lalka(st, t, "Warren", "wb_warren4", xw, 300, flip=-1 if ogl else 1, wejscie=False, hop=7 * idzie,
+                 lean=(-3 if idzie else 0) + 6 * chwyta * pociag + (-3 if ogl else 0), przod=w_przod, tyl=4)
+    mrug(st, sw, t, t_tw + 1.6)
+    mrug(st, sw, t, t_off + 1.4)
+    koniec(st, w, t, dim=1 - 0.4 * ease(pr(t, t_off + 0.25, 0.9)), extra=HK_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: gabinet w Omaha, 1988 (cola88)
+from scena import (GW_BIURKO_X, GW_BLAT_Y, GW_FOTEL_X, GW_SIEDZ, GW_SZCZ, GW_TELEFON_X, P_GW_BIURKO, P_GW_FOTEL, P_GW_PROG,  # noqa: E402
+                   P_GW_TICKER, P_GW_ZA, gw_sc, gw_tasma, gw_ticker)
+
+GW_W_H = 290  # Warren W4 w fotelu
+GW_CH_H = 205  # chłopiec W1 (wywołanie z 1936)
+GW_DRZWI_X = (J.GW_DRZWI[0] + J.GW_DRZWI[2]) / 2
+GW_SKRZ_X = (1430, 1004)  # skrzynka butelek wjeżdża po blacie z prawej i staje przed Warrenem
+GW_SKRZ_W = 180
+GW_CH_X = 605  # chłopiec staje przed biurkiem (za nim opada taśma tickera)
+GW_PODAJE = (662, 512)  # nad blatem: butelka przechodzi z ręki do ręki
+GW_STUK = (668, 498)  # stuknięcie butelkami
+KAM_GW_C = (440, 470, 1.32)
+
+
+def gw_meble(st, t, sluchawka=True):
+    """Fotel za Warrenem, długie biurko i telefon na blacie (sluchawka — leży na widełkach)."""
+    u = K.uk(st, t)
+    fw, fh = J.GW_FOTEL
+    u.put("fotel", J.gw_fotel(), GW_FOTEL_X, STOPY, P_GW_FOTEL, "mebel", w=fw, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    u.put("biurko", J.gw_biurko(), GW_BIURKO_X, STOPY, P_GW_BIURKO, "mebel", w=J.GW_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    st.put(J.gw_telefon(), GW_TELEFON_X, GW_BLAT_Y, P_GW_BIURKO + 0.002, w=96, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    if sluchawka:
+        st.put(J.gw_sluchawka(), GW_TELEFON_X, GW_BLAT_Y - 38, P_GW_BIURKO + 0.003, w=100, anchor=(0.5, 0.5), shadow=(2, 3, 3, 0.25))
+
+
+def gw_warren(st, t, flip=1, przod=None, tyl=None, lean=0.0):
+    """Warren W4 w fotelu za biurkiem (nogi pod blatem)."""
+    return K.lalka(st, t, "Warren", "wb_warren4", GW_FOTEL_X, GW_W_H, rzad=rzad(st, t, "za biurkiem", P_GW_ZA),
+                   y=K.y_siedzi("wb_warren4", GW_W_H, GW_SIEDZ), siedzi=True, nogi=STOPY, flip=flip, lean=lean, przod=przod, tyl=tyl,
+                   wejscie=False)
+
+
+def gw_skrzynka(st, t, t0, n=6):
+    """Skrzynka butelek z czerwonymi kapslami: od t0 wjeżdża po blacie z prawej, staje z podskokiem, butelki dzwonią."""
+    f = ease_out(pr(t, t0, 0.45))
+    if f <= 0:
+        return
+    x = lerp(GW_SKRZ_X[0], GW_SKRZ_X[1], f)
+    drg = math.exp(-6 * max(0.0, t - t0 - 0.45)) * (t > t0 + 0.45)
+    st.put(J.skrzynka_butelek(n), x, GW_BLAT_Y + 2, P_GW_BIURKO + 0.002, w=GW_SKRZ_W, anchor=(0.5, 1.0),
+           rot=-4 * drg * math.sin((t - t0) * 30), shadow=(3, 4, 5, 0.3))
+
+
+def gw_tasma_stan(t, t_co):
+    """Taśma tickera: (długość, kąt). Do »Coca-Cola« pełznie ze szczeliny; na »Coca-Cola« ticker ją wyrzuca — sztywny
+    język strzela do przodu, potem opada czołem na blat."""
+    dl = 60 + 22 * min(t, t_co)
+    if t < t_co:
+        return dl, 22.0
+    dl = min(200.0, dl + 200 * ease_out(pr(t, t_co, 0.45)))  # czoło nie dochodzi do fotela: taśma nie zasłania Warrena
+    rot = lerp(lerp(22.0, -4.0, ease_out(pr(t, t_co, 0.3))), 40.0, ease(pr(t, t_co + 0.5, 1.4)))
+    return dl, rot
+
+
+def s_cola88(st, w, t, T):
+    """Pętla 3 · cola wraca · Skok (hala młyna → gabinet Warrena w Omaha; zawieszka „1988”): szałwiowy gabinet, z lewej
+    drzwi, ticker pod szklanym kloszem na postumencie, na ścianie dyplom kursu i proporczyk z Nebraski, za oknem
+    płyną chmury; od 1. klatki taśma tickera pełznie ze szczeliny, a kamera dojeżdża · Warren W4 w koniakowym fotelu za
+    długim orzechowym biurkiem · »1988« po blacie wjeżdża z prawej skrzynka butelek z czerwonymi kapslami, staje
+    z podskokiem, Warren unosi brwi · »started buying« podnosi słuchawkę i mówi · »Coca-Cola« CIĘCIE (ticker): ticker
+    wyrzuca taśmę z kursami „KO 41¾” — sztywny język, potem czoło opada na blat · »sold« CIĘCIE (drzwi i biurko):
+    drzwi się otwierają, w progu stoi chłopiec z 1936 z sześciopakiem i butelką, podbiega do biurka · »six« podaje
+    Warrenowi butelkę przez blat · po kwestii GAG: obaj jednym ruchem zrywają kapsle (lecą w górę) i stukają się."""
+    k = "cola88"
+    t_19, t_st, t_co, t_so, t_six = sl(k, "nineteen"), sl(k, "started"), sl(k, "coca"), sl(k, "sold"), sl(k, "six")
+    t_gag = po_kw(k, 0.14)
+    kam_c = lambda t_: (lerp(KAM_GW_C[0], 620, ease(pr(t_, t_gag - 0.25, 0.4))), lerp(KAM_GW_C[1], 490, ease(pr(t_, t_gag - 0.25, 0.4))),  # noqa: E731
+                        lerp(KAM_GW_C[2], 1.8, ease(pr(t_, t_gag - 0.25, 0.4))))
+    plany(st, t, k, (None, lambda t_: lerp(590, 780, pr(t_, 0.0, t_co)), lambda t_: lerp(440, 452, pr(t_, 0.0, t_co)),
+                     lambda t_: lerp(1.3, 1.45, pr(t_, 0.0, t_co))),  # najazd od 1. klatki, równym tempem
+          (t_co, lambda t_: lerp(450, 500, pr(t_, t_co, t_so - t_co)), 410, 2.2),
+          (t_so, lambda t_: kam_c(t_)[0], lambda t_: kam_c(t_)[1], lambda t_: kam_c(t_)[2]))
+    drzwi = ease(pr(t, t_so, 0.22)) * (t >= t_so)
+    gw_sc(st, t, w, drzwi_k=drzwi)
+    kolo = int(t * 6) / 12 + (3.0 * max(0.0, min(t, t_so) - t_co))  # stuka skokami, na »Coca-Cola« wiruje
+    gw_ticker(st, t, kolo)
+    dl, rot = gw_tasma_stan(t, t_co)
+    gw_tasma(st, t, dl, rot)
+    t_sl0, t_sl1 = t_st - 0.1, t_st + 0.15  # ręka do słuchawki, słuchawka do ucha
+    w_rozmowie = t_sl1 <= t < t_so
+    gw_meble(st, t, sluchawka=not (t_sl1 <= t < t_so))
+    gw_skrzynka(st, t, t_19 + 0.02)
+    podpis(w, t, "1988", 1026, 290, t_19 - 0.05, 1.5)
+
+    # Warren: przy biurku, zwrócony w prawo (skrzynka, telefon) · od »sold« zwrócony w lewo, do drzwi
+    lewo = t >= t_so
+    t_daje = t_six + 0.22  # butelka przechodzi z ręki chłopca do ręki Warrena
+    t_pop = t_gag  # kapsle w górę
+    t_stuk = t_gag + 0.4
+    do_stuku = ease(pr(t, t_gag + 0.12, 0.26)) * (1 - 0.6 * ease(pr(t, t_stuk + 0.15, 0.3)))
+    podskok_pop = 8 * _bump(t, t_pop, 0.08)
+
+    def w_przod(s_):
+        blat = (s_["x"] + 70 * s_["flip"], GW_BLAT_Y - 14)
+        if not lewo:
+            if t < t_sl0:
+                return w_zasiegu(s_, blat)
+            sl_ = (GW_TELEFON_X, GW_BLAT_Y - 38)
+            ucho = s_["punkt"](178, 150)
+            if t < t_sl1:
+                g = ease(pr(t, t_sl0, 0.12))
+                c = (lerp(blat[0], sl_[0], g), lerp(blat[1], sl_[1], g))
+                g2 = ease(pr(t, t_sl0 + 0.12, 0.13))
+                return w_zasiegu(s_, nie_przy_barku(s_, (lerp(c[0], ucho[0], g2), lerp(c[1], ucho[1], g2))))
+            return w_zasiegu(s_, nie_przy_barku(s_, ucho))
+        siega = ease(pr(t, t_six - 0.05, 0.22))
+        cel = (lerp(blat[0], GW_PODAJE[0] + 8, siega), lerp(blat[1], GW_PODAJE[1], siega))
+        cof = ease(pr(t, t_daje + 0.05, 0.25))
+        cel = (lerp(cel[0], GW_PODAJE[0] + 40, cof), lerp(cel[1], GW_PODAJE[1] + 6, cof))
+        cel = (lerp(cel[0], GW_STUK[0] + 7, do_stuku), lerp(cel[1], GW_STUK[1], do_stuku) - podskok_pop)
+        return w_zasiegu(s_, nie_przy_barku(s_, cel))
+
+    lean_w = (-2 if not lewo else 0) + 3 * math.sin(t * 9) * (t_sl1 + 0.3 < t < t_co) - 4 * _plateau(t, t_19 + 0.4, 0.6, 0.15)
+    sw = gw_warren(st, t, flip=-1 if lewo else 1, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 0, "tyl"), lean=lean_w)
+    if sw is not None:
+        if w_rozmowie:
+            rzecz(st, t, "słuchawka", J.gw_sluchawka(), sw, 15, chwyt=(0.5, 0.5), rot=-70, z=0.1)
+            hx, hy = sw["przod"]["dlon"]
+            sp = [(GW_TELEFON_X - 30 + (hx - GW_TELEFON_X + 30) * i / 14 + 5 * math.sin(i * 2.2), lerp(GW_BLAT_Y - 24, hy + 18, i / 14) + 14 * math.sin(math.pi * i / 14))
+                  for i in range(15)]
+            st.line(sp, P_GW_BIURKO + 0.0025, width=3, color=(206, 194, 166))
+            if t_sl1 + 0.25 < t < t_co:
+                usta_otwarte(st, sw, 0.3 * abs(math.sin(t * 14)))
+        if t >= t_daje:
+            rzecz(st, t, "butelka", J.gw_butelka_otwarta() if t >= t_pop else J.butelka(True), sw, 50, chwyt=(0.5, 0.6),
+                  rot=-14 * _bump(t, t_stuk, 0.2))
+        brwi(st, sw, t, _plateau(t, t_19 + 0.45, 0.8, 0.12) + _plateau(t, t_so + 0.2, 0.7, 0.12))
+        mrug(st, sw, t, 0.5)
+        mrug(st, sw, t, t_so + 1.0)
+        if t >= t_stuk:
+            usmiech_krzywy(st, sw, ease(pr(t, t_stuk, 0.2)))
+
+    # chłopiec W1: w progu, kiedy skrzydło się otwiera · podbiega do biurka · podaje butelkę przez blat · wyjmuje drugą
+    # z sześciopaku · kapsel w górę i stuknięcie
+    sb = None
+    if t >= t_so:
+        t_bieg = t_so + 0.28
+        po_druga = ease(pr(t, t_daje + 0.1, 0.18))  # ręka do sześciopaku
+        z_druga = ease(pr(t, t_daje + 0.3, 0.2))  # i z drugą butelką przed siebie
+
+        def ch_przod(s_):
+            if t < t_bieg + 0.4:
+                return spocz_dloni(s_, 20)
+            podaje = ease(pr(t, t_bieg + 0.4, 0.2))
+            sp_ = spocz_dloni(s_, 20)
+            cel = (lerp(sp_[0], GW_PODAJE[0] - 6, podaje), lerp(sp_[1], GW_PODAJE[1], podaje))
+            szesc = s_["tyl"]["dlon"]
+            cel = (lerp(cel[0], szesc[0] + 6, po_druga), lerp(cel[1], szesc[1] - 20, po_druga))
+            przed = (GW_PODAJE[0] - 40, GW_PODAJE[1] + 10)
+            cel = (lerp(cel[0], przed[0], z_druga), lerp(cel[1], przed[1], z_druga))
+            cel = (lerp(cel[0], GW_STUK[0] - 7, do_stuku), lerp(cel[1], GW_STUK[1], do_stuku) - podskok_pop)
+            return w_zasiegu(s_, nie_przy_barku(s_, cel))
+
+        def ch_tyl(s_):
+            return K.U.Uklad.dlon_z_kata(s_, 12, "tyl")
+
+        if t < t_bieg:
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", GW_DRZWI_X - 6, GW_CH_H, rzad=rzad(st, t, "próg gabinetu", P_GW_PROG), flip=1,
+                         wejscie=False, przod=ch_przod, tyl=ch_tyl)
+        else:
+            x0_, y0_, h0_ = _na_lalki_h((KAM_GW_C[0], KAM_GW_C[1], KAM_GW_C[2] * (1 + 0.025 * (t_bieg - t_so) / 4)), GW_DRZWI_X - 6, STOPY,
+                                        GW_CH_H, P_GW_PROG)
+            f = ease_out(pr(t, t_bieg, 0.42))
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", lerp(x0_, GW_CH_X, f), lerp(h0_, GW_CH_H, f), y=lerp(y0_, STOPY, min(1.0, f * 3)),
+                         flip=1, wejscie=False, hop=7 * (f < 1), lean=-4 * (f < 1), przod=ch_przod, tyl=ch_tyl)
+        if sb is not None:
+            rzecz(st, t, "sześciopak", J.szesciopak(), sb, 56, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+            if t < t_daje:
+                rzecz(st, t, "butelka", J.butelka(True), sb, 50, chwyt=(0.5, 0.6))
+            elif t >= t_daje + 0.2:
+                rzecz(st, t, "butelka chłopca", J.gw_butelka_otwarta() if t >= t_pop else J.butelka(True), sb, 50, chwyt=(0.5, 0.6),
+                      rot=14 * _bump(t, t_stuk, 0.2))
+            mrug(st, sb, t, t_so + 0.6)
+            if t >= t_stuk:
+                usmiech_krzywy(st, sb, ease(pr(t, t_stuk, 0.2)))
+
+    # gag: kapsle strzelają w górę i spadają na blat; przy stuknięciu iskierka
+    for szk, dx in ((sw, 70), (sb, -80)):
+        if szk is None or t < t_pop:
+            continue
+        hx, hy = szk["przod"]["dlon"]
+        a = (hx, hy - 50 * 0.6 - 2)
+        lt = lot(t, t_pop, 0.55, a, (a[0] + dx, GW_BLAT_Y - 4), wys=110)
+        if lt is not None:
+            st.put(J.gw_kapsel(), lt[0], lt[1], P.lalki + 0.012, w=14, anchor=(0.5, 0.5), rot=900 * lt[2] * (1 if dx > 0 else -1), shadow=None)
+        elif t > t_pop + 0.55 and t < t_pop + 0.55 + 10:
+            st.put(J.gw_kapsel(), a[0] + dx, GW_BLAT_Y - 4, P_GW_BIURKO + 0.004, w=14, anchor=(0.5, 1.0), shadow=None)
+        if t < t_pop + 0.16:
+            st.put(Z0.prop("kulka"), a[0], a[1] - 4, P.lalki + 0.011, h=10 + 60 * pr(t, t_pop, 0.16), anchor=(0.5, 0.5),
+                   alpha=0.7 * (1 - pr(t, t_pop, 0.16)), tint=(0.95, 0.93, 0.9), shadow=None)
+    if t_stuk <= t < t_stuk + 0.32:
+        f = pr(t, t_stuk, 0.32)
+        cx, cy = GW_STUK[0], GW_STUK[1] - 24
+        for i in range(8):
+            an = math.radians(i * 45 + 10)
+            r0, r1 = 8 + 22 * f, 20 + 34 * f
+            st.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)), (cx + r1 * math.cos(an), cy + r1 * math.sin(an))], P.lalki + 0.012,
+                    width=5, color=(255, 252, 236), alpha=1 - f * f)
+        st.put(J.glow(), cx, cy, P.lalki + 0.0115, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.75 * (1 - f), tint=(1.0, 0.95, 0.75), shadow=None)
+    koniec(st, w, t)
+
+
+# ---------------------------------------------------------------- akt III: gabinet w Omaha, 1988 (cwierc)
+CW_RZAD = tuple(1122 + 34 * i for i in range(5))  # pięć butelek w rzędzie na blacie, z prawej od skrzynki
+CW_W_X = 186  # Warren w otwartych drzwiach (toast za chłopcem, który wyszedł na korytarz)
+CW_W_H = 290
+CW_SKALA_X = 286  # podziałka wisi przy opasce drzwi
+
+
+def cw_tasma(t):
+    """Taśma z cola88 pełznie dalej: czoło sunie po blacie (długość rośnie, kąt maleje, czoło zostaje na blacie)."""
+    dl = 200 + 6 * t
+    return dl, math.degrees(math.asin(min(1.0, 128.6 / dl)))
+
+
+def cw_skok(t, i, t0):
+    """Butelka i (od prawej w skrzynce) wyskakuje ze skrzynki w t0 i staje w rzędzie: (x, y spodu, obrót, f) albo None."""
+    sk = GW_SKRZ_W / 260
+    j = 5 - i  # wylatują od prawej
+    a = (GW_SKRZ_X[1] - GW_SKRZ_W / 2 + (45 + 38 * j) * sk, GW_BLAT_Y + 2 - 170 * sk + 60 * sk)
+    b = (CW_RZAD[i], GW_BLAT_Y + 2)
+    lt = lot(t, t0, 0.3, a, b, wys=80)
+    if lt is None:
+        return None
+    return lt[0], lt[1], 360 * lt[2], lt[2]
+
+
+def s_cwierc(st, w, t, T):
+    """Ciąg (gabinet 1988): od 1. klatki taśma tickera pełznie po blacie, zbliżenie na Warrena, który pije colę z butelki;
+    chłopiec wybiega w lewo, do drzwi, i znika z kadru · »five Cokes« CIĘCIE (blat): ze skrzynki wyskakuje pięć butelek i staje rzędem obok niej ·
+    »called himself« CIĘCIE (drzwi): Warren stoi w otwartych drzwiach i unosi butelkę jak do toastu za chłopcem
+    · »one-quarter« jego sylwetka napełnia się od stóp do ćwierci ciemną colą z bąbelkami, obok zjeżdża na nitce
+    podziałka jak na termometrze, „¼” zakreśla się na czerwono · po kwestii GAG: z ucha ulatuje mu bąbelek i pęka."""
+    k = "cwierc"
+    t_fi, t_ca, t_on = sl(k, "five"), sl(k, "called"), sl(k, "one")
+    t_gag = po_kw(k, 0.08)
+    kam_c = lambda t_: (lerp(215, 196, ease(pr(t_, t_gag - 0.2, 0.35))), lerp(520, 446, ease(pr(t_, t_gag - 0.2, 0.35))),  # noqa: E731
+                        lerp(1.75, 2.4, ease(pr(t_, t_gag - 0.2, 0.35))))
+    plany(st, t, k, (None, lambda t_: lerp(620, 666, pr(t_, 0.0, t_fi)), lambda t_: lerp(462, 452, pr(t_, 0.0, t_fi)),
+                     lambda t_: lerp(2.05, 2.3, pr(t_, 0.0, t_fi))),  # najazd od 1. klatki
+          (t_fi, lambda t_: lerp(1080, 1120, pr(t_, t_fi, t_ca - t_fi)), 505, 2.2),
+          (t_ca, lambda t_: kam_c(t_)[0], lambda t_: kam_c(t_)[1], lambda t_: kam_c(t_)[2]))
+    przy_drzwiach = t >= t_ca
+    gw_sc(st, t, w, drzwi_k=1.0)
+    gw_ticker(st, t, int(t * 6) / 12)
+    gw_tasma(st, t, *cw_tasma(t))
+    gw_meble(st, t)
+    for xk in (GW_STUK[0] - 87, GW_STUK[0] + 77):  # kapsle zerwane przy stuknięciu (cola88) leżą na blacie
+        st.put(J.gw_kapsel(), xk, GW_BLAT_Y - 4, P_GW_BIURKO + 0.004, w=14, anchor=(0.5, 1.0), shadow=None)
+    t_sk = [t_fi + 0.04 + 0.14 * n for n in range(5)]  # kolejne butelki wylatują co 0,14 s
+    wyszlo = sum(1 for t0 in t_sk if t >= t0)
+    gw_skrzynka(st, t + 10.0, -10.0, n=6 - wyszlo)  # skrzynka stoi na blacie od początku (wjechała w cola88)
+    for n, t0 in enumerate(t_sk):
+        i = 4 - n  # pierwsza ląduje najdalej z prawej
+        sk = cw_skok(t, i, t0)
+        if sk is not None:
+            st.put(J.butelka(True), sk[0], sk[1], P_GW_BIURKO + 0.003, h=52, anchor=(0.5, 1.0), rot=sk[2], shadow=None)
+        elif t > t0:
+            drg = math.exp(-9 * (t - t0 - 0.3)) * math.sin((t - t0 - 0.3) * 40)
+            st.put(J.butelka(True), CW_RZAD[i], GW_BLAT_Y + 2, P_GW_BIURKO + 0.003, h=52, anchor=(0.5, 1.0), rot=5 * drg,
+                   shadow=(2, 3, 3, 0.3))
+
+    if not przy_drzwiach:
+        # zbliżenie: Warren w fotelu, zwrócony w lewo (jak przy stuknięciu), pije od 1. klatki, na »five« odstawia butelkę
+        pije = 1 - ease(pr(t, t_fi - 0.35, 0.3))
+
+        def w_przod(s_):
+            usta = s_["punkt"](200, 172)
+            blat = (s_["x"] - 60, GW_BLAT_Y - 24)
+            return w_zasiegu(s_, nie_przy_barku(s_, (lerp(blat[0], usta[0] - 4, pije), lerp(blat[1], usta[1] + 6, pije))))
+        sw = gw_warren(st, t, flip=-1, przod=w_przod, tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 0, "tyl"), lean=-3 * pije)
+        rzecz(st, t, "butelka", J.gw_butelka_otwarta(), sw, 50, chwyt=(0.5, 0.6), rot=-105 * pije)
+        mrug(st, sw, t, 0.6)
+        # chłopiec (stał przed biurkiem przy stuknięciu) od 1. klatki wybiega w lewo, do drzwi — wychodzi z kadru
+        xb = GW_CH_X - 640 * pr(t, 0.0, 0.9)
+        if xb > 60:
+            sb = K.lalka(st, t, "chłopiec", "wb_warren1", xb, GW_CH_H, flip=-1, wejscie=False, hop=8, lean=-5,
+                         przod=lambda s_: spocz_dloni(s_, 25 * math.sin(t * 14)), tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 12, "tyl"))
+            rzecz(st, t, "sześciopak", J.szesciopak(), sb, 56, chwyt=(0.5, 0.05), reka="tyl", z=-0.04)
+            rzecz(st, t, "butelka chłopca", J.gw_butelka_otwarta(), sb, 50, chwyt=(0.5, 0.6))
+    else:
+        # w drzwiach: toast w stronę korytarza · sylwetka napełnia się colą do ćwierci · bąbelek z ucha
+        t_toast = t_ca + 0.05
+        unosi = ease(pr(t, t_toast, 0.3))
+        stuk = 3 * _bump(t, t_toast + 0.38, 0.1)
+
+        def w_przod(s_):
+            sp_ = spocz_dloni(s_, 10)
+            gora = (s_["x"] - 78, s_["yy"] - 0.9 * CW_W_H - stuk)
+            return w_zasiegu(s_, nie_przy_barku(s_, (lerp(sp_[0], gora[0], unosi), lerp(sp_[1], gora[1], unosi))))
+        sw = K.lalka(st, t, "Warren", "wb_warren4", CW_W_X, CW_W_H, flip=-1, wejscie=False, przod=w_przod,
+                     tyl=lambda s_: K.U.Uklad.dlon_z_kata(s_, 4, "tyl"), lean=-2 * unosi)
+        rzecz(st, t, "butelka", J.gw_butelka_otwarta(), sw, 50, chwyt=(0.5, 0.6), rot=-12 * unosi)
+        if sw is not None:
+            f = J.figura("wb_warren4")
+            nap = ease(pr(t, t_on, 0.6))
+            q = int(round(25 * nap))
+            if q > 0:
+                faza = int(t * 9) % 6 if q == 25 else 0  # po napełnieniu poziom faluje
+                st.put(J.gw_cola_sylwetka("wb_warren4", q, faza), sw["x"], sw["yy"], sw["p"], h=f.ch * sw["sc"], anchor=(0.5, f.stopa / f.ch),
+                       rot=sw["rot"], sx=sw["flip"], z=0.01, shadow=None)
+                poziom = f.stopa - q / 100.0 * f.wys
+                for j, (u, v) in enumerate(J.gw_cola_babelki_pkt("wb_warren4")):
+                    vv = v - ((t * 60 + j * 23) % 80)  # bąbelki wznoszą się i rodzą od nowa przy dnie
+                    vv = vv if vv > poziom + 6 else vv + 80
+                    if vv <= poziom + 6 or vv > f.stopa - 4:
+                        continue
+                    bx, by = sw["korpus"](u, vv)
+                    st.put(J.gw_babel(), bx, by, sw["p"], h=(6 + 3 * (j % 3)) * sw["sc"] * 2, anchor=(0.5, 0.5), shadow=None, z=0.012)
+            # podziałka zjeżdża na nitce przy opasce drzwi; „¼” zakreśla się, kiedy cola dojdzie do kreski
+            zj = back(pr(t, t_on - 0.12, 0.3), 1.4)
+            if zj > 0:
+                yb = STOPY - (1 - zj) * 330
+                st.put(J.gw_podzialka(), CW_SKALA_X, yb, P.lalki + 0.004, h=CW_W_H + 6, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+                st.line([(CW_SKALA_X, yb - CW_W_H - 6 + 2), (CW_SKALA_X, -400)], P.lalki + 0.004, width=1.5, color=(70, 66, 60))
+                if nap >= 1:
+                    sk_ = (CW_W_H + 6) / 300
+                    yq = yb - 6 * sk_ - 2 * sk_ * (300 - 20) / 8
+                    st.put(J.gw_obwodka(), CW_SKALA_X + 14 * sk_, yq, P.lalki + 0.0045,
+                           h=30 * back(pr(t, t_on + 0.6, 0.2), 1.6), anchor=(0.5, 0.5), shadow=None)
+            brwi(st, sw, t, _plateau(t, t_on + 0.1, 0.9, 0.12) + _plateau(t, t_gag + 0.5, 0.6, 0.1))
+            mrug(st, sw, t, t_ca + 1.1)
+            usmiech_krzywy(st, sw, ease(pr(t, t_toast + 0.3, 0.2)) * (1 - ease(pr(t, t_gag + 0.45, 0.1))))
+            # gag: bąbelek wylatuje z ucha, rośnie, wznosi się i pęka nad głową
+            ux, uy = sw["punkt"](132, 140)
+            fb = pr(t, t_gag, 0.5)
+            if 0 < fb < 1:
+                st.put(J.gw_babel(), ux - 6 * fb + 3 * math.sin(t * 20), uy - 70 * fb, sw["p"] + 0.004, h=10 + 26 * back(fb, 1.3),
+                       anchor=(0.5, 0.5), shadow=None)
+            fp = pr(t, t_gag + 0.5, 0.22)
+            if 0 < fp < 1:
+                cx, cy = ux - 6, uy - 70
+                for i in range(8):
+                    an = math.radians(i * 45)
+                    r0, r1 = 6 + 18 * fp, 14 + 26 * fp
+                    st.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)), (cx + r1 * math.cos(an), cy + r1 * math.sin(an))],
+                            sw["p"] + 0.004, width=3.5, color=(120, 62, 36), alpha=1 - fp)
+                for i in range(5):  # kropelki coli rozpryskują się
+                    an = math.radians(30 + i * 72)
+                    st.put(Z0.prop("kulka"), cx + (10 + 30 * fp) * math.cos(an), cy + (10 + 30 * fp) * math.sin(an) + 30 * fp * fp,
+                           sw["p"] + 0.004, h=7, anchor=(0.5, 0.5), tint=(0.45, 0.22, 0.13), alpha=1 - fp, shadow=None)
+    koniec(st, w, t)

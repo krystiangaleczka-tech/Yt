@@ -489,8 +489,8 @@ CIAGLOSC_UJEC = {
  "sto_dolarow": ("ciąg", "stos kopert, Warren przy stole",
   "banknot „$100” przyklepany na szczycie stosu"),
  "dom_b": ("skok: data „1958”; auto z kartonami wjeżdża z lewej", "auto z kartonami podjeżdża pod dom",
-  "rodzina na trawniku, Warren z serwetką przy aucie"),
- "cena_znasz": ("ciąg", "Warren z serwetką, żona obok",
+  "dzieci przy huśtawce, żona z lampą na ścieżce, Warren za autem z serwetką na dachu"),
+ "cena_znasz": ("ciąg", "Warren za autem z serwetką na dachu, żona z lampą na ścieżce, dzieci przy huśtawce",
   "tabliczka „$31,500” w trawniku, Warren z kluczami"),
  "berkshire": ("skok: data „New Bedford, 1962”; Warren wychodzi z domu w prawo, tu wchodzi w kadr z lewej", "Warren z teczką przed bramą fabryki",
   "szyld przekrzywiony, Warren pociera kapelusz"),
@@ -574,7 +574,10 @@ CIAGLOSC_UJEC = {
   "dwie obrączki błyskają na parapecie; kurtyna"),
 }
 # Zamiana lalki albo arkusza na oczach widza (obłok, błysk) — pary nazw; przemiany wieku Buffetta są tylko na skoku daty.
-PRZEMIANY = {}
+PRZEMIANY = {
+ # »years later« — cięcie w ujęciu przeskakuje o lata: ci sami klienci wracają z urazami po odszkodowanie (nie na oczach widza)
+ "beczka": [("wb_klientka67", "wb_klientka67_gips"), ("wb_robotnik67", "wb_robotnik67_gips"), ("wb_emeryt67", "wb_emeryt67_gips")],
+}
 WEJSCIA_NA_CIECIU = {}  # klucz → lalki, które na cięciu „ciąg” mogą wejść (opisane w wejściu)
 # Lalki, które w ujęciu wchodzą zza przeszkody albo za nią znikają, a kontrola tego nie widzi (drzwi, okno): dokładne nazwy
 # lalek z ujęć (kontrola_ciaglosci.py porównuje nazwy), powód w komentarzu. Akty II–IV dostaną nazwy przy rysunku.
@@ -584,7 +587,15 @@ WEJSCIA_W_UJECIU = {
  "cola": ["Warren"],  # wybiega z drzwi sklepu dziadka
  "cola_butelki": ["dziadek"],  # podaje sześciopak w drzwiach sklepu i wraca do środka
  "flipper": ["Warren", "kolega"],  # wtaczają flipper drzwiami zakładu
- "wozny": ["woźny (z otwieranych drzwi)"],
+ "wozny": ["woźny", "Warren"],  # woźny staje w uchylonych drzwiach i odchodzi za ścianę holu; student wchodzi do środka
+ "szoste_pietro": ["Warren", "woźny"],  # student staje w progu za otwierającym się skrzydłem, woźny wchodzi w otwór drzwi zza ściany korytarza
+ "za_darmo": ["Warren"],  # student staje w progu gabinetu za otwierającym się skrzydłem drzwi
+ "spolka": ["Warren"],  # staje w progu salonu za otwierającym się skrzydłem drzwi i idzie za krzesłami do stołu
+ "dom_b": ["Warren", "żona", "córka", "syn"],  # wysiadają z auta drugą stroną (wynurzają się zza karoserii)
+ "mlyn_traci": ["Warren"],  # wchodzi z workiem w otwarte drzwi ubezpieczalni i znika w sieni
+ "float": ["Warren"],  # staje w progu za otwierającym się skrzydłem drzwi biura i wchodzi
+ "beczka": ["Warren"],  # wybiega z wiadrem drzwiami do sieni i wraca tą samą drogą
+ "munger": ["Munger"],  # staje w progu restauracji za otwierającym się skrzydłem drzwi i idzie do stolika
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "zostal": ["Warren W5 (z uchylonych drzwi)"],

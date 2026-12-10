@@ -4,6 +4,23 @@ Dźwięk filmu teatru papierowego bez lektora: ścieżka **Muzyka** (a2) i ście
 na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lektor”). Wzór: „Bonnie and Clyde” (19.11.2026) — `output/bonnie-i-clyde/`
 `efekty.py`, `glosy.py`, `probka_dzwieku.py`; reżyser chciał, żeby dźwięk był „engaging”, i zatwierdził próbkę.
 
+## Od następnego filmu: muzyka i efekty z plików (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu)
+
+Reżyser: „Wywal syntezę muzyki i SFX w kodzie — niech kod tylko wyzwala gotowe, prawdziwe pliki z lokalnej paczki”.
+Sekcje „Muzyka” i „Efekty” niżej opisują syntezę, która od filmu po Buffecie jest wycofana; zostaje z nich logika:
+tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekty.skan()`), tabliczka brzmi jak jej napis.
+
+- **Paczka**: katalog dźwięków poza repozytorium (jak nagrania lektora), podzielony na muzykę (tematy i przejścia) i efekty
+  (kroki, papier, drzwi, maszyny, tłum, zwierzęta, akcenty gagów). Do repozytorium idzie tylko spis: plik, kategoria,
+  źródło, autor, licencja. Wchodzą tylko pliki z licencją na film na YouTube z zarabianiem (własne, kupione, CC0) — skąd
+  wziąć paczkę, decyduje reżyser.
+- **Kod tylko wyzwala**: `ZDARZENIA` i skan rysunku wskazują kategorię i chwilę, a kod wybiera plik (wariant losowany
+  ziarnem ujęcia, żeby ten sam krok nie brzmiał jak kopia), ustawia głośność, wyciszenie pod lektorem i przejścia.
+  Żadnego dźwięku liczonego w numpy.
+- **Kontrola** jak niżej (głośność na ujęcie, brak pliku to cisza z ostrzeżeniem), plus: każdy użyty plik jest w spisie
+  z licencją.
+- **„Warren Buffett”** nie ma jeszcze dźwięku — przy tym etapie zapytać reżysera, czy już z paczki plików.
+
 ## Muzyka
 
 1. **Tematy, nie jedno tło.** Każdy film ma kilka tematów w brzmieniu swojego kraju i epoki (lata 30. w Ameryce:

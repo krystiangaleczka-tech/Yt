@@ -63,6 +63,10 @@ Lektor teatru papierowego zawsze według przepisu z zasady 8.
      ziarnem (zasady 2 i 11).
    - Pauzę mierzy się jako ciszę między słowami, nie odstęp między plikami: plik kwestii bywa z ciszą na końcu.
    - Wersja angielska (Turbo) jeszcze bez tego przepisu: Turbo nie ma tych ustawień, a zakresy pauz są pod polski.
+   - Od następnego filmu (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): także w wersji angielskiej pauza bez znaku w tekście dłuższa niż 0,3 s
+     jest skracana automatycznie do 0,15–0,25 s. Pauzy po zdaniu, po przecinku i po kwestii zostają według tabeli wyżej
+     (reżyser: „automatycznie tnie pauzy lektora powyżej 0,3 s”; tabela pauz i pauza na gag po kwestii są jego
+     wcześniejszymi decyzjami, więc cięcie obejmuje tylko pauzy, których nie ma w tekście — tak zapisane i przyjęte 10.12).
    - Mowy nie zwalnia się bardziej niż o te 3 %: rozciągnięta mowa (atempo 0,81) brzmi jak autotune, samogłoski
      falują. Film czytany wolniej dostaje dłuższe pauzy (`PAUZY_SKALA`, np. 1,3) i przecinki frazowania w tekście
      mówionym przed nagraniem, a nie rozciąganie.
