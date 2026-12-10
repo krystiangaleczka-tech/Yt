@@ -28,7 +28,7 @@ BIBLIA = {
                 "i trzy razy otarła się o bankructwo, stała się jedynym dostawcą krzemu dla rewolucji AI — bo nigdy nie wyłączyła "
                 "swojego 30-dniowego zegara paranoi i odmówiła zabicia „bezużytecznej” platformy CUDA."),
     "tone": ("Satyryczny teatr papierowy o ostrym rytmie i chłodnym humorze fizycznym, z twardą granicą tonu: "
-             "sceny zwolnień (1996), szczerości w Tokio (1996) oraz krachu i samotnej obrony CUDA (2008) są całkowicie poważne — bez gagów i puzonu."),
+             "sceny zwolnień (1996), szczerości przed szefem Segi (1996) oraz krachu i samotnej obrony CUDA (2008) są całkowicie poważne — bez gagów i puzonu."),
     "style": ("Paper Theatre 2.5D rysowany w 100 % kodem Pythona na najnowszym silniku uklad.py + papier.py. "
               "Paleta własna filmu: chłodny łupkowy granat (#121B2B), szmaragd krzemu (#46B964), bursztynowy neon knajpy lat 90., "
               "mroźny błękit Toronto i ostra czerwień pieczątek oraz krachu. Zero arkuszy z poprzednich filmów."),
@@ -42,7 +42,7 @@ BIBLIA = {
                   "w sali konferencyjnej — przetrwała własne katastrofy, zbudowała „bezużyteczną” autostradę CUDA i miała dość obsesji, "
                   "żeby rzucić wszystko, gdy dwaj studenci z sypialni w Toronto wyprzedzili na niej świat."),
     "humor": ("Wiodący silnik humoru (INNY niż w Buffecie): przesada skali i fizyki + teatr świadomy siebie — "
-              "stalowy trójkąt DirectX miażdżący kwadraty, szafa IKOS pożerająca trzecią część sejfu, sypialnia topiąca śnieg "
+              "stalowy trójkąt DirectX miażdżący kwadraty, ostatnia szafa emulatora kupiona od firmy, która się zamyka, pusta kasa sklepu, sypialnia topiąca śnieg "
               "i wirujący licznik prądu, fontanna łez przy tatuażu za $100, tykający zegar 30 DAYS na nitce."),
 }
 
@@ -119,7 +119,7 @@ SWIAT = {
          "seeded": ref("nv1_polki"), "uses": [ref("riva_zegar"), ref("priem_odchodzi"), ref("samotny_cuda"), ref("klamra_koniec")]},
         {"id": "kontrakt_nv2", "name": "Kontrakt NV2 i koperta $5M", "owner": "Shoichiro Irimajiri", "place": "sega",
          "seeded": ref("tokio_wejscie"), "uses": [ref("tokio_spowiedz"), ref("tokio_ratunek"), ref("sega_sprzedaz")]},
-        {"id": "ikos", "name": "Szafa emulatora IKOS ($1M)", "owner": "Jensen Huang", "place": "biuro96",
+        {"id": "ikos", "name": "Szafa emulatora chipów (kupiona od firmy, która się zamyka)", "owner": "Jensen Huang", "place": "likwidacja96",
          "seeded": ref("ikos_sejf"), "uses": [ref("ikos_wyscig")]},
         {"id": "riva128", "name": "Karta RIVA 128", "owner": "Jensen Huang", "place": "sklep",
          "seeded": ref("riva_premiera"), "uses": [ref("riva_przychod")]},
@@ -137,7 +137,7 @@ SWIAT = {
         {"id": "r_kurtka", "name": "Czarna skórzana kurtka Jensena od 2004 (w 1993–2000 koszula)", "from": ref("dennys_trojka"), "to": ref("klamra_koniec"),
          "note": "W haku (2012) Jensen ma już czarną kurtkę; w retrospekcji 1993–2000 jest młody w koszuli; od Stanforda 2004 wraca kurtka."},
         {"id": "r_powaga", "name": "Sceny poważne bez gagów i akcentów muzycznych", "from": ref("zwolnienia_96"), "to": ref("samotny_cuda"),
-         "note": "Zwolnienia 1996, spowiedź w Tokio 1996, krach -80% i samotna obrona CUDA 2008 bez żartów i puzonów."},
+         "note": "Zwolnienia 1996, spowiedź przed szefem Segi 1996, krach -80% i samotna obrona CUDA 2008 bez żartów i puzonów."},
     ],
     "events": [],
     "threads": [
@@ -171,6 +171,7 @@ SWIAT = {
         {"id": "D2", "text": "Wybrany szkic A „One Free Card” (ironia błędów i odmowy 2009 → 2012 → 2016) zamiast przesyconego na YouTube kąta „How Sega Saved Nvidia”.", "at": "2026-12-08", "by": "wykonawca"},
         {"id": "D3", "text": "Sceny poważne (zwolnienia 1996, spowiedź w Tokio 1996, krach -80% i samotna obrona CUDA 2008) w całości bez gagów i akcentów muzycznych.", "at": "2026-12-08", "by": "reżyser (zasada 8.12)"},
         {"id": "D5", "text": "Przegląd scenariusza i weryfikacja faktów (10.12.2026): 33 kwestie poprawione. Usunięte twierdzenia bez potwierdzenia w źródłach (cytat Dally'ego o 10 latach, $1M i $3M przy emulatorze, 9 miesięcy zamiast 2 lat, lot do Tokio i tytuł prezesa Segi, rok 2017 przy tatuażu, '250 serwerów w skrzyni', 'akcje warte biliony', 'Ilya odrzucony w 2009'); poprawione kwoty i przypisania (rundę $2M dały Sequoia i Sutter Hill; 3dfx za $70M plus akcje; spadek akcji ponad 80% w rok; przychód $5M → $87M wg SEC S-1); kwestie przepisane tak, żeby dało się je zagrać w prawdziwych miejscach. Źródła: Witt 'The Thinking Machine' i The New Yorker 2023, Tae Kim 'The Nvidia Way', Acquired (10.2023), SEC S-1/424B4 1999, Fortune 16.11.2017, przemówienie J. Huanga na NTU 2023, IEEE Spectrum i CHM (AlexNet), wywiad B. Dally'ego (MarketScreener).", "at": "2026-12-10", "by": "wykonawca (na prośbę reżysera)"},
+        {"id": "D6", "text": "Akt I od nowa w prawdziwych miejscach (szybka pracownia): ekran mówi to samo co lektor po D5 — emulator bez nazwy i kwot (szafa kupiona w hali firmy, która się zamyka), czek Sequoia bez kwoty, sala zarządu Segi z zawieszką SEGA, 1996 (bez Tokio), przychód $5M → $87M na taśmie sumatora, tablica DESIGN → PROTOTYPE → FACTORY zamiast kalendarza 9 miesięcy; sklep komputerowy dla zwrotów NV1 (1995) i premiery RIVA 128 (1997).", "at": "2026-12-10", "by": "wykonawca"},
         {"id": "D4", "text": "Bez kurtyn aktów (film ~7:15); ostre cięcia na gotowe dekoracje z akcją od pierwszej klatki, jedno ściemnienie w czasie po haku.", "at": "2026-12-08", "by": "wytyczne 1.26 / 1.35"},
     ],
 }
