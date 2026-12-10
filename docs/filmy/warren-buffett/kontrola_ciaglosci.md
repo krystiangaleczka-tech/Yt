@@ -376,6 +376,18 @@ Błędów: 0.
 - wyjście: woźny salutuje miotłą na czerwonym dywanie
 - OK
 
+## 73. oracle — skok: czerwony dywan z GEICO przechodzi w czerwony chodnik na scenę (przedmiot)
+
+- wejście: Warren na czerwonym chodniku w hali
+- wyjście: Warren przy stole na scenie obok Mungera, tabliczka nad sceną
+- OK
+
+## 74. tysiace — ciąg
+
+- wejście: Warren i Munger przy stole na scenie
+- wyjście: kapsel trafił Mungera w okulary
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

@@ -3746,3 +3746,62 @@ def um_sc(st, t, w, drzwi_k=0.0, szyld_k=0.0, swiatlo=0.0, kartka=1.0, uderzenie
         st.put(J.um_kartka(), 1286, 420, P_UM + 0.0008, w=120, anchor=(0.5, 0.5), rot=-3, shadow=(1, 2, 3, 0.3), alpha=clamp(kartka))
     um_szyld_1937(st, t, uderzenie_t)
     rampa_b(st, xs=(CX, CX + 1600))
+
+
+# ---------- hala zgromadzenia akcjonariuszy, Omaha od 1996 (oracle, tysiace; pusta sala 2023: krzeslo, architekt) ----------
+# Trybuny z tłumem (z lewej) stoją głęboko za sceną; śliwkowa kotara sceny (od HA_KOT_X0 w prawo) zasłania trybuny za
+# stołem. Stół, fotele i mikrofony stawia ujęcie (ujecia_b.hala), bo stół ma własny rząd przed lalkami. Czerwony chodnik
+# leży na rampie, jak dywan spod drzwi GEICO (łącznik „geico96” → „oracle”).
+
+P_HA_TLO = P.lalki - 0.12
+P_HA_TLUM = P.lalki - 0.10  # najdalszy rząd widzów (bliższe co 0.006)
+P_HA_KOT = P.lalki - 0.05  # kotara sceny
+P_HA_ZEGAR = P_HA_KOT + 0.002
+P_HA_SZYLD = P_HA_KOT + 0.006  # tabliczka „ORACLE OF OMAHA” wisi przed kotarą
+HA_ZEGAR = (1360, 214)  # środek zegara na kotarze (nad Mungerem)
+HA_SZYLD = (1000, 196)  # punkt zawieszenia tabliczki „ORACLE OF OMAHA” (nad stołem)
+HA_CHODNIK = (-700, 790)  # czerwony chodnik na rampie: od lewej kulisy do skraju sceny
+
+
+def ha_zegar(st, minuty, p=P_HA_ZEGAR, alpha=1.0):
+    """Zegar na kotarze: tarcza i wskazówki (minuty — od północy; po »hours« pędzą)."""
+    zx, zy = HA_ZEGAR
+    r = J.HA_ZEGAR_R
+    st.put(J.ha_zegar(), zx, zy, p, w=2 * r + 12, anchor=(0.5, 0.5), shadow=(3, 4, 6, 0.35), alpha=alpha)
+    for dl, kat, sz in ((r * 0.5, 2 * math.pi * minuty / 720, 5.0), (r * 0.78, 2 * math.pi * minuty / 60, 3.0)):
+        st.line([(zx, zy), (zx + dl * math.sin(kat), zy - dl * math.cos(kat))], p + 0.0003, width=sz, color=(34, 30, 28), alpha=alpha)
+
+
+def hala_sc(st, t, w, tlum=1.0, flesze=1.0, swiatlo=1.0, chodnik=True, minuty=600.0, fala=1.0):
+    """Hala zgromadzenia akcjonariuszy w Omaha (księga: „hala”; paleta: miodowe trybuny pod czekoladowym sufitem, tłum
+    w pełnym świetle i żywych barwach, śliwkowa kotara ze złotą frędzlą, biały obrus, czerwony chodnik): tło z kratownicą
+    i lampami, pięć rzędów widzów na trybunach — po rzędach od 1. klatki idzie fala (fala 0..1), w tłumie błyskają flesze
+    (flesze — ile na klatkę), kotara sceny z zegarem (minuty), snop światła na stół; czerwony chodnik na rampie.
+    tlum 0..1 — ile rzędów siedzi (pusta sala 2023: 0); swiatlo < 1 — półmrok pustej sali (kotara ciemna)."""
+    ciemno = swiatlo < 0.7
+    tn = None if not ciemno else (0.42, 0.4, 0.48)
+    tt = (0.8, 0.78, 0.76) if not ciemno else tn  # tłum odrobinę przygaszony: lalki na scenie i na chodniku mają odstawać
+    st.put(J.ha_tlo(), J.HA_X0, J.HA_Y0, P_HA_TLO, w=2600, anchor=(0.0, 0.0), shadow=None, tint=tn)
+    for j in range(5):
+        if tlum < (j + 1) / 5 - 1e-6:
+            continue
+        p = P_HA_TLUM + 0.006 * j
+        for i in range(7):
+            xs = -620 + 300 * i + 60 * j
+            f = fala * max(0.0, math.sin(t * 3.2 - xs / 200.0 - j * 0.7)) ** 2
+            st.put(J.ha_tlum(j, i), xs, 356 + 60 * j - 10 * f + 1.5 * math.sin(t * 2.6 + i + j), p, w=300, anchor=(0.0, 1.0), shadow=None, tint=tt)
+    slot = int(t * 12)
+    r = random.Random(slot * 11 + 5)
+    for _ in range(max(0, int(round(2 * flesze + r.random() - 0.5)))):
+        x, y = r.uniform(-560, 660), r.uniform(290, 580)
+        st.put(J.rg_flesz(), x, y, P_HA_TLUM + 0.03, h=r.uniform(40, 62), anchor=(0.5, 0.5), shadow=None, alpha=1 - 0.6 * (t * 12 - slot))
+    st.put(J.ha_kotara(ciemno), J.HA_KOT_X0, J.HA_Y0, P_HA_KOT, w=1000, anchor=(0.0, 0.0), shadow=(6, 0, 10, 0.4))
+    ha_zegar(st, minuty, alpha=1.0 if not ciemno else 0.55)
+    if not ciemno:  # snop światła na stół
+        st.put(J.glow(), 1010, 470, P_HA_KOT + 0.003, w=760, anchor=(0.5, 0.5), mode="add", alpha=0.22 * swiatlo, shadow=None,
+               tint=(1.0, 0.9, 0.7))
+    if chodnik:
+        x0, x1 = HA_CHODNIK
+        dw = 600 * 30 / 26
+        st.put(J.dywan_pas(), x0, RAMPA + 2, P.rampa + 0.0004, h=30, anchor=(0.0, 0.0), sx=(x1 - x0) / dw, shadow=(0, 2, 3, 0.3))
+    rampa_b(st, xs=(CX,))

@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 57, błędów razem: 0.
+Ujęć: 59, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -675,3 +675,25 @@ Ujęć: 57, błędów razem: 0.
 | miotła: w dłoni | 0 / 189 | 0 |  |
 | woźny: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
 | woźny: dłoń (tylna) sięga celu | 0 / 26 | 0 |  |
+
+
+# d04_02 oracle — 120 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Munger: dłoń (tylna) sięga celu | 0 / 120 | 0 |  |
+| Munger: dłoń (przednia) sięga celu | 0 / 120 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 22 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 22 | 0 |  |
+
+
+# d04_03 tysiace — 148 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Munger: dłoń (tylna) sięga celu | 0 / 148 | 0 |  |
+| Munger: dłoń (przednia) sięga celu | 0 / 148 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 148 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 148 | 0 |  |
+| tabliczka „NOTHING TO ADD.”: w dłoni | 0 / 18 | 0 |  |
+| nowa butelka: w dłoni | 0 / 24 | 0 |  |

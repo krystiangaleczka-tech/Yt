@@ -68,4 +68,6 @@ Błędów: 1. Uwag: 1.
 | 70 | naprzeciwko | 49 | 17 | 22 | 13 | 0.08 | OK |
 | 71 | kupil_tez | 43 | 15 | 6 | 36 | 0.08 | OK |
 | 72 | geico96 | 56 | 7 | 27 | 10 | 0.08 | OK |
+| 73 | oracle | 56 | 26 | 13 | 5 | 0.08 | OK |
+| 74 | tysiace | 69 | 18 | 8 | 5 | 0.08 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |

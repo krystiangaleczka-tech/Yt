@@ -12270,3 +12270,197 @@ LALKI.update({
     # GEICO 1996: ten sam woźny 45 lat później — siwe włosy i wąs, ten sam uniform i czapka
     "wb_wozny96": dict(LALKI["wb_wozny"], wlosy=(226, 224, 218), siwe=True, ziarno="wozny96"),
 })
+
+
+# ---------- akt IV: hala zgromadzenia akcjonariuszy, Omaha od 1996 (oracle, tysiace; pusta: krzeslo, architekt) ----------
+# Paleta (inna niż granatowy półmrok ringu z listu): jasna, odświętna hala w miodowym świetle — trybuny w kolorze miodu
+# i musztardy pod ciemnoczekoladowym sufitem z rampą lamp, tłum w pełnym świetle i żywych barwach; scena ze śliwkową
+# kotarą ze złotą frędzlą, stół z białym obrusem, czarne skórzane fotele, mosiężny zegar na kotarze, czerwony chodnik.
+HA_X0, HA_Y0 = -560, -260  # lewy górny róg tła hali w świecie (2600 × 1000)
+HA_KOT_X0 = 700  # lewa krawędź kotary sceny (świat); kotara 1000 × 1000 od HA_Y0
+HA_SUFIT = (52, 34, 30)
+HA_TRYB = ((150, 104, 52), (214, 164, 82))  # stopnie trybun: górny (ciemniejszy) → dolny (jaśniejszy)
+HA_SLIWKA = (108, 40, 76)
+HA_ZLOTO = (214, 172, 84)
+HA_TLUM_KOL = ((44, 70, 140), (190, 52, 52), (236, 228, 206), (60, 128, 84), (220, 170, 60), (120, 170, 210), (150, 60, 110),
+               (70, 70, 78), (236, 120, 64))
+HA_TWARZE = ((236, 196, 170), (214, 170, 140), (170, 120, 90), (120, 82, 60), (240, 206, 184))
+HA_STOL = (460, 130)  # stół na scenie: szerokość, wysokość arkusza (blat y 12, obrus do ziemi) — niski: nad blatem tors siedzących
+HA_FOTEL = (200, 400, 215)  # fotel: szerokość, wysokość arkusza, siedzisko (y) — oparcie kończy się za barkami siedzącego
+HA_ZEGAR_R = 64
+
+
+@lru_cache(None)
+def ha_tlo():
+    """Tło hali (2600 × 1000): ciemnoczekoladowy sufit z kratownicą i rampą lamp w ciepłych poświatach, pod nim pięć stopni
+    trybun w kolorze miodu (coraz jaśniejsze ku dołowi), z lewej wielki ekran na łańcuchach, w dole ciemna posadzka
+    (tłum to osobne wycinki przed tłem)."""
+    w, h = 2600, 1000
+    V = lambda y: y - HA_Y0  # noqa: E731
+    U = lambda x: x - HA_X0  # noqa: E731
+    parts = [(rect(0, 0, w, h), HA_SUFIT, dict(edge=0, shade=0.05, contrast=0.3))]
+    for j, y in enumerate((300, 360, 420, 480, 540)):
+        c = tuple(int(a + (b - a) * j / 4) for a, b in zip(*HA_TRYB))
+        parts.append((rect(0, V(y), w, V(y) + 60), c, dict(edge=0, shade=0.05)))
+        parts.append((rect(0, V(y), w, V(y) + 7), _shade(c, 0.7)))  # przednia krawędź stopnia
+    parts.append((rect(0, V(600), w, h), (64, 46, 40), dict(edge=0, shade=0.06)))
+    for x in (U(-300), U(240)):  # schody przejść między sektorami
+        parts.append((rect(x, V(300), x + 36, V(600)), (120, 84, 46), dict(edge=1)))
+    ex, ey = U(-40), V(90)  # ekran
+    parts += [(rect(ex - 8, ey - 8, ex + 328, ey + 188), (30, 26, 28), dict(edge=2)), (rect(ex, ey, ex + 320, ey + 180), (120, 160, 196), dict(kind="gladki", shade=0.25)),
+              (rect(ex + 90, ey + 112, ex + 230, ey + 140), (246, 244, 236)), (ell(ex + 130, ey + 92, 16, 20), (60, 50, 50)),
+              (ell(ex + 192, ey + 92, 16, 20), (60, 50, 50))]
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        yk = V(10)
+        d.rectangle([0, yk, w, yk + 10], fill=(96, 76, 54, 255))
+        d.rectangle([0, yk + 40, w, yk + 50], fill=(96, 76, 54, 255))
+        for x in range(0, w, 40):
+            d.line([(x, yk + 10), (x + 40, yk + 40)], fill=(96, 76, 54, 255), width=3)
+        for x in range(60, w, 150):
+            d.rectangle([x - 14, yk + 50, x + 14, yk + 74], fill=(50, 40, 34, 255))
+            d.ellipse([x - 10, yk + 66, x + 10, yk + 80], fill=(255, 240, 200, 255))
+        for x in (ex + 60, ex + 260):  # łańcuchy ekranu
+            d.line([(x, yk + 50), (x, ey - 8)], fill=(70, 60, 50, 255), width=3)
+        im.alpha_composite(warstwa)
+        blask = Image.new("L", im.size, 0)
+        for x in range(60, w, 150):
+            ImageDraw.Draw(blask).ellipse([x - 70, yk + 40, x + 70, yk + 200], fill=110)
+        blask = blask.filter(ImageFilter.GaussianBlur(30))
+        kol = Image.new("RGBA", im.size, (255, 226, 160, 0))
+        kol.putalpha(blask)
+        im.alpha_composite(kol)
+    return Sprite(stack_d(w, h, parts, seed=2101, detale=detale), "ha-tlo", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_tlum(rzad, seg, duzy=False):
+    """Odcinek rzędu widzów (320 × 110): siedem siedzących postaci w pełnym świetle, w żywych barwach, głowy zwrócone
+    w prawo ku scenie (nos z prawej); część z aparatem przy oku. duzy — bliski rząd (ten sam rysunek, inne ziarno)."""
+    w, h = 320, 110
+    r = random.Random(2110 + 37 * rzad + seg + (500 if duzy else 0))
+    parts = []
+    for i in range(7):
+        x = 24 + i * 45 + r.uniform(-5, 5)
+        y = 46 + r.uniform(-5, 5)
+        c = r.choice(HA_TLUM_KOL)
+        tw = r.choice(HA_TWARZE)
+        parts += [(poly([(x - 22, h), (x - 20, y + 26), (x - 8, y + 18), (x + 8, y + 18), (x + 20, y + 26), (x + 22, h)]), c, dict(edge=1)),
+                  (ell(x, y, 13, 15), tw, dict(kind="gladki", contrast=0.5)), (poly([(x + 11, y - 2), (x + 17, y + 3), (x + 11, y + 6)]), tw)]
+        wl = r.choice(((40, 30, 26), (100, 70, 44), (196, 190, 180), (30, 26, 24), (170, 120, 60), (230, 226, 216)))
+        if r.random() < 0.18:  # czapka z daszkiem
+            cz = r.choice(((190, 40, 40), (40, 60, 120), (240, 236, 226)))
+            parts += [(poly([(x - 14, y - 2), (x - 12, y - 13), (x, y - 18), (x + 12, y - 13), (x + 14, y - 4)]), cz),
+                      (rect(x + 6, y - 6, x + 24, y - 2), cz)]
+        else:
+            parts.append((poly([(x - 14, y + 2), (x - 13, y - 12), (x, y - 17), (x + 12, y - 12), (x + 10, y - 4), (x - 2, y - 8)]), wl))
+        if r.random() < 0.22:  # aparat przy oku
+            parts += [(rect(x + 8, y - 6, x + 26, y + 6), (36, 34, 36)), (rect(x + 10, y + 6, x + 16, y + 24), c)]
+    return Sprite(stack(w, h, parts, seed=2111 + rzad * 7 + seg), f"ha-tlum-{rzad}-{seg}-{int(duzy)}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_kotara(ciemna=False):
+    """Kotara sceny (1000 × 1000, lewy górny róg w HA_KOT_X0, HA_Y0): śliwkowe fałdy, u góry lambrekin ze złotą frędzlą
+    (na y 30–110 świata), z lewej ciemny drewniany pilaster obramienia sceny. ciemna — ta sama kotara w półmroku pustej
+    sali (2023)."""
+    w, h = 1000, 1000
+    V = lambda y: y - HA_Y0  # noqa: E731
+    k = _shade(HA_SLIWKA, 0.55) if ciemna else HA_SLIWKA
+    parts = [(rect(0, 0, w, h), k, dict(edge=0, shade=0.08))]
+    for x in range(40, w, 70):  # fałdy
+        parts += [(rect(x, 0, x + 22, h), _shade(k, 0.78)), (rect(x + 22, 0, x + 30, h), _shade(k, 1.14))]
+    parts += [(rect(0, 0, w, V(110)), _shade(k, 0.9), dict(edge=2)),
+              (poly([(0, V(110))] + [(w * u / 40, V(110) + 26 * abs(math.sin(math.pi * u / 4))) for u in range(41)] + [(w, V(110))]),
+               _shade(k, 0.9), dict(edge=1)),
+              (rect(0, V(96), w, V(104)), HA_ZLOTO)]
+    for x in range(6, w, 12):  # frędzla
+        parts.append((rect(x, V(110), x + 5, V(110) + 16 + 26 * abs(math.sin(math.pi * x / w * 10))), HA_ZLOTO))
+    parts += [(rect(0, 0, 34, h), (70, 46, 34), dict(edge=2)), (rect(34, 0, 40, h), HA_ZLOTO)]
+    return Sprite(stack(w, h, parts, seed=2120 + int(ciemna)), f"ha-kotara-{int(ciemna)}", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_stol():
+    """Stół na scenie z boku (460 × 172): biały obrus do ziemi z fałdami i złotą lamówką u dołu, blat na y 12."""
+    w, h = HA_STOL
+    b = 12
+    biel = (246, 244, 236)
+    parts = [(ell(w / 2, b, w / 2 - 4, 12), _shade(biel, 0.92), dict(kind="gladki", edge=1)),
+             (rect(4, b, w - 4, h), biel, dict(kind="gladki", edge=2, shade=0.08)), (rect(4, h - 12, w - 4, h - 4), HA_ZLOTO)]
+    for x in (0.1, 0.24, 0.38, 0.52, 0.66, 0.8, 0.92):
+        xx = w * x
+        parts.append((poly([(xx - 3, b + 16), (xx + 3, b + 16), (xx + 8, h - 12), (xx - 6, h - 12)]), _shade(biel, 0.86)))
+    return Sprite(stack(w, h, parts, seed=2121), "ha-stol", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_fotel():
+    """Fotel z wysokim oparciem z przodu (200 × 400): koniakowa skóra z pikowaniem (odcina się od śliwkowej kotary
+    i od włosów siedzących), zaokrąglone oparcie, siedzisko na y 215, chromowana kolumna i krzyżak na kółkach."""
+    w, h, s = HA_FOTEL
+    skora = (132, 78, 46)
+    chrom = (176, 180, 188)
+    parts = [(poly([(30, s + 10), (26, 60), (50, 14), (100, 4), (150, 14), (174, 60), (170, s + 10)]), skora, dict(edge=2, shade=0.14)),
+             (rect(14, s - 14, 186, s + 26), _shade(skora, 1.2), dict(edge=2)), (rect(92, s + 26, 108, h - 40), chrom, dict(edge=1, kind="gladki")),
+             (poly([(20, h - 14), (96, h - 46), (104, h - 46), (180, h - 14), (180, h - 6), (20, h - 6)]), chrom, dict(edge=1, kind="gladki"))]
+    for x in (26, 174):
+        parts.append((ell(x, h - 8, 9, 8), (30, 28, 30)))
+    for yy in range(60, s - 20, 48):  # pikowanie
+        for xx in (70, 100, 130):
+            parts.append((ell(xx, yy, 3, 3), _shade(skora, 0.6)))
+    return Sprite(stack(w, h, parts, seed=2122), "ha-fotel", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_mikrofon():
+    """Mikrofon na stole (40 × 110): okrągła podstawka, giętka szyjka, czarna główka."""
+    w, h = 40, 110
+    parts = [(ell(20, h - 6, 18, 6), (40, 38, 40), dict(edge=1)), (_band((20, h - 8), (24, 20), 4), (60, 58, 62)),
+             (ell(26, 14, 9, 13), (30, 28, 30), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2123), "ha-mikrofon", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ha_zegar():
+    """Tarcza zegara nad sceną (140 × 140): mosiężny pierścień, biała tarcza, 12 kresek (wskazówki rysuje scena)."""
+    w = 140
+    parts = [(ell(70, 70, 68, 68), MOSIADZ, dict(edge=2)), (ell(70, 70, 58, 58), (250, 248, 240), dict(kind="gladki"))]
+    for k in range(12):
+        a = math.pi * k / 6
+        r0 = 44 if k % 3 else 38
+        parts.append((_band((70 + r0 * math.sin(a), 70 - r0 * math.cos(a)), (70 + 54 * math.sin(a), 70 - 54 * math.cos(a)), 4 if k % 3 == 0 else 2),
+                      (40, 36, 34)))
+    parts.append((ell(70, 70, 5, 5), (40, 36, 34)))
+    return Sprite(stack(w, w, parts, seed=2124), "ha-zegar", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def szyld_oracle():
+    """Tabliczka „ORACLE OF OMAHA” (520 × 100) zjeżdżająca nad scenę: kremowa karta w granatowej ramce, granatowe litery."""
+    w, h = 520, 100
+    parts = [(rect(2, 2, w - 2, h - 2), (40, 52, 96), dict(kind="gladki", edge=3)), (rect(10, 10, w - 10, h - 10), (246, 238, 214), dict(kind="gladki")),
+             (glyphs("ORACLE OF OMAHA", 38, FONT_PL, PL_IDX, (w / 2, h / 2 + 2), "mm"), (40, 52, 96), dict(kind="gladki", rough=0.4))]
+    return Sprite(stack(w, h, parts, seed=2125), "szyld-oracle", rim=2, clean=False)
+
+
+@lru_cache(None)
+def tabliczka_nic():
+    """Tabliczka Mungera „NOTHING TO ADD.” (190 × 200): ta sama karta co „NO.” (czarna ramka, drewniany trzonek), napis
+    w dwóch wierszach."""
+    w, h = 190, 200
+    parts = [(rect(w / 2 - 7, 106, w / 2 + 7, h), (150, 112, 74), dict(edge=2)), (rect(2, 2, w - 2, 114), (36, 32, 30), dict(kind="gladki", edge=2)),
+             (rect(9, 9, w - 9, 107), (248, 246, 240), dict(kind="gladki")),
+             (glyphs("NOTHING", 29, FONT_PL, PL_IDX, (w / 2, 38), "mm"), (30, 26, 24)), (glyphs("TO ADD.", 29, FONT_PL, PL_IDX, (w / 2, 78), "mm"), (30, 26, 24))]
+    return Sprite(stack(w, h, parts, seed=2126), "tabliczka-nic", rim=2, clean=False, pad=0, crop=False)
+
+
+TABL_NIC_CHWYT = (0.5, 180 / 200)
+
+LALKI.update({
+    # Charlie Munger od 1996 (72+): łysy, biały wianuszek włosów, te same grube okulary i brązowy garnitur
+    "wb_munger96": dict(LALKI["wb_munger"], fryzura="lysy", wlosy=(226, 222, 214), skronie=(226, 222, 214), siwe=True, brwi=(214, 208, 200),
+                        ziarno="munger96"),
+})

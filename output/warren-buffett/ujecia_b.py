@@ -2235,3 +2235,198 @@ def s_geico96(st, w, t, T):
             kat = math.degrees(math.atan2(-dx, dy))  # od pionu, witki w lewo
             rzecz(st, t, "miotła", J.miotla(), g, G96_MIOTLA_H, chwyt=(0.5, clamp(1 - dl / G96_MIOTLA_H, 0.15, 0.7)), rot=kat * g["flip"])
     koniec(st, w, t, extra=LATO)
+
+
+# ---------------------------------------------------------------- akt IV: hala zgromadzenia akcjonariuszy (oracle, tysiace)
+# Tło, trybuny i kotara: scena.hala_sc. Stół stoi we własnym rzędzie przed lalkami, za nim dwa fotele; Warren i Munger
+# siedzą obok siebie, obaj zwróceni w lewo — ku trybunom (lalka z profilu nie siedzi przodem do widowni).
+from scena import HA_SZYLD, HA_ZEGAR, P_HA_KOT, P_HA_SZYLD, P_HA_TLUM, ha_zegar, hala_sc  # noqa: E402,F401
+import random  # noqa: E402
+
+HA_SWIATLO = (1.05, 1.0, 0.9)  # miodowe światło hali
+HA_STOL_X = 1010
+HA_BLAT_Y = STOPY - J.HA_STOL[1] + 12  # linia blatu
+HA_SIEDZ_Y = 598  # siedziska foteli (jak krzesła w restauracji: blat na wysokości łokci)
+HA_FOTEL_H = (STOPY - HA_SIEDZ_Y) / (1 - J.HA_FOTEL[2] / J.HA_FOTEL[1])
+HA_W_X, HA_M_X = 905, 1115  # Warren bliżej trybun, Munger obok
+HA_W_H, HA_M_H = 290, 306
+HA_MIKROFONY = (846, 1056)  # mikrofon przed każdym (z lewej, bo patrzą w lewo)
+
+
+def hala(st, t, w, fotele=(("Warrena", HA_W_X), ("Mungera", HA_M_X)), **kw):
+    """Hala (scena.hala_sc), za stołem fotele, stół z białym obrusem we własnym rzędzie, na nim dwa mikrofony.
+    Zwraca rząd stołu."""
+    hala_sc(st, t, w, **kw)
+    u = K.uk(st, t)
+    p_s = rzad(st, t, "stół", P.lalki + 0.015)
+    for kto, x in fotele:
+        u.put(f"fotel {kto}", J.ha_fotel(), x + 6, STOPY, P.lalki - 0.004, "mebel", h=HA_FOTEL_H, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
+    u.put("stół", J.ha_stol(), HA_STOL_X, STOPY, u.p(p_s), "mebel", w=J.HA_STOL[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    for i, x in enumerate(HA_MIKROFONY):
+        u.put(f"mikrofon {i + 1}", J.ha_mikrofon(), x, HA_BLAT_Y + 3, u.p(p_s) + 0.002, "rzecz", h=70, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    return p_s
+
+
+def flesze_przod(st, t, x0, x1, n=0.6, seed=7):
+    """Flesze z widowni przed sceną (widzowie siedzą przed rampą): gwiazdki błysku nisko w kadrze."""
+    slot = int(t * 12)
+    r = random.Random(slot * 13 + seed)
+    if r.random() < n:
+        st.put(J.rg_flesz(), r.uniform(x0, x1), r.uniform(600, 700), P.rampa + 0.02, h=r.uniform(50, 76), anchor=(0.5, 0.5), shadow=None,
+               alpha=1 - 0.6 * (t * 12 - slot))
+
+
+def munger_przy_stole(st, t, x=HA_M_X, lean=0.0, przod=None, tyl=None, key="wb_munger96"):
+    """Munger siedzi w fotelu przy stole, zwrócony w lewo; dłonie domyślnie na blacie."""
+    return K.lalka(st, t, "Munger", key, x, HA_M_H, y=K.y_siedzi(key, HA_M_H, HA_SIEDZ_Y), siedzi=True, nogi=STOPY, flip=-1, wejscie=False,
+                   lean=lean, przod=przod or (lambda s_: w_zasiegu(s_, (s_["x"] - 62, HA_BLAT_Y - 6))),
+                   tyl=tyl or (lambda s_: w_zasiegu(s_, (s_["x"] - 40, HA_BLAT_Y - 4), "tyl")))
+
+
+def warren_przy_stole(st, t, x=HA_W_X, lean=0.0, lift=0.0, przod=None, tyl=None):
+    """Warren W5 siedzi w fotelu przy stole, zwrócony w lewo; dłonie domyślnie na blacie."""
+    return K.lalka(st, t, "Warren", "wb_warren5", x, HA_W_H, y=K.y_siedzi("wb_warren5", HA_W_H, HA_SIEDZ_Y), siedzi=True, nogi=STOPY, flip=-1,
+                   wejscie=False, lean=lean, lift=lift, przod=przod or (lambda s_: w_zasiegu(s_, (s_["x"] - 60, HA_BLAT_Y - 6))),
+                   tyl=tyl or (lambda s_: w_zasiegu(s_, (s_["x"] - 38, HA_BLAT_Y - 4), "tyl")))
+
+
+KAM_OR_B = (900, 425, 1.3)  # »Oracle«: scena — stół z Mungerem, tabliczka zjeżdża nad stół, Warren dochodzi po chodniku
+
+
+def s_oracle(st, w, t, T):
+    """Skok (łącznik: czerwony dywan spod drzwi GEICO przechodzi w czerwony chodnik na rampie hali): od 1. klatki flesze
+    błyskają, po rzędach widzów idzie fala, kamera jedzie od trybun ku scenie; Munger siedzi przy stole · z lewej po
+    chodniku wchodzi Warren W5 · »called him« idzie po czerwonym chodniku na scenę · »Oracle of Omaha« CIĘCIE: scena — na
+    nitkach zjeżdża tabliczka „ORACLE OF OMAHA”, Warren dochodzi do stołu i siada obok Mungera."""
+    k = "oracle"
+    t_or = sl(k, "oracle")
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / t_or)) ** 2  # noqa: E731
+    plany(st, t, k, (None, lambda t_: 470 + 240 * jazda(t_), 380, 1.0), ("oracle", *KAM_OR_B))
+    hala(st, t, w)
+    flesze_przod(st, t, 500, 1400)
+    J.hang(st, J.szyld_oracle(), HA_SZYLD[0], HA_SZYLD[1], P_HA_SZYLD, pr(t, t_or + 0.05, 0.6), t, 2131, h=64, drop=440, sway=0.5,
+           strings=(0.1, 0.9), shadow=(3, 4, 6, 0.35))
+    sm = munger_przy_stole(st, t)
+    mrug(st, sm, t, 0.6)
+    mrug(st, sm, t, 3.2)
+    if t >= t_or + 0.3:
+        brwi(st, sm, t, _plateau(t, t_or + 0.3, 1.0, 0.15))
+    # Warren: od 0,9 s wchodzi z lewej (zza kadru) po chodniku, przy stole siada
+    t_wej, t_siada = 0.9, 4.05
+    if t >= t_wej:
+        if t < t_siada:
+            f = pr(t, t_wej, t_siada - t_wej)
+            x = lerp(-80, HA_W_X, f)
+            mach = 14 * math.sin(t * 9)
+            sw = K.lalka(st, t, "Warren", "wb_warren5", x, HA_W_H, flip=1 if x < HA_W_X - 60 else -1, wejscie=False, hop=7, przod=10 + mach,
+                         tyl=6 - mach)
+        else:
+            sw = warren_przy_stole(st, t, lift=16 * (1 - ease(pr(t, t_siada, 0.2))), lean=4 * _bump(t, t_siada + 0.5, 0.25))
+            mrug(st, sw, t, t_siada + 0.45)
+    koniec(st, w, t, extra=HA_SWIATLO)
+
+
+KAM_TY_A = (900, 425, 1.3)  # od 1. klatki: scena jak na końcu „oracle”, kamera odjeżdża
+KAM_TY_B = (170, 430, 1.2)  # »thousands«: trybuny; z dołu kadru wznoszą się fale głów
+KAM_TY_C = (1010, 455, 1.7)  # »answer questions«: Warren i Munger przy stole
+KAM_TY_D = (1360, 236, 2.4)  # »hours«: zegar na kotarze
+KAM_TY_E = (1005, 470, 2.0)  # gag: Warren z butelką i Munger, rząd pustych butelek, kapsel leci do Mungera
+TY_BUTELKI = (790, 804, 818, 832)  # puste butelki po coli na blacie, z lewej od mikrofonu Warrena
+TY_BUT_H = 50
+
+
+def s_tysiace(st, w, t, T):
+    """Ciąg „oracle”: Warren i Munger przy stole, nad nimi tabliczka „ORACLE OF OMAHA” · od 1. klatki flesze błyskają,
+    po rzędach widzów idzie fala, kamera odjeżdża · »thousands« CIĘCIE na trybuny: z dołu kadru wznoszą się kolejne fale
+    głów — hala zapełnia się po brzegi · »answer questions« CIĘCIE na stół: Warren odpowiada, gestykulując, a Munger obok
+    podnosi tabliczkę „NOTHING TO ADD.” · »hours« CIĘCIE na zegar nad sceną: wskazówki pędzą · GAG po kwestii (CIĘCIE na
+    stół): przed Warrenem rząd pustych butelek; Warren otwiera kolejną colę, kapsel wylatuje łukiem i trafia Mungera
+    w okulary — Munger mruga i marszczy brwi, kapsel spada na obrus."""
+    k = "tysiace"
+    t_th, t_an, t_ho = sl(k, "thousands"), sl(k, "answer"), sl(k, "hours")
+    t_g = po_kw(k, 0.1)
+    odj = lambda t_: 1 - (1 - min(1.0, t_ / t_th)) ** 2  # noqa: E731
+    plany(st, t, k, (None, lambda t_: 900 - 150 * odj(t_), lambda t_: 425 - 25 * odj(t_), lambda t_: 1.3 - 0.18 * odj(t_)),
+          ("thousands", *KAM_TY_B), ("answer", *KAM_TY_C), ("hours", *KAM_TY_D), (t_g, *KAM_TY_E))
+    minuty = 600 + t * 0.4 + max(0.0, t - t_ho) * 620  # po »hours« dziesięć godzin na sekundę
+    p_s = hala(st, t, w, minuty=minuty)
+    u = K.uk(st, t)
+    J.hang(st, J.szyld_oracle(), HA_SZYLD[0], HA_SZYLD[1], P_HA_SZYLD, 1.0, t, 2131, h=64, drop=440, sway=0.5, strings=(0.1, 0.9),
+           shadow=(3, 4, 6, 0.35))
+    flesze_przod(st, t, 300, 1400)
+    # fale głów: od »thousands« z dołu kadru wznoszą się trzy bliskie rzędy widzów (przed trybunami, z lewej od sceny)
+    for r_ in range(3):
+        f = pr(t, t_th + 0.08 + 0.32 * r_, 0.45)
+        if f <= 0:
+            continue
+        y = 640 + 40 * r_ + 320 * (1 - back(f, 1.4))
+        for i in range(4):
+            xs = -760 + 330 * i - 60 * r_  # kończą się przed sceną (x < 600): stołu nie zasłaniają
+            fal = max(0.0, math.sin(t * 3.4 - xs / 160.0 - r_)) ** 2
+            st.put(J.ha_tlum(r_ + 5, i, True), xs, y - 8 * fal, P.lalki + 0.03 + 0.01 * r_, w=330, anchor=(0.0, 1.0), shadow=(3, 4, 6, 0.3),
+                   tint=(0.86, 0.84, 0.82))
+    # butelki: jedna pusta od 1. klatki; po »hours« (po godzinach) cały rząd
+    n_but = 1 if t < t_ho else len(TY_BUTELKI)
+    for i, x in enumerate(TY_BUTELKI[:n_but]):
+        u.put(f"pusta butelka {i + 1}", J.butelka(False), x, HA_BLAT_Y + 3, u.p(p_s) + 0.001, "rzecz", h=TY_BUT_H, anchor=(0.5, 1.0),
+              shadow=(2, 3, 3, 0.3))
+    # Munger: »answer« podnosi tabliczkę „NOTHING TO ADD.” i trzyma · gag: kapsel w okulary — mruga, brwi, odchyla się
+    t_tab = t_an + 0.35
+    tabl = back(pr(t, t_tab, 0.25), 1.6) * (1 - ease(pr(t, t_ho - 0.1, 0.1)))
+    t_pop = t_g + 0.14  # na cięciu Warren trzyma już nową butelkę (sięgnął po nią, kiedy pędził zegar)
+    t_traf = t_pop + 0.32
+    odrzut = _bump(t, t_traf + 0.08, 0.2)
+
+    def m_tyl(s_):
+        sp = (s_["x"] - 40, HA_BLAT_Y - 4)
+        c = (s_["x"] - 24, 384)  # tabliczka nad głową
+        return w_zasiegu(s_, (lerp(sp[0], c[0], tabl), lerp(sp[1], c[1], tabl)), "tyl")
+    sm = munger_przy_stole(st, t, lean=8 * odrzut - 2 * tabl, tyl=m_tyl)
+    if tabl > 0.02:
+        rzecz(st, t, "tabliczka „NOTHING TO ADD.”", J.tabliczka_nic(), sm, 110, chwyt=J.TABL_NIC_CHWYT, reka="tyl", z=0.07, napis=True)
+    mrug(st, sm, t, 0.7)
+    mrug(st, sm, t, t_traf, 0.3)
+    if t >= t_traf:
+        brwi_gniew(st, sm, ease(pr(t, t_traf + 0.05, 0.12)))
+    # Warren: »answer« odpowiada, gestykulując · gag: bierze nową butelkę, kapsel strzela
+    mowi = _plateau(t, t_an, t_ho - t_an, 0.1)
+    bierze = 1.0 if t >= t_g else 0.0
+
+    def w_przod(s_):
+        sp = (s_["x"] - 60, HA_BLAT_Y - 6)
+        if mowi > 0:
+            g = (s_["x"] - 78 + 10 * math.sin(t * 7), HA_BLAT_Y - 60 - 22 * abs(math.sin(t * 5)))
+            return w_zasiegu(s_, (lerp(sp[0], g[0], mowi), lerp(sp[1], g[1], mowi)))
+        c = (s_["x"] - 66, HA_BLAT_Y - 52)  # butelka przed piersią
+        return w_zasiegu(s_, (lerp(sp[0], c[0], bierze), lerp(sp[1], c[1], bierze) - 8 * _bump(t, t_pop, 0.12)))
+    sw = warren_przy_stole(st, t, lean=-6 * mowi * abs(math.sin(t * 4)) + 3 * _bump(t, t_pop, 0.15), przod=w_przod)
+    if mowi > 0:
+        usta_otwarte(st, sw, 0.3 * abs(math.sin(t * 13)) * mowi)
+    mrug(st, sw, t, 2.4)
+    if t >= t_g:
+        rzecz(st, t, "nowa butelka", J.gw_butelka_otwarta() if t >= t_pop else J.butelka(True), sw, TY_BUT_H + 4, chwyt=(0.5, 0.6))
+    if t >= t_traf + 0.15:
+        usmiech_krzywy(st, sw, ease(pr(t, t_traf + 0.15, 0.2)))
+    # kapsel: z szyjki łukiem do okularów Mungera, odbija się i spada na obrus
+    if sw is not None and sm is not None and t >= t_pop:
+        hx, hy = sw["przod"]["dlon"]
+        a = (hx, hy - (TY_BUT_H + 4) * 0.6 - 2)
+        oko = sm["punkt"](150, 123)
+        lt = lot(t, t_pop, t_traf - t_pop, a, oko, wys=90)
+        if lt is None:
+            lt = lot(t, t_traf, 0.3, oko, (oko[0] - 26, HA_BLAT_Y - 2), wys=26)
+        if lt is not None:
+            st.put(J.gw_kapsel(), lt[0], lt[1], P.lalki + 0.02, w=17, anchor=(0.5, 0.5), rot=900 * lt[2], shadow=None)
+        elif t > t_traf + 0.35:
+            u.put("kapsel", J.gw_kapsel(), oko[0] - 26, HA_BLAT_Y + 2, u.p(p_s) + 0.002, "rzecz", w=17, anchor=(0.5, 1.0), shadow=None)
+        if t_traf <= t < t_traf + 0.25:  # trafienie: gwiazdka przy szkle
+            f = pr(t, t_traf, 0.25)
+            for i in range(6):
+                an = math.radians(i * 60 + 15)
+                r0, r1 = 8 + 14 * f, 18 + 26 * f
+                st.line([(oko[0] + r0 * math.cos(an), oko[1] + r0 * math.sin(an)), (oko[0] + r1 * math.cos(an), oko[1] + r1 * math.sin(an))],
+                        P.lalki + 0.021, width=4, color=(255, 250, 230), alpha=1 - f)
+        if t < t_pop + 0.14:
+            st.put(Z0.prop("kulka"), a[0], a[1] - 4, P.lalki + 0.019, h=8 + 40 * pr(t, t_pop, 0.14), anchor=(0.5, 0.5),
+                   alpha=0.7 * (1 - pr(t, t_pop, 0.14)), tint=(0.95, 0.93, 0.9), shadow=None)
+    koniec(st, w, t, extra=HA_SWIATLO)
