@@ -601,7 +601,7 @@ WEJSCIA_W_UJECIU = {
  "naprzeciwko": ["wnuk 1", "wnuk 2"],  # wychodzą w próg salonu za otwierającym się skrzydłem drzwi; po trzaśnięciu zostają za szybą
  "rozdaje_b": ["tragarz"],  # »charity«: w progu gabinetu ciągnie na linie wózki ze stosami akcji i wychodzi za lewą framugę (Wytyczne 1.6)
  "zostal": ["Warren"],  # wychyla się zza uchylonych drzwi po magazyn i znika za nimi, zanim się zamkną
- "przekazanie": ["Greg Abel (staje w drzwiach gabinetu)"],
+ "przekazanie": ["Greg Abel"],  # »handed«: wchodzi z korytarza w otwór drzwi, potem krok w pokój po klucze
 }
 
 # Ujęcia akcji (konflikt na scenie) — mapa tempa: pierwsza najpóźniej 0:30 (tu ok. 0:09), trzy przed 3:00

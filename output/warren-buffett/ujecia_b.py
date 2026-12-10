@@ -2984,3 +2984,216 @@ def s_architekt(st, w, t, T):
         if t >= t_ar + 1.0:
             oczy_zamkniete(st, sw, ease(pr(t, t_ar + 1.0, 0.3)))
     koniec(st, w, t, extra=(0.9, 0.92, 1.0))
+
+
+# ---------------------------------------------------------------- akt IV: gabinet 1.01.2026 (przekazanie)
+# Ten sam gabinet (scena.gw_sc, pora „zima”): za oknem nad miastem noworoczne konfetti. Na ścianie z lewej od fotela
+# mosiężny kołek z grafitowym płaszczem Warrena. Na blacie: pudełko czekoladek i butelka coli na lewym końcu, telefon,
+# ramka ze zdjęciem rodziny; stosów już nie ma. Klucze leżą w górnej szufladzie lewego kontenera biurka.
+PK_KOLEK = (538, 362)  # kołek na ścianie (środek podkładki); gałka haczyka 8 px w prawo i 20 px niżej
+PK_GALKA = (PK_KOLEK[0] + 8, PK_KOLEK[1] + 20)
+PK_PLASZCZ_H = 196
+PK_SZUFLADA = (528, 124)  # górna szuflada kontenera: x środka, szerokość (front na y GW_BLAT_Y + 22 .. + 50)
+PK_COLA_X = 562
+PK_PUDELKO = (624, 80)  # pudełko czekoladek: x środka, szerokość
+PK_PRALINKA = (PK_PUDELKO[0] - PK_PUDELKO[1] / 2 + 22 * PK_PUDELKO[1] / 160, GW_BLAT_Y - 15)  # pierwsza z lewej pralinka w pudełku
+PK_W_STOI = 610  # Warren przy kołku i lewym kontenerze
+PK_W_ODDAJE = 522  # Warren przy lewym końcu biurka: oddaje klucze, potem bierze colę i czekoladkę
+PK_G_H = 304
+PK_G_PROG = 178  # Greg staje w otworze drzwi (plan progu)
+PK_G_X = 412  # Greg w pokoju, przed lewym końcem biurka (z prawej od tickera)
+PK_KLUCZE_H = 34
+KAM_PK_B = (440, 440, 1.6)  # »ninety-five«: Warren wstaje, płaszcz z kołka; drzwi i lewy koniec biurka
+KAM_PK_C = (468, 470, 2.0)  # »Greg Abel«: klucze z ręki do ręki; pudełko i cola na blacie
+PK_WYBUCHY = ((0.0, 930, 240), (0.22, 1112, 214), (0.46, 1020, 320))  # konfetti nad miastem: (dt od »New Year's«, x, y)
+
+
+def pk_konfetti(st, t, t_wyb, n=44):
+    """Konfetti za oknem: od 1. klatki listki opadają i wirują (obracają się, migają szerokością), od t_wyb nad miastem
+    wybuchają trzy obłoki listków, które rozlatują się, hamują w powietrzu i opadają."""
+    o0, p0, o1, p1 = J.GW_OKNO
+    p = P_GW_WIDOK + 0.002
+    r = random.Random(2026)
+    for i in range(n):
+        v, xa, f0, sz, fa = r.uniform(0.16, 0.3), r.uniform(o0 - 120, o1 + 120), r.random(), r.uniform(12, 18), r.uniform(0, 6.3)
+        f = (t * v + f0) % 1.0
+        st.put(J.konfetti(i), xa + 26 * math.sin(t * 1.6 + fa) + 20 * f, p0 - 30 + f * (p1 - p0 + 60), p, w=sz,
+               sx=max(0.18, abs(math.cos(t * 5 + fa))), rot=fa * 57 + 160 * t * (1 if i % 2 else -1), shadow=None)
+    for j, (dt, bx, by) in enumerate(PK_WYBUCHY):
+        s = t - (t_wyb + dt)
+        if not 0 <= s < 2.2:
+            continue
+        rb = random.Random(700 + j)
+        for i in range(40):
+            a, v, sz, fa = rb.uniform(0, 2 * math.pi), rb.uniform(160, 360), rb.uniform(12, 18), rb.uniform(0, 6.3)
+            d = (1 - math.exp(-3.2 * s)) / 3.2  # opór powietrza: listki hamują
+            x = bx + math.cos(a) * v * d + 10 * math.sin(t * 3 + fa)
+            y = by + math.sin(a) * v * d + 46 * s * s * 0.5 + 30 * s
+            st.put(J.konfetti(i + 3 * j), x, y, p + 0.0002, w=sz, sx=max(0.18, abs(math.cos(t * 6 + fa))), rot=fa * 57 + 300 * s,
+                   alpha=min(1.0, 3 * (2.2 - s)), shadow=None)
+        if s < 0.25:  # błysk wystrzału
+            st.put(J.glow(), bx, by, p + 0.0001, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.6 * (1 - s / 0.25), shadow=None,
+                   tint=(1.0, 0.92, 0.7))
+
+
+def pk_biurko(st, t, szuflada=0.0, cola=True, pralinka=True, fotel_sy=1.0):
+    """Fotel, biurko i rzeczy na blacie gabinetu 2026 · szuflada 0..1 — górna szuflada lewego kontenera wysunięta ·
+    cola / pralinka — jeszcze na biurku (gag: Warren je zabiera)."""
+    u = K.uk(st, t)
+    p_b = P_GW_BIURKO
+    p_r = P_GW_ZA - 0.006  # rzeczy na blacie: za Warrenem, przed fotelem
+    u.put("fotel", J.gw_fotel(), GW_FOTEL_X, STOPY, P_GW_FOTEL, "mebel", w=J.GW_FOTEL[0], sy=fotel_sy, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    u.put("biurko", J.gw_biurko(), GW_BIURKO_X, STOPY, p_b, "mebel", w=J.GW_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    if szuflada > 0.02:  # górna szuflada kontenera wysunięta: front zsunięty w dół, nad nim ciemne wnętrze
+        sx_, sw_ = PK_SZUFLADA
+        k_ = sw_ / 150
+        st.put(J.gw_szuflada(True), sx_, GW_BLAT_Y + 22 - 16 * k_ + 4 * szuflada, p_b + 0.0045, w=sw_, anchor=(0.5, 0.0), shadow=(1, 2, 2, 0.25))
+    st.put(J.gw_telefon(), GW_TELEFON_X, GW_BLAT_Y, p_r + 0.002, w=96, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    st.put(J.gw_sluchawka(), GW_TELEFON_X, GW_BLAT_Y - 38, p_r + 0.003, w=100, anchor=(0.5, 0.5), shadow=(2, 3, 3, 0.25))
+    xr, wr = RB_RAMKA
+    u.put("ramka ze zdjęciem rodziny", J.ramka_rodzina(), xr, GW_BLAT_Y, p_r + 0.002, "rzecz", w=wr, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    xp, wp = PK_PUDELKO
+    u.put("pudełko czekoladek", J.pudelko_dno(True), xp, GW_BLAT_Y, p_r + 0.002, "rzecz", w=wp, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    if not pralinka:  # pierwsza pralinka zabrana: w jej miejscu pusta złota papilotka
+        plama(st, PK_PRALINKA[0] - 5, PK_PRALINKA[1] - 4, PK_PRALINKA[0] + 5, PK_PRALINKA[1] + 1, p_r + 0.0021, (206, 166, 84))
+    if cola:
+        u.put("cola na biurku", J.butelka(True), PK_COLA_X, GW_BLAT_Y, p_r + 0.003, "rzecz", h=46, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+
+
+def s_przekazanie(st, w, t, T):
+    """Skok (łącznik: data „1.01.2026”): ten sam gabinet w Nowy Rok, za oknem zima · od 1. klatki za szybą sypie się
+    konfetti; Warren W5 siedzi przy biurku · »New Year's Day« nad miastem wybuchają obłoki konfetti, Warren uśmiecha się
+    · »ninety-five« CIĘCIE: Warren wstaje i zdejmuje z kołka płaszcz · »handed« wyjmuje z szuflady pęk kluczy; drzwi
+    się otwierają, w progu staje następca · »Greg Abel« CIĘCIE: następca wchodzi, Warren podaje mu klucze; podpis
+    „Greg Abel” · GAG po kwestii: Warren odwraca się do biurka i zabiera tylko butelkę coli i jedną czekoladkę."""
+    k = "przekazanie"
+    t_ny, t_nf, t_ha, t_gr = sl(k, "new"), sl(k, "ninety"), sl(k, "handed"), sl(k, "greg")
+    t_g = po_kw(k, 0.0)
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / t_nf)) ** 2  # noqa: E731  od 1. klatki kamera dojeżdża do okna i biurka
+    plany(st, t, k, (None, lambda t_: 640 + 70 * jazda(t_), lambda t_: 420 + 10 * jazda(t_), lambda t_: 1.1 + 0.2 * jazda(t_)),
+          ("ninety", *KAM_PK_B), ("greg", *KAM_PK_C))
+    t_drzwi = t_ha + 0.02
+    gw_sc(st, t, w, drzwi_k=ease(pr(t, t_drzwi, 0.3)), pora="zima")
+    pk_konfetti(st, t, t_ny + 0.02)
+    gw_ticker(st, t, 0.0)
+    podpis(w, t, "1.01.2026", 250, 118, t_ny - 0.05, 1.6)
+    podpis(w, t, "Greg Abel", PK_G_X, 292, t_gr + 0.05, 3.0)
+    # Warren: siedzi zwrócony do okna · »ninety-five« wstaje, obraca się w lewo, krok do kołka, płaszcz w tylnej dłoni ·
+    # »handed« przednia dłoń do górnej szuflady i z kluczami w górę · idzie do lewego końca biurka · »Greg« podaje klucze ·
+    # gag: obraca się do biurka, bierze colę i jedną czekoladkę
+    t_wst = t_nf + 0.04
+    t_krok, t_siega, t_zdejm = t_nf + 0.3, t_nf + 0.56, t_nf + 0.76
+    t_szu, t_klucze = t_ha + 0.02, t_ha + 0.3
+    t_idzie, t_dochodzi = t_ha + 0.62, t_gr - 0.2
+    t_daje, t_bierze_g = t_gr + 0.05, t_gr + 0.3
+    t_cola, t_pral = t_g, t_g + 0.14
+    szuflada = ease(pr(t, t_szu, 0.1)) * (1 - ease(pr(t, t_klucze + 0.1, 0.12)))
+    pk_biurko(st, t, szuflada=szuflada, cola=t < t_cola + 0.12, pralinka=t < t_pral + 0.12,
+              fotel_sy=1 + 0.03 * _bump(t, t_wst + 0.22, 0.12))
+    u = K.uk(st, t)
+    u.put("kołek", J.kolek_scienny(), PK_KOLEK[0], PK_KOLEK[1], P_GW + 0.001, "dekoracja", w=34, anchor=(0.5, 0.35), shadow=(1, 2, 2, 0.3))
+    if t < t_zdejm:
+        u.put("płaszcz na kołku", J.plaszcz_wb(), *PK_GALKA, P_GW + 0.0015, "rzecz", h=PK_PLASZCZ_H, anchor=J.PLASZCZ_CHWYT,
+              rot=1.5 * math.sin(t * 1.3), shadow=(3, 4, 6, 0.3))
+    if t < t_wst + 0.2:
+        flip, x = 1, GW_FOTEL_X
+    elif t < t_g - 0.06:
+        flip = -1 if t >= t_wst + 0.24 else 1
+        x = lerp(GW_FOTEL_X, PK_W_STOI, ease(pr(t, t_krok, 0.28)))
+        x = lerp(x, PK_W_ODDAJE, ease(pr(t, t_idzie, t_dochodzi - t_idzie)))
+    else:
+        flip, x = 1, PK_W_ODDAJE + 10 * ease(pr(t, t_g - 0.06, 0.12))
+    idzie = 0 < pr(t, t_krok, 0.28) < 1 or 0 < pr(t, t_idzie, t_dochodzi - t_idzie) < 1
+    siega = ease(pr(t, t_siega, t_zdejm - t_siega))
+    dip = _plateau(t, t_szu + 0.02, t_klucze - t_szu - 0.02, 0.12)
+    podaje = ease(pr(t, t_daje - 0.1, 0.2)) * (1 - ease(pr(t, t_bierze_g + 0.05, 0.25)))
+    do_coli = _plateau(t, t_cola - 0.04, 0.12, 0.06)
+    do_pral = _plateau(t, t_pral - 0.02, 0.12, 0.06)
+    pokaz = ease(pr(t, t_pral + 0.14, 0.14))
+    plaszcz = t >= t_zdejm
+    klucze_w = t_klucze <= t < t_bierze_g
+
+    def w_przod(s_):
+        if t < t_wst + 0.2:
+            return w_zasiegu(s_, (s_["x"] + 70, GW_BLAT_Y - 6))
+        sp = (s_["x"] + 30 * s_["flip"], s_["yy"] - 186)  # dłoń przed piersią (nad blatem)
+        if dip > 0:
+            c = (PK_SZUFLADA[0] + 8, GW_BLAT_Y + 26)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], dip), lerp(sp[1], c[1], dip)))
+        if podaje > 0:
+            c = (PK_W_ODDAJE - 52, 512)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], podaje), lerp(sp[1], c[1], podaje)))
+        if do_coli > 0:
+            c = (PK_COLA_X, GW_BLAT_Y - 26)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], do_coli), lerp(sp[1], c[1], do_coli)))
+        if do_pral > 0:
+            c = (PK_PRALINKA[0] - 6, PK_PRALINKA[1] - 26)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], do_pral), lerp(sp[1], c[1], do_pral)))
+        if t >= t_cola:  # cola z czekoladką uniesione przed sobą
+            return w_zasiegu(s_, (s_["x"] + 40, s_["yy"] - 196 - 22 * pokaz))
+        if idzie:
+            return w_zasiegu(s_, (s_["x"] + (30 + 8 * math.sin(t * 9)) * s_["flip"], s_["yy"] - 182))
+        return sp
+
+    def w_tyl(s_):
+        if t < t_wst + 0.2:
+            return w_zasiegu(s_, (s_["x"] + 44, GW_BLAT_Y - 4), "tyl")
+        bx, by = s_["bark_tyl"]
+        sp = (s_["x"] + 6 * s_["flip"], s_["yy"] - 120)  # dłoń przy boku
+        ramie = nie_przy_barku(s_, (bx - 16 * s_["flip"], by - 20), "tyl")  # płaszcz przerzucony przez ramię: dłoń na barku
+        if t < t_zdejm:
+            c = (PK_GALKA[0] + 2, PK_GALKA[1] + 4)
+            return w_zasiegu(s_, (lerp(sp[0], c[0], siega), lerp(sp[1], c[1], siega)), "tyl")
+        g = ease(pr(t, t_zdejm, 0.22))
+        c = (PK_GALKA[0] + 2, PK_GALKA[1] + 4)
+        return w_zasiegu(s_, (lerp(c[0], ramie[0], g), lerp(c[1], ramie[1], g)), "tyl")
+    if t < t_wst + 0.2:
+        sw = rb_warren(st, t, flip=1, przod=w_przod, tyl=w_tyl, lift=14 * ease(pr(t, t_wst, 0.2)), lean=10 * _bump(t, t_wst + 0.08, 0.14))
+    else:
+        sw = rb_warren(st, t, flip=flip, stoi=True, x=x, hop=5 * idzie, przod=w_przod, tyl=w_tyl)
+    mrug(st, sw, t, 0.5)
+    mrug(st, sw, t, 2.6)
+    mrug(st, sw, t, t_gr + 0.6)
+    if t_ny + 0.25 <= t < t_nf:
+        usmiech_krzywy(st, sw, ease(pr(t, t_ny + 0.25, 0.2)))
+    if t >= t_pral + 0.18:
+        usmiech_krzywy(st, sw, ease(pr(t, t_pral + 0.18, 0.12)))
+    if plaszcz:
+        rzecz(st, t, "płaszcz", J.plaszcz_wb(), sw, PK_PLASZCZ_H, chwyt=J.PLASZCZ_CHWYT, reka="tyl", z=-0.004)
+    if klucze_w:
+        rzecz(st, t, "klucze", J.klucze58(), sw, PK_KLUCZE_H, chwyt=(0.28, 0.27), rot=6 * math.sin(t * 11))
+    if t >= t_cola + 0.12:
+        rzecz(st, t, "cola", J.butelka(True), sw, 46, chwyt=(0.5, 0.6))
+    if t >= t_pral + 0.12 and sw is not None:  # czekoladka przyciśnięta kciukiem do butelki
+        hx, hy = sw["przod"]["dlon"]
+        u.put("czekoladka", J.pralinka(True), hx + 8 * sw["flip"], hy - 22, P_GW_ZA + 0.002, "rzecz", w=16, anchor=(0.5, 1.0),
+              shadow=(1, 2, 2, 0.3))
+    # Greg Abel: »handed« po otwarciu drzwi wchodzi z korytarza w próg · krok za próg, w pokój · »Greg« bierze klucze
+    t_gw, t_gs = t_drzwi + 0.2, t_drzwi + 0.75
+    t_gwej, t_gjest = t_idzie + 0.2, t_gr - 0.12
+    if t >= t_gw:
+        dlon_g = ease(pr(t, t_daje, 0.25)) * (1 - ease(pr(t, t_bierze_g + 0.1, 0.3)))
+
+        def g_przod(s_):
+            sp = (s_["x"] + 20, s_["yy"] - 122)
+            if t >= t_bierze_g + 0.1:  # klucze przed sobą: przygląda się im
+                sp = (s_["x"] + 36, s_["yy"] - 190)
+            if dlon_g > 0:
+                c = (PK_W_ODDAJE - 46, 516)
+                return w_zasiegu(s_, (lerp(sp[0], c[0], dlon_g), lerp(sp[1], c[1], dlon_g)))
+            return sp
+        if t < t_gwej:
+            f = pr(t, t_gw, t_gs - t_gw)
+            sg = K.lalka(st, t, "Greg Abel", "wb_abel", lerp(20, PK_G_PROG, 1 - (1 - f) ** 1.4), PK_G_H, rzad=rzad(st, t, "próg gabinetu", P_GW_PROG),
+                         flip=1, wejscie=False, hop=6 * (f < 1), przod=g_przod, tyl=10)
+        else:
+            x0_, y0_, h0_ = _na_lalki_h(KAM_PK_B, PK_G_PROG, STOPY, PK_G_H, P_GW_PROG)
+            f = pr(t, t_gwej, t_gjest - t_gwej)
+            sg = K.lalka(st, t, "Greg Abel", "wb_abel", lerp(x0_, PK_G_X, 1 - (1 - f) ** 1.3), PK_G_H * lerp(h0_ / PK_G_H, 1.0, f),
+                         y=lerp(y0_, STOPY, f), flip=1, wejscie=False, hop=6 * (f < 1), przod=g_przod, tyl=10)
+        mrug(st, sg, t, t_gs + 0.3)
+        if t >= t_bierze_g:
+            rzecz(st, t, "klucze", J.klucze58(), sg, PK_KLUCZE_H, chwyt=(0.28, 0.27), rot=8 * math.sin(t * 9) * (1 - pr(t, t_bierze_g, 0.8)))
+        if t >= t_bierze_g + 0.2:
+            usmiech_krzywy(st, sg, ease(pr(t, t_bierze_g + 0.2, 0.2)))
+    koniec(st, w, t)

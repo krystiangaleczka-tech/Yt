@@ -12599,3 +12599,53 @@ LALKI.update({
                          gora=(46, 88, 70), dol=(78, 74, 70), koszula=(226, 220, 204), krawat=None, buty=(40, 34, 30), szer=1.1,
                          ziarno="tragarz06"),
 })
+
+
+# ---------- akt IV: gabinet 1.01.2026 (przekazanie) ----------
+# Ten sam gabinet co w 1988 i 2006: Nowy Rok, za oknem zima i noworoczne konfetti nad miastem. Na ścianie za fotelem
+# mosiężny kołek z płaszczem Warrena (grafitowy — odcina się od szałwiowej tapety). Następca w drzwiach: Greg Abel.
+LALKI.update({
+    # Greg Abel (1.01.2026, 63 lata): krótkie siwe włosy, bez okularów, granatowy garnitur, jasnoniebieska koszula,
+    # bordowy krawat — wyższy od Warrena, wyprostowany
+    "wb_abel": dict(fryzura="krotkie", wlosy=(168, 164, 158), skronie=(196, 192, 186), siwe=True, brwi=(120, 112, 104), stroj="garnitur",
+                    gora=(40, 52, 82), dol=(40, 52, 82), koszula=(212, 226, 242), krawat=(128, 38, 52), buty=(28, 24, 22), szer=1.0,
+                    ziarno="abel"),
+})
+
+
+@lru_cache(None)
+def kolek_scienny():
+    """Mosiężny kołek na płaszcz (34 × 40): okrągła drewniana podkładka na ścianie, wygięty haczyk z gałką."""
+    w, h = 34, 40
+    parts = [(ell(17, 14, 14, 12), (150, 104, 62), dict(edge=2)), (_band((17, 14), (24, 34), 6), MOSIADZ, dict(edge=1)),
+             (ell(25, 34, 5, 5), _shade(MOSIADZ, 1.15), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2161), "kolek-scienny", rim=1, clean=False, pad=0, crop=False)
+
+
+PLASZCZ_WB = (110, 240)  # płaszcz Warrena: szerokość, wysokość arkusza; wieszaczek u góry w (55, 6)
+
+
+@lru_cache(None)
+def plaszcz_wb():
+    """Grafitowy płaszcz Warrena wiszący za wieszaczek (110 × 240): kołnierz, ramiona, rękawy wzdłuż boków, guziki."""
+    w, h = PLASZCZ_WB
+    c = (64, 64, 72)
+    parts = [(poly([(36, 14), (74, 14), (104, 46), (100, h - 6), (10, h - 6), (6, 46)]), c, dict(edge=2, shade=0.14)),
+             (poly([(6, 46), (22, 40), (26, h - 40), (8, h - 36)]), _shade(c, 0.85), dict(edge=1)),
+             (poly([(104, 46), (88, 40), (84, h - 40), (102, h - 36)]), _shade(c, 0.85), dict(edge=1)),
+             (poly([(36, 14), (55, 52), (74, 14), (66, 10), (55, 34), (44, 10)]), _shade(c, 1.25), dict(edge=1)),
+             (_band((55, 2), (55, 14), 3), (40, 40, 44))]
+    for y in (78, 118, 158):
+        parts.append((ell(60, y, 4, 4), (30, 30, 34), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=2163), "plaszcz-wb", rim=2, clean=False, pad=0, crop=False)
+
+
+PLASZCZ_CHWYT = (0.5, 6 / 240)
+KONFETTI_KOL = ((214, 52, 60), (236, 196, 62), (60, 140, 214), (74, 170, 96), (236, 236, 228), (200, 90, 170))
+
+
+@lru_cache(None)
+def konfetti(v=0):
+    """Listek konfetti (14 × 9) w jednym z kolorów KONFETTI_KOL."""
+    return Sprite(stack(14, 9, [(rect(1, 1, 13, 8), KONFETTI_KOL[v % len(KONFETTI_KOL)], dict(kind="gladki", edge=0))], seed=2165 + v),
+                  f"konfetti-{v}", rim=0, clean=False, pad=0, crop=False)
