@@ -17,6 +17,7 @@ MANIFEST = [
     ("rytm", "Rytm i tempo ujęć", "docs/podrecznik/03_RYTM.md"),
     ("kadr", "Wytyczne ujęć: jak budujemy kadr i czego nie wolno", "docs/WYTYCZNE_UJEC.md"),
     ("animacja", "Animacja rysowana kodem", "docs/podrecznik/04_ANIMACJA_KODEM.md"),
+    ("szybka-pracownia", "Szybka pracownia: ta sama jakość w połowie czasu", "docs/podrecznik/15_SZYBKA_PRACOWNIA.md"),
     ("lektor", "Lektor: głos jak z wyciszonego studia", "docs/podrecznik/07_LEKTOR.md"),
     ("dzwiek", "Dźwięk: muzyka, efekty i głosy", "docs/podrecznik/08_DZWIEK.md"),
     ("humor", "Humor i gagi: groteska w teatrze papierowym", "docs/podrecznik/09_HUMOR.md"),

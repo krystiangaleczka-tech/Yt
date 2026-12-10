@@ -71,6 +71,13 @@ POWIERZCHNIE = {"blat_diner": {"blat": (0, 420, 17)}, "biurko_mahon": {"blat": (
                 "podium_targi": {"blat": (0, 380, 15)}, "stolik_sypialnia": {"blat": (0, 420, 15)},
                 "stol_openai": {"blat": (0, 520, 15)}}
 
+# strefy bezpieczne kadru 1280 × 720 (Wytyczne 1.36): tekst 64 px od boków, 48 px od góry, dół najwyżej y = 576;
+# rekwizyt z kwestii cały w kadrze z marginesem 32 px; twarz = prostokąt głowy + 12 px bez napisów i rzeczy z bliższego planu
+STREFA_TEKSTU = (64, 48, 1280 - 64, 576)
+MARGINES_REKWIZYTU = 32
+MARGINES_TWARZY = 12
+GLOWA_UV = (104, 200, 52, 196)  # prostokąt twarzy i włosów na arkuszu korpusu (u od, u do, v od, v do)
+
 LOKIEC_V = 120  # staw łokciowy na arkuszu ramienia (bark v = 26, dłoń v = 232): ramię 94, przedramię 112
 R_DLONI = 19  # promień dłoni na arkuszu ramienia (elipsa 15 × 19 wokół (56, 230))
 
@@ -376,6 +383,15 @@ class Uklad:
     def put(self, nazwa, spr, x, y, p, rodzaj="dekoracja", **kw):
         with self.obiekt(nazwa, rodzaj, p=p):
             self.st.put(spr, x, y, p, **kw)
+
+    def tekst(self, nazwa, p, gotowy=True):
+        """Napis na tabliczce, zawieszce albo kartce przed sceną (nie napis na dekoracji). Gotowy (stoi na miejscu) —
+        kontrola „tekst w strefie”; w trakcie zjazdu i odjazdu tylko znak (wjeżdża zza kadru)."""
+        return self.obiekt(nazwa, "tekst" if gotowy else "znak", p=p)
+
+    def w_kadrze(self, nazwa, opis=None):
+        """Rekwizyt, o którym mówi lektor: w tej klatce cały w kadrze z marginesem 32 px (wołać w oknie jego słowa)."""
+        self.kontrole.append(("w_kadrze", opis or f"{nazwa}: rekwizyt z kwestii w kadrze", (nazwa,)))
 
     # ---- meble i rzeczy ----
     def mebel(self, nazwa, key, x, h, rzad="przod", k=1.0, seed=130, y=708, wob=0.0, glebia=0.0):
@@ -741,6 +757,49 @@ def kontrola(st):
             wid = idb == kod.get(n, -9)
             v = int(wid[int(math.ceil(sy + 1.5)):].sum())
             wyn.append((opis, v == 0, f"{v} px pod brzegiem"))
+        elif rodzaj == "w_kadrze":
+            (n,) = d
+            m = pelne.get(n)
+            if m is None:
+                wyn.append((opis, False, "nie ma w kadrze"))
+                continue
+            ys, xs = np.nonzero(m)
+            q = papier.Q
+            v = min(xs.min() / q, ys.min() / q, W_ / q - (xs.max() + 1) / q, H_ / q - (ys.max() + 1) / q)
+            wyn.append((opis, v >= MARGINES_REKWIZYTU - 0.5, f"margines {v:.0f} px"))
+        elif rodzaj == "twarz":
+            n, geo, cu, kk, pl = d
+            q = papier.Q
+            u0, u1, v0, v1 = GLOWA_UV
+            pts = [_ekran(st, *geo(cu + (uu - 150) * kk, vv), pl) for uu in (u0, u1) for vv in (v0, v1)]
+            mg = MARGINES_TWARZY * q
+            x0 = int(max(0, min(x for x, _ in pts) - mg))
+            x1 = int(min(W_, max(x for x, _ in pts) + mg))
+            y0 = int(max(0, min(y for _, y in pts) - mg))
+            y1 = int(min(H_, max(y for _, y in pts) + mg))
+            if x1 - x0 < 4 or y1 - y0 < 4:
+                pomin(opis, "głowa poza kadrem")
+                continue
+            zaslony = [kod[o] for o, dd in u.obiekty.items() if o in kod and o != n and (
+                dd.get("rodzaj") == "tekst" or (dd.get("rodzaj") in ("rzecz", "mebel", "dekoracja")
+                                                 and dd.get("p", -1.0) > pl + 0.004))]
+            okno = idb[y0:y1, x0:x1]
+            v = float(np.isin(okno, zaslony).mean()) if zaslony else 0.0
+            wyn.append((opis, v <= 0.005, f"{v:.1%} zasłonięte"))
+    # napisy przed sceną w strefie bezpiecznej (bez kontroli dopisywanej w ujęciu: każdy obiekt rodzaju „tekst”)
+    q = papier.Q
+    for n, dd in u.obiekty.items():
+        if dd.get("rodzaj") != "tekst":
+            continue
+        opis = f"{n}: tekst w strefie"
+        m = pelne.get(n)
+        if m is None:
+            pomin(opis, "napisu nie ma w kadrze")
+            continue
+        ys, xs = np.nonzero(m)
+        a0, b0, a1, b1 = STREFA_TEKSTU
+        v = max(a0 - xs.min() / q, b0 - ys.min() / q, (xs.max() + 1) / q - a1, (ys.max() + 1) / q - b1, 0.0)
+        wyn.append((opis, v <= 1.0, f"{v:.0f} px poza strefą" if v > 1.0 else "w strefie"))
     return wyn, idb, pelne, kod, widac
 
 

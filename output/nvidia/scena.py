@@ -116,18 +116,31 @@ def _plama(st, x0, y0, x1, y1, p, kolor=(64, 46, 34), alpha=1.0):
 
 # ─── PAPIEROWE POMOCNIKI NARRACJI I ZNAKÓW (Z0.tag() + Z0.hang(), mrug, gwiazdki, deszcz kartek) ───
 
-def _w_kadrze(st, x, y, p, szer, wys=46, m=40):
-    """Pilnuje, żeby tabliczka na nitce zawsze zmieściła się w kadrze nawet przy najeździe kamery."""
+def _w_kadrze(st, x, y, p, szer, wys=46, m=6):
+    """Tabliczka na nitce w strefie bezpiecznej (Wytyczne 1.36): 64 px od boków, 48 px od góry, dół najwyżej y = 576,
+    także przy najeździe kamery. (x, y) — środek górnej krawędzi; m — zapas na kołysanie."""
     for _ in range(3):
         sx, sy = st.cam.screen(x, y, p)
         kx = (st.cam.screen(x + 1, y, p)[0] - sx) or 1.0
         ky = (st.cam.screen(x, y + 1, p)[1] - sy) or 1.0
-        hw = max(40.0, szer * kx / 2) + m
-        hh = max(24.0, wys * ky) + m
-        dx = clamp(sx, hw, W - hw) - sx
-        dy = clamp(sy, m + 16, H - hh - 40) - sy
+        hw = szer * kx / 2 + m
+        hh = wys * ky + m
+        dx = clamp(sx, 64 + hw, W - 64 - hw) - sx
+        dy = clamp(sy, 48 + m, 576 - hh) - sy
         x, y = x + dx / kx, y + dy / ky
     return x, y
+
+
+def zawies(st, spr, x, y, p, k, t, seed, nazwa, **kw):
+    """Z0.hang, a wycinek (bez nitki) należy w układzie do napisu `nazwa`: po zjeździe (k ≥ 0,98) to „tekst” i kontrola
+    pilnuje strefy bezpiecznej; w trakcie zjazdu — znak wjeżdżający zza kadru."""
+    if k <= 0:
+        return
+    Z0.hang(st, spr, x, y, p, k, t, seed, **kw)
+    u = getattr(st, "uklad", None)
+    if u is not None and u.st is st and st.items:
+        u.wl[len(st.items) - 1] = nazwa
+        u.obiekty.setdefault(nazwa, {}).update(rodzaj="tekst" if k >= 0.98 else "znak", p=p)
 
 
 @lru_cache(None)
@@ -167,7 +180,8 @@ def zawieszka_czas(st, t, tekst, t0=0.0, trwanie=2.8, x=280, y=92):
     spr = Z0.tag(tekst, 34)
     p = P.rekwizyty + 0.02
     x_, y_ = _w_kadrze(st, x, y, p, spr.w * 46 / spr.h, wys=46)
-    Z0.hang(st, spr, x_, y_, p, k, t, 90 + len(tekst), drop=420, sway=1.5, h=46, shadow=(4, 6, 6, 0.4), blur=0)
+    zawies(st, spr, x_, y_, p, k, t, 90 + len(tekst), f"zawieszka „{tekst}”", drop=420, sway=1.5, h=46,
+           shadow=(4, 6, 6, 0.4), blur=0)
 
 
 def podpis(st, t, tekst, x, y, t0=0.4, trwanie=2.4):
@@ -186,7 +200,8 @@ def okrzyk(st, t, tekst, x, y, t0, trwanie=1.6, styl="czerwony"):
     spr = _tag_czerwony(tekst) if styl == "czerwony" else (_tag_zielony(tekst) if styl == "zielony" else Z0.tag(tekst, 36))
     p = P.rekwizyty + 0.025
     x_, y_ = _w_kadrze(st, x, y, p, spr.w * 48 / spr.h, wys=48)
-    Z0.hang(st, spr, x_, y_, p, k, t, 140 + len(tekst), drop=360, sway=1.8, h=48, shadow=(4, 6, 6, 0.45), blur=0)
+    zawies(st, spr, x_, y_, p, k, t, 140 + len(tekst), f"okrzyk „{tekst}”", drop=360, sway=1.8, h=48,
+           shadow=(4, 6, 6, 0.45), blur=0)
 
 
 def tabliczka_akcent(st, tekst, x, y, styl="zielony", h=56, rot=0.0, p=None, z=0.35):
