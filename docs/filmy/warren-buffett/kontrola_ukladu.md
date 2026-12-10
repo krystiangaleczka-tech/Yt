@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 56, błędów razem: 0.
+Ujęć: 57, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -666,3 +666,12 @@ Ujęć: 56, błędów razem: 0.
 | książeczka czekowa: w dłoni | 0 / 66 | 0 |  |
 | czek (Warren): w dłoni | 0 / 10 | 0 |  |
 | czek: w dłoni | 0 / 33 | 0 |  |
+
+
+# d04_01 geico96 — 189 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| miotła: w dłoni | 0 / 189 | 0 |  |
+| woźny: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
+| woźny: dłoń (tylna) sięga celu | 0 / 26 | 0 |  |

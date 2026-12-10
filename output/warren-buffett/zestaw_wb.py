@@ -12196,3 +12196,77 @@ LALKI.update({
     "wb_wnuk89b": dict(fryzura="zaczesane", wlosy=(120, 86, 54), okulary=True, stroj="garnitur", gora=(130, 130, 136), dol=(130, 130, 136),
                        koszula=(226, 232, 244), krawat=(46, 96, 70), krawat_szeroki=(46, 96, 70), buty=(50, 36, 28), szer=0.98, ziarno="wnuk89b"),
 })
+
+
+# ---------- akt IV: drzwi GEICO latem 1996 (geico96) ----------
+FLAGA = (150, 96)
+FLAGA_FAZY = 8
+
+
+@lru_cache(None)
+def flaga_wb(v=0, faza=0):
+    """Flaga na wietrze (150 × 96, drzewce z lewej): v 0 — pasy czerwono-białe i granatowy kanton z białymi kropkami,
+    v 1 — granatowa z białą gwiazdą. Faza 0..FLAGA_FAZY−1 — klatka falowania (fala biegnie od drzewca, amplituda rośnie ku
+    swobodnemu końcowi; jaśniejsze i ciemniejsze pasy fałd)."""
+    w, h = FLAGA
+    m = 14  # zapas na falę
+    base = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(base)
+    if v == 0:
+        for i in range(13):
+            d.rectangle([0, i * h / 13, w, (i + 1) * h / 13], fill=(188, 40, 48, 255) if i % 2 == 0 else (246, 242, 234, 255))
+        d.rectangle([0, 0, w * 0.42, h * 7 / 13], fill=(40, 52, 108, 255))
+        for r_ in range(4):
+            for c_ in range(5):
+                d.ellipse([8 + c_ * 11 - 2, 7 + r_ * 11 - 2, 8 + c_ * 11 + 2, 7 + r_ * 11 + 2], fill=(246, 242, 234, 255))
+    else:
+        d.rectangle([0, 0, w, h], fill=(40, 60, 120, 255))
+        cx, cy, R = w * 0.5, h * 0.5, 26
+        pts = [(cx + (R if k % 2 == 0 else R * 0.42) * math.sin(math.pi * k / 5), cy - (R if k % 2 == 0 else R * 0.42) * math.cos(math.pi * k / 5)) for k in range(10)]
+        d.polygon(pts, fill=(246, 242, 234, 255))
+    a = np.asarray(base).astype(np.float32)
+    out = np.zeros((h + 2 * m, w, 4), np.float32)
+    ph = 2 * math.pi * faza / FLAGA_FAZY
+    for x in range(w):
+        f = x / w
+        dy = 9 * f * math.sin(2 * math.pi * f * 1.3 - ph)
+        sh = 1 + 0.16 * math.cos(2 * math.pi * f * 1.3 - ph)
+        y0 = int(round(m + dy))
+        col = a[:, x].copy()
+        col[:, :3] = np.clip(col[:, :3] * sh, 0, 255)
+        out[y0:y0 + h, x] = col
+    im = Image.fromarray(out.astype(np.uint8), "RGBA")
+    return Sprite(im, f"flaga-{v}-{faza}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def drzewce():
+    """Drzewce flagi (8 × 200) z mosiężną gałką."""
+    im = stack(12, 212, [(rect(2, 10, 10, 212), (176, 140, 70), dict(edge=1)), (ell(6, 7, 6, 6), MOSIADZ)], seed=2010)
+    return Sprite(im, "drzewce", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def dywan_pas():
+    """Rozwinięty czerwony dywan (600 × 26): czerwień ze złotymi brzegami, lekki meszek."""
+    w, h = 600, 26
+    parts = [(rect(0, 0, w, h), (172, 30, 40), dict(edge=1, shade=0.08)), (rect(0, 2, w, 5), (214, 170, 80)), (rect(0, h - 5, w, h - 2), (214, 170, 80))]
+    return Sprite(stack(w, h, parts, seed=2011), "dywan-pas", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def dywan_rolka():
+    """Zwinięty dywan od czoła (80 × 80): czerwona spirala ze złotym brzegiem."""
+    w = 80
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([2, 2, w - 2, w - 2], fill=(162, 28, 38, 255), outline=(214, 170, 80, 255), width=3)
+    pts = [(w / 2 + (4 + 34 * k / 120) * math.cos(k * 0.42), w / 2 + (4 + 34 * k / 120) * math.sin(k * 0.42)) for k in range(120)]
+    d.line(pts, fill=(110, 16, 24, 255), width=2)
+    return Sprite(im, "dywan-rolka", rim=1, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # GEICO 1996: ten sam woźny 45 lat później — siwe włosy i wąs, ten sam uniform i czapka
+    "wb_wozny96": dict(LALKI["wb_wozny"], wlosy=(226, 224, 218), siwe=True, ziarno="wozny96"),
+})

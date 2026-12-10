@@ -2122,3 +2122,116 @@ def s_kupil_tez(st, w, t, T):
 def J_kier(cx, y):
     """Rączka kierownicy wózka pani B przodem w lewo (cx — środek wózka, y — podłoga pod kołami)."""
     return fm_wozek_pkt(*J.FM_WOZ_KIER, cx, y, FM_WOZ_W, -1)
+
+
+# ---------------------------------------------------------------- akt IV: drzwi GEICO latem 1996 (geico96)
+# Te same drzwi co w akcie II (scena.geico_sc, pora "lato"): skrzydło otwarte na oścież, nad portalem dwie flagi na drzewcach.
+# Zwinięty czerwony dywan leży od 1. klatki na rampie pod progiem; woźny wychodzi z holu w otwór drzwi (rząd holu, jak
+# w „wozny”), trąca rolkę miotłą, a ta toczy się sama do stóp Warrena i zostawia za sobą dywan. Dywan i rolka leżą na
+# rampie (przód sceny), bo ziemi przed fasadą rampa nie odsłania.
+from scena import GEICO_X0, P_GEICO, P_GEICO_IN, geico_otwor, geico_sc  # noqa: E402,F401
+from ujecia_a import _plan_na_plan, _skala  # noqa: E402,F401
+
+LATO = (1.04, 1.0, 0.93)  # ciepłe światło letniego przedpołudnia
+G96_FLAGI = ((640, 0), (884, 1))  # drzewce na gzymsie portalu: (x, wariant flagi); flagi łopoczą w prawo
+G96_GZYMS = 222  # górna krawędź obramienia portalu (tu stoją drzewca)
+G96_DRZEWCE_H = 150
+G96_FLAGA_H = 64  # wysokość płachty flagi
+KAM96_B = (690, 410, 1.4)  # »GEICO«: szyld i drzwi, z lewej wchodzi Warren
+KAM96_C = (650, 470, 1.3)  # »that«: Warren przed progiem, woźny w drzwiach, dywan na rampie (rampa wyraźnie w kadrze)
+G96_W_X = 590  # tu staje Warren (zwrócony w prawo, pod lewym skrajem szyldu; latarnia za plecami, nie za głową)
+G96_WOZNY_X = 800  # woźny w otworze drzwi (rząd holu, zwrócony w lewo), cały w otworze
+G96_WOZNY_ZA = 1060  # do wyjścia woźny czeka w holu za ścianą (niewidoczny)
+G96_ROLKA = (712, 76, 30, 440)  # rolka: x startu (środek), średnica zwinięta, średnica na końcu, x końca (za Warrenem)
+G96_DYWAN_Y = RAMPA_Y + 2  # górny brzeg dywanu na rampie
+G96_DYWAN_H = 30
+G96_MIOTLA_H = 240
+
+
+def flagi96(st, t):
+    """Dwie flagi na drzewcach na gzymsie portalu GEICO; płachty łopoczą (fazy falowania co ok. 0,11 s)."""
+    for i, (x, v) in enumerate(G96_FLAGI):
+        st.put(J.drzewce(), x, G96_GZYMS, P_GEICO + 0.001, h=G96_DRZEWCE_H, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+        faza = int(t * 9 + 3 * i) % J.FLAGA_FAZY
+        hf = G96_FLAGA_H * (J.FLAGA[1] + 28) / J.FLAGA[1]  # wycinek ma zapas 14 px na falę u góry i u dołu
+        st.put(J.flaga_wb(v, faza), x + 4, G96_GZYMS - G96_DRZEWCE_H + 10, P_GEICO + 0.0015, h=hf, anchor=(0.0, 14 / (J.FLAGA[1] + 28)),
+               shadow=(3, 4, 5, 0.3))
+
+
+def rolka96(t, t_trac):
+    """Rolka dywanu: (x środka, średnica, obrót) — leży pod progiem, po trąceniu miotłą toczy się w lewo, mija stopy
+    Warrena i zwalnia za nim: Warren stoi na czerwonym dywanie; im dalej, tym rolka cieńsza (dywan się rozwija)."""
+    x0, d0, d1, x_kon = G96_ROLKA
+    f = ease_out(pr(t, t_trac, 0.95))
+    x = lerp(x0, x_kon, f)
+    d = d1 + (d0 - d1) * math.sqrt(max(0.0, 1 - f))
+    return x, d, (x0 - x) / (math.pi * (d0 + d) / 2) * 360
+
+
+def s_geico96(st, w, t, T):
+    """AKT IV · drzwi wracają. Skok (data „1996”, przemiana dojrzały → starszy pan): od 1. klatki flagi łopoczą nad wejściem,
+    kamera jedzie wzdłuż ulicy ku fasadzie · »1996« te same drzwi co w 1951, w słońcu, otwarte na oścież; zawieszka
+    „Washington, 1996”; pod progiem leży zwinięty czerwony dywan · »GEICO« CIĘCIE: siwy Warren wchodzi z lewej pod szyld
+    i staje przed drzwiami; z holu w otwór drzwi wychodzi siwy woźny z miotłą · »that Saturday« CIĘCIE: woźny trąca rolkę
+    miotłą, rolka toczy się do stóp Warrena i rozwija przed nim czerwony dywan · GAG po kwestii: woźny staje na baczność
+    i salutuje — miotła pionowo przy boku jak karabin, dłoń przy daszku czapki; Warren kiwa mu głową."""
+    t_19, t_ge, t_th = (sl("geico96", s_) for s_ in ("1996", "geico", "that"))
+    t_g = po_kw("geico96", 0.1)
+    t_trac = t_th + 0.12  # miotła trąca rolkę
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / 4.0)) ** 2  # od 1. klatki kamera rusza wzdłuż ulicy ku fasadzie i hamuje do »GEICO«  # noqa: E731
+    plany(st, t, "geico96", (None, lambda t_: 520 + 220 * jazda(t_), lambda t_: 350 + 25 * jazda(t_), 1.0), ("geico", *KAM96_B),
+          ("that", *KAM96_C))
+    geico_sc(st, t, w, drzwi_k=1.0, pora="lato")
+    flagi96(st, t)
+    podpis(w, t, "Washington, 1996", 220, 250, t_19, t_ge - t_19 + 0.4)  # nad dachami w głębi ulicy: flagi i słońce odsłonięte
+    u = K.uk(st, t)
+    # dywan: rolka pod progiem, po trąceniu toczy się w lewo; za nią pas dywanu od progu
+    rx, rd, rrot = rolka96(t, t_trac)
+    x_prog = G96_WOZNY_X + 20  # koniec dywanu leży pod progiem, pod stopami woźnego
+    if rx < x_prog - 4:
+        u.put("dywan", J.dywan_pas(), rx, G96_DYWAN_Y, P.rampa + 0.0004, "rzecz", h=G96_DYWAN_H, anchor=(0.0, 0.0),
+              sx=(x_prog - rx) / (600 * G96_DYWAN_H / 26), shadow=(0, 2, 3, 0.3))
+    u.put("rolka dywanu", J.dywan_rolka(), rx, G96_DYWAN_Y + G96_DYWAN_H - 2 - rd / 2, P.rampa + 0.0006, "rzecz", h=rd,
+          anchor=(0.5, 0.5), rot=rrot, shadow=(2, 3, 4, 0.35))  # obrót wokół środka: rolka toczy się po dywanie
+    # Warren W5: od »GEICO« wchodzi z lewej (zza kadru poprzedniego planu) i staje przed drzwiami
+    if t >= t_ge:
+        idzie = pr(t, t_ge, 1.35)
+        x = lerp(150, G96_W_X, 1 - (1 - idzie) ** 1.4)  # start poza kadrem jadącej kamery
+        kiwa = _bump(t, t_g + 0.45, 0.2)
+        mach = 14 * math.sin(t * 9) * (idzie < 1)
+        sw = K.lalka(st, t, "Warren", "wb_warren5", x, 290, flip=1, wejscie=False, hop=7 * (idzie < 1), lean=7 * kiwa,
+                     przod=10 + mach, tyl=6 - mach)
+        if t >= t_g + 0.3:
+            usmiech_krzywy(st, sw, ease(pr(t, t_g + 0.3, 0.2)))
+    # woźny: do »that« czeka w holu za ścianą, przy końcu »GEICO« wychodzi w otwór drzwi
+    wx = lerp(G96_WOZNY_ZA, G96_WOZNY_X, ease(pr(t, t_th - 0.85, 0.7)))
+    salut = ease(pr(t, t_g, 0.18))
+    rz = rzad(st, t, "hol GEICO", P_GEICO_IN)
+    # kontakt miotły z rolką (wierzch rolki od strony woźnego) — punkt na ekranie przeniesiony na rząd holu
+    ox, oy = _plan_na_plan(st.cam, rx + rd * 0.35, G96_DYWAN_Y + G96_DYWAN_H - 2 - rd * 0.8, P.rampa + 0.0006, P_GEICO_IN)
+    trac = _bump(t, t_trac, 0.12)
+    miotla_na_rolce = t_th - 0.15 <= t < t_trac + 0.12 and salut <= 0  # witki na rolce: przyłożenie i trącenie
+
+    def przod(s_):
+        if salut > 0:  # baczność: dłoń z miotłą przy boku, na wysokości bioder
+            return w_zasiegu(s_, (s_["x"] - 20, s_["yy"] - 120))
+        if not miotla_na_rolce:
+            return 10
+        return w_zasiegu(s_, (ox + 70 + 16 * (1 - trac), oy - 80))  # dłoń nad rolką, przy trąceniu pchnięcie w lewo
+
+    def tyl(s_):
+        if salut > 0:  # salut: dłoń przy daszku czapki
+            return w_zasiegu(s_, s_["punkt"](lerp(150, 182, salut), lerp(160, 104, salut)), reka="tyl")
+        return 8
+    g = K.lalka(st, t, "woźny", "wb_wozny96", wx, 300, rzad=rz, flip=-1, wejscie=False, hop=6 * (0 < pr(t, t_th - 0.85, 0.7) < 1),
+                lean=-5 * trac + 2 * salut, przod=przod, tyl=tyl)
+    if g:
+        hx, hy = g["przod"]["dlon"]
+        if not miotla_na_rolce:  # miotła pionowo (niesiona, po trąceniu opuszczona, w salucie przy nodze jak karabin)
+            rzecz(st, t, "miotła", J.miotla(), g, G96_MIOTLA_H, chwyt=(0.5, 0.42))
+        else:  # miotła skośnie: witki na wierzchu rolki, póki rolka jest blisko
+            dx, dy = ox - hx, oy - hy
+            dl = max(40.0, math.hypot(dx, dy))
+            kat = math.degrees(math.atan2(-dx, dy))  # od pionu, witki w lewo
+            rzecz(st, t, "miotła", J.miotla(), g, G96_MIOTLA_H, chwyt=(0.5, clamp(1 - dl / G96_MIOTLA_H, 0.15, 0.7)), rot=kat * g["flip"])
+    koniec(st, w, t, extra=LATO)
