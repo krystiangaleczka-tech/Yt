@@ -454,11 +454,18 @@ def generuj():
         elif k in ("email_ai", "dally_cytat"):
             _add(buf, _whoosh(0.45, up=True), a + 0.8, gain=0.24)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + 1.4, gain=0.26)
-        elif k == "dgx_budowa":
-            t_b = min(sl("dgx_budowa", "box"), T * 0.52)
-            _add(buf, _whoosh(0.6, up=True), a + max(0.0, t_b - 0.55), gain=0.30)
-            _add(buf, _boom(0.55, 140, 34), a + t_b, gain=0.48)
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_b + 0.08, gain=0.32)
+        elif k == "dgx_budowa":  # lab16: szum szaf, silnik prasy od „squeezed”, zgniot od „servers”, łomot na „into”, złoty dzwonek na „DGX-1”
+            _add(buf, _fan(T - 0.2, f0=150.0), a + 0.1, pan=-0.3, gain=0.05)
+            t_sq, t_se, t_in, t_d = (sl("dgx_budowa", x) for x in ("squeezed", "servers", "into", "d"))
+            _add(buf, _fan(max(0.4, t_d - t_sq), f0=62.0), a + t_sq, pan=0.0, gain=0.16)
+            for z_i in range(5):
+                _add(buf, _stamp(0.15), a + t_se + 0.2 * z_i, pan=0.1, gain=0.12 + 0.02 * z_i)
+            _add(buf, _boom(0.55, 120, 34), a + t_in, gain=0.42)
+            _add(buf, _paper(0.3, seed=181), a + t_in + 0.25, pan=-0.4, gain=0.14)
+            _add(buf, _whoosh(0.5, up=True), a + t_d, gain=0.2)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_d + 0.08, gain=0.3)
+            for d_i in range(4):
+                _add(buf, _tick(0.03, 2200 + 120 * d_i), a + sl("dgx_budowa", "box") - 0.1 + 0.08 * d_i, pan=0.1, gain=0.08)
         elif k == "dgx_niesie":
             _add(buf, _stamp(0.28), a + min(2.3, T * 0.55), pan=0.1, gain=0.38)
         elif k == "dgx_ilya":
