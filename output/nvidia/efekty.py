@@ -281,14 +281,27 @@ def generuj():
             for tr_i in range(4):
                 _add(buf, _tick(0.05, 900 + 120 * tr_i), a + sl("geforce_gpu", "taking") + 0.22 * tr_i + 0.3, pan=0.1, gain=0.16)
             _add(buf, _chime((587.33, 739.99, 880.0), 0.7), a + sl("geforce_gpu", "math"), gain=0.16)
-        elif k in ("dfx_krol", "dfx_wyscig", "dfx_korona"):
-            if k == "dfx_wyscig":
-                for bx in range(4):
-                    _add(buf, _whoosh(0.32, up=True), a + bx * 0.75, pan=-0.2 + bx * 0.15, gain=0.22)
-            elif k == "dfx_korona":
-                t_70 = sl("dfx_korona", "70")
-                _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.45)
-                _add(buf, _bell(1.0, 1240.0), a + t_70 + 0.05, gain=0.24)
+        elif k == "dfx_krol":  # targi99: fanfara króla na „royalty”, stoisko NVIDII wyrasta na „3dfx”, pudełko stuka o ladę
+            _add(buf, _chime((392.0, 493.88, 587.33, 783.99), 1.1), a + sl("dfx_krol", "royalty"), pan=0.35, gain=0.22)
+            _add(buf, _whoosh(0.4, up=True), a + sl("dfx_krol", "x") - 0.3, pan=-0.45, gain=0.22)
+            _add(buf, _tick(0.06, 520), a + sl("dfx_krol", "Voodoo") + 0.1, pan=-0.3, gain=0.24)
+        elif k == "dfx_wyscig":  # pudełko stuka o wieżę i kartka kalendarza się zrywa co ~1 s; podium trzeszczy, VOODOO pęka
+            t_sh = sl("dfx_wyscig", "shipped")
+            for bx in range(3):
+                tt = t_sh + 0.95 + 1.05 * bx
+                _add(buf, _tick(0.06, 520 + 60 * bx), a + tt, pan=-0.35, gain=0.24)
+                _add(buf, _paper(0.3, seed=380 + bx), a + tt + 0.02, pan=0.0, gain=0.16)
+            _add(buf, _boom(0.35, 90, 40), a + sl("dfx_wyscig", "stumbled"), pan=0.35, gain=0.3)
+            t_cr = sl("dfx_wyscig", "cracked")
+            _add(buf, _stamp(0.2), a + t_cr, pan=0.4, gain=0.34)
+            _add(buf, _tick(0.05, 1300), a + t_cr + 0.4, pan=0.25, gain=0.2)
+        elif k == "dfx_korona":  # korona spada na ramkę umowy na „bought”; zielony akord i głuchy cios na „seventy”
+            t_b = sl("dfx_korona", "bought")
+            _add(buf, _whoosh(0.4, up=False), a + t_b + 0.15, pan=0.2, gain=0.2)
+            _add(buf, _bell(0.8, 1480.0), a + t_b + 0.65, pan=-0.1, gain=0.3)
+            t_70 = sl("dfx_korona", "seventy")
+            _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.4)
+            _add(buf, _chime((493.88, 622.25, 739.99), 0.9), a + t_70 + 0.05, gain=0.2)
         elif k in ("stanford_buck", "stanford_haki", "buck_rekrutacja", "cuda_pomysl"):
             _add(buf, _paper(0.25, seed=500 + i), a + 0.4, gain=0.16)
             if k == "cuda_pomysl":
