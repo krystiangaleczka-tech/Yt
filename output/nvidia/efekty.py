@@ -365,9 +365,18 @@ def generuj():
             t_tr = sl("cuda_brak_klienta", "traffic")
             for z_i in range(3):
                 _add(buf, _tick(0.02, 2400), a + t_tr + 0.2 + 0.5 * z_i, pan=0.55, gain=0.08)
-        elif k == "bump_dym":
-            for sp_i in range(4):
-                _add(buf, _spark(0.4, seed=600 + sp_i), a + 0.3 + sp_i * 1.1, pan=-0.35 + sp_i * 0.25, gain=0.32)
+        elif k == "bump_dym":  # kawiarnia08: stukot klawiatur, brzęczenie od „solder”, iskry z trzech laptopów na „sparked”,
+            # trzy wyłączenia na „failures” i szurnięcie krzesła klientki
+            t_sol, t_sp, t_fa = sl("bump_dym", "solder"), sl("bump_dym", "sparked"), sl("bump_dym", "failures")
+            for c_i in range(int((t_sp - 0.3) / 0.13)):
+                _add(buf, _tick(0.02, 2300 + 300 * ((c_i * 7) % 3)), a + 0.3 + 0.13 * c_i, pan=-0.6 + 0.6 * (c_i % 3), gain=0.05)
+            _add(buf, _fan(max(0.3, t_sp - t_sol), f0=180.0), a + t_sol, pan=0.0, gain=0.07)
+            for sp_i, pan_ in enumerate((-0.55, 0.05, 0.6)):
+                _add(buf, _spark(0.45, seed=600 + sp_i), a + t_sp + 0.1 * sp_i, pan=pan_, gain=0.3)
+            _add(buf, _boom(0.3, 140, 60), a + t_sp, gain=0.24)
+            for f_i, pan_ in enumerate((-0.55, 0.05, 0.6)):
+                _add(buf, _whoosh(0.3, up=False), a + t_fa + 0.08 * f_i, pan=pan_, gain=0.12)
+            _add(buf, _paper(0.3, seed=611), a + t_fa + 0.15, pan=0.05, gain=0.16)
         elif k == "bump_sec":
             t_196 = sl("bump_sec", "196")
             _add(buf, _stamp(0.35), a + t_196, gain=0.52)

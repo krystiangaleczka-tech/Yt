@@ -257,6 +257,13 @@ LALKI = {
     "naukowczyni": dict(kobieta=True, wlosy=(150, 130, 112), fryzura="fala", okulary=True, stroj="kurtka", kurtka=True,
                         gora=(236, 236, 232), dol=(70, 74, 88), koszula=(150, 60, 64), kolnierzyk=(236, 236, 232),
                         rekaw=(236, 236, 232), szer=0.96, ziarno="nauk"),
+    # klienci kawiarni z laptopami (bump_dym, lipiec 2008): student z brodą, starszy pan w kamizelce, kobieta w musztardowej sukience
+    "klient1": dict(wlosy=(60, 44, 34), fryzura="krotkie", broda=True, stroj="koszula", gora=(96, 124, 100), dol=(64, 70, 84),
+                    koszula=(96, 124, 100), krawat=None, rekaw=(96, 124, 100), szer=0.98, ziarno="kli1"),
+    "klient2": dict(wlosy=(156, 146, 136), fryzura="krotkie", okulary=True, siwe=True, stroj="kamizelka", gora=(70, 92, 140),
+                    dol=(84, 76, 66), koszula=(228, 224, 212), krawat=None, rekaw=(228, 224, 212), szer=1.02, ziarno="kli2"),
+    "klientka": dict(kobieta=True, wlosy=(46, 32, 28), fryzura="fala", stroj="sukienka", gora=(204, 152, 58), dol=(96, 74, 60),
+                     kolnierzyk=(240, 236, 226), rekaw=(204, 152, 58), szer=0.92, ziarno="klk"),
     "kelnerka": dict(kobieta=True, wlosy=(196, 148, 82), fryzura="fala", fartuch=True, stroj="sukienka",
                      gora=(192, 86, 82), dol=(174, 72, 70), kolnierzyk=(244, 240, 230), pas=(240, 232, 214),
                      rekaw=(192, 86, 82), szer=0.92, ziarno="kel"),

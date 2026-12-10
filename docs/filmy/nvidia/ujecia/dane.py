@@ -312,7 +312,7 @@ AKTY = [
         ("Podwójna katastrofa 2008", "Ciemne laboratorium 2008 (Podejście 2) i dokument SEC", [
             ("Bumpgate i krach 80%", [
                 ("bump_dym", "PP", "szarp", None,
-                 "0,0 s kawiarnia (kawowy brąz, tablica z menu kredą, okno na ulicę, zawieszka „JULY 2008”): troje klientów przy stolikach pisze na laptopach; 4,0 s na „sparked” z laptopów sypią się iskry i bucha jasny dym, klienci odskakują; 5,2 s na „failures” ekrany gasną z czerwonym X, klientka wstaje.",
+                 "0,0 s kawiarnia (kawowy brąz, czarna tablica z menu kredą, okno na letnią ulicę, miedziane lampy, zawieszka „JULY 2008”): troje klientów siedzi przy okrągłych stolikach i pisze na laptopach, z kubków unosi się para; na „solder” spody laptopów czerwienieją; 4,0 s na „sparked” z laptopów sypią się iskry i bucha dym, klienci odskakują z rękami w górze, kamera szarpie; 5,2 s na „failures” ekrany gasną z czerwonym X, klientka wstaje, student odgania dym.",
                  'Lektor EN: "In July 2008, defective solder inside laptop chips sparked mass hardware failures."'),
                 ("bump_sec", "D", "naj", None,
                  "0,0 s detal na biurku parkietu maklerskiego (w tle rozmyte czerwone ekrany): wydruk „FORM 10-Q · NVIDIA CORP.” z linijką LAPTOP REPAIRS; 4,4 s na „million” czerwony stempel −$196 MILLION uderza w papier, kamera szarpie; 5,9 s na „broken laptops” czerwony marker podkreśla LAPTOP REPAIRS.",
