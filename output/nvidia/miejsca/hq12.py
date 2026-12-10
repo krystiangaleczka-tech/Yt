@@ -13,6 +13,7 @@ MIEJSCE = "hq12"
 SZKLO = (60, 70, 380, 560)
 TABLICA = (430, 360, 790, 580)
 G_FX, G_FY, G_SZ = 0.37, 0.52, 40  # słowo GAMING na tablicy (środek jako ułamek, rozmiar)
+X_DALLY_JENSEN = 845  # Jensen po dopisaniu AI odchodzi na bok tablicy i tak stoi w dally_cytat (ciąg)
 AI_X = 668  # lewy brzeg dopisanego AI — tuż za skreślonym GAMING, na wysokości dłoni
 CZERN = (38, 40, 46)
 SZMARAGD = (0.45, 1.0, 0.55)
@@ -142,7 +143,7 @@ def s_hak_pytanie(st, w, t, T):
 
 def s_email_ai(st, w, t, T):
     """PP: Jensen unosi wydruk na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
-    na „on AI” dopisuje za nim zielone AI, cofa się i uśmiecha."""
+    na „on AI” dopisuje za nim zielone AI, odchodzi na bok tablicy i uśmiecha się."""
     t_saw, t_bet, t_ai = sl("email_ai", "saw"), sl("email_ai", "bet"), sl("email_ai", "on")
     A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18)
     scena(st, w, t)
@@ -153,7 +154,7 @@ def s_email_ai(st, w, t, T):
     pisze = A.okno(t, t_ai, t_ai + 0.6)
     _tablica_ai(st, t, skr, pisze)
     x_s0, x_s1, x_ai = g_x0 - 72, g_x1 - 72, AI_X - 46
-    ch = A.chod(t, (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.35, x_s1), (t_ai - 0.02, x_ai), (t_ai + 0.85, x_ai), (t_ai + 1.9, x_s0 - 20))
+    ch = A.chod(t, (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.35, x_s1), (t_ai - 0.02, x_ai), (t_ai + 0.85, x_ai), (t_ai + 2.0, X_DALLY_JENSEN))
     if t < t_s0 - 0.6:
         ch = dict(x=x_s0, hop=0.0, lean=0.0)
     unosi = A.ruch(A.okno(t, t_saw - 0.3, t_saw + 0.1)) * (1 - A.gladko(A.okno(t, t_bet - 0.6, t_bet - 0.3)))
@@ -195,7 +196,7 @@ def s_dally_cytat(st, w, t, T):
     jar = 0.25 * A.gladko(A.okno(t, t_pow, t_pow + 0.4)) * (0.7 + 0.3 * math.sin(t * 7)) + 0.6 * A.gladko(A.okno(t, t_cuda + 0.5, t_cuda + 0.9))
     if jar > 0:
         st.put(W.J.glow(), kx, ky - 22, p_k + 0.002, w=200, anchor=(0.5, 0.5), mode="add", alpha=jar, shadow=None, tint=SZMARAGD)
-    K.lalka(st, t, "jensen", "jensen", 845, flip=1, przod=8, tyl=8, mina=[(0.0, "neutral"), (t_cuda + 0.6, "radosc")])
+    K.lalka(st, t, "jensen", "jensen", X_DALLY_JENSEN, flip=1, przod=8, tyl=8, mina=[(0.0, "neutral"), (t_cuda + 0.6, "radosc")])
     cel = (kx + 18, ky - 8)
     reka = A.siega(cel, t, t_cuda - 0.6, t_cuda, t_cuda + 1.0, t_cuda + 1.5, kat0=8)
     obrot = A.okno(t, t_cuda, t_cuda + 0.4)
