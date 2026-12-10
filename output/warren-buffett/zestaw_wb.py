@@ -11003,3 +11003,282 @@ LALKI.update({
     "wb_klient83": dict(fryzura="krotkie", wlosy=(60, 44, 34), wasy=True, okulary_duze=True, stroj="koszula", gora=(214, 168, 96),
                         dol=(96, 70, 52), koszula=(214, 168, 96), krawat=None, buty=(50, 36, 28), szer=1.08, ziarno="klient83"),
 })
+
+
+# ---------- ring zapaśniczy — wyobrażenie z listu do akcjonariuszy, 1983 (grizzly) ----------
+# Paleta: granatowo-fioletowa hala w półmroku, ciepły snop reflektora, płótno ringu w kolorze kości, liny kremowe z czerwoną
+# górną, narożniki czerwone (lewe) i niebieskie (prawe), granatowa falbana ringu; tłum w przygaszonych barwach.
+RG_HALA_G, RG_HALA_D = (16, 18, 38), (46, 42, 82)
+RG_PLOTNO, RG_FALBANA, RG_SLUP = (228, 222, 206), (34, 46, 100), (126, 130, 140)
+RG_LINA, RG_LINA_G = (236, 230, 214), (184, 40, 46)
+RG_NAROZ_L, RG_NAROZ_P = (176, 38, 44), (40, 72, 156)
+RG_X0, RG_Y0 = -160, -220  # lewy górny róg tła hali w świecie (2400 × 1000)
+RG_RX0, RG_RY0 = 20, 420  # lewy górny róg arkusza ringu w świecie (1240 × 400)
+RG_PRZOD = ((70, 730), (1210, 730))  # podstawy słupków przednich (świat)
+RG_TYL = ((310, 600), (970, 600))  # podstawy słupków tylnych
+RG_LINY_PRZOD = (650, 580, 510)  # wysokości lin na słupkach przednich (y świata)
+RG_LINY_TYL = (548, 502, 456)  # i na tylnych
+RG_SLUP_GORA = (488, 442)  # wierzchołki słupków: przednich, tylnych
+RG_FALBANA_DOL = 820
+
+
+def rg_lina_y(strona, i, x):
+    """y i-tej liny (0 — dolna) bocznej strony ringu („l” albo „p”) na wysokości x świata."""
+    xp = RG_PRZOD[0][0] if strona == "l" else RG_PRZOD[1][0]
+    xt = RG_TYL[0][0] if strona == "l" else RG_TYL[1][0]
+    k = clamp((x - xp) / (xt - xp))
+    return RG_LINY_PRZOD[i] + (RG_LINY_TYL[i] - RG_LINY_PRZOD[i]) * k
+
+
+def rg_krawedz_y(x):
+    """y krawędzi płótna ringu (prawy bok) na wysokości x świata — poniżej niej falbana zasłania to, co stoi za ringiem."""
+    (xt, yt), (xp, yp) = RG_TYL[1], RG_PRZOD[1]
+    return yt + (yp - yt) * clamp((x - xt) / (xp - xt))
+
+
+@lru_cache(None)
+def rg_tlo():
+    """Tło hali (2400 × 1000): granatowy półmrok gęstniejący ku górze, kratownica z lampami pod sufitem, trzy rzędy schodów
+    trybun (tłum jest osobnymi wycinkami przed tłem)."""
+    w, h = 2400, 1000
+    V = lambda y: y - RG_Y0  # noqa: E731
+    parts = [(rect(0, 0, w, h), RG_HALA_G, dict(edge=0, shade=0.04, contrast=0.2))]
+    for j, y in enumerate((330, 400, 470, 540, 610)):  # stopnie trybun — coraz jaśniejsze ku ringowi
+        c = tuple(int(a + (b - a) * (j + 1) / 6) for a, b in zip(RG_HALA_G, RG_HALA_D))
+        parts.append((rect(0, V(y), w, V(y) + 74), c, dict(edge=0, shade=0.05)))
+
+    def detale(d_, im):
+        warstwa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(warstwa)
+        yk = V(20)
+        d.rectangle([0, yk, w, yk + 10], fill=(70, 72, 84, 255))
+        d.rectangle([0, yk + 40, w, yk + 50], fill=(70, 72, 84, 255))
+        for x in range(0, w, 40):  # kratownica
+            d.line([(x, yk + 10), (x + 40, yk + 40)], fill=(70, 72, 84, 255), width=3)
+        for x in range(60, w, 180):  # lampy pod kratownicą
+            d.rectangle([x - 14, yk + 50, x + 14, yk + 74], fill=(40, 40, 46, 255))
+            d.ellipse([x - 10, yk + 66, x + 10, yk + 80], fill=(255, 238, 190, 255))
+        im.alpha_composite(warstwa)
+        blask = Image.new("L", im.size, 0)
+        for x in range(60, w, 180):
+            ImageDraw.Draw(blask).ellipse([x - 40, yk + 40, x + 40, yk + 110], fill=90)
+        blask = blask.filter(ImageFilter.GaussianBlur(18))
+        kol = Image.new("RGBA", im.size, (255, 232, 180, 0))
+        kol.putalpha(blask)
+        im.alpha_composite(kol)
+    return Sprite(stack_d(w, h, parts, seed=1860, detale=detale), "rg-tlo", rim=0, clean=False, pad=0, crop=False)
+
+
+RG_TLUM_KOL = ((74, 62, 96), (98, 52, 62), (58, 76, 92), (106, 94, 74), (84, 84, 110), (64, 50, 58))
+RG_TWARZ = (176, 150, 140)
+
+
+@lru_cache(None)
+def rg_tlum(rzad, seg):
+    """Odcinek rzędu kibiców (320 × 130): siedem postaci — ramiona i głowy w przygaszonych barwach hali, część z ręką
+    w górze (pięść). Ziarno od rzędu i odcinka, więc rzędy nie powtarzają się co odcinek."""
+    w, h = 320, 130
+    r = random.Random(1870 + 31 * rzad + seg)
+    parts = []
+    for i in range(7):
+        x = 24 + i * 45 + r.uniform(-6, 6)
+        y = 64 + r.uniform(-6, 6)
+        c = r.choice(RG_TLUM_KOL)
+        if r.random() < 0.3:  # ręka w górze
+            parts += [(_band((x + 14, y + 30), (x + 20 + r.uniform(-6, 10), y - 34), 6), c), (ell(x + 20, y - 36, 7, 7), RG_TWARZ)]
+        parts += [(poly([(x - 22, h), (x - 20, y + 26), (x - 8, y + 18), (x + 8, y + 18), (x + 20, y + 26), (x + 22, h)]), c, dict(edge=1)),
+                  (ell(x, y, 13, 15), RG_TWARZ, dict(kind="gladki", contrast=0.5))]
+        wl = r.choice(((40, 30, 26), (90, 64, 40), (150, 140, 130), (30, 26, 24)))
+        parts.append((poly([(x - 14, y - 2), (x - 12, y - 12), (x, y - 17), (x + 12, y - 12), (x + 14, y - 2), (x, y - 8)]), wl))
+    return Sprite(stack(w, h, parts, seed=1871 + rzad * 7 + seg), f"rg-tlum-{rzad}-{seg}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rg_ring():
+    """Ring (1240 × 400, lewy górny róg w RG_RX0, RG_RY0 świata): płótno w perspektywie, falbana z przodu i po bokach,
+    cztery słupki z narożnikami (lewe czerwone, prawe niebieskie), trzy liny z tyłu i po bokach (górna czerwona); lin
+    z przodu nie ma — patrzymy na ring od strony widowni. Lalki stoją przed arkuszem."""
+    w, h = 1240, 400
+    U = lambda x: x - RG_RX0  # noqa: E731
+    V = lambda y: y - RG_RY0  # noqa: E731
+    (xl, yp), (xr, _) = RG_PRZOD
+    (tl, yt), (tr, _) = RG_TYL
+    parts = [(poly([(U(xl), V(yp)), (U(tl), V(yt)), (U(tl), V(yt + 100)), (U(xl), V(RG_FALBANA_DOL))]), _shade(RG_FALBANA, 0.8), dict(edge=1)),
+             (poly([(U(xr), V(yp)), (U(tr), V(yt)), (U(tr), V(yt + 100)), (U(xr), V(RG_FALBANA_DOL))]), _shade(RG_FALBANA, 0.8), dict(edge=1)),
+             (poly([(U(tl), V(yt)), (U(tr), V(yt)), (U(xr), V(yp)), (U(xl), V(yp))]), RG_PLOTNO, dict(edge=1, shade=0.12, contrast=0.4)),
+             (rect(U(xl), V(yp), U(xr), V(RG_FALBANA_DOL)), RG_FALBANA, dict(edge=1, shade=0.1))]
+    for (x, yb), top, sz in ((RG_TYL[0], RG_SLUP_GORA[1], 9), (RG_TYL[1], RG_SLUP_GORA[1], 9)):
+        parts.append((rect(U(x) - sz, V(top), U(x) + sz, V(yb)), RG_SLUP, dict(edge=1)))
+    for i in range(3):  # liny: tylne, potem boczne (od przedniego słupka do tylnego)
+        c = RG_LINA_G if i == 2 else RG_LINA
+        parts.append((_band((U(tl), V(RG_LINY_TYL[i])), (U(tr), V(RG_LINY_TYL[i])), 4), c))
+        parts.append((_band((U(xl), V(RG_LINY_PRZOD[i])), (U(tl), V(RG_LINY_TYL[i])), 5), c))
+        parts.append((_band((U(xr), V(RG_LINY_PRZOD[i])), (U(tr), V(RG_LINY_TYL[i])), 5), c))
+    for (x, yb), top, sz in ((RG_PRZOD[0], RG_SLUP_GORA[0], 14), (RG_PRZOD[1], RG_SLUP_GORA[0], 14)):
+        parts.append((rect(U(x) - sz, V(top), U(x) + sz, V(yb)), RG_SLUP, dict(edge=2)))
+    for i in range(3):  # narożniki (poduszki) na słupkach
+        for (x, _), yy, c, sz in ((RG_TYL[0], RG_LINY_TYL[i], RG_NAROZ_L, 12), (RG_TYL[1], RG_LINY_TYL[i], RG_NAROZ_P, 12),
+                                  (RG_PRZOD[0], RG_LINY_PRZOD[i], RG_NAROZ_L, 19), (RG_PRZOD[1], RG_LINY_PRZOD[i], RG_NAROZ_P, 19)):
+            parts.append((rect(U(x) - sz, V(yy) - sz * 1.3, U(x) + sz, V(yy) + sz * 1.3), c, dict(edge=1)))
+
+    def detale(d, im):
+        d.ellipse([U(640) - 230, V(668) - 44, U(640) + 230, V(668) + 44], outline=_shade(RG_PLOTNO, 0.9) + (255,), width=4)
+        for x in range(U(xl) + 30, U(xr), 60):  # szwy falbany
+            d.line([(x, V(yp) + 4), (x, h)], fill=_shade(RG_FALBANA, 0.75) + (200,), width=2)
+    return Sprite(stack_d(w, h, parts, seed=1880, detale=detale), "rg-ring", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rg_flesz():
+    """Błysk flesza (90 × 90): czteroramienna gwiazdka z miękką poświatą."""
+    w = h = 90
+    a = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(a)
+    d.ellipse([25, 25, 65, 65], fill=150)
+    a = a.filter(ImageFilter.GaussianBlur(9))
+    d = ImageDraw.Draw(a)
+    d.polygon([(45, 4), (50, 40), (86, 45), (50, 50), (45, 86), (40, 50), (4, 45), (40, 40)], fill=255)
+    im = Image.new("RGBA", (w, h), (255, 252, 236, 0))
+    im.putalpha(a)
+    return Sprite(im, "rg-flesz", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rg_reflektor():
+    """Snop reflektora (1000 × 900): ciepłe światło od wąskiej góry do szerokiej podstawy, miękkie brzegi."""
+    w, h = 1000, 900
+    a = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(a).polygon([(400, 0), (600, 0), (980, h), (20, h)], fill=255)
+    a = a.filter(ImageFilter.GaussianBlur(40))
+    grad = np.linspace(0.25, 1.0, h)[:, None]
+    a = Image.fromarray((np.asarray(a) * grad).astype(np.uint8))
+    im = Image.new("RGBA", (w, h), (255, 240, 206, 0))
+    im.putalpha(a)
+    return Sprite(im, "rg-reflektor", rim=0, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rg_dzwon():
+    """Dzwonek rundy na przednim słupku (110 × 100): mosiężna czasza na wsporniku, młoteczek osobno (rg_mloteczek)."""
+    w, h = 110, 100
+    parts = [(rect(46, 60, 64, 100), (70, 70, 76), dict(edge=1)),
+             (ell(55, 46, 44, 40), MOSIADZ, dict(edge=2, kind="gladki", contrast=0.7)),
+             (ell(48, 38, 22, 18), _shade(MOSIADZ, 1.15), dict(kind="gladki")),
+             (ell(55, 46, 8, 8), _shade(MOSIADZ, 0.7))]
+    return Sprite(stack(w, h, parts, seed=1890), "rg-dzwon", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def rg_mloteczek():
+    """Młoteczek dzwonka (70 × 20): pręt od osi (x 0) do kulki na końcu."""
+    parts = [(rect(0, 8, 56, 12), (70, 70, 76)), (ell(60, 10, 9, 9), (60, 56, 58), dict(edge=1))]
+    return Sprite(stack(70, 20, parts, seed=1891), "rg-mloteczek", rim=1, clean=False, pad=0, crop=False)
+
+
+# niedźwiedź grizzly na tylnych łapach jako lalka: ten sam arkusz 300 × 690 (bark, biodro, stopa jak u ludzi), futro
+GR_FUTRO, GR_CIEMNE, GR_BRZUCH, GR_PYSK = (122, 84, 52), (88, 60, 38), (156, 116, 76), (182, 146, 104)
+
+
+def _grizzly_img(s, seed_spec=None):
+    w, h = FIG_W, FIG_H
+    f, ci, br, py = GR_FUTRO, GR_CIEMNE, GR_BRZUCH, GR_PYSK
+    parts = [(ell(124, 88, 16, 16), ci, dict(edge=2)), (ell(172, 80, 16, 16), ci, dict(edge=2)),
+             (ell(124, 90, 8, 8), (150, 108, 84)), (ell(172, 82, 8, 8), (150, 108, 84)),
+             (poly([(84, 430), (148, 430), (154, 600), (144, 664), (86, 664), (78, 600)]), ci, dict(edge=2)),
+             (poly([(150, 430), (216, 430), (224, 600), (216, 664), (156, 664), (150, 600)]), f, dict(edge=2)),
+             (ell(112, 666, 38, 14), _shade(ci, 0.8), dict(edge=1)), (ell(194, 666, 42, 14), _shade(ci, 0.85), dict(edge=1)),
+             (ell(126, 196, 62, 42), f, dict(edge=2)),
+             (poly([(96, 186), (206, 192), (234, 300), (238, 400), (216, 470), (150, 492), (84, 470), (66, 400), (72, 296)]), f,
+              dict(edge=2, shade=0.15)),
+             (ell(172, 356, 46, 92), br, dict(kind="gladki", contrast=0.6)),
+             (ell(152, 128, 48, 46), f, dict(edge=2)),
+             (ell(196, 146, 28, 19), py, dict(kind="gladki", contrast=0.6)),
+             (ell(219, 137, 9, 8), (30, 24, 22))]
+    im = stack(w, h, parts, seed=_ziarno_spec(s, seed_spec) % 997)
+    d = ImageDraw.Draw(im)
+    d.ellipse([166, 110, 178, 122], fill=(24, 20, 18, 255))  # oko
+    d.ellipse([170, 112, 174, 116], fill=(240, 236, 226, 255))
+    d.line([(156, 102), (180, 106)], fill=_shade(ci, 0.7) + (255,), width=4)  # łuk brwiowy
+    d.line([(196, 160), (214, 158)], fill=(40, 28, 24, 235), width=3)
+    for x0 in (210, 222, 234):  # pazury przedniej łapy tylnej
+        d.polygon([(x0, 670), (x0 + 6, 670), (x0 + 10, 680)], fill=(232, 226, 210, 255))
+    r = random.Random(1895)
+    for _ in range(140):  # siwe końcówki sierści („grizzly” — przyprószony)
+        x, y = r.uniform(80, 228), r.uniform(150, 470)
+        d.line([(x, y), (x + r.uniform(-4, 4), y + r.uniform(5, 9))], fill=(196, 170, 134, 150), width=2)
+    if s["szer"] != 1.0:
+        im = im.resize((round(w * s["szer"]), h), Image.LANCZOS)
+    return im
+
+
+def _grizzly_ramie(s):
+    w, h = RAMIE_W, RAMIE_H
+    parts = [(ell(55, 30, 32, 30), GR_FUTRO), (poly([(24, 24), (86, 24), (82, 206), (30, 206)]), GR_FUTRO, dict(edge=2, shade=0.2)),
+             (ell(56, 226, 25, 24), GR_CIEMNE, dict(edge=2))]
+    im = stack(w, h, parts, seed=1896)
+    d = ImageDraw.Draw(im)
+    for x0 in (36, 48, 60, 72):  # pazury
+        d.polygon([(x0, 244), (x0 + 7, 244), (x0 + 4, 262)], fill=(232, 226, 210, 255))
+    r = random.Random(1897)
+    for _ in range(40):
+        x, y = r.uniform(32, 80), r.uniform(30, 200)
+        d.line([(x, y), (x + r.uniform(-3, 3), y + 7)], fill=(196, 170, 134, 150), width=2)
+    if s["szer"] != 1.0:
+        im = im.resize((round(w * s["szer"]), h), Image.LANCZOS)
+    return im
+
+
+_korpus_img_rg = _korpus_img
+_ramie_img_rg = _ramie_img
+
+
+def _korpus_img(s, seed_spec=None):  # noqa: F811 — grizzly z ringu; sędzia: pionowe pasy koszuli (mucha już jest)
+    if s.get("zwierz") == "grizzly":
+        return _grizzly_img(s, seed_spec)
+    im = _korpus_img_rg(s, seed_spec)
+    if not s.get("pasy_pion"):
+        return im
+    k = s["szer"]
+    w, h = im.size
+    X = lambda x: w / 2 + (x - 150) * k  # noqa: E731
+    im = im.copy()
+    d = ImageDraw.Draw(im)
+    for x in range(102, 204, 16):
+        d.line([(X(x), 224), (X(x + (x - 150) * 0.1), 416)], fill=(28, 26, 28, 235), width=max(2, round(7 * k)))
+    return im
+
+
+def _ramie_img(s):  # noqa: F811 — łapa grizzly; sędzia: pionowe pasy na rękawie
+    if s.get("zwierz") == "grizzly":
+        return _grizzly_ramie(s)
+    im = _ramie_img_rg(s)
+    if not s.get("pasy_pion"):
+        return im
+    im = im.copy()
+    k = s["szer"]
+    w, _ = im.size
+    d = ImageDraw.Draw(im)
+    for x in (44, 56, 68):
+        d.line([(w / 2 + (x - 55) * k, 30), (w / 2 + (x - 55) * k, 192)], fill=(28, 26, 28, 235), width=max(2, round(6 * k)))
+    return im
+
+
+LALKI.update({
+    # Warren w trykocie zapaśnika (wyobrażenie z listu, 1983): bordowy trykot, gołe ręce i nogi, zapaśnicze buty
+    "wb_warren4_trykot": dict(LALKI["wb_warren4"], stroj="koszula", koszula=(138, 30, 44), gora=(138, 30, 44), rekaw=SKORA, dol=SKORA,
+                              kozaki=True, krawat=None, krawat_szeroki=None),
+    "wb_sedzia83": dict(fryzura="krotkie", wlosy=(50, 40, 34), wasy=True, stroj="koszula", gora=(240, 238, 232), koszula=(240, 238, 232),
+                        dol=(30, 30, 34), krawat=None, buty=(24, 22, 22), pasy_pion=True, mucha=(20, 18, 20), ziarno="sedzia83"),
+    "wb_grizzly": dict(zwierz="grizzly", szer=1.35, ziarno="grizzly"),
+})
+GR_PASZCZA_PKT = (205, 166)  # środek otwartej paszczy na arkuszu niedźwiedzia (przed rozciągnięciem szer)
+
+
+@lru_cache(None)
+def gr_paszcza():
+    """Otwarta paszcza grizzly z kłami (66 × 40, już rozciągnięta jak arkusz, szer 1.35): nakładka na pysk przy ryku —
+    ta sama lalka, bez zmiany arkusza."""
+    parts = [(poly([(4, 4), (62, 6), (52, 38), (12, 32)]), (110, 30, 34), dict(edge=1)),
+             (poly([(16, 6), (24, 6), (20, 20)]), (246, 242, 230)), (poly([(40, 7), (48, 7), (44, 21)]), (246, 242, 230)),
+             (poly([(20, 32), (26, 32), (23, 22)]), (246, 242, 230)), (poly([(38, 34), (44, 34), (41, 24)]), (246, 242, 230))]
+    return Sprite(stack(66, 40, parts, seed=1898), "gr-paszcza", rim=1, clean=False, pad=0, crop=False)

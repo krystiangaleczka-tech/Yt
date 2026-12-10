@@ -1347,3 +1347,157 @@ def s_pani_b(st, w, t, T):
         if t_ha + 0.1 <= t < t_puszcza:
             nb_uderzenie(st, ucisk[0], ucisk[1], P.lalki + 0.01, t, t_ha + 0.12, dl=0.3, r=26)
     koniec(st, w, t, extra=FM_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt III: ring z listu, 1983 (grizzly)
+from scena import P_RG_POZA, RG_PODLOGA, rg_sc  # noqa: E402
+
+RG_SWIATLO = (0.96, 0.95, 1.0)
+RG_W_X = (450, 540, 600, 760)  # Warren: swój narożnik, środek, zwarcie, ustępuje miejsca
+RG_N_X = (1080, 1040, 720)  # niedźwiedź: narożnik (w cieniu, skulony), przed wstaniem, zwarcie
+RG_N_H = 390
+RG_S_X = (690, 770, 520, 525)  # sędzia: środek, między zawodnikami, z boku zwarcia, przy pani B
+RG_B_X = 470  # środek wózka pani B po zatrzymaniu
+RG_POZA_N = (990, 800)  # niedźwiedź za linami (stopy na podłodze hali, pod falbaną)
+RG_PIESC = (454, 446)  # uniesiona pięść pani B
+
+
+def rg_ku(s_, reka, a, d):
+    """Cel dłoni pod kątem a od pionu w dół (0 — opuszczona, 90 — przed siebie, 180 — w górę), d px od barku."""
+    bx, by = s_["bark_" + reka]
+    return bx + math.copysign(1, s_["flip"]) * d * math.sin(math.radians(a)), by + d * math.cos(math.radians(a))
+
+
+def s_grizzly(st, w, t, T):
+    """AKCJA · wyobrażenie z listu (1983) · Skok (sklep pani B → ring): od 1. klatki po trybunach idzie fala, w tłumie
+    błyskają flesze, drugi snop reflektora omiata halę (gaśnie przy dzwonku), kamera powoli najeżdża; Warren w bordowym trykocie podskakuje w swoim narożniku z pięściami w górze, w prawym narożniku
+    w cieniu czai się coś dużego · »wrote« dzwonek rundy na słupku (trzy uderzenia, kamera szarpnięciem bliżej), Warren
+    wychodzi na środek i staje w pozycji zapaśnika, z cienia wypełza niedźwiedź · »wrestle« CIĘCIE: niedźwiedź staje na
+    tylnych łapach naprzeciw Warrena, sędzia daje znak · »grizzlies« ryk z otwartą paszczą, kamera szarpnięciem do niego ·
+    »than« zwarcie: łapy na barkach, ręce na piersi niedźwiedzia, sędzia odsuwa się w bok · »Mrs.« CIĘCIE (szeroko):
+    z lewej wjeżdża pani B na wózku, tak jak w sklepie — niedźwiedź puszcza Warrena, odwraca się i ucieka przez boczne
+    liny, Warren leci do przodu, ogląda się i z rękami w górze ustępuje jej miejsca · po kwestii GAG: sędzia unosi rękę
+    pani B (zwycięstwo), flesze błyskają gęściej, niedźwiedź zerka zza lin."""
+    k = "grizzly"
+    t_wr, t_wre, t_gr, t_th, t_mrs = sl(k, "wrote"), sl(k, "wrestle"), sl(k, "grizzlies"), sl(k, "than"), sl(k, "mrs")
+    t_gag = po_kw(k, 0.25)
+    plany(st, t, k, (None, lambda t_: 640 - 30 * ease(pr(t_, t_wr, 0.12)), 460,
+                     lambda t_: 1.1 + 0.05 * pr(t_, 0.0, t_wr) + 0.1 * ease(pr(t_, t_wr, 0.12))),
+          (t_wre, lambda t_: 770 + 50 * ease(pr(t_, t_gr, 0.1)) - 140 * ease(pr(t_, t_th, 0.5)), lambda t_: 470 - 10 * ease(pr(t_, t_gr, 0.1)),
+           lambda t_: 1.45 + 0.15 * ease(pr(t_, t_gr, 0.1))),
+          (t_mrs, 640, lambda t_: 430 + 30 * ease(pr(t_, t_gag, 0.12)), lambda t_: 1.05 + 0.25 * ease(pr(t_, t_gag, 0.12))))
+    rg_sc(st, t, w, dzwon=(t_wr, t_wr + 0.13, t_wr + 0.26), flesze=1.0 + 2.0 * pr(t, t_gag, 0.3), omiata=1 - ease(pr(t, t_wr, 0.4)))
+
+    zw = ease(pr(t, t_th, 0.4)) * (1 - ease(pr(t, t_mrs + 0.15, 0.12)))  # zwarcie (do »Mrs.«)
+    t_skok, dl_skok = t_mrs + 0.3, 0.65
+
+    # pani B: wjeżdża z lewej na »Mrs.«, hamuje z przestrzałem; po kwestii unosi pięść (sędzia trzyma ją za nadgarstek)
+    sb = None
+    if t >= t_mrs - 0.05:
+        xb = lerp(-200, RG_B_X, back(clamp(pr(t, t_mrs - 0.05, 0.75)), 1.3))
+        piesc = ease(pr(t, t_gag, 0.3))
+
+        def b_przod(s_):
+            kier = fm_wozek_pkt(*J.FM_WOZ_KIER, xb, RG_PODLOGA, FM_WOZ_W)
+            return w_zasiegu(s_, (lerp(kier[0], RG_PIESC[0], piesc), lerp(kier[1], RG_PIESC[1], piesc)))
+        sb, _ = pani_b_na_wozku(st, t, xb, RG_PODLOGA, FM_WOZ_W, FM_B_H, P.lalki + 0.004, droga=xb + 200,
+                                lean=10 * _bump(t, t_mrs + 0.7, 0.2) - 3 * piesc, przod=b_przod)
+        usmiech_krzywy(st, sb, _plateau(t, t_gag, 1.2, 0.15))
+        mrug(st, sb, t, t_mrs + 1.0)
+
+    # sędzia: środek ringu, znak na »wrestle«, odsuwa się w bok przy zwarciu, pochyla się i patrzy; po kwestii unosi rękę pani B
+    xs_ = lerp(RG_S_X[0], RG_S_X[1], ease(pr(t, t_wre - 0.05, 0.3)))
+    xs_ = lerp(xs_, RG_S_X[2], ease(pr(t, t_th, 0.5)))
+    xs_ = lerp(xs_, RG_S_X[3], ease(pr(t, t_gag - 0.3, 0.3)))
+    syg_up = ease(pr(t, t_wre + 0.05, 0.15)) * (1 - ease(pr(t, t_wre + 0.4, 0.06)))
+    syg_dol = _plateau(t, t_wre + 0.4, 0.4, 0.06)  # ręka w górze, potem tnie w dół między zawodników: „walka!”
+    pochyla = ease(pr(t, t_th + 0.5, 0.3)) * (1 - ease(pr(t, t_mrs + 0.1, 0.2)))
+    unosi = ease(pr(t, t_gag, 0.3))
+
+    def s_przod(s_):
+        c = rg_ku(s_, "przod", lerp(lerp(12, 175, syg_up), 25, syg_dol), 80)
+        c = (lerp(c[0], s_["punkt"](186, 520)[0], pochyla), lerp(c[1], s_["punkt"](186, 520)[1], pochyla))
+        return w_zasiegu(s_, (lerp(c[0], RG_PIESC[0] + 4, unosi), lerp(c[1], RG_PIESC[1] + 8, unosi)))
+
+    def s_tyl(s_):
+        c = rg_ku(s_, "tyl", 8, 80)
+        return w_zasiegu(s_, (lerp(c[0], s_["punkt"](160, 520)[0], pochyla), lerp(c[1], s_["punkt"](160, 520)[1], pochyla)), "tyl")
+    ss = K.lalka(st, t, "sędzia", "wb_sedzia83", xs_, 285, rzad=rzad(st, t, "za zapaśnikami", P.lalki - 0.006), flip=-1, wejscie=False,
+                 hop=5 * (t_th < t < t_th + 0.5 or t_wre - 0.05 < t < t_wre + 0.25), lean=-14 * pochyla - 4 * unosi, przod=s_przod, tyl=s_tyl)
+    brwi(st, ss, t, _plateau(t, t_mrs + 0.3, 0.9, 0.15))
+
+    # niedźwiedź: w cieniu prawego narożnika, wypełza na środek, na cięciu wstaje, ryczy, zwarcie, ucieka przez liny
+    wstaje = back(clamp(pr(t, t_wre, 0.35)), 1.3)
+    xn = lerp(RG_N_X[0], RG_N_X[1], ease(pr(t, 1.5, 0.9)))
+    xn = lerp(xn, RG_N_X[2], ease(pr(t, t_th, 0.4)))
+    ryk = _plateau(t, t_gr - 0.05, 0.5, 0.08)
+    cien = 1 - ease(pr(t, 1.4, 1.0))
+    tint = tuple(lerp(1.0, c, cien) for c in (0.3, 0.28, 0.4))
+    wb_bx = lerp(RG_W_X[0], RG_W_X[1], ease(pr(t, t_wr + 0.15, 0.7)))
+    wb_bx = lerp(wb_bx, RG_W_X[2], ease(pr(t, t_th, 0.4)))  # gdzie Warren (barki) — cel łap w zwarciu
+    pt = lot(t, t_skok, dl_skok, (RG_N_X[2], STOPY), RG_POZA_N, wys=230)
+    po_skoku = t > t_skok + dl_skok
+    if pt:
+        xn, yn, fl = pt[0], pt[1], 1
+        nrz = rzad(st, t, "na ringu (niedźwiedź)", P.lalki - 0.002) if pt[2] < 0.7 else rzad(st, t, "za linami", P_RG_POZA)
+    elif po_skoku:
+        xn, yn, fl = RG_POZA_N[0], RG_POZA_N[1], -1
+        nrz = rzad(st, t, "za linami", P_RG_POZA)
+    else:
+        yn, fl = STOPY, (1 if t > t_mrs + 0.25 else -1)
+        nrz = rzad(st, t, "na ringu (niedźwiedź)", P.lalki - 0.002)
+    strach = ease(pr(t, t_mrs + 0.12, 0.15))
+
+    def n_reka(reka):
+        def f_(s_):
+            if po_skoku:  # łapy na górnej linie
+                xr = 944 if reka == "przod" else 976
+                return w_zasiegu(s_, (xr, J.rg_lina_y("p", 2, xr) + 2), reka)
+            a = min(176, lerp(34 if reka == "przod" else 26, 166 if reka == "przod" else 150, wstaje) + 8 * ryk)
+            c = rg_ku(s_, reka, a, 110)
+            cel = (wb_bx + (16 if reka == "przod" else -12), 490)
+            c = (lerp(c[0], cel[0], zw), lerp(c[1], cel[1], zw))
+            c = (lerp(c[0], s_["bark_" + reka][0], 0), c[1])
+            up = rg_ku(s_, reka, 170, 115)
+            return w_zasiegu(s_, (lerp(c[0], up[0], strach), lerp(c[1], up[1], strach)), reka)
+        return f_
+    sn = K.lalka(st, t, "niedźwiedź", "wb_grizzly", xn, RG_N_H, rzad=nrz, y=yn, flip=fl, wejscie=False, tint=tint,
+                 sink=0.28 * (1 - wstaje), hop=6 * (1.4 < t < 2.4) + 8 * (t_th < t < t_th + 0.4),
+                 lean=(-38 * (1 - wstaje) + 8 * ryk - 6 * zw) * (1 if fl < 0 else -1) * (pt is None) + 25 * (pt is not None) * (1 - pt[2] if pt else 0)
+                 + (-5 if po_skoku else 0),
+                 przod=n_reka("przod"), tyl=n_reka("tyl"))
+    if sn is not None and ryk > 0.05:
+        px, py = sn["punkt"](*J.GR_PASZCZA_PKT)
+        st.put(J.gr_paszcza(), px, py, sn["p"] + 0.0005, h=40 * sn["sc"] * ryk, sx=math.copysign(1, sn["flip"]), anchor=(0.5, 0.3),
+               rot=sn["rot"], shadow=None, z=0.09)
+
+    # Warren: podskakuje w narożniku z pięściami w górze, po dzwonku pozycja zapaśnika na środku, zwarcie, zwolniony leci
+    # do przodu, ogląda się na pani B i z rękami w górze ustępuje jej miejsca
+    xw = lerp(RG_W_X[0], RG_W_X[1], ease(pr(t, t_wr + 0.15, 0.7)))
+    xw = lerp(xw, RG_W_X[2], ease(pr(t, t_th, 0.4)))
+    xw += 30 * ease(pr(t, t_mrs + 0.2, 0.3))
+    ustepuje = ease(pr(t, t_mrs + 0.55, 0.35))
+    xw = lerp(xw, RG_W_X[3], ustepuje)
+    w_flip = 1 if t < t_mrs + 0.5 else -1
+    kibicuje = 1 - ease(pr(t, t_wr, 0.25))
+    poleciał = _bump(t, t_mrs + 0.3, 0.25)
+
+    def w_reka(reka):
+        def f_(s_):
+            a = lerp(158 if reka == "przod" else 148, 82 if reka == "przod" else 66, 1 - kibicuje)
+            a = lerp(a, 165 if reka == "przod" else 155, ease(pr(t, t_mrs + 0.5, 0.25)))
+            a = lerp(a, 30, ease(pr(t, t_gag + 0.4, 0.4)))
+            c = rg_ku(s_, reka, a, lerp(82, 64, (1 - kibicuje) * (1 - ease(pr(t, t_mrs + 0.5, 0.25)))))
+            if sn is not None and zw > 0:
+                cel = sn["punkt"](206, 300) if reka == "przod" else sn["punkt"](222, 380)
+                c = (lerp(c[0], cel[0], zw), lerp(c[1], cel[1], zw))
+            return w_zasiegu(s_, nie_przy_barku(s_, c, reka), reka)
+        return f_
+    sw = K.lalka(st, t, "Warren", "wb_warren4_trykot", xw, 300, flip=w_flip, wejscie=False,
+                 lift=7 * abs(math.sin(t * 8)) * kibicuje, hop=6 * (t_wr + 0.15 < t < t_wr + 0.85 or t_mrs + 0.55 < t < t_mrs + 0.9),
+                 sink=0.035 * (1 - kibicuje) * (1 - ustepuje),
+                 lean=(7 * (1 - kibicuje) * (1 - ustepuje) + 10 * zw + 16 * poleciał) * (1 if w_flip > 0 else 0) + 6 * ustepuje * (w_flip < 0),
+                 przod=w_reka("przod"), tyl=w_reka("tyl"))
+    brwi(st, sw, t, _plateau(t, t_mrs + 0.5, 1.4, 0.15))
+    mrug(st, sw, t, 1.9)
+    koniec(st, w, t, extra=RG_SWIATLO)

@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 50, błędów razem: 0.
+Ujęć: 51, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -593,3 +593,17 @@ Ujęć: 50, błędów razem: 0.
 | sprzedawca: dłoń (przednia) sięga celu | 0 / 180 | 0 |  |
 | Warren: dłoń (przednia) sięga celu | 0 / 180 | 0 |  |
 | metka: w dłoni | 0 / 180 | 0 |  |
+
+
+# d03_10 grizzly — 151 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| sędzia: dłoń (tylna) sięga celu | 0 / 151 | 0 |  |
+| sędzia: dłoń (przednia) sięga celu | 0 / 151 | 0 |  |
+| niedźwiedź: dłoń (tylna) sięga celu | 0 / 151 | 0 |  |
+| niedźwiedź: dłoń (przednia) sięga celu | 0 / 151 | 0 |  |
+| Warren: dłoń (tylna) sięga celu | 0 / 151 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 151 | 0 |  |
+| pani B: dłoń (tylna) sięga celu | 0 / 46 | 0 |  |
+| pani B: dłoń (przednia) sięga celu | 0 / 46 | 0 |  |

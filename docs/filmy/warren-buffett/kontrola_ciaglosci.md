@@ -334,6 +334,12 @@ Błędów: 0.
 - wyjście: Warren rozprostowuje palce, pani B na wózku
 - OK
 
+## 66. grizzly — skok: do wyobrażenia z listu (kwestia „He wrote…”) — ring; pani B wjedzie z lewej, tak jak jechała w sklepie
+
+- wejście: Warren w trykocie na ringu, gong
+- wyjście: sędzia unosi rękę pani B, niedźwiedź za linami
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

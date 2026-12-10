@@ -3449,3 +3449,44 @@ def fm_sc(st, t, w):
     for x, c in FM_RZAD1:
         st.put(J.kanapa_fm(c), x, STOPY, P_FM_K1, w=FM_K1_W, anchor=(0.5, 1.0), shadow=(3, 4, 6, 0.3))
     rampa_b(st, xs=(CX,))
+
+
+# ---------- ring zapaśniczy — wyobrażenie z listu, 1983 (grizzly) ----------
+
+P_RG_TLO = P.lalki - 0.11  # tło hali
+P_RG_TLUM = P.lalki - 0.09  # najdalszy rząd kibiców (bliższe rzędy co 0.006)
+P_RG_RING = P.lalki - 0.012  # ring (płótno, słupki, liny z tyłu i po bokach)
+P_RG_SWIATLO = P.lalki - 0.014  # snop reflektora za ringiem (świeci w półmrok hali)
+P_RG_POZA = P.lalki - 0.0125  # za ringiem (za linami, za falbaną), przed snopem światła
+RG_PODLOGA = 668  # podłoga przejazdu wózka nad rampą
+RG_DZWON = (310, 414)  # dzwonek rundy na tylnym lewym słupku
+
+
+def rg_sc(st, t, w, dzwon=(), flesze=1.0, omiata=0.0):
+    """Ring w hali (księga: „sklep_b” — ring z listu, 1983; paleta: granatowa hala w półmroku, ciepły snop reflektora,
+    płótno w kolorze kości, narożniki czerwone i niebieskie): tło z kratownicą i lampami, cztery rzędy kibiców — po rzędach
+    od 1. klatki idzie fala, w tłumie błyskają flesze (flesze — ile ich na klatkę), ring, snop światła, dzwonek rundy na
+    przednim słupku: dzwon — chwile uderzeń młoteczka; omiata — drugi snop reflektora wahadłem omiata halę (0..1, jasność)."""
+    st.put(J.rg_tlo(), J.RG_X0, J.RG_Y0, P_RG_TLO, w=2400, anchor=(0.0, 0.0), shadow=None)
+    for j in range(4):
+        p = P_RG_TLUM + 0.006 * j
+        for i in range(8):
+            xs = -420 + 300 * i + 70 * j
+            fala = max(0.0, math.sin(t * 4.2 - xs / 170.0 - j * 0.6)) ** 2
+            st.put(J.rg_tlum(j, i), xs, 432 + 64 * j - 26 * fala + 2 * math.sin(t * 3 + i + j), p, w=300, anchor=(0.0, 1.0), shadow=None,
+                   tint=(0.5, 0.5, 0.62))  # tłum w półmroku: lalki na ringu mają odstawać
+    slot = int(t * 12)
+    r = random.Random(slot * 7 + 3)
+    for _ in range(max(0, int(round(2 * flesze + r.random() - 0.5)))):
+        x, y = r.uniform(-120, 1400), r.uniform(330, 560)
+        st.put(J.rg_flesz(), x, y, P_RG_TLUM + 0.01, h=r.uniform(46, 70), anchor=(0.5, 0.5), shadow=None, alpha=1 - 0.6 * (t * 12 - slot))
+    st.put(J.rg_ring(), J.RG_RX0, J.RG_RY0, P_RG_RING, w=1240, anchor=(0.0, 0.0), shadow=(3, 4, 8, 0.35))
+    st.put(J.rg_reflektor(), 640, -140, P_RG_SWIATLO, w=1150, anchor=(0.5, 0.0), shadow=None, alpha=0.55)
+    if omiata > 0:
+        st.put(J.rg_reflektor(), 640, -140, P_RG_SWIATLO + 0.0001, w=820, anchor=(0.5, 0.0), shadow=None, alpha=0.5 * omiata,
+               rot=32 * math.sin(t * 2.6))
+    uderz = max([max(0.0, 1 - abs(t - t0) / 0.07) for t0 in dzwon] + [0.0])  # młoteczek przy czaszy w chwili uderzenia
+    bx, by = RG_DZWON
+    st.put(J.rg_dzwon(), bx, by, P_RG_RING + 0.0002, w=70, anchor=(0.5, 0.5), rot=4 * math.sin(t * 60) * uderz, shadow=(2, 3, 4, 0.3))
+    st.put(J.rg_mloteczek(), bx + 38, by + 32, P_RG_RING + 0.0003, w=56, anchor=(0.0, 0.5), rot=-138 + 25 * (1 - uderz), shadow=None)
+    rampa_b(st, xs=(CX,))

@@ -61,4 +61,5 @@ Błędów: 1. Uwag: 1.
 | 63 | czekoladki | 18 | 16 | 34 | 32 | 0.08 | OK |
 | 64 | post | 37 | 25 | 14 | 23 | 0.17 | OK |
 | 65 | pani_b | 13 | 22 | 34 | 31 | 0.08 | **uwaga:** ostatnia ćwiartka 2.3× pierwszej |
+| 66 | grizzly | 20 | 28 | 29 | 23 | 0.08 | OK |
 | 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |
