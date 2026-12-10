@@ -31,6 +31,13 @@ def dekoracje_ujec():
                         war = {k.arg: ast.unparse(k.value) for k in c.keywords if k.arg in WARIANTY}
                         calls.append(nm + (str(war) if war else ""))
             out[n.name] = list(dict.fromkeys(calls))
+    # Szybka pracownia: jedno miejsce = jeden plik miejsca/<miejsce>.py; jego ujęcia (s_*) mają tę dekorację
+    for f in sorted((HERE / "miejsca").glob("*.py")):
+        if f.stem == "wspolne":
+            continue
+        for n in ast.parse(f.read_text(encoding="utf-8")).body:
+            if isinstance(n, ast.FunctionDef) and n.name.startswith("s_"):
+                out[n.name] = [f.stem]
     return out
 
 

@@ -156,7 +156,7 @@ AKTY = [
                  "0,0 s sypialnia w Toronto zimą: zawieszka TORONTO, 2012, kratkowana tapeta, okno ze śniegiem, otwarty PC na biurku; dwaj studenci przy biurku; 2,9 s na „two gaming cards” jeden unosi dwa pudełka z kartami; 4,4 s PC rozjarza się czerwonym żarem, termometr na ścianie rośnie, nad komputerem drga gorące powietrze; 6,3 s na „oven” drugi wachluje się zeszytem.",
                  'Lektor EN: "By 2012, his students bought two gaming cards and turned a bedroom into an oven."'),
                 ("hak_wykres", "D", "naj", None,
-                 "0,0 s detal: sztaluga z tablicą wyników w kamiennej sali (Florencja, 2012), cztery papierowe słupki błędów rywali; 1,3 s na „crushed” wjeżdża słupek z kartą sypialnianego komputera, dużo niższy od reszty, i przygniata papierową strzałkę rekordu; 3,2 s kamera dojeżdża do najniższego słupka.",
+                 "0,0 s detal: sztaluga z tablicą wyników w kamiennej sali (Florencja, 2012), trzy papierowe słupki błędów rywali; 1,3 s na „crushed” z góry spada zielony słupek z kartą sypialnianego komputera, o połowę niższy od reszty, a słupki rywali chwieją się od uderzenia; 2,0 s kamera dojeżdża do najniższego słupka.",
                  'Lektor EN: "That bedroom rig crushed the world\'s top image-recognition contest."'),
             ]),
             ("Pytanie i pomost 1993", [
@@ -421,7 +421,7 @@ CIAGLOSC_UJEC = {
     "hak_email": ("skok: z hali 2024 cofamy się do 2009, zawieszka TORONTO, 2009", "profesor przy CRT w nocnym gabinecie", "koperta FREE GPU? wylatuje w prawo"),
     "hak_dym": ("skok: kierunek przez cięcie — koperta wyleciała w prawo → wpada z lewej w biurze NVIDII", "koperta wpada z lewej na biurko", "czerwone NO na kopercie"),
     "hak_sypialnia": ("skok: skok 3 lata naprzód, zawieszka TORONTO, 2012", "sypialnia, dwaj studenci przy PC", "PC żarzy się jak piec"),
-    "hak_wykres": ("skok: czerwony żar komputera → tablica wyników konkursu na sztaludze", "tablica z czterema słupkami rywali", "najniższy słupek przygniata rekord"),
+    "hak_wykres": ("skok: czerwony żar komputera → tablica wyników konkursu na sztaludze", "tablica z trzema słupkami rywali", "najniższy zielony słupek, rywale chwieją się"),
     "hak_pytanie": ("skok: z tablicy wyników do gabinetu Jensena, który trzyma ich wydruk", "Jensen z wydrukiem, pieczątka NO na biurku", "regał kart rozświetlony, zdziwienie"),
     "hak_most": ("skok: pytanie bez odpowiedzi → noc 1993, zawieszka EAST SAN JOSE, 1993", "nocny parking baru", "ciepłe okno baru, ściemnienie"),
     "dennys_trojka": ("skok: z ciepłego okna baru do środka, do loży ze stolikiem", "nocna loża Denny's z trójką założycieli", "podpisy trzech założycieli"),
