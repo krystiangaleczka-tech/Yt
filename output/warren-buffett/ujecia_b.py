@@ -1932,6 +1932,7 @@ UM_B2_X = 1060  # wózek pani B przed nowym sklepem po drugiej stronie ulicy
 UM_WNUK_H = 255  # wnukowie w progu (plan za fasadą)
 UM_WNUKI = (("wnuk 1", "wb_wnuk89a", 318), ("wnuk 2", "wb_wnuk89b", 384))
 KAM_UM_C = (440, 500, 2.1)
+UM_SWIATLO = (1.05, 0.99, 0.9)  # złota godzina: cieplej niż dzień
 
 
 def um_krawedz_skrz(k):
@@ -1968,8 +1969,8 @@ def s_naprzeciwko(st, w, t, T):
     szyld = 0 if szyld <= 0 else min(1.06, back(szyld, 1.4))
     um_sc(st, t, w, drzwi_k=otw, szyld_k=szyld, swiatlo=pr(t, t_ri + 0.7, 0.5), kartka=1 - pr(t, t_ri + 0.6, 0.3),
           uderzenie_t=t_trzask)
-    podpis(w, t, "Omaha, 1989", 300, 180, 0.15, 2.0)
-    podpis(w, t, "Mrs. B, 95", 330, 300, t_95 + 0.05, 1.4)
+    podpis(w, t, "Omaha, 1989", 960, 110, 0.15, 2.0)
+    podpis(w, t, "Mrs. B, 95", 480, 370, t_95 + 0.05, 1.4)
 
     # wnukowie: od »fell out« w progu za otwartym skrzydłem; wymachują rękami i krzyczą; trzask — odskakują, zostają za szybą
     if t_fe - 0.05 <= t < t_ri:
@@ -2023,6 +2024,7 @@ def s_naprzeciwko(st, w, t, T):
             r0, r1 = 30 + 40 * k_, 60 + 60 * k_
             st.line([(cx + r0 * math.cos(a + math.pi), cy + r0 * math.sin(a + math.pi) * 1.6),
                      (cx + r1 * math.cos(a + math.pi), cy + r1 * math.sin(a + math.pi) * 1.6)], P_UM_SKRZ + 0.004, 5, (60, 40, 36), 1 - k_, z=0)
+    koniec(st, w, t, extra=UM_SWIATLO)
 
 
 # ---------------------------------------------------------------- akt III: kupił i ten, 1992 (kupil_tez)
@@ -2105,7 +2107,7 @@ def s_kupil_tez(st, w, t, T):
         if boli:
             oczy_drzemka(st, sw)
             usta_otwarte(st, sw, 0.7)
-            podpis(w, t, "AW!", xw - 40, 300, t_naj, 1.4)
+            podpis(w, t, "AW!", xw - 110, 400, t_naj, 1.4)
         if t_naj <= t < t_naj + 0.3:  # najazd: kreski uderzenia nad przednim kołem (stopa za rampą)
             k_ = pr(t, t_naj, 0.3)
             kx = fm_wozek_pkt(*J.FM_WOZ_KOLA[1][:2], xb, STOPY, FM_WOZ_W, -1)[0] - 20
@@ -2114,6 +2116,7 @@ def s_kupil_tez(st, w, t, T):
                 r0, r1 = 26 + 30 * k_, 50 + 50 * k_
                 st.line([(kx + r0 * math.cos(a_), RAMPA_Y - 6 + r0 * math.sin(a_)), (kx + r1 * math.cos(a_), RAMPA_Y - 6 + r1 * math.sin(a_))],
                         P.lalki + 0.002, 5, (60, 40, 36), 1 - k_, z=0)
+    koniec(st, w, t, extra=UM_SWIATLO)
 
 
 def J_kier(cx, y):
