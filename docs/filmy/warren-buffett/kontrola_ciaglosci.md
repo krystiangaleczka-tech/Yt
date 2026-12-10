@@ -388,6 +388,18 @@ Błędów: 0.
 - wyjście: kapsel trafił Mungera w okulary
 - OK
 
+## 75. rozdaje_b — skok: data „2006”
+
+- wejście: gabinet zimą, Warren siada przy biurku
+- wyjście: stosy odjechały, na biurku jeden malutki stosik
+- OK
+
+## 76. jeden_procent — ciąg
+
+- wejście: Warren przy biurku, jeden stosik
+- wyjście: butelka coli schowana do szuflady
+- OK
+
 ## 77. najbogatszy_b — skok: data „2008”; noc, ten sam dom co w haku
 
 - wejście: mały dom nocą wśród rezydencji

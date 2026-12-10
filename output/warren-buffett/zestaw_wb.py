@@ -11569,9 +11569,11 @@ def gw_sciana():
 @lru_cache(None)
 def gw_widok(pora="dzien"):
     """Widok z okna gabinetu (520 × 420, większy od otworu): Omaha z wysokiego piętra — niebo, w dole ulica dachów,
-    w głębi wieżowce w chłodnych szarościach, jeden wyższy, ciemny. pora: "dzien" (1988: jasny błękit)."""
+    w głębi wieżowce w chłodnych szarościach, jeden wyższy, ciemny. pora: "dzien" (1988: jasny błękit), "zima" (2006:
+    perłowoszare niebo, śnieg na dachach i na wieżowcach)."""
     w, h = 520, 420
-    niebo = (172, 202, 226)
+    zima = pora == "zima"
+    niebo = (200, 208, 220) if zima else (172, 202, 226)
     parts = [(rect(0, 0, w, h), niebo, dict(edge=0, shade=0.05))]
     bud = [(20, 250, 70, (150, 160, 176)), (96, 214, 54, (128, 138, 156)), (160, 120, 62, (84, 92, 108)), (236, 236, 80, (156, 164, 178)),
            (330, 196, 58, (122, 132, 150)), (400, 260, 90, (146, 154, 170)), (470, 230, 60, (130, 140, 158))]
@@ -11579,6 +11581,10 @@ def gw_widok(pora="dzien"):
         parts.append((rect(x, y, x + bw, h), c, dict(edge=1)))
     parts += [(rect(160, 104, 222, 120), _shade((84, 92, 108), 1.2), dict(edge=1)), (rect(189, 70, 193, 104), (70, 76, 90))]  # wyższa wieża z masztem
     parts.append((rect(0, 330, w, h), (112, 100, 92), dict(edge=1, shade=0.08)))  # dachy niższych domów
+    if zima:  # śnieg na wieżowcach i na dachach
+        for x, y, bw, c in bud:
+            parts.append((rect(x - 2, y - 6, x + bw + 2, y + 4), (244, 246, 250), dict(edge=1)))
+        parts.append((rect(0, 326, w, 342), (244, 246, 250), dict(edge=1)))
 
     def detale(d_, im):
         d = ImageDraw.Draw(im)
@@ -12463,4 +12469,121 @@ LALKI.update({
     # Charlie Munger od 1996 (72+): łysy, biały wianuszek włosów, te same grube okulary i brązowy garnitur
     "wb_munger96": dict(LALKI["wb_munger"], fryzura="lysy", wlosy=(226, 222, 214), skronie=(226, 222, 214), siwe=True, brwi=(214, 208, 200),
                         ziarno="munger96"),
+})
+
+
+# ---------- akt IV: gabinet zimą 2006 (rozdaje_b, jeden_procent) ----------
+AKCJE_KREM = (242, 236, 214)
+AKCJE_ZIELEN = (84, 128, 96)
+
+
+@lru_cache(None)
+def stos_akcji_wys(n=18, v=0):
+    """Równy stos akcji od frontu (130 × 8n+14): kremowe arkusze z zieloną ramką na brzegach, lekko przesunięte, w połowie
+    przewiązane czerwoną banderolą z pieczęcią."""
+    w, h = 130, 8 * n + 14
+    r = random.Random(2140 + 31 * v + n)
+    parts = []
+    for i in range(n):
+        y = h - 8 * (i + 1) - 2
+        dx = r.uniform(-4, 4)
+        parts += [(rect(8 + dx, y, w - 8 + dx, y + 8), AKCJE_KREM, dict(edge=1)), (rect(8 + dx, y + 5, w - 8 + dx, y + 7), AKCJE_ZIELEN)]
+    yb = h * 0.5
+    parts += [(rect(54, 4, 76, h - 2), (190, 44, 44), dict(edge=1)), (ell(65, yb, 13, 13), (214, 172, 84), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2141 + v + n), f"stos-akcji-{n}-{v}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def wozek_akcji():
+    """Płaski wózek biurowy (190 × 120): orzechowa platforma na czterech kółkach, z tyłu (z prawej) pałąk do pchania."""
+    w, h = 190, 120
+    parts = [(_band((168, 92), (180, 8), 7), (150, 152, 160)), (_band((180, 8), (150, 8), 6), (150, 152, 160)),
+             (rect(4, 84, 180, 100), (110, 76, 50), dict(edge=2)), (rect(4, 84, 180, 88), (140, 100, 66))]
+    for x in (24, 66, 120, 162):
+        parts.append((ell(x, 108, 10, 10), (40, 38, 40), dict(edge=1)))
+    return Sprite(stack(w, h, parts, seed=2142), "wozek-akcji", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def list_2006():
+    """List z przyrzeczeniem (220 × 290): kremowy papier, u góry „PLEDGE”, maszynopis w szarych wierszach, „Sincerely,”
+    i miejsce na podpis (podpis rysuje scena)."""
+    w, h = 220, 290
+    parts = [(rect(2, 2, w - 2, h - 2), (248, 244, 232), dict(kind="gladki", edge=2)),
+             (glyphs("PLEDGE", 26, FONT_MASZ, 0, (w / 2, 34), "mm"), (40, 40, 44), dict(kind="gladki", rough=0.3))]
+    for i in range(9):
+        parts.append((rect(24, 66 + i * 16, w - 24 - (40 if i == 8 else 0), 70 + i * 16), (130, 130, 136)))
+    parts.append((glyphs("Sincerely,", 14, FONT_MASZ, 0, (26, 226), "lm"), (60, 60, 66), dict(kind="gladki")))
+    return Sprite(stack(w, h, parts, seed=2143), "list-2006", rim=2, clean=False, pad=0, crop=False)
+
+
+LIST06_PODPIS = (30, 262, 190, 262)  # linia podpisu na arkuszu listu (od, do)
+
+
+@lru_cache(None)
+def pioro_wieczne():
+    """Wieczne pióro (16 × 120): czarna obsadka, złoty klips i obrączka, złota stalówka u dołu."""
+    w, h = 16, 120
+    parts = [(rect(3, 4, 13, 92), (24, 22, 26), dict(edge=1, kind="gladki")), (ell(8, 6, 5, 4), (24, 22, 26)),
+             (rect(12, 10, 15, 44), (214, 176, 90)), (rect(3, 70, 13, 76), (214, 176, 90)),
+             (poly([(4, 92), (12, 92), (9, 118), (7, 118)]), (220, 186, 100), dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2144), "pioro-wieczne", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def ramka_rodzina():
+    """Ramka ze zdjęciem rodziny na biurku (200 × 170): złocona ramka, na zdjęciu pięcioro uśmiechniętych — Warren
+    w okularach, żona i troje dzieci — na błękitnym tle; z tyłu podpórka."""
+    w, h = 200, 170
+    parts = [(rect(0, 0, w, h - 10), (196, 156, 84), dict(edge=2)), (rect(12, 12, w - 12, h - 22), (170, 204, 226), dict(kind="gladki")),
+             (rect(w / 2 - 30, h - 12, w / 2 + 30, h), (120, 84, 52), dict(edge=1))]
+    osoby = ((46, 70, 1.0, (90, 96, 110), (186, 160, 140), True), (86, 74, 0.95, (190, 70, 90), (120, 80, 50), False),
+             (122, 92, 0.75, (70, 120, 180), (150, 110, 70), False), (150, 96, 0.7, (220, 180, 70), (120, 80, 50), False),
+             (174, 100, 0.65, (90, 150, 100), (80, 60, 40), False))
+    for x, y, k, ub, wl, okul in osoby:
+        parts += [(ell(x, y + 50 * k, 22 * k, 30 * k), ub), (ell(x, y, 15 * k, 17 * k), (236, 200, 172), dict(kind="gladki")),
+                  (poly([(x - 15 * k, y - 2 * k), (x - 12 * k, y - 14 * k), (x, y - 19 * k), (x + 12 * k, y - 14 * k), (x + 15 * k, y - 2 * k),
+                         (x, y - 9 * k)]), wl)]
+
+    def detale(d_, im):
+        d = ImageDraw.Draw(im)
+        for x, y, k, ub, wl, okul in osoby:
+            d.arc([x - 8 * k, y - 2 * k, x + 8 * k, y + 10 * k], 20, 160, fill=(60, 30, 30, 255), width=2)  # uśmiech
+            for e in (-1, 1):
+                d.ellipse([x + e * 6 * k - 2, y - 5 * k - 2, x + e * 6 * k + 2, y - 5 * k + 2], fill=(40, 30, 30, 255))
+            if okul:
+                for e in (-1, 1):
+                    d.rectangle([x + e * 6 * k - 6, y - 5 * k - 5, x + e * 6 * k + 6, y - 5 * k + 4], outline=(30, 26, 26, 255), width=2)
+        d.rectangle([12, h - 22 - 30, w - 12, h - 22], fill=(130, 170, 120, 255))
+    return Sprite(stack_d(w, h, parts, seed=2145, detale=detale), "ramka-rodzina", rim=2, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def gw_szuflada(otwarta=False):
+    """Środkowa szuflada biurka (150 × 46) widziana od frontu: orzechowy front z mosiężnym uchwytem; otwarta — front
+    zsunięty w dół, nad nim ciemne wnętrze skrzynki i jasne brzegi boków."""
+    w, h = 150, 46
+    c = GW_ORZECH
+    if not otwarta:
+        parts = [(rect(0, 14, w, 44), _shade(c, 1.08), dict(edge=1)), (rect(w / 2 - 18, 26, w / 2 + 18, 32), MOSIADZ, dict(edge=1))]
+    else:
+        parts = [(rect(2, 0, w - 2, 18), (36, 26, 20), dict(edge=0)), (rect(2, 0, 8, 18), _shade(c, 1.3)), (rect(w - 8, 0, w - 2, 18), _shade(c, 1.3)),
+                 (rect(0, 16, w, 46), _shade(c, 1.08), dict(edge=1)), (rect(w / 2 - 18, 28, w / 2 + 18, 34), MOSIADZ, dict(edge=1))]
+    return Sprite(stack(w, h, parts, seed=2146 + int(otwarta)), f"gw-szuflada-{int(otwarta)}", rim=1, clean=False, pad=0, crop=False)
+
+
+@lru_cache(None)
+def etykieta_1proc():
+    """Kremowa etykieta „1%” (70 × 40) przypięta z przodu malutkiego stosika: czerwone cyfry w czerwonej ramce."""
+    w, h = 70, 40
+    parts = [(rect(2, 2, w - 2, h - 2), (190, 44, 44), dict(kind="gladki", edge=2)), (rect(6, 6, w - 6, h - 6), (248, 242, 222), dict(kind="gladki")),
+             (glyphs("1%", 28, FONT_PL, PL_IDX, (w / 2, h / 2 + 1), "mm"), (190, 44, 44), dict(kind="gladki", rough=0.3))]
+    return Sprite(stack(w, h, parts, seed=2147), "etykieta-1proc", rim=1, clean=False, pad=0, crop=False)
+
+
+LALKI.update({
+    # tragarz, który w 2006 wyciąga wózki ze stosami akcji za drzwi gabinetu (wózek ma swój napęd: Wytyczne 1.6)
+    "wb_tragarz06": dict(fryzura="krotkie", wlosy=(70, 56, 46), kapelusz="czapka", kapelusz_kolor=(168, 52, 40), stroj="kamizelka",
+                         gora=(46, 88, 70), dol=(78, 74, 70), koszula=(226, 220, 204), krawat=None, buty=(40, 34, 30), szer=1.1,
+                         ziarno="tragarz06"),
 })

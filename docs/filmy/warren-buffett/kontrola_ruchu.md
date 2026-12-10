@@ -2,7 +2,7 @@
 
 Wytyczne 1.35; skrypt `output/warren-buffett/kontrola_ruchu.py`. Ruch w ćwiartkach ujęcia (% ruchu całego ujęcia, bez klatek cięć) i pierwsza zmiana w kadrze w sekundach.
 
-Błędów: 1. Uwag: 1.
+Błędów: 0. Uwag: 1.
 
 | # | ujęcie | 1. ćw. | 2. ćw. | 3. ćw. | 4. ćw. | pierwsza zmiana (s) | ocena |
 |---|---|---|---|---|---|---|---|
@@ -70,4 +70,6 @@ Błędów: 1. Uwag: 1.
 | 72 | geico96 | 56 | 7 | 27 | 10 | 0.08 | OK |
 | 73 | oracle | 56 | 26 | 13 | 5 | 0.08 | OK |
 | 74 | tysiace | 69 | 18 | 8 | 5 | 0.08 | OK |
-| 77 | najbogatszy_b | 45 | 10 | 46 | 0 | 0.75 | **błąd:** pierwsza zmiana w kadrze po 0.75 s (najpóźniej 0.5 s) |
+| 75 | rozdaje_b | 41 | 5 | 2 | 51 | 0.08 | OK |
+| 76 | jeden_procent | 22 | 64 | 1 | 13 | 0.08 | OK |
+| 77 | najbogatszy_b | 50 | 3 | 47 | 0 | 0.33 | OK |

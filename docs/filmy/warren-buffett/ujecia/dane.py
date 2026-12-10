@@ -599,6 +599,7 @@ WEJSCIA_W_UJECIU = {
  "post": ["chłopiec W1 na rowerze (wywołanie z aktu I, wjeżdża zza kulisy)", "pies (za rowerem)"],
  "cola88": ["chłopiec W1 (staje w drzwiach, wywołanie z aktu I)"],
  "naprzeciwko": ["wnuk 1", "wnuk 2"],  # wychodzą w próg salonu za otwierającym się skrzydłem drzwi; po trzaśnięciu zostają za szybą
+ "rozdaje_b": ["tragarz"],  # »charity«: w progu gabinetu ciągnie na linie wózki ze stosami akcji i wychodzi za lewą framugę (Wytyczne 1.6)
  "zostal": ["Warren W5 (z uchylonych drzwi)"],
  "przekazanie": ["Greg Abel (staje w drzwiach gabinetu)"],
 }

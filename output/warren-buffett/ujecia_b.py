@@ -21,9 +21,10 @@ def s_najbogatszy_b(st, w, t, T):
     plany(st, t, "najbogatszy_b", (None, 640, 400, 1.0, P.auta), ("forbes", (dx0 + dx1) / 2, 440, 3.0, P_DOM), ("richest", 640, 300, 1.0, P_DOM),
           ("world", (dx0 + dx1) / 2 + 20, 430, 2.2, P_DOM))
     omaha_sc(st, t, w, pora="noc", rosna=ease(pr(t, t_ri, 1.2)), tv=ease(pr(t, t_08, 0.4)), drzwi_k=0.22 * ease(pr(t, t_wo, 0.6)))
+    plama(st, -700, -900, 1980, -30, P.niebo, (30, 33, 56))  # nocne niebo wyżej: kamera »richest« (plan domów) sięga nad arkusz nieba
     limuzyna(st, t, LIMO_LEWA, v=0, tint=NOC, nazwa="limuzyna (lewa)")
     limuzyna(st, t, LIMO_PRAWA, v=0, tint=NOC, nazwa="limuzyna (prawa)")
-    przejezdza_limo(st, t, 0.0, 2.4, tint=NOC)
+    przejezdza_limo(st, t, -0.5, 2.4, tint=NOC)  # w pierwszej klatce limuzyna już jedzie (Wytyczne 1.35)
     sedan(st, t, 640, pas="postoj", warren=False, tint=NOC)
     f = pr(t, t_fo, 0.4)  # magazyn spada z góry na wycieraczkę (przyspiesza), odbija się i leży
     if f > 0:
@@ -2430,3 +2431,352 @@ def s_tysiace(st, w, t, T):
             st.put(Z0.prop("kulka"), a[0], a[1] - 4, P.lalki + 0.019, h=8 + 40 * pr(t, t_pop, 0.14), anchor=(0.5, 0.5),
                    alpha=0.7 * (1 - pr(t, t_pop, 0.14)), tint=(0.95, 0.93, 0.9), shadow=None)
     koniec(st, w, t, extra=HA_SWIATLO)
+
+
+# ---------------------------------------------------------------- akt IV: gabinet zimą 2006 (rozdaje_b, jeden_procent)
+# Ten sam gabinet co w 1988 (scena.gw_sc, pora „zima”): za oknem pada śnieg, ticker pod kloszem milczy. Warren W5 za
+# biurkiem, zwrócony w prawo, do okna (jak w 1988). Na blacie od lewej: stos listów, telefon, list z przyrzeczeniem przed
+# Warrenem, malutki stosik (1 %) z butelką coli, ramka ze zdjęciem rodziny, cztery wysokie stosy akcji na prawym końcu.
+from scena import P_GW, P_GW_WIDOK  # noqa: E402
+from ujecia_a import _UJ  # noqa: E402
+
+RB_W_H = 290
+RB_STOI_X = 752  # na stojąco: pochylony nad listem
+RB_STOI_LEAN = 12
+RB_LISTY_X = 500  # stos listów do wysłania
+RB_TELEFON_X = 586  # telefon za plecami Warrena
+RB_LIST = (830, 120, 0.5)  # list na skórzanej podkładce z prawej od Warrena: x środka, szerokość, spłaszczenie (widziany z góry)
+RB_STOSIK = (950, 64, 5)  # malutki stosik (1 %): x środka, szerokość, arkuszy
+RB_RAMKA = (1048, 92)  # ramka ze zdjęciem rodziny: x środka, szerokość
+RB_STOSY = (1150, 1240, 1330, 1420)  # cztery wysokie stosy akcji
+RB_STOS_W = 88
+RB_PIORO_H = 46
+RB_PIORO_CHWYT = (0.5, 0.7)
+RB_PIORO_KAT = -28  # pióro pochylone obsadką do piszącego (ujemny kąt: obsadka w lewo)
+RB_SZUFLADA = (691, 116)  # środkowa szuflada pod Warrenem: x środka, szerokość
+RB_SZUF_Y = GW_BLAT_Y + 11  # górny brzeg arkusza szuflady (tuż pod grubym blatem)
+KAM_RB_B = (772, 512, 2.1)  # »pledged«: list, pióro i dłoń
+KAM_RB_C = (520, 440, 1.2)  # »charity«: drzwi i lewy koniec biurka
+P_RB_WOZKI = P.lalki + 0.004  # wózki jadą przed biurkiem
+RB_WOZEK_W = 130
+RB_WOZKI = tuple(520 + 168 * i for i in range(4))  # lewy (przedni) koniec wózków w chwili »charity«
+RB_V = 400  # px/s
+RB_WOZEK_Y = RAMPA_Y  # kółka toczą się po krawędzi rampy
+RB_LINA_Y = RB_WOZEK_Y - 22
+RB_DRZWI_PKT = (180, RB_LINA_Y)  # lina wchodzi w drzwi (plan wózków)
+
+
+def rb_list_pkt(u, v):
+    """Punkt (u, v) arkusza listu 220 × 290 → kadr (list leży na blacie, spłaszczony)."""
+    x, w_, sy = RB_LIST
+    k = w_ / 220
+    return x - w_ / 2 + u * k, GW_BLAT_Y - (290 - v) * k * sy
+
+
+def rb_podpis(f):
+    """Podpis (zawijas) na linii listu do ułamka f 0..1, z zamaszystym podkreśleniem w ostatniej ćwiartce."""
+    u0, v0, u1, _ = J.LIST06_PODPIS
+    pts = []
+    n = max(2, int(48 * f))
+    for i in range(n + 1):
+        s = f * i / n
+        if s < 0.78:
+            q = s / 0.78
+            u = u0 + (u1 - u0) * q + 7 * math.cos(q * 30)
+            v = v0 - 16 * max(0.0, math.sin(q * 30)) * (1 - 0.5 * q) - 6 * math.sin(q * 6)
+        else:
+            q = (s - 0.78) / 0.22
+            u = lerp(u1, u0 + 10, q)
+            v = v0 + 12 - 4 * math.sin(q * math.pi)
+        pts.append(rb_list_pkt(u, v))
+    return pts
+
+
+def rb_pioro_chwyt(stalowka, flip=1):
+    """Gdzie ma być dłoń, żeby stalówka pióra trzymanego w RB_PIORO_CHWYT stała w punkcie `stalowka`."""
+    d = (1 - RB_PIORO_CHWYT[1]) * RB_PIORO_H
+    a = math.radians(RB_PIORO_KAT)
+    return stalowka[0] + flip * d * math.sin(a), stalowka[1] - d * math.cos(a)
+
+
+def rb_snieg(st, t, n=46, seed=2006):
+    """Śnieg za oknem gabinetu (płatki w pasie szerszym niż okno: ściana zasłania resztę)."""
+    o0, p0, o1, p1 = J.GW_OKNO
+    r = random.Random(seed)
+    for i in range(n):
+        v, xa, f0, sz = r.uniform(0.26, 0.42), r.uniform(o0 - 160, o1 + 160), r.random(), r.uniform(6, 10)
+        f = (t * v + f0) % 1.0
+        st.put(Z0.prop("kulka"), xa + 24 * math.sin(t * 1.4 + i) + 30 * f, p0 - 30 + f * (p1 - p0 + 60), P_GW_WIDOK + 0.002, h=sz,
+               anchor=(0.5, 0.5), tint=(1.0, 1.0, 1.0), shadow=None)
+
+
+def rb_biurko(st, t, stosy=True, butelka=True, podpis=1.0, pioro_lezy=False, szuflada=0.0, fotel_sy=1.0):
+    """Fotel, biurko i rzeczy na blacie gabinetu 2006 · stosy — cztery wysokie stosy akcji jeszcze stoją · butelka — cola
+    na malutkim stosiku · podpis 0..1 — ile podpisu na liście · pioro_lezy — pióro odłożone na blat · szuflada 0..1 —
+    środkowa szuflada wysunięta (1) albo zamknięta (0)."""
+    u = K.uk(st, t)
+    p_b = P_GW_BIURKO
+    p_r = P_GW_ZA - 0.006  # rzeczy na blacie: za Warrenem (jego ręka z piórem jest przed listem), przed fotelem
+    u.put("fotel", J.gw_fotel(), GW_FOTEL_X, STOPY, P_GW_FOTEL, "mebel", w=J.GW_FOTEL[0], sy=fotel_sy, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
+    u.put("biurko", J.gw_biurko(), GW_BIURKO_X, STOPY, p_b, "mebel", w=J.GW_BIURKO[0], anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.35))
+    sx_, sw_ = RB_SZUFLADA
+    st.put(J.gw_szuflada(szuflada > 0.5), sx_, RB_SZUF_Y + 3 * szuflada, p_b + 0.0045, w=sw_, anchor=(0.5, 0.0), shadow=(1, 2, 2, 0.25))
+    for i in range(5):  # stos listów do wysłania
+        st.put(J.list_2006(), RB_LISTY_X + 4 * math.sin(i * 2.1), GW_BLAT_Y - 4 * i, p_r + 0.002 + 0.0001 * i, w=104, sy=0.1,
+               anchor=(0.5, 1.0), shadow=(1, 1, 2, 0.2))
+    st.put(J.gw_telefon(), RB_TELEFON_X, GW_BLAT_Y, p_r + 0.002, w=96, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.3))
+    st.put(J.gw_sluchawka(), RB_TELEFON_X, GW_BLAT_Y - 38, p_r + 0.003, w=100, anchor=(0.5, 0.5), shadow=(2, 3, 3, 0.25))
+    x, w_, sy = RB_LIST
+    plama(st, x - w_ / 2 - 8, GW_BLAT_Y - 290 * w_ / 220 * sy - 8, x + w_ / 2 + 8, GW_BLAT_Y + 1, p_r + 0.0018, (52, 74, 60))  # podkładka
+    u.put("list", J.list_2006(), x, GW_BLAT_Y, p_r + 0.002, "rzecz", w=w_, sy=sy, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.25))
+    if podpis > 0:
+        st.line(rb_podpis(podpis), p_r + 0.0022, width=2.6, color=(28, 40, 112))
+    if pioro_lezy:
+        st.put(J.pioro_wieczne(), x + 76, GW_BLAT_Y - 12, p_r + 0.0025, h=RB_PIORO_H, anchor=(0.5, 0.5), rot=84, shadow=(1, 2, 2, 0.3))
+    xs, ws, ns = RB_STOSIK
+    hs = ws * (8 * ns + 14) / 130
+    u.put("malutki stosik", J.stos_akcji_wys(ns, 9), xs, GW_BLAT_Y, p_r + 0.002, "rzecz", w=ws, anchor=(0.5, 1.0), shadow=(1, 2, 2, 0.3))
+    st.line([(xs + 18, GW_BLAT_Y - hs * 0.5), (xs + 22, GW_BLAT_Y + 8)], p_b + 0.0041, width=1.5, color=(120, 100, 80))  # sznureczek
+    st.put(J.etykieta_1proc(), xs + 22, GW_BLAT_Y + 6, p_b + 0.0042, w=34, anchor=(0.5, 0.0), rot=-6, shadow=(1, 2, 2, 0.3))
+    if butelka:
+        u.put("butelka na stosiku", J.butelka(True), xs - 6, GW_BLAT_Y - hs + 2, p_r + 0.003, "rzecz", h=46, anchor=(0.5, 1.0),
+              shadow=(1, 2, 2, 0.3))
+    xr, wr = RB_RAMKA
+    u.put("ramka ze zdjęciem rodziny", J.ramka_rodzina(), xr, GW_BLAT_Y, p_r + 0.002, "rzecz", w=wr, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+    if stosy:
+        for i, xx in enumerate(RB_STOSY):
+            u.put(f"stos akcji {i + 1}", J.stos_akcji_wys(18, i), xx, GW_BLAT_Y, p_r + 0.002 + 0.0001 * i, "rzecz", w=RB_STOS_W,
+                  anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.3))
+
+
+def rb_warren(st, t, flip=1, lean=0.0, lift=0.0, przod=None, tyl=None, stoi=False, x=GW_FOTEL_X, hop=0.0):
+    """Warren W5 za biurkiem (nogi pod blatem): w fotelu albo — stoi=True — na stojąco, pochylony nad listem."""
+    rz = rzad(st, t, "za biurkiem", P_GW_ZA)
+    if stoi:
+        return K.lalka(st, t, "Warren", "wb_warren5", x, RB_W_H, rzad=rz, flip=flip, lean=lean, przod=przod, tyl=tyl, wejscie=False, hop=hop)
+    return K.lalka(st, t, "Warren", "wb_warren5", GW_FOTEL_X, RB_W_H, rzad=rz, y=K.y_siedzi("wb_warren5", RB_W_H, GW_SIEDZ), siedzi=True,
+                   nogi=STOPY, flip=flip, lean=lean, lift=lift, przod=przod, tyl=tyl, wejscie=False)
+
+
+def rb_pioro(st, t, sw):
+    """Pióro w przedniej dłoni Warrena."""
+    return rzecz(st, t, "pióro", J.pioro_wieczne(), sw, RB_PIORO_H, chwyt=RB_PIORO_CHWYT, rot=RB_PIORO_KAT)
+
+
+def rb_bazgrze(t, u0=40, v0=60):
+    """Stalówka sunie po wierszach listu (pióro skrzypi): punkt kadru."""
+    return rb_list_pkt(u0 + 70 + 60 * math.sin(t * 5.3) + 14 * math.sin(t * 23), v0 + 40 + 26 * math.sin(t * 1.7) + 4 * math.sin(t * 31))
+
+
+def rb_wozki(st, t, s):
+    """»charity«: pociąg czterech wózków ze stosami akcji jedzie przed biurkiem w lewo i za drzwi (s — sekundy od cięcia).
+    Ciągnie go na linie tragarz, który wychodzi przez drzwi pierwszy (Wytyczne 1.6). Wózek, który cały mieści się
+    w otworze drzwi, przechodzi na plan progu (za ścianą) i chowa się za lewą framugą. Zwraca lewy koniec pierwszego
+    wózka (plan wózków) i to, czy jest już w progu."""
+    c = st.cam
+    d0 = J.GW_DRZWI[0]
+    p_w = P_RB_WOZKI
+    k_w = RB_WOZEK_W / 190
+    lj = c.screen(d0 + 4, 600, P_GW)[0]  # lewa framuga na ekranie
+    lj_w = na_plan(st, d0 + 4, 600, P_GW, p_w)[0]  # ta sama framuga na planie wózków
+    lina = (150, 120, 80)
+    stan = []
+    for i, x0 in enumerate(RB_WOZKI):
+        xl = x0 - RB_V * s
+        prog = c.screen(xl, RB_WOZEK_Y, p_w)[0] <= lj
+        stan.append((xl, prog))
+        if prog:
+            x_, y_ = na_plan(st, xl, RB_WOZEK_Y, p_w, P_GW_PROG)
+            g = c.mag(p_w) / c.mag(P_GW_PROG)
+            p_ = P_GW_PROG + 0.0005
+        else:
+            x_, y_, g, p_ = xl, RB_WOZEK_Y, 1.0, p_w + 0.0002 * i
+        if x_ + RB_WOZEK_W * g < d0 - 40:
+            continue
+        drg = 1.5 * math.sin(t * 40 + i)  # stos drży na jadącym wózku
+        st.put(J.wozek_akcji(), x_, y_, p_, w=RB_WOZEK_W * g, anchor=(0.0, 1.0), shadow=(2, 3, 4, 0.3))
+        st.put(J.stos_akcji_wys(18, i), x_ + 92 * k_w * g, y_ - 36 * k_w * g + 2, p_ + 0.0001,
+               w=RB_STOS_W * g, anchor=(0.5, 1.0), rot=drg, shadow=(2, 3, 4, 0.3))
+    for i in range(len(stan) - 1):  # linki między wózkami (za lewą framugą schowane)
+        (xa, pa), (xb, pb) = stan[i], stan[i + 1]
+        if pb:
+            continue
+        a = (max(xa + RB_WOZEK_W - 8, lj_w), RB_LINA_Y)
+        st.line([a, (xb + 4, RB_LINA_Y)], p_w + 0.0003, width=3, color=lina)
+    return stan[0]
+
+
+def rb_tragarz(st, t, s, pierwszy):
+    """Tragarz w progu ciągnie linę: idzie w lewo, pochylony, i znika za lewą framugą; lina biegnie od przodu pierwszego
+    wózka przez otwór drzwi do jego dłoni (za framugą schowana)."""
+    d0, _, d1, _ = J.GW_DRZWI
+    p_w = P_RB_WOZKI
+    lina = (150, 120, 80)
+    xl0, prog0 = pierwszy
+    srodek = na_plan(st, (d0 + d1) / 2, 600, P_GW, p_w)[0]  # środek otworu drzwi na planie wózków
+    x = 236 - RB_V * 1.05 * s
+    koniec_ = None
+    if x > -70:
+        mach = 18 * math.sin(t * 13)
+        sz = K.lalka(st, t, "tragarz", "wb_tragarz06", x, 300, rzad=rzad(st, t, "próg gabinetu", P_GW_PROG), flip=-1, lean=-12, hop=6,
+                     wejscie=False, przod=24 + mach, tyl=lambda s_: w_zasiegu(s_, (s_["x"] + 70, STOPY - 150), "tyl"))
+        if sz is not None:
+            koniec_ = sz["tyl"]["dlon"]
+    if prog0:
+        a = na_plan(st, xl0 + 4, RB_LINA_Y, p_w, P_GW_PROG)
+        st.line([a, koniec_ or (a[0] - 300, a[1])], P_GW_PROG + 0.0004, width=3, color=lina)
+        return
+    d_ = (min(srodek, xl0 + 4), RB_LINA_Y)
+    st.line([(xl0 + 4, RB_LINA_Y), d_], p_w + 0.0003, width=3, color=lina)
+    d2 = na_plan(st, *d_, p_w, P_GW_PROG)
+    st.line([d2, koniec_ or (d2[0] - 300, d2[1])], P_GW_PROG + 0.0004, width=3, color=lina)
+
+
+def s_rozdaje_b(st, w, t, T):
+    """ZWROT · odpowiedź na »Why?« z haka · Skok (łącznik: data „2006”): ten sam gabinet co w 1988, za oknem zima i pada
+    śnieg; od 1. klatki pióro skrzypi — Warren W5 stoi za biurkiem pochylony nad listem i pisze, kamera dojeżdża · na
+    blacie list, malutki stosik z colą, ramka ze zdjęciem rodziny i cztery wysokie stosy akcji · »2006« siada przy biurku
+    · »pledged« CIĘCIE (list): podpisuje list wiecznym piórem, zamaszyste podkreślenie · »charity« CIĘCIE (drzwi
+    i biurko): tragarz wyciąga przez drzwi pociąg czterech wózków ze stosami akcji; Warren odwraca się i macha im piórem,
+    potem pisze dalej. Na blacie zostaje malutki stosik."""
+    k = "rozdaje_b"
+    t_tw, t_pl, t_ch = sl(k, "two"), sl(k, "pledged"), sl(k, "charity")
+    jazda = lambda t_: 1 - (1 - min(1.0, t_ / 2.4)) ** 2  # noqa: E731
+    plany(st, t, k, (None, lambda t_: 760 + 90 * jazda(t_), lambda t_: 404 + 16 * jazda(t_), lambda t_: 1.06 + 0.2 * jazda(t_)),
+          ("pledged", *KAM_RB_B), ("charity", *KAM_RB_C))
+    gw_sc(st, t, w, drzwi_k=1.0 if t >= t_ch else 0.0, pora="zima")
+    rb_snieg(st, t)
+    gw_ticker(st, t, 0.0)
+    t_po = t_pl + 1.0  # podpis gotowy (z podkreśleniem)
+    podpis_f = ease(pr(t, t_pl + 0.08, t_po - t_pl - 0.08)) if t >= t_pl else 0.0
+    rb_biurko(st, t, stosy=t < t_ch, podpis=podpis_f, fotel_sy=1 - 0.035 * _bump(t, t_tw + 0.36, 0.12))  # fotel ugina się pod nim
+    podpis(w, t, "2006", 1026, 290, t_tw - 0.05, 1.25)
+    # Warren: pisze na stojąco, pochylony nad listem · »2006« cofa się do fotela i siada · »pledged« podpisuje · »charity«
+    # odwraca się, macha piórem · pisze dalej
+    t_si = t_tw + 0.3  # siada
+    siedzi = t >= t_si
+    x_w = lerp(RB_STOI_X, GW_FOTEL_X, ease(pr(t, t_tw, 0.3)))
+    macha = t_ch + 0.12 <= t < t_ch + 1.3
+    flip = -1 if macha else 1
+    if t < t_tw:
+        stal = rb_bazgrze(t)
+    elif t < t_pl + 0.08:
+        g = ease(pr(t, t_si, 0.5))
+        u0, v0 = J.LIST06_PODPIS[:2]
+        a, b = rb_bazgrze(t_tw), rb_list_pkt(u0, v0 - 30)
+        stal = (lerp(a[0], b[0], g), lerp(a[1], b[1], g) - 18 * math.sin(math.pi * g) - 4 * _bump(t, t_pl - 0.3, 0.15))
+    elif t < t_po + 0.1:
+        pts = rb_podpis(max(0.02, podpis_f))
+        stal = pts[-1]
+    elif t < t_ch:
+        u0, _, u1, v0 = J.LIST06_PODPIS
+        stal = rb_list_pkt(lerp(u0 + 10, u1, 0.4), v0 - 40 - 30 * ease(pr(t, t_po + 0.1, 0.3)))
+    else:
+        stal = rb_bazgrze(t, 20, 40)
+
+    def w_przod(s_):
+        if macha:
+            bx, by = s_["bark_przod"]
+            return w_zasiegu(s_, nie_przy_barku(s_, (bx - 46 + 16 * math.sin(t * 15), by - 74)))
+        return w_zasiegu(s_, nie_przy_barku(s_, rb_pioro_chwyt(stal)))
+
+    def w_tyl(s_):
+        return w_zasiegu(s_, (s_["x"] + 40 * s_["flip"], GW_BLAT_Y - 6), "tyl")
+
+    lift = 16 * (1 - ease(pr(t, t_si, 0.2)))
+    if not siedzi:
+        lean = RB_STOI_LEAN * (1 - ease(pr(t, t_tw, 0.2))) + 2 * math.sin(t * 9) * (t < t_tw)
+    else:
+        lean = 3 * math.sin(t * 9) * (t >= t_ch + 1.3) - 5 * _bump(t, t_si + 0.08, 0.16)  # opada na oparcie
+    sw = rb_warren(st, t, flip=flip, lean=lean, lift=lift if siedzi else 0.0, przod=w_przod, tyl=w_tyl, stoi=not siedzi, x=x_w,
+                   hop=5 * (t_tw < t < t_si))
+    if sw is not None:
+        rb_pioro(st, t, sw)
+        mrug(st, sw, t, 0.5)
+        mrug(st, sw, t, t_po + 0.25)
+        if t >= t_po:
+            usmiech_krzywy(st, sw, ease(pr(t, t_po, 0.2)) * (1 - 0.5 * ease(pr(t, t_ch + 1.3, 0.3))))
+    if t >= t_ch:
+        s = t - t_ch
+        rb_tragarz(st, t, s, rb_wozki(st, t, s))
+    koniec(st, w, t)
+
+
+KAM_JP_A = (700, 468, 2.0)  # od 1. klatki: Warren pisze, z lewej przez kadr wyjeżdża ostatni wózek
+KAM_JP_B = (930, 548, 3.3)  # »one percent«: malutki stosik z etykietą „1%” i colą na wierzchu
+KAM_JP_C = (1048, 528, 3.4)  # »family«: ramka ze zdjęciem rodziny
+KAM_JP_D = (790, 520, 1.9)  # gag: Warren, stosik, szuflada
+
+
+def s_jeden_procent(st, w, t, T):
+    """Ciąg „rozdaje_b”: od 1. klatki pióro skrzypi, za oknem pada śnieg; zbliżenie — Warren pisze dalej · »reason« odkłada
+    pióro na blat · »one percent« CIĘCIE (blat): pusty blat, na nim jeden malutki stosik z etykietą „1%” i colą na wierzchu
+    · »family« CIĘCIE: ramka ze zdjęciem rodziny, wszyscy się uśmiechają · po kwestii GAG (CIĘCIE na Warrena): bierze colę
+    ze stosika, rozgląda się, szuflada się wysuwa, butelka ląduje w środku, szuflada się zamyka; Warren mruga."""
+    k = "jeden_procent"
+    t_re, t_one, t_fa = sl(k, "reason"), sl(k, "one"), sl(k, "family")
+    t_g = po_kw(k, 0.05)
+    plany(st, t, k, (None, *KAM_JP_A), ("one", lambda t_: KAM_JP_B[0] + 40 * ease(pr(t_, t_one, 1.6)), KAM_JP_B[1], KAM_JP_B[2]),
+          ("family", *KAM_JP_C), (t_g, *KAM_JP_D))
+    gw_sc(st, t, w, drzwi_k=1.0, pora="zima")
+    rb_snieg(st, t)
+    gw_ticker(st, t, 0.0)
+    s_w = _UJ["rozdaje_b"][5] - sl("rozdaje_b", "charity") + t  # wózki z „rozdaje_b” jadą dalej (ciąg)
+    if s_w < 3.0:
+        rb_tragarz(st, t, s_w, rb_wozki(st, t, s_w))
+    t_odl = t_re + 0.1  # pióro na blat
+    t_bierze, t_rozgl = t_g + 0.1, t_g + 0.42
+    t_szuf, t_wklada, t_zam = t_g + 0.66, t_g + 0.8, t_g + 1.12
+    szuf = ease(pr(t, t_szuf, 0.12)) * (1 - ease(pr(t, t_zam, 0.08)))
+    rb_biurko(st, t, stosy=False, butelka=t < t_bierze + 0.12, pioro_lezy=t >= t_odl + 0.2, szuflada=szuf)
+    xs, ws, ns = RB_STOSIK
+    hs = ws * (8 * ns + 14) / 130
+    butelka_st = (xs - 6, GW_BLAT_Y - hs + 2)
+    szx = RB_SZUFLADA[0]
+
+    def w_przod(s_):
+        if t < t_odl:
+            return w_zasiegu(s_, nie_przy_barku(s_, rb_pioro_chwyt(rb_bazgrze(t + 6.5, 20, 40))))
+        lezy = (RB_LIST[0] + 70, GW_BLAT_Y - 8)
+        if t < t_bierze:
+            g = ease(pr(t, t_odl, 0.22))
+            a = rb_pioro_chwyt(rb_bazgrze(t_odl + 6.5, 20, 40))
+            return w_zasiegu(s_, nie_przy_barku(s_, (lerp(a[0], lezy[0], g), lerp(a[1], lezy[1], g))))
+        g = ease(pr(t, t_bierze, 0.12))
+        cel = (lerp(lezy[0], butelka_st[0], g), lerp(lezy[1], butelka_st[1] - 26, g))
+        g2 = ease(pr(t, t_bierze + 0.14, 0.2))  # butelka do piersi
+        cel = (lerp(cel[0], s_["x"] + 70, g2), lerp(cel[1], GW_BLAT_Y - 70, g2))
+        g3 = ease(pr(t, t_wklada - 0.08, 0.12))  # nad szufladę (tuż nad blatem)
+        cel = (lerp(cel[0], szx + 30, g3), lerp(cel[1], GW_BLAT_Y - 30, g3))
+        g4 = ease(pr(t, t_wklada + 0.2, 0.2))  # dłoń wraca na blat
+        cel = (lerp(cel[0], s_["x"] + 60, g4), lerp(cel[1], GW_BLAT_Y - 8, g4))
+        return w_zasiegu(s_, nie_przy_barku(s_, cel))
+
+    def w_tyl(s_):
+        return w_zasiegu(s_, (s_["x"] + 40 * s_["flip"], GW_BLAT_Y - 6), "tyl")
+
+    rozgl = t_rozgl <= t < t_rozgl + 0.22  # zerka za siebie (w lewo, ku drzwiom)
+    sw = rb_warren(st, t, flip=-1 if rozgl else 1, lean=3 * math.sin(t * 9) * (t < t_odl) + 4 * _bump(t, t_zam, 0.15), przod=w_przod,
+                   tyl=w_tyl)
+    if sw is not None:
+        if t < t_odl + 0.2:
+            rb_pioro(st, t, sw)
+        if t_bierze + 0.12 <= t < t_wklada:
+            rzecz(st, t, "butelka", J.butelka(True), sw, 46, chwyt=(0.5, 0.6))
+        mrug(st, sw, t, 1.3)
+        mrug(st, sw, t, t_zam + 0.15, 0.3)
+        brwi(st, sw, t, _plateau(t, t_rozgl - 0.05, 0.35, 0.08))
+        if t >= t_zam:
+            usmiech_krzywy(st, sw, ease(pr(t, t_zam, 0.15)))
+    # butelka wpada do wysuniętej szuflady: kładzie się na boku i znika za frontem
+    if sw is not None and t_wklada <= t < t_zam + 0.05:
+        f = ease(pr(t, t_wklada, 0.3))
+        a = sw["przod"]["dlon"]
+        y = lerp(a[1] + 6, RB_SZUF_Y + 28, f)
+        st.put(J.butelka(True), lerp(a[0], szx, f), y, P_GW_BIURKO + 0.0043, h=46, anchor=(0.5, 0.5), rot=lerp(0, 90, f), shadow=None)
+    if t_zam <= t < t_zam + 0.25:  # trzask szuflady: pyłek spod frontu
+        f = pr(t, t_zam, 0.25)
+        for e in (-1, 1):
+            st.put(Z0.prop("kulka"), szx + e * (RB_SZUFLADA[1] / 2 + 6 + 20 * f), RB_SZUF_Y + 30, P_GW_BIURKO + 0.005, h=10 + 14 * f,
+                   anchor=(0.5, 0.5), alpha=0.6 * (1 - f), tint=(0.9, 0.86, 0.8), shadow=None)
+    koniec(st, w, t)

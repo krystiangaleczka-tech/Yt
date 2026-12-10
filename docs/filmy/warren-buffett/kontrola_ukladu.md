@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o Warrenie Buffetcie
 
-Ujęć: 59, błędów razem: 0.
+Ujęć: 61, błędów razem: 0.
 
 # d00_11 tytul — 67 klatek (co 1.) — błędów: 0
 
@@ -697,3 +697,23 @@ Ujęć: 59, błędów razem: 0.
 | Warren: dłoń (przednia) sięga celu | 0 / 148 | 0 |  |
 | tabliczka „NOTHING TO ADD.”: w dłoni | 0 / 18 | 0 |  |
 | nowa butelka: w dłoni | 0 / 24 | 0 |  |
+
+
+# d04_04 rozdaje_b — 156 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 156 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 156 | 0 |  |
+| pióro: w dłoni | 0 / 156 | 0 |  |
+| tragarz: dłoń (tylna) sięga celu | 0 / 17 | 0 |  |
+
+
+# d04_05 jeden_procent — 168 klatek (co 1.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Warren: dłoń (tylna) sięga celu | 0 / 168 | 0 |  |
+| Warren: dłoń (przednia) sięga celu | 0 / 168 | 0 |  |
+| pióro: w dłoni | 0 / 29 | 0 |  |
+| butelka: w dłoni | 0 / 14 | 0 |  |
