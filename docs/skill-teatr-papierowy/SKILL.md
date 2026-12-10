@@ -46,6 +46,10 @@ kwestiach lektora.
    niezasłonięte, nic nie ucięte krawędzią ani rampą, dłonie na rekwizytach, łącznik z poprzednim ujęciem.
 10. **Przenieś** funkcję do `ujecia_b.py`, **kontrole** (05), **commit i push** po każdej skończonej parze/grupie ujęć.
 
+**Nowy film od 10.12.2026**: zanim narysujesz pierwsze ujęcie, wdroż rig według
+[07](references/07_rig_od_nastepnego_filmu.md) — bezruch lalek żyje, cztery miny, ruch z przyspieszeniem, dźwięk tylko
+z plików, strefy bezpieczne kadru z kontrolą. „Warren Buffett” zostaje na rigu, na którym go zaczęto.
+
 ## Zasady, których nie łamiesz
 
 - **Render końcowy robi tylko reżyser.** Ty robisz podglądy, arkusze i (gdy film nie ma podglądu na żywo) klipy
@@ -69,6 +73,8 @@ kwestiach lektora.
 - `references/04_nowa_dekoracja.md` — jak zbudować nowe miejsce (paleta, wycinanki, rzędy głębi) na przykładzie drukarni.
 - `references/05_kontrole_i_commit.md` — polecenia kontroli, scalanie raportu układu, commit, zamknięcie aktu, raport.
 - `references/06_pulapki.md` — błędy, które już się zdarzyły, i jak ich uniknąć.
+- `references/07_rig_od_nastepnego_filmu.md` — trzy moduły rigu do wdrożenia na starcie następnego filmu (ruch lalek
+  z minami, dźwięk z plików, strefy bezpieczne kadru) — uwagi reżysera z 10.12.2026.
 - `scripts/podglad.py` — arkusz klatek jednego ujęcia ze szkicu (bez rysowania klipu).
 - `scripts/slowa.py` — czasy wszystkich słów kwestii ujęcia, długość i `po_kw`.
 - `scripts/punkty.py` — punkty lalki (usta, bark, dłonie) w danej chwili — do celowania rękami.

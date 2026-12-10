@@ -812,6 +812,46 @@ nawet po 4–7 s.
   nie wpadają pięcioma kopertami, tylko zasypują skrzynkę górą; przestrach to podskok i drżenie z rękami na głowie, nie
   sam podskok.
 
+### 1.36 Strefy bezpieczne kadru: napis i rekwizyt w marginesach, nic na twarzy
+
+**Od filmu po „Warrenie Buffetcie”** (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): „Narzuć sztywne marginesy dla tekstu i rekwizytów, żeby automat
+nie ucinał szyldów na krawędziach i nie wrzucał banerów na twarze postaci”. Stan: do wdrożenia — kontroli jeszcze nie ma.
+Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na próbce i zatwierdza u reżysera.
+
+- **Tekst** (tabliczka, podpis, zawieszka, szyld i każdy napis, który widz ma przeczytać): co najmniej 64 px od lewej
+  i prawej krawędzi kadru 1280 × 720 (jak margines tytułowy z 1.35), 48 px od górnej; dolna krawędź tekstu najwyżej
+  y = 576 — dolne 20 % kadru zostaje na napisy i pasek odtwarzacza. W innej rozdzielczości marginesy skalują się z kadrem.
+- **Rekwizyt, o którym mówi lektor albo który niesie akcję**: w chwili swojego słowa cały w kadrze, z marginesem 32 px.
+  Rzecz w ruchu może wejść i wyjść, ale nie stoi przecięta krawędzią.
+- **Twarz**: prostokąt głowy każdej lalki (punkty arkusza głowy ze szkieletu) powiększony o 12 px jest strefą zakazaną
+  dla tabliczek, napisów i rekwizytów na planie bliższym niż ta lalka. Wyjątek tylko zapisany w opisie ujęcia
+  (np. twarz celowo schowana za gazetą).
+- **Silnik**: tabliczka sama dosuwa się do strefy tekstu (`_w_kadrze` z marginesami strefy), a zawieszka, która trafiłaby
+  na twarz, przesuwa się w bok — na stronę z wolnym miejscem.
+- **Kontrola** w kontroli układu, w każdej klatce: „tekst w strefie”, „rekwizyt w kadrze”, „twarz odsłonięta” — 0 błędów.
+
+### 1.37 Lalka żyje w bezruchu: oddech, miny, przejścia z przyspieszeniem
+
+**Od filmu po „Warrenie Buffetcie”** (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): „Zamiast zamrożonych figur dodaj proceduralny idle (lekkie
+kiwanie/podskok w rytm mówienia), 3–4 stany mimiki i nieliniowy easing zamiast sztywnych przesunięć”. Stan: do wdrożenia.
+Dziś lalka ma już szum kołysania, podskok w marszu, osiadanie po wejściu, a wydarzenia `ease` / `back` / `ease_out`;
+miny są doraźne (`brwi`, `mrug`, `usmiech_krzywy`, wypchany policzek). Amplitudy poniżej są startowe — teatr papierowy,
+nie kreskówka; zatwierdza je reżyser na próbce.
+
+- **Bezruch żyje** (zawsze, gdy lalka nie gra akcji): oddech — korpus w pionie ±0,8 % z okresem 3–4 s; przenoszenie
+  ciężaru — przechył ±1° co 4–7 s z miękkim przejściem; głowa — drobne skinienia ±1,5°; opuszczone ręce kołyszą się
+  z oddechem o 1–2 px; mrugnięcie samo co 2–5 s (0,12–0,14 s). Fazy z ziarna klucza lalki, żeby dwie lalki nie
+  oddychały i nie mrugały razem.
+- **Mowa**: kiwanie i usta w rytm mówienia tylko u postaci, która sama mówi w kadrze (jej kwestia, z obwiedni głośności
+  jej nagrania). Przy lektorze spoza kadru lalki nie „mówią” — kiwanie do lektora wyglądałoby, jakby to one mówiły.
+- **Cztery miny** arkusza głowy: `neutral`, `radosc` (uśmiech, oczy w łuk), `zdziwienie` (brwi w górę, usta „o”),
+  `zlosc` (brwi w dół, zaciśnięte usta) — parametr `mina=` lalki, przejście 0,15 s. Mina wynika z opisu ujęcia
+  (reakcja na słowie lektora); doraźne brwi, uśmiech i policzek zostają jako dodatki.
+- **Ruch z przyspieszeniem**: każde przesunięcie postaci i rzeczy ma rozbieg i hamowanie (`ease`, `ease_out`, `back`
+  przy wejściu); przed dużym ruchem przygotowanie (cofnięcie o 5–10 % drogi, 0,1–0,15 s), po zatrzymaniu przestrzał
+  i osiadanie. Stała prędkość tylko dla maszyn (taśma, wstęga) i pojazdów w biegu, z rozbiegiem na wjeździe.
+  Kontrola: przegląd kodu ujęć szuka położenia lalki liczonego `lerp(…, pr(…))` bez wygładzenia.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -1225,6 +1265,7 @@ i błędy znalezione w kontroli.
 | Joulupukki, próbka 2 (4.12, reżyser) | mama z ręcznikiem weszła na kozła, którego biła, i go zasłaniała; taca gospodarza ginęła za kozłami; gospodarz pojawiał się na saniach bez skoku; kilka kopert do skrzynki zamiast góry listów; Mikołaj tylko podskakiwał ze strachu | 1.35 (akcja na widoku, gag rośnie do obrazu) |
 | Miniaturki Joulupukki (4.12, reżyser i ocena z rozmowy) | postacie za małe, „szczególnie ta z Mikołajem”; biały kubek ginął na białym futrze kozła; „MULLED WINE?!” bez napięcia; C z trzema napisami naraz; B bez reniferów, zaprzęg ma jechać w lewo; czerwień ginęła w różowym zachodzie i na czerwonych saniach; tabliczka zasłaniała Mikołaja | 5.7 |
 | Analiza wklejona przez reżysera (8.12, ocena całych filmów) | zapowiedź z 10 migawek po 0,4–0,7 s nieczytelna na telefonie; cięcia planu ukryte w ujęciu (do 4 w jednym) i za dużo akcji naraz; ten sam pokój przez 30–40 s; jasny dym i para na jasnym oknie; puste przebitki i martwe przejścia; wejście po cięciu nie z tej strony, w którą postać wyszła | 1.2, 1.9, 1.26, 1.35; Podręcznik → Rytm, „Tempo i obraz długiego filmu” |
+| Uwagi do rigu od reżysera (10.12, po filmie o Buffecie) | lalki jak zamrożone figury, jedna mina, sztywne przesunięcia; muzyka i efekty syntetyzowane w kodzie; szyldy ucinane krawędzią i banery na twarzach postaci | 1.36, 1.37; Podręcznik → Animacja kodem „Rig od następnego filmu”, Dźwięk, Lektor |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.
