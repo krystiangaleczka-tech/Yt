@@ -60,8 +60,8 @@ def scena(st, w, t):
     W.podloga(st, KL.podloga(2400, 170, "kamien", (214, 200, 176), (196, 180, 156), seed=13))
     for x in (380, 760, 1200):
         W.deko(st, f"pilaster {x}", pilaster(x), x, -40, h=640, rim=2)
-    W.mebel(st, t, "sztaluga", "flo_sztaluga", (KL.sztaluga(300, 560), {"polka": (30, 270, 560 * 0.62)}), X_SZT, H_SZT,
-            rzad="lalki", glebia=-0.008)
+    W.mebel(st, t, "sztaluga", "flo_sztaluga", (KL.sztaluga(300, 560), {"polka": (30, 270, 560 * 0.62 + 32)}), X_SZT, H_SZT,
+            rzad="lalki", glebia=-3.0)  # tablica i słupki (do +0.006) zostają za lalką
     for i, x in enumerate((100, 900, 1050, 1200)):
         W.mebel(st, t, f"krzesło {i}", f"flo_krzeslo_{i}", (KL.krzeslo(300, (150, 70, 52), styl="drewno", seed=53 + i), {}), x, 210,
                 rzad="przod")
@@ -94,8 +94,9 @@ def _slupki(st, t, geo, opad=1.0, chwiej=0.0):
                    shadow=(2, 3, 3, 0.35))
 
 
-def _etykieta(st, t, t0, txt, xy, p, h=30, tlo=(40, 110, 60)):
-    k = A.ruch(A.okno(t, t0, t0 + 0.3), 0.0, 0.15)
+def _etykieta(st, t, t0, txt, xy, p, h=30, tlo=(40, 110, 60), wyskok=True):
+    """Etykieta na tablicy; wyskok — pojawia się z przestrzałem; bez wyskoku — przypięta z dłoni (tylko lekki docisk)."""
+    k = A.ruch(A.okno(t, t0, t0 + 0.3), 0.0, 0.15) if wyskok else (1.0 + 0.05 * A.puls(t, t0, 0.05, 0.05, 0.2) if t >= t0 else 0.0)
     if k <= 0:
         return
     u = K.uk(st, t)
@@ -122,14 +123,14 @@ def s_alex_wygrana(st, w, t, T):
     A.kadr(st, t, T, "D", na=(450, 420), do=(560, 410), ruch_="panorama", od=t_26 - 1.0, przez=1.2, pf=0.80, seed=16)
     geo = scena(st, w, t)
     _slupki(st, t, geo)
-    top = geo(SX[0], BAZA - MAKS * WYNIKI[0][1] / 32 - 40)
+    top = geo(SX[0], BAZA - MAKS * WYNIKI[0][1] / 32 - 16)  # nad słupkiem, jak nazwy rywali
     przyp = A.okno(t, t_won - 0.4, t_won + 0.1)
-    reka = A.siega((top[0] - 8, top[1] + 6), t, t_won - 0.5, t_won, t_won + 0.5, t_won + 1.0, kat0=8)
-    szk = K.lalka(st, t, "alex", "alex", 350, flip=1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_15, "radosc")])
+    reka = A.siega((top[0] - 0.35 * 26 * 171 / 34, top[1]), t, t_won - 0.5, t_won, t_won + 0.5, t_won + 1.0, kat0=8)
+    szk = K.lalka(st, t, "alex", "alex", 365, flip=1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_15, "radosc")])
     if t < t_won and szk is not None:
         W.w_dloni(st, t, "karta ALEXNET", etykieta("ALEXNET", tlo=(30, 30, 36)), szk, (0.15, 0.5), 26)
     elif t >= t_won:
-        _etykieta(st, t, t_won, "ALEXNET", top, geo.p + 0.004, h=26, tlo=(30, 30, 36))
+        _etykieta(st, t, t_won, "ALEXNET", top, geo.p + 0.004, h=26, tlo=(30, 30, 36), wyskok=False)
     _etykieta(st, t, t_15, "15%", geo(SX[0], BAZA - MAKS * 15.3 / 64), geo.p + 0.004, h=30)
     _etykieta(st, t, t_26, "26%", geo(SX[1], BAZA - MAKS * 26.2 / 64), geo.p + 0.004, h=30, tlo=(110, 112, 124))
     W.swiatlo(st, w, t, extra=(1.04, 1.0, 0.94))

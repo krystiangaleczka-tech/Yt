@@ -101,7 +101,7 @@ def _stempel(st, t, t_bierze, t_uderza, kier_x):
     u = K.uk(st, t)
     leży = u.powierzchnia("biurko", "blat", 0.93)
     cel = u.powierzchnia("biurko", "blat", 0.74)
-    gora = (cel[0] + 6 * kier_x, cel[1] - 70)
+    gora = (cel[0] + 6 * kier_x, cel[1] - 62)
     if t < t_bierze + 0.3:
         reka = A.siega((leży[0], leży[1] - 54), t, t_bierze, t_bierze + 0.3, kat0=8)
     else:
@@ -117,7 +117,7 @@ def _stempel(st, t, t_bierze, t_uderza, kier_x):
 
 
 def _kierownik(st, t, reka, mina):
-    return K.lalka(st, t, "kierownik", "inzynier1", 800, flip=-1, przod=reka, tyl=8, mina=mina)
+    return K.lalka(st, t, "kierownik", "inzynier1", 792, flip=-1, przod=reka, tyl=8, mina=mina)
 
 
 def _pieczatka_rysuj(st, t, szk, t_bierze, leży):

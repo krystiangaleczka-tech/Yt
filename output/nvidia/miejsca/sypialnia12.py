@@ -158,22 +158,26 @@ def s_alex_zakup(st, w, t, T):
     pc = m["pc"]
     u = K.uk(st, t)
     W.na_meblu(st, t, "pudełko na biurku", pudelko(1), "biurko", 0.5, 44)
-    # która karta jest w ruchu: z pudełka do gniazda
+    # drugie pudełko Alex trzyma przy sobie (ręka tylna); karty wyjmuje z niego i wsuwa do gniazd
+    X_ALEX = 1010
+    trzyma = lambda szk: A.niesie(szk, 0.56, "tyl", 30)
+    bx, by = X_ALEX - 30, W.STOPY - 312 * 0.56
     reka = 8
     karta_w_dloni = None
     for i, (ts, tw) in enumerate(zip((t1 - 0.9, t2 - 0.9), wloz)):
         if ts <= t < tw:
-            bx, by = u.powierzchnia("biurko", "blat", 0.5)
             sx, sy = pc(PC["w"] / 2, SLOTY[i] - 20)
             k = A.okno(t, ts, tw)
             if k < 0.3:
-                cel = (bx, by - 30)
+                cel = (bx, by - 24)
             else:
                 kk = A.ruch(A.okno(k, 0.3, 1.0), 0.05, 0.04)
-                cel = (bx + (sx - bx) * kk, by - 30 + (sy - by + 30) * kk - 30 * math.sin(math.pi * kk))
+                cel = (bx + (sx - bx) * kk, by - 24 + (sy - by + 24) * kk - 26 * math.sin(math.pi * kk))
             reka = A.siega(cel, t, ts, ts + 0.3, kat0=8) if k < 0.3 else cel
             karta_w_dloni = i if k >= 0.3 else None
-    szk = K.lalka(st, t, "alex", "alex", 1010, flip=-1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_on, "radosc")])
+    szk = K.lalka(st, t, "alex", "alex", X_ALEX, flip=-1, przod=reka, tyl=trzyma, mina=[(0.0, "neutral"), (t_on, "radosc")])
+    if szk is not None:
+        W.w_dloni(st, t, "pudełko w dłoni", pudelko(0), szk, (0.5, 0.3), 44, reka="tyl")
     if karta_w_dloni is not None and szk is not None:
         W.w_dloni(st, t, "karta w dłoni", W.karta_gpu(napis="GTX 580"), szk, (0.5, 0.5), (PC["w"] - 24) * pc.k * 74 / 240, rot=0)
     W.swiatlo(st, w, t, extra=(0.95, 0.96, 1.04))
