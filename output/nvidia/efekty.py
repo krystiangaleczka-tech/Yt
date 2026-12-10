@@ -150,6 +150,31 @@ def _paper(dur=0.35, seed=61):
     return w * env
 
 
+def _rain(dur=4.0, seed=71):
+    """Deszcz za szybą: szum wygładzony (bębnienie) z rzadkimi kroplami, łagodne wejście i wyjście."""
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
+    szum = np.convolve(rng.normal(0, 1, n).astype(np.float32), np.ones(5, dtype=np.float32) / 5.0, mode="same")
+    krople = np.convolve((rng.random(n) > 0.9985).astype(np.float32) * rng.normal(0, 1, n).astype(np.float32),
+                         np.exp(-np.arange(90) / 14.0), mode="same")
+    env = np.minimum(1.0, t / 0.4) * np.minimum(1.0, (dur - t) / 0.4)
+    return (0.5 * szum + 0.6 * krople) * env
+
+
+def _thunder(dur=2.2, seed=81):
+    """Grzmot w oddali: niski, długi pomruk szumu (bez akcentu muzycznego — do scen poważnych)."""
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
+    w = rng.normal(0, 1, n).astype(np.float32)
+    for _ in range(3):
+        w = np.convolve(w, np.ones(41, dtype=np.float32) / 41.0, mode="same")
+    w /= max(1e-6, float(np.abs(w).max()))
+    env = np.minimum(1.0, t / 0.08) * np.exp(-t * 1.6) * (1 + 0.4 * np.sin(2 * math.pi * 3.0 * t))
+    return w * env
+
+
 def generuj():
     dur = float(render.DUR)
     total_n = int(round(dur * SR))
@@ -196,8 +221,16 @@ def generuj():
                 _add(buf, _boom(0.65, 88, 28), a + sl("krach_80", "crash"), gain=0.32)
                 _add(buf, _whoosh(0.8, up=False), a + sl("krach_80", "lost"), pan=0.0, gain=0.16)
                 _add(buf, _boom(0.8, 70, 24), a + sl("krach_80", "eighty"), gain=0.34)
-            elif k == "samotny_cuda":
-                _add(buf, _paper(0.28, seed=150), a + 0.3, pan=-0.4, gain=0.12)
+            elif k == "samotny_cuda":  # zarzad08: deszcz, kroki analityków w lewo, kroki Jensena do tablicy, marker, grzmot na „rage”
+                _add(buf, _rain(T - 0.1, seed=72), a + 0.05, pan=-0.5, gain=0.05)
+                for stp in range(5):
+                    _add(buf, _stamp(0.16), a + 0.4 + stp * 0.36, pan=-0.3 - 0.12 * stp, gain=0.10 - 0.015 * stp)
+                for stp in range(2):
+                    _add(buf, _stamp(0.16), a + sl("samotny_cuda", "refused") + 0.45 + stp * 0.3, pan=0.35, gain=0.1)
+                for m_i in range(14):
+                    _add(buf, _tick(0.03, 3000 + 150 * (m_i % 3)), a + sl("samotny_cuda", "every") + 0.07 * m_i + (0.25 if m_i >= 7 else 0.0),
+                          pan=0.3, gain=0.05)
+                _add(buf, _thunder(2.0), a + sl("samotny_cuda", "rage") + 0.15, pan=-0.6, gain=0.22)
             continue
 
         # 5. Konkretne zdarzenia w pozostałych ujęciach (zsynchronizowane z akcją i słowem lektora)
@@ -390,9 +423,15 @@ def generuj():
                 _add(buf, _tick(0.03, 3100 + 200 * (m_i % 2)), a + t_b + 0.08 * m_i, pan=0.2, gain=0.06)
             for m_i in range(10):
                 _add(buf, _tick(0.03, 3000 + 150 * (m_i % 3)), a + t_b + 1.4 + 0.08 * m_i, pan=0.2, gain=0.05)
-        elif k == "wallstreet_bunt":
-            for stp in range(3):
-                _add(buf, _stamp(0.2), a + 0.3 + stp * 0.35, pan=-0.3 + stp * 0.2, gain=0.28)
+        elif k == "wallstreet_bunt":  # zarzad08: deszcz, kroki analityków z lewej kulisy, wskazanie na „money pit”, tabliczki w górę na „wanted”
+            _add(buf, _rain(T - 0.1, seed=71), a + 0.05, pan=-0.5, gain=0.06)
+            for stp in range(6):
+                _add(buf, _stamp(0.18), a + 0.15 + stp * 0.25, pan=-0.6 + stp * 0.1, gain=0.18)
+            _add(buf, _whoosh(0.25, up=True), a + sl("wallstreet_bunt", "money") - 0.1, pan=0.0, gain=0.14)
+            t_w = sl("wallstreet_bunt", "wanted")
+            _add(buf, _whoosh(0.35, up=True), a + t_w - 0.05, pan=-0.2, gain=0.24)
+            _add(buf, _boom(0.35, 120, 50), a + t_w + 0.15, gain=0.26)
+            _add(buf, _paper(0.2, seed=160), a + sl("wallstreet_bunt", "gone") - 0.05, pan=-0.2, gain=0.14)
         elif k == "hinton_cytat":
             _add(buf, _tick(0.04, 1750), a + 0.5, gain=0.16)
         elif k == "hinton_studenci":
