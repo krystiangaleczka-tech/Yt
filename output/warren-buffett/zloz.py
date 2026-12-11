@@ -1,7 +1,7 @@
 """Warren Buffett — złożenie całego filmu do wrzucenia na YouTube (kopia output/szamil-diuna/zloz.py): klipy ujęć (render.py
 klipy, FILM=1) jeden po drugim, lektor w swoich oknach kwestii, muzyka i efekty zmiksowane jak montaż w Studio. Dźwięk
-(muzyka, efekty) dla tego filmu czeka na zatwierdzenie próbki przez reżysera — do tego czasu film składa się z obrazem
-i lektorem (BEZ_MUZYKI=1, ustawia pc/2_renderuj_film.bat, kiedy nie ma output/warren-buffett/dzwiek_en).
+(muzyka, efekty) zatwierdzony 11.12.2026; pc/2_renderuj_film.bat liczy go z nagrań lektora (efekty.py) przed złożeniem.
+BEZ_MUZYKI=1 — film z obrazem i samym lektorem.
 
   set FILM=1 & set ROZDZIELCZOSC=1440 & python -I render.py klipy klipy_1440p   — klipy
   python -I zloz.py <katalog z klipami> <plik wyjściowy.mp4>                      — film
@@ -20,7 +20,7 @@ from dane import HAK, JEZYK, LEKTOR, kwestia, okno_kwestii, ujecia  # noqa: E402
 
 FPS = 24
 DZWIEK = HERE / ("dzwiek_en" if JEZYK == "en" else "dzwiek")  # muzyka.wav i efekty.wav z efekty.py
-# głośność ścieżek jak w montażu w Studio (projekt prj_b85e1236437442b2: Muzyka 0,8, Efekty i Lektor 1,0 — studio_film.dzwiek)
+# głośność ścieżek jak w montażu w Studio (projekt prj_b85e1236437442b2: Muzyka 0,8, Efekty i Lektor 1,0 — studio_film.z_pc, studio_pc)
 MUZYKA, EFEKTY = 0.8, 1.0
 # reżyser 3.12.2026 (lektor model 3): „troszkę może głośniej” → lektor +2 dB (szczyty -2 dBFS → ogranicznik 0,95 bierze ≤0,5 dB)
 LEKTOR_GLOSNOSC = 10 ** (2 / 20)
@@ -110,7 +110,9 @@ def main(klipy, wynik):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--sprawdz"]:
-        problemy = sprawdz(os.environ.get("BEZ_MUZYKI") != "1")
-        print("\n".join(problemy) or f"Dźwięk gotowy: lektor ({LEKTOR.name}), muzyka i efekty ({DZWIEK.name}).")
+        z_muzyka = os.environ.get("BEZ_MUZYKI") != "1"
+        problemy = sprawdz(z_muzyka)
+        print("\n".join(problemy) or (f"Dźwięk gotowy: lektor ({LEKTOR.name}), muzyka i efekty ({DZWIEK.name})." if z_muzyka
+                                       else f"Lektor gotowy ({LEKTOR.name})."))
         sys.exit(1 if problemy else 0)
     main(sys.argv[1], sys.argv[2])

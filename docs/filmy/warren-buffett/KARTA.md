@@ -20,7 +20,8 @@ publikacja: jak najszybciej — Buffett zmarł 1.12.2026, popyt jest teraz (sekc
   (dlaczego: sekcja 3) · zatwierdzenie w Studio („Zatwierdź ten szkic” przy B): „[…]” ([data])
 - [x] 3–4. Pierwsze 3 minuty i plan scenografii dla B (sekcje 4–5, 7.12.2026)
 - [ ] 5. Rozpiska (`ujecia/dane.py`), księga świata, ciągłość (0 błędów wagi 3 i 2), rysunek po aktach
-- [ ] 6. Lektor i dźwięk — zgoda na próbkę nowego dźwięku: „[…]” ([data])
+- [ ] 6. Lektor i dźwięk — zgoda na próbkę nowego dźwięku: „W ogóle commit i rób dalej” (11.12.2026, odpowiedź na pytanie
+  o zgodę na próbkę i Studio); lektor: […]
 - [ ] 7. Kontrole: `kontrola_filmu.py` 0 błędów, Gotowość filmu zielona, Studio sprawdzone
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
 - [ ] 9. Prognoza w ciemno — zapisana [data], przed statystykami
@@ -298,7 +299,7 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
 - Lektor (klon, Whisper): […] · dźwięk: synteza w kodzie (reżyser 11.12.2026: „Czy nagrałeś już dźwięki i muzykę? Jeśli nie,
   to zrób to.”, wybór „Synteza w kodzie”; „I mają być super zrobione oryginalnie” → muzyka własna filmu: „Kula” w czterech
   epokach, „Dom”, ukulele Buffetta, napisy i liczby brzmią jak jego biuro — `DZWIEK.md`) → próbka do zgody:
-  wysłana 11.12.2026 (`probka_dzwieku.py`), zgoda: […]
+  wysłana 11.12.2026 (`probka_dzwieku.py`), zgoda: „W ogóle commit i rób dalej” (11.12.2026)
 - `kontrola_filmu.py warren-buffett --studio --podglad`: […] błędów ([data]) · Gotowość filmu: […]
 - Tury markerów: […] · render końcowy (reżyser): […]
 - `PUBLIKACJA.md`: tytuł, opis z rozdziałami, napisy EN i PL, przypięty komentarz, Shortsy: […]

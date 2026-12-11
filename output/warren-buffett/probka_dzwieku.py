@@ -22,7 +22,7 @@ OUT = HERE / "build"
 # (podatki, flipper, Harvard), prezes Stanton i dłuto, ring z niedźwiedziem i koniec młyna, koniec filmu (śmierć, śnieżka, obrączki)
 FRAGMENTY = [("zap_dom", "b_banki"), ("b_dom", "b_why"), ("podatki", "odrzucony"), ("stanton", "przejecie"), ("grizzly", "cola88"),
              ("smierc", "obraczki")]
-MIKS = {"muzyka": 0.8, "efekty": 1.0}  # jak głośności ścieżek w Studio (studio_film.dzwiek)
+MIKS = {"muzyka": 0.8, "efekty": 1.0}  # jak głośności ścieżek w Studio (studio_film.z_pc, studio_pc)
 
 
 def czytaj(path):

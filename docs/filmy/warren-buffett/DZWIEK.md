@@ -11,7 +11,13 @@
 - **Lektora w próbce nie ma** (nagrywa go reżyser na PC). Muzyka i efekty już ściszają się tam, gdzie będzie mówił
   (muzyka −8 dB, efekty −5 dB, łagodnie). Czasy słów są z tempa rozpiski; po nagraniu lektora na PC trzeba przeliczyć dźwięk
   (`JEZYK=en python efekty.py`), żeby zdarzenia trafiły w słowa z nagrań.
-- **Status:** czeka na zgodę reżysera. Do Studio (`studio_film.py dzwiek`, muzyka a2 0,8, efekty a3 1,0) dopiero po zgodzie.
+- **Status:** zatwierdzona 11.12.2026 — reżyser na pytanie o zgodę na próbkę i Studio: „W ogóle commit i rób dalej”.
+  - **PC (render końcowy):** `pc/2_renderuj_film.bat` liczy muzykę i efekty z nagrań lektora (`efekty.py`, ok. 4 min)
+    przed złożeniem filmu; plików .wav nie trzeba kopiować.
+  - **Studio** (muzyka a2 0,8, efekty a3 1,0): oba skrypty biorą `dzwiek_en/`, więc najpierw `efekty.py` z nagraniami
+    lektora. Na PC: `studio_pc.py` (wgrywa ujęcia, lektora, muzykę i efekty). Na Macu z podglądem na żywo:
+    `studio_film.py plan`, `NOWA_OS=1 studio_film.py klatki`, `studio_film.py pc <kopia projektu PC>` (lektor, muzyka,
+    efekty, uwagi i markery). Z chmury Studio jest nieosiągalne (API na 127.0.0.1).
 
 ## Pomysł: muzyka, która rośnie jak procent składany
 
@@ -137,5 +143,6 @@
   `docs/filmy/warren-buffett/KARTA.md`.
 - **Wynik kontroli:** muzyka −24,8 dB, efekty −27,4 dB, szczyt 0,77, 0 przesterowań; tematy w ważeniu nadawczym w 2,6 dB;
   zapowiedź najgłośniejsza; skan 86 ujęć bez błędu.
-- **Dalej:** zgoda reżysera na próbkę → `studio_film.py dzwiek` → wpis „próbka dźwięku” z cytatem zgody → po nagraniu
-  lektora przeliczyć dźwięk na PC i wgrać ponownie.
+- **Zgoda:** „W ogóle commit i rób dalej” (11.12.2026).
+- **Dalej:** nagranie lektora na PC → `pc/2_renderuj_film.bat` liczy dźwięk z nagrań i składa film; do Studio przez
+  `studio_pc.py` (PC) albo `studio_film.py pc` (Mac); wpis „próbka dźwięku” z cytatem zgody w dzienniku Studio.

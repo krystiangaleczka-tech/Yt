@@ -21,13 +21,15 @@ Kolejność:
                                                    Odsłuchaj nazwy: Buffett, Omaha, Berkshire, GEICO, Blumkin, Munger (wymowa
                                                    w lektor_en.py, lista WYMOWA — jeśli źle, popraw i usuń tę kwestię
                                                    z lektor_en\, potem uruchom jeszcze raz: nagra tylko brakujące).
-  2. output\warren-buffett\pc\2_renderuj_film.bat    — klipy 1080p (CRF 17, slow) i złożony film Warren_Buffett_1080p_YouTube.mp4
-                                                   w głównym folderze. Długości ujęć biorą się z nagrań lektora.
+  2. output\warren-buffett\pc\2_renderuj_film.bat    — muzyka i efekty z nagrań lektora (ok. 4 min), klipy 1080p (CRF 17, slow)
+                                                   i złożony film Warren_Buffett_1080p_YouTube.mp4 w głównym folderze.
+                                                   Długości ujęć biorą się z nagrań lektora.
                                                    PROCESY=4 domyślnie (więcej rdzeni: set PROCESY=6 przed uruchomieniem).
 
-Dźwięk (muzyka, efekty): jeszcze nie ma — czeka na zatwierdzenie próbki. Bez folderu output\warren-buffett\dzwiek_en film
-składa się z obrazem i samym lektorem. Kiedy dźwięk będzie gotowy, dołożę go osobną małą paczką (dzwiek_en\muzyka.wav,
-efekty.wav) — wtedy wystarczy uruchomić 2_renderuj_film.bat jeszcze raz (gotowe klipy zostają, składa się tylko film).
+Dźwięk (muzyka, efekty): próbka zatwierdzona 11.12.2026. Nie ma plików .wav do kopiowania — 2_renderuj_film.bat liczy
+muzykę i efekty sam (output\warren-buffett\efekty.py → output\warren-buffett\dzwiek_en), z Twoich nagrań lektora, więc
+zdarzenia trafiają w słowa. Jeśli film był już złożony bez dźwięku, uruchom 2_renderuj_film.bat jeszcze raz (gotowe klipy
+zostają, liczy się dźwięk i składa film). Film bez muzyki i efektów: set BEZ_MUZYKI=1 przed uruchomieniem.
 
 Poprawki po spakowaniu: jeśli coś w ujęciach zmienię, dostaniesz nową paczkę albo podmienisz tylko output\warren-buffett\*.py
 i docs\filmy\warren-buffett\ujecia\dane.py. Render przelicza tylko ujęcia, które się zmieniły.

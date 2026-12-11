@@ -1,7 +1,8 @@
 @echo off
-rem Warren Buffett - krok 2: render koncowy 1080p (CRF 17, x264 slow - jak "Imam") i zlozenie filmu z lektorem.
+rem Warren Buffett - krok 2: render koncowy 1080p (CRF 17, x264 slow - jak "Imam") i zlozenie filmu z lektorem, muzyka i efektami.
 rem Dlugosci ujec biora sie z nagran lektora (output\warren-buffett\lektor_en), wiec najpierw 1_nagraj_lektora.bat.
-rem Muzyka i efekty: dopiero po zatwierdzeniu probki dzwieku - bez output\warren-buffett\dzwiek_en film ma sam lektor.
+rem Muzyka i efekty (probka zatwierdzona 11.12.2026) licza sie tu z nagran lektora (efekty.py), zeby zdarzenia trafily w slowa.
+rem Film bez muzyki i efektow: set BEZ_MUZYKI=1 przed uruchomieniem.
 rem Przerwany render mozna uruchomic ponownie: gotowe klipy zostaja.
 chcp 65001 >nul
 cd /d "%~dp0..\..\.."
@@ -20,13 +21,17 @@ set CRF=17
 set PRESET=slow
 set PYTHONIOENCODING=utf-8
 if not defined PROCESY set PROCESY=4
-if not exist "output\warren-buffett\dzwiek_en\muzyka.wav" set BEZ_MUZYKI=1
-if defined BEZ_MUZYKI echo Uwaga: bez muzyki i efektow (dzwiek czeka na zatwierdzenie probki) - film z samym lektorem.
-echo [1/3] Czy lektor jest z tej wersji rozpiski...
+set "WLASNE_BEZ_MUZYKI=%BEZ_MUZYKI%"
+if defined BEZ_MUZYKI echo Uwaga: BEZ_MUZYKI=1 - film z samym lektorem, bez muzyki i efektow.
+echo [1/4] Czy lektor jest z tej wersji rozpiski...
+set BEZ_MUZYKI=1
 "%PY%" -I output\warren-buffett\zloz.py --sprawdz || (echo Najpierw 1_nagraj_lektora.bat. & pause & exit /b 1)
-echo [2/3] Klipy 1080p (PROCESY=%PROCESY%) do klipy_warren_buffett_1080p...
+set "BEZ_MUZYKI=%WLASNE_BEZ_MUZYKI%"
+if not defined BEZ_MUZYKI echo [2/4] Muzyka i efekty z nagran lektora, ok. 4 min, do output\warren-buffett\dzwiek_en...
+if not defined BEZ_MUZYKI "%PY%" -I output\warren-buffett\efekty.py || (pause & exit /b 1)
+echo [3/4] Klipy 1080p (PROCESY=%PROCESY%) do klipy_warren_buffett_1080p...
 "%PY%" -I output\warren-buffett\render.py klipy klipy_warren_buffett_1080p || (pause & exit /b 1)
-echo [3/3] Film: obraz i lektor...
+echo [4/4] Film: obraz i dzwiek...
 "%PY%" -I output\warren-buffett\zloz.py klipy_warren_buffett_1080p Warren_Buffett_1080p_YouTube.mp4 || (pause & exit /b 1)
 echo Gotowe: Warren_Buffett_1080p_YouTube.mp4
 pause

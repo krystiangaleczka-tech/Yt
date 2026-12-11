@@ -1,15 +1,16 @@
 """Dźwięk filmu „The Richest Man on Earth Lived in a $31,500 House” (Warren Buffett) bez lektora: muzyka (ścieżka Muzyka)
 i efekty (ścieżka Efekty).
 
-Reżyser 11.12.2026: „Czy nagrałeś już dźwięki i muzykę? Jeśli nie, to zrób to.” — wybrana synteza w kodzie (jak w „Bonnie
-and Clyde”), bez paczki plików. Silnik (instrumenty, tematy, tempo z cięć, ściszanie pod lektora, przystanki na gagach)
-jest kopią output/bonnie-i-clyde/efekty.py z gałęzi bonnie-i-clyde; własne dla Buffetta są: tematy na sceny (CUES),
-cisze (CISZA), puenty gagów (GAG_PUENTA), tło miejsc (TLO), zdarzenia ręczne (ZDARZENIA), dźwięki napisów (PODPIS_DZWIEK)
-i błysków (BLYSK) oraz podsłuch funkcji ujęć Buffetta w skan().
-- Muzyka z tematów: ragtime w żartach i interesach, folk w drodze i w nowych miejscach, blues nocą pod domem, walczyk
-  w salonach, kataryniarski walc przy flipperze i czekoladkach, temat prezesa Stantona (pizzicato, zegar), napięcie na
-  giełdzie 2008 i przed porażkami, mrok przy stratach i śmierci Mungera (bez akcentów — POWAGA), kołysanka z pozytywki
-  od śnieżki do obrączek.
+Reżyser 11.12.2026: „Czy nagrałeś już dźwięki i muzykę? Jeśli nie, to zrób to.” — wybrana synteza w kodzie, bez paczki
+plików; potem: „I mają być super zrobione oryginalnie”. Z silnika „Bonnie and Clyde” (output/bonnie-i-clyde/efekty.py,
+gałąź bonnie-i-clyde) zostało narzędzie: tempo z cięć, ściszanie pod lektora, cisza przed szczytem, przystanki na gagach,
+skan rysunku i ogólna biblioteka efektów. Muzyka jest własna tego filmu (opis: docs/filmy/warren-buffett/DZWIEK.md):
+- instrumenty syntezą: ukulele (struny Karplusa–Stronga — instrument Buffetta), fortepian z filcem, celesta, dzwonki,
+  wibrafon, Rhodes, klarnet, smyczki, kontrabas, pizzicato; perkusja: ride, hi-hat, shaker, ticker, krosno, czółenko;
+- „Kula” — temat Warrena: główka co takt dokłada nutę (procent składany), w brzmieniu czterech epok (s_kula, era 1–4);
+- „Dom” — zawsze ten sam (fortepian z filcem, F-dur, stałe tempo); tematy miejsc i ludzi: giełda, mentor (Graham),
+  krosna (młyn, Stanton), napięcie, duet (Munger), cukierki (See's), żal (bez akcentów — POWAGA), śnieżka;
+- napisy i liczby brzmią jak biuro Buffetta: tabliczka — ticker, podpis — maszyna do pisania, liczba — sumator.
 - Efekty zsynchronizowane z rysunkiem bez przepisywania czasów: skrypt „przegląda” film (render.uloz co 0,08 s)
   z podsłuchem funkcji ujęć — sedan i limuzyny (prędkość → silnik), lalki (ruch → drewniane kroki), napisy na nitce
   (data, imię, okrzyk „WOOF!” → szczek psa, „HONK!” → klakson), błyski (pieczątka, kreda, iskra), rekwizyty na nitkach.
