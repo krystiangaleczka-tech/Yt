@@ -255,12 +255,18 @@ def generuj():
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.1), a + T * 0.45, gain=0.30)
         elif k == "hak_pytanie":
             _add(buf, _stamp(0.24), a + 0.35, pan=0.2, gain=0.30)
-        elif k in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "dennys_tabliczka", "hak_most"):
+        elif k == "dennys_tabliczka":  # tabliczka zjeżdża na nitkach, cztery śruby klikają, błysk mosiądzu, toast kubkiem
+            t_bo, t_bt = sl("dennys_tabliczka", "bolted"), sl("dennys_tabliczka", "booth")
+            _add(buf, _whoosh(0.6, up=False), a + t_bo - 0.7, pan=-0.6, gain=0.14)
+            for i_s in range(4):
+                _add(buf, _tick(0.04, 2200 + 140 * i_s), a + t_bo + 0.08 + 0.12 * i_s, pan=-0.6, gain=0.2)
+                _add(buf, _stamp(0.12), a + t_bo + 0.08 + 0.12 * i_s, pan=-0.6, gain=0.08)
+            _add(buf, _chime((783.99, 1046.5), 0.6), a + t_bo + 0.6, pan=-0.6, gain=0.14)
+            _add(buf, _chime((523.25, 659.25, 783.99), 1.0), a + t_bt, pan=-0.2, gain=0.24)
+        elif k in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "hak_most"):
             _add(buf, _paper(0.3, seed=300 + i), a + 0.5, pan=0.0, gain=0.16)
             if k == "dennys_nazwa":
                 _add(buf, _chime((440, 554.37, 659.25), 0.9), a + sl("dennys_nazwa", "invidia") + 0.4, gain=0.26)
-            elif k == "dennys_tabliczka":
-                _add(buf, _chime((523.25, 659.25, 783.99), 1.0), a + 0.5, gain=0.24)
         elif k == "valentine_tel":
             _add(buf, _phone_ring(0.9), a + 0.1, pan=0.25, gain=0.26)
         elif k == "valentine_pitch":

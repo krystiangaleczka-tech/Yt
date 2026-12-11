@@ -87,10 +87,13 @@ def rachunek(seed=457):
     return KL.warstwa(im, rys)
 
 
-def scena(st, w, t, dzien=False, lada=False):
-    """Loża pod oknem, stolik z kawą, lada z kelnerką po prawej (lada — rzeczy na ladzie: tylko gdy lada w kadrze)."""
+def scena(st, w, t, dzien=False, lada=False, kubki=("Jensena", "Chrisa")):
+    """Loża pod oknem, stolik z kawą, lada z kelnerką po prawej (lada — rzeczy na ladzie: tylko gdy lada w kadrze);
+    kubki — które kubki stoją na stoliku (w 2023 Jensen trzyma swój w dłoni)."""
     W.okno(st, OKNO, KL.okno(980, 290, CHROM, szpr=(4, 1)),
-           KL.widok(1300, 420, "parking", "dzien" if dzien else "noc", seed=21, akcent=(250, 200, 110)))
+           KL.widok(1300, 250 if dzien else 420, "parking", "dzien" if dzien else "noc", seed=21, akcent=(250, 200, 110)))
+    if dzien:  # słońce nad parkingiem
+        st.put(W.J.glow(), 960, 170, W.P_WIDOK + 0.01, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.35, shadow=None, tint=(1.0, 0.92, 0.7))
     if not dzien:
         st.put(W.J.glow(), 900, 230, W.P_WIDOK + 0.01, w=520, anchor=(0.5, 0.5), mode="add",
                alpha=0.3 + 0.04 * math.sin(t * 11), shadow=None, tint=(1.0, 0.78, 0.3))
@@ -114,8 +117,10 @@ def scena(st, w, t, dzien=False, lada=False):
             rzad="przy_scianie", glebia=3.0)
     if lada:
         W.na_meblu(st, t, "dzbanek na ladzie", KL.dzbanek(80), "lada", 0.85, 66)
-    W.na_meblu(st, t, "kubek Jensena", KL.kubek(40, para_=False), "stolik", 0.12, 40)
-    W.na_meblu(st, t, "kubek Chrisa", KL.kubek(40, para_=False, seed=117), "stolik", 0.92, 40)
+    if "Jensena" in kubki:
+        W.na_meblu(st, t, "kubek Jensena", KL.kubek(40, para_=False), "stolik", 0.12, 40)
+    if "Chrisa" in kubki:
+        W.na_meblu(st, t, "kubek Chrisa", KL.kubek(40, para_=False, seed=117), "stolik", 0.92, 40)
     W.na_meblu(st, t, "dzbanek", KL.dzbanek(70), "stolik", 0.8, 56)
     if not dzien:
         u = K.uk(st, t)
@@ -264,3 +269,77 @@ def s_dennys_wyjscie(st, w, t, T):
         W.w_dloni(st, t, "rachunek", rachunek(), kel, (0.5, 0.85), 44, reka="przod")
     W.okrzyk(st, t, "CHECK?!", 1430, 330, t_build + 0.35, trwanie=T - t_build - 0.3)
     W.swiatlo(st, w, t, extra=(1.04, 0.98, 0.9))
+
+
+# ---------- ta sama loża w dzień, 2023 (dennys_tabliczka) ----------
+TABLICZKA = (190, 236)  # środek mosiężnej tabliczki na ścianie nad lewym rogiem loży (kadr)
+TABLICZKA_W = 230
+SRUBY = ((-100, -54), (100, -54), (-100, 54), (100, 54))  # śruby w rogach (od środka, kadr)
+
+
+@KL.klocek
+def tabliczka_mosiezna(seed=465):
+    """Mosiężna tabliczka (arkusz 230 × 140): ciemniejsza ramka, grawer THE BOOTH THAT LAUNCHED A $1 TRILLION
+    COMPANY, otwory na śruby w rogach."""
+    w, h = 230, 140
+    mos, ciem = (206, 168, 88), (120, 92, 44)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), KL.sh(mos, 0.8), dict(edge=2)), (KL.R(6, 6, w - 6, h - 6), mos, dict(kind="gladki", contrast=0.3))], seed)
+
+    def rys(d):
+        for i, linia in enumerate(("THE BOOTH", "THAT LAUNCHED", "A $1 TRILLION", "COMPANY")):
+            KL.napis(d, (w / 2, 30 + i * 27), linia, 21, ciem, waga=900)
+        for sx, sy in ((14, 14), (w - 14, 14), (14, h - 14), (w - 14, h - 14)):
+            d.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=(90, 70, 36, 255))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def sruba(seed=467):
+    return KL.sklej(14, 14, [(KL.E(7, 7, 7, 7), (180, 184, 190), dict(edge=1)), (KL.R(2, 6, 12, 8), (90, 92, 96))], seed)
+
+
+def s_dennys_tabliczka(st, w, t, T):
+    """PP dojazd: ta sama loża w dzień, SAN JOSE, 2023; Jensen siedzi w swoim miejscu z 1993 z parującym kubkiem; na
+    „bolted” z góry na nitkach zjeżdża mosiężna tabliczka nad lewy róg loży, cztery śruby wskakują z kliknięciem, nitki
+    odjeżdżają; na „above” Jensen podnosi wzrok; na „booth” wznosi kubek w toaście i się uśmiecha."""
+    t_bo, t_ab, t_bt = (sl("dennys_tabliczka", s_) for s_ in ("bolted", "above", "booth"))
+    A.kadr(st, t, T, "PP", na=(520, 390), ruch_="dojazd", seed=119)
+    scena(st, w, t, dzien=True, kubki=())
+    # tabliczka: zjazd na nitkach, śruby, nitki odjeżdżają w górę
+    tx, ty = TABLICZKA
+    zj = A.ruch(A.okno(t, t_bo - 0.7, t_bo), 0.2, 0.1) if hasattr(A, "ruch") else A.gladko(A.okno(t, t_bo - 0.7, t_bo))
+    y = -120 + (ty + 120) * zj
+    p_t = W.P_DEKO + 0.004
+    if t >= t_bo - 0.7:
+        st.put(KL.spr("tabliczka Denny's", tabliczka_mosiezna()), tx, y, p_t, w=TABLICZKA_W, anchor=(0.5, 0.5), shadow=(3, 5, 6, 0.45))
+        odjazd = A.gladko(A.okno(t, t_bo + 0.7, t_bo + 1.1))
+        if odjazd < 1:
+            for dx in (-90, 90):
+                y_kon = y - 70 - (y - 70 + 40) * odjazd
+                st.line([(tx + dx, -40), (tx + dx, y_kon)], p_t + 0.001, width=2, color=(70, 60, 50), alpha=0.9)
+        for i, (dx, dy) in enumerate(SRUBY):
+            t_s = t_bo + 0.08 + 0.12 * i
+            if t >= t_s:
+                k = A.puls(t, t_s, 0.04, 0.02, 0.12)
+                st.put(KL.spr("śruba", sruba()), tx + dx * TABLICZKA_W / 230, ty + dy, p_t + 0.002, h=10 + 4 * k, anchor=(0.5, 0.5),
+                       rot=90 * A.okno(t, t_s, t_s + 0.1), shadow=(1, 1, 1, 0.4))
+        st.put(W.J.glow(), tx, ty, p_t + 0.003, w=380, anchor=(0.5, 0.5), mode="add",
+               alpha=0.45 * A.puls(t, t_bo + 0.6, 0.1, 0.2, 0.5) + 0.35 * A.puls(t, t_bt, 0.1, 0.3, 0.6), shadow=None, tint=(1.0, 0.85, 0.5))
+    # Jensen w swoim miejscu z 1993, przodem do tabliczki; kubek w przedniej dłoni
+    x_j = MIEJSCA["jensen_mlody"][0]
+    toast = A.gladko(A.okno(t, t_bt - 0.25, t_bt + 0.1)) * (1 - A.gladko(A.okno(t, t_bt + 1.6, t_bt + 2.0)))
+    przy_piersi = lambda s: (s["bark_przod"][0] + 40 * s["flip"], s["bark_przod"][1] + 40)  # noqa: E731
+    w_gore = lambda s: (s["bark_przod"][0] + 70 * s["flip"], s["bark_przod"][1] - 62)  # noqa: E731
+
+    def pj(s, q=toast):
+        a, b = przy_piersi(s), w_gore(s)
+        return a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q
+    patrzy = A.gladko(A.okno(t, t_ab - 0.2, t_ab + 0.15))
+    jen = K.lalka(st, t, "jensen", "jensen", x_j, flip=-1, przod=pj, tyl=8, y=W.y_siedzi("jensen", 312, SIEDZISKO_Y), siedzi=True,
+                  kiwa=-7 * patrzy + 3 * A.puls(t, t_bt, 0.1, 0.2, 0.3), mina=[(0.0, "neutral"), (t_ab + 0.2, "zdziwienie"), (t_bt, "radosc")])
+    if jen is not None:
+        hx, hy = W.w_dloni(st, t, "kubek Jensena", KL.kubek(40, para_=False), jen, (0.3, 0.55), 40, napis=False)
+        if toast < 0.3:
+            W.SW.para(st, t, hx - 4, hy - 30, jen["p"] + 0.003, n=4, wys=60, szer=10, seed=41, h=14)
+    W.zawieszka_czas(st, t, "SAN JOSE, 2023", t0=0.15, trwanie=2.0, x=860, y=120)
+    W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.0, 0.94))
