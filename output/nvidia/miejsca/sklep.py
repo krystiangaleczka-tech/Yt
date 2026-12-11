@@ -157,10 +157,10 @@ def sprzedawca(st, t, x, **kw):
 
 
 def s_nv1_polki(st, w, t, T):
-    """PP, odjazd: gracz oddaje pudełko NV1 na ladę („came back”), kolejne zwroty spadają na stos; na „cash” sprzedawca
+    """PP, odjazd: od pierwszej klatki gracz idzie z lewej (kamera z nim) i oddaje pudełko NV1 na ladę („came back”), kolejne zwroty spadają na stos; na „cash” sprzedawca
     otwiera kasę — pusta, wytacza się jedna moneta."""
     t_back, t_cash = sl("nv1_polki", "back"), sl("nv1_polki", "cash")
-    A.kadr(st, t, T, "PP", na=(840, 450), ruch_="odjazd", seed=61)
+    A.kadr(st, t, T, "PP", na=(840, 450), ruch_="odjazd", seed=61, wejscie=(-80, 0, 1.0))
     scena(st, w, t, 1995)
     for i in range(4):
         polka_pudelek(st, t, 0, i, None)
@@ -182,7 +182,7 @@ def s_nv1_polki(st, w, t, T):
             W.rzecz(st, t, f"zwrot leci {k}", pudelko(*NV1, seed=622), -60 + (x1 + 60) * q, 360 + (y1 - 360) * q - 120 * math.sin(math.pi * q),
                     H_ZWR, p_l + 0.002, rot=360 * q, anchor=(0.5, 1.0))
     # gracz wchodzi z pudełkiem, kładzie je na stos i wychodzi
-    ch = A.chod(t, (0.2, -120), (t_back - 0.6, 700), (t_back + 0.5, 700), (t_back + 2.0, -160), krok=8, pochyl=3)
+    ch = A.chod(t, (-0.5, -120), (t_back - 0.6, 700), (t_back + 0.5, 700), (t_back + 2.0, -160), krok=8, pochyl=3)
     fl = A.zwrot(t, t_back + 0.45, 1, -1, 0.25)
     cel = miejsce_zwrotu(sx, sy, 2)
     cel = (cel[0], cel[1] - H_ZWR * 0.5)
@@ -212,12 +212,13 @@ def s_nv1_polki(st, w, t, T):
 
 
 def s_riva_premiera(st, w, t, T):
-    """PP, najazd: SIERPIEŃ 1997; sprzedawca stawia RIVA 128 na ladzie; na „shipped” gracz zabiera pudełka RIVA z regału,
+    """PP, najazd: SIERPIEŃ 1997; od pierwszej klatki sprzedawca wyjmuje RIVA 128 spod lady (kamera idzie za nią
+    w górę), a licznik nad ladą bije; potem stawia kartę na ladzie; na „shipped” gracz zabiera pudełka RIVA z regału,
     regał pustoszeje; na „million sold” licznik nad ladą przeskakuje na 1,000,000 SOLD."""
     t_aug, t_riva, t_ship, t_mln = (sl("riva_premiera", s) for s in ("august", "riva", "shipped", "million"))
-    A.kadr(st, t, T, "PP", na=(720, 420), ruch_="dojazd", seed=62)
+    A.kadr(st, t, T, "PP", na=(720, 420), ruch_="dojazd", seed=62, wejscie=(0, 45, 0.9))
     if t < t_mln:
-        n = int(999000 + 999 * min(1.0, t / t_mln) ** 3)
+        n = int(998000 + 1999 * min(1.0, t / t_mln) ** 1.5)
         licz = f"{n:,} SOLD"
     else:
         licz = "1,000,000 SOLD"
@@ -248,7 +249,8 @@ def s_riva_premiera(st, w, t, T):
     t_staw = t_riva
     if t < t_staw + 0.15:  # trzyma kartę nad ladą od początku i opuszcza ją na „RIVA”
         q = A.gladko(A.okno(t, t_staw - 0.5, t_staw))
-        reka = lambda szk, q=q: (kx + 30, ky - 30 - 26 * (1 - q))
+        wyj = 1 - A.ruch(A.okno(t, -0.15, 0.55), 0.0, 0.08)  # wyjmuje spod lady
+        reka = lambda szk, q=q, wyj=wyj: (kx + 30 + 20 * wyj, ky - 30 - 26 * (1 - q) + 70 * wyj)
     else:
         reka = A.siega((kx + 30, ky - 30), t, t_staw - 1.0, t_staw - 0.99, t_staw + 0.15, t_staw + 0.5, kat0=10)
     sp = sprzedawca(st, t, 905, przod=reka,

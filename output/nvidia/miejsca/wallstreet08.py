@@ -287,11 +287,11 @@ def s_bump_sec(st, w, t, T):
 
 
 def s_krach_80(st, w, t, T):
-    """PP odjazd, scena poważna: makler przy telefonie, analitycy przy biurkach; na „crash hit” tablica czerwienieje;
+    """PP odjazd, scena poważna (kamera wchodzi w ruchu): od pierwszej klatki makler pokazuje tablicę i woła, analitycy przy biurkach; na „crash hit” tablica czerwienieje;
     na „lost” linia NVDA spada stromo, na „eighty percent” zapala się −80%; wszyscy nieruchomieją, analityk zdejmuje
     okulary; na tablicy 52-WEEK LOW."""
     t_cr, t_lo, t_80 = sl("krach_80", "crash"), sl("krach_80", "lost"), sl("krach_80", "eighty")
-    A.kadr(st, t, T, "PP", na=(620, 400), ruch_="odjazd", seed=107)
+    A.kadr(st, t, T, "PP", na=(620, 400), ruch_="odjazd", seed=107, wejscie=(70, -35, 1.0))
     czerw = A.gladko(A.okno(t, t_cr, t_cr + 0.5))
     kurs = ZWYKLE - 1 + A.okno(t, 0.0, t_cr) + (len(KURS) - 1 - ZWYKLE) * A.gladko(A.okno(t, t_lo, t_80 + 0.1))
     lit = A.ruch(A.okno(t, t_80, t_80 + 0.35), 0.0, 0.1)
@@ -301,12 +301,12 @@ def s_krach_80(st, w, t, T):
     piers = lambda s: (s["bark_przod"][0] + 40, s["bark_przod"][1] + 60)  # noqa: E731
     # makler: przed krachem pokazuje tablicę i coś woła, na „crash” opuszcza rękę, na −80% łapie się za potylicę
     if t < t_80 + 0.2:
-        pm = A.wskazuje(t, 0.2, t_cr + 0.2, kat=125)
+        pm = A.wskazuje(t, -0.15, t_cr + 0.2, kat=125)
         tm = 8
     else:  # tylna dłoń na potylicę (przednia ręka zwisa — twarz odsłonięta)
         pm = 8
         tm = A.siega(lambda s: s["punkt"](124, 92), t, t_80 + 0.25, t_80 + 0.75, kat0=8, reka="tyl", luk=0)
-    K.lalka(st, t, "makler", "makler", X_MAK, flip=1, przod=pm, tyl=tm, mowi=[(0.3, t_cr)],
+    K.lalka(st, t, "makler", "makler", X_MAK, flip=1, przod=pm, tyl=tm, mowi=[(0.0, t_cr)],
             mina=[(0.0, "neutral"), (t_cr + 0.2, "zdziwienie")], kiwa=5 * stop)
     # analityk 1: czyta raport przy piersi, na „crash” podnosi wzrok, po −80% opuszcza raport
     czyta = lambda s: (s["bark_przod"][0] + 46, s["bark_przod"][1] + 44)  # noqa: E731

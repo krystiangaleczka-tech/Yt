@@ -115,26 +115,27 @@ def s_hak_email(st, w, t, T):
 
 
 def s_powrot_2009(st, w, t, T):
-    """PP: ten sam gabinet; podpis GEOFFREY HINTON na imię, ENTER na „arrived”, koperta odlatuje na „free hardware”."""
-    A.kadr(st, t, T, "PP", na=(590, 430), ruch_="dojazd", seed=8)
+    """PP: ten sam gabinet; od pierwszej klatki Hinton stuka w klawiaturę (kamera sunie od ekranu do niego); podpis GEOFFREY HINTON na imię, ENTER na „arrived”, koperta odlatuje na „free hardware”."""
+    A.kadr(st, t, T, "PP", na=(590, 430), ruch_="dojazd", seed=8, wejscie=(-80, -30, 1.0))
     m = scena(st, w, t)
     t_enter, t_leci = sl("powrot_2009", "arrived"), sl("powrot_2009", "free")
-    tekst = _pisane(t, 0.2, "free hardware?")
+    tekst = _pisane(t, 0.0, "free hardware?")
     linie = ["TO: NVIDIA", "Could you spare", tekst] if t < t_enter + 0.15 else ["TO: NVIDIA", "SENDING...", ""]
     _ekran(st, m["mon"], linie, kursor=int(t * 4) % 2 == 0 and t < t_enter)
     enter = A.puls(t, t_enter - 0.15, 0.12, 0.08, 0.2)
     K.lalka(st, t, "hinton", "hinton", 690, flip=-1, lean=-2 * enter,
-            przod=_pisze(m["kl"], t, 0.2, t_enter - 0.3, 0, -10) if t < t_enter - 0.3 else (m["kl"][0] - 14, m["kl"][1] - 14 + 12 * enter),
-            tyl=_pisze(m["kl"], t, 0.2, t_enter - 0.3, 1, 22))
+            przod=_pisze(m["kl"], t, 0.0, t_enter - 0.3, 0, -10) if t < t_enter - 0.3 else (m["kl"][0] - 14, m["kl"][1] - 14 + 12 * enter),
+            tyl=_pisze(m["kl"], t, 0.0, t_enter - 0.3, 1, 22))
     _koperta_leci(st, t, t_leci, m["mon"](100, 68), "FREE GPU?")
     W.podpis(st, t, "GEOFFREY HINTON", 700, 250, t0=sl("powrot_2009", "Geoffrey") - 0.1, trwanie=2.0)
     W.swiatlo(st, w, t, extra=(0.95, 0.97, 1.04))
 
 
 def s_hinton_studenci(st, w, t, T):
-    """PP: Hinton z kopertą NO wzrusza ramionami; wchodzą Alex i Ilya; na odwrocie koperty lista zakupów — Alex ją
+    """PP: od pierwszej klatki koperta NO wlatuje z prawej (z biura NVIDII) prosto w dłoń Hintona, kamera idzie za nią;
+    Hinton wzrusza ramionami; wchodzą Alex i Ilya; na odwrocie koperty lista zakupów — Alex ją
     bierze i obaj wychodzą w prawo."""
-    A.kadr(st, t, T, "PP", na=(780, 410), ruch_="dojazd", seed=9)
+    A.kadr(st, t, T, "PP", na=(780, 410), ruch_="dojazd", seed=9, wejscie=(70, -30, 0.9))
     m = scena(st, w, t)
     _ekran(st, m["mon"], ["RE: FREE GPU?", "NVIDIA:", "No."], kursor=False)
     t_wzr, t_alex, t_ilya, t_shop = (sl("hinton_studenci", s) for s in ("shrugged", "Alex", "Ilya", "shopping"))
@@ -149,8 +150,8 @@ def s_hinton_studenci(st, w, t, T):
                     tyl=6 + 30 * wzr,
                     mina=[(0.0, "neutral"), (t_daje, "radosc")])
     # Alex i Ilya wchodzą z prawej kulisy, stają, potem obracają się i wychodzą w prawo
-    a_tor = ((1.0, 1440), (2.2, 880), (t_bierze + 0.7, 880), (T - 0.2, 1480))
-    i_tor = ((1.3, 1560), (2.5, 1010), (t_bierze + 0.8, 1010), (T - 0.1, 1600))
+    a_tor = ((1.0, 1560), (2.2, 880), (t_bierze + 0.7, 880), (T - 0.2, 1480))
+    i_tor = ((1.3, 1680), (2.5, 1010), (t_bierze + 0.8, 1010), (T - 0.1, 1600))
     a_f = A.zwrot(t, t_bierze + 0.45, -1, 1)
     i_f = A.zwrot(t, t_bierze + 0.55, -1, 1)
     przod_a = A.siega(spotkanie, t, t_daje - 0.2, t_daje + 0.15) if t < t_bierze + 0.3 else 40
@@ -164,7 +165,9 @@ def s_hinton_studenci(st, w, t, T):
     if t < t_bierze:
         if szk_h is not None:
             hx_, hy_ = szk_h["przod"]["dlon"]
-            st.put(KL.spr("koperta", img), hx_, hy_, szk_h["p"], h=64, anchor=(0.5, 0.62), rot=-6, sx=max(0.05, obr),
+            q = A.gladko(A.okno(t, -0.25, 0.5))  # koperta wlatuje z prawej w dłoń
+            hx_, hy_ = 1340 + (hx_ - 1340) * q, 220 + (hy_ - 220) * q - 70 * math.sin(math.pi * q)
+            st.put(KL.spr("koperta", img), hx_, hy_, szk_h["p"], h=64, anchor=(0.5, 0.62), rot=-6 - 40 * (1 - q), sx=max(0.05, obr),
                    shadow=(3, 5, 5, 0.4), z=0.1)
     elif szk_a is not None:
         W.w_dloni(st, t, "koperta", img, szk_a, (0.5, 0.62), 64, rot=6)

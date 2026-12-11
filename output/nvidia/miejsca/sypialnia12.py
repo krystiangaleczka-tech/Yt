@@ -126,16 +126,17 @@ def _wachluje(t, t0):
 
 
 def s_hak_sypialnia(st, w, t, T):
-    """PŚ: TORONTO, 2012; student unosi dwa pudełka GTX na „two gaming cards”; PC żarzy się, termometr rośnie;
-    na „oven” drugi wachluje się zeszytem."""
+    """PŚ: TORONTO, 2012; student od pierwszej klatki wchodzi z lewej z dwoma pudełkami GTX (kamera idzie z nim), unosi
+    je na „two gaming cards”; PC żarzy się, termometr rośnie; na „oven” drugi wachluje się zeszytem."""
     t_karty, t_piec, t_oven = sl("hak_sypialnia", "two", 2), sl("hak_sypialnia", "turned"), sl("hak_sypialnia", "oven")
-    A.kadr(st, t, T, "PS", na=(760, 450), ruch_="dojazd", seed=12)
+    A.kadr(st, t, T, "PS", na=(760, 450), ruch_="dojazd", seed=12, wejscie=(-150, 0, 1.1))
     zar = A.gladko(A.okno(t, t_piec, t_piec + 1.4))
     m = scena(st, w, t, karty=2, zar=zar, obroty=3.0, licznik_obr=0.3 + 1.2 * zar, temp=0.2 + 0.75 * zar)
     unosi = A.ruch(A.okno(t, t_karty - 0.3, t_karty + 0.1))
     opada = A.gladko(A.okno(t, t_karty + 1.4, t_karty + 1.8))
     kat = 30 + 60 * unosi * (1 - opada)
-    szk_i = K.lalka(st, t, "ilya", "ilya", 520, flip=1, przod=kat, tyl=kat - 8, mina=[(0.0, "neutral"), (t_karty, "radosc")])
+    ch = A.chod(t, (-0.4, 250), (1.0, 520), krok=6)
+    szk_i = K.lalka(st, t, "ilya", "ilya", flip=1, przod=kat, tyl=kat - 8, mina=[(0.0, "neutral"), (t_karty, "radosc")], **ch)
     if szk_i is not None:
         for n_, reka in enumerate(("przod", "tyl")):
             W.w_dloni(st, t, f"pudełko {n_ + 1}", pudelko(n_), szk_i, (0.5, 0.75), 44, rot=-6 + 10 * n_, reka=reka)
@@ -148,9 +149,9 @@ def s_hak_sypialnia(st, w, t, T):
 
 
 def s_alex_zakup(st, w, t, T):
-    """PP: Alex wkłada pierwszą kartę na „bolted”, drugą na „GTX 580”; diody i wiatraki ruszają na „bedroom”."""
+    """PP → PB (kamera wchodzi w ruchu, od biurka do otwartej obudowy): Alex wkłada pierwszą kartę na „bolted”, drugą na „GTX 580”; diody i wiatraki ruszają na „bedroom”."""
     t1, t2, t_on = sl("alex_zakup", "bolted"), sl("alex_zakup", "five"), sl("alex_zakup", "bedroom")
-    A.kadr(st, t, T, "PP", na=(800, 440), do=(940, 450), typ_do="PB", ruch_="przejazd", od=0.6, przez=1.8, seed=13)
+    A.kadr(st, t, T, "PP", na=(800, 440), do=(940, 450), typ_do="PB", ruch_="przejazd", od=0.0, przez=2.2, seed=13, wejscie=(-110, 0, 1.0))
     wloz = [t1 + 0.6, t2 + 0.6]  # chwile, w których karty siadają w gniazdach
     w_pc = sum(1 for x in wloz if t >= x)
     on = A.gladko(A.okno(t, t_on, t_on + 0.5))
@@ -184,10 +185,10 @@ def s_alex_zakup(st, w, t, T):
 
 
 def s_alex_prad(st, w, t, T):
-    """PŚ: PC grzeje, licznik wiruje; tata wchodzi z rachunkiem; na „parents paid” rozkłada HYDRO BILL, na
+    """PŚ: PC grzeje, licznik wiruje; kamera od pierwszej klatki sunie w prawo, ku drzwiom, przez które wchodzi tata z rachunkiem; na „parents paid” rozkłada HYDRO BILL, na
     „electricity” robi wielkie oczy, licznik przyspiesza, kamera podskakuje."""
     t_wej, t_bill, t_el = sl("alex_prad", "we") - 0.2, sl("alex_prad", "parents"), sl("alex_prad", "electricity")
-    A.kadr(st, t, T, "PS", na=(1000, 450), ruch_="dojazd", seed=14, wstrzas=[(t_el, 6)])
+    A.kadr(st, t, T, "PS", na=(1000, 450), ruch_="dojazd", seed=14, wstrzas=[(t_el, 6)], wejscie=(-100, 0, 1.0))
     m = scena(st, w, t, karty=2, zar=0.6, obroty=3.0, licznik_obr=0.6 + 2.4 * A.gladko(A.okno(t, t_el, t_el + 0.6)), temp=0.7)
     K.lalka(st, t, "alex", "alex", 1030, flip=-1, przod=8, tyl=8, kiwa=-4 * A.puls(t, t_el + 0.2, 0.2, 0.6, 0.4),
             mina=[(0.0, "neutral"), (t_el + 0.3, "radosc")])

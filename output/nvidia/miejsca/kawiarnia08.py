@@ -147,11 +147,11 @@ def kleby(st, t, x, y, t0, p, seed, sila=1.0):
 
 
 def s_bump_dym(st, w, t, T):
-    """PP: JULY 2008; troje klientów pisze na laptopach, kubki parują; na „solder” spody laptopów czerwienieją; na
+    """PP: JULY 2008; kamera od pierwszej klatki sunie wzdłuż stolików, troje klientów pisze na laptopach, kubki parują; na „solder” spody laptopów czerwienieją; na
     „sparked” z laptopów sypią się iskry i bucha dym, klienci odskakują (kamera szarpie); na „failures” ekrany gasną
     z czerwonym X, klientka wstaje, student odgania dym."""
     t_sol, t_sp, t_fa = sl("bump_dym", "solder"), sl("bump_dym", "sparked"), sl("bump_dym", "failures")
-    A.kadr(st, t, T, "PP", na=(620, 430), ruch_="dojazd", seed=105, wstrzas=[(t_sp, 12), (t_sp + 0.2, 6)])
+    A.kadr(st, t, T, "PP", na=(620, 430), ruch_="dojazd", seed=105, wstrzas=[(t_sp, 12), (t_sp + 0.2, 6)], wejscie=(-90, 0, 1.0))
     geo = scena(st, w, t)
     p_e = W.P_PRZOD + 0.005
     for i, (key, (xl, fl, xs, fu)) in enumerate(STOLIKI.items()):

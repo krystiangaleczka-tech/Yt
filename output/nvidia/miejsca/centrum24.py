@@ -119,11 +119,11 @@ def s_kurtyna(st, w, t, T):
 
 
 def s_klamra_koniec(st, w, t, T):
-    """PŚ → PO: Jensen patrzy na oprawioną kopertę NO na „refused”; fala diod na „killed CUDA”; zegar 30 DAYS tyka;
+    """PŚ → PO: kamera od pierwszej klatki sunie wzdłuż szaf do Jensena; Jensen patrzy na oprawioną kopertę NO na „refused”; fala diod na „killed CUDA”; zegar 30 DAYS tyka;
     od „Paper Theatre” kamera odjeżdża, światło gaśnie."""
     t_ref, t_card, t_cuda, t_clock, t_pt = (sl("klamra_koniec", s) for s in ("refused", "card", "killed", "clock", "Paper"))
     A.kadr(st, t, T, "PS", na=(600, 360), typ_do="PO", do=(640, 380), ruch_="przejazd", od=t_pt - 0.4, przez=T - t_pt + 0.2,
-           pf=0.8, seed=22)
+           pf=0.8, seed=22, wejscie=(-130, -20, 1.2))
     scena(st, w, t, drzwi=1.0, fala=t_cuda)
     # światło konturowe za Jensenem: czarna kurtka nie ginie na grafitowej ścianie
     st.put(W.J.glow(), 560, 470, W.P_SC + 0.01, w=520, anchor=(0.5, 0.5), mode="add", alpha=0.22, shadow=None, tint=(0.75, 0.9, 1.0))

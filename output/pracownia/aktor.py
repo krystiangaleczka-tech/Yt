@@ -148,15 +148,20 @@ PLAN = {"PO": 1.0, "PP": 1.06, "PS": 1.24, "PB": 1.46, "Z": 1.72, "D": 2.2}
 
 
 def kadr(st, t, T, typ="PS", na=(CX, CY), do=None, typ_do=None, ruch_="dojazd", pf=0.81, seed=0, od=0.0, przez=None,
-         truck=0.6, drift=1.0, wstrzas=()):
+         truck=0.6, drift=1.0, wstrzas=(), wejscie=None):
     """Kamera z typu planu (PO, PP, PS, PB, Z, D) i celu, zawsze w ruchu (zasada 20 %/10 s), bez cięć:
     ruch_ — "dojazd" (powoli bliżej), "odjazd", "stoi" (tylko oddech kamery), "panorama" (z `na` do `do`),
     "przejazd" (z `na`/`typ` do `do`/`typ_do` w czasie od → od+przez: zmiana planu w ujęciu ruchem kamery).
     Cel (x, y) leży na planie pf (plan ostrości). wstrzas — [(chwila, siła px)]: krótkie szarpnięcie kamery (uderzenie,
-    huk), gaśnie w 0,35 s."""
+    huk), gaśnie w 0,35 s. wejscie — (dx, dy, czas): kamera wchodzi w ujęcie w ruchu (Wytyczne 1.35, akcja od pierwszej
+    klatki) — zaczyna przesunięta o (dx, dy) i dochodzi do celu w `czas` s, najszybciej w pierwszej klatce; kierunek
+    prowadzi pierwszą akcję (lecącą rzecz, idącą postać) albo ciągnie ruch kamery z końca poprzedniego ujęcia."""
     m0 = PLAN[typ]
     k = okno(t, 0.0, T)
     x, y = na
+    if wejscie:
+        e = (1.0 - okno(t, 0.0, wejscie[2])) ** 2
+        x, y = x + wejscie[0] * e, y + wejscie[1] * e
     m = m0
     if ruch_ == "dojazd":
         m = m0 * (0.965 + 0.06 * gladko(k))

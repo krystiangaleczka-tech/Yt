@@ -129,23 +129,25 @@ def _stol_pamiatek(st, t, z_pieczatka=True):
 
 
 def s_hak_pytanie(st, w, t, T):
-    """Z: Jensen z wydrukiem wyników; na „said no” zerka na pieczątkę NO; na „ready for AI” regał kart rozbłyska."""
+    """Z: Jensen od pierwszej klatki unosi wydruk wyników (kamera idzie za kartką w górę); na „said no” zerka na pieczątkę
+    NO; na „ready for AI” regał kart rozbłyska."""
     t_no, t_ready = sl("hak_pytanie", "said"), sl("hak_pytanie", "ready")
-    A.kadr(st, t, T, "PB", na=(880, 450), ruch_="przejazd", typ_do="Z", seed=17)
+    A.kadr(st, t, T, "PB", na=(880, 450), ruch_="przejazd", typ_do="Z", seed=17, wejscie=(-40, 110, 1.0))
     scena(st, w, t, regal_swieci=max(0.0, t - t_ready))
     _stol_pamiatek(st, t)
     zerka = A.puls(t, t_no, 0.25, 0.7, 0.3)
-    szk = K.lalka(st, t, "jensen", "jensen", 780, flip=1, przod=58 - 20 * zerka, tyl=8, kiwa=9 * zerka,
+    unosi = A.ruch(A.okno(t, -0.15, 0.6), 0.0, 0.08)
+    szk = K.lalka(st, t, "jensen", "jensen", 780, flip=1, przod=12 + 46 * unosi - 20 * zerka, tyl=8, kiwa=9 * zerka - 6 * (1 - unosi),
                   mina=[(0.0, "neutral"), (t_ready + 0.1, "zdziwienie")])
     W.w_dloni(st, t, "wydruk", W.wydruk_wynikow(), szk, (0.3, 0.8), 92, rot=-4)
     W.swiatlo(st, w, t, extra=(0.94, 1.0, 1.0))
 
 
 def s_email_ai(st, w, t, T):
-    """PP: Jensen unosi wydruk na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
+    """PP: od pierwszej klatki Jensen unosi wydruk (kamera idzie za kartką w górę), patrzy na niego na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
     na „on AI” dopisuje za nim zielone AI, odchodzi na bok tablicy i uśmiecha się."""
     t_saw, t_bet, t_ai = sl("email_ai", "saw"), sl("email_ai", "bet"), sl("email_ai", "on")
-    A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18)
+    A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18, wejscie=(0, 60, 0.9))
     scena(st, w, t)
     _stol_pamiatek(st, t)
     g_x0, g_x1, g_y = _gaming()
@@ -157,7 +159,7 @@ def s_email_ai(st, w, t, T):
     ch = A.chod(t, (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.35, x_s1), (t_ai - 0.02, x_ai), (t_ai + 0.85, x_ai), (t_ai + 2.0, X_DALLY_JENSEN))
     if t < t_s0 - 0.6:
         ch = dict(x=x_s0, hop=0.0, lean=0.0)
-    unosi = A.ruch(A.okno(t, t_saw - 0.3, t_saw + 0.1)) * (1 - A.gladko(A.okno(t, t_bet - 0.6, t_bet - 0.3)))
+    unosi = A.ruch(A.okno(t, min(t_saw - 0.3, 0.0) - 0.1, min(t_saw - 0.3, 0.0) + 0.4)) * (1 - A.gladko(A.okno(t, t_bet - 0.6, t_bet - 0.3)))
     if t < t_ai - 0.1:
         pisak = (g_x0 + (g_x1 - g_x0) * skr, g_y + 3 - 6 * skr)
         przod = A.siega(pisak, t, t_s0 - 0.35, t_s0, t_s1 + 0.05, t_s1 + 0.4, kat0=8)
@@ -175,10 +177,11 @@ def s_email_ai(st, w, t, T):
 
 
 def s_dally_cytat(st, w, t, T):
-    """PŚ, panorama: Jensen przy biurku; kamera w prawo do Billa Dally'ego (BILL DALLY); karta pod łańcuchem jarzy się
+    """PŚ, panorama: Jensen przy biurku; kamera od pierwszej klatki jedzie w prawo do Billa Dally'ego (BILL DALLY); karta pod łańcuchem jarzy się
     na „power”; na „CUDA unlocked it” Dally przekręca klucz CUDA, kłódka odskakuje, łańcuch spada."""
     t_bill, t_pow, t_cuda = sl("dally_cytat", "Bill"), sl("dally_cytat", "power"), sl("dally_cytat", "cuda")
-    A.kadr(st, t, T, "PS", na=(860, 450), do=(1060, 450), ruch_="panorama", od=t_bill - 0.6, przez=1.6, seed=19)
+    A.kadr(st, t, T, "PS", na=(860, 450), do=(1060, 450), ruch_="panorama", od=0.0, przez=min(2.2, t_bill + 1.0), seed=19,
+           wejscie=(-60, 0, 0.8))
     scena(st, w, t)
     _tablica_ai(st, t)
     u = K.uk(st, t)

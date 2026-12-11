@@ -215,10 +215,10 @@ def malachowsky(st, t, x=X_MAL, **kw):
 
 
 def s_nv1_porty(st, w, t, T):
-    """D, przejazd wzdłuż karty NV1: zawieszka SUNNYVALE, 1995; na „bolted” Priem wpina dwa pady w gniazda śledzia,
+    """D, przejazd wzdłuż karty NV1 od pierwszej klatki: zawieszka SUNNYVALE, 1995; na „bolted” Priem wpina dwa pady w gniazda śledzia,
     na „ports” diody karty mrugają; Priem kiwa głową i wraca do tablicy."""
     t_bolt, t_ports = sl("nv1_porty", "bolted"), sl("nv1_porty", "ports")
-    A.kadr(st, t, T, "D", na=(450, 488), do=(610, 474), ruch_="panorama", od=0.4, przez=3.0, seed=51)
+    A.kadr(st, t, T, "D", na=(450, 488), do=(610, 474), ruch_="panorama", od=0.0, przez=3.4, seed=51, wejscie=(-45, 0, 0.9))
     geo = scena(st, w, t, kula(brak=(BRAK,)))
     ekran_monitora(st, t, W.ekran_crt(("NV1", "QUADS", "> RUN"), kursor=int(t * 3) % 2 == 0))
     u = K.uk(st, t)
@@ -274,7 +274,7 @@ def s_nv1_porty(st, w, t, T):
             kol = (0.3, 1.0, 0.4) if k == 0 else (1.0, 0.35, 0.3)
             st.put(W.J.glow(), x, y, p_st + 0.003, w=40 if on else 16, anchor=(0.5, 0.5), mode="add", alpha=0.9 if on else 0.3,
                    shadow=None, tint=kol)
-    W.zawieszka_czas(st, t, "SUNNYVALE, 1995", t0=0.3, trwanie=2.6, x=380, y=330)
+    W.zawieszka_czas(st, t, "SUNNYVALE, 1995", t0=0.05, trwanie=2.8, x=380, y=330)
     W.swiatlo(st, w, t, extra=(1.02, 1.02, 0.98))
 
 
@@ -321,10 +321,11 @@ ROZSYPANE = [(n, 812 + (n * 37) % 300, 636 + (n * 13) % 34, ((n * 53) % 90) - 45
 
 
 def s_nv1_mlot(st, w, t, T):
-    """PP: cień z góry pada na kulę; na „DirectX” spada stalowy trójkąt DIRECTX i zgniata kulę (kamera się trzęsie);
+    """PP: od pierwszej klatki kamera schodzi z góry za cieniem, który pada na kulę; na „DirectX” spada stalowy trójkąt DIRECTX i zgniata kulę (kamera się trzęsie);
     na „crushing” kwadraty sypią się na podłogę, inżynierowie odskakują."""
     t_dx, t_cr = sl("nv1_mlot", "directx"), sl("nv1_mlot", "crushing")
-    A.kadr(st, t, T, "PP", na=(840, 420), do=(850, 430), ruch_="panorama", seed=53, wstrzas=[(t_dx, 12), (t_cr, 6)])
+    A.kadr(st, t, T, "PP", na=(840, 420), do=(850, 430), ruch_="panorama", seed=53, wstrzas=[(t_dx, 12), (t_cr, 6)],
+           wejscie=(0, -55, 0.9))
     zgniot = 1.0 - 0.6 * A.gladko(A.okno(t, t_dx, t_dx + 0.12))
     scena(st, w, t, None)
     yb = KULA[1] + R_KULI * 1.1  # dół kuli

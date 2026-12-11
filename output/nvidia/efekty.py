@@ -213,7 +213,11 @@ def generuj():
                 for stp in range(5):
                     _add(buf, _paper(0.18, seed=100 + stp), a + 0.4 + stp * 1.1, pan=-0.2 + stp * 0.1, gain=0.14)
             elif k in ("tokio_wejscie", "tokio_spowiedz", "tokio_ratunek"):
-                _add(buf, _paper(0.32, seed=120 + i), a + 1.2, pan=0.0, gain=0.18)
+                # kontrakt kładziony od pierwszej klatki w tokio_spowiedz ląduje ok. 0,85 s
+                _add(buf, _paper(0.32, seed=120 + i), a + (0.85 if k == "tokio_spowiedz" else 1.2), pan=0.0, gain=0.18)
+                if k == "tokio_wejscie":  # kroki Jensena od pierwszej klatki, z lewej
+                    for s_i in range(5):
+                        _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=-0.7 + 0.1 * s_i, gain=0.1)
                 if k == "tokio_ratunek":
                     _add(buf, _paper(0.25, seed=137), a + sl("tokio_ratunek", "five"), pan=0.15, gain=0.14)
                     _add(buf, _chime((392, 493.88, 587.33), 1.1), a + sl("tokio_ratunek", "lifeline"), gain=0.18)
@@ -245,9 +249,12 @@ def generuj():
             _add(buf, _stamp(), a + t_no, pan=0.0, gain=0.45)
         elif k in ("hak_sypialnia", "alex_zakup", "alex_prad"):
             _add(buf, _fan(min(T - 0.3, 4.5), f0=126.0 if k == "alex_prad" else 112.0), a + 0.2, pan=0.1, gain=0.24)
-            if k == "alex_zakup":
-                _add(buf, _stamp(0.18), a + 1.1, gain=0.24)
-                _add(buf, _stamp(0.18), a + 1.8, gain=0.26)
+            if k == "hak_sypialnia":  # kroki studenta z pudełkami od pierwszej klatki, z lewej
+                for s_i in range(4):
+                    _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=-0.7 + 0.12 * s_i, gain=0.1)
+            if k == "alex_zakup":  # karty siadają w gniazdach (wloz w miejsca/sypialnia12.py)
+                _add(buf, _stamp(0.18), a + sl("alex_zakup", "bolted") + 0.6, gain=0.24)
+                _add(buf, _stamp(0.18), a + sl("alex_zakup", "five") + 0.6, gain=0.26)
             if k == "alex_prad":
                 _add(buf, _paper(0.45, seed=210), a + sl("alex_prad", "electric"), pan=0.45, gain=0.32)
         elif k in ("hak_wykres", "riva_przychod", "alex_wygrana"):
@@ -265,13 +272,15 @@ def generuj():
             _add(buf, _chime((783.99, 1046.5), 0.6), a + t_bo + 0.6, pan=-0.6, gain=0.14)
             _add(buf, _chime((523.25, 659.25, 783.99), 1.0), a + t_bt, pan=-0.2, gain=0.24)
         elif k in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "hak_most"):
-            _add(buf, _paper(0.3, seed=300 + i), a + 0.5, pan=0.0, gain=0.16)
+            _add(buf, _paper(0.3, seed=300 + i), a + (0.05 if k == "dennys_nazwa" else 0.5), pan=0.0, gain=0.16)  # nazwa: pióro od 1. klatki
             if k == "dennys_nazwa":
                 _add(buf, _chime((440, 554.37, 659.25), 0.9), a + sl("dennys_nazwa", "invidia") + 0.4, gain=0.26)
         elif k == "valentine_tel":
             _add(buf, _phone_ring(0.9), a + 0.1, pan=0.25, gain=0.26)
         elif k == "valentine_pitch":
-            t_b = sl("valentine_pitch", "bombed")
+            for s_i in range(4):  # kroki Jensena od pierwszej klatki, z lewej
+                _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.32 * s_i, pan=-0.8 + 0.12 * s_i, gain=0.11)
+            t_b = sl("valentine_pitch", "terrible")  # kartki rozsypują się na „terrible”
             _add(buf, _boom(0.32, 110, 40), a + t_b, gain=0.32)
             for p_i in range(4):
                 _add(buf, _paper(0.25, seed=330 + p_i), a + t_b + 0.12 * p_i, pan=-0.2 + 0.15 * p_i, gain=0.22)
@@ -290,10 +299,15 @@ def generuj():
             _add(buf, _boom(0.55, 145, 32), a + t_h, gain=0.52)
             _add(buf, _spark(0.45, seed=401), a + t_h + 0.05, gain=0.35)
         elif k == "nv1_polki":
-            for p_i in range(5):
-                _add(buf, _stamp(0.18), a + 0.25 + p_i * 0.22, pan=0.1, gain=0.22)
-        elif k == "ikos_sejf":  # likwidacja96: kartka SOLD klaska na szafę, główny wyłącznik, lampy gasną od prawej
+            for s_i in range(5):  # kroki klienta od pierwszej klatki, z lewej
+                _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=-0.7 + 0.12 * s_i, gain=0.1)
+            t_bk = sl("nv1_polki", "back")
+            for p_i in range(4):  # pudełko na stos i trzy zwroty z kolejki
+                _add(buf, _stamp(0.18), a + t_bk - 0.05 + (0.0, 0.8, 1.15, 1.5)[p_i], pan=0.1 - 0.15 * p_i, gain=0.22)
+        elif k == "ikos_sejf":  # likwidacja96: kroki Jensena od 1. klatki, kartka SOLD klaska na szafę, główny wyłącznik
             t_em, t_sh = sl("ikos_sejf", "emulator"), sl("ikos_sejf", "shut")
+            for s_i in range(4):
+                _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=-0.7 + 0.12 * s_i, gain=0.1)
             _add(buf, _paper(0.3, seed=63), a + t_em - 0.25, pan=0.2, gain=0.22)
             _add(buf, _stamp(0.22), a + t_em, pan=0.15, gain=0.34)
             _add(buf, _boom(0.35, 160, 60), a + t_sh, pan=0.45, gain=0.36)
@@ -330,21 +344,24 @@ def generuj():
         elif k == "dfx_wyscig":  # pudełko stuka o wieżę i kartka kalendarza się zrywa co ~1 s; podium trzeszczy, VOODOO pęka
             t_sh = sl("dfx_wyscig", "shipped")
             for bx in range(3):
-                tt = t_sh + 0.95 + 1.05 * bx
+                tt = t_sh + 0.25 + 1.3 * bx  # jak t_p w miejsca/targi99.py
                 _add(buf, _tick(0.06, 520 + 60 * bx), a + tt, pan=-0.35, gain=0.24)
                 _add(buf, _paper(0.3, seed=380 + bx), a + tt + 0.02, pan=0.0, gain=0.16)
             _add(buf, _boom(0.35, 90, 40), a + sl("dfx_wyscig", "stumbled"), pan=0.35, gain=0.3)
             t_cr = sl("dfx_wyscig", "cracked")
             _add(buf, _stamp(0.2), a + t_cr, pan=0.4, gain=0.34)
             _add(buf, _tick(0.05, 1300), a + t_cr + 0.4, pan=0.25, gain=0.2)
-        elif k == "dfx_korona":  # korona spada na ramkę umowy na „bought”; zielony akord i głuchy cios na „seventy”
+        elif k == "dfx_korona":  # kartka kalendarza spada od 1. klatki; korona spada na ramkę umowy na „bought”; zielony akord na „seventy”
+            _add(buf, _paper(0.4, seed=388), a + 0.0, pan=-0.2, gain=0.18)
             t_b = sl("dfx_korona", "bought")
             _add(buf, _whoosh(0.4, up=False), a + t_b + 0.15, pan=0.2, gain=0.2)
             _add(buf, _bell(0.8, 1480.0), a + t_b + 0.65, pan=-0.1, gain=0.3)
             t_70 = sl("dfx_korona", "seventy")
             _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.4)
             _add(buf, _chime((493.88, 622.25, 739.99), 0.9), a + t_70 + 0.05, gain=0.2)
-        elif k == "priem_odchodzi":  # rpi: akcje szeleszczą w pudle na „sold”, czek wyrasta na „giving”, kroki na „away”
+        elif k == "priem_odchodzi":  # rpi: kroki od 1. klatki, akcje szeleszczą w pudle na „sold”, czek na „giving”, kroki na „away”
+            for s_i in range(4):
+                _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=0.5 - 0.12 * s_i, gain=0.11)
             t_sold = sl("priem_odchodzi", "sold")
             for p_i in range(3):
                 _add(buf, _paper(0.3, seed=410 + p_i), a + t_sold + 0.1 + 0.3 * p_i, pan=0.15, gain=0.18)
@@ -446,6 +463,8 @@ def generuj():
             _add(buf, _whoosh(0.25, up=True), a + t_b, pan=0.2, gain=0.14)
             _add(buf, _chime((659.25, 783.99), 0.5), a + sl("hinton_cytat", "free") + 0.2, pan=-0.2, gain=0.12)
         elif k == "hinton_studenci":
+            _add(buf, _whoosh(0.4, up=False), a + 0.0, pan=0.5, gain=0.16)  # koperta NO wlatuje z prawej w dłoń Hintona
+            _add(buf, _paper(0.2, seed=649), a + 0.5, pan=-0.1, gain=0.2)
             _add(buf, _stamp(0.18), a + 0.35, pan=-0.2, gain=0.24)
             _add(buf, _paper(0.28, seed=650), a + 1.8, pan=0.35, gain=0.18)
         elif k == "alex_cuda":  # autostrada nocą: pojedyncze przejazdy od „engine”, gęsty szum ruchu od „CUDA”, podmuch na „analysts”

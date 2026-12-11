@@ -129,19 +129,20 @@ def _pieczatka_rysuj(st, t, szk, t_bierze, leży):
 
 
 def s_hak_dym(st, w, t, T):
-    """PP: koperta wpada z lewej na biurko; alarm pulsuje na „crisis”; na „no” pieczątka NO, kamera drga."""
+    """PP: koperta od pierwszej klatki leci z lewej na biurko, kamera prowadzi ją do biurka; alarm pulsuje na „crisis”;
+    na „no” pieczątka NO, kamera drga."""
     t_cr, t_bierze, t_no = sl("hak_dym", "crisis"), sl("hak_dym", "stamped") - 0.2, sl("hak_dym", "no")
     alarm = 0.5 + 0.5 * math.sin((t - t_cr) * 9) if t > t_cr else 0.0
     A.kadr(st, t, T, "PP", na=(620, 420), do=(700, 470), typ_do="Z", ruch_="przejazd", od=1.6, przez=1.8, seed=10,
-           wstrzas=[(t_no, 7)])
+           wstrzas=[(t_no, 7)], wejscie=(-190, -70, 1.0))
     scena(st, w, t, alarm)
     reka, leży, cel = _stempel(st, t, t_bierze, t_no, -1)
     szk = _kierownik(st, t, reka, [(0.0, "neutral"), (t_bierze, "zlosc")])
     _pieczatka_rysuj(st, t, szk, t_bierze, leży)
     # koperta wlatuje z lewej (z Toronto) i ląduje na biurku
-    k = A.okno(t, 0.3, 1.1)
-    x = A.tor(k, (0.0, -120), (0.6, cel[0] - 120), (1.0, cel[0]))
-    y = A.tor(k, (0.0, 260), (0.6, cel[1] - 120), (1.0, cel[1]))
+    k = A.okno(t, -0.15, 0.85)
+    x = A.tor(k, (0.0, cel[0] - 520), (0.6, cel[0] - 140), (1.0, cel[0]))
+    y = A.tor(k, (0.0, 230), (0.6, cel[1] - 120), (1.0, cel[1]))
     img = W.koperta(stempel=t >= t_no)
     W.rzecz(st, t, "koperta", img, x, y, 58, W.P_LALKI - 0.004, anchor=(0.5, 1.0),
             rot=(1 - A.gladko(k)) * -25, sy=0.78 if k >= 1 else 0.78 + 0.22 * (1 - k))
@@ -149,17 +150,17 @@ def s_hak_dym(st, w, t, T):
 
 
 def s_odmowa_powod(st, w, t, T):
-    """PŚ: kierownik przy rachunkach; z kasetki wypada ostatni banknot; na „no” pieczątka odbija kopertę w lewo."""
+    """PŚ (kamera od pierwszej klatki schodzi na biurko): kierownik przy rachunkach; od pierwszej klatki z kasetki wypada ostatni banknot; na „no” pieczątka odbija kopertę w lewo."""
     t_cash, t_no = sl("odmowa_powod", "cash"), sl("odmowa_powod", "no")
     t_bierze = 1.4
     A.kadr(st, t, T, "PS", na=(600, 470), do=(690, 480), typ_do="Z", ruch_="przejazd", od=1.3, przez=1.4, seed=11,
-           wstrzas=[(t_no, 6)])
+           wstrzas=[(t_no, 6)], wejscie=(-60, -50, 0.9))
     scena(st, w, t, alarm=0.25 + 0.25 * math.sin(t * 6))
     W.na_meblu(st, t, "księga strat", ksiega_strat(), "biurko", 0.5, 28)
     W.na_meblu(st, t, "kasetka", kasetka(), "biurko", 0.24, 34)
     u = K.uk(st, t)
     kx, ky = u.powierzchnia("biurko", "blat", 0.24)
-    kb = A.okno(t, t_cash, t_cash + 1.2)
+    kb = A.okno(t, min(t_cash, 0.15) - 0.15, min(t_cash, 0.15) + 1.05)
     if kb > 0:
         bx = kx + 70 * kb + 10 * math.sin(kb * 9)
         by = ky - 30 - 40 * math.sin(math.pi * min(1, kb * 1.4)) + 150 * max(0, kb - 0.5) ** 2 * 4

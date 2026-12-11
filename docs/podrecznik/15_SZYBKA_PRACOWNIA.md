@@ -65,7 +65,7 @@ linijki na ujęcie, czas na miejsce, ile poprawek wyłapała kontrola, a ile re�
 | Linijek na ujęcie (z dekoracją) | ok. 380 | ok. 150 |
 | Największy plik, który trzeba czytać przy poprawce | 5 231 (`ujecia_a.py`) | 443 (`miejsca/tatuaz.py`); miejsce ma zwykle 200–350 |
 | Własne klocki filmu (rekwizyty-bohaterowie, szyldy) | — (wszystko ręcznie, 658 funkcji) | 204, średnio 7 na miejsce; meble, ściany, okna, podłogi z `klocki.py` |
-| Błędy układu i ciągłości przy oddaniu reżyserowi | wyłapywane na podglądzie | 0 / 0 we wszystkich 64 ujęciach (kontrola przed obejrzeniem) |
+| Błędy układu, ciągłości i ruchu przy oddaniu reżyserowi | wyłapywane na podglądzie | 0 / 0 / 0 we wszystkich 64 ujęciach (kontrola przed obejrzeniem; ruch dopiero po drugiej rundzie — patrz pułapki) |
 
 Kontrola układu złapała przed oglądaniem m.in.: telefon i kołyszący się okrzyk zasłaniające twarz, dłoń tatuażysty
 za krótką do wózka, ręce analityków poza zasięgiem kartki, tabliczkę obracającą się przez twarz. Kontrola ciągłości:
@@ -85,13 +85,25 @@ wejścia na cięciu (maklerzy, dorosłe dzieci) i przemiany stroju (okulary, pod
 - `A.chod` zwraca też `lean`: dodatkowe pochylenie dopisuje się do słownika (`ch["lean"] += …`), nie jako drugi argument.
 - Wariant miejsca (dzień/noc, rok) to parametr sceny w tym samym pliku, nie nowe miejsce (autostrada `noc`, sega,
   giełda `rok=2024`, Denny's `dzien`).
+- **Kontrola ruchu przy każdym miejscu, nie na końcu.** W pilocie `kontrola_ruchu.py` poszła dopiero na cały film
+  i 40 z 64 ujęć nie przeszło zasady 1.35 (pierwsza zmiana w kadrze po 0,6–10 s): akcja ruszała dopiero na pierwszym
+  słowie, a ruch lalki czy małego rekwizytu (do ok. 1 % pikseli na klatkę) to za mało, żeby kadr „żył” od pierwszej
+  klatki. Poprawka kosztowała osobną rundę. Teraz: kontrola ruchu ujęć miejsca razem z kontrolą układu (punkt 3
+  przepisu niżej).
+- Otwarcie ujęcia: czynność od pierwszej klatki (postać już idzie, rzecz już leci, ręka już sięga — `A.chod` i `A.siega`
+  z chwilami ujemnymi) i kamera, która ją prowadzi: `A.kadr(…, wejscie=(dx, dy, czas))` — kamera zaczyna przesunięta
+  i dochodzi do kadru, najszybciej w pierwszej klatce; kierunek za pierwszą akcją albo ciągnie ruch kamery z końca
+  poprzedniego ujęcia. Zwykle 40–120 px w 0,8–1,1 s (w zbliżeniu i detalu mniej).
+- Przy przesuniętej kamerze widać więcej kulis: postać, która wchodzi później, nie może czekać w kadrze (studenci
+  w `hinton_studenci` stali widoczni przy prawej krawędzi) — start trasy dalej za kadrem albo mniejsze `wejscie`.
 
 ### Przepis na następny film
 
 1. Karta, scenariusz z przeglądem faktów (decyzja w księdze), rozpiska — jak dotąd.
 2. Plan miejsc (zasada 6) — zatwierdza reżyser.
 3. Na każde miejsce: plik `miejsca/<miejsce>.py` = `scena()` z klocków + rekwizyty-bohaterowie + ujęcia; jeden arkusz
-   klatek (6–8 klatek 640 × 360), kontrola układu `--krok 1`, kontrola ciągłości z sąsiadami, dźwięk w `efekty.py`
+   klatek (6–8 klatek 640 × 360), kontrola układu `--krok 1`, kontrola ruchu (`kontrola_ruchu.py klucze`: pierwsza
+   zmiana ≤ 0,5 s), kontrola ciągłości z sąsiadami, dźwięk w `efekty.py`
    zsynchronizowany z `sl(...)`, opis ujęcia w `dane.py` zgodny z tym, co narysowane; commit na miejsce.
 4. Po akcie: wpis w dzienniku i recenzja (kolejka do Studio, gdy API nieosiągalne).
 5. Na koniec: pełne kontrole (układ, ciągłość, księga, scenografia, `render.py kontrola`), rozpiska, plan miejsc.

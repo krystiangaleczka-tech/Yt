@@ -85,10 +85,11 @@ def scena(st, w, t):
 
 
 def s_priem_odchodzi(st, w, t, T):
-    """PŚ → PP odjazd: Priem z plikiem akcji NVDA przy pudle CHARITY; na „sold” wsypuje akcje do pudła; na „giving”
+    """PŚ → PP odjazd: od pierwszej klatki Priem wchodzi z prawej z plikiem akcji NVDA (kamera z nim) i staje przy pudle CHARITY; na „sold” wsypuje akcje do pudła; na „giving”
     z pudła wyrasta czek darowizny i staje na sztaludze; na „away” Priem macha na pożegnanie i wychodzi w lewo."""
     t_sold, t_give, t_away = sl("priem_odchodzi", "sold"), sl("priem_odchodzi", "giving"), sl("priem_odchodzi", "away")
-    A.kadr(st, t, T, "PS", na=(720, 450), do=(660, 430), typ_do="PP", ruch_="przejazd", od=t_give - 0.4, przez=3.0, seed=96)
+    A.kadr(st, t, T, "PS", na=(720, 450), do=(660, 430), typ_do="PP", ruch_="przejazd", od=t_give - 0.4, przez=3.0, seed=96,
+           wejscie=(90, 0, 1.0))
     scena(st, w, t)
     # Priem: plik akcji w przedniej dłoni nad pudłem, na „sold” przechyla go — akcje sypią się do środka
     t_s0, t_s1 = t_sold + 0.05, t_sold + 1.0
@@ -97,8 +98,8 @@ def s_priem_odchodzi(st, w, t, T):
         przod = A.siega(nad_pudlem, t, t_sold - 0.6, t_sold - 0.1, t_s1 + 0.2, t_s1 + 0.6, kat0=24, luk=0)
     else:
         przod = A.wskazuje(t, t_away + 0.35, None, kat=150, kat0=10) + 14 * math.sin((t - t_away) * 14) * A.okno(t, t_away + 0.6, t_away + 0.8)
-    ch = A.chod(t, (t_away + 0.5, X_PRIEM), (t_away + 2.4, -170), krok=7, pochyl=2)
-    flip = A.zwrot(t, t_away + 0.2, 1, -1, 0.25)
+    ch = A.chod(t, (-0.4, X_PRIEM + 330), (0.95, X_PRIEM), (t_away + 0.5, X_PRIEM), (t_away + 2.4, -170), krok=7, pochyl=2)
+    flip = A.zwrot(t, 0.8, -1, 1, 0.25) if t < t_away else A.zwrot(t, t_away + 0.2, 1, -1, 0.25)
     pr = K.lalka(st, t, "priem", "priem", flip=flip, przod=przod, tyl=8, mina=[(0.0, "neutral"), (t_sold, "radosc")],
                  kiwa=6 * A.okno(t, t_sold, t_sold + 0.3) * (1 - A.okno(t, t_s1, t_s1 + 0.3)), **ch)
     ile = 10

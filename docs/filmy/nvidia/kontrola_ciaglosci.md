@@ -4,49 +4,49 @@ Zapis ciągłości: `docs/filmy/nvidia/ujecia/dane.py` → `CIAGLOSC_UJEC`; kont
 
 Błędów: 0.
 
-## 6. kurtyna — skok: kurtyna rozsuwa się na gotowy gabinet w Toronto 2009
+## 6. kurtyna — skok: kurtyna rozsuwa się na halę centrum danych 2024
 
-- wejście: kurtyna rozsuwa się
-- wyjście: Hinton przy CRT w Toronto
+- wejście: kurtyna rozsuwa się na szafy serwerowe
+- wyjście: drzwi szafy uchylone, świecące karty
 - OK
 
-## 7. hak_email — ciąg
+## 7. hak_email — skok: z hali 2024 cofamy się do 2009, zawieszka TORONTO, 2009
 
-- wejście: ten sam gabinet w Toronto 2009, Hinton przy CRT
+- wejście: profesor przy CRT w nocnym gabinecie
 - wyjście: koperta FREE GPU? wylatuje w prawo
 - OK
 
-## 8. hak_dym — skok: kierunek przez cięcie — koperta wyleciała w prawo → wpada z lewej w Santa Clara
+## 8. hak_dym — skok: kierunek przez cięcie — koperta wyleciała w prawo → wpada z lewej w biurze NVIDII
 
-- wejście: koperta wpada z lewej
-- wyjście: pieczątka DENIED
+- wejście: koperta wpada z lewej na biurko
+- wyjście: czerwone NO na kopercie
 - OK
 
-## 9. hak_sypialnia — skok: skok 3 lata naprzód, zawieszka TORONTO, 2012 i huk wiatraków
+## 9. hak_sypialnia — skok: skok 3 lata naprzód, zawieszka TORONTO, 2012
 
-- wejście: sypialnia w Toronto
-- wyjście: dwie karty GTX 580 grzeją
+- wejście: sypialnia, dwaj studenci przy PC
+- wyjście: PC żarzy się jak piec
 - OK
 
-## 10. hak_wykres — skok: zielony blask kart GTX 580 przechodzi w zielony słupek ImageNet
+## 10. hak_wykres — skok: czerwony żar komputera → tablica wyników konkursu na sztaludze
 
-- wejście: ciemna tablica wyników
-- wyjście: słupek ALEXNET bije rywali
+- wejście: tablica z trzema słupkami rywali
+- wyjście: najniższy zielony słupek, rywale chwieją się
 - OK
 
-## 11. hak_pytanie — skok: ten sam wykres ImageNet wyświetla się przed Jensenem w hali
+## 11. hak_pytanie — skok: z tablicy wyników do gabinetu Jensena, który trzyma ich wydruk
 
-- wejście: Jensen w hali 2012
-- wyjście: pieczątka NO obok karty
+- wejście: Jensen z wydrukiem, pieczątka NO na biurku
+- wyjście: regał kart rozświetlony, zdziwienie
 - OK
 
-## 12. hak_most — skok: ściemnienie w czasie (prolog → Akt I bez kurtyny), zawieszka EAST SAN JOSE, 1993
+## 12. hak_most — skok: pytanie bez odpowiedzi → noc 1993, zawieszka EAST SAN JOSE, 1993
 
-- wejście: zewnętrzny neon nocnego Denny's z zaparkowanymi autami
-- wyjście: kamera zbliża się w ciepłe okno baru
+- wejście: nocny parking baru
+- wyjście: ciepłe okno baru, ściemnienie
 - OK
 
-## 13. dennys_trojka — skok: z zewnętrznego okna Denny's przechodzimy do nocnej loży ze stolikiem
+## 13. dennys_trojka — skok: z ciepłego okna baru do środka, do loży ze stolikiem
 
 - wejście: nocna loża Denny's z trójką założycieli
 - wyjście: podpisy trzech założycieli
@@ -79,311 +79,311 @@ Błędów: 0.
 ## 18. valentine_grozba — ciąg
 
 - wejście: ten sam gabinet i biurko po rozsypaniu kartek
-- wyjście: czek $2 MILLION i groźba
+- wyjście: czek Sequoia i groźba
 - OK
 
-## 19. nv1_porty — skok: czek $2M przechodzi w gotową płytkę NV1 z 1995
+## 19. nv1_porty — skok: czek Sequoia → pierwsze laboratorium w Sunnyvale 1995
 
-- wejście: detal płytki NV1
-- wyjście: podświetlone porty SEGA
+- wejście: detal karty NV1 na stole
+- wyjście: pady Sega Saturn wpięte w kartę
 - OK
 
-## 20. nv1_kwadraty — skok: z płytki NV1 na tablicę z kwadratami obok niej
+## 20. nv1_kwadraty — ciąg
 
-- wejście: Jensen i Priem układają 9 kwadratów
-- wyjście: gotowa siatka kwadratów
+- wejście: ten sam stół i tablica korkowa; Priem i Malachowsky przypinają kwadraty
+- wyjście: kula z kwadratów na tablicy
 - OK
 
 ## 21. nv1_mlot — ciąg
 
-- wejście: ta sama tablica i stół NV1 — stalowy trójkąt miażdży kwadraty
+- wejście: ta sama tablica z kulą z kwadratów
 - wyjście: stalowy trójkąt DirectX
 - OK
 
-## 22. nv1_polki — skok: rozbita karta NV1 → zwrócone pudełka w biurze Santa Clara 1996
+## 22. nv1_polki — skok: rozsypane kwadraty → pudełka NV1 wracają do sklepu
 
-- wejście: puste biuro Santa Clara
-- wyjście: stos zwrotów i zegar 30 DAYS
+- wejście: lada ze stosem zwrotów
+- wyjście: pusta kasa
 - OK
 
-## 23. zwolnienia_96 — skok: to samo biuro po spadku zegara — pracownicy wychodzą z kartonami
+## 23. zwolnienia_96 — skok: pusta kasa sklepu → biuro NVIDII w Santa Clara 1996 w półmroku
 
-- wejście: szereg inżynierów z kartonami
-- wyjście: wychodzą w prawo, Jensen zostaje
+- wejście: inżynierowie z kartonami
+- wyjście: wychodzą w prawo, zostają puste krzesła
 - OK
 
-## 24. tokio_wejscie — skok: wyjście przez drzwi w prawo → wejście z lewej w Tokio 1996
+## 24. tokio_wejscie — skok: wyjście w prawo → wejście z lewej do sali zarządu Segi 1996
 
-- wejście: gabinet shoji w Tokio, Irimajiri czeka
+- wejście: sala zarządu Segi, Irimajiri czeka
 - wyjście: Jensen wchodzi z kontraktem NV2
 - OK
 
 ## 25. tokio_spowiedz — ciąg
 
-- wejście: ten sam gabinet shoji i stół z kontraktem NV2
-- wyjście: Jensen kładzie kontrakt na stole
+- wejście: ta sama sala zarządu Segi i stół z kontraktem NV2
+- wyjście: kontrakt przesunięty do Irimajiriego
 - OK
 
 ## 26. tokio_ratunek — ciąg
 
-- wejście: ten sam gabinet shoji — finał rozmowy o świcie
-- wyjście: Irimajiri podaje czek $5 MILLION
+- wejście: ta sama sala zarządu Segi — za oknem świta
+- wyjście: Jensen z czekiem $5 MILLION
 - OK
 
-## 27. ikos_sejf — skok: koperta $5M z Tokio zasila sejf w biurze Santa Clara
+## 27. ikos_sejf — skok: czek z Segi → hala firmy, która się zamyka
 
-- wejście: sejf $3M w biurze
-- wyjście: szafa IKOS $1M zjeżdża z góry
+- wejście: ostatnia szafa emulatora w pustej hali
+- wyjście: kartka SOLD, świecą tylko diody szafy
 - OK
 
-## 28. ikos_wyscig — ciąg
+## 28. ikos_wyscig — skok: szafa emulatora stoi już w biurze Santa Clara
 
-- wejście: to samo biuro Santa Clara z szafą IKOS
-- wyjście: licznik miesięcy dobiega do 9/9
+- wejście: tablica DESIGN → PROTOTYPE → FACTORY
+- wyjście: PROTOTYPE zerwany, schemat pod FACTORY
 - OK
 
-## 29. riva_premiera — skok: zielony błysk z emulatora IKOS rodzi kartę RIVA 128 w 1997
+## 29. riva_premiera — skok: schemat pod FACTORY → gotowa RIVA 128 na ladzie sklepu w 1997
 
-- wejście: błyszcząca RIVA 128
-- wyjście: kolumna pudełek 1M SOLD
+- wejście: ten sam sklep, pełny regał RIVA 128
+- wyjście: licznik 1,000,000 SOLD
 - OK
 
-## 30. riva_przychod — skok: kolumna sprzedanych pudełek przechodzi w skok słupka przychodu
+## 30. riva_przychod — skok: licznik sprzedaży → taśma sumatora w biurze Santa Clara
 
-- wejście: wykres $5.5M
-- wyjście: słupek rośnie do $23.5M
+- wejście: taśma $5M
+- wyjście: taśma $87M
 - OK
 
-## 31. riva_zegar — skok: z wykresu powrót do zegara 30 DAYS w biurze Santa Clara
+## 31. riva_zegar — skok: z sumatora w górę na zegar 30 DAYS w tym samym biurze
 
-- wejście: zegar 30 DAYS w biurze
-- wyjście: zostaje na ścianie na zawsze
+- wejście: zegar 30 DAYS
+- wyjście: zawieszony wyżej, zostaje na ścianie
 - OK
 
-## 32. ipo_dzwon — skok: tykanie zegara przechodzi w dzwon Nasdaq 1999
+## 32. ipo_dzwon — skok: tykanie zegara przechodzi w dzwon otwarcia sesji 1999
 
-- wejście: arena Nasdaq, NVDA $12
-- wyjście: bilet IPO i raport S-1
+- wejście: sala maklerów 1999, dzwon otwarcia
+- wyjście: NVDA · $12 na tablicy, akcje w powietrzu
 - OK
 
-## 33. sega_sprzedaz — skok: konfetti IPO 1999 przenosi do gabinetu Segi sprzedającej akcje
+## 33. sega_sprzedaz — skok: konfetti IPO 1999 przenosi do sali zarządu Segi sprzedającej akcje
 
-- wejście: Irimajiri przy stole w Tokio
-- wyjście: słupek NVDA rośnie po sprzedaży
+- wejście: urzędnik Segi przy stole w Tokio, 1999
+- wyjście: wykres NVDA przebija ramę okna po sprzedaży
 - OK
 
-## 34. geforce_gpu — skok: zielony wykres przechodzi w premierę chipu GeForce 256
+## 34. geforce_gpu — skok: zielony wykres za oknem Segi → otwarty PC w pokoju gracza, 1999
 
-- wejście: detal GeForce 256
-- wyjście: CPU przekazuje trójkąt do GPU
+- wejście: CPU ugina się pod stosem trójkątów
+- wyjście: karta GEFORCE 256 niesie trójkąty, CPU prostuje się
 - OK
 
-## 35. dfx_krol — skok: chip GeForce 256 wjeżdża na arenę targów 3D przeciw 3dfx
+## 35. dfx_krol — skok: zielona karta GeForce z pokoju gracza → zielone pudełko GEFORCE na targach gier
 
-- wejście: Król 3dfx na podium, Jensen po lewej
-- wyjście: zaczyna się starcie
+- wejście: król 3dfx na tronie, pudełka VOODOO, kalendarz SPRING '99
+- wyjście: stoisko NVIDII z pierwszym pudełkiem GEFORCE, Jensen za ladą
 - OK
 
 ## 36. dfx_wyscig — ciąg
 
-- wejście: ta sama arena targów 3D — wyścig co 6 miesięcy
-- wyjście: podium 3dfx zaczyna się chwiać
+- wejście: ta sama hala targów — Jensen za ladą z pierwszym pudełkiem
+- wyjście: dwie wieże pudełek 6 MONTHS, kalendarz FALL '00, korona przekrzywiona, pudełko VOODOO pęknięte, berło na podium
 - OK
 
 ## 37. dfx_korona — ciąg
 
-- wejście: ta sama arena targów — upadek korony 3dfx na umowę $70M
-- wyjście: korona ląduje na czeku $70M
+- wejście: ta sama hala targów (Jensen przy stoisku poza kadrem) — stolik z umową $70M + STOCK przed podium
+- wyjście: korona na ramce umowy, tron pusty, zielone światło
 - OK
 
-## 38. priem_odchodzi — skok: z areny targów do biura Santa Clara na pożegnanie Priema
+## 38. priem_odchodzi — skok: z hali targów do auli uczelni na pożegnanie Priema
 
-- wejście: Priem stoi przy kartonie CHARITY
-- wyjście: odchodzi w lewo z uśmiechem
+- wejście: Priem przy pudle CHARITY w auli
+- wyjście: czek darowizny na sztaludze, Priem odchodzi w lewo
 - OK
 
-## 39. stanford_buck — skok: nowy wątek naukowy z zawieszką STANFORD, 2004
+## 39. stanford_buck — skok: z auli uczelni do laboratorium Stanforda, 2004
 
-- wejście: Ian Buck przy tablicy BrookGPU
-- wyjście: karty podłączone kablami
+- wejście: Ian Buck przy stosie kart na taśmach
+- wyjście: karty świecą, na monitorze krążą planety
 - OK
 
 ## 40. stanford_haki — ciąg
 
-- wejście: ta sama sala Stanforda — zbliżenie na tablicę BrookGPU
-- wyjście: schemat PIXEL HACK na tablicy
+- wejście: ta sama sala Stanforda — zbliżenie na tablicę z F = m·a
+- wyjście: maska PIXELS na wzorze, naukowczyni kręci głową
 - OK
 
 ## 41. buck_rekrutacja — ciąg
 
-- wejście: ta sama sala Stanforda — Jensen wchodzi z lewej
-- wyjście: Jensen i Buck wychodzą w prawo
+- wejście: ta sama sala Stanforda, maska PIXELS na tablicy — Jensen wchodzi z lewej kulisy
+- wyjście: szkic GPU → SCIENCE w dłoni Jensena, okrzyk CRAZY!
 - OK
 
-## 42. cuda_pomysl — skok: wyjście w prawo ze Stanforda → wejście z lewej w laboratorium Santa Clara
+## 42. cuda_pomysl — skok: szkic GPU → SCIENCE ze Stanfordu staje się płytą G80 w laboratorium NVIDII 2006
 
-- wejście: Jensen i Buck wchodzą do labu
-- wyjście: schemat CUDA ENGINE · FREE
+- wejście: Jensen i Buck przy płycie G80
+- wyjście: silniczek CUDA w chipie, cenówka $0 · FREE
 - OK
 
-## 43. cuda_wafel — skok: schemat z ekranu staje się prawdziwym waflem krzemowym 2006
+## 43. cuda_wafel — skok: z chipu na płycie do wafla w fabryce, listopad 2006
 
-- wejście: obracający się wafel
-- wyjście: baner CUDA INSIDE wpada z iskrami
+- wejście: wafel pod głowicą maszyny
+- wyjście: wszystkie kostki z rdzeniem CUDA świecą
 - OK
 
-## 44. cuda_koszt — skok: gotowy chip trafia do rąk gracza w laboratorium
+## 44. cuda_koszt — skok: gotowe chipy z wafla trafiają do laboratorium NVIDII
 
-- wejście: gracz z pudełkiem CUDA?
-- wyjście: słupek MARGIN spada w dół
+- wejście: gracz w słuchawkach z pudełkiem CUDA
+- wyjście: wskazówka MARGIN na czerwonym polu
 - OK
 
-## 45. cuda_brak_klienta — skok: spadek marży zamienia się w pustą autostradę obwodów
+## 45. cuda_brak_klienta — skok: czerwona marża → pusta dziesięciopasmowa autostrada CUDA o zmierzchu
 
-- wejście: pusta autostrada CUDA
-- wyjście: jedzie jedno małe autko LAB
+- wejście: pusta autostrada, Jensen przy budce
+- wyjście: krzak przetoczył się przez pasy
 - OK
 
-## 46. bump_dym — skok: pusta autostrada pęka pod dymiącymi laptopami w lipcu 2008
+## 46. bump_dym — skok: z pustej autostrady do kawiarni z laptopami, lipiec 2008
 
-- wejście: ciemne lab, 3 laptopy
-- wyjście: iskry i gęsty jasny dym
+- wejście: klienci przy laptopach
+- wyjście: iskry, dym, ekrany z czerwonym X
 - OK
 
-## 47. bump_sec — skok: dym opada na urzędowy dokument SEC Form 10-Q
+## 47. bump_sec — skok: dym z laptopów → wydruk 10-Q na biurku parkietu maklerskiego
 
-- wejście: dokument SEC 10-Q
-- wyjście: czerwony stempel -$196M
+- wejście: wydruk FORM 10-Q
+- wyjście: stempel −$196 MILLION
 - OK
 
-## 48. krach_80 — skok: czerwony stempel -$196M przechodzi w czerwony krach -80% na ścianie
+## 48. krach_80 — ciąg
 
-- wejście: wykres -80% i dwaj inżynierowie
-- wyjście: cisza w biurze
+- wejście: ten sam parkiet maklerski — tablica z wykresem NVDA
+- wyjście: −80% na tablicy, maklerzy nieruchomi
 - OK
 
-## 49. wallstreet_bunt — skok: z krachu -80% na gniew analityków Wall Street
+## 49. wallstreet_bunt — skok: z parkietu w krachu do sali zarządu NVIDII w deszczu
 
-- wejście: ciemne lab, analitycy wchodzą z lewej
+- wejście: Jensen u szczytu stołu, analitycy wchodzą z lewej
 - wyjście: tabliczki KILL CUDA!
 - OK
 
 ## 50. samotny_cuda — ciąg
 
-- wejście: to samo ciemne laboratorium po odejściu analityków
-- wyjście: samotny Jensen i zegar 30 DAYS
+- wejście: ta sama sala zarządu — analitycy z tabliczkami KILL CUDA! odchodzą
+- wyjście: samotny Jensen pod zegarem 30 DAYS, CUDA podkreślone dwa razy
 - OK
 
-## 51. powrot_2009 — skok: zegar 30 DAYS wyjaśnia powrót do gabinetu Hintona w 2009
+## 51. powrot_2009 — skok: zegar 30 DAYS i brak klientów CUDA wracają do nocnego gabinetu Hintona z prologu
 
 - wejście: Hinton przy CRT w Toronto
 - wyjście: koperta FREE GPU? leci w prawo
 - OK
 
-## 52. hinton_cytat — ciąg
+## 52. hinton_cytat — skok: z gabinetu w Toronto na salę konferencji NIPS w Vancouver, 2009
 
-- wejście: ten sam gabinet Hintona — zbliżenie na monitor CRT
-- wyjście: baner 1,000 RESEARCHERS · 1 FREE CARD?
+- wejście: Hinton przy mównicy przed slajdem
+- wyjście: slajd BUY NVIDIA GPUs, dymek 1 FREE?
 - OK
 
-## 53. odmowa_powod — skok: koperta wyleciała w prawo → wpada z lewej w biuro Santa Clara
+## 53. odmowa_powod — skok: z sali NIPS do biura NVIDII z prologu — na biurku leży koperta FREE GPU?
 
-- wejście: koperta na biurku z rachunkami
-- wyjście: stempel NO odrzuca ją
+- wejście: kierownik przy rachunkach
+- wyjście: koperta z NO odlatuje w lewo
 - OK
 
-## 54. hinton_studenci — skok: odbita koperta NO wraca do Toronto, wchodzą studenci
+## 54. hinton_studenci — skok: koperta odleciała w lewo → wraca do gabinetu w Toronto
 
-- wejście: Hinton przy biurku
-- wyjście: wchodzą Alex i Ilya z prawej
+- wejście: Hinton z kopertą NO
+- wyjście: studenci wychodzą w prawo
 - OK
 
-## 55. alex_zakup — skok: zakup kart przechodzi w sypialnię w Toronto 2012
+## 55. alex_zakup — skok: studenci wyszli na zakupy → sypialnia z prologu, rok 2012
 
-- wejście: Alex przy biurku z PC
-- wyjście: wkłada dwie karty GTX 580
+- wejście: Alex przy otwartym PC
+- wyjście: dwie karty świecą, wiatraki ruszają
 - OK
 
 ## 56. alex_prad — ciąg
 
-- wejście: ta sama sypialnia — komputer grzeje
-- wyjście: tata zagląda z prawej z rachunkiem
+- wejście: ta sama sypialnia, PC grzeje
+- wyjście: tata z rachunkiem HYDRO BILL
 - OK
 
-## 57. alex_cuda — skok: praca kart GTX 580 otwiera wnętrze rozświetlonej autostrady CUDA
+## 57. alex_cuda — skok: szum wiatraków GTX 580 → autostrada CUDA z aktu III, teraz nocą i pełna świateł
 
-- wejście: autostrada obwodów
-- wyjście: tysiące zielonych impulsów
+- wejście: nocna autostrada, tabliczka KILL CUDA! na poboczu
+- wyjście: podmuch aut ALEXNET porywa tabliczkę KILL CUDA!
 - OK
 
-## 58. alex_wygrana — skok: impulsy z autostrady eksplodują na tablicy wyników ImageNet 2012
+## 58. alex_wygrana — skok: auta ALEXNET z autostrady CUDA → ta sama tablica wyników we Florencji co w haku
 
-- wejście: tablica wyników
-- wyjście: puchar ALEXNET rozbija rekord
+- wejście: tablica wyników we Florencji
+- wyjście: 15% i 26% pod słupkami
 - OK
 
-## 59. email_ai — skok: puchar ImageNet pojawia się w ciemno-szmaragdowej hali w Santa Clara
+## 59. email_ai — skok: wydruk tej samej tablicy wyników trafia do gabinetu Jensena z haka
 
-- wejście: Jensen przed tablicą GAMING ONLY
-- wyjście: ściera i pisze AI COMPANY
+- wejście: Jensen przed tablicą GAMING COMPANY
+- wyjście: napis AI nad skreślonym GAMING
 - OK
 
-## 60. dally_cytat — skok: ze zwrotu Jensena na ocenę prof. Billa Dally'ego (Stanford)
+## 60. dally_cytat — ciąg
 
-- wejście: hala z kartami CUDA READY i prof. Bill Dally
-- wyjście: plakietka +10 YEARS
+- wejście: ten sam gabinet, karta w łańcuchu
+- wyjście: kłódka otwarta, karta rozbłyska
 - OK
 
-## 61. dgx_budowa — skok: masowa produkcja kart zwęża się do sprasowania 250 serwerów w DGX-1
+## 61. dgx_budowa — skok: z gabinetu Jensena 2012 do laboratorium sprzętu NVIDII 2016
 
-- wejście: 250 serwerów z obu stron
-- wyjście: czarno-złota skrzynia DGX-1
+- wejście: stos 250 serwerów pod prasą
+- wyjście: jedna czarno-złota skrzynia DGX-1
 - OK
 
-## 62. dgx_niesie — skok: gotowy DGX-1 wchodzi w rękach Jensena z lewej do loftu OpenAI 2016
+## 62. dgx_niesie — skok: ta sama skrzynia DGX-1, teraz z kokardą, w rękach Jensena wchodzi do loftu OpenAI 2016
 
 - wejście: loft OpenAI, pusty stół
-- wyjście: Jensen stawia DGX-1 na stole
+- wyjście: DGX-1 na stole
 - OK
 
 ## 63. dgx_ilya — ciąg
 
 - wejście: ten sam stół w lofcie OpenAI — Ilya wchodzi z prawej
-- wyjście: uścisk dłoni nad DGX-1
+- wyjście: uścisk dłoni nad DGX-1, karta ALEXNET 15% na tablicy
 - OK
 
 ## 64. dgx_podpis — ciąg
 
 - wejście: zbliżenie na pokrywę tego samego DGX-1
-- wyjście: dedykacja TO THE FUTURE OF COMPUTING
+- wyjście: dedykacja TO THE FUTURE OF COMPUTING & HUMANITY — Jensen
 - OK
 
-## 65. tatuaz_100 — skok: szmaragdowy błysk DGX-1 przechodzi w neon salonu tatuażu 2017
+## 65. tatuaz_100 — skok: złoty błysk podpisanego DGX-1 → neon salonu tatuażu
 
-- wejście: Jensen i tatuażysta
-- wyjście: igła zbliża się do ramienia
+- wejście: Jensen z telefonem NVDA przy ladzie
+- wyjście: Jensen w fotelu z podwiniętym rękawem, tatuażysta z maszynką
 - OK
 
 ## 66. tatuaz_placz — ciąg
 
-- wejście: ten sam fotel w salonie tatuażu
-- wyjście: fontanny łez i dzieci DAD, RELAX!
+- wejście: ten sam salon — Jensen w fotelu, maszynka przy przedramieniu
+- wyjście: zielony tatuaż na przedramieniu, łzy, dzieci: CALM DOWN, DAD!
 - OK
 
-## 67. splity_480 — skok: logo z ramienia przechodzi w wachlarz 480 akcji do 2024
+## 67. splity_480 — skok: zielony tatuaż na przedramieniu → ta sama sala maklerów co przy IPO, teraz 2024
 
-- wejście: bilet NVDA IPO $12
-- wyjście: wachlarz 480 SHARES
+- wejście: świadectwo 1 SHARE · $12 na biurku
+- wyjście: stos 480 akcji na blacie, ekran MARKET CAP $3 TRILLION
 - OK
 
-## 68. dennys_tabliczka — skok: wachlarz akcji wraca klamrą do loży Denny's z początku filmu (2023)
+## 68. dennys_tabliczka — skok: klamra do loży Denny's z początku filmu, teraz w dzień 2023
 
-- wejście: dzienna loża Denny's
-- wyjście: mosiężna tabliczka $1 TRILLION BOOTH
+- wejście: Jensen przy kawie w tej samej loży
+- wyjście: mosiężna tabliczka THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY
 - OK
 
-## 69. klamra_koniec — skok: loża Denny's → symboliczna klamra pieczątki NO i zegara 30 DAYS w hali
+## 69. klamra_koniec — skok: z loży Denny's 2023 wracamy do hali centrum danych z kurtyny
 
-- wejście: tablica NVIDIA $3 TRILLION
-- wyjście: pieczątka 2009: NO obok AI ERA i zegara
+- wejście: Jensen w hali, koperta NO na ścianie
+- wyjście: odjazd i ściemnienie: koniec
 - OK

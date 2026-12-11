@@ -197,9 +197,10 @@ def kalendarz(st, t, i, t_flip=None):
         st.line([(x + dx, 190), (x + dx, y + 6)], W.P_DEKO + 0.013, width=1.4, color=(60, 56, 64), alpha=0.8)
     akt = KARTKI[i] if isinstance(i, int) else i
     W.deko(st, "kalendarz", kartka(akt), x, y, h=h, p=W.P_DEKO + 0.014, rot=1.5 * math.sin(t * 0.8))
-    if t_flip is not None and isinstance(i, int) and i > 0 and t_flip <= t < t_flip + 0.6:
+    poprz = (KARTKI[i - 1] if i > 0 else None) if isinstance(i, int) else KARTKI[-1]
+    if t_flip is not None and poprz is not None and t_flip <= t < t_flip + 0.6:
         k = A.okno(t, t_flip, t_flip + 0.6)
-        st.put(KL.spr(f"kartka {KARTKI[i - 1]}", kartka(KARTKI[i - 1])), x + 30 * k, y + h / 2 + 160 * k * k, W.P_DEKO + 0.015, h=h,
+        st.put(KL.spr(f"kartka {poprz}", kartka(poprz)), x + 30 * k, y + h / 2 + 160 * k * k, W.P_DEKO + 0.015, h=h,
                anchor=(0.5, 0.5), rot=-30 * k, alpha=1 - k, sy=max(0.2, 1 - 0.6 * k), shadow=(2, 3, 4, 0.4))
 
 
@@ -322,14 +323,18 @@ def gora_slotu(i):
 
 
 def s_dfx_krol(st, w, t, T):
-    """PP, panorama w lewo: król 3dfx na tronie, pudełka VOODOO; na „royalty” unosi berło; na „3dfx” z lewej wyrasta
+    """PP, panorama w lewo (kamera wchodzi w ruchu): król 3dfx na tronie od pierwszej klatki pozdrawia berłem tłum,
+    pudełka VOODOO; na „royalty” unosi berło; na „3dfx” z lewej wyrasta
     stoisko NVIDII, młody Jensen wchodzi z pudełkiem GEFORCE i stawia je na ladzie."""
     t_roy, t_3d, t_vo = sl("dfx_krol", "royalty"), sl("dfx_krol", "x"), sl("dfx_krol", "Voodoo")
-    A.kadr(st, t, T, "PS", na=(960, 420), do=(640, 410), typ_do="PP", ruch_="przejazd", od=t_roy + 0.4, przez=1.6, seed=93)
+    A.kadr(st, t, T, "PS", na=(960, 420), do=(640, 410), typ_do="PP", ruch_="przejazd", od=t_roy + 0.4, przez=1.6, seed=93,
+           wejscie=(80, 0, 1.0))
     scena(st, w, t, stoisko=A.ruch(A.okno(t, t_3d - 0.3, t_3d + 0.3), 0.0, 0.05))
     kalendarz(st, t, 0)
     pudla_voodoo(st, t)
-    kr = krol(st, t, przod=A.wskazuje(t, t_roy, None, kat=120, kat0=30), kiwa=-4 * A.okno(t, t_roy, t_roy + 0.3))
+    pozdr = A.puls(t, -0.1, 0.35, 0.35, 0.45)  # pozdrawia berłem
+    kr = krol(st, t, przod=A.wskazuje(t, t_roy, None, kat=120, kat0=30) + 50 * pozdr + 10 * math.sin(t * 16) * pozdr,
+              kiwa=-4 * A.okno(t, t_roy, t_roy + 0.3) - 5 * pozdr)
     if kr is not None:
         korona(st, kr)
         W.w_dloni(st, t, "berło", berlo(), kr, (0.5, 0.6), 80, napis=False)
@@ -353,11 +358,12 @@ def s_dfx_krol(st, w, t, T):
 
 
 def s_dfx_wyscig(st, w, t, T):
-    """PŚ: co 0,8 s Jensen wyciąga spod lady kolejne pudełko z naklejką 6 MONTHS i dokłada je na wieżę (stos rośnie);
+    """PŚ (kamera wchodzi w ruchu w lewo, jak kończyło się poprzednie ujęcie): od pierwszej klatki Jensen co ~1,3 s wyciąga spod lady kolejne pudełko z naklejką 6 MONTHS i dokłada je na wieżę (stos rośnie);
     na „stumbled” podium 3dfx chwieje się, korona przekrzywia; na „cracked” spóźnione pudełko VOODOO pęka na pół,
     król upuszcza berło."""
     t_sh, t_st, t_cr = sl("dfx_wyscig", "shipped"), sl("dfx_wyscig", "stumbled"), sl("dfx_wyscig", "cracked")
-    A.kadr(st, t, T, "PS", na=(620, 430), do=(800, 430), ruch_="panorama", od=t_st - 0.9, przez=1.1, seed=94, wstrzas=[(t_cr, 4.0)])
+    A.kadr(st, t, T, "PS", na=(620, 430), do=(800, 430), ruch_="panorama", od=t_st - 0.9, przez=1.1, seed=94, wstrzas=[(t_cr, 4.0)],
+           wejscie=(70, 0, 0.9))
     drzy = 6 * math.sin(t * 38) * A.okno(t, t_st, t_st + 0.15) * (1 - A.okno(t, t_cr + 0.3, t_cr + 1.0))
     scena(st, w, t, drzy=drzy)
     pudla_voodoo(st, t, peka=t_cr)
@@ -375,7 +381,7 @@ def s_dfx_wyscig(st, w, t, T):
         y = 500 + (556 - 500) * k * k
         W.rzecz(st, t, "berło", berlo(), x, y, 80, W.P_PRZOD + 0.007, anchor=(0.5, 0.5), rot=-90 * A.gladko(k))
     # Jensen wyciąga spod lady kolejne pudełka i dokłada na wieże
-    t_p = [t_sh + 0.95 + 1.05 * i for i in range(len(SLOTY) - 1)]  # co ~1 s: kolejne pudełko i kartka kalendarza
+    t_p = [t_sh + 0.25 + 1.3 * i for i in range(len(SLOTY) - 1)]  # co 1,3 s: kolejne pudełko i kartka kalendarza
     n = sum(1 for tt in t_p if t >= tt)
     ile = min(len(SLOTY), 1 + n)
     kalendarz(st, t, n, t_p[n - 1] if n > 0 else None)
@@ -401,16 +407,17 @@ def s_dfx_wyscig(st, w, t, T):
 
 
 def s_dfx_korona(st, w, t, T):
-    """Z: przed podium stolik z umową w ramce ASSETS · $70M + STOCK, za nim król bez berła; na „bought” korona zsuwa
+    """Z: od pierwszej klatki z kalendarza spada kartka FALL '00 (zostaje DEC 2000), a kamera schodzi za nią na stolik
+    z umową w ramce ASSETS · $70M + STOCK przed podium, za nim król bez berła; na „bought” korona zsuwa
     mu się z głowy i spada na ramkę umowy (kamera szarpie); na „seventy” snopy zielenieją, zielone światło zalewa
     scenę, król wstaje i znika za kotarą z prawej."""
     t_b, t_70 = sl("dfx_korona", "bought"), sl("dfx_korona", "seventy")
     t_zs, t_sp = t_b - 0.15, t_b + 0.15  # korona zsuwa się, potem spada (0,5 s)
     t_lad = t_sp + 0.5
-    A.kadr(st, t, T, "Z", na=(930, 440), ruch_="dojazd", seed=95, wstrzas=[(t_lad, 6.0)])
+    A.kadr(st, t, T, "Z", na=(930, 440), ruch_="dojazd", seed=95, wstrzas=[(t_lad, 6.0)], wejscie=(0, -110, 1.1))
     zielen = A.gladko(A.okno(t, t_70, t_70 + 0.6))
     scena(st, w, t, stolik=True, zielen=zielen)
-    kalendarz(st, t, "DEC 2000")
+    kalendarz(st, t, "DEC 2000", -0.1)
     pudla_voodoo(st, t, peka=-1.0)
     W.rzecz(st, t, "berło", berlo(), X_KROL - 100, 556, 80, W.P_PRZOD + 0.007, anchor=(0.5, 0.5), rot=-90)
     ramka = W.na_meblu(st, t, "umowa $70M", umowa(), "stolik", 0.45, 100)

@@ -156,12 +156,12 @@ def nad_stolem(fu_, h=H_KONTR):
 
 
 def s_tokio_wejscie(st, w, t, T):
-    """PP, poważne: noc, SEGA, 1996; Irimajiri czeka przy stole; na „Jensen went” młody Jensen wchodzi z lewej
-    z grubym kontraktem NV2 i staje u końca stołu; Irimajiri podnosi wzrok; na „Shoichiro” podpis."""
+    """PP, poważne: noc, SEGA, 1996; Irimajiri czeka przy stole; od pierwszej klatki młody Jensen wchodzi z lewej
+    z grubym kontraktem NV2 (kamera idzie z nim) i na „face” staje u końca stołu; Irimajiri podnosi wzrok; na „Shoichiro” podpis."""
     t_jen, t_boss, t_sho = sl("tokio_wejscie", "Jensen"), sl("tokio_wejscie", "boss"), sl("tokio_wejscie", "Shoichiro")
-    A.kadr(st, t, T, "PP", na=(660, 430), ruch_="dojazd", seed=81)
+    A.kadr(st, t, T, "PP", na=(660, 430), ruch_="dojazd", seed=81, wejscie=(-80, 0, 1.0))
     scena(st, w, t)
-    ch = A.chod(t, (t_jen - 0.4, -150), (t_jen + 1.3, X_JEN), krok=7, pochyl=2)
+    ch = A.chod(t, (-0.45, -150), (t_jen + 1.1, X_JEN), krok=7, pochyl=2)
     jen = K.lalka(st, t, "jensen_mlody", "jensen_mlody", flip=1, przod=lambda szk: A.niesie(szk, 0.6, "przod", 34), tyl=8,
                   mina="neutral", kiwa=4, **ch)
     W.w_dloni(st, t, "kontrakt NV2 w dłoni", kontrakt(), jen, (0.3, 0.5), H_KONTR)
@@ -176,7 +176,7 @@ def _rece_spowiedzi(t, t_adm, t_wrong, t_cancel, t_pay):
     dopycha kontrakt; obie ręce otwiera na „still pay”."""
     kx0, ky = nad_stolem(FU_KONTR0)
     if t < t_adm + 0.4:
-        q = A.gladko(A.okno(t, t_adm - 0.2, t_adm + 0.25))
+        q = A.gladko(A.okno(t, min(t_adm - 0.2, 0.0), t_adm + 0.25))
         return lambda szk: (A.niesie(szk, 0.6, "przod", 34)[0] + (kx0 - 45 - A.niesie(szk, 0.6, "przod", 34)[0]) * q,
                             A.niesie(szk, 0.6, "przod", 34)[1] + (ky - 20 - A.niesie(szk, 0.6, "przod", 34)[1]) * q), 8
     if t < t_wrong - 0.9:
@@ -205,10 +205,10 @@ def _rece_spowiedzi(t, t_adm, t_wrong, t_cancel, t_pay):
 def s_tokio_spowiedz(st, w, t, T):
     """Z, poważne: na „admitted” Jensen kładzie kontrakt NV2 na stole; na „wrong design” skreśla NV2 czerwonym
     flamastrem; na „cancel” przesuwa kontrakt do Irimajiriego i cofa dłonie, na „still pay” otwiera je; Irimajiri słucha
-    w bezruchu i powoli kiwa głową."""
+    w bezruchu i powoli kiwa głową. Od pierwszej klatki kontrakt schodzi na stół, a kamera idzie za nim w dół."""
     t_adm, t_wrong = sl("tokio_spowiedz", "admitted"), sl("tokio_spowiedz", "wrong")
     t_cancel, t_pay = sl("tokio_spowiedz", "cancel"), sl("tokio_spowiedz", "still")
-    A.kadr(st, t, T, "Z", na=(680, 470), ruch_="dojazd", seed=82)
+    A.kadr(st, t, T, "Z", na=(680, 470), ruch_="dojazd", seed=82, wejscie=(0, -40, 0.9))
     scena(st, w, t)
     przod, tyl = _rece_spowiedzi(t, t_adm, t_wrong, t_cancel, t_pay)
     jen = K.lalka(st, t, "jensen_mlody", "jensen_mlody", X_JEN, flip=1, przod=przod, tyl=tyl,
@@ -235,11 +235,11 @@ def s_tokio_spowiedz(st, w, t, T):
 
 
 def s_tokio_ratunek(st, w, t, T):
-    """PŚ: ta sama sala, za oknem świta; na „Irimajiri” Irimajiri wstaje i lekko się kłania; na „five million” kładzie
+    """PŚ: ta sama sala, za oknem świta (kamera od pierwszej klatki schodzi od okna do stołu); na „Irimajiri” Irimajiri wstaje i lekko się kłania; na „five million” kładzie
     na stole czek $5 MILLION i przesuwa go do Jensena; na „lifeline” Jensen bierze czek obiema rękami i kłania się
     głęboko (ulga); Irimajiri odpowiada skinieniem."""
     t_iri, t_five, t_life = sl("tokio_ratunek", "Irimajiri"), sl("tokio_ratunek", "five"), sl("tokio_ratunek", "lifeline")
-    A.kadr(st, t, T, "PS", na=(700, 450), ruch_="dojazd", seed=83)
+    A.kadr(st, t, T, "PS", na=(700, 450), ruch_="dojazd", seed=83, wejscie=(110, -60, 1.1))
     swit = A.gladko(A.okno(t, 0.0, 3.5))
     scena(st, w, t, swit=swit)
     W.na_meblu(st, t, "kontrakt NV2", kontrakt(), "stół", FU_KONTR2, H_KONTR)
@@ -302,10 +302,10 @@ def s_tokio_ratunek(st, w, t, T):
 
 
 def s_sega_sprzedaz(st, w, t, T):
-    """PŚ, 1999, dzień: urzędnik Segi zadowolony podbija pieczątką SOLD kwit „$5M → $15M” i wychodzi w prawo;
+    """PŚ, 1999, dzień: od pierwszej klatki urzędnik Segi unosi pieczątkę (kamera schodzi za nią na kwit) i zadowolony podbija pieczątką SOLD kwit „$5M → $15M” i wychodzi w prawo;
     na „decades” za oknem za jego plecami zielony wykres rośnie i przebija górną ramę okna."""
     t_cash, t_dec = sl("sega_sprzedaz", "cashed"), sl("sega_sprzedaz", "decades")
-    A.kadr(st, t, T, "PS", na=(760, 430), ruch_="dojazd", seed=84)
+    A.kadr(st, t, T, "PS", na=(760, 430), ruch_="dojazd", seed=84, wejscie=(0, -45, 0.85))
     scena(st, w, t, dzien=True)
     # wykres za oknem: łamana rośnie od dołu okna i przebija górną ramę
     x0, y0, x1, y1 = OKNO
@@ -329,7 +329,8 @@ def s_sega_sprzedaz(st, w, t, T):
     W.na_meblu(st, t, "kwit", kwit(), "stół", f_kw, 66)
     t_st = t_cash
     ch = A.chod(t, (t_st + 0.6, 820), (T + 0.4, 1480), krok=7, pochyl=2)
-    przod = A.siega(lambda szk: (kx + 10, ky - 58 + 10 * A.puls(t, t_st - 0.05, 0.08, 0.05, 0.15)), t, t_st - 0.45, t_st - 0.1, t_st + 0.2, t_st + 0.55, kat0=20)
+    przod = A.siega(lambda szk: (kx + 10, ky - 58 + 10 * A.puls(t, t_st - 0.05, 0.08, 0.05, 0.15) - 50 * (1 - A.okno(t, 0.25, t_st - 0.05))),
+                    t, -0.1, 0.25, t_st + 0.2, t_st + 0.55, kat0=20)
     urz = K.lalka(st, t, "urzednik_sega", "urzednik_sega", flip=A.zwrot(t, t_st + 0.45, -1, 1, 0.25), przod=przod, tyl=10, kiwa=4,
                   mina=[(0.0, "neutral"), (t_st + 0.1, "radosc")], **ch)
     if urz is not None:

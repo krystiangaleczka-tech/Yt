@@ -181,13 +181,13 @@ def U_P(rzad, glebia=0.0):
 
 
 def s_ikos_sejf(st, w, t, T):
-    """PP → PŚ: hala zamykanej firmy, likwidator przy ostatniej szafie emulatora; na „bought” Jensen wchodzi z lewej
-    i przykłada czek do szafy; na „emulator” likwidator przykleja kartkę SOLD; na „shut down” idzie do skrzynki
+    """PP → PŚ: hala zamykanej firmy, likwidator przy ostatniej szafie emulatora; od pierwszej klatki Jensen wchodzi
+    z lewej (kamera idzie z nim), na „bought” przykłada czek do szafy; na „emulator” likwidator przykleja kartkę SOLD; na „shut down” idzie do skrzynki
     i zrywa główny wyłącznik — lampy gasną po kolei, świecą tylko diody szafy; Jensen kładzie dłoń na szafie,
     likwidator wychodzi w prawo; kamera podjeżdża do szafy."""
     t_bo, t_em, t_shut = sl("ikos_sejf", "bought"), sl("ikos_sejf", "emulator"), sl("ikos_sejf", "shut")
     A.kadr(st, t, T, "PP", na=(720, 430), do=(680, 450), typ_do="PS", ruch_="przejazd", od=t_shut + 0.2, przez=2.6, seed=73,
-           wstrzas=[(t_em, 3.0), (t_shut, 4.0)])
+           wstrzas=[(t_em, 3.0), (t_shut, 4.0)], wejscie=(-80, 0, 1.0))
     geo = scena(st, w, t, t_off=t_shut)
     p_szafy = U_P("przy_scianie")
     ciemno = A.gladko(A.okno(t, t_shut, t_shut + 0.5))
@@ -205,7 +205,7 @@ def s_ikos_sejf(st, w, t, T):
     # Jensen wchodzi z lewej, przykłada czek do szafy, potem kładzie dłoń na szafie w ciemności
     czek_xy = geo(*CZEK_UV)
     t_cz = t_bo + 0.35
-    ch = A.chod(t, (0.0, -150), (t_bo + 0.05, X_JEN), krok=7, pochyl=2)
+    ch = A.chod(t, (-0.45, -150), (t_bo + 0.05, X_JEN), krok=7, pochyl=2)
     przod = A.siega(czek_xy, t, t_bo, t_cz, t_cz + 0.1, t_cz + 0.45, kat0=34)
     if t >= t_shut + 0.6:
         przod = A.siega(geo(*DLON_UV), t, t_shut + 0.6, t_shut + 1.1, kat0=8)

@@ -197,12 +197,12 @@ def s_dennys_trojka(st, w, t, T):
 
 
 def s_dennys_nazwa(st, w, t, T):
-    """D: Jensen skreśla na serwetce NVISION, na „invidia” dopisuje INVIDIA, skreśla pierwsze I (NVIDIA);
+    """D: od pierwszej klatki Jensen skreśla na serwetce NVISION (kamera idzie za piórem), na „invidia” dopisuje INVIDIA, skreśla pierwsze I (NVIDIA);
     na „green” litery zielenieją."""
     t_inv, t_turn, t_green = sl("dennys_nazwa", "invidia"), sl("dennys_nazwa", "turning"), sl("dennys_nazwa", "green")
-    A.kadr(st, t, T, "D", na=(670, 500), ruch_="dojazd", pf=0.81, seed=32)
+    A.kadr(st, t, T, "D", na=(670, 500), ruch_="dojazd", pf=0.81, seed=32, wejscie=(-40, -12, 0.8))
     scena(st, w, t)
-    t_s0, t_s1 = 0.25, 0.8  # skreślenie NVISION
+    t_s0, t_s1 = 0.0, 0.6  # skreślenie NVISION
     t_w0, t_w1 = t_inv - 0.1, t_inv + 0.35  # INVIDIA
     t_i0, t_i1 = t_turn - 0.05, t_turn + 0.2  # skreślenie I
     n_lit = int(7 * A.okno(t, t_w0, t_w1))
@@ -234,7 +234,7 @@ def s_dennys_nazwa(st, w, t, T):
             pen = (sx - ws * 0.31 + ws * 0.11 * A.okno(t, t_i0, t_i1), top + hs * 0.67)
     else:
         pen = (sx - ws * 0.2, top + hs * 0.9)
-    reka = A.siega(pen, t, 0.0, 0.25, t_i1 + 0.05, t_i1 + 0.4, kat0=20)
+    reka = A.siega(pen, t, -0.3, -0.05, t_i1 + 0.05, t_i1 + 0.4, kat0=20)
     szk = trojka(st, t, jensen_mlody=dict(przod=reka, lean=10 * (1 - A.gladko(A.okno(t, t_i1, t_i1 + 0.4))), mina=[(0.0, "neutral"), (t_green, "radosc")], kiwa=6),
                  malachowsky=dict(kiwa=8 * A.puls(t, t_inv, 0.2, 0.4, 0.3)), priem=dict(mina=[(0.0, "neutral"), (t_green, "radosc")]))
     if szk["jensen_mlody"] is not None:
@@ -243,10 +243,12 @@ def s_dennys_nazwa(st, w, t, T):
 
 
 def s_dennys_wyjscie(st, w, t, T):
-    """PŚ, kamera za trójką: na „quit” wstają i wybiegają w prawo (Jensen z serwetką); na „build” kelnerka odwraca się
+    """PŚ, kamera za trójką (wchodzi w ruchu w prawo, w stronę wyjścia), trójka od pierwszej klatki pochyla się nad
+    stolikiem jak do skoku; na „quit” wstają i wybiegają w prawo (Jensen z serwetką); na „build” kelnerka odwraca się
     do pustego stolika — zdziwienie, rachunek, CHECK?!"""
     t_quit, t_build = sl("dennys_wyjscie", "quit"), sl("dennys_wyjscie", "build")
-    A.kadr(st, t, T, "PS", na=(700, 460), do=(1300, 440), ruch_="panorama", od=t_quit + 0.2, przez=1.9, pf=0.81, seed=33)
+    A.kadr(st, t, T, "PS", na=(700, 460), do=(1300, 440), ruch_="panorama", od=t_quit + 0.2, przez=1.9, pf=0.81, seed=33,
+           wejscie=(-110, 0, 1.0))
     scena(st, w, t, lada=True)
     if t < t_quit:
         serwetka_na_stole(st, t, serwetka(skresl1=True, linia2="NVIDIA", zielona=True))
@@ -257,6 +259,7 @@ def s_dennys_wyjscie(st, w, t, T):
         opoz, x_kon = trasy[key]
         t0 = t_quit + opoz
         ch = A.chod(t, (t0 + 0.3, x), (t0 + 2.6, x_kon), krok=9, pochyl=4)
+        ch["lean"] = ch.get("lean", 0) + 7 * A.ruch(A.okno(t, -0.1 + opoz, 0.45 + opoz), 0.0, 0.1) * (1 - A.okno(t, t0, t0 + 0.3))
         szk[key] = K.lalka(st, t, key, key, flip=fl if t < t0 + 0.25 else 1, glebia=gl, przod=20 + 30 * A.okno(t, t0, t0 + 0.4),
                            tyl=8, mina=[(0.0, "neutral"), (t0, "radosc")], **ch, **W.wstaje(key, t, t0, SIEDZISKO_Y))
     if t >= t_quit and szk["jensen_mlody"] is not None:

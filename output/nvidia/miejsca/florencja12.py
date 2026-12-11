@@ -75,10 +75,13 @@ def scena(st, w, t):
     return geo
 
 
-def _slupki(st, t, geo, opad=1.0, chwiej=0.0):
-    """Słupki wyników; zielony (AlexNet) opada z góry (opad 0..1), rywale chwieją się po uderzeniu."""
+def _slupki(st, t, geo, opad=1.0, chwiej=0.0, rosna=None):
+    """Słupki wyników; zielony (AlexNet) opada z góry (opad 0..1), rywale chwieją się po uderzeniu; rosna — chwila, od
+    której słupki rywali wyrastają z podstawy jeden po drugim (tablica rysuje się na oczach widza)."""
     for i, ((nm, v), cx) in enumerate(zip(WYNIKI, SX)):
         hh = MAKS * v / 32
+        if rosna is not None and i > 0:
+            hh *= max(0.02, A.ruch(A.okno(t, rosna + 0.14 * (i - 1), rosna + 0.14 * (i - 1) + 0.5), 0.0, 0.1))
         kol = (64, 168, 84) if i == 0 else (150, 156, 170)
         x, y = geo(cx, BAZA)
         if i == 0:
@@ -107,13 +110,13 @@ def _etykieta(st, t, t0, txt, xy, p, h=30, tlo=(40, 110, 60), wyskok=True):
 
 
 def s_hak_wykres(st, w, t, T):
-    """D: trzy słupki rywali; na „crushed” z góry spada zielony słupek z kartą GTX, o połowę niższy; rywale chwieją się."""
+    """D: słupki rywali wyrastają od pierwszej klatki; na „crushed” z góry spada zielony słupek z kartą GTX, o połowę niższy; rywale chwieją się."""
     t_cr = sl("hak_wykres", "crushed")
     A.kadr(st, t, T, "PB", na=(560, 400), do=(470, 430), typ_do="D", ruch_="przejazd", od=t_cr + 0.6, przez=T - t_cr - 0.6,
-           pf=0.80, seed=15)
+           pf=0.80, seed=15, wejscie=(0, 50, 0.8))
     geo = scena(st, w, t)
     opad = A.okno(t, t_cr - 0.2, t_cr + 0.35)
-    _slupki(st, t, geo, opad=opad, chwiej=A.puls(t, t_cr + 0.3, 0.05, 0.2, 0.6))
+    _slupki(st, t, geo, opad=opad, chwiej=A.puls(t, t_cr + 0.3, 0.05, 0.2, 0.6), rosna=-0.05)
     W.swiatlo(st, w, t, extra=(1.04, 1.0, 0.94))
 
 

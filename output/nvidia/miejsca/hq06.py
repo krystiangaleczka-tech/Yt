@@ -210,11 +210,11 @@ def silnik_w_chipie(st, t, plyta, t_in, k=1.0):
 
 
 def s_cuda_pomysl(st, w, t, T):
-    """PŚ najazd: SANTA CLARA, 2006; Buck i Jensen przed stołem z płytą G80; na „science engine” Buck unosi silniczek
-    CUDA, na „inside” wkłada go w chip (chip zapala się limonkowo); na „free” Jensen przykleja cenówkę $0 · FREE na
+    """PŚ najazd: SANTA CLARA, 2006; Buck i Jensen przed stołem z płytą G80; od pierwszej klatki Buck unosi silniczek
+    CUDA i pokazuje go (kamera idzie za nim), na „inside” wkłada go w chip (chip zapala się limonkowo); na „free” Jensen przykleja cenówkę $0 · FREE na
     pudełko CUDA SOFTWARE."""
     t_sci, t_in, t_free = sl("cuda_pomysl", "science"), sl("cuda_pomysl", "inside"), sl("cuda_pomysl", "free")
-    A.kadr(st, t, T, "PS", na=(640, 470), ruch_="dojazd", seed=101)
+    A.kadr(st, t, T, "PS", na=(640, 470), ruch_="dojazd", seed=101, wejscie=(-90, 30, 1.0))
     plyta = scena(st, w, t)
     wskazowka_margin(st, t, 52 + 3 * math.sin(t * 2.1))
     u = K.uk(st, t)
@@ -222,10 +222,11 @@ def s_cuda_pomysl(st, w, t, T):
     # Buck: trzyma silniczek nisko, na „science” unosi go przed sobą, na „inside” wkłada w chip
     nisko = lambda s: (s["bark_przod"][0] + 30, s["bark_przod"][1] + 80)  # noqa: E731
     pokaz = lambda s: (s["bark_przod"][0] + 56, s["bark_przod"][1] - 10)  # noqa: E731
-    if t < t_sci:
+    t_pok = min(t_sci, 0.0)  # unosi silniczek od pierwszej klatki
+    if t < t_pok:
         pb = A.siega(nisko, t, -2, -1.9, kat0=8, luk=0)
     elif t < t_in - 0.35:
-        pb = A.siega(pokaz, t, t_sci, t_sci + 0.35, kat0=20, luk=0)
+        pb = A.siega(pokaz, t, t_pok - 0.05, t_pok + 0.4, kat0=20, luk=0)
     elif t < t_in + 0.4:
         pb = A.siega(chip, t, t_in - 0.35, t_in, kat0=60, luk=0)
     else:
@@ -266,11 +267,11 @@ def s_cuda_pomysl(st, w, t, T):
 
 
 def s_cuda_koszt(st, w, t, T):
-    """PP odjazd: gracz w słuchawkach przy stanowisku testowym z pudełkiem GeForce 8800 z naklejką CUDA; na „never
+    """PP odjazd (kamera od pierwszej klatki odjeżdża od pudełka w dłoni gracza do zegara marży): gracz w słuchawkach przy stanowisku testowym z pudełkiem GeForce 8800 z naklejką CUDA; na „never
     requested” wzrusza ramionami („?”) i odkłada pudełko na biurko; na „margins” wskazówka MARGIN spada z zielonego
     pola na czerwone, na „bled” z czerwonego pola ściekają krople."""
     t_nev, t_mar, t_bled = sl("cuda_koszt", "never"), sl("cuda_koszt", "margins"), sl("cuda_koszt", "bled")
-    A.kadr(st, t, T, "PP", na=(760, 420), ruch_="odjazd", seed=102, wstrzas=[(t_bled, 5)])
+    A.kadr(st, t, T, "PP", na=(760, 420), ruch_="odjazd", seed=102, wstrzas=[(t_bled, 5)], wejscie=(140, 0, 1.0))
     plyta = scena(st, w, t)
     silnik_w_chipie(st, t, plyta, -5.0)
     u = K.uk(st, t)

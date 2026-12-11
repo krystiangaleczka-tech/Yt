@@ -165,10 +165,10 @@ def naukowczyni(st, t, ramiona=0.0, kreci=0.0, mina="neutral", **kw):
 
 
 def s_stanford_buck(st, w, t, T):
-    """PP najazd: STANFORD, 2004; Buck przy stosie kart; na „Ian Buck” podpis; na „hacked” wpina ostatnią taśmę,
+    """PP najazd: STANFORD, 2004; Buck przy stosie kart od pierwszej klatki sięga po wtyk taśmy (kamera schodzi za dłonią); na „Ian Buck” podpis; na „hacked” wpina ostatnią taśmę,
     diody kart zapalają się; na „science” na monitorze krążą planety, Buck unosi pięść."""
     t_ian, t_hack, t_sci = sl("stanford_buck", "Ian"), sl("stanford_buck", "hacked"), sl("stanford_buck", "science")
-    A.kadr(st, t, T, "PP", na=(720, 420), ruch_="dojazd", seed=97)
+    A.kadr(st, t, T, "PP", na=(720, 420), ruch_="dojazd", seed=97, wejscie=(0, -50, 0.9))
     mon = scena(st, w, t)
     gn, ws = gniazdo_pc(st, t), wtyk_stosu(st, t)
     p_t = W.P_PRZOD + 0.004
@@ -176,7 +176,7 @@ def s_stanford_buck(st, w, t, T):
     if t < t_w1:
         cel = lambda szk: (szk["przod"]["dlon"] if "przod" in szk else ws)  # noqa: E731
         lezy = (ws[0] + 10, ws[1] + 24)  # wtyk leży na blacie przed stosem
-        przod = A.siega(lezy, t, t_w0 - 0.8, t_w0 - 0.4, kat0=10, luk=0)
+        przod = A.siega(lezy, t, -0.1, 0.35, kat0=10, luk=0)
         if t >= t_w0 - 0.4:
             q = A.gladko(A.okno(t, t_w0, t_w1))
             przod = (lezy[0] + (ws[0] - lezy[0]) * q, lezy[1] + (ws[1] - lezy[1]) * q)
@@ -253,13 +253,13 @@ def s_stanford_haki(st, w, t, T):
 
 
 def s_buck_rekrutacja(st, w, t, T):
-    """PŚ: drzwi z lewej się otwierają, wchodzi Jensen w skórzanej kurtce; uścisk dłoni z Buckiem; na „pitched”
+    """PŚ: od pierwszej klatki z lewej kulisy wchodzi Jensen w skórzanej kurtce (kamera idzie z nim); uścisk dłoni z Buckiem; na „pitched”
     rozkłada szkic GPU → SCIENCE; na „crazy” naukowczyni woła CRAZY!, Buck się uśmiecha."""
     t_pit, t_cr = sl("buck_rekrutacja", "pitched"), sl("buck_rekrutacja", "crazy")
-    A.kadr(st, t, T, "PS", na=(540, 440), ruch_="dojazd", seed=99)
+    A.kadr(st, t, T, "PS", na=(540, 440), ruch_="dojazd", seed=99, wejscie=(-80, 0, 1.0))
     scena(st, w, t, monitor=False)
     maska_na_tablicy(st, t)
-    ch = A.chod(t, (0.0, -80), (1.3, X_JEN), krok=7, pochyl=2)  # wchodzi z lewej kulisy
+    ch = A.chod(t, (-0.4, -80), (1.3, X_JEN), krok=7, pochyl=2)  # wchodzi z lewej kulisy
     t_rek0, t_rek1 = 1.5, 2.6  # uścisk dłoni
     srodek = ((X_JEN + X_BUCK_TAB) / 2 + 6, 528)
     t_sz = t_pit  # szkic: Jensen wyciąga go zza pazuchy i rozkłada przed sobą

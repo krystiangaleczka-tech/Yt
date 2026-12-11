@@ -159,11 +159,11 @@ def kartki_na_podlodze(st, t, ile=len(LADUJA)):
 
 
 def s_valentine_tel(st, w, t, T):
-    """PŚ → PB: telefon drga i dzwoni; na „called” Valentine podnosi słuchawkę (podpis DON VALENTINE); na „fund”
+    """PŚ → PB: od pierwszej klatki telefon drga i dzwoni, a kamera jedzie do niego; na „called” Valentine podnosi słuchawkę (podpis DON VALENTINE); na „fund”
     odsuwa ją od ucha, a z niej wyskakuje GIVE HIM MONEY!"""
     t_call, t_don, t_fund = sl("valentine_tel", "called"), sl("valentine_tel", "Don"), sl("valentine_tel", "fund")
-    A.kadr(st, t, T, "PS", na=(800, 455), do=(870, 445), typ_do="PB", ruch_="przejazd", od=0.6, przez=2.6, seed=41,
-           wstrzas=[(t_fund, 4)])
+    A.kadr(st, t, T, "PS", na=(800, 455), do=(870, 445), typ_do="PB", ruch_="przejazd", od=0.3, przez=2.6, seed=41,
+           wstrzas=[(t_fund, 4)], wejscie=(-90, 20, 1.0))
     dzwoni = 1.0 if t < t_call - 0.25 and (t % 0.7) < 0.5 else 0.0
     scena(st, w, t, dzwoni)
     t_bierze = t_call - 0.25
@@ -199,13 +199,13 @@ def _plik(t, t_wys, t_ter):
 
 
 def s_valentine_pitch(st, w, t, T):
-    """PP: Jensen wchodzi z lewej ze stosem biznesplanu; na „pitch” kartki wysuwają mu się z rąk, na „terrible”
+    """PP: od pierwszej klatki Jensen wchodzi z lewej ze stosem biznesplanu (kamera idzie z nim); na „pitch” kartki wysuwają mu się z rąk, na „terrible”
     rozsypują się i opadają zygzakiem; Valentine marszczy brwi, kamera szarpie."""
     t_pitch, t_ter = sl("valentine_pitch", "pitch"), sl("valentine_pitch", "terrible")
-    A.kadr(st, t, T, "PP", na=(700, 420), do=(730, 430), ruch_="panorama", seed=42, wstrzas=[(t_ter, 8)])
+    A.kadr(st, t, T, "PP", na=(700, 420), do=(730, 430), ruch_="panorama", seed=42, wstrzas=[(t_ter, 8)], wejscie=(-90, 0, 1.0))
     scena(st, w, t)
     sluchawka(st, t, None, False)
-    ch = A.chod(t, (0.0, -140), (1.3, X_JEN), krok=8, pochyl=3)
+    ch = A.chod(t, (-0.35, -140), (1.3, X_JEN), krok=8, pochyl=3)
     w_stosie, wysuw = _plik(t, t_pitch, t_ter)
     szarp = A.puls(t, t_ter - 0.05, 0.08, 0.05, 0.25)
     if t < t_ter:
@@ -245,10 +245,11 @@ def s_valentine_pitch(st, w, t, T):
 
 
 def s_valentine_grozba(st, w, t, T):
-    """Z: na „backed” Valentine przesuwa po blacie czek do Jensena; Jensen sięga po niego, na „warned” palec w górę —
+    """Z: od pierwszej klatki Valentine sięga po czek (kamera idzie za czekiem w stronę Jensena), na „backed” przesuwa
+    go po blacie do Jensena; Jensen sięga po niego, na „warned” palec w górę —
     ręka Jensena cofa się; LOSE MY MONEY… / …I'LL KILL YOU; Jensen przełyka ślinę."""
     t_back, t_warn, t_lose, t_kill = (sl("valentine_grozba", s) for s in ("backed", "warned", "lose", "kill"))
-    A.kadr(st, t, T, "Z", na=(740, 470), ruch_="dojazd", seed=43, wstrzas=[(t_kill + 0.05, 5)])
+    A.kadr(st, t, T, "Z", na=(740, 470), ruch_="dojazd", seed=43, wstrzas=[(t_kill + 0.05, 5)], wejscie=(45, 0, 0.9))
     scena(st, w, t)
     sluchawka(st, t, None, False)
     kartki_na_podlodze(st, t)
@@ -267,7 +268,7 @@ def s_valentine_grozba(st, w, t, T):
     u.na_powierzchni("czek", (cx, by, W.P_PRZOD + 0.004), "czek leży na biurku")
     cel_v = lambda szk: (cx + 18, by - H_CZEK * 0.6)
     if t < t_warn - 0.15:
-        przod_v = A.siega(cel_v, t, t_back, t_dot, t_pusc, t_pusc + 0.35, kat0=10)
+        przod_v = A.siega(cel_v, t, -0.1, t_dot, t_pusc, t_pusc + 0.35, kat0=10)
     else:
         przod_v = A.wskazuje(t, t_warn - 0.15, None, kat=112, kat0=10, drgnie=True)
     valentine(st, t, przod=przod_v, lean=-6 * A.puls(t, t_back, 0.3, 0.5, 0.3) - 7 * A.okno(t, t_warn, t_warn + 0.3),

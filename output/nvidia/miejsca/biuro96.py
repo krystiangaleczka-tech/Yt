@@ -165,10 +165,10 @@ def s_zwolnienia_96(st, w, t, T):
 
 
 def s_ikos_wyscig(st, w, t, T):
-    """PŚ: szafa emulatora mruga; na „one shot” Priem wsuwa schemat w szczelinę emulatora; na „skipped the prototype”
+    """PŚ: szafa emulatora mruga; od pierwszej klatki Jensen idzie w prawo do tablicy (kamera z nim); na „one shot” Priem wsuwa schemat w szczelinę emulatora; na „skipped the prototype”
     Jensen zrywa kartę PROTOTYPE; na „straight to the factory” przypina schemat pod FACTORY."""
     t_shot, t_skip, t_str = sl("ikos_wyscig", "shot"), sl("ikos_wyscig", "skipped"), sl("ikos_wyscig", "straight")
-    A.kadr(st, t, T, "PS", na=(960, 430), do=(780, 420), ruch_="panorama", od=t_shot + 0.3, przez=1.0, seed=72)
+    A.kadr(st, t, T, "PS", na=(960, 430), do=(780, 420), ruch_="panorama", od=t_shot + 0.3, przez=1.0, seed=72, wejscie=(-80, 0, 1.0))
     t_zryw, t_przyp = t_skip + 0.05, t_str + 0.2
     geo = scena(st, w, t, prototyp=t < t_zryw, schemat_pod=t >= t_przyp)
     # Priem wsuwa schemat w emulator
@@ -188,7 +188,7 @@ def s_ikos_wyscig(st, w, t, T):
                alpha=0.25 * A.puls(t, t_ws, 0.1, 0.5, 0.6), shadow=None, tint=(0.4, 1.0, 0.45))
     # Jensen: podchodzi do PROTOTYPE, zrywa go, przechodzi pod FACTORY i przypina schemat
     xp, xf = KARTY[1][1], KARTY[2][1]
-    ch = A.chod(t, (0.0, 560), (t_zryw - 0.4, xp - 30), (t_zryw + 0.5, xp - 30), (t_przyp - 0.35, xf - 60), krok=7, pochyl=2)
+    ch = A.chod(t, (-0.4, 450), (t_zryw - 0.4, xp - 30), (t_zryw + 0.5, xp - 30), (t_przyp - 0.35, xf - 60), krok=7, pochyl=2)
     cel_z = (xp, Y_KART - 4)
     if t < t_zryw + 0.3:
         przod = A.siega(cel_z, t, t_zryw - 0.35, t_zryw, kat0=10)
@@ -215,7 +215,7 @@ def s_ikos_wyscig(st, w, t, T):
 
 
 def s_riva_przychod(st, w, t, T):
-    """D: sumator na biurku, ręka księgowego na korbie; na „five million” taśma pokazuje $5M; na „eighty seven” korba
+    """D: sumator na biurku, ręka księgowego od pierwszej klatki ciągnie korbę (kamera idzie w górę za taśmą); na „five million” taśma pokazuje $5M; na „eighty seven” korba
     kręci się szybko, taśma wystrzeliwuje długim zwojem z $87M, zielone iskry."""
     t_five, t_87 = sl("riva_przychod", "five"), sl("riva_przychod", "eighty")
     u_b = 1
@@ -223,11 +223,11 @@ def s_riva_przychod(st, w, t, T):
     u = K.uk(st, t)
     sx, sy = u.powierzchnia(f"biurko {u_b}", "blat", 0.42)
     A.kadr(st, t, T, "D", na=(sx + 40, sy - 70), do=(sx + 30, sy - 110), ruch_="panorama", od=t_87 - 0.2, przez=1.2, seed=73,
-           wstrzas=[(t_87 + 0.05, 3)])
+           wstrzas=[(t_87 + 0.05, 3)], wejscie=(0, 40, 0.9))
     g = W.na_meblu(st, t, "sumator", sumator(), f"biurko {u_b}", 0.42, 70)
     # korba: jedno pociągnięcie co jakiś czas, na „eighty” szybkie obroty
     if t < t_87:
-        obr = 0.4 * (A.okno(t, 0.4, 0.9) + A.okno(t, 1.5, 2.0) + A.okno(t, t_five - 0.4, t_five + 0.1))
+        obr = 0.4 * (A.okno(t, -0.1, 0.4) + A.okno(t, 1.2, 1.7) + A.okno(t, t_five - 0.4, t_five + 0.1))
     else:
         obr = 1.2 + 6 * (t - t_87)
     oś = g(180 - 26, 76)
@@ -260,10 +260,10 @@ def s_riva_przychod(st, w, t, T):
 
 
 def s_riva_zegar(st, w, t, T):
-    """Z, odjazd: zegar 30 DAYS tyka nisko na ścianie; na „yet” pracownik sięga, żeby go zdjąć; na „kept” Jensen łapie
+    """Z, odjazd: kamera od pierwszej klatki jedzie z sumatora w górę na zegar 30 DAYS, który tyka nisko na ścianie; na „yet” pracownik sięga, żeby go zdjąć; na „kept” Jensen łapie
     go za rękę; na „thirty days” Jensen wiesza zegar wyżej i stuka w tabliczkę, uśmiecha się."""
     t_yet, t_kept, t_30 = sl("riva_zegar", "yet"), sl("riva_zegar", "kept"), sl("riva_zegar", "thirty")
-    A.kadr(st, t, T, "Z", na=(480, 410), ruch_="odjazd", seed=74)
+    A.kadr(st, t, T, "Z", na=(480, 410), ruch_="odjazd", seed=74, wejscie=(0, 70, 1.0))
     t_zdj, t_wiesza = t_30 - 0.5, t_30 + 0.1
     zy = ZEGAR_Y_NISKO + (ZEGAR_Y_WYSOKO - ZEGAR_Y_NISKO) * A.gladko(A.okno(t, t_zdj, t_wiesza))  # Jensen przesuwa go po ścianie w górę
     scena(st, w, t, zegar_y=zy, monitory=())

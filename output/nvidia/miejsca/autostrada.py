@@ -214,10 +214,10 @@ def scena(st, w, t, noc=False, pasy=None):
 
 
 def s_cuda_brak_klienta(st, w, t, T):
-    """PO panorama od bramownicy do budki: pusta autostrada o zmierzchu; na „ten lane” lampki i poświaty pasów
+    """PO panorama od bramownicy do budki (kamera wchodzi w ruchu, zjeżdża z bramownicy): pusta autostrada o zmierzchu; na „ten lane” lampki i poświaty pasów
     zapalają się od lewej; na „zero traffic” przez wszystkie pasy przetacza się suchy krzak, Jensen zerka na zegarek."""
     t_ten, t_zero, t_tr = sl("cuda_brak_klienta", "ten"), sl("cuda_brak_klienta", "zero"), sl("cuda_brak_klienta", "traffic")
-    A.kadr(st, t, T, "PO", na=(590, 380), do=(700, 392), ruch_="panorama", seed=104)
+    A.kadr(st, t, T, "PO", na=(590, 380), do=(700, 392), ruch_="panorama", seed=104, wejscie=(-110, -50, 1.1))
     pasy = [A.okno(t, t_ten + 0.11 * i, t_ten + 0.11 * i + 0.6) for i in range(10)]
     scena(st, w, t, noc=False, pasy=pasy)
     # krzak: toczy się z lewej w prawo przez wszystkie pasy, podskakuje
