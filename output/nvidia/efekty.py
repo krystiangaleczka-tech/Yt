@@ -508,10 +508,17 @@ def generuj():
             for stp in range(6):
                 _add(buf, _stamp(0.18), a + t_ki - 0.6 + stp * 0.24, pan=0.75 - 0.06 * stp, gain=0.15)
             _add(buf, _paper(0.3, seed=724), a + t_co, pan=0.45, gain=0.14)
-        elif k == "splity_480":
+        elif k == "splity_480":  # błysk świadectwa na „IPO”, sześć podziałów (szelest + stempel), wybuch akcji, dzwonek kapitalizacji
+            t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "worth"))
+            _add(buf, _chime((783.99, 1046.5), 0.6), a + t_ip, pan=0.0, gain=0.12)
             for f_i in range(6):
-                _add(buf, _paper(0.22, seed=780 + f_i), a + 0.4 + f_i * 0.28, pan=-0.35 + f_i * 0.14, gain=0.20)
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + 1.6, gain=0.26)
+                c = t_sh + f_i * (t_ei - 0.15 - t_sh) / 5
+                _add(buf, _paper(0.22, seed=780 + f_i), a + c, pan=-0.3 + f_i * 0.12, gain=0.18)
+                _add(buf, _stamp(0.2), a + c, pan=0.3, gain=0.12 + 0.03 * f_i)
+            _add(buf, _whoosh(0.5, up=True), a + t_ei - 0.15, pan=0.0, gain=0.2)
+            for f_i in range(8):
+                _add(buf, _paper(0.3, seed=790 + f_i), a + t_ei + 0.4 + f_i * 0.18, pan=-0.5 + f_i * 0.14, gain=0.1)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.4), a + t_wo, gain=0.28)
         elif k == "klamra_koniec":
             _add(buf, _chime((392.0, 523.25, 659.25, 783.99, 1046.5), 2.2), a + 1.0, gain=0.32)
 

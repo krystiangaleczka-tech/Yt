@@ -1,9 +1,11 @@
-"""Miejsce: sala maklerów — 22 stycznia 1999 (ipo_dzwon) (PLAN_MIEJSC: gielda).
+"""Miejsce: sala maklerów — 22 stycznia 1999 (ipo_dzwon) i ta sama sala w 2024 (splity_480) (PLAN_MIEJSC: gielda).
 
 Paleta: zieleń banknotów, mosiądz, czerń tablic i ekranów. Na ścianie wielka tablica notowań z bursztynowymi
 cyframi i pasek z biegnącymi kursami, nad nią zegary świata (NEW YORK, LONDON, TOKYO); z prawej mosiężny dzwon
 otwarcia sesji na wsporniku; na przodzie biurka maklerów z monitorami CRT. Makler w żółtej marynarce bije w dzwon.
-Ujęcia: ipo_dzwon (Akt II).
+W 2024 tablica notowań to płaski ekran LED (NVDA z wykresem, potem MARKET CAP $3 TRILLION), pasek kursów bez liczb,
+pośrodku jedno biurko z płaskimi monitorami i oprawionym świadectwem 1 SHARE · $12 z IPO.
+Ujęcia: ipo_dzwon (Akt II), splity_480 (Akt IV).
 """
 import math
 
@@ -121,11 +123,14 @@ def _podpis_zegara(napis, seed=977):
     return KL.warstwa(im, lambda d: KL.napis(d, (w / 2, 9), napis, 12, MOSIADZ, waga=800))
 
 
-def scena(st, w, t, nvda=0.0):
-    """Sala: zegary świata, tablica notowań (nvda 0..1 zapala wiersz NVDA), pasek kursów, dzwon, biurka z CRT."""
+def scena(st, w, t, nvda=0.0, rok=1999, cap=0.0):
+    """Sala: zegary świata, tablica notowań (nvda 0..1 zapala wiersz NVDA), pasek kursów, dzwon, biurka z CRT.
+    rok=2024: ekran LED zamiast tablicy (cap 0..1 — MARKET CAP $3 TRILLION), jedno biurko z płaskimi monitorami."""
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "parkiet", (120, 82, 52), seed=979))
     zegary(st, t)
+    if rok == 2024:
+        return _scena_2024(st, t, cap)
     x0, y0, x1, y1 = TABLICA
     W.deko(st, "tablica notowań", tablica_notowan(), (x0 + x1) / 2, y0, w=x1 - x0)
     if nvda > 0:
@@ -144,6 +149,147 @@ def scena(st, w, t, nvda=0.0):
         else:
             W.na_meblu(st, t, "papiery", KL.papiery(160, 60, seed=987), "biurko 1", 0.82, 24)
     W.rampa(st)
+
+
+# ---------- ta sama sala, 2024 (splity_480) ----------
+LED_TLO, LED_ZIELEN = (12, 20, 38), (120, 230, 110)
+BIURKO24_X, BIURKO24_H = 640, 160
+BLAT24_Y = W.STOPY - BIURKO24_H
+SWIADECTWO_H = 100
+WACHLARZ = (640, BLAT24_Y - 30)  # oś wachlarza akcji za świadectwem
+PODZIALY = (("2:1", "2000", 2), ("2:1", "2001", 4), ("2:1", "2006", 8), ("3:2", "2007", 12), ("4:1", "2021", 48), ("10:1", "2024", 480))
+
+
+@KL.klocek
+def ekran_led(seed=991):
+    """Ekran LED w miejscu dawnej tablicy (arkusz 560 × 230): czarna ramka, granat, NVDA i stromy zielony wykres."""
+    x0, y0, x1, y1 = TABLICA
+    w, h = x1 - x0, y1 - y0
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (30, 30, 34), dict(edge=2)), (KL.R(10, 10, w - 10, h - 10), LED_TLO, dict(kind="gladki", contrast=0.2))], seed)
+
+    def rys(d):
+        KL.napis(d, (40, 46), "NVDA", 40, LED_ZIELEN, anchor="lm", waga=900)
+        for i in range(1, 5):
+            d.line([(30, 60 + i * 30), (w - 30, 60 + i * 30)], fill=(30, 44, 70, 255), width=1)
+        pts = [(40 + i * (w - 80) / 24, h - 40 - (h - 110) * (i / 24) ** 3.2 - 6 * math.sin(i * 1.7)) for i in range(25)]
+        d.line(pts, fill=LED_ZIELEN + (255,), width=4, joint="curve")
+        d.polygon([(w - 52, 66), (w - 30, 66), (w - 41, 50)], fill=LED_ZIELEN + (255,))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def napis_cap(seed=993):
+    """Plansza MARKET CAP $3 TRILLION na cały ekran LED (arkusz 540 × 210)."""
+    w, h = 540, 210
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), LED_TLO, dict(kind="gladki", contrast=0.15))], seed)
+    return KL.warstwa(im, lambda d: (KL.napis(d, (w / 2, 62), "MARKET CAP", 34, (230, 236, 246), waga=900),
+                                     KL.napis(d, (w / 2, 132), "$3 TRILLION", 64, LED_ZIELEN, waga=900)))
+
+
+@KL.klocek
+def pasek_2024(off, seed=995):
+    w, h = 540, 26
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (10, 12, 18), dict(kind="gladki"))], seed)
+    tekst = "NVDA ▲   MSFT ▲   AAPL ▼   AMZN ▲   GOOGL ▲   META ▲   TSLA ▼   "
+
+    def rys(d):
+        KL.napis(d, (6 - off, h / 2), tekst * 3, 15, LED_ZIELEN, anchor="lm", waga=700)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def swiadectwo(seed=997):
+    """Oprawione świadectwo akcji z IPO (arkusz 150 × 112): zielona gilosza, NVIDIA CORPORATION, 1 SHARE, $12 · 1999,
+    pieczęć; na podpórce."""
+    w, h = 150, 112
+    parts = [(KL.R(0, 0, w, h - 8), (120, 84, 50), dict(edge=2)), (KL.R(8, 8, w - 8, h - 16), (238, 234, 212), dict(kind="gladki", edge=1)),
+             (KL.R(14, 14, w - 14, h - 22), (226, 236, 214), dict(kind="gladki")), (KL.E(w - 32, h - 40, 12, 12), (200, 60, 50), dict(edge=1)),
+             (KL.R(w / 2 - 30, h - 8, w / 2 + 30, h), (90, 62, 38), dict(edge=1))]
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        for i in range(10):
+            d.arc([18 + i * 12, 16, 30 + i * 12, 26], 0, 180, fill=(60, 130, 80, 255), width=1)
+        KL.napis(d, (w / 2, 34), "NVIDIA CORPORATION", 11, (40, 90, 60), waga=900)
+        KL.napis(d, (w / 2, 58), "1 SHARE", 22, (30, 60, 40), waga=900)
+        KL.napis(d, (w / 2 - 12, 82), "$12 · 1999", 14, (40, 90, 60), waga=800)
+    return KL.warstwa(im, rys)
+
+
+def _scena_2024(st, t, cap):
+    x0, y0, x1, y1 = TABLICA
+    W.deko(st, "ekran LED", ekran_led(), (x0 + x1) / 2, y0, w=x1 - x0)
+    if cap > 0:
+        st.put(KL.spr("MARKET CAP", napis_cap()), (x0 + x1) / 2, (y0 + y1) / 2, W.P_DEKO + 0.003, w=540, anchor=(0.5, 0.5), shadow=None,
+               alpha=cap)
+        st.put(W.J.glow(), (x0 + x1) / 2, (y0 + y1) / 2, W.P_DEKO + 0.004, w=760, anchor=(0.5, 0.5), mode="add", alpha=0.35 * cap, shadow=None,
+               tint=(0.5, 1.0, 0.55))
+    off = int(t * 60 / 4) * 4 % 480
+    st.put(KL.spr(f"pasek 2024 {off}", pasek_2024(off)), (x0 + x1) / 2, y1 + 6, W.P_DEKO + 0.002, w=540, anchor=(0.5, 0), shadow=None)
+    W.deko(st, "wspornik dzwonu", wspornik(), DZWON[0] + 40, DZWON[1] - 76, w=170)
+    st.put(KL.spr("dzwon", dzwon()), DZWON[0], DZWON[1] - 62, W.P_DEKO + 0.004, h=120, anchor=(0.5, 0.0), shadow=(2, 4, 5, 0.4))
+    W.mebel(st, t, "biurko", "gl24_biurko", KL.biurko(440, 230, (96, 60, 40), styl="szuflady", uchwyt=MOSIADZ, seed=981), BIURKO24_X,
+            BIURKO24_H, rzad="przod")
+    for i, fu in enumerate((0.1, 0.9)):
+        W.na_meblu(st, t, f"monitor {i}", KL.monitor(200, 150, (36, 36, 40), (24, 40, 70), styl="lcd", seed=999 + i), "biurko", fu, 64)
+        pm = K.uk(st, t).obiekty[f"monitor {i}"]["p"] + 0.001
+        cx = BIURKO24_X - 153 + 306 * fu
+        pts = [(cx - 32 + k * 8, BLAT24_Y - 26 - 20 * (k / 8) ** 2 + 3 * math.sin(k * 2.1 + i)) for k in range(9)]
+        st.line(pts, pm, width=2, color=LED_ZIELEN)
+    W.na_meblu(st, t, "świadectwo", swiadectwo(), "biurko", 0.5, SWIADECTWO_H)
+    W.rampa(st)
+
+
+def s_splity_480(st, w, t, T):
+    """D na biurku, potem odjazd do PB: oprawione świadectwo 1 SHARE · $12 z 1999; na „share” za nim rozkłada się
+    wachlarz papierowych akcji z IPO — przy każdym podziale tabliczka podziału i licznik akcji; na „eighty” wybuch akcji,
+    licznik 480 SHARES; na „worth trillions” ekran LED: MARKET CAP $3 TRILLION."""
+    t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "worth"))
+    A.kadr(st, t, T, "D", na=(640, 500), do=(640, 410), typ_do="PB", ruch_="przejazd", od=t_wo - 0.9, przez=2.0, seed=118)
+    scena(st, w, t, rok=2024, cap=A.gladko(A.okno(t, t_wo, t_wo + 0.4)))
+    u = K.uk(st, t)
+    p_sw = u.obiekty["świadectwo"]["p"]
+    st.put(W.J.glow(), 640, BLAT24_Y - 50, p_sw + 0.002, w=260, anchor=(0.5, 0.5), mode="add", alpha=0.5 * A.puls(t, t_ip, 0.1, 0.3, 0.4),
+           shadow=None, tint=(1.0, 0.95, 0.7))
+    # podziały: chwile od „share” do „eighty”
+    chwile = [t_sh + i * (t_ei - 0.15 - t_sh) / 5 for i in range(6)]
+    n_pod = sum(1 for c in chwile if t >= c)
+    akcji = 1 if n_pod == 0 else PODZIALY[n_pod - 1][2]
+    # wachlarz za świadectwem: do 12 kartek w pierwszym rzędzie, do 24 w drugim
+    widac = min(akcji, 12) if akcji < 48 else 12 + 12
+    for i in range(widac):
+        rzad = 0 if i < 12 else 1
+        j = i if rzad == 0 else i - 12
+        n_r = min(akcji, 12) if rzad == 0 else 12
+        kat = -78 + 156 * (j + 0.5) / n_r
+        # chwila pojawienia się kartki: podział, który ją dodał
+        c0 = next((c for c, (_, _, n) in zip(chwile, PODZIALY) if n > i and (rzad == 1 or n > j)), chwile[0])
+        if i == 0:
+            c0 = chwile[0]
+        r = (100 if rzad == 0 else 128) * A.gladko(A.okno(t, c0, c0 + 0.2))
+        a = math.radians(kat)
+        st.put(KL.spr(f"akcja wachlarz {i % 9}", akcja(seed=973 + i % 9)), WACHLARZ[0] + r * math.sin(a), WACHLARZ[1] - r * math.cos(a) * 0.8,
+               p_sw - 0.002 - 0.001 * rzad, h=36, anchor=(0.5, 0.5), rot=-kat, shadow=(2, 3, 3, 0.35))
+    # na „eighty”: wybuch akcji, opadają na blat wokół świadectwa
+    if t >= chwile[5]:
+        for i in range(28):
+            k_up = A.gladko(A.okno(t, chwile[5], chwile[5] + 0.5))
+            k_dn = A.okno(t, chwile[5] + 0.5, chwile[5] + 2.2 + 0.2 * (i % 4))
+            x_end = 500 + 280 * ((i * 37) % 28) / 27
+            x = 640 + (x_end - 640) * k_up * 0.8 + (x_end - 640) * 0.2 * k_dn + 20 * math.sin(k_dn * 7 + i) * (1 - k_dn)
+            y_top = 380 + 30 * (i % 4)
+            y = WACHLARZ[1] + (y_top - WACHLARZ[1]) * k_up + (BLAT24_Y - 6 - (i % 3) * 5 - y_top) * k_dn
+            rot = 50 * math.sin(k_dn * 6 + i * 1.1) * (1 - k_dn) + (i * 23 % 40 - 20) * k_dn
+            W.rzecz(st, t, f"akcja {i}", akcja(seed=973 + i % 9), x, y, 28, p_sw + 0.004 + 0.0001 * i, anchor=(0.5, 0.5), rot=rot)
+    # licznik akcji i tabliczka podziału
+    licznik = "1 SHARE" if akcji == 1 else f"{akcji} SHARES"
+    skok = A.puls(t, chwile[n_pod - 1], 0.05, 0.05, 0.2) if n_pod else 0.0
+    SW.tabliczka_akcent(st, licznik, 810, 384, styl="zielony", h=40 + (8 if akcji == 480 else 0) + 6 * skok, p=W.P_TEKST)
+    if 0 < n_pod:
+        pod, rok_, _ = PODZIALY[n_pod - 1]
+        SW.tabliczka_akcent(st, f"SPLIT {pod} · {rok_}", 470, 392, styl="neutral", h=34 + 5 * skok, p=W.P_TEKST, rot=-4)
+    W.zawieszka_czas(st, t, "2024", t0=0.1, trwanie=2.2, x=470, y=380)
+    W.swiatlo(st, w, t, dim=1.0, extra=(1.0, 1.0, 1.02))
 
 
 def s_ipo_dzwon(st, w, t, T):
