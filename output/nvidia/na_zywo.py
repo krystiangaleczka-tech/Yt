@@ -1,7 +1,7 @@
 """Teatr papierowy o firmie NVIDIA na żywo: Python liczy ruch ujęcia, przeglądarka rysuje go kartą graficzną — bez klipów mp4.
 Wzór: output/pierwszy-cesarz/na_zywo.py (ten sam protokół, który czyta Studio: studio_api/teatr.py, apps/studio/src/teatr.ts).
 
-Ułożenie klatki (kto gdzie stoi, jak duży, jak rozmyty, gdzie kamera i światło) liczy kod ujęć z ujecia_a.py / ujecia_b.py
+Ułożenie klatki (kto gdzie stoi, jak duży, jak rozmyty, gdzie kamera i światło) liczy kod ujęć z miejsca/*.py
 przez render.uloz; rysowanie pikseli robi przeglądarka w WebGL. Render końcowy dalej robi render.py (reżyser).
 
 Studio uruchamia ten serwer samo, kiedy ujęcia projektu mają w legacy.teatr {"film": "nvidia", "jezyk": "en",
@@ -39,7 +39,7 @@ STRONA = HERE.parent / "pierwszy-cesarz" / "na_zywo" / "podglad.html"  # ta sama
 # miejsca szybkiej pracowni (miejsca/*.py) i jej klocki (output/pracownia) przeładowują się jak ujęcia (10.12.2026)
 MIEJSCA = sorted(p.stem for p in (HERE / "miejsca").glob("*.py") if p.stem != "wspolne")
 MODULY = ["papier", "zestaw", "zestaw_nv", "dane", "scena", "uklad", "uklad_nv", "klocki", "aktor", "wspolne", *MIEJSCA,
-          "ujecia_a", "ujecia_b", "render"]  # uklad: 28.11
+          "lektor", "render"]  # uklad: 28.11
 SILNIK = HERE.parent / "pierwszy-cesarz"  # papier.py i zestaw.py — silnik wspólny z „Pierwszym cesarzem”
 PRACOWNIA = HERE.parent / "pracownia"
 PLIKI = {m: (DOCS if m == "dane" else SILNIK if m in ("papier", "zestaw") else PRACOWNIA if m in ("klocki", "aktor")

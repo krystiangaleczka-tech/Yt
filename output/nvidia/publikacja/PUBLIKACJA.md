@@ -1,6 +1,8 @@
 # Publikacja YouTube — NVIDIA (Paper Theatre, EN)
 
 > Projekt Studio: `prj_3e463b82f9a14a0e` · Czas trwania: `7:18` · Format: Teatr papierowy 2.5D · Język: EN
+>
+> **11.12.2026:** czasy rozdziałów przeliczyć z renderu końcowego (rozpiska po przebudowie: Denny's 0:41, NV1 1:08, Sega 1:38, IPO 2:34, Buck 3:26, Bumpgate 4:03, sypialnia 5:07, DGX-1 5:55 — bez czołówki i planszy końcowej). Do decyzji reżysera: napis `$3M LEFT` na miniaturze B — kwota $3M usunięta z filmu w D5 (brak potwierdzenia w źródłach).
 
 ## 1. Test & Compare — 3 pary tytuł + miniatura (YouTube Studio)
 
@@ -17,13 +19,13 @@ In 2009, a Toronto professor named Geoffrey Hinton emailed Nvidia with a simple 
 
 Three years later, two of his students bought two $500 GeForce GTX 580 cards themselves, bolted them into a bedroom desktop, and triggered the modern AI revolution. Yet Nvidia was the only company on Earth ready for that moment — precisely because of the three near-death crises that forced them to say no in 2009.
 
-From a $40,000 booth at a San Jose Denny's and a $5 million lifeline from Sega in Tokyo, to the $1 million IKOS emulator gamble, the $196 million Bumpgate crisis, Wall Street's revolt against CUDA, and Jensen Huang hand-delivering the very first DGX-1 to Ilya Sutskever at OpenAI — this is the paper-theatre story of how refusing one free card built a $3 trillion empire.
+From a $40,000 booth at a San Jose Denny's and a $5 million lifeline from Sega, to the all-in IKOS emulator gamble, the $196 million Bumpgate crisis, Wall Street's revolt against CUDA, and Jensen Huang hand-delivering the very first DGX-1 to Ilya Sutskever at OpenAI — this is the paper-theatre story of how refusing one free card built a $3 trillion empire.
 
 Chapters:
 0:00 Preview & The Refused Email (Toronto, 2009)
 0:45 Three Strangers at a San Jose Denny's (1993)
 1:21 The NV1 Disaster & 30 Days From Bankruptcy (1995–1996)
-1:53 Sega's $5M Lifeline & The $1M IKOS Gamble (1996–1997)
+1:53 Sega's $5M Lifeline & The IKOS Emulator Gamble (1996–1997)
 2:48 The IPO, GeForce 256 & Defeating 3dfx (1999–2000)
 3:41 Ian Buck & The Suicide Bet on Free CUDA (2004–2006)
 4:28 Bumpgate ($196M), The 80% Crash & Why Nvidia Said No (2008–2009)

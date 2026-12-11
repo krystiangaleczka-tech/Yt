@@ -55,3 +55,44 @@ i kamera z cięciami na słowach. Żadna z nich nie wymaga pisania wszystkiego o
 
 Kolejność: rig (1.36–1.37) → klocki i aktor → plan miejsc → prolog → akty I–IV. Po każdym akcie dopisuje się tu liczby:
 linijki na ujęcie, czas na miejsce, ile poprawek wyłapała kontrola, a ile reżyser.
+
+### Wynik pilota (11.12.2026)
+
+| Miara | Buffett | NVIDIA (szybka pracownia) |
+|---|---|---|
+| Ujęcia rysowane kodem | 60 | 64 (+5 zapowiedzi z klatek innych ujęć) |
+| Kod tylko tego filmu (ujęcia, dekoracje, wycinki, sceny) | ok. 22 700 linijek | ok. 9 600 linijek (miejsca 7 300, lalki `zestaw_nv.py` 1 600, wspólne 700) — o 58 % mniej |
+| Linijek na ujęcie (z dekoracją) | ok. 380 | ok. 150 |
+| Największy plik, który trzeba czytać przy poprawce | 5 231 (`ujecia_a.py`) | 443 (`miejsca/tatuaz.py`); miejsce ma zwykle 200–350 |
+| Własne klocki filmu (rekwizyty-bohaterowie, szyldy) | — (wszystko ręcznie, 658 funkcji) | 204, średnio 7 na miejsce; meble, ściany, okna, podłogi z `klocki.py` |
+| Błędy układu i ciągłości przy oddaniu reżyserowi | wyłapywane na podglądzie | 0 / 0 we wszystkich 64 ujęciach (kontrola przed obejrzeniem) |
+
+Kontrola układu złapała przed oglądaniem m.in.: telefon i kołyszący się okrzyk zasłaniające twarz, dłoń tatuażysty
+za krótką do wózka, ręce analityków poza zasięgiem kartki, tabliczkę obracającą się przez twarz. Kontrola ciągłości:
+wejścia na cięciu (maklerzy, dorosłe dzieci) i przemiany stroju (okulary, podwinięty rękaw, usta „O”).
+
+### Pułapki znalezione w pilocie (sprawdzić, zanim się rysuje)
+
+- Ręka tylna liczy się przed przednią: cel tylnej dłoni na ciele przedniej ręki trzeba policzyć z kąta (jak w `uklad.py`),
+  bo `szk["przod"]` jeszcze nie istnieje.
+- `@KL.klocek` zapamiętuje tylko obraz: klocek mebla z powierzchniami to `_klocek()` (obraz) i zwykła funkcja, która
+  zwraca `(obraz, {"blat": …})`.
+- `KL.widok(…, "parking")` ma ziemię na 78 % wysokości: przy niskim oknie widać samo niebo — wysokość widoku dobiera się
+  do okna.
+- Siedzący bez nóg potrzebuje przodu siedziska przed biodrami (loża, stół albo siedzisko z podnóżkiem jak w fotelu
+  tatuażysty); fotel stojący za lalką nie wystarczy — lalka wygląda, jakby stała.
+- Okrzyk wisi na nitce i się kołysze: co najmniej 70 px od twarzy w poziomie.
+- `A.chod` zwraca też `lean`: dodatkowe pochylenie dopisuje się do słownika (`ch["lean"] += …`), nie jako drugi argument.
+- Wariant miejsca (dzień/noc, rok) to parametr sceny w tym samym pliku, nie nowe miejsce (autostrada `noc`, sega,
+  giełda `rok=2024`, Denny's `dzien`).
+
+### Przepis na następny film
+
+1. Karta, scenariusz z przeglądem faktów (decyzja w księdze), rozpiska — jak dotąd.
+2. Plan miejsc (zasada 6) — zatwierdza reżyser.
+3. Na każde miejsce: plik `miejsca/<miejsce>.py` = `scena()` z klocków + rekwizyty-bohaterowie + ujęcia; jeden arkusz
+   klatek (6–8 klatek 640 × 360), kontrola układu `--krok 1`, kontrola ciągłości z sąsiadami, dźwięk w `efekty.py`
+   zsynchronizowany z `sl(...)`, opis ujęcia w `dane.py` zgodny z tym, co narysowane; commit na miejsce.
+4. Po akcie: wpis w dzienniku i recenzja (kolejka do Studio, gdy API nieosiągalne).
+5. Na koniec: pełne kontrole (układ, ciągłość, księga, scenografia, `render.py kontrola`), rozpiska, plan miejsc.
+

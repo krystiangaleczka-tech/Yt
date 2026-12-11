@@ -299,18 +299,20 @@ def sruba(seed=467):
 
 
 def s_dennys_tabliczka(st, w, t, T):
-    """PP dojazd: ta sama loża w dzień, SAN JOSE, 2023; Jensen siedzi w swoim miejscu z 1993 z parującym kubkiem; na
-    „bolted” z góry na nitkach zjeżdża mosiężna tabliczka nad lewy róg loży, cztery śruby wskakują z kliknięciem, nitki
-    odjeżdżają; na „above” Jensen podnosi wzrok; na „booth” wznosi kubek w toaście i się uśmiecha."""
+    """PP dojazd: ta sama loża w dzień, SAN JOSE, 2023; Jensen siedzi w swoim miejscu z 1993 z parującym kubkiem; od
+    pierwszej klatki z góry na nitkach zjeżdża mosiężna tabliczka i kołysze się nad lewym rogiem loży; na „bolted” dosiada
+    do ściany, cztery śruby wskakują z kliknięciem, nitki odjeżdżają; na „above” Jensen podnosi wzrok; na „booth” wznosi
+    kubek w toaście i się uśmiecha."""
     t_bo, t_ab, t_bt = (sl("dennys_tabliczka", s_) for s_ in ("bolted", "above", "booth"))
     A.kadr(st, t, T, "PP", na=(520, 390), ruch_="dojazd", seed=119)
     scena(st, w, t, dzien=True, kubki=())
     # tabliczka: zjazd na nitkach, śruby, nitki odjeżdżają w górę
     tx, ty = TABLICZKA
-    zj = A.ruch(A.okno(t, t_bo - 0.7, t_bo), 0.2, 0.1) if hasattr(A, "ruch") else A.gladko(A.okno(t, t_bo - 0.7, t_bo))
-    y = -120 + (ty + 120) * zj
+    # zjeżdża szybko od pierwszej klatki, zawisa nad lożą, na „bolted” dosiada do ściany
+    y = -120 + (ty - 60 + 120) * A.ruch(A.okno(t, 0.05, 0.5), 0.0, 0.06) + 60 * A.gladko(A.okno(t, t_bo - 0.5, t_bo))
+    y += 4 * math.sin(t * 3.1) * (1 - A.okno(t, t_bo - 0.5, t_bo))  # kołysze się na nitkach
     p_t = W.P_DEKO + 0.004
-    if t >= t_bo - 0.7:
+    if t >= 0.05:
         st.put(KL.spr("tabliczka Denny's", tabliczka_mosiezna()), tx, y, p_t, w=TABLICZKA_W, anchor=(0.5, 0.5), shadow=(3, 5, 6, 0.45))
         odjazd = A.gladko(A.okno(t, t_bo + 0.7, t_bo + 1.1))
         if odjazd < 1:

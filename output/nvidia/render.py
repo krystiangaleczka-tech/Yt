@@ -25,8 +25,6 @@ sys.path.insert(0, str(HERE.parent / "pracownia"))
 import dane  # noqa: E402
 import papier  # noqa: E402
 import scena as swiat  # noqa: E402
-import ujecia_a  # noqa: E402
-import ujecia_b  # noqa: E402
 import uklad_nv  # noqa: E402,F401
 import zestaw_nv as Z  # noqa: E402
 from dane import AKTY, HAK, kwestia, okno_kwestii, ujecia  # noqa: E402
@@ -41,8 +39,8 @@ elif os.environ.get("ROZDZIELCZOSC"):
 
 UJ = ujecia()
 KOL = swiat.KOL
-# miejsca szybkiej pracowni (Podręcznik rozdz. 15): jeden plik na miejsce w miejsca/, ujęcia s_<klucz>; ujęcia jeszcze
-# nieprzeniesione grają ze starych ujecia_a/b
+# miejsca szybkiej pracowni (Podręcznik rozdz. 15): jeden plik na miejsce w miejsca/, ujęcia s_<klucz> (od 11.12.2026
+# wszystkie ujęcia filmu; zapowiedzi zap_* odtwarzają klatki innych ujęć)
 MIEJSCA = sorted(p.stem for p in (HERE / "miejsca").glob("*.py") if p.stem != "wspolne")
 _MIEJSCA = [importlib.import_module(m) for m in MIEJSCA]
 
@@ -52,7 +50,7 @@ def _fn(k):
         f = getattr(m, "s_" + k, None)
         if f is not None:
             return f
-    return getattr(ujecia_a, "s_" + k, None) or getattr(ujecia_b, "s_" + k, None)
+    return None
 
 
 FNS = [_fn(k) for k in KOL]

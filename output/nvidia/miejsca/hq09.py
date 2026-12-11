@@ -117,7 +117,7 @@ def _stempel(st, t, t_bierze, t_uderza, kier_x):
 
 
 def _kierownik(st, t, reka, mina):
-    return K.lalka(st, t, "kierownik", "inzynier1", 792, flip=-1, przod=reka, tyl=8, mina=mina)
+    return K.lalka(st, t, "kierownik", "inzynier1", 788, flip=-1, przod=reka, tyl=8, mina=mina)
 
 
 def _pieczatka_rysuj(st, t, szk, t_bierze, leży):

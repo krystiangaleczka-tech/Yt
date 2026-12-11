@@ -190,7 +190,7 @@ def s_dgx_ilya(st, w, t, T):
     cel = (uscisk[0], uscisk[1] + trzes)
     pj = A.siega(cel, t, t_u0 - 0.35, t_u0, t_u1, t_u1 + 0.35, kat0=8, luk=0)
     K.lalka(st, t, "jensen", "jensen", X_JEN, flip=1, przod=pj, tyl=8, mina=[(0.0, "radosc")])
-    ch = A.chod(t, (0.2, 1380), (t_il + 0.3, X_ILYA), krok=6)
+    ch = A.chod(t, (0.0, 1250), (t_il + 0.3, X_ILYA), krok=6)
     pi = A.siega(cel, t, t_u0 - 0.35, t_u0, t_u1, t_u1 + 0.35, kat0=8, luk=0)
     K.lalka(st, t, "ilya", "ilya", flip=-1, przod=pi, tyl=8, mina=[(0.0, "neutral"), (t_il, "radosc")],
             kiwa=4 * A.puls(t, t_be, 0.1, 0.2, 0.2), **ch)

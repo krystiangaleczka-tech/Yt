@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 
 import dane  # noqa: E402
 import render  # noqa: E402
-from ujecia_a import sl  # noqa: E402
+from lektor import sl  # noqa: E402
 
 SR = 44100
 OUT_DIR = HERE / "dzwiek_en"

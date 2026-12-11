@@ -169,7 +169,7 @@ AKTY = [
             ]),
         ]),
     ]),
-    (1, "Three Strangers and a Broken Shape", "Denny's 1993, fatalny pitch w Sequoia, pułapka kwadratów NV1, zwolnienia i 5 milionów z Tokio, emulator IKOS za $1M i RIVA 128.", [
+    (1, "Three Strangers and a Broken Shape", "Denny's 1993, fatalny pitch w Sequoia, pułapka kwadratów NV1, zwolnienia i 5 milionów od Segi, emulator IKOS i RIVA 128.", [
         ("Diner w East San Jose", "Denny's 1993 (Podejście 1: nocna loża)", [
             ("Założenie przy kawie", [
                 ("dennys_trojka", "PŚ", "naj", None,

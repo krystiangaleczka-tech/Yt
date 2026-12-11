@@ -14,14 +14,14 @@ plansz, siatek i wykresów na ciemnym tle: liczby i dokumenty trzymają lalki al
 | florencja12 | Sala warsztatu ECCV, Florencja 2012 | terakota, ochra, kamień | łuki i pilastry, okna łukowe · posadzka kamienna · rzędy krzeseł, sztaluga z tablicą wyników | tablica wyników 15% / 26% | hak_wykres, alex_wygrana |
 | hq12 | Gabinet Jensena, Santa Clara 2012–2013 | czerń, szmaragd, szkło | szklana ściana i czarne panele · beton polerowany · biurko, regał z kartami | wydruk wyników ImageNet, kłódka i klucz CUDA | hak_pytanie, email_ai, dally_cytat |
 | dennys_zewn93 | Denny's przy Berryessa Road, noc 1993 | czerwień, bursztyn neonu, granat nieba | fasada baru z oknami, neon, latarnie · parking · auta z lat 80. | żółty neon baru | hak_most |
-| dennys93 | Loża w Denny's, noc 1993 (i dzień 2023) | czerwony winyl, krem, bursztyn | kafle i pas chromu, okno z neonem · szachownica · loża, stolik, lada ze stołkami | serwetka z nazwą, tabliczka 2023 | dennys_trojka, dennys_nazwa, dennys_wyjscie, dennys_tabliczka |
+| dennys93 | Loża w Denny's, noc 1993 (i dzień 2023) | czerwony winyl, krem, bursztyn | kafle i pas chromu, okno z neonem (2023: słoneczny parking) · szachownica · loża, stolik, lada | serwetka z nazwą; 2023: mosiężna tabliczka THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY | dennys_trojka, dennys_nazwa, dennys_wyjscie, dennys_tabliczka |
 | sequoia93 | Gabinet Dona Valentine'a (z lewej biuro Corrigana w LSI) | mahoń, butelkowa zieleń, mosiądz | boazeria w płyciny, okno na dęby Menlo Park · dywan · biurko, fotel, telefon | telefon z kablem, czek | valentine_tel, valentine_pitch, valentine_grozba |
 | lab95 | Pierwsze laboratorium NVIDII, Sunnyvale 1995 | beż, pomarańcz lat 90., zieleń płytek | panele i tablica korkowa · linoleum · stół roboczy, PC, monitor | karta NV1 z portami padów, model kwadratów, trójkąt DirectX | nv1_porty, nv1_kwadraty, nv1_mlot |
 | sklep | Sklep komputerowy (1995 zwroty, 1997 RIVA 128) | morski błękit, żółć cenówek, beż | regały z pudełkami, plakaty · kafle · lada z kasą | pudełka NV1 (zwroty) i RIVA 128 (sprzedaż) | nv1_polki, riva_premiera |
 | biuro96 | Biuro NVIDII, Santa Clara 1996–1997 | szary granat, korek, zieleń | ścianki boksów, okno na parking · wykładzina · biurka, kartony, emulator | zegar 30 DAYS, taśma z sumatora | zwolnienia_96, ikos_wyscig, riva_przychod, riva_zegar |
 | sega | Sala zarządu Segi (1996 noc, 1999 dzień) | kobalt, biel, jasne drewno | panele i przesuwane ścianki, okno na miasto · parkiet · długi stół | kontrakt NV2, czek $5M, czek $15M | tokio_wejscie, tokio_spowiedz, tokio_ratunek, sega_sprzedaz |
 | likwidacja96 | Hala firmy, która się zamyka, 1996 | rdza, szary, żółte taśmy | blacha falista, okno w stropie · beton · palety, ostatnia szafa | szafa emulatora | ikos_sejf |
-| gielda | Sala maklerów (1999 CRT, 2024 ekrany) | zieleń banknotów, mosiądz, czerń ekranów | tablica notowań, zegary świata · parkiet · biurka z monitorami | notowanie NVDA $12, wachlarz 480 akcji | ipo_dzwon, splity_480 |
+| gielda | Sala maklerów (1999 CRT, 2024 ekrany) | zieleń banknotów, mosiądz, czerń ekranów | tablica notowań (2024: ekran LED), zegary świata, dzwon · parkiet · biurka z monitorami | notowanie NVDA $12; 2024: świadectwo 1 SHARE · $12 i wachlarz 480 akcji, MARKET CAP $3 TRILLION | ipo_dzwon, splity_480 |
 | gracz99 | Pokój gracza, 1999 | fiolet, pomarańcz, błękit ekranu | plakaty gier, okno nocą · wykładzina · biurko z CRT, krzesło | karta GeForce 256 | geforce_gpu |
 | targi99 | Hala targów gier, 1999–2000 | purpura 3dfx, szmaragd NVIDII, złoto | kotary i kratownice · wykładzina targowa · stoiska, podium z tronem | korona Voodoo | dfx_krol, dfx_wyscig, dfx_korona |
 | rpi | Aula uczelni (Rensselaer), 2000s | cegła, kość słoniowa, ciemny dąb | ceglane ściany, okna gotyckie · parkiet · mównica | wielki czek darowizny | priem_odchodzi |
@@ -33,8 +33,13 @@ plansz, siatek i wykresów na ciemnym tle: liczby i dokumenty trzymają lalki al
 | wallstreet08 | Parkiet maklerski w krachu, 2008 | czerwień spadków, granat garniturów | tablica notowań, ekrany · wykładzina · biurka | wydruk 10-Q z odpisem $196M | bump_sec, krach_80 |
 | zarzad08 | Sala zarządu NVIDII, 2008 | ciemne drewno, zgaszona zieleń, deszcz za oknem | panele, okno z deszczem · dywan · długi stół, fotele | zegar 30 DAYS, chip na stole | wallstreet_bunt, samotny_cuda |
 | nips09 | Sala konferencji NIPS, Vancouver 2009 | stalowy błękit, sosna, biel ekranu | ekran projekcji, okna na góry · wykładzina · mównica, rzędy słuchaczy | slajd z kartą graficzną | hinton_cytat |
-| lab16 | Laboratorium sprzętu NVIDII, 2016 | antracyt, złoto DGX, biel | perforowane panele, regały · żywica · stół montażowy | DGX-1 | dgx_budowa |
+| lab16 | Laboratorium sprzętu NVIDII, 2016 | antracyt, złoto DGX, biel | perforowane panele, regały · żywica · stół montażowy, prasa na kolumnach | stos ×250 serwerów zgnieciony w DGX-1 | dgx_budowa |
 | openai16 | Loft OpenAI, San Francisco 2016 | cegła, dąb, zieleń roślin | ceglana ściana, wielkie okna · deski · stoły, tablice | podpisany DGX-1 | dgx_niesie, dgx_ilya, dgx_podpis |
-| tatuaz | Salon tatuażu | czerń, neon róż i turkus, wzory na ścianach | ściana z wzorami tatuaży · szachownica · fotel, lampa | maszynka do tatuażu, logo | tatuaz_100, tatuaz_placz |
+| tatuaz | Salon tatuażu (bez roku, D5) | czerń, neon róż i turkus, bordowa skóra | czarne panele z arkuszami wzorów, neon TATTOO · szachownica · bordowy fotel z boku, lampa na wysięgniku, wózek z tuszami, lada | telefon NVDA $100, kartka i tatuaż „zielone oko”, maszynka | tatuaz_100, tatuaz_placz |
 
 Zapowiedź (zap_1–5) to wycinki z ujęć: nv1_mlot, ikos_sejf, dfx_korona, bump_dym, dgx_niesie (render.WYCINEK).
+
+Warianty tego samego miejsca grają w jednym pliku `output/nvidia/miejsca/<miejsce>.py` (parametr sceny, nie nowy plik):
+autostrada pusta o zmierzchu i pełna nocą (`noc=True`), sega nocą i w dzień, gielda 1999 i 2024 (`rok=2024`), dennys93 nocą
+i w dzień 2023 (`dzien=True`). Decyzje w księdze: D7 (szybka pracownia), D8 (Akt III), D9 (Akt IV). Stan 11.12.2026:
+wszystkie 64 ujęcia grają z plików miejsc; stare `ujecia_a.py`/`ujecia_b.py` usunięte.

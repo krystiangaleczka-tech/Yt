@@ -95,8 +95,9 @@ def scena(st, w, t, dzwoni=0.0):
     W.mebel(st, t, "biurko", "sq_biurko", KL.biurko(600, 200, MAHON, styl="szuflady", uchwyt=MOSIADZ, seed=41), BIURKO_X,
             BIURKO_H, rzad="przod")
     W.na_meblu(st, t, "podkładka", podkladka(), "biurko", 0.5, 8)
-    rot = 4 * math.sin(t * 62) * dzwoni
-    W.na_meblu(st, t, "telefon", KL.telefon(150, 90, (36, 34, 32)), "biurko", FU_TEL, H_TEL, rot=rot)
+    rot = 1.5 * math.sin(t * 62) * dzwoni  # drży głównie w bok: dno zostaje na blacie
+    fu_drg = 0.004 * math.sin(t * 55) * dzwoni
+    W.na_meblu(st, t, "telefon", KL.telefon(150, 90, (36, 34, 32)), "biurko", FU_TEL + fu_drg, H_TEL, rot=rot)
     W.na_meblu(st, t, "lampka", KL.lampka(150, (40, 92, 64)), "biurko", 0.96, 86)
     x, y = K.uk(st, t).powierzchnia("biurko", "blat", 0.96)
     st.put(W.J.glow(), x + 14, y - 50, W.P_PRZOD + 0.01, w=260, anchor=(0.5, 0.5), mode="add", alpha=0.32, shadow=None,

@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 
 import dane  # noqa: E402
 import render  # noqa: E402
-from ujecia_a import sl  # noqa: E402
+from lektor import sl  # noqa: E402
 
 SR = 44100
 OUT_DIR = HERE / "dzwiek_en"
@@ -257,7 +257,8 @@ def generuj():
             _add(buf, _stamp(0.24), a + 0.35, pan=0.2, gain=0.30)
         elif k == "dennys_tabliczka":  # tabliczka zjeżdża na nitkach, cztery śruby klikają, błysk mosiądzu, toast kubkiem
             t_bo, t_bt = sl("dennys_tabliczka", "bolted"), sl("dennys_tabliczka", "booth")
-            _add(buf, _whoosh(0.6, up=False), a + t_bo - 0.7, pan=-0.6, gain=0.14)
+            _add(buf, _whoosh(0.5, up=False), a + 0.05, pan=-0.6, gain=0.16)  # tabliczka zjeżdża od pierwszej klatki
+            _add(buf, _whoosh(0.4, up=False), a + t_bo - 0.5, pan=-0.6, gain=0.08)
             for i_s in range(4):
                 _add(buf, _tick(0.04, 2200 + 140 * i_s), a + t_bo + 0.08 + 0.12 * i_s, pan=-0.6, gain=0.2)
                 _add(buf, _stamp(0.12), a + t_bo + 0.08 + 0.12 * i_s, pan=-0.6, gain=0.08)
@@ -449,6 +450,9 @@ def generuj():
             _add(buf, _paper(0.28, seed=650), a + 1.8, pan=0.35, gain=0.18)
         elif k == "alex_cuda":  # autostrada nocą: pojedyncze przejazdy od „engine”, gęsty szum ruchu od „CUDA”, podmuch na „analysts”
             t_en, t_cu, t_an = sl("alex_cuda", "engine"), sl("alex_cuda", "CUDA"), sl("alex_cuda", "analysts")
+            for p_i in range(10):  # fala lampek pasów od pierwszej klatki
+                _add(buf, _tick(0.03, 1800 + 60 * p_i), a + 0.04 * p_i, pan=-0.6 + 0.12 * p_i, gain=0.05)
+            _add(buf, _whoosh(0.5, up=True), a + 0.0, pan=-0.3, gain=0.1)  # dwa pierwsze auta już w drodze
             for p_i in range(4):
                 _add(buf, _whoosh(0.5, up=True), a + t_en + 0.2 * p_i + 0.4, pan=-0.2 + 0.15 * p_i, gain=0.14)
             _add(buf, _fan(max(0.5, T - t_cu - 0.1), f0=96.0), a + t_cu, pan=0.0, gain=0.12)
@@ -493,6 +497,9 @@ def generuj():
             _add(buf, _chime((523.25, 783.99, 1046.5, 1318.5), 1.4), a + t_co + 0.4, gain=0.28)
         elif k == "tatuaz_100":  # licznik NVDA tyka w górę, dzwonek na $100, kartka ze wzorem, rękaw, kroki, próba maszynki
             t_st, t_hu, t_lo, t_ta = (sl("tatuaz_100", s_) for s_ in ("stock", "hundred", "logo", "tattooed"))
+            for t_n in (0.04, 0.2, 0.34):  # neon TATTOO zapala się z mrugnięciami
+                _add(buf, _tick(0.04, 180.0), a + t_n, pan=-0.1, gain=0.16)
+            _add(buf, _fan(1.2, 120.0), a + 0.34, pan=-0.1, gain=0.05)
             n_t = int((t_hu - t_st + 0.2) / 0.08)
             for i_t in range(n_t):
                 _add(buf, _tick(0.03, 1300 + 900 * i_t / max(1, n_t)), a + t_st - 0.2 + 0.08 * i_t, pan=0.4, gain=0.07)
@@ -505,6 +512,7 @@ def generuj():
             _add(buf, _buzz_tattoo(0.5), a + t_ta + 2.1, pan=-0.3, gain=0.14)
         elif k == "tatuaz_placz":  # maszynka brzęczy, igła na „hit”, płacz: szarpnięcie i kapanie łez, kroki dzieci, okrzyk
             t_hi, t_cr, t_ki, t_co = (sl("tatuaz_placz", s_) for s_ in ("hit", "cried", "kids", "control"))
+            _add(buf, _whoosh(0.35, up=True), a, pan=0.0, gain=0.12)  # szarpnięcie kamery do zbliżenia
             _add(buf, _buzz_tattoo(t_ki + 0.2), a, pan=-0.25, gain=0.16)
             _add(buf, _spark(0.2, seed=723), a + t_hi, pan=-0.1, gain=0.12)
             _add(buf, _boom(0.35, 120, 50), a + t_cr, pan=0.0, gain=0.24)

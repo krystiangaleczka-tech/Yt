@@ -282,8 +282,8 @@ def s_alex_cuda(st, w, t, T):
     napis CUDA TOLL rozbłyska; na „analysts hated” podmuch aut porywa wbitą w ziemię tabliczkę KILL CUDA! z kadru."""
     t_en, t_cu, t_ha = sl("alex_cuda", "engine"), sl("alex_cuda", "CUDA"), sl("alex_cuda", "analysts")
     A.kadr(st, t, T, "D", na=(950, 560), ruch_="dojazd", seed=111, wstrzas=[(t_ha + 0.1, 5)])
-    scena(st, w, t, noc=True, pasy=[1.0] * 10)
-    for t_wj, pas in _auta(t, t_en):
+    scena(st, w, t, noc=True, pasy=[A.gladko(A.okno(t, 0.04 * i, 0.04 * i + 0.12)) for i in range(10)])  # fala lampek od 1. klatki
+    for t_wj, pas in [(-0.35, 4), (0.05, 6)] + _auta(t, t_en):
         auto_na_pasie(st, t, t_wj, pas)
     jar = A.gladko(A.okno(t, t_cu, t_cu + 0.3))
     if jar > 0:

@@ -4,7 +4,6 @@ najdłuższy ciąg tej samej dekoracji ≤ 30 s).
   python3 -I kontrola_scenografii.py [--okno 120] [--min 4]
 """
 import ast
-import re
 import sys
 from pathlib import Path
 
@@ -12,25 +11,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 from dane import ujecia  # noqa: E402
 
-WARIANTY = ("dzien", "swit", "czerwien", "topnieje", "napis_tab")
-
-
 def dekoracje_ujec():
-    src = (HERE / "scena.py").read_text(encoding="utf-8")
-    sety = set(re.findall(r"^def (sc_[a-z_0-9]+)\(", src, re.M))
     out = {}
-    for f in ("ujecia_a.py", "ujecia_b.py"):
-        for n in ast.parse((HERE / f).read_text(encoding="utf-8")).body:
-            if not isinstance(n, ast.FunctionDef):
-                continue
-            calls = []
-            for c in ast.walk(n):
-                if isinstance(c, ast.Call):
-                    nm = c.func.id if isinstance(c.func, ast.Name) else getattr(c.func, "attr", "")
-                    if nm in sety:
-                        war = {k.arg: ast.unparse(k.value) for k in c.keywords if k.arg in WARIANTY}
-                        calls.append(nm + (str(war) if war else ""))
-            out[n.name] = list(dict.fromkeys(calls))
     # Szybka pracownia: jedno miejsce = jeden plik miejsca/<miejsce>.py; jego ujęcia (s_*) mają tę dekorację
     for f in sorted((HERE / "miejsca").glob("*.py")):
         if f.stem == "wspolne":

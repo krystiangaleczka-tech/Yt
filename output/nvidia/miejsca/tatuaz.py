@@ -1,7 +1,7 @@
 """Miejsce: salon tatuażu (PLAN_MIEJSC: tatuaz). Bez roku na ekranie (D5: data tatuażu niepewna w źródłach).
 
 Paleta: czerń ścian, róż i turkus neonów, chrom, czarno-biała szachownica. Ciemne panele ze wzorami tatuaży („flash”)
-na papierze, różowy neon TATTOO, turkusowa neonowa błyskawica, lampa na wysięgniku nad czarnym skórzanym fotelem,
+na papierze, różowy neon TATTOO, turkusowa neonowa błyskawica, lampa na wysięgniku nad bordowym skórzanym fotelem (z boku),
 wózek z tuszami, lada z prawej (na niej odkłada telefon Jensen).
 Ujęcia: tatuaz_100 (PP: obietnica, NVDA $100, wzór logo, rękaw), tatuaz_placz (Z: igła, łzy, dorosłe dzieci).
 """
@@ -224,7 +224,14 @@ def fotel(st, t, siedzi=0.0):
 
 
 # ---------- dekoracja ----------
-def scena(st, w, t, siedzi=0.0, swiatlo_lampy=1.0):
+def neon_zapala(t):
+    """Neon TATTOO zapala się z dwoma mrugnięciami w pierwszych 0,5 s ujęcia (0 — zgaszony, 1 — świeci)."""
+    if t >= 0.5:
+        return 1.0
+    return 1.0 if (0.04 <= t < 0.12 or 0.2 <= t < 0.26 or t >= 0.34) else 0.0
+
+
+def scena(st, w, t, siedzi=0.0, swiatlo_lampy=1.0, neon=1.0):
     """Salon: czarne panele, flash na ścianach, neony, lampa na wysięgniku, wózek z tuszami, fotel, lada."""
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "szachownica", (232, 228, 220), (34, 32, 38), seed=2321))
@@ -234,11 +241,13 @@ def scena(st, w, t, siedzi=0.0, swiatlo_lampy=1.0):
     for i, ((x, y, r), mot) in enumerate(plansze):
         W.deko(st, f"flash {i}", flash(mot, seed=2331 + i), x, y, h=150, rot=r)
     migot = 0.9 + 0.1 * math.sin(t * 13.0) * math.sin(t * 3.1)
-    W.deko(st, "neon TATTOO", neon_napis(), 560, 70, w=300, rim=0, cien=(2, 6, 6, 0.5))
-    st.put(W.J.glow(), 560, 113, W.P_DEKO + 0.006, w=620, anchor=(0.5, 0.5), mode="add", alpha=0.42 * migot, shadow=None,
+    W.deko(st, "neon TATTOO", neon_napis() if neon >= 1 else neon_napis(kolor=(110, 50, 84)), 560, 70, w=300, rim=0,
+           cien=(2, 6, 6, 0.5))  # zgaszony: ciemne rurki
+    st.put(W.J.glow(), 560, 113, W.P_DEKO + 0.006, w=620, anchor=(0.5, 0.5), mode="add", alpha=(0.06 + 0.36 * neon) * migot, shadow=None,
            tint=(1.0, 0.42, 0.72))
     W.deko(st, "neon błyskawica", neon_blyskawica(), 1214, 410, h=130, rim=0, cien=None)
-    st.put(W.J.glow(), 1214, 475, W.P_DEKO + 0.006, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.36, shadow=None, tint=(0.3, 1.0, 0.94))
+    st.put(W.J.glow(), 1214, 475, W.P_DEKO + 0.006, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.08 + 0.28 * neon, shadow=None,
+           tint=(0.3, 1.0, 0.94))
     W.deko(st, "lampa na wysięgniku", lampa_wysiegnik(), 700, 250, w=200, cien=(2, 6, 6, 0.4))
     if swiatlo_lampy > 0:
         st.put(W.J.glow(), 640, 440, W.P_DEKO + 0.007, w=520, anchor=(0.5, 0.5), mode="add", alpha=0.3 * swiatlo_lampy, shadow=None,
@@ -300,7 +309,7 @@ def s_tatuaz_100(st, w, t, T):
     t_rek = t_ta + 0.35  # podwija rękaw (zamiana stroju, gdy dłoń przechodzi po przedramieniu)
     t_id0, t_id1 = t_ta + 0.9, t_ta + 1.8  # idzie do fotela
     t_sia = t_id1 + 0.05
-    scena(st, w, t, siedzi=A.gladko(A.okno(t, t_sia + 0.15, t_sia + 0.5)))
+    scena(st, w, t, siedzi=A.gladko(A.okno(t, t_sia + 0.15, t_sia + 0.5)), neon=neon_zapala(t))
     key = "jensen_rekaw" if t >= t_rek else "jensen"
     przed = lambda s: (s["bark_przod"][0] + 56 * s["flip"], s["bark_przod"][1] + 30)  # noqa: E731
     if t < t_odl0:
@@ -389,7 +398,7 @@ def s_tatuaz_100(st, w, t, T):
         maszynka_na_wozku(st, t)
     elif tat is not None:
         W.w_dloni(st, t, "maszynka", maszynka(), tat, (0.5, 0.2), 40, rot=-60, napis=False)
-    W.swiatlo(st, w, t, dim=0.92, extra=(1.04, 0.96, 1.04))
+    W.swiatlo(st, w, t, dim=0.7 + 0.22 * neon_zapala(t), extra=(1.04, 0.96, 1.04))
 
 
 def s_tatuaz_placz(st, w, t, T):
@@ -397,7 +406,8 @@ def s_tatuaz_placz(st, w, t, T):
     dotyka przedramienia, tatuaż rośnie; na „cried” usta O, fontanny łez, kamera szarpie; na „kids” z prawej wchodzą
     dorosłe dzieci; na „control” unoszą dłonie, okrzyk CALM DOWN, DAD!"""
     t_hi, t_cr, t_ki, t_co = (sl("tatuaz_placz", s) for s in ("hit", "cried", "kids", "control"))
-    A.kadr(st, t, T, "Z", na=(660, 460), ruch_="dojazd", seed=117, wstrzas=[(t_cr, 9.0), (t_cr + 0.5, 5.0)])
+    A.kadr(st, t, T, "PS", na=(660, 430), do=(660, 460), typ_do="Z", ruch_="przejazd", od=0.0, przez=0.45, seed=117,
+           wstrzas=[(t_cr, 9.0), (t_cr + 0.5, 5.0)])
     scena(st, w, t, siedzi=1.0)
     kartka_na_wozku(st, t)
     telefon_na_ladzie(st, t)
