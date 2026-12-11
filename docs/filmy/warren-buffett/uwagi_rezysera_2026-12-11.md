@@ -8,4 +8,4 @@
 
 Wytyczne: 1.29 — „Elementy arkusza nie nachodzą na siebie”, „Otwór wygląda jak to samo okno obok”; wiersz w „Skąd te zasady”.
 
-Kontrole po zmianach: wpisane w dzienniku pracy (commit z tymi uwagami).
+Kontrole po zmianach (11.12): ruch 0 błędów w 9 ujęciach z domem (b_dom także po rozjaśnieniu pokoju); układ 0 błędów (b_pytanie, dom_b, cena_znasz, zostal, b_koniec, obraczki; cały film 68 ujęć, 0); krawędzie (`kontrola_ujec`) OK w 9 ujęciach; ciągłość całego filmu 0 błędów.
