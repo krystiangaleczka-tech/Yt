@@ -295,8 +295,9 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
   kanału (3 słowa): brak; powtórzone w filmie (zamierzone wywołania albo do przepisania): „an insurance company” (geico_drzwi, mlyn_traci),
   „a hundred dollars” (carnegie, sto_dolarow), „he started buying” (berkshire, cola88), „at ninety five” (naprzeciwko,
   przekazanie)
-- Lektor (klon, Whisper): […] · dźwięk: rodzaj do ustalenia z reżyserem (propozycja: Ameryka lat 30.–60., ragtime i jazz,
-  stukot krosien, ticker giełdowy) → próbka do zgody: […]
+- Lektor (klon, Whisper): […] · dźwięk: synteza w kodzie (reżyser 11.12.2026: „Czy nagrałeś już dźwięki i muzykę? Jeśli nie,
+  to zrób to.”, wybór „Synteza w kodzie”; ragtime, blues, folk, walc, ticker, krosna — `DZWIEK.md`) → próbka do zgody:
+  wysłana 11.12.2026 (`probka_dzwieku.py`), zgoda: […]
 - `kontrola_filmu.py warren-buffett --studio --podglad`: […] błędów ([data]) · Gotowość filmu: […]
 - Tury markerów: […] · render końcowy (reżyser): […]
 - `PUBLIKACJA.md`: tytuł, opis z rozdziałami, napisy EN i PL, przypięty komentarz, Shortsy: […]
