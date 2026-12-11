@@ -88,10 +88,9 @@ kwestii, kolejność i długości ujęć się nie zmieniły.
 
 ## Otwarte
 
-1. **Okno w arkuszu domu — pytanie do reżysera.** W arkuszu domu (`zestaw_wb.dom_wb`) okno parteru z prawej
-   (`DOM_WB_OKNO`, to, w którym stoi Warren) zachodzi na trzecie okno piętra. Widać to w zwiastunie, prologu, akcie 1,
-   `najbogatszy_b`, `zostal`, a najbardziej w planie okna w `b_koniec` i w `obraczki`. Arkusza nie ruszałem, bo
-   zmienia wszystkie ujęcia z domem — czekam na decyzję. W `b_koniec` tylko mój śnieg na parapecie górnego okna jest
-   przycięty, żeby nie przecinał okna z lampą.
+1. **Okno w arkuszu domu — zrobione 11.12 (uwagi reżysera).** Okno z Warrenem (`DOM_WB_OKNO`) jest teraz trzecim
+   oknem piętra, nic na nic nie zachodzi. Rama i krzyż mają ten sam papier i kolor co okna obok (łata ściany
+   `okno_dom_wb`, bez jasnego rąbka), a w pokoju w `b_dom` mocniej widać, że się świeci. Szczegóły:
+   `uwagi_rezysera_2026-12-11.md`.
 2. Dźwięk aktu (efekty na zdarzeniach) — jeszcze nie ma.
 3. Recenzje aktów 1–4 oraz wpisy do dziennika trzeba przenieść do Studio, kiedy będzie dostępne.

@@ -2790,7 +2790,7 @@ KAM_ZO = (700, 300, 1.7, P_DOM)  # plan pełny domu: drzwi z wycieraczką, okna,
 ZO_W_H = 78  # Warren w drzwiach domu (jak w „b_pytanie”)
 ZO_MAG_H = 34
 ZO_FAJERWERKI = ((0.0, 772, 146, (1.0, 0.42, 0.36)), (0.18, 636, 128, (1.0, 0.86, 0.4)), (0.36, 712, 168, (0.5, 0.95, 0.6)))  # (od gagu, x, y, barwa)
-ZO_OKNA = ((140, 200, 240, 300), (290, 200, 390, 300), (440, 200, 540, 300), (140, 380, 240, 480), J.DOM_WB_OKNO, (640, 330, 720, 470))
+ZO_OKNA = tuple(o for o in J.DOM_WB_OKNA if o != J.DOM_WB_OKNO) + (J.DOM_WB_OKNO,)  # okno z telewizorem gaśnie ostatnie
 ZO_CIEMNA_SZYBA = (34, 38, 60)
 
 
@@ -3579,12 +3579,14 @@ def bk_sc(st, t, w, lampa=0.0, latarnie=1.0):
     cx = (ox0 + ox1) / 2
     plama(st, ox0 - 4, oy0 - 4, ox1 + 4, oy1 + 4, P_DOM - 0.006, (70, 52, 40))
     swiatlo_ = lerp(0.3, 1.0, lampa)
-    st.put(J.wnetrze_dom_wb(True), cx, oy1 + 4, P_DOM - 0.005, w=(ox1 - ox0) * 1.3, anchor=(0.5, 1.0), shadow=None,
+    st.put(J.wnetrze_dom_wb(True), cx, oy1 + 4, P_DOM - 0.005, w=max((ox1 - ox0) * 1.3, (oy1 - oy0 + 10) * 300 / 240), anchor=(0.5, 1.0),
+           shadow=None,
            tint=(swiatlo_ * 0.9, swiatlo_ * 0.86, lerp(0.42, 0.8, lampa)))
     if lampa > 0:  # lampa w pokoju: ciepłe światło za szybą
         st.put(J.glow(), cx + 16, oy0 + 10, P_DOM - 0.004, w=170, anchor=(0.5, 0.5), mode="add", alpha=0.55 * lampa, shadow=None,
                tint=(1.0, 0.8, 0.5))
     st.put(J.dom_wb(False, True), x, y, P_DOM, w=wd, anchor=(0.5, 1.0), tint=BK_TN, shadow=(4, 6, 8, 0.3))
+    st.put(J.okno_dom_wb(False), x, y, P_DOM, w=wd, anchor=(0.5, 1.0), tint=BK_TN, shadow=None, z=1)  # rama z krzyżem jak w oknach obok
     st.put(J.szyba_dom_wb(lampa > 0.5), x, y, P_DOM + 0.001, w=wd, anchor=(0.5, 1.0), shadow=None, tint=BK_TN if lampa < 0.5 else None)
     st.put(J.snieg_dom_wb(), x, y, P_DOM + 0.0015, w=wd, anchor=(0.5, 1.0), tint=BK_SNIEG, shadow=None)
     dx0, dy0, dx1, dy1 = dom_drzwi()
@@ -3639,8 +3641,8 @@ def bk_tabliczka(st, t, t0):
                        h=6 + 3 * j, anchor=(0.5, 0.5), tint=(0.9, 0.92, 1.0), alpha=1 - g, shadow=None)
 
 
-BK_W_DLON = -10  # siedząc ma oczy pod poprzeczką ramy okna; dłoń Warrena na parapecie: x względem środka okna (lewa szyba, obok obrączek)
-BK_OBRACZKI = (-25, -18)  # obrączki na parapecie: x względem środka okna
+BK_W_DLON = -7  # siedząc ma oczy pod poprzeczką ramy okna; dłoń Warrena na parapecie: x względem środka okna (lewa szyba, obok obrączek)
+BK_OBRACZKI = (-21, -14)  # obrączki na parapecie: x względem środka okna (lewa szyba, okno ma pół szerokości 27,6)
 
 
 def bk_warren(st, t, t0):

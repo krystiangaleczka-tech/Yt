@@ -14,7 +14,7 @@ Błędów: 0. Uwag: 2.
 | 16 | b_dom | 74 | 6 | 7 | 13 | 0.42 | OK |
 | 17 | b_sniadanie | 40 | 16 | 18 | 25 | 0.25 | OK |
 | 18 | b_pytanie | 46 | 9 | 46 | 0 | 0.17 | OK |
-| 19 | b_why | 25 | 27 | 38 | 10 | 0.08 | OK |
+| 19 | b_why | 25 | 26 | 38 | 10 | 0.08 | OK |
 | 20 | cola | 35 | 36 | 8 | 22 | 0.33 | OK |
 | 21 | cola_butelki | 17 | 30 | 27 | 27 | 0.25 | OK |
 | 22 | akcje | 56 | 8 | 30 | 6 | 0.17 | OK |
@@ -73,12 +73,12 @@ Błędów: 0. Uwag: 2.
 | 75 | rozdaje_b | 41 | 5 | 2 | 51 | 0.08 | OK |
 | 76 | jeden_procent | 22 | 64 | 1 | 13 | 0.08 | OK |
 | 77 | najbogatszy_b | 50 | 3 | 47 | 0 | 0.33 | OK |
-| 78 | zostal | 72 | 1 | 23 | 3 | 0.33 | OK |
+| 78 | zostal | 78 | 1 | 18 | 3 | 0.25 | OK |
 | 79 | krzeslo | 74 | 26 | 0 | 0 | 0.08 | OK |
 | 80 | architekt | 69 | 26 | 5 | 0 | 0.08 | OK |
 | 81 | przekazanie | 29 | 15 | 41 | 14 | 0.08 | OK |
 | 82 | smierc | 62 | 1 | 1 | 35 | 0.08 | OK |
 | 83 | kula | 45 | 16 | 33 | 6 | 0.08 | OK |
 | 84 | zbocze | 9 | 10 | 36 | 46 | 0.42 | **uwaga:** ostatnia ćwiartka 5.3× pierwszej |
-| 85 | b_koniec | 69 | 11 | 13 | 8 | 0.08 | OK |
-| 86 | obraczki | 68 | 2 | 3 | 26 | 0.08 | OK |
+| 85 | b_koniec | 70 | 11 | 11 | 8 | 0.08 | OK |
+| 86 | obraczki | 72 | 2 | 4 | 23 | 0.08 | OK |

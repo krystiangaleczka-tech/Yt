@@ -652,6 +652,18 @@ Clyde przy Bonnie i W.D. trzyma ją pod ramię, a nie stoi metr dalej (marker 24
   **Drzwi też nie mają szpar**: skrzydło jest co najmniej tak szerokie jak otwór, zamknięte przykrywa go w całości,
   a otwarte obraca się na zawiasie aż na ścianę — między skrzydłem a framugą nie prześwituje noc (reżyser 3.12,
   „Joulupukki”, trzy markery: „są szpary wokół drzwi, ma ich nie być”, „poszerz drzwi, żeby nie było tej szpary”).
+- **Elementy arkusza nie nachodzą na siebie.** Okno, drzwi albo szyld, które dokładasz do gotowego arkusza (np. okno
+  z otworem na lalkę), leżą dokładnie na jednym z jego elementów albo obok wszystkich — przed użyciem porównaj prostokąty
+  ze wszystkimi elementami arkusza. Okno Warrena wisiało między piętrami domu i zachodziło do połowy na okno piętra (reżyser
+  11.12, „Warren Buffett”: „nie może być coś takiego, że nachodzi okno na okno”); teraz jest tym oknem.
+- **Otwór wygląda jak to samo okno obok.** W oknie z otworem wycina się tylko szybki: rama i krzyż zostają tym samym
+  papierem i w tym samym świetle (`tint`) co ramy sąsiednich okien, a brzeg otworu nie świeci. Jasny rąbek robi silnik:
+  wycinek trzyma alfę wymnożoną w obrazie RGBA, a Pillow przy skalowaniu RGBA mnoży kolor przez alfę drugi raz, więc każdy
+  półprzezroczysty brzeg dostaje pełny kolor. Na zewnętrznym obrysie wycinka czyta się to jak krawędź papieru, w otworze
+  okna jako podświetlona rama. Dlatego otwór wycina się większym prostokątem, a ramę z krzyżem kładzie łata tej samej
+  ściany z mipmapami w trybie RGBa, bez cienia, na tym samym planie z `z=1` (`zestaw_wb.okno_dom_wb`, `_bez_rabka`).
+  Wcześniej krzyż był osobnym wycinkiem na wierzchu, bez nocnego przyciemnienia (reżyser 11.12: „ono ma być tak jak te
+  ramy obok […], a nie, że ona jest też podświetlona i ma inny kolor”).
 - **Kostium z jednego kawałka.** Strój, który zakłada się na lalkę (suknia ślubna, płaszcz), to jeden wycinek od linii
   ramion do dołu, przed tułowiem i za przednią ręką, z pochyleniem lalki — nie dzwon doklejony od pasa do sukienki z arkusza
   lalki (reżyser 24.11: „suknia ma być w jednej całości, a nie w dwóch częściach”).
@@ -1266,6 +1278,7 @@ i błędy znalezione w kontroli.
 | Miniaturki Joulupukki (4.12, reżyser i ocena z rozmowy) | postacie za małe, „szczególnie ta z Mikołajem”; biały kubek ginął na białym futrze kozła; „MULLED WINE?!” bez napięcia; C z trzema napisami naraz; B bez reniferów, zaprzęg ma jechać w lewo; czerwień ginęła w różowym zachodzie i na czerwonych saniach; tabliczka zasłaniała Mikołaja | 5.7 |
 | Analiza wklejona przez reżysera (8.12, ocena całych filmów) | zapowiedź z 10 migawek po 0,4–0,7 s nieczytelna na telefonie; cięcia planu ukryte w ujęciu (do 4 w jednym) i za dużo akcji naraz; ten sam pokój przez 30–40 s; jasny dym i para na jasnym oknie; puste przebitki i martwe przejścia; wejście po cięciu nie z tej strony, w którą postać wyszła | 1.2, 1.9, 1.26, 1.35; Podręcznik → Rytm, „Tempo i obraz długiego filmu” |
 | Uwagi do rigu od reżysera (10.12, po filmie o Buffecie) | lalki jak zamrożone figury, jedna mina, sztywne przesunięcia; muzyka i efekty syntetyzowane w kodzie; szyldy ucinane krawędzią i banery na twarzach postaci | 1.36, 1.37; Podręcznik → Animacja kodem „Rig od następnego filmu”, Dźwięk, Lektor |
+| Warren Buffett, dom w Omaha: b_dom, b_koniec, obraczki (11.12, reżyser) | okno z Warrenem zachodziło do połowy na trzecie okno piętra („nie może być coś takiego, że nachodzi okno na okno”); jego rama i krzyż świeciły jaśniej i miały inny kolor niż ramy obok (osobny wycinek bez nocnego przyciemnienia, jasny rąbek na brzegu otworu); w pokoju za oknem za słabo było widać, że się świeci | 1.29 (elementy arkusza nie nachodzą na siebie, otwór wygląda jak okna obok) |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

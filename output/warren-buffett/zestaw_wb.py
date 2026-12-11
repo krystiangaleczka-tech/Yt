@@ -6416,48 +6416,106 @@ def rezydencja(v=0):
     return Sprite(stack_d(w, h, parts, seed=761 + v), f"rezydencja-{v}", rim=2, clean=False, crop=False)
 
 
-DOM_WB_OKNO = (500, 250, 620, 350)  # okno parteru po prawej w arkuszu domu (x0, y0, x1, y1): zdjęcie, Warren w oknie
+# Okno, w którym stoi Warren (x0, y0, x1, y1 w arkuszu domu): trzecie okno piętra. Reżyser 11.12.2026 (b_koniec): „nie może
+# być coś takiego, że nachodzi okno na okno” — dawne (500, 250, 620, 350) wisiało między piętrami i zachodziło do połowy na
+# to okno; teraz jest nim (Wytyczne 1.29: elementy arkusza nie nachodzą na siebie).
+DOM_WB_OKNO = (440, 200, 540, 300)
+DOM_WB_OKNA = ((140, 200, 240, 300), (290, 200, 390, 300), DOM_WB_OKNO, (140, 380, 240, 480), (640, 330, 720, 470))  # wszystkie okna
 DOM_WB_DRZWI = (330, 360, 410, 520)
 
 
 @lru_cache(None)
-def dom_wb(noc=False, otwor=False):
-    """Skromny dom w Omaha (760 × 560): jasny tynk, ciemny dach czterospadowy, komin, oszklony ganek po prawej, białe okna,
-    drzwi z lampką. Okno DOM_WB_OKNO, drzwi DOM_WB_DRZWI."""
+def _dom_wb_arkusz(noc):
+    """Arkusz domu dom_wb bez wycięć (760 × 560) i jego kawałki: (obraz, parts, indeks ramy okna DOM_WB_OKNO w parts)."""
     w, h = 760, 560
     c = (214, 204, 186)
     szyba = (250, 214, 132) if noc else (176, 196, 206)
     parts = [(rect(80, 150, 620, 520), c, dict(edge=2, shade=0.12)), (poly([(40, 160), (190, 40), (510, 40), (660, 160)]), (84, 74, 70), dict(edge=2)),
              (rect(470, 0, 520, 80), (150, 96, 76), dict(edge=2)), (rect(620, 290, 740, 520), _shade(c, 0.95), dict(edge=2)),
              (poly([(610, 300), (680, 250), (750, 300)]), (84, 74, 70), dict(edge=2)), (rect(80, 510, 740, 532), _shade(c, 0.8))]
-    for x0, y0, x1, y1 in ((140, 200, 240, 300), (290, 200, 390, 300), (440, 200, 540, 300), (140, 380, 240, 480), DOM_WB_OKNO, (640, 330, 720, 470)):
+    i_okno = 0
+    for x0, y0, x1, y1 in DOM_WB_OKNA:
+        if (x0, y0, x1, y1) == DOM_WB_OKNO:
+            i_okno = len(parts)  # kawałki tego okna: rama, szyba, słupek, poprzeczka
         parts += [(rect(x0 - 8, y0 - 8, x1 + 8, y1 + 8), (244, 242, 236)), (rect(x0, y0, x1, y1), szyba),
                   (rect((x0 + x1) / 2 - 3, y0, (x0 + x1) / 2 + 3, y1), (244, 242, 236)), (rect(x0, (y0 + y1) / 2 - 3, x1, (y0 + y1) / 2 + 3), (244, 242, 236))]
     x0, y0, x1, y1 = DOM_WB_DRZWI
     parts += [(rect(x0 - 10, y0 - 10, x1 + 10, y1), (244, 242, 236)), (rect(x0, y0, x1, y1), (92, 60, 48), dict(edge=2)), (ell(x1 - 14, 440, 5, 5), GOLD),
               (rect(x1 + 16, y0 + 10, x1 + 32, y0 + 34), (250, 220, 150) if noc else (200, 190, 170)), (rect(300, 520, 440, 540), (180, 176, 170))]
-    im = stack_d(w, h, parts, seed=770 + noc)
-    if otwor:  # okno DOM_WB_OKNO wycięte: za nim wnętrze i lalka (szybę z krzyżem ramy kładzie szyba_dom_wb)
+    return stack_d(w, h, parts, seed=770 + noc), parts, i_okno
+
+
+DOM_WB_LATA = 24  # okno_dom_wb: łata ściany wokół okna DOM_WB_OKNO (px arkusza); otwór w dom_wb jest o połowę mniejszy
+
+
+@lru_cache(None)
+def dom_wb(noc=False, otwor=False):
+    """Skromny dom w Omaha (760 × 560): jasny tynk, ciemny dach czterospadowy, komin, oszklony ganek po prawej, białe okna,
+    drzwi z lampką. Okno DOM_WB_OKNO, drzwi DOM_WB_DRZWI.
+    otwor — okno DOM_WB_OKNO z ramą wycięte prostokątem; ramę z krzyżem kładzie na nim okno_dom_wb (ta sama kotwica, ten sam
+    plan, z=1), za szybkami wnętrze i lalka."""
+    im, _, _ = _dom_wb_arkusz(noc)
+    if otwor:
+        im = im.copy()
         a = np.asarray(im.getchannel("A")).copy()
         x0, y0, x1, y1 = DOM_WB_OKNO
-        a[y0:y1, x0:x1] = 0
+        m = DOM_WB_LATA // 2
+        a[y0 - m:y1 + m, x0 - m:x1 + m] = 0
         im.putalpha(Image.fromarray(a))
     return Sprite(im, f"dom-wb-{noc}-{otwor}", rim=2, clean=False, crop=False)
 
 
 @lru_cache(None)
+def okno_dom_wb(noc=False):
+    """Okno DOM_WB_OKNO z ramą i krzyżem do domu z otworem (dom_wb otwor=True): łata ściany ±DOM_WB_LATA wokół okna, ten sam
+    papier co arkusz, z wyciętymi tylko czterema szybkami — rama i krzyż wyglądają jak w oknach obok. Kłaść tą samą kotwicą co
+    dom, na P_DOM z z=1, z tym samym tint, bez cienia.
+    Reżyser 11.12.2026 (b_dom): „ono ma być tak jak te ramy obok […], a nie, że ona jest też podświetlona i ma inny kolor” —
+    krzyż był osobnym wycinkiem na wierzchu, bez nocnego przyciemnienia, a brzeg otworu miał jasny rąbek (_bez_rabka)."""
+    im, parts, i = _dom_wb_arkusz(noc)
+    w, h = im.size
+
+    def maska(j):  # kształt j-tego kawałka arkusza (ten sam los co w stack: seed + j·7)
+        a_ = np.asarray(piece(w, h, parts[j][0], parts[j][1], seed=770 + noc + j * 7).getchannel("A")).astype(np.float32) / 255
+        return np.clip((a_ - 0.35) / 0.3, 0, 1)
+
+    szybki = maska(i + 1) * (1 - np.maximum(maska(i + 2), maska(i + 3)))  # szyba bez krzyża ramy
+    x0, y0, x1, y1 = DOM_WB_OKNO
+    m = DOM_WB_LATA
+    lata = np.zeros((h, w), np.float32)
+    lata[y0 - m:y1 + m, x0 - m:x1 + m] = 1
+    a = np.asarray(im.getchannel("A")).astype(np.float32) * lata * (1 - szybki)
+    im = im.copy()
+    im.putalpha(Image.fromarray(a.astype(np.uint8)))
+    return _bez_rabka(Sprite(im, f"okno-dom-wb-{noc}", rim=0, clean=False, crop=False))
+
+
+def _bez_rabka(spr):
+    """Mipmapy wycinka w trybie RGBa (alfa wymnożona). Sprite trzyma alfę wymnożoną w obrazie RGBA, a Pillow przy skalowaniu
+    RGBA mnoży kolor przez alfę drugi raz — półprzezroczysty brzeg dostaje pełny kolor i świeci jasnym rąbkiem. W trybie RGBa
+    Pillow skaluje wprost. Tylko dla wycinków kładzionych bez cienia (cień silnika czyta kanał „A”)."""
+    m = Image.frombytes("RGBa", spr.mips[0].size, spr.mips[0].tobytes())
+    spr.mips = [m]
+    while min(spr.mips[-1].size) > 40:
+        spr.mips.append(spr.mips[-1].reduce(2))
+    return spr
+
+
+@lru_cache(None)
 def szyba_dom_wb(noc=False):
-    """Szyba okna DOM_WB_OKNO z krzyżem ramy (arkusz domu 760 × 560): półprzezroczyste szkło z odblaskiem."""
+    """Szyba okna DOM_WB_OKNO (arkusz domu 760 × 560): półprzezroczyste szkło z odblaskiem w czterech szybkach. Bez krzyża
+    i bez jasnej krawędzi — krzyż ramy jest częścią ściany dom_wb, jak w oknach obok (reżyser 11.12.2026)."""
     w, h = 760, 560
     x0, y0, x1, y1 = DOM_WB_OKNO
     parts = [(rect(x0, y0, x1, y1), (250, 214, 132) if noc else (190, 210, 220), dict(kind="gladki", edge=0)),
              (_band((x0 + 14, y1 - 10), (x0 + 44, y0 + 10), 8), (250, 252, 252))]
     szklo = stack(w, h, parts, seed=773)
     a = np.asarray(szklo.getchannel("A")).astype(np.float32) * 0.22
+    mx, my = round((x0 + x1) / 2), round((y0 + y1) / 2)
+    a[:, mx - 6:mx + 6] = 0  # szkło nie wchodzi na krzyż ramy (ten ma ±3 px i postrzępiony brzeg)
+    a[my - 6:my + 6, :] = 0
     szklo.putalpha(Image.fromarray(a.astype(np.uint8)))
-    rama = stack(w, h, [(rect((x0 + x1) / 2 - 3, y0, (x0 + x1) / 2 + 3, y1), (244, 242, 236)),
-                        (rect(x0, (y0 + y1) / 2 - 3, x1, (y0 + y1) / 2 + 3), (244, 242, 236))], seed=774)
-    return Sprite(Image.alpha_composite(szklo, rama), f"szyba-dom-{noc}", rim=1, clean=False, crop=False)
+    return _bez_rabka(Sprite(szklo, f"szyba-dom-{noc}", rim=0, clean=False, crop=False))
 
 
 @lru_cache(None)
@@ -12762,9 +12820,8 @@ def snieg_dom_wb():
     parts = [(poly([(36, 152), (188, 34), (512, 34), (664, 152)] + dol), (240, 244, 250), dict(kind="gladki", edge=2, contrast=0.6)),
              (rect(464, 0, 526, 12), (240, 244, 250), dict(kind="gladki", edge=2)),
              (poly([(612, 294), (680, 244), (748, 294), (712, 298), (680, 292), (646, 298)]), (240, 244, 250), dict(kind="gladki", edge=2))]
-    for x0, y0, x1, y1 in ((140, 200, 240, 300), (290, 200, 390, 300), (440, 200, 540, 300), (140, 380, 240, 480), DOM_WB_OKNO, (640, 330, 720, 470)):
-        x1_ = min(x1 + 10, DOM_WB_OKNO[0] - 10) if (x0, y0) == (440, 200) else x1 + 10  # parapet nie wchodzi na okno DOM_WB_OKNO
-        parts.append((rect(x0 - 10, y1 + 6, x1_, y1 + 14), (240, 244, 250), dict(kind="gladki", edge=1)))
+    for x0, y0, x1, y1 in DOM_WB_OKNA:
+        parts.append((rect(x0 - 10, y1 + 6, x1 + 10, y1 + 14), (240, 244, 250), dict(kind="gladki", edge=1)))
     zaspa_ = [(80, 532)] + [(u, 500 + r.uniform(-8, 8)) for u in range(80, 741, 40)] + [(740, 532)]
     parts.append((poly(zaspa_), (236, 240, 248), dict(kind="gladki", edge=2, contrast=0.6)))
     return Sprite(stack(w, h, parts, seed=2193), "snieg-dom-wb", rim=1, clean=False, crop=False)

@@ -2237,9 +2237,9 @@ def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, f
     ox0, oy0, ox1, oy1 = dom_okno()
     if otwor:
         plama(st, ox0 - 4, oy0 - 4, ox1 + 4, oy1 + 4, P_DOM - 0.006, (70, 52, 40) if noc else (150, 124, 96))
-        st.put(J.wnetrze_dom_wb(noc), (ox0 + ox1) / 2, oy1 + 4, P_DOM - 0.005, w=(ox1 - ox0) * 1.3, anchor=(0.5, 1.0), shadow=None)
-        if noc:
-            st.put(J.glow(), (ox0 + ox1) / 2, oy0 + 20, P_DOM - 0.004, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.35 * swiatlo_domu,
+        st.put(J.wnetrze_dom_wb(noc), (ox0 + ox1) / 2, oy1 + 4, P_DOM - 0.005, w=max((ox1 - ox0) * 1.3, (oy1 - oy0 + 10) * 300 / 240), anchor=(0.5, 1.0), shadow=None)
+        if noc:  # w pokoju świeci się (reżyser 11.12.2026, b_dom: „trochę bardziej odznacz, że się świeci w tym pokoju”)
+            st.put(J.glow(), (ox0 + ox1) / 2, oy0 + 20, P_DOM - 0.004, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.8 * swiatlo_domu,
                    shadow=None, tint=(1.0, 0.8, 0.5))
         if foto > 0:  # zdjęcie zjeżdża za szybą z góry (nitka schowana za ścianą nad oknem)
             J.hang(st, J.foto_rodzina(), (ox0 + ox1) / 2, oy0 + 3, P_DOM - 0.002, foto, t, 731, w=(ox1 - ox0) * 0.84, drop=110, sway=0.3,
@@ -2249,7 +2249,8 @@ def omaha_sc(st, t, w, pora="noc", rosna=0.0, okna_k=1.0, tv=0.0, drzwi_k=0.0, f
             st.put(J.glow(), (ox0 + ox1) / 2, (oy0 + oy1) / 2, P_DOM - 0.001, w=170, anchor=(0.5, 0.5), mode="add", alpha=0.7 * tv * m,
                    shadow=None, tint=(0.45, 0.65, 1.0))
     st.put(J.dom_wb(noc, otwor), x, y, P_DOM, w=wd, anchor=(0.5, 1.0), tint=tn, shadow=(4, 6, 8, 0.3))
-    if otwor:
+    if otwor:  # rama z krzyżem okna: łata tej samej ściany, w tym samym świetle co okna obok (reżyser 11.12.2026)
+        st.put(J.okno_dom_wb(noc), x, y, P_DOM, w=wd, anchor=(0.5, 1.0), tint=tn, shadow=None, z=1)
         st.put(J.szyba_dom_wb(noc), x, y, P_DOM + 0.001, w=wd, anchor=(0.5, 1.0), shadow=None)
     elif tv > 0:
         m = 0.65 + 0.35 * abs(noise(t, 733, 7.0))
