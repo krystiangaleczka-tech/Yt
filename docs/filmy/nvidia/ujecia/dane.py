@@ -388,13 +388,13 @@ AKTY = [
                  'Lektor EN: "Jensen signed the lid: to the future of computing."'),
             ]),
         ]),
-        ("Cena obsesji i klamra", "Salon tatuażu 2017 → Wykres 2024 → Denny's 2023 → Hala", [
+        ("Cena obsesji i klamra", "Salon tatuażu → Giełda 2024 → Denny's 2023 → Hala", [
             ("Tatuaż, 480 akcji i klamra", [
                 ("tatuaz_100", "PP", "naj", None,
-                 "0,0 s salon tatuażu (czarne ściany z wzorami tatuaży, neon w różu i turkusie, podłoga w szachownicę, fotel, lampa na wysięgniku): Jensen w skórzanej kurtce przy ladzie patrzy w telefon z notowaniem NVDA; 1,0 s na „promised” unosi dłoń jak do przysięgi; 2,5 s na „hit one hundred” licznik w telefonie dobija do $100, nad nim zielony okrzyk $100!; 4,8 s na „logo” tatuażysta pokazuje kartkę ze wzorem logo; 5,2 s na „tattooed” Jensen kiwa głową i podwija rękaw.",
+                 "0,0 s salon tatuażu (czarne panele z arkuszami wzorów, różowy neon TATTOO, turkusowa neonowa błyskawica, szachownica, bordowy fotel z podnóżkiem pod lampą na wysięgniku, wózek z tuszami, lada z prawej): Jensen w skórzanej kurtce przy ladzie trzyma telefon z notowaniem NVDA $68, tatuażysta z lewej trzyma kartkę ze wzorem; 1,0 s na „promised” Jensen unosi dłoń jak do przysięgi; 2,1 s na „stock” licznik w telefonie rośnie; 3,3 s na „hundred” dobija do $100, ekran błyska na zielono, nad nim zielony okrzyk $100!, Jensen kiwa głową z uśmiechem i odkłada telefon na ladę; 4,8 s na „logo” tatuażysta unosi kartkę z zielonym okiem w spirali; 5,2 s na „tattooed” Jensen kiwa głową, podwija rękaw, idzie do fotela i siada z nogami na podnóżku; tatuażysta odkłada kartkę na wózek i bierze maszynkę.",
                  'Lektor EN: "Jensen once promised: if the stock hit $100, he\'d get the logo tattooed."'),
                 ("tatuaz_placz", "Z", "szarp", None,
-                 "0,0 s zbliżenie na fotel w tym samym salonie: Jensen z podwiniętym rękawem, tatuażysta przykłada brzęczącą maszynkę; 0,6 s na „It hit” igła dotyka ramienia; 2,1 s na „cried” Jensen otwiera usta, z oczu tryskają dwie papierowe fontanny łez, kamera szarpie; 4,4 s na „kids” z prawej wchodzą jego dorosłe dzieci; 5,9 s na „control himself” unoszą dłonie, nad nimi okrzyk CALM DOWN, DAD!",
+                 "0,0 s zbliżenie na fotel w tym samym salonie: Jensen siedzi z podwiniętym rękawem i wyciągniętym przedramieniem, tatuażysta przykłada brzęczącą maszynkę; 0,6 s na „hit” igła dotyka przedramienia, na skórze rośnie zielone oko w spirali; 2,1 s na „cried” Jensen otwiera usta w O, z oczu tryskają dwie papierowe fontanny łez, kamera szarpie, tatuażysta unosi brwi; 4,4 s na „kids” z prawej wchodzą jego dorosłe dzieci, córka i syn; 5,9 s na „control” unoszą dłonie uspokajająco, nad nimi okrzyk CALM DOWN, DAD!",
                  'Lektor EN: "It hit $100. He cried like a baby — and his kids told him to control himself."'),
                 ("splity_480", "D", "odj", None,
                  "0,0 s detal na biurku tej samej sali maklerów co przy IPO, teraz 2024 (płaskie ekrany zamiast CRT, zawieszka „2024”): leży świadectwo NVDA · 1 SHARE · $12 z 1999; 3,7 s na „share” świadectwo zaczyna się rozmnażać — przy każdym podziale akcji (2:1 2000, 2:1 2001, 2:1 2006, 3:2 2007, 4:1 2021, 10:1 2024) wachlarz kartek rośnie, licznik ×2, ×4, ×8, ×12, ×48; 5,6 s na „eighty” licznik staje na 480 SHARES; 7,1 s na „worth trillions” ekran za biurkiem pokazuje MARKET CAP $3 TRILLION; kamera powoli odjeżdża.",
@@ -476,8 +476,8 @@ CIAGLOSC_UJEC = {
     "dgx_niesie": ("skok: ta sama skrzynia DGX-1, teraz z kokardą, w rękach Jensena wchodzi do loftu OpenAI 2016", "loft OpenAI, pusty stół", "DGX-1 na stole"),
     "dgx_ilya": ("ciąg", "ten sam stół w lofcie OpenAI — Ilya wchodzi z prawej", "uścisk dłoni nad DGX-1, karta ALEXNET 15% na tablicy"),
     "dgx_podpis": ("ciąg", "zbliżenie na pokrywę tego samego DGX-1", "dedykacja TO THE FUTURE OF COMPUTING & HUMANITY — Jensen"),
-    "tatuaz_100": ("skok: złoty błysk podpisanego DGX-1 → neon salonu tatuażu", "Jensen z telefonem NVDA przy ladzie", "Jensen podwija rękaw przy fotelu"),
-    "tatuaz_placz": ("ciąg", "ten sam salon — Jensen w fotelu, maszynka przy ramieniu", "fontanny łez, dorosłe dzieci: CALM DOWN, DAD!"),
+    "tatuaz_100": ("skok: złoty błysk podpisanego DGX-1 → neon salonu tatuażu", "Jensen z telefonem NVDA przy ladzie", "Jensen w fotelu z podwiniętym rękawem, tatuażysta z maszynką"),
+    "tatuaz_placz": ("ciąg", "ten sam salon — Jensen w fotelu, maszynka przy przedramieniu", "zielony tatuaż na przedramieniu, łzy, dzieci: CALM DOWN, DAD!"),
     "splity_480": ("skok: logo na ramieniu → ta sama sala maklerów co przy IPO, teraz 2024", "świadectwo 1 SHARE · $12 na biurku", "wachlarz 480 SHARES, ekran $3 TRILLION"),
     "dennys_tabliczka": ("skok: klamra do loży Denny's z początku filmu, teraz w dzień 2023", "Jensen przy kawie w tej samej loży", "mosiężna tabliczka THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY"),
     "klamra_koniec": ("skok: z loży Denny's 2023 wracamy do hali centrum danych z kurtyny", "Jensen w hali, koperta NO na ścianie", "odjazd i ściemnienie: koniec"),
@@ -485,7 +485,8 @@ CIAGLOSC_UJEC = {
 
 # Przemiana stroju / wieku / wyrazu twarzy (Wytyczne 1.35)
 PRZEMIANY = {
-    "tatuaz_placz": [("jensen", "jensen_o")],
+    "tatuaz_100": [("jensen", "jensen_rekaw")],
+    "tatuaz_placz": [("jensen_rekaw", "jensen_rekaw_o")],
     "krach_80": [("analityk2", "analityk2_bez")],  # zdejmuje okulary po −80% (okulary osobnym wycinkiem w dłoni)
 }
 WEJSCIA_W_UJECIU = {

@@ -287,6 +287,11 @@ LALKI["dfx_krol_bez"] = dict(LALKI["dfx_krol"], korona=False)  # targi99: korona
 LALKI["tata_o"] = dict(LALKI["tata"], usta="o")
 LALKI["jensen_o"] = dict(LALKI["jensen"], usta="o")
 LALKI["jensen_mlody_o"] = dict(LALKI["jensen_mlody"], usta="o")
+LALKI["jensen_rekaw"] = dict(LALKI["jensen"], rekaw=SKORA_AZJA)  # tatuaz: podwinięte rękawy skórzanej kurtki
+LALKI["jensen_rekaw_o"] = dict(LALKI["jensen_rekaw"], usta="o")
+# dorosłe dzieci Jensena (tatuaz_placz): te same twarze co dziecko1/dziecko2, pełny wzrost
+LALKI["syn"] = dict(LALKI["dziecko1"], nogi=0, szer=0.98, gora=(70, 120, 160), koszula=(70, 120, 160), rekaw=(70, 120, 160))
+LALKI["corka"] = dict(LALKI["dziecko2"], nogi=0, szer=0.92)
 
 
 def spec(key):

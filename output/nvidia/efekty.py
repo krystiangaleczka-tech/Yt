@@ -485,12 +485,29 @@ def generuj():
                 _add(buf, _tick(0.03, 2900 + 160 * (m_i % 3)), a + t_si + 0.09 * m_i, pan=-0.1, gain=0.05)
             _add(buf, _paper(0.3, seed=710), a + t_co + 0.25, gain=0.14)
             _add(buf, _chime((523.25, 783.99, 1046.5, 1318.5), 1.4), a + t_co + 0.4, gain=0.28)
-        elif k == "tatuaz_100":
-            _add(buf, _buzz_tattoo(1.4), a + 1.2, pan=0.2, gain=0.20)
-        elif k == "tatuaz_placz":
-            _add(buf, _buzz_tattoo(1.0), a + 0.2, pan=0.25, gain=0.18)
-            for dr in range(6):
-                _add(buf, _tick(0.05, 720 + (dr % 3) * 210), a + 0.5 + dr * 0.45, pan=-0.1, gain=0.14)
+        elif k == "tatuaz_100":  # licznik NVDA tyka w górę, dzwonek na $100, kartka ze wzorem, rękaw, kroki, próba maszynki
+            t_st, t_hu, t_lo, t_ta = (sl("tatuaz_100", s_) for s_ in ("stock", "hundred", "logo", "tattooed"))
+            n_t = int((t_hu - t_st + 0.2) / 0.08)
+            for i_t in range(n_t):
+                _add(buf, _tick(0.03, 1300 + 900 * i_t / max(1, n_t)), a + t_st - 0.2 + 0.08 * i_t, pan=0.4, gain=0.07)
+            _add(buf, _chime((659.25, 783.99, 1046.5), 0.9), a + t_hu, pan=0.4, gain=0.26)
+            _add(buf, _paper(0.3, seed=720), a + t_lo - 0.25, pan=-0.35, gain=0.16)
+            _add(buf, _paper(0.25, seed=721), a + t_ta + 0.25, pan=0.4, gain=0.12)
+            for stp in range(4):
+                _add(buf, _stamp(0.18), a + t_ta + 0.95 + stp * 0.22, pan=0.35 - 0.1 * stp, gain=0.15)
+            _add(buf, _paper(0.3, seed=722), a + t_ta + 1.95, pan=0.0, gain=0.12)
+            _add(buf, _buzz_tattoo(0.5), a + t_ta + 2.1, pan=-0.3, gain=0.14)
+        elif k == "tatuaz_placz":  # maszynka brzęczy, igła na „hit”, płacz: szarpnięcie i kapanie łez, kroki dzieci, okrzyk
+            t_hi, t_cr, t_ki, t_co = (sl("tatuaz_placz", s_) for s_ in ("hit", "cried", "kids", "control"))
+            _add(buf, _buzz_tattoo(t_ki + 0.2), a, pan=-0.25, gain=0.16)
+            _add(buf, _spark(0.2, seed=723), a + t_hi, pan=-0.1, gain=0.12)
+            _add(buf, _boom(0.35, 120, 50), a + t_cr, pan=0.0, gain=0.24)
+            _add(buf, _whoosh(0.4, up=True), a + t_cr, pan=0.0, gain=0.12)
+            for dr in range(int((T - t_cr) / 0.16)):
+                _add(buf, _tick(0.03, 900 + (dr % 4) * 170), a + t_cr + 0.1 + dr * 0.16, pan=-0.3 + 0.2 * (dr % 4), gain=0.05)
+            for stp in range(6):
+                _add(buf, _stamp(0.18), a + t_ki - 0.6 + stp * 0.24, pan=0.75 - 0.06 * stp, gain=0.15)
+            _add(buf, _paper(0.3, seed=724), a + t_co, pan=0.45, gain=0.14)
         elif k == "splity_480":
             for f_i in range(6):
                 _add(buf, _paper(0.22, seed=780 + f_i), a + 0.4 + f_i * 0.28, pan=-0.35 + f_i * 0.14, gain=0.20)
