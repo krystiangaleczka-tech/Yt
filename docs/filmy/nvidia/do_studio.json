@@ -393,5 +393,25 @@
     }
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-11T19:50",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Akcja od pierwszej klatki w 41 ujęciach (Wytyczne 1.35): czynność już trwa na starcie, kamera wchodzi w ruchu (A.kadr wejscie); dennys_trojka — reakcje na imiona, najazd kończy się przed cięciem",
+   "details": "Dlaczego: Pełna kontrola ruchu: 40 ujęć z pierwszą zmianą w kadrze po 0,6–10 s, 1 uwaga (akcja spychana pod cięcie w dennys_trojka)\n\nWynik kontroli: Ruch 0 błędów / 0 uwag (64 ujęcia); układ 0 (60 ujęć z lalkami); ciągłość 0; księga 0/0/0; scenografia bez okien poniżej minimum; pustka 0 w 40 poprawionych; dźwięk wygenerowany",
+   "files": [
+    "output/pracownia/aktor.py",
+    "output/nvidia/miejsca/*.py (22)",
+    "output/nvidia/efekty.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ROZPISKA.md",
+    "docs/podrecznik/15_SZYBKA_PRACOWNIA.md"
+   ]
+  }
  }
 ]

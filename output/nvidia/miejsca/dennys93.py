@@ -158,10 +158,11 @@ def stos(st, t, n):
 
 
 def s_dennys_trojka(st, w, t, T):
-    """PŚ → Z: para z kawy, trzy podpisy na imiona; na „pooled” Jensen i Curtis rzucają zwitki banknotów na stos,
+    """PŚ → Z: para z kawy, trzy podpisy na imiona — każdy wspólnik na swoje imię kiwa głową i unosi zwitek banknotów;
+    na „pooled” Jensen i Curtis rzucają zwitki banknotów na stos,
     Chris kładzie swój; kamera najeżdża na stos $40,000."""
     tj, tc, tcu, tp, tf = (sl("dennys_trojka", s) for s in ("Jensen", "Chris", "Curtis", "pooled", "forty"))
-    A.kadr(st, t, T, "PS", na=(690, 460), do=(690, 520), typ_do="Z", ruch_="przejazd", od=tp - 0.1, przez=T - tp, pf=0.81, seed=31)
+    A.kadr(st, t, T, "PS", na=(690, 460), do=(690, 520), typ_do="Z", ruch_="przejazd", od=tp - 0.1, przez=min(1.4, T - tp), pf=0.81, seed=31)
     # (kto, chwila puszczenia/położenia, rzut?)
     ruchy = (("jensen_mlody", tp + 0.05, True), ("malachowsky", tp + 0.4, False), ("priem", tp + 0.55, True))
     lezy = sum(1 for _, t0, rz in ruchy if t >= t0 + (0.4 if rz else 0.0))
@@ -171,12 +172,13 @@ def s_dennys_trojka(st, w, t, T):
     u = K.uk(st, t)
     cel_m = lambda szk: (u.powierzchnia("stolik", "blat", STOS[1])[0], u.powierzchnia("stolik", "blat", STOS[1])[1] - 16)
     zamach = lambda t0: 30 + 60 * A.puls(t, t0 - 0.25, 0.25, 0.05, 0.35)
+    imie = lambda t0: A.puls(t, t0 - 0.05, 0.2, 0.35, 0.3)  # noqa: E731  reakcja na swoje imię: skinienie i zwitek w górę
     szk = trojka(st, t, **{
-        "jensen_mlody": dict(przod=zamach(tp + 0.05), lean=6 * A.puls(t, tp - 0.2, 0.25, 0.1, 0.4),
+        "jensen_mlody": dict(przod=zamach(tp + 0.05) + 30 * imie(tj), kiwa=6 * imie(tj), lean=6 * A.puls(t, tp - 0.2, 0.25, 0.1, 0.4),
                              mina=[(0.0, "neutral"), (tf, "radosc")], mowi=[(0.1, 1.0)]),
-        "malachowsky": dict(lean=-8 * A.puls(t, tp, 0.3, 0.3, 0.4), przod=A.siega(cel_m, t, tp, tp + 0.4, tp + 0.55, tp + 0.95, kat0=30),
+        "malachowsky": dict(kiwa=6 * imie(tc), lean=-8 * A.puls(t, tp, 0.3, 0.3, 0.4), przod=A.siega(cel_m, t, tp, tp + 0.4, tp + 0.55, tp + 0.95, kat0=30),
                             mina=[(0.0, "neutral"), (tf + 0.1, "radosc")], mowi=[(1.1, 2.0)]),
-        "priem": dict(przod=zamach(tp + 0.55), mina=[(0.0, "neutral"), (tf + 0.2, "radosc")], mowi=[(2.2, 2.9)])})
+        "priem": dict(przod=zamach(tp + 0.55) + 30 * imie(tcu), kiwa=6 * imie(tcu), mina=[(0.0, "neutral"), (tf + 0.2, "radosc")], mowi=[(2.2, 2.9)])})
     for key, (txt, t0, x, y) in {"jensen_mlody": ("JENSEN HUANG", tj, 440, 300), "malachowsky": ("CHRIS MALACHOWSKY", tc, 800, 250),
                                   "priem": ("CURTIS PRIEM", tcu, 960, 340)}.items():
         W.podpis(st, t, txt, x, y, t0=t0, trwanie=1.2)

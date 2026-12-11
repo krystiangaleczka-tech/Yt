@@ -173,7 +173,7 @@ AKTY = [
         ("Diner w East San Jose", "Denny's 1993 (Podejście 1: nocna loża)", [
             ("Założenie przy kawie", [
                 ("dennys_trojka", "PŚ", "naj", None,
-                 "0,0 s nocna loża Denny's (1993): czerwony winyl, kafle z pasem chromu, za oknem neon; trzech założycieli przy stoliku, para z kubków kawy; 0,2 s, 1,0 s i 2,1 s na imiona zjeżdżają podpisy JENSEN HUANG, CHRIS MALACHOWSKY i CURTIS PRIEM; 2,9 s na „pooled” każdy kładzie na blat zwitek banknotów, kamera najeżdża na stos z tabliczką „$40,000”.",
+                 "0,0 s nocna loża Denny's (1993): czerwony winyl, kafle z pasem chromu, za oknem neon; trzech założycieli przy stoliku, para z kubków kawy; 0,2 s, 1,0 s i 2,1 s na imiona zjeżdżają podpisy JENSEN HUANG, CHRIS MALACHOWSKY i CURTIS PRIEM, a każdy na swoje imię kiwa głową i unosi zwitek banknotów; 2,9 s na „pooled” każdy kładzie na blat zwitek banknotów, kamera do 4,2 s najeżdża na stos z tabliczką „$40,000”.",
                  'Lektor EN: "Jensen Huang, Chris Malachowsky, and Curtis Priem pooled $40,000 at Denny\'s."'),
                 ("dennys_nazwa", "D", "naj", None,
                  "0,0 s detal serwetki na stoliku loży: od pierwszej klatki dłoń Jensena z długopisem skreśla „NVISION”, kamera idzie za piórem; 1,3 s na „invidia” dopisuje „INVIDIA”; 1,7 s skreśla pierwsze I — zostaje „NVIDIA”; 2,5 s na „green” litery zielenieją.",
