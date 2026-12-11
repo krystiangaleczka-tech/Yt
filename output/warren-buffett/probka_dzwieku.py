@@ -72,10 +72,9 @@ def _karta(path, txt, fps):
     p.wait()
 
 
-def film(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
-    import multiprocessing as mp
+def _kawalki(fragmenty):
+    """Zakresy fragmentów w filmie i ich kawałki do rysowania (każdy proces rysuje swój kawałek)."""
     import render as R
-    OUT.mkdir(exist_ok=True)
     idx = {k: i for i, k in enumerate(R.KOL)}
     zakresy = [(R.SCENES[idx[a]][0], R.SCENES[idx[b]][1]) for a, b in fragmenty]
     kaw = []
@@ -85,6 +84,48 @@ def film(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
         while t < b - 1e-6:
             kaw.append((t, min(b, t + krok), OUT / f"_kaw_{z:02d}_{len(kaw):03d}.mp4", z))
             t += krok
+    return idx, zakresy, kaw
+
+
+def _dzwiek(zakresy, kaw, dzw):
+    """Dźwięk próbki: fragmenty miksu (muzyka 0,8 + efekty 1,0) z ciszą pod planszami, długością co do klatki obrazu."""
+    import render as R
+    zrodlo = Path(os.environ.get("DZWIEK_Z", HERE / "dzwiek_en"))
+    mus, sr = czytaj(zrodlo / "muzyka.wav")
+    fx, _ = czytaj(zrodlo / "efekty.wav")
+    m = mus * MIKS["muzyka"] + fx * MIKS["efekty"]
+    fps = R.FPS
+    czesci = []
+    for z, (a, b) in enumerate(zakresy):
+        nkl = sum(int(round((k[1] - k[0]) * fps)) for k in kaw if k[3] == z)
+        x = m[int(a * sr):int(a * sr) + int(nkl / fps * sr)]
+        r = int(0.15 * sr)
+        x = x.copy()
+        x[:r] *= np.linspace(0, 1, r)
+        x[-r:] *= np.linspace(1, 0, r)
+        czesci.append(np.zeros(int(round(KARTA * fps)) * sr // fps))  # cisza pod planszą
+        czesci.append(x)
+    zapisz(dzw, np.concatenate(czesci) * 0.95, sr)
+
+
+def podmien(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
+    """Nowy dźwięk pod obraz próbki narysowany wcześniej (build/_obraz_probki.mp4) — bez rysowania od nowa."""
+    obraz = OUT / "_obraz_probki.mp4"
+    _, zakresy, kaw = _kawalki(fragmenty)
+    dzw = OUT / "_dzwiek.wav"
+    _dzwiek(zakresy, kaw, dzw)
+    wynik = OUT / f"{nazwa}.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(obraz), "-i", str(dzw), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(wynik)], check=True)
+    dzw.unlink()
+    print(wynik)
+
+
+def film(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
+    import multiprocessing as mp
+    import render as R
+    OUT.mkdir(exist_ok=True)
+    idx, zakresy, kaw = _kawalki(fragmenty)
     procs = int(os.environ.get("PROCESY", "4"))
     ctx = mp.get_context("fork")
     with ctx.Pool(procs) as pool:
@@ -103,25 +144,10 @@ def film(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
     lista = OUT / "_lista.txt"
     lista.write_text("".join(f"file '{karty[z].name}'\n" + "".join(f"file '{k[2].name}'\n" for k in kaw if k[3] == z)
                              for z in range(len(zakresy))))
-    obraz = OUT / "_obraz.mp4"
+    obraz = OUT / "_obraz_probki.mp4"  # zostaje: nowy dźwięk podkłada `podmien` bez rysowania
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(obraz)], check=True)
-    zrodlo = Path(os.environ.get("DZWIEK_Z", HERE / "dzwiek_en"))
-    mus, sr = czytaj(zrodlo / "muzyka.wav")
-    fx, _ = czytaj(zrodlo / "efekty.wav")
-    m = mus * MIKS["muzyka"] + fx * MIKS["efekty"]
-    fps = R.FPS
-    czesci = []
-    for z, (a, b) in enumerate(zakresy):
-        nkl = sum(int(round((k[1] - k[0]) * fps)) for k in kaw if k[3] == z)
-        x = m[int(a * sr):int(a * sr) + int(nkl / fps * sr)]
-        r = int(0.15 * sr)
-        x = x.copy()
-        x[:r] *= np.linspace(0, 1, r)
-        x[-r:] *= np.linspace(1, 0, r)
-        czesci.append(np.zeros(int(round(KARTA * fps)) * sr // fps))  # cisza pod planszą
-        czesci.append(x)
     dzw = OUT / "_dzwiek.wav"
-    zapisz(dzw, np.concatenate(czesci) * 0.95, sr)
+    _dzwiek(zakresy, kaw, dzw)
     wynik = OUT / f"{nazwa}.mp4"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(obraz), "-i", str(dzw), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", str(wynik)], check=True)
@@ -129,26 +155,32 @@ def film(fragmenty=FRAGMENTY, nazwa="probka_dzwiek"):
         k[2].unlink()
     for k in karty:
         k.unlink()
-    for p in (lista, obraz, dzw):
+    for p in (lista, dzw):
         p.unlink()
     print(wynik)
 
 
 def sam_dzwiek():
-    """Tematy po kolei (po 9 s, w kolejności z filmu) i nowe efekty Buffetta."""
+    """Tematy po kolei (każdy z nazwą w spisie niżej) i nowe efekty Buffetta."""
     import efekty as E
     sr = E.SR
     cisza = np.zeros(int(0.7 * sr))
-    tematy = [("napiecie", {"bpm": (100, 120)}), ("rag", {"bpm": 140, "key": 60}), ("blues", {"bpm": 62}), ("folk", {"bpm": 100}),
-              ("jarmark", {}), ("walc", {"bpm": 120, "key": 62}), ("praca", {}), ("lowca", {}), ("mrok", {}), ("kolysanka", {})]
+    # (styl, opcje, sekundy): „Kula” w czterech epokach, „Dom”, potem pozostałe tematy w kolejności z filmu
+    tematy = [("kula", {"era": 1, "bpm": 144, "key": 60}, 12), ("kula", {"era": 2, "bpm": 132, "key": 62}, 12),
+              ("kula", {"era": 3, "bpm": 120, "key": 62}, 12), ("kula", {"era": 4, "bpm": 120, "key": 60}, 14),
+              ("dom", {}, 15), ("gielda", {"panika": True, "bpm": 132}, 9), ("mentor", {"bpm": 96, "key": 60}, 12),
+              ("napiecie", {"bpm": (80, 100)}, 9), ("krosna", {}, 12), ("krosna", {"bez_melodii": True, "zwalnia": True, "ciemno": True, "bpm": 52}, 9),
+              ("duet", {"bpm": 112, "key": 60}, 14), ("cukierki", {"bpm": 150, "key": 65}, 10), ("zal", {"echo": "duet"}, 14),
+              ("sniezka", {"bpm": 92, "key": 60}, 16)]
     czesci = []
-    for c, (st, o) in enumerate(tematy):
+    for c, (st, o, dl) in enumerate(tematy):
         fn, g = E.STYLE[st]
-        P = E.Pasmo(9.0)
-        fn(P, 9.0, np.random.default_rng(200 + c), o)
-        x = P.x[:int(9.0 * sr)].copy()
+        P = E.Pasmo(dl)
+        fn(P, dl, np.random.default_rng(200 + c), o)
+        x = P.x[:int(dl * sr)].copy()
         srodek = x[int(0.5 * sr):-int(0.6 * sr)]
-        x *= 10 ** ((E.MUZYKA_DB + g) / 20) / (np.sqrt(np.mean(srodek ** 2)) + 1e-9)  # jak w filmie: tematy równo głośne
+        x *= min(10 ** ((E.MUZYKA_DB + g) / 20) / (np.sqrt(np.mean(srodek ** 2)) + 1e-9),  # jak w filmie: tematy równo
+                 E.SZCZYT_TEMATU / (np.abs(x).max() + 1e-9))                               # głośne, bez przesterowania
         x[-int(0.8 * sr):] *= np.linspace(1, 0, int(0.8 * sr))
         czesci += [x, cisza]
     zapisz(OUT / "probka_muzyka.wav", np.tanh(np.concatenate(czesci) * 1.2) * 0.9, sr)
@@ -168,6 +200,9 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     if sys.argv[1:2] == ["dzwiek"]:
         sam_dzwiek()
+    elif sys.argv[1:2] == ["podmien"]:
+        sam_dzwiek()
+        podmien()
     else:
         sam_dzwiek()
         film()

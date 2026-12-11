@@ -296,7 +296,8 @@ AP = [AP, 2.12.2026: „For Warren Buffett, 55th and Farnam Street was home swee
   „a hundred dollars” (carnegie, sto_dolarow), „he started buying” (berkshire, cola88), „at ninety five” (naprzeciwko,
   przekazanie)
 - Lektor (klon, Whisper): […] · dźwięk: synteza w kodzie (reżyser 11.12.2026: „Czy nagrałeś już dźwięki i muzykę? Jeśli nie,
-  to zrób to.”, wybór „Synteza w kodzie”; ragtime, blues, folk, walc, ticker, krosna — `DZWIEK.md`) → próbka do zgody:
+  to zrób to.”, wybór „Synteza w kodzie”; „I mają być super zrobione oryginalnie” → muzyka własna filmu: „Kula” w czterech
+  epokach, „Dom”, ukulele Buffetta, napisy i liczby brzmią jak jego biuro — `DZWIEK.md`) → próbka do zgody:
   wysłana 11.12.2026 (`probka_dzwieku.py`), zgoda: […]
 - `kontrola_filmu.py warren-buffett --studio --podglad`: […] błędów ([data]) · Gotowość filmu: […]
 - Tury markerów: […] · render końcowy (reżyser): […]

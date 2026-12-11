@@ -450,6 +450,321 @@ def tyk(vel=0.5, f=2600):
 
 
 # =====================================================================================================================
+# INSTRUMENTY BUFFETTA (reżyser 11.12.2026: „I mają być super zrobione oryginalnie”). Własne brzmienie tego filmu zamiast
+# fortepianu stride, banjo i harmonijki z „Bonnie and Clyde”: ukulele (Buffett gra na nim od 1949), fortepian z filcem
+# (dom), celesta i dzwonki (dzieciństwo), wibrafon i kontrabas (lata 50.–60.), Rhodes (lata 70.–80.), smyczki (dziś),
+# klarnet, perkusja z tickera giełdowego i krosien. Tylko numpy: struny z modelu Karplusa–Stronga, Rhodes z FM.
+# =====================================================================================================================
+
+def _eq(x, punkty, zapas=4096):
+    """Korektor przez FFT: punkty (Hz, dB), pomiędzy nimi liniowo w skali log częstotliwości. Zapas zer chroni przed
+    zawinięciem ogona na początek dźwięku."""
+    n = len(x)
+    xp = np.concatenate([x, np.zeros(zapas)])
+    f = np.fft.rfftfreq(len(xp), 1 / SR)
+    hz = np.log2(np.array([p[0] for p in punkty], float))
+    db = np.array([p[1] for p in punkty], float)
+    g = 10 ** (np.interp(np.log2(np.maximum(f, 1.0)), hz, db) / 20)
+    return np.fft.irfft(np.fft.rfft(xp) * g, len(xp))[:n]
+
+
+def _struna(f, dur, tau, jasnosc, poz, seed):
+    """Struna szarpana (Karplus–Strong): pętla opóźnienia o okres i uśrednianie dwóch próbek (wyższe składowe gasną
+    szybciej, jak w prawdziwej strunie). Okres całkowity, a dokładna wysokość przez przepróbkowanie. tau — czas gaśnięcia
+    podstawy, jasnosc — ile razy wygładzić pobudzenie (0 jasno, 4 ciemno), poz — miejsce szarpnięcia (0–0,5)."""
+    P = max(2, int(SR / f))
+    f_wew = SR / (P + 0.5)  # uśrednianie dwóch próbek opóźnia pętlę o pół próbki
+    k = f / f_wew
+    n_out = N(dur)
+    nb = int(n_out * k) // P + 3
+    r = np.random.default_rng(seed)
+    exc = r.uniform(-1, 1, P)
+    for _ in range(jasnosc):
+        exc = 0.5 * (exc + np.roll(exc, 1))
+    exc = exc - np.roll(exc, max(1, int(round(poz * P))))
+    exc -= exc.mean()
+    g = math.exp(-1.0 / (tau * f_wew))
+    y = np.zeros(nb * P + 1)  # y[j + 1] = próbka j (y[0] — próbka −1)
+    y[1:P + 1] = exc
+    for b in range(1, nb):
+        prev = y[(b - 1) * P:b * P + 1]
+        y[b * P + 1:(b + 1) * P + 1] = g * 0.5 * (prev[1:] + prev[:-1])
+    out = np.interp(np.arange(n_out) * k, np.arange(nb * P), y[1:])
+    return out / (np.abs(out).max() + 1e-9)
+
+
+UKULELE_STRUNY = (67, 60, 64, 69)  # strój re-entrant G4 C4 E4 A4 (struna G wyżej niż C)
+
+
+@lru_cache(maxsize=4096)
+def _ukulele(m, dur, vel):
+    f = mtof(m)
+    x = _struna(f, dur + 0.3, 0.75 * (392 / f) ** 0.35, 2 if vel < 0.45 else 1, 0.21, int(m) * 13 + 5)
+    x = _eq(x, ((60, -24), (150, -6), (240, 3), (420, 0), (1000, 2.5), (2600, 0), (6000, -7), (14000, -24)))  # pudło
+    t = tt(len(x))
+    nail = N(0.004)
+    x[:nail] += band(np.random.default_rng(int(m)).normal(0, 1, nail), 2500, 8000) * 0.12
+    x *= np.minimum(1, t / 0.0015) * np.clip(1 - (t - dur) / 0.12, 0, 1)  # dłoń tłumi strunę po nucie
+    return x * vel * 0.2
+
+
+def ukulele(m, dur=0.5, vel=0.5):
+    return _ukulele(int(m), _q(dur), _q(vel))
+
+
+def chwyt(kr, q):
+    """Chwyt na ukulele: każda struna gra najbliższy dźwięk akordu nie niżej od pustej struny (do 7. progu)."""
+    pc = {(kr + i) % 12 for i in Q_[q]}
+    return [next(s + p for p in range(8) if (s + p) % 12 in pc) for s in UKULELE_STRUNY]
+
+
+def brzdek_uk(P, at, kr, q, dur, vel=0.5, gora=False):
+    """Uderzenie w struny: w dół od struny G do A (12 ms między strunami), w górę lżej i tylko trzy wysokie struny."""
+    nuty = chwyt(kr, q)
+    kol = (nuty[3], nuty[2], nuty[1]) if gora else tuple(nuty)
+    for j, m in enumerate(kol):
+        P(at + 0.012 * j, ukulele(m, dur, vel * (0.62 if gora else 1.0) * (1 - 0.06 * j)))
+
+
+@lru_cache(maxsize=2048)
+def _filc(m, dur, vel):
+    """Fortepian z filcem między młotkiem a struną: miękki atak, mało wyższych składowych, dwie struny lekko rozstrojone."""
+    f = mtof(m)
+    L = N(dur + 1.4)
+    t = tt(L)
+    ph = np.random.default_rng(int(m) * 5 + 2).uniform(0, 6.28, 24)
+    tau0 = float(np.clip(2.6 * (262 / f) ** 0.5, 0.7, 5.0))
+    out = np.zeros(L)
+    for k in range(1, 10):
+        fk = k * f * math.sqrt(1 + 0.0003 * k * k)
+        if fk > 5000:
+            break
+        a = (0.42 + 0.3 * vel) ** (k - 1) / k ** 1.4
+        tau = tau0 / (1 + 0.55 * (k - 1))
+        for j, c in enumerate((-0.7, 0.7)):
+            out += a * 0.5 * np.sin(2 * math.pi * fk * 2 ** (c / 1200) * t + ph[k + 12 * j]) * np.exp(-t / tau)
+    nh = N(0.06)
+    out[:nh] += band(np.random.default_rng(int(m) + 77).normal(0, 1, nh), 70, 500) * env(nh, 0.002, 0.012) * 0.05
+    out *= np.minimum(1, t / 0.006) * np.clip(1 - (t - dur) / 0.4, 0, 1)
+    return out * vel * 0.3
+
+
+def filc(m, dur=0.6, vel=0.5):
+    return _filc(int(m), _q(dur), _q(vel))
+
+
+@lru_cache(maxsize=1024)
+def _celesta(m, dur, vel):
+    """Celesta: młoteczek w metalową płytkę nad drewnianym rezonatorem — czysta podstawa, krótki metaliczny błysk."""
+    f = mtof(m)
+    L = N(max(dur, 0.2) + 1.2)
+    t = tt(L)
+    x = (np.sin(2 * math.pi * f * t) * np.exp(-t / 1.1) + 0.28 * np.sin(2 * math.pi * 2 * f * t + 0.4) * np.exp(-t / 0.35)
+         + (0.12 * np.sin(2 * math.pi * 4.03 * f * t + 1.0) * np.exp(-t / 0.09) if 4.03 * f < 12000 else 0))
+    nh = N(0.006)
+    x[:nh] += band(np.random.default_rng(int(m) + 4).normal(0, 1, nh), 3000, 9000) * 0.08
+    x *= np.minimum(1, t / 0.0008) * np.clip(1 - (t - dur - 0.5) / 0.4, 0, 1)
+    return x * vel * 0.2
+
+
+def celesta(m, dur=0.4, vel=0.5):
+    return _celesta(int(m), _q(dur), _q(vel))
+
+
+@lru_cache(maxsize=512)
+def _dzwonki(m, vel):
+    """Dzwonki (glockenspiel): sztabka stalowa, składowe nieharmoniczne 1 : 2,76 : 5,40."""
+    f = mtof(m)
+    L = N(1.6)
+    t = tt(L)
+    x = np.sin(2 * math.pi * f * t) * np.exp(-t / 1.2)
+    for r_, a, d in ((2.76, 0.32, 0.3), (5.40, 0.14, 0.09)):
+        if r_ * f < 15000:
+            x += a * np.sin(2 * math.pi * r_ * f * t + r_) * np.exp(-t / d)
+    return x * np.minimum(1, t / 0.0005) * np.clip((1.6 - t) / 0.3, 0, 1) * vel * 0.16
+
+
+def dzwonki(m, vel=0.5):
+    return _dzwonki(int(m), _q(vel))
+
+
+@lru_cache(maxsize=1024)
+def _wibrafon(m, dur, vel):
+    """Wibrafon: sztabki strojone na 1 : 4 : 10, miękka pałka, tremolo z wirujących tarcz (5,3 Hz), pedał puszczony po nucie."""
+    f = mtof(m)
+    L = N(dur + 1.8)
+    t = tt(L)
+    x = (np.sin(2 * math.pi * f * t) * np.exp(-t / 3.0) + 0.2 * np.sin(2 * math.pi * 4 * f * t + 0.5) * np.exp(-t / 0.45)
+         + (0.06 * np.sin(2 * math.pi * 10 * f * t + 1.1) * np.exp(-t / 0.08) if 10 * f < 15000 else 0))
+    nh = N(0.008)
+    x[:nh] += band(np.random.default_rng(int(m) + 6).normal(0, 1, nh), 800, 4000) * 0.05
+    trem = 1 - 0.3 * (0.5 + 0.5 * np.sin(2 * math.pi * 5.3 * t))
+    x *= trem * np.minimum(1, t / 0.0015) * np.clip(1 - (t - dur - 0.35) / 0.5, 0, 1)
+    return x * vel * 0.2
+
+
+def wibrafon(m, dur=0.6, vel=0.5):
+    return _wibrafon(int(m), _q(dur), _q(vel))
+
+
+@lru_cache(maxsize=2048)
+def _rhodes(m, dur, vel):
+    """Fortepian elektryczny (Rhodes) z FM: para 1 : 1 daje ciepły ton, którego jasność gaśnie, para 1 : 14 — „dzwonek”
+    stroika przy ataku. Mocniejsze uderzenie = jaśniej i z lekkim zgrzytem."""
+    f = mtof(m)
+    L = N(dur + 0.9)
+    t = tt(L)
+    i1 = (0.6 + 2.2 * vel) * np.exp(-t / 0.4) + 0.35
+    x = np.sin(2 * math.pi * f * t + i1 * np.sin(2 * math.pi * f * t))
+    if 14 * f < 9000:
+        i2 = (0.8 + 1.6 * vel) * np.exp(-t / 0.025)
+        x += 0.45 * np.sin(2 * math.pi * f * t + i2 * np.sin(2 * math.pi * 14 * f * t)) * np.exp(-t / 0.25)
+    tau = float(np.clip(3.2 * (220 / f) ** 0.5, 0.9, 5.0))
+    x *= np.exp(-t / tau) * (1 - 0.08 * (0.5 + 0.5 * np.sin(2 * math.pi * 4.6 * t)))
+    x *= np.minimum(1, t / 0.002) * np.clip(1 - (t - dur) / 0.22, 0, 1)
+    return x * vel * 0.17
+
+
+def rhodes(m, dur=0.5, vel=0.5):
+    return _rhodes(int(m), _q(dur), _q(vel))
+
+
+KLARNET_HARM = {1: 1.0, 2: 0.06, 3: 0.62, 4: 0.05, 5: 0.36, 6: 0.04, 7: 0.2, 8: 0.03, 9: 0.11, 10: 0.02, 11: 0.06, 13: 0.03}
+
+
+@lru_cache(maxsize=1024)
+def _klarnet(m, dur, vel):
+    """Klarnet: walcowa rura — przewaga nieparzystych harmonicznych, oddech, łagodne vibrato po wejściu."""
+    f0 = mtof(m)
+    L = N(dur + 0.15)
+    t = tt(L)
+    vib = 1 + 0.0028 * np.sin(2 * math.pi * 5.1 * t) * np.clip((t - 0.3) / 0.4, 0, 1)
+    ph = 2 * math.pi * np.cumsum(f0 * vib) / SR
+    x = np.zeros(L)
+    for k, a in KLARNET_HARM.items():
+        if k * f0 > 9000:
+            break
+        x += a * (0.55 + 0.45 * vel) ** (k - 1) * np.sin(k * ph)
+    x /= np.abs(x).max() + 1e-9
+    x += band(np.random.default_rng(int(m) + 8).normal(0, 1, L), 1200, 5000) * 0.025
+    x *= np.clip(t / 0.05, 0, 1) ** 1.5 * np.clip(1 - (t - dur) / 0.09, 0, 1)
+    return x * vel * 0.15
+
+
+def klarnet(m, dur=0.5, vel=0.5):
+    return _klarnet(int(m), _q(dur), _q(vel))
+
+
+@lru_cache(maxsize=1024)
+def _smyczki(m, dur, vel, atak):
+    """Sekcja smyczków: trzy głosy lekko rozstrojone, każdy z własnym vibrato; piła pasmowo ograniczona, pudło
+    (korektor) i szum smyczka; narasta przez `atak` s, gaśnie 0,5 s po nucie."""
+    f0 = mtof(m)
+    L = N(dur + 0.6)
+    t = tt(L)
+    out = np.zeros(L)
+    for j, det in enumerate((-6.0, 0.0, 5.0)):
+        r = np.random.default_rng(int(m) * 3 + j)
+        cents = det + 8 * np.sin(2 * math.pi * (5.0 + 0.35 * j) * t + r.uniform(0, 6.28)) * np.clip((t - 0.15) / 0.4, 0, 1)
+        ph = 2 * math.pi * np.cumsum(f0 * 2 ** (cents / 1200)) / SR
+        for k in range(1, 28):
+            if k * f0 > 7500:
+                break
+            out += (1 / k ** 1.1) * np.sin(k * ph + r.uniform(0, 6.28))
+    out /= np.abs(out).max() + 1e-9
+    out = _eq(out, ((90, -14), (200, 0), (450, 2), (1200, 0), (2800, -2), (5000, -7), (9000, -20)))
+    out += band(np.random.default_rng(int(m) + 9).normal(0, 1, L), 2500, 7000) * 0.012
+    e = np.clip(t / max(atak, 0.02), 0, 1) ** 1.6 * np.clip(1 - (t - dur) / 0.5, 0, 1)
+    return out * e * vel * 0.12
+
+
+def smyczki(m, dur=1.0, vel=0.5, atak=0.3):
+    return _smyczki(int(m), _q(dur, 0.25), _q(vel), _q(atak))
+
+
+@lru_cache(maxsize=2048)
+def _kontrabas(m, dur, vel):
+    """Kontrabas pizzicato (Karplus–Strong): ciemne pobudzenie, długie gaśnięcie, pudło podbija dół."""
+    f = mtof(m)
+    x = _struna(f, dur + 0.25, 1.1, 3, 0.27, int(m) * 7 + 1)
+    x = _eq(x, ((30, -12), (60, 2), (120, 3), (300, 0), (900, -4), (2500, -12), (6000, -30)))
+    t = tt(len(x))
+    x *= np.minimum(1, t / 0.003) * np.clip(1 - (t - dur) / 0.12, 0, 1)
+    return x * vel * 0.32
+
+
+def kontrabas(m, dur=0.5, vel=0.5):
+    return _kontrabas(int(m), _q(dur), _q(vel))
+
+
+@lru_cache(maxsize=1024)
+def _pizz(m, vel):
+    """Skrzypce pizzicato: krótka, jasna struna."""
+    f = mtof(m)
+    x = _struna(f, 0.6, 0.22, 1, 0.3, int(m) * 11 + 3)
+    x = _eq(x, ((150, -18), (300, 0), (800, 2), (3000, 0), (8000, -12)))
+    t = tt(len(x))
+    return x * np.minimum(1, t / 0.002) * np.clip((0.6 - t) / 0.15, 0, 1) * vel * 0.2
+
+
+def pizz(m, vel=0.5):
+    return _pizz(int(m), _q(vel))
+
+
+@lru_cache(maxsize=None)
+def ride(vel=0.5):
+    """Talerz ride: „ping” sztabki i szum blachy."""
+    n, t = N(1.2), tt(N(1.2))
+    r = np.random.default_rng(41)
+    ping = sum(a * np.sin(2 * math.pi * f * t + r.uniform(0, 6.28)) * np.exp(-t / d)
+               for f, a, d in ((2930, 0.5, 0.5), (4170, 0.3, 0.35), (5480, 0.22, 0.25), (6810, 0.15, 0.2)))
+    szum = _eq(r.normal(0, 1, n), ((3000, -30), (5000, -6), (8000, 0), (12000, -3), (17000, -20))) * np.exp(-t / 0.7)
+    return (ping * 0.05 + szum * 0.02) * np.minimum(1, t / 0.0005) * np.clip((1.2 - t) / 0.2, 0, 1) * vel
+
+
+@lru_cache(maxsize=None)
+def hihat(vel=0.5, otwarty=False):
+    d = 0.22 if otwarty else 0.035
+    n, t = N(d * 5), tt(N(d * 5))
+    x = _eq(np.random.default_rng(42).normal(0, 1, n), ((4000, -30), (7000, -4), (10000, 0), (15000, -4), (19000, -24)))
+    return x * np.exp(-t / d) * np.minimum(1, t / 0.0005) * 0.06 * vel
+
+
+@lru_cache(maxsize=None)
+def shaker(vel=0.5):
+    n, t = N(0.12), tt(N(0.12))
+    x = band(np.random.default_rng(43).normal(0, 1, n), 3000, 10000)
+    return x * np.clip(t / 0.012, 0, 1) * np.exp(-t / 0.035) * 0.05 * vel
+
+
+@lru_cache(maxsize=None)
+def tik_ticker(vel=0.5):
+    """Ticker giełdowy: kółko z czcionką uderza w taśmę — ostry trzask i cienki dźwięk metalu."""
+    n, t = N(0.09), tt(N(0.09))
+    r = np.random.default_rng(44)
+    x = band(r.normal(0, 1, n), 2000, 9000) * np.exp(-t / 0.0025) * 0.5
+    x += np.sin(2 * math.pi * 3150 * t) * np.exp(-t / 0.006) * 0.35 + np.sin(2 * math.pi * 4720 * t) * np.exp(-t / 0.018) * 0.08
+    return x * 0.22 * vel
+
+
+@lru_cache(maxsize=None)
+def stuk_krosna(vel=0.5):
+    """Krosno: płocha bije wątek — drewniany stuk z niskim uderzeniem ramy."""
+    n, t = N(0.25), tt(N(0.25))
+    r = np.random.default_rng(45)
+    x = np.sin(2 * math.pi * 740 * t) * np.exp(-t / 0.018) * 0.5 + np.sin(2 * math.pi * 1130 * t) * np.exp(-t / 0.01) * 0.3
+    x += np.sin(2 * math.pi * 92 * t) * np.exp(-t / 0.05) * 0.5 + band(r.normal(0, 1, n), 600, 4000) * np.exp(-t / 0.006) * 0.4
+    return x * 0.3 * vel
+
+
+@lru_cache(maxsize=None)
+def czolenko(vel=0.5):
+    """Czółenko przelatuje przez osnowę: krótki szelest."""
+    n, t = N(0.16), tt(N(0.16))
+    x = band(np.random.default_rng(46).normal(0, 1, n), 1500, 6000) * np.sin(np.pi * t / 0.16) ** 2
+    return x * 0.04 * vel
+
+# =====================================================================================================================
 # MUZYKA: tematy (style) na siatce taktów; CUES mówią, który temat gra od którego ujęcia
 # =====================================================================================================================
 
@@ -490,381 +805,613 @@ def _melodia(r, chord, lo, hi, last):
     return int(r.choice(near))
 
 
-WZORY_RAG = [((0, .5), (.5, .5), (1.5, 1), (3, .5), (3.5, .5)), ((.5, 1), (1.5, .5), (2, .5), (2.5, 1), (3.5, .5)),
-             ((0, .75), (.75, .75), (1.5, .5), (2, 1.5), (3.5, .5)), ((0, .5), (.5, .5), (1, .5), (1.5, .5), (2, .5), (2.5, .5), (3, 1)),
-             ((0, 1.5), (1.5, .5), (2, .5), (2.5, .5), (3, 1))]
+# =====================================================================================================================
+# MUZYKA BUFFETTA: własne tematy (reżyser 11.12.2026: „I mają być super zrobione oryginalnie”). Film niosą dwa motywy:
+#  • „Kula” — temat Warrena. Zaczyna się od dwóch nut i w każdym takcie dokłada jedną (sol–do, sol–la–do, sol–la–si–do,
+#    sol–la–si–do–mi), jak procent składany i jak śnieżka z jego powiedzenia, którym kończy się film. Gra go instrument
+#    epoki: celesta chłopca (akt I), ukulele i wibrafon lat 50. (od Columbii; Buffett gra na ukulele od 1949), Rhodes
+#    lat 70.–80. (akt III), ukulele i smyczki dziś (prolog i akt IV). Pętle filmu wracają tym samym brzmieniem:
+#    cola 1936 = cola 1988, gazeciarz = Washington Post.
+#  • „Dom” — fortepian z filcem, zawsze te same nuty, ta sama tonacja (F) i to samo tempo (bez tempa z montażu): dom się
+#    nie zmienia, zmienia się tylko to, co gra wokół niego (sam w 2008, wibrafon w 1958, smyczki przy „najbogatszym”,
+#    a na końcu śnieżka dotacza się pod dom i celesta gra pod nim zarodek „Kuli”).
+# Oprócz nich: „Krosna” (młyn i prezes Stanton, 6/8, stuk krosien i czółenko; w 1985 krosna zwalniają do zatrzymania),
+# „Giełda” (ticker zamiast talerzy), „Napięcie” (pizzicato wspina się o półton, zegar, burdon smyczków), „Mentor”
+# (Graham i każda lekcja: chorał wibrafonu, nauczyciel gra pierwsze dwa takty „Kuli”), „Duet” (Munger: klarnet pyta,
+# ukulele odpowiada, potem grają tercjami; przy pustym krześle klarnet gra sam), „Cukierki” (See's: walczyk celesty),
+# „Żal” (smyczki; przy śmierci ukulele gra dwie pierwsze nuty „Kuli”) i „Śnieżka” (koniec: „Kula” co takt dokłada głos).
+# =====================================================================================================================
+
+Q_.update({"maj7": (0, 4, 7, 11), "7sus": (0, 5, 7, 10)})
+
+_SOLO = None  # kontrola miksu: "mel" — sama melodia, "akomp" — akompaniament z perkusją, None — wszystko
 
 
-def s_rag(P, sec, r, o):
-    """Ragtime: stride fortepianu (bas–akord), synkopowana melodia, banjo na słabe części, kontrabas, miotełki."""
-    bpm, key = o.get("bpm", 152), o.get("key", 60)
-    b = 60.0 / bpm
-    prog = [(0, "M"), (0, "M"), (5, "M"), (6, "o7"), (0, "M"), (9, "7"), (2, "7"), (7, "7")]
-    t0 = 0.0
-    if o.get("fanfara"):
-        for d, m, L in ((0.0, 67, 0.16), (0.2, 67, 0.16), (0.4, 67, 0.16), (0.6, 72, 1.3)):
-            P(d, blacha(m, L, 0.7))
-        for m in (76, 79):
-            P(0.6, blacha(m, 1.3, 0.55))
-        for k in range(12):
-            P(0.05 * k, werbel(0.25 + 0.04 * k))
-        P(0.6, stopa(0.9))
-        t0 = 2.2
-    last, bar = 76, 0
-    while t0 + bar * 4 * b < sec:
-        tb = t0 + bar * 4 * b
-        root, q = prog[bar % 8]
-        kr = (key + root) % 12
-        brk = bar % 16 == 15  # co 16 taktów takt „stop-time”: sama melodia
-        if not brk:
-            for beat in (0, 2):
-                bm = 36 + kr + (7 if beat == 2 and q != "o7" else 0)
-                P(tb + beat * b, piano(bm, b * 0.9, 0.5))
-            voic = akord(kr, q, 52, 65)[:4]
+def _glos(P, grupa):
+    """Głos tematu (melodia, akompaniament, perkusja) — do kontroli proporcji miksu (_SOLO)."""
+    if _SOLO is None or _SOLO == grupa or (_SOLO == "akomp" and grupa == "perk"):
+        return P
+    return lambda *a, **k: None
+
+
+def _bas_nuta(kr):
+    """Podstawa akordu w rejestrze kontrabasu (A1–G#2)."""
+    return 33 + (kr - 9) % 12
+
+
+def _melodia_takt(P, tb, b, takt, ton, graj, swing=0.0):
+    """Takt melodii: (pozycja w ćwierćnutach, półtony od toniki, długość w ćwierćnutach); swing przesuwa ósemki na słabej części."""
+    for pos, st, L in takt:
+        p = pos + (swing if swing and abs(pos % 1 - 0.5) < 1e-6 else 0.0)
+        graj(P, tb + p * b, ton + st, L * b)
+
+
+# „Kula” (temat Warrena): takty 1–4 rosną o nutę, takty 5–8 odpowiadają i wracają do toniki
+KULA = [
+    [(0, 7, 1), (1, 12, 3)],
+    [(0, 7, 1), (1, 9, 1), (2, 12, 2)],
+    [(0, 7, .5), (.5, 9, .5), (1, 11, 1), (2, 12, 2)],
+    [(0, 7, .5), (.5, 9, .5), (1, 11, .5), (1.5, 12, .5), (2, 16, 2)],
+    [(0, 14, 1.5), (1.5, 12, .5), (2, 9, 1), (3, 7, 1)],
+    [(0, 5, 1), (1, 9, 1), (2, 7, 2)],
+    [(0, 4, .5), (.5, 5, .5), (1, 7, 1), (2, 9, .5), (2.5, 11, .5), (3, 14, 1)],
+    [(0, 12, 3)],
+]
+KULA_AKORDY = [(0, "M"), (5, "maj7"), (9, "m7"), (0, "M"), (2, "m7"), (5, "M"), (7, "7"), (0, "M")]
+
+
+def _gra(instr, vel, okt=0, **kw):
+    """Graj nutę melodii instrumentem: funkcja (P, chwila, wysokość, długość)."""
+    if instr is dzwonki:
+        return lambda P, at, m, d: P(at, dzwonki(m + okt, vel))
+    if instr is smyczki:
+        return lambda P, at, m, d: P(at, smyczki(m + okt, d * 0.97, vel, kw.get("atak", 0.07)))
+    return lambda P, at, m, d: P(at, instr(m + okt, d * 0.95, vel))
+
+
+def _kula_glosy(era, pas, key):
+    """Instrumenty melodii „Kuli” w danej epoce; od drugiego przejścia tematu dochodzi drugi głos. Oktawa tak, żeby
+    najwyższa nuta tematu (mi, +16) mieściła się w skali instrumentu."""
+    if era == 0:
+        return [_gra(ukulele, 0.7)]
+    if era == 1:
+        return [_gra(celesta, 0.42, 12)] + ([_gra(dzwonki, 0.3, 24 if key <= 64 else 12)] if pas >= 1 else [])
+    if era == 2:
+        return [_gra(wibrafon, 0.48)] if pas % 2 == 0 else [_gra(ukulele, 0.6), _gra(wibrafon, 0.3)]
+    if era == 3:
+        return [_gra(rhodes, 0.95)] + ([_gra(klarnet, 0.42)] if pas >= 1 else [])
+    if pas == 0:  # ukulele prowadzi, cichy unison smyczków podtrzymuje długie nuty (ukulele szybko gaśnie)
+        return [_gra(ukulele, 1.25), _gra(smyczki, 0.32, 0, atak=0.12)]
+    return [_gra(smyczki, 0.46, 12 if key <= 62 else 0), _gra(ukulele, 0.6)]
+
+
+def _akomp(P, tb, b, era, kr, q, nast, ruch, swing=0.0):
+    """Akompaniament „Kuli” w brzmieniu epoki (jeden takt 4/4)."""
+    PA, PP = _glos(P, "akomp"), _glos(P, "perk")
+    bn = _bas_nuta(kr)
+    if era == 0:
+        brzdek_uk(PA, tb, kr, q, 1.8 * b, 0.26)
+        brzdek_uk(PA, tb + 2 * b, kr, q, 1.8 * b, 0.2)
+    elif era == 1:  # dzieciństwo: kontrabas na raz i trzy, pizzicato skrzypiec na słabe części, grzechotka
+        PA(tb, kontrabas(bn, 1.5 * b, 0.85))
+        PA(tb + 2 * b, kontrabas(bn + 7, 1.5 * b, 0.7))
+        for beat in (1, 3):
+            for m in akord(kr, q, 60, 72)[:3]:
+                PA(tb + beat * b, pizz(m, 0.48))
+        if ruch >= 1:
+            for e in range(8):
+                PP(tb + e * 0.5 * b, shaker(0.62 if e % 2 else 0.38))
+    elif era == 2:  # lata 50.: ukulele, kontrabas krokiem, talerz ride i miotełki na swingu
+        wzor = ((0, 0), (1, 0), (1.5, 1), (2.5, 1), (3, 0), (3.5, 1)) if ruch >= 1 else ((0, 0), (2, 0))
+        for pos, gora in wzor:
+            p = pos + (swing if pos % 1 else 0.0)
+            brzdek_uk(PA, tb + p * b, kr, q, (0.45 if ruch >= 1 else 1.8) * b, 0.42 if ruch >= 1 else 0.55, bool(gora))
+        if ruch >= 1:
+            nb = _bas_nuta(nast)
+            krok = [bn, bn + Q_[q][1], bn + 7, nb - 1 if nb > 33 else nb + 1]
+            for i, m in enumerate(krok):
+                PA(tb + i * b, kontrabas(m, 0.9 * b, 0.6))
+            for pos in (0, 1, 1.5 + swing, 2, 3, 3.5 + swing):
+                PP(tb + pos * b, ride(0.5 if pos in (1, 3) else 0.38))
             for beat in (1, 3):
-                for m in voic:
-                    P(tb + beat * b, piano(m, b * 0.45, 0.32, 6))
+                PP(tb + beat * b, hihat(0.45))
+                PP(tb + beat * b, miotelka(0.4))
+        else:
+            PA(tb, kontrabas(bn, 1.8 * b, 0.7))
+            PA(tb + 2 * b, kontrabas(bn + 7, 1.8 * b, 0.55))
             for beat in range(4):
-                for j, m in enumerate(akord(kr, q, 55, 68)[:3]):
-                    P(tb + (beat + 0.5) * b + 0.012 * j, banjo(m, 0.32))
-            walk = [36 + kr + 12, 36 + kr + 12 + (Q_[q][1]), 36 + kr + 12 + 7, 36 + (key + prog[(bar + 1) % 8][0]) % 12 + 12 - 1]
-            for beat, m in enumerate(walk):
-                P(tb + beat * b, bas(m, 0.45, b * 0.85))
-            for beat in range(4):
-                P(tb + beat * b, miotelka(0.6))
-                if beat in (1, 3):
-                    P(tb + beat * b, werbel(0.32))
-        for pos, L in WZORY_RAG[int(r.integers(len(WZORY_RAG)))]:
-            last = _melodia(r, (kr, q), 67, 86, last)
-            P(tb + pos * b, piano(last, L * b * 0.95, float(r.uniform(0.55, 0.72)), 4))
-            if r.random() < 0.3:
-                P(tb + pos * b, piano(last - 12, L * b * 0.9, 0.4, 4))
-        bar += 1
-
-
-def s_folk(P, sec, r, o):
-    """W drodze: banjo w rolkach, kontrabas na raz i trzy, harmonijka długimi nutami co kilka taktów."""
-    bpm, key = o.get("bpm", 104), o.get("key", 55)
-    b = 60.0 / bpm
-    prog = [(0, "M"), (0, "M"), (5, "M"), (0, "M"), (7, "7"), (7, "7"), (0, "M"), (0, "M")]
-    if o.get("szybko"):
-        prog = [(0, "M")] * 4 + [(9, "m"), (9, "m"), (7, "M"), (7, "M")]
-    bar = 0
-    while bar * 4 * b < sec:
-        tb = bar * 4 * b
-        root, q = prog[bar % 8]
-        kr = (key + root) % 12
-        tony = akord(kr, q, 62, 80)[:4]
-        rolka = (0, 1, 2, 0, 1, 2, 0, 3) if bar % 2 else (0, 2, 1, 3, 0, 2, 1, 2)
-        for j, idx in enumerate(rolka):
-            P(tb + j * b / 2, banjo(tony[idx % len(tony)], 0.42 if j % 2 == 0 else 0.3))
-        for beat, d in ((0, 0), (2, 7)):
-            P(tb + beat * b, bas(31 + kr + d + 12, 0.5, b * 0.9))
-        if o.get("szybko"):
+                PP(tb + beat * b, miotelka(0.4))
+    elif era == 3:  # lata 70.–80.: Rhodes synkopami, bas ósemkami, perkusja prosto
+        voic = akord(kr, q, 52, 66)[:4]
+        for pos, L, v in ((0, 1.4, 0.15), (1.5, 0.45, 0.1), (2.5, 1.3, 0.13)):
+            for m in voic:
+                PA(tb + pos * b, rhodes(m, L * b, v))
+        if ruch >= 1:
+            for pos, m, L in ((0, bn, .9), (1.5, bn, .45), (2, bn + 7, .9), (3, bn + 12, .45), (3.5, bn + 7, .45)):
+                PA(tb + pos * b, kontrabas(m, L * b, 0.42))
+            PP(tb, stopa(0.26))
+            PP(tb + 2.5 * b, stopa(0.19))
             for beat in (1, 3):
-                P(tb + beat * b, miotelka(0.5))
-        elif not o.get("bez_harmonijki"):
-            if bar % 4 == 0:
-                P(tb + 0.1, harmonijka(int(r.choice(akord(kr, q, 67, 80))), 2.6 * b, 0.4))
-            elif bar % 4 == 2 and r.random() < 0.7:
-                m = int(r.choice(akord(kr, q, 67, 80)))
-                for j, d in enumerate((0, 2, -1)):
-                    P(tb + j * 0.5 * b, harmonijka(m + d, 0.45 * b if j < 2 else 1.4 * b, 0.32, j == 0))
-        bar += 1
+                PP(tb + beat * b, werbel(0.2))
+            for e in range(8):
+                PP(tb + e * 0.5 * b, hihat(0.38 if e % 2 == 0 else 0.24))
+        else:
+            PA(tb, kontrabas(bn, 1.8 * b, 0.5))
+            PA(tb + 2 * b, kontrabas(bn + 7, 1.8 * b, 0.4))
+            for beat in range(4):
+                PP(tb + beat * b, hihat(0.28))
+    else:  # dziś: smyczki, ukulele, kontrabas; przy ruchu stopa i grzechotka
+        for m in akord(kr, q, 48, 64)[:3]:  # pod melodią, nie w jej rejestrze
+            PA(tb, smyczki(m, 4 * b, 0.12, 0.5 * b))
+        PA(tb, kontrabas(bn, 1.8 * b, 0.42))
+        PA(tb + 2 * b, kontrabas(bn + 7, 1.8 * b, 0.34))
+        brzdek_uk(PA, tb, kr, q, 0.9 * b, 0.14)
+        brzdek_uk(PA, tb + 2 * b, kr, q, 0.9 * b, 0.11)
+        if ruch >= 1:
+            brzdek_uk(PA, tb + 1.5 * b, kr, q, 0.4 * b, 0.11, True)
+            brzdek_uk(PA, tb + 3.5 * b, kr, q, 0.4 * b, 0.11, True)
+            PP(tb, stopa(0.15))
+            PP(tb + 2 * b, stopa(0.11))
+            for e in range(8):
+                PP(tb + e * 0.5 * b, shaker(0.38 if e % 2 else 0.22))
 
 
-BLUES = [0, 0, 0, 0, 5, 5, 0, 0, 7, 5, 0, 7]
-SKALA_BLUES = (0, 3, 5, 6, 7, 10)
+def _fanfara(P, key, b):
+    """Fanfara z zarodka „Kuli” (GEICO 1996): sol–do, sol–la–do, sol–la–si–do–mi na blasze, z werblem."""
+    PM, PP = _glos(P, "mel"), _glos(P, "perk")
+    for pos, st, L in ((0, 7, .4), (.5, 12, .4), (1, 7, .22), (1.25, 9, .22), (1.5, 12, .4), (2, 7, .2), (2.25, 9, .2),
+                       (2.5, 11, .2), (2.75, 12, .2), (3, 16, 1.6)):
+        PM(pos * b, blacha(key + st, L * b, 0.68))
+    for st in (7, 12):
+        PM(3 * b, blacha(key + st, 1.6 * b, 0.48))
+    for j in range(8):
+        PP(2 * b + j * b / 8, werbel(0.18 + 0.03 * j))
+    PP(3 * b, stopa(0.9))
+    return 5 * b
 
 
-def s_blues(P, sec, r, o):
-    """Powolny blues z harmonijką: shuffle lewej ręki, zagrywki prawej, harmonijka z podciągnięciem w taktach 1, 5, 9."""
-    bpm, key = o.get("bpm", 66), o.get("key", 53)
+def s_kula(P, sec, r, o):
+    """„Kula” w brzmieniu epoki (era 0 — samo ukulele, 1 — dzieciństwo, 2 — lata 50., 3 — lata 70.–80., 4 — dziś).
+    Opcje: bpm, key (tonika), ruch (0 spokojnie, 1, 2 żwawo), od (od którego taktu tematu), fanfara, ticker (taśma giełdy
+    szesnastkami), krosna (stuk krosien pod tematem: Warren przejmuje młyn), dzwonki (flipper), przekazanie (w połowie
+    melodię przejmują smyczki)."""
+    era, bpm, key, ruch = o.get("era", 4), o.get("bpm", 120), o.get("key", 60), o.get("ruch", 1)
     b = 60.0 / bpm
-    sw = 2.0 / 3.0
-    bar = 0
-    while bar * 4 * b < sec:
-        tb = bar * 4 * b
-        kr = (key + BLUES[bar % 12]) % 12
-        for beat in range(4):
-            for d, v in ((0, 0.28), (sw, 0.2)):
-                P(tb + (beat + d) * b, piano(41 + kr, b * 0.5, v))
-                P(tb + (beat + d) * b, piano(41 + kr + (7 if (beat + (d > 0)) % 2 == 0 else 9), b * 0.5, v * 0.8))
-            P(tb + beat * b, bas(29 + kr + 12 + (0, 4, 7, 9)[beat], 0.32, b * 0.9))
-        if bar % 4 == 0 and not o.get("bez_harmonijki"):
-            m = 65 + (kr + int(r.choice((7, 10, 12))) - 65) % 12
-            P(tb + 0.05, harmonijka(m, 2.6 * b, 0.42))
-        elif r.random() < 0.65:
-            sk = [m for m in range(65, 80) if (m - key) % 12 in SKALA_BLUES]
-            m = int(r.choice(sk))
-            for j in range(int(r.integers(3, 6))):
-                m = int(sk[int(np.clip(sk.index(m) + r.choice((-2, -1, -1, 1)), 0, len(sk) - 1))])
-                P(tb + (1 + j * sw) * b, piano(m, b * (0.6 if j < 3 else 1.5), float(r.uniform(0.38, 0.5))))
-        bar += 1
+    sw = 0.12 if era == 2 else 0.0
+    PM, PP = _glos(P, "mel"), _glos(P, "perk")
+    t0 = _fanfara(P, key, b) if o.get("fanfara") else 0.0
+    k = 0
+    while t0 + k * 4 * b < sec:
+        tb = t0 + k * 4 * b
+        bar = o.get("od", 0) + k
+        idx, pas = bar % 8, bar // 8
+        if o.get("przekazanie"):
+            pas = 0 if tb < sec / 2 else 1
+        root, q = KULA_AKORDY[idx]
+        kr = (key + root) % 12
+        _akomp(P, tb, b, era, kr, q, (key + KULA_AKORDY[(idx + 1) % 8][0]) % 12, ruch, sw)
+        for graj in _kula_glosy(era, pas, key):
+            _melodia_takt(PM, tb, b, KULA[idx], key, graj, sw)
+        if o.get("ticker"):
+            for s16 in range(16):
+                PP(tb + s16 * b / 4, tik_ticker((0.5, 0.2, 0.32, 0.2)[s16 % 4]))
+        if o.get("krosna"):
+            PP(tb, stuk_krosna(0.55))
+            PP(tb + 2 * b, stuk_krosna(0.4))
+            PP(tb + b, czolenko(0.6))
+            PP(tb + 3 * b, czolenko(0.6))
+        if o.get("dzwonki"):
+            for pos in r.choice([0.5, 1.5, 2.5, 3.5], 2, replace=False):
+                PP(tb + float(pos) * b, dzwonki(int(r.choice(akord(kr, q, 84, 97))), 0.32))
+        k += 1
 
 
-def s_lowca(P, sec, r, o):
-    """Temat Hamera: pizzicato w d-moll ósemkami, zegar na każdą ćwierćnutę, trzy nuty fortepianu co dwa takty."""
-    bpm, key = o.get("bpm", 84), o.get("key", 50)
-    b = 60.0 / bpm
-    prog = [(0, "m"), (0, "m"), (8, "M"), (7, "7")]
-    bar = 0
-    while bar * 4 * b < sec:
-        tb = bar * 4 * b
-        root, q = prog[bar % 4]
-        r0 = 38 + (key + root - 2) % 12
-        t3 = Q_[q][1]
-        for j, d in enumerate((0, 0, t3, 0, -5, 0, t3, 7)):
-            P(tb + j * b / 2, bas(r0 + d, 0.5 if j % 2 == 0 else 0.36, b * 0.35))
-        for beat in range(4):
-            P(tb + beat * b, tyk(0.6 if beat % 2 == 0 else 0.45, 2600 if beat % 2 == 0 else 2150))
-        P(tb + 3 * b, obrecz(0.28))
-        if bar % 2 == 0 and not o.get("cicho"):
-            motyw = {0: (57, 62, 65), 8: (58, 62, 65), 7: (57, 61, 64)}[root]
-            for j, m in enumerate(motyw):
-                P(tb + j * 0.5 * b, piano(m, b * (0.45 if j < 2 else 2.4), 0.5))
-        bar += 1
-    n = len(P.x)
-    tl = tt(n)
-    P.x += np.sin(2 * math.pi * mtof(38) * tl) * 0.012 * np.minimum(1, tl / 2)
+def s_sniezka(P, sec, r, o):
+    """Koniec (kula, zbocze): chłopiec toczy śnieżkę. „Kula” zaczyna się samą celestą i co takt dokłada głos —
+    pizzicato, ukulele, kontrabas, smyczki — jak śnieżka, która rośnie, tocząc się ze zbocza."""
+    b, key = 60.0 / o.get("bpm", 92), o.get("key", 60)
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        idx = k % 8
+        root, q = KULA_AKORDY[idx]
+        kr = (key + root) % 12
+        bn = _bas_nuta(kr)
+        glosy = [_gra(celesta, 0.55, 12)] if k < 3 else ([_gra(ukulele, 0.6), _gra(celesta, 0.3, 12)] if k < 5
+                                                          else [_gra(smyczki, 0.5, 12), _gra(ukulele, 0.4)])
+        for graj in glosy:
+            _melodia_takt(PM, tb, b, KULA[idx], key, graj)
+        if k >= 1:
+            for beat in (1, 3):
+                for m in akord(kr, q, 60, 72)[:3]:
+                    PA(tb + beat * b, pizz(m, 0.28))
+        if k >= 2:
+            brzdek_uk(PA, tb, kr, q, 1.8 * b, 0.34)
+            brzdek_uk(PA, tb + 2 * b, kr, q, 1.8 * b, 0.28)
+        if k >= 3:
+            PA(tb, kontrabas(bn, 1.8 * b, 0.5))
+            PA(tb + 2 * b, kontrabas(bn + 7, 1.8 * b, 0.4))
+        if k >= 4:
+            for m in akord(kr, q, 55, 72)[:3]:
+                PA(tb, smyczki(m, 4 * b, 0.34, 0.6 * b))
+        if k >= 5:
+            PP(tb, stopa(0.16))
+            for e in range(8):
+                PP(tb + e * 0.5 * b, shaker(0.36 if e % 2 else 0.2))
+        k += 1
+
+
+# „Dom”: F-dur, F4 = 65; absolutne wysokości — nigdy nie przenoszony do innej tonacji
+DOM = [
+    [(0, 72, 1.5), (1.5, 69, .5), (2, 67, 1), (3, 69, 1)],
+    [(0, 65, 3)],
+    [(0, 74, 1.5), (1.5, 72, .5), (2, 69, 1), (3, 72, 1)],
+    [(0, 67, 3)],
+    [(0, 72, 1.5), (1.5, 69, .5), (2, 67, 1), (3, 69, 1)],
+    [(0, 65, 1), (1, 67, 1), (2, 69, 2)],
+    [(0, 70, 1.5), (1.5, 69, .5), (2, 67, 1), (3, 64, 1)],
+    [(0, 65, 3)],
+]
+DOM_AKORDY = [[(0, 5, "M")], [(0, 5, "M")], [(0, 2, "m7")], [(0, 0, "M")], [(0, 5, "M")], [(0, 2, "m")],
+              [(0, 7, "m7"), (2, 0, "7")], [(0, 5, "M")]]
+DOM_BPM = 66
+STALE_TEMPO = {"dom"}  # tematy bez tempa z montażu
+
+
+def s_dom(P, sec, r, o):
+    """„Dom”: fortepian z filcem, lewa ręka rozkłada akord. Opcje: pod ("wibrafon" — 1958, "smyczki" — bogactwo wokół),
+    echo ("kula" — celesta gra pod domem zarodek „Kuli”: śnieżka dotoczyła się do domu)."""
+    b = 60.0 / DOM_BPM
+    PM, PA = _glos(P, "mel"), _glos(P, "akomp")
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        idx = k % 8
+        segs = DOM_AKORDY[idx]
+        for (pos, root, q), kon in zip(segs, [s[0] for s in segs[1:]] + [4]):
+            bn = 36 + root % 12
+            ter = bn + 12 + Q_[q][1]
+            wzor = ((0, bn, 2.0, 0.26), (0.5, bn + 7, 1.5, 0.17), (1, ter, 3.0, 0.17), (2, bn + 12, 1.5, 0.15), (3, bn + 7, 1.0, 0.14))
+            for p, m, L, v in wzor:
+                if p < kon - pos:
+                    PA(tb + (pos + p) * b, filc(m, min(L, kon - pos - p + 0.5) * b, v))
+            if o.get("pod") == "wibrafon":
+                for m in akord(root % 12, q, 57, 69)[:3]:
+                    PA(tb + pos * b, wibrafon(m, (kon - pos) * 0.9 * b, 0.2))
+            elif o.get("pod") == "smyczki":
+                for m in akord(root % 12, q, 53, 65)[:3]:
+                    PA(tb + pos * b, smyczki(m, (kon - pos) * b, 0.3, 1.0 * b))
+        for pos, m, L in DOM[idx]:
+            PM(tb + pos * b, filc(m, L * b, 0.6))
+        k += 1
+    if o.get("echo") == "kula":
+        for pos, st, L in KULA[0]:
+            PM(5 * b + pos * b, celesta(77 + st, L * b, 0.38))
+
+
+# „Krosna”: d-moll, 6/8 — (pozycja w ósemkach, wysokość, długość w ósemkach); klarnet nisko, gra prezes Stanton
+KROSNA = [
+    [(0, 50, 3), (3, 52, 1), (4, 53, 2)],
+    [(0, 52, 3), (3, 49, 3)],
+    [(0, 50, 2), (2, 53, 1), (3, 57, 3)],
+    [(0, 55, 2), (2, 53, 1), (3, 52, 3)],
+]
+KROSNA_AKORDY = [(2, "m"), (9, "7"), (2, "m"), (9, "7")]
+
+
+def s_krosna(P, sec, r, o):
+    """Młyn: stuk krosien na raz i cztery, czółenko, kontrabas; melodia klarnetu (Stanton). Opcje: bpm (ćwierćnuty
+    z kropką), bez_melodii, nasiono (młody Warren pod młynem: wibrafon gra zarodek „Kuli”), ciemno (burdon smyczków),
+    zwalnia (koniec młyna: krosna zwalniają i stają)."""
+    e0 = 60.0 / o.get("bpm", 56) / 3
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    t, k = 0.0, 0
+    if o.get("ciemno"):
+        PA(0.0, smyczki(38, sec, 0.55, min(3.0, sec * 0.4)))
+        PA(0.0, smyczki(45, sec, 0.4, min(3.0, sec * 0.4)))
+    while t < sec:
+        f = (1 + 2.2 * (t / sec) ** 2) if o.get("zwalnia") else 1.0
+        if o.get("zwalnia") and t > 0.86 * sec:
+            break
+        e = e0 * f
+        root, q = KROSNA_AKORDY[k % 4]
+        bn = _bas_nuta(root)
+        v = 1.0 / f ** 0.5
+        PP(t, stuk_krosna(1.0 * v))
+        PP(t + 3 * e, stuk_krosna(0.62 * v))
+        PP(t + e, czolenko(0.7 * v))
+        PP(t + 4 * e, czolenko(0.7 * v))
+        PA(t, kontrabas(bn, 2.6 * e, 0.7))
+        PA(t + 3 * e, kontrabas(bn + 7, 2.6 * e, 0.52))
+        if not o.get("bez_melodii"):
+            for pos, m, L in KROSNA[k % 4]:
+                PM(t + pos * e, klarnet(m, L * e * 0.95, 0.42))
+        if o.get("nasiono") and k % 4 == 1:
+            PM(t, wibrafon(69, 2.5 * e, 0.5))
+            PM(t + 3 * e, wibrafon(74, 3.0 * e, 0.5))
+        t += 6 * e
+        k += 1
+    if o.get("zwalnia"):
+        PA(t, kontrabas(38, 3.0, 0.5))
+        PP(t, stuk_krosna(0.3))
+
+
+def s_gielda(P, sec, r, o):
+    """Giełda: ticker szesnastkami zamiast talerzy, kontrabas ósemkami, pizzicato. Opcje: panika (2008: stopa na
+    każdą ćwierćnutę, smyczki narastają wysoko), dur (1942: chłopiec kupuje pierwsze akcje), nasiono (celesta gra zarodek
+    „Kuli”)."""
+    b = 60.0 / o.get("bpm", 132)
+    dur_, panika = o.get("dur", False), o.get("panika", False)
+    key = o.get("key", 57)
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    tryb = "M" if dur_ else "m"
+    prog = [(0, tryb), (0, tryb), (5, tryb), (7, "7")]
+    if panika:
+        PA(0.0, smyczki(key + 24, sec, 0.26, sec * 0.8))
+        PA(0.0, smyczki(key + 31, sec, 0.18, sec * 0.9))
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        root, q = prog[k % 4]
+        kr = (key + root) % 12
+        bn = _bas_nuta(kr)
+        ter = Q_[q][1]
+        wzor = (0, 0, ter, 0, 5, ter, 7, 9) if dur_ else (0, 0, ter, 0, 5, ter, 7, 6)
+        for j, d in enumerate(wzor):
+            PA(tb + j * b / 2, kontrabas(bn + d, 0.45 * b, 0.5 if j % 2 == 0 else 0.38))
+        nap = min(1.0, tb / max(sec, 1.0)) if panika else 0.0
+        for s16 in range(16):
+            if panika or r.random() < 0.85:
+                PP(tb + s16 * b / 4, tik_ticker((0.55, 0.22, 0.36, 0.22)[s16 % 4] * (1 + 0.6 * nap) * (1.5 if panika else 1.0)))
+        for pos in ((1.5, 3.5) if panika else (1.5,)):
+            for m in akord(kr, q, 62, 74)[:3]:
+                PA(tb + pos * b, pizz(m, 0.38))
+        if panika:
+            for beat in range(4):
+                PP(tb + beat * b, stopa(0.12 + 0.08 * nap))
+        if o.get("nasiono") and k % 4 in (1, 2):
+            for pos, st, L in KULA[k % 4 - 1]:
+                PM(tb + pos * b, celesta(key + 12 + st, L * b, 0.5))
+        k += 1
 
 
 def s_napiecie(P, sec, r, o):
-    """Napięcie: bicie serca (lub-dub), burdon D2+A2 z dudnieniem, tremolo klastra, rzadkie wysokie nuty; narasta."""
+    """Napięcie: zegar na ćwierćnuty, pizzicato ósemkami między dwoma półtonami, co dwa takty o półton wyżej, burdon
+    smyczków i niski klarnet; narasta. Opcje: bpm (stałe albo (od, do) — przyspiesza), lekko (bez burdonu i klarnetu),
+    bebny (stopa na każdą ćwierćnutę: ring z niedźwiedziem)."""
     bpm0, bpm1 = o.get("bpm", (60, 60)) if isinstance(o.get("bpm"), tuple) else (o.get("bpm", 60),) * 2
+    base = o.get("key", 62)
+    PA, PP = _glos(P, "akomp"), _glos(P, "perk")
+    lekko = o.get("lekko", False)
+    if not lekko:
+        PA(0.0, smyczki(38, sec, 0.36, sec * 0.6))
+        PA(0.0, smyczki(45, sec, 0.26, sec * 0.6))
     t, k = 0.0, 0
     while t < sec:
-        bpm = bpm0 + (bpm1 - bpm0) * t / max(sec, 1)
-        b = 60.0 / bpm
-        cr = 0.6 + 0.4 * t / max(sec, 1)
-        P(t, stopa(0.75 * cr))
-        P(t + 0.28 * b, stopa(0.45 * cr))
-        if k % 8 == 4:
-            P(t, piano(int(r.choice((74, 75, 81))), 2.0, 0.26))
+        b = 60.0 / (bpm0 + (bpm1 - bpm0) * t / max(sec, 1.0))
+        cr = 0.55 + 0.45 * t / max(sec, 1.0)
+        up = min(7, k // 8)
+        PP(t, tyk(0.5 if k % 2 == 0 else 0.38, 2600 if k % 2 == 0 else 2150))
+        PA(t, pizz(base + up, 0.5 * cr))
+        PA(t + b / 2, pizz(base + up + 1, 0.4 * cr))
+        if not lekko and k % 4 == 0:
+            PA(t, klarnet(base - 12 + up, 3.8 * b, 0.22 * cr))
+        if o.get("bebny"):
+            PP(t, stopa(0.2 * cr))
         t += b
         k += 1
-    n = len(P.x)
-    tl = tt(n)
-    cres = np.clip(0.55 + 0.45 * tl / max(sec, 1), 0, 1) * np.minimum(1, tl / 1.5)
-    dr = (np.sin(2 * math.pi * mtof(38) * tl) + 0.6 * np.sin(2 * math.pi * (mtof(45) + 0.7) * tl)) * 0.02
-    tr = (np.sin(2 * math.pi * mtof(62) * tl) + np.sin(2 * math.pi * mtof(63) * tl)) * 0.008 * (0.5 + 0.5 * np.sin(2 * math.pi * 8 * tl))
-    P.x += (dr + tr) * cres
 
 
-def s_mrok(P, sec, r, o):
-    """Mrok: rzadkie akordy molowe nisko (a–F–d–E), burdon."""
-    b = 60.0 / o.get("bpm", 56)
-    prog = [(57, "m"), (53, "M"), (50, "m"), (52, "M")]
-    bar = 0
-    while bar * 4 * b < sec:
-        root, q = prog[bar % 4]
-        for m in akord(root % 12, q, 45, 61)[:4]:
-            P(bar * 4 * b, piano(m, 3.6 * b, 0.33))
-        P(bar * 4 * b, bas(root - 12 if root - 12 >= 33 else root, 0.32, 3.6 * b))
-        bar += 1
-    n = len(P.x)
-    tl = tt(n)
-    P.x += np.sin(2 * math.pi * mtof(33) * tl) * 0.014 * np.minimum(1, tl / 2)
+def s_zal(P, sec, r, o):
+    """Żal: smyczki nisko (d — B — g — A), akord na takt, wolno. Opcje: bpm, echo ("duet" — klarnet sam gra pytanie
+    z duetu z Mungerem; "kula" — ukulele gra dwie pierwsze nuty „Kuli” i milknie)."""
+    b = 60.0 / o.get("bpm", 54)
+    PM, PA = _glos(P, "mel"), _glos(P, "akomp")
+    prog = [(2, "m"), (10, "M"), (7, "m"), (9, "M")]
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        root, q = prog[k % 4]
+        PA(tb, smyczki(_bas_nuta(root) + 12, 4 * b, 0.42, 1.2 * b))
+        for m in akord(root, q, 57, 70)[:3]:
+            PA(tb, smyczki(m, 4 * b, 0.3, 1.5 * b))
+        k += 1
+    if o.get("echo") == "duet":
+        for i in (0, 1):
+            for pos, st, L in DUET[i]:
+                PM((1 + i) * 4 * b + pos * b, klarnet(65 + st, L * b * 0.95, 0.45))  # F-dur: pasuje do B i g
+    elif o.get("echo") == "kula":
+        for pos, st, L in KULA[0]:
+            PM(b + pos * b, ukulele(62 + st, L * b, 0.8))
 
 
-def s_praca(P, sec, r, o):
-    """Pieśń przy pracy (Eastham): ciężkie uderzenia na raz i trzy, burdon E, harmonijka woła frazami pentatoniki."""
-    b = 60.0 / o.get("bpm", 72)
-    penta = (64, 67, 69, 71, 74)
-    bar = 0
-    while bar * 4 * b < sec:
-        tb = bar * 4 * b
-        for beat in (0, 2):
-            P(tb + beat * b, thud(0.5) * 0.55)
-            P(tb + beat * b, knock(170, 0.2) * 0.4)
-        P(tb, bas(40, 0.45, 3.6 * b))
-        if bar % 2 == 0:
-            fr = [int(r.choice(penta)) for _ in range(3)]
-            for j, m in enumerate(fr):
-                P(tb + (0.5 + j) * b, harmonijka(m, b * (0.8 if j < 2 else 1.8), 0.34, j == 0))
-        bar += 1
-
-
-def s_jarmark(P, sec, r, o):
-    """Kataryniarski walc (diabelski młyn): um-pa-pa i melodia organów parowych."""
-    b = 60.0 / o.get("bpm", 168)
-    prog = [(0, "M"), (0, "M"), (7, "7"), (7, "7"), (7, "7"), (7, "7"), (0, "M"), (0, "M")]
-    last, bar = 76, 0
-    while bar * 3 * b < sec:
-        tb = bar * 3 * b
-        root, q = prog[bar % 8]
-        kr = (60 + root) % 12
-        P(tb, calliope(48 + kr, b * 0.9, 0.5))
-        for beat in (1, 2):
-            for m in akord(kr, q, 60, 72)[:3]:
-                P(tb + beat * b, calliope(m, b * 0.5, 0.28))
-        for pos, L in ((0, 1), (1, 2)) if bar % 2 else ((0, 2), (2, 1)):
-            last = _melodia(r, (kr, q), 72, 88, last)
-            P(tb + pos * b, calliope(last, L * b * 0.95, 0.42))
-        bar += 1
-
-
-def s_chip(P, sec, r, o):
-    """Gra 8-bit: arpeggio szesnastkami, melodia ósemkami, perkusja z szumu."""
-    b = 60.0 / o.get("bpm", 150)
-    prog = [(0, "M"), (9, "m"), (5, "M"), (7, "M")]
-    last, bar = 76, 0
-    while bar * 4 * b < sec:
-        tb = bar * 4 * b
-        root, q = prog[bar % 4]
-        kr = (60 + root) % 12
-        arp = akord(kr, q, 60, 76)[:3]
-        for j in range(16):
-            P(tb + j * b / 4, chip(arp[j % 3], b / 4 * 0.9, 0.35, 0.25))
-        for j in range(8):
-            if r.random() < 0.8:
-                last = _melodia(r, (kr, q), 72, 90, last)
-                P(tb + j * b / 2, chip(last, b / 2 * 0.85, 0.5, 0.5))
-        for beat in range(4):
-            P(tb + beat * b, stopa(0.5) if beat % 2 == 0 else werbel(0.4))
-        bar += 1
-
-
-@lru_cache(maxsize=4096)
-def _pozytywka(m, vel):
-    """Pozytywka: krótki metaliczny ton z dzwoniącymi alikwotami (kołysanka nocą w West Dallas)."""
-    f = mtof(m)
-    L = N(1.6)
-    t = tt(L)
-    out = sum(a * np.sin(2 * math.pi * f * k * t) * np.exp(-t / tau) for k, a, tau in ((1, 1.0, 0.9), (2.76, 0.32, 0.35), (5.4, 0.12, 0.15)))
-    return out * np.minimum(1, t / 0.002) * vel * 0.16
-
-
-def pozytywka(m, vel=0.5):
-    return _pozytywka(int(m), _q(vel))
-
-
-@lru_cache(maxsize=4096)
-def _organy(m, dur, vel):
-    """Fisharmonia / organy kościelne: dźwięk ciągły z alikwotów (8', 4', 2 2/3'), wolne wejście, lekkie tremolo."""
-    f = mtof(m)
-    L = N(dur + 0.15)
-    t = tt(L)
-    out = sum(a * np.sin(2 * math.pi * k * f * t) for k, a in ((0.5, 0.35), (1, 1.0), (2, 0.5), (3, 0.22), (4, 0.12)) if k * f < 9000)
-    out *= 1 + 0.04 * np.sin(2 * math.pi * 5.2 * t)
-    return out * np.minimum(1, t / 0.05) * np.clip(1 - (t - dur) / 0.12, 0, 1) * vel * 0.09
-
-
-def organy(m, dur=0.5, vel=0.5):
-    return _organy(int(m), _q(dur), _q(vel))
-
-
-def s_kolysanka(P, sec, r, o):
-    """Kołysanka z pozytywki w trzech czwartych (reżyser 24.11: „muzykę zmienić raz jeszcze” w ujęciach 20–23): rodzina śpi
-    pod wozem, a w połowie ujęcia zapada noc. Bas cicho na raz, rozłożony akord, melodia długimi nutami wysoko."""
-    b = 60.0 / o.get("bpm", 76)
-    key = o.get("key", 65)
-    prog = [(0, "M"), (5, "M"), (0, "M"), (7, "7"), (0, "M"), (5, "M"), (7, "7"), (0, "M")]
-    last, bar = 81, 0
-    while bar * 3 * b < sec:
-        tb = bar * 3 * b
-        root, q = prog[bar % 8]
+def s_mentor(P, sec, r, o):
+    """Mentor (Graham, każda lekcja): chorał wibrafonu półnutami, kontrabas, miotełki; w taktach 2–3 nauczyciel gra
+    zarodek „Kuli”. Opcja moll (Graham odmawia): akordy molowe i westchnienie klarnetu zamiast lekcji."""
+    b, key = 60.0 / o.get("bpm", 96), o.get("key", 60)
+    moll = o.get("moll", False)
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    prog = [(9, "m7"), (2, "m7"), (4, "7"), (9, "m")] if moll else [(0, "maj7"), (9, "m7"), (2, "m7"), (7, "7sus")]
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        root, q = prog[k % 4]
         kr = (key + root) % 12
-        P(tb, piano(41 + kr, 3 * b * 0.9, 0.22))
-        arp = akord(kr, q, 72, 86)[:3]
-        for j in range(6):
-            P(tb + j * b / 2, pozytywka(arp[j % 3] if j % 3 != 2 else arp[1], 0.28 + 0.06 * (j == 0)))
-        for pos, L in (((0, 2), (2, 1)) if bar % 2 == 0 else ((0, 3),)):
-            last = _melodia(r, (kr, q), 79, 93, last)
-            P(tb + pos * b, pozytywka(last, 0.55))
-            P(tb + pos * b + 0.01, piano(last - 12, L * b * 0.9, 0.18))
-        bar += 1
+        bn = _bas_nuta(kr)
+        for pos in (0, 2):
+            for m in akord(kr, q, 55, 72)[:4]:
+                PA(tb + pos * b, wibrafon(m, 1.7 * b, 0.16))
+        PA(tb, kontrabas(bn, 1.8 * b, 0.5))
+        PA(tb + 2 * b, kontrabas(bn + 7, 1.8 * b, 0.42))
+        for beat in (1, 3):
+            PP(tb + beat * b, miotelka(0.34))
+        if not moll and k % 4 in (1, 2):
+            for pos, st, L in KULA[k % 4 - 1]:
+                PM(tb + pos * b, wibrafon(key + 12 + st, L * b, 0.6))
+        if moll and k % 4 == 1:
+            PM(tb, klarnet(key + 17, 1.4 * b, 0.55))
+            PM(tb + 1.5 * b, klarnet(key + 16, 2.2 * b, 0.5))
+        k += 1
 
 
-def s_walc(P, sec, r, o):
-    """Walczyk salonowy na pianinie (Bonnie recytuje wiersze i marzy o scenie): um-pa-pa, melodia z ozdobnikiem."""
-    b = 60.0 / o.get("bpm", 132)
-    key = o.get("key", 62)
-    prog = [(0, "M"), (0, "M"), (7, "7"), (7, "7"), (7, "7"), (7, "7"), (0, "M"), (5, "M")]
-    last, bar = 76, 0
-    while bar * 3 * b < sec:
-        tb = bar * 3 * b
-        root, q = prog[bar % 8]
+# „Duet” (Munger): klarnet pyta (takty 1–2), ukulele odpowiada (3–4), potem klarnet z ukulele tercją wyżej (5–8)
+DUET = [
+    [(0, 4, 1), (1, 7, .5), (1.5, 9, .5), (2, 7, 2)],
+    [(0, 5, 1), (1, 4, 1), (2, 2, 2)],
+    [(0, 2, .5), (.5, 4, .5), (1, 5, 1), (2, 7, 1), (3, 11, 1)],
+    [(0, 12, 3)],
+    [(0, 4, 1), (1, 5, 1), (2, 7, 2)],
+    [(0, 9, 1), (1, 7, 1), (2, 4, 2)],
+    [(0, 5, 1), (1, 4, 1), (2, 2, 1), (3, 7, 1)],
+    [(0, 0, 3)],
+]
+DUET_AKORDY = [[(0, 0, "M")], [(0, 7, "7")], [(0, 7, "7")], [(0, 0, "M")], [(0, 0, "M")], [(0, 9, "m7")],
+               [(0, 2, "m7"), (2, 7, "7")], [(0, 0, "M")]]
+_DUR = (0, 2, 4, 5, 7, 9, 11)
+
+
+def _tercja(st):
+    """Tercja wyżej w skali durowej (półtony od toniki)."""
+    o_, pc = divmod(st, 12)
+    i = _DUR.index(pc)
+    return o_ * 12 + _DUR[(i + 2) % 7] + (12 if i + 2 >= 7 else 0)
+
+
+def s_duet(P, sec, r, o):
+    """Duet (Munger): klarnet i ukulele rozmawiają, kontrabas, miotełki, lekki swing."""
+    b, key = 60.0 / o.get("bpm", 112), o.get("key", 60)
+    sw = 0.1
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    k = 0
+    while k * 4 * b < sec:
+        tb = k * 4 * b
+        idx = k % 8
+        segs = DUET_AKORDY[idx]
+        for (pos, root, q), kon in zip(segs, [s[0] for s in segs[1:]] + [4]):
+            kr = (key + root) % 12
+            bn = _bas_nuta(kr)
+            PA(tb + pos * b, kontrabas(bn, (kon - pos) * 0.45 * b, 0.62))
+            if kon - pos >= 4:
+                PA(tb + (pos + 2) * b, kontrabas(bn + 7, 1.8 * b, 0.52))
+            if idx not in (2, 3):
+                brzdek_uk(PA, tb + pos * b, kr, q, 1.2 * b, 0.34)
+        for beat in (1, 3):
+            PP(tb + beat * b, miotelka(0.3))
+        for pos, st, L in DUET[idx]:
+            p = tb + (pos + (sw if abs(pos % 1 - 0.5) < 1e-6 else 0)) * b
+            if idx in (2, 3):
+                PM(p, ukulele(key + st, L * b * 0.95, 0.6))
+            else:
+                PM(p, klarnet(key + st, L * b * 0.95, 0.4))
+                if idx >= 4:
+                    PM(p, ukulele(key + _tercja(st), L * b * 0.95, 0.42))
+        k += 1
+
+
+# „Cukierki” (See's, 1972): walczyk 3/4, w melodii zarodek „Kuli” w rytmie walca
+CUKIERKI = [
+    [(0, 7, 1), (1, 12, 2)],
+    [(0, 7, 1), (1, 9, 1), (2, 12, 1)],
+    [(0, 7, .5), (.5, 9, .5), (1, 11, 1), (2, 12, 1)],
+    [(0, 16, 3)],
+    [(0, 14, 1), (1, 12, 1), (2, 9, 1)],
+    [(0, 7, 3)],
+    [(0, 9, 1), (1, 11, 1), (2, 14, 1)],
+    [(0, 12, 3)],
+]
+CUKIERKI_AKORDY = [(0, "M"), (5, "M"), (9, "m"), (0, "M"), (2, "m"), (0, "M"), (7, "7"), (0, "M")]
+
+
+def s_cukierki(P, sec, r, o):
+    """See's: kontrabas na raz, Rhodes na dwa i trzy, celesta śpiewa, dzwonki na końcach fraz."""
+    b, key = 60.0 / o.get("bpm", 150), o.get("key", 65)
+    PM, PA, PP = _glos(P, "mel"), _glos(P, "akomp"), _glos(P, "perk")
+    k = 0
+    while k * 3 * b < sec:
+        tb = k * 3 * b
+        idx = k % 8
+        root, q = CUKIERKI_AKORDY[idx]
         kr = (key + root) % 12
-        P(tb, piano(40 + kr, b * 0.9, 0.42))
+        PA(tb, kontrabas(_bas_nuta(kr), 0.9 * b, 0.5))
         for beat in (1, 2):
-            for m in akord(kr, q, 55, 67)[:3]:
-                P(tb + beat * b, piano(m, b * 0.45, 0.24))
-        wz = ((0, 1), (1, 1), (2, 1)) if bar % 4 == 1 else ((0, 2), (2, 1)) if bar % 2 else ((0, 1.5), (1.5, 0.5), (2, 1))
-        for pos, L in wz:
-            last = _melodia(r, (kr, q), 69, 86, last)
-            P(tb + pos * b, piano(last, L * b * 0.95, float(r.uniform(0.5, 0.62)), 3))
-        bar += 1
-
-
-# Chór weselny z „Lohengrina” Wagnera (1850, domena publiczna) — „Here comes the bride”: (nuta MIDI, długość w ćwierćnutach)
-SLUB_MELODIA = [(65, 1), (70, 0.75), (70, 0.25), (70, 2), (65, 1), (72, 0.75), (69, 0.25), (70, 2),
-                (65, 1), (70, 0.75), (75, 0.25), (75, 2), (74, 1), (72, 0.75), (70, 0.25), (69, 1), (70, 0.75), (72, 0.25), (70, 2)]
-SLUB_AKORDY = [(70, "M"), (70, "M"), (65, "7"), (70, "M"), (70, "M"), (75, "M"), (65, "7"), (70, "M")]  # co dwie ćwierćnuty
-
-
-def s_slub(P, sec, r, o):
-    """Marsz weselny na organach (reżyser 24.11, ujęcie 23: „muzyka weddingowa”): melodia chóru weselnego, pod nią akordy
-    fisharmonii i bas pedałowy; dzwoneczki na początku frazy."""
-    b = 60.0 / o.get("bpm", 76)
-    dl = sum(L for _, L in SLUB_MELODIA)
-    t0 = 0.0
-    while t0 < sec:
-        at = t0
-        for m, L in SLUB_MELODIA:
-            P(at, organy(m + 12, L * b * 0.95, 0.75))
-            at += L * b
-        for j, (root, q) in enumerate(SLUB_AKORDY * 2):
-            ta = t0 + j * 2 * b
-            if ta >= t0 + dl * b:
-                break
-            for m in akord(root % 12, q, 58, 70)[:3]:
-                P(ta, organy(m, 2 * b * 0.97, 0.38))
-            P(ta, organy(34 + root % 12, 2 * b * 0.97, 0.45))
-        P(t0, dzwoneczki(1.2, 5, 61) * 0.5)
-        t0 += dl * b + 2 * b
+            for m in akord(kr, q, 57, 70)[:3]:
+                PA(tb + beat * b, rhodes(m, 0.6 * b, 0.26))
+        for pos, st, L in CUKIERKI[idx]:
+            PM(tb + pos * b, celesta(key + 12 + st, L * b, 0.5))
+        if idx in (3, 7):
+            PP(tb, dzwonki(key + 24 + (16 if idx == 3 else 12), 0.3))
+        k += 1
 
 
 # Styl → (funkcja, zamierzona różnica głośności w dB). Każdy temat jest najpierw wyrównany do tej samej głośności
-# (MUZYKA_DB), dopiero potem dostaje swoją różnicę: tematy różnią się najwyżej o ok. 3 dB i tylko celowo
-# (przegląd 19.11: „czemu muzyka raz gra ciszej, raz głośniej?” — rag grał o 6–7 dB głośniej od folku i mroku).
-STYLE = {"rag": (s_rag, 0.0), "folk": (s_folk, 0.0), "blues": (s_blues, 0.0), "lowca": (s_lowca, 0.0), "napiecie": (s_napiecie, 0.5),
-         "mrok": (s_mrok, -1.5), "praca": (s_praca, 0.0), "jarmark": (s_jarmark, 0.0), "chip": (s_chip, -0.5),
-         "kolysanka": (s_kolysanka, -1.0), "walc": (s_walc, 0.0), "slub": (s_slub, 0.5)}
+# (MUZYKA_DB), dopiero potem dostaje swoją różnicę: „Dom” i „Żal” ciszej, napięcie odrobinę głośniej.
+STYLE = {"kula": (s_kula, 0.0), "dom": (s_dom, -1.0), "krosna": (s_krosna, 0.0), "gielda": (s_gielda, 0.0),
+         "napiecie": (s_napiecie, 0.5), "zal": (s_zal, -1.5), "mentor": (s_mentor, -0.5), "duet": (s_duet, 0.0),
+         "cukierki": (s_cukierki, 0.0), "sniezka": (s_sniezka, 0.0)}
 MUZYKA_DB = -17.5     # RMS tematu poza kwestią lektora (Buffett: +2 dB — lektor mówi przez 70 % filmu, więc ściszanie
                       # zabiera więcej niż w „Bonnie and Clyde”; cel z Podręcznika: muzyka ok. −24 dB w pliku)
-CICHO_DB = -2.5       # opcja „cicho” (zasiew motywu łowcy)
+CICHO_DB = -2.5       # opcja „cicho” (śmierć)
+AKCENT_G = 10 ** ((MUZYKA_DB + 22.0) / 20)  # akcent na cięciu jak w temacie o surowym RMS −22 dB
+SZCZYT_TEMATU = 1.0   # najwyższy szczyt tematu po wyrównaniu (przed ogranicznikiem tanh w zapisz: 1,0 → 0,75)
 POD_KWESTIA_MUZYKA, POD_KWESTIA_EFEKTY = -8.0, -5.0
-# Od którego ujęcia gra który temat (do następnego wpisu). Opcje: bpm, key, fanfara, szybko, cicho, bez_harmonijki,
-# bez_akcentu (POWAGA: temat wchodzi bez uderzenia na cięciu). Buffett 11.12.2026: tematy zmieniają się z miejscem i akcją;
-# ten sam temat wraca w pętlach filmu (cola 1936 → cola 1988, noc pod domem 2008 → najbogatszy 2008).
+# Od którego ujęcia gra który temat (do następnego wpisu). Opcje tematów w ich opisach (s_kula, s_dom, s_krosna…);
+# wspólne: cicho (CICHO_DB), bez_akcentu (POWAGA: temat wchodzi bez uderzenia na cięciu). Pętle filmu wracają tym
+# samym brzmieniem: cola 1936 = cola 1988, gazeciarz = Washington Post, dom 2008 = dom 1958 = najbogatszy = koniec.
 CUES = [
-    ("zap_dom", "cisza", {}),                                                   # zapowiedź: same uderzenia na cięciach
-    ("tytul", "napiecie", {"bpm": (100, 120)}), ("b_zakupy", "rag", {"bpm": 140, "key": 60}),  # panika 2008 → staruszek z wózkiem
-    ("b_dom", "blues", {"bpm": 62}), ("b_sniadanie", "rag", {"bpm": 150, "key": 55}), ("b_pytanie", "folk", {"bpm": 100}),
-    ("b_why", "cisza", {}),                                                     # „Why?” w ciszy (sting z ZDARZENIA)
-    # akt I: chłopiec, który liczył
-    ("cola", "rag", {"bpm": 150, "key": 55}), ("akcje", "folk", {"bpm": 104, "key": 57}),
-    ("gazety", "folk", {"bpm": 110, "bez_harmonijki": True}), ("gazeciarz", "rag", {"bpm": 168, "key": 57}),
-    ("podatki", "rag", {"bpm": 140, "key": 62}), ("flipper", "jarmark", {}),
-    ("harvard", "napiecie", {"bpm": (70, 84)}), ("columbia", "folk", {"bpm": 96}),
-    # akt II: uczeń Grahama
-    ("graham", "walc", {"bpm": 120, "key": 62}), ("geico_drzwi", "blues", {"bpm": 64, "bez_harmonijki": True}),
-    ("wozny", "rag", {"bpm": 150, "key": 60}), ("szoste_pietro", "walc", {"bpm": 126, "key": 60}),
-    ("za_darmo", "blues", {"bpm": 66}), ("carnegie", "napiecie", {"bpm": (72, 90)}), ("dyplom", "rag", {"bpm": 150, "key": 60}),
-    ("spolka", "walc", {"bpm": 132, "key": 62}), ("dom_b", "folk", {"bpm": 104, "key": 55}), ("berkshire", "praca", {}),
-    ("stanton", "lowca", {}), ("wscieklosc", "napiecie", {"bpm": (90, 110)}), ("przejecie", "rag", {"bpm": 160, "key": 55}),
-    ("m200", "mrok", {}), ("tonie", "napiecie", {"bpm": (60, 80)}),
-    # akt III: maszyna z młyna
-    ("mlyn_traci", "praca", {"bpm": 80}), ("float", "rag", {"bpm": 150, "key": 57}), ("munger", "walc", {"bpm": 120, "key": 60}),
-    ("sees", "jarmark", {}), ("post", "folk", {"bpm": 150, "szybko": True}), ("pani_b", "rag", {"bpm": 144, "key": 62}),
-    ("grizzly", "napiecie", {"bpm": (100, 120)}), ("koniec_mlyna", "mrok", {}), ("cola88", "rag", {"bpm": 150, "key": 55}),
-    ("naprzeciwko", "rag", {"bpm": 156, "key": 62}),
-    # akt IV: wyrocznia
-    ("geico96", "rag", {"bpm": 140, "key": 60, "fanfara": True}), ("oracle", "folk", {"bpm": 112, "key": 57}),
-    ("rozdaje_b", "walc", {"bpm": 108, "key": 60}), ("najbogatszy_b", "blues", {"bpm": 62}),
-    ("krzeslo", "mrok", {"bez_akcentu": True}), ("przekazanie", "walc", {"bpm": 112, "key": 62}),
-    ("smierc", "mrok", {"bpm": 48, "cicho": True, "bez_akcentu": True}), ("kula", "kolysanka", {}),
+    ("zap_dom", "cisza", {}),                                                    # zapowiedź: same uderzenia na cięciach
+    ("tytul", "gielda", {"panika": True, "bpm": 132}),                           # parkiet 2008: ticker w panice
+    ("b_zakupy", "kula", {"era": 4, "bpm": 132, "key": 60, "ticker": True}),     # staruszek pod prąd: jego temat w dur
+    ("b_dom", "dom", {}),                                                        # dom nocą: sam fortepian z filcem
+    ("b_sniadanie", "kula", {"era": 4, "bpm": 116, "key": 62, "od": 4}),
+    ("b_pytanie", "dom", {}),                                                    # ten sam dom rano: ten sam motyw
+    ("b_why", "cisza", {}),                                                      # „Why?” w ciszy (sting z ZDARZENIA)
+    # akt I (1936–1950): celesta chłopca, pizzicato, kontrabas
+    ("cola", "kula", {"era": 1, "bpm": 144, "key": 60}),
+    ("akcje", "gielda", {"dur": True, "bpm": 120, "key": 60, "nasiono": True}),  # 1942: pierwsze akcje
+    ("gazety", "kula", {"era": 1, "bpm": 100, "key": 65, "ruch": 0, "od": 4}),   # świt, ojciec
+    ("gazeciarz", "kula", {"era": 1, "bpm": 150, "key": 62, "ruch": 2}),
+    ("podatki", "kula", {"era": 1, "bpm": 132, "key": 67, "od": 4}),
+    ("flipper", "kula", {"era": 1, "bpm": 144, "key": 65, "dzwonki": True}),
+    ("harvard", "napiecie", {"bpm": (80, 96)}),
+    ("columbia", "kula", {"era": 2, "bpm": 96, "key": 62, "ruch": 0}),           # 1950: wchodzi ukulele
+    # akt II (1950–1964): ukulele, wibrafon, kontrabas krokiem, miotełki
+    ("graham", "mentor", {"bpm": 96, "key": 60}),
+    ("geico_drzwi", "napiecie", {"bpm": (76, 84), "lekko": True, "key": 60, "cicho": True}),  # zamknięte drzwi w sobotę
+    ("wozny", "kula", {"era": 2, "bpm": 144, "key": 60}),
+    ("szoste_pietro", "mentor", {"bpm": 112, "key": 65}),                        # cztery godziny lekcji ubezpieczeń
+    ("za_darmo", "mentor", {"bpm": 84, "key": 60, "moll": True}),                # Graham odmawia
+    ("carnegie", "napiecie", {"bpm": (72, 90)}),
+    ("dyplom", "kula", {"era": 2, "bpm": 144, "key": 62, "od": 4}),
+    ("spolka", "kula", {"era": 2, "bpm": 126, "key": 65}),
+    ("dom_b", "dom", {"pod": "wibrafon"}),                                       # 1958: ten sam motyw, wibrafon epoki
+    ("berkshire", "krosna", {"bez_melodii": True, "nasiono": True}),
+    ("stanton", "krosna", {}),
+    ("wscieklosc", "napiecie", {"bpm": (96, 116)}),
+    ("przejecie", "kula", {"era": 2, "bpm": 150, "key": 62, "krosna": True}),    # jego temat na rytmie młyna
+    ("m200", "zal", {}),
+    ("tonie", "krosna", {"bez_melodii": True, "ciemno": True, "bpm": 50}),
+    # akt III (1965–1989): Rhodes, klarnet, perkusja
+    ("mlyn_traci", "krosna", {"bez_melodii": True, "bpm": 48}),
+    ("float", "kula", {"era": 3, "bpm": 120, "key": 62}),
+    ("munger", "duet", {"bpm": 112, "key": 60}),
+    ("sees", "cukierki", {"bpm": 150, "key": 65}),
+    ("post", "kula", {"era": 1, "bpm": 150, "key": 62, "ruch": 2}),              # pętla: muzyka gazeciarza
+    ("pani_b", "kula", {"era": 3, "bpm": 132, "key": 65, "od": 4}),
+    ("grizzly", "napiecie", {"bpm": (100, 120), "bebny": True}),
+    ("koniec_mlyna", "krosna", {"bez_melodii": True, "zwalnia": True, "ciemno": True, "bpm": 52}),  # krosna stają, zostaje burdon
+    ("cola88", "kula", {"era": 1, "bpm": 144, "key": 60, "ticker": True}),       # pętla: muzyka coli z 1936
+    ("naprzeciwko", "kula", {"era": 3, "bpm": 140, "key": 62}),
+    # akt IV (1996–2026): ukulele i smyczki
+    ("geico96", "kula", {"era": 4, "bpm": 132, "key": 60, "fanfara": True}),     # pętla: drzwi GEICO otwarte
+    ("oracle", "kula", {"era": 4, "bpm": 120, "key": 62, "od": 4}),
+    ("rozdaje_b", "kula", {"era": 4, "bpm": 96, "key": 65, "ruch": 0}),
+    ("najbogatszy_b", "dom", {"pod": "smyczki"}),                                # bogactwo wokół, dom ten sam
+    ("krzeslo", "zal", {"echo": "duet", "bez_akcentu": True}),                   # puste krzesło: klarnet bez ukulele
+    ("przekazanie", "kula", {"era": 4, "bpm": 112, "key": 60, "przekazanie": True}),  # melodię przejmują smyczki
+    ("smierc", "zal", {"bpm": 48, "cicho": True, "bez_akcentu": True, "echo": "kula"}),
+    ("kula", "sniezka", {"bpm": 92, "key": 60, "bez_akcentu": True}),           # śnieżka rośnie, temat rośnie
+    ("b_koniec", "dom", {"pod": "smyczki", "echo": "kula", "bez_akcentu": True}),  # śnieżka pod domem
 ]
 
 # Cisza muzyki przed szczytem (od, do — sekundy od początku ujęcia); po niej muzyka wraca głośniej (powrot=True) albo zwyczajnie.
@@ -934,22 +1481,27 @@ def muzyka(total, starts, durs, voice, ciecia=None):
         a1 = min(nast) if nast else total
         fn, odchyl = STYLE[styl]
         sec = a1 - a0 + CIECIE_WYJSCIE
-        dl_muz, mapa = mapa_tempa(a0, sec, tg, cpm, ref)
+        dl_muz, mapa = (sec, None) if styl in STALE_TEMPO else mapa_tempa(a0, sec, tg, cpm, ref)  # „Dom” się nie zmienia
         TEMPA[klucz] = round(dl_muz / sec, 3)
         P = Pasmo(sec, mapa)
         fn(P, dl_muz + 0.5, np.random.default_rng(100 + c), o)
-        if not o.get("bez_akcentu"):  # POWAGA (Buffett: krzesło Mungera, śmierć) — bez uderzenia na cięciu
-            P(0.0, stopa(0.9) * 1.3)  # akcent na cięciu: nowy temat wchodzi mocną częścią taktu
         x = P.x[:N(sec)]
         L = len(x)
         # wyrównanie: każdy temat tak samo głośny (RMS bez cichych brzegów), plus zamierzona różnica stylu
         srodek = x[N(0.5):max(N(0.5) + 1, L - N(0.6))]
         rms = float(np.sqrt(np.mean(srodek ** 2))) + 1e-9
         g = 10 ** ((MUZYKA_DB + odchyl + (CICHO_DB if o.get("cicho") else 0.0)) / 20) / rms
+        g = min(g, SZCZYT_TEMATU / (float(np.abs(x).max()) + 1e-9))  # rzadki temat (same stuki) nie wchodzi w ogranicznik
         tl = tt(L)
         fade = np.minimum(1, tl / CIECIE_WEJSCIE) * np.clip((sec - tl) / CIECIE_WYJSCIE, 0, 1)
         i0 = N(a0)
-        out[i0:i0 + L] += (x * fade * g)[:n - i0]
+        y = x * fade * g
+        if not o.get("bez_akcentu"):  # POWAGA (Buffett: krzesło Mungera, śmierć, koniec) — bez uderzenia na cięciu
+            # akcent na cięciu: nowy temat wchodzi mocną częścią taktu; stała głośność, dodany po wyrównaniu tematu —
+            # wcześniej wyrównanie podbijało go razem z rzadkim tematem (zamknięte drzwi GEICO, młyn: szczyt 0,89)
+            ak = stopa(0.9) * 1.3 * AKCENT_G
+            y[:len(ak)] += ak[:L]
+        out[i0:i0 + L] += y[:n - i0]
     # cisza przed szczytami
     gain = np.ones(n)
     for klucz, (a, b, powrot) in CISZA.items():
@@ -1041,28 +1593,59 @@ def _sweep(f0, f1, sec, harm=((1, 1.0),), curve=1.0):
     return sum(a * np.sin(k * ph) for k, a in harm)
 
 
+def _klawisz(r, g=1.0):
+    """Czcionka maszyny do pisania uderza w wałek: suchy trzask, metal dźwigni i stuk korpusu."""
+    n, t = N(0.08), tt(N(0.08))
+    x = band(r.normal(0, 1, n), 1500, 7500) * np.exp(-t / 0.0035) * 0.6
+    x += np.sin(2 * math.pi * r.uniform(1900, 2500) * t) * np.exp(-t / 0.009) * 0.22
+    x += np.sin(2 * math.pi * r.uniform(160, 210) * t) * np.exp(-t / 0.014) * 0.35
+    return x * g
+
+
 def tab_snd():
-    """Tabliczka z okrzykiem: suchy klik drewna i papier."""
-    out = np.zeros(N(0.4))
-    out[:N(0.25)] += whoosh(0.25, 1500, 6000) * 0.45
+    """Tabliczka z okrzykiem (Buffett): szelest papieru, krótki trzask tickera i suchy stuk drewna."""
+    r = np.random.default_rng(int(RNG.integers(1 << 30)))
+    out = np.zeros(N(0.45))
+    out[:N(0.25)] += whoosh(0.25, 1500, 6000) * 0.4
+    for j in range(3):
+        s = tik_ticker(0.9 - 0.2 * j)
+        i = N(0.06 + 0.028 * j)
+        out[i:i + len(s)] += s[:len(out) - i]
     s = _s(knock(900, 0.12) * 0.7, knock(1350, 0.1) * 0.3)
-    out[N(0.14):N(0.14) + len(s)] += s
+    out[N(0.15):N(0.15) + len(s)] += s[:len(out) - N(0.15)]
     return out
 
 
 def podpis_snd():
-    out = np.zeros(N(0.6))
-    out[:N(0.5)] += whoosh(0.5, 600, 3000) * 0.3
-    s = knock(620, 0.1) * 0.22
-    out[N(0.36):N(0.36) + len(s)] += s
+    """Podpis (Buffett): papier wsuwa się, potem trzy–cztery uderzenia maszyny do pisania — listy do wspólników
+    i akcjonariuszy pisał sam, a maszyna do pisania stoi w jego biurze w rysunku (Omaha 1952–1964)."""
+    r = np.random.default_rng(int(RNG.integers(1 << 30)))
+    out = np.zeros(N(0.7))
+    out[:N(0.4)] += whoosh(0.4, 700, 3200) * 0.2
+    t_ = 0.3
+    for j in range(int(r.integers(3, 5))):
+        s = _klawisz(r, 0.28 * r.uniform(0.8, 1.1))
+        i = N(t_)
+        out[i:i + len(s)] += s[:len(out) - i]
+        t_ += r.uniform(0.06, 0.1)
     return out
 
 
 def zawieszka_snd():
-    out = np.zeros(N(0.75))
-    out[:N(0.6)] += whoosh(0.6, 400, 2500) * 0.35
-    s = knock(420, 0.15) * 0.4
-    out[N(0.46):N(0.46) + len(s)] += s
+    """Liczba albo data na nitce (Buffett): zjeżdża, a sumator mechaniczny przelicza — grzechotka korbki i dzwonek
+    na wyniku."""
+    out = np.zeros(N(1.0))
+    out[:N(0.5)] += whoosh(0.5, 400, 2500) * 0.28
+    t_ = 0.26
+    for j in range(6):
+        s = knock(2600 - 140 * j, 0.03) * 0.2
+        i = N(t_)
+        out[i:i + len(s)] += s
+        t_ += 0.034 - 0.003 * j
+    n, t = N(0.45), tt(N(0.45))
+    d = (np.sin(2 * math.pi * 2793 * t) * np.exp(-t / 0.3) + 0.25 * np.sin(2 * math.pi * 7180 * t) * np.exp(-t / 0.06)) * 0.1
+    i = N(t_ + 0.02)
+    out[i:i + n] += d[:len(out) - i]
     return out
 
 
