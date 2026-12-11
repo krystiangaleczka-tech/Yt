@@ -301,5 +301,97 @@
     }
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-11T19:14",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 4,
+   "summary": "Akt IV od nowa: 10 ujęć w 6 nowych miejscach i 3 wariantach (nips09, autostrada nocą, lab16, openai16, tatuaz, gielda 2024, dennys93 w dzień 2023)",
+   "details": "Dlaczego: Decyzja D9: każde ujęcie w prawdziwym miejscu z PLAN_MIEJSC, rekwizyty-bohaterowie (tabliczka KILL CUDA! porwana z autostrady, prasa zgniatająca ×250 serwerów w DGX-1, DGX-1 z kokardą i dedykacją TO THE FUTURE OF COMPUTING & HUMANITY, telefon NVDA $100, zielone oko-tatuaż, świadectwo 1 SHARE · $12 rozmnażające się przez sześć podziałów do 480, mosiężna tabliczka w loży Denny's); fakty sprawdzone w źródłach (Fortune 2016/2024, Tom's Hardware, Gizmodo 2023); dźwięki zsynchronizowane ze słowem lektora\n\nWynik kontroli: kontrola układu: 0 błędów we wszystkich 15 ujęciach jednostki 4 (plus hinton_cytat, dennys_nazwa, dennys_wyjscie, ipo_dzwon po zmianach wspólnych scen); kontrola ciągłości: 0 na cięciach i w ujęciach; księga: 0/0/0; rytm: 0 uwag",
+   "files": [
+    "output/nvidia/miejsca/nips09.py",
+    "output/nvidia/miejsca/autostrada.py",
+    "output/nvidia/miejsca/lab16.py",
+    "output/nvidia/miejsca/openai16.py",
+    "output/nvidia/miejsca/tatuaz.py",
+    "output/nvidia/miejsca/gielda.py",
+    "output/nvidia/miejsca/dennys93.py",
+    "output/nvidia/efekty.py",
+    "output/nvidia/zestaw_nv.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-11T19:14",
+  "wyslane": null,
+  "act": "act_04",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt IV narysowany od nowa w miejscach z PLAN_MIEJSC (alex_zakup, alex_prad, alex_wygrana, email_ai, dally_cytat i klamra_koniec — wcześniej w tej sesji, razem z prologiem). Kontrole: układ 0, ciągłość 0/0 (tatuaż: przemiany jensen → jensen_rekaw → jensen_rekaw_o; dorosłe dzieci wchodzą z prawej), księga 0/0/0, rytm 0 uwag. Do oceny reżysera: tempo sześciu podziałów w splity_480 (ok. 0,35 s na podział), czytelność fotela tatuażysty widzianego z boku, plan pełny w dennys_tabliczka (Jensen mały, tabliczka z lewej).",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
  }
 ]
