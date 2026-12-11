@@ -1,0 +1,821 @@
+{
+  "version": 1,
+  "unitLabel": "Akt",
+  "tempo": {
+    "minSeconds": 80,
+    "maxSeconds": 140,
+    "maxVoiceShare": 0.85
+  },
+  "places": [
+    {
+      "id": "teatr",
+      "name": "Teatr papierowy",
+      "note": "Rama teatru; kurtyna startu rozsuwa się na gotowy parkiet 2008 (bez pustej sceny); bez kurtyn aktów (D3); pusta scena z reflektorem i krzesłem ze swetrem w pętli 5.",
+      "connects": [
+        "parkiet",
+        "hala"
+      ]
+    },
+    {
+      "id": "parkiet",
+      "name": "Parkiet giełdy, jesień 2008",
+      "note": "Tablice kursów migają na czerwono, papiery fruwają, fasada banku w głębi; wszyscy sprzedają, jeden starszy pan kupuje.",
+      "connects": [
+        "dom"
+      ]
+    },
+    {
+      "id": "dom",
+      "name": "Dom przy Farnam Street w Omaha",
+      "note": "Ten sam dom w czterech epokach: 1958 w dzień (młode drzewo, huśtawka na gałęzi, kartony), 2008 nocą wśród rezydencji, które rosną w górę (sedan, limuzyny, tabliczka „$31,500”), 2008 rano (zraszacz, okno), zima 2026 o zmierzchu (śnieg na dachu, światło w oknie, parapet).",
+      "connects": [
+        "drive",
+        "zbocze"
+      ]
+    },
+    {
+      "id": "drive",
+      "name": "Okienko drive-thru o poranku, 2008",
+      "note": "Kolejka aut, para z kubków; bez logo (D5).",
+      "connects": [
+        "dom"
+      ]
+    },
+    {
+      "id": "omaha36",
+      "name": "Omaha, dzieciństwo",
+      "note": "Ulica przed sklepem spożywczym dziadka w upale 1936 (skrzynka po napojach, osa); biuro maklerskie 1942 (kredowa tablica kursów, lada, ława dla klientów, urzędnik na drabince)."
+    },
+    {
+      "id": "waszyngton",
+      "name": "Waszyngton 1943–1944",
+      "note": "Ulica szeregowych domów o świcie (latarnie, tor na nitce), kuchnia przy lampie ze stołem i formularzem, zakład fryzjerski z miejscem na flipper przy oknie."
+    },
+    {
+      "id": "uczelnie",
+      "name": "Chicago i Columbia, 1950",
+      "note": "Pokój rozmów w Chicago (biurko, dwa krzesła, zegar, drzwi na korytarz, wentylator sufitowy); korytarz i sala wykładowa Columbii (tablica, ławy)."
+    },
+    {
+      "id": "geico",
+      "name": "Siedziba GEICO w Waszyngtonie",
+      "note": "Drzwi w zimową sobotę 1951 (pusta ulica, szyld nad drzwiami, kartka „CLOSED”), biuro na szóstym piętrze (biurko przy oknie, zegar ścienny); te same drzwi w słońcu 1996, otwarte na oścież, czerwony dywan. Nazwa GEICO teatralnymi literami, bez gekona (D5).",
+      "connects": [
+        "hala"
+      ]
+    },
+    {
+      "id": "wall_street",
+      "name": "Gabinet Grahama na Wall Street, 1951",
+      "note": "Biurko, regał, okno na ulicę z ruchem."
+    },
+    {
+      "id": "omaha52",
+      "name": "Omaha 1952–1964",
+      "note": "Sala kursu przemawiania (mównica, rzędy krzeseł); małe biuro (maszyna do pisania, szpara na listy w drzwiach, dyplom kursu na ścianie od 1952); salon 1956 ze stołem kopert wspólników."
+    },
+    {
+      "id": "mlyn",
+      "name": "Przędzalnia Berkshire Hathaway w New Bedford",
+      "note": "Fabryka z zewnątrz: 1962 (dym z kominów, krosna w oknach) i jesień 1967 (liście, rzadki dym — inne światło); gabinet prezesa 1964 (biurko, fotel, okno na halę z krosnami, dym cygara); hala 1985 (krosna pod płachtami, smugi światła)."
+    },
+    {
+      "id": "firmy",
+      "name": "Firmy Berkshire",
+      "note": "Biuro ubezpieczalni 1967 z wielką beczką na środku; stolik w restauracji w Omaha wieczorem; fabryka czekoladek (taśma, polewarka, bez logo)."
+    },
+    {
+      "id": "post",
+      "name": "Redakcja i drukarnia gazety w Waszyngtonie, 1973",
+      "note": "Prasa drukarska, stos gazet, winieta nieczytelna (D5)."
+    },
+    {
+      "id": "sklep_b",
+      "name": "Sklep meblowy pani B, Omaha",
+      "note": "Hala z kanapami po horyzont (1983); ring zapaśniczy — wyobrażenie z listu (1983); ulica z dwoma sklepami naprzeciw siebie (1989–1992), szyld „MRS. B'S”."
+    },
+    {
+      "id": "gabinet",
+      "name": "Gabinet Buffetta w Omaha",
+      "note": "1988 (biurko, ticker, drzwi z lewej), zima 2006 (biurko z listami, ramka ze zdjęciem rodziny, szuflada), 1.01.2026 (konfetti za oknem, kołek z płaszczem)."
+    },
+    {
+      "id": "hala",
+      "name": "Hala zgromadzenia akcjonariuszy",
+      "note": "Hala pełna ludzi, stół na scenie, czerwony chodnik (od 1996); ta sama scena przy pustej sali z jednym pustym krzesłem (2023).",
+      "connects": [
+        "teatr"
+      ]
+    },
+    {
+      "id": "zbocze",
+      "name": "Długie zbocze zimą",
+      "note": "Chłopiec W1 lepi śnieżkę; śnieżka toczy się w dół, rośnie i mija dekoracje z całego filmu, a potem wtacza się pod dom.",
+      "connects": [
+        "dom"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "buffett",
+      "name": "Warren Buffett",
+      "aliases": [
+        "Buffett",
+        "Warren"
+      ],
+      "role": "inwestor z Omaha; pięć wersji wieku, zmiana tylko na skoku z datą albo za zasłoną (D7)",
+      "look": "W1 chłopiec 6–16 lat (krótkie spodnie, kaszkiet) · W2 student 19–20 lat (za duża marynarka, okulary) · W3 młody inwestor 21–34 lata (garnitur, okulary w grubych oprawkach, kapelusz) · W4 dojrzały 37–62 lata (siwiejące skronie, szeroki krawat) · W5 starszy pan 65–96 lat (siwe włosy, krzaczaste brwi, sweter albo garnitur)",
+      "namedIn": [
+        "d*"
+      ],
+      "joins": "d01_03~old man from Omaha"
+    },
+    {
+      "id": "graham",
+      "name": "Benjamin Graham",
+      "aliases": [
+        "Graham"
+      ],
+      "role": "autor ulubionej książki, wykładowca Columbii, prezes rady GEICO (1951); odmawia mu pracy za darmo",
+      "look": "starszy wykładowca w trzyczęściowym garniturze, łysiejący, kreda w dłoni (sylwetka inna niż Buffett W2)",
+      "namedIn": [
+        "d01_21",
+        "d01_22",
+        "d02_*",
+        "d03_*",
+        "d04_*"
+      ],
+      "joins": "d01_21~Benjamin Graham"
+    },
+    {
+      "id": "stanton",
+      "name": "Seabury Stanton",
+      "aliases": [
+        "Stanton"
+      ],
+      "role": "prezes przędzalni Berkshire Hathaway (1964); w ofercie obcina 1/8 $ za akcję, zwolniony po przejęciu",
+      "look": "prezes w kamizelce, w kłębach cygara; miażdży palce przy uścisku dłoni",
+      "namedIn": [
+        "d02_16",
+        "d02_17",
+        "d02_18",
+        "d02_19",
+        "d02_20",
+        "d02_21",
+        "d02_22",
+        "d02_23",
+        "d03_*",
+        "d04_*"
+      ],
+      "joins": "d02_16~mill's boss"
+    },
+    {
+      "id": "munger",
+      "name": "Charlie Munger",
+      "aliases": [
+        "Munger",
+        "Charlie"
+      ],
+      "role": "przyjaciel i wspólnik; „wspaniałe firmy po uczciwej cenie”; zmarł w 2023, „architekt Berkshire”",
+      "look": "okulary w grubych oprawkach, garnitur; tabliczki „NO.” i „NOTHING TO ADD.”",
+      "namedIn": [
+        "d03_04",
+        "d03_05",
+        "d03_06",
+        "d03_07",
+        "d03_08",
+        "d03_09",
+        "d03_10",
+        "d03_11",
+        "d03_12",
+        "d03_13",
+        "d03_14",
+        "d03_15",
+        "d04_*"
+      ],
+      "joins": "d03_04~Charlie Munger"
+    },
+    {
+      "id": "blumkin",
+      "name": "Rose Blumkin",
+      "aliases": [
+        "Mrs. B",
+        "Blumkin",
+        "pani B"
+      ],
+      "role": "właścicielka sklepu meblowego w Omaha; sprzedaje go na uścisk dłoni (1983), w wieku 95 lat otwiera sklep naprzeciwko (1989), Buffett kupuje i ten (1992)",
+      "look": "drobna starsza pani na wózku elektrycznym",
+      "namedIn": [
+        "d00_*",
+        "d03_09",
+        "d03_10",
+        "d03_11",
+        "d03_12",
+        "d03_13",
+        "d03_14",
+        "d03_15",
+        "d04_*"
+      ],
+      "joins": "d03_09~Rose Blumkin"
+    },
+    {
+      "id": "abel",
+      "name": "Greg Abel",
+      "aliases": [
+        "Abel"
+      ],
+      "role": "następca na stanowisku CEO (1.01.2026)",
+      "look": "mężczyzna w średnim wieku w garniturze (sylwetka inna niż Buffett W5)",
+      "namedIn": [
+        "d04_10",
+        "d04_11",
+        "d04_12",
+        "d04_13",
+        "d04_14",
+        "d04_15"
+      ],
+      "joins": "d04_10~Greg Abel"
+    },
+    {
+      "id": "rodzina",
+      "name": "rodzina Buffetta",
+      "role": "dziadek ze sklepu (1936), siostra w biurze maklerskim (1942), ojciec wybrany do Kongresu, mama w kuchni (1944), żona i dzieci przy wprowadzce (1958); bez imion",
+      "look": "ubrania z epoki; żona w 1958 z lampą i kluczami"
+    },
+    {
+      "id": "wozny",
+      "name": "woźny GEICO",
+      "role": "wpuszcza studenta w sobotę 1951; w 1996 ten sam, siwy, rozwija przed nim czerwony dywan",
+      "look": "uniform, miotła; w 1996 siwy"
+    },
+    {
+      "id": "executive",
+      "name": "pracownik GEICO z szóstego piętra",
+      "role": "jedyny w pracy tej soboty; rozmawia z nim cztery godziny (bez nazwiska w filmie)",
+      "look": "koszula z podwiniętymi rękawami, papiery na biurku"
+    },
+    {
+      "id": "epizody",
+      "name": "postacie epizodów",
+      "role": "przechodzień (1936), makler i urzędnik na drabince (1942), kolega z flipperem i fryzjer z klientem (lata 40.), rekruter w Chicago (1950), słuchacze kursu (1952), kelner (restauracja), klienci ubezpieczalni, sprzedawca mebli, wnukowie pani B (1989), sędzia na ringu, akcjonariusze, następca",
+      "look": "każda postać w kadrze z inną sylwetką (Wytyczne 1.6)"
+    },
+    {
+      "id": "pies",
+      "name": "pies gazeciarza",
+      "role": "goni rower w 1943; w 1973 ten sam, już siwy, biegnie za rowerem przez redakcję",
+      "look": "kudłaty kundel; w 1973 siwy pysk"
+    },
+    {
+      "id": "niedzwiedz",
+      "name": "niedźwiedź grizzly",
+      "role": "przeciwnik na ringu z listu (1983); ucieka przed pani B",
+      "look": "papierowy grizzly na tylnych łapach"
+    }
+  ],
+  "props": [
+    {
+      "id": "tabliczka_dom",
+      "name": "Tabliczka „$31,500” na trawniku",
+      "place": "dom",
+      "seeded": "d01_05~$31,500",
+      "uses": [
+        "d02_13~$31,500"
+      ]
+    },
+    {
+      "id": "sedan",
+      "name": "Stary sedan",
+      "owner": "Warren Buffett",
+      "seeded": "d01_05~stary sedan",
+      "uses": [
+        "d01_06~sedan",
+        "d01_07~sedan"
+      ]
+    },
+    {
+      "id": "sniadanie",
+      "name": "Śniadanie z drive-thru (kanapka w torebce)",
+      "owner": "Warren Buffett",
+      "seeded": "d01_06~kanapka",
+      "uses": [
+        "d01_07~torebką śniadania"
+      ]
+    },
+    {
+      "id": "stosik",
+      "name": "Jeden malutki stosik (1 % majątku)",
+      "seeded": "d01_07~malutki stosik",
+      "uses": [
+        "d04_05~malutki stosik"
+      ]
+    },
+    {
+      "id": "zdjecie",
+      "name": "Zdjęcie rodziny",
+      "seeded": "d01_05~zdjęcie młodej rodziny",
+      "uses": [
+        "d04_05~zdjęciem rodziny"
+      ]
+    },
+    {
+      "id": "sweter",
+      "name": "Sweter Buffetta (W5)",
+      "owner": "Warren Buffett",
+      "seeded": "d01_08~w swetrze",
+      "uses": [
+        "d04_07~w swetrze",
+        "d04_11~swetrem"
+      ]
+    },
+    {
+      "id": "butelki",
+      "name": "Butelki coli bez etykiet, z czerwonymi kapslami (D5)",
+      "seeded": "d01_09~butelek",
+      "uses": [
+        "d01_10~butelkę",
+        "d03_12~butelek",
+        "d03_13~butelek",
+        "d04_03~colę",
+        "d04_05~butelkę coli",
+        "d04_10~butelkę coli",
+        "d04_11~butelką coli"
+      ]
+    },
+    {
+      "id": "sloik",
+      "name": "Słoik monet",
+      "owner": "Warren Buffett (W1)",
+      "seeded": "d01_10~słoika",
+      "uses": [
+        "d01_11~słoik monet",
+        "d01_13~słoika"
+      ]
+    },
+    {
+      "id": "rower",
+      "name": "Rower gazeciarza",
+      "owner": "Warren Buffett (W1)",
+      "seeded": "d01_16~rowerze",
+      "uses": [
+        "d01_17~rower",
+        "d01_18~dzwonek roweru",
+        "d03_08~rowerze"
+      ]
+    },
+    {
+      "id": "closed",
+      "name": "Kartka „CLOSED” na sznurku",
+      "place": "geico",
+      "seeded": "d02_03~closed",
+      "uses": [
+        "d02_04~closed"
+      ]
+    },
+    {
+      "id": "miotla",
+      "name": "Miotła woźnego",
+      "owner": "woźny GEICO",
+      "seeded": "d02_04~z miotłą",
+      "uses": [
+        "d02_05~miotłę",
+        "d04_01~miotłą"
+      ]
+    },
+    {
+      "id": "dyplom",
+      "name": "Dyplom kursu przemawiania na ścianie małego biura",
+      "place": "omaha52",
+      "seeded": "d02_09~dyplom kursu",
+      "uses": [
+        "d02_18~małe biuro",
+        "d02_20~małe biuro"
+      ]
+    },
+    {
+      "id": "koperta",
+      "name": "Koperta z ofertą „$11 3/8”",
+      "seeded": "d02_18~koperta wpada",
+      "uses": [
+        "d02_19~do koperty",
+        "d02_20~z koperty"
+      ]
+    },
+    {
+      "id": "moneta",
+      "name": "Moneta z wyciętą ósemką",
+      "seeded": "d02_19~monetę z wycięciem",
+      "uses": [
+        "d02_20~moneta z wyciętą ósemką"
+      ]
+    },
+    {
+      "id": "klinik",
+      "name": "Klinik monety (ósemka dolara)",
+      "owner": "Seabury Stanton",
+      "seeded": "d02_19~klinik monety",
+      "uses": [
+        "d02_21~klinik monety"
+      ]
+    },
+    {
+      "id": "niedopalek",
+      "name": "Niedopałek cygara",
+      "seeded": "d02_15~niedopałek cygara",
+      "uses": [
+        "d03_04~niedopałek",
+        "d03_05~niedopałek"
+      ]
+    },
+    {
+      "id": "beczka",
+      "name": "Beczka pieniędzy ubezpieczalni (float)",
+      "place": "firmy",
+      "seeded": "d03_02~wielkiej beczki",
+      "uses": [
+        "d03_03~beczki",
+        "d03_04~wiadro z beczki",
+        "d04_13~beczka"
+      ]
+    },
+    {
+      "id": "pudelko",
+      "name": "Pudełko czekoladek",
+      "seeded": "d03_05~pudełko czekoladek",
+      "uses": [
+        "d03_06~pudełkiem czekoladek",
+        "d03_07~pudełka czekoladek",
+        "d04_10~czekoladkę"
+      ]
+    },
+    {
+      "id": "tabliczka_no",
+      "name": "Tabliczka „NO.” Mungera",
+      "owner": "Charlie Munger",
+      "seeded": "d03_05~tabliczkę",
+      "uses": [
+        "d04_08~odwrócona tabliczka"
+      ]
+    },
+    {
+      "id": "wozek",
+      "name": "Wózek elektryczny pani B",
+      "owner": "Rose Blumkin",
+      "seeded": "d03_09~wózku elektrycznym",
+      "uses": [
+        "d03_10~na wózku",
+        "d03_14~na wózku",
+        "d03_15~wózkiem"
+      ]
+    },
+    {
+      "id": "dywan",
+      "name": "Czerwony dywan (GEICO 1996) i czerwony chodnik na zgromadzeniu",
+      "seeded": "d04_01~czerwony dywan",
+      "uses": [
+        "d04_02~czerwony",
+        "d04_03~czerwony chodnik"
+      ]
+    },
+    {
+      "id": "magazyn",
+      "name": "Magazyn z jego twarzą (okładka bez winiety, D5)",
+      "seeded": "d04_06~magazyn z jego twarzą",
+      "uses": [
+        "d04_07~magazyn"
+      ]
+    },
+    {
+      "id": "krzeslo",
+      "name": "Puste krzesło na scenie",
+      "place": "hala",
+      "seeded": "d04_08~puste krzesło",
+      "uses": [
+        "d04_09~krzesła",
+        "d04_11~krzesło"
+      ]
+    },
+    {
+      "id": "sniezka",
+      "name": "Śnieżka",
+      "seeded": "d04_12~lepi śnieżkę",
+      "uses": [
+        "d04_13~śnieżkę",
+        "d04_14~śnieżka"
+      ]
+    }
+  ],
+  "resources": [],
+  "rules": [],
+  "events": [],
+  "threads": [
+    {
+      "id": "pytanie",
+      "title": "Dlaczego obiecał oddać ponad 99 %? (hak)",
+      "setup": [
+        "d00_11~where did all that money go",
+        "d01_07~give away",
+        "d01_08~why"
+      ],
+      "clues": [
+        "d02_13~already know the price"
+      ],
+      "payoff": [
+        "d04_04~pledged",
+        "d04_05~one percent"
+      ],
+      "note": "Pytanie haka (szkic B) wraca w akcie IV: przyrzeczenie z 2006 i powód z listu do Giving Pledge (GP) — więcej niż 1 % nie uczyniłoby rodziny szczęśliwszą."
+    },
+    {
+      "id": "dom",
+      "title": "Dom za 31 500 $",
+      "setup": [
+        "d00_01~first house",
+        "d01_05~thirty-one thousand five hundred"
+      ],
+      "clues": [
+        "d02_12~five-bedroom house",
+        "d02_13~price",
+        "d04_06~richest man"
+      ],
+      "payoff": [
+        "d04_07~stayed put",
+        "d04_14~third best investment"
+      ],
+      "note": "Klamra filmu: dom w zapowiedzi i haku, kupno w 1958 („You already know the price”), najbogatszy na świecie zostaje w domu, puenta: trzecia najlepsza inwestycja (obrączki to dwie pierwsze)."
+    },
+    {
+      "id": "gazeta",
+      "title": "Gazeta, którą roznosił",
+      "setup": [
+        "d01_16~delivered newspapers"
+      ],
+      "payoff": [
+        "d03_08~delivered as a boy"
+      ]
+    },
+    {
+      "id": "pies",
+      "title": "Pies goni rower (gag powracający)",
+      "setup": [
+        "d01_16~pies wyskakuje"
+      ],
+      "payoff": [
+        "d03_08~ten sam pies"
+      ],
+      "note": "W 1973 ten sam pies, już siwy, biegnie za chłopcem z 1943."
+    },
+    {
+      "id": "cola",
+      "title": "Cola wraca",
+      "setup": [
+        "d01_09~already in business",
+        "d01_10~Coca-Cola"
+      ],
+      "payoff": [
+        "d03_12~drink he'd sold at six",
+        "d03_13~one-quarter Coca-Cola"
+      ],
+      "note": "W 1988 w drzwiach gabinetu staje chłopiec z 1936 z sześciopakiem; dalej butelka coli jako znak Buffetta aż do pustego krzesła (rekwizyt „butelki”)."
+    },
+    {
+      "id": "drzwi",
+      "title": "Zamknięte drzwi GEICO wracają (pętla 4)",
+      "setup": [
+        "d02_02~insurance company",
+        "d02_03~door was locked"
+      ],
+      "clues": [
+        "d02_04~janitor",
+        "d02_05~four hours"
+      ],
+      "payoff": [
+        "d04_01~that Saturday"
+      ],
+      "note": "W 1951 lektor nie mówi „GEICO” (spoiler), nazwa pada w 1996 przy tych samych drzwiach i tym samym woźnym."
+    },
+    {
+      "id": "mlyn_tonie",
+      "title": "Co nie dało tonącemu młynowi go zatopić? (pętla 2)",
+      "setup": [
+        "d02_22~mistake",
+        "d02_23~sinking mill"
+      ],
+      "payoff": [
+        "d03_01~insurance company",
+        "d03_02~float",
+        "d03_03~invested"
+      ]
+    },
+    {
+      "id": "mlyn",
+      "title": "Młyn od niedopałka do zamknięcia (1962–1985)",
+      "setup": [
+        "d02_14~textile mill"
+      ],
+      "clues": [
+        "d02_15~cigar butts",
+        "d02_23~sinking mill",
+        "d03_01~losing mill"
+      ],
+      "payoff": [
+        "d03_11~shut down the mills"
+      ]
+    },
+    {
+      "id": "osemka",
+      "title": "Ósemka dolara: zemsta, która kosztowała 200 mld $",
+      "setup": [
+        "d02_16~sell his shares",
+        "d02_17~eleven and a half"
+      ],
+      "clues": [
+        "d02_18~three-eighths",
+        "d02_19~chiseled",
+        "d02_20~Buffett mad"
+      ],
+      "payoff": [
+        "d02_21~fired the boss",
+        "d02_22~two-hundred-billion-dollar mistake"
+      ],
+      "note": "Fakty: BRK-14, CNBC-10. Lektor nie podaje daty przejęcia (maj 1965); „twenty years after the takeover” liczy od 1965."
+    },
+    {
+      "id": "uscisk",
+      "title": "Uścisk dłoni wraca",
+      "setup": [
+        "d02_17~uścisk dłoni"
+      ],
+      "payoff": [
+        "d03_09~uścisk dłoni"
+      ],
+      "note": "Stanton miażdży mu palce i łamie słowo (1964); pani B miażdży mu palce i dotrzymuje (1983) — gag „palce jak wachlarz, drugi raz w życiu”."
+    },
+    {
+      "id": "idea",
+      "title": "Od dolara za 40 centów do wspaniałych firm",
+      "setup": [
+        "d02_01~forty cents"
+      ],
+      "clues": [
+        "d02_15~cigar butts",
+        "d03_04~stop hunting"
+      ],
+      "payoff": [
+        "d03_05~wonderful businesses at fair prices",
+        "d03_07~paying him back"
+      ]
+    },
+    {
+      "id": "munger",
+      "title": "Munger: od stolika w restauracji do pustego krzesła",
+      "setup": [
+        "d03_04~Charlie Munger"
+      ],
+      "clues": [
+        "d03_05~wonderful businesses",
+        "d04_03~nothing to add"
+      ],
+      "payoff": [
+        "d04_08~Charlie Munger died",
+        "d04_09~architect of Berkshire"
+      ]
+    },
+    {
+      "id": "pani_b",
+      "title": "Pani B: rywalka, której nie da się pokonać",
+      "setup": [
+        "d03_09~Rose Blumkin"
+      ],
+      "clues": [
+        "d03_10~wrestle grizzlies",
+        "d03_14~rival store"
+      ],
+      "payoff": [
+        "d03_15~that one too"
+      ]
+    },
+    {
+      "id": "krzeslo",
+      "title": "Puste krzesło: Munger (2023), potem Buffett (2026)",
+      "setup": [
+        "d04_08~puste krzesło"
+      ],
+      "payoff": [
+        "d04_11~krzesło ze swetrem"
+      ],
+      "note": "Powaga: bez gagu i bez muzycznego akcentu w obu ujęciach."
+    },
+    {
+      "id": "cierpliwosc",
+      "title": "Cierpliwość: lekcja z 1942 wraca jako długie zbocze",
+      "setup": [
+        "d01_13~shot up without him",
+        "d01_14~patience"
+      ],
+      "payoff": [
+        "d04_13~really long hill"
+      ]
+    },
+    {
+      "id": "sniezka",
+      "title": "Śnieżka z zapowiedzi",
+      "setup": [
+        "d00_10~śnieżka toczy się"
+      ],
+      "payoff": [
+        "d04_12~snowball",
+        "d04_13~really long hill",
+        "d04_14~śnieżka ze zbocza"
+      ],
+      "note": "W zapowiedzi śnieżka jest tylko obrazem; cytat pada w zakończeniu, a śnieżka ze zbocza wtacza się pod dom."
+    }
+  ],
+  "spoilers": [
+    {
+      "pattern": "\\b(Buffett|Warren)\\b",
+      "notBefore": "d01_09~Warren Buffett",
+      "why": "Hak mówi „one old man from Omaha”; nazwisko pada dopiero w akcie I, przy chłopcu z colą (z podpisem)."
+    },
+    {
+      "pattern": "Berkshire",
+      "notBefore": "d02_14~Berkshire Hathaway",
+      "why": "Nazwa młyna pada przy pierwszym zakupie (1962)."
+    },
+    {
+      "pattern": "Munger|Charlie",
+      "notBefore": "d03_04~Charlie Munger",
+      "why": "Munger wchodzi w restauracji (akt III)."
+    },
+    {
+      "pattern": "GEICO",
+      "notBefore": "d04_01~GEICO",
+      "why": "W 1951 lektor mówi „an insurance company Graham chaired”; nazwa pada w pętli drzwi (1996), żeby widz połączył obie sceny."
+    },
+    {
+      "pattern": "Oracle",
+      "notBefore": "d04_02~Oracle of Omaha",
+      "why": "Przydomek pada przy zgromadzeniu (akt IV)."
+    },
+    {
+      "pattern": "Buffett died",
+      "notBefore": "d04_11~died",
+      "why": "Śmierć Buffetta tylko w pętli 5, po pożegnaniu Mungera i przekazaniu firmy."
+    },
+    {
+      "pattern": "snowball",
+      "notBefore": "d04_12~snowball",
+      "why": "Cytat o śnieżce zamyka film."
+    },
+    {
+      "pattern": "third best|wedding ring",
+      "notBefore": "d04_14~third best",
+      "why": "Puenta: dom to trzecia najlepsza inwestycja, dwie pierwsze to obrączki."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "at": "2026-12-07",
+      "by": "reżyser",
+      "text": "Szkic B „Dom”. Reżyser: „Co lepsze b czy hak z a i Reszta b”, potem „Weź ten co będzie się lepiej ogladal”. Dowód wyboru: KARTA.md, sekcja 3."
+    },
+    {
+      "id": "D2",
+      "at": "2026-12-08",
+      "by": "reżyser",
+      "text": "„To przy takiej długości musi być co najmniej 80 ujęć” — wybór „Krótszy tekst, ok. 7:30”: 86 ujęć (zapowiedź 10, kurtyna 1, ciało 75), 7:31,5, tekst lektora 839 słów (o 85 krótszy od szkicu, każda kwestia pełnym zdaniem). Cięcia tekstu: ROZPISKA.md (ZMIANY_TEKSTU w dane.py)."
+    },
+    {
+      "id": "D3",
+      "at": "2026-12-08",
+      "by": "wykonawca",
+      "text": "Pauza po kwestii 1,0 s i bez kurtyn aktów: film krótszy niż 8 min (wzór: Joulupukki D7, analiza Gemini — bez martwych sekund); akt zaczyna twarde cięcie z zawieszką daty. Pytania i powaga 1,3 s (b_why, tonie, krzeslo, architekt, smierc), puenta 0,6 s i twarde cięcie."
+    },
+    {
+      "id": "D4",
+      "at": "2026-12-08",
+      "by": "wykonawca",
+      "text": "Uwaga kontroli „lektor w 100% ujęć” (waga 1) jest świadoma, jak w Joulupukki (D5): cisza mieszka w pauzie po kwestii i w gagu (Wytyczne 1.9); bez słów są tylko skróty zapowiedzi."
+    },
+    {
+      "id": "D5",
+      "at": "2026-12-07",
+      "by": "wykonawca",
+      "text": "Bez logo i firmowych krojów (KARTA.md, sekcja 2, zasady obrazu): butelki coli z czerwonym kapslem bez napisu, drive-thru bez logo, GEICO samą nazwą teatralnymi literami (bez gekona), okładka magazynu bez winiety, tytuł gazety zwykłymi literami albo nieczytelny; prawdziwe osoby jako papierowe lalki z cechami, bez zdjęć. Wymowa dla lektora: GEICO = „guy-co”."
+    },
+    {
+      "id": "D6",
+      "at": "2026-12-08",
+      "by": "wykonawca",
+      "text": "Fakty w kwestiach sprawdzone z tabelą faktów (KARTA.md, sekcja 2): pierwsze akcje w wieku 11 lat (BRK-26), zeznanie podatkowe z rowerem w wieku 14 lat (BRK-26, PBS), Forbes 2008 (NPR, CNBC), przekazanie funkcji CEO Gregowi Ablowi 1.01.2026 (PBS, BRK-26), śmierć 1.12.2026 w wieku 96 lat (BRK-26). Lektor nie podaje daty przejęcia młyna (maj 1965, BRK-14)."
+    },
+    {
+      "id": "D7",
+      "at": "2026-12-08",
+      "by": "wykonawca",
+      "text": "Pięć wersji Buffetta (W1–W5, SZKICE.md); wiek zmienia się tylko na skoku z datą albo za zasłoną, raz na wersję: W5→W1 w cola, W1→W2 w harvard, W2→W3 w carnegie, W3→W4 w mlyn_traci, W4→W5 w geico96, W5→W1 w kula, W1→W5 w b_koniec (Wytyczne 1.35)."
+    }
+  ]
+}

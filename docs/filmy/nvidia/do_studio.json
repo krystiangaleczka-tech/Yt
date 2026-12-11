@@ -1,0 +1,417 @@
+[
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T12:28",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 0,
+   "summary": "Prolog i klamra od nowa w szybkiej pracowni: 16 ujęć w 8 miejscach (centrum24, toronto09, hq09, sypialnia12, florencja12, hq12, dennys_zewn93) — kurtyna, hak_* ×6, hak_most, powrot_2009, odmowa_powod, hinton_studenci, alex_zakup, alex_prad, alex_wygrana, email_ai, dally_cytat, klamra_koniec",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika i skilla, poziom filmu o Buffecie, dużo szybciej. Każde ujęcie w prawdziwym, umeblowanym miejscu z paletą (PLAN_MIEJSC), lalki rig 1.37 z minami, ręce do celów, kamera bez cięć.\n\nWynik kontroli: kontrola_ksiegi 0/0/0 we wszystkich jednostkach; kontrola_rytmu 0 uwag; kontrola_ukladu 0 błędów w 16 ujęciach (po poprawkach zasięgu dłoni w email_ai, alex_zakup, alex_wygrana, odmowa_powod); kontrola_scenografii: 28 dekoracji, w oknie 2 min min. 7, okna poniżej minimum: brak",
+   "files": [
+    "output/nvidia/miejsca/centrum24.py",
+    "output/nvidia/miejsca/toronto09.py",
+    "output/nvidia/miejsca/hq09.py",
+    "output/nvidia/miejsca/sypialnia12.py",
+    "output/nvidia/miejsca/florencja12.py",
+    "output/nvidia/miejsca/hq12.py",
+    "output/nvidia/miejsca/dennys_zewn93.py",
+    "output/nvidia/miejsca/wspolne.py",
+    "output/pracownia/klocki.py",
+    "output/pracownia/aktor.py",
+    "docs/filmy/nvidia/PLAN_MIEJSC.md",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T13:31",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 1,
+   "summary": "Akt I od nowa w szybkiej pracowni: 19 ujęć (13–31) w 7 miejscach (dennys93, sequoia93, lab95, sklep, biuro96, likwidacja96, sega) — dennys_trojka, dennys_nazwa, dennys_wyjscie, valentine_tel, valentine_pitch, valentine_grozba, nv1_porty, nv1_kwadraty, nv1_mlot, nv1_polki, zwolnienia_96, tokio_wejscie, tokio_spowiedz, tokio_ratunek, ikos_sejf, ikos_wyscig, riva_premiera, riva_przychod, riva_zegar; przy okazji sega_sprzedaz (Akt II, ta sama sala)",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika i skilla, poziom filmu o Buffecie, dużo szybciej. Każde ujęcie w umeblowanym miejscu z paletą (PLAN_MIEJSC); przyczyna i skutek widoczne na każde słowo klucz; nowe lalki: sprzedawca, inżynierka, likwidator, urzędnik Segi; nowe klocki: szafa emulatora, schemat, blacha falista. aktor.siega: wyprzedzenie i przestrzał nie wyciągają ręki poza ramię. Czeki bez kwot tam, gdzie źródła ich nie potwierdzają (KARTA §2a); $5 MILLION Segi i $15M ze sprzedaży — Tae Kim, The Nvidia Way.\n\nWynik kontroli: kontrola_ukladu 0 błędów (wszystkie przebudowane ujęcia, w tym Akt I co 2.–3. klatkę); kontrola_ciaglosci Aktu I 0 na cięciach i w ujęciach (stary hinton_cytat czeka na nips09); kontrola_ksiegi 0/0/0 we wszystkich jednostkach; kontrola_rytmu 0 uwag; kontrola_scenografii: 31 dekoracji, w oknie 2 min min. 8, najdłużej jedna 20,9 s (sega)",
+   "files": [
+    "output/nvidia/miejsca/dennys93.py",
+    "output/nvidia/miejsca/sequoia93.py",
+    "output/nvidia/miejsca/lab95.py",
+    "output/nvidia/miejsca/sklep.py",
+    "output/nvidia/miejsca/biuro96.py",
+    "output/nvidia/miejsca/likwidacja96.py",
+    "output/nvidia/miejsca/sega.py",
+    "output/nvidia/miejsca/hq12.py",
+    "output/nvidia/miejsca/wspolne.py",
+    "output/nvidia/zestaw_nv.py",
+    "output/nvidia/efekty.py",
+    "output/pracownia/klocki.py",
+    "output/pracownia/aktor.py",
+    "docs/filmy/nvidia/ujecia/dane.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T13:31",
+  "wyslane": null,
+  "act": "act_01",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt I przebudowany w całości (19 ujęć, 7 miejsc). Arkusze klatek obejrzane po każdym miejscu: twarze odsłonięte, rzeczy w dłoniach i na meblach, napisy czytelne (RIVA 128 w dwóch wierszach, DIRECTX 36 pt, kwit $5M → $15M ze strzałką rysowaną). Sceny poważne (zwolnienia_96, tokio_*) bez gagów, ciemniejsze światło. Do oceny reżysera: rytm Tokio (spowiedź 8,7 s w zbliżeniu), gaszenie hali w ikos_sejf (świecą tylko diody), ukłon Jensena z czekiem.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T18:27",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 2,
+   "summary": "Akt II od nowa w szybkiej pracowni: 7 ujęć (32–38) w 5 miejscach (gielda, sega, gracz99, targi99, rpi) — ipo_dzwon, sega_sprzedaz, geforce_gpu, dfx_krol, dfx_wyscig, dfx_korona, priem_odchodzi",
+   "details": "Dlaczego: Reżyser: cały film od nowa według podręcznika, poziom filmu o Buffecie. Decyzja D7: IPO bez kwoty 92,7 mln (lektor jej nie mówi), GeForce w otwartym PC gracza, pojedynek z 3dfx w hali targów (korona osobnym wycinkiem spada na umowę 70 mln + akcje), pożegnanie Priema w auli z czekiem bez kwoty (zamiast biura z zegarem 30 DAYS). Kalendarz na kratownicy zrzuca kartki co pół roku — rytm „every six months” widać, a nie tylko słychać.\n\nWynik kontroli: kontrola_ksiegi 0/0/0; kontrola rytmu 0 uwag (69 ujęć, 7:02.9); kontrola_ukladu 0 błędów we wszystkich 7 ujęciach (po poprawkach: twarz Jensena i stos pudełek w dfx_wyscig, zasięg rąk w sega_sprzedaz, akcje za lalkami w ipo_dzwon); kontrola_ciaglosci ipo_dzwon..priem_odchodzi: 0 na cięciach i w ujęciach; kontrola_scenografii: 31 dekoracji, w oknie 2 min min. 8, okna poniżej minimum: brak",
+   "files": [
+    "output/nvidia/miejsca/gielda.py",
+    "output/nvidia/miejsca/sega.py",
+    "output/nvidia/miejsca/gracz99.py",
+    "output/nvidia/miejsca/targi99.py",
+    "output/nvidia/miejsca/rpi.py",
+    "output/nvidia/zestaw_nv.py",
+    "output/nvidia/efekty.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T18:27",
+  "wyslane": null,
+  "act": "act_02",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt II przebudowany w całości (7 ujęć, 5 miejsc). Arkusze klatek obejrzane po każdym miejscu: twarze odsłonięte, napisy czytelne (NVDA · $12, GEFORCE 256 · GPU, 6 MONTHS, ASSETS · $70M + STOCK, DONATION · HUNDREDS OF MILLIONS), każda akcja na słowie lektora (public, GeForce/first/math, royalty, stumbled/cracked, bought/seventy, sold/giving/away). Do oceny reżysera: tempo wsypywania akcji w priem_odchodzi (1 s) i czy kalendarz w hali targów nie odciąga wzroku od króla 3dfx. Zostaje: ujęcia Aktów III–IV jeszcze na starym kodzie.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-10T19:20",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 3,
+   "summary": "Akt III od nowa: 12 ujęć w 8 miejscach (stanford04, hq06, fab06, autostrada, kawiarnia08, wallstreet08, zarzad08)",
+   "details": "Dlaczego: Decyzja D8: każde ujęcie w prawdziwym miejscu z PLAN_MIEJSC, rekwizyty-bohaterowie (maska PIXELS, silniczek CUDA w chipie G80, wafel z rdzeniami CUDA, pusta autostrada CUDA, wydruk 10-Q z −$196 MILLION, tablica −80%, tabliczki KILL CUDA!, CUDA podkreślone pod zegarem 30 DAYS); dźwięki zsynchronizowane ze słowem lektora; sceny poważne (krach_80, samotny_cuda) bez gagów\n\nWynik kontroli: kontrola układu: 0 błędów we wszystkich 12 ujęciach; kontrola ciągłości: 0 na cięciach i w ujęciach; księga: 0/0/0; rytm: 0 uwag",
+   "files": [
+    "output/nvidia/miejsca/stanford04.py",
+    "output/nvidia/miejsca/hq06.py",
+    "output/nvidia/miejsca/fab06.py",
+    "output/nvidia/miejsca/autostrada.py",
+    "output/nvidia/miejsca/kawiarnia08.py",
+    "output/nvidia/miejsca/wallstreet08.py",
+    "output/nvidia/miejsca/zarzad08.py",
+    "output/nvidia/efekty.py",
+    "output/nvidia/zestaw_nv.py",
+    "docs/filmy/nvidia/ujecia/dane.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-10T19:20",
+  "wyslane": null,
+  "act": "act_03",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt III narysowany od nowa w miejscach z PLAN_MIEJSC. Kontrole: układ 0, ciągłość 0/0 (krach_80: maklerzy poza kadrem detalu drukarki — wejście na cięciu; okulary analityka — przemiana), księga 0/0/0, rytm 0 uwag. Do oceny reżysera: tempo krach_80 (9,7 s, scena poważna) i chwila, gdy głowa Jensena zasłania literę C przy podkreślaniu w samotny_cuda.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-11T19:14",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 4,
+   "summary": "Akt IV od nowa: 10 ujęć w 6 nowych miejscach i 3 wariantach (nips09, autostrada nocą, lab16, openai16, tatuaz, gielda 2024, dennys93 w dzień 2023)",
+   "details": "Dlaczego: Decyzja D9: każde ujęcie w prawdziwym miejscu z PLAN_MIEJSC, rekwizyty-bohaterowie (tabliczka KILL CUDA! porwana z autostrady, prasa zgniatająca ×250 serwerów w DGX-1, DGX-1 z kokardą i dedykacją TO THE FUTURE OF COMPUTING & HUMANITY, telefon NVDA $100, zielone oko-tatuaż, świadectwo 1 SHARE · $12 rozmnażające się przez sześć podziałów do 480, mosiężna tabliczka w loży Denny's); fakty sprawdzone w źródłach (Fortune 2016/2024, Tom's Hardware, Gizmodo 2023); dźwięki zsynchronizowane ze słowem lektora\n\nWynik kontroli: kontrola układu: 0 błędów we wszystkich 15 ujęciach jednostki 4 (plus hinton_cytat, dennys_nazwa, dennys_wyjscie, ipo_dzwon po zmianach wspólnych scen); kontrola ciągłości: 0 na cięciach i w ujęciach; księga: 0/0/0; rytm: 0 uwag",
+   "files": [
+    "output/nvidia/miejsca/nips09.py",
+    "output/nvidia/miejsca/autostrada.py",
+    "output/nvidia/miejsca/lab16.py",
+    "output/nvidia/miejsca/openai16.py",
+    "output/nvidia/miejsca/tatuaz.py",
+    "output/nvidia/miejsca/gielda.py",
+    "output/nvidia/miejsca/dennys93.py",
+    "output/nvidia/efekty.py",
+    "output/nvidia/zestaw_nv.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-11T19:14",
+  "wyslane": null,
+  "act": "act_04",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt IV narysowany od nowa w miejscach z PLAN_MIEJSC (alex_zakup, alex_prad, alex_wygrana, email_ai, dally_cytat i klamra_koniec — wcześniej w tej sesji, razem z prologiem). Kontrole: układ 0, ciągłość 0/0 (tatuaż: przemiany jensen → jensen_rekaw → jensen_rekaw_o; dorosłe dzieci wchodzą z prawej), księga 0/0/0, rytm 0 uwag. Do oceny reżysera: tempo sześciu podziałów w splity_480 (ok. 0,35 s na podział), czytelność fotela tatuażysty widzianego z boku, plan pełny w dennys_tabliczka (Jensen mały, tabliczka z lewej).",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-11T19:50",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Akcja od pierwszej klatki w 41 ujęciach (Wytyczne 1.35): czynność już trwa na starcie, kamera wchodzi w ruchu (A.kadr wejscie); dennys_trojka — reakcje na imiona, najazd kończy się przed cięciem",
+   "details": "Dlaczego: Pełna kontrola ruchu: 40 ujęć z pierwszą zmianą w kadrze po 0,6–10 s, 1 uwaga (akcja spychana pod cięcie w dennys_trojka)\n\nWynik kontroli: Ruch 0 błędów / 0 uwag (64 ujęcia); układ 0 (60 ujęć z lalkami); ciągłość 0; księga 0/0/0; scenografia bez okien poniżej minimum; pustka 0 w 40 poprawionych; dźwięk wygenerowany",
+   "files": [
+    "output/pracownia/aktor.py",
+    "output/nvidia/miejsca/*.py (22)",
+    "output/nvidia/efekty.py",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ROZPISKA.md",
+    "docs/podrecznik/15_SZYBKA_PRACOWNIA.md"
+   ]
+  }
+ }
+]

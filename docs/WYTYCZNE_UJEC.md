@@ -10,7 +10,11 @@ zatwierdzony przez reżysera 16.11.2026 po trzech turach markerów, render końc
 `prj_dad935cf1d7446fa`, 119 ujęć, 18:19, gagi, klon lektora i podgląd na żywo; cztery tury markerów 19–24.11, 169 markerów
 i 17 uwag, opublikowany 25.11 — raporty tur w `docs/filmy/bonnie-i-clyde/uwagi_rezysera_<data>.md`). Kreskówka 2D: „Oddział C”
 0:00–0:53 (poprawione przez reżysera 3.11, wzorzec dla dni 2–30). Nowy film tej samej techniki zaczyna się od silnika
-i sposobu pracy wzorca, nie od zera; scenerię i obsadę rysuje się nowe (Podręcznik, „Animacja rysowana kodem”).
+i sposobu pracy wzorca, nie od zera; scenerię i obsadę rysuje się nowe (Podręcznik, „Animacja rysowana kodem”). Silnik bierze się **najnowszy**, także
+z gałęzi roboczej, na której jeszcze trwa praca (28.11: `uklad.py` z ujęcia „kawiarnia” był tylko na gałęzi
+`claude/bonnie-i-clyde-kawiarnia`, a film o Szamilu powstał najpierw bez niego; reżyser: „miałeś się zastosować do wszystkich
+wytycznych od najnowszych po najstarsze obowiązujące”) — przed pierwszym ujęciem sprawdź `git worktree list` i gałęzie
+wzorca, weź najnowszy silnik i przejdź wytyczne od najnowszych (1.32) do najstarszych.
 
 Spis: 0 przepis na ujęcie · 1 zasady kadru · 2 obrazy generowane · 3 kontrola przed oddaniem · 4 praca w Studio
 i uwagi reżysera · 5 miniaturka · 6 skąd te zasady.
@@ -24,6 +28,13 @@ Każde ujęcie powstaje w tej samej kolejności. Pominięty krok to zwykle marke
    na scenie, skąd wchodzi, co robi i w jakiej kolejności, co zostaje na końcu („pada niebieska chorągiew Zhao; pod
    bramą stoi mały chłopiec, a na niego spada z góry duża lalka króla”). Opis bez czasownika („sala nocą”, „puste
    morze”) znaczy, że ujęcie nie ma wydarzenia — reżyser to wyłapie (Rytm 1).
+   **Ujęcie rysuje się z opisu i kwestii, nie z pamięci.** Zanim napiszesz kod, rozbij opis i kwestię lektora na listę
+   elementów: kto, co, gdzie, co robi, na którym słowie, gag. Zapisz ją w docstringu funkcji ujęcia, np. „kolumna
+   maszeruje · wóz z koniem i woźnicą · armata · na »fired« muridzi zza buków, dym · gag: puka w pień → z dziupli murid
+   puka go w czapkę → »?!«”. Każdy element ma swój kod. Po narysowaniu przy każdym elemencie wskaż klatkę arkusza, w której
+   go widać (sekcja 3, „Opis zdanie po zdaniu”). Gdy czegoś z opisu nie da się pokazać albo lepiej działa inaczej, popraw
+   opis w rozpisce i powiedz o tym reżyserowi — rozjazd opisu i obrazu to błąd (reżyser 28.11, ujęcie 34: „porównaj je
+   do opisu sceny”).
 2. **Stan świata na wejściu**: co już stoi na scenie (dekoracje i rekwizyty z poprzednich ujęć tej sceny), kto jest,
    kto co trzyma, w jakim jest stanie (żywy, chory, w koronie, oblepiony ziemią), jaka jest pora dnia (1.6). Stan liczy kod świata z kamieni
    milowych rozpiski (`swiat.stan`, `po("mur")`), a nie pamięć wykonawcy. Pierwsza klatka ujęcia = ostatnia klatka
@@ -69,8 +80,9 @@ Każda postać lub rzecz wchodzi przez drzwi, zza krawędzi kadru, zza przeszkod
   ziemię, opada pod rampę albo odjeżdża w górę — zanim nowa dekoracja stanie; aktorzy wchodzą razem z ziemią, na której
   stoją. Kanał z wodą z jednej sceny zostawał w kolejnych dekoracjach i reżyser zaznaczył go w siedmiu ujęciach
   (15.11: „zaś ten kanał z wodą…”, „znowu wyrzuć ten kanał i wodę”), bo poprawiano go w ujęciach, a nie w stanie świata.
-- Postać, która wychodzi za kadr, w następnym ujęciu wchodzi z tej samej strony (wyskok za górną krawędź → spadnięcie
-  z góry do wozu, reżyser 16.11); nie „przeskakuje” na nowe miejsce przez cięcie.
+- Kierunek przechodzi przez cięcie: postać, która wychodzi za prawą krawędź, w następnym ujęciu wchodzi z lewej, i na
+  odwrót (reżyser 8.12: „wyjście w prawo → wejście z lewej”); kto wyskakuje za górną krawędź, spada z góry (do wozu,
+  reżyser 16.11; do 8.12 zapisane jako „wchodzi z tej samej strony”); nie „przeskakuje” na nowe miejsce przez cięcie.
 - Rzecz, która jest skutkiem zdarzenia w tym ujęciu, pojawia się w kadrze w chwili zdarzenia: czapki zabitych spadają
   z góry i dopiero potem leżą, kapelusz wylatuje z okna auta i ląduje — nie leży od pierwszej klatki (markery 24.11 w ujęciu
   48 „Bonnie and Clyde”: „spada czapka”, „spada druga czapka”).
@@ -105,6 +117,9 @@ zamknięte drzwi sprawdza się klamką, a nie tylko się o nich mówi.
 - Pojazd ma to, co go napędza: wóz i powóz ciągnie koń, a ktoś nim powozi.
 - Postać wygląda na swój wiek i ma tylko te atrybuty, które ma w tej chwili historii: dziecko nie nosi korony, zanim
   zostało królem. Jedna lalka nie gra dziecka i dorosłego.
+- Znak, który z daleka czyta się jako symbol (krzyż, półksiężyc, gwiazda), nie wchodzi do kadru przypadkiem — zwłaszcza
+  w historii wojny religijnej: pionowy karabin na tle czerwonej opaski białej czapki z daleka był czerwonym krzyżem nad
+  głową rosyjskiego żołnierza (film o Szamilu, 28.11; karabin trzymany za plecami, własny arkusz `rek_kz("karabin")`).
 - Postacie różnią się sylwetką i strojem, a nie tylko kolorem obszycia: kupiec nie nosi dworskiej szaty ze smokami,
   a dwie postacie w jednym kadrze nie są tą samą wycinanką odbitą lustrzanie. Strój mówi, kim postać jest (bogaty
   kupiec, ubogi zakładnik, woźnica, posłaniec).
@@ -124,6 +139,13 @@ zamknięte drzwi sprawdza się klamką, a nie tylko się o nich mówi.
   24.11 o ujęciach 20–21: „w połowie ujęcia 20 zmieniłbym słońce na księżyc, ściemnił na noc i dodał gwiazdy, i pamiętaj:
   w ujęciu 21 musisz z ciemności i księżyca zmienić na słońce”. Kwestia albo opis z nocą („Nocą W.D. wysiada…”) ma w kadrze
   księżyc albo gwiazdy (marker 23.11 w ujęciu 66: „niech wjedzie tu księżyc”), a tło dźwięku idzie za porą (noc — świerszcze).
+- **Upływ dni i miesięcy na niebie** (reżyser 28.11, „Imam / Diuna” ujęcie 24: „księżyc wlatuje przez słońce… tak nie może być…
+  słońce, które jest zawieszone, przesuwa się na lince w lewo za kadr i z prawej na lince jedzie księżyc, już ciemniając
+  scenerię… znowu wyjeżdża słońce z prawej i rozjaśnia, i tak w kółko”): słońce i księżyc wiszą na nitkach na jednej linii
+  i jadą po kolei w jedną stronę w odstępie większym niż pół kadru; papier nocy kładzie się na papier dnia, gwiazdy zjeżdżają
+  i odjeżdżają, scena ciemnieje i jaśnieje (`scena.cykl_dni`, `niebo_dni`). Dekoracja rysowana wtedy bez własnego słońca
+  i księżyca (`cialo=False`) — w ujęciu 24 dekoracja gór miała swój księżyc nocą i swoje słońce w dzień, a ujęcie dokładało
+  drugi księżyc, który przelatywał przez słońce.
 
 ### 1.7 Tłum to osobne postacie
 Każdy w grupie ma własne opóźnienie, tempo i własną reakcję (jeden przystaje, drugi się spóźnia, trzeci unosi ręce
@@ -158,6 +180,24 @@ W wariancie A liczy to `docs/filmy/oddzial-c/ujecia/tempo.py`; zasada jest też 
 w innym języku bywa dłuższe. Wtedy ujęcie się wydłuża (oddech przed ≥ 0,5 s, pauza po 0,6–1,2 s), a nie kwestia
 przesuwa się pod cięcie — Oddział C EN: `output/zombie-psychiatryk/en_film.timing`. Kontrola: żadna kwestia nie kończy
 się bliżej niż 0,5 s przed cięciem i żadna nie wychodzi za cięcie.
+
+**Rytm filmu: ujęcie = kwestia + wydarzenia, bez samotnych wstawek** (reżyser 28.11, „Imam / Diuna” wersja D: „są trzy
+ujęcia jakieś długie, nagle jest jedno, które ma pół sekundy. Znowu są dwa ujęcia długie, a jeszcze nic się na nich nie
+dzieje… każde ujęcie powinno być… zależne od tego, co jest w scenariuszu i co jest w narracji”). W D połowa ujęć była bez
+słów (detale 1,4–2,4 s), a ujęcia z kwestią trwały 6–10 s, w których lalka tylko stała — rytm skakał „długie, długie,
+krótkie” i nic się nie działo. Wzór to „Syn słońca” i „Bonnie and Clyde”: kwestia w 80–85 % ujęć, mediana ok. 10 s.
+**Od 8.12.2026** (od filmu po „Warrenie Buffecie”): średnio 5–6,5 s na ujęcie, 1–2 akcje na słowach lektora, bez cięć
+w środku ujęcia, detal osobnym ujęciem z kwestią — Podręcznik → Rytm, „Tempo i obraz długiego filmu”. Mediana ok. 10 s,
+„2–4 wydarzenia” i detal wewnątrz ujęcia niżej to zasady z 28.11.
+- Ujęcie z kwestią ma w opisie rozpiski **2–4 wydarzenia z sekundami** i każde stoi na słowie lektora: w kodzie
+  `sl("klucz", "słowo")` (chwila słowa z tempa kwestii), gag w pauzie po kwestii `po_kw("klucz")` (output/szamil-diuna/ujecia_a.py).
+- Detal, który w D był osobną wstawką (kindżał wbity w deskę, perły, świeca), jest wydarzeniem wewnątrz ujęcia z kwestią.
+  Ujęcie bez słów to zapowiedź, kurtyna albo emocjonalne trzymanie (uścisk); krótkie ujęcia akcji idą seriami, nigdy
+  pojedynczo między długimi.
+- Długość filmu wynika z historii („nie róbmy stricte 4–5-minutowego filmu”), nie z formatu.
+- Kontrola przed rysunkiem: `dane.kontrola_rytmu()` (docs/filmy/szamil-diuna/ujecia/dane.py) wyłapuje samotne krótkie
+  ujęcie (< 3 s) między dwoma długimi (> 6 s), trzy ujęcia z rzędu o długościach w przedziale 0,6 s i kwestię bez
+  dwóch wydarzeń w opisie — zero uwag, zanim cokolwiek zostanie narysowane.
 
 ### 1.10 Ruch po schodach w osi ruchu, stopa na stopniu
 Postacie zestawu są rysowane od przodu i od tyłu, więc schody (i każdą pochylnię) pokazuje się **w osi biegu**:
@@ -387,6 +427,13 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   4.11: „popraw te oczy, jak są ujęcia z daleka, bo one są za duże”).
 - Postać w otworze ma skalę otworu: w okienku widać ją od ramion w górę, a nie całą, małą jak mrówka, wiszącą
   w powietrzu (pilot 29.10). Postać w lokacji ma skalę sąsiadów; olbrzym tylko z powodu fabuły (1.15).
+- Wycinek ma swoje proporcje: nie ściskaj go w jednej osi (`sy` albo `sx` różne od 1), żeby udawał rzecz leżącą płasko
+  na stole — kształt i napis się rozjeżdżają, a rzecz wychodzi szersza niż mebel. Płaską rzecz (mapę, list, plan bitwy)
+  pokaż w jej proporcjach: na sztaludze, na ścianie, w dłoniach albo w zbliżeniu z góry; rzecz na stole nie jest szersza
+  niż blat (reżyser 28.11, „Imam / Diuna”, ujęcie 22: „ta mapa jest jakaś rozciągnięta i ten napis Caucasus też”).
+  Ściskanie w jednej osi zostaje dla ruchu: rzecz wstaje z zawiasu (góra na mapie), obraca się do widza.
+- Marsz to lalki, które idą: kolumna przesuwa się po scenie z krokiem, a tło najwyżej wolniej za nią. Gdy jedzie samo tło,
+  a lalki tylko podskakują w miejscu, widz widzi postój (ujęcie 34, „Imam / Diuna”, 28.11).
 
 ### 1.25 Każdy w kadrze gra, a każda rzecz jest tam, gdzie trzeba
 - Co ma pracować, pracuje u wszystkich: każda łódź wiosłuje we własnym rytmie, nie tylko łódź bohatera (reżyser 18.11:
@@ -412,10 +459,12 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   wchodzi w las) — 1.18.
 
 ### 1.26 Otwarcie, skróty i kurtyny
-- **Zapowiedź (6 s)** składa się z ok. 10 skrótów najmocniejszych ujęć filmu (`render.WYCINEK`: oryginał od jego
-  najlepszej chwili, ze stanem świata z jego miejsca w filmie), cięte parami 0,4 / 0,7 s (sąsiednie różne co najmniej
-  o ¼ s), bez przejść, z uderzeniem na każdym cięciu; kończy się ściemnieniem (reżyser 18.11: „mini spoiler 5 s, co
-  będzie w filmie (najlepsze akcje)”; 19.11: „najlepiej zrób go 6 s i szybko zmieniaj ujęcia”). Skrót bierze chwilę akcji,
+- **Zapowiedź (ok. 6 s)** składa się z 4–6 skrótów najmocniejszych ujęć filmu po ok. 1 s (`render.WYCINEK`: oryginał od
+  jego najlepszej chwili, ze stanem świata z jego miejsca w filmie), na zmianę ok. 0,9 / 1,2 s (sąsiednie różne co
+  najmniej o ¼ s), bez przejść, z uderzeniem na każdym cięciu; kończy się ściemnieniem (reżyser 18.11: „mini spoiler
+  5 s, co będzie w filmie (najlepsze akcje)”; 19.11: „najlepiej zrób go 6 s i szybko zmieniaj ujęcia”; 8.12: 4–6 ujęć
+  po ok. 1 s, „nie 10 migawek po 0,4 s” — od filmu po „Warrenie Buffecie”; wcześniej ok. 10 skrótów ciętych parami
+  0,4 / 0,7 s). Skrót bierze chwilę akcji,
   ale nie podpis, który zdradza tajemnicę późniejszego aktu.
 - **Lektor od pierwszej sekundy** (20.11, „Syn słońca”, reżyser: „mogę gadać nawet od 1 s filmu”): już na zapowiedzi
   jedno zdanie o tym, o czym jest film — bohaterowie i stawka („Japan began with gods, monsters, and four brothers who
@@ -442,9 +491,12 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   i zawieszka miejsca i czasu; kurtyny z pytaniami od aktu II. Liczby i powód: Podręcznik → Rytm, „Początek filmu”.
 - W pierwszej minucie dekoracja zmienia się co najmniej 3 razy (licznik w `buduj_szkice.zmiany_scenerii`).
 - **Powrót do sceny z haka** w ciele filmu ma inne słowa niż hak („Remember that arrow?”), a nie powtórkę kwestii.
+- **Kurtyna aktu jest ostra** (Gemini 3.12, Joulupukki: „kurtyna wchodzi dość wolno; lepiej domknąć ostrzejszym cięciem”): zasuwa się w ok. 0,3 s z dźwiękiem, tytuł wpada w 0,2 s, po drugiej stronie rozsuwa się w 0,35 s; bez długiego trzymania pustej sceny przed kurtyną (`render.KURTYNA`).
 - **Kurtyna aktu** pokazuje tytuł-pytanie w dwóch rzędach: mała tabliczka „Act N”, pod nią pytanie, na które akt
   odpowiada (`render.kurtyna`); żadna tabliczka nie jest szersza od kadru. Akt przed zwrotem fabuły kończy się
   pytaniem w kwestii, a nie zdaniem, które brzmi jak koniec filmu („But did he ever really exist?”).
+
+- **Film krótszy niż ok. 6 min — bez kurtyn aktów** (Gemini o Joulupukkim, 3.12.2026): plansza „Act N” z pytaniem co minutę hamuje i daje widzowi moment na wyjście. Akt zaczyna się twardym cięciem na gotową dekorację (bez budowy od pustego płótna), pytanie aktu pada w kwestii lektora. Kurtyny aktów zostają w filmach 8–12 min.
 
 ### 1.27 Teatr, który się buduje, i to, co przed rampą
 - Lalki i auta wchodzą dopiero, kiedy dekoracja się zbuduje (`scena.wejscie`); na pustym płótnie nikt nie stoi.
@@ -470,6 +522,9 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   (`glyphs(spacing=…)` stawia litery od punktu startu). Napis na pasiastym płótnie ma własny szyld, inaczej ginie na jasnym pasie.
 - **Nazwa, którą mówi lektor, jest do przeczytania**: tabliczka miejsca (nazwy cmentarzy) wisi nad głowami, nie za postaciami
   przy krawędzi kadru; nowa tabliczka nie zasłania dekoracji, o której jest ujęcie (serca nad łukiem z kwiatów, nie na nim).
+  Tabliczka trzyma się od krawędzi kadru z zapasem na kołysanie (co najmniej 36 px w 720p — `scena._w_kadrze`): szeroka
+  tabliczka na nitce, która się kołysze, chowała róg za górną krawędzią (Gemini 3.12, „Joulupukki”, JOULUPUKKI i KNOCK
+  KNOCK). Dwie tabliczki jednego zdania („JOULUPUKKI” i „= CHRISTMAS GOAT”) wiszą obok siebie, nie jedna pod drugą.
 - **Rzecz w dłoni ma kierunek, jaki ma w życiu**, a nie przedłuża ręki jak patyk (reżyser 19.11: „musisz poprawić ich
   umiejscowienie w rękach”): karabin w gotowości albo na warcie stoi pionowo przy boku, lufą w górę (`KARABIN_PION`;
   sąsiedzi z karabinami pod kątem tworzyli X); gazeta jest w dłoni przed postacią, obok głowy — nie na głowie i nie
@@ -510,7 +565,11 @@ niżej obowiązują w obu silnikach:
 **Zasięg i kolejność.** Najpierw ustala się punkt, którego dotyka dłoń (ucho dzbanka nad filiżanką, brzeg gazety przy twarzy,
 dłoń partnera, blat), potem kąt ręki z tego punktu: `kat, dosiega = siegnij(lalka, x, punkt)`. Jeśli dłoń nie dosięga
 (odległość od barku większa niż ręka), lalka **podchodzi** (`stan_przy`) albo rzecz leży bliżej — rzecz nigdy nie przyskakuje
-do dłoni, a dłoń nie wisi w powietrzu obok rzeczy.
+do dłoni, a dłoń nie wisi w powietrzu obok rzeczy. Cel bez dotyku (ręka opuszczona, wyciągnięta z paczką) liczy się
+od długości ręki tej lalki (`s["L"]`, `ujecia_a.w_zasiegu` w filmie o Joulupukkim), nie stałym przesunięciem w pikselach —
+mała lalka go nie sięga. Ręka, która wędruje z dołu do twarzy albo zza pleców przed siebie, idzie **łukiem przed ciałem**:
+prosta droga przechodzi przez bark, gdzie łokieć nie umie się zgiąć. Niska postać nie sięga dłoni wysokiej podniesionej
+nad głowę — łapie za przedramię nad łokciem (kontrola układu 4.12, „Joulupukki”: koniec1, futro, koniec3, puk, grzeczne).
 
 **Narzędzie ustawia się od końca, który pracuje.** Rzecz z dwoma ważnymi punktami (dzbanek: ucho i dzióbek; konewka, łyżka
 z czerpakiem, pióro, nóż) liczy się od tego, co robi: najpierw dzióbek nad otworem filiżanki (z filiżanki, która stoi na
@@ -590,6 +649,9 @@ Clyde przy Bonnie i W.D. trzyma ją pod ramię, a nie stoi metr dalej (marker 24
   które prześwituje to, co za nim — przez ladę prześwitywała Bonnie („kawiarnia” 27.11, kontrola „od pasa w dół za ladą”).
   `u.mebel` w `uklad.py` kładzie za każdym meblem jego plecy (obrys z zalepionymi szparkami, ciemniejsza barwa mebla);
   mebel rysowany poza silnikiem (`scena.wnetrze`) trzeba sprawdzić tak samo, kiedy ktoś za nim stoi.
+  **Drzwi też nie mają szpar**: skrzydło jest co najmniej tak szerokie jak otwór, zamknięte przykrywa go w całości,
+  a otwarte obraca się na zawiasie aż na ścianę — między skrzydłem a framugą nie prześwituje noc (reżyser 3.12,
+  „Joulupukki”, trzy markery: „są szpary wokół drzwi, ma ich nie być”, „poszerz drzwi, żeby nie było tej szpary”).
 - **Kostium z jednego kawałka.** Strój, który zakłada się na lalkę (suknia ślubna, płaszcz), to jeden wycinek od linii
   ramion do dołu, przed tułowiem i za przednią ręką, z pochyleniem lalki — nie dzwon doklejony od pasa do sukienki z arkusza
   lalki (reżyser 24.11: „suknia ma być w jednej całości, a nie w dwóch częściach”).
@@ -650,6 +712,153 @@ strumień do filiżanki, odstawianie z hukiem, gazeta w obu dłoniach, toczenie 
 `claude/bonnie-i-clyde-kawiarnia` (kawiarnia + usprawnienia silnika z tej sekcji), jeszcze nie scalonych z gałęzią filmu.
 Ujęcia z meblami, drzwiami i rzeczami w dłoniach budujemy odtąd na tym silniku.
 
+### 1.33 Scenografia zmienia się z opowieścią, a każdy film ma własną
+Reżyser 28.11.2026 po 2 minutach szkicu E „Imama / Diuny”: „jest za mało różnych ujęć… przez 2 minuty tylko dwie
+scenografie, bądź jedna, a powinno ich być co najmniej, nie wiem, raczej 4 przez 2 minuty… od 40 s jest cały czas to
+samo, że są te góry… Jeśli mamy pokazywać znowu daną scenerię, to musimy ją pokazać w inny sposób… potem za jakiś czas
+w inny sposób w danym podrozdziale czy rozdziale, bo musi być różnica ujęć”; „wziąłeś biuro z Bonnie i Clyde. Ma być
+zupełnie inne”.
+- **Co najmniej 4 różne dekoracje w każdych 2 minutach** (wzór po poprawce: najmniej 9, średnio 11,5). Licznik:
+  `output/szamil-diuna/kontrola_scenografii.py` (okno 120 s co 10 s, najdłuższy ciąg tej samej dekoracji) — zero okien
+  poniżej minimum, zanim ujęcia pójdą do Studio.
+- **To samo miejsce jeszcze raz = inaczej pokazane**: plan ogólny, potem zbliżenie miejsca (wioska → wieża z bliska →
+  wąwóz), inna pora dnia i światło w kolejnych ujęciach jednej sceny (wymiana na rzece: dzień → złota godzina → zachód,
+  `scena.MICZIK_SWIATLO`), inna pogoda albo pora roku, inny pokój tego samego domu (izba Szamila, pokój syna, sypialnia
+  nocą). Siedem ujęć oblężenia Achulgo stało na jednej dekoracji; po poprawce: skała z twierdzą, bateria na szańcach,
+  brama, obóz, skała z jaskiniami z bliska, rzeka nocą.
+- **Trzy podejścia do każdej scenerii** (reżyser 28.11: „jak jest jedna dana sceneria, dajmy góry, albo rzeka, albo woda,
+  albo las, to robimy trzy różne podejścia do tego, żeby widz się nie nudził… zrobimy jeszcze dwie inne, z innym ułożeniem
+  tych gór”): każdy rodzaj scenerii ma w filmie co najmniej trzy wersje — inne ułożenie (góry: `kaukaz(uklad=0)` pasma
+  w poprzek, `uklad=1` dolina w głąb, `uklad=2` jeden wielki szczyt), inna pora i światło (rzeka o zmierzchu, w dzień,
+  nocą), inna kompozycja (plan ogólny, zbliżenie miejsca, wnętrze). Jedna scena trzyma jedno podejście (ciągłość miejsca),
+  a powrót tej scenerii w innym rozdziale bierze następne. Plan trzech podejść powstaje w szkicu (Podręcznik → Metoda, 4).
+- **Motyw krajobrazu nie jest tłem każdej dekoracji.** Pasma gór stoją w planach ogólnych gór; las, dwór, równina,
+  wąwóz i miasto mają własne tło (gęsty las bez gór, łagodne wzgórza, ściany skał, niebo pory dnia). W szkicu E te same
+  arkusze gór stały za lasem, Gruzją, rzeką i nawet za Kaługą na rosyjskiej równinie.
+- **Każdy rodzaj wycinka ma wiele wariantów** (reżyser 3.12.2026, Joulupukki, akt I: „zrób dużo tych assetów, żeby się nie tak nie powtarzały”): drzewa, domy, zabudowania, rzeczy i postacie tłumu rysuje się jako warianty (`swierk(v)`, `dom_wsi(v)`, `chata(v)`, `dzban(v)`; grupa postaci — każda inna sylwetka, strój i nakrycie głowy, 1.6). W jednym kadrze ten sam arkusz stoi najwyżej raz (poza celowym szeregiem, np. świece na łuku), a sąsiednie sceny w innych miejscach biorą inne warianty: „od domu do domu” to za każdym razem inny dom, inny gospodarz i inne kozły. Ta sama postać (bohater sceny) zostaje tą samą lalką — wariantują się tło, tłum i rzeczy.
+- **Każdy film rysuje swoje dekoracje i meble.** Z poprzedniego filmu bierze się silnik i sposób pracy, nie wycinki:
+  tapeta, okno, podłoga z desek, biurko, stół, łóżko i szafka „Bonnie and Clyde” złożyły gabinet cara i reżyser je
+  rozpoznał. Wnętrze ma epokę i miejsce (Pałac Zimowy: płyciny, złocone pilastry, karmazynowe zasłony, dwugłowy orzeł,
+  parkiet, malachitowy blat), meble są w zestawie filmu (`MEBLE["biurko_palac"]`…). Przed oddaniem przejrzyj, z jakich
+  arkuszy złożona jest każda dekoracja (pamięć: także kulisy i podłoga pod ścianą).
+- Technicznie: duży arkusz z dziesiątkami kawałków liczy się raz i leży na dysku (`zestaw_kz.stack_d`, `build/wycinki`),
+  a drobiazgi (grzbiety książek, kamienie, klepki) rysuje się wprost na arkuszu — regały z 480 kawałkami papieru liczyły
+  się 2 minuty i blokowały podgląd na żywo.
+
+### 1.34 Napis na stroju i rekwizycie czyta się z każdej strony
+Reżyser 1.12.2026 („Litwa 1992”): „popraw te napisy na koszulkach USA, bo są odbite lustrzanie”. Lalka zwrócona w lewo
+to odbity arkusz — razem z napisem na piersi („ASU”, „NUE”). Do tego przednia ręka leży na piersi i zasłaniała pierwszą
+albo ostatnią literę („SA” zamiast „USA”).
+- Lalka z napisem (strój, czapka, tablica w dłoni) zwrócona w lewo dostaje arkusz z napisem narysowanym w odbiciu
+  (`Figura.body_lustro`, `_korpus_img(lustro=True)` w `zestaw_lt.py`) — po odbiciu czyta się normalnie.
+- Napis na piersi kurtki stoi poza przednią ręką (przesunięty ku tylnej, mniejszy); sprawdź go w klatce przy obu
+  kierunkach lalki.
+- To samo dla rekwizytów z tekstem trzymanych w odbitej dłoni (czek ma wariant `lustro=True`).
+
+### 1.35 Ujęcie płynie: akcja od pierwszej klatki, a ciągłość jest zapisana i sprawdzona
+Reżyser 4.12.2026 („Joulupukki”, po obejrzeniu całego filmu): „prawie w każdym ujęciu na początku się mało dzieje i im
+bliżej końca, tym bardziej przyspiesza, aż na 0,5 s przed końcem dzieje się kilka akcji albo jedna bardzo szybko”;
+„kończy się scena n−1, a scena n się tak jakby zaczyna na nowo, a nie jest kontynuacją sceny n−1 (kamera, zbliżenie,
+postacie)”; „w ujęciu 30/44 kozioł jest 2:37.96, a w 2:38.16 już go nie ma… takich sytuacji być nie może”; „nigdzie nie
+ma zapisanej tej spójności i ciągłości scenariusza i ujęć?”. Zasada ciągłości była zapisana (0 pkt 2, 1.2, 1.6), ale
+żadne ujęcie nie mówiło, jak wynika z poprzedniego, i nic tego nie sprawdzało. Pomiar przed poprawką: w 20 z 34 ujęć
+z kwestią ostatnia ćwiartka miała ponad 1,5 raza więcej ruchu niż pierwsza, a pierwsza zmiana w kadrze przychodziła
+nawet po 4–7 s.
+- **Akcja od pierwszej klatki.** W pierwszych 0,3 s coś się rusza: w ciągu — ruch, który trwał na końcu poprzedniego
+  ujęcia; w skoku — postać już idzie, auto już jedzie, rzecz już spada, dekoracja już rośnie. Ujęcie nie czeka pustą
+  sceną na pierwsze słowo lektora.
+- **Zdarzenia na prawdziwych chwilach słów.** Chwile liczy się z nagrania lektora (Whisper, `sl(klucz, słowo)`), nie
+  z tempa rozpiski: przekładanie tempa rozpiski na krótsze nagranie ściskało akcję i spychało ją pod koniec ujęcia.
+  Opis ujęcia w rozpisce podaje te same sekundy (na osi Studio).
+- **Gag ma czas.** Ostatnie wydarzenie najpóźniej 0,7 s przed cięciem, tabliczka odjeżdża przed cięciem; gdy brakuje
+  miejsca — dłuższe ujęcie (`dane.WYDLUZ`), nie szybszy gag.
+- **Zapis ciągłości** (`docs/filmy/<film>/ujecia/dane.py`): `CIAGLOSC_UJEC` dla każdego ujęcia — **ciąg** (to samo
+  miejsce i ta sama chwila: pierwsza klatka = ostatnia klatka poprzedniego, te same postacie w tych samych strojach
+  i miejscach; kamera może zmienić plan) albo **skok: łącznik** (inne miejsce albo czas — i co przenosi widza: ten sam
+  kierunek ruchu, ta sama rzecz, przyczyna i skutek, a od 8.12 także dźwięk, który przechodzi przez cięcie), do tego
+  wejście i wyjście; `PRZEMIANY` (zmiany stroju na oczach
+  widza), `WEJSCIA_W_UJECIU` i `WEJSCIA_NA_CIECIU` (kto wolno wejść). Opis i docstring ujęcia zaczynają się od tego
+  zapisu („Ciąg »zderzenie«: …”, „Skok …”).
+- **Kontrola ciągłości** (`output/<film>/kontrola_ciaglosci.py`, 12 kl./s, układ bez rysowania): lalka nie znika
+  i nie pojawia się w kadrze bez drogi, nie zmienia stroju poza zapisaną przemianą, a na cięciu „ciąg” wszyscy z końca
+  poprzedniego ujęcia są na początku następnego (ten sam arkusz, ±70 px). Zero błędów przed Studio.
+- **Przemiana raz i pod zasłoną.** Zmiana stroju dzieje się na oczach widza albo za zasłoną w kadrze (kłąb siana, dym,
+  błysk) i tylko raz: chłopcy wyskakiwali we wsi już jako kozły, a w następnym ujęciu przebierali się od nowa; biskup
+  przemieniał się na statku i drugi raz na dachu w Nowym Jorku.
+- **Wejście przez drzwi**: postać jest za skrzydłem albo w ciemnym otworze, dopóki drzwi się nie otworzą — nie stoi
+  w pokoju przed zamkniętymi drzwiami (Joulupukki w „grzeczne”, Mikołaj w kożuchu w „futro”).
+- **Kierunek przez cięcie**: co wychodzi w lewo, w następnym ujęciu wchodzi z prawej (statek z czerwonymi żaglami).
+- **Zmiana sceny w akcie** to twarde cięcie na gotową dekorację, w której akcja już trwa — bez czarnego ekranu i bez
+  budowy od pustego płótna; ściemnienie tylko przy skoku w czasie (po haku: „Finland, 1800s”).
+- **Środek ujęcia też gra** (Gemini 4.12, próbka na telefon): postacie w tle reagują na zdarzenia (podskok, ręce w górę,
+  ukłon), a nie powtarzają w kółko tego samego gestu — „stanie i machanie ręką w jednej linii” czyta się jak martwe
+  sekundy. Wejście i podejście trwa najwyżej ok. 1,2 s, chyba że sam marsz jest żartem. Rzecz nie czeka (sakiewka na
+  parapecie): rusza od chwili, w której się pojawia. Po głównym zdarzeniu w kadrze zostaje jego skutek (córki z sakiewką
+  w oknie), nie pusta ulica. Ujęcie nie wraca do planu, który już pokazało (radio po zbliżeniu dzieci).
+- **Zbliżenie pokazuje tylko swój temat**: rekwizyty i postacie z innych planów (deska Nasta, sanie, żagiel łodzi) nie
+  wystają przy krawędziach ani zza głów. Obiekt, który ma przejść przed innym, przechodzi szybko albo stoi — nie sunie
+  wolno przez drzewko czy postać (żagiel w „koniec2”).
+- **Napis rodzi się w kadrze**: tabliczka-okrzyk pojawia się cała przy tym, kto woła, i dopiero potem leci (nie wlatuje
+  zza krawędzi kadru); z boków margines tytułowy 64 px (`_w_kadrze`).
+- **Obrót i przemiana widoczne przy 12 kl./s**: pół obrotu lalki trwa co najmniej 3 klatki szkicu (≥ 0,25 s), inaczej
+  na telefonie widać tylko migotanie dwóch lalek.
+- **Ogon po kwestii**: gag kończy się do ok. 1,3 s po kwestii; dłużej tylko, gdy prosi o to reżyser (zdjęcie we „foto”,
+  BONK w „pończochach”).
+- **Akcja na widoku** (reżyser 4.12, po próbce 2): kto bije albo podaje, stoi obok celu z wolnym miejscem między ciałami
+  i jest planem przed nim, a rzecz w dłoni (ręcznik, taca) leży na wierzchu — nie za innymi lalkami (mama zasłaniała kozła,
+  którego biła; taca gospodarza ginęła za kozłami). Wsiadanie i zeskakiwanie to droga w kadrze (skok łukiem na sanie),
+  nie podmiana lalki w nowym miejscu.
+- **Gag rośnie do obrazu** (reżyser 4.12): skutek zdarzenia przesadzony tak, żeby czytał się w 1 s na telefonie — listy
+  nie wpadają pięcioma kopertami, tylko zasypują skrzynkę górą; przestrach to podskok i drżenie z rękami na głowie, nie
+  sam podskok.
+
+### 1.36 Strefy bezpieczne kadru: napis i rekwizyt w marginesach, nic na twarzy
+
+**Od filmu po „Warrenie Buffetcie”** (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): „Narzuć sztywne marginesy dla tekstu i rekwizytów, żeby automat
+nie ucinał szyldów na krawędziach i nie wrzucał banerów na twarze postaci”. Stan: do wdrożenia — kontroli jeszcze nie ma.
+Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na próbce i zatwierdza u reżysera.
+
+- **Tekst** (tabliczka, podpis, zawieszka, szyld i każdy napis, który widz ma przeczytać): co najmniej 64 px od lewej
+  i prawej krawędzi kadru 1280 × 720 (jak margines tytułowy z 1.35), 48 px od górnej; dolna krawędź tekstu najwyżej
+  y = 576 — dolne 20 % kadru zostaje na napisy i pasek odtwarzacza. W innej rozdzielczości marginesy skalują się z kadrem.
+- **Rekwizyt, o którym mówi lektor albo który niesie akcję**: w chwili swojego słowa cały w kadrze, z marginesem 32 px.
+  Rzecz w ruchu może wejść i wyjść, ale nie stoi przecięta krawędzią.
+- **Twarz**: prostokąt głowy każdej lalki (punkty arkusza głowy ze szkieletu) powiększony o 12 px jest strefą zakazaną
+  dla tabliczek, napisów i rekwizytów na planie bliższym niż ta lalka. Wyjątek tylko zapisany w opisie ujęcia
+  (np. twarz celowo schowana za gazetą).
+- **Silnik**: tabliczka sama dosuwa się do strefy tekstu (`_w_kadrze` z marginesami strefy), a zawieszka, która trafiłaby
+  na twarz, przesuwa się w bok — na stronę z wolnym miejscem.
+- **Kontrola** w kontroli układu, w każdej klatce: „tekst w strefie”, „rekwizyt w kadrze”, „twarz odsłonięta” — 0 błędów.
+
+### 1.37 Lalka żyje w bezruchu: oddech, miny, przejścia z przyspieszeniem
+
+**Od filmu po „Warrenie Buffetcie”** (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): „Zamiast zamrożonych figur dodaj proceduralny idle (lekkie
+kiwanie/podskok w rytm mówienia), 3–4 stany mimiki i nieliniowy easing zamiast sztywnych przesunięć”. Stan: do wdrożenia.
+Dziś lalka ma już szum kołysania, podskok w marszu, osiadanie po wejściu, a wydarzenia `ease` / `back` / `ease_out`;
+miny są doraźne (`brwi`, `mrug`, `usmiech_krzywy`, wypchany policzek). Amplitudy poniżej są startowe — teatr papierowy,
+nie kreskówka; zatwierdza je reżyser na próbce.
+
+- **Bezruch żyje** (zawsze, gdy lalka nie gra akcji): oddech — korpus w pionie ±0,8 % z okresem 3–4 s; przenoszenie
+  ciężaru — przechył ±1° co 4–7 s z miękkim przejściem; głowa — drobne skinienia ±1,5°; opuszczone ręce kołyszą się
+  z oddechem o 1–2 px; mrugnięcie samo co 2–5 s (0,12–0,14 s). Fazy z ziarna klucza lalki, żeby dwie lalki nie
+  oddychały i nie mrugały razem.
+- **Mowa**: kiwanie i usta w rytm mówienia tylko u postaci, która sama mówi w kadrze (jej kwestia, z obwiedni głośności
+  jej nagrania). Przy lektorze spoza kadru lalki nie „mówią” — kiwanie do lektora wyglądałoby, jakby to one mówiły.
+- **Cztery miny** arkusza głowy: `neutral`, `radosc` (uśmiech, oczy w łuk), `zdziwienie` (brwi w górę, usta „o”),
+  `zlosc` (brwi w dół, zaciśnięte usta) — parametr `mina=` lalki, przejście 0,15 s. Mina wynika z opisu ujęcia
+  (reakcja na słowie lektora); doraźne brwi, uśmiech i policzek zostają jako dodatki.
+- **Ruch z przyspieszeniem**: każde przesunięcie postaci i rzeczy ma rozbieg i hamowanie (`ease`, `ease_out`, `back`
+  przy wejściu); przed dużym ruchem przygotowanie (cofnięcie o 5–10 % drogi, 0,1–0,15 s), po zatrzymaniu przestrzał
+  i osiadanie. Stała prędkość tylko dla maszyn (taśma, wstęga) i pojazdów w biegu, z rozbiegiem na wjeździe.
+  Kontrola: przegląd kodu ujęć szuka położenia lalki liczonego `lerp(…, pr(…))` bez wygładzenia.
+
+### 1.38 Pełna jakość teatru papierowego 2.5D — zakaz płaskich teł, białek oczu i HUD-ów (reżyser 9.12.2026)
+
+Nowy film Paper Theatre nie może schodzić wizualnie poniżej wzorca „Warrena Buffetta” / „Joulupukki” / „Bonnie and Clyde”:
+- **Materiał zamiast płaskiego wektora**: ściany, niebo, meble i rekwizyty powstają wyłącznie przez wielowarstwowe `stack()` / `stack_d()` (gnieciony papier, krawędzie `edge=2`, cieniowanie `shade`), nigdy jako surowe prostokąty `ImageDraw.rectangle()`.
+- **Wycięte okna, drewniana rampa i prawdziwe 2.5D**: okna i drzwi wycina się w warstwie ściany, by na dalszych planach (`P.niebo`, `P.gory`) pracowało niebo i panorama za oknem; stopy lalek i spody mebli kryje drewniana rampa (`stage_floor()`, `RAMPA`/`STOPY`); kamera używa wózka bocznego z paralaksą (`truck=0.6`, `dx=slide`) oraz głębi ostrości (`st.focus = pf`) — **bez** sztucznego pompowania zoomu na starcie ani nieistniejących atrybutów typu `st.tint` / `st.vignette` (używaj `st.grade` / `st.dim` / `glow(..., mode="add")`).
+- **Twarz w profilu 3/4 i tabliczki wycinane**: lalka w stylu kanału ma profil 3/4 z doklejonym nosem z papieru, drobne ciemne oczy bez białych twardzówek, rumieniec, osobne warianty min (`_o`), mruganie (`mrug`) i gwiazdki; okrzyki, podpisy i zegary wiszą jako ząbkowane papierowe kartoniki `Z0.tag()` + `Z0.hang()` (`_w_kadrze`), nigdy jako plastikowe neony HUD.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -673,6 +882,11 @@ Zanim ujęcie trafi do Studio do oceny:
      ujęcia, kwestią i poprzednim ujęciem tej sceny — nic nie zostało z poprzedniej dekoracji, nikogo nie brakuje,
      rzecz leży tam, gdzie leżała, nowa postać ma podpis (reżyser 14.11: „sprawdź, czy na każdym ujęciu są właściwe
      osoby i rekwizyty według scenariusza”).
+   - **Opis zdanie po zdaniu**: rozbij opis ujęcia na elementy (kto, co, gdzie, co robi, gag) i przy każdym zapisz klatkę,
+     w której to widać — jak „armata”, „wozy”, „zza buków”, „z dziupli wysuwa się murid i puka go w czapkę”. Element
+     bez klatki to błąd, nawet gdy reszta ujęcia działa (reżyser 28.11: „popraw ujęcie 34 oraz też porównaj je do opisu
+     sceny” — kolumna stała, armaty i konia przy wozie nie było, muridzi stali na widoku, a z „dziupli” wychodziła sama
+     papacha).
    - **Dźwięk**: przy opisie ujęcia przejdź listę `efekty.ZDARZENIA` — każde zdarzenie z osi czasu (0.4) ma swój
      dźwięk w tej samej sekundzie; wysuwanie lalek, opadanie płacht i gesty też.
    - **Wydarzenie się kończy**: na ostatniej klatce wzrost, przemarsz albo upadek jest skończony i stoi chwilę (1.18).
@@ -682,6 +896,9 @@ Zanim ujęcie trafi do Studio do oceny:
      z poprzedzającymi wydarzeniami… możesz dodać sceny jakieś pomiędzy łączące te dwa ujęcia — możesz, nie musisz”; 19.11:
      „raz Bonnie jest w kawiarni, nagle jest w więzieniu… musi być jakieś ujęcie pomiędzy” → pomosty „poezja” i „waco_przed”).
      Przy tym przeglądzie liczy się każda drobna uwaga reżysera (21.11: „najbardziej dla mnie są ważne te drobne uwagi!”).
+   - **Ciągłość i ruch** (1.35): `python3 -I output/<film>/kontrola_ciaglosci.py` — zero błędów;
+     `python3 -I output/<film>/kontrola_ruchu.py [klucze]` — w każdym ujęciu pierwsza zmiana w kadrze najpóźniej 0,5 s
+     i ruch rozłożony na całe ujęcie, nie zepchnięty w ostatnią ćwiartkę.
 2. **Skrajne położenia**: przy każdym otworze obejrzyj klatkę, w której ruchoma rzecz jest najbliżej krawędzi otworu.
 3. **Automatycznie**: `python3 scripts/kontrola_ujec.py output/<film>/render.py` — szuka pustych krawędzi kadru
    (koniec świata), gasnących jasnych elementów i robi arkusz klatek do obejrzenia. W ciemnych ujęciach z winietą
@@ -879,6 +1096,30 @@ Skrypt: `output/bonnie-i-clyde/miniatura.py` (warianty C, D, E, G; `postac_k` / 
   dochodzi; każdy tytuł idzie w parze z miniaturką, która pokazuje to, co tytuł obiecuje. Przy ok. 120 wyświetleniach
   miniatury na wariant test nie wyłoni zwycięzcy; wyniki czyta się po 7 i 28 dniach (Podręcznik → Publikacja).
 
+### 5.7 Lekcje z „Joulupukki” (4.12.2026)
+Skrypt: `output/joulupukki/miniatura.py`. Bierze klatkę filmu (`render.frame`) ze stałą kamerą i dokłada nakładki tylko
+dla miniaturki:
+- większe lalki przez `K.lalka`;
+- kolor kubka;
+- pominięte sprite'y;
+- zaprzęg przez `Stage.put` i `Stage.line`;
+- lustro kadru;
+- nasycenie czerwieni.
+
+Film i klipy się nie zmieniają.
+- **Postacie duże.** Główna postać zajmuje co najmniej ok. 60 % wysokości kadru. Względem filmu: Mikołaj ×1,5,
+  dzieci ×1,3, kozioł ×1,2. Kadr z filmu w skali 1 : 1 dawał za małe postacie („szczególnie ta z Mikołajem”).
+- **Rekwizyt gagu odcina się od tego, co go trzyma.** Biały kubek na białym futrze kozła ginął, więc kubek jest czerwony.
+- **Jedna tabliczka z napięciem, nie definicja.** „WAIT… HORNS?!” i „THAT'S NOT SANTA!” zamiast „MULLED WINE?!”.
+  Zamiast trzech napisów (szyld, podpis, etykieta) jest jedna tabliczka, a etykiety rekwizytów są schowane.
+- **Ikona w całości.** Mikołaj na saniach z zaprzęgiem reniferów, nie sam Mikołaj. Zaprzęg stoi ciaśniej, żeby
+  zmieścić się obok dużej postaci. Rzeczy z innego wątku (skrzynka, góra listów) zostają poza miniaturką.
+- **Kierunek jazdy wybiera reżyser** („renifery w lewą stronę po lewej, i sanie w lewo”). Lustro całego kadru robi się
+  przed tabliczkami, żeby napisy były czytelne. Sprawdź, że w scenie nie ma napisów, które by się odwróciły.
+- **Czerwień na chłodnym tle.** Różowy filtr zachodu zjadał czerwień. Na miniaturce nie ma filtra pory dnia, czerwień
+  jest nasycona, a dwie czerwone rzeczy obok siebie różnią się jasnością: sanie bordowe, strój jaskrawy.
+- **Tabliczka nie zasłania twarzy.** Stawiaj ją na tle (niebo, góra), po stronie przeciwnej do głównej postaci.
+
 ## 6. Skąd te zasady
 
 Od pilota (29.10.2026) i „Oddziału C” (3.11) przez „Pierwszego cesarza” EN (16.11) i „Syna słońca” EN (18.11) do „Bonnie and
@@ -1003,6 +1244,38 @@ i błędy znalezione w kontroli.
 | Miniaturki Bonnie and Clyde (24–25.11, reżyser i wyniki po 18 h) | plan ogólny w beżach (C, D) — CTR 2,1 % przy 3,2 % „Syna słońca”, w 320 px nie widać min; w plakacie D krzaki za duże, auto za wysoko, czapki w dłoniach ginęły na polu; Test & Compare przyjmuje najwyżej 3 warianty | 5.6 |
 | Bonnie and Clyde, ujęcie 25 „kuchnia” (27.11, reżyser) | „model AI nie do końca wie, kto trzyma co w ręku, kto jest za czym” — Clyde wjeżdżał zza krawędzi kadru obok zamkniętych drzwi (dźwięk drzwi był, drzwi się nie otwierały), „uchylał” kapelusz pustą dłonią nad głową (sztywna ręka z jednym zawiasem nie sięga własnej głowy), stół stał za aktorami jak ława | 1.1, 1.2, 1.32 (nowa; silnik `uklad.py`) |
 | Bonnie and Clyde, ujęcie 24 „kawiarnia” (27.11, kontrola silnika `uklad.py` — nie marker reżysera) | kontrola „stoi na blacie” przechodziła, kiedy filiżanki jeszcze nie było, a kontrola styku zielska nie trafiła w żadną klatkę; przy krawędzi kadru kontrola mierzyła brzeg kadru zamiast dna; dzbanek z zestawu ma ucho 17 px obok korpusu; przez szparki w ladzie prześwitywała Bonnie; gazeta klienta zasłaniała filiżankę (82%); dzbanek kołysany wokół środka dna wchodził 3 px w blat; dzbanek i gazeta prześwitywały w dłoniach wysuwających się lalek | 1.12, 1.22, 1.27, 1.28, 1.29, 1.32, 3.3 |
+| Imam / Diuna, cały film (28.11, reżyser) | Nowy film zaczęty od zestawu „Bonnie and Clyde” sprzed ujęcia „kawiarnia”: 76 ujęć bez `uklad.py` — rzeczy w dłoniach, siedzenie i kto za czym ustawione na oko, sprawdzone tylko arkuszami po 4 klatki; reżyser: „miałeś się zastosować do wszystkich wytycznych od najnowszych po najstarsze obowiązujące” | Wstęp: najnowszy silnik także z gałęzi roboczej, wytyczne od 1.32 w dół przed pierwszym ujęciem; 1.32 i 3.3 w każdym ujęciu z rzeczą w dłoni, siedzeniem albo otworem |
+| Imam / Diuna, pierwsza minuta wersji D (28.11, reżyser) | Ujęcia z kwestią 6–10 s, w których lalka tylko stoi, przeplatane samotnymi wstawkami 0,4–2,4 s bez słów; ciągle te same szare góry; otwarcie z dwóch kart z cytatem („nic nie wiadomo, o co chodzi”); jeden gag w całym filmie; film przycięty do 4–5 min — „przebuduj to… ludzie mają to oglądać” | 1.9 „Rytm filmu”: ujęcie = kwestia + 2–4 wydarzenia na słowach, bez samotnych wstawek, długość z historii, `kontrola_rytmu()`; Humor: silnik humoru i lista gagów przed rozpiską; Rytm „Początek filmu”: otwarcie od tego, co widz zna |
+| Imam / Diuna (28.11, kontrola `uklad.py` i przegląd z wytycznymi — nie marker) | Burta wozu, okno kibitki, grzbiet wielbłąda i blat stolika liczone z nieprzyciętego arkusza (wycinek jest przycięty do papieru) — wóz zasłaniał księżne w całości; jeździec wysuwał się osobno od konia (biodro 18–99 px od siodła w pierwszych 0,3–0,9 s); karabin z czerwoną opaską czapki z daleka jak krzyż; kibitka, wozy i armaty jechały bez koni i woźnic; w jednym kadrze ta sama lalka murida i oficera po kilka razy; podpisy zjeżdżały do 1,3 s przed imieniem | 1.28/1.32: punkt arkusza w kadrze tylko przez arkusz `Ark` (`uklad_kz.pkt`), jeździec wjeżdża razem z koniem; 1.6: znak czytany z daleka jako symbol nie wchodzi do kadru, pojazd ma konia i woźnicę, grupa z różnych lalek; 1.27: podpis na słowo, liczony z tempa kwestii |
+| Imam / Diuna, 2 minuty szkicu E (28.11, reżyser) | Od 0:40 do 4:00 prawie każde ujęcie na tym samym paśmie gór (7 ujęć Achulgo i 4 w Gimry na jednej dekoracji), góry także za lasem, dworem i Kaługą; gabinet cara złożony z tapety, okna, podłogi i biurka „Bonnie and Clyde” | 1.33 |
+| Imam / Diuna, lektor (28.11, reżyser) | Kwestia haka powtarzała zdanie z „Pierwszego cesarza” („handed … to the enemy as a hostage”), a „It all starts in…” i „So how did…” stały już w „Synu słońca” i „Bonnie and Clyde” | Podręcznik → Jak pracujemy, krok 4 (`scripts/powtorzenia_kwestii.py`) |
+| Imam / Diuna, ujęcie 24 „Achulgo” (28.11, reżyser) | Przy „eighty days” księżyc przelatywał przez słońce: dekoracja rysowała własne słońce i księżyc, ujęcie drugi księżyc | 1.6 (upływ dni na nitkach) |
+| Imam / Diuna, sceneria gór (28.11, reżyser) | Wszystkie góry filmu w jednym ułożeniu pasm; reżyser: trzy podejścia do każdej scenerii (góry, rzeka, las) | 1.33 |
+| Wszystkie filmy, początek (28.11, reżyser) | „Dopiero po 2–3 minutach zaczyna się akcja”; w „Imamie / Diunie” pierwsza akcja w 1:14, przed nią objaśnienia | Podręcznik → Metoda filmu, 3 (początek w akcji, `dane.AKCJA`) |
+| Imam / Diuna, ujęcie 22 „mapa” (28.11, reżyser) | Mapa Kaukazu leżała na stole ściśnięta do 1/3 wysokości (`sy=0.32`): szersza niż stół, napis CAUCASUS spłaszczony, żołnierzyki po zjeździe wisiały w powietrzu | 1.24 (proporcje wycinka; mapa na sztaludze) |
+| Imam / Diuna, ujęcie 34 „pochód” (28.11, reżyser) | Ujęcie nie trzymało się opisu: kolumna stała (jechał tylko las), nie było armaty, koń wozu był za kadrem, muridzi stali na widoku między żołnierzami, dziupla była czarnym prostokątem na pniu, z dziupli wychodziła sama papacha, a żołnierz nie pukał | 3 (opis zdanie po zdaniu), 1.24 (marsz), 1.1 (dziupla jako otwór) |
+| Grunwald 1410, Shorts w pionie (29.11, reżyser na telefonie) | Nazwy krain na mapie (Baskerville SemiBold, ciemne na czerwonym i zielonym) i tabliczki na nitkach za małe i za cienkie: „muszą być grubsze napisy i większe, bo to musi być widać na tel… na mapie przez pierwsze 14 s mało widać” | Napisy w kadrze projektuje się pod telefon: gruba odmiana kroju (Baskerville Bold), jasne litery z ciemnym obrysem na kolorowym tle, tabliczki na nitkach ok. 2× większe niż w filmie 16:9; za długą tabliczkę zmniejsza się do szerokości sceny (`scena_gr.zawieszka`), nie przycina |
+| Grunwald 1410, ujęcie 10 (29.11, reżyser) | Król trzyma chorągiew lenna; płat chorągwi lalki zwróconej w lewo (odbicie) zasłaniał mu głowę: „królowi nie widać głowy, bo jest zasłonięta przez tę białą chustę z ptakiem” | Płat chorągwi, tarcza czy tabliczka w dłoni nie może wypaść na głowę postaci — przy lalce odbitej sprawdź, na którą stronę pada płat; chorągiew, której nikt nie musi trzymać, stoi obok (przy tronie) |
+| Zjednoczenie Włoch, ujęcie 9 „wioska” (30.11, reżyser) | Dwóch chłopów mówi w dialektach dymkami pisanymi na oczach, z podpowiedzią pod spodem, a całe ujęcie trwało 4,5 s: „chcę, żeby było chociaż o 1 s dłuższe, bo za szybko to przelatuje” (następne ujęcie o 1 s krótsze) | Dymek, który widz ma przeczytać, stoi na ekranie co najmniej tyle, ile trwa jego przeczytanie po napisaniu (ok. 0,25 s na słowo + 0,8 s, dwa dymki obok siebie liczą się razem), a ostatni zostaje do końca ujęcia; ujęcie z dialogiem w dymkach dostaje czas po kwestii (`dane.WYDLUZ`), zamiast skracać dymki pod lektora |
+| Litwa 1992, Shorts, ujęcia 1–2 (1.12, ocena Gemini przysłana przez reżysera) | Dolny napis (środek y 958) zasłaniał numer „3” na stopniu podium, a plansza gagu „IT'S COMPLICATED” wchodziła 0,2 s przed końcem ujęcia, więc nie dało się jej przeczytać; reżyser: „popraw 1–4 s” — po zerwaniu dresów lalki stały do medali | To, co trzeba przeczytać na dekoracji (numer, szyld), stoi w całości nad napisem — kadr wyżej albo napis na dekoracji wyżej, nie mniejszy napis; plansza gagu stoi co najmniej 1,5 s przed przejściem (jak dymek, wiersz wyżej); gest albo zdarzenie na każdym słowie także po haku (Podręcznik 12, „Kadr Shortsa — standard”) |
+| Litwa 1992, Shorts, ujęcie 8 „półfinał” i napisy (1.12, druga ocena Gemini) | Mały Litwin przy trzech olbrzymach z Dream Teamu „ginął na małym ekranie”, kiedy wstawał i się otrzepywał; dół paska napisów (80 % kadru) „wciąż dość nisko nad strefą przycisków”; po puencie zostawał ogonek | Gag skali: kiedy mała postać robi coś, co trzeba zobaczyć, kamera na nią najeżdża; pasek napisów w Shortsie kończy się ok. 78 % wysokości; po ostatnim słowie tylko gest puenty i kurtyna (Podręcznik 12) |
+| Litwa 1992, Shorts, ujęcie 3 „mapa” (1.12, reżyser) | „Czemu w 20 s Rosja jest pusta (niebieska)?” — na bliskich arkuszach mapy warunek „pomiń wielokąt dotykający 180. południka” (miał wyciąć wysepki Czukotki) wyciął całą kontynentalną Rosję, więc na zbliżeniu ZSRR kończył się morzem | Wielokąt trafia na arkusz mapy, gdy zahacza o jego okno — nigdy nie odrzucaj go po jednym skrajnym punkcie; przy każdym poziomie mapy obejrzyj klatkę z najbliższym zbliżeniem (czy każdy kraj ma swój kolor) |
+| Litwa 1992, Shorts, ujęcia 1, 8, 9 (1.12, reżyser) | „Popraw te napisy na koszulkach USA, bo są odbite lustrzanie” — lalki zwrócone w lewo pokazywały „ASU”, „NUE”, a przednia ręka zasłaniała literę („SA”) | 1.34 (napis czyta się z każdej strony) |
+| Joulupukki, próbka aktu I (3.12, Gemini) | Plansza „placeholder” w filmie; jednostajny ruch przy dłuższym planie (wieś, obora, izba, podwórze); wolna kurtyna aktu | 1.8 (cięcie i drugi ruch na każdym wydarzeniu), 1.26 (kurtyna aktu ostra) |
+| Joulupukki, akt I (3.12, reżyser) | „Zrób dużo tych assetów, żeby się nie tak nie powtarzały” — trzy świerki i trzy domy wsi z jednego arkusza w każdej scenie, te same trzy kozły i ta sama chata w trzech ujęciach | 1.33 (każdy rodzaj wycinka ma wiele wariantów; od domu do domu — inny dom) |
+| Joulupukki, próbki aktów II–IV (3.12, Gemini, reżyser: „wykonaj te analizy jego”) | Kurtyna z planszą aktu co minutę; postaci stoją i machają po kilka sekund; rząd żołnierzy jak do zdjęcia; kilka tabliczek naraz w pokoju; akt III jako lista ośmiu ciekawostek | 1.26 (film < 6 min bez kurtyn aktów), 1.8 (≤ 3,5 s bez nowej rzeczy w aktach środkowych) |
+| Joulupukki, 32 markery i 18 uwag (3.12, reżyser) | szpary wokół drzwi; kozioł „przeteleportował się” od stołu do beczki, gość i gospodyni „wychodzą znikąd”; strój lalki zmieniał się w trakcie ujęcia, maska siadała krzywo; mitra i mole nie do rozpoznania; worek trzymany bez dłoni; po trafieniu brak gwiazdek, bałwan nie reaguje na pukanie; szyny sanek i sanie ucięte; zorza, bombki i lampki choinki nieruchome | 1.29 (drzwi bez szpar), 1.2, 1.6, 1.19, 1.21, 1.25, 1.31 |
+| Joulupukki, druga ocena Gemini aktów I–IV (3.12) | tabliczki JOULUPUKKI i KNOCK KNOCK ocierały się o górną krawędź; postacie i rekwizyty przy brzegach kadru „pół-kadrem” (garnek, kozioł, ręka, młotek, czerwona postać); ON AIR ucięty; kamera zjeżdżała na deski zamiast trzymać akcję; martwe sekundy w kilku ujęciach | 1.27 (zapas tabliczki na kołysanie), 1.3, 1.25, 1.8 |
+| Joulupukki, kontrola układu we wszystkich klatkach (4.12, znalezione w kontroli) | 120 klatek „dłoń nie sięga celu” w pięciu ujęciach: Joulupukki pukał pięścią 6–13 px przed drzwiami; mama łapała tatę za dłoń po jego drugiej stronie, nad jego głową (brak do 90 px); ręka opuszczona i droga do twarzy w stałych pikselach dla małych kozłów; ręka z paczką szła przez bark; przy tym w gagu rodzice pochylali się ku sobie i głowa mamy zasłaniała tacie twarz | 1.28 (cel bez dotyku od długości ręki, łuk przed ciałem, chwyt za przedramię), 1.25 |
+| Joulupukki, cały film (4.12, reżyser, i druga ocena Gemini) | na początku ujęć mało się działo, a akcja przyspieszała pod cięcie (20 z 34 ujęć z kwestią); ujęcia zaczynały się od nowa zamiast kontynuować poprzednie; kozioł znikał na cięciu „zderzenie” → „koniec2”; chłopcy przebierali się dwa razy, biskup przemieniał się dwa razy; Joulupukki i Mikołaj w kożuchu stali w pokoju przed zamkniętymi drzwiami | 1.35 (akcja od pierwszej klatki, chwile ze słów nagrania, zapis i kontrola ciągłości, przemiana raz, wejście przez drzwi, kierunek przez cięcie) |
+| Joulupukki, próbki na telefon (4.12, Gemini, dwie tury) | „MULLED WIN…” wlatywało zza prawej krawędzi, „BURNED: 30” w rogu kadru, żagiel sunął wolno przez drzewko; stanie i machanie ręką w linii (strój), powrót do radia i późne ucho, równy marsz na końcu aktu I, statyczny środek finału; martwe ogony po gagach (tytul, b_prog, stol), wolne wejścia (futro, nuutti, Eleanor), sakiewka czekająca na parapecie, pusta ulica po rzucie, tłok w zbliżeniu (łódź w „bari”, deska i sanie w „oboz”), obrót 3,5 raza w 1 s | 1.35 (środek ujęcia gra, zbliżenie tylko z tematem, napis rodzi się w kadrze, obrót ≥ 3 klatki na pół obrotu, ogon po kwestii) |
+| Joulupukki, próbka 2 (4.12, reżyser) | mama z ręcznikiem weszła na kozła, którego biła, i go zasłaniała; taca gospodarza ginęła za kozłami; gospodarz pojawiał się na saniach bez skoku; kilka kopert do skrzynki zamiast góry listów; Mikołaj tylko podskakiwał ze strachu | 1.35 (akcja na widoku, gag rośnie do obrazu) |
+| Miniaturki Joulupukki (4.12, reżyser i ocena z rozmowy) | postacie za małe, „szczególnie ta z Mikołajem”; biały kubek ginął na białym futrze kozła; „MULLED WINE?!” bez napięcia; C z trzema napisami naraz; B bez reniferów, zaprzęg ma jechać w lewo; czerwień ginęła w różowym zachodzie i na czerwonych saniach; tabliczka zasłaniała Mikołaja | 5.7 |
+| Analiza wklejona przez reżysera (8.12, ocena całych filmów) | zapowiedź z 10 migawek po 0,4–0,7 s nieczytelna na telefonie; cięcia planu ukryte w ujęciu (do 4 w jednym) i za dużo akcji naraz; ten sam pokój przez 30–40 s; jasny dym i para na jasnym oknie; puste przebitki i martwe przejścia; wejście po cięciu nie z tej strony, w którą postać wyszła | 1.2, 1.9, 1.26, 1.35; Podręcznik → Rytm, „Tempo i obraz długiego filmu” |
+| NVIDIA, krytyka i przebudowa v2 całego filmu (9.12, reżyser: „popraw ten film cały, bo źle wygląda”) | pierwsza wersja miała płaskie tła z prostokątów `ImageDraw`, brak okien i drewnianej rampy, kreskówkowe twarze z białkami oczu, neonowe ramki HUD zamiast kartoników `Z0.tag()`, martwe atrybuty `st.tint`/`st.vignette`, brak `st.focus` i sztuczne pompowanie zoomu zamiast paralaksy; dodatkowo odkryty w detalu OpenAI błąd `Stage.put(w=..., h=...)` (ignorujący `w`, gdy podane jest `h`) oraz zasłanianie szyldów przez centralne lampy → pełna przebudowa v2 zestawu, scen, lalek, ujęć i miniatur na teatr papierowy 2.5D + naturalny ruch otwierający od `t=0` w 34 ujęciach (0 błędów, 0 uwag) | 1.38 (nowa), 1.35 |
+| NVIDIA v3.2 (9.12, reżyser: brak styku obiektów ze stołami, za małe rekwizyty, rozmazane/lustrzane napisy w Studio, 22 markery i 3 uwagi) | szpary nad blatami wynikające z marginesów PNG i paralaksy (`0.84` vs `0.83`) usunięto globalnie przez `POWIERZCHNIE` (`v=17/15`) i `K.na_blacie` z `_dol_rek(key)` + powiększono obiekty na stołach/biurkach (+20–35 %); przyczyną rozciągniętych/lustrzanych tekstów (`GIANT`/`CPU LAB`) w Studio WebGL okazał się cache `_HASH` po surowym `id(spr)` w `na_zywo.py` nieczyszczony przy reloadzie `ujecia_*` (naprawa: `WeakKeyDictionary` + asercja proporcji + bezwarunkowe `_HASH.clear()`); `sx=-1.0` na rachunkach zastąpiono `lustro=True, sx=1.0`, dodano `blur=0` na tabliczkach/tablicach i wdrożono wszystkie 22 markery (m.in. `tokio_ratunek`, `dennys_tabliczka`, lampy `sc_nasdaq99`, `kWh`, `nv1_porty`, `helm_piksel`) | 1.32, 1.34, 1.38 |
+| NVIDIA v4 (9.12, wiążąca ocena Gemini 4 próbek i YouTube Studio CSV) | spowolnienie `0:08–0:59`, za długie sceny `3dfx`/`DGX-1`, ciągły szeroki kadr, jednostajna muzyka marimbowo-synthowa, licznik `kWh` z Toronto w biurze Sequoia 1993 oraz zbyt drobny tekst na tablicy `BrookGPU` i kartach → przyspieszono montaż (`444,0 → 415,9 s`, śr. `6,03 s`, `PAUZY_SKALA=0.65`), dodano najazdy/zbliżenia i kontekst `2009 CRISIS · -80%` w cold openie, przebudowano ścieżkę na 3 wyraźne stany muzyczne z przerwami ciszy na ciosach (`5,5 dB` kontrastu `kryzys` vs `triumf_ai`), wstawiono `zegar_biurowy` w Sequoia, uproszczono tablicę Stanforda do `BROOK GPU / MATH -> PIXELS` i przebudowano miniatury A/B/C pod 320 px | 1.8, 1.12, 1.19, 1.26, 5.7 |
+| Uwagi do rigu od reżysera (10.12, po filmie o Buffecie) | lalki jak zamrożone figury, jedna mina, sztywne przesunięcia; muzyka i efekty syntetyzowane w kodzie; szyldy ucinane krawędzią i banery na twarzach postaci | 1.36, 1.37; Podręcznik → Animacja kodem „Rig od następnego filmu”, Dźwięk, Lektor |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

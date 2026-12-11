@@ -123,3 +123,21 @@ Pliki w `output/powstanie-japonii/` (gałąź `powstanie-japonii`). Sposoby, kt�
   zdarzeń pod kwestią → długość → kamera → życie i znaki → dźwięk → kontrola.
 - Po narysowaniu: arkusz klatek ze środka każdego ujęcia i z każdego wydarzenia; obejrzeć, potem wgrać.
 - W Studio: przegląd każdego ujęcia w zakładce Ujęcia (bez renderowania całego filmu do mp4).
+
+## Rig od następnego filmu (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu)
+
+Silnik zostaje: animacja scen i kamery w kodzie daje tempo i spójny styl. Do przerobienia są trzy moduły rigu, wdrażane
+na początku następnego filmu, nie w trakcie — film ma jeden rig od pierwszego do ostatniego ujęcia (inaczej zatwierdzone
+akty wyglądałyby inaczej niż nowe).
+
+| Moduł | Co | Gdzie w kodzie | Zasada |
+|---|---|---|---|
+| Ruch lalek | bezruch żyje (oddech, ciężar, skinienia, mrugnięcie samo), cztery miny (`mina=`), ruch z rozbiegiem, przygotowaniem i osiadaniem; kiwanie w rytm mowy tylko u postaci mówiącej w kadrze | `uklad.py` (`Uklad.lalka`: oddech i przechył w geometrii korpusu, mrugnięcie z ziarna), arkusz głowy w zestawie filmu (4 miny), pomocnicze ruchu w `ujecia_a.py` | Wytyczne 1.37 |
+| Dźwięk | muzyka i efekty tylko z gotowych plików lokalnej paczki, kod je wyzwala i miksuje; synteza w numpy wycofana; pauza bez znaku w tekście > 0,3 s skracana także w wersji angielskiej | `efekty.py` → wyzwalacze plików; lektor: `pauzy_lektora.py` dla EN | rozdziały „Dźwięk” i „Lektor” |
+| Strefy bezpieczne | margines tekstu 64 px z boków, 48 px u góry, dół do y = 576; rekwizyt z kwestii cały w kadrze (32 px); nic na twarzy | `scena._w_kadrze` (marginesy strefy, ucieczka zawieszki z twarzy), `kontrola_ukladu.py` (trzy nowe kontrole) | Wytyczne 1.36 |
+
+**Kolejność wdrożenia** (pierwszy dzień nowego filmu, przed pierwszym ujęciem): strefy bezpieczne i ich kontrola (nic nie
+zmieniają w rysunku, tylko pilnują) → ruch lalek na jednej scenie próbnej → próbka dla reżysera (to samo ujęcie na starym
+i nowym rigu) → po akceptacji rysowanie całego filmu → dźwięk z paczki przy etapie dźwięku. Każdy moduł ma dowód celowym
+błędem (Wytyczne 1.32): tabliczka postawiona na twarzy musi dać błąd kontroli.
+

@@ -1,0 +1,8 @@
+# lokalne: build (podgląd na żywo, wycinki, paczka na PC, próbki), stan wgrań do Studio, audio i logi
+build/
+dzwiek_en/
+lektor_en/*.wav
+studio.json
+*.log
+arkusz*.png
+klatka*.png

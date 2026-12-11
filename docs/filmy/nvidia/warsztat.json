@@ -1,0 +1,74 @@
+{
+  "pipeline": "## Technika\n\nUjęcia rysowane kodem w Pythonie jako teatr papierowy na najnowszym silniku długich filmów (`uklad.py` + `papier.py`, wzór z commitu `741991c`), w 100 % z własnym zestawem wycinków i dekoracji (`zestaw_nv.py`, `scena.py`, `uklad_nv.py`) — bez żadnych arkuszy ani mebli z poprzednich filmów (Wytyczne 1.33).\n\n- **Pierwszy film według zasad 8.12.2026** (`14_ORYGINALNOSC.md`, `03_RYTM.md` „Tempo i obraz długiego filmu”): średnio 5–6,5 s na ujęcie, 1–2 konkretne akcje w ujęciu, **0 cięć w środku ujęcia**, zapowiedź 5 × ~1 s, zbliżenia i detale ≥ 20–30 %, sceny poważne bez gagów i puzonów, 100 % zgodności ekran–lektor, 4 rodzaje źródeł (książki, podcasty, dokumenty SEC, prasa).\n- **Zestaw filmu (`zestaw_nv.py`)**: Jensen Huang (młody 1993–2000 w koszuli/marynarce, dojrzały 2004–2024 w czarnej skórzanej kurtce), Chris Malachowsky, Curtis Priem, Don Valentine, Shoichiro Irimajiri, inżynierowie NVIDII, prezes 3dfx, Ian Buck, analityk Wall Street, prof. Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, tatuażysta; własne rekwizyty: karta NV1 z portami padów, młot-trójkąt DirectX, szafa emulatora IKOS, wafel krzemowy z blokiem CUDA, dymiące laptopy, czerwona pieczątka DENIED, karty GTX 580, superkomputer DGX-1, zegar `30 DAYS` na nitce, bilet `$12`.\n- **Palety**: chłodny łupkowy granat, szmaragdowy neon krzemu, bursztynowy neon knajpy lat 90., mroźny błękit Toronto, czerwień krachu i pieczątek — jasny dym i iskry zawsze na ciemnym tle.\n- **Podgląd na żywo**: `output/nvidia/na_zywo.py` uruchamiany automatycznie przez Studio (`legacy.teatr`).",
+  "method": "## Kolejność pracy\n\n1. Karta filmu (`KARTA.md`) + szkice A/B/C (`szkice/buduj_szkice.py`) → import i zatwierdzenie w Studio (`studio_film.py nowy`, `rozwoj`, `szkice`, `zatwierdz`).\n2. Rozpiska (`ujecia/dane.py` + `buduj.py` → `ROZPISKA.md`) i księga świata (`ujecia/ksiega.py` + `kontrola_ksiegi.py`) → `studio_film.py plan` + kontrola ciągłości (0 błędów wagi 3 i 2).\n3. Własny zestaw wycinków (`zestaw_nv.py`), układ (`uklad_nv.py`), miejsca szybkiej pracowni (`miejsca/<miejsce>.py`: dekoracja z klocków `output/pracownia/klocki.py` i ujęcia s_<klucz>), wspólne efekty (`scena.py`), render i podgląd na żywo (`render.py`, `na_zywo.py`).\n4. Arkusze klatek po każdym akcie, `kontrola_scenografii.py`, `kontrola_ciaglosci.py`, `kontrola_ruchu.py`, `kontrola_ukladu.py`, `render.py kontrola`, `scripts/powtorzenia_kwestii.py nvidia`.\n5. Muzyka i efekty (`dzwiek_baza.py`, `efekty.py`) → `studio_film.py klatki`, `studio_film.py dzwiek`, recenzje aktów, `scripts/kontrola_filmu.py nvidia --studio --podglad`, paczka PC (`paczka_pc.py`, `lektor_en.py`, `zloz.py`) i zestaw publikacji (`miniatura.py`, `PUBLIKACJA.md`).",
+  "files": [
+    {
+      "path": "docs/filmy/nvidia/KARTA.md",
+      "role": "karta filmu: etapy, popyt, test 5 filmów (1a), 22 fakty z 4 rodzajów źródeł, opakowanie, pierwsze 3 minuty, scenografia, prognoza"
+    },
+    {
+      "path": "docs/filmy/nvidia/szkice/buduj_szkice.py",
+      "role": "trzy szkice ujęć A/B/C z kontrolami tempa z 8.12.2026"
+    },
+    {
+      "path": "docs/filmy/nvidia/szkice/SZKICE.md",
+      "role": "porównanie szkiców A/B/C, mapy tempa i plan scenografii"
+    },
+    {
+      "path": "docs/filmy/nvidia/ujecia/dane.py",
+      "role": "jedyne źródło rozpiski (szkic A · One Free Card): akty, sceny, beaty, ujęcia, kwestie EN, ciągłość, kontrola rytmu"
+    },
+    {
+      "path": "docs/filmy/nvidia/ujecia/ksiega.py",
+      "role": "księga świata, Story Bible i warsztat"
+    },
+    {
+      "path": "docs/filmy/nvidia/ROZPISKA.md",
+      "role": "czytelna rozpiska ujęć z czasami i ciągłością"
+    },
+    {
+      "path": "output/nvidia/zestaw_nv.py",
+      "role": "własny zestaw papierowych wycinków NVIDIA (postacie, meble, dekoracje, rekwizyty, warianty)"
+    },
+    {
+      "path": "output/nvidia/scena.py",
+      "role": "wspólne efekty (okrzyki, podpisy, zawieszki, iskry, para, łzy), światło, kamera i rampa; dwie stare scenografie miniatury"
+    },
+    {
+      "path": "output/nvidia/miejsca/wspolne.py",
+      "role": "szybka pracownia: układ wnętrza (ściana, okno, drzwi, podłoga, lampa), meble z klocków, rzeczy w dłoni, chwile słów lektora"
+    },
+    {
+      "path": "output/nvidia/miejsca/",
+      "role": "jedno miejsce = jeden plik (29 miejsc z PLAN_MIEJSC): scena(...) z klocków i ujęcia s_<klucz> grane w tym miejscu"
+    },
+    {
+      "path": "output/pracownia/klocki.py",
+      "role": "biblioteka klocków dekoracji (ściany, okna, meble, rekwizyty) wspólna dla filmów"
+    },
+    {
+      "path": "output/pracownia/aktor.py",
+      "role": "aktor i kamera: chód, sięganie, zwroty, pulsy, kadr z planu (PO…D) i ruchu"
+    },
+    {
+      "path": "output/nvidia/lektor.py",
+      "role": "chwile słów lektora dla dźwięku (efekty.py, dzwiek_baza.py)"
+    },
+    {
+      "path": "output/nvidia/render.py",
+      "role": "render klatek, arkuszy, test końca świata i klipy"
+    },
+    {
+      "path": "output/nvidia/na_zywo.py",
+      "role": "serwer podglądu na żywo WebGL dla Studio"
+    },
+    {
+      "path": "output/nvidia/efekty.py",
+      "role": "syntetyczna muzyka i efekty dźwiękowe z podsłuchu ujęć"
+    },
+    {
+      "path": "output/nvidia/studio_film.py",
+      "role": "integracja ze Studio API (wszystkie etapy od Pomysłu po Gotowość)"
+    }
+  ]
+}

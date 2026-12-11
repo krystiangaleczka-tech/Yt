@@ -1,0 +1,21 @@
+NVIDIA — "How Refusing One Free GPU Built a $3 Trillion Empire" — paczka na PC (lektor + render końcowy)
+========================================================================================================
+
+Co jest w paczce (rozpakuj w pusty folder, np. C:\nvidia — zachowaj układ podkatalogów):
+  output\nvidia\                  kod filmu: 69 ujęć, 16 scenografii, lalki, render.py, dzwiek_baza.py, efekty.py, lektor_en.py, zloz.py
+  output\pierwszy-cesarz\         silnik teatru papierowego (papier.py, zestaw.py)
+  output\imperium-papierowe\assets\  tekstury papieru używane przez silnik
+  docs\filmy\nvidia\ujecia\       rozpiska (dane.py: 69 ujęć, 65 kwestii) i księga świata
+  docos\lektor_studio.py, docos\uciecia_lektora.py   obróbka studyjna lektora i kontrola ucięć
+  pilot\assets\ref_en_teatr_nizej_0.25pt.wav         próbka głosu autora (nie udostępniać publicznie)
+  pilot\fonts\                    czcionka Montserrat
+
+Kolejność uruchomienia na PC z kartą NVIDIA RTX:
+  1. output\nvidia\pc\1_nagraj_lektora.bat
+     Nagrywa 65 kwestii EN klonem głosu autora (Chatterbox, Whisper, tempo 1,06, pauzy -15 %).
+     Odsłuchaj wymowę nazw własnych (lista WYMOWA w lektor_en.py):
+     NVIDIA, Irimajiri, Malachowsky, Priem, Krizhevsky, Sutskever, GeForce, CUDA, IKOS, 3dfx, RIVA, DGX-1, Nasdaq, SEC.
+     Jeśli którakolwiek brzmi źle — popraw WYMOWA, usuń sam plik <klucz>.wav i uruchom bat jeszcze raz (dogra brakujące).
+  2. output\nvidia\pc\2_renderuj_film.bat
+     Przelicza muzykę (dzwiek_baza.py) i efekty (efekty.py) dokładnie pod rzeczywisty czas nagranych kwestii lektora,
+     renderuje 69 klipów 1080p (CRF 17, slow) i składa gotowy plik: NVIDIA_One_Free_GPU_1080p_YouTube.mp4.

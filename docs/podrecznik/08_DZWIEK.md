@@ -4,6 +4,23 @@ Dźwięk filmu teatru papierowego bez lektora: ścieżka **Muzyka** (a2) i ście
 na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lektor”). Wzór: „Bonnie and Clyde” (19.11.2026) — `output/bonnie-i-clyde/`
 `efekty.py`, `glosy.py`, `probka_dzwieku.py`; reżyser chciał, żeby dźwięk był „engaging”, i zatwierdził próbkę.
 
+## Od następnego filmu: muzyka i efekty z plików (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu)
+
+Reżyser: „Wywal syntezę muzyki i SFX w kodzie — niech kod tylko wyzwala gotowe, prawdziwe pliki z lokalnej paczki”.
+Sekcje „Muzyka” i „Efekty” niżej opisują syntezę, która od filmu po Buffecie jest wycofana; zostaje z nich logika:
+tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekty.skan()`), tabliczka brzmi jak jej napis.
+
+- **Paczka**: katalog dźwięków poza repozytorium (jak nagrania lektora), podzielony na muzykę (tematy i przejścia) i efekty
+  (kroki, papier, drzwi, maszyny, tłum, zwierzęta, akcenty gagów). Do repozytorium idzie tylko spis: plik, kategoria,
+  źródło, autor, licencja. Wchodzą tylko pliki z licencją na film na YouTube z zarabianiem (własne, kupione, CC0) — skąd
+  wziąć paczkę, decyduje reżyser.
+- **Kod tylko wyzwala**: `ZDARZENIA` i skan rysunku wskazują kategorię i chwilę, a kod wybiera plik (wariant losowany
+  ziarnem ujęcia, żeby ten sam krok nie brzmiał jak kopia), ustawia głośność, wyciszenie pod lektorem i przejścia.
+  Żadnego dźwięku liczonego w numpy.
+- **Kontrola** jak niżej (głośność na ujęcie, brak pliku to cisza z ostrzeżeniem), plus: każdy użyty plik jest w spisie
+  z licencją.
+- **„Warren Buffett”** nie ma jeszcze dźwięku — przy tym etapie zapytać reżysera, czy już z paczki plików.
+
 ## Muzyka
 
 1. **Tematy, nie jedno tło.** Każdy film ma kilka tematów w brzmieniu swojego kraju i epoki (lata 30. w Ameryce:
@@ -93,7 +110,8 @@ na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lekt
 1. **Nowy rodzaj dźwięku → próbka przed filmem**: `probka_dzwieku.py` robi fragmenty filmu z obrazem i pełnym miksem
    oraz sam dźwięk (tematy po kolei, nowe efekty, głosy). Wysłać reżyserowi, wgrać dopiero po zgodzie.
 2. Do czasu zgody na głosy: `BEZ_GLOSOW=1 python3 -I efekty.py` (reszta dźwięku już zatwierdzona).
-3. `studio_film.py dzwiek` — muzyka na a2 (głośność 0,8), efekty na a3 (1,0); wpis w dzienniku z cytatem zgody.
+3. `studio_film.py dzwiek` — muzyka na a2 (głośność 0,8), efekty na a3 (1,0); wpis w dzienniku z cytatem zgody
+   (Studio → Gotowość filmu → „Zgoda reżysera na próbkę”: wpis „próbka dźwięku”, który aplikacja rozpoznaje).
 4. Po każdej zmianie długości ujęć (nowy początek, skrócony akt) przelicz dźwięk i wgraj ponownie — inaczej rozjedzie
    się z obrazem. To samo po każdej turze poprawek rysunku, nawet gdy długości się nie zmieniły: nowe zdarzenia, tabliczki
    i błyski mają nowe dźwięki (24.11: same `efekty.py` + `studio_film.py dzwiek`).

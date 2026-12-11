@@ -10,6 +10,10 @@ gag do ujęcia i jak go sprawdzić. Znaki komiksowe (tabliczki, gwiazdki, X) są
 Śmieszy jeden mechanizm, nie pojedyncze żarty: pokazujemy wersję, którą wszyscy znają (bajkę, legendę, film), i łamiemy
 ją rzeczywistością. Każdy film ma ten silnik zapisany w Story Bible, zanim powstanie pierwszy gag.
 
+**Od 8.12.2026 wiodący silnik zmienia się z filmu na film** (Oryginalność 4): film bierze jeden z mechanizmów niżej
+jako wiodący, inny niż w poprzednim filmie, i zapisuje go w karcie (sekcja 1a). „Legenda kontra rzeczywistość” prowadziła
+w czterech z pięciu ostatnich filmów.
+
 1. **Legenda kontra rzeczywistość.** Najpierw obraz „jak w gazecie” — wielki, filmowy, błyszczący — potem cięcie na
    prawdę: małą, biedną, niezgrabną (gwiazdy kina → zimna fasola z puszki). Śmieszy różnica, więc obie strony muszą być
    wyraźne.
@@ -34,6 +38,11 @@ Ujęcie, w którym ktoś ginie, i ujęcie żałoby nie mają gagu. Od zwrotu, po
 (grabarz, który mierzy pasażerkę) idzie tylko za zgodą reżysera. Śmierć prawdziwych ofiar pokazuje teatr cieni albo ślad
 (czapka, która spada i zostaje, kapelusz z dziurą po kuli) — Wytyczne 1.11. Okrzyk przy śmierci („OUCH!”, „OH LORD!”)
 to reakcja, nie żart: bez puzonu i bez przystanku muzyki.
+
+**Sceny poważne bez gagów i bez akcentów muzycznych** (reżyser 8.12.2026): śmierć, żałoba, krzywda, porażka i wyznanie
+bohatera niosą obraz i cisza; puzon, werbel, przystanek muzyki i tabliczka-żart czekają do następnej sceny. Tam, gdzie
+wolno, krótki gag wizualny pada tuż po zdaniu lektora — kontrast tonu działa w obie strony. Granica tonu (od którego
+zdarzenia bez żartów) stoi w karcie filmu.
 
 ## Gdzie gag stoi w ujęciu
 
