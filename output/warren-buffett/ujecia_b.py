@@ -3223,7 +3223,7 @@ def sm_scena(st, t, w):
     """Pusta scena teatru: tło, deski, ruszt z dwoma workami śniegu, kulisy, rampa."""
     plama(st, -900, -600, 2200, 800, P_SM_TLO, (24, 22, 26))
     plama(st, -900, 430, 2200, 800, P_SM_TLO + 0.0005, (30, 27, 30))  # dolna część ściany: o ton jaśniejsza
-    st.put(J.podloga((58, 44, 36)), 640, 588, P_SM_PODLOGA, w=2600, anchor=(0.5, 0.0), shadow=None)
+    st.put(J.deski_sceny((58, 44, 36)), 640, 588, P_SM_PODLOGA, w=2600, anchor=(0.5, 0.0), shadow=None)  # deski tego filmu (11.12), nie z B&C
     for y in (40, SM_WOREK[1]):  # sztankiety i liny
         plama(st, -700, y, 2000, y + 8, P_SM_RUSZT, (46, 42, 44))
         for x in range(-560, 1900, 220):

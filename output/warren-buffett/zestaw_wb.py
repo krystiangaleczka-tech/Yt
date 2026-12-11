@@ -10846,6 +10846,87 @@ def gazeta_po_strona():
     return Sprite(im, "gazeta-po-strona", rim=2, clean=False)
 
 
+GAZETA_1951 = (228, 218, 190)  # papier gazetowy z zimy 1951: pożółkły, cieplejszy od strony z 1973
+FARBA_1951 = (38, 40, 52)  # druk szarogranatowy
+
+
+@lru_cache(None)
+def gazeta_1951():
+    """Rozłożona gazeta z zimy 1951, którą wiatr niesie pod drzwiami GEICO (200 × 260) — własna tego filmu zamiast arkusza
+    gazety z „Bonnie and Clyde” (Wytyczne 1.33; kontrola_filmu 11.12.2026, reżyser: „tak, narysuj”). Bez czytelnej winiety
+    (D5): gotyckie kreski zamiast tytułu, dwie linie, czarna belka z białym słowem SNOW, ramka pogody ze śnieżynkami
+    i szpaltą obok, w dole dwie kolumny tabel kursów (strona, którą czytał student Warren) — wiersz: nazwa, dwie liczby."""
+    w, h = 200, 260
+    parts = [(rect(2, 2, w - 2, h - 2), GAZETA_1951, dict(kind="gladki", edge=2, contrast=1.1)),
+             (rect(10, 44, w - 10, 46), FARBA_1951), (rect(10, 50, w - 10, 51), FARBA_1951),
+             (rect(10, 58, w - 10, 82), FARBA_1951),  # belka nagłówka
+             (rect(12, 90, 92, 150), (200, 202, 206), dict(edge=1)),  # ramka pogody
+             (rect(w / 2 - 1, 160, w / 2 + 1, h - 10), (150, 146, 132))]  # linia między kolumnami kursów
+    im = stack(w, h, parts, seed=1951)
+    d = ImageDraw.Draw(im)
+    r = random.Random(1951)
+    x = 16
+    while x < w - 22:  # winieta: gotyckie kreski bez liter (D5)
+        sz = r.uniform(10, 15)
+        d.polygon([(x, 38), (x + 2, 14), (x + sz * 0.55, 10), (x + sz, 15), (x + sz * 0.8, 38)], fill=FARBA_1951 + (255,))
+        d.line([(x - 2, 17), (x + sz * 0.5, 8)], fill=FARBA_1951 + (255,), width=2)
+        x += sz + r.uniform(2, 4)
+    from PIL import ImageFont
+    f = ImageFont.truetype(FONT_PL, 20, index=PL_IDX)
+    d.text((w / 2, 70), "SNOW", font=f, fill=GAZETA_1951 + (255,), anchor="mm")  # napis EN (Wytyczne 1.13)
+    for cx, cy, s in ((32, 108, 7), (58, 100, 9), (78, 120, 6), (40, 134, 8), (68, 140, 6)):  # śnieżynki w ramce pogody
+        for a in range(3):
+            ka = math.radians(a * 60)
+            d.line([(cx - s * math.cos(ka), cy - s * math.sin(ka)), (cx + s * math.cos(ka), cy + s * math.sin(ka))],
+                   fill=(70, 80, 110, 255), width=2)
+    for y in range(92, 150, 6):  # szpalta obok pogody
+        d.line([(100, y), (100 + r.uniform(0.7, 1.0) * 88, y)], fill=(104, 100, 94, 220), width=2)
+    for x0 in (12, w / 2 + 6):  # tabele kursów: nazwa spółki, kurs, zmiana; co piąty wiersz cienka linia
+        for i, y in enumerate(range(162, h - 12, 6)):
+            d.line([(x0, y), (x0 + r.uniform(22, 34), y)], fill=(70, 68, 66, 230), width=2)
+            d.line([(x0 + 46, y), (x0 + 46 + r.uniform(12, 18), y)], fill=(70, 68, 66, 230), width=2)
+            d.line([(x0 + 70, y), (x0 + 70 + r.uniform(6, 12), y)], fill=(70, 68, 66, 230), width=2)
+            if i % 5 == 4:
+                d.line([(x0, y + 3), (x0 + 84, y + 3)], fill=(150, 146, 132, 200), width=1)
+    return Sprite(im, "gazeta-1951", rim=2, clean=False)
+
+
+@lru_cache(None)
+def deski_sceny(kolor=(58, 44, 36)):
+    """Deski pustej sceny teatru (2200 × 200) w „smierc” — własne tego filmu zamiast podłogi z „Bonnie and Clyde”
+    (Wytyczne 1.33; kontrola_filmu 11.12.2026, reżyser: „tak, narysuj”). Wąskie deski (16 px) z przesuniętymi stykami
+    i główkami gwoździ na stykach, środek wydeptany jaśniej (tu grało się latami), klapa zapadni z zawiasami z lewej,
+    a pod reflektorem dwa małe, przygaszone narożniki taśmy — znaczniki miejsc aktorów. Bez gagu (scena poważna)."""
+    w, h = 2200, 200
+    im = stack(w, h, [(rect(0, 0, w, h), kolor, dict(shade=0.2))], seed=2612)
+    px = np.asarray(im).astype(np.float32)
+    xs = (np.arange(w) - w / 2) / 560.0
+    ys = np.arange(h) / h
+    wyd = np.exp(-(xs[None, :] ** 2)) * (0.55 + 0.45 * ys[:, None])  # wydeptany środek: jaśniej pośrodku, mocniej z przodu
+    px[..., :3] *= (1 + 0.22 * wyd)[..., None]
+    im = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(im)
+    r = random.Random(2612)
+    ciemna = _shade(kolor, 0.62) + (210,)
+    for row, y in enumerate(range(0, h, 16)):
+        d.line([(0, y), (w, y)], fill=ciemna, width=2)  # szpara między deskami
+        x = r.uniform(-300, 0)
+        while x < w:  # styki desek, w każdym rzędzie gdzie indziej
+            x += r.uniform(260, 420)
+            d.line([(x, y + 1), (x, y + 15)], fill=ciemna, width=2)
+            for xx in (x - 6, x + 6):
+                d.ellipse([xx - 1.5, y + 7, xx + 1.5, y + 10], fill=(30, 26, 24, 220))  # gwoździe
+    zx0, zy0, zx1, zy1 = 1460, 40, 1720, 150  # klapa zapadni
+    d.rectangle([zx0, zy0, zx1, zy1], outline=_shade(kolor, 0.5) + (230,), width=3)
+    for yy in (zy0 + 18, zy1 - 18):
+        d.rectangle([zx0 - 4, yy - 6, zx0 + 14, yy + 6], fill=(70, 66, 60, 230))  # zawiasy
+    for cx, cy, s in ((960, 46, 1), (1250, 58, -1)):  # narożniki taśmy pod reflektorem: małe i przygaszone (krzyżyki w zbliżeniu
+        # świeciły jak plusy i rozpraszały w scenie powagi)
+        d.line([(cx, cy), (cx + 9 * s, cy)], fill=(150, 140, 122, 190), width=3)
+        d.line([(cx, cy), (cx, cy + 6)], fill=(150, 140, 122, 190), width=3)
+    return Sprite(im, f"deski-sceny-{kolor}", rim=0, clean=False, pad=0)
+
+
 @lru_cache(None)
 def biurko_po():
     """Stalowe biurko redakcyjne z lat 70. (250 × 150): szarozielony blat, szafka z trzema szufladami z prawej."""

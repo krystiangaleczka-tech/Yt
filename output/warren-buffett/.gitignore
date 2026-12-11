@@ -4,3 +4,5 @@ studio.json
 *.log
 arkusz*.png
 klatka*.png
+# nagrania lektora (głos autora) i znaki mowy z lektor_dwie_fazy.py — nie do repozytorium (jak w „Diunie”)
+lektor_en/

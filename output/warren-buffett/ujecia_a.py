@@ -2029,7 +2029,7 @@ def gazeta_wiatr(st, t, t0, dl, x0, x1, y, p=None, h=54, seed=4, lot=0.0):
         return
     p = P.lalki + 0.012 if p is None else p
     hop = abs(math.sin(f * math.pi * 4)) * 24 + lot * 30 * math.sin(f * 9)
-    st.put(J.gazeta("SNOW", seed), lerp(x0, x1, f), y - hop, p, h=h, anchor=(0.5, 0.5), rot=-640 * f,
+    st.put(J.gazeta_1951(), lerp(x0, x1, f), y - hop, p, h=h, anchor=(0.5, 0.5), rot=-640 * f,  # własna gazeta filmu (11.12), nie z B&C
            sx=0.6 + 0.4 * math.cos(t * 7), shadow=(3, 4, 4, 0.3))  # w 1. klatce rozłożona (sx 1), potem się przewraca
 
 

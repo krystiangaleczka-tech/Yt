@@ -8,6 +8,9 @@ ręcznie (Windows, karta NVIDIA):
   python -I output\warren-buffett\lektor_en.py [klucz …]
   obróbka: set TEATR_TEMPO=1.06 & set PAUZY_SKALA=0.85 & .venv-enhance\Scripts\python -I docos\lektor_studio.py podejscia
       output\warren-buffett\lektor_en --teatr   — mowa 6 % szybciej od nagrania, pauzy o 15 % krótsze (jak w „Imamie”)
+na Macu z 8 GB (reżyser 11.12.2026: „zrób tak, żeby to nie zapchało”): lektor_dwie_fazy.py warunki → tokeny → dzwiek
+      (ten sam przepis, ale T3 i S3Gen po kolei, nie razem — razem nie mieszczą się w pamięci i kwestia trwa kwadrans),
+      potem obróbka jak wyżej; złe podejście (Whisper: powtórka, bełkot) do podejscia/odrzucone/, ziarno 123, potem 7
 wynik:    output/warren-buffett/lektor_en/<klucz>.wav + <klucz>.json; podejścia w lektor_en/podejscia/
 Nagrania lektora nie idą do repo (głos autora).
 """

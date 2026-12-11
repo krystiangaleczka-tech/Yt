@@ -30,9 +30,9 @@ Błędów: 0. Uwag: 2.
 | 32 | columbia | 73 | 7 | 12 | 7 | 0.17 | OK |
 | 33 | przyjety | 47 | 44 | 8 | 2 | 0.33 | OK |
 | 34 | graham | 63 | 11 | 21 | 5 | 0.17 | OK |
-| 35 | geico_drzwi | 58 | 3 | 29 | 9 | 0.08 | OK |
-| 36 | zamkniete | 40 | 39 | 16 | 5 | 0.08 | OK |
-| 37 | wozny | 32 | 25 | 23 | 21 | 0.25 | OK |
+| 35 | geico_drzwi | 59 | 3 | 29 | 9 | 0.08 | OK |
+| 36 | zamkniete | 37 | 41 | 17 | 5 | 0.08 | OK |
+| 37 | wozny | 32 | 24 | 23 | 21 | 0.25 | OK |
 | 38 | szoste_pietro | 17 | 34 | 17 | 32 | 0.17 | OK |
 | 39 | za_darmo | 40 | 35 | 19 | 6 | 0.33 | OK |
 | 40 | odmowa | 22 | 11 | 42 | 25 | 0.08 | OK |
@@ -77,7 +77,7 @@ Błędów: 0. Uwag: 2.
 | 79 | krzeslo | 74 | 26 | 0 | 0 | 0.08 | OK |
 | 80 | architekt | 69 | 26 | 5 | 0 | 0.08 | OK |
 | 81 | przekazanie | 29 | 15 | 41 | 14 | 0.08 | OK |
-| 82 | smierc | 62 | 1 | 1 | 35 | 0.08 | OK |
+| 82 | smierc | 66 | 1 | 1 | 32 | 0.08 | OK |
 | 83 | kula | 45 | 16 | 33 | 6 | 0.08 | OK |
 | 84 | zbocze | 9 | 9 | 36 | 46 | 0.42 | **uwaga:** ostatnia ćwiartka 5.3× pierwszej |
 | 85 | b_koniec | 70 | 11 | 11 | 8 | 0.08 | OK |
