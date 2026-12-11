@@ -365,7 +365,7 @@ AKTY = [
         ("Zwrot w jedną noc", "Nowoczesna hala Santa Clara (Podejście 3) → Detal DGX-1", [
             ("NVIDIA = AI", [
                 ("email_ai", "PP", "naj", None,
-                 "0,0 s gabinet Jensena (2012): Jensen z wydrukiem wyników przed szklaną tablicą z napisem GAMING COMPANY; od pierwszej klatki unosi wydruk (kamera idzie za kartką w górę), 0,6 s na „saw that result” patrzy na niego; 2,1 s na „bet” skreśla GAMING; 3,7 s na „on AI” pisze nad nim AI, dioda karty na biurku zapala się szmaragdowo.",
+                 "0,0 s gabinet Jensena (2012): Jensen z wydrukiem wyników przed szklaną tablicą z napisem GAMING COMPANY; od pierwszej klatki unosi wydruk (kamera wchodzi w ruchu w prawo, ku niemu), 0,6 s na „saw that result” patrzy na niego; 2,1 s na „bet” skreśla GAMING; 3,7 s na „on AI” pisze nad nim AI, dioda karty na biurku zapala się szmaragdowo.",
                  'Lektor EN: "Jensen saw that result and bet the whole company on AI."'),
                 ("dally_cytat", "PŚ", "pan", None,
                  "0,0 s ten sam gabinet: Jensen przy biurku, na blacie karta GPU zamknięta w łańcuch z kłódką; kamera od pierwszej klatki przejeżdża w prawo do Billa Dally'ego, 1,6 s zawieszka BILL DALLY; 3,7 s na „GPUs had the power” karta pod łańcuchem jarzy się; 6,3 s na „CUDA unlocked it” Dally przekręca klucz CUDA, kłódka odskakuje, łańcuch spada, karta rozbłyska.",

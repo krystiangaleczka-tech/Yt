@@ -144,10 +144,10 @@ def s_hak_pytanie(st, w, t, T):
 
 
 def s_email_ai(st, w, t, T):
-    """PP: od pierwszej klatki Jensen unosi wydruk (kamera idzie za kartką w górę), patrzy na niego na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
+    """PP: od pierwszej klatki Jensen unosi wydruk (kamera wchodzi w ruchu w prawo, ku niemu), patrzy na niego na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
     na „on AI” dopisuje za nim zielone AI, odchodzi na bok tablicy i uśmiecha się."""
     t_saw, t_bet, t_ai = sl("email_ai", "saw"), sl("email_ai", "bet"), sl("email_ai", "on")
-    A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18, wejscie=(0, 60, 0.9))
+    A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18, wejscie=(-90, -25, 0.9))
     scena(st, w, t)
     _stol_pamiatek(st, t)
     g_x0, g_x1, g_y = _gaming()
