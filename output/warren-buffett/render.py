@@ -365,6 +365,10 @@ def uloz(t, void=None):
             w.build = od + lt
         swiat.BUDOWA["t"] = w.build
         st.T = Tj
+        # Skrót może zmienić w oryginale jedną rzecz tylko dla siebie: funkcja oryginału czyta st.skrot (klucz skrótu), którego
+        # w samym oryginale nie ma (reżyser 11.12.2026 o ujęciu 10/86 „zap_kula”: „tylko w tym ujęciu, nie w tym oryginalnym”
+        # — kula dwa razy większa, ujecia_b.ZB_SKROT_SKALA).
+        st.skrot = KOL[i]
         po_budowie(st)
         FNS[j](st, w, od + lt, Tj)
         if not void:

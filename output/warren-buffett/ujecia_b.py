@@ -3301,6 +3301,10 @@ ZB_SWIERKI = ((-420, 0, 210), (330, 3, 170), (800, 5, 190), (1200, 2, 180), (162
 ZB_KULA_X0 = 0  # tu chłopiec kładzie śnieżkę (zbocze, plan B)
 ZB_PCHA = (2.55, 3.4)  # pchanie po płaskim aż do krawędzi
 ZB_V0, ZB_A, ZB_VMAX = 176.0, 800.0, 950.0  # stoczenie: prędkość po pchnięciu, przyspieszenie, prędkość graniczna (px/s)
+# Skrót „zbocza” w zapowiedzi (ujęcie 10/86): kula dwa razy większa niż w oryginale — reżyser 11.12.2026: „z ujęcia 10/86
+# chcę, abyś tylko w tym ujęciu, nie w tym oryginalnym, z którego to brałeś […] zrobił, że ta kula staje się 2x większa”.
+# Oryginał „zbocze” (akt IV) zostaje bez zmian: skrót podaje swój klucz w st.skrot (render.uloz).
+ZB_SKROT_SKALA = {"zap_kula": 2.0}
 
 
 def zb_y(x):
@@ -3426,20 +3430,23 @@ def zb_na_stoku(x, r):
     return x, zb_y(x) - r * math.sqrt(1 + s * s) + 3
 
 
-def zb_kula(st, t, x, r, oddala=0.0):
-    """Śnieżka na stoku: obrót z przebytej drogi, rowek za nią, pył śniegu spod spodu."""
+def zb_kula(st, t, x, r, oddala=0.0, skala=1.0):
+    """Śnieżka na stoku: obrót z przebytej drogi, rowek za nią, pył śniegu spod spodu. skala: promień kuli razy tyle
+    (skrót w zapowiedzi, ZB_SKROT_SKALA) — kula dalej leży na stoku, a obraca się tyle razy wolniej (droga ÷ promień, 1.12)."""
+    r0, r = r, r * skala
     cx, cy = zb_na_stoku(x, r)
-    rot = math.degrees(math.log(r / ZB_R0) / ZB_ROSNIE) if x > ZB_KULA_X0 else 0.0
+    rot = math.degrees(math.log(r0 / ZB_R0) / ZB_ROSNIE) / skala if x > ZB_KULA_X0 else 0.0
     xx, kon = ZB_KULA_X0, x - r * 0.5
     while xx < kon:  # ślad: wciśnięty w śnieg pas, coraz szerszy (kula rośnie)
         x2 = min(kon, xx + 40)
         y1, y2 = zb_y(xx), zb_y(x2)
         dl = math.hypot(x2 - xx, y2 - y1) + 4
-        gr = 3 + zb_kula_r(xx) * 0.16
+        gr = 3 + zb_kula_r(xx) * skala * 0.16
         st.put(J.plama_wb(), (xx + x2) / 2, (y1 + y2) / 2 + gr * 0.4, P_ZB_STOK + 0.0005, w=dl, sy=gr / (dl * 36 / 64), anchor=(0.5, 0.5),
                rot=math.degrees(math.atan2(y2 - y1, x2 - xx)), tint=(0.8, 0.85, 0.94), alpha=0.75, shadow=None)
         xx = x2
-    K.uk(st, t).put("śnieżka", J.sniezka(), cx, cy, P.lalki + 0.0015, "rzecz", w=2 * r / ZB_KULA_W, anchor=(0.5, 0.5), rot=rot, shadow=(2, 4, 4, 0.3))
+    K.uk(st, t).put("śnieżka", J.sniezka(3 if skala > 1 else 1), cx, cy, P.lalki + 0.0015, "rzecz", w=2 * r / ZB_KULA_W, anchor=(0.5, 0.5),
+                    rot=rot, shadow=(2, 4, 4, 0.3))  # większa kula w skrócie: wycinek 360 px, żeby nie był miękki
     if x > ZB_KRAWEDZ_X:  # pył spod kuli: rozpryskuje się w tył i w górę
         rnd = random.Random(int(t * 24))
         for _ in range(10):
@@ -3463,16 +3470,20 @@ def zb_oddech(st, t, s, t0):
 def s_zbocze(st, w, t, T):
     """Ciąg: chłopiec stawia śnieżkę na śniegu i chucha w rękawiczki przy »important« · »wet snow« CIĘCIE: pcha śnieżkę po
     płaskim szczycie do krawędzi, ta przechyla się i rusza w dół · »really long hill« CIĘCIE: kamera jedzie z kulą, która
-    toczy się w prawo, rośnie i mija papierowe dekoracje z całego filmu (sklep dziadka, młyn, beczka, salon meblowy)."""
+    toczy się w prawo, rośnie i mija papierowe dekoracje z całego filmu (sklep dziadka, młyn, beczka, salon meblowy).
+    Skrót „zap_kula” (ujęcie 10/86, zapowiedź) rysuje to ujęcie od »really« + 0,3 s z kulą dwa razy większą
+    (ZB_SKROT_SKALA, reżyser 11.12.2026); kamera trzyma środek większej kuli, oryginał bez zmian."""
     k = "zbocze"
     t_im, t_wet, t_re = sl(k, "important"), sl(k, "wet"), sl(k, "really")
+    skala = ZB_SKROT_SKALA.get(getattr(st, "skrot", None), 1.0)
     xk = zb_kula_x(t)
     rk = zb_kula_r(xk)
     jd = pr(t, t_re, T - t_re)
     auto = lambda t_, t0: 1 + 0.025 * min(1.0, (t_ - t0) / 4)  # noqa: E731
     plany(st, t, k, (None, lambda t_: -10 + 10 * ease(t_ / t_wet), 404, lambda t_: (2.62 - 0.32 * ease(t_ / t_wet)) / auto(t_, 0.0)),
           ("wet", 40, 430, 1.55),
-          ("really", lambda t_: zb_kula_x(t_) + 230 / (1.2 - 0.25 * pr(t_, t_re, T - t_re)), lambda t_: zb_na_stoku(zb_kula_x(t_), zb_kula_r(zb_kula_x(t_)))[1] - 40,
+          ("really", lambda t_: zb_kula_x(t_) + 230 / (1.2 - 0.25 * pr(t_, t_re, T - t_re)),
+           lambda t_: zb_na_stoku(zb_kula_x(t_), zb_kula_r(zb_kula_x(t_)) * skala)[1] - 40,
            lambda t_: (1.2 - 0.25 * pr(t_, t_re, T - t_re)) / auto(t_, t_re)))
     zb_sc(st, t, w)
     a, b = ZB_PCHA
@@ -3516,7 +3527,7 @@ def s_zbocze(st, w, t, T):
         c = stan.get("c") or zb_na_stoku(ZB_KULA_X0, ZB_R0)
         K.uk(st, t).put("śnieżka", J.sniezka(), c[0], c[1], P.lalki + 0.0015, "rzecz", w=2 * ZB_R0 / ZB_KULA_W, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.25))
     else:
-        zb_kula(st, t, xk, rk)
+        zb_kula(st, t, xk, rk, skala=skala)
     zb_platki(st, t)
     koniec(st, w, t, extra=(0.96, 0.98, 1.04))
 

@@ -12800,14 +12800,17 @@ def zb_wzgorza():
 
 
 @lru_cache(None)
-def sniezka():
-    """Śnieżka (120 × 120): biała kula z błękitnym cieniem z prawej u dołu, grudki i ciemna gałązka — widać, jak się toczy."""
-    w = h = 120
-    parts = [(ell(60, 60, 57, 57), (244, 246, 250), dict(edge=2, shade=0.1)), (ell(72, 74, 40, 36), (214, 224, 238)),
-             (ell(44, 40, 16, 14), (252, 252, 254)), (ell(30, 78, 8, 7), (222, 230, 242), dict(edge=1)),
-             (ell(84, 30, 7, 6), (222, 230, 242), dict(edge=1)), (_band((70, 52), (96, 44), 3), (96, 74, 58)),
-             (ell(52, 92, 3, 3), (120, 110, 100))]
-    return Sprite(stack(w, h, parts, seed=2185), "sniezka", rim=1, clean=False, pad=0, crop=False)
+def sniezka(k=1):
+    """Śnieżka (120 × 120): biała kula z błękitnym cieniem z prawej u dołu, grudki i ciemna gałązka — widać, jak się toczy.
+    k: ten sam rysunek k razy gęściej (k = 3: 360 × 360) dla kuli dwa razy większej w skrócie „zap_kula” (11.12.2026) —
+    wycinek 120 px rozciągnięty do ok. 400 px na ekranie robił się miękki; k = 1 to dotychczasowy wycinek bez zmian."""
+    w = h = 120 * k
+    parts = [(ell(60 * k, 60 * k, 57 * k, 57 * k), (244, 246, 250), dict(edge=2 * k, shade=0.1)),
+             (ell(72 * k, 74 * k, 40 * k, 36 * k), (214, 224, 238)),
+             (ell(44 * k, 40 * k, 16 * k, 14 * k), (252, 252, 254)), (ell(30 * k, 78 * k, 8 * k, 7 * k), (222, 230, 242), dict(edge=k)),
+             (ell(84 * k, 30 * k, 7 * k, 6 * k), (222, 230, 242), dict(edge=k)), (_band((70 * k, 52 * k), (96 * k, 44 * k), 3 * k), (96, 74, 58)),
+             (ell(52 * k, 92 * k, 3 * k, 3 * k), (120, 110, 100))]
+    return Sprite(stack(w, h, parts, seed=2185), "sniezka" if k == 1 else f"sniezka-{k}", rim=k, clean=False, pad=0, crop=False)
 
 
 @lru_cache(None)

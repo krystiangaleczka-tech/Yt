@@ -166,6 +166,17 @@ który reżyser zatwierdził 8.12 („podoba mi się akt 1”).
 | Analiza 8.12 o Shortsach: statyczne sceny po 7–10 s, zaczepka zdradzała puentę przed obrazem, za dużo rozmycia, koniec na kurtynie | — | 20–30 s, twarde cięcie na puencie, zaczepka nie wyprzedza obrazu, scena duża (Publikacja → Shortsy; rozdział 12, etapy 4, 6 i 7) |
 | Analiza 8.12: „10 mln — utrzymanie w YPP”, „nigdy nie oznaczaj Made for Kids”, „pełny łuk to wymóg polityki” | Sprawdzone na stronach YouTube 8.12 | 10 mln to próg przychodu z Shortsów, wejście: 8 000 h albo 20 mln; „dla dzieci” zgodnie z prawdą (COPPA); polityka mówi o „distinct storyline”, nie o łuku (Oryginalność 1, 7 i 8) |
 
+## Warren Buffett — długi film „The Richest Man on Earth Lived in a $31,500 House” (od 7.12.2026)
+
+Gałąź `claude/tech-company-video-strategy-m2vv29` (szkic B „Dom”, rysowany w chmurze), na Macu worktree
+`.claude/worktrees/warren-buffett-b`, Studio `prj_a503790e18634469` (film `warren-buffett-b`, podgląd na żywo).
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość (gdzie zapisana) |
+|---|---|---|
+| Reżyser 11.12: okno z Warrenem „nachodzi okno na okno”, rama okna „podświetlona i ma inny kolor” niż ramy obok, pokój nocą za ciemny | Okno na miejscu trzeciego okna piętra, rama z łaty tej samej ściany, mipmapy RGBa bez jasnego rąbka, poświata 0,35 → 0,8 (`uwagi_rezysera_2026-12-11.md`) | Elementy arkusza nie nachodzą na siebie; otwór wygląda jak to samo okno obok (Wytyczne 1.29) |
+| Własne (kontrola `kontrola_filmu.py --studio --podglad` na Macu, 11.12): podgląd na żywo w Studio nie rysował 5 ujęć — b_dom, b_why, b_koniec, obraczki (PNG nie zapisze mipmap RGBa z poprawki okna) i mlyn_traci (`tint` jedną liczbą) — a render i kontrole w chmurze przechodziły | `na_zywo.py`: mipmapa RGBa idzie do PNG jako te same bajty RGBA (alfa już wymnożona), `tint` liczbą = trzy równe kanały | Praca z chmury (bez Studio) przed „jest w Studio” przechodzi na Macu `kontrola_filmu.py --studio --podglad`; zmiana w silniku wycinków → restart serwera podglądu filmu (`na_zywo.py` nie przeładowuje sam siebie) |
+| Reżyser 11.12, ujęcie 10/86 (skrót „zap_kula” w zapowiedzi): „tylko w tym ujęciu, nie w tym oryginalnym, z którego to brałeś […] zrobił, że ta kula staje się 2x większa” | Skrót podaje funkcji oryginału swój klucz (`st.skrot`, `render.uloz`); w „zbocze” `ZB_SKROT_SKALA = {"zap_kula": 2.0}` — kula dwa razy większa, ślad i pył z nią, obrót z drogi ÷ promień, kamera na środku większej kuli; wycinek śnieżki w skrócie 360 px (`J.sniezka(3)`, ten sam rysunek gęściej — 120 px rozciągnięte do ok. 400 px było miękkie); oryginał w akcie IV bez zmian (wycinek k=1 bajt w bajt ten sam) | Poprawka skrótu dotyczy tylko skrótu: przez `st.skrot`, nigdy przez zmianę oryginału (Wytyczne 1.26 — skróty); rzecz powiększona w kadrze dostaje gęstszy wycinek, nie rozciągnięty |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie

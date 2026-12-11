@@ -60,7 +60,8 @@ AKTY = [
        "skrót ujęcia „czekoladki”: co trzecia czekoladka znika Warrenowi w ustach; uderzenie na cięciu",
        "uderzenie"),
       ("zap_kula", "PP", "szarp", 1.0,
-       "skrót ujęcia „zbocze”: śnieżka toczy się w dół i rośnie; uderzenie na cięciu; przyciemnienie na kurtynę",
+       "skrót ujęcia „zbocze”: śnieżka toczy się w dół i rośnie, dwa razy większa niż w oryginale (reżyser 11.12.2026: tylko "
+       "w tym ujęciu, nie w oryginale); uderzenie na cięciu; przyciemnienie na kurtynę",
        "uderzenie"),
      ]),
    ]),

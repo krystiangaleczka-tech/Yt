@@ -79,6 +79,6 @@ Błędów: 0. Uwag: 2.
 | 81 | przekazanie | 29 | 15 | 41 | 14 | 0.08 | OK |
 | 82 | smierc | 62 | 1 | 1 | 35 | 0.08 | OK |
 | 83 | kula | 45 | 16 | 33 | 6 | 0.08 | OK |
-| 84 | zbocze | 9 | 10 | 36 | 46 | 0.42 | **uwaga:** ostatnia ćwiartka 5.3× pierwszej |
+| 84 | zbocze | 9 | 9 | 36 | 46 | 0.42 | **uwaga:** ostatnia ćwiartka 5.3× pierwszej |
 | 85 | b_koniec | 70 | 11 | 11 | 8 | 0.08 | OK |
 | 86 | obraczki | 72 | 2 | 4 | 23 | 0.08 | OK |

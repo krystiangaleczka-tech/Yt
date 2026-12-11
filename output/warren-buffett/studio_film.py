@@ -27,11 +27,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = Path("/Users/krystiangaleczka/Documents/YT")  # Studio żyje w głównym katalogu (worktree filmu ma dowiązania)
-FILM = REPO / "docs/filmy/warren-buffett"
+# Rozpiska z tego samego katalogu roboczego co skrypt; FILM_ID = nazwa filmu w Studio (podgląd na żywo: output/<FILM_ID>/na_zywo.py).
+# Na Macu ta wersja (szkic B z gałęzi w chmurze) jest podpięta jako „warren-buffett-b”, bo „warren-buffett” to wersja lokalna.
+FILM_ID = os.environ.get("FILM_ID", "warren-buffett")
+FILM = HERE.parents[1] / "docs/filmy/warren-buffett"
 API = f"http://127.0.0.1:{os.environ.get('DOCOS_API_PORT', '8876')}/api"
 HEAD = {"Content-Type": "application/json", "X-Docos-Request": "1"}
 STATE = HERE / "studio.json"
-TITLE = "Warren Buffett — The Richest Man on Earth Lived in a $31,500 House (robocze)"
+TITLE = os.environ.get("TYTUL", "Warren Buffett — The Richest Man on Earth Lived in a $31,500 House (robocze)")
 KANAL = "channel_f066137b388e4ed8"
 sys.path.insert(0, str(FILM / "ujecia"))
 import ksiega  # noqa: E402
@@ -293,7 +296,7 @@ def plan():
                           "flow_director_kind": TYPE[r["kadr"]], "klucz": r["klucz"],
                           # podgląd na żywo: Studio rysuje ujęcie z kodu (output/warren-buffett/na_zywo.py), bez klipów mp4;
                           # ujęcie jeszcze nienarysowane pokazuje kartę „do narysowania”
-                          "teatr": {"film": "warren-buffett", "jezyk": "en", "odn": r["ref"]}})
+                          "teatr": {"film": FILM_ID, "jezyk": "en", "odn": r["ref"]}})
         scenes.append(s_)
         cursor += frames
     p = call(f"/projects/{p['id']}", {"expected_revision": p["revision"], "changes": {"scenes": scenes}}, "PATCH")
@@ -306,7 +309,7 @@ def plan():
         "who": "Claude (studio_film.py)", "kind": "tworzenie",
         "summary": f"Plan filmu wgrany z rozpiski: {len(AKTY)} jednostek (prolog + {len(AKTY) - 1} akty), {len(rows)} ujęć, {tc(t)}",
         "details": f"Kontrola ciągłości (waga 3 / 2 / 1): {tot.get('3', 0)} / {tot.get('2', 0)} / {tot.get('1', 0)}. Źródło: szkic B "
-                   "„Puk, puk” (reżyser 2.12.2026: „Ja bym wziął B a te piwo zamienił na grzane wino”).",
+                   "„Dom” (wybór 7.12.2026, karta filmu).",
         "files": ["docs/filmy/warren-buffett/ujecia/dane.py", "docs/filmy/warren-buffett/ujecia/ksiega.py"]}})
     print(f"projekt {p['id']} | {len(rows)} ujęć, {tc(t)} | kontrola {tot.get('3', 0)}/{tot.get('2', 0)}/{tot.get('1', 0)}")
 

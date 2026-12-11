@@ -466,6 +466,11 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   po ok. 1 s, „nie 10 migawek po 0,4 s” — od filmu po „Warrenie Buffecie”; wcześniej ok. 10 skrótów ciętych parami
   0,4 / 0,7 s). Skrót bierze chwilę akcji,
   ale nie podpis, który zdradza tajemnicę późniejszego aktu.
+- **Poprawka skrótu zostaje w skrócie**: gdy reżyser chce w skrócie czegoś innego niż w oryginale, funkcja oryginału czyta
+  klucz skrótu (`st.skrot`, ustawiany w `render.uloz` tylko przy rysowaniu skrótu) i zmienia tę jedną rzecz; oryginał
+  rysuje się jak dotąd (reżyser 11.12.2026, „Warren Buffett”, ujęcie 10/86: „tylko w tym ujęciu, nie w tym oryginalnym”
+  — kula w „zap_kula” dwa razy większa, `ujecia_b.ZB_SKROT_SKALA`). Fizyka zostaje: większa rzecz dalej leży na
+  powierzchni i obraca się z drogi ÷ promień (1.12), kamera trzyma jej środek.
 - **Lektor od pierwszej sekundy** (20.11, „Syn słońca”, reżyser: „mogę gadać nawet od 1 s filmu”): już na zapowiedzi
   jedno zdanie o tym, o czym jest film — bohaterowie i stawka („Japan began with gods, monsters, and four brothers who
   set out to rule it.”); kwestia stoi na pierwszym skrócie i biegnie przez całą zapowiedź (napis przechodzi na następne

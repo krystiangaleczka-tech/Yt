@@ -26,6 +26,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1] / "docs/filmy/warren-buffett/ujecia"
 sys.path.insert(0, str(HERE))
@@ -62,6 +64,9 @@ def _plik_wycinka(spr, lvl):
     key = (id(spr), lvl)
     if key not in _HASH:
         mip = spr.mips[lvl]
+        if mip.mode == "RGBa":  # mipmapy bez jasnego rąbka (zestaw_wb._bez_rabka, okno domu 11.12): PNG nie zapisze trybu RGBa,
+            # a bajty są już takie, jakich chce przeglądarka (alfa wymnożona, jak w każdym wycinku) — ten sam bufor jako RGBA
+            mip = Image.frombytes("RGBA", mip.size, mip.tobytes())
         h = hashlib.sha1(mip.tobytes() + repr(mip.size).encode()).hexdigest()[:16]
         out = WYCINKI / f"{h}.png"
         if not out.exists():  # alfa wymnożona zostaje w pliku: przeglądarka wczytuje go bez przeliczania
@@ -106,6 +111,8 @@ def eksport(i):
             skala = kk * max(abs(it["sx"]), abs(it["sy"]))
             uzycia[id(spr)] = (spr, max(skala, uzycia.get(id(spr), (spr, 0))[1]))
             tint = it["tint"] if it["tint"] is not None else (1, 1, 1)
+            if isinstance(tint, (int, float)):  # silnik mnoży kolor przez tint jak numpy — jedna liczba = trzy równe kanały
+                tint = (tint, tint, tint)
             el.append([id(spr), r3(S[0]), r3(S[1]), r3(kk * it["sx"]), r3(kk * it["sy"]), r3(it["rot"]), r3(it["anchor"][0]),
                        r3(it["anchor"][1]), r3(it["alpha"]), r3(blur), *[r3(v) for v in sh], *[r3(v) for v in tint],
                        r3(it["haze"] or 0), {"over": 0, "add": 1, "mul": 2}[it["mode"]]])
