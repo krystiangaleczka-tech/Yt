@@ -475,3 +475,15 @@ def pierwszy_plan(st, rodzaj, x, y=720, w=520, h=150, kolor=(34, 46, 40), seed=2
     """Ciemna rzecz tuż przed kamerą (krzaki w rogu, gałąź z góry, barierka): głębia planu ogólnego."""
     st.put(KL.spr(f"pierwszy plan {rodzaj} {seed}", KL.pierwszy_plan(rodzaj, w, h, kolor, seed=seed)), x, y, P.rampa + 0.01, w=w,
            anchor=anchor, shadow=None)
+
+
+def deszcz(st, t, n=70, seed=5, kat=0.18, alpha=0.22, p=None):
+    """Deszcz: krótkie ukośne kreski spadające przez cały kadr (alpha < 0,3 — nie zasłaniają twarzy ani napisów)."""
+    import random
+    p = P.rekwizyty - 0.005 if p is None else p
+    r = random.Random(seed)
+    for _ in range(n):
+        x0, y0, v, dl = r.uniform(-200, 1480), r.uniform(0, 760), r.uniform(900, 1300), r.uniform(18, 34)
+        y = (y0 + v * t) % 800 - 40
+        x = x0 + kat * (y - y0)
+        st.line([(x, y), (x + kat * dl, y + dl)], p, width=1.2, color=(200, 210, 230), alpha=alpha)

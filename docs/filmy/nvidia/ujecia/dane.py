@@ -317,8 +317,8 @@ AKTY = [
                 ("bump_sec", "D", "naj", None,
                  "0,0 s detal na biurku parkietu maklerskiego (w tle rozmyte czerwone ekrany i pasek notowań): z drukarki wysuwa się wydruk „FORM 10-Q · NVIDIA CORP.”, linijka po linijce, aż do LAPTOP REPAIRS … $ ???; 4,4 s na „million” z góry spada pieczątka i odbija czerwony stempel −$196 MILLION, kamera szarpie; 5,9 s na „broken laptops” czerwony marker podkreśla LAPTOP REPAIRS, potem obrysowuje odcisk stempla.",
                  'Lektor EN: "SEC filings revealed a brutal $196 million charge to fix broken laptops."'),
-                ("krach_80", "PP", "odj", None,
-                 "0,0 s scena poważna bez gagów: ten sam parkiet maklerski (granat ścian i garniturów, na prawym biurku wydruk 10-Q ze stemplem −$196 MILLION), wielka tablica NASDAQ · NVDA z zielonym wykresem; kamera wchodzi w ruchu, makler w żółtej marynarce od pierwszej klatki pokazuje tablicę i woła, analityk czyta raport; 2,1 s na „crash hit” tablica i pasek notowań czerwienieją; 4,0 s na „lost” linia NVDA spada stromo do listopada 2008 i na „eighty percent” zapala się −80%; maklerzy nieruchomieją, makler łapie się za potylicę, analityk w okularach powoli je zdejmuje; 6,8 s na tablicy 52-WEEK LOW; kamera powoli odjeżdża.",
+                ("krach_80", "PO", "odj", None,
+                 "0,0 s scena poważna bez gagów: nocna ulica w deszczu pod fasadą giełdy z wielkim ekranem NASDAQ · NVDA (zielony wykres) i paskiem notowań, z prawej pionowy neon NEWS · DOW −777, na chodniku przechodnie z parasolami; kamera wchodzi w ruchu, makler w żółtej marynarce od pierwszej klatki pokazuje ekran i woła, analityk czyta raport; 2,1 s na „crash hit” ekran, pasek i cała ulica czerwienieją; 4,0 s na „lost” linia NVDA spada stromo do listopada 2008 i na „eighty percent” zapala się −80%; maklerzy nieruchomieją, makler łapie się za potylicę, analityk w okularach powoli je zdejmuje; 6,8 s na ekranie 52-WEEK LOW; kamera powoli odjeżdża.",
                  'Lektor EN: "Then the 2008 crash hit, and Nvidia\'s stock lost over 80% in a year."'),
                 ("wallstreet_bunt", "PP", "szarp", None,
                  "0,0 s sala zarządu NVIDII (ciemne drewno, zielone fotele, deszcz za oknem, zegar 30 DAYS, biała tablica z napisem CUDA i STOCK −80%, zawieszka „SANTA CLARA, 2008”): Jensen u szczytu długiego stołu obok chipu na podstawce; z lewej kulisy wchodzi kolejno trzech analityków, dwaj niosą tabliczki napisem w dół; 1,8 s na „money pit” pierwszy wskazuje Jensena, nad nim MONEY PIT!; 2,9 s na „wanted it gone” tabliczki KILL CUDA! obracają się i idą w górę, kamera szarpie, Jensen kładzie dłoń na chipie; 3,7 s na „gone” pierwszy analityk macha ręką: precz.",
@@ -459,8 +459,8 @@ CIAGLOSC_UJEC = {
     "cuda_brak_klienta": ("skok: czerwona marża → pusta dziesięciopasmowa autostrada CUDA o zmierzchu", "pusta autostrada, Jensen przy budce", "krzak przetoczył się przez pasy"),
     "bump_dym": ("skok: z pustej autostrady do kawiarni z laptopami, lipiec 2008", "klienci przy laptopach", "iskry, dym, ekrany z czerwonym X"),
     "bump_sec": ("skok: dym z laptopów → wydruk 10-Q na biurku parkietu maklerskiego", "wydruk FORM 10-Q", "stempel −$196 MILLION"),
-    "krach_80": ("ciąg", "ten sam parkiet maklerski — tablica z wykresem NVDA", "−80% na tablicy, maklerzy nieruchomi"),
-    "wallstreet_bunt": ("skok: z parkietu w krachu do sali zarządu NVIDII w deszczu", "Jensen u szczytu stołu, analitycy wchodzą z lewej", "tabliczki KILL CUDA!"),
+    "krach_80": ("skok: z biurka parkietu na ulicę pod ekranem giełdy nocą, w deszczu", "makler i trzej analitycy pod zielonym ekranem NASDAQ · NVDA", "−80% i 52-WEEK LOW na czerwonym ekranie, ulica w czerwieni"),
+    "wallstreet_bunt": ("skok: z deszczowej ulicy pod ekranem giełdy do sali zarządu NVIDII w deszczu", "Jensen u szczytu stołu, analitycy wchodzą z lewej", "tabliczki KILL CUDA!"),
     "samotny_cuda": ("ciąg", "ta sama sala zarządu — analitycy z tabliczkami KILL CUDA! odchodzą", "samotny Jensen pod zegarem 30 DAYS, CUDA podkreślone dwa razy"),
     "powrot_2009": ("skok: zegar 30 DAYS i brak klientów CUDA wracają do nocnego gabinetu Hintona z prologu", "Hinton przy CRT w Toronto", "koperta FREE GPU? leci w prawo"),
     "hinton_cytat": ("skok: z gabinetu w Toronto na salę konferencji NIPS w Vancouver, 2009", "Hinton przy mównicy przed slajdem", "slajd BUY NVIDIA GPUs, dymek 1 FREE?"),
@@ -492,6 +492,7 @@ PRZEMIANY = {
 WEJSCIA_W_UJECIU = {
     "valentine_pitch": ["jensen_mlody"],
     "tokio_wejscie": ["jensen_mlody"],
+    "riva_premiera": ["gracz"],  # wychodzi szklanymi drzwiami sklepu (sklep_zewn97)
     "ikos_sejf": ["jensen_mlody"],
     "dfx_krol": ["jensen_mlody"],
     "buck_rekrutacja": ["jensen"],
@@ -506,7 +507,6 @@ WEJSCIA_NA_CIECIU = {
     "nv1_kwadraty": ["malachowsky"],  # stał przy tablicy poza kadrem detalu karty; panorama go odsłania
     "dally_cytat": ["dally"],
     "buck_rekrutacja": ["jensen"],
-    "krach_80": ["makler", "analityk1", "analityk2", "analityk3"],  # stali na parkiecie poza kadrem detalu drukarki (bump_sec)
     "wallstreet_bunt": ["analityk1", "analityk2", "analityk3"],
     "samotny_cuda": [],
     "dgx_ilya": ["ilya"],
