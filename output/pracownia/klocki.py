@@ -194,9 +194,18 @@ def napisy(im):
     """Prostokąty napisów narysowanych w klocku (piksele arkusza): [(x0, y0, x1, y1, tekst)]. Tylko napisy rysowane
     wprost na arkuszu tego rozmiaru — napis z kawałka wklejonego gdzie indziej nie ma tu pewnego położenia."""
     try:
-        return [tuple(n[:5]) for n in json.loads(im.info.get("napisy", "[]")) if len(n) < 7 or tuple(n[5:7]) == im.size]
+        sur = [tuple(n[:5]) for n in json.loads(im.info.get("napisy", "[]")) if len(n) < 7 or tuple(n[5:7]) == im.size]
     except (ValueError, TypeError):
         return []
+    out = []  # ten sam tekst dwa razy w jednym miejscu (cień liter i litery) — jeden napis, prostokąt obu
+    for x0, y0, x1, y1, txt in sur:
+        for j, (a0, b0, a1, b1, t2) in enumerate(out):
+            if t2 == txt and x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1:
+                out[j] = (min(x0, a0), min(y0, b0), max(x1, a1), max(y1, b1), txt)
+                break
+        else:
+            out.append((x0, y0, x1, y1, txt))
+    return out
 
 
 # ---------- pamięć arkuszy ----------

@@ -3,7 +3,7 @@
 Paleta: szary granat ścian, korek tablicy, zieleń diod i schematu. Z lewej okno na parking, za biurkami ścianki
 boksów; na ścianie tablica procesu DESIGN → PROTOTYPE → FACTORY i zegar 30 DAYS; od 1996 (po zakupie w likwidacja96)
 pod ścianą z prawej czarna szafa emulatora. Trzy metalowe biurka na przodzie.
-Ujęcia: zwolnienia_96, ikos_wyscig, riva_przychod, riva_zegar (Akt I).
+Ujęcia: ikos_wyscig, riva_przychod, riva_zegar (Akt I); zwolnienia 1996 — z zewnątrz (biuro96_zewn).
 """
 import math
 
@@ -88,9 +88,9 @@ def reka_ksiegowego(seed=651):
     return KL.sklej(w, h, parts, seed)
 
 
-def scena(st, w, t, emulator=True, kartony=False, zegar_y=ZEGAR_Y_NISKO, prototyp=True, schemat_pod=False, wolne=(), monitory=(2,)):
-    """Biuro: okno, boksy, tablica procesu, zegar, szafa emulatora, trzy biurka z krzesłami (wolne — indeksy biurek
-    bez krzesła na przodzie, gdy ktoś stoi; monitory — biurka z monitorem: w kadrze i nie przed twarzą)."""
+def scena(st, w, t, emulator=True, zegar_y=ZEGAR_Y_NISKO, prototyp=True, schemat_pod=False, monitory=(2,)):
+    """Biuro: okno, boksy, tablica procesu, zegar, szafa emulatora, trzy biurka z krzesłami (monitory — biurka
+    z monitorem: w kadrze i nie przed twarzą)."""
     W.okno(st, OKNO, KL.okno(300, 270, (176, 178, 184), szpr=(3, 1), zaluzja=(206, 204, 196)), KL.widok(480, 420, "parking", "zmierzch", seed=61))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "wykladzina", (92, 98, 110), (80, 86, 98), seed=63))
@@ -122,46 +122,8 @@ def scena(st, w, t, emulator=True, kartony=False, zegar_y=ZEGAR_Y_NISKO, prototy
                 x, BIURKO_H, rzad="przod")
         if i in monitory:
             W.na_meblu(st, t, f"monitor {i}", KL.monitor(200, 180, seed=71 + i), f"biurko {i}", 0.2, 84)
-        if kartony and i not in wolne:
-            W.na_meblu(st, t, f"karton {i}", KL.karton(160, 120, otwarty=True, seed=73 + i), f"biurko {i}", FU_KARTON[i], 50)
     W.rampa(st)
     return geo_emu
-
-
-FU_KARTON = (0.7, 0.45, 0.45)  # karton na biurku i (pod ręką stojącego za nim)
-X_INZ = (560, 790, 1070)  # pierwszy stoi z boku zegara, nie przed nim
-INZ = (("inzynier1", 0), ("inzynierka", 1), ("inzynier2", 2))
-
-
-def s_zwolnienia_96(st, w, t, T):
-    """PO, scena poważna: półmrok, SANTA CLARA, 1996; trzech pracowników pakuje kartony, Jensen stoi przy oknie;
-    na „lay off” biorą kartony i w ciszy wychodzą w prawo; zostają puste krzesła, kamera odjeżdża."""
-    t_lay = sl("zwolnienia_96", "lay")
-    A.kadr(st, t, T, "PO", na=(660, 400), ruch_="odjazd", seed=71)
-    bior = [t_lay + 0.1 + 0.35 * k for k in range(3)]
-    wolne = tuple(k for k, (_, i) in enumerate(INZ) if t >= bior[k] + 0.3)
-    scena(st, w, t, emulator=False, kartony=True, wolne=wolne, monitory=())  # monitory już spakowane
-    u = K.uk(st, t)
-    for k, (key, i) in enumerate(INZ):
-        x0 = X_INZ[i]
-        t0 = bior[k]
-        ch = A.chod(t, (t0 + 0.4, x0), (t0 + 3.4, 1560 + 60 * k), krok=6, pochyl=2)
-        karton_xy = u.powierzchnia(f"biurko {i}", "blat", FU_KARTON[i])
-        if t < t0 + 0.3:
-            przod = A.siega((karton_xy[0] + 10, karton_xy[1] - 40), t, t0 - 0.3, t0, kat0=10)
-            tyl = A.siega((karton_xy[0] - 14, karton_xy[1] - 40), t, t0 - 0.25, t0 + 0.05, kat0=8, reka="tyl")
-        else:
-            q = A.gladko(A.okno(t, t0 + 0.3, t0 + 0.6))
-            przod = lambda szk, q=q, c=karton_xy: (c[0] + 10 + (A.niesie(szk, 0.5, "przod", 34)[0] - c[0] - 10) * q,
-                                                    c[1] - 40 + (A.niesie(szk, 0.5, "przod", 34)[1] - c[1] + 40) * q)
-            tyl = 24 + 10 * q  # druga ręka podtrzymuje karton od spodu
-        szk = K.lalka(st, t, key, key, flip=A.zwrot(t, t0 + 0.3, -1, 1, 0.25), przod=przod, tyl=tyl, kiwa=8, mina="neutral", **ch)
-        if t >= t0 + 0.3 and szk is not None:
-            W.w_dloni(st, t, f"karton {k} w rękach", KL.karton(160, 120, otwarty=True, seed=73 + i), szk, (0.75, 0.35), 50, napis=False)
-    K.lalka(st, t, "jensen_mlody", "jensen_mlody", 220, flip=1, przod=6, tyl=6, kiwa=6 + 6 * A.okno(t, t_lay, t_lay + 1.0),
-            lean=2 * A.okno(t, t_lay, T), mina="neutral")
-    W.zawieszka_czas(st, t, "SANTA CLARA, 1996", t0=0.2, trwanie=2.6, x=640, y=120)
-    W.swiatlo(st, w, t, dim=0.86 - 0.08 * A.okno(t, t_lay, T), extra=(0.88, 0.92, 1.0))
 
 
 def s_ikos_wyscig(st, w, t, T):

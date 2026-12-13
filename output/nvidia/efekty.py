@@ -209,9 +209,11 @@ def generuj():
 
         # 4. Sceny poważne (ZERO komicznych akcentów!)
         if powaga:
-            if k == "zwolnienia_96":
+            if k == "zwolnienia_96":  # biuro96_zewn: od „lay” gaśnie pięć okien (pstryk), po nich kartony w drzwiach (szelest)
+                t_lay = sl("zwolnienia_96", "lay")
                 for stp in range(5):
-                    _add(buf, _paper(0.18, seed=100 + stp), a + 0.4 + stp * 1.1, pan=-0.2 + stp * 0.1, gain=0.14)
+                    _add(buf, _tick(0.03, 880), a + t_lay + 0.5 + 0.62 * stp, pan=0.5 - 0.2 * stp, gain=0.07)
+                    _add(buf, _paper(0.18, seed=100 + stp), a + t_lay + 1.35 + 0.62 * stp, pan=0.05 + 0.1 * stp, gain=0.12)
             elif k in ("tokio_wejscie", "tokio_spowiedz", "tokio_ratunek"):
                 # kontrakt kładziony od pierwszej klatki w tokio_spowiedz ląduje ok. 0,85 s
                 _add(buf, _paper(0.32, seed=120 + i), a + (0.85 if k == "tokio_spowiedz" else 1.2), pan=0.0, gain=0.18)

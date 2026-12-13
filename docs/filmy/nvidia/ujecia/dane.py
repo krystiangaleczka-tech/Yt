@@ -212,10 +212,10 @@ AKTY = [
                  'Lektor EN: "Almost every NV1 came back from the stores, and cash ran nearly dry."'),
             ]),
         ]),
-        ("30 dni od śmierci (poważne)", "Biuro Santa Clara 1996 → Gabinet Segi w Tokio 1996", [
+        ("30 dni od śmierci (poważne)", "Biurowiec Santa Clara 1996 (z zewnątrz) → Gabinet Segi w Tokio 1996", [
             ("Zwolnienia i Tokio", [
                 ("zwolnienia_96", "PO", "odj", None,
-                 "0,0 s scena poważna, bez gagów: biuro NVIDII w Santa Clara (1996) w półmroku, zawieszka „SANTA CLARA, 1996”; trzech inżynierów przy biurkach z kartonami, Jensen stoi przy oknie; 1,4 s na „lay off” podnoszą kartony i w ciszy wychodzą w prawo; 3,7 s zostają puste krzesła, kamera odjeżdża.",
+                 "0,0 s scena poważna, bez gagów: biurowiec NVIDII w Santa Clara (1996) z zewnątrz o zmierzchu, zawieszka „SANTA CLARA, 1996”; dziesięć ciepłych okien z ludźmi przy biurkach, Jensen w oknie na piętrze; od pierwszej klatki inżynierka z kartonem idzie przez parking w prawo; 1,4 s na „lay off” w oknach ludzie wstają i okna gasną jedno po drugim; 2,7 s z drzwi wychodzą kolejni z kartonami i idą w prawo; 4,4 s gaśnie piąte okno — ciemna połowa budynku, Jensen patrzy z jasnego okna; kamera odjeżdża.",
                  'Lektor EN: "Jensen had to lay off about half of his hundred employees."'),
                 ("tokio_wejscie", "PP", "naj", None,
                  "0,0 s scena poważna: sala zarządu Segi (1996, noc): kobaltowe panele, przesuwane ścianki, okno na światła miasta, długi stół; zawieszka „SEGA, 1996”; Irimajiri czeka przy stole; od pierwszej klatki młody Jensen wchodzi z lewej z teczką NV2 (kamera idzie z nim), 2,1 s na „face” staje u końca stołu; 3,3 s podpis SHOICHIRO IRIMAJIRI.",
@@ -434,7 +434,7 @@ CIAGLOSC_UJEC = {
     "nv1_kwadraty": ("ciąg", "ten sam stół i tablica korkowa; Priem i Malachowsky przypinają kwadraty", "kula z kwadratów na tablicy"),
     "nv1_mlot": ("ciąg", "ta sama tablica z kulą z kwadratów", "stalowy trójkąt DirectX", "kwadraty rozsypane na podłodze"),
     "nv1_polki": ("skok: rozsypane kwadraty → pudełka NV1 wracają do sklepu", "lada ze stosem zwrotów", "pusta kasa"),
-    "zwolnienia_96": ("skok: pusta kasa sklepu → biuro NVIDII w Santa Clara 1996 w półmroku", "inżynierowie z kartonami", "wychodzą w prawo, zostają puste krzesła"),
+    "zwolnienia_96": ("skok: pusta kasa sklepu → biurowiec NVIDII w Santa Clara 1996 z zewnątrz, o zmierzchu", "dziesięć jasnych okien, inżynierka z kartonem na parkingu", "połowa okien ciemna, ludzie z kartonami wychodzą w prawo, Jensen w jasnym oknie"),
     "tokio_wejscie": ("skok: wyjście w prawo → wejście z lewej do sali zarządu Segi 1996", "sala zarządu Segi, Irimajiri czeka", "Jensen wchodzi z kontraktem NV2"),
     "tokio_spowiedz": ("ciąg", "ta sama sala zarządu Segi i stół z kontraktem NV2", "kontrakt przesunięty do Irimajiriego"),
     "tokio_ratunek": ("ciąg", "ta sama sala zarządu Segi — za oknem świta", "Jensen z czekiem $5 MILLION"),

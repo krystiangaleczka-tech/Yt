@@ -825,7 +825,7 @@ def kontrola(st):
             if prost is None:
                 pomin(opis, "obiektu nie ma na scenie")
                 continue
-            wyn_n = _napis(st, u, n, prost, oprocz, idb, kod, W_, H_, opis, pomin)
+            wyn_n = _napis(st, u, n, prost, oprocz, idb, kod, W_, H_, opis, pomin, pelne.get(n))
             if wyn_n is not None:
                 wyn.append(wyn_n)
     # napisy przed sceną w strefie bezpiecznej (bez kontroli dopisywanej w ujęciu: każdy obiekt rodzaju „tekst”)
@@ -869,8 +869,10 @@ def _prost_napisu(st, u, nazwa, obszar):
     return (min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts), p, blur)
 
 
-def _napis(st, u, nazwa, prost, oprocz, idb, kod, W_, H_, opis, pomin):
-    """Kontrola napisu na dekoracji: ucięty krawędzią (gdy stoi) i zasłonięty bliższym planem (dłużej niż chwilę)."""
+def _napis(st, u, nazwa, prost, oprocz, idb, kod, W_, H_, opis, pomin, maska=None):
+    """Kontrola napisu na dekoracji: ucięty krawędzią (gdy stoi) i zasłonięty bliższym planem (dłużej niż chwilę).
+    maska — pełna maska obiektu: zasłonę liczy się na jego własnych pikselach w prostokącie napisu (litery bez tła:
+    prześwit ściany między literami to nie zasłona)."""
     q = papier.Q
     x0, y0, x1, y1, p, blur = prost
     pole = max(1e-6, (x1 - x0) * (y1 - y0))
@@ -895,7 +897,11 @@ def _napis(st, u, nazwa, prost, oprocz, idb, kod, W_, H_, opis, pomin):
         return None
     zaslony = [kod[o] for o, dd in u.obiekty.items() if o in kod and o != nazwa and o not in oprocz
                and dd.get("p", -1.0) > p + 0.001] + [-2]  # −2: wycinek bez właściciela położony po napisie — też zasłania
-    okno = idb[int(iy0):int(math.ceil(iy1)), int(ix0):int(math.ceil(ix1))]
+    wyc = (slice(int(iy0), int(math.ceil(iy1))), slice(int(ix0), int(math.ceil(ix1))))
+    okno = idb[wyc]
+    wlasne = maska[wyc] if maska is not None else None
+    if wlasne is not None and wlasne.any():
+        okno = okno[wlasne]
     zasl = float(np.isin(okno, zaslony).mean()) if zaslony and okno.size else 0.0
     zacz = None
     if zasl > NAPIS_ZASLONA:
