@@ -3,7 +3,7 @@
 Paleta: kobalt ścian, biel przesuwanych ścianek, jasne drewno stołu i listew. Z lewej trzy przesuwane ścianki
 z papieru na drewnianej kratce, z prawej duże okno na miasto (nocne światła, świt, dzień); dwie białe lampy kule nad
 długim stołem na przodzie. Irimajiri siedzi u prawego końca stołu w czarnym fotelu, Jensen stoi u lewego jak petent.
-Ujęcia: tokio_wejscie, tokio_spowiedz, tokio_ratunek (Akt I, poważne), sega_sprzedaz (Akt II).
+Ujęcia: tokio_spowiedz, tokio_ratunek (Akt I, poważne), sega_sprzedaz (Akt II); wejście Jensena — z ulicy (sega_zewn96).
 """
 import math
 
@@ -153,22 +153,6 @@ def irimajiri(st, t, x=X_IRI, siedzi=True, **kw):
 def nad_stolem(fu_, h=H_KONTR):
     """Środek dolnej krawędzi rzeczy stojącej na blacie w ułamku fu_."""
     return x_fu(fu_), 708 - STOL_H
-
-
-def s_tokio_wejscie(st, w, t, T):
-    """PP, poważne: noc, SEGA, 1996; Irimajiri czeka przy stole; od pierwszej klatki młody Jensen wchodzi z lewej
-    z grubym kontraktem NV2 (kamera idzie z nim) i na „face” staje u końca stołu; Irimajiri podnosi wzrok; na „Shoichiro” podpis."""
-    t_jen, t_boss, t_sho = sl("tokio_wejscie", "Jensen"), sl("tokio_wejscie", "boss"), sl("tokio_wejscie", "Shoichiro")
-    A.kadr(st, t, T, "PP", na=(660, 430), ruch_="dojazd", seed=81, wejscie=(-80, 0, 1.0))
-    scena(st, w, t)
-    ch = A.chod(t, (-0.45, -150), (t_jen + 1.1, X_JEN), krok=7, pochyl=2)
-    jen = K.lalka(st, t, "jensen_mlody", "jensen_mlody", flip=1, przod=lambda szk: A.niesie(szk, 0.6, "przod", 34), tyl=8,
-                  mina="neutral", kiwa=4, **ch)
-    W.w_dloni(st, t, "kontrakt NV2 w dłoni", kontrakt(), jen, (0.3, 0.5), H_KONTR)
-    irimajiri(st, t, kiwa=-4 + 6 * A.gladko(A.okno(t, t_boss - 0.2, t_boss + 0.4)))
-    W.zawieszka_czas(st, t, "SEGA, 1996", t0=0.2, trwanie=2.4, x=300, y=110)
-    W.podpis(st, t, "SHOICHIRO IRIMAJIRI", 905, 330, t0=t_sho, trwanie=T - t_sho)
-    W.swiatlo(st, w, t, dim=0.84, extra=(0.9, 0.93, 1.06))
 
 
 def _rece_spowiedzi(t, t_adm, t_wrong, t_cancel, t_pay):

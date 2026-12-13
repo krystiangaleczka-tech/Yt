@@ -12,6 +12,7 @@ import wspolne as W
 from wspolne import A, K, KL, sl
 
 MIEJSCE = "autostrada"
+PLENER = True  # plener (reguła różnorodności: kontrola_scenografii.py)
 HORYZONT = 352  # górna krawędź arkusza drogi (y kadru)
 DROGA_H = 408
 Y_BRAMKI = 482  # głębokość bramownicy (y kadru na asfalcie)

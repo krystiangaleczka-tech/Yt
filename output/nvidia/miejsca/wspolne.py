@@ -399,3 +399,79 @@ def schemat(w=90, h=64, seed=343):
         d.rectangle([w * 0.35, h * 0.3, w * 0.65, h * 0.7], outline=(240, 246, 255, 255), width=2)
         KL.napis(d, (w / 2, h * 0.5), "RIVA", 11, (240, 246, 255), waga=900)
     return KL.warstwa(im, rys)
+
+
+# ---------- plener (klocki plenerowe; Podręcznik 15, zasada różnorodności) ----------
+P_ZA_FASADA = P_SC - 0.012  # wnętrza za oknami fasady (widać je tylko przez wycięte otwory)
+
+
+def niebo(st, pora="noc", seed=1, w=2800, y=-60, **kw):
+    """Niebo pleneru na planie najdalszym (KL.niebo: gradient pory dnia, chmury, gwiazdy, księżyc)."""
+    st.put(KL.spr(f"niebo {pora} {seed}", KL.niebo(w, 780, pora, seed=seed, **kw)), CX, y, P_WIDOK - 0.1, w=w,
+           anchor=(0.5, 0.0), shadow=None)
+
+
+def wnetrza_okien(st, okna, jasno, cieplo=(236, 200, 128), ciemno=(46, 50, 76), seed=1, p=P_ZA_FASADA):
+    """Wnętrza za oknami fasady (wołać PRZED fasadą): jasne, a gdy okno gaśnie (jasno < 1) — ciemne na wierzchu.
+    okna — {nazwa: (x0, y0, x1, y1)}, jasno — {nazwa: 0..1}."""
+    for o, (x0, y0, x1, y1) in okna.items():
+        ww, hh = int(x1 - x0 + 30), int(y1 - y0 + 40)
+        j = jasno.get(o, 1.0)
+        if j > 0.0:
+            st.put(KL.spr(f"wnętrze {ww}x{hh} {cieplo}", KL.wnetrze_za_oknem(ww, hh, cieplo, seed=seed)), (x0 + x1) / 2, y0 - 12, p,
+                   w=ww, anchor=(0.5, 0.0), shadow=None)
+        if j < 1.0:
+            st.put(KL.spr(f"wnętrze ciemne {ww}x{hh}", KL.wnetrze_za_oknem(ww, hh, ciemno, sufit=False, seed=seed)), (x0 + x1) / 2,
+                   y0 - 12, p + 0.001, w=ww, anchor=(0.5, 0.0), shadow=None, alpha=1.0 - j)
+
+
+def ramy_okien(st, okna, jasno, rama=(196, 198, 204), szpr=(2, 1), bez_szprosu=(), tint=(1.0, 0.82, 0.54), poswiata=0.3,
+               smuga_y=None, seed=1):
+    """Ramy okien fasady, poświata jasnych okien i smuga ich światła na ziemi (wołać PO fasadzie).
+    bez_szprosu — okna, w których stoi postać (szpros nie tnie twarzy); smuga_y — y smugi na chodniku albo None."""
+    for o, (x0, y0, x1, y1) in okna.items():
+        sz = (1, 1) if o in bez_szprosu else szpr
+        st.put(KL.spr(f"rama {int(x1 - x0)}x{int(y1 - y0)} {sz} {rama}", KL.okno(int(x1 - x0), int(y1 - y0), rama, szpr=sz, seed=seed)),
+               (x0 + x1) / 2, (y0 + y1) / 2, P_SC + 0.002, w=x1 - x0, anchor=(0.5, 0.5), shadow=None)
+        j = jasno.get(o, 1.0)
+        if j > 0.01 and poswiata > 0:
+            st.put(J.glow(), (x0 + x1) / 2, (y0 + y1) / 2, P_SC + 0.004, w=(x1 - x0) * 2.1, anchor=(0.5, 0.5), mode="add",
+                   alpha=poswiata * j, shadow=None, tint=tint)
+            if smuga_y is not None:
+                st.put(KL.spr("smuga z okna", KL.plama(240, 60, (255, 226, 170))), (x0 + x1) / 2 + 30, smuga_y, P.droga + 0.002,
+                       w=(x1 - x0) * 2, anchor=(0.5, 0.5), mode="add", alpha=0.22 * j, shadow=None)
+
+
+def latarnia(st, x, y=150, h=560, p=None, swieci=1.0, barwa=(1.0, 0.86, 0.6), styl="wysiegnik", plama_y=700, seed=233):
+    """Latarnia uliczna z kloszem, snopem światła i plamą na ziemi (swieci 0..1)."""
+    p = P.wzgorza + 0.004 if p is None else p
+    deko(st, f"latarnia {x}", KL.latarnia(h, styl=styl, seed=seed), x, y, h=h, p=p, rim=1, napisy=False)
+    if swieci <= 0.01:
+        return
+    kx = x + (64 if styl == "wysiegnik" else 0) * h / 560
+    ky = y + (32 if styl == "wysiegnik" else 46) * h / 560
+    kol = tuple(int(255 * c) for c in barwa)
+    st.put(J.glow(), kx, ky, p + 0.002, w=300 * h / 560, anchor=(0.5, 0.5), mode="add", alpha=0.34 * swieci, shadow=None, tint=barwa)
+    st.put(KL.spr(f"snop {kol}", KL.snop(300, 520, kol)), kx, ky + 4, p + 0.001, h=plama_y - ky, anchor=(0.5, 0.0),
+           mode="add", alpha=0.3 * swieci, shadow=None)
+    st.put(KL.spr(f"plama {kol}", KL.plama(460, 90, kol)), kx, plama_y, P.wzgorza - 0.002, w=460 * h / 560, anchor=(0.5, 0.5),
+           mode="add", alpha=0.35 * swieci, shadow=None)
+
+
+def przechodnie(st, t, ludzie, y=606, p=None):
+    """Sylwetki tła idące chodnikiem przed fasadą: [(x0, prędkość px/s, wysokość, barwa, rodzaj, ziarno)] — x(t) = x0 + v·t,
+    krok podskakuje; poza kadrem (±200 px) nie kładzie się nic."""
+    p = P_SC + 0.008 if p is None else p
+    for i, (x0, v, h, kol, rodzaj, sd) in enumerate(ludzie):
+        x = x0 + v * t
+        if x < -260 or x > 1540:
+            continue
+        hop = 3 * abs(math.sin(t * 8.5 + i)) if v else 0.0
+        spr = KL.spr(f"przechodzień {sd}", KL.sylwetka(int(h), kol, rodzaj, seed=sd))
+        st.put(spr, x, y - hop, p, h=h, anchor=(0.5, 1.0), shadow=None, sx=-1.0 if v < 0 else 1.0)
+
+
+def pierwszy_plan(st, rodzaj, x, y=720, w=520, h=150, kolor=(34, 46, 40), seed=263, anchor=(0.5, 1.0)):
+    """Ciemna rzecz tuż przed kamerą (krzaki w rogu, gałąź z góry, barierka): głębia planu ogólnego."""
+    st.put(KL.spr(f"pierwszy plan {rodzaj} {seed}", KL.pierwszy_plan(rodzaj, w, h, kolor, seed=seed)), x, y, P.rampa + 0.01, w=w,
+           anchor=anchor, shadow=None)

@@ -4,7 +4,7 @@
 Paleta: morski błękit ścian, żółć cenówek, beż kafli. Z lewej witryna na ulicę i dwa regały z pudełkami (na drugim
 karty graficzne: NV1 w 1995, RIVA 128 w 1997), z prawej lada z kasą; nad ladą licznik sprzedaży (1997).
 Sprzedawca stoi za ladą; klientem jest ten sam gracz, który w 1999 dostanie GeForce 256 (gracz99).
-Ujęcia: nv1_polki, riva_premiera (Akt I).
+Ujęcia: nv1_polki (Akt I); premiera RIVA 128 — przed sklepem (sklep_zewn97).
 """
 import math
 
@@ -209,75 +209,3 @@ def s_nv1_polki(st, w, t, T):
         if q < 1:
             W.rzecz(st, t, "moneta", moneta(), x, y, 22, p_l + 0.004, anchor=(0.5, 0.5), sx=0.3 + 0.7 * abs(math.cos(t * 9)))
     W.swiatlo(st, w, t, extra=(1.0, 1.02, 1.02))
-
-
-def s_riva_premiera(st, w, t, T):
-    """PP, najazd: SIERPIEŃ 1997; od pierwszej klatki sprzedawca wyjmuje RIVA 128 spod lady (kamera idzie za nią
-    w górę), a licznik nad ladą bije; potem stawia kartę na ladzie; na „shipped” gracz zabiera pudełka RIVA z regału,
-    regał pustoszeje; na „million sold” licznik nad ladą przeskakuje na 1,000,000 SOLD."""
-    t_aug, t_riva, t_ship, t_mln = (sl("riva_premiera", s) for s in ("august", "riva", "shipped", "million"))
-    A.kadr(st, t, T, "PP", na=(720, 420), ruch_="dojazd", seed=62, wejscie=(0, 45, 0.9))
-    if t < t_mln:
-        n = int(998000 + 1999 * min(1.0, t / t_mln) ** 1.5)
-        licz = f"{n:,} SOLD"
-    else:
-        licz = "1,000,000 SOLD"
-    scena(st, w, t, 1997, licz)
-    if t >= t_mln:
-        st.put(W.J.glow(), 1000, 228, W.P_DEKO + 0.006, w=520, anchor=(0.5, 0.5), mode="add", alpha=0.6 * A.puls(t, t_mln, 0.1, 0.5, 1.2) + 0.15,
-               shadow=None, tint=(1.0, 0.85, 0.4))
-    for i in range(4):
-        polka_pudelek(st, t, 0, i, None)
-    # regał 2: RIVA 128 — gracz bierze dwa z półki 2, reszta znika (wykupiona) po „million”
-    biore = (t_ship + 0.1, t_ship + 0.55)
-    znik = {0: [t_mln + 0.3 + 0.12 * j for j in range(4)], 1: [biore[0], biore[1], t_mln + 0.8, t_mln + 0.92],
-            2: [t_mln + 1.1 + 0.12 * j for j in range(4)]}
-    for i in range(3):
-        polka_pudelek(st, t, 1, i, RIVA, znika=znik[i])
-    polka_pudelek(st, t, 1, 3, None)
-    u = K.uk(st, t)
-    for i in range(3):  # puf w miejscu znikającego pudełka
-        for j, tz in enumerate(znik[i]):
-            if i == 1 and j < 2:
-                continue
-            if tz <= t < tz + 0.3:
-                x, y = u.powierzchnia("regał 2", f"polka{i + 1}", 0.16 + 0.68 * j / 3)
-                st.put(W.J.glow(), x, y - 30, W.P.wzgorza + 0.01, w=70, anchor=(0.5, 0.5), mode="add", alpha=0.7 * (1 - (t - tz) / 0.3),
-                       shadow=None, tint=(0.5, 1.0, 0.5))
-    # sprzedawca stawia kartę na ladzie
-    kx, ky = u.powierzchnia("lada", "blat", FU_KARTA)
-    t_staw = t_riva
-    if t < t_staw + 0.15:  # trzyma kartę nad ladą od początku i opuszcza ją na „RIVA”
-        q = A.gladko(A.okno(t, t_staw - 0.5, t_staw))
-        wyj = 1 - A.ruch(A.okno(t, -0.15, 0.55), 0.0, 0.08)  # wyjmuje spod lady
-        reka = lambda szk, q=q, wyj=wyj: (kx + 30 + 20 * wyj, ky - 30 - 26 * (1 - q) + 70 * wyj)
-    else:
-        reka = A.siega((kx + 30, ky - 30), t, t_staw - 1.0, t_staw - 0.99, t_staw + 0.15, t_staw + 0.5, kat0=10)
-    sp = sprzedawca(st, t, 905, przod=reka,
-                    mina=[(0.0, "neutral"), (t_mln, "radosc")], kiwa=6 * A.puls(t, t_mln + 0.2, 0.1, 0.1, 0.2))
-    if t < t_staw and sp is not None:
-        W.w_dloni(st, t, "RIVA 128", karta_riva(), sp, (0.85, 0.4), 46)
-    else:
-        W.na_meblu(st, t, "RIVA 128", karta_riva(), "lada", FU_KARTA, 46)
-        st.put(W.J.glow(), kx, ky - 24, u.obiekty["lada"]["p"] + 0.004, w=120, anchor=(0.5, 0.5), mode="add",
-               alpha=0.35 * A.puls(t, t_staw, 0.1, 0.3, 0.6), shadow=None, tint=(0.5, 1.0, 0.5))
-    # gracz: wchodzi z lewej do regału, bierze dwa pudełka i niesie je przed sobą
-    ch = A.chod(t, (t_riva - 0.2, -140), (t_ship - 0.3, 520), krok=8, pochyl=3)
-    cele = [u.powierzchnia("regał 2", "polka2", 0.16 + 0.68 * j / 3) for j in range(2)]
-    if t < biore[0] + 0.05:
-        przod = A.siega((cele[0][0], cele[0][1] - 32), t, biore[0] - 0.35, biore[0], kat0=10)
-    elif t < biore[1] + 0.05:
-        q = A.gladko(A.okno(t, biore[0] + 0.05, biore[1]))
-        a, b = (cele[0][0], cele[0][1] - 32), (cele[1][0], cele[1][1] - 32)
-        przod = lambda szk, q=q: (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
-    else:
-        q = A.gladko(A.okno(t, biore[1] + 0.05, biore[1] + 0.4))
-        b = (cele[1][0], cele[1][1] - 32)
-        przod = lambda szk, q=q: (b[0] + (A.niesie(szk, 0.48, "przod", 30)[0] - b[0]) * q, b[1] + (A.niesie(szk, 0.48, "przod", 30)[1] - b[1]) * q)
-    gr = gracz(st, t, przod=przod, tyl=8 + 50 * A.okno(t, biore[1], biore[1] + 0.3), mina=[(0.0, "neutral"), (t_ship, "radosc")], **ch)
-    if gr is not None and t >= biore[0]:
-        g = W.w_dloni(st, t, "RIVA w rękach", pudelko(*RIVA, seed=628), gr, (0.5, 0.75), 40)
-        if t >= biore[1]:  # drugie pudełko leży na pierwszym
-            W.rzecz(st, t, "RIVA w rękach 2", pudelko(*RIVA, seed=629), g[0] + 3, g[1] - 40 * 0.75, 40, gr["p"] + 0.0025, rot=-4)
-    W.zawieszka_czas(st, t, "AUGUST 1997", t0=t_aug - 0.2, trwanie=2.6, x=680, y=150)
-    W.swiatlo(st, w, t, extra=(1.04, 1.02, 0.98))

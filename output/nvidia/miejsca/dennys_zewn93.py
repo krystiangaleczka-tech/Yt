@@ -10,6 +10,7 @@ import wspolne as W
 from wspolne import A, KL, sl
 
 MIEJSCE = "dennys_zewn93"
+PLENER = True  # plener (reguła różnorodności: kontrola_scenografii.py)
 FX0, FY0, FW, FH = 280, 120, 1500, 480  # fasada w kadrze: od x 280, dach od y 120, ściana do ziemi (y 600)
 OKNA = [(720, 300, 900, 500), (930, 300, 1110, 500), (1140, 300, 1320, 500)]
 DRZWI = (520, 380, 616, 600)

@@ -11,7 +11,7 @@ import wspolne as W
 from wspolne import A, K, KL, sl
 
 MIEJSCE = "biuro96_zewn"
-PLENER = True
+PLENER = True  # plener (reguła różnorodności: kontrola_scenografii.py)
 FX0, FY0, FW, FH = 90, 140, 1100, 464  # fasada: x 90…1190, dach od y 140, ściana do ziemi (y 604)
 DACH = 26
 KOLUMNY = (170, 334, 498, 662, 826, 990)  # lewe krawędzie okien (szer. 120)
