@@ -11,8 +11,11 @@
    - plan ogólny (PO) — co najmniej 10 %;
    - zbliżenie i detal razem — co najmniej 20 %.
 3. Palety sąsiednich miejsc: na cięciu między dwoma różnymi miejscami średnia barwa środkowych klatek (Lab) różni się
-   o ΔE ≥ PALETA_MIN — inaczej widz nie czuje zmiany miejsca. Pomiar z klatek szkicu, pamiętany w
-   build/palety.json (liczony od nowa, gdy zmieni się plik miejsca albo opis ujęcia); --bez-palet pomija pomiar.
+   o ΔE ≥ PALETA_MIN (błąd), a poniżej PALETA_UWAGA — uwaga do obejrzenia (widz może nie poczuć zmiany miejsca).
+   Kalibracja na filmie o Buffetcie: 32 cięcia między dekoracjami, ΔE najmniej 4,5, dziesiąte od dołu 10,8,
+   mediana 14,8 — średnia barwa słabo rozróżnia miejsca, więc twardy próg jest niski. Pomiar z klatek szkicu,
+   pamiętany w build/palety.json (liczony od nowa, gdy zmieni się plik miejsca albo opis ujęcia); --bez-palet
+   pomija pomiar.
 
 Kod wyjścia 1, gdy którakolwiek reguła nie jest spełniona.
 """
@@ -31,7 +34,8 @@ PLENER_MIN = 0.15
 PP_PS_MAX = 0.55
 PO_MIN = 0.10
 Z_D_MIN = 0.20
-PALETA_MIN = 8.0  # ΔE76 średnich barw na cięciu między miejscami (kalibracja: film o Buffetcie)
+PALETA_MIN = 4.0  # ΔE76 średnich barw na cięciu między miejscami: błąd (Buffett: najmniej 4,5)
+PALETA_UWAGA = 8.0  # poniżej — uwaga do obejrzenia (Buffett: 4 z 32 cięć)
 
 
 def miejsca():
@@ -147,9 +151,9 @@ def main():
                 ciecia.append((de, k1, k2, m1, m2))
         zbyt = [c for c in ciecia if c[0] < PALETA_MIN]
         print(f"\npalety: {len(ciecia)} cięć między miejscami, ΔE najmniej {min(ciecia)[0]:.1f}, mediana "
-              f"{sorted(c[0] for c in ciecia)[len(ciecia) // 2]:.1f} (wymóg ≥ {PALETA_MIN:.0f})")
-        for de, k1, k2, m1, m2 in sorted(zbyt):
-            print(f"  BŁĄD {k1} ({m1}) → {k2} ({m2}): ΔE {de:.1f} — za podobne barwy sąsiednich miejsc")
+              f"{sorted(c[0] for c in ciecia)[len(ciecia) // 2]:.1f} (błąd < {PALETA_MIN:.0f}, uwaga < {PALETA_UWAGA:.0f})")
+        for de, k1, k2, m1, m2 in sorted(c for c in ciecia if c[0] < PALETA_UWAGA):
+            print(f"  {'BŁĄD' if de < PALETA_MIN else 'uwaga'} {k1} ({m1}) → {k2} ({m2}): ΔE {de:.1f} — podobne barwy sąsiednich miejsc")
         zle_wszystko += [f"{k1}→{k2}" for _, k1, k2, _, _ in zbyt]
     print("\nwynik:", "OK" if not zle_wszystko else f"{len(zle_wszystko)} niespełnionych")
     sys.exit(1 if zle_wszystko else 0)

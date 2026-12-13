@@ -2,7 +2,7 @@
 
 Paleta: indygo tapety w kratkę, musztarda koca, zieleń diod i czerwony żar komputera. Okno ze śniegiem, kaloryfer,
 łóżko z lewej, biurko z otwartym PC z prawej; na ścianie termometr i licznik prądu. Ujęcia: hak_sypialnia (prolog),
-alex_zakup i alex_prad (Akt IV). AlexNet trenowano na dwóch GTX 580 w pokoju w domu rodziców (Hinton: „we paid for
+alex_zakup (Akt IV); alex_prad przeniesione przed dom (toronto12_zewn). AlexNet trenowano na dwóch GTX 580 w pokoju w domu rodziców (Hinton: „we paid for
 the GPUs, his parents paid for the electricity”).
 """
 import math
@@ -182,21 +182,3 @@ def s_alex_zakup(st, w, t, T):
     if karta_w_dloni is not None and szk is not None:
         W.w_dloni(st, t, "karta w dłoni", W.karta_gpu(napis="GTX 580"), szk, (0.5, 0.5), (PC["w"] - 24) * pc.k * 74 / 240, rot=0)
     W.swiatlo(st, w, t, extra=(0.95, 0.96, 1.04))
-
-
-def s_alex_prad(st, w, t, T):
-    """PŚ: PC grzeje, licznik wiruje; kamera od pierwszej klatki sunie w prawo, ku drzwiom, przez które wchodzi tata z rachunkiem; na „parents paid” rozkłada HYDRO BILL, na
-    „electricity” robi wielkie oczy, licznik przyspiesza, kamera podskakuje."""
-    t_wej, t_bill, t_el = sl("alex_prad", "we") - 0.2, sl("alex_prad", "parents"), sl("alex_prad", "electricity")
-    A.kadr(st, t, T, "PS", na=(1000, 450), ruch_="dojazd", seed=14, wstrzas=[(t_el, 6)], wejscie=(-100, 0, 1.0))
-    m = scena(st, w, t, karty=2, zar=0.6, obroty=3.0, licznik_obr=0.6 + 2.4 * A.gladko(A.okno(t, t_el, t_el + 0.6)), temp=0.7)
-    K.lalka(st, t, "alex", "alex", 1030, flip=-1, przod=8, tyl=8, kiwa=-4 * A.puls(t, t_el + 0.2, 0.2, 0.6, 0.4),
-            mina=[(0.0, "neutral"), (t_el + 0.3, "radosc")])
-    tor = ((t_wej, 1500), (t_wej + 1.1, 1200))
-    rozklada = A.ruch(A.okno(t, t_bill - 0.3, t_bill + 0.1))
-    szk = K.lalka(st, t, "tata", "tata", flip=-1, przod=30 + 45 * rozklada, tyl=8,
-                  mina=[(0.0, "neutral"), (t_el, "zdziwienie")], **A.chod(t, *tor))
-    if szk is not None:
-        img = rachunek() if t >= t_bill - 0.1 else W.koperta(napis="HYDRO")
-        W.w_dloni(st, t, "rachunek", img, szk, (0.5, 0.85 if t >= t_bill - 0.1 else 0.6), 60 + 30 * rozklada, rot=-8)
-    W.swiatlo(st, w, t, extra=(1.0, 0.95, 0.98))
