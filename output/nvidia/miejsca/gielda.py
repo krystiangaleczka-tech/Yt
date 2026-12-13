@@ -218,10 +218,11 @@ def swiadectwo(seed=997):
 
 def _scena_2024(st, t, cap):
     x0, y0, x1, y1 = TABLICA
-    W.deko(st, "ekran LED", ekran_led(), (x0 + x1) / 2, y0, w=x1 - x0)
+    W.deko(st, "ekran LED", ekran_led(), (x0 + x1) / 2, y0, w=x1 - x0, oprocz=("plansza MARKET CAP",))  # plansza celowo zastępuje NVDA
     if cap > 0:
-        st.put(KL.spr("MARKET CAP", napis_cap()), (x0 + x1) / 2, (y0 + y1) / 2, W.P_DEKO + 0.003, w=540, anchor=(0.5, 0.5), shadow=None,
-               alpha=cap)
+        with K.uk(st, t).obiekt("plansza MARKET CAP", "dekoracja", p=W.P_DEKO + 0.003):
+            st.put(KL.spr("MARKET CAP", napis_cap()), (x0 + x1) / 2, (y0 + y1) / 2, W.P_DEKO + 0.003, w=540, anchor=(0.5, 0.5), shadow=None,
+                   alpha=cap)
         st.put(W.J.glow(), (x0 + x1) / 2, (y0 + y1) / 2, W.P_DEKO + 0.004, w=760, anchor=(0.5, 0.5), mode="add", alpha=0.35 * cap, shadow=None,
                tint=(0.5, 1.0, 0.55))
     off = int(t * 60 / 4) * 4 % 480

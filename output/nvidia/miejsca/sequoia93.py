@@ -86,7 +86,7 @@ def scena(st, w, t, dzwoni=0.0):
     W.okno(st, OKNO, KL.okno(320, 270, KL.sh(MAHON, 0.9), szpr=(2, 2)), KL.widok(560, 460, "deby", "dzien", seed=31))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "parkiet", (160, 112, 70), seed=33))
-    W.deko(st, "tablica SEQUOIA CAPITAL", tablica_firmy(), X_VAL - 20, 150, h=96)
+    W.deko(st, "tablica SEQUOIA CAPITAL", tablica_firmy(), X_VAL - 20, 232, h=84)  # nisko: cała w PB i w Z
     W.deko(st, "obraz", KL.rama(150, 110, MOSIADZ, motyw="pejzaz", seed=35), 160, 170, h=100)
     W.mebel(st, t, "regał", "sq_regal", KL.regal(300, 500, MAHON, polki=4, seed=37), 1230, 470, rzad="przy_scianie")
     W.lampa(st, t, 760, KL.lampa("klosz", MOSIADZ), h=110, y=-30, seed=790, alpha=0.18, w_swiatla=520)
@@ -249,7 +249,7 @@ def s_valentine_grozba(st, w, t, T):
     go po blacie do Jensena; Jensen sięga po niego, na „warned” palec w górę —
     ręka Jensena cofa się; LOSE MY MONEY… / …I'LL KILL YOU; Jensen przełyka ślinę."""
     t_back, t_warn, t_lose, t_kill = (sl("valentine_grozba", s) for s in ("backed", "warned", "lose", "kill"))
-    A.kadr(st, t, T, "Z", na=(740, 470), ruch_="dojazd", seed=43, wstrzas=[(t_kill + 0.05, 5)], wejscie=(45, 0, 0.9))
+    A.kadr(st, t, T, "Z", na=(740, 452), ruch_="dojazd", seed=43, wstrzas=[(t_kill + 0.05, 5)], wejscie=(45, 0, 0.9))
     scena(st, w, t)
     sluchawka(st, t, None, False)
     kartki_na_podlodze(st, t)

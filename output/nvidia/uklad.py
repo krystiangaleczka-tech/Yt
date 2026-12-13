@@ -75,6 +75,15 @@ POWIERZCHNIE = {"blat_diner": {"blat": (0, 420, 17)}, "biurko_mahon": {"blat": (
 # rekwizyt z kwestii cały w kadrze z marginesem 32 px; twarz = prostokąt głowy + 12 px bez napisów i rzeczy z bliższego planu
 STREFA_TEKSTU = (64, 48, 1280 - 64, 576)
 MARGINES_REKWIZYTU = 32
+# napis na dekoracji (szyld, tablica, plakat): ucięty krawędzią kadru, kiedy stoi; zasłonięty dłużej niż chwilę
+NAPIS_MIN_WYS = 12  # px kadru 1280 × 720 — niższego napisu widz i tak nie przeczyta (etykiety kart na regale)
+NAPIS_UCIETY = 0.05  # ułamek prostokąta napisu poza kadrem (brzeg litery to jeszcze nie ucięty napis)
+NAPIS_ZASLONA = 0.03  # ułamek prostokąta napisu pod bliższym planem
+NAPIS_RUCH = 0.6  # px kadru na klatkę: szybciej — napis wjeżdża z kamerą (rzecz w ruchu może wejść i wyjść)
+NAPIS_CHWILA = 1.0  # s: tyle wolno zasłaniać napis (postać przechodzi przed szyldem)
+NAPIS_ROZMYCIE = 2.5  # px kadru: napis bardziej rozmyty (poza ostrością planu) i mocniej niż 1/10 swojej wysokości
+#                       nie jest do czytania — tło zbliżenia; tego nie sprawdza się jak szyldu
+_NAPIS_STAN = {}  # opis → (t, środek prostokąta, początek zasłony) z poprzedniej sprawdzonej klatki
 MARGINES_TWARZY = 12
 GLOWA_UV = (104, 200, 52, 196)  # prostokąt twarzy i włosów na arkuszu korpusu (u od, u do, v od, v do)
 
@@ -404,6 +413,14 @@ class Uklad:
         """Napis na tabliczce, zawieszce albo kartce przed sceną (nie napis na dekoracji). Gotowy (stoi na miejscu) —
         kontrola „tekst w strefie”; w trakcie zjazdu i odjazdu tylko znak (wjeżdża zza kadru)."""
         return self.obiekt(nazwa, "tekst" if gotowy else "znak", p=p)
+
+    def napis(self, nazwa, obszar, tekst="", oprocz=()):
+        """Napis na dekoracji albo rzeczy, który widz ma przeczytać (szyld, tablica, plakat): obszar (u0, v0, u1, v1)
+        w ułamkach wycinka obiektu. Kontrola w każdej klatce: kiedy napis stoi, nie jest ucięty krawędzią kadru,
+        i nic z bliższego planu (postać, rzecz, tabliczka, podpis) nie zasłania go dłużej niż chwilę (Wytyczne 1.36).
+        oprocz — obiekty, które zasłaniają go celowo (dłoń, która pisze)."""
+        opis = f"{nazwa}: napis „{tekst}” cały i odsłonięty" if tekst else f"{nazwa}: napis cały i odsłonięty"
+        self.kontrole.append(("napis", opis, (nazwa, tuple(obszar), tuple(oprocz))))
 
     def w_kadrze(self, nazwa, opis=None):
         """Rekwizyt, o którym mówi lektor: w tej klatce cały w kadrze z marginesem 32 px (wołać w oknie jego słowa)."""
@@ -802,6 +819,15 @@ def kontrola(st):
             okno = idb[y0:y1, x0:x1]
             v = float(np.isin(okno, zaslony).mean()) if zaslony else 0.0
             wyn.append((opis, v <= 0.005, f"{v:.1%} zasłonięte"))
+        elif rodzaj == "napis":
+            n, (u0, v0, u1, v1), oprocz = d
+            prost = _prost_napisu(st, u, n, (u0, v0, u1, v1))
+            if prost is None:
+                pomin(opis, "obiektu nie ma na scenie")
+                continue
+            wyn_n = _napis(st, u, n, prost, oprocz, idb, kod, W_, H_, opis, pomin)
+            if wyn_n is not None:
+                wyn.append(wyn_n)
     # napisy przed sceną w strefie bezpiecznej (bez kontroli dopisywanej w ujęciu: każdy obiekt rodzaju „tekst”)
     q = papier.Q
     for n, dd in u.obiekty.items():
@@ -817,6 +843,80 @@ def kontrola(st):
         v = max(a0 - xs.min() / q, b0 - ys.min() / q, (xs.max() + 1) / q - a1, (ys.max() + 1) / q - b1, 0.0)
         wyn.append((opis, v <= 1.0, f"{v:.0f} px poza strefą" if v > 1.0 else "w strefie"))
     return wyn, idb, pelne, kod, widac
+
+
+def _prost_napisu(st, u, nazwa, obszar):
+    """Prostokąt napisu (ułamki wycinka) w pikselach kadru — bez przycięcia do kadru. Bierze największy wycinek
+    obiektu (dekoracja to zwykle jeden arkusz)."""
+    best = None
+    for kind, p, z, i, it in st.items:
+        if kind != "spr" or u.wl.get(i) != nazwa:
+            continue
+        sp = it["spr"]
+        pole = sp.w * sp.h * it["k"] ** 2
+        if best is None or pole > best[0]:
+            best = (pole, p, it)
+    if best is None:
+        return None
+    _, p, it = best
+    blur = it.get("blur")
+    if blur is None:
+        blur = min(5.0, st.dof * abs(math.log(p / st.focus)) * (st.cam.L ** 0.5))
+    sp, ax, ay = it["spr"], it["anchor"][0], it["anchor"][1]
+    geo = Geo(it["x"], it["y"], it["k"], (ax * sp.w, ay * sp.h), it["rot"], it["sx"], p, it["sy"])
+    u0, v0, u1, v1 = obszar
+    pts = [_ekran(st, *geo(uu * sp.w, vv * sp.h), p) for uu in (u0, u1) for vv in (v0, v1)]
+    return (min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts), p, blur)
+
+
+def _napis(st, u, nazwa, prost, oprocz, idb, kod, W_, H_, opis, pomin):
+    """Kontrola napisu na dekoracji: ucięty krawędzią (gdy stoi) i zasłonięty bliższym planem (dłużej niż chwilę)."""
+    q = papier.Q
+    x0, y0, x1, y1, p, blur = prost
+    pole = max(1e-6, (x1 - x0) * (y1 - y0))
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    poprz = _NAPIS_STAN.get(opis)
+    if poprz is not None and not (0 < u.t - poprz[0] <= 0.25):
+        poprz = None
+    ruch = None if poprz is None else math.hypot(cx - poprz[1][0], cy - poprz[1][1]) / q / max(1e-6, (u.t - poprz[0]) * 24)
+    if (y1 - y0) / q < NAPIS_MIN_WYS:
+        _NAPIS_STAN[opis] = (u.t, (cx, cy), None)
+        pomin(opis, f"napis niższy niż {NAPIS_MIN_WYS} px (nie do czytania)")
+        return None
+    if blur >= NAPIS_ROZMYCIE and blur >= 0.1 * (y1 - y0) / q:
+        _NAPIS_STAN[opis] = (u.t, (cx, cy), None)
+        pomin(opis, "napis rozmyty poza ostrością (tło, nie do czytania)")
+        return None
+    ix0, iy0, ix1, iy1 = max(0.0, x0), max(0.0, y0), min(float(W_), x1), min(float(H_), y1)
+    w_kadrze = max(0.0, ix1 - ix0) * max(0.0, iy1 - iy0) / pole
+    if w_kadrze <= 0.001:
+        _NAPIS_STAN[opis] = (u.t, (cx, cy), None)
+        pomin(opis, "napisu nie ma w kadrze")
+        return None
+    zaslony = [kod[o] for o, dd in u.obiekty.items() if o in kod and o != nazwa and o not in oprocz
+               and dd.get("p", -1.0) > p + 0.001] + [-2]  # −2: wycinek bez właściciela położony po napisie — też zasłania
+    okno = idb[int(iy0):int(math.ceil(iy1)), int(ix0):int(math.ceil(ix1))]
+    zasl = float(np.isin(okno, zaslony).mean()) if zaslony and okno.size else 0.0
+    zacz = None
+    if zasl > NAPIS_ZASLONA:
+        zacz = poprz[2] if poprz is not None and poprz[2] is not None else u.t
+    _NAPIS_STAN[opis] = (u.t, (cx, cy), zacz)
+    if 1 - w_kadrze > NAPIS_UCIETY:
+        if ruch is None:
+            pomin(opis, "pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża")
+            return None
+        if ruch > NAPIS_RUCH:
+            pomin(opis, "napis w ruchu (wjeżdża albo wyjeżdża z kamerą)")
+            return None
+        return (opis, False, f"ucięty krawędzią kadru: {1 - w_kadrze:.0%} poza kadrem")
+    if zacz is not None:
+        if u.t - zacz < NAPIS_CHWILA:
+            pomin(opis, f"zasłonięty chwilowo (krócej niż {NAPIS_CHWILA} s)")
+            return None
+        kto = sorted({o for o, i in kod.items() if i in set(np.unique(okno)) and i in zaslony}
+                     | ({"wycinek bez nazwy w układzie"} if (okno == -2).any() else set()))
+        return (opis, False, f"zasłonięty w {zasl:.0%} od {zacz:.2f} s ({', '.join(kto)})")
+    return (opis, True, f"cały, zasłonięty {zasl:.0%}")
 
 
 def zlicz(rap, st, wyn, c):
@@ -841,9 +941,11 @@ def raport_md(rap, tytul):
     bledy, nigdy = 0, []
     wiersze = []
     for opis, (nz, nk, npom, gdzie, powody) in rap.items():
-        if nk == 0:
+        # napis na dekoracji, którego w tym ujęciu nie da się czytać (za mały, rozmyty, poza kadrem) — nie ma czego sprawdzać
+        bez_czytania = opis.endswith("cały i odsłonięty")  # każdy powód pominięcia napisu wynika z kadru, nie z rigu
+        if nk == 0 and not bez_czytania:
             nigdy.append(opis)
-        bledy += nz + (nk == 0)
+        bledy += nz + (nk == 0 and not bez_czytania)
         pom = "; ".join(f"{p_} ({n_})" for p_, n_ in powody.items())
         wiersze.append(f"| {opis} | {nz} / {nk} | {npom}{' — ' + pom if pom else ''} | {'; '.join(gdzie[:3])} |\n")
     out = f"# {tytul} — błędów: {bledy}\n\n"

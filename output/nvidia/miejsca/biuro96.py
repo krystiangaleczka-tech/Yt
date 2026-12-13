@@ -219,7 +219,7 @@ def s_riva_przychod(st, w, t, T):
     kręci się szybko, taśma wystrzeliwuje długim zwojem z $87M, zielone iskry."""
     t_five, t_87 = sl("riva_przychod", "five"), sl("riva_przychod", "eighty")
     u_b = 1
-    scena(st, w, t)
+    scena(st, w, t, prototyp=False, schemat_pod=True)  # od ikos_wyscig: PROTOTYPE zerwany, schemat pod FACTORY
     u = K.uk(st, t)
     sx, sy = u.powierzchnia(f"biurko {u_b}", "blat", 0.42)
     A.kadr(st, t, T, "D", na=(sx + 40, sy - 70), do=(sx + 30, sy - 110), ruch_="panorama", od=t_87 - 0.2, przez=1.2, seed=73,
@@ -266,7 +266,7 @@ def s_riva_zegar(st, w, t, T):
     A.kadr(st, t, T, "Z", na=(480, 410), ruch_="odjazd", seed=74, wejscie=(0, 70, 1.0))
     t_zdj, t_wiesza = t_30 - 0.5, t_30 + 0.1
     zy = ZEGAR_Y_NISKO + (ZEGAR_Y_WYSOKO - ZEGAR_Y_NISKO) * A.gladko(A.okno(t, t_zdj, t_wiesza))  # Jensen przesuwa go po ścianie w górę
-    scena(st, w, t, zegar_y=zy, monitory=())
+    scena(st, w, t, zegar_y=zy, monitory=(), prototyp=False, schemat_pod=True)  # jak po ikos_wyscig
     tab_dol = lambda y, dx=0: (ZEGAR_X + dx, y + ZEGAR_D * 1.42 - 10)  # chwyt: dół tabliczki 30 DAYS (dx — bok)
     # pracownik z prawej chwyta zegar za prawy bok; zatrzymany puszcza i cofa się
     cel_w = tab_dol(ZEGAR_Y_NISKO, 38)

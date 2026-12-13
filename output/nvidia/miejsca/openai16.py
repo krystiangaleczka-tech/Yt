@@ -17,7 +17,7 @@ DRZWI = (40, 236, 200, 566)
 OKNO = (250, 96, 610, 440)
 TABLICA = (680, 190, 910, 380)
 KOREK = (950, 196, 1150, 380)
-KARTA = (1050, 330)  # karta ALEXNET 15% na korku
+KARTA = (1012, 312)  # karta ALEXNET 15% na lewym skraju korka — w kadrze Z dedykacji, nie ucięta krawędzią
 STOL_X, STOL_H = 640, 125  # niski stół przed lalkami, blat y 583
 BLAT_Y = W.STOPY - STOL_H
 DGX_H = 84  # skrzynia z pokrywą: arkusz 240 × 100 → 202 × 84 w kadrze
@@ -104,7 +104,7 @@ def scena(st, w, t, otwarcie=0.0, karta_jar=0.0):
            w=x1 - x0)
     x0, y0, x1, y1 = KOREK
     W.deko(st, "tablica korkowa", KL.tablica(x1 - x0, y1 - y0, "korek", rama_kol=(120, 90, 60), seed=2223), (x0 + x1) / 2, y0, w=x1 - x0)
-    for i, (x, y, r) in enumerate(((990, 222, -4), (1100, 218, 3), (1000, 290, 2))):
+    for i, (x, y, r) in enumerate(((1010, 222, -4), (1100, 218, 3), (1095, 300, 2))):
         W.deko(st, f"kartka na korku {i}", KL.plakat(70, 56, (246, 244, 236), "", motyw="brak", seed=2225 + i), x, y, h=56,
                p=W.P_DEKO + 0.002, rot=r)
     W.deko(st, "karta ALEXNET", karta_alexnet(), KARTA[0], KARTA[1] - 25, h=50, p=W.P_DEKO + 0.003, rot=-3)
@@ -194,7 +194,7 @@ def s_dgx_ilya(st, w, t, T):
     pi = A.siega(cel, t, t_u0 - 0.35, t_u0, t_u1, t_u1 + 0.35, kat0=8, luk=0)
     K.lalka(st, t, "ilya", "ilya", flip=-1, przod=pi, tyl=8, mina=[(0.0, "neutral"), (t_il, "radosc")],
             kiwa=4 * A.puls(t, t_be, 0.1, 0.2, 0.2), **ch)
-    W.podpis(st, t, "ILYA SUTSKEVER", 900, 300, t0=t_il, trwanie=2.0)
+    W.podpis(st, t, "ILYA SUTSKEVER", 905, 432, t0=t_il, trwanie=2.0)  # pod tablicą, na wolnej cegle obok Ilyi
     W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.0, 0.96))
 
 
@@ -202,7 +202,7 @@ def s_dgx_podpis(st, w, t, T):
     """Z na pokrywie: Jensen pochyla się nad DGX-1 i czarnym markerem pisze dedykację TO THE FUTURE OF / COMPUTING
     & HUMANITY, na „computing” podpis Jensen, złote pasy skrzyni rozbłyskują; Ilya patrzy."""
     t_si, t_co = sl("dgx_podpis", "signed"), sl("dgx_podpis", "computing")
-    A.kadr(st, t, T, "Z", na=(650, 470), ruch_="dojazd", seed=115)
+    A.kadr(st, t, T, "Z", na=(700, 470), ruch_="dojazd", seed=115)  # oś w prawo: karta ALEXNET cała w kadrze do końca dojazdu
     scena(st, w, t, karta_jar=1.0)
     n1 = int(len(DEDYKACJA[0]) * A.okno(t, t_si, t_si + 1.0))
     n2 = int(len(DEDYKACJA[1]) * A.okno(t, t_si + 1.1, t_co - 0.1))

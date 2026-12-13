@@ -113,7 +113,7 @@ def scena(st, w, t, otwarcie=0.0, monitor=True):
     notatki = (("PV = nRT", 0.2, 0.16, 22, (230, 236, 226)), ("dx/dt = v", 0.62, 0.14, 20, (230, 236, 226)),
                ("E = mc²", 0.84, 0.32, 20, (230, 236, 226)), ("F = m·a", (WZOR[0] - x0) / (x1 - x0), (WZOR[1] - y0) / (y1 - y0), 54, (246, 246, 236)))
     W.deko(st, "tablica", KL.tablica(x1 - x0, y1 - y0, "zielona", rama_kol=(150, 112, 70), notatki=notatki, seed=1323), (x0 + x1) / 2, y0,
-           w=x1 - x0)
+           w=x1 - x0, oprocz=("maska PIXELS",))  # maska PIXELS zasłania wzór celowo (stanford_haki: „hiding physics”)
     W.deko(st, "proporczyk", KL.plakat(90, 150, KARDYNAL, "LAB", motyw="pasy", akcent=PIASKOWIEC, seed=1325), 830, 160, h=130, rot=-3)
     for x in (380, 900):
         W.lampa(st, t, x, KL.lampa("jarzeniowka", (214, 210, 200)), h=56, y=-10, seed=1327 + x, swiatlo_=(1.0, 0.97, 0.9), alpha=0.2, w_swiatla=640)

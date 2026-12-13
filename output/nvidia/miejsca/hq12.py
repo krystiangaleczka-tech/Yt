@@ -11,10 +11,12 @@ from wspolne import A, K, KL, P, sl
 
 MIEJSCE = "hq12"
 SZKLO = (60, 70, 380, 560)
-TABLICA = (430, 360, 790, 580)
+TABLICA = (430, 300, 790, 520)  # wyżej niż blat biurka: COMPANY nad biurkiem, nie za nim
 G_FX, G_FY, G_SZ = 0.37, 0.52, 40  # słowo GAMING na tablicy (środek jako ułamek, rozmiar)
-X_DALLY_JENSEN = 845  # Jensen po dopisaniu AI odchodzi na bok tablicy i tak stoi w dally_cytat (ciąg)
-AI_X = 668  # lewy brzeg dopisanego AI — tuż za skreślonym GAMING, na wysokości dłoni
+X_DALLY_JENSEN = 905  # Jensen po dopisaniu AI odchodzi na bok tablicy i tak stoi w dally_cytat (ciąg) — z boku, nie przed AI
+X_PISZE = 780  # Jensen dopisuje AI z prawej strony tablicy, zwrócony w lewo: nie zasłania napisów
+X_CZEKA = 330  # przed skreśleniem stoi z lewej, przy oknie, z wydrukiem — tablica cała w kadrze
+AI_X = 680  # lewy brzeg dopisanego AI — tuż za skreślonym GAMING, na wysokości dłoni
 CZERN = (38, 40, 46)
 SZMARAGD = (0.45, 1.0, 0.55)
 
@@ -81,7 +83,8 @@ def scena(st, w, t, regal_swieci=0.0):
     W.okno(st, SZKLO, KL.okno(320, 490, (70, 74, 80), szpr=(2, 1)), KL.widok(480, 720, "miasto", "noc", seed=21))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "beton", (70, 72, 78), seed=17))
-    W.deko(st, "tablica", tablica_gaming(), (TABLICA[0] + TABLICA[2]) / 2, TABLICA[1], h=TABLICA[3] - TABLICA[1])
+    W.deko(st, "tablica", tablica_gaming(), (TABLICA[0] + TABLICA[2]) / 2, TABLICA[1], h=TABLICA[3] - TABLICA[1],
+           oprocz=("skreślenie GAMING",))  # kreska przez GAMING jest celowa
     W.lampa(st, t, 980, KL.lampa("stozek", (40, 42, 46)), h=150, y=-30, seed=764, alpha=0.3, swiatlo_=(1.0, 0.92, 0.8))
     W.mebel(st, t, "regał kart", "hq12_regal", KL.regal(300, 520, (30, 32, 36), polki=4, ksiazki=None, seed=61), 1200, 500,
             rzad="przy_scianie")
@@ -112,7 +115,8 @@ def _tablica_ai(st, t, skr=1.0, pisze=1.0):
     """GAMING skreślone na czerwono, za nim AI zielonym markerem (od email_ai tablica tak zostaje)."""
     g_x0, g_x1, g_y = _gaming()
     if skr > 0:
-        st.line([(g_x0, g_y + 3), (g_x0 + (g_x1 - g_x0) * skr, g_y - 3)], W.P_DEKO + 0.003, width=5, color=(200, 40, 36), alpha=0.95)
+        with K.uk(st, t).obiekt("skreślenie GAMING", "dekoracja", p=W.P_DEKO + 0.003):
+            st.line([(g_x0, g_y + 3), (g_x0 + (g_x1 - g_x0) * skr, g_y - 3)], W.P_DEKO + 0.003, width=5, color=(200, 40, 36), alpha=0.95)
     if pisze > 0:
         W.deko(st, "napis AI", napis_markerem("A" if pisze < 0.5 else "AI", sz=52), AI_X, g_y, h=66, anchor=(0.0, 0.5), rim=0,
                cien=None)
@@ -137,15 +141,17 @@ def s_hak_pytanie(st, w, t, T):
     _stol_pamiatek(st, t)
     zerka = A.puls(t, t_no, 0.25, 0.7, 0.3)
     unosi = A.ruch(A.okno(t, -0.15, 0.6), 0.0, 0.08)
-    szk = K.lalka(st, t, "jensen", "jensen", 780, flip=1, przod=12 + 46 * unosi - 20 * zerka, tyl=8, kiwa=9 * zerka - 6 * (1 - unosi),
+    szk = K.lalka(st, t, "jensen", "jensen", 862, flip=1, przod=12 + 46 * unosi - 20 * zerka, tyl=8, kiwa=9 * zerka - 6 * (1 - unosi),
                   mina=[(0.0, "neutral"), (t_ready + 0.1, "zdziwienie")])
     W.w_dloni(st, t, "wydruk", W.wydruk_wynikow(), szk, (0.3, 0.8), 92, rot=-4)
     W.swiatlo(st, w, t, extra=(0.94, 1.0, 1.0))
 
 
 def s_email_ai(st, w, t, T):
-    """PP: od pierwszej klatki Jensen unosi wydruk (kamera wchodzi w ruchu w prawo, ku niemu), patrzy na niego na „saw that result”; na „bet” idzie wzdłuż tablicy i skreśla GAMING jednym pociągnięciem;
-    na „on AI” dopisuje za nim zielone AI, odchodzi na bok tablicy i uśmiecha się."""
+    """PP: od pierwszej klatki Jensen unosi wydruk (kamera wchodzi w ruchu w prawo, ku niemu), stoi z lewej przy oknie
+    i patrzy na niego na „saw that result”; na „bet” podchodzi i skreśla GAMING jednym pociągnięciem, przechodzi na prawy
+    bok tablicy; na „on AI” zwrócony w lewo dopisuje za GAMING zielone AI, odstępuje w prawo i uśmiecha się — napisy
+    zasłania tylko w chwili skreślania."""
     t_saw, t_bet, t_ai = sl("email_ai", "saw"), sl("email_ai", "bet"), sl("email_ai", "on")
     A.kadr(st, t, T, "PP", na=(640, 440), ruch_="dojazd", seed=18, wejscie=(-90, -25, 0.9))
     scena(st, w, t)
@@ -155,10 +161,10 @@ def s_email_ai(st, w, t, T):
     skr = A.gladko(A.okno(t, t_s0, t_s1))
     pisze = A.okno(t, t_ai, t_ai + 0.6)
     _tablica_ai(st, t, skr, pisze)
-    x_s0, x_s1, x_ai = g_x0 - 72, g_x1 - 72, AI_X - 46
-    ch = A.chod(t, (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.35, x_s1), (t_ai - 0.02, x_ai), (t_ai + 0.85, x_ai), (t_ai + 2.0, X_DALLY_JENSEN))
-    if t < t_s0 - 0.6:
-        ch = dict(x=x_s0, hop=0.0, lean=0.0)
+    x_s0, x_s1 = g_x0 - 72, g_x1 - 72
+    ch = A.chod(t, (t_s0 - 0.55, X_CZEKA), (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.08, X_PISZE), (t_ai + 1.0, X_PISZE),
+                (t_ai + 1.8, X_DALLY_JENSEN))
+    flip = A.zwrot(t, t_ai - 0.3, 1, -1, 0.22) if t < t_ai + 0.95 else A.zwrot(t, t_ai + 0.95, -1, 1, 0.22)
     unosi = A.ruch(A.okno(t, min(t_saw - 0.3, 0.0) - 0.1, min(t_saw - 0.3, 0.0) + 0.4)) * (1 - A.gladko(A.okno(t, t_bet - 0.6, t_bet - 0.3)))
     if t < t_ai - 0.1:
         pisak = (g_x0 + (g_x1 - g_x0) * skr, g_y + 3 - 6 * skr)
@@ -166,7 +172,7 @@ def s_email_ai(st, w, t, T):
     else:
         pisak = (AI_X + 6 + 40 * pisze, g_y + 6 * math.sin(t * 20))
         przod = A.siega(pisak, t, t_ai - 0.3, t_ai, t_ai + 0.7, t_ai + 1.0, kat0=8)
-    szk = K.lalka(st, t, "jensen", "jensen", flip=1, przod=przod, tyl=20 + 60 * unosi,
+    szk = K.lalka(st, t, "jensen", "jensen", flip=flip, przod=przod, tyl=20 + 60 * unosi,
                   mina=[(0.0, "neutral"), (t_ai + 0.7, "radosc")], **ch)
     W.w_dloni(st, t, "wydruk", W.wydruk_wynikow(), szk, (0.3, 0.8), 80, rot=-6, reka="tyl")
     if t >= t_ai:

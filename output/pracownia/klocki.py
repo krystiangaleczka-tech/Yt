@@ -18,13 +18,14 @@ Klocki zwracają obrazy PIL (RGBA); `spr(nazwa, obraz)` robi z nich wycinek siln
 import functools
 import hashlib
 import inspect
+import json
 import math
 import random
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, PngImagePlugin
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "pierwszy-cesarz"))
@@ -37,6 +38,7 @@ KAT = [HERE / "build" / "klocki"]
 PRZ = ["kl"]
 FONT = str(HERE.parents[1] / "pilot/fonts/Montserrat.ttf")
 _MEM, _SPR = {}, {}
+_NAPISY = []  # stos: dla klocka, który się właśnie rysuje — napisy [(x0, y0, x1, y1, tekst, (w, h) arkusza)]
 
 
 def ustaw(katalog, przedrostek):
@@ -179,7 +181,22 @@ def font(sz, waga=700):
 
 
 def napis(d, xy, txt, sz, kol, anchor="mm", waga=700):
-    d.text(xy, txt, font=font(sz, waga), fill=tuple(kol[:3]) + ((kol[3],) if len(kol) > 3 else (255,)), anchor=anchor)
+    """Napis na arkuszu. Jego prostokąt trafia do metadanych arkusza klocka (`napisy()`), żeby kontrola układu
+    sprawdziła, czy napis na dekoracji nie jest ucięty krawędzią kadru ani zasłonięty (Wytyczne 1.36)."""
+    f = font(sz, waga)
+    d.text(xy, txt, font=f, fill=tuple(kol[:3]) + ((kol[3],) if len(kol) > 3 else (255,)), anchor=anchor)
+    if _NAPISY and txt.strip():
+        x0, y0, x1, y1 = d.textbbox(xy, txt, font=f, anchor=anchor)
+        _NAPISY[-1].append((x0, y0, x1, y1, txt, tuple(d.im.size)))
+
+
+def napisy(im):
+    """Prostokąty napisów narysowanych w klocku (piksele arkusza): [(x0, y0, x1, y1, tekst)]. Tylko napisy rysowane
+    wprost na arkuszu tego rozmiaru — napis z kawałka wklejonego gdzie indziej nie ma tu pewnego położenia."""
+    try:
+        return [tuple(n[:5]) for n in json.loads(im.info.get("napisy", "[]")) if len(n) < 7 or tuple(n[5:7]) == im.size]
+    except (ValueError, TypeError):
+        return []
 
 
 # ---------- pamięć arkuszy ----------
@@ -200,11 +217,22 @@ def klocek(fn):
                 wynik = Image.open(sciezka).convert("RGBA")
             except Exception:
                 wynik = None
+            if wynik is not None and "napisy" not in wynik.info:  # arkusz sprzed zapisu napisów: narysować jeszcze raz
+                wynik = None
         if wynik is None:
-            wynik = fn(*a, **kw)
+            _NAPISY.append([])
+            try:
+                wynik = fn(*a, **kw)
+            finally:
+                zebrane = _NAPISY.pop()
+            zebrane = [list(n[:5]) + list(n[5]) for n in zebrane if n[5] == wynik.size]
+            zebrane += [list(n) + list(wynik.size) for n in napisy(wynik) if list(n) + list(wynik.size) not in zebrane]
+            wynik.info["napisy"] = json.dumps(zebrane)  # + napisy klocka wewnętrznego, gdy zwrócony arkusz ma jego rozmiar
+            meta = PngImagePlugin.PngInfo()
+            meta.add_text("napisy", wynik.info["napisy"])
             KAT[0].mkdir(parents=True, exist_ok=True)
             tmp = sciezka.with_suffix(f".{random.randint(0, 10 ** 9)}.tmp.png")
-            wynik.save(tmp)
+            wynik.save(tmp, pnginfo=meta)
             tmp.replace(sciezka)
         _MEM[klucz] = wynik
         return wynik
@@ -1122,4 +1150,287 @@ def auto(w=420, h=170, kolor=(150, 40, 40), szyba=(120, 150, 170), styl="sedan",
     parts += [(E(w * 0.2, h * 0.78, h * 0.2, h * 0.2), (28, 26, 28), dict(edge=1)), (E(w * 0.2, h * 0.78, h * 0.09, h * 0.09), (170, 170, 176)),
               (E(w * 0.8, h * 0.78, h * 0.2, h * 0.2), (28, 26, 28), dict(edge=1)), (E(w * 0.8, h * 0.78, h * 0.09, h * 0.09), (170, 170, 176)),
               (R(w - 14, h * 0.44, w, h * 0.54), (250, 230, 150) if swiatla else (230, 230, 220)), (R(0, h * 0.44, 12, h * 0.54), (200, 40, 40))]
+    return sklej(w, h, parts, seed)
+
+
+# =====================================================================================================================
+# PLENER, ŚWIATŁO I PIERWSZY PLAN (Podręcznik → „Szybka pracownia”: miejsca to nie tylko pokoje — Buffett ok. 22 %
+# ujęć w plenerze, pilot NVIDIA 5 %; z samych wnętrz wychodzi szablon „ściana, okno, biurko, lalki w rzędzie”)
+# =====================================================================================================================
+
+@klocek
+def niebo(w, h, pora="noc", seed=211, chmury=True, gwiazdy=True, ksiezyc=None):
+    """Samo niebo (arkusz w×h, plan najdalszy): gradient pory dnia, papierowe chmury, nocą gwiazdy; ksiezyc — (x, y)."""
+    g, d_ = NIEBA[pora]
+    t = np.linspace(0, 1, h)[:, None, None]
+    tlo = (np.array(g)[None, None, :] * (1 - t) + np.array(d_)[None, None, :] * t).astype(np.float32)
+    lum = Z0.texture("gladki", w, h, seed)[..., None]
+    baza = Image.fromarray(np.clip(tlo * (1 + (lum - 1) * 0.5), 0, 255).astype(np.uint8)).convert("RGBA")
+    r = random.Random(seed)
+    noc = pora in ("noc", "zima_noc", "deszcz")
+    parts = []
+    if chmury:
+        kol = mix(d_, (255, 255, 255), 0.35) if not noc else mix(g, (120, 130, 160), 0.35)
+        for _ in range(max(2, w // 420)):
+            cx, cy, s = r.uniform(0, w), r.uniform(h * 0.1, h * 0.45), r.uniform(0.7, 1.3)
+            parts.append((M(E(cx, cy, 90 * s, 22 * s), E(cx - 50 * s, cy + 6 * s, 60 * s, 16 * s), E(cx + 60 * s, cy + 4 * s, 70 * s, 18 * s)),
+                          kol, dict(kind="gladki", contrast=0.4, cien=0.18)))
+    if ksiezyc:
+        parts.append((E(ksiezyc[0], ksiezyc[1], 34, 34), (244, 238, 214), dict(kind="gladki", edge=1, cien=0.2)))
+    baza.alpha_composite(sklej(w, h, parts, seed))
+    if noc and gwiazdy:
+        def rys(d):
+            for _ in range(w * h // 7000):
+                d.point((r.randrange(w), r.randrange(int(h * 0.6))), fill=(240, 236, 210, r.randint(90, 210)))
+        warstwa(baza, rys)
+    return baza
+
+
+@klocek
+def fasada(w, h, kolor, wzor="gladka", okna=(), drzwi=(), dach=None, dach_kol=(90, 70, 60), opaska=(214, 210, 200),
+           cokol=None, gzyms=None, snieg=None, seed=221):
+    """Fasada budynku (arkusz w×h, ściana do ziemi): wzór ściany jak `sciana` (cegla | beton | gladka | panele | blacha…),
+    otwory okien i drzwi wycięte (za nimi plan wnętrza ze światłem), dach: None | plaski | spadzisty | szklo (wieżowiec);
+    snieg — ułamek dachu przykryty śniegiem albo lista odcinków (u0, u1) w ułamkach szerokości, gdzie śnieg leży.
+    okna, drzwi — prostokąty (x0, y0, x1, y1) w pikselach arkusza; górna część na dach: 0 … wys. dachu."""
+    dh = {None: 0, "plaski": 26, "spadzisty": int(min(w, h) * 0.32), "szklo": 0}[dach]
+    otw = [("okno", o) for o in okna] + [("otwor", dr) for dr in drzwi]
+    body = sciana(w, h - dh, kolor, wzor=wzor, otwory=[(k, (x0, y0 - dh, x1, y1 - dh)) for k, (x0, y0, x1, y1) in otw],
+                  opaska=opaska, cokol=(cokol[0] - dh, cokol[1]) if cokol else None,
+                  gzyms=(gzyms[0] - dh, gzyms[1]) if gzyms else None, seed=seed, x0=0, y0=0)
+    im = Image.new("RGBA", (int(w), int(h)), (0, 0, 0, 0))
+    parts = []
+    if dach == "spadzisty":
+        parts.append((P([(-10, dh + 6), (w * 0.5, 0), (w + 10, dh + 6)]), dach_kol, dict(edge=2, shade=0.25)))
+    elif dach == "plaski":
+        parts.append((R(-6, 0, w + 6, dh + 6), dach_kol, dict(edge=2, shade=0.15)))
+    if parts:
+        im.alpha_composite(sklej(w, dh + 12, parts, seed + 1), (0, 0))
+    im.alpha_composite(body, (0, dh))
+    if snieg is not None and dach:
+        odc = [(0.0, float(snieg))] if isinstance(snieg, (int, float)) else list(snieg)
+        sn = []
+        for u0, u1 in odc:
+            if dach == "spadzisty":
+                for a, b in ((u0, min(u1, 0.5)), (max(u0, 0.5), u1)):
+                    if b - a < 0.01:
+                        continue
+                    ya, yb = dh * abs(a - 0.5) * 2, dh * abs(b - 0.5) * 2
+                    sn.append((P([(a * w, ya - 4), (b * w, yb - 4), (b * w, yb + 9), (a * w, ya + 9)]), (236, 240, 248), dict(kind="gladki", edge=1, cien=0.2)))
+            else:
+                sn.append((R(u0 * w, -2, u1 * w, 12), (236, 240, 248), dict(kind="gladki", edge=1, cien=0.2)))
+        im.alpha_composite(sklej(w, dh + 14, sn, seed + 2), (0, 0))
+    return im
+
+
+@klocek
+def wnetrze_za_oknem(w, h, kolor=(236, 196, 120), sufit=True, meble=True, seed=227):
+    """Oświetlone wnętrze widziane z zewnątrz przez okno (plan tuż za fasadą): ciepła albo zimna ściana, lampa,
+    sylwetki mebli. Nocą świeci, gaszenie — alpha albo ciemny wariant (kolor przyciemniony)."""
+    parts = [(R(0, 0, w, h), kolor, dict(kind="gladki", contrast=0.35))]
+    r = random.Random(seed)
+    if sufit:
+        for x in range(r.randint(40, 120), w, r.randint(170, 240)):
+            parts += [(L([(x, 0), (x, 26)], 3), sh(kolor, 0.45)), (P([(x - 22, 26), (x + 22, 26), (x + 30, 44), (x - 30, 44)]), sh(kolor, 1.12), dict(edge=1))]
+    if meble:
+        for x in range(r.randint(0, 80), w, r.randint(140, 200)):
+            hh = r.uniform(0.16, 0.3) * h
+            parts.append((R(x, h - hh, x + r.uniform(70, 120), h), sh(kolor, 0.62), dict(kind="gladki", contrast=0.3, cien=0.25)))
+    return sklej(w, h, parts, seed)
+
+
+@klocek
+def ulica(w, h, chodnik=0.3, asfalt=(62, 62, 70), plyty=(176, 170, 160), kraweznik=(200, 196, 188), linie="pasy", snieg=False,
+          mokra=False, seed=231):
+    """Ziemia pleneru (arkusz w×h między fasadą a rampą): chodnik z płyt (górne `chodnik` wysokości), krawężnik, jezdnia;
+    linie: pasy (przerywana środkowa) | parking (skośne miejsca) | przejscie (zebra) | None; snieg — zaspy na chodniku;
+    mokra — połysk kałuż (deszcz)."""
+    yc = h * chodnik
+    parts = [(R(0, 0, w, yc), plyty, dict(kind="gladki", contrast=0.5)), (R(0, yc, w, yc + 10), kraweznik, dict(edge=1)),
+             (R(0, yc + 10, w, h), asfalt, dict(kind="gladki", contrast=0.6))]
+    if snieg:
+        r = random.Random(seed)
+        for x in range(0, w, 160):
+            parts.append((E(x + r.uniform(0, 80), yc - 4, r.uniform(70, 120), r.uniform(10, 16)), (236, 240, 248), dict(kind="gladki", cien=0.2)))
+    im = sklej(w, h, parts, seed)
+
+    def rys(d):
+        for x in range(0, w, 90):  # fugi płyt chodnika
+            d.line([(x, 0), (x + 10, yc)], fill=sh(plyty, 0.78) + (160,), width=2)
+        d.line([(0, yc * 0.5), (w, yc * 0.5)], fill=sh(plyty, 0.8) + (120,), width=2)
+        ym = yc + 10 + (h - yc - 10) * 0.55
+        if linie == "pasy":
+            for x in range(0, w, 160):
+                d.polygon([(x, ym - 3), (x + 80, ym - 3), (x + 82, ym + 4), (x - 2, ym + 4)], fill=(232, 226, 200, 220))
+        elif linie == "parking":
+            for x in range(-200, w, 300):
+                d.polygon([(x, yc + 12), (x + 8, yc + 12), (x + 48, h), (x + 36, h)], fill=(214, 210, 196, 200))
+        elif linie == "przejscie":
+            for x in range(w // 2 - 300, w // 2 + 300, 60):
+                d.polygon([(x, yc + 14), (x + 32, yc + 14), (x + 40, h - 4), (x + 4, h - 4)], fill=(232, 230, 220, 210))
+        if mokra:
+            r = random.Random(seed + 5)
+            for _ in range(w // 140):
+                x, y = r.uniform(0, w), r.uniform(yc + 20, h - 10)
+                d.ellipse([x - 60, y - 5, x + 60, y + 5], fill=(170, 180, 200, 70))
+    return warstwa(im, rys)
+
+
+@klocek
+def latarnia(h=520, kolor=(60, 62, 70), styl="wysiegnik", seed=233):
+    """Latarnia uliczna: wysiegnik (klosz na ramieniu, lata 70.–90.) | klasyczna (latarenka na słupie)."""
+    if styl == "klasyczna":
+        w = 70
+        parts = [(R(w / 2 - 5, 70, w / 2 + 5, h), kolor, dict(edge=1, shade=0.2)), (R(w / 2 - 12, h - 30, w / 2 + 12, h), kolor, dict(edge=1)),
+                 (P([(w / 2 - 22, 20), (w / 2 + 22, 20), (w / 2 + 16, 70), (w / 2 - 16, 70)]), (246, 222, 150), dict(edge=2)),
+                 (P([(w / 2 - 28, 22), (w / 2, 0), (w / 2 + 28, 22)]), kolor, dict(edge=1))]
+        return sklej(w, h, parts, seed)
+    parts = [(R(10, 40, 20, h), kolor, dict(edge=1, shade=0.2)), (L([(15, 44), (40, 20), (80, 20)], 8), kolor),
+             (P([(64, 18), (104, 18), (96, 36), (72, 36)]), sh(kolor, 1.4), dict(edge=1))]
+    return sklej(110, h, parts, seed)
+
+
+@klocek
+def drzewo(h=420, rodzaj="lisciaste", kolor=None, snieg=False, seed=237):
+    """Drzewo w plenerze (arkusz ok. 0,7h × h, pień do ziemi): lisciaste | palma | iglaste | nagie (zima); snieg — czapy."""
+    r = random.Random(seed)
+    w = int(h * (0.5 if rodzaj == "palma" else 0.72))
+    pien = (96, 70, 50) if rodzaj != "palma" else (124, 98, 70)
+    parts = []
+    if rodzaj == "palma":
+        parts.append((L([(w * 0.5, h), (w * 0.53, h * 0.55), (w * 0.5, h * 0.18)], h * 0.035), pien, dict(edge=1)))
+        for a in range(0, 360, 40):
+            ex, ey = w * 0.5 + math.cos(math.radians(a)) * w * 0.48, h * 0.18 + math.sin(math.radians(a)) * h * 0.08 + h * 0.06
+            parts.append((L([(w * 0.5, h * 0.17), ((w * 0.5 + ex) / 2, min(h * 0.12, ey - h * 0.05)), (ex, ey)], h * 0.03),
+                          kolor or (70, 116, 70), dict(kind="lisc")))
+    elif rodzaj == "iglaste":
+        parts.append((R(w * 0.46, h * 0.8, w * 0.54, h), pien, dict(edge=1)))
+        for i in range(4):
+            y0, y1 = h * (0.02 + 0.2 * i), h * (0.32 + 0.18 * i)
+            sz = w * (0.2 + 0.1 * i)
+            parts.append((P([(w / 2, y0), (w / 2 + sz, y1), (w / 2 - sz, y1)]), sh(kolor or (50, 92, 66), 1 - 0.05 * i), dict(kind="lisc", edge=1)))
+            if snieg:
+                parts.append((P([(w / 2, y0), (w / 2 + sz * 0.5, y0 + (y1 - y0) * 0.45), (w / 2 - sz * 0.5, y0 + (y1 - y0) * 0.45)]), (236, 240, 248), dict(kind="gladki")))
+    else:
+        parts.append((P([(w * 0.44, h), (w * 0.47, h * 0.45), (w * 0.53, h * 0.45), (w * 0.56, h)]), pien, dict(edge=1, shade=0.2)))
+        for kx, ky, a in ((0.5, 0.45, -100), (0.5, 0.55, -40), (0.5, 0.5, -140), (0.5, 0.62, -20), (0.5, 0.6, -165)):
+            ex, ey = w * kx + math.cos(math.radians(a)) * w * 0.38, h * ky + math.sin(math.radians(a)) * h * 0.3
+            parts.append((L([(w * kx, h * ky), (ex, ey)], h * 0.018), pien))
+        if rodzaj == "nagie":
+            for _ in range(10):
+                x, y = r.uniform(w * 0.15, w * 0.85), r.uniform(h * 0.12, h * 0.45)
+                parts.append((L([(x, y), (x + r.uniform(-30, 30), y - r.uniform(20, 40))], 3), pien))
+                if snieg:
+                    parts.append((E(x, y - 2, 12, 4), (236, 240, 248), dict(kind="gladki", cien=0.1)))
+        else:
+            for _ in range(7):
+                parts.append((E(r.uniform(w * 0.25, w * 0.75), r.uniform(h * 0.12, h * 0.4), r.uniform(w * 0.2, w * 0.3), r.uniform(h * 0.1, h * 0.15)),
+                              mix(kolor or (82, 112, 66), (40, 60, 40), r.random() * 0.4), dict(kind="lisc", edge=1)))
+    return sklej(w, h, parts, seed)
+
+
+@klocek
+def sylwetka(h=120, kolor=(70, 60, 64), rodzaj="stoi", seed=241):
+    """Postać tła z papieru (bez twarzy): przechodnie, kolejka, ludzie w oknach. rodzaj: stoi | idzie | teczka | karton |
+    parasol. Tłum to osobne sylwetki o różnym wzroście, barwie i ziarnie (Wytyczne 1.7) — `tlum()`."""
+    r = random.Random(seed)
+    w = int(h * 0.62)
+    g, s = h * r.uniform(0.11, 0.13), r.uniform(0.92, 1.08)
+    cx = w / 2
+    parts = [(E(cx, h * 0.12, g * 0.82, g), sh(kolor, 1.18), dict(cien=0.2)),
+             (P([(cx - w * 0.24 * s, h * 0.62), (cx - w * 0.2 * s, h * 0.25), (cx + w * 0.2 * s, h * 0.25), (cx + w * 0.24 * s, h * 0.62)]), kolor, dict(cien=0.2))]
+    if rodzaj == "idzie":
+        parts += [(L([(cx - 4, h * 0.6), (cx - w * 0.2, h)], w * 0.13), sh(kolor, 0.8)), (L([(cx + 4, h * 0.6), (cx + w * 0.16, h)], w * 0.13), sh(kolor, 0.8))]
+    else:
+        parts += [(R(cx - w * 0.17, h * 0.6, cx - 2, h), sh(kolor, 0.8)), (R(cx + 2, h * 0.6, cx + w * 0.17, h), sh(kolor, 0.8))]
+    if rodzaj == "teczka":
+        parts.append((R(cx + w * 0.22, h * 0.52, cx + w * 0.46, h * 0.7), (70, 46, 30), dict(edge=1)))
+    elif rodzaj == "karton":
+        parts.append((R(cx - w * 0.36, h * 0.36, cx + w * 0.36, h * 0.58), (184, 146, 100), dict(edge=1)))
+    elif rodzaj == "parasol":
+        parts += [(L([(cx + w * 0.2, h * 0.5), (cx + w * 0.2, h * 0.02)], 3), (40, 40, 44)),
+                  (P([(cx + w * 0.2 - w * 0.55, h * 0.1), (cx + w * 0.2, -h * 0.06), (cx + w * 0.2 + w * 0.55, h * 0.1)]), (40, 44, 56), dict(edge=1))]
+    return sklej(w, h + 2, parts, seed)
+
+
+def tlum(n, x0, x1, seed=0, skala=(0.92, 1.1), barwy=((70, 60, 64), (60, 76, 104), (110, 70, 60), (84, 90, 70), (120, 110, 96))):
+    """Rozstawienie tłumu: n osobnych postaci między x0 a x1 — [(x, skala, barwa, ziarno)], bez dwóch tych samych
+    obok siebie (Wytyczne 1.7). Sylwetki kładzie film (`sylwetka(h * skala, barwa, rodzaj, ziarno)`)."""
+    r = random.Random(seed)
+    krok = (x1 - x0) / max(1, n)
+    out = []
+    for i in range(n):
+        out.append((x0 + krok * (i + 0.5) + r.uniform(-0.3, 0.3) * krok, r.uniform(*skala), barwy[(i * 3 + seed) % len(barwy)], seed * 31 + i))
+    return out
+
+
+@klocek
+def snop(w=300, h=520, kolor=(255, 236, 196), gora=0.18, seed=251):
+    """Snop światła (do mode="add"): wąski u góry (ułamek `gora` szerokości), szeroki u dołu, gaśnie ku dołowi i ku
+    brzegom — reflektor nad postacią, smuga z okna, światło latarni na chodniku."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = yy / max(1, h - 1)
+    pol = (gora + (1 - gora) * v) * w / 2
+    d = np.abs(xx - w / 2) / np.maximum(pol, 1)
+    a = np.clip(1 - d, 0, 1) ** 1.6 * (1 - 0.55 * v) * np.clip(v * 6, 0, 1)
+    rgb = np.ones((h, w, 3), np.float32) * np.array(kolor, np.float32)
+    im = np.dstack([rgb, a * 255]).astype(np.uint8)
+    return Image.fromarray(im, "RGBA").filter(ImageFilter.GaussianBlur(3))
+
+
+@klocek
+def plama(w=420, h=90, kolor=(255, 232, 180), seed=253):
+    """Plama światła na ziemi (elipsa z miękkim brzegiem, do mode="add"): pod latarnią, pod reflektorem, z okna."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    a = np.clip(1 - d, 0, 1) ** 1.4
+    rgb = np.ones((h, w, 3), np.float32) * np.array(kolor, np.float32)
+    return Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8), "RGBA")
+
+
+@klocek
+def szyld(w, h, tekst, tlo=(30, 30, 36), kolor=(250, 244, 230), styl="tablica", ramka=(200, 200, 206), seed=257):
+    """Szyld budynku: tablica (prostokąt z ramką) | litery (same litery na fasadzie, bez tła) | neon (ramka świecąca
+    barwą tekstu). Napis trafia do kontroli „cały i odsłonięty” (KL.napis)."""
+    im = Image.new("RGBA", (int(w), int(h)), (0, 0, 0, 0))
+    if styl != "litery":
+        im = sklej(w, h, [(R(0, 0, w, h), ramka, dict(edge=2)), (R(6, 6, w - 6, h - 6), tlo, dict(kind="gladki", contrast=0.4))], seed)
+    sz = min(h * 0.62, w * 1.55 / max(1, len(tekst)))
+
+    def rys(d):
+        if styl == "litery":
+            napis(d, (w / 2 + 2, h / 2 + 3), tekst, sz, (20, 20, 24, 150), waga=900)
+        napis(d, (w / 2, h / 2), tekst, sz, kolor, waga=900)
+        if styl == "neon":
+            d.rectangle([10, 10, w - 11, h - 11], outline=tuple(kolor[:3]) + (200,), width=3)
+    return warstwa(im, rys)
+
+
+@klocek
+def pierwszy_plan(rodzaj="galaz", w=520, h=300, kolor=(40, 46, 40), seed=263):
+    """Rzecz tuż przed kamerą (plan przed rampą, ciemna, do rozmycia): galaz (liście zwisające z góry) | krzaki (dół
+    kadru) | glowy (rząd głów i ramion widowni) | barierka | slup. Daje głębię planu ogólnego i plenerów."""
+    r = random.Random(seed)
+    parts = []
+    if rodzaj == "galaz":
+        parts.append((L([(0, 10), (w * 0.4, 40), (w * 0.8, 30), (w, 60)], 12), sh(kolor, 0.8)))
+        for i in range(16):
+            x, y = r.uniform(0, w), r.uniform(20, h * 0.75)
+            parts.append((E(x, y, r.uniform(26, 46), r.uniform(12, 20)), mix(kolor, (20, 30, 20), r.random() * 0.5), dict(kind="lisc", edge=1, cien=0.2)))
+    elif rodzaj == "krzaki":
+        for i in range(9):
+            x = w * i / 8 + r.uniform(-30, 30)
+            parts.append((E(x, h * 0.75, r.uniform(70, 110), r.uniform(50, 80)), mix(kolor, (20, 30, 20), r.random() * 0.5), dict(kind="lisc", edge=1, cien=0.2)))
+    elif rodzaj == "glowy":
+        for i in range(int(w / 110) + 1):
+            x = i * 110 + r.uniform(-20, 20)
+            k = mix(kolor, (90, 80, 76), r.random() * 0.5)
+            parts += [(E(x, h * 0.6, r.uniform(38, 46), r.uniform(44, 52)), k, dict(cien=0.2)),
+                      (E(x, h * 1.02, r.uniform(70, 86), r.uniform(46, 56)), sh(k, 0.85), dict(cien=0.2))]
+    elif rodzaj == "barierka":
+        parts.append((R(0, h * 0.2, w, h * 0.3), kolor, dict(edge=2)))
+        for x in range(10, w, 70):
+            parts.append((R(x, h * 0.2, x + 10, h), kolor, dict(edge=1)))
+    elif rodzaj == "slup":
+        parts.append((R(w * 0.35, 0, w * 0.65, h), kolor, dict(edge=2, shade=0.25)))
     return sklej(w, h, parts, seed)

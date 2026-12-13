@@ -115,11 +115,19 @@ def lampa(st, t, x, img, h=150, y=-30, seed=760, swiatlo_=(1.0, 0.86, 0.56), alp
            tint=swiatlo_)
 
 
-def deko(st, nazwa, img, x, y, h=None, w=None, p=P_DEKO, anchor=(0.5, 0.0), rot=0.0, rim=2, cien=(2, 4, 5, 0.42)):
-    """Rzecz na ścianie albo przy niej (obraz, tablica, plakat, zegar, regał): wpis w układzie jako dekoracja."""
+def deko(st, nazwa, img, x, y, h=None, w=None, p=P_DEKO, anchor=(0.5, 0.0), rot=0.0, rim=2, cien=(2, 4, 5, 0.42),
+         napisy=True, oprocz=()):
+    """Rzecz na ścianie albo przy niej (obraz, tablica, plakat, zegar, regał): wpis w układzie jako dekoracja.
+    napisy — każdy napis narysowany w klocku (KL.napis) dostaje kontrolę „cały i odsłonięty” (Wytyczne 1.36);
+    False — dekoracja bez napisów do czytania (tło, wzór); oprocz — obiekty, które zasłaniają napis celowo."""
     u = K.uk(st, st.t)
     kw = dict(h=h) if h else dict(w=w or img.size[0])
-    u.put(nazwa, KL.spr(nazwa, img, rim=rim), x, y, p, "dekoracja", anchor=anchor, rot=rot, shadow=cien, **kw)
+    spr = KL.spr(nazwa, img, rim=rim)
+    u.put(nazwa, spr, x, y, p, "dekoracja", anchor=anchor, rot=rot, shadow=cien, **kw)
+    if napisy:
+        for x0, y0, x1, y1, txt in KL.napisy(img):
+            a = ark(nazwa, img)
+            u.napis(nazwa, a.ulamek(x0, y0) + a.ulamek(x1, y1), txt, oprocz)
 
 
 def y_siedzi(key, h, y_siedziska):

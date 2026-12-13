@@ -71,7 +71,7 @@ def scena(st, w, t, alarm=0.0):
     W.deko(st, "lampka alarmu", lampka_alarmu(), 300, 96, h=64)
     st.put(W.J.glow(), 300, 124, W.P_DEKO + 0.002, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.12 + 0.42 * alarm,
            shadow=None, tint=(1.0, 0.25, 0.2))
-    W.deko(st, "plakat", KL.plakat(150, 200, (40, 70, 60), "GeForce\n9800", motyw="pasy", akcent=(118, 185, 0)), 560, 120, h=170)
+    W.deko(st, "plakat", KL.plakat(150, 200, (40, 70, 60), "GeForce\n9800", motyw="pasy", akcent=(118, 185, 0)), 560, 172, h=160)  # napis cały także w Z
     W.mebel(st, t, "regał zwrotów", "hq09_regal", KL.regal(300, 500, (120, 122, 128), polki=4, ksiazki=None, seed=59), 150, 480,
             rzad="przy_scianie")
     u = K.uk(st, t)

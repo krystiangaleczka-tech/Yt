@@ -1,6 +1,6 @@
 """Miejsce: pokój gracza, 1999, noc (PLAN_MIEJSC: gracz99).
 
-Paleta: fiolet ścian, pomarańcz plakatów i lampki, błękit ekranu CRT. Na ścianie plakaty gier, z lewej okno nocą;
+Paleta: fiolet ścian, pomarańcz plakatów i lampki, błękit ekranu CRT. Na ścianie dwa plakaty gier, z lewej okno nocą;
 na biurku otwarta obudowa PC (bok zdjęty: zielona płyta główna, procesor, gniazdo karty) i monitor CRT z grą 3D.
 Gracz (ten sam co w sklepie, nv1_polki i riva_premiera) wkłada kartę GEFORCE 256 — widać tylko jego rękę.
 Ujęcia: geforce_gpu (Akt II).
@@ -131,9 +131,10 @@ def scena(st, w, t, ekran_k, gladko_):
            KL.widok(380, 400, "miasto", "noc", seed=1015))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "wykladzina", (70, 60, 90), (60, 50, 80), seed=1017))
-    W.deko(st, "plakat 1", KL.plakat(170, 230, (30, 30, 60), "SPACE\nRAIDERS", motyw="gwiazda", akcent=POMARANCZ, seed=1019), 470, 110, h=230, rot=-2)
-    W.deko(st, "plakat 2", KL.plakat(150, 200, (150, 60, 30), "DUNGEON\n3D", motyw="gora", akcent=(250, 220, 120), seed=1021), 690, 140, h=200, rot=3)
-    W.deko(st, "plakat 3", KL.plakat(160, 210, (30, 90, 110), "RACER", motyw="pasy", akcent=(240, 240, 240), seed=1023), 900, 120, h=210, rot=-1)
+    # plakaty na wolnej ścianie między obudową a monitorem i między oknem a obudową: napisy całe w zbliżeniu (Z i D)
+    # i nie za stosem trójkątów nad procesorem; ciemne góry pod napisem DUNGEON (kremowy napis na żółtym ginął)
+    W.deko(st, "plakat 1", KL.plakat(170, 230, (30, 30, 60), "SPACE\nRAIDERS", motyw="gwiazda", akcent=POMARANCZ, seed=1019), 785, 268, h=152, rot=-2)
+    W.deko(st, "plakat 2", KL.plakat(150, 200, (150, 60, 30), "DUNGEON\n3D", motyw="gora", akcent=(74, 32, 26), seed=1021), 392, 288, h=122, rot=3)
     W.lampa(st, t, 980, KL.lampa("stozek", POMARANCZ), h=120, y=60, seed=1025, swiatlo_=(1.0, 0.7, 0.4), alpha=0.22, w_swiatla=420)
     W.mebel(st, t, "biurko", "g99_biurko", KL.biurko(1000, 230, (120, 90, 70), styl="metal", blat=(150, 116, 90), seed=1027), BIURKO_X, BIURKO_H, rzad="przod")
     x0, y0, x1, y1 = OBUDOWA
