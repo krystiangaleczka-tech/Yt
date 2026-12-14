@@ -413,5 +413,36 @@
     "docs/podrecznik/15_SZYBKA_PRACOWNIA.md"
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-14T00:57",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Przebudowa NVIDII pod retencję (decyzja D10): 27 kwestii przepisanych na łańcuch ALE/DLATEGO, 0 kwestii zaczynanych datą, pętla makro i 14 mikropętli, punkt obietnicy w 2:58; J-cut 0,3 s i przerwy głosu średnio 0,65 s; wycięte 4 ujęcia bez stawki (dennys_nazwa, dennys_wyjscie, valentine_tel, priem_odchodzi); nowy plener stanford_zewn04 (buck_rekrutacja); poprawki ujęć po nowych czasach (ikos_sejf, stanford_haki, email_ai, valentine_pitch, tatuaz_100) i ziemi trzech plenerów; film 7:03 → 6:07",
+   "details": "Dlaczego: Reżyser: Buffett miał średni czas obejrzenia 2:46 z 6:57 (odpływ 2:20–3:30 na kronice w kolejności dat, późny konflikt, senne przerwy ~2 s). Cel: co najmniej 4:00. Zasady w Podręczniku (rozdział 16 Retencja).\n\nWynik kontroli: kontrola_retencji 0 błędów / 0 uwag; kontrola_ksiegi 0/0/0; kontrola_ciaglosci 0 błędów; kontrola_ukladu 56 ujęć, 0 błędów (było 4); kontrola_ruchu 0 błędów, 2 uwagi sprzed przebudowy (zwolnienia_96, splity_480); kontrola_scenografii OK (plenery 15 %, PO 15 %, PP+PŚ 48 %, Z+D 35 %, plener w każdym oknie 120 s); render.py kontrola (puste klatki) 65 ujęć OK po poprawce ziemi w riva_premiera, buck_rekrutacja, alex_prad; test_strefy TAK",
+   "files": [
+    "scripts/kontrola_retencji.py",
+    "docs/podrecznik/16_RETENCJA.md",
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py",
+    "docs/filmy/nvidia/KARTA.md",
+    "docs/filmy/nvidia/PLAN_MIEJSC.md",
+    "docs/filmy/nvidia/kontrola_retencji.md",
+    "docs/filmy/nvidia/kontrola_ukladu.md",
+    "output/nvidia/miejsca/stanford_zewn04.py",
+    "output/nvidia/miejsca/stanford04.py",
+    "output/nvidia/miejsca/likwidacja96.py",
+    "output/nvidia/miejsca/hq12.py",
+    "output/nvidia/miejsca/tatuaz.py",
+    "output/nvidia/miejsca/sequoia93.py",
+    "output/nvidia/miejsca/sklep_zewn97.py",
+    "output/nvidia/miejsca/toronto12_zewn.py",
+    "output/nvidia/publikacja/PUBLIKACJA.md"
+   ]
+  }
  }
 ]
