@@ -1,8 +1,8 @@
 # Publikacja YouTube — NVIDIA (Paper Theatre, EN)
 
-> Projekt Studio: `prj_3e463b82f9a14a0e` · Czas trwania: `7:18` · Format: Teatr papierowy 2.5D · Język: EN
+> Projekt Studio: `prj_3e463b82f9a14a0e` · Czas trwania: `6:07` (rozpiska po przebudowie pod retencję, D10) · Format: Teatr papierowy 2.5D · Język: EN
 >
-> **11.12.2026:** czasy rozdziałów przeliczyć z renderu końcowego (rozpiska po przebudowie: Denny's 0:41, NV1 1:08, Sega 1:38, IPO 2:34, Buck 3:26, Bumpgate 4:03, sypialnia 5:07, DGX-1 5:55 — bez czołówki i planszy końcowej). Do decyzji reżysera: napis `$3M LEFT` na miniaturze B — kwota $3M usunięta z filmu w D5 (brak potwierdzenia w źródłach).
+> **14.12.2026:** rozdziały przepisane na problemy zamiast lat (Podręcznik → Retencja: tytuł rozdziału to obietnica, nie data), czasy z rozpiski po D10 — przeliczyć z renderu końcowego. Do decyzji reżysera: napis `$3M LEFT` na miniaturze B — kwota $3M usunięta z filmu w D5 (brak potwierdzenia w źródłach).
 
 ## 1. Test & Compare — 3 pary tytuł + miniatura (YouTube Studio)
 
@@ -19,18 +19,19 @@ In 2009, a Toronto professor named Geoffrey Hinton emailed Nvidia with a simple 
 
 Three years later, two of his students bought two $500 GeForce GTX 580 cards themselves, bolted them into a bedroom desktop, and triggered the modern AI revolution. Yet Nvidia was the only company on Earth ready for that moment — precisely because of the three near-death crises that forced them to say no in 2009.
 
-From a $40,000 booth at a San Jose Denny's and a $5 million lifeline from Sega, to the all-in IKOS emulator gamble, the $196 million Bumpgate crisis, Wall Street's revolt against CUDA, and Jensen Huang hand-delivering the very first DGX-1 to Ilya Sutskever at OpenAI — this is the paper-theatre story of how refusing one free card built a $3 trillion empire.
+From a $40,000 booth at a San Jose Denny's and a $5 million lifeline from Sega, to an all-in gamble on a chip emulator from a company about to shut down, the $196 million Bumpgate crisis, Wall Street's revolt against CUDA, and Jensen Huang hand-delivering the very first DGX-1 to Ilya Sutskever at OpenAI — this is the paper-theatre story of how refusing one free card built a $3 trillion empire.
 
 Chapters:
-0:00 Preview & The Refused Email (Toronto, 2009)
-0:45 Three Strangers at a San Jose Denny's (1993)
-1:21 The NV1 Disaster & 30 Days From Bankruptcy (1995–1996)
-1:53 Sega's $5M Lifeline & The IKOS Emulator Gamble (1996–1997)
-2:48 The IPO, GeForce 256 & Defeating 3dfx (1999–2000)
-3:41 Ian Buck & The Suicide Bet on Free CUDA (2004–2006)
-4:28 Bumpgate ($196M), The 80% Crash & Why Nvidia Said No (2008–2009)
-5:28 Two GTX 580s in a Toronto Bedroom & AlexNet (2012)
-6:17 Hand-Delivering DGX-1 to OpenAI, The $100 Tattoo & $3 Trillion (2016–2024)
+0:00 The One Free GPU Nvidia Refused
+0:36 "Lose My Money, I'll Kill You"
+1:03 A Chip Nobody Wanted — 30 Days From Bankruptcy
+1:24 Half the Company Gone & a Confession to Sega
+2:18 Remember $12: The IPO and the King of 3D
+2:58 The Real Clue: Gaming Cards Doing Science
+3:36 Twice in One Year: Bumpgate and an 80% Crash
+4:06 Why Nvidia Said No
+4:26 Two Gaming Cards in a Toronto Bedroom
+5:05 The First DGX-1, a $100 Tattoo & $3 Trillion
 
 Selected Sources:
 - Tae Kim, "The Nvidia Way: Jensen Huang and the Making of a Tech Giant" (2024)
