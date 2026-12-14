@@ -71,6 +71,22 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
 - **Lokacje i palety (żadna z Buffetta!):** Chłodny łupkowy granat (`#121B2B`) + szmaragdowy neon krzemu (`#46B964` / `#76E040`) + bursztynowy neon knajpy lat 90. (`#D98A3C`) + mroźny błękit Toronto (`#1F344D`) + czerwień krachu i pieczątek (`#C93B32`). Żadnych beżowych domów z Omaha, przędzalni ani zimowych chat z Joulupukki.
 - **Tempo (Rytm, „Tempo i obraz długiego filmu”, 8.12.2026):** średnio ~5,7 s na ujęcie (cel 5,0–6,5 s) · 1–2 konkretne akcje na ujęcie · **0 cięć w środku ujęcia** · zapowiedź **5 × ~1 s** (0,9 / 1,2 / 0,9 / 1,2 / 1,8 s) · zbliżenia i detale (`Z`, `D`) **~30 %** (cel ≥ 20 %).
 
+## 1b. Idea filmu (Podręcznik → Retencja, zasada 0; reżyser 14.12.2026: „każdy film musi mieć ideę”)
+
+- **Idea:** *Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy
+  wszyscy każą.* W tym filmie: Nvidia nie przewidziała AI — sama odmówiła Hintonowi jednej karty — a mimo to była
+  gotowa, bo przeżyła trzy katastrofy i nie wyrzuciła CUDA, kiedy kazała Wall Street.
+- **Dlaczego da się z nią nie zgodzić:** wielu powie, że Nvidia po prostu miała szczęście albo genialnie przewidziała
+  AI. Film pokazuje odmowę z 2009 roku — dowód, że nie przewidziała — i lata płacenia za „pustą autostradę”.
+- **Pytanie makro → idea:** „Why was the company that said no suddenly ready for AI?” (hak_pytanie, 0:30) →
+  „the GPUs had the power — CUDA unlocked it” (dally_cytat, 4:57) → idea uogólniona w klamrze.
+- **Próby idei** (bohater może ją porzucić): ikos_sejf 1:46 (ostatnie pieniądze na emulator), cuda_koszt 3:26 (gracze
+  nie chcą CUDA, marże krwawią), wallstreet_bunt 3:57 (inwestorzy chcą wyrzucić CUDA) → samotny_cuda (Jensen odmawia).
+- **Dowód:** klamra_koniec 5:56 — „They refused one free card — but never killed CUDA, and never stopped the
+  thirty-day clock.”
+- W rozpisce: `RETENCJA["idea"]` w `ujecia/dane.py`; `scripts/kontrola_retencji.py` sprawdza zdanie, próby i dowód
+  (0 błędów).
+
 ## 2. Fakty (cztery rodzaje źródeł; Wikipedia najwyżej jako mapa)
 
 | Twierdzenie (tak, jak powie lektor) | Źródło (link i fragment) | Rodzaj źródła | Poza Wikipedią? | Jak pokażę |

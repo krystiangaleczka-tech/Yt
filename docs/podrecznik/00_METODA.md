@@ -87,6 +87,8 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
 - **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu); od 13.12.2026 cel to średni
   czas obejrzenia ≥ 4:00, więc historia na mniej niż ok. 7:30 potrzebuje wyjątkowo wysokiego procentu (Retencja, tabela
   długości);
+- **idea filmu** (od 14.12.2026, Retencja, zasada 0): jedno zdanie, którego dowodzi cała historia, z którym da się
+  nie zgodzić; co najmniej dwie próby (bohater może ją porzucić), dowód w klamrze; beat bez idei i bez stawki wypada;
 - **łańcuch napięcia** (od 13.12.2026, Retencja): pętla makro, rozdziały-problemy zamiast dekad, łącznik ALE/DLATEGO przed
   każdą kwestią, mikropętle co 60–90 s zazębione, stawka w każdym oknie 40 s, punkt obietnicy w połowie; szkic ma
   adnotację `RETENCJA` i przechodzi `scripts/kontrola_retencji.py` bez błędów, zanim trafi do reżysera;

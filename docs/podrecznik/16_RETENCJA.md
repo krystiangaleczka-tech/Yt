@@ -17,6 +17,32 @@ zostanie narysowane. Obowiązuje dla każdego długiego filmu; pilot to „NVIDI
 `scripts/kontrola_retencji.py` na rozpisce Buffetta daje 82 błędy i sama wskazuje okno 2:42–3:26 (za_darmo, spolka,
 dom_b, berkshire) — to samo miejsce, w którym spadła krzywa. Dlatego zasady niżej są sprawdzane automatycznie.
 
+## Zasada 0: każdy film ma ideę
+
+Reżyser 14.12.2026: „każdy film musi mieć ideę”. Idea to **jedno zdanie, którego dowodzi cała historia** — to, co widz
+wynosi z filmu o ludziach i świecie, kiedy zapomni już daty i liczby. Nie jest tematem („historia Nvidii”) ani pytaniem
+makro („dlaczego firma, która odmówiła, była gotowa na AI?”): pytanie makro trzyma widza, idea jest **odpowiedzią na nie,
+uogólnioną**. Bez idei film staje się kroniką, bo nic nie mówi, które fakty są ważne — i to właśnie widać w środku
+„Buffetta”.
+
+Test idei (zanim powstanie szkic):
+
+1. **Jedno zdanie, najwyżej ok. 25 słów**, ze słowem „bo”, „ale” albo „nie… tylko…”; da się je powiedzieć znajomemu.
+2. **Da się z nią nie zgodzić.** „Wytrwałość popłaca” to frazes; „nie wygrywa ten, kto przewidzi przyszłość, tylko ten,
+   kto przetrwa i nie porzuci zakładu, kiedy wszyscy każą” — to teza, z którą można się spierać.
+3. **Bohater co najmniej dwa razy może ją porzucić** (pokusa, koszt, nacisk) — to są *próby idei*; pierwsza przed punktem
+   obietnicy, żeby idea pracowała przez cały film, a nie tylko w finale.
+4. **Zakończenie jej dowodzi**, a jedna kwestia w ostatniej jednej trzeciej filmu (najlepiej klamra) mówi ją wprost
+   albo pokazuje tak, że widz sam ją wypowie.
+5. **Filtr cięć.** Beat, który nie służy ani idei, ani stawce, wypada — nawet jeśli fakt jest ciekawy.
+6. **Tytuł i miniatura obiecują pytanie, nie ideę.** Idea jest nagrodą za obejrzenie do końca.
+
+Gdzie się ją zapisuje: w karcie filmu (sekcja 1, przy każdym kącie i przy wybranym), w każdym szkicu i w rozpisce
+(`RETENCJA["idea"]`, niżej) — kontrola retencji bez idei zgłasza błąd. W NVIDII: „Nie wygrywa ten, kto przewidzi
+przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy wszyscy każą” — próby: ikos_sejf (ostatnie
+pieniądze na emulator), cuda_koszt (marże krwawią), wallstreet_bunt (inwestorzy chcą wyrzucić CUDA); dowód: klamra_koniec
+(„…never killed CUDA, and never stopped the thirty-day clock”).
+
 ## Sześć twardych zasad scenariusza
 
 1. **Pisz od końca: jedna pętla makro.** Najpierw odpowiedź (puenta filmu), potem pytanie w haku, które do niej prowadzi.
@@ -75,6 +101,10 @@ W `docs/filmy/<film>/ujecia/dane.py`:
 
 ```python
 RETENCJA = {
+    "idea": {"zdanie": "Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, "
+                       "kiedy wszyscy każą.",
+             "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt"],   # bohater może porzucić ideę; ≥ 2, pierwsza przed obietnicą
+             "dowod": "klamra_koniec"},                                  # idea wprost albo pokazana, od 65 % filmu
     "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
     "petle": [("valentine_grozba", "riva_zegar", "Will they lose Valentine's money?"),
               ("cuda_brak_klienta", "alex_cuda", "Will anyone ever drive on the empty highway?"), ...],
@@ -89,7 +119,7 @@ RETENCJA = {
 python3 scripts/kontrola_retencji.py docs/filmy/<film>/ujecia --raport docs/filmy/<film>/kontrola_retencji.md
 ```
 
-Sprawdza: przerwy głosu (z oknami kwestii i długościami ujęć), kwestie zaczynane datą i „a potem”, bloki muzyki
+Sprawdza: ideę filmu (zdanie, co najmniej dwie próby, pierwsza przed punktem obietnicy, dowód od 65 % filmu), przerwy głosu (z oknami kwestii i długościami ujęć), kwestie zaczynane datą i „a potem”, bloki muzyki
 (`dane.temat_muzyki`), łącznik każdej kwestii, stawkę w oknach 40 s i pierwszą przed 0:30, pętlę makro, odstęp
 i zazębienie mikropętli, punkt obietnicy. Raport ma tabelę całego łańcucha (czas, ujęcie, łącznik, stawka, pętle,
 kwestia), którą czyta się jak scenariusz w skrócie. Kod wyjścia 1 przy błędzie.
@@ -137,4 +167,5 @@ które ujęcie wtedy leci i jaki był łącznik i stawka w tym miejscu (raport r
 |---|---|---|---|
 | 13.12.2026 | reżyser, wyniki „Warrena Buffetta” | 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; konflikt dopiero ok. 3:25; przerwy głosu po 1,5–2,3 s | 1–6, punkt obietnicy, reset co 45 s, tabela przerw, J-cut, `kontrola_retencji.py` |
 | 13.12.2026 | reżyser | „Musimy celować minimum 4” (minuty średniego czasu) | cel 4:00 i tabela długości |
+| 14.12.2026 | reżyser | „Aha i na pewno każdy film musi mieć ideę” | zasada 0: idea filmu, `RETENCJA["idea"]` w kontroli |
 | 14.12.2026 | NVIDIA, pilot | po przebudowie 0 błędów; akt-rozdział krótszy niż 65 s (Akt 2: 60 s) | pasmo aktu w księdze 55–150 s (D10) |

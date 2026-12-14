@@ -6,6 +6,9 @@ Użycie:
 Czyta rozpiskę filmu (`dane.py`: ujecia(), kwestia(), okno_kwestii(), HAK) i jej adnotacje `RETENCJA`:
 
     RETENCJA = {
+        "idea": {"zdanie": "…",           # zasada 0: jedno zdanie, którego dowodzi cała historia
+                 "proby": [...],           # ujęcia, w których bohater może ideę porzucić (≥ 2, pierwsze przed obietnicą)
+                 "dowod": "klamra_koniec"},  # idea wprost albo pokazana, od 65 % filmu
         "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
         "petle": [("valentine_grozba", "riva_zegar", "Will they lose Valentine's money?"), ...],
         "lacznik": {"hak_dym": "ale", "hak_sypialnia": "dlatego", ...},   # każda kwestia po pierwszej
@@ -39,6 +42,8 @@ MAKRO_ZAMKNIETE_OD = 0.65
 DATY_NA_MINUTE = 1       # kwestii zaczynanych datą w dowolnych 60 s
 DATY_UDZIAL = 0.12
 MUZYKA_BLOK = 90.0
+IDEA_SLOWA_MAX = 30     # idea: jedno zdanie
+IDEA_PROBY_MIN = 2
 
 LICZEBNIKI = ("six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
               "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety")
@@ -149,7 +154,7 @@ def kontrola(D):
         info.append(f"bloki muzyki: {len(bloki)}, najdłuższy {max(b - a for _t, a, b, _k in bloki):.0f} s")
 
     if not R:
-        bledy.append("brak adnotacji RETENCJA w dane.py — test ALE/DLATEGO, pętle, audyt stawki i checkpoint obietnicy "
+        bledy.append("brak adnotacji RETENCJA w dane.py — idea filmu, test ALE/DLATEGO, pętle, audyt stawki i checkpoint obietnicy "
                      "niesprawdzone (Podręcznik → Retencja)")
         return os_, bledy, uwagi, info
 
@@ -246,6 +251,31 @@ def kontrola(D):
         bledy.append(f"checkpoint obietnicy {ob} w {mmss(o)} = {o / T * 100:.0f} % filmu (ma być 40–60 %)")
     else:
         info.append(f"checkpoint obietnicy: {ob} w {mmss(o)} ({o / T * 100:.0f} %)")
+
+    # 0. Idea filmu (reżyser 14.12.2026: „każdy film musi mieć ideę”)
+    idea = R.get("idea") or {}
+    zdanie = (idea.get("zdanie") or "").strip()
+    if not zdanie:
+        bledy.append("brak idei filmu (RETENCJA[\"idea\"][\"zdanie\"]: jedno zdanie, którego dowodzi cała historia — "
+                     "Podręcznik → Retencja, zasada 0)")
+    else:
+        n_sl = len(zdanie.split())
+        if n_sl > IDEA_SLOWA_MAX:
+            bledy.append(f"idea ma {n_sl} słów (najwyżej {IDEA_SLOWA_MAX}): to ma być jedno zdanie, nie streszczenie")
+        proby = [k for k in idea.get("proby", ()) if czas(k) is not None]
+        if len(proby) < IDEA_PROBY_MIN:
+            bledy.append(f"idea: {len(proby)} prób (najmniej {IDEA_PROBY_MIN}) — ujęcia, w których bohater może ideę porzucić")
+        elif o is not None and min(czas(k) for k in proby) >= o:
+            bledy.append(f"idea: pierwsza próba w {mmss(min(czas(k) for k in proby))}, po punkcie obietnicy — "
+                         "idea ma pracować przez cały film, nie tylko w finale")
+        dw = idea.get("dowod")
+        d = czas(dw) if dw else None
+        if d is None:
+            bledy.append("idea: brak dowodu (ujęcie, w którym idea pada wprost albo widz sam ją wypowie; najlepiej klamra)")
+        elif d < MAKRO_ZAMKNIETE_OD * T:
+            bledy.append(f"idea: dowód {dw} w {mmss(d)} = {d / T * 100:.0f} % filmu — za wcześnie (od "
+                         f"{MAKRO_ZAMKNIETE_OD * 100:.0f} %)")
+        info.insert(0, f"idea: „{zdanie}” — próby: {', '.join(proby) or '—'}; dowód: {dw or '—'}")
     return os_, bledy, uwagi, info
 
 
@@ -264,6 +294,10 @@ def raport(D, os_, bledy, uwagi, info):
         L += ["## Błędy", ""] + [f"- {x}" for x in bledy] + [""]
     if uwagi:
         L += ["## Uwagi", ""] + [f"- {x}" for x in uwagi] + [""]
+    idea = R.get("idea") or {}
+    idea_w = {k: ["◆ próba idei"] for k in idea.get("proby", ())}
+    if idea.get("dowod"):
+        idea_w.setdefault(idea["dowod"], []).append("◆ dowód idei")
     L += ["## Łańcuch", "", "| Czas | Ujęcie | Łącznik | Stawka | Pętle | Przerwa przed | Kwestia |", "|---|---|---|---|---|---|---|"]
     prev = None
     for k, a, b, txt, g0, g1, _akt in os_:
@@ -273,7 +307,7 @@ def raport(D, os_, bledy, uwagi, info):
         prev = g1
         data = " ⚠ data" if DATA_NA_POCZATKU.match(txt) and not k.startswith("zap_") else ""
         L.append(f"| {mmss(a)} | `{k}` | {lacz.get(k, '').upper()}{data} | {'●' if k in stawka else ''} | "
-                 f"{'<br>'.join(otw.get(k, []))} | {przerwa} | {txt} |")
+                 f"{'<br>'.join(otw.get(k, []) + idea_w.get(k, []))} | {przerwa} | {txt} |")
     return "\n".join(L) + "\n"
 
 

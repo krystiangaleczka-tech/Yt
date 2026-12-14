@@ -31,7 +31,7 @@ Ty (Claude) jesteś silnikiem piszącym — nie potrzeba żadnego API.
    Po zmianie założeń użyj `unlock` i ponownie `lock`. Starsze projekty bez karty działają jak wcześniej.
 1. **Start**, jeśli projektu jeszcze nie utworzono: `docos.py new <projekt>.json "Tytuł"` w folderze odcinka (domyślnie `~/Documents/YT/projekty/<slug>/`).
 2. **Research → fakty**: uzupełnij `facts` (F1, F2…) z źródłami. Bez faktów nie planuj beatów.
-3. **Struktura**: uzupełnij `meta` (logline, teza, curiosity gap, narrator, język narracji, target_minutes, visual_style, master_outline), `chapters` (segment + default_dynamic), `subchapters`, potem `beats` (akcja, cel, turn, typologia, dynamika, chaos, fakty, sekundy).
+3. **Struktura**: uzupełnij `meta` (logline, teza — idea filmu: jedno zdanie, którego dowodzi historia, Podręcznik → Retencja, zasada 0, curiosity gap, narrator, język narracji, target_minutes, visual_style, master_outline), `chapters` (segment + default_dynamic), `subchapters`, potem `beats` (akcja, cel, turn, typologia, dynamika, chaos, fakty, sekundy).
    - Segmenty: COLD_OPEN (energia 8–10), CONTEXT, INVESTIGATION (4–7, Looped Arc: RISING_ACTION → CONFLICT → COMEBACK → EVIDENCE → PAYOFF → TRANSITION), TWIST (7–9), RESOLUTION, OUTRO.
    - Dynamika: ACTION(10) / EUREKA(8) / STORY(5) / STATIC(3) / CHILL(2). Puste pole = dziedziczy z rozdziału, potem z segmentu.
    - Chaos: NONE / MICRO / MINI / MACRO — w dokumencie zwrot musi wynikać z faktu z rejestru.

@@ -2,6 +2,7 @@
 
 Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 
+- idea: „Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy wszyscy każą.” — próby: ikos_sejf, cuda_koszt, wallstreet_bunt; dowód: klamra_koniec
 - przerwy głosu: średnio 0.65 s, najdłuższa 1.6 s
 - kwestie zaczynane datą/„a potem”: 0 z 61
 - bloki muzyki: 18, najdłuższy 63 s
@@ -33,7 +34,7 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 1:30.1 | `tokio_wejscie` | DLATEGO | ● |  | 1.3 s | Nearly broke, Jensen went to face Sega's boss, Shoichiro Irimajiri. |
 | 1:34.3 | `tokio_spowiedz` | ALE | ● | ▶ Will Sega pay for a chip it will never get? | 0.4 s | He admitted NV2 was the wrong design, and asked Sega to cancel — but still pay. |
 | 1:41.2 | `tokio_ratunek` | ALE | ● | ■ Will Sega pay for a chip it will never get? | 0.5 s | Moved by his honesty, Irimajiri turned $5 million into a lifeline investment. |
-| 1:46.8 | `ikos_sejf` | ALE | ● | ▶ Will the last try work? | 1.1 s | The money covered one last try, so Jensen bought an emulator from a company about to shut down. |
+| 1:46.8 | `ikos_sejf` | ALE | ● | ▶ Will the last try work?<br>◆ próba idei | 1.1 s | The money covered one last try, so Jensen bought an emulator from a company about to shut down. |
 | 1:54.1 | `ikos_wyscig` | DLATEGO | ● |  | 0.5 s | With cash for one shot, they skipped the prototype and went straight to the factory. |
 | 2:00.2 | `riva_premiera` | ALE | ● | ■ Will the last try work? | 0.4 s | It worked: the RIVA 128 shipped in 1997 — a million sold in four months. |
 | 2:08.1 | `riva_przychod` | DLATEGO | ● |  | 1.1 s | Sales jumped from $5 million to $87 million within a year. |
@@ -49,12 +50,12 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 3:09.2 | `buck_rekrutacja` | DLATEGO | ● |  | 0.5 s | So Jensen hired Buck and pitched an idea everyone called crazy. |
 | 3:13.8 | `cuda_pomysl` | DLATEGO |  |  | 0.4 s | Put a science engine inside every gaming chip — and ship software free. |
 | 3:19.2 | `cuda_wafel` | DLATEGO |  | ■ What did Ian Buck's hack turn into? | 1.5 s | They called it CUDA, launched it in 2006, and built it into every gaming chip. |
-| 3:26.7 | `cuda_koszt` | ALE | ● |  | 0.5 s | But gamers never asked for it, and profit margins bled. |
+| 3:26.7 | `cuda_koszt` | ALE | ● | ◆ próba idei | 0.5 s | But gamers never asked for it, and profit margins bled. |
 | 3:30.9 | `cuda_brak_klienta` | DLATEGO | ● | ▶ Will anyone ever drive on the empty highway? | 0.4 s | Jensen spent hundreds of millions building a ten-lane highway with zero traffic. |
 | 3:36.5 | `bump_dym` | ALE | ● | ▶ What was the second blow of 2008? | 0.7 s | And 2008 struck twice: first, defective solder inside laptop chips sparked mass hardware failures. |
 | 3:43.0 | `bump_sec` | DLATEGO | ● |  | 0.4 s | SEC filings revealed a brutal $196 million charge to fix broken laptops. |
 | 3:49.9 | `krach_80` | ALE | ● | ■ What was the second blow of 2008? | 0.5 s | Second, the 2008 crash hit, and Nvidia's stock lost over 80% in a year. |
-| 3:57.3 | `wallstreet_bunt` | DLATEGO | ● |  | 1.0 s | Investors called CUDA a money pit and wanted it gone. |
+| 3:57.3 | `wallstreet_bunt` | DLATEGO | ● | ◆ próba idei | 1.0 s | Investors called CUDA a money pit and wanted it gone. |
 | 4:01.4 | `samotny_cuda` | ALE | ● |  | 0.3 s | Jensen refused, keeping CUDA inside every single chip despite Wall Street's rage. |
 | 4:06.6 | `powrot_2009` | ALE |  |  | 0.7 s | Right in that storm, Geoffrey Hinton's email arrived, asking for free hardware. |
 | 4:11.5 | `hinton_cytat` | DLATEGO |  |  | 0.4 s | He told a thousand machine-learning researchers to buy Nvidia — surely one was free? |
@@ -74,4 +75,4 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 5:35.7 | `tatuaz_placz` | ALE | ● | ■ Will he really get the tattoo? | 0.4 s | It hit $100. He cried like a baby — and his kids told him to control himself. |
 | 5:42.8 | `splity_480` | DLATEGO | ● | ■ What did that $12 share become?<br>■ Will betting the whole company on AI pay off? | 0.7 s | Each $12 IPO share became 480 — and after ChatGPT, Nvidia soared past $3 trillion. |
 | 5:50.7 | `dennys_tabliczka` | DLATEGO |  |  | 1.1 s | Even that East San Jose Denny's bolted a plaque above their corner booth. |
-| 5:56.7 | `klamra_koniec` | ALE |  | ■ Will they ever stop the thirty-day clock? | 1.1 s | They refused one free card — but never killed CUDA, and never stopped the thirty-day clock. Paper Theatre. |
+| 5:56.7 | `klamra_koniec` | ALE |  | ■ Will they ever stop the thirty-day clock?<br>◆ dowód idei | 1.1 s | They refused one free card — but never killed CUDA, and never stopped the thirty-day clock. Paper Theatre. |

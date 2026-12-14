@@ -33,6 +33,14 @@ PAUZA_CISZA = 1.4
 
 # Łańcuch napięcia (Podręcznik → Retencja; kontrola: scripts/kontrola_retencji.py docs/filmy/nvidia/ujecia).
 RETENCJA = {
+    # Zasada 0 (reżyser 14.12.2026: „każdy film musi mieć ideę”): jedno zdanie, którego dowodzi cała historia.
+    # Nvidia nie przewidziała AI (sama odmówiła Hintonowi karty) — była gotowa, bo przetrwała i nie wyrzuciła CUDA.
+    "idea": {
+        "zdanie": "Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, "
+                  "kiedy wszyscy każą.",
+        "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt"],  # ostatnie pieniądze na emulator; marże krwawią; inwestorzy chcą wyrzucić CUDA
+        "dowod": "klamra_koniec",  # „…never killed CUDA, and never stopped the thirty-day clock”
+    },
     "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
     "petle": [
         ("hak_most", "valentine_grozba", "Who threatened them with death — and why?"),
