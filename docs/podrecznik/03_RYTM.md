@@ -9,6 +9,13 @@ filmu. Zasady poniżej są wspólne.
    1,5–2,5 s; napięcie i cisza 2,5–6 s; ujęcie z kwestią: oddech przed (0,5–1,2 s) + kwestia (~2,6 słowa/s) + pauza
    po: co najmniej 1 s, zanim padnie cięcie — dłużej na końcu beatu (~1,4 s), sceny (~1,8 s) i aktu (~2,3 s); cięcie
    zaraz po ostatnim słowie (0,6 s) reżyser odbiera jako nienaturalne. Sąsiednie ujęcia różnią się co najmniej o ¼ s.
+   **Od 13.12.2026 (Retencja, dane „Buffetta”: przerwy głosu po 1,5–2,3 s brzmiały sennie):** obraz dalej trzyma
+   0,75–0,95 s po ostatnim słowie (beat 0,85, scena 0,95, akt 1,2 s), ale głos następnej kwestii wchodzi 0,3 s przed
+   cięciem (J-cut, oddech −0,3 s, w haku −0,2 s), więc przerwa głosu wynosi 0,65–0,95 s, średnio w filmie ≤ 0,75 s.
+   Dłużej tylko po puencie (1,0–1,2 s), w celowej ciszy (do 2,5 s, najwyżej 5 razy) i na kurtynie aktu (do 2,0 s);
+   te miejsca zaznacza adnotacja `RETENCJA` w rozpisce, a `scripts/kontrola_retencji.py` mierzy każdą przerwę.
+   Oddech dodatni zostaje tam, gdzie akcja musi się zdarzyć, zanim padnie słowo. Wydłużenie ujęcia ponad kwestię
+   (`WYDLUZ`) tylko dla akcji, która ma się skończyć na oczach widza — nie jako zapas ciszy.
    Teatr papierowy jest spokojniejszy niż kreskówka: we wzorcu („Pierwszy cesarz” EN, 80 ujęć, 11:18) ujęcie z kwestią
    trwa 5,3–15,5 s (mediana 9 s), bez słów 1,4–7,8 s; ujęcia z budową, wojskiem, tłumem i podróżą dostały od reżysera
    2–5 s ponad kwestię, bo wydarzenie ma się skończyć na oczach widza (Wytyczne ujęć 1.8, 1.18). Od 8.12.2026 średnia
@@ -151,7 +158,10 @@ ujęciem” z 28.11 (wyżej), „4–6 planów w ujęciu” z „Joulupukki” (
 6. **Kontrast.** Jasne na ciemnym: dym, para i światło na ciemnym tle, nie na jasnym oknie; rzecz, o której mówi lektor,
    odcina się od tła.
 7. **Każda lokacja ma swoją paletę i swoje wnętrze.** Ta sama dekoracja najwyżej ok. 30 s pod rząd, potem inne miejsce,
-   pora albo podejście (Metoda 4, Wytyczne 1.33).
+   pora albo podejście (Metoda 4, Wytyczne 1.33). **Różnorodność** (od 13.12.2026, NVIDIA: za mało plenerów, za dużo
+   planów pełnych i średnich; progi z „Buffetta”), liczona bez zapowiedzi: plenery (miejsce z `PLENER = True`) co
+   najmniej 15 % ujęć i co najmniej jeden w każdym oknie 2 minut; PO co najmniej 10 %; PP + PŚ najwyżej 55 %; Z + D co
+   najmniej 20 %. Sprawdza `kontrola_scenografii.py` filmu; plener po serii wnętrz to też reset bodźca (Retencja).
 8. **Bez pustych przebitek i martwych przejść.** Ujęcie bez kwestii i bez akcji wypada; przejście nie stoi pustą bramą
    ani pustą dekoracją przed wejściem postaci.
 9. **Reguła 20 % / 10 s.** Obraz nieruchomy (bez ruchu postaci, rzeczy i kamery; samo mruganie i dym to za mało)

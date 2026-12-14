@@ -3,7 +3,7 @@
 Kolejność i zasady: Podręcznik → „Metoda filmu od A do Z” (`docs/podrecznik/00_METODA.md`), „Oryginalność i bezpieczeństwo
 kanału” (`docs/podrecznik/14_ORYGINALNOSC.md`, zasady z 8.12.2026 — pierwszy długi film po „Warrenie Buffecie”).
 
-Paper Theatre · lektor EN · 16:9 · **cel ok. 7:20** (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
+Paper Theatre · lektor EN · 16:9 · **po przebudowie pod retencję 6:07, cel średniego czasu ≥ 4:00 (sekcja 4b)**; pierwotnie cel ok. 7:20 (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
 wdrożenie zasad z 8.12.2026: średnio 5–6,5 s/ujęcie, 0 cięć w środku ujęcia, zapowiedź 5 × ok. 1 s, źródła wielu rodzajów) ·
 gałąź `film/nvidia` (worktree `.claude/worktrees/nvidia`, od najnowszego commitu `741991c`) · Studio `prj_3e463b82f9a14a0e` ·
 silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 % własne) · eksperyment z planu `1 + 4 + 8.12`
@@ -172,6 +172,63 @@ z jednej akcji IPO, tabliczka w Denny's (IX 2023).
 
 - Pierwszy konflikt w sekundzie: **0:11** (limit ≤ 0:20) · akcje przed 3:00: **7** (limit ≥ 3) · najdłuższa przerwa bez akcji w pierwszych 3 min: **~29 s** (limit ≤ 75 s).
 - W 0:06–0:30 nie ma przedstawiania z podpisami, objaśniania pojęć ani tła od początku chronologii: **SPRAWDZONE**.
+
+## 4b. Przebudowa pod retencję (13–14.12.2026, decyzja D10)
+
+Powód: wyniki „Warrena Buffetta” (średni czas 2:46 z 6:57, odpływ 2:20–3:30 na kronice „w roku X”) i cel reżysera:
+średni czas obejrzenia **co najmniej 4:00** (Podręcznik → Retencja, rozdział 16). Tabela z sekcji 4 to stan sprzed
+przebudowy; obowiązuje ta niżej (z `ujecia/dane.py`, łącznik i stawka z adnotacji `RETENCJA`).
+
+- Kwestie: 27 przepisanych na łańcuch ALE/DLATEGO (29 × „ale”, 30 × „dlatego”), 0 kwestii zaczynanych datą
+  (było 14, 22 %); fakty bez zmian względem 2a (te same źródła), zmienił się szyk i łącznik.
+- Pętla makro: „Why was the company that said no suddenly ready for AI?” (hak_pytanie, 0:30) → dally_cytat (4:57, 81 %);
+  14 mikropętli, zazębionych; punkt obietnicy: stanford_buck w 2:58 (49 %) — „the real clue to our mystery”.
+- Wycięte ujęcia bez stawki: dennys_nazwa, dennys_wyjscie, valentine_tel, priem_odchodzi (z miejscem rpi).
+- Głos: J-cut 0,3 s, przerwy między kwestiami 0,65–0,95 s (średnio 0,65 s, było 1,48 s), po puencie 1,0 s, cisza
+  1,4 s w 4 miejscach. Muzyka: 18 bloków tematów, najdłuższy 63 s.
+- Długość **6:07** (było 7:03). Uczciwie: 4:00 przy 6:07 to ok. 65 % średniego obejrzenia — więcej, niż kanał miał
+  dotąd (Buffett ok. 40 %). Dłuższy film podnosi minuty tylko beatami ze stawką; propozycje dla reżysera w raporcie.
+- Kontrola: `python3 scripts/kontrola_retencji.py docs/filmy/nvidia/ujecia` — 0 błędów, 0 uwag
+  (raport `kontrola_retencji.md`).
+
+| Czas | Ujęcie | Łącznik | Stawka | Pętla | Kwestia EN |
+|---|---|---|---|---|---|
+| 0:00.0 | zap_1 | — |  |  | In 2009, a struggling graphics maker refused one free card — and almost missed AI. |
+| 0:02.4 | zap_2 | — |  |  |  |
+| 0:03.0 | zap_3 | — |  |  |  |
+| 0:05.1 | zap_4 | — |  |  |  |
+| 0:06.2 | zap_5 | — |  |  |  |
+| 0:08.0 | kurtyna | — |  |  | Today, most of AI runs on its chips. |
+| 0:10.5 | hak_email | ale |  |  | Yet it all began when a Toronto professor asked Nvidia for one free card. |
+| 0:16.3 | hak_dym | ale | tak |  | Inside a crisis headquarters, someone stamped back a cold no. |
+| 0:20.5 | hak_sypialnia | dlatego |  |  | So his students bought two gaming cards and turned a bedroom into an oven. |
+| 0:26.2 | hak_wykres | ale | tak |  | That bedroom rig crushed the world's top image-recognition contest. |
+| 0:30.3 | hak_pytanie | dlatego | tak | otwiera makro | So why was the company that said no suddenly ready for AI? |
+| 0:36.4 | hak_most | dlatego | tak | otwiera: Who threatened them with death — and why? | The answer starts in a loud 1993 diner — and with a death threat. |
+| 0:42.8 | dennys_trojka | dlatego | tak |  | Here, Jensen Huang and two engineer friends quit their jobs and bet $40,000 on 3D gaming chips. |
+| 0:50.6 | valentine_pitch | ale | tak |  | But $40,000 wasn't enough, and Jensen admits his pitch to investor Don Valentine was terrible. |
+| 0:57.8 | valentine_grozba | ale | tak | otwiera: Will they lose Valentine's money?; zamyka: Who threatened them with death — and why? | Sequoia backed them anyway — and Valentine warned: lose my money, I'll kill you. |
+| 1:03.4 | nv1_porty | ale | tak |  | They nearly did: their first chip, NV1, even bolted Sega gamepad ports onto PCs. |
+| 1:09.9 | nv1_kwadraty | ale | tak |  | Worse, instead of triangles, Nvidia gambled everything on curved squares called quads. |
+| 1:14.9 | nv1_mlot | ale | tak |  | Microsoft built DirectX on triangles — crushing quads. |
+| 1:18.3 | nv1_polki | dlatego | tak |  | Almost every NV1 came back from the stores, and cash ran nearly dry. |
+| 1:24.6 | zwolnienia_96 | dlatego | tak |  | Jensen had to lay off about half of his hundred employees. |
+| 1:30.1 | tokio_wejscie | dlatego | tak |  | Nearly broke, Jensen went to face Sega's boss, Shoichiro Irimajiri. |
+| 1:34.3 | tokio_spowiedz | ale | tak | otwiera: Will Sega pay for a chip it will never get? | He admitted NV2 was the wrong design, and asked Sega to cancel — but still pay. |
+| 1:41.2 | tokio_ratunek | ale | tak | zamyka: Will Sega pay for a chip it will never get? | Moved by his honesty, Irimajiri turned $5 million into a lifeline investment. |
+| 1:46.8 | ikos_sejf | ale | tak | otwiera: Will the last try work? | The money covered one last try, so Jensen bought an emulator from a company about to shut down. |
+| 1:54.1 | ikos_wyscig | dlatego | tak |  | With cash for one shot, they skipped the prototype and went straight to the factory. |
+| 2:00.2 | riva_premiera | ale | tak | zamyka: Will the last try work? | It worked: the RIVA 128 shipped in 1997 — a million sold in four months. |
+| 2:08.1 | riva_przychod | dlatego | tak |  | Sales jumped from $5 million to $87 million within a year. |
+| 2:13.1 | riva_zegar | ale | tak | otwiera: Will they ever stop the thirty-day clock?; zamyka: Will they lose Valentine's money? | Nvidia survived — yet Jensen kept reminding everyone they were thirty days from ruin. |
+| 2:18.9 | ipo_dzwon | dlatego |  | otwiera: What did that $12 share become? | Wall Street took notice: Nvidia went public at $12 a share — remember that number. |
+| 2:25.5 | sega_sprzedaz | ale |  |  | Sega cashed out $15 million — decades too early. |
+| 2:29.2 | geforce_gpu | ale | tak |  | Nvidia doubled down: GeForce 256 was sold as the first GPU, taking 3D math off the CPU. |
+| 2:38.9 | dfx_krol | ale | tak | otwiera: Can they topple the king of 3D? | But one rival still ruled 3D gaming like royalty: 3dfx, makers of Voodoo cards. |
+| 2:46.2 | dfx_wyscig | dlatego | tak |  | Nvidia shipped faster chips every six months until 3dfx stumbled and cracked. |
+| 2:52.3 | dfx_korona | dlatego | tak | zamyka: Can they topple the king of 3D? | So Nvidia bought what was left of the king for $70 million plus stock. |
+| 2:58.1 | stanford_buck | ale |  | otwiera: What did Ian Buck's hack turn into?; punkt obietnicy | But the real clue to our mystery hid at Stanford, where Ian Buck hacked gaming cards to run science. |
+
 
 ## 5. Scenografia (trzy podejścia do powtarzających się scenerii, 100 % własne)
 

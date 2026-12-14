@@ -19,9 +19,9 @@ kwestiach lektora.
 | # | Etap | Wynik | Bramka | Szczegóły |
 |---|---|---|---|---|
 | 1 | Temat, kąt, rejestr faktów | `KARTA.md` (fakty + źródła), propozycje tytułów sprawdzone w wyszukiwarce YouTube | reżyser wybiera kąt i tytuł | [01](references/01_od_pomyslu_do_rozpiski.md) §1–2 |
-| 2 | Trzy szkice A/B/C | `szkice/` — trzy różne scenariusze z hakiem | reżyser wybiera albo łączy | 01 §3 |
+| 2 | Trzy szkice A/B/C | `szkice/` — trzy różne scenariusze z hakiem, każdy jako łańcuch napięcia (adnotacja `RETENCJA`, `scripts/kontrola_retencji.py`: 0 błędów) | reżyser wybiera albo łączy | 01 §3, Podręcznik „Retencja” |
 | 3 | Długość i liczba ujęć | np. 7:30 → **co najmniej 80 ujęć** (5–6,5 s na ujęcie) | reżyser zatwierdza długość | 01 §4 |
-| 4 | Rozpiska + księga świata | `ujecia/dane.py`, `ksiega.py` → `swiat.json`, `ROZPISKA.md`; kontrola ciągłości: 0 błędów wagi 3 i 2 | reżyser czyta rozpiskę (w czacie, ujęcie po ujęciu) | 01 §5–8 |
+| 4 | Rozpiska + księga świata | `ujecia/dane.py`, `ksiega.py` → `swiat.json`, `ROZPISKA.md`; kontrola ciągłości: 0 błędów wagi 3 i 2; kontrola retencji: 0 błędów | reżyser czyta rozpiskę (w czacie, ujęcie po ujęciu) | 01 §5–8 |
 | 5 | Silnik i zestaw filmu | kopia silnika, `zestaw_<film>.py` (lalki epoki, paleta), `scena.py`, `uklad_<film>.py` | — | [02](references/02_silnik_i_pliki.md) |
 | 6 | Ujęcia po kolei, akt po akcie | funkcje `s_<klucz>` w `ujecia_a.py` / `ujecia_b.py` | po każdym akcie: reżyser ogląda w Studio | [03](references/03_ujecie_po_ujeciu.md), [04](references/04_nowa_dekoracja.md) |
 | 7 | Kontrole każdego ujęcia | ruch ≤ 0,5 s, układ 0 błędów, ciągłość 0 błędów, księga OK | — (nic nie idzie do reżysera z błędem) | [05](references/05_kontrole_i_commit.md) |
@@ -58,7 +58,11 @@ z plików, strefy bezpieczne kadru z kontrolą. „Warren Buffett” zostaje na 
   jeśli coś lepiej działa inaczej, popraw opis w rozpisce i powiedz reżyserowi.
 - **Zasady z 8.12.2026** (reżyser, oryginalność): łącznik między ujęciami; sceny poważne bez gagów; ekran pokazuje to,
   o czym mówi lektor; każde miejsce ma własną paletę i wnętrze (nic z innych filmów); kontrast postaci i tła.
-- **Zero błędów przed oddaniem**: ruch, układ, ciągłość, księga. Niesprawdzone mówisz wprost („post: kontrola układu
+- **Retencja (od 13.12.2026, dane „Buffetta”: 2:46 z 6:57, odpływ na kronice „w roku X”)**: scenariusz to łańcuch
+  ALE/DLATEGO, nie CV — kwestia nie zaczyna się datą ani „a potem”, pytanie makro w haku i odpowiedź pod koniec,
+  mikropętle co 60–90 s zazębione, stawka w każdych 40 s, punkt obietnicy w połowie, przerwy głosu 0,65–0,95 s z J-cut
+  0,3 s (po puencie 1,0–1,2 s). Cel: średni czas ≥ 4:00. Podręcznik → „Retencja”, `scripts/kontrola_retencji.py`.
+- **Zero błędów przed oddaniem**: ruch, układ, ciągłość, księga, retencja. Niesprawdzone mówisz wprost („post: kontrola układu
   jeszcze nie uruchomiona”).
 - **Nie publikujesz** próbek głosu ani `.wav`, sekretów, danych autora; pliki robocze trzymasz w scratchpadzie, nie w repo.
 - **Nie zmieniasz** rzeczy, o które reżyser nie prosił (teaser, zatwierdzone ujęcia, cudze gałęzie).

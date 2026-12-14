@@ -59,6 +59,12 @@ tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekt
     „muzyka weddingowa”, „od ujęcia 20 do 23 musisz dodać jakieś efekty i muzykę zmienić” — cały akt I grał blues i ragtime,
     także pod ślubem i nocą w obozie. Nowy temat to nowy rodzaj dźwięku: próbka przed wgraniem (Akceptacja).
 
+11. **Retencja (od 13.12.2026, rozdział 16).** Temat zmienia się z rozdziałem-problemem, jeden temat najwyżej ok. 90 s
+    pod rząd (`dane.temat_muzyki`, uwaga w `kontrola_retencji.py`); zmiana tematu to reset bodźca dla widza. **Maskowanie
+    tła:** w przerwie głosu nigdy nie ma cyfrowej ciszy — muzyka i tło miejsca grają przez cięcie, a przy J-cut (głos
+    0,3 s przed cięciem) tło nowego miejsca wchodzi razem z głosem, zanim przyjdzie obraz. Celowa cisza (pytanie haka,
+    powaga, koniec) jest zaznaczona w `RETENCJA["cisza"]` i trwa najwyżej 2,5 s.
+
 ## Efekty
 
 1. **Z rysunku, nie z pamięci.** `efekty.skan()` przegląda cały film (`render.uloz` co 0,08 s) z podsłuchem funkcji

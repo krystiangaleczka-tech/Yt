@@ -42,6 +42,11 @@ i kamera z cięciami na słowach. Żadna z nich nie wymaga pisania wszystkiego o
    połowa rozdzielczości). Ogląda się tylko to, czego kontrola nie umie ocenić: grę, czytelność, nastrój.
 6. **Plan miejsc z góry.** Przed rysowaniem jedna tabela: miejsce → paleta, ściana, podłoga, meble, rekwizyt-bohater,
    obsada, ujęcia. Reżyser zatwierdza ją raz (zmiana w tabeli kosztuje minutę, zmiana po narysowaniu — sesję).
+   W tabeli od razu są **plenery** (od 13.12.2026): co najmniej 15 % ujęć na zewnątrz i plener w każdym oknie 2 minut
+   (Rytm 7). Plener składa się z klocków plenerowych (`niebo`, `fasada` z oknami i drzwiami, `ulica`, `latarnia`,
+   `drzewo`, `sylwetka`, `przechodnie`, `pierwszy_plan`, `wnetrza_okien`, `ramy_okien`) — w NVIDII sześć plenerów
+   (ulica pod Segą, sklep z kolejką, ekran NASDAQ w deszczu, dom Alexa w śniegu, dziedziniec Stanforda, biurowiec
+   o zmierzchu) powstało po 150–250 linijek na miejsce.
 
 ## Budżet pracy (żeby nie przepalać sesji)
 

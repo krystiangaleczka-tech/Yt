@@ -15,6 +15,12 @@ Ty (Claude) jesteś silnikiem piszącym — nie potrzeba żadnego API.
 - 1 beat = 1 emocja wejściowa → 1 wyjściowa (Turn z jedną strzałką).
 - Pisz tylko bieżący beat. Kontekst to wyłącznie N-1/N-2 z promptu — nie przepisuj poprzednich beatów.
 - Shot list produkcyjny (Wide, ECU, Macro, POV, Match Cut, Ken Burns), nie literacki. Bohater pod presją działa, nie czeka.
+- **Retencja (od 13.12.2026)**: scenariusz to łańcuch ALE/DLATEGO, nie kronika. Narracja beatu nie zaczyna się datą ani
+  „a potem” (najwyżej 12 % zdań otwierających), rok idzie do podpisu albo w środek zdania. Pytanie makro w COLD_OPEN
+  (do 0:45), odpowiedź najwcześniej w 65 % filmu; mikropętla (pytanie widza) co 60–90 s, otwarta zanim zamknie się
+  poprzednia; stawka (konflikt, ryzyko, błąd) w każdych ~100 słowach (40 s) i pierwsza przed 0:30; w połowie punkt
+  obietnicy. Przerwy lektora: 0,15–0,3 s w myśli, 0,65–0,95 s między zdaniami, 1,0–1,2 s po puencie. Pełne zasady:
+  `docs/podrecznik/16_RETENCJA.md` w repozytorium YT (tam też `scripts/kontrola_retencji.py`).
 
 ## Workflow
 0. **Etap redakcyjny Documentary** przy nowym kanale/odcinku: przeczytaj `docs/EDITORIAL.md` w repozytorium YT.
@@ -31,6 +37,7 @@ Ty (Claude) jesteś silnikiem piszącym — nie potrzeba żadnego API.
    - Chaos: NONE / MICRO / MINI / MACRO — w dokumencie zwrot musi wynikać z faktu z rejestru.
    - Beat ≈ 15–45 s. Suma ≈ target_minutes.
 4. **Kontrola planu**: `docos.py check` i `status`. Napraw: >3 ACTION pod rząd, >2 CHILL/STATIC pod rząd, średnia energii segmentu poza zakresem, wielostopniowe Turny, 4× ta sama polaryzacja.
+   Sprawdź też łańcuch: przed każdym beatem da się wstawić „ale” albo „dlatego” (nie „a potem”), a w każdym oknie ~40 s jest stawka.
 5. **Pętla pisania** (dla każdego beatu):
    - `docos.py next <projekt>.json` → przeczytaj prompt (pierwszy raz przeczytaj też `docos.py system`).
    - Napisz odpowiedź DOKŁADNIE w formacie (Narracja / Shot List z `[WIZ n] (kadr) TYP: opis (X s)` / Fakty użyte / Połączenie do N-1) do pliku tymczasowego w scratchpadzie.

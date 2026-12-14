@@ -57,6 +57,9 @@ Lektor teatru papierowego zawsze według przepisu z zasady 8.
      kwestii, więc ponowny przebieg daje te same pauzy. Zakresy pochodzą z bajki czytanej przez aktorkę (mediana
      pauzy 0,58 s, prawie nigdy ponad 1,2 s) i z uwag reżysera; zmienia się je w jednym miejscu, na górze
      `pauzy_lektora.py`.
+   - Przerwy **między** kwestiami (od 13.12.2026, Retencja): 0,65–0,95 s, po puencie 1,0–1,2 s, a następna kwestia
+     wchodzi 0,3 s przed cięciem (J-cut). W środku myśli pauza zostaje krótka: 0,15–0,3 s (tabela wyżej). Kwestii nie
+     czyta się wolniej, żeby wypełnić ujęcie — dłuższe ujęcie dostaje akcję albo zostaje skrócone.
    - Pauzę po kwestii ustala montaż ujęć (Rytm), nie lektor. Dłuższe pauzy w kwestii wydłużają ją, więc ujęcie
      poprawia się w Studio stopklatką.
    - Mocna ekspresja częściej się powtarza — podejście z powtórzeniem (Whisper, odsłuch) nagrywa się od nowa innym

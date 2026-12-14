@@ -22,7 +22,7 @@ decyzja na następny. Wystarczy też powiedzieć to słowami („nowy film o …
 | Etap | Co robię | Co dostaje reżyser | Decyzja reżysera |
 |---|---|---|---|
 | 1. Pomysł i badanie | temat z popytem, trzy kąty z dowodami, fakty puenty i zwrotów, tytuł sprawdzony w wyszukiwarce | trzy kąty | idziemy albo nie, wybór kąta |
-| 2. Szkice ujęć | trzy scenariusze z mapą tempa, planem scenografii, mapą gagów i opakowaniem; karta filmu | szkice w Studio | wybór albo połączenie szkiców |
+| 2. Szkice ujęć | trzy scenariusze z mapą tempa, planem scenografii, mapą gagów i opakowaniem; każdy przechodzi kontrolę retencji (Retencja, rozdział 16); karta filmu | szkice w Studio | wybór albo połączenie szkiców |
 | 3–4. Początek i scenografia | pierwsze 3 minuty według mapy tempa, plan miejsc z trzema podejściami | — (w szkicu i karcie) | — |
 | 5. Rozpiska, księga, rysunek | `dane.py`, księga, ciągłość, rysunek po aktach | akty w Studio | markery |
 | 6. Lektor i dźwięk | klon, Whisper, muzyka i efekty | próbka nowego rodzaju dźwięku | zgoda na próbkę |
@@ -42,10 +42,12 @@ Kolejne odczyty dopisuj do tej tabeli.
 | Japanese Mythology vs Real History (21.11) | 11:40 | 266 | 1057 / 3,4 % | 1:57 / 16,8 % | 35,0 % | kurtyna, bracia, od 0:18 strzała, cień śmierci, piorun w łodzie |
 | GTA 6's Ending vs Bonnie and Clyde (25.11) | 18:20 | 105 | 518 / 2,7 % | 2:40 / 14,6 % | 31,2 % | przedstawienie Bonnie i Clyde'a z podpisami, od 0:29 hak z kliszą |
 | Who Fought Russia? The Imam (28.11) | 10:07 | 155 | 10 379 / 0,8 % | 1:08 / 11,3 % | 26,5 % | słowniczek z Diuny (kindjal, kanly, sietch), od 0:21 zamiana pustyni w góry |
+| Warren Buffett (12.2026; odczyt reżysera 13.12) | 6:57 | — | — | 2:46 / ok. 40 % | — | odpływ 2:20–3:30 na kronice „w roku X” (GEICO, Graham, spółka 1956, dom 1958); konflikt dopiero ok. 3:25 — Retencja, rozdział 16 |
 
 - **Kto przetrwa pierwszą minutę, zostaje do końca.** [dane] Wszystkie cztery krzywe po stromym spadku w pierwszych
-  30–60 s są prawie płaskie do końca, na poziomie ok. 10–15 % (odczyt z wykresu). Środek filmów trzyma — nie przyspieszamy
-  go na ślepo.
+  30–60 s są prawie płaskie do końca, na poziomie ok. 10–15 % (odczyt z wykresu). Środek tamtych filmów trzymał — ale
+  „Warren Buffett” (13.12) pokazał, że środek pisany jak kronika traci widzów w 2:20–3:30. Środka nie przyspieszamy na
+  ślepo, tylko piszemy go jako łańcuch napięcia (Retencja, rozdział 16).
 - **Tracimy w pierwszych 30 s**: zostaje 26,5–35 %.
 - **Konflikt na scenie wcześnie.** [hipoteza zgodna z danymi czterech filmów] Najlepiej trzyma jedyny film, w którym
   w 0:18–0:30 dzieje się konflikt (Japonia), najgorzej ten, który w 0:10–0:21 objaśnia słowa (Imam). Żaden opublikowany
@@ -82,7 +84,12 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
 - **mapę tempa** (rozdział 3) — gdzie jest pierwsza akcja, gdzie zwroty, gdzie zwolnienie;
 - **plan scenografii** (rozdział 4) — lista miejsc i trzy podejścia do każdego rodzaju scenerii;
 - **mapę gagów** — coś śmiesznego co ok. 20–25 s poza fragmentami powagi (Podręcznik → Humor i gagi);
-- **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu);
+- **długość z historii** (8–12 min; dłużej tylko, gdy reżyser zatwierdzi w szkicu); od 13.12.2026 cel to średni
+  czas obejrzenia ≥ 4:00, więc historia na mniej niż ok. 7:30 potrzebuje wyjątkowo wysokiego procentu (Retencja, tabela
+  długości);
+- **łańcuch napięcia** (od 13.12.2026, Retencja): pętla makro, rozdziały-problemy zamiast dekad, łącznik ALE/DLATEGO przed
+  każdą kwestią, mikropętle co 60–90 s zazębione, stawka w każdym oknie 40 s, punkt obietnicy w połowie; szkic ma
+  adnotację `RETENCJA` i przechodzi `scripts/kontrola_retencji.py` bez błędów, zanim trafi do reżysera;
 - **opakowanie od razu**: tytuł i trzy pary miniatura + tytuł do testu (Publikacja, Wytyczne 5), każda obiecuje to, co
   pokazuje pierwsza minuta. Opakowanie decyduje, kto przyjdzie na pierwsze 30 s (Imam: 10 tys. wyświetleń miniatury,
   CTR 0,8 %);
@@ -119,7 +126,8 @@ ujęcia — „Tempo i obraz długiego filmu”; do 8.12 kwestia + 2–4 wydarze
 dzieje się coś groźnego albo śmiesznego z postacią. W 0:06–0:30 nie ma: przedstawiania postaci z podpisami („Bonnie and
 Clyde”, 31,2 % w 30 s), objaśniania słów i pojęć (Imam, 26,5 %), tła od początku chronologii („Pierwszy cesarz”, 32,1 %).
 Te rzeczy przychodzą po pierwszej akcji, w ruchu. Wzór: „Syn słońca” (35,0 %) — strzała, cień śmierci i piorun
-w 0:18–0:33. Środka filmów nie przyspieszamy: krzywe po pierwszej minucie są płaskie.
+w 0:18–0:33. Środka filmów nie przyspieszamy cięciami, ale musi on trzymać napięcie: od 13.12.2026 (dane „Buffetta”)
+każda kwestia wynika z poprzedniej (ALE/DLATEGO), a stawka pada co ok. 40 s (Retencja, rozdział 16).
 
 ## 4. Scenografia: trzy podejścia do każdej scenerii
 

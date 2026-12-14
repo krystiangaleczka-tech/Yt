@@ -815,7 +815,8 @@ nawet po 4–7 s.
 ### 1.36 Strefy bezpieczne kadru: napis i rekwizyt w marginesach, nic na twarzy
 
 **Od filmu po „Warrenie Buffetcie”** (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu): „Narzuć sztywne marginesy dla tekstu i rekwizytów, żeby automat
-nie ucinał szyldów na krawędziach i nie wrzucał banerów na twarze postaci”. Stan: do wdrożenia — kontroli jeszcze nie ma.
+nie ucinał szyldów na krawędziach i nie wrzucał banerów na twarze postaci”. Stan: wdrożone w silniku NVIDII
+(`output/nvidia/uklad.py`, dowód w `test_strefy.py`), od 13.12.2026 także napisy na dekoracjach (punkt ostatni).
 Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na próbce i zatwierdza u reżysera.
 
 - **Tekst** (tabliczka, podpis, zawieszka, szyld i każdy napis, który widz ma przeczytać): co najmniej 64 px od lewej
@@ -829,6 +830,13 @@ Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na
 - **Silnik**: tabliczka sama dosuwa się do strefy tekstu (`_w_kadrze` z marginesami strefy), a zawieszka, która trafiłaby
   na twarz, przesuwa się w bok — na stronę z wolnym miejscem.
 - **Kontrola** w kontroli układu, w każdej klatce: „tekst w strefie”, „rekwizyt w kadrze”, „twarz odsłonięta” — 0 błędów.
+- **Napis na dekoracji** (od 13.12.2026, NVIDIA: GAMING COMPANY ucięte krawędzią w hak_pytanie, plakaty w geforce_gpu,
+  podpis na tablicy w dgx_ilya): szyld, tablica, plakat, ekran i każdy napis klocka rejestruje się sam (`deko()`
+  zapisuje położenie napisów z PNG klocka, `Uklad.napis`). Kontrola układu: „napis cały i odsłonięty” — nie może być
+  ucięty krawędzią kadru, gdy kamera stoi, ani zasłonięty bliższym planem dłużej niż 1 s. Mijanie napisu przez postać
+  krócej niż 1 s jest dozwolone; celowe zasłonięcie zapisuje się w ujęciu (`oprocz=` przy dekoracji, np. maska PIXELS
+  na wzorze) i w opisie rozpiski. Dowód działania: `test_strefy.py` (napis ucięty i zasłonięty daje błąd, mijany
+  i celowy — nie).
 
 ### 1.37 Lalka żyje w bezruchu: oddech, miny, przejścia z przyspieszeniem
 
@@ -1276,6 +1284,9 @@ i błędy znalezione w kontroli.
 | NVIDIA v3.2 (9.12, reżyser: brak styku obiektów ze stołami, za małe rekwizyty, rozmazane/lustrzane napisy w Studio, 22 markery i 3 uwagi) | szpary nad blatami wynikające z marginesów PNG i paralaksy (`0.84` vs `0.83`) usunięto globalnie przez `POWIERZCHNIE` (`v=17/15`) i `K.na_blacie` z `_dol_rek(key)` + powiększono obiekty na stołach/biurkach (+20–35 %); przyczyną rozciągniętych/lustrzanych tekstów (`GIANT`/`CPU LAB`) w Studio WebGL okazał się cache `_HASH` po surowym `id(spr)` w `na_zywo.py` nieczyszczony przy reloadzie `ujecia_*` (naprawa: `WeakKeyDictionary` + asercja proporcji + bezwarunkowe `_HASH.clear()`); `sx=-1.0` na rachunkach zastąpiono `lustro=True, sx=1.0`, dodano `blur=0` na tabliczkach/tablicach i wdrożono wszystkie 22 markery (m.in. `tokio_ratunek`, `dennys_tabliczka`, lampy `sc_nasdaq99`, `kWh`, `nv1_porty`, `helm_piksel`) | 1.32, 1.34, 1.38 |
 | NVIDIA v4 (9.12, wiążąca ocena Gemini 4 próbek i YouTube Studio CSV) | spowolnienie `0:08–0:59`, za długie sceny `3dfx`/`DGX-1`, ciągły szeroki kadr, jednostajna muzyka marimbowo-synthowa, licznik `kWh` z Toronto w biurze Sequoia 1993 oraz zbyt drobny tekst na tablicy `BrookGPU` i kartach → przyspieszono montaż (`444,0 → 415,9 s`, śr. `6,03 s`, `PAUZY_SKALA=0.65`), dodano najazdy/zbliżenia i kontekst `2009 CRISIS · -80%` w cold openie, przebudowano ścieżkę na 3 wyraźne stany muzyczne z przerwami ciszy na ciosach (`5,5 dB` kontrastu `kryzys` vs `triumf_ai`), wstawiono `zegar_biurowy` w Sequoia, uproszczono tablicę Stanforda do `BROOK GPU / MATH -> PIXELS` i przebudowano miniatury A/B/C pod 320 px | 1.8, 1.12, 1.19, 1.26, 5.7 |
 | Uwagi do rigu od reżysera (10.12, po filmie o Buffecie) | lalki jak zamrożone figury, jedna mina, sztywne przesunięcia; muzyka i efekty syntetyzowane w kodzie; szyldy ucinane krawędzią i banery na twarzach postaci | 1.36, 1.37; Podręcznik → Animacja kodem „Rig od następnego filmu”, Dźwięk, Lektor |
+| NVIDIA po przebudowie (13.12, reżyser, „Wykonaj”) | napis GAMING COMPANY ucięty krawędzią (hak_pytanie), plakaty i podpis na tablicy poza kadrem (geforce_gpu, dgx_ilya); karta PROTOTYPE wracała na tablicę po zerwaniu (riva_przychod, riva_zegar); prawie same wnętrza w planach pełnych i średnich | 1.36 (napis na dekoracji, nowa kontrola); ciągłość rekwizytu zapisana w ujęciu; Podręcznik → Rytm 7 (różnorodność, plenery ≥ 15 %), `kontrola_scenografii.py` |
+| „Warren Buffett”, wyniki (13.12, reżyser) | średni czas 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; senny dźwięk z przerwami po 2 s | Podręcznik → Retencja (rozdział 16), `scripts/kontrola_retencji.py` |
+| NVIDIA po nowych czasach lektora (14.12, kontrola wykonawcy) | po J-cut i krótszych pauzach akcje zaplanowane na stare czasy nie zdążały: dźwignia poza zasięgiem ręki w chwili chwytu (ikos_sejf), maska przykładana, zanim Buck doszedł (stanford_haki), Jensen zasłaniał COMPANY 1 s (email_ai), Jensen nie zdążył usiąść przed cięciem (tatuaz_100) | po zmianie czasów lektora pełna kontrola układu i ciągłości całego filmu, nie tylko zmienionych kwestii; akcja skrócona albo cięcie z elipsą zapisane w rozpisce |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.
