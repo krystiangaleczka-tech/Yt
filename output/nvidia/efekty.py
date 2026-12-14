@@ -198,7 +198,7 @@ def generuj():
             _add(buf, _chime((440, 554, 659), 0.7), a + 0.2, gain=0.2)
 
         # 3. Motyw tykającego zegara 30 DAYS w odpowiednich scenach
-        if k in ("nv1_polki", "zwolnienia_96", "ikos_sejf", "riva_zegar", "samotny_cuda", "klamra_koniec"):  # priem_odchodzi: bez zegara (D7)
+        if k in ("nv1_polki", "zwolnienia_96", "ikos_sejf", "riva_zegar", "samotny_cuda", "klamra_koniec"):
             step_t = 0.65 if powaga else 0.5
             tt = 0.2
             idx_t = 0
@@ -273,12 +273,8 @@ def generuj():
                 _add(buf, _stamp(0.12), a + t_bo + 0.08 + 0.12 * i_s, pan=-0.6, gain=0.08)
             _add(buf, _chime((783.99, 1046.5), 0.6), a + t_bo + 0.6, pan=-0.6, gain=0.14)
             _add(buf, _chime((523.25, 659.25, 783.99), 1.0), a + t_bt, pan=-0.2, gain=0.24)
-        elif k in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "hak_most"):
-            _add(buf, _paper(0.3, seed=300 + i), a + (0.05 if k == "dennys_nazwa" else 0.5), pan=0.0, gain=0.16)  # nazwa: pióro od 1. klatki
-            if k == "dennys_nazwa":
-                _add(buf, _chime((440, 554.37, 659.25), 0.9), a + sl("dennys_nazwa", "invidia") + 0.4, gain=0.26)
-        elif k == "valentine_tel":
-            _add(buf, _phone_ring(0.9), a + 0.1, pan=0.25, gain=0.26)
+        elif k in ("dennys_trojka", "hak_most"):
+            _add(buf, _paper(0.3, seed=300 + i), a + 0.5, pan=0.0, gain=0.16)
         elif k == "valentine_pitch":
             for s_i in range(4):  # kroki Jensena od pierwszej klatki, z lewej
                 _add(buf, _tick(0.05, 250 + 20 * (s_i % 2)), a + 0.05 + 0.32 * s_i, pan=-0.8 + 0.12 * s_i, gain=0.11)
@@ -361,18 +357,6 @@ def generuj():
             t_70 = sl("dfx_korona", "seventy")
             _add(buf, _boom(0.45, 130, 38), a + t_70, gain=0.4)
             _add(buf, _chime((493.88, 622.25, 739.99), 0.9), a + t_70 + 0.05, gain=0.2)
-        elif k == "priem_odchodzi":  # rpi: kroki od 1. klatki, akcje szeleszczą w pudle na „sold”, czek na „giving”, kroki na „away”
-            for s_i in range(4):
-                _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + 0.05 + 0.3 * s_i, pan=0.5 - 0.12 * s_i, gain=0.11)
-            t_sold = sl("priem_odchodzi", "sold")
-            for p_i in range(3):
-                _add(buf, _paper(0.3, seed=410 + p_i), a + t_sold + 0.1 + 0.3 * p_i, pan=0.15, gain=0.18)
-            t_g = sl("priem_odchodzi", "giving")
-            _add(buf, _whoosh(0.5, up=True), a + t_g, pan=0.3, gain=0.2)
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_g + 0.7, pan=0.35, gain=0.2)
-            t_aw = sl("priem_odchodzi", "away")
-            for s_i in range(6):
-                _add(buf, _tick(0.05, 260 + 20 * (s_i % 2)), a + t_aw + 0.55 + 0.32 * s_i, pan=-0.1 - 0.12 * s_i, gain=0.12 - 0.012 * s_i)
         elif k == "stanford_buck":  # stanford04: wtyk klika w stos na „hacked”, diody kart zapalają się po kolei, planety na „science”
             t_h = sl("stanford_buck", "hacked")
             _add(buf, _tick(0.06, 640), a + t_h, pan=0.15, gain=0.26)
@@ -544,7 +528,7 @@ def generuj():
                 _add(buf, _stamp(0.18), a + t_ki - 0.6 + stp * 0.24, pan=0.75 - 0.06 * stp, gain=0.15)
             _add(buf, _paper(0.3, seed=724), a + t_co, pan=0.45, gain=0.14)
         elif k == "splity_480":  # błysk świadectwa na „IPO”, sześć podziałów (szelest + stempel), wybuch akcji, dzwonek kapitalizacji
-            t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "worth"))
+            t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "trillion"))
             _add(buf, _chime((783.99, 1046.5), 0.6), a + t_ip, pan=0.0, gain=0.12)
             for f_i in range(6):
                 c = t_sh + f_i * (t_ei - 0.15 - t_sh) / 5

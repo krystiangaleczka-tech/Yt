@@ -94,7 +94,7 @@ def s_riva_premiera(st, w, t, T):
     a licznik na dachu bije; sprzedawca w witrynie trzyma RIVA 128 i na „RIVA” stawia ją na stojaku; na „shipped”
     z drzwi wychodzi gracz z dwoma pudełkami RIVA i idzie w prawo wzdłuż kolejki, a piramida w witrynie pustoszeje; na „million sold” licznik
     przeskakuje na 1,000,000 SOLD, kolejka podskakuje z radości."""
-    t_aug, t_riva, t_ship, t_mln = (sl("riva_premiera", s) for s in ("august", "riva", "shipped", "million"))
+    t_aug, t_riva, t_ship, t_mln = (sl("riva_premiera", s) for s in ("worked", "riva", "shipped", "million"))
     A.kadr(st, t, T, "PO", na=(660, 380), ruch_="dojazd", pf=0.68, seed=62, wejscie=(0, 40, 0.9))
     n = int(998000 + 1999 * min(1.0, t / t_mln) ** 1.5) if t < t_mln else 1000000
     t_wch = [0.3 + 1.15 * k for k in range(8)]
@@ -133,6 +133,6 @@ def s_riva_premiera(st, w, t, T):
             x, y = PIRAMIDA[len(PIRAMIDA) - 1 - j]
             st.put(W.J.glow(), x, y - 20, W.P_SC - 0.004, w=70, anchor=(0.5, 0.5), mode="add", alpha=0.7 * (1 - (t - tz) / 0.3),
                    shadow=None, tint=(0.5, 1.0, 0.5))
-    W.zawieszka_czas(st, t, "AUGUST 1997", t0=t_aug - 0.2, trwanie=2.6, x=330, y=110)
+    W.zawieszka_czas(st, t, "AUGUST 1997", t0=max(0.0, t_aug), trwanie=2.6, x=330, y=110)
     W.swiatlo(st, w, t, extra=(1.04, 1.02, 0.98))
 

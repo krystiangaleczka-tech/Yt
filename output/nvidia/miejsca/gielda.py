@@ -245,7 +245,7 @@ def s_splity_480(st, w, t, T):
     """D na biurku, potem odjazd do PB: oprawione świadectwo 1 SHARE · $12 z 1999; na „share” za nim rozkłada się
     wachlarz papierowych akcji z IPO — przy każdym podziale tabliczka podziału i licznik akcji; na „eighty” wybuch akcji,
     licznik 480 SHARES; na „worth trillions” ekran LED: MARKET CAP $3 TRILLION."""
-    t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "worth"))
+    t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "trillion"))
     A.kadr(st, t, T, "D", na=(640, 500), do=(640, 410), typ_do="PB", ruch_="przejazd", od=t_wo - 0.9, przez=2.0, seed=118)
     scena(st, w, t, rok=2024, cap=A.gladko(A.okno(t, t_wo, t_wo + 0.4)))
     u = K.uk(st, t)

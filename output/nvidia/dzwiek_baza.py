@@ -35,12 +35,7 @@ from lektor import sl  # noqa: E402
 SR = 44100
 OUT_DIR = HERE / "dzwiek_en"
 
-KRYZYS_KLUCZE = dane.POWAGA | {
-    "hak_dym", "valentine_grozba", "nv1_mlot", "nv1_polki",
-    "ikos_sejf", "ikos_wyscig", "cuda_koszt", "cuda_brak_klienta",
-    "bump_dym", "bump_sec", "wallstreet_bunt",
-    "powrot_2009", "hinton_cytat", "odmowa_powod",
-}
+KRYZYS_KLUCZE = dane.POWAGA | dane.KRYZYS
 
 
 def _midi_hz(m):
@@ -171,21 +166,8 @@ def _hat(dur=0.05, seed=0):
 
 
 def _temat(klucz):
-    if klucz.startswith("zap_"):
-        return "zapowiedz"
-    if klucz in KRYZYS_KLUCZE:
-        return "kryzys"
-    if klucz in ("kurtyna", "hak_email", "hak_sypialnia", "hak_wykres", "hak_pytanie", "hak_most",
-                 "hinton_studenci"):
-        return "hak"
-    if klucz in ("dennys_trojka", "dennys_nazwa", "dennys_wyjscie", "valentine_tel", "valentine_pitch",
-                 "priem_odchodzi", "stanford_buck", "stanford_haki", "buck_rekrutacja",
-                 "tatuaz_100", "tatuaz_placz", "dennys_tabliczka"):
-        return "diner90"
-    if klucz in ("alex_zakup", "alex_prad", "alex_cuda", "alex_wygrana", "email_ai", "dally_cytat",
-                 "dgx_budowa", "dgx_niesie", "dgx_ilya", "dgx_podpis", "splity_480", "klamra_koniec"):
-        return "triumf_ai"
-    return "arena"
+    """Temat muzyki ujęcia — plan w rozpisce (dane.temat_muzyki, kontrola_retencji: reset co ~45–90 s)."""
+    return dane.temat_muzyki(klucz)
 
 
 AKORDY = {

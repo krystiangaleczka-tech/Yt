@@ -301,13 +301,13 @@ def siada(key, t, t0, dl=0.3):
 def s_tatuaz_100(st, w, t, T):
     """PP dojazd: Jensen przy ladzie z telefonem; na „promised” dłoń jak do przysięgi; na „stock” licznik NVDA rośnie,
     na „hundred” $100 i zielony okrzyk; odkłada telefon na ladę; na „logo” tatuażysta unosi kartkę ze wzorem; na
-    „tattooed” Jensen kiwa głową, podwija rękaw, siada w fotelu; tatuażysta odkłada kartkę i bierze maszynkę."""
+    „tattooed” Jensen kiwa głową, podwija rękaw i rusza do fotela; tatuażysta odkłada kartkę i bierze maszynkę."""
     t_pr, t_st, t_hu, t_lo, t_ta = (sl("tatuaz_100", s) for s in ("promised", "stock", "hundred", "logo", "tattooed"))
     A.kadr(st, t, T, "PP", na=(690, 400), ruch_="dojazd", seed=116)
     # Jensen: telefon w dłoni z przodu, potem na ladę; rękaw; przejście do fotela i siadanie
     t_odl0, t_odl1 = t_hu + 0.5, t_hu + 1.0  # odkłada telefon
     t_rek = t_ta + 0.35  # podwija rękaw (zamiana stroju, gdy dłoń przechodzi po przedramieniu)
-    t_id0, t_id1 = t_ta + 0.9, t_ta + 1.8  # idzie do fotela
+    t_id0, t_id1 = t_ta + 0.75, t_ta + 1.65  # rusza do fotela (cięcie z elipsą na tatuaz_placz: siada już poza ujęciem)
     t_sia = t_id1 + 0.05
     scena(st, w, t, siedzi=A.gladko(A.okno(t, t_sia + 0.15, t_sia + 0.5)), neon=neon_zapala(t))
     key = "jensen_rekaw" if t >= t_rek else "jensen"

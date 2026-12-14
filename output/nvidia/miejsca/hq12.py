@@ -157,12 +157,13 @@ def s_email_ai(st, w, t, T):
     scena(st, w, t)
     _stol_pamiatek(st, t)
     g_x0, g_x1, g_y = _gaming()
-    t_s0, t_s1 = t_bet - 0.05, t_bet + 0.75  # skreślenie: lalka idzie razem z kreską
+    t_s0, t_s1 = t_bet - 0.05, t_bet + 0.55  # skreślenie: lalka idzie razem z kreską (zasłania napisy krócej niż 1 s)
     skr = A.gladko(A.okno(t, t_s0, t_s1))
     pisze = A.okno(t, t_ai, t_ai + 0.6)
     _tablica_ai(st, t, skr, pisze)
     x_s0, x_s1 = g_x0 - 72, g_x1 - 72
-    ch = A.chod(t, (t_s0 - 0.55, X_CZEKA), (t_s0, x_s0), (t_s1, x_s1), (t_ai - 0.08, X_PISZE), (t_ai + 1.0, X_PISZE),
+    t_bok = min(t_s1 + 0.6, t_ai - 0.08)  # zaraz po skreśleniu przechodzi na prawy bok tablicy i czeka (napisy odsłonięte)
+    ch = A.chod(t, (t_s0 - 0.55, X_CZEKA), (t_s0, x_s0), (t_s1, x_s1), (t_bok, X_PISZE), (t_ai + 1.0, X_PISZE),
                 (t_ai + 1.8, X_DALLY_JENSEN))
     flip = A.zwrot(t, t_ai - 0.3, 1, -1, 0.22) if t < t_ai + 0.95 else A.zwrot(t, t_ai + 0.95, -1, 1, 0.22)
     unosi = A.ruch(A.okno(t, min(t_saw - 0.3, 0.0) - 0.1, min(t_saw - 0.3, 0.0) + 0.4)) * (1 - A.gladko(A.okno(t, t_bet - 0.6, t_bet - 0.3)))

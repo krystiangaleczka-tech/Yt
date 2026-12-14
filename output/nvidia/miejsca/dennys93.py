@@ -1,8 +1,8 @@
 """Miejsce: loża w barze Denny's przy Berryessa Road, East San Jose — noc 1993 (i dzień 2023) (PLAN_MIEJSC: dennys93).
 
 Paleta: czerwony winyl loży, kremowe kafle z pasem chromu, bursztyn lamp i neonu za oknem. Loża od frontu pod wielkim
-oknem na nocny parking, stolik z kawą przed trójką założycieli; po prawej lada z kelnerką. Ujęcia: dennys_trojka,
-dennys_nazwa, dennys_wyjscie (Akt I), dennys_tabliczka (Akt IV, ta sama loża w dzień).
+oknem na nocny parking, stolik z kawą przed trójką założycieli; po prawej lada z kelnerką. Ujęcia: dennys_trojka (Akt I), dennys_tabliczka (Akt IV, ta sama loża w dzień). Ujęcia z serwetką INVIDIA i wyjściem trójki
+wypadły przy przebudowie pod retencję (13.12.2026, Podręcznik → Retencja).
 """
 import math
 
@@ -158,10 +158,10 @@ def stos(st, t, n):
 
 
 def s_dennys_trojka(st, w, t, T):
-    """PŚ → Z: para z kawy, trzy podpisy na imiona — każdy wspólnik na swoje imię kiwa głową i unosi zwitek banknotów;
-    na „pooled” Jensen i Curtis rzucają zwitki banknotów na stos,
+    """PŚ → Z: para z kawy, trzy podpisy (Jensen na swoje imię, Chris na „two engineer friends”, Curtis na „quit their
+    jobs”) — każdy kiwa głową i unosi zwitek banknotów; na „bet” Jensen i Curtis rzucają zwitki banknotów na stos,
     Chris kładzie swój; kamera najeżdża na stos $40,000."""
-    tj, tc, tcu, tp, tf = (sl("dennys_trojka", s) for s in ("Jensen", "Chris", "Curtis", "pooled", "forty"))
+    tj, tc, tcu, tp, tf = (sl("dennys_trojka", s) for s in ("Jensen", "two", "jobs", "bet", "forty"))  # podpisy wspólników na „two engineer friends” i „quit their jobs”
     A.kadr(st, t, T, "PS", na=(690, 460), do=(690, 520), typ_do="Z", ruch_="przejazd", od=tp - 0.1, przez=min(1.4, T - tp), pf=0.81, seed=31)
     # (kto, chwila puszczenia/położenia, rzut?)
     ruchy = (("jensen_mlody", tp + 0.05, True), ("malachowsky", tp + 0.4, False), ("priem", tp + 0.55, True))
@@ -195,84 +195,6 @@ def s_dennys_trojka(st, w, t, T):
                     y0 + (y1 - 2 - 9 * (i == 2) - y0) * k - (50 if i == 0 else 16) * math.sin(math.pi * k), 21, W.P_LALKI - 0.0015,
                     rot=szk[key]["flip"] * 300 * k)
     W.okrzyk(st, t, "$40,000", 672, 392, tf + 0.1, trwanie=T - tf, styl="zielony")
-    W.swiatlo(st, w, t, extra=(1.04, 0.98, 0.9))
-
-
-def s_dennys_nazwa(st, w, t, T):
-    """D: od pierwszej klatki Jensen skreśla na serwetce NVISION (kamera idzie za piórem), na „invidia” dopisuje INVIDIA, skreśla pierwsze I (NVIDIA);
-    na „green” litery zielenieją."""
-    t_inv, t_turn, t_green = sl("dennys_nazwa", "invidia"), sl("dennys_nazwa", "turning"), sl("dennys_nazwa", "green")
-    A.kadr(st, t, T, "D", na=(670, 500), ruch_="dojazd", pf=0.81, seed=32, wejscie=(-40, -12, 0.8))
-    scena(st, w, t)
-    t_s0, t_s1 = 0.0, 0.6  # skreślenie NVISION
-    t_w0, t_w1 = t_inv - 0.1, t_inv + 0.35  # INVIDIA
-    t_i0, t_i1 = t_turn - 0.05, t_turn + 0.2  # skreślenie I
-    n_lit = int(7 * A.okno(t, t_w0, t_w1))
-    if t < t_s1:
-        img = serwetka()
-    elif t < t_w0:
-        img = serwetka(skresl1=True)
-    elif t < t_i1:
-        img = serwetka(skresl1=True, linia2="INVIDIA"[:max(1, n_lit)])
-    else:
-        img = serwetka(skresl1=True, linia2="NVIDIA", zielona=t >= t_green)
-    sx, sy = serwetka_na_stole(st, t, img)
-    stos(st, t, 3)
-    top, hs, ws = sy - H_SERW, H_SERW, H_SERW * 110 / 84
-    if t_i0 <= t < t_i1 + 0.4:  # skreślone I zostaje chwilę, zanim napis przeskoczy na NVIDIA
-        k = A.okno(t, t_i0, t_i1)
-        st.line([(sx - ws * 0.31, top + hs * 0.7), (sx - ws * 0.31 + ws * 0.11 * k, top + hs * 0.64)], W.P_LALKI - 0.0015, width=3, color=(190, 40, 36))
-    if t >= t_green:
-        st.put(W.J.glow(), sx, top + hs * 0.68, W.P_LALKI - 0.001, w=150, anchor=(0.5, 0.5), mode="add",
-               alpha=0.5 * A.gladko(A.okno(t, t_green, t_green + 0.3)), shadow=None, tint=(0.45, 1.0, 0.55))
-    # pióro: gdzie jest czubek w tej chwili
-    if t < t_s1:
-        k = A.gladko(A.okno(t, t_s0, t_s1))
-        pen = (sx - ws * 0.36 + ws * 0.72 * k, top + hs * (0.34 - 0.04 * k))
-    elif t < t_i1:
-        k = A.okno(t, t_w0, t_w1)
-        pen = (sx - ws * 0.33 + ws * 0.66 * k, top + hs * 0.68 + 2 * math.sin(t * 40)) if t >= t_w0 else (sx - ws * 0.33, top + hs * 0.68)
-        if t >= t_i0:
-            pen = (sx - ws * 0.31 + ws * 0.11 * A.okno(t, t_i0, t_i1), top + hs * 0.67)
-    else:
-        pen = (sx - ws * 0.2, top + hs * 0.9)
-    reka = A.siega(pen, t, -0.3, -0.05, t_i1 + 0.05, t_i1 + 0.4, kat0=20)
-    szk = trojka(st, t, jensen_mlody=dict(przod=reka, lean=10 * (1 - A.gladko(A.okno(t, t_i1, t_i1 + 0.4))), mina=[(0.0, "neutral"), (t_green, "radosc")], kiwa=6),
-                 malachowsky=dict(kiwa=8 * A.puls(t, t_inv, 0.2, 0.4, 0.3)), priem=dict(mina=[(0.0, "neutral"), (t_green, "radosc")]))
-    if szk["jensen_mlody"] is not None:
-        W.w_dloni(st, t, "długopis", dlugopis(), szk["jensen_mlody"], (0.5, 0.95), 34, rot=-25, napis=False)
-    W.swiatlo(st, w, t, extra=(1.04, 0.98, 0.9))
-
-
-def s_dennys_wyjscie(st, w, t, T):
-    """PŚ, kamera za trójką (wchodzi w ruchu w prawo, w stronę wyjścia), trójka od pierwszej klatki pochyla się nad
-    stolikiem jak do skoku; na „quit” wstają i wybiegają w prawo (Jensen z serwetką); na „build” kelnerka odwraca się
-    do pustego stolika — zdziwienie, rachunek, CHECK?!"""
-    t_quit, t_build = sl("dennys_wyjscie", "quit"), sl("dennys_wyjscie", "build")
-    A.kadr(st, t, T, "PS", na=(700, 460), do=(1300, 440), ruch_="panorama", od=t_quit + 0.2, przez=1.9, pf=0.81, seed=33,
-           wejscie=(-110, 0, 1.0))
-    scena(st, w, t, lada=True)
-    if t < t_quit:
-        serwetka_na_stole(st, t, serwetka(skresl1=True, linia2="NVIDIA", zielona=True))
-    stos(st, t, 3)
-    trasy = {"priem": (0.0, 2200), "malachowsky": (0.12, 2100), "jensen_mlody": (0.28, 2000)}
-    szk = {}
-    for key, (x, fl, gl) in MIEJSCA.items():
-        opoz, x_kon = trasy[key]
-        t0 = t_quit + opoz
-        ch = A.chod(t, (t0 + 0.3, x), (t0 + 2.6, x_kon), krok=9, pochyl=4)
-        ch["lean"] = ch.get("lean", 0) + 7 * A.ruch(A.okno(t, -0.1 + opoz, 0.45 + opoz), 0.0, 0.1) * (1 - A.okno(t, t0, t0 + 0.3))
-        szk[key] = K.lalka(st, t, key, key, flip=fl if t < t0 + 0.25 else 1, glebia=gl, przod=20 + 30 * A.okno(t, t0, t0 + 0.4),
-                           tyl=8, mina=[(0.0, "neutral"), (t0, "radosc")], **ch, **W.wstaje(key, t, t0, SIEDZISKO_Y))
-    if t >= t_quit and szk["jensen_mlody"] is not None:
-        W.w_dloni(st, t, "serwetka w dłoni", serwetka(skresl1=True, linia2="NVIDIA", zielona=True), szk["jensen_mlody"], (0.3, 0.6), 56,
-                  reka="przod")
-    zwrot = A.zwrot(t, t_build, 1, -1, 0.25)
-    kel = K.lalka(st, t, "kelnerka", "kelnerka", 1430, rzad="przy_scianie", glebia=-2.0, flip=zwrot, przod=A.wskazuje(t, t_build + 0.2, None, kat=70, kat0=12, drgnie=False),
-                  tyl=10, mina=[(0.0, "neutral"), (t_build + 0.15, "zdziwienie")])
-    if kel is not None:
-        W.w_dloni(st, t, "rachunek", rachunek(), kel, (0.5, 0.85), 44, reka="przod")
-    W.okrzyk(st, t, "CHECK?!", 1430, 330, t_build + 0.35, trwanie=T - t_build - 0.3)
     W.swiatlo(st, w, t, extra=(1.04, 0.98, 0.9))
 
 

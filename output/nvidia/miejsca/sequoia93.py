@@ -2,8 +2,8 @@
 
 Paleta: mahoń boazerii i biurka, butelkowa zieleń ściany i klosza lampki bankierskiej, mosiądz. Valentine siedzi
 w wysokim fotelu za biurkiem (twarzą w lewo, do drzwi), telefon z kablem stoi po jego prawej ręce, lampka na końcu
-blatu. Młody Jensen wchodzi z lewej i staje przy lewym rogu biurka. Ujęcia: valentine_tel, valentine_pitch,
-valentine_grozba (Akt I).
+blatu. Młody Jensen wchodzi z lewej i staje przy lewym rogu biurka. Ujęcia: valentine_pitch (z podpisem DON
+VALENTINE; telefon Corrigana wypadł przy przebudowie pod retencję 13.12.2026), valentine_grozba (Akt I).
 """
 import math
 
@@ -158,41 +158,6 @@ def kartki_na_podlodze(st, t, ile=len(LADUJA)):
                 sy=0.4)
 
 
-def s_valentine_tel(st, w, t, T):
-    """PŚ → PB: od pierwszej klatki telefon drga i dzwoni, a kamera jedzie do niego; na „called” Valentine podnosi słuchawkę (podpis DON VALENTINE); na „fund”
-    odsuwa ją od ucha, a z niej wyskakuje GIVE HIM MONEY!"""
-    t_call, t_don, t_fund = sl("valentine_tel", "called"), sl("valentine_tel", "Don"), sl("valentine_tel", "fund")
-    A.kadr(st, t, T, "PS", na=(800, 455), do=(870, 445), typ_do="PB", ruch_="przejazd", od=0.3, przez=2.6, seed=41,
-           wstrzas=[(t_fund, 4)], wejscie=(-90, 20, 1.0))
-    dzwoni = 1.0 if t < t_call - 0.25 and (t % 0.7) < 0.5 else 0.0
-    scena(st, w, t, dzwoni)
-    t_bierze = t_call - 0.25
-    wid = widelki(st, t)
-    wid = (wid[0], wid[1] - 11)
-    ucho = lambda szk: szk["punkt"](96, 150)
-    daleko = lambda szk: (szk["x"] + 92, szk["yy"] - 312 * 0.86)
-    miedzy = lambda a, b, k: (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
-    if t < t_bierze:
-        tyl = A.siega(wid, t, t_bierze - 0.35, t_bierze, kat0=8, reka="tyl")
-    elif t < t_fund:
-        k = A.ruch(A.okno(t, t_bierze, t_bierze + 0.35), 0.06, 0.05)
-        tyl = lambda szk: miedzy(wid, ucho(szk), k)
-    else:
-        k = A.ruch(A.okno(t, t_fund, t_fund + 0.18), 0.1, 0.05)
-        tyl = lambda szk: miedzy(ucho(szk), daleko(szk), k)
-    szk = valentine(st, t, tyl=tyl, kiwa=8 * (1 - A.gladko(A.okno(t, 0.25, 0.55))), lean=4 * A.okno(t, t_fund, t_fund + 0.15),
-                    mina=[(0.0, "neutral"), (t_fund + 0.05, "zdziwienie")])
-    sluchawka(st, t, szk, t >= t_bierze, rot=-70 if t < t_fund else -20)
-    wx, wy = widelki(st, t)
-    dzwiek(st, t, wx, wy + 6, 0.0, t_bierze, W.P_PRZOD + 0.01)
-    if t >= t_fund and szk is not None:
-        hx, hy = szk["tyl"]["dlon"]
-        dzwiek(st, t, hx, hy - 6, t_fund, T, W.P_PRZOD + 0.01, kolor=(190, 40, 36))
-    W.podpis(st, t, "DON VALENTINE", 690, 340, t0=t_don, trwanie=1.3)
-    W.okrzyk(st, t, "GIVE HIM MONEY!", 1040, 300, t_fund + 0.05, trwanie=T - t_fund, styl="zielony")
-    W.swiatlo(st, w, t, extra=(1.08, 1.04, 0.95))
-
-
 def _plik(t, t_wys, t_ter):
     """Stan stosu biznesplanu: (kartki w stosie, kartki wysuwające się 0..1)."""
     return (0 if t >= t_ter else 8), A.okno(t, t_wys, t_ter)
@@ -201,7 +166,7 @@ def _plik(t, t_wys, t_ter):
 def s_valentine_pitch(st, w, t, T):
     """PP: od pierwszej klatki Jensen wchodzi z lewej ze stosem biznesplanu (kamera idzie z nim); na „pitch” kartki wysuwają mu się z rąk, na „terrible”
     rozsypują się i opadają zygzakiem; Valentine marszczy brwi, kamera szarpie."""
-    t_pitch, t_ter = sl("valentine_pitch", "pitch"), sl("valentine_pitch", "terrible")
+    t_pitch, t_ter = sl("valentine_pitch", "pitch"), sl("valentine_pitch", "terrible")  # podpis DON VALENTINE na „Don”
     A.kadr(st, t, T, "PP", na=(700, 420), do=(730, 430), ruch_="panorama", seed=42, wstrzas=[(t_ter, 8)], wejscie=(-90, 0, 1.0))
     scena(st, w, t)
     sluchawka(st, t, None, False)
@@ -241,6 +206,7 @@ def s_valentine_pitch(st, w, t, T):
             W.rzecz(st, t, f"kartka {i} leci", kartka(i == 0), x, y, 34, W.P_LALKI + 0.004 + 0.0002 * i, anchor=(0.5, 0.5),
                     rot=r * k + 40 * math.sin(k * 9 + i) * (1 - k), sx=0.35 + 0.65 * abs(math.cos(k * 7 + i)), sy=1 - 0.6 * A.gladko(k))
         kartki_na_podlodze(st, t, sum(1 for i in range(len(LADUJA)) if t >= t_ter + 1.4 + 0.12 * i))
+    W.podpis(st, t, "DON VALENTINE", X_VAL - 165, 395, t0=sl("valentine_pitch", "Don"), trwanie=1.3)
     W.swiatlo(st, w, t, extra=(1.08, 1.04, 0.95))
 
 

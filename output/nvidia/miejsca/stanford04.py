@@ -3,8 +3,8 @@
 Paleta: piaskowiec, czerwień kardynalska, beż. Beżowa ściana z kardynalskim pasem, z lewej drzwi na korytarz,
 zielona tablica z kredą (F = m·a i gryzmoły wzorów), z prawej okno na łuki z piaskowca; stół roboczy z PC, monitorem
 CRT i stosem czterech kart GeForce połączonych taśmami. Ian Buck (szary sweter, okulary), naukowczyni w białym
-fartuchu (sceptyczka), od buck_rekrutacja Jensen w skórzanej kurtce.
-Ujęcia: stanford_buck, stanford_haki, buck_rekrutacja (Akt III).
+fartuchu (sceptyczka). Werbunek Bucka (buck_rekrutacja) gra na dziedzińcu pod arkadami: stanford_zewn04.
+Ujęcia: stanford_buck, stanford_haki (Akt II).
 """
 import math
 
@@ -227,58 +227,26 @@ def maska_na_tablicy(st, t):
 
 
 def s_stanford_haki(st, w, t, T):
-    """Z na tablicy: Buck podchodzi do wzoru F = m·a; na „hiding” przykłada maskę PIXELS; na „fake” naukowczyni
-    marszczy brwi, krzyżuje ręce i kręci głową."""
-    t_hid, t_fake = sl("stanford_haki", "hiding"), sl("stanford_haki", "fake")
+    """Z na tablicy: Buck podchodzi do wzoru F = m·a i rozkłada maskę PIXELS; tuż po „physics” przykłada ją na wzór
+    (dopiero gdy stoi przy tablicy); na „fake” naukowczyni marszczy brwi, krzyżuje ręce i kręci głową."""
+    t_phy, t_fake = sl("stanford_haki", "physics"), sl("stanford_haki", "fake")
     A.kadr(st, t, T, "Z", na=(605, 400), ruch_="dojazd", seed=98)
     scena(st, w, t, monitor=False)
     ch = A.chod(t, (0.0, X_BUCK), (0.85, X_BUCK_TAB), krok=7, pochyl=2)
-    t_m = t_hid + 0.1  # maska przyłożona
+    t_m = t_phy + 0.25  # maska przyłożona (Buck stoi przy tablicy od 0,85 s)
     cel_m = MASKA  # lewy brzeg maski (chwyt) — maska w prawo od dłoni, z dala od twarzy
     if t < t_m:
-        przod = A.siega(cel_m, t, t_hid - 0.45, t_m, kat0=20, luk=0)
+        przod = A.siega(cel_m, t, t_m - 0.4, t_m, kat0=20, luk=0)
     else:
         przod = A.siega(cel_m, t, t_m - 1, t_m - 0.99, t_m + 0.35, t_m + 0.7, kat0=20, luk=0)
     bk = K.lalka(st, t, "buck", "buck", flip=1, przod=przod, tyl=8, mina=[(0.0, "neutral")], **ch)
     if t < t_m and bk is not None:
         # złożona karta w drodze, rozkłada ją, zanim przyłoży — nie zasłania stosu kart ani naukowczyni
-        k = A.gladko(A.okno(t, t_hid - 0.5, t_hid - 0.15))
+        k = A.gladko(A.okno(t, t_m - 0.6, t_m - 0.25))
         W.w_dloni(st, t, "maska PIXELS", maska_pixels(), bk, (0.04, 0.5), 40 + 72 * k)
     elif t >= t_m:
         maska_na_tablicy(st, t)
     zl = A.okno(t, t_fake, t_fake + 0.4)
     naukowczyni(st, t, ramiona=zl, kreci=A.okno(t, t_fake + 0.2, t_fake + 0.4) * (1 - A.okno(t, t_fake + 1.2, t_fake + 1.5)),
                 mina=[(0.0, "neutral"), (t_fake, "zlosc")])
-    W.swiatlo(st, w, t, dim=1.0, extra=(1.02, 1.0, 0.95))
-
-
-def s_buck_rekrutacja(st, w, t, T):
-    """PŚ: od pierwszej klatki z lewej kulisy wchodzi Jensen w skórzanej kurtce (kamera idzie z nim); uścisk dłoni z Buckiem; na „pitched”
-    rozkłada szkic GPU → SCIENCE; na „crazy” naukowczyni woła CRAZY!, Buck się uśmiecha."""
-    t_pit, t_cr = sl("buck_rekrutacja", "pitched"), sl("buck_rekrutacja", "crazy")
-    A.kadr(st, t, T, "PS", na=(540, 440), ruch_="dojazd", seed=99, wejscie=(-80, 0, 1.0))
-    scena(st, w, t, monitor=False)
-    maska_na_tablicy(st, t)
-    ch = A.chod(t, (-0.4, -80), (1.3, X_JEN), krok=7, pochyl=2)  # wchodzi z lewej kulisy
-    t_rek0, t_rek1 = 1.5, 2.6  # uścisk dłoni
-    srodek = ((X_JEN + X_BUCK_TAB) / 2 + 6, 528)
-    t_sz = t_pit  # szkic: Jensen wyciąga go zza pazuchy i rozkłada przed sobą
-    if t < t_rek1 + 0.3:
-        pj = A.siega(srodek, t, t_rek0 - 0.3, t_rek0, t_rek1, t_rek1 + 0.3, kat0=8, luk=0)
-    else:
-        # szkic trzymany nisko, przed piersią Bucka — nie zasłania mu twarzy
-        pj = A.siega(lambda szk: (szk["bark_przod"][0] + 56, szk["bark_przod"][1] + 44), t, t_sz - 0.4, t_sz, kat0=8, luk=0)
-    jen = K.lalka(st, t, "jensen", "jensen", flip=1, przod=pj, tyl=8, mina=[(0.0, "radosc")],
-                  kiwa=-6 * A.okno(t, t_rek0, t_rek0 + 0.3) * (1 - A.okno(t, t_rek1, t_rek1 + 0.3)), **ch)
-    if jen is not None and t >= t_sz - 0.1:
-        k = A.gladko(A.okno(t, t_sz - 0.1, t_sz + 0.3))
-        W.w_dloni(st, t, "szkic GPU → SCIENCE", szkic(), jen, (0.08, 0.25), 40 + 64 * k)
-    flip_b = A.zwrot(t, 0.6, 1, -1, 0.25)
-    pb = A.siega(srodek, t, t_rek0 - 0.3, t_rek0, t_rek1, t_rek1 + 0.3, kat0=8, luk=0)
-    potrzasa = 6 * math.sin((t - t_rek0) * 16) * A.okno(t, t_rek0, t_rek0 + 0.1) * (1 - A.okno(t, t_rek1 - 0.2, t_rek1))
-    bk = K.lalka(st, t, "buck", "buck", X_BUCK_TAB, flip=flip_b, przod=pb, tyl=8, lift=potrzasa * 0,
-                 mina=[(0.0, "neutral"), (t_rek0, "radosc")])
-    del bk
-    naukowczyni(st, t, ramiona=1.0, mina=[(0.0, "zlosc"), (t_cr - 0.1, "zdziwienie")])
-    W.okrzyk(st, t, "CRAZY!", X_NAUK + 20, 330, t_cr, trwanie=T - t_cr)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.02, 1.0, 0.95))
