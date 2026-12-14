@@ -66,7 +66,7 @@ def scena(st, w, t):
                   y=598, p=W.P_ZA_FASADA + 0.002)
     st.put(KL.spr("arkada", arkada(), rim=2), AX0, AY0, W.P_SC, w=AW, anchor=(0.0, 0.0), shadow=(3, 6, 8, 0.4))
     st.put(KL.spr("dach arkady", dach(), rim=1), 640, DACH_Y, W.P_SC + 0.001, w=1640, anchor=(0.5, 0.0), shadow=(2, 5, 6, 0.35))
-    W.podloga(st, KL.ulica(2800, 170, chodnik=0.5, asfalt=(104, 146, 70), plyty=(212, 194, 156), kraweznik=(196, 180, 140),
+    W.podloga(st, KL.ulica(2800, 260, chodnik=0.33, asfalt=(104, 146, 70), plyty=(212, 194, 156), kraweznik=(196, 180, 140),
                            linie=None, seed=5125))
     W.pierwszy_plan(st, "krzaki", -40, y=726, w=440, h=120, kolor=(40, 70, 40), seed=5127)
     W.pierwszy_plan(st, "krzaki", 1330, y=726, w=380, h=110, kolor=(40, 70, 40), seed=5129)

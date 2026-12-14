@@ -1253,7 +1253,9 @@ def ulica(w, h, chodnik=0.3, asfalt=(62, 62, 70), plyty=(176, 170, 160), krawezn
           mokra=False, seed=231):
     """Ziemia pleneru (arkusz w×h między fasadą a rampą): chodnik z płyt (górne `chodnik` wysokości), krawężnik, jezdnia;
     linie: pasy (przerywana środkowa) | parking (skośne miejsca) | przejscie (zebra) | None; snieg — zaspy na chodniku;
-    mokra — połysk kałuż (deszcz)."""
+    mokra — połysk kałuż (deszcz).
+    h: przy kadrze PO z dojazdem albo wejściem od dołu (na y ≥ 380) daj h ≥ 260 i chodnik ≈ 85 px / h — arkusz 170 px
+    kończy się nad dolną krawędzią kadru i spod ziemi wychodzi pusty pas (render.py kontrola, NVIDIA 14.12)."""
     yc = h * chodnik
     parts = [(R(0, 0, w, yc), plyty, dict(kind="gladki", contrast=0.5)), (R(0, yc, w, yc + 10), kraweznik, dict(edge=1)),
              (R(0, yc + 10, w, h), asfalt, dict(kind="gladki", contrast=0.6))]

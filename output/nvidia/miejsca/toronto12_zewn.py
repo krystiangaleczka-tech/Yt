@@ -96,7 +96,7 @@ def scena(st, w, t, licznik_obr, para):
     lx, ly = LICZNIK[0], LICZNIK[1] + 100 * 0.45
     st.line([(lx - math.cos(a) * 21, ly - math.sin(a) * 5), (lx + math.cos(a) * 21, ly + math.sin(a) * 5)], W.P_DEKO + 0.002,
             width=3.0, color=(40, 40, 44), alpha=0.9)
-    W.podloga(st, KL.ulica(2800, 170, chodnik=0.55, asfalt=(196, 202, 216), plyty=(222, 226, 236), kraweznik=(236, 240, 248), linie=None,
+    W.podloga(st, KL.ulica(2800, 260, chodnik=0.36, asfalt=(196, 202, 216), plyty=(222, 226, 236), kraweznik=(236, 240, 248), linie=None,
                            snieg=True, seed=4821))
     W.pierwszy_plan(st, "krzaki", -30, y=726, w=440, h=120, kolor=(206, 214, 230), seed=4825)
     W.pierwszy_plan(st, "krzaki", 1330, y=726, w=360, h=100, kolor=(206, 214, 230), seed=4827)

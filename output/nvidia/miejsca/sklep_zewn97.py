@@ -80,7 +80,7 @@ def scena(st, w, t, licz, t_wch, t_mln, n_pudel):
     if t >= t_mln:
         st.put(W.J.glow(), 960, 190, W.P_DEKO + 0.006, w=560, anchor=(0.5, 0.5), mode="add", alpha=0.6 * A.puls(t, t_mln, 0.1, 0.5, 1.2) + 0.15,
                shadow=None, tint=(1.0, 0.85, 0.4))
-    W.podloga(st, KL.ulica(2800, 170, chodnik=0.3, asfalt=(70, 70, 78), plyty=(196, 190, 178), linie="parking", seed=4723))
+    W.podloga(st, KL.ulica(2800, 260, chodnik=0.2, asfalt=(70, 70, 78), plyty=(196, 190, 178), linie="parking", seed=4723))
     barwy = ((70, 60, 64), (60, 76, 104), (110, 70, 60), (84, 90, 70), (120, 110, 96), (96, 70, 96), (64, 96, 96), (128, 88, 64))
     for i, x, a in kolejka(t, t_wch):
         hop = 10 * A.puls(t, t_mln + 0.05 * i, 0.08, 0.1, 0.2)  # radość na „million sold”
