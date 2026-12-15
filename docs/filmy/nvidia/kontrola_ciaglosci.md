@@ -346,19 +346,67 @@ Błędów: 0.
 - wyjście: zielony tatuaż na przedramieniu, łzy, dzieci: CALM DOWN, DAD!
 - OK
 
-## 63. splity_480 — skok: zielony tatuaż na przedramieniu → ta sama sala maklerów co przy IPO, teraz 2024
+## 63. krypto_wyprzedaz — skok: łzy szczęścia w salonie tatuażu → ten sam sklep komputerowy co w 1997, teraz szary 2022
+
+- wejście: moneta CRYPTO za dachem, górnicy ze skrzynkami wchodzą z lewej
+- wyjście: stos używanych kart przed witryną, kartka USED GPUs −50%
+- OK
+
+## 64. krach_22 — skok: stos używanych kart przed sklepem → magazyn NVIDII pełen niesprzedanych pudełek GEFORCE
+
+- wejście: Jensen w alejce regałów, ekran NVDA
+- wyjście: −66% na czerwonym ekranie, Jensen odwrócony do ekranu
+- OK
+
+## 65. zakaz_chiny — ciąg
+
+- wejście: ten sam magazyn — skrzynia A100 → CHINA na palecie przy bramie
+- wyjście: czerwone EXPORT BLOCKED, diody zgaszone, krata bramy w dół
+- OK
+
+## 66. badania_40 — skok: krata magazynu zamknięta → laboratorium z prasą z 2016, teraz 2022
+
+- wejście: Jensen przy stole, płyta pod zieloną płachtą
+- wyjście: świecąca płyta H100, płachta na podłodze, słupek R&D +39%
+- OK
+
+## 67. chatgpt_start — skok: świecąca płyta H100 → loft OpenAI z podpisanym DGX-1, listopad 2022
+
+- wejście: szafka z podpisanym DGX-1, badaczka przy monitorze, Ilya podchodzi
+- wyjście: okno CHATGPT z pierwszym dymkiem
+- OK
+
+## 68. chatgpt_100m — ciąg
+
+- wejście: zbliżenie na ten sam monitor, licznik USERS w nagłówku czatu
+- wyjście: dymki zasypują kadr, licznik 100,000,000
+- OK
+
+## 69. iphone_moment — skok: dymki czatu zasypują kadr → ekran LED w studiu keynote GTC 2023
+
+- wejście: Jensen na scenie przed ekranem, kamera REC
+- wyjście: stos kartek H100 ORDER u stóp sceny
+- OK
+
+## 70. kolejka_h100 — skok: stos zamówień ze sceny → kolejka kupców przed siedzibą NVIDII
+
+- wejście: długa kolejka z teczkami pod tabliczką H100 WAITLIST
+- wyjście: pierwszy kupiec tuli pudełko H100, kolejka podskakuje
+- OK
+
+## 71. splity_480 — skok: kolejka po H100 przed siedzibą NVIDII → ta sama sala maklerów co przy IPO, teraz 2024
 
 - wejście: świadectwo 1 SHARE · $12 na biurku
 - wyjście: stos 480 akcji na blacie, ekran MARKET CAP $3 TRILLION
 - OK
 
-## 64. dennys_tabliczka — skok: klamra do loży Denny's z początku filmu, teraz w dzień 2023
+## 72. dennys_tabliczka — skok: klamra do loży Denny's z początku filmu, teraz w dzień 2023
 
 - wejście: Jensen przy kawie w tej samej loży
 - wyjście: mosiężna tabliczka THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY
 - OK
 
-## 65. klamra_koniec — skok: z loży Denny's 2023 wracamy do hali centrum danych z kurtyny
+## 73. klamra_koniec — skok: z loży Denny's 2023 wracamy do hali centrum danych z kurtyny
 
 - wejście: Jensen w hali, koperta NO na ścianie
 - wyjście: odjazd i ściemnienie: koniec

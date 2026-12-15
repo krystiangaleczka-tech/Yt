@@ -63,6 +63,14 @@ Błędów: 0. Uwag: 2.
 | 60 | dgx_podpis | 33 | 5 | 3 | 60 | 0.08 | OK |
 | 61 | tatuaz_100 | 81 | 1 | 5 | 13 | 0.08 | OK |
 | 62 | tatuaz_placz | 32 | 16 | 27 | 25 | 0.08 | OK |
-| 63 | splity_480 | 8 | 21 | 29 | 42 | 0.33 | **uwaga:** ostatnia ćwiartka 5.5× pierwszej |
-| 64 | dennys_tabliczka | 38 | 48 | 13 | 2 | 0.33 | OK |
-| 65 | klamra_koniec | 89 | 2 | 4 | 5 | 0.08 | OK |
+| 63 | krypto_wyprzedaz | 60 | 24 | 13 | 3 | 0.08 | OK |
+| 64 | krach_22 | 30 | 45 | 1 | 24 | 0.25 | OK |
+| 65 | zakaz_chiny | 68 | 0 | 0 | 32 | 0.25 | OK |
+| 66 | badania_40 | 37 | 33 | 30 | 1 | 0.25 | OK |
+| 67 | chatgpt_start | 29 | 55 | 10 | 6 | 0.42 | OK |
+| 68 | chatgpt_100m | 35 | 1 | 33 | 31 | 0.33 | OK |
+| 69 | iphone_moment | 29 | 20 | 37 | 14 | 0.25 | OK |
+| 70 | kolejka_h100 | 68 | 29 | 1 | 3 | 0.08 | OK |
+| 71 | splity_480 | 6 | 19 | 38 | 37 | 0.33 | **uwaga:** ostatnia ćwiartka 5.8× pierwszej |
+| 72 | dennys_tabliczka | 38 | 48 | 13 | 2 | 0.33 | OK |
+| 73 | klamra_koniec | 89 | 2 | 4 | 5 | 0.08 | OK |

@@ -527,6 +527,97 @@ def generuj():
             for stp in range(6):
                 _add(buf, _stamp(0.18), a + t_ki - 0.6 + stp * 0.24, pan=0.75 - 0.06 * stp, gain=0.15)
             _add(buf, _paper(0.3, seed=724), a + t_co, pan=0.45, gain=0.14)
+        elif k == "krypto_wyprzedaz":  # kroki górników, pęknięcie monety i jej upadek za dach, dwie skrzynki i sypiące się karty, kartka na szybie
+            t_cr, t_du, t_ct = (sl("krypto_wyprzedaz", s_) for s_ in ("crashed", "dumped", "crate"))
+            for f_i in range(int((t_du - 0.9) / 0.36)):
+                _add(buf, _tick(0.04, 520 + 60 * (f_i % 2)), a + 0.1 + 0.36 * f_i, pan=-0.5, gain=0.05)
+            _add(buf, _stamp(0.2), a + t_cr, pan=0.45, gain=0.24)
+            _add(buf, _spark(0.3, seed=801), a + t_cr + 0.02, pan=0.45, gain=0.12)
+            _add(buf, _boom(0.4, 90, 32), a + t_cr + 0.6, pan=0.45, gain=0.24)
+            for j_i in range(2):
+                t_l = t_du + 0.12 * j_i + 0.45
+                _add(buf, _boom(0.25, 150, 60), a + t_l, pan=-0.2, gain=0.24)
+                _add(buf, _paper(0.3, seed=803 + j_i), a + t_l + 0.04, pan=-0.2, gain=0.16)
+                for c_i in range(3):
+                    _add(buf, _tick(0.03, 1800 + 240 * c_i), a + t_l + 0.15 + 0.11 * c_i, pan=-0.3 + 0.2 * c_i, gain=0.06)
+            _add(buf, _paper(0.25, seed=807), a + t_ct - 0.1, pan=0.0, gain=0.16)
+            _add(buf, _tick(0.05, 900), a + t_ct + 0.1, pan=0.0, gain=0.14)
+        elif k == "krach_22":  # słupek GAMING zjeżdża (opadający świst, stempel −33%), trzy pudełka spadają na stos, linia NVDA nurkuje, alarm
+            t_fe, t_th, t_pi, t_tw = (sl("krach_22", s_) for s_ in ("fell", "third", "piled", "two"))
+            _add(buf, _whoosh(0.6, up=False), a + t_fe, pan=-0.4, gain=0.18)
+            _add(buf, _stamp(0.2), a + t_th + 0.3, pan=-0.4, gain=0.18)
+            for j_i in range(3):
+                _add(buf, _boom(0.22, 160, 70), a + t_pi - 0.35 + 0.22 * j_i + 0.5, pan=0.35, gain=0.2)
+            _add(buf, _whoosh(0.9, up=False), a + t_tw - 0.1, pan=-0.4, gain=0.26)
+            for b_i in range(4):
+                _add(buf, _tick(0.12, 520.0), a + t_tw + 0.8 + 0.25 * b_i, pan=-0.4, gain=0.12)
+        elif k == "zakaz_chiny":  # ręka zjeżdża, pieczątka EXPORT BLOCKED z iskrami, diody gasną, krata grzechocze i uderza o ziemię
+            t_bl, t_ch = sl("zakaz_chiny", "blocked"), sl("zakaz_chiny", "China")
+            _add(buf, _whoosh(0.35, up=False), a + 0.0, pan=0.1, gain=0.16)
+            _add(buf, _stamp(0.3), a + t_bl, pan=0.1, gain=0.42)
+            _add(buf, _boom(0.3, 120, 40), a + t_bl, pan=0.1, gain=0.3)
+            _add(buf, _spark(0.35, seed=811), a + t_bl + 0.02, pan=0.1, gain=0.18)
+            for d_i in range(4):
+                _add(buf, _tick(0.05, 900 - 110 * d_i), a + t_ch + 0.18 * d_i, pan=0.1, gain=0.1)
+            for r_i in range(20):
+                _add(buf, _tick(0.03, 300 + 40 * (r_i % 3)), a + t_ch - 0.2 + 0.06 * r_i, pan=0.3, gain=0.06)
+            _add(buf, _boom(0.25, 90, 40), a + t_ch + 1.0, pan=0.3, gain=0.24)
+        elif k == "badania_40":  # dźwignia klika, słupek R&D rośnie (tyknięcia w górę), prasa syczy w górę, płachta szeleści, złoty dzwonek H100
+            t_ra, t_h = sl("badania_40", "raised"), sl("badania_40", "h")
+            _add(buf, _stamp(0.18), a + t_ra + 0.1, pan=-0.35, gain=0.24)
+            for b_i in range(6):
+                _add(buf, _tick(0.04, 900 + 150 * b_i), a + t_ra + 0.15 * b_i, pan=0.0, gain=0.07)
+            _add(buf, _chime((659.25, 987.77), 0.5), a + t_ra + 0.9, pan=0.0, gain=0.12)
+            _add(buf, _whoosh(0.8, up=True), a + t_h - 0.2, pan=0.0, gain=0.22)
+            _add(buf, _paper(0.5, seed=821), a + t_h + 0.2, pan=0.3, gain=0.18)
+            _add(buf, _paper(0.2, seed=823), a + t_h + 0.8, pan=0.4, gain=0.12)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_h + 0.1, pan=0.0, gain=0.26)
+        elif k == "chatgpt_start":  # kroki Ilyi, złoty dzwonek dedykacji DGX-1, klawisz i „ding” otwartego czatu
+            t_dg, t_la = sl("chatgpt_start", "d"), sl("chatgpt_start", "launched")
+            for f_i in range(3):
+                _add(buf, _tick(0.04, 480 + 50 * (f_i % 2)), a + 0.1 + 0.33 * f_i, pan=0.5, gain=0.05)
+            _add(buf, _chime((783.99, 1046.5), 0.8), a + t_dg, pan=-0.3, gain=0.15)
+            _add(buf, _tick(0.04, 2200.0), a + t_la, pan=0.1, gain=0.2)
+            _add(buf, _chime((659.25, 987.77), 0.5), a + t_la + 0.15, pan=0.1, gain=0.18)
+        elif k == "chatgpt_100m":  # dymki wskakują, serwer A100 buczy, licznik kręci się do 100 mln, kartka kalendarza, dymki wybuchają
+            t_nv, t_hu, t_fa = (sl("chatgpt_100m", s_) for s_ in ("Nvidia", "hundred", "fastest"))
+            for d_i in range(1, 6):
+                _add(buf, _tick(0.035, 1700 + 120 * d_i), a + 0.55 * d_i - 0.25, pan=0.0, gain=0.09)
+            _add(buf, _fan(1.4, 110.0), a + t_nv - 0.1, pan=0.2, gain=0.12)
+            for c_i in range(int(1.2 / 0.06)):
+                _add(buf, _tick(0.025, 2400 + 80 * (c_i % 4)), a + t_hu - 0.4 + 0.06 * c_i, pan=0.0, gain=0.05)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.0), a + t_hu + 0.8, pan=0.0, gain=0.22)
+            _add(buf, _paper(0.3, seed=831), a + t_hu + 0.4, pan=-0.4, gain=0.18)
+            _add(buf, _whoosh(0.5, up=True), a + t_fa - 0.1, pan=0.0, gain=0.24)
+            _add(buf, _boom(0.3, 110, 40), a + t_fa, pan=0.0, gain=0.22)
+            for p_i in range(18):
+                _add(buf, _tick(0.03, 1500 + 90 * (p_i % 7)), a + t_fa - 0.1 + 0.06 * p_i, pan=-0.6 + 0.07 * p_i, gain=0.05)
+        elif k == "iphone_moment":  # kroki na scenie, błysk ekranu ze świstem i dzwonkiem, kartki H100 ORDER świszczą z obu stron i padają na kupki
+            t_ip, t_ru = sl("iphone_moment", "iPhone"), sl("iphone_moment", "rushed")
+            for f_i in range(3):
+                _add(buf, _tick(0.04, 420 + 50 * (f_i % 2)), a + 0.05 + 0.3 * f_i, pan=0.1, gain=0.06)
+            _add(buf, _whoosh(0.4, up=True), a + t_ip - 0.1, pan=0.0, gain=0.2)
+            _add(buf, _chime((523.25, 783.99, 1046.5), 1.0), a + t_ip, pan=0.0, gain=0.22)
+            for z_i in range(16):
+                strona = -0.6 if z_i % 2 == 0 else 0.6
+                t0 = t_ru - 0.05 + 0.08 * z_i
+                if z_i < 4:
+                    _add(buf, _whoosh(0.35, up=False), a + t0, pan=strona, gain=0.1)
+                _add(buf, _paper(0.18, seed=841 + z_i % 5), a + t0 + 0.55, pan=strona * 0.5, gain=0.08)
+        elif k == "kolejka_h100":  # kroki dochodzących i tyknięcia licznika, gazeta świszcze i plaska o szybę, klapka grzechocze, dzwonek zdobyczy, tupnięcie kolejki
+            t_el, t_ha, t_dr = (sl("kolejka_h100", s_) for s_ in ("Elon", "harder", "drugs"))
+            for j_i, t0 in enumerate((0.05, 0.6, 1.15)):
+                for f_i in range(4):
+                    _add(buf, _tick(0.035, 500 + 40 * (f_i % 2)), a + t0 + 0.3 * f_i, pan=-0.6, gain=0.04)
+                _add(buf, _tick(0.05, 1300.0), a + t0 + 1.2, pan=0.4, gain=0.12)
+            _add(buf, _whoosh(0.55, up=False), a + t_el - 0.15, pan=-0.4, gain=0.18)
+            _add(buf, _stamp(0.15), a + t_el + 0.55, pan=-0.1, gain=0.2)
+            _add(buf, _paper(0.2, seed=851), a + t_el + 0.57, pan=-0.1, gain=0.12)
+            for r_i in range(5):
+                _add(buf, _tick(0.03, 700 + 50 * (r_i % 2)), a + t_ha + 0.06 * r_i, pan=0.4, gain=0.08)
+            _add(buf, _whoosh(0.3, up=True), a + t_ha + 0.3, pan=0.4, gain=0.08)
+            _add(buf, _chime((659.25, 880.0, 1046.5), 0.8), a + t_ha + 1.0, pan=0.3, gain=0.2)
+            _add(buf, _boom(0.2, 140, 60), a + t_dr + 0.2, pan=0.0, gain=0.16)
         elif k == "splity_480":  # błysk świadectwa na „IPO”, sześć podziałów (szelest + stempel), wybuch akcji, dzwonek kapitalizacji
             t_ip, t_sh, t_ei, t_wo = (sl("splity_480", s_) for s_ in ("IPO", "share", "eighty", "trillion"))
             _add(buf, _chime((783.99, 1046.5), 0.6), a + t_ip, pan=0.0, gain=0.12)

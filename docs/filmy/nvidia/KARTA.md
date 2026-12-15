@@ -3,7 +3,7 @@
 Kolejność i zasady: Podręcznik → „Metoda filmu od A do Z” (`docs/podrecznik/00_METODA.md`), „Oryginalność i bezpieczeństwo
 kanału” (`docs/podrecznik/14_ORYGINALNOSC.md`, zasady z 8.12.2026 — pierwszy długi film po „Warrenie Buffecie”).
 
-Paper Theatre · lektor EN · 16:9 · **po przebudowie pod retencję 6:09 (D10, D11), cel średniego czasu ≥ 4:00 (sekcja 4b)**; pierwotnie cel ok. 7:20 (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
+Paper Theatre · lektor EN · 16:9 · **po przebudowie pod retencję i akcie 5 7:06 (D10, D11, D12), cel średniego czasu ≥ 4:00 (sekcje 4b, 4c)**; pierwotnie cel ok. 7:20 (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
 wdrożenie zasad z 8.12.2026: średnio 5–6,5 s/ujęcie, 0 cięć w środku ujęcia, zapowiedź 5 × ok. 1 s, źródła wielu rodzajów) ·
 gałąź `film/nvidia` (worktree `.claude/worktrees/nvidia`, od najnowszego commitu `741991c`) · Studio `prj_3e463b82f9a14a0e` ·
 silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 % własne) · eksperyment z planu `1 + 4 + 8.12`
@@ -249,6 +249,37 @@ przebudowy; obowiązuje ta niżej (z `ujecia/dane.py`, łącznik i stawka z adno
 | 2:52.3 | dfx_korona | dlatego | tak | zamyka: Can they topple the king of 3D? | So Nvidia bought what was left of the king for $70 million plus stock. |
 | 2:58.1 | stanford_buck | ale |  | otwiera: What did Ian Buck's hack turn into?; punkt obietnicy | But the real clue to our mystery hid at Stanford, where Ian Buck hacked gaming cards to run science. |
 
+
+## 4c. Akt 5 „Everyone Says Quit” — krach 2022 i ChatGPT (15.12.2026, decyzja D12)
+
+Powód: reżyser 15.12 („A jest sens?” → „Tak”) — dopisać scenę o 2022 i ChatGPT, jeśli niesie stawkę i dowodzi idei.
+Krach 2022 to najmocniejsza próba idei w filmie: rynek mówi „odpuść” (−66 %, zakaz eksportu), a Jensen podnosi zakład
+(R&D +39 %, H100). ChatGPT pół roku później zamienia ten zakład w kolejki. Pozew Intela pominięty: akt ma już dwa ciosy,
+trzeci byłby kroniką bez nowej stawki.
+
+| Ujęcie | Miejsce | Kwestia EN | Fakt i źródło |
+|---|---|---|---|
+| krypto_wyprzedaz | sklep_zewn97 (2022, plener) | But in 2022 crypto crashed, and miners dumped their used gaming cards by the crate. | Krach krypto 2022 i koniec kopania na kartach po przejściu Ethereum na proof-of-stake (09.2022); używane karty zalewają rynek — [RCR Wireless](https://www.rcrwireless.com/20220825/network-infrastructure/nvidia-earnings-fall-short-on-gaming-glut) |
+| krach_22 | magazyn22 | Gaming sales fell by a third, unsold chips piled up, and Nvidia's stock lost two-thirds. | II kw. FY23: gaming −33 % r/r, odpisy zapasów ok. $1,2–1,3 mld — [NVIDIA, wyniki wstępne](https://nvidianews.nvidia.com/news/nvidia-announces-preliminary-financial-resultsfor-second-quarter-fiscal-2023); kurs od szczytu 11.2021 do dołka 13.10.2022 ok. −66 % (zamknięcia; Benzinga: −68 % śródsesyjnie) — [Benzinga](https://benzinga.com/trading-ideas/long-ideas/23/03/31374305/as-chatgpt-frenzy-grows-heres-how-much-1000-invested-in-nvidia-during-october-lows-would) |
+| zakaz_chiny | magazyn22 | Worse, Washington blocked sales of its top AI chips to China. | 31.08.2022: licencja na eksport A100/H100 do Chin, ok. $400 mln sprzedaży zagrożone — [CNBC](https://www.cnbc.com/2022/08/31/nvidia-stock-falls-after-us-government-restricts-chip-sales-to-china.html) |
+| badania_40 | lab16 (2022) | Yet Jensen raised research spending almost 40%, doubling down on H100, a chip built for AI. | FY2023: przychód $26,97 mld (płasko), R&D $7,34 mld wobec $5,27 mld (+39 %) — [NVIDIA FY2023](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023), [CFO commentary (SEC)](https://sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23cfocommentary.htm), [macrotrends](https://www.macrotrends.net/stocks/charts/NVDA/NVDA/research-development-expenses); H100 ogłoszony w marcu 2022 |
+| chatgpt_start | openai16 (11.2022) | But that November, OpenAI — the lab with Jensen's first DGX-1 — launched ChatGPT. | Start 30.11.2022; pierwszy DGX-1 trafił do OpenAI w 2016 (sekcja 2a) |
+| chatgpt_100m | openai16 (11.2022) | Trained on Nvidia chips, it hit 100 million users in two months — the fastest-growing app yet. | UBS przez Reuters, 1.02.2023 — [Reuters/Yahoo](https://finance.yahoo.com/news/1-chatgpt-sets-record-fastest-051929384.html?.tsrc=rss); dziesiątki tysięcy A100 w superkomputerze Microsoftu dla OpenAI — [Bloomberg](https://www.bloomberg.com/news/articles/2023-03-13/microsoft-built-an-expensive-supercomputer-to-power-openai-s-chatgpt) |
+| iphone_moment | gtc23 | Jensen called it AI's iPhone moment — and every tech giant rushed to buy H100s. | GTC 21.03.2023 (online): „We are at the iPhone moment of AI” — [blog NVIDII](https://blogs.nvidia.com/blog/gtc-keynote-spring-2023) |
+| kolejka_h100 | hq_zewn23 (plener) | Waitlists grew so long that Elon Musk joked GPUs were harder to get than drugs. | WSJ CEO Council, 23.05.2023: „GPUs at this point are considerably harder to get than drugs” — [Mint](https://www.magzter.com/stories/newspaper/Mint-Mumbai/THE-AI-BOOM-RUNS-ON-CHIPS-BUT-THEIR-SUPPLY-TRAILS-DEMAND) |
+| splity_480 | gielda (2024) | Each $12 IPO share became 480 — and Nvidia soared past $3 trillion. | bez zmian faktów (sekcja 2a); „after ChatGPT” wypada, bo ChatGPT ma własną scenę |
+
+- Akt 4 kończy się na tatuaz_placz (kurtyna aktu V); splity_480, dennys_tabliczka i klamra_koniec przechodzą do aktu 5.
+- Nowe pętle: „Will Jensen drop the AI bet this time?” (zakaz_chiny → badania_40), „Will the H100 bet pay off?”
+  (badania_40 → kolejka_h100). badania_40 to czwarta próba idei.
+- Nowe miejsca: magazyn22, gtc23 (studio keynote bez widowni — GTC 2023 była online), hq_zewn23 (plener). Warianty
+  2022: sklep_zewn97, lab16, openai16 (rymy z 1997 i 2016: ten sam sklep, ta sama prasa, ten sam DGX-1).
+- Długość **7:06** (73 ujęcia, średnio 5,83 s). Obietnica stanford_buck 42 %, makro zamknięte w dally_cytat 70 %.
+  4:00 przy 7:06 to ok. 56 % średniego obejrzenia — łatwiej niż 65 % przy 6:09, ale tylko jeśli widz dotrwa do aktu 5.
+- Kontrola: `kontrola_retencji.py` 0 błędów, 0 uwag; `kontrola_ksiegi.py` 0/0/0. Ujęcia narysowane (arkusze klatek
+  obejrzane): `kontrola_ukladu.py` 0 we wszystkich 9 ujęciach aktu, `kontrola_ruchu.py` 0 błędów, `kontrola_ciaglosci.py` 0,
+  `render.py kontrola 63–71` OK, `kontrola_scenografii.py` OK (37 miejsc, 9 plenerów, 16 % ujęć), dźwięk każdego zdarzenia
+  w `efekty.py`. Lektor: 8 nowych kwestii i zmieniona kwestia splity_480 do nagrania.
 
 ## 5. Scenografia (trzy podejścia do powtarzających się scenerii, 100 % własne)
 

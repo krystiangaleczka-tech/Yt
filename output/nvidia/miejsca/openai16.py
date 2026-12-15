@@ -88,18 +88,22 @@ def karta_alexnet(seed=2211):
                                      KL.napis(d, (60, 39), "15%", 14, (130, 220, 120), waga=900)))
 
 
-def scena(st, w, t, otwarcie=0.0, karta_jar=0.0):
+def scena(st, w, t, otwarcie=0.0, karta_jar=0.0, rok=2016):
     """Loft: drzwi (otwarcie 0..1), okno na miasto, tablica, korek z kartą ALEXNET (karta_jar — poświata), szyld, rośliny,
-    niski dębowy stół."""
+    niski dębowy stół (2016); w listopadzie 2022 za oknem zmierzch, na tablicy GPT, bez niskiego stołu."""
+    pora = "zmierzch" if rok >= 2022 else "dzien"
     W.drzwi(st, DRZWI, KL.drzwi(DRZWI[2] - DRZWI[0], DRZWI[3] - DRZWI[1], (60, 62, 66), styl="metal", seed=2213),
-            KL.widok(320, 360, "ulica", "dzien", seed=2215), otwarcie=otwarcie)
+            KL.widok(320, 360, "ulica", pora, seed=2215), otwarcie=otwarcie)
     W.okno(st, OKNO, KL.okno(OKNO[2] - OKNO[0], OKNO[3] - OKNO[1], (40, 40, 44), szpr=(4, 3)),
-           KL.widok(500, 440, "miasto", "dzien", seed=2217, akcent=(250, 230, 170)))
+           KL.widok(500, 440, "miasto", pora, seed=2217, akcent=(250, 230, 170)))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "deski", DAB, KL.sh(DAB, 0.88), seed=2219))
     x0, y0, x1, y1 = TABLICA
     notatki = (("max E[R]", 0.5, 0.22, 22, (40, 60, 120)), ("NEURAL NETS", 0.5, 0.48, 18, (40, 110, 60)),
                ("NEED GPUs!", 0.5, 0.76, 20, (190, 44, 40)))
+    if rok >= 2022:
+        notatki = (("GPT-3.5", 0.5, 0.22, 22, (40, 60, 120)), ("CHAT DEMO", 0.5, 0.48, 18, (40, 110, 60)),
+                   ("SHIP IT!", 0.5, 0.76, 20, (190, 44, 40)))
     W.deko(st, "tablica notatek", KL.tablica(x1 - x0, y1 - y0, "biala", rama_kol=(150, 150, 156), notatki=notatki, seed=2221), (x0 + x1) / 2, y0,
            w=x1 - x0)
     x0, y0, x1, y1 = KOREK
@@ -115,9 +119,11 @@ def scena(st, w, t, otwarcie=0.0, karta_jar=0.0):
     for x, h in ((230, 190), (1220, 230)):
         W.deko(st, f"roślina {x}", KL.roslina(h, donica=(70, 70, 76), liscie=ZIELEN, rodzaj="fikus", seed=2229 + x), x, W.STOPY - h, h=h)
     for x in (440, 860):
-        W.lampa(st, t, x, KL.lampa("stozek", (40, 40, 44)), h=56, y=-14, seed=2231 + x, swiatlo_=(1.0, 0.9, 0.7), alpha=0.2, w_swiatla=480)
-    W.mebel(st, t, "dębowy stół", "o16_stol", KL.stol(460, 180, blat=DAB, nogi=(40, 40, 44), styl="proste", seed=2233), STOL_X, STOL_H,
-            rzad="przod")
+        W.lampa(st, t, x, KL.lampa("stozek", (40, 40, 44)), h=56, y=-14, seed=2231 + x, swiatlo_=(1.0, 0.9, 0.7),
+                alpha=0.3 if rok >= 2022 else 0.2, w_swiatla=480)
+    if rok < 2022:
+        W.mebel(st, t, "dębowy stół", "o16_stol", KL.stol(460, 180, blat=DAB, nogi=(40, 40, 44), styl="proste", seed=2233), STOL_X, STOL_H,
+                rzad="przod")
     W.rampa(st)
 
 
@@ -231,3 +237,158 @@ def s_dgx_podpis(st, w, t, T):
                   jen, (0.5, 0.95), 36, rot=-25, napis=False)
     K.lalka(st, t, "ilya", "ilya", X_ILYA, flip=-1, przod=8, tyl=8, mina=[(0.0, "radosc")], kiwa=3 * A.puls(t, t_co + 0.3, 0.1, 0.2, 0.2))
     W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.0, 0.96))
+
+
+# ---------- listopad 2022: chatgpt_start, chatgpt_100m (akt 5, D12) ----------
+BIURKO_X, BIURKO_H = 800, 150
+SZAFKA_X = 420
+X_BAD, X_ILYA22 = 930, 1050
+POWITANIE = "Hi! How can I help?"
+
+
+@KL.klocek
+def ekran_czat(n=0, users=0, seed=2241):
+    """Okno czatu na monitorze (arkusz 244 × 140): pasek CHATGPT z licznikiem USERS (users 0 — bez licznika, 1..11 —
+    od 1,000,000 do 100,000,000), dymki: 0 — puste okno, 1 — powitanie, więcej — kolejne pytania i odpowiedzi."""
+    w, h = 244, 140
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (246, 246, 242), dict(kind="gladki", contrast=0.15)), (KL.R(0, 0, w, 24), (26, 30, 36))], seed)
+
+    def rys(d):
+        KL.napis(d, (10, 12), "CHATGPT", 12, (236, 240, 236), anchor="lm", waga=900)
+        if users:
+            v = 1_000_000 + (100_000_000 - 1_000_000) * (min(11, users) - 1) // 10
+            KL.napis(d, (w - 8, 12), f"USERS {v:,}", 10, (140, 230, 150), anchor="rm", waga=800)
+        y = 32
+        for i in range(n):
+            lewy = i % 2 == 0
+            szer = 150 if i == 0 else 90 + 40 * ((i * 7) % 3)
+            x0 = 8 if lewy else w - 8 - szer
+            d.rounded_rectangle([x0, y, x0 + szer, y + 20], 8, fill=(222, 236, 226, 255) if lewy else (60, 140, 90, 255))
+            if i == 0:
+                KL.napis(d, (x0 + 8, y + 10), POWITANIE, 11, (30, 40, 36), anchor="lm", waga=700)
+            else:
+                for k in range(2):
+                    d.line([(x0 + 8, y + 7 + 6 * k), (x0 + szer - 12 - 18 * k, y + 7 + 6 * k)], fill=(120, 130, 126, 255) if lewy else (220, 240, 226, 255),
+                           width=2)
+            y += 26
+            if y > h - 24:
+                break
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def dymek(i=0, seed=2243):
+    """Papierowy dymek czatu (arkusz 120 × 50) wylatujący z ekranu: biały albo zielony, dwie linijki tekstu."""
+    kol = (246, 246, 240) if i % 2 == 0 else (90, 170, 110)
+    parts = [(KL.P([(8, 0), (112, 0), (120, 8), (120, 34), (112, 42), (34, 42), (20, 50), (22, 42), (8, 42), (0, 34), (0, 8)]), kol, dict(edge=2))]
+    for k in range(2):
+        parts.append((KL.R(14, 12 + 12 * k, 100 - 20 * k, 17 + 12 * k), KL.sh(kol, 0.7)))
+    return KL.sklej(120, 50, parts, seed)
+
+
+@KL.klocek
+def kalendarz(miesiac="DEC", seed=2245):
+    """Kalendarz biurkowy z kartką miesiąca (arkusz 70 × 74)."""
+    im = KL.sklej(70, 74, [(KL.P([(6, 74), (14, 0), (56, 0), (64, 74)]), (60, 62, 68), dict(edge=1)), (KL.R(10, 6, 60, 68), (250, 248, 240), dict(edge=1)),
+                           (KL.R(10, 6, 60, 22), (196, 50, 44))], seed)
+    return KL.warstwa(im, lambda d: (KL.napis(d, (35, 14), "2022" if miesiac == "DEC" else "2023", 10, (250, 246, 236), waga=900),
+                                     KL.napis(d, (35, 46), miesiac, 20, (30, 30, 36), waga=900)))
+
+
+@KL.klocek
+def serwer_a100(seed=2247):
+    """Serwer A100 pod biurkiem (arkusz 150 × 70): czarna obudowa, złoty front z kratką, napis A100."""
+    parts = [(KL.R(0, 0, 150, 70), (26, 26, 30), dict(edge=2)), (KL.R(8, 8, 142, 62), ZLOTO, dict(edge=1, kind="gladki"))]
+    for x in range(14, 140, 8):
+        parts.append((KL.R(x, 12, x + 3, 58), KL.sh(ZLOTO, 0.72)))
+    parts.append((KL.R(46, 24, 104, 46), (26, 26, 30), dict(edge=1)))
+    im = KL.sklej(150, 70, parts, seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (75, 35), "A100", 13, ZLOTO, waga=900))
+
+
+def scena22(st, w, t, znaki_jar=0.0, n=0, users=0, miesiac="DEC", diody=0.3, szafka=True):
+    """Loft w listopadzie 2022: szafka pod oknem z podpisanym DGX-1 (znaki_jar — złota poświata dedykacji), biurko na
+    metalowych nogach z monitorem (okno czatu), kalendarzem i klawiaturą, pod blatem serwer A100 (diody)."""
+    scena(st, w, t, rok=2022)
+    if szafka:  # w zbliżeniu na monitor (chatgpt_100m) szafka z DGX-1 jest daleko poza kadrem — nie stawiamy jej
+        W.mebel(st, t, "szafka", "o22_szafka", KL.szafka(240, 200, kolor=(120, 86, 58), szuflady=2, seed=2249), SZAFKA_X, 150, rzad="przy_scianie")
+        W.na_meblu(st, t, "DGX-1", dgx_skrzynia((len(DEDYKACJA[0]), len(DEDYKACJA[1])), True, kokarda=False), "szafka", 0.5, DGX_H)
+    if znaki_jar > 0:
+        p = K.uk(st, t).obiekty["DGX-1"]["p"]
+        x, y = K.uk(st, t).powierzchnia("szafka", "blat", 0.5)
+        st.put(W.J.glow(), x, y - DGX_H + 14, p + 0.002, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.7 * znaki_jar, shadow=None,
+               tint=(1.0, 0.85, 0.45))
+    W.mebel(st, t, "biurko", "o22_biurko", KL.biurko(380, 170, (60, 62, 66), styl="metal", blat=DAB), BIURKO_X, BIURKO_H, rzad="przod")
+    bx, by = K.uk(st, t).powierzchnia("biurko", "blat", 0.5)
+    p_b = K.uk(st, t).obiekty["biurko"]["p"]
+    W.rzecz(st, t, "serwer A100", serwer_a100(), BIURKO_X - 40, W.STOPY - 6, 56, p_b - 0.001)
+    for k in range(4):
+        st.put(W.J.glow(), BIURKO_X - 90 + 34 * k, W.STOPY - 34, p_b - 0.0005, w=26, anchor=(0.5, 0.5), mode="add",
+               alpha=diody * (0.5 + 0.5 * math.sin(t * 9 + k)), shadow=None, tint=(0.4, 1.0, 0.5))
+    mon = W.na_meblu(st, t, "monitor", KL.monitor(260, 200, obudowa=(36, 36, 40), ekran=(20, 24, 30), styl="lcd", seed=2251), "biurko", 0.42, 176)
+    W.na_meblu(st, t, "klawiatura", W.klawiatura(170, 26, (54, 56, 60)), "biurko", 0.62, 16)
+    W.na_meblu(st, t, "kalendarz", kalendarz(miesiac), "biurko", 0.1, 56)
+    if n or users:
+        W.ekran(st, ekran_czat(n, users), mon, KL.ekran_monitora(260, 200, "lcd"), mon.p + 0.001)
+    x, y = mon(130, 74)
+    st.put(W.J.glow(), x, y, mon.p + 0.002, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.18 if n else 0.08, shadow=None, tint=(0.8, 0.95, 1.0))
+    W.rampa(st)
+    return mon
+
+
+def s_chatgpt_start(st, w, t, T):
+    """PP, jazda: listopad 2022, ten sam loft o zmierzchu; kamera od szafki z podpisanym DGX-1 jedzie w prawo do biurka;
+    na „DGX-1” dedykacja na pokrywie rozbłyska złotem; na „launched” badaczka wciska klawisz, na monitorze otwiera się
+    okno CHATGPT z powitaniem „Hi! How can I help?”; Ilya pochyla się do ekranu i kiwa głową."""
+    t_dg, t_la = sl("chatgpt_start", "d"), sl("chatgpt_start", "launched")
+    A.kadr(st, t, T, "PP", na=(560, 420), do=(800, 420), ruch_="panorama", od=0.0, przez=t_la - 0.2, seed=154)
+    n = 1 if t >= t_la + 0.15 else 0
+    mon = scena22(st, w, t, A.puls(t, t_dg, 0.12, 0.6, 0.6), n)
+    kx, ky = K.uk(st, t).powierzchnia("biurko", "blat", 0.62)
+    stuk = A.puls(t, t_la, 0.06, 0.06, 0.12)
+    reka = A.siega((kx - 2, ky - 18 + 6 * stuk), t, 0.2, 0.7, kat0=8, luk=8) if t < t_la + 0.6 else (kx - 2, ky - 18)
+    K.lalka(st, t, "badaczka", "badaczka", X_BAD, flip=-1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_la + 0.3, "radosc")])
+    ch = A.chod(t, (0.0, X_ILYA22 + 40), (1.0, X_ILYA22))
+    ch["lean"] = ch.get("lean", 0.0) + 6 * A.gladko(A.okno(t, t_la + 0.3, t_la + 0.8))
+    K.lalka(st, t, "ilya", "ilya", flip=-1, przod=8, tyl=8, mina=[(0.0, "neutral"), (t_la + 0.4, "radosc")],
+            kiwa=4 * A.puls(t, t_la + 0.9, 0.1, 0.2, 0.2), **ch)
+    W.podpis(st, t, "ILYA SUTSKEVER", X_ILYA22 + 200, 470, t0=t_la - 0.1, trwanie=1.9)  # po prawej Ilyi, gdy kamera już stoi: nitki nie tną twarzy
+    W.zawieszka_czas(st, t, "SAN FRANCISCO, 2022", t0=0.1, trwanie=1.8, x=330, y=130)
+    W.swiatlo(st, w, t, dim=0.96, extra=(1.04, 0.98, 0.94))
+
+
+def s_chatgpt_100m(st, w, t, T):
+    """D na monitorze: od pierwszej klatki w oknie czatu przybywa dymków; na „Nvidia chips” pod biurkiem pulsują diody
+    serwera A100; na „hundred million” licznik USERS skacze od 1,000,000 do 100,000,000, kartka kalendarza przewraca
+    się na JAN; na „fastest” dymki wylewają się z ekranu i zasypują kadr, kamera szarpie."""
+    t_nv, t_hu, t_fa = (sl("chatgpt_100m", s) for s in ("Nvidia", "hundred", "fastest"))
+    A.kadr(st, t, T, "D", na=(BIURKO_X - 20, 520), ruch_="dojazd", seed=155, wstrzas=[(t_fa, 7)],
+           wejscie=(-110, -40, 0.9))  # szarp: kamera wpada na monitor w ruchu, dalej w prawo jak jazda z chatgpt_start
+    n = min(6, 1 + int((t + 0.25) / 0.55))  # pierwszy nowy dymek już w 0,3 s
+    users = 1 + int(10 * A.gladko(A.okno(t, t_hu - 0.4, t_hu + 0.8)))
+    miesiac = "JAN" if t >= t_hu + 0.6 else "DEC"
+    diody = 0.3 + 0.7 * A.gladko(A.okno(t, t_nv - 0.1, t_nv + 0.3))
+    mon = scena22(st, w, t, 0.0, n, users, miesiac, diody, szafka=False)
+    if t_hu + 0.4 <= t < t_hu + 0.8:  # kartka DEC przewraca się w górę
+        q = A.okno(t, t_hu + 0.4, t_hu + 0.8)
+        x, y = K.uk(st, t).powierzchnia("biurko", "blat", 0.1)
+        st.put(KL.spr("kartka DEC", kalendarz("DEC")), x, y - 56, K.uk(st, t).obiekty["kalendarz"]["p"] + 0.001, h=56, anchor=(0.5, 0.0),
+               sy=max(0.05, 1 - q), shadow=None)
+    # badaczka i Ilya stoją tam, gdzie skończyło się chatgpt_start (ciąg): ona z dłonią przy klawiaturze, on pochylony
+    kx, ky = K.uk(st, t).powierzchnia("biurko", "blat", 0.62)
+    K.lalka(st, t, "badaczka", "badaczka", X_BAD, flip=-1, przod=(kx - 2, ky - 18), tyl=8,
+            mina=[(0.0, "radosc"), (t_fa, "zdziwienie"), (t_fa + 0.8, "radosc")], kiwa=4 * A.puls(t, t_hu + 0.2, 0.1, 0.2, 0.2))
+    K.lalka(st, t, "ilya", "ilya", X_ILYA22, flip=-1, przod=8, tyl=8, lean=6, mina=[(0.0, "radosc"), (t_fa, "zdziwienie")],
+            kiwa=4 * A.puls(t, t_hu + 0.3, 0.1, 0.2, 0.2))
+    if t >= t_fa - 0.1:  # dymki wylatują z ekranu w lewo, w górę i w dół (nie na twarze z prawej) i zostają w kadrze
+        cx, cy = mon(130, 70)
+        for i in range(18):
+            t0 = t_fa - 0.1 + 0.06 * i
+            if t < t0:
+                continue
+            q = A.ruch(A.okno(t, t0, t0 + 0.6), 0.0, 0.08)
+            ang = math.radians(80 + (i * 137.5) % 200)  # 80°…280°: od góry przez lewo do dołu
+            r = 150 + 170 * ((i * 37) % 10) / 10
+            st.put(KL.spr(f"dymek {i % 4}", dymek(i % 4, seed=2261 + i % 4)), cx + math.cos(ang) * r * q, cy + math.sin(ang) * r * 0.62 * q,
+                   W.P_TEKST - 0.01 + 0.0004 * i, h=24 + 26 * q, anchor=(0.5, 0.5), rot=(i % 5 - 2) * 6 * q, shadow=(2, 4, 4, 0.35))
+    W.swiatlo(st, w, t, dim=0.96, extra=(1.04, 0.98, 0.94))

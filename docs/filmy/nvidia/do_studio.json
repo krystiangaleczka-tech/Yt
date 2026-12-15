@@ -469,5 +469,99 @@
     "output/nvidia/publikacja/PUBLIKACJA.md"
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-15T20:16",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 5,
+   "summary": "D12: akt 5 „Everyone Says Quit” — krach 2022 i ChatGPT: 8 nowych ujęć między tatuażem a 480 akcjami (krypto_wyprzedaz, krach_22, zakaz_chiny, badania_40, chatgpt_start, chatgpt_100m, iphone_moment, kolejka_h100); nowe miejsca magazyn22, gtc23, hq_zewn23 (plener), warianty 2022 sklepu, laboratorium z prasą i loftu OpenAI; splity_480 z nową kwestią; film 6:09 → 7:06",
+   "details": "Dlaczego: Reżyser 15.12 („A jest sens?” → „Tak”): scena musi wnosić stawkę i służyć idei — 2022 to najmocniejsza próba idei (wszyscy każą odpuścić, Jensen podnosi zakład o 39 %), ChatGPT i kolejki po H100 to jej dowód. Fakty ze źródeł w KARTA 4c; pozew Intela pominięty (trzeci cios bez nowej stawki).\n\nWynik kontroli: retencja 0/0 (7:05,7, obietnica 42 %, makro 70 %); księga 0/0/0; ciągłość 0; układ 0 we wszystkich 9 ujęciach aktu; ruch 0 błędów (2 stare uwagi: zwolnienia_96, splity_480); klatki (render.py kontrola 63–71) OK; scenografia OK (37 miejsc, 9 plenerów, 16 %); test stref OK; dźwięki zdarzeń dopisane w efekty.py",
+   "files": [
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py",
+    "docs/filmy/nvidia/KARTA.md",
+    "docs/filmy/nvidia/PLAN_MIEJSC.md",
+    "output/nvidia/miejsca/magazyn22.py",
+    "output/nvidia/miejsca/gtc23.py",
+    "output/nvidia/miejsca/hq_zewn23.py",
+    "output/nvidia/miejsca/sklep_zewn97.py",
+    "output/nvidia/miejsca/lab16.py",
+    "output/nvidia/miejsca/openai16.py",
+    "output/nvidia/zestaw_nv.py",
+    "output/nvidia/efekty.py",
+    "output/nvidia/publikacja/PUBLIKACJA.md"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-15T20:16",
+  "wyslane": null,
+  "act": "act_05",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 5 narysowany od zera w miejscach z PLAN_MIEJSC; arkusze klatek każdego zdarzenia obejrzane (pierwsza, środkowa, ostatnia klatka). Poprawione po kontrolach: dłoń badaczki poza zasięgiem klawiatury, nitki podpisu Ilyi przez twarz, wskazanie smartfona na ekranie GTC (kąt ręki zamiast celu poza zasięgiem), drzwi siedziby niższe od kupca, za późny pierwszy ruch w krypto_wyprzedaz, chatgpt_100m i kolejka_h100 (kamera wchodzi w ruchu), badaczka i Ilya obecni w zbliżeniu na monitor (ciąg), Jensen w alejce poza kadrem zakaz_chiny (ciąg). Kontrole: układ 0, ciągłość 0, księga 0/0/0, ruch 0, retencja 0/0. Do oceny reżysera: gra kupca z pudełkiem H100 i podskok kolejki (6,1 s), tempo kartek H100 ORDER (16 w 1,3 s), czytelność nagłówka gazety z żartem Muska. Lektor: nagrać 8 nowych kwestii i zmienioną kwestię splity_480.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
  }
 ]

@@ -3,7 +3,7 @@
 Źródło: szkic A „One Free Card” (wybrany 8.12.2026 — pierwszy długi film według zasad Oryginalność + Tempo z 8.12.2026).
 Fakty i źródła (4 rodzaje: książki, podcasty/relacje, dokumenty SEC, prasa z epoki): ../KARTA.md.
 Od tej chwili jedynym źródłem ujęć, kwestii, czasów i ciągłości jest ten plik.
-- 69 ujęć, ok. 7:24, średnio ~6,43 s na ujęcie (cel 5,0–6,5 s), 0 cięć w środku ujęcia,
+- 73 ujęcia, ok. 7:05 (D12: akt 5 — krach 2022 i ChatGPT), średnio ok. 5,8 s na ujęcie (cel 5,0–6,5 s), 0 cięć w środku ujęcia,
 - 5 ujęć zapowiedzi o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 2,1 s) + kurtyna 4,2 s, lektor od 1. sekundy,
 - Z + D ≥ 30 %, 1–2 konkretne akcje w ujęciu na słowach lektora, sceny poważne bez gagów.
 """
@@ -24,7 +24,7 @@ TEMPO_EN = 2.64
 ODDECH_DOM = -0.30
 ODDECH_HAK = -0.20
 ODDECH = {"zap_1": 0.10, "kurtyna": 0.15,
-          "ipo_dzwon": 0.30, "cuda_wafel": 0.30, "alex_zakup": 0.30}  # po kurtynie aktu głos wchodzi po rozsunięciu
+          "ipo_dzwon": 0.30, "cuda_wafel": 0.30, "alex_zakup": 0.30, "krypto_wyprzedaz": 0.30}  # po kurtynie aktu głos wchodzi po rozsunięciu
 PAUZA_PO = {"ujecie": 0.75, "beat": 0.85, "scena": 0.95, "akt": 1.20}
 PAUZA_PO_AKT = {0: {"ujecie": 0.65, "beat": 0.75, "scena": 0.85, "akt": 0.95}}
 HAK_PAUZA = 0.65
@@ -38,7 +38,8 @@ RETENCJA = {
     "idea": {
         "zdanie": "Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, "
                   "kiedy wszyscy każą.",
-        "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt"],  # ostatnie pieniądze na emulator; marże krwawią; inwestorzy chcą wyrzucić CUDA
+        "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt", "badania_40"],  # ostatnie pieniądze na emulator; marże krwawią;
+        # inwestorzy chcą wyrzucić CUDA; D12: krach 2022 (−2/3 akcji, zakaz eksportu), a Jensen podnosi badania o 39 %
         "dowod": "klamra_koniec",  # „…never killed CUDA, and never stopped the thirty-day clock”
         # Reżyser 15.12.2026: „to zdanie ma być jako pierwsze zdanie w prologu na początku” — lektor mówi je od 1. sekundy
         # nad zapowiedzią (zap_1 → zap_5): katastrofy, które Nvidia przetrwała, i DGX-1, zakład, który się opłacił.
@@ -59,6 +60,8 @@ RETENCJA = {
         ("bump_dym", "krach_80", "What was the second blow of 2008?"),
         ("hinton_studenci", "alex_wygrana", "What will two students do with two gaming cards?"),
         ("email_ai", "splity_480", "Will betting the whole company on AI pay off?"),
+        ("zakaz_chiny", "badania_40", "Will Jensen drop the AI bet this time?"),
+        ("badania_40", "kolejka_h100", "Will the H100 bet pay off?"),
         ("dgx_niesie", "dgx_ilya", "Who was waiting at that small lab?"),
         ("tatuaz_100", "tatuaz_placz", "Will he really get the tattoo?"),
     ],
@@ -76,7 +79,9 @@ RETENCJA = {
         "powrot_2009": "ale", "hinton_cytat": "dlatego", "odmowa_powod": "ale", "hinton_studenci": "dlatego",
         "alex_zakup": "dlatego", "alex_prad": "ale", "alex_cuda": "dlatego", "alex_wygrana": "dlatego",
         "email_ai": "dlatego", "dally_cytat": "dlatego", "dgx_budowa": "dlatego", "dgx_niesie": "ale", "dgx_ilya": "ale",
-        "dgx_podpis": "dlatego", "tatuaz_100": "dlatego", "tatuaz_placz": "ale", "splity_480": "dlatego",
+        "dgx_podpis": "dlatego", "tatuaz_100": "dlatego", "tatuaz_placz": "ale", "krypto_wyprzedaz": "ale",
+        "krach_22": "dlatego", "zakaz_chiny": "ale", "badania_40": "ale", "chatgpt_start": "ale",
+        "chatgpt_100m": "dlatego", "iphone_moment": "dlatego", "kolejka_h100": "dlatego", "splity_480": "dlatego",
         "dennys_tabliczka": "dlatego", "klamra_koniec": "ale",
     },
     "stawka": {
@@ -85,16 +90,18 @@ RETENCJA = {
         "tokio_ratunek", "ikos_sejf", "ikos_wyscig", "riva_premiera", "riva_przychod", "riva_zegar", "geforce_gpu",
         "dfx_krol", "dfx_wyscig", "dfx_korona", "stanford_haki", "buck_rekrutacja", "cuda_koszt", "cuda_brak_klienta",
         "bump_dym", "bump_sec", "krach_80", "wallstreet_bunt", "samotny_cuda", "odmowa_powod", "alex_wygrana",
-        "email_ai", "dgx_ilya", "tatuaz_100", "tatuaz_placz", "splity_480",
+        "email_ai", "dgx_ilya", "tatuaz_100", "tatuaz_placz", "krypto_wyprzedaz", "krach_22", "zakaz_chiny",
+        "badania_40", "chatgpt_start", "iphone_moment", "splity_480",
     },
     "puenta": {
         "zap_1",  # idea filmu: po niej ok. 1 s obrazu i wyciemnienie pod kurtynę startu
         "valentine_pitch", "valentine_grozba", "nv1_mlot", "tokio_ratunek", "riva_premiera", "riva_zegar", "ipo_dzwon",
         "sega_sprzedaz", "dfx_korona", "krach_80", "samotny_cuda", "hinton_cytat", "odmowa_powod", "alex_prad",
-        "alex_wygrana", "dally_cytat", "dgx_podpis", "tatuaz_placz", "splity_480", "dennys_tabliczka",
+        "alex_wygrana", "dally_cytat", "dgx_podpis", "tatuaz_placz", "krach_22", "chatgpt_100m", "kolejka_h100",
+        "splity_480", "dennys_tabliczka",
     },
     "cisza": {"hak_pytanie", "zwolnienia_96", "klamra_koniec"},
-    "kurtyny": {"riva_zegar", "cuda_pomysl", "hinton_studenci"},  # po nich kurtyna aktu II, III i IV
+    "kurtyny": {"riva_zegar", "cuda_pomysl", "hinton_studenci", "tatuaz_placz"},  # po nich kurtyna aktu II, III, IV i V
 }
 PAUZA_UJ = {**{k: PAUZA_PUENTA for k in RETENCJA["puenta"]}, **{k: PAUZA_CISZA for k in RETENCJA["cisza"]}}
 WYDLUZ = {  # tylko tam, gdzie wydarzenie kończy się na oczach widza po ostatnim słowie (przerwa głosu ≤ 1,2 s)
@@ -106,6 +113,8 @@ WYDLUZ = {  # tylko tam, gdzie wydarzenie kończy się na oczach widza po ostatn
     "dally_cytat": 0.4,       # odpowiedź na pytanie filmu wybrzmiewa
     "splity_480": 0.4,        # wachlarz 480 biletów
     "dennys_tabliczka": 0.4,
+    "krach_22": 0.3,          # ekran NVDA dobija do −66 %
+    "chatgpt_100m": 0.3,      # dymki zasypują kadr
     "zwolnienia_96": 0.3,     # gasną ostatnie okna, ostatni wychodzi z kartonem
     "klamra_koniec": 2.4,     # koniec filmu: Paper Theatre
 }
@@ -123,7 +132,8 @@ def temat_muzyki(klucz):
                  "tatuaz_100", "tatuaz_placz", "dennys_tabliczka"):
         return "diner90"
     if klucz in ("alex_zakup", "alex_prad", "alex_cuda", "alex_wygrana", "email_ai", "dally_cytat",
-                 "dgx_budowa", "dgx_niesie", "dgx_ilya", "dgx_podpis", "splity_480", "klamra_koniec"):
+                 "dgx_budowa", "dgx_niesie", "dgx_ilya", "dgx_podpis", "chatgpt_start", "chatgpt_100m",
+                 "iphone_moment", "kolejka_h100", "splity_480", "klamra_koniec"):
         return "triumf_ai"
     return "arena"
 
@@ -136,7 +146,7 @@ SLOWNIE = {
     "2000": "two thousand", "2001": "two thousand one", "2004": "two thousand four",
     "2006": "two thousand six", "2008": "two thousand eight", "2009": "two thousand nine",
     "2012": "two thousand twelve", "2016": "two thousand sixteen", "2017": "two thousand seventeen",
-    "2023": "twenty twenty-three", "2024": "twenty twenty-four",
+    "2022": "twenty twenty-two", "2023": "twenty twenty-three", "2024": "twenty twenty-four",
     "3dfx": "three d f x", "NV1": "n v one", "NV2": "n v two", "RIVA": "riva",
     "128": "one twenty-eight", "256": "two fifty-six", "580": "five eighty",
     "DGX-1": "d g x one", "GTX": "g t x", "GPU": "g p u", "GPUs": "g p u s", "CPU": "c p u",
@@ -146,7 +156,8 @@ SLOWNIE = {
     "$500": "five hundred", "$40,000": "forty thousand",
     "$87": "eighty-seven", "15%": "fifteen percent", "26%": "twenty-six percent", "3D": "three d",
     "480": "four hundred eighty", "250": "two hundred fifty", "60%": "sixty percent",
-    "80%": "eighty percent", "30": "thirty",
+    "80%": "eighty percent", "30": "thirty", "40%": "forty percent", "100": "one hundred",
+    "H100": "h one hundred", "H100s": "h one hundreds", "ChatGPT": "chat g p t",
 }
 
 HAK = {"zap_1", "zap_2", "zap_3", "zap_4", "zap_5", "kurtyna",
@@ -161,12 +172,15 @@ AKCJA = {
     "cuda_wafel", "bump_dym", "bump_sec", "krach_80", "wallstreet_bunt",
     "powrot_2009", "odmowa_powod",
     "alex_zakup", "alex_prad", "alex_cuda", "alex_wygrana",
-    "email_ai", "dgx_budowa", "dgx_niesie", "dgx_ilya", "tatuaz_100", "splity_480",
+    "email_ai", "dgx_budowa", "dgx_niesie", "dgx_ilya", "tatuaz_100",
+    "krypto_wyprzedaz", "krach_22", "zakaz_chiny", "badania_40", "chatgpt_start", "chatgpt_100m", "iphone_moment",
+    "kolejka_h100", "splity_480",
 }
 
 POWAGA = {"zwolnienia_96", "tokio_wejscie", "tokio_spowiedz", "tokio_ratunek", "krach_80", "samotny_cuda"}
 KRYZYS = {"hak_dym", "valentine_grozba", "nv1_mlot", "nv1_polki", "ikos_sejf", "ikos_wyscig", "cuda_koszt",
-          "cuda_brak_klienta", "bump_dym", "bump_sec", "wallstreet_bunt", "powrot_2009", "hinton_cytat", "odmowa_powod"}
+          "cuda_brak_klienta", "bump_dym", "bump_sec", "wallstreet_bunt", "powrot_2009", "hinton_cytat", "odmowa_powod",
+          "krypto_wyprzedaz", "krach_22", "zakaz_chiny", "badania_40"}
 
 # (akt, tytuł, opis, [(scena, miejsce, [(beat, [(klucz, kadr, ruch, sec, opis, dzwiek), ...]), ...]), ...])
 AKTY = [
@@ -386,7 +400,7 @@ AKTY = [
             ]),
         ]),
     ]),
-    (4, "The Bedroom That Changed the World", "Sypialnia w Toronto 2012, wybuch AlexNet, zwrot NVIDII na AI, osobiste wniesienie DGX-1 do OpenAI (klamra), tatuaż za $100 i 480 akcji.", [
+    (4, "The Bedroom That Changed the World", "Sypialnia w Toronto 2012, wybuch AlexNet, zwrot NVIDII na AI, osobiste wniesienie DGX-1 do OpenAI (klamra) i tatuaż za $100.", [
         ("Sypialnia w Toronto (2012)", "Sypialnia Krizhevsky'ego (Podejście 3) → Detale", [
             ("AlexNet i autostrada", [
                 ("alex_zakup", "PP", "naj", None,
@@ -429,17 +443,63 @@ AKTY = [
                  'Lektor EN: "Jensen signed the lid: to the future of computing."'),
             ]),
         ]),
-        ("Cena obsesji i klamra", "Salon tatuażu → Giełda 2024 → Denny's 2023 → Hala", [
-            ("Tatuaż, 480 akcji i klamra", [
+        ("Cena obsesji", "Salon tatuażu", [
+            ("Tatuaż za $100", [
                 ("tatuaz_100", "PP", "naj", None,
                  "0,0 s salon tatuażu (czarne panele z arkuszami wzorów, różowy neon TATTOO, turkusowa neonowa błyskawica, szachownica, bordowy fotel z podnóżkiem pod lampą na wysięgniku, wózek z tuszami, lada z prawej): Jensen w skórzanej kurtce przy ladzie trzyma telefon z notowaniem NVDA $68, tatuażysta z lewej trzyma kartkę ze wzorem; 0,5 s na „promised” Jensen unosi dłoń jak do przysięgi; 1,6 s na „stock” licznik w telefonie rośnie; 3,1 s na „hundred” dobija do $100, ekran błyska na zielono, nad nim zielony okrzyk $100!, Jensen kiwa głową z uśmiechem i odkłada telefon na ladę; 4,6 s na „logo” tatuażysta unosi kartkę z zielonym okiem w spirali; 5,0 s na „tattooed” Jensen kiwa głową, podwija rękaw i rusza do fotela; tatuażysta odkłada kartkę na wózek i bierze maszynkę (cięcie z elipsą: siadania nie widać).",
                  'Lektor EN: "Jensen had promised: if the stock ever hit $100, he\'d get the logo tattooed."'),
                 ("tatuaz_placz", "Z", "szarp", None,
                  "0,0 s zbliżenie na fotel w tym samym salonie: Jensen siedzi z podwiniętym rękawem i wyciągniętym przedramieniem, tatuażysta przykłada brzęczącą maszynkę; 0,1 s na „hit” igła dotyka przedramienia, na skórze rośnie zielone oko w spirali; 1,6 s na „cried” Jensen otwiera usta w O, z oczu tryskają dwie papierowe fontanny łez, kamera szarpie, tatuażysta unosi brwi; 3,9 s na „kids” z prawej wchodzą jego dorosłe dzieci, córka i syn; 5,4 s na „control” unoszą dłonie uspokajająco, nad nimi okrzyk CALM DOWN, DAD!",
                  'Lektor EN: "It hit $100. He cried like a baby — and his kids told him to control himself."'),
+            ]),
+        ]),
+    ]),
+    (5, "Everyone Says Quit", "Krach 2022 (krypto, −2/3 akcji, zakaz eksportu chipów AI do Chin), a Jensen podnosi badania o 39 % i stawia na H100; ChatGPT od laboratorium z pierwszym DGX-1, „moment iPhone'a” AI i kolejki po H100; 480 akcji, tabliczka w Denny's i klamra.", [
+        ("Krach 2022", "Sklep komputerowy 2022 (plener) → Magazyn NVIDII 2022", [
+            ("Wszyscy każą odpuścić", [
+                ("krypto_wyprzedaz", "PO", "jaz", None,
+                 "0,0 s plener: ten sam sklep komputerowy co w 1997, teraz szary dzień 2022 (zawieszka „2022”): w witrynie pudełka kart graficznych, za dachem pawilonu wielka złota moneta CRYPTO ze strzałką kursu w górę, w witrynie sprzedawca z kartką w dłoni; kamera wchodzi w ruchu i sunie w prawo, z lewej idą dwaj górnicy kryptowalut ze skrzynkami pełnymi zielonych kart; 2,6 s na „crashed” strzałka łamie się w dół, moneta pęka, przechyla się i spada za dach, kamera drga, górnicy i sprzedawca patrzą w górę; 3,7 s na „dumped” górnicy ciskają skrzynki na stos przy witrynie, zielone karty się rozsypują; 6,4 s na „crate” sprzedawca przykłada do szyby kartkę USED GPUs −50%.",
+                 'Lektor EN: "But in 2022 crypto crashed, and miners dumped their used gaming cards by the crate."'),
+                ("krach_22", "PŚ", "naj", None,
+                 "0,0 s nowy magazyn NVIDII w Santa Clara (zawieszka „SANTA CLARA, 2022”): ściana z blachy falistej, z lewej ekran z wykresami GAMING i NVDA, z prawej stalowy regał przepełniony zielonymi pudełkami GEFORCE, przed nim stos niesprzedanych pudełek, z boku brama załadunkowa; Jensen w skórzanej kurtce stoi w alejce i patrzy na regał, kamera od pierwszej klatki najeżdża; 0,5 s na „fell” słupek GAMING zaczyna spadać i na „third” (1,6 s) staje na −33%; 2,7 s na „piled” z wierzchu górnej półki zsuwają się trzy pudełka i spadają na stos; 5,0 s na „two-thirds” linia NVDA nurkuje do −66%, ekran błyska na czerwono, Jensen odwraca się do ekranu z gniewną miną.",
+                 'Lektor EN: "Gaming sales fell by a third, unsold chips piled up, and Nvidia\'s stock lost two-thirds."'),
+                ("zakaz_chiny", "D", "naj", None,
+                 "0,0 s ten sam magazyn, zbliżenie przy bramie załadunkowej (Jensen został w alejce, poza kadrem): na palecie skrzynia transportowa z etykietą A100 → CHINA, od pierwszej klatki mrugają jej zielone diody, z góry zjeżdża ręka urzędnika w granatowym rękawie z wielką pieczątką; 0,5 s na „blocked” pieczątka uderza: czerwone EXPORT BLOCKED na skrzyni (rym z pieczątką NO z 2009), iskry, kamera drga, skrzynia się chybocze, ręka odjeżdża w górę; 3,9 s na „China” diody gasną po kolei, krata bramy zjeżdża do ziemi.",
+                 'Lektor EN: "Worse, Washington blocked sales of its top AI chips to China."'),
+            ]),
+        ]),
+        ("Zakład na H100", "Laboratorium sprzętu NVIDII 2022", [
+            ("Jensen nie tnie", [
+                ("badania_40", "PŚ", "naj", None,
+                 "0,0 s to samo laboratorium sprzętu z prasą co w 2016, teraz 2022 (zawieszka „SANTA CLARA, 2022”): płyta prasy opuszczona na zieloną płachtę na stole, nad stołem monitor R&D BUDGET ze słupkiem $5.3B, przy prasie dźwignia; Jensen stoi przy dźwigni, kamera od pierwszej klatki najeżdża; 0,5 s na „raised” Jensen ściąga dźwignię, słupek rośnie do $7.3B, w słupku zielone +39%; 3,9 s na „H100” prasa się unosi, płachta zsuwa się ze stołu i ląduje zmięta na podłodze: na stole świeci złoto-zielona płyta H100, złoty błysk; 5,8 s na „built” Jensen kiwa głową z uśmiechem.",
+                 'Lektor EN: "Yet Jensen raised research spending almost 40%, doubling down on H100, a chip built for AI."'),
+            ]),
+        ]),
+        ("ChatGPT", "Loft OpenAI, listopad 2022", [
+            ("Laboratorium z pierwszym DGX-1", [
+                ("chatgpt_start", "PP", "jaz", None,
+                 "0,0 s ten sam loft OpenAI co w 2016, teraz listopad 2022 o zmierzchu (zawieszka „SAN FRANCISCO, 2022”; na tablicy GPT-3.5, CHAT DEMO, SHIP IT!): na szafce pod oknem stoi podpisany DGX-1 z 2016, przy biurku z monitorem stoi badaczka OpenAI, z prawej podchodzi Ilya; kamera od pierwszej klatki sunie w prawo od szafki do biurka; 3,1 s na „DGX-1” dedykacja na pokrywie skrzyni rozbłyska złotem; 4,6 s na „launched” badaczka wciska klawisz, na monitorze otwiera się okno CHATGPT z pierwszym dymkiem „Hi! How can I help?”, obok Ilyi zjeżdża zawieszka ILYA SUTSKEVER; 5,0 s oboje się uśmiechają, Ilya pochyla się do ekranu i kiwa głową.",
+                 'Lektor EN: "But that November, OpenAI — the lab with Jensen\'s first DGX-1 — launched ChatGPT."'),
+                ("chatgpt_100m", "D", "szarp", None,
+                 "0,0 s zbliżenie na ten sam monitor w lofcie (kamera wpada w ruchu), obok kartka kalendarza DEC 2022, pod biurkiem serwer A100, z prawej uśmiechnięta badaczka z dłonią przy klawiaturze, na brzegu kadru Ilya: od pierwszej klatki w oknie czatu co pół sekundy przybywa dymków, w nagłówku licznik USERS 1,000,000; 0,5 s na „Nvidia chips” zielone diody serwera A100 rozbłyskują; 2,4 s na „hundred million” licznik kręci się do 100,000,000, kartka kalendarza przewraca się na JAN 2023, badaczka kiwa głową; 5,0 s na „fastest-growing” dymki wylewają się z ekranu w lewo, w górę i w dół i zostają w kadrze, kamera szarpie, badaczka robi wielkie oczy, potem znów się uśmiecha.",
+                 'Lektor EN: "Trained on Nvidia chips, it hit 100 million users in two months — the fastest-growing app yet."'),
+            ]),
+        ]),
+        ("Gorączka H100", "Studio keynote GTC 2023 → Siedziba NVIDII 2023 (plener)", [
+            ("Wszyscy chcą H100", [
+                ("iphone_moment", "PO", "naj", None,
+                 "0,0 s studio keynote GTC 2023 (zawieszka „GTC, MARCH 2023”; konferencja online, więc zamiast widowni na pierwszym planie kamera telewizyjna, której lampka REC miga od pierwszej klatki): czarne panele akustyczne, zielone listwy LED, wielki ekran LED z napisem GTC 2023 KEYNOTE; Jensen w skórzanej kurtce wchodzi z prawej na środek sceny i mówi, kamera od pierwszej klatki najeżdża; 1,6 s na „iPhone” ekran błyska i pokazuje zarys smartfona z napisem THE iPHONE MOMENT OF AI, Jensen wskazuje go ręką; 3,9 s na „rushed” z obu stron wlatują wirujące kartki H100 ORDER i piętrzą się w dwie kupki u stóp Jensena, kamera lekko drga, Jensen opuszcza rękę zdziwiony, potem się uśmiecha.",
+                 'Lektor EN: "Jensen called it AI\'s iPhone moment — and every tech giant rushed to buy H100s."'),
+                ("kolejka_h100", "PO", "jaz", None,
+                 "0,0 s plener: słoneczny dzień przed siedzibą NVIDII w Santa Clara (zawieszka „SANTA CLARA, 2023”): niski budynek z grafitowym dachem i zielonymi literami NVIDIA, cała ściana ze szkła w trójkątnej kratownicy, za dachem palmy; wzdłuż szyby kolejka kupców w garniturach z teczkami, pierwszy (kupiec w okularach, z zielonym krawatem) przy szklanych drzwiach pod tabliczką H100 WAITLIST z licznikiem #2,417; kamera wchodzi w ruchu i sunie w prawo wzdłuż kolejki ku drzwiom, z lewej dochodzą trzej kolejni i stają na końcu, licznik przeskakuje z każdym do #2,420; 1,6 s na „Elon Musk” z lewej wlatuje gazeta z nagłówkiem MUSK: GPUs HARDER TO GET THAN DRUGS i przykleja się do szyby nad kolejką; 4,6 s na „harder” w drzwiach zwija się stalowa klapka okienka i wysuwa się jedno małe pudełko H100; 5,6 s kupiec porywa je i tuli do piersi; 6,1 s na „drugs” cała kolejka podskakuje.",
+                 'Lektor EN: "Waitlists grew so long that Elon Musk joked GPUs were harder to get than drugs."'),
+            ]),
+        ]),
+        ("Cena obsesji i klamra", "Giełda 2024 → Denny's 2023 → Hala", [
+            ("480 akcji i klamra", [
                 ("splity_480", "D", "odj", None,
                  "0,0 s detal na biurku tej samej sali maklerów co przy IPO, teraz 2024 (zamiast tablicy notowań płaski ekran LED z NVDA i stromym wykresem, płaskie monitory, zawieszka „2024”): na biurku oprawione świadectwo NVIDIA CORPORATION · 1 SHARE · $12 · 1999, obok tabliczka 1 SHARE; 0,5 s na „IPO” świadectwo błyska; 1,6 s na „share” zza świadectwa wysuwają się papierowe akcje z IPO — przy każdym podziale (2:1 2000, 2:1 2001, 2:1 2006, 3:2 2007, 4:1 2021, 10:1 2024) tabliczka SPLIT, wachlarz rośnie, licznik 2, 4, 8, 12, 48 SHARES; 3,1 s na „eighty” wachlarz wybucha deszczem akcji, które opadają na blat, licznik 480 SHARES; 6,2 s kamera odjeżdża do planu bliskiego; 6,1 s na „trillion” ekran LED: MARKET CAP $3 TRILLION.",
-                 'Lektor EN: "Each $12 IPO share became 480 — and after ChatGPT, Nvidia soared past $3 trillion."'),
+                 'Lektor EN: "Each $12 IPO share became 480 — and Nvidia soared past $3 trillion."'),
                 ("dennys_tabliczka", "PP", "naj", None,
                  "0,0 s ta sama loża w Denny's, teraz w dzień (za oknem słoneczny parking, zawieszka „SAN JOSE, 2023”): Jensen w skórzanej kurtce siedzi sam na swoim miejscu z 1993, trzyma parujący kubek kawy; 1,8 s z góry na dwóch nitkach zjeżdża mosiężna tabliczka nad lewy róg loży; 2,0 s na „bolted” cztery śruby wskakują w rogi z kliknięciem, nitki odjeżdżają w górę, mosiądz błyska: THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY; 3,1 s na „above” Jensen podnosi wzrok; 4,2 s na „booth” wznosi kubek w toaście ku tabliczce i się uśmiecha.",
                  'Lektor EN: "Even that East San Jose Denny\'s bolted a plaque above their corner booth."'),
@@ -515,7 +575,15 @@ CIAGLOSC_UJEC = {
     "dgx_podpis": ("ciąg", "zbliżenie na pokrywę tego samego DGX-1", "dedykacja TO THE FUTURE OF COMPUTING & HUMANITY — Jensen"),
     "tatuaz_100": ("skok: złoty błysk podpisanego DGX-1 → neon salonu tatuażu", "Jensen z telefonem NVDA przy ladzie", "Jensen z podwiniętym rękawem rusza do fotela, tatuażysta z maszynką"),
     "tatuaz_placz": ("skok: elipsa — chwilę później w tym samym salonie, w zbliżeniu Jensen już siedzi w fotelu", "Jensen w fotelu, maszynka przy przedramieniu", "zielony tatuaż na przedramieniu, łzy, dzieci: CALM DOWN, DAD!"),
-    "splity_480": ("skok: zielony tatuaż na przedramieniu → ta sama sala maklerów co przy IPO, teraz 2024", "świadectwo 1 SHARE · $12 na biurku", "stos 480 akcji na blacie, ekran MARKET CAP $3 TRILLION"),
+    "krypto_wyprzedaz": ("skok: łzy szczęścia w salonie tatuażu → ten sam sklep komputerowy co w 1997, teraz szary 2022", "moneta CRYPTO za dachem, górnicy ze skrzynkami wchodzą z lewej", "stos używanych kart przed witryną, kartka USED GPUs −50%"),
+    "krach_22": ("skok: stos używanych kart przed sklepem → magazyn NVIDII pełen niesprzedanych pudełek GEFORCE", "Jensen w alejce regałów, ekran NVDA", "−66% na czerwonym ekranie, Jensen odwrócony do ekranu"),
+    "zakaz_chiny": ("ciąg", "ten sam magazyn — skrzynia A100 → CHINA na palecie przy bramie", "czerwone EXPORT BLOCKED, diody zgaszone, krata bramy w dół"),
+    "badania_40": ("skok: krata magazynu zamknięta → laboratorium z prasą z 2016, teraz 2022", "Jensen przy stole, płyta pod zieloną płachtą", "świecąca płyta H100, płachta na podłodze, słupek R&D +39%"),
+    "chatgpt_start": ("skok: świecąca płyta H100 → loft OpenAI z podpisanym DGX-1, listopad 2022", "szafka z podpisanym DGX-1, badaczka przy monitorze, Ilya podchodzi", "okno CHATGPT z pierwszym dymkiem"),
+    "chatgpt_100m": ("ciąg", "zbliżenie na ten sam monitor, obok badaczka z dłonią przy klawiaturze, Ilya na brzegu kadru", "dymki zasypują kadr, licznik 100,000,000"),
+    "iphone_moment": ("skok: dymki czatu zasypują kadr → ekran LED w studiu keynote GTC 2023", "Jensen na scenie przed ekranem, kamera REC", "stos kartek H100 ORDER u stóp sceny"),
+    "kolejka_h100": ("skok: stos zamówień ze sceny → kolejka kupców przed siedzibą NVIDII", "długa kolejka z teczkami pod tabliczką H100 WAITLIST", "pierwszy kupiec tuli pudełko H100, kolejka podskakuje"),
+    "splity_480": ("skok: kolejka po H100 przed siedzibą NVIDII → ta sama sala maklerów co przy IPO, teraz 2024", "świadectwo 1 SHARE · $12 na biurku", "stos 480 akcji na blacie, ekran MARKET CAP $3 TRILLION"),
     "dennys_tabliczka": ("skok: klamra do loży Denny's z początku filmu, teraz w dzień 2023", "Jensen przy kawie w tej samej loży", "mosiężna tabliczka THE BOOTH THAT LAUNCHED A $1 TRILLION COMPANY"),
     "klamra_koniec": ("skok: z loży Denny's 2023 wracamy do hali centrum danych z kurtyny", "Jensen w hali, koperta NO na ścianie", "odjazd i ściemnienie: koniec"),
 }
@@ -538,6 +606,7 @@ WEJSCIA_W_UJECIU = {
     "alex_prad": ["tata"],
     "dgx_niesie": ["jensen"],
     "dgx_ilya": ["ilya"],
+    "krypto_wyprzedaz": ["gornik1", "gornik2"],  # górnicy wchodzą z lewej ze skrzynkami
 }
 WEJSCIA_NA_CIECIU = {
     "valentine_pitch": ["jensen_mlody"],
@@ -549,6 +618,7 @@ WEJSCIA_NA_CIECIU = {
     "dgx_ilya": ["ilya"],
     "alex_prad": ["tata"],
     "tatuaz_placz": ["syn", "corka"],
+    "krypto_wyprzedaz": ["gornik1", "gornik2"],
 }
 
 KLUCZ_KWESTII = {}

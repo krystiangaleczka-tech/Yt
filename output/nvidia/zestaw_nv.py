@@ -292,6 +292,20 @@ LALKI["jensen_rekaw_o"] = dict(LALKI["jensen_rekaw"], usta="o")
 # dorosłe dzieci Jensena (tatuaz_placz): te same twarze co dziecko1/dziecko2, pełny wzrost
 LALKI["syn"] = dict(LALKI["dziecko1"], nogi=0, szer=0.98, gora=(70, 120, 160), koszula=(70, 120, 160), rekaw=(70, 120, 160))
 LALKI["corka"] = dict(LALKI["dziecko2"], nogi=0, szer=0.92)
+# akt 5 (D12): górnicy kryptowalut zrzucający karty pod sklepem (krypto_wyprzedaz 2022) — bluza i kurtka robocza
+LALKI["gornik1"] = dict(wlosy=(58, 46, 38), fryzura="krotkie", broda=True, bandanka=True, stroj="kurtka", kurtka=True,
+                        gora=(74, 84, 66), dol=(52, 58, 70), koszula=(46, 48, 52), krawat=None, rekaw=(74, 84, 66), szer=1.04,
+                        ziarno="gor1")
+LALKI["gornik2"] = dict(wlosy=(150, 98, 52), fryzura="krecone", okulary=True, sluchawki=True, stroj="koszula",
+                        gora=(150, 70, 58), dol=(60, 64, 76), koszula=(150, 70, 58), krawat=None, rekaw=(150, 70, 58), szer=0.96,
+                        ziarno="gor2")
+# badaczka OpenAI przy monitorze (chatgpt_start, listopad 2022): granatowy sweter, kucyk
+LALKI["badaczka"] = dict(kobieta=True, wlosy=(52, 38, 30), fryzura="fala", stroj="koszula", gora=(52, 70, 110),
+                         dol=(54, 58, 72), koszula=(52, 70, 110), krawat=None, rekaw=(52, 70, 110), szer=0.92, ziarno="bad")
+# kupiec chipów AI w kolejce po H100 (kolejka_h100 2023): grafitowy garnitur, zielony krawat
+LALKI["kupiec"] = dict(wlosy=(96, 72, 52), fryzura="zaczesane", okulary=True, stroj="garnitur", gora=(58, 62, 72),
+                       dol=(50, 54, 64), koszula=(240, 240, 236), krawat=(62, 152, 86), rekaw=(58, 62, 72), szer=1.0,
+                       ziarno="kup")
 
 
 def spec(key):

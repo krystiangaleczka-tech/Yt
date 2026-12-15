@@ -1,15 +1,15 @@
-# Kontrola retencji (6:09.1)
+# Kontrola retencji (7:05.7)
 
 Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 
-- idea: „Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy wszyscy każą.” — otwarcie: zap_1; próby: ikos_sejf, cuda_koszt, wallstreet_bunt; dowód: klamra_koniec
+- idea: „Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy wszyscy każą.” — otwarcie: zap_1; próby: ikos_sejf, cuda_koszt, wallstreet_bunt, badania_40; dowód: klamra_koniec
 - przerwy głosu: średnio 0.68 s, najdłuższa 1.5 s
-- kwestie zaczynane datą/„a potem”: 0 z 61
-- bloki muzyki: 18, najdłuższy 63 s
-- łączniki: ale 29, dlatego 30, bez łącznika 0
-- ujęć ze stawką: 40 z 65, pierwsza w 0:18.3
-- pętle: makro tak, mikro 14
-- checkpoint obietnicy: stanford_buck w 3:00.2 (49 %)
+- kwestie zaczynane datą/„a potem”: 0 z 69
+- bloki muzyki: 19, najdłuższy 63 s
+- łączniki: ale 33, dlatego 34, bez łącznika 0
+- ujęć ze stawką: 46 z 73, pierwsza w 0:18.3
+- pętle: makro tak, mikro 16
+- checkpoint obietnicy: stanford_buck w 3:00.2 (42 %)
 
 ## Łańcuch
 
@@ -73,6 +73,14 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 5:27.6 | `dgx_podpis` | DLATEGO |  |  | 0.4 s | Jensen signed the lid: to the future of computing. |
 | 5:31.7 | `tatuaz_100` | DLATEGO | ● | ▶ Will he really get the tattoo? | 0.7 s | Jensen had promised: if the stock ever hit $100, he'd get the logo tattooed. |
 | 5:37.8 | `tatuaz_placz` | ALE | ● | ■ Will he really get the tattoo? | 0.4 s | It hit $100. He cried like a baby — and his kids told him to control himself. |
-| 5:44.9 | `splity_480` | DLATEGO | ● | ■ What did that $12 share become?<br>■ Will betting the whole company on AI pay off? | 0.7 s | Each $12 IPO share became 480 — and after ChatGPT, Nvidia soared past $3 trillion. |
-| 5:52.8 | `dennys_tabliczka` | DLATEGO |  |  | 1.1 s | Even that East San Jose Denny's bolted a plaque above their corner booth. |
-| 5:58.8 | `klamra_koniec` | ALE |  | ■ Will they ever stop the thirty-day clock?<br>◆ dowód idei | 1.1 s | They refused one free card — but never killed CUDA, and never stopped the thirty-day clock. Paper Theatre. |
+| 5:45.1 | `krypto_wyprzedaz` | ALE | ● |  | 1.5 s | But in 2022 crypto crashed, and miners dumped their used gaming cards by the crate. |
+| 5:52.7 | `krach_22` | DLATEGO | ● |  | 0.6 s | Gaming sales fell by a third, unsold chips piled up, and Nvidia's stock lost two-thirds. |
+| 5:59.6 | `zakaz_chiny` | ALE | ● | ▶ Will Jensen drop the AI bet this time? | 0.8 s | Worse, Washington blocked sales of its top AI chips to China. |
+| 6:04.8 | `badania_40` | ALE | ● | ■ Will Jensen drop the AI bet this time?<br>▶ Will the H100 bet pay off?<br>◆ próba idei | 0.7 s | Yet Jensen raised research spending almost 40%, doubling down on H100, a chip built for AI. |
+| 6:13.0 | `chatgpt_start` | ALE | ● |  | 0.6 s | But that November, OpenAI — the lab with Jensen's first DGX-1 — launched ChatGPT. |
+| 6:20.2 | `chatgpt_100m` | DLATEGO |  |  | 0.4 s | Trained on Nvidia chips, it hit 100 million users in two months — the fastest-growing app yet. |
+| 6:28.0 | `iphone_moment` | DLATEGO | ● |  | 1.0 s | Jensen called it AI's iPhone moment — and every tech giant rushed to buy H100s. |
+| 6:34.8 | `kolejka_h100` | DLATEGO |  | ■ Will the H100 bet pay off? | 0.4 s | Waitlists grew so long that Elon Musk joked GPUs were harder to get than drugs. |
+| 6:42.3 | `splity_480` | DLATEGO | ● | ■ What did that $12 share become?<br>■ Will betting the whole company on AI pay off? | 0.7 s | Each $12 IPO share became 480 — and Nvidia soared past $3 trillion. |
+| 6:49.4 | `dennys_tabliczka` | DLATEGO |  |  | 1.0 s | Even that East San Jose Denny's bolted a plaque above their corner booth. |
+| 6:55.4 | `klamra_koniec` | ALE |  | ■ Will they ever stop the thirty-day clock?<br>◆ dowód idei | 1.1 s | They refused one free card — but never killed CUDA, and never stopped the thirty-day clock. Paper Theatre. |
