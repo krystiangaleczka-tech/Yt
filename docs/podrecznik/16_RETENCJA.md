@@ -35,13 +35,17 @@ Test idei (zanim powstanie szkic):
 4. **Zakończenie jej dowodzi**, a jedna kwestia w ostatniej jednej trzeciej filmu (najlepiej klamra) mówi ją wprost
    albo pokazuje tak, że widz sam ją wypowie.
 5. **Filtr cięć.** Beat, który nie służy ani idei, ani stawce, wypada — nawet jeśli fakt jest ciekawy.
-6. **Tytuł i miniatura obiecują pytanie, nie ideę.** Idea jest nagrodą za obejrzenie do końca.
+6. **Idea to pierwsze zdanie prologu** (reżyser 15.12.2026: „to zdanie ma być jako pierwsze zdanie w prologu na
+   początku”). Lektor mówi ją od 1. sekundy nad zapowiedzią, a skróty zapowiedzi to jej dowody w pigułce (katastrofy,
+   które bohater przetrwał, i nagroda). Film stawia tezę na początku, dowodzi jej próbami i wraca do niej w klamrze.
+   Tytuł i miniatura obiecują dalej pytanie, nie ideę. Zaraz po idei kurtyna mówi, o kim jest film (bohater po imieniu).
 
 Gdzie się ją zapisuje: w karcie filmu (sekcja 1, przy każdym kącie i przy wybranym), w każdym szkicu i w rozpisce
-(`RETENCJA["idea"]`, niżej) — kontrola retencji bez idei zgłasza błąd. W NVIDII: „Nie wygrywa ten, kto przewidzi
+(`RETENCJA["idea"]`, niżej, z brzmieniem pierwszej kwestii w `en`) — kontrola retencji bez idei albo z inną pierwszą
+kwestią filmu zgłasza błąd. W NVIDII: „Nie wygrywa ten, kto przewidzi
 przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, kiedy wszyscy każą” — próby: ikos_sejf (ostatnie
 pieniądze na emulator), cuda_koszt (marże krwawią), wallstreet_bunt (inwestorzy chcą wyrzucić CUDA); dowód: klamra_koniec
-(„…never killed CUDA, and never stopped the thirty-day clock”).
+(„…never killed CUDA, and never stopped the thirty-day clock”); pierwsze zdanie filmu (zap_1): „The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.”
 
 ## Sześć twardych zasad scenariusza
 
@@ -68,7 +72,7 @@ pieniądze na emulator), cuda_koszt (marże krwawią), wallstreet_bunt (inwestor
 Do tego dwie rzeczy, które trzymają środek:
 
 - **Punkt obietnicy w połowie (40–60 % filmu).** Częściowa odpowiedź albo eskalacja pytania z tytułu, wypowiedziana
-  wprost: „But the real clue to our mystery hid at Stanford…” (NVIDIA, 2:58 z 6:07). Widz w połowie dostaje znak, że
+  wprost: „But the real clue to our mystery hid at Stanford…” (NVIDIA, 3:00 z 6:09). Widz w połowie dostaje znak, że
   zostanie nagrodzony.
 - **Reset bodźca co ok. 45 s.** Zmiana, którą widać i słychać: inne miejsce, plener po wnętrzu, plan ogólny po
   zbliżeniach, inny temat muzyki, zmiana światła. Scenografia już to liczy (`kontrola_scenografii.py`: plenery ≥ 15 %
@@ -104,7 +108,9 @@ RETENCJA = {
     "idea": {"zdanie": "Nie wygrywa ten, kto przewidzi przyszłość, tylko ten, kto przetrwa i nie porzuci swojego zakładu, "
                        "kiedy wszyscy każą.",
              "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt"],   # bohater może porzucić ideę; ≥ 2, pierwsza przed obietnicą
-             "dowod": "klamra_koniec"},                                  # idea wprost albo pokazana, od 65 % filmu
+             "dowod": "klamra_koniec",                                   # idea wprost albo pokazana, od 65 % filmu
+             "otwarcie": "zap_1",                                        # pierwsza kwestia filmu (zasada 0.6)
+             "en": "The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit."},
     "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
     "petle": [("valentine_grozba", "riva_zegar", "Will they lose Valentine's money?"),
               ("cuda_brak_klienta", "alex_cuda", "Will anyone ever drive on the empty highway?"), ...],
@@ -119,7 +125,7 @@ RETENCJA = {
 python3 scripts/kontrola_retencji.py docs/filmy/<film>/ujecia --raport docs/filmy/<film>/kontrola_retencji.md
 ```
 
-Sprawdza: ideę filmu (zdanie, co najmniej dwie próby, pierwsza przed punktem obietnicy, dowód od 65 % filmu), przerwy głosu (z oknami kwestii i długościami ujęć), kwestie zaczynane datą i „a potem”, bloki muzyki
+Sprawdza: ideę filmu (zdanie, pierwsza kwestia filmu, co najmniej dwie próby, pierwsza przed punktem obietnicy, dowód od 65 % filmu), przerwy głosu (z oknami kwestii i długościami ujęć) i kwestie nakładające się na siebie, kwestie zaczynane datą i „a potem”, bloki muzyki
 (`dane.temat_muzyki`), łącznik każdej kwestii, stawkę w oknach 40 s i pierwszą przed 0:30, pętlę makro, odstęp
 i zazębienie mikropętli, punkt obietnicy. Raport ma tabelę całego łańcucha (czas, ujęcie, łącznik, stawka, pętle,
 kwestia), którą czyta się jak scenariusz w skrócie. Kod wyjścia 1 przy błędzie.
@@ -134,7 +140,7 @@ Lektor czyta ok. 2,6 słowa/s, więc 40 s to ok. 100 słów. Liczby są orientac
 
 | Czas | Co | Słowa | Pętle |
 |---|---|---|---|
-| 0:00–0:06 | zapowiedź: 5 × ok. 1 s najmocniejszych obrazów | 0 | — |
+| 0:00–0:08 | zapowiedź: 5 × ok. 1–2 s najmocniejszych obrazów; lektor od 1. sekundy mówi ideę filmu | ok. 20 (idea) | stawia tezę |
 | 0:06–0:45 | hak: tajemnica na ekranie, konflikt przed 0:30, pytanie makro wprost | ok. 90 | otwiera makro i pierwszą mikro |
 | 0:45–2:15 | rozdział 1: problem, który rośnie (pieniądze, groźba, zegar) | ok. 230 | 2 mikro, druga otwarta przed zamknięciem pierwszej |
 | 2:15–3:15 | rozdział 2: wróg albo ściana; **punkt obietnicy ok. 3:00** | ok. 150 | eskalacja makro |
@@ -168,4 +174,6 @@ które ujęcie wtedy leci i jaki był łącznik i stawka w tym miejscu (raport r
 | 13.12.2026 | reżyser, wyniki „Warrena Buffetta” | 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; konflikt dopiero ok. 3:25; przerwy głosu po 1,5–2,3 s | 1–6, punkt obietnicy, reset co 45 s, tabela przerw, J-cut, `kontrola_retencji.py` |
 | 13.12.2026 | reżyser | „Musimy celować minimum 4” (minuty średniego czasu) | cel 4:00 i tabela długości |
 | 14.12.2026 | reżyser | „Aha i na pewno każdy film musi mieć ideę” | zasada 0: idea filmu, `RETENCJA["idea"]` w kontroli |
+| 15.12.2026 | reżyser | „To zdanie ma być jako pierwsze zdanie w prologu na początku” | zasada 0.6: idea to pierwsza kwestia filmu; kontrola: `otwarcie`, `en` |
+| 15.12.2026 | NVIDIA, kontrola | kwestia kurtyny (ok. 3,4 s) w ujęciu 2,5 s nachodziła o 1,3 s na hak_email — lektor mówiłby dwa zdania naraz; kontrola tego nie łapała | błąd „kwestie nakładają się” w `kontrola_retencji.py`; kurtyna z kwestią: kwestia + ≥ 1 s obrazu (Rytm 2) |
 | 14.12.2026 | NVIDIA, pilot | po przebudowie 0 błędów; akt-rozdział krótszy niż 65 s (Akt 2: 60 s) | pasmo aktu w księdze 55–150 s (D10) |

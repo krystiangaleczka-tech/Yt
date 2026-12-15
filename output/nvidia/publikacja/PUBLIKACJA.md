@@ -1,6 +1,8 @@
 # Publikacja YouTube — NVIDIA (Paper Theatre, EN)
 
-> Projekt Studio: `prj_3e463b82f9a14a0e` · Czas trwania: `6:07` (rozpiska po przebudowie pod retencję, D10) · Format: Teatr papierowy 2.5D · Język: EN
+> Projekt Studio: `prj_3e463b82f9a14a0e` · Czas trwania: `6:09` (rozpiska po D10 i D11) · Format: Teatr papierowy 2.5D · Język: EN
+>
+> **15.12.2026 (D11):** film otwiera idea — lektor od 1. sekundy: „The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.”; kurtyna 4,2 s, czasy rozdziałów od 0:38 przesunięte o +2 s.
 >
 > **14.12.2026:** rozdziały przepisane na problemy zamiast lat (Podręcznik → Retencja: tytuł rozdziału to obietnica, nie data), czasy z rozpiski po D10 — przeliczyć z renderu końcowego. Do decyzji reżysera: napis `$3M LEFT` na miniaturze B — kwota $3M usunięta z filmu w D5 (brak potwierdzenia w źródłach).
 
@@ -23,15 +25,15 @@ From a $40,000 booth at a San Jose Denny's and a $5 million lifeline from Sega, 
 
 Chapters:
 0:00 The One Free GPU Nvidia Refused
-0:36 "Lose My Money, I'll Kill You"
-1:03 A Chip Nobody Wanted — 30 Days From Bankruptcy
-1:24 Half the Company Gone & a Confession to Sega
-2:18 Remember $12: The IPO and the King of 3D
-2:58 The Real Clue: Gaming Cards Doing Science
-3:36 Twice in One Year: Bumpgate and an 80% Crash
-4:06 Why Nvidia Said No
-4:26 Two Gaming Cards in a Toronto Bedroom
-5:05 The First DGX-1, a $100 Tattoo & $3 Trillion
+0:38 "Lose My Money, I'll Kill You"
+1:05 A Chip Nobody Wanted — 30 Days From Bankruptcy
+1:26 Half the Company Gone & a Confession to Sega
+2:21 Remember $12: The IPO and the King of 3D
+3:00 The Real Clue: Gaming Cards Doing Science
+3:38 Twice in One Year: Bumpgate and an 80% Crash
+4:08 Why Nvidia Said No
+4:28 Two Gaming Cards in a Toronto Bedroom
+5:07 The First DGX-1, a $100 Tattoo & $3 Trillion
 
 Selected Sources:
 - Tae Kim, "The Nvidia Way: Jensen Huang and the Making of a Tech Giant" (2024)

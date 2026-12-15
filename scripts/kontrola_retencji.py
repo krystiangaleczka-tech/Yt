@@ -8,7 +8,9 @@ Czyta rozpiskę filmu (`dane.py`: ujecia(), kwestia(), okno_kwestii(), HAK) i je
     RETENCJA = {
         "idea": {"zdanie": "…",           # zasada 0: jedno zdanie, którego dowodzi cała historia
                  "proby": [...],           # ujęcia, w których bohater może ideę porzucić (≥ 2, pierwsze przed obietnicą)
-                 "dowod": "klamra_koniec"},  # idea wprost albo pokazana, od 65 % filmu
+                 "dowod": "klamra_koniec",   # idea wprost albo pokazana, od 65 % filmu
+                 "otwarcie": "zap_1",        # pierwsza kwestia filmu (reżyser 15.12.2026: idea to pierwsze zdanie prologu)
+                 "en": "…"},                 # dokładne brzmienie tej kwestii u lektora
         "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
         "petle": [("valentine_grozba", "riva_zegar", "Will they lose Valentine's money?"), ...],
         "lacznik": {"hak_dym": "ale", "hak_sypialnia": "dlatego", ...},   # każda kwestia po pierwszej
@@ -106,6 +108,10 @@ def kontrola(D):
     for a, b in zip(mowa, mowa[1:]):
         p = b[4] - a[5]
         przerwy.append(p)
+        if p < -0.05:  # lektor mówiłby dwa zdania naraz (zloz.py kładzie każdą kwestię od jej ujęcia)
+            bledy.append(f"{mmss(b[4])} {a[0]} → {b[0]}: kwestie nakładają się o {-p:.1f} s — wydłuż ujęcie {a[0]} "
+                         f"albo skróć jego kwestię (po kwestii co najmniej 0,65 s obrazu)")
+            continue
         if a[0] in cisza:
             lim = PRZERWA_CISZA
         elif a[0] in kurtyny:
@@ -275,7 +281,16 @@ def kontrola(D):
         elif d < MAKRO_ZAMKNIETE_OD * T:
             bledy.append(f"idea: dowód {dw} w {mmss(d)} = {d / T * 100:.0f} % filmu — za wcześnie (od "
                          f"{MAKRO_ZAMKNIETE_OD * 100:.0f} %)")
-        info.insert(0, f"idea: „{zdanie}” — próby: {', '.join(proby) or '—'}; dowód: {dw or '—'}")
+        # idea pada jako pierwsze zdanie prologu (reżyser 15.12.2026)
+        ot = idea.get("otwarcie")
+        pierwsza_k = mowa[0][0] if mowa else None
+        if not ot:
+            bledy.append("idea: brak otwarcia (RETENCJA[\"idea\"][\"otwarcie\"]) — idea ma być pierwszym zdaniem prologu")
+        elif ot != pierwsza_k:
+            bledy.append(f"idea: otwarcie {ot}, a pierwszą kwestię filmu mówi {pierwsza_k} — idea ma być pierwszym zdaniem prologu")
+        elif idea.get("en") and mowa[0][3].strip() != idea["en"].strip():
+            bledy.append(f"idea: pierwsza kwestia filmu „{mowa[0][3]}” ≠ RETENCJA[\"idea\"][\"en\"] „{idea['en']}”")
+        info.insert(0, f"idea: „{zdanie}” — otwarcie: {ot or '—'}; próby: {', '.join(proby) or '—'}; dowód: {dw or '—'}")
     return os_, bledy, uwagi, info
 
 

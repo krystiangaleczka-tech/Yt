@@ -3,7 +3,7 @@
 Kolejność i zasady: Podręcznik → „Metoda filmu od A do Z” (`docs/podrecznik/00_METODA.md`), „Oryginalność i bezpieczeństwo
 kanału” (`docs/podrecznik/14_ORYGINALNOSC.md`, zasady z 8.12.2026 — pierwszy długi film po „Warrenie Buffecie”).
 
-Paper Theatre · lektor EN · 16:9 · **po przebudowie pod retencję 6:07, cel średniego czasu ≥ 4:00 (sekcja 4b)**; pierwotnie cel ok. 7:20 (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
+Paper Theatre · lektor EN · 16:9 · **po przebudowie pod retencję 6:09 (D10, D11), cel średniego czasu ≥ 4:00 (sekcja 4b)**; pierwotnie cel ok. 7:20 (eksperyment 4 z Metody „krótszy film 6–8 min” + pierwsze pełne
 wdrożenie zasad z 8.12.2026: średnio 5–6,5 s/ujęcie, 0 cięć w środku ujęcia, zapowiedź 5 × ok. 1 s, źródła wielu rodzajów) ·
 gałąź `film/nvidia` (worktree `.claude/worktrees/nvidia`, od najnowszego commitu `741991c`) · Studio `prj_3e463b82f9a14a0e` ·
 silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 % własne) · eksperyment z planu `1 + 4 + 8.12`
@@ -78,12 +78,16 @@ silnik `uklad.py` + `papier.py` (z gałęzi `741991c`, dekoracje i lalki w 100 %
   gotowa, bo przeżyła trzy katastrofy i nie wyrzuciła CUDA, kiedy kazała Wall Street.
 - **Dlaczego da się z nią nie zgodzić:** wielu powie, że Nvidia po prostu miała szczęście albo genialnie przewidziała
   AI. Film pokazuje odmowę z 2009 roku — dowód, że nie przewidziała — i lata płacenia za „pustą autostradę”.
-- **Pytanie makro → idea:** „Why was the company that said no suddenly ready for AI?” (hak_pytanie, 0:30) →
-  „the GPUs had the power — CUDA unlocked it” (dally_cytat, 4:57) → idea uogólniona w klamrze.
-- **Próby idei** (bohater może ją porzucić): ikos_sejf 1:46 (ostatnie pieniądze na emulator), cuda_koszt 3:26 (gracze
-  nie chcą CUDA, marże krwawią), wallstreet_bunt 3:57 (inwestorzy chcą wyrzucić CUDA) → samotny_cuda (Jensen odmawia).
-- **Dowód:** klamra_koniec 5:56 — „They refused one free card — but never killed CUDA, and never stopped the
+- **Pytanie makro → idea:** „Why was the company that said no suddenly ready for AI?” (hak_pytanie, 0:32) →
+  „the GPUs had the power — CUDA unlocked it” (dally_cytat, 4:59) → idea uogólniona w klamrze.
+- **Próby idei** (bohater może ją porzucić): ikos_sejf 1:48 (ostatnie pieniądze na emulator), cuda_koszt 3:28 (gracze
+  nie chcą CUDA, marże krwawią), wallstreet_bunt 3:59 (inwestorzy chcą wyrzucić CUDA) → samotny_cuda (Jensen odmawia).
+- **Dowód:** klamra_koniec 5:58 — „They refused one free card — but never killed CUDA, and never stopped the
   thirty-day clock.”
+- **Pierwsze zdanie prologu** (reżyser 15.12.2026: „to zdanie ma być jako pierwsze zdanie w prologu na początku”, D11):
+  lektor od 1. sekundy nad zapowiedzią (zap_1 → zap_5: młot DirectX na NV1, likwidacja, korona 3dfx, płonące laptopy,
+  DGX-1) — „The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.” Kurtyna: „Today, most AI runs on Nvidia's chips.” Dotychczasowe pierwsze zdanie
+  („In 2009, a struggling graphics maker refused one free card…”) wypadło; odmowę opowiada hak.
 - W rozpisce: `RETENCJA["idea"]` w `ujecia/dane.py`; `scripts/kontrola_retencji.py` sprawdza zdanie, próby i dowód
   (0 błędów).
 
@@ -202,19 +206,19 @@ przebudowy; obowiązuje ta niżej (z `ujecia/dane.py`, łącznik i stawka z adno
 - Wycięte ujęcia bez stawki: dennys_nazwa, dennys_wyjscie, valentine_tel, priem_odchodzi (z miejscem rpi).
 - Głos: J-cut 0,3 s, przerwy między kwestiami 0,65–0,95 s (średnio 0,65 s, było 1,48 s), po puencie 1,0 s, cisza
   1,4 s w 4 miejscach. Muzyka: 18 bloków tematów, najdłuższy 63 s.
-- Długość **6:07** (było 7:03). Uczciwie: 4:00 przy 6:07 to ok. 65 % średniego obejrzenia — więcej, niż kanał miał
+- Długość **6:07** (było 7:03), po D11 **6:09**. Uczciwie: 4:00 przy 6:09 to ok. 65 % średniego obejrzenia — więcej, niż kanał miał
   dotąd (Buffett ok. 40 %). Dłuższy film podnosi minuty tylko beatami ze stawką; propozycje dla reżysera w raporcie.
 - Kontrola: `python3 scripts/kontrola_retencji.py docs/filmy/nvidia/ujecia` — 0 błędów, 0 uwag
   (raport `kontrola_retencji.md`).
 
 | Czas | Ujęcie | Łącznik | Stawka | Pętla | Kwestia EN |
 |---|---|---|---|---|---|
-| 0:00.0 | zap_1 | — |  |  | In 2009, a struggling graphics maker refused one free card — and almost missed AI. |
+| 0:00.0 | zap_1 | — |  |  | The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit. *(D11, 15.12: idea filmu; wcześniej „In 2009, a struggling graphics maker refused one free card — and almost missed AI.”)* |
 | 0:02.4 | zap_2 | — |  |  |  |
 | 0:03.0 | zap_3 | — |  |  |  |
 | 0:05.1 | zap_4 | — |  |  |  |
 | 0:06.2 | zap_5 | — |  |  |  |
-| 0:08.0 | kurtyna | — |  |  | Today, most of AI runs on its chips. |
+| 0:08.3 | kurtyna | — |  |  | Today, most AI runs on Nvidia's chips. *(D11: kurtyna 4,2 s; od tej chwili czasy niżej +2,1 s)* |
 | 0:10.5 | hak_email | ale |  |  | Yet it all began when a Toronto professor asked Nvidia for one free card. |
 | 0:16.3 | hak_dym | ale | tak |  | Inside a crisis headquarters, someone stamped back a cold no. |
 | 0:20.5 | hak_sypialnia | dlatego |  |  | So his students bought two gaming cards and turned a bedroom into an oven. |

@@ -6,7 +6,7 @@ Błędów: 0. Uwag: 2.
 
 | # | ujęcie | 1. ćw. | 2. ćw. | 3. ćw. | 4. ćw. | pierwsza zmiana (s) | ocena |
 |---|---|---|---|---|---|---|---|
-| 6 | kurtyna | 63 | 1 | 10 | 25 | 0.17 | OK |
+| 6 | kurtyna | 72 | 25 | 2 | 1 | 0.17 | OK |
 | 7 | hak_email | 26 | 33 | 23 | 18 | 0.33 | OK |
 | 8 | hak_dym | 54 | 9 | 32 | 4 | 0.08 | OK |
 | 9 | hak_sypialnia | 78 | 6 | 4 | 12 | 0.08 | OK |

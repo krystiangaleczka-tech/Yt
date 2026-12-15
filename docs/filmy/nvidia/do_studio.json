@@ -444,5 +444,30 @@
     "output/nvidia/publikacja/PUBLIKACJA.md"
    ]
   }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-15T15:03",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude (szybka pracownia)",
+   "kind": "tworzenie",
+   "unit": 0,
+   "summary": "D11: idea filmu jako pierwsze zdanie prologu — lektor od 1. sekundy nad zapowiedzią: „The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.”; kurtyna „Today, most AI runs on Nvidia's chips.” i 4,2 s (kwestia nachodziła o 1,3 s na hak_email); zap_5 2,1 s; kontrola retencji sprawdza ideę jako pierwszą kwestię i nakładanie się kwestii; film 6:09",
+   "details": "Dlaczego: Reżyser 14.12: „każdy film musi mieć ideę”; 15.12: „to zdanie ma być jako pierwsze zdanie w prologu na początku”.\n\nWynik kontroli: kontrola_retencji 0 błędów / 0 uwag (idea: otwarcie zap_1, próby ikos_sejf, cuda_koszt, wallstreet_bunt, dowód klamra_koniec); kontrola_ksiegi 0/0/0; kontrola_ciaglosci 0; render.py kontrola zap_1–5 i kurtyna OK; kontrola_ukladu i kontrola_ruchu kurtyna, zap_5: 0 błędów; arkusz klatek kurtyny obejrzany",
+   "files": [
+    "docs/filmy/nvidia/ujecia/dane.py",
+    "docs/filmy/nvidia/ujecia/ksiega.py",
+    "docs/filmy/nvidia/KARTA.md",
+    "docs/filmy/nvidia/ROZPISKA.md",
+    "docs/filmy/nvidia/kontrola_retencji.md",
+    "scripts/kontrola_retencji.py",
+    "docs/podrecznik/16_RETENCJA.md",
+    "docs/podrecznik/03_RYTM.md",
+    "docs/podrecznik/00_METODA.md",
+    "docs/WYTYCZNE_UJEC.md",
+    "output/nvidia/publikacja/PUBLIKACJA.md"
+   ]
+  }
  }
 ]

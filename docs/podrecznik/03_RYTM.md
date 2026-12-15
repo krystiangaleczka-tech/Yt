@@ -80,7 +80,8 @@ i opowieść się bronią. Miniatura klika się przyzwoicie.
 1. Pierwsza klatka już w ruchu i na temat. Zapowiedź 6 s: ok. 10 cięć po 0,6 s na uderzeniach muzyki, na końcu ściemnienie
    (od 8.12: 4–6 ujęć po ok. 1 s — „Tempo i obraz długiego filmu” niżej).
 2. Kurtyna tytułu krótko (ok. 2,5 s; z kwestią tyle, żeby po niej została ≥1 s obrazu). **Lektor mówi od pierwszej sekundy**, już na zapowiedzi: jedno zdanie o tym, o czym
-   jest film (bohaterowie i stawka), a w kurtynie krótkie zdanie, które stawia pytanie („Syn słońca”: „Japan began with gods,
+   jest film — od 15.12.2026 to **idea filmu** (Retencja, zasada 0: zdanie, którego dowodzi historia; reżyser: „to zdanie ma być
+   jako pierwsze zdanie w prologu na początku”), wcześniej bohaterowie i stawka, a w kurtynie krótkie zdanie, które stawia pytanie („Syn słońca”: „Japan began with gods,
    monsters, and four brothers who set out to rule it.” → „Only one of them survived.”). Krzywa „Cesarza” odczytana ze
    zrzutu: ok. 72 % w 6 s, kiedy padło pierwsze słowo, 62 % w 9 s, 50 % w 15 s, 35 % w 30 s, 21 % w 60 s — każda sekunda
    ciszy na starcie kosztuje kilka procent widzów (20.11.2026, reżyser: „mogę gadać nawet od 1 s filmu”; wcześniej było

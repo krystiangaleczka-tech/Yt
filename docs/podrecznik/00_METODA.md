@@ -88,7 +88,7 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
   czas obejrzenia ≥ 4:00, więc historia na mniej niż ok. 7:30 potrzebuje wyjątkowo wysokiego procentu (Retencja, tabela
   długości);
 - **idea filmu** (od 14.12.2026, Retencja, zasada 0): jedno zdanie, którego dowodzi cała historia, z którym da się
-  nie zgodzić; co najmniej dwie próby (bohater może ją porzucić), dowód w klamrze; beat bez idei i bez stawki wypada;
+  nie zgodzić; lektor mówi ją jako pierwsze zdanie prologu (od 15.12); co najmniej dwie próby (bohater może ją porzucić), dowód w klamrze; beat bez idei i bez stawki wypada;
 - **łańcuch napięcia** (od 13.12.2026, Retencja): pętla makro, rozdziały-problemy zamiast dekad, łącznik ALE/DLATEGO przed
   każdą kwestią, mikropętle co 60–90 s zazębione, stawka w każdym oknie 40 s, punkt obietnicy w połowie; szkic ma
   adnotację `RETENCJA` i przechodzi `scripts/kontrola_retencji.py` bez błędów, zanim trafi do reżysera;
@@ -111,7 +111,7 @@ w 1:14, przed nią same objaśnienia. Wniosek: **pierwsza minuta decyduje, a nas
 
 | Odcinek | Co się dzieje |
 |---|---|
-| 0:00–0:06 | Zapowiedź: 4–6 skrótów najmocniejszych akcji po ok. 1 s (od 8.12; wcześniej ok. 10), lektor od 1 s jednym zdaniem o stawce (Wytyczne 1.26). |
+| 0:00–0:06 | Zapowiedź: 4–6 skrótów najmocniejszych akcji po ok. 1 s (od 8.12; wcześniej ok. 10), lektor od 1 s jednym zdaniem — od 15.12 ideą filmu (Retencja, zasada 0; wcześniej zdaniem o stawce; Wytyczne 1.26). |
 | 0:06–0:10 | Kurtyna startu z jednym krótkim zdaniem-pytaniem. |
 | 0:10–0:50 | **Otwarcie w akcji**: najmocniejsza prawdziwa scena historii jako akcja — konflikt na scenie, zwrot, cliffhanger (Imam: oblężenie wieży, skok nad bagnetami, ucieczka z raną). Bohater działa, zanim usłyszymy, kim jest. Żadnych map, portretów ani streszczeń. |
 | 0:50–1:40 | Po co ten film: obietnica (temat, most do tego, co widz zna), kim jest bohater (krótko, w ruchu, nawiązując do otwarcia), hak emocjonalny, jedno pytanie prowadzące dalej. |

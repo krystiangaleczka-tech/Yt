@@ -4,7 +4,7 @@
 Fakty i źródła (4 rodzaje: książki, podcasty/relacje, dokumenty SEC, prasa z epoki): ../KARTA.md.
 Od tej chwili jedynym źródłem ujęć, kwestii, czasów i ciągłości jest ten plik.
 - 69 ujęć, ok. 7:24, średnio ~6,43 s na ujęcie (cel 5,0–6,5 s), 0 cięć w środku ujęcia,
-- 5 ujęć zapowiedzi o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s) + kurtyna 3,4 s, lektor od 1. sekundy,
+- 5 ujęć zapowiedzi o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 2,1 s) + kurtyna 4,2 s, lektor od 1. sekundy,
 - Z + D ≥ 30 %, 1–2 konkretne akcje w ujęciu na słowach lektora, sceny poważne bez gagów.
 """
 import json
@@ -40,6 +40,10 @@ RETENCJA = {
                   "kiedy wszyscy każą.",
         "proby": ["ikos_sejf", "cuda_koszt", "wallstreet_bunt"],  # ostatnie pieniądze na emulator; marże krwawią; inwestorzy chcą wyrzucić CUDA
         "dowod": "klamra_koniec",  # „…never killed CUDA, and never stopped the thirty-day clock”
+        # Reżyser 15.12.2026: „to zdanie ma być jako pierwsze zdanie w prologu na początku” — lektor mówi je od 1. sekundy
+        # nad zapowiedzią (zap_1 → zap_5): katastrofy, które Nvidia przetrwała, i DGX-1, zakład, który się opłacił.
+        "otwarcie": "zap_1",
+        "en": "The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.",
     },
     "makro": ("hak_pytanie", "dally_cytat", "Why was the company that said no suddenly ready for AI?"),
     "petle": [
@@ -84,11 +88,12 @@ RETENCJA = {
         "email_ai", "dgx_ilya", "tatuaz_100", "tatuaz_placz", "splity_480",
     },
     "puenta": {
+        "zap_1",  # idea filmu: po niej ok. 1 s obrazu i wyciemnienie pod kurtynę startu
         "valentine_pitch", "valentine_grozba", "nv1_mlot", "tokio_ratunek", "riva_premiera", "riva_zegar", "ipo_dzwon",
         "sega_sprzedaz", "dfx_korona", "krach_80", "samotny_cuda", "hinton_cytat", "odmowa_powod", "alex_prad",
         "alex_wygrana", "dally_cytat", "dgx_podpis", "tatuaz_placz", "splity_480", "dennys_tabliczka",
     },
-    "cisza": {"zap_1", "hak_pytanie", "zwolnienia_96", "klamra_koniec"},  # zap_1: uderzenie i cisza pod kurtynę startu
+    "cisza": {"hak_pytanie", "zwolnienia_96", "klamra_koniec"},
     "kurtyny": {"riva_zegar", "cuda_pomysl", "hinton_studenci"},  # po nich kurtyna aktu II, III i IV
 }
 PAUZA_UJ = {**{k: PAUZA_PUENTA for k in RETENCJA["puenta"]}, **{k: PAUZA_CISZA for k in RETENCJA["cisza"]}}
@@ -165,12 +170,12 @@ KRYZYS = {"hak_dym", "valentine_grozba", "nv1_mlot", "nv1_polki", "ikos_sejf", "
 
 # (akt, tytuł, opis, [(scena, miejsce, [(beat, [(klucz, kadr, ruch, sec, opis, dzwiek), ...]), ...]), ...])
 AKTY = [
-    (0, "The Refused Card", "Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s), kurtyna 3,4 s, hak: odmówiony e-mail 2009, sypialnia 2012, wykres ImageNet i pytanie osi.", [
+    (0, "The Refused Card", "Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 2,1 s), kurtyna 4,2 s, hak: odmówiony e-mail 2009, sypialnia 2012, wykres ImageNet i pytanie osi.", [
         ("Zapowiedź i kurtyna", "Teatr papierowy", [
-            ("Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 1,8 s)", [
+            ("Zapowiedź o zmiennym rytmie (2,4 / 0,6 / 2,1 / 1,1 / 2,1 s)", [
                 ("zap_1", "PP", "naj", 2.4,
                  "0,0 s skrót „nv1_mlot”: stalowy trójkąt DIRECTX opada na zielone kwadraty NV1; 1,1 s iskry na uderzeniu.",
-                 'Lektor EN: "In 2009, a struggling graphics maker refused one free card — and almost missed AI."'),
+                 'Lektor EN: "The winner isn\'t whoever predicts the future — it\'s whoever survives and won\'t drop their bet when everyone says quit."'),
                 ("zap_2", "PP", "naj", 0.6,
                  "0,0 s skrót „ikos_sejf”: likwidator w pustej hali unosi kartkę SOLD; 0,3 s kartka SOLD klaska na szafę emulatora.",
                  "Uderzenie zwiastuna."),
@@ -180,14 +185,14 @@ AKTY = [
                 ("zap_4", "PP", "szarp", 1.1,
                  "0,0 s skrót „bump_dym”: laptopy w ciemnym laboratorium strzelają iskrami; 0,5 s jasny dym rośnie.",
                  "Uderzenie zwiastuna."),
-                ("zap_5", "PP", "naj", 1.8,
-                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,45 s szybkie wyciemnienie.",
+                ("zap_5", "PP", "naj", 2.1,
+                 "0,0 s skrót „dgx_niesie”: Jensen w czarnej kurtce niesie lśniącą skrzynię DGX-1; 1,75 s szybkie wyciemnienie (idea filmu wybrzmiewa, zanim rozsunie się kurtyna).",
                  "Uderzenie i cisza pod kurtynę."),
             ]),
             ("Kurtyna startu", [
-                ("kurtyna", "TYT", "stat", 2.5,
-                 "0,0 s kurtyna rozsuwa się na halę centrum danych (2024): rzędy szaf serwerowych, mrugające szmaragdowe diody, chłodne jarzeniówki; 1,0 s kamera powoli jedzie wzdłuż szaf; 3,2 s na „chips” drzwi najbliższej szafy uchylają się i widać rząd świecących kart.",
-                 'Lektor EN: "Today, most of AI runs on its chips."'),
+                ("kurtyna", "TYT", "stat", 4.2,  # 0,15 s oddechu + kwestia ok. 3,0 s + 1 s obrazu (Rytm 2; wcześniej 2,5 s i kwestia nachodziła na hak_email)
+                 "0,0 s kurtyna rozsuwa się na halę centrum danych (2024): rzędy szaf serwerowych, mrugające szmaragdowe diody, chłodne jarzeniówki; 1,0 s kamera powoli jedzie wzdłuż szaf; ok. 1,5 s na „runs” drzwi najbliższej szafy uchylają się i widać rząd świecących kart.",
+                 'Lektor EN: "Today, most AI runs on Nvidia\'s chips."'),
             ]),
         ]),
         ("Odmówiona karta (2009–2012)", "Toronto 2009 → Santa Clara 2009 → Toronto 2012", [

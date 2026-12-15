@@ -31,7 +31,8 @@ silnik `[gałąź wzoru, uklad.py]` · eksperyment z planu `[nr]`
 | C | […] | […] | […] | […] | […] | […] |
 
 - **Idea filmu** (Podręcznik → Retencja, zasada 0 — jedno zdanie, którego dowodzi historia; da się z nim nie zgodzić):
-  A: […] · B: […] · C: […]; wybrana: […] · próby (bohater może ją porzucić): […] · dowód (klamra): […]
+  A: […] · B: […] · C: […]; wybrana: […] · pierwsze zdanie prologu, lektor EN: „[…]” · próby (bohater może ją porzucić): […] ·
+  dowód (klamra): […]
 - Tytuł roboczy EN: […] (wyszukiwarka YouTube sprawdzona [data]: […])
 
 ## 1a. Oryginalność (przed szkicami; Podręcznik → Oryginalność)

@@ -468,7 +468,8 @@ Nowy znak, który reżyser wymyśli, dopisz do tej tabeli razem z funkcją, któ
   ale nie podpis, który zdradza tajemnicę późniejszego aktu.
 - **Lektor od pierwszej sekundy** (20.11, „Syn słońca”, reżyser: „mogę gadać nawet od 1 s filmu”): już na zapowiedzi
   jedno zdanie o tym, o czym jest film — bohaterowie i stawka („Japan began with gods, monsters, and four brothers who
-  set out to rule it.”); kwestia stoi na pierwszym skrócie i biegnie przez całą zapowiedź (napis przechodzi na następne
+  set out to rule it.”); od 15.12.2026 (reżyser: „to zdanie ma być jako pierwsze zdanie w prologu na początku”) tym zdaniem
+  jest **idea filmu** (Podręcznik → Retencja, zasada 0), a bohatera po imieniu wprowadza kurtyna; kwestia stoi na pierwszym skrócie i biegnie przez całą zapowiedź (napis przechodzi na następne
   skróty). W kurtynie startu krótkie zdanie, które stawia pytanie („Only one of them survived.”). Liczby: Podręcznik →
   Rytm, „Początek filmu”.
 - **Jedna scena najwyżej dwa razy**: zapowiedź nie bierze scen, które są w haku — scena z haka gra w haku i w ciele

@@ -59,7 +59,8 @@ z plików, strefy bezpieczne kadru z kontrolą. „Warren Buffett” zostaje na 
 - **Zasady z 8.12.2026** (reżyser, oryginalność): łącznik między ujęciami; sceny poważne bez gagów; ekran pokazuje to,
   o czym mówi lektor; każde miejsce ma własną paletę i wnętrze (nic z innych filmów); kontrast postaci i tła.
 - **Idea filmu (od 14.12.2026, reżyser: „każdy film musi mieć ideę”)**: jedno zdanie, którego dowodzi cała historia, z którym
-  da się nie zgodzić; w karcie, w każdym szkicu i w `RETENCJA["idea"]` (próby ≥ 2, dowód w klamrze). Beat bez idei i bez stawki wypada.
+  da się nie zgodzić; lektor mówi ją jako pierwsze zdanie prologu (reżyser 15.12); w karcie, w każdym szkicu i w `RETENCJA["idea"]`
+  (otwarcie, en, próby ≥ 2, dowód w klamrze). Beat bez idei i bez stawki wypada.
 - **Retencja (od 13.12.2026, dane „Buffetta”: 2:46 z 6:57, odpływ na kronice „w roku X”)**: scenariusz to łańcuch
   ALE/DLATEGO, nie CV — kwestia nie zaczyna się datą ani „a potem”, pytanie makro w haku i odpowiedź pod koniec,
   mikropętle co 60–90 s zazębione, stawka w każdych 40 s, punkt obietnicy w połowie, przerwy głosu 0,65–0,95 s z J-cut
