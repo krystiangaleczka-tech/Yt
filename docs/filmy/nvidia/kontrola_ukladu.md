@@ -1,6 +1,6 @@
 # Kontrola układu sceny (uklad.py) — film o firmie NVIDIA
 
-Ujęć: 56, błędów razem: 0.
+Ujęć: 64, błędów razem: 0.
 
 # d00_07 hak_email — 35 klatek (co 2.) — błędów: 0
 
@@ -872,31 +872,162 @@ Ujęć: 56, błędów razem: 0.
 | jensen: dłoń (tylna) sięga celu | 0 / 6 | 0 |  |
 
 
-# d04_12 tatuaz_placz — 43 klatek (co 2.) — błędów: 0
+# d04_12 tatuaz_placz — 44 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| tatuażysta: dłoń (przednia) sięga celu | 0 / 43 | 0 |  |
-| jensen: twarz odsłonięta | 0 / 43 | 0 |  |
-| tatuażysta: twarz odsłonięta | 0 / 43 | 0 |  |
-| maszynka: w dłoni | 0 / 43 | 0 |  |
-| córka: twarz odsłonięta | 0 / 19 | 24 — głowa poza kadrem (24) |  |
-| syn: twarz odsłonięta | 0 / 16 | 27 — głowa poza kadrem (27) |  |
+| tatuażysta: dłoń (przednia) sięga celu | 0 / 44 | 0 |  |
+| jensen: twarz odsłonięta | 0 / 44 | 0 |  |
+| tatuażysta: twarz odsłonięta | 0 / 44 | 0 |  |
+| maszynka: w dłoni | 0 / 44 | 0 |  |
+| córka: twarz odsłonięta | 0 / 20 | 24 — głowa poza kadrem (24) |  |
+| syn: twarz odsłonięta | 0 / 17 | 27 — głowa poza kadrem (27) |  |
 | okrzyk „CALM DOWN, DAD!”: tekst w strefie | 0 / 6 | 0 |  |
 
 
-# d04_13 splity_480 — 47 klatek (co 2.) — błędów: 0
+# d05_01 krypto_wyprzedaz — 46 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| monitor 0 stoi na: biurko | 0 / 47 | 0 |  |
-| monitor 1 stoi na: biurko | 0 / 47 | 0 |  |
-| świadectwo stoi na: biurko | 0 / 47 | 0 |  |
-| ekran LED: napis „NVDA” cały i odsłonięty | 0 / 6 | 41 — napisu nie ma w kadrze (40); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (1) |  |
+| górnik 1: dłoń (przednia) sięga celu | 0 / 23 | 0 |  |
+| górnik 2: dłoń (przednia) sięga celu | 0 / 23 | 0 |  |
+| sprzedawca: dłoń (przednia) sięga celu | 0 / 42 | 0 |  |
+| szyld COMPUTERS: napis „COMPUTERS” cały i odsłonięty | 0 / 46 | 0 |  |
+| górnik 1: twarz odsłonięta | 0 / 46 | 0 |  |
+| skrzynka w rękach 1: w dłoni | 0 / 23 | 0 |  |
+| górnik 2: twarz odsłonięta | 0 / 46 | 0 |  |
+| skrzynka w rękach 0: w dłoni | 0 / 23 | 0 |  |
+| sprzedawca: twarz odsłonięta | 0 / 46 | 0 |  |
+| kartka USED GPUs: w dłoni | 0 / 39 | 0 |  |
+| zawieszka „2022”: tekst w strefie | 0 / 10 | 0 |  |
+
+
+# d05_02 krach_22 — 41 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| ekran z wykresami: napis „GAMING” cały i odsłonięty | 0 / 41 | 0 |  |
+| ekran z wykresami: napis „2021” cały i odsłonięty | 0 / 41 | 0 |  |
+| ekran z wykresami: napis „2022” cały i odsłonięty | 0 / 41 | 0 |  |
+| ekran z wykresami: napis „NVDA” cały i odsłonięty | 0 / 41 | 0 |  |
+| jensen: twarz odsłonięta | 0 / 41 | 0 |  |
+| szyld magazynu: napis „NVIDIA · BAY 7” cały i odsłonięty | 0 / 0 | 41 — napisu nie ma w kadrze (41) |  |
+| zawieszka „SANTA CLARA, 2022”: tekst w strefie | 0 / 8 | 0 |  |
+| ekran z wykresami: napis „−33%” cały i odsłonięty | 0 / 28 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| ekran z wykresami: napis „−66%” cały i odsłonięty | 0 / 5 | 0 |  |
+
+
+# d05_03 zakaz_chiny — 31 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| ekran z wykresami: napis „GAMING” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| ekran z wykresami: napis „2021” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| ekran z wykresami: napis „2022” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| ekran z wykresami: napis „−33%” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| ekran z wykresami: napis „NVDA” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| ekran z wykresami: napis „−66%” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+| szyld magazynu: napis „NVIDIA · BAY 7” cały i odsłonięty | 0 / 0 | 31 — napisu nie ma w kadrze (31) |  |
+
+
+# d05_04 badania_40 — 49 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| jensen: dłoń (przednia) sięga celu | 0 / 8 | 0 |  |
+| monitor R&D BUDGET: napis „R&D BUDGET” cały i odsłonięty | 0 / 49 | 0 |  |
+| monitor R&D BUDGET: napis „$5.3B” cały i odsłonięty | 0 / 53 | 0 |  |
+| jensen: twarz odsłonięta | 0 / 49 | 0 |  |
+| monitor R&D BUDGET: napis „$5.5B” cały i odsłonięty | 0 / 1 | 0 |  |
+| zawieszka „SANTA CLARA, 2022”: tekst w strefie | 0 / 7 | 0 |  |
+| monitor R&D BUDGET: napis „$6.0B” cały i odsłonięty | 0 / 1 | 0 |  |
+| monitor R&D BUDGET: napis „$6.5B” cały i odsłonięty | 0 / 1 | 0 |  |
+| monitor R&D BUDGET: napis „$7.0B” cały i odsłonięty | 0 / 2 | 0 |  |
+| monitor R&D BUDGET: napis „$7.3B” cały i odsłonięty | 0 / 40 | 0 |  |
+| monitor R&D BUDGET: napis „+39%” cały i odsłonięty | 0 / 40 | 0 |  |
+
+
+# d05_05 chatgpt_start — 43 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| tablica notatek: napis „GPT-3.5” cały i odsłonięty | 0 / 43 | 0 |  |
+| tablica notatek: napis „CHAT DEMO” cały i odsłonięty | 0 / 43 | 0 |  |
+| tablica notatek: napis „SHIP IT!” cały i odsłonięty | 0 / 43 | 0 |  |
+| karta ALEXNET: napis „ALEXNET” cały i odsłonięty | 0 / 43 | 0 |  |
+| karta ALEXNET: napis „15%” cały i odsłonięty | 0 / 43 | 0 |  |
+| szyld OPENAI: napis „OPENAI” cały i odsłonięty | 0 / 43 | 0 |  |
+| DGX-1 stoi na: szafka | 0 / 43 | 0 |  |
+| monitor stoi na: biurko | 0 / 43 | 0 |  |
+| klawiatura stoi na: biurko | 0 / 43 | 0 |  |
+| kalendarz stoi na: biurko | 0 / 43 | 0 |  |
+| badaczka: twarz odsłonięta | 0 / 43 | 0 |  |
+| ilya: twarz odsłonięta | 0 / 43 | 0 |  |
+| badaczka: dłoń (przednia) sięga celu | 0 / 41 | 0 |  |
+| zawieszka „SAN FRANCISCO, 2022”: tekst w strefie | 0 / 8 | 0 |  |
+| zawieszka „ILYA SUTSKEVER”: tekst w strefie | 0 / 8 | 0 |  |
+
+
+# d05_06 chatgpt_100m — 47 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| badaczka: dłoń (przednia) sięga celu | 0 / 47 | 0 |  |
+| tablica notatek: napis „SHIP IT!” cały i odsłonięty | 0 / 2 | 45 — napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (2); napisu nie ma w kadrze (43) |  |
+| monitor stoi na: biurko | 0 / 47 | 0 |  |
+| klawiatura stoi na: biurko | 0 / 47 | 0 |  |
+| kalendarz stoi na: biurko | 0 / 47 | 0 |  |
+| badaczka: twarz odsłonięta | 0 / 47 | 0 |  |
+| tablica notatek: napis „GPT-3.5” cały i odsłonięty | 0 / 0 | 47 — napisu nie ma w kadrze (47) |  |
+| tablica notatek: napis „CHAT DEMO” cały i odsłonięty | 0 / 0 | 47 — napisu nie ma w kadrze (47) |  |
+| karta ALEXNET: napis „ALEXNET” cały i odsłonięty | 0 / 0 | 47 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napisu nie ma w kadrze (46) |  |
+| karta ALEXNET: napis „15%” cały i odsłonięty | 0 / 1 | 46 — napisu nie ma w kadrze (45); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (1) |  |
+| szyld OPENAI: napis „OPENAI” cały i odsłonięty | 0 / 0 | 47 — napisu nie ma w kadrze (47) |  |
+| ilya: twarz odsłonięta | 0 / 44 | 3 — głowa poza kadrem (3) |  |
+
+
+# d05_07 iphone_moment — 41 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| ekran LED: napis „GTC 2023” cały i odsłonięty | 0 / 10 | 0 |  |
+| ekran LED: napis „KEYNOTE” cały i odsłonięty | 0 / 10 | 0 |  |
+| jensen: twarz odsłonięta | 0 / 41 | 0 |  |
+| zawieszka „GTC, MARCH 2023”: tekst w strefie | 0 / 10 | 0 |  |
+| ekran LED: napis „AI” cały i odsłonięty | 0 / 31 | 0 |  |
+| ekran LED: napis „THE iPHONE” cały i odsłonięty | 0 / 31 | 0 |  |
+| ekran LED: napis „MOMENT” cały i odsłonięty | 0 / 31 | 0 |  |
+| ekran LED: napis „OF AI” cały i odsłonięty | 0 / 31 | 0 |  |
+
+
+# d05_08 kolejka_h100 — 45 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| tabliczka H100 WAITLIST: napis „H100 WAITLIST” cały i odsłonięty | 0 / 45 | 0 |  |
+| tabliczka H100 WAITLIST: napis „#2,417” cały i odsłonięty | 0 / 8 | 0 |  |
+| litery NVIDIA: napis „NVIDIA” cały i odsłonięty | 0 / 45 | 0 |  |
+| kupiec: twarz odsłonięta | 0 / 45 | 0 |  |
+| zawieszka „SANTA CLARA, 2023”: tekst w strefie | 0 / 12 | 0 |  |
+| tabliczka H100 WAITLIST: napis „#2,418” cały i odsłonięty | 0 / 3 | 0 |  |
+| tabliczka H100 WAITLIST: napis „#2,419” cały i odsłonięty | 0 / 4 | 0 |  |
+| tabliczka H100 WAITLIST: napis „#2,420” cały i odsłonięty | 0 / 30 | 0 |  |
+| kupiec: dłoń (przednia) sięga celu | 0 / 13 | 0 |  |
+| pudełko H100: w dłoni | 0 / 11 | 0 |  |
+
+
+# d05_09 splity_480 — 43 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| monitor 0 stoi na: biurko | 0 / 43 | 0 |  |
+| monitor 1 stoi na: biurko | 0 / 43 | 0 |  |
+| świadectwo stoi na: biurko | 0 / 43 | 0 |  |
+| ekran LED: napis „NVDA” cały i odsłonięty | 0 / 6 | 37 — napisu nie ma w kadrze (35); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (2) |  |
 | zawieszka „2024”: tekst w strefie | 0 / 10 | 0 |  |
 
 
-# d04_14 dennys_tabliczka — 36 klatek (co 2.) — błędów: 0
+# d05_10 dennys_tabliczka — 36 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -909,7 +1040,7 @@ Ujęć: 56, błędów razem: 0.
 | zawieszka „SAN JOSE, 2023”: tekst w strefie | 0 / 8 | 0 |  |
 
 
-# d04_15 klamra_koniec — 62 klatek (co 2.) — błędów: 0
+# d05_11 klamra_koniec — 62 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
