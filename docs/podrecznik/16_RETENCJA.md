@@ -174,6 +174,6 @@ które ujęcie wtedy leci i jaki był łącznik i stawka w tym miejscu (raport r
 | 13.12.2026 | reżyser, wyniki „Warrena Buffetta” | 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; konflikt dopiero ok. 3:25; przerwy głosu po 1,5–2,3 s | 1–6, punkt obietnicy, reset co 45 s, tabela przerw, J-cut, `kontrola_retencji.py` |
 | 13.12.2026 | reżyser | „Musimy celować minimum 4” (minuty średniego czasu) | cel 4:00 i tabela długości |
 | 14.12.2026 | reżyser | „Aha i na pewno każdy film musi mieć ideę” | zasada 0: idea filmu, `RETENCJA["idea"]` w kontroli |
-| 15.12.2026 | reżyser | „To zdanie ma być jako pierwsze zdanie w prologu na początku” | zasada 0.6: idea to pierwsza kwestia filmu; kontrola: `otwarcie`, `en` |
+| 15.12.2026 | reżyser | „To zdanie ma być jako pierwsze zdanie w prologu na początku”; po pytaniu, czy tylko dla NVIDII: „zostaw dla wszystkich filmów” | zasada 0.6: idea to pierwsza kwestia każdego filmu; kontrola: `otwarcie`, `en` |
 | 15.12.2026 | NVIDIA, kontrola | kwestia kurtyny (ok. 3,4 s) w ujęciu 2,5 s nachodziła o 1,3 s na hak_email — lektor mówiłby dwa zdania naraz; kontrola tego nie łapała | błąd „kwestie nakładają się” w `kontrola_retencji.py`; kurtyna z kwestią: kwestia + ≥ 1 s obrazu (Rytm 2) |
 | 14.12.2026 | NVIDIA, pilot | po przebudowie 0 błędów; akt-rozdział krótszy niż 65 s (Akt 2: 60 s) | pasmo aktu w księdze 55–150 s (D10) |
