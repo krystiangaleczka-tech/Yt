@@ -1,0 +1,82 @@
+{
+ "text": "Waitlists grew so long that Elon Musk joked GPUs were harder to get than drugs.",
+ "slowa": [
+  {
+   "w": "Weightless",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "grew",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "so",
+   "a": 0.76,
+   "b": 1.0
+  },
+  {
+   "w": "long",
+   "a": 1.0,
+   "b": 1.26
+  },
+  {
+   "w": "that",
+   "a": 1.26,
+   "b": 1.7
+  },
+  {
+   "w": "Elon",
+   "a": 1.7,
+   "b": 1.92
+  },
+  {
+   "w": "Musk",
+   "a": 1.92,
+   "b": 2.2
+  },
+  {
+   "w": "joke",
+   "a": 2.2,
+   "b": 2.52
+  },
+  {
+   "w": "GPUs",
+   "a": 2.52,
+   "b": 3.22
+  },
+  {
+   "w": "were",
+   "a": 3.22,
+   "b": 3.34
+  },
+  {
+   "w": "harder",
+   "a": 3.34,
+   "b": 3.56
+  },
+  {
+   "w": "to",
+   "a": 3.56,
+   "b": 3.66
+  },
+  {
+   "w": "get",
+   "a": 3.66,
+   "b": 3.8
+  },
+  {
+   "w": "than",
+   "a": 3.8,
+   "b": 3.92
+  },
+  {
+   "w": "drugs.",
+   "a": 3.92,
+   "b": 4.16
+  }
+ ],
+ "whisper": "Weightless grew so long that Elon Musk joke GPUs were harder to get than drugs.",
+ "zgodnosc": 0.867
+}

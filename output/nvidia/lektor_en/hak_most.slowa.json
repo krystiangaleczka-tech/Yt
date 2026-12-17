@@ -1,0 +1,72 @@
+{
+ "text": "The answer starts in a loud 1993 diner — and with a death threat.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "answer",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "starts",
+   "a": 0.34,
+   "b": 0.66
+  },
+  {
+   "w": "in",
+   "a": 0.66,
+   "b": 0.86
+  },
+  {
+   "w": "a",
+   "a": 0.86,
+   "b": 0.98
+  },
+  {
+   "w": "loud",
+   "a": 0.98,
+   "b": 1.1
+  },
+  {
+   "w": "1993",
+   "a": 1.1,
+   "b": 1.72
+  },
+  {
+   "w": "dyno",
+   "a": 1.72,
+   "b": 2.38
+  },
+  {
+   "w": "and",
+   "a": 2.38,
+   "b": 2.92
+  },
+  {
+   "w": "with",
+   "a": 2.92,
+   "b": 3.16
+  },
+  {
+   "w": "a",
+   "a": 3.16,
+   "b": 3.28
+  },
+  {
+   "w": "death",
+   "a": 3.28,
+   "b": 3.48
+  },
+  {
+   "w": "threat.",
+   "a": 3.48,
+   "b": 3.7
+  }
+ ],
+ "whisper": "The answer starts in a loud 1993 dyno and with a death threat.",
+ "zgodnosc": 0.917
+}

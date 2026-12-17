@@ -1,0 +1,97 @@
+{
+ "text": "Here, Jensen Huang and two engineer friends quit their jobs and bet $40,000 on 3D gaming chips.",
+ "slowa": [
+  {
+   "w": "Here,",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "Jensen",
+   "a": 0.66,
+   "b": 1.02
+  },
+  {
+   "w": "Huang",
+   "a": 1.02,
+   "b": 1.28
+  },
+  {
+   "w": "and",
+   "a": 1.28,
+   "b": 1.8
+  },
+  {
+   "w": "two",
+   "a": 1.8,
+   "b": 2.0
+  },
+  {
+   "w": "engineer",
+   "a": 2.0,
+   "b": 2.28
+  },
+  {
+   "w": "friends",
+   "a": 2.28,
+   "b": 2.74
+  },
+  {
+   "w": "quit",
+   "a": 2.74,
+   "b": 2.94
+  },
+  {
+   "w": "their",
+   "a": 2.94,
+   "b": 3.1
+  },
+  {
+   "w": "jobs",
+   "a": 3.1,
+   "b": 3.46
+  },
+  {
+   "w": "and",
+   "a": 3.46,
+   "b": 3.88
+  },
+  {
+   "w": "bet",
+   "a": 3.88,
+   "b": 4.06
+  },
+  {
+   "w": "$40",
+   "a": 4.06,
+   "b": 4.44
+  },
+  {
+   "w": ".000",
+   "a": 4.44,
+   "b": 4.92
+  },
+  {
+   "w": "on",
+   "a": 4.92,
+   "b": 5.3
+  },
+  {
+   "w": "3D",
+   "a": 5.3,
+   "b": 5.64
+  },
+  {
+   "w": "gaming",
+   "a": 5.64,
+   "b": 5.88
+  },
+  {
+   "w": "chips.",
+   "a": 5.88,
+   "b": 6.14
+  }
+ ],
+ "whisper": "Here, Jensen Huang and two engineer friends quit their jobs and bet $40 .000 on 3D gaming chips.",
+ "zgodnosc": 1.0
+}

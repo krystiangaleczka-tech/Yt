@@ -271,6 +271,15 @@ def plik(src, dst, spoken, ziarno):
     """Film: pauzy w środku jednej kwestii, src → dst (brzegi: tylko wybrzmienie, bez ciszy). → raport."""
     y, sr = sf.read(str(src), dtype="float32")
     nagr, _, _, raport, _ = kwestia(y, sr, spoken, Losowanie(ziarno), klucz=Path(dst).stem)
+    # głos dochodzi do ostatniej próbki (model skończył samogłoskę ~40 ms przed końcem pliku — „cold no”, NVIDIA
+    # 16.12.2026): miękkie wygaszenie 60 ms i 80 ms ciszy, żeby koniec nie urywał się kliknięciem
+    ogon = nagr[-int(0.01 * sr):]
+    if len(ogon) and 10 * np.log10(float(np.mean(ogon.astype(np.float64) ** 2)) + 1e-12) > -45.0:
+        n = min(int(0.06 * sr), len(nagr))
+        okno = (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, n))).astype(np.float32)
+        nagr = nagr.copy()
+        nagr[-n:] = nagr[-n:] * (okno if nagr.ndim == 1 else okno[:, None])
+        nagr = np.concatenate([nagr, np.zeros((int(0.08 * sr),) + nagr.shape[1:], dtype=nagr.dtype)])
     sf.write(str(dst), nagr, sr, subtype="PCM_16")
     return raport
 

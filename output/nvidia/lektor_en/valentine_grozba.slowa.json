@@ -1,0 +1,72 @@
+{
+ "text": "Sequoia backed them anyway — and Valentine warned: lose my money, I'll kill you.",
+ "slowa": [
+  {
+   "w": "Sequoia",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "backed",
+   "a": 0.4,
+   "b": 0.58
+  },
+  {
+   "w": "them",
+   "a": 0.58,
+   "b": 0.86
+  },
+  {
+   "w": "anyway,",
+   "a": 0.86,
+   "b": 1.28
+  },
+  {
+   "w": "and",
+   "a": 1.5,
+   "b": 1.78
+  },
+  {
+   "w": "Valentine",
+   "a": 1.78,
+   "b": 2.16
+  },
+  {
+   "w": "warned,",
+   "a": 2.16,
+   "b": 2.62
+  },
+  {
+   "w": "lose",
+   "a": 2.9,
+   "b": 3.08
+  },
+  {
+   "w": "my",
+   "a": 3.08,
+   "b": 3.28
+  },
+  {
+   "w": "money,",
+   "a": 3.28,
+   "b": 3.54
+  },
+  {
+   "w": "I'll",
+   "a": 3.92,
+   "b": 4.04
+  },
+  {
+   "w": "kill",
+   "a": 4.04,
+   "b": 4.26
+  },
+  {
+   "w": "you.",
+   "a": 4.26,
+   "b": 4.48
+  }
+ ],
+ "whisper": "Sequoia backed them anyway, and Valentine warned, lose my money, I'll kill you.",
+ "zgodnosc": 1.0
+}

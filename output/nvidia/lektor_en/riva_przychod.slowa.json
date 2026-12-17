@@ -1,0 +1,62 @@
+{
+ "text": "Sales jumped from $5 million to $87 million within a year.",
+ "slowa": [
+  {
+   "w": "Sales",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "jumped",
+   "a": 0.28,
+   "b": 0.62
+  },
+  {
+   "w": "from",
+   "a": 0.62,
+   "b": 0.84
+  },
+  {
+   "w": "$5",
+   "a": 0.84,
+   "b": 1.2
+  },
+  {
+   "w": "million",
+   "a": 1.2,
+   "b": 1.48
+  },
+  {
+   "w": "to",
+   "a": 1.48,
+   "b": 2.32
+  },
+  {
+   "w": "$87",
+   "a": 2.32,
+   "b": 3.08
+  },
+  {
+   "w": "million",
+   "a": 3.08,
+   "b": 3.42
+  },
+  {
+   "w": "within",
+   "a": 3.42,
+   "b": 4.02
+  },
+  {
+   "w": "a",
+   "a": 4.02,
+   "b": 4.22
+  },
+  {
+   "w": "year.",
+   "a": 4.22,
+   "b": 4.4
+  }
+ ],
+ "whisper": "Sales jumped from $5 million to $87 million within a year.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,67 @@
+{
+ "text": "Jensen refused, keeping CUDA inside every single chip despite Wall Street's rage.",
+ "slowa": [
+  {
+   "w": "Jensen",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "refused,",
+   "a": 0.32,
+   "b": 0.68
+  },
+  {
+   "w": "keeping",
+   "a": 1.06,
+   "b": 1.28
+  },
+  {
+   "w": "cooler",
+   "a": 1.28,
+   "b": 1.6
+  },
+  {
+   "w": "inside",
+   "a": 1.6,
+   "b": 1.96
+  },
+  {
+   "w": "every",
+   "a": 1.96,
+   "b": 2.36
+  },
+  {
+   "w": "single",
+   "a": 2.36,
+   "b": 2.6
+  },
+  {
+   "w": "chip",
+   "a": 2.6,
+   "b": 2.86
+  },
+  {
+   "w": "despite",
+   "a": 2.86,
+   "b": 3.2
+  },
+  {
+   "w": "Wall",
+   "a": 3.2,
+   "b": 3.58
+  },
+  {
+   "w": "Street's",
+   "a": 3.58,
+   "b": 3.94
+  },
+  {
+   "w": "rage.",
+   "a": 3.94,
+   "b": 4.18
+  }
+ ],
+ "whisper": "Jensen refused, keeping cooler inside every single chip despite Wall Street's rage.",
+ "zgodnosc": 0.917
+}

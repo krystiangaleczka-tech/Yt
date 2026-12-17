@@ -1,0 +1,97 @@
+{
+ "text": "Jensen hand-delivered the very first DGX-1 — not to a giant, but to a small lab called OpenAI.",
+ "slowa": [
+  {
+   "w": "Jensenhand",
+   "a": 0.0,
+   "b": 0.58
+  },
+  {
+   "w": "delivered",
+   "a": 0.58,
+   "b": 0.88
+  },
+  {
+   "w": "the",
+   "a": 0.88,
+   "b": 1.08
+  },
+  {
+   "w": "very",
+   "a": 1.08,
+   "b": 1.26
+  },
+  {
+   "w": "first",
+   "a": 1.26,
+   "b": 1.56
+  },
+  {
+   "w": "DGX",
+   "a": 1.56,
+   "b": 2.28
+  },
+  {
+   "w": "-1,",
+   "a": 2.28,
+   "b": 2.54
+  },
+  {
+   "w": "not",
+   "a": 2.9,
+   "b": 3.06
+  },
+  {
+   "w": "to",
+   "a": 3.06,
+   "b": 3.24
+  },
+  {
+   "w": "a",
+   "a": 3.24,
+   "b": 3.32
+  },
+  {
+   "w": "giant,",
+   "a": 3.32,
+   "b": 3.64
+  },
+  {
+   "w": "but",
+   "a": 3.96,
+   "b": 4.08
+  },
+  {
+   "w": "to",
+   "a": 4.08,
+   "b": 4.2
+  },
+  {
+   "w": "a",
+   "a": 4.2,
+   "b": 4.28
+  },
+  {
+   "w": "small",
+   "a": 4.28,
+   "b": 4.52
+  },
+  {
+   "w": "lab",
+   "a": 4.52,
+   "b": 4.86
+  },
+  {
+   "w": "called",
+   "a": 4.86,
+   "b": 5.14
+  },
+  {
+   "w": "OpenAI.",
+   "a": 5.14,
+   "b": 5.9
+  }
+ ],
+ "whisper": "Jensenhand delivered the very first DGX -1, not to a giant, but to a small lab called OpenAI.",
+ "zgodnosc": 0.914
+}

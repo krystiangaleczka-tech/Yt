@@ -4,6 +4,23 @@ Dźwięk filmu teatru papierowego bez lektora: ścieżka **Muzyka** (a2) i ście
 na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lektor”). Wzór: „Bonnie and Clyde” (19.11.2026) — `output/bonnie-i-clyde/`
 `efekty.py`, `glosy.py`, `probka_dzwieku.py`; reżyser chciał, żeby dźwięk był „engaging”, i zatwierdził próbkę.
 
+## Od następnego filmu: muzyka i efekty z plików (reżyser 10.12.2026, uwagi do rigu po filmie o Buffecie; decyzja: „Zapis commit push i rób dalej film” — „Warren Buffett” kończymy na obecnym rigu)
+
+Reżyser: „Wywal syntezę muzyki i SFX w kodzie — niech kod tylko wyzwala gotowe, prawdziwe pliki z lokalnej paczki”.
+Sekcje „Muzyka” i „Efekty” niżej opisują syntezę, która od filmu po Buffecie jest wycofana; zostaje z nich logika:
+tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekty.skan()`), tabliczka brzmi jak jej napis.
+
+- **Paczka**: katalog dźwięków poza repozytorium (jak nagrania lektora), podzielony na muzykę (tematy i przejścia) i efekty
+  (kroki, papier, drzwi, maszyny, tłum, zwierzęta, akcenty gagów). Do repozytorium idzie tylko spis: plik, kategoria,
+  źródło, autor, licencja. Wchodzą tylko pliki z licencją na film na YouTube z zarabianiem (własne, kupione, CC0) — skąd
+  wziąć paczkę, decyduje reżyser.
+- **Kod tylko wyzwala**: `ZDARZENIA` i skan rysunku wskazują kategorię i chwilę, a kod wybiera plik (wariant losowany
+  ziarnem ujęcia, żeby ten sam krok nie brzmiał jak kopia), ustawia głośność, wyciszenie pod lektorem i przejścia.
+  Żadnego dźwięku liczonego w numpy.
+- **Kontrola** jak niżej (głośność na ujęcie, brak pliku to cisza z ostrzeżeniem), plus: każdy użyty plik jest w spisie
+  z licencją.
+- **„Warren Buffett”** nie ma jeszcze dźwięku — przy tym etapie zapytać reżysera, czy już z paczki plików.
+
 ## Muzyka
 
 1. **Tematy, nie jedno tło.** Każdy film ma kilka tematów w brzmieniu swojego kraju i epoki (lata 30. w Ameryce:
@@ -41,6 +58,12 @@ na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lekt
     z pozytywki, wieczór z poezją — walczyk salonowy; od następnej sceny wraca temat aktu. Reżyser 24.11 („Bonnie and Clyde”):
     „muzyka weddingowa”, „od ujęcia 20 do 23 musisz dodać jakieś efekty i muzykę zmienić” — cały akt I grał blues i ragtime,
     także pod ślubem i nocą w obozie. Nowy temat to nowy rodzaj dźwięku: próbka przed wgraniem (Akceptacja).
+
+11. **Retencja (od 13.12.2026, rozdział 16).** Temat zmienia się z rozdziałem-problemem, jeden temat najwyżej ok. 90 s
+    pod rząd (`dane.temat_muzyki`, uwaga w `kontrola_retencji.py`); zmiana tematu to reset bodźca dla widza. **Maskowanie
+    tła:** w przerwie głosu nigdy nie ma cyfrowej ciszy — muzyka i tło miejsca grają przez cięcie, a przy J-cut (głos
+    0,3 s przed cięciem) tło nowego miejsca wchodzi razem z głosem, zanim przyjdzie obraz. Celowa cisza (pytanie haka,
+    powaga, koniec) jest zaznaczona w `RETENCJA["cisza"]` i trwa najwyżej 2,5 s.
 
 ## Efekty
 
@@ -93,7 +116,8 @@ na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lekt
 1. **Nowy rodzaj dźwięku → próbka przed filmem**: `probka_dzwieku.py` robi fragmenty filmu z obrazem i pełnym miksem
    oraz sam dźwięk (tematy po kolei, nowe efekty, głosy). Wysłać reżyserowi, wgrać dopiero po zgodzie.
 2. Do czasu zgody na głosy: `BEZ_GLOSOW=1 python3 -I efekty.py` (reszta dźwięku już zatwierdzona).
-3. `studio_film.py dzwiek` — muzyka na a2 (głośność 0,8), efekty na a3 (1,0); wpis w dzienniku z cytatem zgody.
+3. `studio_film.py dzwiek` — muzyka na a2 (głośność 0,8), efekty na a3 (1,0); wpis w dzienniku z cytatem zgody
+   (Studio → Gotowość filmu → „Zgoda reżysera na próbkę”: wpis „próbka dźwięku”, który aplikacja rozpoznaje).
 4. Po każdej zmianie długości ujęć (nowy początek, skrócony akt) przelicz dźwięk i wgraj ponownie — inaczej rozjedzie
    się z obrazem. To samo po każdej turze poprawek rysunku, nawet gdy długości się nie zmieniły: nowe zdarzenia, tabliczki
    i błyski mają nowe dźwięki (24.11: same `efekty.py` + `studio_film.py dzwiek`).
@@ -102,5 +126,12 @@ na cały film. Lektor to osobna ścieżka: klon głosu autora (rozdział „Lekt
 
 - Głośność na ujęcie (RMS): najgłośniej mają być zapowiedź i szczyty, nic nie przesterowane; przed lektorem muzyka
   ok. −24 dB, efekty ok. −26 dB.
+- **Lektor nad muzyką** (reżyser 16.12.2026: „poprzedni film miał za cicho lektora do muzyki” — w filmie o Buffecie głos
+  był tylko 11,7 dB nad muzyką z efektami, a w najgorszych kwestiach 3–5 dB): `python3 -I docos/lektor_nad_muzyka.py
+  output/<film>` mierzy w chwilach mowy (okna 0,4 s, ważenie podobne do K, głośności ścieżek z `zloz.py`, tak jak gra
+  Studio i render). Próg: mediana ≥ 16 dB, 10. centyl ≥ 10 dB; liczy go też `scripts/kontrola_filmu.py`. Za cicho → niżej
+  muzyka i mocniejsze ściszenie pod kwestią, nie głośniejszy lektor (kwestie mają już −16 LUFS z obróbki, a ogranicznik
+  0,95 zgniótłby szczyty). Każdy generator dźwięku filmu ścisza pod lektorem (zasada 5) — film o NVIDII przed 16.12 nie
+  ściszał wcale.
 - Brak próbki głosu to cisza z ostrzeżeniem, nie szum.
 - Przegląd dźwięku liczy każdą klatkę co 0,08 s — klatka, która się wywraca, wychodzi tu wcześniej niż w Studio.

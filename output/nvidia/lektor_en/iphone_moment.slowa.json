@@ -1,0 +1,77 @@
+{
+ "text": "Jensen called it AI's iPhone moment — and every tech giant rushed to buy H100s.",
+ "slowa": [
+  {
+   "w": "Jensen",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "called",
+   "a": 0.32,
+   "b": 0.62
+  },
+  {
+   "w": "it",
+   "a": 0.62,
+   "b": 0.78
+  },
+  {
+   "w": "ii's",
+   "a": 0.78,
+   "b": 1.72
+  },
+  {
+   "w": "iPhone",
+   "a": 1.72,
+   "b": 2.1
+  },
+  {
+   "w": "moment,",
+   "a": 2.1,
+   "b": 2.46
+  },
+  {
+   "w": "and",
+   "a": 2.82,
+   "b": 3.06
+  },
+  {
+   "w": "every",
+   "a": 3.06,
+   "b": 3.32
+  },
+  {
+   "w": "tech",
+   "a": 3.32,
+   "b": 3.54
+  },
+  {
+   "w": "giant",
+   "a": 3.54,
+   "b": 3.92
+  },
+  {
+   "w": "rushed",
+   "a": 3.92,
+   "b": 4.2
+  },
+  {
+   "w": "to",
+   "a": 4.2,
+   "b": 4.46
+  },
+  {
+   "w": "buy",
+   "a": 4.46,
+   "b": 4.62
+  },
+  {
+   "w": "H100s.",
+   "a": 4.62,
+   "b": 5.52
+  }
+ ],
+ "whisper": "Jensen called it ii's iPhone moment, and every tech giant rushed to buy H100s.",
+ "zgodnosc": 0.923
+}

@@ -1,0 +1,82 @@
+{
+ "text": "But in 2022 crypto crashed, and miners dumped their used gaming cards by the crate.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.46
+  },
+  {
+   "w": "2022",
+   "a": 0.46,
+   "b": 1.26
+  },
+  {
+   "w": "crypto",
+   "a": 1.26,
+   "b": 1.72
+  },
+  {
+   "w": "crashed",
+   "a": 1.72,
+   "b": 2.34
+  },
+  {
+   "w": "and",
+   "a": 2.34,
+   "b": 2.74
+  },
+  {
+   "w": "miners",
+   "a": 2.74,
+   "b": 3.12
+  },
+  {
+   "w": "dumped",
+   "a": 3.12,
+   "b": 3.54
+  },
+  {
+   "w": "their",
+   "a": 3.54,
+   "b": 3.86
+  },
+  {
+   "w": "used",
+   "a": 3.86,
+   "b": 4.16
+  },
+  {
+   "w": "gaming",
+   "a": 4.16,
+   "b": 4.46
+  },
+  {
+   "w": "cards",
+   "a": 4.46,
+   "b": 4.86
+  },
+  {
+   "w": "by",
+   "a": 4.86,
+   "b": 5.1
+  },
+  {
+   "w": "the",
+   "a": 5.1,
+   "b": 5.24
+  },
+  {
+   "w": "crate.",
+   "a": 5.24,
+   "b": 5.44
+  }
+ ],
+ "whisper": "But in 2022 crypto crashed and miners dumped their used gaming cards by the crate.",
+ "zgodnosc": 1.0
+}

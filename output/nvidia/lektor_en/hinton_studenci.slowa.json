@@ -1,0 +1,72 @@
+{
+ "text": "Hinton shrugged and sent two students — Alex Krizhevsky and Ilya Sutskever — shopping.",
+ "slowa": [
+  {
+   "w": "Int",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "and",
+   "a": 0.2,
+   "b": 0.36
+  },
+  {
+   "w": "Shrugged",
+   "a": 0.36,
+   "b": 0.8
+  },
+  {
+   "w": "and",
+   "a": 0.8,
+   "b": 1.0
+  },
+  {
+   "w": "sent",
+   "a": 1.0,
+   "b": 1.2
+  },
+  {
+   "w": "two",
+   "a": 1.2,
+   "b": 1.4
+  },
+  {
+   "w": "students",
+   "a": 1.4,
+   "b": 1.78
+  },
+  {
+   "w": "Alex",
+   "a": 1.78,
+   "b": 2.32
+  },
+  {
+   "w": "Krzechevsky",
+   "a": 2.32,
+   "b": 3.14
+  },
+  {
+   "w": "and",
+   "a": 3.14,
+   "b": 3.52
+  },
+  {
+   "w": "Ilya",
+   "a": 3.52,
+   "b": 3.86
+  },
+  {
+   "w": "Sutskever",
+   "a": 3.86,
+   "b": 4.46
+  },
+  {
+   "w": "shopping.",
+   "a": 4.46,
+   "b": 4.82
+  }
+ ],
+ "whisper": "Int and Shrugged and sent two students Alex Krzechevsky and Ilya Sutskever shopping.",
+ "zgodnosc": 0.8
+}

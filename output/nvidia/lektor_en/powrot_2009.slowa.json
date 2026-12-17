@@ -1,0 +1,67 @@
+{
+ "text": "Right in that storm, Geoffrey Hinton's email arrived, asking for free hardware.",
+ "slowa": [
+  {
+   "w": "Right",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "that",
+   "a": 0.38,
+   "b": 0.52
+  },
+  {
+   "w": "storm,",
+   "a": 0.52,
+   "b": 0.9
+  },
+  {
+   "w": "Geoffrey",
+   "a": 1.16,
+   "b": 1.52
+  },
+  {
+   "w": "Hinton's",
+   "a": 1.52,
+   "b": 1.9
+  },
+  {
+   "w": "email",
+   "a": 1.9,
+   "b": 2.06
+  },
+  {
+   "w": "arrived",
+   "a": 2.06,
+   "b": 2.44
+  },
+  {
+   "w": "asking",
+   "a": 2.44,
+   "b": 3.06
+  },
+  {
+   "w": "for",
+   "a": 3.06,
+   "b": 3.36
+  },
+  {
+   "w": "free",
+   "a": 3.36,
+   "b": 3.6
+  },
+  {
+   "w": "hardware.",
+   "a": 3.6,
+   "b": 3.94
+  }
+ ],
+ "whisper": "Right in that storm, Geoffrey Hinton's email arrived asking for free hardware.",
+ "zgodnosc": 1.0
+}

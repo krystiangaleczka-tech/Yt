@@ -1,0 +1,42 @@
+{
+ "text": "Microsoft built DirectX on triangles — crushing quads.",
+ "slowa": [
+  {
+   "w": "Microsoft",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "built",
+   "a": 0.42,
+   "b": 0.78
+  },
+  {
+   "w": "DirectX",
+   "a": 0.78,
+   "b": 1.38
+  },
+  {
+   "w": "on",
+   "a": 1.38,
+   "b": 1.54
+  },
+  {
+   "w": "triangles,",
+   "a": 1.54,
+   "b": 1.98
+  },
+  {
+   "w": "crushing",
+   "a": 2.4,
+   "b": 2.7
+  },
+  {
+   "w": "quotes.",
+   "a": 2.7,
+   "b": 2.98
+  }
+ ],
+ "whisper": "Microsoft built DirectX on triangles, crushing quotes.",
+ "zgodnosc": 0.857
+}

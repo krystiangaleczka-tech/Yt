@@ -1,0 +1,102 @@
+{
+ "text": "But the real clue to our mystery hid at Stanford, where Ian Buck hacked gaming cards to run science.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "the",
+   "a": 0.14,
+   "b": 0.26
+  },
+  {
+   "w": "real",
+   "a": 0.26,
+   "b": 0.46
+  },
+  {
+   "w": "clue",
+   "a": 0.46,
+   "b": 0.78
+  },
+  {
+   "w": "to",
+   "a": 0.78,
+   "b": 1.06
+  },
+  {
+   "w": "our",
+   "a": 1.06,
+   "b": 1.22
+  },
+  {
+   "w": "mystery",
+   "a": 1.22,
+   "b": 1.56
+  },
+  {
+   "w": "hid",
+   "a": 1.56,
+   "b": 1.84
+  },
+  {
+   "w": "at",
+   "a": 1.84,
+   "b": 1.96
+  },
+  {
+   "w": "Stamford,",
+   "a": 1.96,
+   "b": 2.44
+  },
+  {
+   "w": "where",
+   "a": 2.8,
+   "b": 2.96
+  },
+  {
+   "w": "Ian",
+   "a": 2.96,
+   "b": 3.22
+  },
+  {
+   "w": "Buck",
+   "a": 3.22,
+   "b": 3.52
+  },
+  {
+   "w": "hacked",
+   "a": 3.52,
+   "b": 3.88
+  },
+  {
+   "w": "gaming",
+   "a": 3.88,
+   "b": 4.26
+  },
+  {
+   "w": "cards",
+   "a": 4.26,
+   "b": 4.7
+  },
+  {
+   "w": "to",
+   "a": 4.7,
+   "b": 4.94
+  },
+  {
+   "w": "run",
+   "a": 4.94,
+   "b": 5.1
+  },
+  {
+   "w": "science.",
+   "a": 5.1,
+   "b": 5.46
+  }
+ ],
+ "whisper": "But the real clue to our mystery hid at Stamford, where Ian Buck hacked gaming cards to run science.",
+ "zgodnosc": 0.947
+}

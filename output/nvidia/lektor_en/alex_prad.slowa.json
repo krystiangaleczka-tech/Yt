@@ -1,0 +1,77 @@
+{
+ "text": "Hinton later joked: we paid for the cards — his parents paid for the electricity.",
+ "slowa": [
+  {
+   "w": "Hinton",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "later",
+   "a": 0.34,
+   "b": 0.56
+  },
+  {
+   "w": "joked,",
+   "a": 0.56,
+   "b": 0.96
+  },
+  {
+   "w": "we",
+   "a": 1.26,
+   "b": 1.38
+  },
+  {
+   "w": "paid",
+   "a": 1.38,
+   "b": 1.6
+  },
+  {
+   "w": "for",
+   "a": 1.6,
+   "b": 1.74
+  },
+  {
+   "w": "the",
+   "a": 1.74,
+   "b": 1.86
+  },
+  {
+   "w": "cards,",
+   "a": 1.86,
+   "b": 2.18
+  },
+  {
+   "w": "his",
+   "a": 2.64,
+   "b": 2.74
+  },
+  {
+   "w": "parents",
+   "a": 2.74,
+   "b": 3.04
+  },
+  {
+   "w": "paid",
+   "a": 3.04,
+   "b": 3.36
+  },
+  {
+   "w": "for",
+   "a": 3.36,
+   "b": 3.52
+  },
+  {
+   "w": "the",
+   "a": 3.52,
+   "b": 3.62
+  },
+  {
+   "w": "electricity.",
+   "a": 3.62,
+   "b": 3.94
+  }
+ ],
+ "whisper": "Hinton later joked, we paid for the cards, his parents paid for the electricity.",
+ "zgodnosc": 1.0
+}

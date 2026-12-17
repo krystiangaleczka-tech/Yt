@@ -1,0 +1,67 @@
+{
+ "text": "Put a science engine inside every gaming chip — and ship software free.",
+ "slowa": [
+  {
+   "w": "put",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "a",
+   "a": 0.18,
+   "b": 0.34
+  },
+  {
+   "w": "science",
+   "a": 0.34,
+   "b": 0.62
+  },
+  {
+   "w": "engine",
+   "a": 0.62,
+   "b": 1.08
+  },
+  {
+   "w": "inside",
+   "a": 1.08,
+   "b": 1.74
+  },
+  {
+   "w": "every",
+   "a": 1.74,
+   "b": 2.18
+  },
+  {
+   "w": "gaming",
+   "a": 2.18,
+   "b": 2.5
+  },
+  {
+   "w": "chip",
+   "a": 2.5,
+   "b": 2.88
+  },
+  {
+   "w": "and",
+   "a": 2.88,
+   "b": 3.28
+  },
+  {
+   "w": "chip",
+   "a": 3.28,
+   "b": 3.5
+  },
+  {
+   "w": "software",
+   "a": 3.5,
+   "b": 3.94
+  },
+  {
+   "w": "free.",
+   "a": 3.94,
+   "b": 4.32
+  }
+ ],
+ "whisper": "put a science engine inside every gaming chip and chip software free.",
+ "zgodnosc": 0.917
+}

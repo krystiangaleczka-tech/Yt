@@ -1,0 +1,87 @@
+{
+ "text": "But $40,000 wasn't enough, and Jensen admits his pitch to investor Don Valentine was terrible.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "$40",
+   "a": 0.26,
+   "b": 0.74
+  },
+  {
+   "w": ",000",
+   "a": 0.74,
+   "b": 1.34
+  },
+  {
+   "w": "wasn't",
+   "a": 1.34,
+   "b": 1.7
+  },
+  {
+   "w": "enough",
+   "a": 1.7,
+   "b": 1.96
+  },
+  {
+   "w": "and",
+   "a": 1.96,
+   "b": 2.46
+  },
+  {
+   "w": "Jensen",
+   "a": 2.46,
+   "b": 2.86
+  },
+  {
+   "w": "admits",
+   "a": 2.86,
+   "b": 3.24
+  },
+  {
+   "w": "his",
+   "a": 3.24,
+   "b": 3.54
+  },
+  {
+   "w": "pitch",
+   "a": 3.54,
+   "b": 3.8
+  },
+  {
+   "w": "to",
+   "a": 3.8,
+   "b": 4.04
+  },
+  {
+   "w": "investor",
+   "a": 4.04,
+   "b": 4.38
+  },
+  {
+   "w": "Don",
+   "a": 4.38,
+   "b": 4.66
+  },
+  {
+   "w": "Valentine",
+   "a": 4.66,
+   "b": 5.08
+  },
+  {
+   "w": "was",
+   "a": 5.08,
+   "b": 5.42
+  },
+  {
+   "w": "terrible.",
+   "a": 5.42,
+   "b": 5.74
+  }
+ ],
+ "whisper": "But $40 ,000 wasn't enough and Jensen admits his pitch to investor Don Valentine was terrible.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,72 @@
+{
+ "text": "But that November, OpenAI — the lab with Jensen's first DGX-1 — launched ChatGPT.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "that",
+   "a": 0.14,
+   "b": 0.3
+  },
+  {
+   "w": "November,",
+   "a": 0.3,
+   "b": 0.64
+  },
+  {
+   "w": "OpenAI,",
+   "a": 1.06,
+   "b": 1.64
+  },
+  {
+   "w": "the",
+   "a": 2.16,
+   "b": 2.28
+  },
+  {
+   "w": "lab",
+   "a": 2.28,
+   "b": 2.52
+  },
+  {
+   "w": "with",
+   "a": 2.52,
+   "b": 2.68
+  },
+  {
+   "w": "Jensen's",
+   "a": 2.68,
+   "b": 3.24
+  },
+  {
+   "w": "first",
+   "a": 3.24,
+   "b": 3.38
+  },
+  {
+   "w": "DGX",
+   "a": 3.38,
+   "b": 3.98
+  },
+  {
+   "w": "-1,",
+   "a": 3.98,
+   "b": 4.22
+  },
+  {
+   "w": "launched",
+   "a": 4.56,
+   "b": 4.86
+  },
+  {
+   "w": "ChadGPT.",
+   "a": 4.86,
+   "b": 5.62
+  }
+ ],
+ "whisper": "But that November, OpenAI, the lab with Jensen's first DGX -1, launched ChadGPT.",
+ "zgodnosc": 0.917
+}

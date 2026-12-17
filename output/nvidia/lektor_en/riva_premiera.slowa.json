@@ -1,0 +1,77 @@
+{
+ "text": "It worked: the RIVA 128 shipped in 1997 — a million sold in four months.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "worked.",
+   "a": 0.18,
+   "b": 0.52
+  },
+  {
+   "w": "The",
+   "a": 1.12,
+   "b": 1.24
+  },
+  {
+   "w": "Riva",
+   "a": 1.24,
+   "b": 1.72
+  },
+  {
+   "w": "128",
+   "a": 1.72,
+   "b": 2.4
+  },
+  {
+   "w": "shipped",
+   "a": 2.4,
+   "b": 2.92
+  },
+  {
+   "w": "in",
+   "a": 2.92,
+   "b": 3.16
+  },
+  {
+   "w": "1997,",
+   "a": 3.16,
+   "b": 4.06
+  },
+  {
+   "w": "a",
+   "a": 4.56,
+   "b": 4.74
+  },
+  {
+   "w": "million",
+   "a": 4.74,
+   "b": 4.98
+  },
+  {
+   "w": "sold",
+   "a": 4.98,
+   "b": 5.4
+  },
+  {
+   "w": "in",
+   "a": 5.4,
+   "b": 5.64
+  },
+  {
+   "w": "four",
+   "a": 5.64,
+   "b": 5.9
+  },
+  {
+   "w": "months.",
+   "a": 5.9,
+   "b": 6.12
+  }
+ ],
+ "whisper": "It worked. The Riva 128 shipped in 1997, a million sold in four months.",
+ "zgodnosc": 1.0
+}
