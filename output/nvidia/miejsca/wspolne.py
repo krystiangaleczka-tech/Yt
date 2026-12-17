@@ -309,6 +309,13 @@ def zegar30(d=150, seed=319):
     im = Image.new("RGBA", (int(d * 1.1) + 4, int(d * 1.42) + 4), (0, 0, 0, 0))
     im.alpha_composite(tarcza, (int(d * 0.05) + 1, 0))
     im.alpha_composite(tab, (1, int(d * 1.08)))
+    # napis tabliczki do kontroli „napis cały i odsłonięty” (Wytyczne 1.36): zegar to dwa arkusze sklejone tutaj, więc bez
+    # tego wpisu napis „30 DAYS” nie był sprawdzany, a Jensen zasłaniał go głową i dłonią (ocena próbki 17.12, cz. 1 1:57)
+    import json
+    from PIL import ImageDraw
+    x0, y0, x1, y1 = ImageDraw.Draw(tab).textbbox((d * 0.55, d * 0.16), "30 DAYS", font=KL.font(d * 0.17, 900), anchor="mm")
+    oy = int(d * 1.08)
+    im.info["napisy"] = json.dumps([[x0 + 1, y0 + oy, x1 + 1, y1 + oy, "30 DAYS", im.size[0], im.size[1]]])
     return im
 
 
@@ -476,7 +483,10 @@ def przechodnie(st, t, ludzie, y=606, p=None):
 
 
 def pierwszy_plan(st, rodzaj, x, y=720, w=520, h=150, kolor=(34, 46, 40), seed=263, anchor=(0.5, 1.0)):
-    """Ciemna rzecz tuż przed kamerą (krzaki w rogu, gałąź z góry, barierka): głębia planu ogólnego."""
+    """Ciemna rzecz tuż przed kamerą (krzaki w rogu, gałąź z góry, barierka): głębia planu ogólnego.
+    Krzaki mają pod spodem KL.KRZAKI_ZAPAS px gęstwiny: arkusz schodzi o tyle niżej, pod dolną krawędź kadru."""
+    if rodzaj == "krzaki":
+        y += KL.KRZAKI_ZAPAS
     st.put(KL.spr(f"pierwszy plan {rodzaj} {seed}", KL.pierwszy_plan(rodzaj, w, h, kolor, seed=seed)), x, y, P.rampa + 0.01, w=w,
            anchor=anchor, shadow=None)
 

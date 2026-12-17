@@ -50,8 +50,11 @@ def scianka(w=150, h=416, seed=931):
 
 
 @KL.klocek
-def kontrakt(skreslony=False, seed=933):
-    """Gruby kontrakt NV2 leżący na stole, widziany od grzbietu (arkusz 150 × 40): okładki, kartki, etykieta NV2."""
+def kontrakt(skreslony=0.0, seed=933):
+    """Gruby kontrakt NV2 leżący na stole, widziany od grzbietu (arkusz 150 × 40): okładki, kartki, etykieta NV2.
+    skreslony — ile czerwonej kreski przez etykietę (0–1, rośnie za grotem flamastra). Kreska jest w arkuszu, nie osobną
+    linią sceny: linia na innym planie niż kontrakt przy dojeździe kamery zjeżdżała na górę liter i „NV2” czytało się jak
+    odwrócone (ocena próbki 17.12, cz. 1 1:23–1:24)."""
     w, h = 150, 40
     parts = [(KL.R(0, 0, w, 7), (40, 52, 96), dict(edge=1)), (KL.R(2, 7, w - 2, h - 7), (238, 232, 214), dict(kind="gladki", edge=1)),
              (KL.R(0, h - 7, w, h), (40, 52, 96), dict(edge=1)), (KL.R(w / 2 - 34, 9, w / 2 + 34, h - 9), (250, 250, 246), dict(kind="gladki", edge=1))]
@@ -62,6 +65,8 @@ def kontrakt(skreslony=False, seed=933):
             d.line([(4, y), (w / 2 - 38, y)], fill=(180, 170, 150, 120), width=1)
             d.line([(w / 2 + 38, y), (w - 4, y)], fill=(180, 170, 150, 120), width=1)
         KL.napis(d, (w / 2, h / 2), "NV2", 18, (30, 40, 80), waga=900)
+        if skreslony > 0:
+            d.line([(w / 2 - 32, h / 2 + 2), (w / 2 - 32 + 64 * skreslony, h / 2 + 2 - 4 * skreslony)], fill=(200, 30, 28, 242), width=5)
     return KL.warstwa(im, rys)
 
 
@@ -205,12 +210,8 @@ def s_tokio_spowiedz(st, w, t, T):
         if t >= t_cancel:
             f = FU_KONTR0 + (FU_KONTR1 - FU_KONTR0) * A.gladko(A.okno(t, t_cancel, t_cancel + 0.45))
             f += (FU_KONTR2 - FU_KONTR1) * A.ruch(A.okno(t, t_cancel + 0.4, t_cancel + 1.4), 0.0, 0.02)
-        W.na_meblu(st, t, "kontrakt NV2", kontrakt(), "stół", f, H_KONTR)
-        if t >= t_wrong:  # skreślenie rośnie za grotem flamastra
-            kx, ky = nad_stolem(f)
-            k = A.gladko(A.okno(t, t_wrong, t_wrong + 0.55))
-            st.line([(kx - 32, ky - 18), (kx - 32 + 64 * k, ky - 18 - 4 * k)], W.U.RZEDY_WNETRZA["przod"] + 0.01, width=4.5,
-                    color=(200, 30, 28), alpha=0.95)
+        k = round(A.gladko(A.okno(t, t_wrong, t_wrong + 0.55)) * 20) / 20 if t >= t_wrong else 0.0  # skreślenie rośnie za grotem
+        W.na_meblu(st, t, "kontrakt NV2", kontrakt(k), "stół", f, H_KONTR)
     if t_wrong - 0.55 <= t < t_wrong + 0.9 and jen is not None:
         W.w_dloni(st, t, "flamaster", marker(), jen, (0.5, 1.0 - GROT / 46), 46, napis=False)
     kiw = 9 * (A.puls(t, t_pay + 0.6, 0.45, 0.3, 0.5) + A.puls(t, t_pay + 1.6, 0.45, 0.3, 0.5))
@@ -226,9 +227,8 @@ def s_tokio_ratunek(st, w, t, T):
     A.kadr(st, t, T, "PS", na=(700, 450), ruch_="dojazd", seed=83, wejscie=(110, -60, 1.1))
     swit = A.gladko(A.okno(t, 0.0, 3.5))
     scena(st, w, t, swit=swit)
-    W.na_meblu(st, t, "kontrakt NV2", kontrakt(), "stół", FU_KONTR2, H_KONTR)
+    W.na_meblu(st, t, "kontrakt NV2", kontrakt(1.0), "stół", FU_KONTR2, H_KONTR)
     kx, ky = nad_stolem(FU_KONTR2)
-    st.line([(kx - 32, ky - 18), (kx + 32, ky - 22)], W.U.RZEDY_WNETRZA["przod"] + 0.01, width=4.5, color=(200, 30, 28), alpha=0.95)
     # Irimajiri: wstaje, kłania się, wyjmuje czek, robi krok, stawia czek na stole i przesuwa go do Jensena
     t_wst = t_iri - 0.15
     x_iri = A.tor(t, (t_five - 0.7, X_IRI), (t_five - 0.15, 780))

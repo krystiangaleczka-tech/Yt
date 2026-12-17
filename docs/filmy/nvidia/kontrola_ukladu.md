@@ -1,6 +1,13 @@
 # Kontrola układu sceny (uklad.py) — film o firmie NVIDIA
 
-Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów 0.
+Cały film 17.12.2026 (po drugiej ocenie próbek): 65 ujęć, błędów 1 — valentine_pitch (twarz Jensena 5% zasłonięta przez 1 klatkę, ten sam błąd jest w wersji sprzed poprawek); wallstreet_bunt sprawdzony ponownie po przestawieniu okrzyku.
+
+# d00_01 kurtyna — 50 klatek (co 2.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 46 | 4 — zasłonięty chwilowo (krócej niż 1.0 s) (4) |  |
+
 
 # d00_02 hak_email — 58 klatek (co 2.) — błędów: 0
 
@@ -14,6 +21,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | hinton: twarz odsłonięta | 0 / 58 | 0 |  |
 | zawieszka „TORONTO, 2009”: tekst w strefie | 0 / 23 | 0 |  |
 
+
 # d00_03 hak_dym — 49 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -26,6 +34,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | napis zwroty: napis „RETURNS” cały i odsłonięty | 0 / 0 | 49 — napis niższy niż 12 px (nie do czytania) (35); napisu nie ma w kadrze (14) |  |
 | kierownik: dłoń (przednia) sięga celu | 0 / 30 | 0 |  |
 | pieczątka: w dłoni | 0 / 26 | 0 |  |
+
 
 # d00_04 hak_sypialnia — 54 klatek (co 2.) — błędów: 0
 
@@ -44,6 +53,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | zawieszka „TORONTO, 2012”: tekst w strefie | 0 / 23 | 0 |  |
 | zeszyt: w dłoni | 0 / 17 | 0 |  |
 
+
 # d00_06 hak_pytanie — 60 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -57,6 +67,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen: twarz odsłonięta | 0 / 60 | 0 |  |
 | wydruk: w dłoni | 0 / 60 | 0 |  |
 
+
 # d00_07 hak_most — 53 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -64,6 +75,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | neon: napis „DENNY'S” cały i odsłonięty | 0 / 12 | 41 — napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (5); napisu nie ma w kadrze (36) |  |
 | neon: napis „OPEN 24 HOURS” cały i odsłonięty | 0 / 13 | 40 — napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (3); napisu nie ma w kadrze (37) |  |
 | zawieszka „EAST SAN JOSE, 1993”: tekst w strefie | 0 / 20 | 0 |  |
+
 
 # d01_01 dennys_trojka — 85 klatek (co 2.) — błędów: 0
 
@@ -87,7 +99,8 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | malachowsky: dłoń (przednia) sięga celu | 0 / 12 | 0 |  |
 | okrzyk „$40,000”: tekst w strefie | 0 / 32 | 0 |  |
 
-# d01_02 valentine_pitch — 82 klatek (co 2.) — błędów: 0
+
+# d01_02 valentine_pitch — 82 klatek (co 2.) — błędów: 1
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -99,9 +112,10 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | telefon stoi na: biurko | 0 / 82 | 0 |  |
 | lampka stoi na: biurko | 0 / 82 | 0 |  |
 | valentine: twarz odsłonięta | 0 / 82 | 0 |  |
-| jensen_mlody: twarz odsłonięta | 0 / 80 | 2 — głowa poza kadrem (2) |  |
+| jensen_mlody: twarz odsłonięta | 1 / 80 | 2 — głowa poza kadrem (2) | 5.33 s: 5.1% zasłonięte |
 | biznesplan: w dłoni | 0 / 61 | 1 — punkt poza kadrem (1) |  |
 | zawieszka „DON VALENTINE”: tekst w strefie | 0 / 9 | 0 |  |
+
 
 # d01_03 valentine_grozba — 65 klatek (co 2.) — błędów: 0
 
@@ -120,6 +134,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | okrzyk „LOSE MY MONEY…”: tekst w strefie | 0 / 8 | 0 |  |
 | okrzyk „…I'LL K*** YOU”: tekst w strefie | 0 / 16 | 0 |  |
 
+
 # d01_04 nv1_porty — 71 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -137,6 +152,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | priem: dłoń (przednia) sięga celu | 0 / 20 | 0 |  |
 | wtyk 1: w dłoni | 0 / 4 | 0 |  |
 | wtyk 2: w dłoni | 0 / 2 | 0 |  |
+
 
 # d01_05 nv1_kwadraty — 64 klatek (co 2.) — błędów: 0
 
@@ -157,6 +173,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | trójkąt: w dłoni | 0 / 6 | 0 |  |
 | malachowsky: dłoń (przednia) sięga celu | 0 / 12 | 0 |  |
 
+
 # d01_06 nv1_mlot — 48 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -171,6 +188,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | priem: twarz odsłonięta | 0 / 48 | 0 |  |
 | malachowsky: twarz odsłonięta | 0 / 48 | 0 |  |
 | kartka na tablicy: napis „QUADS” cały i odsłonięty | 0 / 0 | 48 — napis niższy niż 12 px (nie do czytania) (48) |  |
+
 
 # d01_07 nv1_polki — 62 klatek (co 2.) — błędów: 0
 
@@ -218,6 +236,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | pudełko gracza: w dłoni | 0 / 16 | 1 — punkt poza kadrem (1) |  |
 | sprzedawca: dłoń (przednia) sięga celu | 0 / 12 | 0 |  |
 
+
 # d01_08 zwolnienia_96 — 58 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -228,6 +247,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | inzynierka: twarz odsłonięta | 0 / 36 | 22 — głowa poza kadrem (22) |  |
 | karton w rękach: w dłoni | 0 / 33 | 25 — punkt poza kadrem (25) |  |
 | zawieszka „SANTA CLARA, 1996”: tekst w strefie | 0 / 25 | 0 |  |
+
 
 # d01_09 tokio_wejscie — 70 klatek (co 2.) — błędów: 0
 
@@ -241,6 +261,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | zawieszka „TOKYO, 1996”: tekst w strefie | 0 / 23 | 0 |  |
 | zawieszka „SHOICHIRO IRIMAJIRI”: tekst w strefie | 0 / 25 | 0 |  |
 
+
 # d01_10 tokio_spowiedz — 65 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -250,6 +271,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kontrakt NV2 stoi na: stół | 0 / 65 | 0 |  |
 | irimajiri: twarz odsłonięta | 0 / 65 | 0 |  |
 | flamaster: w dłoni | 0 / 18 | 0 |  |
+
 
 # d01_11 tokio_ratunek — 78 klatek (co 2.) — błędów: 0
 
@@ -265,6 +287,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen_mlody: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
 | czek w rękach Jensena: w dłoni | 0 / 31 | 0 |  |
 
+
 # d01_12 ikos_sejf — 66 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -277,6 +300,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | czek w dłoni: w dłoni | 0 / 24 | 5 — punkt poza kadrem (5) |  |
 | jensen_mlody: dłoń (przednia) sięga celu | 0 / 19 | 0 |  |
 | likwidator: dłoń (przednia) sięga celu | 0 / 23 | 0 |  |
+
 
 # d01_13 ikos_wyscig — 52 klatek (co 2.) — błędów: 0
 
@@ -291,10 +315,12 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | schemat do emulatora: w dłoni | 0 / 8 | 0 |  |
 | jensen_mlody: twarz odsłonięta | 0 / 52 | 0 |  |
 | schemat w ręce: w dłoni | 0 / 32 | 0 |  |
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 48 | 4 — zasłonięty chwilowo (krócej niż 1.0 s) (4) |  |
 | jensen_mlody: dłoń (przednia) sięga celu | 0 / 11 | 0 |  |
 | karta PROTOTYPE: w dłoni | 0 / 4 | 0 |  |
 | jensen_mlody: dłoń (tylna) sięga celu | 0 / 11 | 0 |  |
 | schemat pod FACTORY: napis „RIVA” cały i odsłonięty | 0 / 0 | 20 — napis niższy niż 12 px (nie do czytania) (20) |  |
+
 
 # d01_14 riva_premiera — 91 klatek (co 2.) — błędów: 0
 
@@ -364,6 +390,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | licznik na dachu: napis „999,983 SOLD” cały i odsłonięty | 0 / 1 | 0 |  |
 | licznik na dachu: napis „1,000,000 SOLD” cały i odsłonięty | 0 / 37 | 0 |  |
 
+
 # d01_15 riva_przychod — 61 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -371,8 +398,10 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | karta DESIGN: napis „DESIGN” cały i odsłonięty | 0 / 60 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | karta FACTORY: napis „FACTORY” cały i odsłonięty | 0 / 61 | 0 |  |
 | schemat pod FACTORY: napis „RIVA” cały i odsłonięty | 0 / 61 | 0 |  |
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 61 | 0 |  |
 | monitor 2 stoi na: biurko 2 | 0 / 61 | 0 |  |
 | sumator stoi na: biurko 1 | 0 / 61 | 0 |  |
+
 
 # d01_16 riva_zegar — 65 klatek (co 2.) — błędów: 0
 
@@ -380,11 +409,13 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 |---|---|---|---|
 | karta DESIGN: napis „DESIGN” cały i odsłonięty | 0 / 65 | 0 |  |
 | schemat pod FACTORY: napis „RIVA” cały i odsłonięty | 0 / 65 | 0 |  |
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 38 | 27 — zasłonięty chwilowo (krócej niż 1.0 s) (27) |  |
 | inzynier1: twarz odsłonięta | 0 / 65 | 0 |  |
 | jensen_mlody: twarz odsłonięta | 0 / 65 | 0 |  |
-| karta FACTORY: napis „FACTORY” cały i odsłonięty | 0 / 54 | 11 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (10) |  |
+| karta FACTORY: napis „FACTORY” cały i odsłonięty | 0 / 56 | 9 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (8) |  |
 | inzynier1: dłoń (przednia) sięga celu | 0 / 18 | 0 |  |
 | jensen_mlody: dłoń (przednia) sięga celu | 0 / 48 | 0 |  |
+
 
 # d02_01 ipo_dzwon — 78 klatek (co 2.) — błędów: 0
 
@@ -409,6 +440,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen_mlody: dłoń (tylna) sięga celu | 0 / 19 | 0 |  |
 | jensen_mlody: dłoń (przednia) sięga celu | 0 / 19 | 0 |  |
 
+
 # d02_02 sega_sprzedaz — 53 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -417,6 +449,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kwit stoi na: stół | 0 / 53 | 0 |  |
 | irimajiri: twarz odsłonięta | 0 / 42 | 11 — głowa poza kadrem (11) |  |
 | pieczątka: w dłoni | 0 / 37 | 16 — punkt poza kadrem (16) |  |
+
 
 # d02_03 geforce_gpu — 101 klatek (co 2.) — błędów: 0
 
@@ -427,6 +460,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | plakat 2: napis „DUNGEON” cały i odsłonięty | 0 / 101 | 0 |  |
 | plakat 2: napis „3D” cały i odsłonięty | 0 / 101 | 0 |  |
 | monitor CRT stoi na: biurko | 0 / 101 | 0 |  |
+
 
 # d02_04 dfx_krol — 77 klatek (co 2.) — błędów: 0
 
@@ -442,6 +476,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen_mlody: twarz odsłonięta | 0 / 31 | 46 — głowa poza kadrem (46) |  |
 | pudełko GEFORCE 0: w dłoni | 0 / 14 | 46 — punkt poza kadrem (46) |  |
 | pudełko GEFORCE 0 stoi na: lada NVIDII | 0 / 17 | 0 |  |
+
 
 # d02_05 dfx_wyscig — 64 klatek (co 2.) — błędów: 0
 
@@ -463,6 +498,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kalendarz: napis „'00” cały i odsłonięty | 0 / 36 | 9 — zasłonięty chwilowo (krócej niż 1.0 s) (9) |  |
 | pudełko GEFORCE 3 w dłoni: w dłoni | 0 / 5 | 0 |  |
 
+
 # d02_06 dfx_korona — 56 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -472,6 +508,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kalendarz: napis „2000” cały i odsłonięty | 0 / 52 | 4 — zasłonięty chwilowo (krócej niż 1.0 s) (4) |  |
 | pudło VOODOO 0 stoi na: podium | 0 / 54 | 2 — dno poza kadrem (2) |  |
 | umowa $70M stoi na: stolik | 0 / 53 | 3 — dno poza kadrem (3) |  |
+
 
 # d02_07 stanford_buck — 76 klatek (co 2.) — błędów: 0
 
@@ -484,7 +521,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | tablica: napis „dx/dt = v” cały i odsłonięty | 0 / 74 | 2 — zasłonięty chwilowo (krócej niż 1.0 s) (2) |  |
 | tablica: napis „E = mc²” cały i odsłonięty | 0 / 75 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | tablica: napis „F = m·a” cały i odsłonięty | 0 / 76 | 0 |  |
-| proporczyk: napis „LAB” cały i odsłonięty | 0 / 76 | 0 |  |
+| proporczyk: napis „LAB” cały i odsłonięty | 0 / 74 | 2 — zasłonięty chwilowo (krócej niż 1.0 s) (2) |  |
 | stos kart stoi na: stół roboczy | 0 / 76 | 0 |  |
 | pc stoi na: stół roboczy | 0 / 76 | 0 |  |
 | monitor CRT stoi na: stół roboczy | 0 / 76 | 0 |  |
@@ -493,6 +530,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | zawieszka „STANFORD, 2004”: tekst w strefie | 0 / 22 | 0 |  |
 | wtyk taśmy: w dłoni | 0 / 15 | 0 |  |
 | zawieszka „IAN BUCK · PhD STUDENT”: tekst w strefie | 0 / 15 | 0 |  |
+
 
 # d02_08 stanford_haki — 48 klatek (co 2.) — błędów: 0
 
@@ -512,6 +550,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | naukowczyni: dłoń (tylna) sięga celu | 0 / 23 | 0 |  |
 | naukowczyni: dłoń (przednia) sięga celu | 0 / 23 | 0 |  |
 
+
 # d02_09 buck_rekrutacja — 55 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -523,6 +562,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | buck: dłoń (przednia) sięga celu | 0 / 16 | 0 |  |
 | szkic GPU → SCIENCE: w dłoni | 0 / 30 | 0 |  |
 | okrzyk „CRAZY!”: tekst w strefie | 0 / 15 | 0 |  |
+
 
 # d02_10 cuda_pomysl — 66 klatek (co 2.) — błędów: 0
 
@@ -545,11 +585,13 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen: dłoń (przednia) sięga celu | 0 / 22 | 0 |  |
 | cenówka $0 · FREE: w dłoni | 0 / 12 | 0 |  |
 
+
 # d03_01 cuda_wafel — 80 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | zawieszka „NOVEMBER 2006”: tekst w strefie | 0 / 20 | 0 |  |
+
 
 # d03_02 cuda_koszt — 46 klatek (co 2.) — błędów: 0
 
@@ -564,11 +606,12 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | pudełko CUDA SOFTWARE stoi na: stół z płytą | 0 / 46 | 0 |  |
 | gracz: twarz odsłonięta | 0 / 46 | 0 |  |
 | pudełko 8800: w dłoni | 0 / 18 | 0 |  |
-| tablica: napis „CUDA” cały i odsłonięty | 0 / 36 | 10 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (9) |  |
+| tablica: napis „CUDA” cały i odsłonięty | 0 / 37 | 9 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (8) |  |
 | tablica: napis „128 CORES” cały i odsłonięty | 0 / 37 | 9 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (8) |  |
 | tablica: napis „1000s THREADS” cały i odsłonięty | 0 / 45 | 1 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1) |  |
 | okrzyk „?”: tekst w strefie | 0 / 12 | 0 |  |
 | pudełko 8800 stoi na: stanowisko testowe | 0 / 28 | 0 |  |
+
 
 # d03_03 cuda_brak_klienta — 65 klatek (co 2.) — błędów: 0
 
@@ -576,6 +619,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 |---|---|---|---|
 | jensen: twarz odsłonięta | 0 / 65 | 0 |  |
 | jensen: dłoń (przednia) sięga celu | 0 / 24 | 0 |  |
+
 
 # d03_04 bump_dym — 85 klatek (co 2.) — błędów: 0
 
@@ -604,6 +648,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | klient2: twarz odsłonięta | 0 / 85 | 0 |  |
 | zawieszka „JULY 2008”: tekst w strefie | 0 / 22 | 0 |  |
 
+
 # d03_06 krach_80 — 72 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -621,10 +666,12 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | makler: dłoń (tylna) sięga celu | 0 / 27 | 0 |  |
 | okulary: w dłoni | 0 / 13 | 3 — punkt poza kadrem (3) |  |
 
+
 # d03_07 wallstreet_bunt — 40 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 40 | 0 |  |
 | tablica CUDA: napis „STOCK −80%” cały i odsłonięty | 0 / 40 | 0 |  |
 | tablica CUDA: napis „Q3: CUT COSTS” cały i odsłonięty | 0 / 40 | 0 |  |
 | napis CUDA: napis „CUDA” cały i odsłonięty | 0 / 40 | 0 |  |
@@ -639,10 +686,12 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | okrzyk „MONEY PIT!”: tekst w strefie | 0 / 8 | 0 |  |
 | jensen: dłoń (przednia) sięga celu | 0 / 16 | 0 |  |
 
+
 # d03_08 samotny_cuda — 64 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 40 | 24 — zasłonięty chwilowo (krócej niż 1.0 s) (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (2); napisu nie ma w kadrze (21) |  |
 | tablica CUDA: napis „STOCK −80%” cały i odsłonięty | 0 / 64 | 0 |  |
 | tablica CUDA: napis „Q3: CUT COSTS” cały i odsłonięty | 0 / 64 | 0 |  |
 | napis CUDA: napis „CUDA” cały i odsłonięty | 0 / 64 | 0 |  |
@@ -656,6 +705,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
 | zielony marker: w dłoni | 0 / 41 | 7 — punkt poza kadrem (7) |  |
 
+
 # d03_09 powrot_2009 — 58 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -668,6 +718,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | hinton: twarz odsłonięta | 0 / 58 | 0 |  |
 | zawieszka „GEOFFREY HINTON”: tekst w strefie | 0 / 18 | 0 |  |
 
+
 # d03_10 hinton_cytat — 65 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -679,6 +730,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | zawieszka „NIPS, VANCOUVER 2009”: tekst w strefie | 0 / 11 | 0 |  |
 | hinton: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
 | okrzyk „1 FREE?”: tekst w strefie | 0 / 17 | 0 |  |
+
 
 # d03_11 odmowa_powod — 38 klatek (co 2.) — błędów: 0
 
@@ -695,6 +747,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kierownik: dłoń (przednia) sięga celu | 0 / 21 | 0 |  |
 | pieczątka: w dłoni | 0 / 17 | 0 |  |
 
+
 # d03_12 hinton_studenci — 74 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -710,6 +763,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | hinton: dłoń (przednia) sięga celu | 0 / 15 | 0 |  |
 | alex: dłoń (przednia) sięga celu | 0 / 12 | 0 |  |
 | koperta: w dłoni | 0 / 13 | 4 — punkt poza kadrem (4) |  |
+
 
 # d04_01 alex_zakup — 94 klatek (co 2.) — błędów: 0
 
@@ -728,6 +782,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | licznik: napis „0 4 7 1 2” cały i odsłonięty | 0 / 0 | 94 — napis niższy niż 12 px (nie do czytania) (94) |  |
 | karta w dłoni: w dłoni | 0 / 25 | 0 |  |
 
+
 # d04_02 alex_prad — 66 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -737,6 +792,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | tata: twarz odsłonięta | 0 / 50 | 16 — głowa poza kadrem (16) |  |
 | zawieszka „TORONTO, 2012”: tekst w strefie | 0 / 23 | 0 |  |
 
+
 # d04_04 alex_wygrana — 85 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -745,12 +801,13 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | alex: twarz odsłonięta | 0 / 85 | 0 |  |
 | karta ALEXNET: w dłoni | 0 / 3 | 0 |  |
 
+
 # d04_05 email_ai — 42 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | tablica: napis „GAMING” cały i odsłonięty | 0 / 35 | 7 — zasłonięty chwilowo (krócej niż 1.0 s) (7) |  |
-| tablica: napis „COMPANY” cały i odsłonięty | 0 / 27 | 15 — zasłonięty chwilowo (krócej niż 1.0 s) (15) |  |
+| tablica: napis „COMPANY” cały i odsłonięty | 0 / 30 | 12 — zasłonięty chwilowo (krócej niż 1.0 s) (12) |  |
 | laptop stoi na: biurko | 0 / 42 | 0 |  |
 | kartka NO stoi na: biurko | 0 / 42 | 0 |  |
 | pieczątka NO stoi na: biurko | 0 / 42 | 0 |  |
@@ -760,6 +817,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen: dłoń (przednia) sięga celu | 0 / 26 | 0 |  |
 | napis AI: napis „A” cały i odsłonięty | 0 / 0 | 4 — zasłonięty chwilowo (krócej niż 1.0 s) (4) |  |
 | napis AI: napis „AI” cały i odsłonięty | 0 / 3 | 11 — zasłonięty chwilowo (krócej niż 1.0 s) (11) |  |
+
 
 # d04_06 dally_cytat — 83 klatek (co 2.) — błędów: 0
 
@@ -777,11 +835,13 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | dally: dłoń (przednia) sięga celu | 0 / 25 | 0 |  |
 | okrzyk „CUDA”: tekst w strefie | 0 / 25 | 0 |  |
 
+
 # d04_07 dgx_budowa — 73 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | zawieszka „SANTA CLARA, 2016”: tekst w strefie | 0 / 13 | 0 |  |
+
 
 # d04_08 dgx_niesie — 82 klatek (co 2.) — błędów: 0
 
@@ -798,6 +858,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | jensen: twarz odsłonięta | 0 / 82 | 0 |  |
 | zawieszka „SAN FRANCISCO, 2016”: tekst w strefie | 0 / 15 | 0 |  |
 | DGX-1 stoi na: dębowy stół | 0 / 60 | 0 |  |
+
 
 # d04_09 dgx_ilya — 60 klatek (co 2.) — błędów: 0
 
@@ -816,6 +877,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | ilya: dłoń (przednia) sięga celu | 0 / 25 | 0 |  |
 | zawieszka „ILYA SUTSKEVER”: tekst w strefie | 0 / 18 | 0 |  |
 
+
 # d04_10 dgx_podpis — 38 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -832,6 +894,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | tablica notatek: napis „max E[R]” cały i odsłonięty | 0 / 0 | 38 — napisu nie ma w kadrze (38) |  |
 | szyld OPENAI: napis „OPENAI” cały i odsłonięty | 0 / 0 | 38 — napisu nie ma w kadrze (38) |  |
 
+
 # d04_11 tatuaz_100 — 59 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -845,6 +908,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | okrzyk „$100!”: tekst w strefie | 0 / 2 | 0 |  |
 | jensen: dłoń (tylna) sięga celu | 0 / 19 | 0 |  |
 
+
 # d04_12 tatuaz_placz — 65 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -856,6 +920,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | córka: twarz odsłonięta | 0 / 34 | 31 — głowa poza kadrem (31) |  |
 | syn: twarz odsłonięta | 0 / 29 | 36 — głowa poza kadrem (36) |  |
 | okrzyk „CALM DOWN, DAD!”: tekst w strefie | 0 / 11 | 0 |  |
+
 
 # d05_01 krypto_wyprzedaz — 80 klatek (co 2.) — błędów: 0
 
@@ -873,6 +938,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kartka USED GPUs: w dłoni | 0 / 68 | 0 |  |
 | zawieszka „2022”: tekst w strefie | 0 / 20 | 0 |  |
 
+
 # d05_02 krach_22 — 77 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -887,6 +953,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | ekran z wykresami: napis „−33%” cały i odsłonięty | 0 / 58 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | ekran z wykresami: napis „−66%” cały i odsłonięty | 0 / 12 | 0 |  |
 
+
 # d05_03 zakaz_chiny — 64 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -898,6 +965,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | ekran z wykresami: napis „NVDA” cały i odsłonięty | 0 / 0 | 64 — napisu nie ma w kadrze (64) |  |
 | ekran z wykresami: napis „−66%” cały i odsłonięty | 0 / 0 | 64 — napisu nie ma w kadrze (64) |  |
 | szyld magazynu: napis „NVIDIA · BAY 7” cały i odsłonięty | 0 / 0 | 64 — napisu nie ma w kadrze (64) |  |
+
 
 # d05_04 badania_40 — 88 klatek (co 2.) — błędów: 0
 
@@ -917,6 +985,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | monitor R&D BUDGET: napis „$7.0B” cały i odsłonięty | 0 / 2 | 0 |  |
 | monitor R&D BUDGET: napis „$7.3B” cały i odsłonięty | 0 / 21 | 50 — napisu nie ma w kadrze (50) |  |
 | monitor R&D BUDGET: napis „+39%” cały i odsłonięty | 0 / 21 | 50 — napisu nie ma w kadrze (50) |  |
+
 
 # d05_05 chatgpt_start — 74 klatek (co 2.) — błędów: 0
 
@@ -938,6 +1007,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | zawieszka „SAN FRANCISCO, 2022”: tekst w strefie | 0 / 15 | 0 |  |
 | zawieszka „ILYA SUTSKEVER”: tekst w strefie | 0 / 11 | 0 |  |
 
+
 # d05_06 chatgpt_100m — 79 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -951,9 +1021,10 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | tablica notatek: napis „GPT-3.5” cały i odsłonięty | 0 / 0 | 79 — napisu nie ma w kadrze (79) |  |
 | tablica notatek: napis „CHAT DEMO” cały i odsłonięty | 0 / 0 | 79 — napisu nie ma w kadrze (79) |  |
 | karta ALEXNET: napis „ALEXNET” cały i odsłonięty | 0 / 0 | 79 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (1); napisu nie ma w kadrze (77) |  |
-| karta ALEXNET: napis „15%” cały i odsłonięty | 0 / 0 | 79 — napisu nie ma w kadrze (75); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (4) |  |
+| karta ALEXNET: napis „15%” cały i odsłonięty | 0 / 1 | 78 — napisu nie ma w kadrze (75); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (3) |  |
 | szyld OPENAI: napis „OPENAI” cały i odsłonięty | 0 / 0 | 79 — napisu nie ma w kadrze (79) |  |
 | ilya: twarz odsłonięta | 0 / 74 | 5 — głowa poza kadrem (5) |  |
+
 
 # d05_07 iphone_moment — 71 klatek (co 2.) — błędów: 0
 
@@ -967,6 +1038,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | ekran LED: napis „THE iPHONE” cały i odsłonięty | 0 / 54 | 0 |  |
 | ekran LED: napis „MOMENT” cały i odsłonięty | 0 / 54 | 0 |  |
 | ekran LED: napis „OF AI” cały i odsłonięty | 0 / 54 | 0 |  |
+
 
 # d05_08 kolejka_h100 — 62 klatek (co 2.) — błędów: 0
 
@@ -983,6 +1055,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | kupiec: dłoń (przednia) sięga celu | 0 / 18 | 0 |  |
 | pudełko H100: w dłoni | 0 / 13 | 0 |  |
 
+
 # d05_09 splity_480 — 89 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
@@ -992,6 +1065,7 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | świadectwo stoi na: biurko | 0 / 89 | 0 |  |
 | ekran LED: napis „NVDA” cały i odsłonięty | 0 / 21 | 68 — napisu nie ma w kadrze (65); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (3) |  |
 | zawieszka „2024”: tekst w strefie | 0 / 20 | 0 |  |
+
 
 # d05_10 dennys_tabliczka — 54 klatek (co 2.) — błędów: 0
 
@@ -1005,8 +1079,11 @@ Cały film 17.12.2026 (po ocenie próbek i nowym lektorze): 64 ujęć, błędów
 | szyld COFFEE: napis „24 HOURS” cały i odsłonięty | 0 / 0 | 54 — napis niższy niż 12 px (nie do czytania) (46); napisu nie ma w kadrze (8) |  |
 | zawieszka „SAN JOSE, 2023”: tekst w strefie | 0 / 2 | 0 |  |
 
+
 # d05_11 klamra_koniec — 73 klatek (co 2.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
+| zegar 30 DAYS: napis „30 DAYS” cały i odsłonięty | 0 / 73 | 0 |  |
 | jensen: twarz odsłonięta | 0 / 46 | 27 — głowa poza kadrem (27) |  |
+

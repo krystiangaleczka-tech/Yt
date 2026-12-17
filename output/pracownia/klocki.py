@@ -1419,6 +1419,10 @@ def szyld(w, h, tekst, tlo=(30, 30, 36), kolor=(250, 244, 230), styl="tablica", 
     return warstwa(im, rys)
 
 
+KRZAKI_ZAPAS = 110  # px gęstwiny pod krzakami pierwszego planu, schowane pod dolną krawędzią kadru (zmiana = zmień też
+#                    kod klocka pierwszy_plan, bo pamięć arkuszy liczy klucz z kodu klocka, nie z tej stałej)
+
+
 @klocek
 def pierwszy_plan(rodzaj="galaz", w=520, h=300, kolor=(40, 46, 40), seed=263):
     """Rzecz tuż przed kamerą (plan przed rampą, ciemna, do rozmycia): galaz (liście zwisające z góry) | krzaki (dół
@@ -1431,9 +1435,18 @@ def pierwszy_plan(rodzaj="galaz", w=520, h=300, kolor=(40, 46, 40), seed=263):
             x, y = r.uniform(0, w), r.uniform(20, h * 0.75)
             parts.append((E(x, y, r.uniform(26, 46), r.uniform(12, 20)), mix(kolor, (20, 30, 20), r.random() * 0.5), dict(kind="lisc", edge=1, cien=0.2)))
     elif rodzaj == "krzaki":
+        # Cały krzak w arkuszu (ocena próbek NVIDII 17.12: „krzaki mają ostrą, ciemną krawędź prostokątnego cropa”):
+        # krzewy nie dotykają bocznych krawędzi arkusza (ostatni był ucięty pionowo), a pod nimi jest KRZAKI_ZAPAS px
+        # gęstwiny, którą kładzie się pod dolną krawędzią kadru (wspolne.pierwszy_plan) — dół arkusza nie wchodzi w kadr.
         for i in range(9):
-            x = w * i / 8 + r.uniform(-30, 30)
-            parts.append((E(x, h * 0.75, r.uniform(70, 110), r.uniform(50, 80)), mix(kolor, (20, 30, 20), r.random() * 0.5), dict(kind="lisc", edge=1, cien=0.2)))
+            rx, ry = r.uniform(70, 110), r.uniform(50, 80)
+            x = min(max(w * i / 8 + r.uniform(-30, 30), rx + 3), w - rx - 3)
+            parts.append((E(x, h * 0.75, rx, ry), mix(kolor, (20, 30, 20), r.random() * 0.5), dict(kind="lisc", edge=1, cien=0.2)))
+        for i in range(5):
+            rx = w / 5
+            parts.append((E(rx + (w - 2 * rx - 6) * i / 4 + 3, h + KRZAKI_ZAPAS * 0.55, rx, h * 0.25 + KRZAKI_ZAPAS * 0.6),
+                          mix(kolor, (20, 30, 20), 0.3 + r.random() * 0.2), dict(kind="lisc", edge=1, cien=0.2)))
+        return sklej(w, h + KRZAKI_ZAPAS, parts[9:] + parts[:9], seed)
     elif rodzaj == "glowy":
         for i in range(int(w / 110) + 1):
             x = i * 110 + r.uniform(-20, 20)

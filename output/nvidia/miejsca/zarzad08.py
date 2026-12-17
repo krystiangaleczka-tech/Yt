@@ -44,11 +44,15 @@ def chip_na_podstawce(seed=1903):
 
 
 @KL.klocek
-def tabliczka_kill(seed=1905):
-    """Tabliczka protestu KILL CUDA! na kiju (arkusz 170 × 180): czerwona plansza 170 × 76, kij do dołu."""
+def tabliczka_kill(tyl=False, seed=1905):
+    """Tabliczka protestu KILL CUDA! na kiju (arkusz 170 × 180): czerwona plansza 170 × 76, kij do dołu.
+    tyl — odwrotna strona planszy (bez napisu): tak ją widać, kiedy analityk niesie ją planszą w dół. Niesiona napisem
+    w dół pokazywała „KILL CUDA!” do góry nogami (ocena próbki 17.12, cz. 2 1:32–1:33)."""
     w, h = 170, 180
-    parts = [(KL.R(78, 60, 92, h), (150, 116, 80), dict(edge=1)), (KL.R(0, 0, w, 76), CZERWIEN, dict(edge=2, shade=0.15))]
+    parts = [(KL.R(78, 60, 92, h), (150, 116, 80), dict(edge=1)), (KL.R(0, 0, w, 76), KL.sh(CZERWIEN, 0.78) if tyl else CZERWIEN, dict(edge=2, shade=0.15))]
     im = KL.sklej(w, h, parts, seed)
+    if tyl:
+        return im
     return KL.warstwa(im, lambda d: KL.napis(d, (w / 2, 38), "KILL CUDA!", 23, (252, 244, 232), waga=900))
 
 
@@ -161,15 +165,18 @@ def s_wallstreet_bunt(st, w, t, T):
             K.lalka(st, t, nm, nm, flip=1, przod=pa, tyl=8, mowi=[(t_mp - 0.1, t_mp + 0.6)],
                     mina=[(0.0, "neutral"), (t_mp - 0.1, "zlosc")], **ch)
             continue
-        # tabliczka: niesiona napisem w dół, na „wanted” obraca się i idzie w górę przed siebie
+        # tabliczka: niesiona planszą w dół (widać jej tył), na „wanted” obraca się i idzie w górę przed siebie —
+        # napis wychodzi na przód dopiero w drugiej połowie obrotu, więc nigdy nie stoi do góry nogami
         k = A.gladko(A.okno(t, t_wa - 0.05, t_wa + 0.3))
         pomp = 8 * A.puls(t, t_go - 0.1, 0.12, 0.15, 0.25)
         kat = 14 + (100 - 14) * k + pomp
         szk = K.lalka(st, t, nm, nm, flip=1, przod=kat, tyl=8, mowi=[(t_wa, t_go + 0.3)] if nm == "analityk2" else None,
                       mina=[(0.0, "neutral"), (t_wa, "zlosc")], **ch)
         if szk is not None:
-            W.w_dloni(st, t, f"tabliczka {nm}", tabliczka_kill(), szk, (0.5, 0.9), 128, rot=180 * (1 - k))
-    W.okrzyk(st, t, "MONEY PIT!", 745, 352, t_mp, trwanie=1.0, styl="neutralny")
+            W.w_dloni(st, t, f"tabliczka {nm}", tabliczka_kill(tyl=k < 0.5), szk, (0.5, 0.9), 128, rot=180 * (1 - k))
+    # nad wyciągniętą ręką analityka, nad tabliczką zegara: w (745, 352) zasłaniał „30 DAYS” (kontrola napisu 17.12);
+    # bardziej w lewo (610, 300) albo niżej (700, 320) wychodzi ze strefy tekstu przy najeździe na Jensena
+    W.okrzyk(st, t, "MONEY PIT!", 760, 310, t_mp, trwanie=1.0, styl="neutralny")
     # ocena 16.12.2026: „rada nadzorcza po dynamicznym krachu 2008 nagle staje w miejscu” — na „wanted it gone”
     # szybki najazd na twarz Jensena (złość), tabliczki KILL CUDA! zostają w kadrze za nim
     if jen_szk is not None:

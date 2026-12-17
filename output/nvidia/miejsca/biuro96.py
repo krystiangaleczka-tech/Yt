@@ -21,6 +21,8 @@ Y_KART = 392
 EMU_X, EMU_H = 1190, 420
 ZEGAR_X, ZEGAR_D = 480, 92
 ZEGAR_Y_NISKO, ZEGAR_Y_WYSOKO = 320, 268  # górny brzeg zegara: wisi nisko, Jensen wiesza go wyżej (riva_zegar)
+X_JEN_ZEG, BOK_TAB = (402, 362), 56  # riva_zegar: Jensen łapie rękę pracownika (402) i cofa się krok w lewo od zegara (362);
+#                                     dłoń na boku tabliczki (pół szerokości ≈ 51, napis 444–514)
 SKORA = (238, 206, 172)
 
 
@@ -230,6 +232,7 @@ def s_riva_zegar(st, w, t, T):
     zy = ZEGAR_Y_NISKO + (ZEGAR_Y_WYSOKO - ZEGAR_Y_NISKO) * A.gladko(A.okno(t, t_zdj, t_wiesza))  # Jensen przesuwa go po ścianie w górę
     scena(st, w, t, zegar_y=zy, monitory=(), prototyp=False, schemat_pod=True)  # jak po ikos_wyscig
     tab_dol = lambda y, dx=0: (ZEGAR_X + dx, y + ZEGAR_D * 1.42 - 10)  # chwyt: dół tabliczki 30 DAYS (dx — bok)
+    rog_tab = lambda y: (ZEGAR_X - BOK_TAB + 4, y + ZEGAR_D * 1.42 - 6)  # noqa: E731  Jensen: lewy dolny róg, obok napisu
     # pracownik z prawej chwyta zegar za prawy bok; zatrzymany puszcza i cofa się
     cel_w = tab_dol(ZEGAR_Y_NISKO, 38)
     ch_w = A.chod(t, (t_kept + 0.5, 600), (t_kept + 1.0, 660), krok=6, pochyl=2)
@@ -237,18 +240,22 @@ def s_riva_zegar(st, w, t, T):
                    mina=[(0.0, "neutral"), (t_kept + 0.05, "zdziwienie")], **ch_w)
     reka_w = prac["przod"]["dlon"] if prac is not None else cel_w
     # Jensen wchodzi z lewej, łapie pracownika za rękę, przesuwa zegar po ścianie wyżej i stuka w tabliczkę
-    ch_j = A.chod(t, (t_yet - 0.3, 300), (t_kept - 0.4, 440), krok=7, pochyl=3)
+    # Jensen po złapaniu ręki cofa się z lewej strony zegara, a zegar trzyma i stuka za boczną krawędź tabliczki: stojąc pod nim (x 440)
+    # zasłaniał „30 DAYS” głową, a potem dłonią (ocena próbki 17.12, cz. 1 1:57–2:00)
+    ch_j = A.chod(t, (t_yet - 0.3, 260), (t_kept - 0.4, X_JEN_ZEG[0]), (t_kept + 0.35, X_JEN_ZEG[0]), (t_kept + 0.8, X_JEN_ZEG[1]),
+                  krok=7, pochyl=3)
     if t < t_kept + 0.35:
         przod = A.siega(lambda szk: (reka_w[0] - 4, reka_w[1] + 4), t, t_kept - 0.3, t_kept, kat0=10)
     elif t < t_zdj:  # z ręki pracownika prosto na lewy bok zegara (bez opuszczania ręki)
         q = A.gladko(A.okno(t, t_kept + 0.35, t_kept + 0.8))
-        a, b = (reka_w[0] - 4, reka_w[1] + 4), tab_dol(ZEGAR_Y_NISKO, -38)
+        a, b = (reka_w[0] - 4, reka_w[1] + 4), rog_tab(ZEGAR_Y_NISKO)
         przod = lambda szk, q=q: (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
     elif t < t_wiesza:
-        przod = lambda szk, y=zy: tab_dol(y, -38)
+        przod = lambda szk, y=zy: rog_tab(y)
     else:
         stuk = 6 * abs(math.sin((t - t_wiesza - 0.3) * 14)) * A.puls(t, t_wiesza + 0.3, 0.05, 0.5, 0.1)
-        przod = A.siega((ZEGAR_X - 30 + stuk, tab_dol(ZEGAR_Y_WYSOKO)[1] + 2), t, t_wiesza, t_wiesza + 0.3, T - 0.6, T - 0.2, kat0=10)
+        przod = A.siega((rog_tab(ZEGAR_Y_WYSOKO)[0] - stuk, rog_tab(ZEGAR_Y_WYSOKO)[1] + stuk * 0.5), t, t_wiesza - 0.02, t_wiesza - 0.01, T - 0.6, T - 0.2,
+                         kat0=10)  # dłoń zostaje na rogu po zawieszeniu (wcześniej spadała na 0,3 s do biurka)
     K.lalka(st, t, "jensen_mlody", "jensen_mlody", flip=1, przod=przod, tyl=8,
             mina=[(0.0, "neutral"), (t_kept, "zlosc"), (t_wiesza + 0.3, "radosc")], kiwa=-4 * A.okno(t, t_wiesza, t_wiesza + 0.4), **ch_j)
     W.swiatlo(st, w, t, extra=(0.98, 1.0, 1.02))

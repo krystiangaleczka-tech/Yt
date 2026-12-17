@@ -274,9 +274,18 @@ def maszynka_na_wozku(st, t):
             anchor=(0.5, 0.5))
 
 
+@KL.klocek
+def telefon_lezy(seed=2321):
+    """Telefon leżący płasko na ladzie, widziany z boku (arkusz 86 × 8): ciemny korpus z jasną krawędzią szybki.
+    Wcześniej leżał tu arkusz ekranu NVDA $100 ściśnięty do 14 px — w kadrze był czarnym strzępem z kreskami
+    (ocena próbki 17.12, cz. 3 1:02–1:03: „malutki czarny artefakt, resztka ekranu NVDA $100”)."""
+    return KL.sklej(86, 8, [(KL.R(0, 1, 86, 8), (30, 30, 34), dict(kind="gladki", edge=1)), (KL.R(3, 0, 83, 2), (120, 124, 132), dict(kind="gladki"))],
+                    seed)
+
+
 def telefon_na_ladzie(st, t):
-    W.rzecz(st, t, "telefon", telefon_nvda(100, 0.0), TEL_NA_LADZIE[0], TEL_NA_LADZIE[1] + 2, 14, W.P_LALKI - 0.05, rot=0,
-            anchor=(0.5, 1.0), sx=4.0)
+    W.rzecz(st, t, "telefon", telefon_lezy(), TEL_NA_LADZIE[0], TEL_NA_LADZIE[1] + 2, 6, W.P_LALKI - 0.05, rot=0,
+            anchor=(0.5, 1.0))
 
 
 def _przedramie(s, kat):

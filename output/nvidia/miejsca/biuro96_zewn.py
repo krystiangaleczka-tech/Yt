@@ -119,7 +119,7 @@ def otoczenie(st, t):
     st.put(KL.spr("plama latarni", KL.plama(460, 90, (255, 226, 170))), 1294, 700, W.P.wzgorza + 0.002, w=460, anchor=(0.5, 0.5),
            mode="add", alpha=0.35, shadow=None)
     for x, sd in ((-40, 4557), (1330, 4559)):
-        st.put(KL.spr(f"krzaki {x}", KL.pierwszy_plan("krzaki", 520, 150, (34, 46, 40), seed=sd)), x, 720, W.P.rampa + 0.01, w=520,
+        st.put(KL.spr(f"krzaki {x}", KL.pierwszy_plan("krzaki", 520, 150, (34, 46, 40), seed=sd)), x, 720 + KL.KRZAKI_ZAPAS, W.P.rampa + 0.01, w=520,
                anchor=(0.5, 1.0), shadow=None)
 
 

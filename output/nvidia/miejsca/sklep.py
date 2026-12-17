@@ -97,7 +97,7 @@ def scena(st, w, t, rok=1995, licz=None):
     W.okno(st, OKNO, KL.okno(170, 280, (210, 206, 196), szpr=(1, 2)), KL.widok(320, 420, "ulica", "dzien", seed=51))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "kafle", (232, 226, 208), (204, 198, 180), seed=53))
-    W.deko(st, "szyld", KL.plakat(420, 70, ZOLC, "COMPUTERS · SOFTWARE · GAMES", kolor_txt=(40, 60, 80), motyw="brak", seed=55), 330, 100, h=60)
+    W.deko(st, "szyld", KL.plakat(420, 70, ZOLC, "COMPUTERS · SOFTWARE · GAMES", kolor_txt=(40, 60, 80), motyw="brak", seed=55), 440, 190, h=60)
     W.deko(st, "plakat 3D", KL.plakat(150, 200, (180, 60, 50), "NEW!\n3D CARDS" if rok == 1997 else "NEW!\n3D GAMES", motyw="gwiazda",
                                      akcent=ZOLC, seed=57), 1180, 150, h=170)
     for x in (300, 900):

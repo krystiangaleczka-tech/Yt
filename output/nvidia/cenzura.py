@@ -5,8 +5,9 @@ Lektor nagrywa i czyta całe zdanie (rytm i czasy słów zostają), a po obróbc
 (slowa_lektora.py) to słowo w lektor_en/<klucz>.wav zastępuje ton 1 kHz z miękkimi brzegami.
 
 Czysta kopia zostaje w lektor_en/<klucz>.czysty.wav — z niej slowa_lektora.py liczy czasy słów przy następnym
-przebiegu. W <klucz>.json zostaje wpis „cenzura”; lektor_studio.py przerabiając kwestię pisze json od nowa, bez niego,
-więc piknięcie dochodzi znowu przy następnym uruchomieniu.
+przebiegu. W <klucz>.json zostaje wpis „cenzura” (słowa z zapasami); lektor_studio.py przerabiając kwestię pisze json od
+nowa, bez niego, więc piknięcie dochodzi znowu przy następnym uruchomieniu. Zmiana zapasów w CENZURA: skrypt wraca do
+czystej kopii i piknie od nowa (bez nagrywania lektora).
 
 Użycie (po obróbce i slowa_lektora.py):
   python3 -I output/nvidia/cenzura.py
@@ -21,10 +22,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 LEKTOR = HERE / "lektor_en"
-CENZURA = {"valentine_grozba": ["kill"]}
+# słowo: (zapas przed, zapas po) w s — spółgłoski na brzegach też znikają. „kill”: Whisper kończy słowo tam, gdzie zaczyna
+# się „you” (4,26 s), a „l” przechodzi płynnie w „y” — przy zapasie 0,02 s po piknięciu było słychać końcówkę „-l”
+# (ocena próbki 17.12, cz. 1 0:48), więc zapas po „kill” 0,06 s.
+CENZURA = {"valentine_grozba": {"kill": (0.03, 0.06)}}
 TON_HZ = 1000.0
 BRZEG = 0.012          # s — wejście i zejście tonu (bez trzasku)
-ZAPAS = (0.03, 0.02)   # s przed i po słowie: spółgłoski na brzegach też znikają
 
 
 def _czytaj(p):
@@ -50,19 +53,25 @@ def cenzuruj(klucz, slowa_cenzury):
     wav, meta_p, slowa_p = LEKTOR / f"{klucz}.wav", LEKTOR / f"{klucz}.json", LEKTOR / f"{klucz}.slowa.json"
     czysty = LEKTOR / f"{klucz}.czysty.wav"
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
-    if meta.get("cenzura"):
-        print(f"{klucz}: już z piknięciem ({', '.join(meta['cenzura'])})")
+    zapis = [[s, *z] for s, z in slowa_cenzury.items()]
+    if meta.get("cenzura") == zapis:
+        print(f"{klucz}: już z piknięciem ({', '.join(s for s, *_ in zapis)})")
         return 0
+    if meta.get("cenzura"):  # piknięcie z innymi zapasami: wracamy do czystej kopii
+        if not czysty.exists():
+            print(f"BŁĄD {klucz}: piknięcie do zmiany, a nie ma czystej kopii {czysty.name} — nagraj kwestię jeszcze raz")
+            return 1
+        shutil.copy2(czysty, wav)
     slowa = json.loads(slowa_p.read_text(encoding="utf-8"))["slowa"]
     shutil.copy2(wav, czysty)
     d, sr, sw = _czytaj(wav)
-    for s in slowa_cenzury:
+    for s, zapas in slowa_cenzury.items():
         traf = [w for w in slowa if _n(w["w"]) == _n(s)]
         if not traf:
             print(f"BŁĄD {klucz}: Whisper nie słyszy słowa „{s}” — brak czasu do piknięcia")
             return 1
-        a = max(0, int((traf[0]["a"] - ZAPAS[0]) * sr))
-        b = min(len(d), int((traf[0]["b"] + ZAPAS[1]) * sr))
+        a = max(0, int((traf[0]["a"] - zapas[0]) * sr))
+        b = min(len(d), int((traf[0]["b"] + zapas[1]) * sr))
         glos = d[a:b]
         szczyt = float(np.sqrt(np.mean(glos ** 2)) + 1e-6) * 1.2  # ton tak głośny jak słowo
         t = np.arange(b - a, dtype=np.float32) / sr
@@ -72,9 +81,10 @@ def cenzuruj(klucz, slowa_cenzury):
         env[:nb] = np.linspace(0, 1, nb)
         env[-nb:] = np.linspace(1, 0, nb)
         d[a:b] = (ton * env)[:, None]
-        print(f"{klucz}: „{s}” {traf[0]['a']:.2f}–{traf[0]['b']:.2f} s → piknięcie {TON_HZ:.0f} Hz")
+        print(f"{klucz}: „{s}” {traf[0]['a']:.2f}–{traf[0]['b']:.2f} s → piknięcie {TON_HZ:.0f} Hz "
+              f"({a / sr:.2f}–{b / sr:.2f} s)")
     _zapisz(wav, d, sr, sw)
-    meta["cenzura"] = slowa_cenzury
+    meta["cenzura"] = zapis
     meta_p.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     return 0
 

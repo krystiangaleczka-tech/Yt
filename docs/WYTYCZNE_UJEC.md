@@ -656,6 +656,14 @@ Clyde przy Bonnie i W.D. trzyma ją pod ramię, a nie stoi metr dalej (marker 24
 - **Kostium z jednego kawałka.** Strój, który zakłada się na lalkę (suknia ślubna, płaszcz), to jeden wycinek od linii
   ramion do dołu, przed tułowiem i za przednią ręką, z pochyleniem lalki — nie dzwon doklejony od pasa do sukienki z arkusza
   lalki (reżyser 24.11: „suknia ma być w jednej całości, a nie w dwóch częściach”).
+- **Krawędź arkusza nie wchodzi w kadr.** Kształt, który dotyka brzegu arkusza, jest tam ucięty prostą linią. Krzaki
+  pierwszego planu NVIDII miały ostatni krzew ucięty pionowo, a dół arkusza wypadał nad dolną krawędzią kadru — „ostra,
+  ciemna krawędź prostokątnego cropa” przed sklepem w 1997 i 2022 (ocena próbek 17.12). Kawałki arkusza stoją z dala od
+  jego bocznych brzegów, a rzecz wychodząca spod kadru ma pod sobą zapas schowany pod dolną krawędzią
+  (`klocki.KRZAKI_ZAPAS`).
+- **Rzecz leżąca płasko ma własny arkusz.** Telefon odłożony na ladę to cienki korpus widziany z boku, a nie arkusz ekranu
+  ściśnięty do kilkunastu pikseli: ściśnięty ekran NVDA $100 był w kadrze „malutkim czarnym artefaktem” (ocena próbek 17.12,
+  `tatuaz.telefon_lezy`).
 
 ### 1.30 Postać w oddali to pomniejszone zbliżenie, profil to profil
 Wzorem jest zbliżenie (np. zarażony z profilu w d04_22): w planie ogólnym ta sama postać ma te same proporcje
@@ -755,6 +763,12 @@ albo ostatnią literę („SA” zamiast „USA”).
 - Napis na piersi kurtki stoi poza przednią ręką (przesunięty ku tylnej, mniejszy); sprawdź go w klatce przy obu
   kierunkach lalki.
 - To samo dla rekwizytów z tekstem trzymanych w odbitej dłoni (czek ma wariant `lustro=True`).
+- Tabliczka niesiona planszą w dół albo przewrócona pokazuje swój tył (arkusz bez napisu), a napis wychodzi na przód
+  w drugiej połowie obrotu — nigdy nie stoi do góry nogami (ocena próbek 17.12: „tabliczki KILL CUDA! wystają zza stołu do
+  góry nogami”, `zarzad08.tabliczka_kill(tyl=…)`).
+- Znak na napisie (skreślenie, podkreślenie, stempel) rysuje się w arkuszu rzeczy albo na jej planie, nie na planie
+  „przód”: przy ruchu kamery paralaksa przesuwała kreskę przez „NV2” na górę liter i napis czytał się jak odwrócony (ocena
+  próbek 17.12, `sega.kontrakt(skreslony=…)`).
 
 ### 1.35 Ujęcie płynie: akcja od pierwszej klatki, a ciągłość jest zapisana i sprawdzona
 Reżyser 4.12.2026 („Joulupukki”, po obejrzeniu całego filmu): „prawie w każdym ujęciu na początku się mało dzieje i im
@@ -838,6 +852,10 @@ Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na
   krócej niż 1 s jest dozwolone; celowe zasłonięcie zapisuje się w ujęciu (`oprocz=` przy dekoracji, np. maska PIXELS
   na wzorze) i w opisie rozpiski. Dowód działania: `test_strefy.py` (napis ucięty i zasłonięty daje błąd, mijany
   i celowy — nie).
+  Dekoracja sklejona w kodzie z kilku arkuszy (zegar 30 DAYS: tarcza i tabliczka) sama zapisuje położenie swojego napisu
+  (`im.info["napisy"]`, `wspolne.zegar30`) — bez tego kontrola go nie widziała, a Jensen zasłaniał „30 DAYS” głową
+  i dłonią przez 3 s (ocena próbek 17.12). Przy nowej dekoracji z napisem sprawdź w raporcie układu, że ma swój wiersz
+  „napis cały i odsłonięty”.
 
 ### 1.37 Lalka żyje w bezruchu: oddech, miny, przejścia z przyspieszeniem
 
@@ -1314,6 +1332,7 @@ i błędy znalezione w kontroli.
 | „Warren Buffett”, wyniki (13.12, reżyser) | średni czas 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; senny dźwięk z przerwami po 2 s | Podręcznik → Retencja (rozdział 16), `scripts/kontrola_retencji.py` |
 | NVIDIA po nowych czasach lektora (14.12, kontrola wykonawcy) | po J-cut i krótszych pauzach akcje zaplanowane na stare czasy nie zdążały: dźwignia poza zasięgiem ręki w chwili chwytu (ikos_sejf), maska przykładana, zanim Buck doszedł (stanford_haki), Jensen zasłaniał COMPANY 1 s (email_ai), Jensen nie zdążył usiąść przed cięciem (tatuaz_100) | po zmianie czasów lektora pełna kontrola układu i ciągłości całego filmu, nie tylko zmienionych kwestii; akcja skrócona albo cięcie z elipsą zapisane w rozpisce |
 | NVIDIA, ocena czterech próbek na telefon (16.12, reżyser wkleił ocenę Gemini) | „rozsypane czcionki (□□□)” w całym filmie (brak fontu w sparse checkout, cichy zapasowy font); kamera statyczna w puentach, nieczytelny monitor Hintona, gazeta Muska i tabliczka Denny's, zawieszki zasłaniały cel; Jensen bez reakcji na groźbę; szef Segi dwiema różnymi lalkami; Alex i Ilya jak klony; prasa H100 powtarzała gag DGX-1; reżyser: napis „I'LL K*** YOU” i piknięcie w lektorze | brak fontu = błąd (Podręcznik → Dziennik poprawek 14); 1.39 (najazd, mina, nic nie zasłania celu, tekst ekranu ≤ 2 linie); 1.40 (jedna osoba = jedna lalka, różne sylwetki); żaden gag dwa razy; `cenzura.py` |
+| NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

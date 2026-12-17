@@ -20,15 +20,15 @@ Błędów: 0. Uwag: 2.
 | 12 | nv1_kwadraty | 85 | 12 | 3 | 0 | 0.17 | OK |
 | 13 | nv1_mlot | 70 | 2 | 27 | 0 | 0.08 | OK |
 | 14 | nv1_polki | 70 | 21 | 9 | 1 | 0.08 | OK |
-| 15 | zwolnienia_96 | 8 | 32 | 38 | 22 | 0.50 | **uwaga:** ostatnia ćwiartka 2.6× pierwszej |
+| 15 | zwolnienia_96 | 9 | 32 | 38 | 21 | 0.50 | **uwaga:** ostatnia ćwiartka 2.4× pierwszej |
 | 16 | tokio_wejscie | 79 | 5 | 12 | 5 | 0.08 | OK |
-| 17 | tokio_spowiedz | 78 | 5 | 13 | 4 | 0.08 | OK |
+| 17 | tokio_spowiedz | 78 | 5 | 12 | 4 | 0.08 | OK |
 | 18 | tokio_ratunek | 84 | 6 | 6 | 5 | 0.08 | OK |
 | 19 | ikos_sejf | 53 | 23 | 12 | 12 | 0.08 | OK |
 | 20 | ikos_wyscig | 38 | 57 | 4 | 0 | 0.08 | OK |
-| 21 | riva_premiera | 43 | 23 | 28 | 6 | 0.08 | OK |
+| 21 | riva_premiera | 43 | 24 | 28 | 6 | 0.08 | OK |
 | 22 | riva_przychod | 33 | 27 | 27 | 13 | 0.08 | OK |
-| 23 | riva_zegar | 82 | 9 | 8 | 2 | 0.08 | OK |
+| 23 | riva_zegar | 79 | 13 | 6 | 2 | 0.08 | OK |
 | 24 | ipo_dzwon | 14 | 26 | 39 | 21 | 0.50 | OK |
 | 25 | sega_sprzedaz | 54 | 21 | 24 | 2 | 0.08 | OK |
 | 26 | geforce_gpu | 84 | 5 | 8 | 3 | 0.08 | OK |
@@ -45,14 +45,14 @@ Błędów: 0. Uwag: 2.
 | 37 | bump_dym | 54 | 1 | 26 | 19 | 0.08 | OK |
 | 38 | bump_sec | 33 | 37 | 19 | 12 | 0.42 | OK |
 | 39 | krach_80 | 21 | 3 | 23 | 53 | 0.08 | **uwaga:** ostatnia ćwiartka 2.5× pierwszej |
-| 40 | wallstreet_bunt | 18 | 43 | 37 | 1 | 0.42 | OK |
+| 40 | wallstreet_bunt | 19 | 41 | 38 | 1 | 0.33 | OK |
 | 41 | samotny_cuda | 79 | 12 | 6 | 3 | 0.33 | OK |
 | 42 | powrot_2009 | 78 | 3 | 11 | 8 | 0.08 | OK |
 | 43 | hinton_cytat | 41 | 48 | 6 | 4 | 0.33 | OK |
 | 44 | odmowa_powod | 47 | 4 | 41 | 7 | 0.08 | OK |
 | 45 | hinton_studenci | 47 | 24 | 9 | 20 | 0.08 | OK |
 | 46 | alex_zakup | 96 | 4 | 0 | 0 | 0.08 | OK |
-| 47 | alex_prad | 46 | 38 | 15 | 2 | 0.08 | OK |
+| 47 | alex_prad | 45 | 38 | 15 | 2 | 0.08 | OK |
 | 48 | alex_cuda | 26 | 29 | 15 | 30 | 0.25 | OK |
 | 49 | alex_wygrana | 47 | 27 | 2 | 24 | 0.08 | OK |
 | 50 | email_ai | 65 | 17 | 9 | 9 | 0.08 | OK |
@@ -62,8 +62,8 @@ Błędów: 0. Uwag: 2.
 | 54 | dgx_ilya | 61 | 16 | 23 | 0 | 0.42 | OK |
 | 55 | dgx_podpis | 31 | 5 | 61 | 3 | 0.08 | OK |
 | 56 | tatuaz_100 | 74 | 4 | 5 | 17 | 0.08 | OK |
-| 57 | tatuaz_placz | 31 | 36 | 22 | 11 | 0.08 | OK |
-| 58 | krypto_wyprzedaz | 57 | 24 | 15 | 3 | 0.08 | OK |
+| 57 | tatuaz_placz | 31 | 36 | 23 | 11 | 0.08 | OK |
+| 58 | krypto_wyprzedaz | 58 | 24 | 15 | 3 | 0.08 | OK |
 | 59 | krach_22 | 34 | 51 | 2 | 13 | 0.25 | OK |
 | 60 | zakaz_chiny | 82 | 7 | 0 | 11 | 0.25 | OK |
 | 61 | badania_40 | 19 | 51 | 30 | 0 | 0.08 | OK |
