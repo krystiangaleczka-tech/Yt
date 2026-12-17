@@ -286,7 +286,7 @@ def s_tokio_ratunek(st, w, t, T):
 
 
 def s_sega_sprzedaz(st, w, t, T):
-    """PŚ, 1999, dzień: od pierwszej klatki urzędnik Segi unosi pieczątkę (kamera schodzi za nią na kwit) i zadowolony podbija pieczątką SOLD kwit „$5M → $15M” i wychodzi w prawo;
+    """PŚ, 1999, dzień: od pierwszej klatki szef Segi Irimajiri (ta sama lalka co w Tokio) unosi pieczątkę (kamera schodzi za nią na kwit) i zadowolony podbija pieczątką SOLD kwit „$5M → $15M” i wychodzi w prawo;
     na „decades” za oknem za jego plecami zielony wykres rośnie i przebija górną ramę okna."""
     t_cash, t_dec = sl("sega_sprzedaz", "cashed"), sl("sega_sprzedaz", "decades")
     A.kadr(st, t, T, "PS", na=(760, 430), ruch_="dojazd", seed=84, wejscie=(0, -45, 0.85))
@@ -315,7 +315,8 @@ def s_sega_sprzedaz(st, w, t, T):
     ch = A.chod(t, (t_st + 0.6, 820), (T + 0.4, 1480), krok=7, pochyl=2)
     przod = A.siega(lambda szk: (kx + 10, ky - 58 + 10 * A.puls(t, t_st - 0.05, 0.08, 0.05, 0.15) - 50 * (1 - A.okno(t, 0.25, t_st - 0.05))),
                     t, -0.1, 0.25, t_st + 0.2, t_st + 0.55, kat0=20)
-    urz = K.lalka(st, t, "urzednik_sega", "urzednik_sega", flip=A.zwrot(t, t_st + 0.45, -1, 1, 0.25), przod=przod, tyl=10, kiwa=4,
+    # ten sam szef Segi co w tokio_* (ocena 16.12.2026: „zupełnie inna, młodsza postać z czarnymi włosami”)
+    urz = K.lalka(st, t, "irimajiri", "irimajiri", flip=A.zwrot(t, t_st + 0.45, -1, 1, 0.25), przod=przod, tyl=10, kiwa=4,
                   mina=[(0.0, "neutral"), (t_st + 0.1, "radosc")], **ch)
     if urz is not None:
         W.w_dloni(st, t, "pieczątka", W.pieczatka(), urz, (0.5, 0.2), 44, napis=False)

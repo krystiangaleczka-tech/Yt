@@ -167,7 +167,7 @@ def _gazeta(st, t, t_el):
 def s_kolejka_h100(st, w, t, T):
     """PO, panorama w prawo: SANTA CLARA, 2023, słonecznie; od pierwszej klatki z lewej dochodzą kolejni kupcy z teczkami
     i stają na końcu kolejki, licznik na tabliczce H100 WAITLIST przeskakuje z każdym; na „Elon Musk” gazeta z nagłówkiem
-    MUSK: GPUs HARDER TO GET THAN DRUGS wlatuje i przykleja się do szyby; na „harder” w drzwiach unosi się klapka
+    MUSK: GPUs HARDER TO GET THAN DRUGS wlatuje i przykleja się do szyby, szybki najazd na nagłówek; na „harder” w drzwiach unosi się klapka
     okienka i wysuwa się jedno małe pudełko H100; pierwszy kupiec porywa je i tuli; na „drugs” cała kolejka podskakuje."""
     t_el, t_ha, t_dr = sl("kolejka_h100", "Elon"), sl("kolejka_h100", "harder"), sl("kolejka_h100", "drugs")
     A.kadr(st, t, T, "PO", na=(560, 380), do=(700, 380), ruch_="panorama", od=0.0, przez=t_ha, pf=0.68, seed=157,
@@ -177,6 +177,9 @@ def s_kolejka_h100(st, w, t, T):
     scena(st, w, t, nr, okienko)
     _kolejka(st, t, t_dr)
     _gazeta(st, t, t_el)
+    # ocena 16.12.2026: „gazeta z cytatem Muska… za drobna na ekran telefonu” — gdy przyklei się do szyby, szybki najazd
+    # na nagłówek, na „harder” kamera wraca do kolejki i okienka
+    W.najazd(st, t, t_el + 0.55, (GAZETA[0], GAZETA[1]), W.P_SC + 0.006, m=3.1, dl=0.25, t1=t_ha + 0.05, dl1=0.4)
     # pudełko H100: wysuwa się z okienka na półkę, kupiec sięga, porywa je i tuli do piersi
     t_wy, t_ch = t_ha + 0.3, t_ha + 1.0
     pol = ((OKIENKO[0] + OKIENKO[2]) / 2 - 6, POLKA_Y)
@@ -198,5 +201,5 @@ def s_kolejka_h100(st, w, t, T):
         W.w_dloni(st, t, "pudełko H100", pudelko_h100(), szk, (0.5, 0.5), 30)
     W.pierwszy_plan(st, "krzaki", -80, y=720, w=480, h=130, kolor=(46, 70, 46), seed=5461)
     W.pierwszy_plan(st, "krzaki", 1420, y=720, w=520, h=140, kolor=(42, 66, 44), seed=5463)
-    W.zawieszka_czas(st, t, "SANTA CLARA, 2023", t0=0.1, trwanie=2.4, x=330, y=96)
+    W.zawieszka_czas(st, t, "SANTA CLARA, 2023", t0=0.1, trwanie=min(2.4, t_el - 0.3), x=330, y=96)  # znika przed najazdem na gazetę
     W.swiatlo(st, w, t, dim=1.0, extra=(1.02, 1.0, 0.97))

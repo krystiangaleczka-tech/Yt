@@ -1,0 +1,77 @@
+{
+ "text": "Jensen had promised: if the stock ever hit $100, he'd get the logo tattooed.",
+ "slowa": [
+  {
+   "w": "Jensen",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "had",
+   "a": 0.32,
+   "b": 0.52
+  },
+  {
+   "w": "promised,",
+   "a": 0.52,
+   "b": 0.88
+  },
+  {
+   "w": "if",
+   "a": 1.26,
+   "b": 1.4
+  },
+  {
+   "w": "the",
+   "a": 1.4,
+   "b": 1.5
+  },
+  {
+   "w": "stock",
+   "a": 1.5,
+   "b": 1.7
+  },
+  {
+   "w": "ever",
+   "a": 1.7,
+   "b": 1.88
+  },
+  {
+   "w": "hit",
+   "a": 1.88,
+   "b": 2.02
+  },
+  {
+   "w": "$100,",
+   "a": 2.02,
+   "b": 2.38
+  },
+  {
+   "w": "he'd",
+   "a": 2.94,
+   "b": 3.14
+  },
+  {
+   "w": "get",
+   "a": 3.14,
+   "b": 3.22
+  },
+  {
+   "w": "the",
+   "a": 3.22,
+   "b": 3.36
+  },
+  {
+   "w": "logo",
+   "a": 3.36,
+   "b": 3.56
+  },
+  {
+   "w": "tattooed.",
+   "a": 3.56,
+   "b": 4.24
+  }
+ ],
+ "whisper": "Jensen had promised, if the stock ever hit $100, he'd get the logo tattooed.",
+ "zgodnosc": 1.0
+}

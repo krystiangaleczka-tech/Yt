@@ -1,0 +1,77 @@
+{
+ "text": "They nearly did: their first chip, NV1, even bolted Sega gamepad ports onto PCs.",
+ "slowa": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "nearly",
+   "a": 0.16,
+   "b": 0.38
+  },
+  {
+   "w": "did",
+   "a": 0.38,
+   "b": 0.72
+  },
+  {
+   "w": "their",
+   "a": 0.72,
+   "b": 0.98
+  },
+  {
+   "w": "first",
+   "a": 0.98,
+   "b": 1.22
+  },
+  {
+   "w": "chip,",
+   "a": 1.22,
+   "b": 1.56
+  },
+  {
+   "w": "NV1,",
+   "a": 1.8,
+   "b": 2.42
+  },
+  {
+   "w": "even",
+   "a": 2.74,
+   "b": 2.92
+  },
+  {
+   "w": "bolted",
+   "a": 2.92,
+   "b": 3.42
+  },
+  {
+   "w": "Sega",
+   "a": 3.42,
+   "b": 3.64
+  },
+  {
+   "w": "gamepad",
+   "a": 3.64,
+   "b": 4.1
+  },
+  {
+   "w": "ports",
+   "a": 4.1,
+   "b": 4.46
+  },
+  {
+   "w": "onto",
+   "a": 4.46,
+   "b": 4.72
+  },
+  {
+   "w": "PCs.",
+   "a": 4.72,
+   "b": 5.08
+  }
+ ],
+ "whisper": "They nearly did their first chip, NV1, even bolted Sega gamepad ports onto PCs.",
+ "zgodnosc": 1.0
+}

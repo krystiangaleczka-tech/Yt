@@ -1,0 +1,77 @@
+{
+ "text": "So Nvidia bought what was left of the king for $70 million plus stock.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "NVIDIA",
+   "a": 0.2,
+   "b": 0.78
+  },
+  {
+   "w": "bought",
+   "a": 0.78,
+   "b": 1.1
+  },
+  {
+   "w": "what",
+   "a": 1.1,
+   "b": 1.32
+  },
+  {
+   "w": "was",
+   "a": 1.32,
+   "b": 1.46
+  },
+  {
+   "w": "left",
+   "a": 1.46,
+   "b": 1.66
+  },
+  {
+   "w": "to",
+   "a": 1.66,
+   "b": 1.8
+  },
+  {
+   "w": "the",
+   "a": 1.8,
+   "b": 1.88
+  },
+  {
+   "w": "king",
+   "a": 1.88,
+   "b": 2.08
+  },
+  {
+   "w": "for",
+   "a": 2.08,
+   "b": 2.3
+  },
+  {
+   "w": "$70",
+   "a": 2.3,
+   "b": 2.62
+  },
+  {
+   "w": "million",
+   "a": 2.62,
+   "b": 2.86
+  },
+  {
+   "w": "plus",
+   "a": 2.86,
+   "b": 3.4
+  },
+  {
+   "w": "stock.",
+   "a": 3.4,
+   "b": 3.72
+  }
+ ],
+ "whisper": "So NVIDIA bought what was left to the king for $70 million plus stock.",
+ "zgodnosc": 0.923
+}

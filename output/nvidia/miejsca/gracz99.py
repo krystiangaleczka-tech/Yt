@@ -154,7 +154,8 @@ def s_geforce_gpu(st, w, t, T):
     GEFORCE 256 · GPU; na „first GPU” karta świeci; na „taking” trójkąty przeskakują na kartę; na „math” CPU
     prostuje się z ulgą, gra na monitorze rusza płynnie."""
     t_gf, t_first, t_take, t_math = sl("geforce_gpu", "GeForce"), sl("geforce_gpu", "first"), sl("geforce_gpu", "taking"), sl("geforce_gpu", "math")
-    A.kadr(st, t, T, "Z", na=(660, 430), do=(665, 430), typ_do="D", ruch_="przejazd", od=0.0, przez=t_gf + 1.0, seed=92)
+    A.kadr(st, t, T, "Z", na=(660, 430), do=(665, 430), typ_do="D", ruch_="przejazd", od=0.0, przez=t_gf + 1.0, seed=92,
+           wejscie=(110, 0, 0.9))  # ruch od 1. klatki: „Gee Pee You” w nowym lektorze później (16.12.2026)
     gladko_ = t >= t_math
     klatka = int(t * (24 if gladko_ else 5))
     p_pc = scena(st, w, t, klatka, gladko_)

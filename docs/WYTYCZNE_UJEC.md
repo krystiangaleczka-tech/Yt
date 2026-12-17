@@ -868,6 +868,31 @@ Nowy film Paper Theatre nie może schodzić wizualnie poniżej wzorca „Warrena
 - **Wycięte okna, drewniana rampa i prawdziwe 2.5D**: okna i drzwi wycina się w warstwie ściany, by na dalszych planach (`P.niebo`, `P.gory`) pracowało niebo i panorama za oknem; stopy lalek i spody mebli kryje drewniana rampa (`stage_floor()`, `RAMPA`/`STOPY`); kamera używa wózka bocznego z paralaksą (`truck=0.6`, `dx=slide`) oraz głębi ostrości (`st.focus = pf`) — **bez** sztucznego pompowania zoomu na starcie ani nieistniejących atrybutów typu `st.tint` / `st.vignette` (używaj `st.grade` / `st.dim` / `glow(..., mode="add")`).
 - **Twarz w profilu 3/4 i tabliczki wycinane**: lalka w stylu kanału ma profil 3/4 z doklejonym nosem z papieru, drobne ciemne oczy bez białych twardzówek, rumieniec, osobne warianty min (`_o`), mruganie (`mrug`) i gwiazdki; okrzyki, podpisy i zegary wiszą jako ząbkowane papierowe kartoniki `Z0.tag()` + `Z0.hang()` (`_w_kadrze`), nigdy jako plastikowe neony HUD.
 
+### 1.39 Puenta ma najazd, a twarz reaguje na słowie
+
+**Ocena próbek NVIDII (16.12.2026, Gemini, wiążąca):** „Kamera pozostaje niemal całkowicie statyczna… brakuje
+dynamicznych zbliżeń i szybszych najazdów”; „Gdy Don Valentine krzyczy I'LL KILL YOU, Jensen stoi sztywno”.
+
+- **Szybki najazd** (`wspolne.najazd`, 0,25–0,3 s z wyhamowaniem, powrót 0,35–0,45 s albo zostaje do cięcia) na słowie
+  puenty: twarz przy groźbie, wzruszeniu, decyzji; szczegół, który lektor nazywa (tabliczka, nagłówek gazety, ekran,
+  wykres). Cel najazdu z punktu lalki (`wspolne.twarz(szkielet)`) albo z prostokąta rekwizytu, nie z ręcznych liczb.
+- **Nic nie zasłania celu**: zawieszka i okrzyk znikają przed najazdem albo wiszą poza jego kadrem; po najeździe żaden
+  napis dekoracji nie jest ucięty krawędzią (arkusz kontrolny w chwili pełnego najazdu).
+- **Tekst czytany na ekranie** (monitor, e-mail, gazeta): najwyżej 2 linie, pismo ≥ 1/20 wysokości kadru po najeździe.
+- **Mina na słowie**: groźba → `strach` (brwi w daszek, ciemne oczy, kropla potu — bez białek oczu, 1.38), wzruszenie →
+  `placz` (łzy), triumf → `radosc`; zmiana miny 0,05 s po słowie, w tym samym takcie co najazd.
+- Każdy najazd ma dźwięk (świst) w efektach, a puenta 1 s ciszy w muzyce przed sobą (Podręcznik → Dźwięk).
+
+### 1.40 Jedna osoba = jedna lalka, a dwie postacie obok siebie mają różne sylwetki
+
+**Ocena próbek NVIDII (16.12.2026):** szef Segi raz młody i czarnowłosy, raz siwy; Alex i Ilya „identyczne klony”.
+
+- Prawdziwa osoba gra tę samą lalką (ten sam klucz w zestawie) we wszystkich ujęciach; zmiana wieku tylko wariantem tej
+  lalki (siwizna, zmarszczki), nie inną lalką.
+- Postacie, które stoją razem w kadrze, różnią się co najmniej dwiema cechami sylwetki widocznymi w miniaturze: fryzura
+  i jej kolor, zarost, kolor i krój ubrania, wzrost.
+- Kontrola: lista lalek w ujęciach (`grep "K.lalka"` w miejscach filmu) — jedna osoba nie ma dwóch kluczy.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -1288,6 +1313,7 @@ i błędy znalezione w kontroli.
 | NVIDIA po przebudowie (13.12, reżyser, „Wykonaj”) | napis GAMING COMPANY ucięty krawędzią (hak_pytanie), plakaty i podpis na tablicy poza kadrem (geforce_gpu, dgx_ilya); karta PROTOTYPE wracała na tablicę po zerwaniu (riva_przychod, riva_zegar); prawie same wnętrza w planach pełnych i średnich | 1.36 (napis na dekoracji, nowa kontrola); ciągłość rekwizytu zapisana w ujęciu; Podręcznik → Rytm 7 (różnorodność, plenery ≥ 15 %), `kontrola_scenografii.py` |
 | „Warren Buffett”, wyniki (13.12, reżyser) | średni czas 2:46 z 6:57; odpływ 2:20–3:30 na kronice „w roku X”; senny dźwięk z przerwami po 2 s | Podręcznik → Retencja (rozdział 16), `scripts/kontrola_retencji.py` |
 | NVIDIA po nowych czasach lektora (14.12, kontrola wykonawcy) | po J-cut i krótszych pauzach akcje zaplanowane na stare czasy nie zdążały: dźwignia poza zasięgiem ręki w chwili chwytu (ikos_sejf), maska przykładana, zanim Buck doszedł (stanford_haki), Jensen zasłaniał COMPANY 1 s (email_ai), Jensen nie zdążył usiąść przed cięciem (tatuaz_100) | po zmianie czasów lektora pełna kontrola układu i ciągłości całego filmu, nie tylko zmienionych kwestii; akcja skrócona albo cięcie z elipsą zapisane w rozpisce |
+| NVIDIA, ocena czterech próbek na telefon (16.12, reżyser wkleił ocenę Gemini) | „rozsypane czcionki (□□□)” w całym filmie (brak fontu w sparse checkout, cichy zapasowy font); kamera statyczna w puentach, nieczytelny monitor Hintona, gazeta Muska i tabliczka Denny's, zawieszki zasłaniały cel; Jensen bez reakcji na groźbę; szef Segi dwiema różnymi lalkami; Alex i Ilya jak klony; prasa H100 powtarzała gag DGX-1; reżyser: napis „I'LL K*** YOU” i piknięcie w lektorze | brak fontu = błąd (Podręcznik → Dziennik poprawek 14); 1.39 (najazd, mina, nic nie zasłania celu, tekst ekranu ≤ 2 linie); 1.40 (jedna osoba = jedna lalka, różne sylwetki); żaden gag dwa razy; `cenzura.py` |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

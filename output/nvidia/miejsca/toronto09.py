@@ -62,8 +62,8 @@ def scena(st, w, t):
     return dict(mon=mon, kl=kl, blat=geo_b)
 
 
-def _ekran(st, mon, linie, kursor, alpha=1.0):
-    W.ekran(st, W.ekran_crt(tuple(linie), kursor=kursor), mon, KL.ekran_monitora(200, 180, "crt"), mon.p + 0.001,
+def _ekran(st, mon, linie, kursor, alpha=1.0, rozmiar=None):
+    W.ekran(st, W.ekran_crt(tuple(linie), kursor=kursor, rozmiar=rozmiar), mon, KL.ekran_monitora(200, 180, "crt"), mon.p + 0.001,
             alpha=alpha)
     x, y = mon(100, 68)
     st.put(W.J.glow(), x, y, mon.p + 0.002, w=230, anchor=(0.5, 0.5), mode="add", alpha=0.14, shadow=None, tint=(0.5, 1.0, 0.6))
@@ -97,13 +97,16 @@ def _koperta_leci(st, t, t0, start, napis="FREE GPU?"):
 # ─── ujęcia ───
 
 def s_hak_email(st, w, t, T):
-    """Z: profesor pisze „1 FREE GPU?”, ENTER na „asked”, koperta wylatuje w prawo na „one free card”."""
+    """Z: od pierwszej klatki zbliżenie ekranu: profesor pisze dużymi literami „1 FREE GPU?”; przed „asked” kamera odjeżdża do niego, ENTER na „asked”, koperta wylatuje w prawo na „one free card”."""
     A.kadr(st, t, T, "PB", na=(560, 446), ruch_="przejazd", typ_do="Z", seed=7)
     m = scena(st, w, t)
     t_enter, t_leci = sl("hak_email", "asked"), sl("hak_email", "one")
     tekst = _pisane(t, 0.3, "1 FREE GPU?")
-    linie = ["TO: NVIDIA", "Could you spare", tekst] if t < t_enter + 0.15 else ["TO: NVIDIA", "SENDING...", ""]
-    _ekran(st, m["mon"], linie, kursor=int(t * 4) % 2 == 0 and t < t_enter)
+    # ocena 16.12.2026: „drobne napisy na ekranach (monitor w cz. 1, 0:12) są nieczytelne” — dwie linie dużymi literami
+    # i ujęcie zaczyna się na ekranie; na „asked” (ENTER) kamera odjeżdża do Hintona
+    linie = ["TO: NVIDIA", tekst] if t < t_enter + 0.15 else ["TO: NVIDIA", "SENT"]
+    _ekran(st, m["mon"], linie, kursor=int(t * 4) % 2 == 0 and t < t_enter, rozmiar=200 * 0.24)
+    W.najazd(st, t, -0.3, m["mon"](100, 80), m["mon"].p, m=3.0, dl=0.3, t1=t_enter - 0.35, dl1=0.4)
     enter = A.puls(t, t_enter - 0.15, 0.12, 0.08, 0.2)
     K.lalka(st, t, "hinton", "hinton", 690, flip=-1, lean=-2 * enter,
             przod=_pisze(m["kl"], t, 0.3, t_enter - 0.3, 0, -10) if t < t_enter - 0.3 else (m["kl"][0] - 14, m["kl"][1] - 14 + 12 * enter),

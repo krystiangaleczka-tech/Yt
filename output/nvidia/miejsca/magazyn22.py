@@ -210,7 +210,8 @@ def s_zakaz_chiny(st, w, t, T):
     „Washington” z góry zjeżdża ręka urzędnika z pieczątką; na „blocked” uderza: EXPORT BLOCKED, kamera drga, skrzynia
     się chybocze; na „China” diody gasną po kolei, krata bramy zjeżdża."""
     t_wa, t_bl, t_ch = (sl("zakaz_chiny", s) for s in ("Washington", "blocked", "China"))
-    A.kadr(st, t, T, "D", na=(1250, 540), ruch_="dojazd", seed=152, wstrzas=[(t_bl, 9)])
+    A.kadr(st, t, T, "D", na=(1250, 540), ruch_="dojazd", seed=152, wstrzas=[(t_bl, 9)],
+           wejscie=(0, -70, 0.9))  # ruch od 1. klatki: „Worse,” z pauzą w nowym lektorze (16.12.2026)
     krata_q = A.gladko(A.okno(t, t_ch - 0.2, t_ch + 1.0))
     scena(st, w, t, 8, 12, 0.0, 3, krata_q)
     x = SKRZ_X

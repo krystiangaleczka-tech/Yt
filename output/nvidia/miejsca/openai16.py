@@ -339,7 +339,7 @@ def scena22(st, w, t, znaki_jar=0.0, n=0, users=0, miesiac="DEC", diody=0.3, sza
 def s_chatgpt_start(st, w, t, T):
     """PP, jazda: listopad 2022, ten sam loft o zmierzchu; kamera od szafki z podpisanym DGX-1 jedzie w prawo do biurka;
     na „DGX-1” dedykacja na pokrywie rozbłyska złotem; na „launched” badaczka wciska klawisz, na monitorze otwiera się
-    okno CHATGPT z powitaniem „Hi! How can I help?”; Ilya pochyla się do ekranu i kiwa głową."""
+    okno CHATGPT z powitaniem „Hi! How can I help?”; Ilya pochyla się do ekranu i kiwa głową; kamera doskakuje do ekranu."""
     t_dg, t_la = sl("chatgpt_start", "d"), sl("chatgpt_start", "launched")
     A.kadr(st, t, T, "PP", na=(560, 420), do=(800, 420), ruch_="panorama", od=0.0, przez=t_la - 0.2, seed=154)
     n = 1 if t >= t_la + 0.15 else 0
@@ -352,7 +352,10 @@ def s_chatgpt_start(st, w, t, T):
     ch["lean"] = ch.get("lean", 0.0) + 6 * A.gladko(A.okno(t, t_la + 0.3, t_la + 0.8))
     K.lalka(st, t, "ilya", "ilya", flip=-1, przod=8, tyl=8, mina=[(0.0, "neutral"), (t_la + 0.4, "radosc")],
             kiwa=4 * A.puls(t, t_la + 0.9, 0.1, 0.2, 0.2), **ch)
-    W.podpis(st, t, "ILYA SUTSKEVER", X_ILYA22 + 200, 470, t0=t_la - 0.1, trwanie=1.9)  # po prawej Ilyi, gdy kamera już stoi: nitki nie tną twarzy
+    W.podpis(st, t, "ILYA SUTSKEVER", X_ILYA22 + 200, 470, t0=t_la - 0.9, trwanie=1.4)  # schodzi przed najazdem na monitor (1.39)  # po prawej Ilyi, gdy kamera już stoi: nitki nie tną twarzy
+    # ocena 16.12.2026: „szybsze najazdy w kluczowych momentach (premiera ChatGPT)” — gdy na monitorze otwiera się okno
+    # CHATGPT, kamera doskakuje do ekranu (chatgpt_100m dalej jest detalem tego monitora)
+    W.najazd(st, t, t_la + 0.9, mon(110, 160), mon.p, m=2.4, dl=0.3)
     W.zawieszka_czas(st, t, "SAN FRANCISCO, 2022", t0=0.1, trwanie=1.8, x=330, y=130)
     W.swiatlo(st, w, t, dim=0.96, extra=(1.04, 0.98, 0.94))
 

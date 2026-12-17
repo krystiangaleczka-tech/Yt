@@ -75,7 +75,7 @@ WYCINEK = {
     "zap_5": ("dgx_niesie", 1.6),
 }
 KURTYNA_START = {"kurtyna"}
-CIEMNO_KONIEC = {"zap_5", "hak_most", "klamra_koniec"}
+CIEMNO_KONIEC = {"hak_most"}  # klamra_koniec: ostre cięcie do czerni na tyknięciu zegara, bez wygaszania (ocena 16.12.2026)
 CIEMNO_START = {"dennys_trojka"}
 
 SZKIC_CZAS = [(b - a, s, d) for a, b, _, _, s, d in SCENES]

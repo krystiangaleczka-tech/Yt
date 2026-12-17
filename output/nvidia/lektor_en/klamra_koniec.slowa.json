@@ -1,0 +1,87 @@
+{
+ "text": "They refused one free card — but never killed CUDA, and never stopped the thirty-day clock.",
+ "slowa": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "refused",
+   "a": 0.14,
+   "b": 0.56
+  },
+  {
+   "w": "1",
+   "a": 0.56,
+   "b": 0.96
+  },
+  {
+   "w": "free",
+   "a": 0.96,
+   "b": 1.18
+  },
+  {
+   "w": "card",
+   "a": 1.18,
+   "b": 1.54
+  },
+  {
+   "w": "but",
+   "a": 1.54,
+   "b": 1.98
+  },
+  {
+   "w": "never",
+   "a": 1.98,
+   "b": 2.18
+  },
+  {
+   "w": "killed",
+   "a": 2.18,
+   "b": 2.44
+  },
+  {
+   "w": "Kuda",
+   "a": 2.44,
+   "b": 2.86
+  },
+  {
+   "w": "and",
+   "a": 2.86,
+   "b": 3.48
+  },
+  {
+   "w": "never",
+   "a": 3.48,
+   "b": 3.68
+  },
+  {
+   "w": "stopped",
+   "a": 3.68,
+   "b": 3.96
+  },
+  {
+   "w": "the",
+   "a": 3.96,
+   "b": 4.16
+  },
+  {
+   "w": "30",
+   "a": 4.16,
+   "b": 4.42
+  },
+  {
+   "w": "day",
+   "a": 4.42,
+   "b": 4.6
+  },
+  {
+   "w": "clock.",
+   "a": 4.6,
+   "b": 4.88
+  }
+ ],
+ "whisper": "They refused 1 free card but never killed Kuda and never stopped the 30 day clock.",
+ "zgodnosc": 0.867
+}

@@ -121,19 +121,34 @@ def s_hak_wykres(st, w, t, T):
 
 
 def s_alex_wygrana(st, w, t, T):
-    """D: Alex przypina kartę ALEXNET nad zielonym słupkiem na „won”; 15% na „fifteen”; kamera w prawo do 26%."""
+    """D: Alex przypina kartę ALEXNET nad zielonym słupkiem na „won”, zielony słupek błyska, rywale chwieją się, Alex
+    podskakuje z radości z rękami w górze; na „fifteen” szybki najazd na 15%, na „twenty-six” kamera przeskakuje do 26%
+    (ocena 16.12.2026: „wykres ImageNet wypada sucho” — wcześniej tylko przypięcie i panorama)."""
     t_won, t_15, t_26 = sl("alex_wygrana", "won"), sl("alex_wygrana", "fifteen"), sl("alex_wygrana", "twenty")
-    A.kadr(st, t, T, "D", na=(450, 420), do=(560, 410), ruch_="panorama", od=t_26 - 1.0, przez=1.2, pf=0.80, seed=16)
+    A.kadr(st, t, T, "D", na=(450, 420), do=(560, 410), ruch_="panorama", od=t_26 - 1.0, przez=1.2, pf=0.80, seed=16,
+           wstrzas=[(t_won + 0.05, 5)])
     geo = scena(st, w, t)
-    _slupki(st, t, geo)
+    _slupki(st, t, geo, chwiej=A.puls(t, t_won + 0.05, 0.05, 0.25, 0.7))
+    x0, y0 = geo(SX[0], BAZA - MAKS * WYNIKI[0][1] / 64)
+    blysk = A.puls(t, t_won, 0.05, 0.2, 0.6)
+    if blysk > 0:
+        st.put(W.J.glow(), x0, y0, geo.p + 0.004, w=220, anchor=(0.5, 0.5), mode="add", alpha=0.55 * blysk, shadow=None,
+               tint=(0.6, 1.0, 0.5))
     top = geo(SX[0], BAZA - MAKS * WYNIKI[0][1] / 32 - 16)  # nad słupkiem, jak nazwy rywali
-    przyp = A.okno(t, t_won - 0.4, t_won + 0.1)
     reka = A.siega((top[0] - 0.35 * 26 * 171 / 34, top[1]), t, t_won - 0.5, t_won, t_won + 0.5, t_won + 1.0, kat0=8)
-    szk = K.lalka(st, t, "alex", "alex", 365, flip=1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_15, "radosc")])
+    radosc = A.puls(t, t_won + 0.55, 0.12, 0.5, 0.3)
+    if t >= t_won + 0.5:  # obie ręce w górę i podskok
+        reka = 150 * radosc + 8 * (1 - radosc)
+    szk = K.lalka(st, t, "alex", "alex", 365, flip=1, przod=reka, tyl=8 + 140 * radosc, mina=[(0.0, "neutral"), (t_won, "radosc")],
+                  lift=26 * A.puls(t, t_won + 0.6, 0.12, 0.1, 0.2) + 18 * A.puls(t, t_won + 1.0, 0.1, 0.08, 0.18))
     if t < t_won and szk is not None:
         W.w_dloni(st, t, "karta ALEXNET", etykieta("ALEXNET", tlo=(30, 30, 36)), szk, (0.15, 0.5), 26)
     elif t >= t_won:
         _etykieta(st, t, t_won, "ALEXNET", top, geo.p + 0.004, h=26, tlo=(30, 30, 36), wyskok=False)
-    _etykieta(st, t, t_15, "15%", geo(SX[0], BAZA - MAKS * 15.3 / 64), geo.p + 0.004, h=30)
-    _etykieta(st, t, t_26, "26%", geo(SX[1], BAZA - MAKS * 26.2 / 64), geo.p + 0.004, h=30, tlo=(110, 112, 124))
+    p15 = geo(SX[0], BAZA - MAKS * 15.3 / 64)
+    p26 = geo(SX[1], BAZA - MAKS * 26.2 / 64)
+    _etykieta(st, t, t_15, "15%", p15, geo.p + 0.004, h=30)
+    _etykieta(st, t, t_26, "26%", p26, geo.p + 0.004, h=30, tlo=(110, 112, 124))
+    W.najazd(st, t, t_15 - 0.1, p15, geo.p, m=3.0, dl=0.22, t1=t_26 - 0.25, dl1=0.25)
+    W.najazd(st, t, t_26 - 0.25, p26, geo.p, m=3.0, dl=0.25, t1=T - 0.9, dl1=0.6)
     W.swiatlo(st, w, t, extra=(1.04, 1.0, 0.94))

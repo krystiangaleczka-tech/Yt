@@ -1,0 +1,82 @@
+{
+ "text": "He admitted NV2 was the wrong design, and asked Sega to cancel — but still pay.",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "admitted",
+   "a": 0.14,
+   "b": 0.46
+  },
+  {
+   "w": "NV2",
+   "a": 0.46,
+   "b": 1.38
+  },
+  {
+   "w": "was",
+   "a": 1.38,
+   "b": 1.62
+  },
+  {
+   "w": "the",
+   "a": 1.62,
+   "b": 1.76
+  },
+  {
+   "w": "wrong",
+   "a": 1.76,
+   "b": 1.92
+  },
+  {
+   "w": "design",
+   "a": 1.92,
+   "b": 2.32
+  },
+  {
+   "w": "and",
+   "a": 2.32,
+   "b": 2.72
+  },
+  {
+   "w": "asked",
+   "a": 2.72,
+   "b": 2.92
+  },
+  {
+   "w": "Sega",
+   "a": 2.92,
+   "b": 3.16
+  },
+  {
+   "w": "to",
+   "a": 3.16,
+   "b": 3.34
+  },
+  {
+   "w": "cancel,",
+   "a": 3.34,
+   "b": 3.66
+  },
+  {
+   "w": "but",
+   "a": 4.04,
+   "b": 4.16
+  },
+  {
+   "w": "still",
+   "a": 4.16,
+   "b": 4.4
+  },
+  {
+   "w": "pay.",
+   "a": 4.4,
+   "b": 4.68
+  }
+ ],
+ "whisper": "He admitted NV2 was the wrong design and asked Sega to cancel, but still pay.",
+ "zgodnosc": 1.0
+}

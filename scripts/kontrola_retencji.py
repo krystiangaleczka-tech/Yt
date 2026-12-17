@@ -284,7 +284,9 @@ def kontrola(D):
         # idea pada jako pierwsze zdanie prologu (reżyser 15.12.2026)
         ot = idea.get("otwarcie")
         pierwsza_k = mowa[0][0] if mowa else None
-        if not ot:
+        if not ot and idea.get("bez_otwarcia"):  # świadomie bez idei w pierwszym zdaniu (NVIDIA: ocena 16.12.2026)
+            info.append(f"idea: bez otwarcia — {idea['bez_otwarcia']}")
+        elif not ot:
             bledy.append("idea: brak otwarcia (RETENCJA[\"idea\"][\"otwarcie\"]) — idea ma być pierwszym zdaniem prologu")
         elif ot != pierwsza_k:
             bledy.append(f"idea: otwarcie {ot}, a pierwszą kwestię filmu mówi {pierwsza_k} — idea ma być pierwszym zdaniem prologu")

@@ -83,15 +83,12 @@ def _kolka(pts, r):
 
 @lru_cache(None)
 def _font(sz, weight=800):
+    f = ImageFont.truetype(FONT, int(sz))  # bez cichego zastępstwa: brak fontu = błąd, nie prostokąty (16.12.2026)
     try:
-        f = ImageFont.truetype(FONT, int(sz))
-        try:
-            f.set_variation_by_axes([weight])
-        except Exception:
-            pass
-        return f
+        f.set_variation_by_axes([weight])
     except Exception:
-        return ImageFont.load_default()
+        pass
+    return f
 
 
 def _txt(im, x, y, txt, sz=24, fill=KREM, anchor="mm", stroke=0, sfill=(20, 22, 28), serif=False):
@@ -212,12 +209,14 @@ LALKI = {
     "hinton": dict(wlosy=(218, 216, 212), fryzura="krecone", okulary=True, siwe=True,
                    stroj="garnitur", gora=(124, 102, 78), dol=(86, 74, 62), koszula=(236, 234, 226),
                    krawat=(120, 56, 52), rekaw=(124, 102, 78), szer=1.02, ziarno="hinton"),
-    "alex": dict(wlosy=(64, 52, 42), fryzura="krotkie",
-                 stroj="kamizelka", gora=(66, 92, 126), dol=(54, 60, 74), koszula=(222, 226, 232),
-                 krawat=None, rekaw=(66, 92, 126), szer=0.94, ziarno="alex"),
-    "ilya": dict(wlosy=(68, 56, 44), fryzura="krotkie",
-                 stroj="koszula", gora=(84, 114, 152), dol=(52, 58, 72), koszula=(84, 114, 152),
-                 krawat=None, rekaw=(84, 114, 152), szer=0.95, ziarno="ilya"),
+    # Alex i Ilya nie mogą wyglądać jak klony (ocena 16.12.2026: „identyczne klony w tej samej bluzie”):
+    # Alex — jasnobrązowe kręcone włosy, bordowa kurtka; Ilya — czarne zaczesane włosy, broda, zielony sweter-koszula
+    "alex": dict(wlosy=(138, 98, 58), fryzura="krecone",
+                 stroj="kurtka", kurtka=True, gora=(150, 56, 52), dol=(60, 64, 78), koszula=(236, 232, 220),
+                 krawat=None, rekaw=(150, 56, 52), szer=0.94, ziarno="alex"),
+    "ilya": dict(wlosy=(30, 28, 30), fryzura="zaczesane", broda=True,
+                 stroj="koszula", gora=(74, 120, 84), dol=(44, 46, 54), koszula=(74, 120, 84),
+                 krawat=None, rekaw=(74, 120, 84), szer=0.97, ziarno="ilya"),
     "dally": dict(wlosy=(204, 202, 198), fryzura="krotkie", okulary=True, siwe=True,
                   stroj="garnitur", gora=(72, 82, 98), dol=(56, 62, 76), koszula=(238, 238, 234),
                   krawat=(62, 146, 98), rekaw=(72, 82, 98), szer=1.02, ziarno="dally"),
@@ -438,7 +437,7 @@ def _korpus_img(s, seed_spec=None, twarz=True, skaluj=True):
     return im
 
 
-MINY = ("neutral", "radosc", "zdziwienie", "zlosc")
+MINY = ("neutral", "radosc", "zdziwienie", "zlosc", "strach", "placz")  # strach, placz: ocena 16.12.2026 („oczy i brwi prawie nie grają”)
 SZYJA_V = 200  # obrót głowy (skinienia) wokół szyi: punkt (151, SZYJA_V) arkusza korpusu
 
 
@@ -450,10 +449,13 @@ def _twarz(im, s, mina="neutral", oczy="otwarte", usta=None):
     ink = TUSZ + (235,)
     sk = s["skora"]
     brew = _shade(s["wlosy"], 0.8) + (240,)
-    dy_b = {"neutral": 0, "radosc": -3, "zdziwienie": -8, "zlosc": 2}[mina]
+    dy_b = {"neutral": 0, "radosc": -3, "zdziwienie": -8, "zlosc": 2, "strach": -6, "placz": -2}[mina]
     for x0, x1, yy in ((130, 144, 124), (164, 178, 122)):
         lewe = x0 < 150
-        if mina == "zlosc":  # brwi ściągnięte ku nosowi (wewnętrzny koniec niżej)
+        if mina in ("strach", "placz"):  # brwi w „daszek”: wewnętrzne końce wysoko, zewnętrzne nisko (lęk, żal)
+            a, b = ((x0 - 2, yy - 6 + dy_b), (x1 + 2, yy - 15 + dy_b)) if lewe else ((x0 - 2, yy - 15 + dy_b), (x1 + 2, yy - 6 + dy_b))
+            d.line([a, b], fill=brew, width=5)
+        elif mina == "zlosc":  # brwi ściągnięte ku nosowi (wewnętrzny koniec niżej)
             a, b = ((x0 - 2, yy - 13), (x1 + 2, yy - 6)) if lewe else ((x0 - 2, yy - 6), (x1 + 2, yy - 14))
             d.line([a, b], fill=brew, width=5)
         elif mina == "zdziwienie":  # brwi wysoko, w łuk
@@ -463,6 +465,15 @@ def _twarz(im, s, mina="neutral", oczy="otwarte", usta=None):
         sx = (x0 + x1) / 2 + 2
         if oczy == "zamkniete":  # powieka w dół: łuk bez źrenicy
             d.line([(x0, yy + 1), (sx, yy + 4), (x1, yy + 1)], fill=ink, width=3)
+        elif mina == "strach":  # oczy szeroko bez białek (Wytyczne 1.38): duża ciemna kropka, powieka uniesiona wysoko
+            d.arc([x0 - 1, yy - 6, x1 + 1, yy + 6], 200, 340, fill=ink, width=3)
+            d.ellipse([sx - 5, yy - 1, sx + 5, yy + 10], fill=ink)
+        elif mina == "placz":  # oczy zaciśnięte (łuki w dół) i łzy po policzkach
+            d.line([(x0, yy + 3), (sx, yy - 1), (x1, yy + 3)], fill=ink, width=3)
+            d.line([(x0 + 1, yy + 6), (x1 - 1, yy + 6)], fill=ink, width=2)
+            lza = (110, 170, 230, 235)
+            d.line([(sx, yy + 9), (sx - 1, yy + 26), (sx + 1, yy + 36)], fill=lza, width=4)
+            d.ellipse([sx - 4, yy + 34, sx + 5, yy + 44], fill=lza)
         elif mina == "radosc":  # oczy-łuki w górę (uśmiech oczami)
             d.line([(x0, yy + 4), (sx, yy - 1), (x1, yy + 4)], fill=ink, width=3)
         elif mina == "zdziwienie":
@@ -485,6 +496,13 @@ def _twarz(im, s, mina="neutral", oczy="otwarte", usta=None):
         d.ellipse([164, 157 + 2 * bool(zarost), 177, 169 + 2 * bool(zarost)], fill=(74, 28, 28, 245), outline=ink, width=2)
     elif mina == "zdziwienie":
         d.ellipse([163, 158, 179, 178], fill=(74, 28, 28, 245), outline=ink, width=2)
+    elif mina == "strach":  # usta ściśnięte w falkę, kropla potu na skroni
+        d.line([(160, 166), (165, 162), (170, 166), (175, 162), (180, 166)], fill=ink, width=3)
+        pot = (150, 200, 235, 235)
+        d.polygon([(196, 104), (191, 118), (201, 118)], fill=pot)
+        d.ellipse([190, 113, 202, 125], fill=pot)
+    elif mina == "placz":  # usta otwarte w podkówkę (szloch)
+        d.chord([158, 156, 182, 182], 180, 360, fill=(74, 28, 28, 245), outline=ink, width=2)
     elif zarost:
         if mina == "radosc":
             d.line([(158, 166), (168, 171), (180, 164)], fill=ink, width=3)

@@ -213,7 +213,7 @@ def s_valentine_pitch(st, w, t, T):
 def s_valentine_grozba(st, w, t, T):
     """Z: od pierwszej klatki Valentine sięga po czek (kamera idzie za czekiem w stronę Jensena), na „backed” przesuwa
     go po blacie do Jensena; Jensen sięga po niego, na „warned” palec w górę —
-    ręka Jensena cofa się; LOSE MY MONEY… / …I'LL KILL YOU; Jensen przełyka ślinę."""
+    ręka Jensena cofa się; LOSE MY MONEY… / …I'LL K*** YOU (napis ocenzurowany, lektor mówi całe zdanie); na „kill” szybki najazd na twarz Jensena: strach w oczach, przełyka ślinę."""
     t_back, t_warn, t_lose, t_kill = (sl("valentine_grozba", s) for s in ("backed", "warned", "lose", "kill"))
     A.kadr(st, t, T, "Z", na=(740, 452), ruch_="dojazd", seed=43, wstrzas=[(t_kill + 0.05, 5)], wejscie=(45, 0, 0.9))
     scena(st, w, t)
@@ -242,9 +242,15 @@ def s_valentine_grozba(st, w, t, T):
               mina=[(0.0, "zlosc"), (0.35, "neutral"), (t_warn, "zlosc")], mowi=[(t_lose, T - 0.2)])
     cel_j = lambda szk: (cx - 22, by - H_CZEK * 0.55)
     gulp = A.puls(t, t_kill + 0.25, 0.1, 0.15, 0.25)
-    K.lalka(st, t, "jensen_mlody", "jensen_mlody", X_JEN, przod=A.siega(cel_j, t, t_stop - 0.1, t_stop + 0.35, t_warn, t_warn + 0.25, kat0=12),
-            lean=4 * A.puls(t, t_stop - 0.1, 0.4, t_warn - t_stop - 0.2, 0.25), kiwa=7 * gulp, sink=0.012 * gulp,
-            mina=[(0.0, "zdziwienie"), (0.5, "neutral"), (t_stop, "radosc"), (t_warn + 0.1, "zdziwienie")])
+    szk_j = K.lalka(st, t, "jensen_mlody", "jensen_mlody", X_JEN, przod=A.siega(cel_j, t, t_stop - 0.1, t_stop + 0.35, t_warn, t_warn + 0.25, kat0=12),
+                    lean=4 * A.puls(t, t_stop - 0.1, 0.4, t_warn - t_stop - 0.2, 0.25), kiwa=7 * gulp, sink=0.012 * gulp,
+                    mina=[(0.0, "zdziwienie"), (0.5, "neutral"), (t_stop, "radosc"), (t_warn + 0.1, "zdziwienie"), (t_kill + 0.05, "strach")])
+    # ocena 16.12.2026: „Gdy Don Valentine krzyczy I'LL KILL YOU, Jensen stoi sztywno bez żadnej zmiany wyrazu twarzy” —
+    # na „kill” szybki najazd na twarz Jensena: oczy w strachu i przełknięta ślina
+    if szk_j is not None:
+        (fx, fy), fp = W.twarz(szk_j)
+        # cel nad twarzą: twarz w dolnej części kadru, nad nią miejsce na tabliczkę „…I'LL K*** YOU” (Wytyczne 1.39)
+        W.najazd(st, t, t_kill - 0.05, (fx, fy - 38), fp, m=3.2, dl=0.28)
     W.okrzyk(st, t, "LOSE MY MONEY…", 640, 300, t_lose, trwanie=t_kill - t_lose - 0.15, styl="papier")
-    W.okrzyk(st, t, "…I'LL KILL YOU", 800, 320, t_kill, trwanie=T - t_kill)
+    W.okrzyk(st, t, "…I'LL K*** YOU", 800, 320, t_kill, trwanie=T - t_kill)  # reżyser 16.12.2026: napis ocenzurowany
     W.swiatlo(st, w, t, extra=(1.08, 1.04, 0.95))

@@ -7,6 +7,7 @@
                                         Ujęcia (z legacy.teatr), Księga świata i kontrola ciągłości (0/0/0)
   python3 -I studio_film.py klatki    — render klatek zapasowych (SZKIC=1) i budowa osi v1
   python3 -I studio_film.py dzwiek    — wgranie muzyki (a2, vol 0.8) i efektów (a3, vol 1.0) na całą oś
+  python3 -I studio_film.py lektor    — kwestie lektora z lektor_en/ na a1 w ich oknach (głośność jak zloz.py)
   python3 -I studio_film.py recenzje  — recenzje wszystkich aktów (Prolog + Akty 1–4) po przejściu listy z Podręcznika
   python3 -I studio_film.py log "co" "dlaczego" "wynik" — wpis w dzienniku pracy
   python3 -I studio_film.py kolejka log "co" "dlaczego" "wynik" "plik1,plik2" [jednostka]
@@ -46,7 +47,7 @@ KADR = {"PO": "plan ogólny", "PP": "plan pełny", "PŚ": "plan średni", "Z": "
 RUCH = {"stat": "statyczna", "naj": "najazd", "odj": "odjazd", "pan": "panorama", "jaz": "jazda za postacią",
         "szarp": "szarpnięcie kamery"}
 TYPE = {"PO": "wide", "PP": "wide", "PŚ": "medium", "Z": "close-up", "D": "insert", "TYT": "insert"}
-NAPIECIE = {0: 8, 1: 7, 2: 6, 3: 8, 4: 8}
+NAPIECIE = {0: 8, 1: 7, 2: 6, 3: 8, 4: 8, 5: 9}  # akt 5 (D12): krach 2022 → ChatGPT, szczyt filmu
 
 # Cztery rodzaje źródeł (książki, podcasty/relacje, dokumenty SEC/naukowe, prasa z epoki)
 ZRODLA = [
@@ -486,6 +487,41 @@ def dzwiek():
     print("dzwiek:", ", ".join(f"{n} ({fr / fps:.1f} s)" for n, fr in wgrane), "| rev", p["revision"])
 
 
+def lektor():
+    """Wgrywa kwestie lektora (lektor_en/<klucz>.wav) na ścieżkę a1: początek ujęcia + okno_kwestii, z głośnością
+    LEKTOR_GLOSNOSC z zloz.py — Studio i render końcowy grają ten sam miks. Stare klipy a1 usuwa."""
+    import math
+    import wave
+    from dane import HAK, LEKTOR, okno_kwestii
+    sys.path.insert(0, str(HERE))
+    from zloz import LEKTOR_GLOSNOSC
+    pid_ = pid()
+    p = call(f"/projects/{pid_}")
+    fps = p["sequence"]["fps_num"] / p["sequence"]["fps_den"]
+    po_kluczu = {s_["legacy"].get("klucz"): s_ for s_ in p["scenes"]}
+    ops = [{"type": "remove_clip", "clip_id": c["id"]} for c in p["sequence"]["clips"] if c["track_id"] == "a1"]
+    n = 0
+    for r in rozpiska():
+        txt, wav = kwestia(r["snd"]), LEKTOR / f"{r['klucz']}.wav"
+        if not txt:
+            continue
+        if not wav.exists():
+            raise SystemExit(f"brak nagrania lektora: {wav}")
+        s_ = po_kluczu[r["klucz"]]
+        vs, _vl = okno_kwestii(r["snd"], r["klucz"] in HAK)
+        with wave.open(str(wav)) as w:
+            dl = w.getnframes() / w.getframerate()
+        aid = upload(pid_, wav, f"lektor {r['klucz']}.wav")
+        ops.append({"type": "add_clip", "clip": {"track_id": "a1", "asset_id": aid, "scene_id": s_["id"],
+                                                 "title": f"Lektor · {txt[:80]}", "start": s_["start"] + round(vs * fps),
+                                                 "duration": max(1, math.ceil(dl * fps)), "volume": round(LEKTOR_GLOSNOSC, 3)}})
+        n += 1
+    p = call(f"/projects/{pid_}")
+    for i in range(0, len(ops), 200):
+        p = call(f"/projects/{pid_}/edits", {"expected_revision": p["revision"], "operations": ops[i:i + 200]})
+    print(f"lektor: {n} kwestii na a1 (głośność {LEKTOR_GLOSNOSC:.3f}) | rev {p['revision']}")
+
+
 def recenzje():
     """Zapisuje recenzje robocze wszystkich 4 aktów (z prologiem w akcie 1) w Continuity Editor → Recenzje."""
     pid_ = pid()
@@ -580,4 +616,4 @@ if __name__ == "__main__":
     elif cmd == "klatki":
         klatki(sys.argv[2:])
     else:
-        {"nowy": nowy, "rozwoj": rozwoj, "szkice": szkice, "plan": plan, "dzwiek": dzwiek, "recenzje": recenzje}[cmd]()
+        {"nowy": nowy, "rozwoj": rozwoj, "szkice": szkice, "plan": plan, "dzwiek": dzwiek, "lektor": lektor, "recenzje": recenzje}[cmd]()

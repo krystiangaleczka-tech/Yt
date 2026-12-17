@@ -2,7 +2,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-10T12:28",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -29,7 +29,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-10T13:31",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -57,7 +57,7 @@
  {
   "rodzaj": "recenzja",
   "kiedy": "2026-12-10T13:31",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "act": "act_01",
   "body": {
    "status": "robocza",
@@ -124,7 +124,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-10T18:27",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -147,7 +147,7 @@
  {
   "rodzaj": "recenzja",
   "kiedy": "2026-12-10T18:27",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "act": "act_02",
   "body": {
    "status": "robocza",
@@ -214,7 +214,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-10T19:20",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -238,7 +238,7 @@
  {
   "rodzaj": "recenzja",
   "kiedy": "2026-12-10T19:20",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "act": "act_03",
   "body": {
    "status": "robocza",
@@ -305,7 +305,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-11T19:14",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -330,7 +330,7 @@
  {
   "rodzaj": "recenzja",
   "kiedy": "2026-12-11T19:14",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "act": "act_04",
   "body": {
    "status": "robocza",
@@ -397,7 +397,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-11T19:50",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -417,7 +417,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-14T00:57",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -448,7 +448,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-15T15:03",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -473,7 +473,7 @@
  {
   "rodzaj": "log",
   "kiedy": "2026-12-15T20:16",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "entry": {
    "who": "Claude (szybka pracownia)",
    "kind": "tworzenie",
@@ -500,12 +500,347 @@
  {
   "rodzaj": "recenzja",
   "kiedy": "2026-12-15T20:16",
-  "wyslane": null,
+  "wyslane": "2026-12-16T22:17",
   "act": "act_05",
   "body": {
    "status": "robocza",
    "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
    "notes": "Akt 5 narysowany od zera w miejscach z PLAN_MIEJSC; arkusze klatek każdego zdarzenia obejrzane (pierwsza, środkowa, ostatnia klatka). Poprawione po kontrolach: dłoń badaczki poza zasięgiem klawiatury, nitki podpisu Ilyi przez twarz, wskazanie smartfona na ekranie GTC (kąt ręki zamiast celu poza zasięgiem), drzwi siedziby niższe od kupca, za późny pierwszy ruch w krypto_wyprzedaz, chatgpt_100m i kolejka_h100 (kamera wchodzi w ruchu), badaczka i Ilya obecni w zbliżeniu na monitor (ciąg), Jensen w alejce poza kadrem zakaz_chiny (ciąg). Kontrole: układ 0, ciągłość 0, księga 0/0/0, ruch 0, retencja 0/0. Do oceny reżysera: gra kupca z pudełkiem H100 i podskok kolejki (6,1 s), tempo kartek H100 ORDER (16 w 1,3 s), czytelność nagłówka gazety z żartem Muska. Lektor: nagrać 8 nowych kwestii i zmienioną kwestię splity_480.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-17T00:45",
+  "wyslane": "2026-12-17T00:45",
+  "act": "act_01",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Prolog i akt 1 (jedna jednostka w Studio). Ocena 16.12 (D13): zapowiedź z cytatem-ideą wycięta, film od kurtyny i haka; hak_email: e-mail Hintona 2 linie + najazd na monitor; hak_dym: tekst mówiony „cold, hard no!”. Lista z Podręcznika: pierwsza akcja w 4 s, układ i ruch 0 błędów. valentine_grozba: najazd na twarz Jensena na „kill” (strach, kropla potu, bez białek oczu), tabliczka I'LL K*** YOU, piknięcie w lektorze, 1 s ciszy w muzyce przed „I'll”. Układ 0 błędów.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-17T00:45",
+  "wyslane": "2026-12-17T00:45",
+  "act": "act_02",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "sega_sprzedaz: Irimajiri tą samą lalką co w Tokio; geforce_gpu: kamera wchodzi ruchem od 1. klatki (nowe czasy lektora); wymowa GPU/CPU/3dfx poprawiona. Układ, ruch 0 błędów.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-17T00:45",
+  "wyslane": "2026-12-17T00:45",
+  "act": "act_03",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "krach_80, wallstreet_bunt (najazd 2,45), samotny_cuda: najazdy na tablicę i twarz; hinton/odmowa: 1 s ciszy przed NO. Retencja 0 błędów (wydłużenia 0,3 s).",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-17T00:45",
+  "wyslane": "2026-12-17T00:45",
+  "act": "act_04",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "alex_wygrana: wstrząs, chwiejące się słupki, Alex z rękami w górze, najazdy na 15% i 26%; Alex i Ilya różne sylwetki; tatuaz_placz: najazd na płacz (łzy), tatuażysta +6 px. Układ 0 błędów.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-17T00:45",
+  "wyslane": "2026-12-17T00:45",
+  "act": "act_05",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "badania_40: blackjack zamiast prasy (plan ogólny, Jensen idzie za ręką); chatgpt_start: najazd na monitor, podpis Ilyi schodzi wcześniej; kolejka_h100 i dennys_tabliczka (najazd 2,8): napisy czytelne; klamra_koniec: najazd na zegar, tyknięcie, ostre cięcie; narastanie muzyki od chatgpt_100m. Układ, koniec świata 0 błędów.",
    "checklist": [
     {
      "key": "scenariusz",

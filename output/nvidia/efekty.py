@@ -22,10 +22,33 @@ sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 
 import dane  # noqa: E402
 import render  # noqa: E402
-from lektor import sl  # noqa: E402
+from lektor import okna_glosu, po_kw, sciszanie, sl  # noqa: E402
+
+
+def W_koniec(klucz):
+    """Koniec kwestii lektora w ujęciu (s od początku ujęcia)."""
+    return po_kw(klucz, 0.0)
 
 SR = 44100
 OUT_DIR = HERE / "dzwiek_en"
+POD_LEKTOREM_DB = -9.0  # efekty ciszej pod kwestią lektora (Podręcznik → Dźwięk, zasada 5); głębiej, bo całość +5 dB (16.12.2026)
+# ocena 16.12.2026: „SFX są obecne, lecz zbyt ciche i zachowawcze, by budować rytm” — +5 dB i miękki ogranicznik zamiast
+# normalizacji do najgłośniejszego efektu (jeden głośny huk nie ścisza już wszystkich pozostałych)
+EFEKTY_DB = 5.0
+NAJAZDY = {  # (klucz, słowo, przesunięcie s) — szybkie najazdy kamery z wspolne.najazd()
+    "hak_email": [("hak_email", "asked", -0.35)],
+    "valentine_grozba": [("valentine_grozba", "kill", -0.05)],
+    "krach_80": [("krach_80", "80%", -0.1)],
+    "wallstreet_bunt": [("wallstreet_bunt", "wanted", 0.2)],
+    "samotny_cuda": [("samotny_cuda", "every", -0.15)],
+    "alex_wygrana": [("alex_wygrana", "fifteen", -0.1), ("alex_wygrana", "twenty", -0.25)],
+    "tatuaz_placz": [("tatuaz_placz", "cried", -0.05)],
+    "badania_40": [("badania_40", "doubling", -0.15), ("badania_40", "h", 0.1)],
+    "chatgpt_start": [("chatgpt_start", "launched", 0.9)],
+    "kolejka_h100": [("kolejka_h100", "Elon", 0.55)],
+    "dennys_tabliczka": [("dennys_tabliczka", "bolted", 0.45)],
+    "klamra_koniec": [("klamra_koniec", "thirty", -0.1)],
+}
 
 
 def _add(buf, sig, t_sec, pan=0.0, gain=1.0):
@@ -202,7 +225,8 @@ def generuj():
             step_t = 0.65 if powaga else 0.5
             tt = 0.2
             idx_t = 0
-            while tt < T - 0.2:
+            koniec_tyk = (W_koniec("klamra_koniec") + 0.25 - 1.2) if k == "klamra_koniec" else T - 0.2
+            while tt < koniec_tyk:
                 _add(buf, _tick(0.045, 1300 if idx_t % 2 == 0 else 1020), a + tt, pan=0.35, gain=0.10 if powaga else 0.16)
                 tt += step_t
                 idx_t += 1
@@ -259,7 +283,13 @@ def generuj():
                 _add(buf, _stamp(0.18), a + sl("alex_zakup", "five") + 0.6, gain=0.26)
             if k == "alex_prad":
                 _add(buf, _paper(0.45, seed=210), a + sl("alex_prad", "electric"), pan=0.45, gain=0.32)
-        elif k in ("hak_wykres", "riva_przychod", "alex_wygrana"):
+        if k == "alex_wygrana":
+            t_won = sl("alex_wygrana", "won")
+            _add(buf, _boom(0.35, 130, 45), a + t_won + 0.05, gain=0.38)
+            for r_i in range(8):
+                _add(buf, _tick(0.03, 600 + 60 * (r_i % 3)), a + t_won + 0.1 + 0.07 * r_i, pan=0.3, gain=0.08)
+            _add(buf, _chime((523.25, 659.25, 783.99), 0.9), a + t_won + 0.55, gain=0.2)
+        if k in ("hak_wykres", "riva_przychod", "alex_wygrana"):
             _add(buf, _whoosh(0.5, up=True), a + 0.4, gain=0.22)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.1), a + T * 0.45, gain=0.30)
         elif k == "hak_pytanie":
@@ -282,9 +312,10 @@ def generuj():
             _add(buf, _boom(0.32, 110, 40), a + t_b, gain=0.32)
             for p_i in range(4):
                 _add(buf, _paper(0.25, seed=330 + p_i), a + t_b + 0.12 * p_i, pan=-0.2 + 0.15 * p_i, gain=0.22)
-        elif k == "valentine_grozba":
+        elif k == "valentine_grozba":  # czek szeleści, pięść na „warned”; na „kill” uderzenie w ciszy i świst najazdu na Jensena
             _add(buf, _paper(0.3, seed=340), a + 0.4, gain=0.22)
             _add(buf, _stamp(0.22), a + sl("valentine_grozba", "warned"), gain=0.30)
+            _add(buf, _boom(0.5, 120, 36), a + sl("valentine_grozba", "kill"), gain=0.5)
         elif k == "nv1_porty":
             _add(buf, _stamp(0.16), a + sl("nv1_porty", "Sega"), pan=0.3, gain=0.25)
             _add(buf, _stamp(0.16), a + sl("nv1_porty", "Sega") + 0.25, pan=0.3, gain=0.25)
@@ -562,16 +593,19 @@ def generuj():
             for r_i in range(20):
                 _add(buf, _tick(0.03, 300 + 40 * (r_i % 3)), a + t_ch - 0.2 + 0.06 * r_i, pan=0.3, gain=0.06)
             _add(buf, _boom(0.25, 90, 40), a + t_ch + 1.0, pan=0.3, gain=0.24)
-        elif k == "badania_40":  # dźwignia klika, słupek R&D rośnie (tyknięcia w górę), prasa syczy w górę, płachta szeleści, złoty dzwonek H100
-            t_ra, t_h = sl("badania_40", "raised"), sl("badania_40", "h")
-            _add(buf, _stamp(0.18), a + t_ra + 0.1, pan=-0.35, gain=0.24)
+        elif k == "badania_40":  # stos żetonów sunie i stuka na „raised”, słupek R&D rośnie, drugi stos na „doubling” (mocniej), karta szeleści i odwraca się na „H100”, złoty dzwonek
+            t_ra, t_do, t_h = sl("badania_40", "raised"), sl("badania_40", "doubling"), sl("badania_40", "h")
+            for c_i in range(7):
+                _add(buf, _tick(0.03, 2600 + 140 * (c_i % 3)), a + t_ra + 0.38 + 0.025 * c_i, pan=-0.1, gain=0.12)
             for b_i in range(6):
-                _add(buf, _tick(0.04, 900 + 150 * b_i), a + t_ra + 0.15 * b_i, pan=0.0, gain=0.07)
-            _add(buf, _chime((659.25, 987.77), 0.5), a + t_ra + 0.9, pan=0.0, gain=0.12)
-            _add(buf, _whoosh(0.8, up=True), a + t_h - 0.2, pan=0.0, gain=0.22)
-            _add(buf, _paper(0.5, seed=821), a + t_h + 0.2, pan=0.3, gain=0.18)
-            _add(buf, _paper(0.2, seed=823), a + t_h + 0.8, pan=0.4, gain=0.12)
-            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_h + 0.1, pan=0.0, gain=0.26)
+                _add(buf, _tick(0.04, 900 + 150 * b_i), a + t_ra + 0.15 * b_i, pan=0.3, gain=0.07)
+            _add(buf, _chime((659.25, 987.77), 0.5), a + t_ra + 0.9, pan=0.3, gain=0.12)
+            for c_i in range(7):
+                _add(buf, _tick(0.03, 2400 + 160 * (c_i % 3)), a + t_do + 0.38 + 0.025 * c_i, pan=0.0, gain=0.16)
+            _add(buf, _boom(0.25, 140, 60), a + t_do + 0.42, pan=0.0, gain=0.3)
+            _add(buf, _paper(0.25, seed=821), a + t_h - 0.15, pan=0.3, gain=0.24)
+            _add(buf, _stamp(0.12), a + t_h + 0.25, pan=0.3, gain=0.2)
+            _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.2), a + t_h + 0.15, pan=0.0, gain=0.3)
         elif k == "chatgpt_start":  # kroki Ilyi, złoty dzwonek dedykacji DGX-1, klawisz i „ding” otwartego czatu
             t_dg, t_la = sl("chatgpt_start", "d"), sl("chatgpt_start", "launched")
             for f_i in range(3):
@@ -629,13 +663,21 @@ def generuj():
             for f_i in range(8):
                 _add(buf, _paper(0.3, seed=790 + f_i), a + t_ei + 0.4 + f_i * 0.18, pan=-0.5 + f_i * 0.14, gain=0.1)
             _add(buf, _chime((523.25, 659.25, 783.99, 1046.5), 1.4), a + t_wo, gain=0.28)
-        elif k == "klamra_koniec":
+        elif k == "klamra_koniec":  # dzwonek na „refused”, fala diod szumi na „killed CUDA”; zegar milknie, w ciszy jedno głośne TYK i koniec
             _add(buf, _chime((392.0, 523.25, 659.25, 783.99, 1046.5), 2.2), a + 1.0, gain=0.32)
+            t_ty = W_koniec("klamra_koniec") + 0.25
+            _add(buf, _tick(0.09, 1150.0), a + t_ty, pan=0.0, gain=0.9)
+            _add(buf, _boom(0.18, 220, 90), a + t_ty, pan=0.0, gain=0.35)
+        elif k == "alex_wygrana":
+            pass
+        # świst szybkiego najazdu kamery (ocena 16.12.2026: najazdy na detale i twarze — każde zdarzenie ma dźwięk)
+        for kn, slowo, d in NAJAZDY.get(k, ()):
+            _add(buf, _whoosh(0.26, up=True), a + sl(kn, slowo) + d, pan=0.0, gain=0.2)
 
-    # Normalizacja miękka (bez przesterów, szczyt ~ -3 dBFS)
-    peak = float(np.max(np.abs(buf)) + 1e-9)
-    if peak > 0.72:
-        buf *= 0.72 / peak
+    # Normalizacja miękka (bez przesterów, szczyt ~ -3 dBFS), potem ściszenie pod lektorem
+    buf *= 10.0 ** (EFEKTY_DB / 20.0)
+    buf = np.tanh(buf / 0.8) * 0.8  # miękki ogranicznik: szczyt najwyżej −2 dBFS
+    buf *= sciszanie(okna_glosu(render.SCENES), total_n, SR, POD_LEKTOREM_DB)[:, None]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tmp_wav = OUT_DIR / "_efekty_tmp.wav"

@@ -61,8 +61,9 @@ def _zegar_srodek():
     return x, y + d / 2 + 2, d
 
 
-def scena(st, w, t, drzwi=1.0, fala=None):
-    """drzwi — otwarcie drzwi szafy-bohatera (0..1); fala — chwila przebiegu fali diod (None: diody mrugają)."""
+def scena(st, w, t, drzwi=1.0, fala=None, tyk=None):
+    """drzwi — otwarcie drzwi szafy-bohatera (0..1); fala — chwila przebiegu fali diod (None: diody mrugają);
+    tyk — chwila ostatniego tyknięcia: sekundnik stoi i przeskakuje dopiero wtedy (koniec filmu)."""
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "krata", (128, 132, 140), (110, 114, 122), seed=19))
     st.put(KL.spr("korytko", korytko()), W.CX, 38, W.P_SC + 0.006, w=2400, anchor=(0.5, 0.0), shadow=(2, 5, 6, 0.4))
@@ -73,7 +74,7 @@ def scena(st, w, t, drzwi=1.0, fala=None):
     W.deko(st, "oprawiona koperta NO", W.ramka_koperty(), kx, ky, h=kh)
     W.deko(st, "zegar 30 DAYS", W.zegar30(), ZEGAR[0], ZEGAR[1], h=ZEGAR[2])
     zx, zy, zd = _zegar_srodek()
-    W.zegar30_wskazowki(st, t, zx, zy, zd * 0.98, W.P_DEKO)
+    W.zegar30_wskazowki(st, t, zx, zy, zd * 0.98, W.P_DEKO, tyk=tyk)
     szafy = []
     for i, x in enumerate(TYL):
         W.mebel(st, t, f"szafa {i}", f"c24_szafa_{i}", (KL.szafa_serwer(seed=79 + i), {}), x, H_TYL, rzad="przy_scianie")
@@ -119,24 +120,26 @@ def s_kurtyna(st, w, t, T):
 
 
 def s_klamra_koniec(st, w, t, T):
-    """PŚ → PO: kamera od pierwszej klatki sunie wzdłuż szaf do Jensena; Jensen patrzy na oprawioną kopertę NO na „refused”; fala diod na „killed CUDA”; zegar 30 DAYS tyka;
-    od „Paper Theatre” kamera odjeżdża, światło gaśnie."""
-    t_ref, t_card, t_cuda, t_clock, t_pt = (sl("klamra_koniec", s) for s in ("refused", "card", "killed", "clock", "Paper"))
-    A.kadr(st, t, T, "PS", na=(600, 360), typ_do="PO", do=(640, 380), ruch_="przejazd", od=t_pt - 0.4, przez=T - t_pt + 0.2,
-           pf=0.8, seed=22, wejscie=(-130, -20, 1.2))
-    scena(st, w, t, drzwi=1.0, fala=t_cuda)
+    """PŚ: kamera od pierwszej klatki sunie wzdłuż szaf do Jensena; Jensen patrzy na oprawioną kopertę NO na „refused”;
+    fala diod na „killed CUDA”; na „clock” szybki najazd na zegar 30 DAYS, który wypełnia kadr; 0,25 s po ostatnim
+    słowie sekundnik przeskakuje z głośnym tyknięciem i film urywa się ostrym cięciem (ocena 16.12.2026: zamiast
+    płaskiego wygaszenia na „Paper Theatre” — „mocnym cięciem na zegar 30 DAYS z dźwiękiem tyknięcia”)."""
+    t_ref, t_card, t_cuda, t_clock = (sl("klamra_koniec", s) for s in ("refused", "card", "killed", "clock"))
+    t_tyk = W.koniec_kw("klamra_koniec") + 0.25
+    A.kadr(st, t, T, "PS", na=(600, 360), ruch_="dojazd", pf=0.8, seed=22, wejscie=(-130, -20, 1.2))
+    zx, zy, zd = _zegar_srodek()
+    W.najazd(st, t, sl("klamra_koniec", "thirty") - 0.1, (zx, zy + zd * 0.22), W.P_DEKO, m=3.4, dl=0.3)
+    scena(st, w, t, drzwi=1.0, fala=t_cuda, tyk=t_tyk)
     # światło konturowe za Jensenem: czarna kurtka nie ginie na grafitowej ścianie
     st.put(W.J.glow(), 560, 470, W.P_SC + 0.01, w=520, anchor=(0.5, 0.5), mode="add", alpha=0.22, shadow=None, tint=(0.75, 0.9, 1.0))
     patrzy = A.puls(t, t_ref - 0.1, 0.3, 1.8, 0.5)
     zegar = A.puls(t, t_clock - 0.3, 0.3, 1.2, 0.4)
-    fl = A.zwrot(t, t_clock - 0.35, -1, 1) if t < t_clock + 0.9 else A.zwrot(t, t_clock + 0.9, 1, -1)
+    fl = A.zwrot(t, t_clock - 0.35, -1, 1)
     K.lalka(st, t, "jensen", "jensen", 560, flip=fl, kiwa=-8 * max(patrzy, zegar),
             przod=A.wskazuje(t, t_card - 0.25, t_card + 0.9, kat=128), tyl=8,
             mina=[(0.0, "neutral"), (t_cuda + 0.6, "radosc")])
-    tyk = A.puls(t, t_clock - 0.1, 0.1, 0.5, 0.3)
+    tyk = max(A.puls(t, t_clock - 0.1, 0.1, 0.5, 0.3), A.puls(t, t_tyk, 0.03, 0.15, 0.4))
     if tyk > 0:
-        zx, zy, _ = _zegar_srodek()
         st.put(W.J.glow(), zx, zy, W.P_DEKO + 0.004, w=260, anchor=(0.5, 0.5), mode="add", alpha=0.3 * tyk, shadow=None,
                tint=(1.0, 0.5, 0.4))
-    gas = A.gladko(A.okno(t, t_pt, T))
-    W.swiatlo(st, w, t, dim=1.0 - 0.55 * gas, extra=(0.9, 0.98, 1.06))
+    W.swiatlo(st, w, t, dim=1.0, extra=(0.9, 0.98, 1.06))

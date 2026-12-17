@@ -1,0 +1,62 @@
+{
+ "text": "Inside a crisis headquarters, someone stamped back a cold no.",
+ "slowa": [
+  {
+   "w": "Inside",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "a",
+   "a": 0.34,
+   "b": 0.5
+  },
+  {
+   "w": "crisis",
+   "a": 0.5,
+   "b": 0.8
+  },
+  {
+   "w": "headquarters,",
+   "a": 0.8,
+   "b": 1.32
+  },
+  {
+   "w": "someone",
+   "a": 1.62,
+   "b": 1.96
+  },
+  {
+   "w": "stamped",
+   "a": 1.96,
+   "b": 2.2
+  },
+  {
+   "w": "back",
+   "a": 2.2,
+   "b": 2.46
+  },
+  {
+   "w": "a",
+   "a": 2.46,
+   "b": 2.54
+  },
+  {
+   "w": "cold",
+   "a": 2.54,
+   "b": 2.82
+  },
+  {
+   "w": "hard",
+   "a": 2.82,
+   "b": 3.1
+  },
+  {
+   "w": "no.",
+   "a": 3.1,
+   "b": 3.36
+  }
+ ],
+ "whisper": "Inside a crisis headquarters, someone stamped back a cold hard no.",
+ "zgodnosc": 0.952
+}

@@ -202,6 +202,32 @@ Analiza eksportu YouTube Studio (`Paper_Theatre`: 5 długich filmów + 7 Shorts�
 | Gemini (4 próbki): siada tempo `0:08–0:59` (statyczny Hinton 10 s, Denny's ~20 s + 6 s wyjścia), `video_1` `dfx` ~27 s, `video_3` stół DGX-1 >25 s, przewaga szerokiego frontu i sztywne pozy | Skrócono otwarcie i sceny (`444,0 s → 415,9 s`, śr. `6,03 s`, `TEATR_TEMPO=1.08`, `PAUZY_SKALA=0.65`, lead-iny `≤ 0,25 s`), dodano mocne najazdy i punch-iny (`hak_email`, `hak_dym`, `dennys_trojka`, kelnerka w `dennys_wyjscie`, `dfx_korona`, `dgx_podpis`), żywsze gesty oraz ostre kontekstowe oznaczenie cold open (`2009 CRISIS · -80%`) | Pierwsza minuta nie może tracić tempa po zwiastunie: gęste cięcia + najazd co 4–5 s; bezwyjątkowo ucinać przeciągnięte ogony (`PAUZY_SKALA`, krótsze `WYDLUZ`) i w cold openie podać czytelny kontekst bez czekania na środek filmu |
 | Gemini: jednostajna marimba/synth bez zmiany nastroju w kryzysach; w gabinecie Sequoia 1993 (`video_4`) wisiał licznik prądu `kWh` z Toronto 2012; drobne napisy na kartach i tablicy `BrookGPU` zlewały się na telefonie | Przebudowano `dzwiek_baza.py` na 3 stany (`diner90` Rhodes, `kryzys` `-23,37 dBFS` sub-dron + filtrowane smyczki + 0 perkusji w `POWAGA`, `triumf_ai` `-17,83 dBFS`) z twardymi przerwami ciszy na ciosach; w `sc_sequoia93` zmieniono `licznik_prad` na klasyczny `zegar_biurowy`; powiększono napisy rekwizytów i tablicę Stanforda (`BROOK GPU / MATH -> PIXELS`) + miniatury A/B/C pod mobile | Każda epoka/kryzys wymaga wyraźnego przełączenia barwy muzyki i przerw ciszy przed ciosami (`-5 dB` kontrastu); rekwizyt specyficzny dla sceny (`licznik_prad` `kWh`) nie może przeciekać do innych dekoracji; na tablicach i kartach tylko 1–2 duże słowa czytelne w 320 px |
 
+## 16.12.2026 — NVIDIA: lektor (po akcie 5) i głośność lektora wobec muzyki
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| Reżyser: „poprzedni film miał za cicho lektora do muzyki” (Buffett: głos tylko 11,7 dB nad muzyką z efektami, najgorsze kwestie 2,6–5 dB); NVIDIA w ogóle nie ściszała muzyki pod lektorem (−18,5 dBFS RMS) | `lektor.sciszanie` w `dzwiek_baza.py` (−8 dB) i `efekty.py` (−5 dB), muzyka `MUZYKA_DB` −21,5; wynik 18,0 dB (10. centyl 12,2) | Pomiar `docos/lektor_nad_muzyka.py` przed oddaniem dźwięku: mediana ≥ 16 dB, 10. centyl ≥ 10 dB; jest w `kontrola_filmu.py` (rozdz. 8, Kontrola). Poprawia się muzyką i ściszaniem, nie głośniejszym lektorem |
+| Tekst mówiony zepsuty przed klonem: `txt.replace` robił z „$12” „one2”, z „$100” „one00”, z „OpenAI” „Opena i”, z „H100” „Hone hundred”; kwoty bez „dollars” | `lektor_en.mowiony`: kwoty najpierw („twelve dollars a share”, „a twelve-dollar IPO share”), zamiany tylko całych słów, od najdłuższych | Przed nagraniem wypisz `mowiony()` każdej kwestii i przeczytaj; po nagraniu Whisper całego lektora (`slowa_lektora.py`) — zgodność liczona bez liczb, bo Whisper pisze je cyframi |
+| Wymowa z łącznikami („en-vid-ee-uh”, „jee-force”, „soot-skeh-ver”) i z kropkami („A.I.” na końcu zdania) — Whisper słyszał „I'll be the”, „Amba”, „G4S”, „on them away” | Zwykła pisownia („Nvidia”, „AI”, „GeForce” jako „Gee Force”); test dwóch zapisów na dwóch kwestiach i Whisper rozstrzyga | Nazwa z tytułu filmu: najpierw test 2 zapisów na 2 kwestiach, potem cały lektor. Zapis fonetyczny z łącznikami tylko, gdy zwykła pisownia zawodzi |
+| Chatterbox ucina ostatnie słowo przy skrócie na końcu zdania („…ready for AI?”, „…called OpenAI.”) mimo trzech ziaren | 17.12: „…ready for AI?”, „…called OpenAI.” i „…launched ChatGPT.” naprawił zapis fonetyczny („Ay Eye”, „Open Ay Eye”); „a cold no.” urywało pięć ziaren — tekst mówiony „a cold, hard no!” (ziarno 7: surowe podejście wygasa do −53 dB), a `pauzy_lektora.plik` wygasza 60 ms i dokłada 80 ms ciszy, gdy głos dochodzi do końca pliku. Kontrola nadal zgłasza to podejście, bo obróbka podbija cichy ogon do −32 dB | `uciecia_lektora.py` po każdej rundzie; trzy ziarna bez skutku → zmiana tekstu mówionego, nie czwarte ziarno |
+
+## 16.12.2026 — NVIDIA: ocena czterech próbek na telefon (4/10, potencjał 8/10)
+
+Reżyser wkleił ocenę próbek (Gemini, wiążąca); „część 1–4” = próbki 1–4, sekundy od początku próbki.
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| „Rozsypane czcionki (□□□)” w całym filmie: N□□□□A, 30 □A□S. Warsztat na sparse checkout bez `pilot/`, `klocki.FONT` wskazywał brakujący plik, Pillow znalazł w `~/Library/Fonts` okrojoną kopię Montserrat (same A, N, S i cyfry), a `font()` po cichu brał zapasowy font | `git sparse-checkout add /pilot/fonts/`; `klocki.FONT` szuka fontu w katalogu głównym repo, brak pliku = błąd (`assert`), bez cichego zapasu w `klocki.font()` i `zestaw_nv._font()` | Brak fontu zatrzymuje render, nigdy nie podmienia się po cichu. Po zmianie checkoutu albo worktree arkusz kontrolny ujęć z napisami, zanim cokolwiek pójdzie do reżysera |
+| Skróty i nazwy: AI słychać jak „I”/„A”, OpenAI jak „Open Eye”, GPUs jak „G-P-S”, CPU jak „C-P-P-U”; pauzy w środku słów: „three… D-F-X”, „Alex… Net”, „runner… up”, „hand… delivered” | Test 19 zapisów na kwestiach filmu, Whisper rozstrzyga: „Ay Eye”, „Open Ay Eye”, „Gee Pee Yous”, „See Pee You”, „three dee eff ex”, „Alexnet”, „Imagenet”; `mowiony()` zamienia łącznik między słowami na spację | Skrót czytany literami zapisuje się fonetycznie jako słowa („Ay Eye”), nie literami ze spacjami ani z kropkami; nazwa złożona jednym słowem; w tekście mówionym żadnych łączników |
+| Monotonia: „I'll kill you”, zwolnienia i 3 bln $ tym samym tonem | Mówione wersje z wykrzyknieniem w `lektor_aktorskie.json` (groźba, premiera RIVA, tatuaż, 100 mln, 3 bln), pauzy w kwestiach krótsze (`PAUZY_SKALA` 0,5) | Kwestie szczytów filmu mają wersję mówioną z „!”; obróbka zapamiętuje skalę pauz (zmiana skali przerabia kwestie) |
+| Pierwsze 8 s: ogólny cytat motywacyjny jako zapowiedź | Zapowiedź wycięta, film zaczyna się od kurtyny i haka | Zderzenie z zasadą 15.12 „idea jako pierwsze zdanie prologu” — do decyzji reżysera, czy zmienić ją dla wszystkich filmów |
+| Koniec: płaskie wygaszenie na „Paper Theatre” | Najazd na zegar 30 DAYS, muzyka urywa się po „clock”, w ciszy jedno głośne tyknięcie i ostre cięcie | Film kończy się cięciem na obrazie i dźwięku puenty, bez wygaszenia i nazwy kanału w lektorze |
+| Kamera stoi w kluczowych chwilach; nieczytelny monitor Hintona, gazeta Muska, tabliczka Denny's; zawieszki zasłaniały cel | `wspolne.najazd()` (0,25–0,3 s) na twarz albo szczegół: e-mail Hintona, groźba, krach 80 %, bunt Wall Street, CUDA, AlexNet, tatuaż, H100, ChatGPT, gazeta, tabliczka; monitor 2 linie większym pismem; zawieszka znika przed najazdem; każdy najazd ma świst | Wytyczne 1.39: puenta i reakcja dostają szybki najazd; tekst czytany na ekranie najwyżej 2 linie i z najazdem; nic nie zasłania celu najazdu |
+| Jensen bez reakcji na „I'LL KILL YOU”; Irimajiri raz młody i czarnowłosy, raz siwy; Alex i Ilya jak klony | Nowe miny `strach` (bez białek oczu, kropla potu) i `placz` (łzy); Irimajiri tą samą lalką; Alex kręcone jasne włosy i kurtka, Ilya czarne zaczesane, broda, zielona koszula | Wytyczne 1.40: prawdziwa osoba to jedna lalka w całym filmie; postacie razem w kadrze różnią się sylwetką; mina na słowie groźby i wzruszenia |
+| Prasa H100 powtórzyła gag prasy DGX-1 | `badania_40`: stół do blackjacka, żetony na „raised”, podwojony stos na „doubling”, karta odwraca się w H100 | Żaden mechanizm gagu dwa razy w filmie |
+| Muzyka jednostajna, bez ciszy przed puentami i bez narastania w finale; efekty za ciche | `dzwiek_baza._cisza`: 1 s ciszy przed „I'll kill you”, przed „NO” i przed „launched”, krótsze przed „It hit” i „trillion”; od `chatgpt_100m` gęstszy rytm i +5 dB w przerwach mowy (ściszanie pod lektorem głębsze o tyle samo); efekty +5 dB z miękkim ogranicznikiem zamiast normalizacji do najgłośniejszego; lektor nad tłem 17,1 dB (10. centyl 10,3) | Każda puenta ma ciszę przed sobą; finał narasta; głośność efektów ustawia się poziomem, nie normalizacją do szczytu |
+| Reżyser: „Jak jest napis ill kill you zrób I'll k*** you” — „Też” (lektor) | Tabliczka „…I'LL K*** YOU”; w lektorze `cenzura.py` zastępuje słowo „kill” tonem 1 kHz po liczeniu czasów słów (czysta kopia `<klucz>.czysty.wav`) | Przekleństwa i groźby śmierci: napis z gwiazdkami i piknięcie w lektorze |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie
@@ -211,13 +237,16 @@ Analiza eksportu YouTube Studio (`Paper_Theatre`: 5 długich filmów + 7 Shorts�
    w całości nad paskiem napisów; ręczny podział napisów, gdzie automat tnie wyrażenie.
 4. Plansze i dymki: 0,25 s na słowo + 0,8 s, ≥ 1,5 s przed przejściem; po ostatnim słowie bez ogonka.
 5. Lalki zwrócone w lewo: napisy na strojach i rekwizytach czytają się normalnie.
-6. Lektor: Whisper każdej kwestii i całego miksu, profil głośności bez przerw w słowach, skróty bez kropek; po nowym
-   nagraniu przeliczone chwile wydarzeń.
+6. Lektor: Whisper każdej kwestii i całego miksu, profil głośności bez przerw w słowach; skróty fonetycznie jako słowa
+   („Ay Eye”, „Gee Pee You”), bez kropek, spacji między literami i łączników; szczyty filmu z „!”; po nowym nagraniu
+   przeliczone chwile wydarzeń.
 7. Własne arkusze filmu (podłogi, meble, dekoracje); kontrola scenografii przepisana na ten film; `kontrola_filmu.py`
    zero błędów; `render.py kontrola` (koniec świata) przy każdym nowym ruchu kamery.
 8. Mapa: każdy poziom w najbliższym zbliżeniu — każdy kraj ma swój kolor; granica, o której mówi lektor, wyróżniona.
 9. Fakty: każda liczba i scena z faktu ma źródło w karcie.
-10. Nowy rodzaj dźwięku → próbka do zgody; szczyty < 1,0; efekty przejść przed pierwszym słowem.
+10. Nowy rodzaj dźwięku → próbka do zgody; szczyty < 1,0; efekty przejść przed pierwszym słowem; lektor nad muzyką
+    i efektami w chwilach mowy: mediana ≥ 16 dB, 10. centyl ≥ 10 dB (`docos/lektor_nad_muzyka.py`; Buffett miał 11,7 dB
+    i reżyser słyszał za cichego lektora).
 11. Shorts: 20–30 s (od 8.12 każdy; wcześniej cięty z filmu 25–30 s, rysowany od zera do 60 s), liniowo (żaden ruch dwa
     razy), koniec na gagu albo zdaniu puenty i twardym cięciu, zaczepka nie zdradza puenty przed obrazem; cięty z filmu —
     hasło tytułu długiego filmu w zaczepce i na końcu, koniec na pytaniu-haku filmu; każda kwestia na obrazie, który
@@ -229,3 +258,8 @@ Analiza eksportu YouTube Studio (`Paper_Theatre`: 5 długich filmów + 7 Shorts�
     wiodący silnik humoru i środek dramaturgii, palety, typ tytułu i kompozycja miniatury inne niż w poprzednim filmie;
     źródła z kilku rodzajów; średnio 5–6,5 s na ujęcie, 1–2 akcje, bez cięć w środku ujęcia, zapowiedź 4–6 × ok. 1 s,
     zbliżenia co najmniej 20 %; ekran = lektor; sceny poważne bez gagów i akcentów muzycznych (Oryginalność; Rytm).
+14. Napisy w kadrze: font istnieje (brak = błąd, nie zapasowy font), arkusz kontrolny ujęć z napisami po każdej zmianie
+    checkoutu; tekst na ekranie najwyżej 2 linie i z najazdem (NVIDIA 16.12: □□□ w całym filmie).
+15. Puenty: szybki najazd na twarz albo szczegół, mina na słowie, 1 s ciszy w muzyce przed puentą, finał narasta, koniec
+    ostrym cięciem z dźwiękiem; prawdziwa osoba = jedna lalka, postacie razem różne sylwetką, żaden gag dwa razy
+    (Wytyczne 1.39–1.40).

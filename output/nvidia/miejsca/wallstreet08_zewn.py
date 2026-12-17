@@ -60,7 +60,7 @@ def s_krach_80(st, w, t, T):
     """PO odjazd, scena poważna (kamera wchodzi w ruchu): nocna ulica w deszczu pod wielkim ekranem NASDAQ · NVDA na
     fasadzie; od pierwszej klatki makler pokazuje ekran i woła, analitycy stoją na chodniku, przechodnie z parasolami;
     na „crash hit” ekran, pasek notowań i cała ulica czerwienieją; na „lost” linia NVDA spada stromo, na „eighty percent”
-    zapala się −80%; wszyscy nieruchomieją, analityk zdejmuje okulary; na ekranie 52-WEEK LOW."""
+    zapala się −80% i kamera doskakuje do tablicy; wszyscy nieruchomieją, analityk zdejmuje okulary; na ekranie 52-WEEK LOW."""
     t_cr, t_lo, t_80 = sl("krach_80", "crash"), sl("krach_80", "lost"), sl("krach_80", "eighty")
     A.kadr(st, t, T, "PO", na=(620, 380), ruch_="odjazd", pf=0.76, seed=107, wejscie=(70, -35, 1.0))
     czerw = A.gladko(A.okno(t, t_cr, t_cr + 0.5))
@@ -109,6 +109,10 @@ def s_krach_80(st, w, t, T):
     # analityk 3: ręce w kieszeniach, odwraca głowę ku tablicy i opuszcza ją
     K.lalka(st, t, "analityk3", "analityk3", X_AN3, flip=-1, przod=8, tyl=8,
             mina=[(0.0, "neutral"), (t_lo, "zdziwienie"), (t_80 + 0.6, "neutral")], kiwa=8 * stop)
+    # ocena 16.12.2026: „brakuje szybszych najazdów w kluczowych momentach (krach 2008)” — na „eighty percent” kamera
+    # doskakuje do spadającej linii i −80%, potem wraca na zastygłą ulicę
+    W.najazd(st, t, t_80 - 0.1, (TAB[0] + TAB[2] * 0.68, TAB[1] + TAB[3] * 0.45), W.P_DEKO + 0.004, m=2.3, dl=0.25,
+             t1=t_80 + 1.25, dl1=0.45)
     if t >= t_80 + 2.0:
         W.SW.tabliczka_akcent(st, "52-WEEK LOW", 470, TAB[1] + 178, styl="czerwony", h=40 * A.gladko(A.okno(t, t_80 + 2.0, t_80 + 2.4)) + 0.01,
                            p=W.P_DEKO + 0.004)

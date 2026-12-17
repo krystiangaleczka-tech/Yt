@@ -1,0 +1,67 @@
+{
+ "text": "Nvidia shipped faster chips every six months until 3dfx stumbled and cracked.",
+ "slowa": [
+  {
+   "w": "Nvidia",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "shipped",
+   "a": 0.3,
+   "b": 0.68
+  },
+  {
+   "w": "faster",
+   "a": 0.68,
+   "b": 1.06
+  },
+  {
+   "w": "chips",
+   "a": 1.06,
+   "b": 1.44
+  },
+  {
+   "w": "every",
+   "a": 1.44,
+   "b": 1.7
+  },
+  {
+   "w": "6",
+   "a": 1.7,
+   "b": 2.0
+  },
+  {
+   "w": "months",
+   "a": 2.0,
+   "b": 2.24
+  },
+  {
+   "w": "until",
+   "a": 2.24,
+   "b": 2.62
+  },
+  {
+   "w": "3DFX",
+   "a": 2.62,
+   "b": 3.6
+  },
+  {
+   "w": "stumbled",
+   "a": 3.6,
+   "b": 4.08
+  },
+  {
+   "w": "and",
+   "a": 4.08,
+   "b": 4.34
+  },
+  {
+   "w": "cracked.",
+   "a": 4.34,
+   "b": 4.6
+  }
+ ],
+ "whisper": "Nvidia shipped faster chips every 6 months until 3DFX stumbled and cracked.",
+ "zgodnosc": 0.952
+}

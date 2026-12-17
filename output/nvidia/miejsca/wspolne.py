@@ -312,9 +312,13 @@ def zegar30(d=150, seed=319):
     return im
 
 
-def zegar30_wskazowki(st, t, x, y, d, p, tempo=1.0):
-    """Wskazówki zegara 30 DAYS: (x, y) — środek tarczy w kadrze, d — średnica w kadrze; sekundnik tyka co sekundę."""
+def zegar30_wskazowki(st, t, x, y, d, p, tempo=1.0, tyk=None):
+    """Wskazówki zegara 30 DAYS: (x, y) — środek tarczy w kadrze, d — średnica w kadrze; sekundnik tyka co sekundę.
+    tyk — chwila ostatniego tyknięcia filmu: od 1,2 s przed nią sekundnik stoi (napięcie), w tej chwili przeskakuje."""
     sek = math.floor(t * tempo) + A.gladko(min(1.0, (t * tempo % 1.0) / 0.12))
+    if tyk is not None and t >= tyk - 1.2:
+        t0 = tyk - 1.2
+        sek = math.floor(t0 * tempo) + 1 + A.gladko(min(1.0, max(0.0, t - tyk) / 0.06))
     for dl, kat, gr, kol in ((0.28, 300 + t * 2, 3.2, (40, 34, 30)), (0.38, 60 + t * 6, 2.4, (40, 34, 30)),
                              (0.42, sek * 6, 1.2, (180, 44, 36))):
         a = math.radians(kat)
@@ -487,3 +491,26 @@ def deszcz(st, t, n=70, seed=5, kat=0.18, alpha=0.22, p=None):
         y = (y0 + v * t) % 800 - 40
         x = x0 + kat * (y - y0)
         st.line([(x, y), (x + kat * dl, y + dl)], p, width=1.2, color=(200, 210, 230), alpha=alpha)
+
+
+def najazd(st, t, t0, cel, p, m=2.6, dl=0.3, t1=None, dl1=0.45):
+    """Szybki najazd na szczegół albo twarz (ocena 16.12.2026: „brakuje zbliżeń na emocje/detale… szybszych najazdów
+    w kluczowych momentach”; drobne napisy „za drobne na ekran telefonu… bez szybkiego najazdu kamery”).
+    Wołać PO A.kadr: od t0 w `dl` s kamera doskakuje (szybki start, miękkie hamowanie) do punktu `cel` planu `p`
+    z powiększeniem `m` (plan Z = 1,72, D = 2,2); od t1 (opcjonalnie) wraca do kadru z A.kadr w `dl1` s."""
+    from papier import Cam
+    k = 1.0 - (1.0 - A.okno(t, t0, t0 + dl)) ** 3
+    if t1 is not None:
+        k *= 1.0 - A.gladko(A.okno(t, t1, t1 + dl1))
+    if k <= 0.0:
+        return 0.0
+    c = st.cam
+    st.cam = Cam.mix(c, Cam(x=cel[0], y=cel[1], m=m, pf=p, truck=c.truck, dx=0.35 * c.dx, dy=0.35 * c.dy), k)
+    st.focus = st.cam.pf
+    return k
+
+
+def twarz(szk):
+    """Środek twarzy lalki (oczy–nos) w kadrze wzorcowym i jej plan: cel dla najazd()."""
+    x, y = (szk.get("punkt_g") or szk["punkt"])(155, 138)
+    return (x, y), szk["p"]

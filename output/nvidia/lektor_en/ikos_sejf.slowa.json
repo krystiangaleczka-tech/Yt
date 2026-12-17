@@ -1,0 +1,97 @@
+{
+ "text": "The money covered one last try, so Jensen bought an emulator from a company about to shut down.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "money",
+   "a": 0.14,
+   "b": 0.34
+  },
+  {
+   "w": "covered",
+   "a": 0.34,
+   "b": 0.58
+  },
+  {
+   "w": "one",
+   "a": 0.58,
+   "b": 0.8
+  },
+  {
+   "w": "last",
+   "a": 0.8,
+   "b": 1.08
+  },
+  {
+   "w": "try,",
+   "a": 1.08,
+   "b": 1.38
+  },
+  {
+   "w": "so",
+   "a": 1.64,
+   "b": 1.92
+  },
+  {
+   "w": "Jensen",
+   "a": 1.92,
+   "b": 2.34
+  },
+  {
+   "w": "bought",
+   "a": 2.34,
+   "b": 2.54
+  },
+  {
+   "w": "an",
+   "a": 2.54,
+   "b": 2.7
+  },
+  {
+   "w": "emulator",
+   "a": 2.7,
+   "b": 3.16
+  },
+  {
+   "w": "from",
+   "a": 3.16,
+   "b": 3.48
+  },
+  {
+   "w": "a",
+   "a": 3.48,
+   "b": 3.62
+  },
+  {
+   "w": "company",
+   "a": 3.62,
+   "b": 3.94
+  },
+  {
+   "w": "about",
+   "a": 3.94,
+   "b": 4.22
+  },
+  {
+   "w": "to",
+   "a": 4.22,
+   "b": 4.42
+  },
+  {
+   "w": "shut",
+   "a": 4.42,
+   "b": 4.54
+  },
+  {
+   "w": "down.",
+   "a": 4.54,
+   "b": 4.8
+  }
+ ],
+ "whisper": "The money covered one last try, so Jensen bought an emulator from a company about to shut down.",
+ "zgodnosc": 1.0
+}

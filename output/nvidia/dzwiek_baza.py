@@ -30,10 +30,12 @@ sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/nvidia/ujecia"))
 
 import dane  # noqa: E402
 import render  # noqa: E402
-from lektor import sl  # noqa: E402
+from lektor import okna_glosu, sciszanie, sl  # noqa: E402
 
 SR = 44100
 OUT_DIR = HERE / "dzwiek_en"
+MUZYKA_DB = -21.5       # RMS całej muzyki przed ściszeniem pod lektorem (dBFS); było −18,5 — lektor tylko 15,2 dB nad tłem (16.12.2026)
+POD_LEKTOREM_DB = -8.0  # muzyka ciszej pod kwestią lektora (Podręcznik → Dźwięk, zasada 5)
 
 KRYZYS_KLUCZE = dane.POWAGA | dane.KRYZYS
 
@@ -193,6 +195,23 @@ def _duck_drop(buf, t_center, dur=0.48):
     buf[i0:i1] *= env[:, None]
 
 
+def _cisza(buf, t0, t1, wyjscie=0.08, wejscie=0.35):
+    """Cała muzyka milknie od t0 do t1 (krótkie zejście przed t0, łagodny powrót po t1) — cisza przed puentą
+    (ocena 16.12.2026: „brakuje chwil całkowitej ciszy przed kluczowymi puentami”)."""
+    n = len(buf)
+    a0, a1 = max(0, int((t0 - wyjscie) * SR)), max(0, int(t0 * SR))
+    b0, b1 = min(n, int(t1 * SR)), min(n, int((t1 + wejscie) * SR))
+    if a1 > a0:
+        buf[a0:a1] *= np.linspace(1.0, 0.0, a1 - a0, dtype=np.float32)[:, None]
+    buf[a1:b0] = 0.0
+    if b1 > b0:
+        buf[b0:b1] *= np.linspace(0.0, 1.0, b1 - b0, dtype=np.float32)[:, None] ** 2
+
+
+def _szum(n, seed=0):
+    return np.random.default_rng(seed).standard_normal(n).astype(np.float32)
+
+
 def generuj():
     dur = float(render.DUR)
     total_n = int(round(dur * SR))
@@ -213,6 +232,15 @@ def generuj():
             bloki.append([tm, a, b, is_pow])
 
     akt4_start = next((a for i, (a, *_) in enumerate(render.SCENES) if render.KOL[i] == "alex_zakup"), dur * 0.72)
+    # ocena 16.12.2026: „gdy wybucha ChatGPT i wycena dobija do 3 bilionów $, muzyka w ogóle nie eskaluje… od 0:31 podkręć
+    # energię podkładu do samego finału” — od chatgpt_100m do słowa „clock” w klamrze rośnie gęstość, jasność i poziom
+    idx_map = {kl: idx for idx, kl in enumerate(render.KOL)}
+    bud0 = render.SCENES[idx_map["chatgpt_100m"]][0]
+    ik = idx_map["klamra_koniec"]
+    stop = render.SCENES[ik][0] + sl("klamra_koniec", "clock") + 0.35  # muzyka urywa się po „clock”: zostaje tyknięcie
+
+    def narastanie(t):
+        return max(0.0, min(1.0, (t - bud0) / max(1.0, stop - bud0)))
 
     for bi, (tm, a, b, is_pow) in enumerate(bloki):
         chords = AKORDY[tm]
@@ -291,7 +319,15 @@ def generuj():
             elif tm == "triumf_ai":
                 # Narastająca intensywność od sypialni AlexNet aż po DGX-1 i $3T
                 prog = max(0.0, min(1.0, (t - akt4_start) / max(10.0, dur - akt4_start)))
-                drive = 0.85 + 0.35 * prog
+                nar = narastanie(t)
+                drive = 0.85 + 0.35 * prog + 0.45 * nar
+                if nar > 0:  # szesnastki hi-hatu i wysoki arpeggiator dochodzą w narastaniu
+                    for q in range(4):
+                        _add(buf, _hat(0.03, seed=step * 4 + q), int((t + q * beat * 0.25) * SR), pan=0.25 if q % 2 else -0.25,
+                             gain=0.05 + 0.08 * nar)
+                    m = ch[(step * 3) % len(ch)] + 24
+                    _add(buf, _synth_pluck(_midi_hz(m), beat * 0.3, bright=0.8), int((t + beat * 0.75) * SR), pan=0.4,
+                         gain=0.12 * nar)
                 if step % 4 == 0 and rem > 0.35:
                     _add(buf, _saw_pad([_midi_hz(m) for m in ch], rem, lp_win=18, warm=0.28),
                          int(t * SR), pan=0.0, gain=0.36 * drive)
@@ -309,25 +345,55 @@ def generuj():
             t += beat
             step += 1
 
+    # riser przed „trillion” (szum filtrowany w górę) — szczyt narastania
+    isp = idx_map["splity_480"]
+    t_tr = render.SCENES[isp][0] + sl("splity_480", "trillion")
+    n_r = int(2.0 * SR)
+    i_r = int((t_tr - 2.5) * SR)
+    if i_r > 0:
+        r = _szum(n_r, 5)
+        env = np.linspace(0.0, 1.0, n_r, dtype=np.float32) ** 2
+        r = np.diff(np.concatenate([[0.0], r])).astype(np.float32) * env  # górnoprzepustowo: jaśniej ku końcowi
+        _add(buf, r, i_r, pan=0.0, gain=0.10)
+    # cisze przed puentami (ocena 16.12.2026: „wytnij muzykę na 1 sekundę przed I'll kill you, przed pieczątką NO
+    # i przed premierą ChatGPT”), krótsze oddechy przed „It hit” i „trillion”
+    def chwila(kl, slowo, d=0.0):
+        return render.SCENES[idx_map[kl]][0] + sl(kl, slowo) + d
+    _cisza(buf, chwila("valentine_grozba", "I'll", -1.0), chwila("valentine_grozba", "you", 0.45))
+    _cisza(buf, chwila("odmowa_powod", "no", -1.0), chwila("odmowa_powod", "no", 0.5))
+    _cisza(buf, chwila("chatgpt_start", "launched", -1.0), chwila("chatgpt_start", "launched", 0.55), wejscie=0.6)
+    _cisza(buf, chwila("tatuaz_placz", "It", -0.6), chwila("tatuaz_placz", "hit", 0.15), wejscie=0.2)
+    _cisza(buf, t_tr - 0.5, t_tr, wejscie=0.02)
     # Twarde przerwy ciszy przed/na kluczowych wstrząsach (żeby mózg widza się ocknął!)
-    idx_map = {kl: idx for idx, kl in enumerate(render.KOL)}
-    for kl, word in (("hak_dym", "no"), ("nv1_mlot", "triangles"), ("bump_sec", "196"), ("krach_80", "80%"), ("odmowa_powod", "no")):
+    for kl, word in (("hak_dym", "no"), ("nv1_mlot", "triangles"), ("bump_sec", "196"), ("krach_80", "80%")):
         if kl in idx_map:
             a_sc = render.SCENES[idx_map[kl]][0]
             _duck_drop(buf, a_sc + sl(kl, word), dur=0.48)
     if "zwolnienia_96" in idx_map:
         _duck_drop(buf, render.SCENES[idx_map["zwolnienia_96"]][0] + 0.55, dur=0.55)
 
-    # Kontrolowana głośność pod lektora z zachowaniem naturalnej dynamiki między stanami (~ -18.5 dBFS śr., kryzysy cichsze!)
+    # Kontrolowana głośność z zachowaniem naturalnej dynamiki między stanami (kryzysy cichsze!), potem ściszenie pod
+    # lektorem (Podręcznik → Dźwięk, zasada 5). Reżyser 16.12.2026: w filmie o Buffecie lektor był za cicho do muzyki
+    # (pomiar docos/lektor_nad_muzyka.py: głos tylko 11,7 dB nad tłem, w najgorszych kwestiach 3–5 dB).
     rms = float(np.sqrt(np.mean(buf ** 2)) + 1e-9)
-    target = 10.0 ** (-18.5 / 20.0)
+    target = 10.0 ** (MUZYKA_DB / 20.0)
     buf *= target / rms
+    # narastanie poziomu w finale: do +5 dB przy „trillion” i w klamrze (pod lektorem i tak ściszone — zasada 5)
+    tt = np.arange(total_n, dtype=np.float32) / SR
+    nar = np.clip((tt - bud0) / max(1.0, stop - bud0), 0.0, 1.0)
+    buf *= (10.0 ** (5.0 * nar / 20.0))[:, None]
+    # ściszanie pod lektorem głębsze o tyle, o ile finał urósł: pod głosem poziom jak wcześniej, narastanie słychać w przerwach
+    g = sciszanie(okna_glosu(render.SCENES), total_n, SR, POD_LEKTOREM_DB)
+    f = (1.0 - g) / (1.0 - 10.0 ** (POD_LEKTOREM_DB / 20.0))
+    buf *= (10.0 ** ((POD_LEKTOREM_DB - 5.0 * nar) * f / 20.0))[:, None]
 
-    # Delikatne wejście i wyciszenie końcowe (fade-in 0.25 s, fade-out 2.2 s)
+    # wejście 0,25 s; koniec: ostre urwanie po „clock” (40 ms), potem cisza pod ostatnie tyknięcie zegara
     fi = min(int(0.25 * SR), total_n // 4)
-    fo = min(int(2.2 * SR), total_n // 4)
     buf[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)[:, None]
-    buf[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)[:, None]
+    i_s = min(total_n, int(stop * SR))
+    n_s = int(0.04 * SR)
+    buf[i_s:i_s + n_s] *= np.linspace(1.0, 0.0, len(buf[i_s:i_s + n_s]), dtype=np.float32)[:, None]
+    buf[i_s + n_s:] = 0.0
     buf = np.tanh(buf * 0.95) * 0.88
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

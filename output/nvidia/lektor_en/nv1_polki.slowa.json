@@ -1,0 +1,72 @@
+{
+ "text": "Almost every NV1 came back from the stores, and cash ran nearly dry.",
+ "slowa": [
+  {
+   "w": "Almost",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "every",
+   "a": 0.32,
+   "b": 0.64
+  },
+  {
+   "w": "NV1",
+   "a": 0.64,
+   "b": 1.36
+  },
+  {
+   "w": "came",
+   "a": 1.36,
+   "b": 1.76
+  },
+  {
+   "w": "back",
+   "a": 1.76,
+   "b": 2.02
+  },
+  {
+   "w": "from",
+   "a": 2.02,
+   "b": 2.2
+  },
+  {
+   "w": "the",
+   "a": 2.2,
+   "b": 2.34
+  },
+  {
+   "w": "stores",
+   "a": 2.34,
+   "b": 2.7
+  },
+  {
+   "w": "and",
+   "a": 2.7,
+   "b": 3.14
+  },
+  {
+   "w": "cash",
+   "a": 3.14,
+   "b": 3.46
+  },
+  {
+   "w": "ran",
+   "a": 3.46,
+   "b": 3.78
+  },
+  {
+   "w": "nearly",
+   "a": 3.78,
+   "b": 4.04
+  },
+  {
+   "w": "dry.",
+   "a": 4.04,
+   "b": 4.38
+  }
+ ],
+ "whisper": "Almost every NV1 came back from the stores and cash ran nearly dry.",
+ "zgodnosc": 1.0
+}

@@ -403,7 +403,7 @@ def s_tatuaz_100(st, w, t, T):
 
 def s_tatuaz_placz(st, w, t, T):
     """Z, szarpnięcie: Jensen w fotelu z podwiniętym rękawem, ramię wyciągnięte; tatuażysta z maszynką; na „hit” igła
-    dotyka przedramienia, tatuaż rośnie; na „cried” usta O, fontanny łez, kamera szarpie; na „kids” z prawej wchodzą
+    dotyka przedramienia, tatuaż rośnie; na „cried” szybki najazd na płaczącą twarz (miną placz), fontanny łez, kamera szarpie, na „kids” wraca; na „kids” z prawej wchodzą
     dorosłe dzieci; na „control” unoszą dłonie, okrzyk CALM DOWN, DAD!"""
     t_hi, t_cr, t_ki, t_co = (sl("tatuaz_placz", s) for s in ("hit", "cried", "kids", "control"))
     A.kadr(st, t, T, "PS", na=(660, 430), do=(660, 460), typ_do="Z", ruch_="przejazd", od=0.0, przez=0.45, seed=117,
@@ -414,7 +414,7 @@ def s_tatuaz_placz(st, w, t, T):
     key = "jensen_rekaw_o" if t >= t_cr else "jensen_rekaw"
     ys = W.y_siedzi(key, 312, SIEDZISKO_Y)
     wiercenie = 2.5 * math.sin(t * 9) * A.okno(t, t_cr, t_cr + 0.2) * (1 - A.okno(t, t_co + 0.6, t_co + 1.0))
-    mina = [(0.0, "neutral"), (t_hi, "zdziwienie")]
+    mina = [(0.0, "neutral"), (t_hi, "zdziwienie"), (t_cr, "placz")]  # placz: zaciśnięte oczy i łzy (ocena 16.12.2026)
     jen = K.lalka(st, t, "jensen", key, FOTEL_X, flip=-1, y=ys, siedzi=True, przod=62, tyl=8, mina=mina,
                   lean=wiercenie, kiwa=4 * A.puls(t, t_hi, 0.05, 0.15, 0.2))
     if jen is None:
@@ -436,12 +436,15 @@ def s_tatuaz_placz(st, w, t, T):
         a = gotowa(s)
         b = (sx - 4, sy - 52 + drgi)
         return a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q
-    tat = K.lalka(st, t, "tatuażysta", "tatuazysta", X_TAT, flip=1, przod=pt, tyl=8,
+    tat = K.lalka(st, t, "tatuażysta", "tatuazysta", X_TAT + 6, flip=1, przod=pt, tyl=8,  # +6: igła sięga pochylonego Jensena
                   mina=[(0.0, "neutral"), (t_cr, "zdziwienie")])
     if tat is not None:
         W.w_dloni(st, t, "maszynka", maszynka(), tat, (0.5, 0.2), 40, rot=-60 + 30 * dotyka, napis=False)
     gx, gy = jen["punkt_g"](154, 123)
     W.SW.lzy(st, t, t_cr + 0.05, gx, gy, p=jen["p"] + 0.004)
+    # ocena 16.12.2026: „mina Jensena przy tatuażu” — na „cried” szybki najazd na płaczącą twarz, na „kids” kamera
+    # wraca do planu, żeby widać było wchodzące dzieci
+    W.najazd(st, t, t_cr - 0.05, *W.twarz(jen), m=2.5, dl=0.25, t1=t_ki - 0.35, dl1=0.4)
     # dorosłe dzieci wchodzą z prawej
     for nazwa, key_d, x1, dt in (("córka", "corka", 840, 0.0), ("syn", "syn", 960, 0.25)):
         ch = A.chod(t, (t_ki - 0.6 + dt, 1440 + 120 * dt * 4), (t_ki + 0.6 + dt, x1), krok=6)

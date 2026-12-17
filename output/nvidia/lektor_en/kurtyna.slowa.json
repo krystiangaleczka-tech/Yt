@@ -1,0 +1,42 @@
+{
+ "text": "Today, most AI runs on Nvidia's chips.",
+ "slowa": [
+  {
+   "w": "Today,",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "most",
+   "a": 0.88,
+   "b": 1.26
+  },
+  {
+   "w": "AI",
+   "a": 1.26,
+   "b": 1.64
+  },
+  {
+   "w": "runs",
+   "a": 1.64,
+   "b": 2.16
+  },
+  {
+   "w": "on",
+   "a": 2.16,
+   "b": 2.4
+  },
+  {
+   "w": "NVIDIA's",
+   "a": 2.4,
+   "b": 2.98
+  },
+  {
+   "w": "chips.",
+   "a": 2.98,
+   "b": 3.24
+  }
+ ],
+ "whisper": "Today, most AI runs on NVIDIA's chips.",
+ "zgodnosc": 1.0
+}

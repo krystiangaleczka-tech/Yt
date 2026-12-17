@@ -1,0 +1,82 @@
+{
+ "text": "Krizhevsky bolted two GeForce GTX 580 cards into his bedroom desktop — CUDA already inside.",
+ "slowa": [
+  {
+   "w": "Chris",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "Husky",
+   "a": 0.22,
+   "b": 0.66
+  },
+  {
+   "w": "bought",
+   "a": 0.66,
+   "b": 0.88
+  },
+  {
+   "w": "two",
+   "a": 0.88,
+   "b": 1.28
+  },
+  {
+   "w": "GeForce",
+   "a": 1.28,
+   "b": 1.94
+  },
+  {
+   "w": "GTX",
+   "a": 1.94,
+   "b": 2.64
+  },
+  {
+   "w": "580",
+   "a": 2.64,
+   "b": 3.26
+  },
+  {
+   "w": "cards",
+   "a": 3.26,
+   "b": 3.6
+  },
+  {
+   "w": "into",
+   "a": 3.6,
+   "b": 3.88
+  },
+  {
+   "w": "his",
+   "a": 3.88,
+   "b": 4.06
+  },
+  {
+   "w": "bedroom",
+   "a": 4.06,
+   "b": 4.38
+  },
+  {
+   "w": "desktop,",
+   "a": 4.38,
+   "b": 4.76
+  },
+  {
+   "w": "CUDA",
+   "a": 5.18,
+   "b": 5.56
+  },
+  {
+   "w": "already",
+   "a": 5.56,
+   "b": 5.98
+  },
+  {
+   "w": "inside.",
+   "a": 5.98,
+   "b": 6.4
+  }
+ ],
+ "whisper": "Chris Husky bought two GeForce GTX 580 cards into his bedroom desktop, CUDA already inside.",
+ "zgodnosc": 0.815
+}

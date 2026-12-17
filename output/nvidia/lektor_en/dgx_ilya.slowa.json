@@ -1,0 +1,62 @@
+{
+ "text": "Waiting inside was Ilya Sutskever — Hinton's student from that bedroom win.",
+ "slowa": [
+  {
+   "w": "Waiting",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "inside",
+   "a": 0.3,
+   "b": 0.88
+  },
+  {
+   "w": "was",
+   "a": 0.88,
+   "b": 1.3
+  },
+  {
+   "w": "Ilya",
+   "a": 1.3,
+   "b": 1.68
+  },
+  {
+   "w": "Tsutskeva,",
+   "a": 1.68,
+   "b": 2.3
+  },
+  {
+   "w": "intense",
+   "a": 2.66,
+   "b": 2.96
+  },
+  {
+   "w": "student",
+   "a": 2.96,
+   "b": 3.4
+  },
+  {
+   "w": "from",
+   "a": 3.4,
+   "b": 3.68
+  },
+  {
+   "w": "that",
+   "a": 3.68,
+   "b": 3.8
+  },
+  {
+   "w": "bedroom",
+   "a": 3.8,
+   "b": 4.1
+  },
+  {
+   "w": "win.",
+   "a": 4.1,
+   "b": 4.34
+  }
+ ],
+ "whisper": "Waiting inside was Ilya Tsutskeva, intense student from that bedroom win.",
+ "zgodnosc": 0.818
+}

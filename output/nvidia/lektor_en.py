@@ -30,28 +30,37 @@ REF_TXT = PROMPT.with_suffix(".txt")  # dokładna transkrypcja promptu
 SILNIK = os.environ.get("SILNIK", "chatterbox")  # chatterbox (Chatterbox Multilingual) albo voxcpm (VoxCPM2)
 # wymowa nazw własnych i skrótów dla filmu NVIDIA (tekst mówiony; napisy zostają bez zmian)
 WYMOWA = [
-    ("NVIDIA", "en-vid-ee-uh"),
-    ("Nvidia", "en-vid-ee-uh"),
-    ("Irimajiri", "ee-ree-mah-jee-ree"),
-    ("Malachowsky", "mal-uh-kow-skee"),
-    ("Priem", "preem"),
-    ("Krizhevsky", "krizh-ev-skee"),
-    ("Sutskever", "soot-skeh-ver"),
-    ("GeForce", "jee-force"),
-    ("CUDA", "koo-dah"),
-    ("IKOS", "eye-koss"),
-    ("3dfx", "three dee eff ex"),
-    ("RIVA", "ree-vah"),
-    ("DGX-1", "dee jee ex one"),
-    ("Nasdaq", "naz-dak"),
+    # zapisy z łącznikami („en-vid-ee-uh”, „jee-force”, „soot-skeh-ver”) model czytał jak osobne sylaby — Whisper słyszał
+    # „I'll be the”, „Amba”, „G4S”, „Soot, skiver” (16.12.2026); nazwy zostają w zwykłej pisowni albo jako jedno słowo
+    ("Malachowsky", "Malakowsky"),
+    ("Priem", "Preem"),
+    ("Krizhevsky", "Krizhevsky"),
+    ("Sutskever", "Sootskever"),
+    ("CUDA", "Cooda"),
+    ("IKOS", "Eyekoss"),
+    ("3dfx", "three dee eff ex"),  # „three D F X” — pauzy między literami (ocena 16.12.2026: „three… D-F-X”)
+    ("RIVA", "Reeva"),
+    ("DGX-1", "D G X one"),
+    ("Nasdaq", "Nazdack"),
     ("NVDA", "N V D A"),
     ("NV1", "N V one"),
     ("NV2", "N V two"),
     ("GTX 580", "G T X five eighty"),
     ("SEC", "S E C"),
-    ("AlexNet", "Alex-net"),
-    ("ImageNet", "Image-net"),
-    ("BrookGPU", "Brook G P U"),
+    ("AlexNet", "Alexnet"),  # jedno słowo: „Alex… Net”, „Image… Net” z pauzą (ocena 16.12.2026)
+    ("ImageNet", "Imagenet"),
+    ("BrookGPU", "Brook Gee Pee You"),
+    ("OpenAI", "Open Ay Eye"),  # test 16.12.2026: „Open A.I.” → „OpenIi”, „Open AI” → „Open Eye”
+    ("ChatGPT", "Chat GPT"),
+    ("H100s", "H one hundreds"),
+    ("H100", "H one hundred"),
+    ("GPUs", "Gee Pee Yous"),  # „G P Us” słychać jak „G-P-S” (ocena 16.12.2026)
+    ("GPU", "Gee Pee You"),
+    ("CPU", "See Pee You"),  # „C P U” → „C-P-P-U”, „C.P.U.” → „CPU CompU”
+    ("AI", "Ay Eye"),  # test 16.12.2026: „AI” → „I”, „A.I.” → „a Hoia”/„a tie-eye”, „A I” → „a A”; „Ay Eye” czytelne na końcu i w środku zdania
+    ("IPO", "I P O"),
+    ("3D", "three D"),
+    ("GeForce", "Gee Force"),
 ]
 
 
@@ -77,7 +86,9 @@ def _litery(txt):
 
 
 # AKTORSKIE=<plik.json>: {klucz: tekst mówiony ze znacznikami} — wersje kwestii z emocjami/westchnieniami dla silnika turbo
-AKTORSKIE = json.loads(Path(os.environ["AKTORSKIE"]).read_text(encoding="utf-8")) if os.environ.get("AKTORSKIE") else {}
+# bez AKTORSKIE: lektor_aktorskie.json filmu (tekst mówiony pojedynczych kwestii, np. „A.I.” w kurtynie — 16.12.2026)
+_AKT = Path(os.environ.get("AKTORSKIE") or HERE / "lektor_aktorskie.json")
+AKTORSKIE = json.loads(_AKT.read_text(encoding="utf-8")) if _AKT.exists() else {}
 
 
 def zgodnosc(spoken, heard):
@@ -100,13 +111,35 @@ def whisper(device):
     return asr
 
 
+# Skróty, które model czyta dobrze w zwykłej pisowni: „A.I.” i „a i” brzmiały jak „them away”, „a lies”, „Open A I”
+# i „Chat G P T” jak „open at EE”, „at GPTT” (Whisper 16.12.2026) — tych kluczy dane.SLOWNIE nie zamienia w tekście mówionym.
+SLOWNIE_POMIN = {"AI", "ChatGPT"}
+
+# Kwota przed słowem, które ją określa, czyta się przymiotnikowo („a twelve-dollar IPO share”, „million-dollar charge”).
+KWOTA_PRZYMIOTNIK = {"IPO", "charge"}
+
+
+def _kwota(m):
+    n, skala, nast = m.group(1), m.group(2), m.group(3) or ""
+    slowa = SLOWNIE.get("$" + n) or SLOWNIE.get(n) or n
+    przym = nast.strip() in KWOTA_PRZYMIOTNIK
+    if skala:
+        return f"{slowa} {skala}-dollar{nast}" if przym else f"{slowa} {skala} dollars{nast}"
+    return f"{slowa}-dollar{nast}" if przym else f"{slowa} dollars{nast}"
+
+
 def mowiony(txt):
-    """Tekst do czytania: liczby słowami (dane.SLOWNIE — kwestie są już po angielsku) i wymowa nazw (WYMOWA)."""
-    for k, v in SLOWNIE.items():
-        txt = txt.replace(k, v)
+    """Tekst do czytania: najpierw kwoty („$5 million” → „five million dollars”), potem wymowa nazw (WYMOWA), potem liczby
+    i skróty słowami (dane.SLOWNIE). Zamiany tylko całych słów, od najdłuższych: zwykłe txt.replace robiło z „$12” „one2”,
+    z „$100” „one00”, z „OpenAI” „Opena i”, a z „H100” „Hone hundred” (16.12.2026, Whisper na całym lektorze NVIDII)."""
+    txt = re.sub(r"\$(\d+(?:,\d{3})*)(?:\s+(million|billion|trillion))?(\s+[A-Za-z]+)?", _kwota, txt)
     for k, v in WYMOWA:
-        txt = re.sub(rf"(?<!\w){re.escape(k)}(?!\w)", v, txt)
-    return txt
+        txt = re.sub(rf"(?<![\w$]){re.escape(k)}(?![\w])", v, txt)
+    for k in sorted(SLOWNIE, key=len, reverse=True):
+        if not k.startswith("$") and k not in SLOWNIE_POMIN:
+            txt = re.sub(rf"(?<![\w$]){re.escape(k)}(?![\w])", SLOWNIE[k], txt)
+    # łącznik między słowami model czyta jak pauzę w środku słowa: „runner… up”, „hand… delivered” (ocena 16.12.2026)
+    return re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", txt)
 
 
 def _safetensors_bez_mmap():

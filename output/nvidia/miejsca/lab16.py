@@ -76,10 +76,11 @@ def plyta(seed=2113):
     return KL.sklej(260, 26, [(KL.R(0, 0, 260, 26), KL.sh(STAL, 0.9), dict(edge=2, shade=0.3)), (KL.R(0, 20, 260, 26), (60, 62, 70))], seed)
 
 
-def scena(st, w, t, plyta_y, stos=1.0, dgx=0.0, kartka=1.0, diody=0.0, pusty=False, przed_plyta=None):
+def scena(st, w, t, plyta_y, stos=1.0, dgx=0.0, kartka=1.0, diody=0.0, pusty=False, przed_plyta=None, prasa=True):
     """Laboratorium: ściana, szafy z serwerami, stół, prasa (plyta_y — dolna krawędź płyty), stos (1 — pełny,
     mniej — zgnieciony), dgx (0/1 — skrzynia zamiast stosu), kartka ×250, diody DGX-1; pusty — bez stosu i DGX-1
-    (2022: na stole leży płyta H100 — rysuje ją przed_plyta(p) między stołem a płytą prasy)."""
+    (2022: na stole leży płyta H100 — rysuje ją przed_plyta(p) między stołem a płytą prasy); prasa=False — stół bez
+    prasy (badania_40: ocena 16.12.2026 „prasa produkująca H100 to niemal kalkowanie prasy od DGX-1”)."""
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "kafle", (176, 180, 186), (164, 168, 176), seed=2115))
     for x in (110, 300, 980, 1170):
@@ -93,10 +94,11 @@ def scena(st, w, t, plyta_y, stos=1.0, dgx=0.0, kartka=1.0, diody=0.0, pusty=Fal
             STOL_H, rzad="przy_scianie")
     p_s = W.U.RZEDY_WNETRZA["przy_scianie"] + 0.004
     # prasa: kolumny, belka z siłownikiem, tłoczysko i płyta
-    for x in KOLUMNY:
-        st.put(KL.spr("kolumna prasy", kolumna()), x, BLAT_Y, p_s, h=BLAT_Y - BELKA_Y, anchor=(0.5, 1.0), shadow=(2, 4, 4, 0.3))
-    st.put(KL.spr("belka prasy", belka()), STOL_X, BELKA_Y - 20, p_s + 0.001, w=320, anchor=(0.5, 0.0), shadow=(2, 4, 4, 0.35))
-    st.line([(STOL_X, BELKA_Y + 50), (STOL_X, plyta_y - 26)], p_s + 0.0005, width=22, color=(196, 200, 206))
+    if prasa:
+        for x in KOLUMNY:
+            st.put(KL.spr("kolumna prasy", kolumna()), x, BLAT_Y, p_s, h=BLAT_Y - BELKA_Y, anchor=(0.5, 1.0), shadow=(2, 4, 4, 0.3))
+        st.put(KL.spr("belka prasy", belka()), STOL_X, BELKA_Y - 20, p_s + 0.001, w=320, anchor=(0.5, 0.0), shadow=(2, 4, 4, 0.35))
+        st.line([(STOL_X, BELKA_Y + 50), (STOL_X, plyta_y - 26)], p_s + 0.0005, width=22, color=(196, 200, 206))
     # stos albo DGX-1
     if pusty:
         if przed_plyta:
@@ -117,7 +119,8 @@ def scena(st, w, t, plyta_y, stos=1.0, dgx=0.0, kartka=1.0, diody=0.0, pusty=Fal
             for k in range(4):
                 st.put(W.J.glow(), STOL_X - 60 + 40 * k, BLAT_Y - 10, p_s + 0.003, w=26, anchor=(0.5, 0.5), mode="add", alpha=0.8 * diody,
                        shadow=None, tint=(0.4, 1.0, 0.5))
-    st.put(KL.spr("płyta prasy", plyta()), STOL_X, plyta_y, p_s + 0.004, w=260, anchor=(0.5, 1.0), shadow=(2, 5, 5, 0.4))
+    if prasa:
+        st.put(KL.spr("płyta prasy", plyta()), STOL_X, plyta_y, p_s + 0.004, w=260, anchor=(0.5, 1.0), shadow=(2, 5, 5, 0.4))
     W.rampa(st)
 
 
@@ -204,38 +207,92 @@ def dzwignia(seed=2137):
     return KL.sklej(34, 150, parts, seed)
 
 
-def s_badania_40(st, w, t, T):
-    """PŚ, najazd: 2022, to samo laboratorium; płyta prasy spoczywa na płachcie na stole, nad prasą monitor R&D BUDGET
-    $5.3B; na „raised” Jensen ściąga dźwignię przy prasie, słupek rośnie do $7.3B, zielone +39%; na „H100” prasa się
-    unosi, płachta zsuwa się ze stołu: świeci płyta H100, złoty błysk; na „built” Jensen kiwa głową z uśmiechem."""
-    t_ra, t_h, t_bu = (sl("badania_40", s) for s in ("raised", "h", "built"))
-    A.kadr(st, t, T, "PS", na=(620, 410), ruch_="dojazd", seed=153)
-    dol = BLAT_Y - H100_H - 8
-    py = dol - 150 * A.gladko(A.okno(t, t_h - 0.2, t_h + 0.6))
-    zsuw = A.gladko(A.okno(t, t_h + 0.2, t_h + 0.8))
+@KL.klocek
+def sukno(seed=2139):
+    """Zielone sukno do gry na stole montażowym (arkusz 400 × 26, widziane z boku): złoty lamowany brzeg, napis R&D."""
+    w, h = 400, 26
+    im = KL.sklej(w, h, [(KL.R(0, 4, w, h), (34, 112, 66), dict(edge=2, kind="gladki")), (KL.R(0, 0, w, 6), ZLOTO, dict(edge=1))], seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (w * 0.25, 16), "R & D", 12, (214, 196, 140), waga=800))
 
-    def plyta_i_plachta(p):
-        W.rzecz(st, t, "płyta H100", plyta_h100(), STOL_X, BLAT_Y, H100_H, p)
-        # płachta zsuwa się w prawo ze stołu i ląduje zmięta na podłodze (zostaje w kadrze)
-        st.put(KL.spr("płachta", plachta()), STOL_X + 250 * zsuw, BLAT_Y + 4 + (W.STOPY - 36 - BLAT_Y) * zsuw * zsuw, p + 0.0005, h=70,
-               anchor=(0.5, 1.0), rot=18 * math.sin(math.pi * zsuw), sy=1 - 0.5 * zsuw, shadow=(2, 4, 5, 0.3))
-        if t >= t_h + 0.4:
-            st.put(W.J.glow(), STOL_X, BLAT_Y - 20, p + 0.001, w=420, anchor=(0.5, 0.5), mode="add",
-                   alpha=0.25 + 0.5 * A.puls(t, t_h + 0.4, 0.1, 0.3, 0.6), shadow=None, tint=(0.7, 1.0, 0.6))
-    scena(st, w, t, py, pusty=True, przed_plyta=plyta_i_plachta, diody=0.0)
+
+@KL.klocek
+def zetony(n=7, kolor=(196, 52, 46), seed=2141):
+    """Stos żetonów do gry (arkusz 64 × (8n + 14)): n krążków z białymi paskami na rancie, widzianych lekko z góry."""
+    w, hz = 64, 8
+    h = hz * n + 14
+    parts = []
+    for i in range(n):
+        y = h - 12 - i * hz
+        parts.append((KL.E(w / 2, y, 30, 7), tuple(int(c * 0.72) for c in kolor), dict(edge=1)))
+        parts.append((KL.R(2, y - hz, w - 2, y), kolor, dict(edge=1)))
+        for x in (10, 30, 50):
+            parts.append((KL.R(x - 3, y - hz + 1, x + 3, y - 1), (244, 240, 230)))
+    parts.append((KL.E(w / 2, 13, 30, 7), tuple(min(255, int(c * 1.15)) for c in kolor), dict(edge=1)))
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def karta_rewers(seed=2143):
+    """Karta do gry leżąca rewersem do góry, widziana z boku-z góry (arkusz 120 × 30): czerwony wzór w białej ramce."""
+    w, h = 120, 30
+    parts = [(KL.R(0, 0, w, h), (246, 242, 232), dict(edge=2)), (KL.R(5, 4, w - 5, h - 4), (176, 44, 42), dict(edge=1))]
+    for x in range(14, w - 10, 14):
+        parts.append((KL.L([(x, 6), (x + 7, h - 6)], 2), (224, 120, 110)))
+    return KL.sklej(w, h, parts, seed)
+
+
+def s_badania_40(st, w, t, T):
+    """PO, najazdy: 2022, to samo laboratorium, ale stół bez prasy, nakryty zielonym suknem jak stół do gry; nad nim
+    monitor R&D BUDGET $5.3B. Na „raised” Jensen wypycha na środek wysoki stos żetonów, słupek rośnie do $7.3B, zielone
+    +39%; na „doubling” dosuwa drugi, równie wysoki stos (podwaja stawkę — „doubling down” dosłownie); na „H100” odwraca
+    kartę leżącą rewersem: to płyta H100, złoty błysk i szybki najazd; na „built” Jensen kiwa głową z uśmiechem
+    (ocena 16.12.2026: wcześniej prasa jak przy DGX-1 — „powtórzony gag wizualny”)."""
+    t_ra, t_do, t_h, t_bu = (sl("badania_40", s) for s in ("raised", "doubling", "h", "built"))
+    # kamera stoi (ruch dają najazdy), wchodzi krótkim ruchem od 1. klatki; przy dojeździe monitor R&D wychodził
+    # górą kadru przez 0,2 s ucięty (kontrola układu 17.12.2026)
+    A.kadr(st, t, T, "PO", na=(620, 372), ruch_="stoi", seed=153, wstrzas=[(t_do + 0.4, 4)], wejscie=(70, 0, 0.8))  # PO: cały monitor +39 % w kadrze
+    p_s = W.U.RZEDY_WNETRZA["przy_scianie"] + 0.004
+    # Układ od lewej: Jensen | stos 2 | stos 1 | karta. Dłoń sięga ok. 100 px od środka lalki, więc Jensen idzie wzdłuż
+    # stołu za swoją ręką (kontrola układu 17.12.2026: stosy i karta były 160–330 px od niego)
+    x1 = STOL_X - 170 + 90 * A.ruch(A.okno(t, t_ra - 0.05, t_ra + 0.45), 0.0, 0.05)   # stos 1: na „raised” 470 → 560
+    x2 = STOL_X - 170 + 25 * A.ruch(A.okno(t, t_do - 0.05, t_do + 0.45), 0.0, 0.05)   # stos 2: zza dłoni obok, 470 → 495
+    kx = STOL_X + 40
+    obr = A.gladko(A.okno(t, t_h - 0.15, t_h + 0.25))  # karta odwraca się na „H100”
+
+    def stol_gry(p):
+        st.put(KL.spr("sukno", sukno()), STOL_X, BLAT_Y + 4, p, w=400, anchor=(0.5, 1.0), shadow=None)
+        W.rzecz(st, t, "stos żetonów 1", zetony(7, (196, 52, 46)), x1, BLAT_Y - 2, 86, p + 0.001)
+        if t >= t_do - 0.3:  # drugi stos podjeżdża zza krawędzi stołu (z ręki Jensena)
+            W.rzecz(st, t, "stos żetonów 2", zetony(7, (40, 70, 160)), x2, BLAT_Y - 2, 86, p + 0.0012,
+                    alpha=A.okno(t, t_do - 0.3, t_do - 0.1))
+        unies = 26 * math.sin(math.pi * obr)
+        if obr < 0.5:
+            st.put(KL.spr("karta rewersem", karta_rewers()), kx, BLAT_Y - 2 - unies, p + 0.0015, w=120, anchor=(0.5, 1.0),
+                   sy=max(0.05, 1 - 2 * obr), shadow=(2, 3, 3, 0.35))
+        else:
+            W.rzecz(st, t, "płyta H100", plyta_h100(), kx, BLAT_Y - 2 - unies, H100_H * max(0.05, 2 * obr - 1), p + 0.0015)
+        if t >= t_h + 0.15:
+            st.put(W.J.glow(), kx, BLAT_Y - 24, p + 0.002, w=380, anchor=(0.5, 0.5), mode="add",
+                   alpha=0.25 + 0.5 * A.puls(t, t_h + 0.15, 0.1, 0.3, 0.6), shadow=None, tint=(1.0, 0.86, 0.45))
+    scena(st, w, t, BLAT_Y, pusty=True, przed_plyta=stol_gry, diody=0.0, prasa=False)
     W.deko(st, "monitor R&D BUDGET", tablica_rd(int(8 * A.gladko(A.okno(t, t_ra, t_ra + 0.9)))), STOL_X, 112, w=300)
-    # dźwignia przy lewej kolumnie: oś (470, 520); Jensen ściąga ją do siebie
-    os_ = (470, 566)
-    kat = -18 + 40 * A.ruch(A.okno(t, t_ra - 0.25, t_ra + 0.15), 0.1, 0.08)
-    gal = (os_[0] - 95 * math.sin(math.radians(kat)), os_[1] - 95 * math.cos(math.radians(kat)))
-    p_d = W.U.RZEDY_WNETRZA["przy_scianie"] + 0.006
-    st.put(KL.spr("dźwignia", dzwignia()), os_[0], os_[1], p_d, h=110, anchor=(0.5, 0.88), rot=-kat, shadow=(2, 4, 5, 0.35))
-    reka = A.siega(gal, t, t_ra - 0.7, t_ra - 0.25, t_ra + 0.4, t_ra + 0.8, kat0=8, luk=10)
-    K.lalka(st, t, "jensen", "jensen", 370, flip=1, przod=reka, tyl=8, mina=[(0.0, "neutral"), (t_h + 0.3, "radosc")],
-            kiwa=5 * A.puls(t, t_bu, 0.12, 0.25, 0.25))
-    if t_h <= t < t_h + 0.8:
-        k = 1 - A.okno(t, t_h, t_h + 0.8)
-        st.put(W.J.glow(), STOL_X, BLAT_Y - 30, W.P_LALKI, w=560, anchor=(0.5, 0.5), mode="add", alpha=0.6 * k, shadow=None,
-               tint=(1.0, 0.85, 0.45))
+    # dłoń Jensena: pcha stos 1 na „raised”, potem stos 2 na „doubling”, na „H100” odwraca kartę
+
+    def cel(s):
+        if t < t_ra + 0.6:
+            return (x1 - 30, BLAT_Y - 30)
+        if t < t_do + 0.6:
+            q = A.gladko(A.okno(t, t_ra + 0.6, t_do - 0.1))
+            return ((x1 - 30) + ((x2 - 30) - (x1 - 30)) * q, BLAT_Y - 30)
+        q = A.gladko(A.okno(t, t_do + 0.6, t_h - 0.15))
+        return ((x2 - 30) + ((kx - 55) - (x2 - 30)) * q, BLAT_Y - 30 - 20 * obr)
+    # Jensen: krok w prawo razem z pchnięciem stosu 1, potem do karty (przechodzi przed stosami)
+    ch = A.chod(t, (t_ra - 0.05, 370), (t_ra + 0.45, 440), (t_do + 0.35, 440), (t_h - 0.2, 535), krok=6, pochyl=2)
+    reka = A.siega(cel, t, t_ra - 0.55, t_ra - 0.1, t_h + 0.35, t_h + 0.8, kat0=8, luk=8)
+    jen = K.lalka(st, t, "jensen", "jensen", ch["x"], flip=1, przod=reka, tyl=8, hop=ch["hop"],
+                  mina=[(0.0, "neutral"), (t_do, "zlosc"), (t_h + 0.3, "radosc")],
+                  kiwa=5 * A.puls(t, t_bu, 0.12, 0.25, 0.25), lean=ch["lean"] + 4 * A.puls(t, t_do - 0.1, 0.2, 0.4, 0.3))
+    W.najazd(st, t, t_do - 0.15, (STOL_X - 110, BLAT_Y - 50), p_s + 0.001, m=2.0, dl=0.25, t1=t_h - 0.35, dl1=0.3)  # stosy żetonów
+    W.najazd(st, t, t_h + 0.1, (kx, BLAT_Y - 20), p_s + 0.0015, m=2.4, dl=0.28)
     W.zawieszka_czas(st, t, "SANTA CLARA, 2022", t0=0.1, trwanie=1.6, x=930, y=330)
     W.swiatlo(st, w, t, dim=1.0, extra=(0.98, 1.0, 1.04))

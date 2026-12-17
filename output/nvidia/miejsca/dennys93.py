@@ -228,7 +228,7 @@ def sruba(seed=467):
 def s_dennys_tabliczka(st, w, t, T):
     """PP dojazd: ta sama loża w dzień, SAN JOSE, 2023; Jensen siedzi w swoim miejscu z 1993 z parującym kubkiem; od
     pierwszej klatki z góry na nitkach zjeżdża mosiężna tabliczka i kołysze się nad lewym rogiem loży; na „bolted” dosiada
-    do ściany, cztery śruby wskakują z kliknięciem, nitki odjeżdżają; na „above” Jensen podnosi wzrok; na „booth” wznosi
+    do ściany, cztery śruby wskakują z kliknięciem, nitki odjeżdżają, szybki najazd na napis; na „above” Jensen podnosi wzrok; na „booth” wznosi
     kubek w toaście i się uśmiecha."""
     t_bo, t_ab, t_bt = (sl("dennys_tabliczka", s_) for s_ in ("bolted", "above", "booth"))
     A.kadr(st, t, T, "PP", na=(520, 390), ruch_="dojazd", seed=119)
@@ -254,6 +254,9 @@ def s_dennys_tabliczka(st, w, t, T):
                        rot=90 * A.okno(t, t_s, t_s + 0.1), shadow=(1, 1, 1, 0.4))
         st.put(W.J.glow(), tx, ty, p_t + 0.003, w=380, anchor=(0.5, 0.5), mode="add",
                alpha=0.45 * A.puls(t, t_bo + 0.6, 0.1, 0.2, 0.5) + 0.35 * A.puls(t, t_bt, 0.1, 0.3, 0.6), shadow=None, tint=(1.0, 0.85, 0.5))
+    # ocena 16.12.2026: „złota tabliczka w Denny's za drobna na ekran telefonu” — po śrubach szybki najazd na napis,
+    # przed toastem kamera wraca do loży
+    W.najazd(st, t, t_bo + 0.45, (tx, ty), W.P_DEKO + 0.004, m=2.8, dl=0.25, t1=t_bt - 0.45, dl1=0.4)  # 3,0 → 2,8: szczelina nad oknem (render.py kontrola 17.12)
     # Jensen w swoim miejscu z 1993, przodem do tabliczki; kubek w przedniej dłoni
     x_j = MIEJSCA["jensen_mlody"][0]
     toast = A.gladko(A.okno(t, t_bt - 0.25, t_bt + 0.1)) * (1 - A.gladko(A.okno(t, t_bt + 1.6, t_bt + 2.0)))
@@ -270,5 +273,5 @@ def s_dennys_tabliczka(st, w, t, T):
         hx, hy = W.w_dloni(st, t, "kubek Jensena", KL.kubek(40, para_=False), jen, (0.3, 0.55), 40, napis=False)
         if toast < 0.3:
             W.SW.para(st, t, hx - 4, hy - 30, jen["p"] + 0.003, n=4, wys=60, szer=10, seed=41, h=14)
-    W.zawieszka_czas(st, t, "SAN JOSE, 2023", t0=0.15, trwanie=2.0, x=860, y=120)
+    W.zawieszka_czas(st, t, "SAN JOSE, 2023", t0=0.15, trwanie=min(2.0, t_bo - 0.5), x=860, y=120)  # znika przed najazdem na tabliczkę
     W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.0, 0.94))

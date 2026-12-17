@@ -37,6 +37,11 @@ WERSJA = "k1"  # podbić, gdy zmieni się sklej() albo coś, czego klucz klocka 
 KAT = [HERE / "build" / "klocki"]
 PRZ = ["kl"]
 FONT = str(HERE.parents[1] / "pilot/fonts/Montserrat.ttf")
+if not Path(FONT).exists():  # warsztat bez pilot/ (sparse checkout) — font z głównego katalogu repo
+    FONT = str(Path(__file__).resolve().parents[2] / "pilot/fonts/Montserrat.ttf")
+# Bez pliku Pillow szuka „Montserrat.ttf” w ~/Library/Fonts — tam bywa okrojona kopia (same A, N, S i cyfry), która
+# rysuje prostokąty zamiast liter (NVIDIA 16.12.2026: „N□□□□A”, „□□□A”). Brak fontu ma zatrzymać rysunek.
+assert Path(FONT).exists(), f"brak fontu {FONT}"
 _MEM, _SPR = {}, {}
 _NAPISY = []  # stos: dla klocka, który się właśnie rysuje — napisy [(x0, y0, x1, y1, tekst, (w, h) arkusza)]
 
@@ -169,15 +174,12 @@ def warstwa(im, rysuj):
 
 @functools.lru_cache(None)
 def font(sz, waga=700):
+    f = ImageFont.truetype(FONT, int(sz))
     try:
-        f = ImageFont.truetype(FONT, int(sz))
-        try:
-            f.set_variation_by_axes([waga])
-        except Exception:
-            pass
-        return f
+        f.set_variation_by_axes([waga])
     except Exception:
-        return ImageFont.load_default()
+        pass
+    return f
 
 
 def napis(d, xy, txt, sz, kol, anchor="mm", waga=700):

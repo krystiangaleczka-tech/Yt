@@ -147,8 +147,8 @@ def s_wallstreet_bunt(st, w, t, T):
     cx, cy = chip_cel(st, t)
     # Jensen: patrzy na wchodzących; po „wanted” kładzie dłoń na chipie
     pj = A.siega((cx, cy + 6), t, t_wa + 0.3, t_wa + 0.8, kat0=8, luk=10)
-    K.lalka(st, t, "jensen", "jensen", X_JEN, flip=-1, przod=pj, tyl=8,
-            mina=[(0.0, "neutral"), (t_mp + 0.2, "zlosc"), (t_wa + 0.9, "neutral")], kiwa=-3 * A.okno(t, t_wa + 0.3, t_wa + 0.8))
+    jen_szk = K.lalka(st, t, "jensen", "jensen", X_JEN, flip=-1, przod=pj, tyl=8,
+                      mina=[(0.0, "neutral"), (t_mp + 0.2, "zlosc")], kiwa=-3 * A.okno(t, t_wa + 0.3, t_wa + 0.8))
     # analitycy wchodzą kolejno z lewej kulisy
     wej = {"analityk1": (0.0, 1.3), "analityk2": (0.25, 1.45), "analityk3": (0.5, 1.6)}
     for nm, x in X_AN.items():
@@ -170,6 +170,10 @@ def s_wallstreet_bunt(st, w, t, T):
         if szk is not None:
             W.w_dloni(st, t, f"tabliczka {nm}", tabliczka_kill(), szk, (0.5, 0.9), 128, rot=180 * (1 - k))
     W.okrzyk(st, t, "MONEY PIT!", 745, 352, t_mp, trwanie=1.0, styl="neutralny")
+    # ocena 16.12.2026: „rada nadzorcza po dynamicznym krachu 2008 nagle staje w miejscu” — na „wanted it gone”
+    # szybki najazd na twarz Jensena (złość), tabliczki KILL CUDA! zostają w kadrze za nim
+    if jen_szk is not None:
+        W.najazd(st, t, t_wa + 0.2, *W.twarz(jen_szk), m=2.45, dl=0.25)  # 2,7 → 2,45: tablica CUDA cała w kadrze (17.12)
     W.zawieszka_czas(st, t, "SANTA CLARA, 2008", t0=0.1, trwanie=1.6, x=520, y=92)
     W.swiatlo(st, w, t, dim=0.9, extra=(0.94, 0.98, 1.02))
 
@@ -179,7 +183,7 @@ def s_samotny_cuda(st, w, t, T):
     na „CUDA” staje przy niej i bierze marker; na „every single chip” dwa razy podkreśla CUDA; zegar 30 DAYS tyka,
     na „rage” za oknem błyska."""
     t_re, t_cu, t_ev, t_ch, t_ra = (sl("samotny_cuda", s) for s in ("refused", "CUDA", "every", "chip", "rage"))
-    A.kadr(st, t, T, "PS", na=(640, 420), do=(940, 440), typ_do="Z", ruch_="przejazd", od=0.3, przez=1.6, seed=109)  # analitycy w mrok, potem Jensen
+    A.kadr(st, t, T, "PS", na=(640, 420), do=(940, 440), typ_do="Z", ruch_="przejazd", od=0.2, przez=0.8, seed=109)  # analitycy w mrok, potem Jensen (szybciej: ocena 16.12.2026)
     p1 = A.gladko(A.okno(t, t_ev, t_ev + 0.55))
     p2 = A.gladko(A.okno(t, t_ch - 0.1, t_ch + 0.4))
     blysk = A.puls(t, t_ra, 0.05, 0.08, 0.35) + 0.5 * A.puls(t, t_ra + 0.5, 0.04, 0.05, 0.25)
@@ -220,6 +224,8 @@ def s_samotny_cuda(st, w, t, T):
     kr = 6 * math.sin((t - t_re) * 14) * A.okno(t, t_re - 0.05, t_re + 0.3) * (1 - A.okno(t, t_re + 0.3, t_re + 0.5))
     jen = K.lalka(st, t, "jensen", "jensen", flip=fl, przod=pj, tyl=8, mina=[(0.0, "neutral"), (t_re, "zlosc"), (t_cu, "neutral")],
                   kiwa=kr - 3 * A.okno(t, t_ch + 0.6, t_ch + 1.2), **ch)
+    # na „every single chip” szybki najazd na podkreślane CUDA, na „rage” kamera wraca (błysk za oknem)
+    W.najazd(st, t, t_ev - 0.15, punkt_cuda(70, 10), W.P_DEKO + 0.004, m=2.6, dl=0.25, t1=t_ra - 0.25, dl1=0.35)
     if jen is not None and t >= t_mk:
         W.w_dloni(st, t, "zielony marker", marker_zielony(), jen, (0.5, 0.95), 52, rot=-20)
     elif t < t_mk:

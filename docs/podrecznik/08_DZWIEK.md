@@ -126,5 +126,12 @@ tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekt
 
 - Głośność na ujęcie (RMS): najgłośniej mają być zapowiedź i szczyty, nic nie przesterowane; przed lektorem muzyka
   ok. −24 dB, efekty ok. −26 dB.
+- **Lektor nad muzyką** (reżyser 16.12.2026: „poprzedni film miał za cicho lektora do muzyki” — w filmie o Buffecie głos
+  był tylko 11,7 dB nad muzyką z efektami, a w najgorszych kwestiach 3–5 dB): `python3 -I docos/lektor_nad_muzyka.py
+  output/<film>` mierzy w chwilach mowy (okna 0,4 s, ważenie podobne do K, głośności ścieżek z `zloz.py`, tak jak gra
+  Studio i render). Próg: mediana ≥ 16 dB, 10. centyl ≥ 10 dB; liczy go też `scripts/kontrola_filmu.py`. Za cicho → niżej
+  muzyka i mocniejsze ściszenie pod kwestią, nie głośniejszy lektor (kwestie mają już −16 LUFS z obróbki, a ogranicznik
+  0,95 zgniótłby szczyty). Każdy generator dźwięku filmu ścisza pod lektorem (zasada 5) — film o NVIDII przed 16.12 nie
+  ściszał wcale.
 - Brak próbki głosu to cisza z ostrzeżeniem, nie szum.
 - Przegląd dźwięku liczy każdą klatkę co 0,08 s — klatka, która się wywraca, wychodzi tu wcześniej niż w Studio.
