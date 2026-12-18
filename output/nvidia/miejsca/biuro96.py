@@ -81,15 +81,6 @@ def tasma(linie, dl=120, seed=649):
     return KL.warstwa(im, rys)
 
 
-@KL.klocek
-def reka_ksiegowego(seed=651):
-    """Ręka księgowego wchodząca w kadr z prawej (arkusz 240 × 54): rękaw marynarki, mankiet, dłoń na rączce korby."""
-    w, h = 240, 54
-    parts = [(KL.R(60, 6, w, h - 6), (70, 74, 86), dict(edge=2, shade=0.2)), (KL.R(44, 8, 66, h - 8), (240, 236, 226), dict(edge=1)),
-             (KL.E(28, h / 2, 26, 18), SKORA, dict(edge=2))]
-    return KL.sklej(w, h, parts, seed)
-
-
 def scena(st, w, t, emulator=True, zegar_y=ZEGAR_Y_NISKO, prototyp=True, schemat_pod=False, monitory=(2,)):
     """Biuro: okno, boksy, tablica procesu, zegar, szafa emulatora, trzy biurka z krzesłami (monitory — biurka
     z monitorem: w kadrze i nie przed twarzą)."""
@@ -179,8 +170,10 @@ def s_ikos_wyscig(st, w, t, T):
 
 
 def s_riva_przychod(st, w, t, T):
-    """D: sumator na biurku, ręka księgowego od pierwszej klatki ciągnie korbę (kamera idzie w górę za taśmą); na „five million” taśma pokazuje $5M; na „eighty seven” korba
-    kręci się szybko, taśma wystrzeliwuje długim zwojem z $87M, zielone iskry."""
+    """D: sumator na biurku; pracownik (inzynier1 — ten sam, który w riva_zegar sięga po zegar) stoi za biurkiem i od pierwszej
+    klatki ciąga dźwignię sumatora (kamera idzie w górę za taśmą); na „five million” taśma pokazuje $5M; na „eighty seven”
+    szarpie dźwignię raz za razem, taśma wystrzeliwuje długim zwojem z $87M, zielone iskry, pracownik zdziwiony i uradowany.
+    Reżyser 18.12.2026: „co to za ręka z nikąd” — wcześniej korbę kręcił sam rękaw z dłonią, bez postaci."""
     t_five, t_87 = sl("riva_przychod", "five"), sl("riva_przychod", "eighty")
     u_b = 1
     scena(st, w, t, prototyp=False, schemat_pod=True)  # od ikos_wyscig: PROTOTYPE zerwany, schemat pod FACTORY
@@ -189,19 +182,23 @@ def s_riva_przychod(st, w, t, T):
     A.kadr(st, t, T, "D", na=(sx + 40, sy - 70), do=(sx + 30, sy - 110), ruch_="panorama", od=t_87 - 0.2, przez=1.2, seed=73,
            wstrzas=[(t_87 + 0.05, 3)], wejscie=(0, 40, 0.9))
     g = W.na_meblu(st, t, "sumator", sumator(), f"biurko {u_b}", 0.42, 70)
-    # korba: jedno pociągnięcie co jakiś czas, na „eighty” szybkie obroty
+    # dźwignia z prawej strony obudowy, wychylona zawsze w prawo (−55°…+45°): dłoń pracownika stojącego za biurkiem
+    # nie wchodzi za obudowę sumatora; jedno pociągnięcie co jakiś czas, na „eighty” szarpie raz za razem
     if t < t_87:
-        obr = 0.4 * (A.okno(t, -0.1, 0.4) + A.okno(t, 1.2, 1.7) + A.okno(t, t_five - 0.4, t_five + 0.1))
+        ciag = max(A.puls(t, -0.1, 0.2, 0.05, 0.3), A.puls(t, 1.2, 0.2, 0.05, 0.3), A.puls(t, t_five - 0.45, 0.2, 0.05, 0.3))
     else:
-        obr = 1.2 + 6 * (t - t_87)
+        ciag = 0.5 - 0.5 * math.cos(2 * math.pi * 3.2 * (t - t_87))
     oś = g(180 - 26, 76)
-    a = obr * 2 * math.pi
-    r = 26
+    a = math.radians(-55 + 100 * ciag)
+    r = 30
     kon = (oś[0] + r * math.cos(a), oś[1] + r * math.sin(a))
     p_s = u.obiekty[f"biurko {u_b}"]["p"] + 0.004
     st.line([oś, kon], p_s, width=4, color=(80, 80, 86), alpha=1.0)
-    st.put(KL.spr("ręka księgowego", reka_ksiegowego()), kon[0] - 8, kon[1], p_s + 0.001, h=36, anchor=(28 / 240, 0.5), shadow=(3, 4, 5, 0.4),
-           rot=-8 * math.sin(a))
+    st.put(KL.spr("gałka dźwigni", KL.sklej(14, 14, [(KL.E(7, 7, 6, 6), (40, 40, 44), dict(edge=1))], 655)), kon[0], kon[1], p_s + 0.0005,
+           h=9, anchor=(0.5, 0.5), shadow=None)
+    K.lalka(st, t, "inzynier1", "inzynier1", oś[0] + 64, flip=-1, przod=lambda szk: (kon[0] + 3, kon[1]), tyl=8,
+            lean=-3 * ciag, kiwa=4 * A.puls(t, t_87 + 0.7, 0.15, 0.3, 0.3),
+            mina=[(0.0, "neutral"), (t_87, "zdziwienie"), (t_87 + 0.8, "radosc")])
     # taśma z rolki w górę
     linie = ["$1.2M", "$2.6M", "$3.9M"]
     if t >= t_five:

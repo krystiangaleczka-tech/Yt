@@ -2,7 +2,7 @@
 
 Zapis ciągłości: `docs/filmy/nvidia/ujecia/dane.py` → `CIAGLOSC_UJEC`; kontrola: `output/nvidia/kontrola_ciaglosci.py`.
 
-Błędów: 0.
+Błędów: 1.
 
 ## 1. kurtyna — skok: kurtyna rozsuwa się na halę centrum danych 2024
 
@@ -74,7 +74,7 @@ Błędów: 0.
 
 - wejście: ten sam stół i tablica korkowa; Priem i Malachowsky przypinają kwadraty
 - wyjście: kula z kwadratów na tablicy
-- OK
+- **cięcie:** „priem” przeskakuje na cięciu o +75 px sceny
 
 ## 13. nv1_mlot — ciąg
 

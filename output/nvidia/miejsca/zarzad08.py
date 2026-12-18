@@ -159,9 +159,10 @@ def s_wallstreet_bunt(st, w, t, T):
         t0, t1 = wej[nm]
         ch = A.chod(t, (t0, -90), (t1, x))
         if nm == "analityk1":
-            pa = A.wskazuje(t, t_mp - 0.15, t_wa + 0.5, kat=96)
-            if t >= t_wa + 0.5:  # na „gone” macha dłonią: precz
-                pa = 30 + 50 * A.puls(t, t_go - 0.1, 0.15, 0.2, 0.3)
+            # palec opada, zanim kamera najedzie na Jensena: w najeździe analityk jest za kadrem, a jego wyciągnięta
+            # ręka wchodziła z lewej krawędzi bez właściciela (przegląd 18.12.2026, Wytyczne 1.41); machnięcie „precz”
+            # na „gone” wypadało w tym samym najeździe, więc odpada
+            pa = A.wskazuje(t, t_mp - 0.15, t_wa + 0.1, kat=96)
             K.lalka(st, t, nm, nm, flip=1, przod=pa, tyl=8, mowi=[(t_mp - 0.1, t_mp + 0.6)],
                     mina=[(0.0, "neutral"), (t_mp - 0.1, "zlosc")], **ch)
             continue
@@ -205,7 +206,8 @@ def s_samotny_cuda(st, w, t, T):
     # Jensen: kręci głową na „refused”, obraca się i idzie do tablicy, bierze marker z półki, dwa razy podkreśla
     fl = A.zwrot(t, t_re + 0.3, -1, 1)
     ch = A.chod(t, (t_re + 0.4, X_JEN), (t_cu, X_JEN_TAB))
-    ch["lean"] = ch.get("lean", 0.0) + 8 * A.gladko(A.okno(t, t_ev - 0.2, t_ev + 0.2)) * (1 - A.gladko(A.okno(t, t_ch + 0.95, t_ch + 1.4)))
+    # pochylenie 8 → 13: w najeździe na plan Jensena dłoń sięga o paralaksę dalej (kontrola układu 18.12.2026)
+    ch["lean"] = ch.get("lean", 0.0) + 12 * A.gladko(A.okno(t, t_ev - 0.2, t_ev + 0.2)) * (1 - A.gladko(A.okno(t, t_ch + 0.45, t_ch + 0.9)))
     pol = (TABLICA[0] + 40, TABLICA[3] + 4)  # półka tablicy z markerem
     t_mk = t_cu + 0.25  # bierze marker
     if t < t_ev - 0.15:
@@ -226,13 +228,26 @@ def s_samotny_cuda(st, w, t, T):
                 b = punkt_cuda(*PODKR[1][:2])
                 return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
             return punkt_cuda(du0 + (du1 - du0) * q, dv0 + (dv1 - dv0) * q)
-        if t > t_ch + 0.9:  # opuszcza rękę z markerem
-            pj = A.siega(pj, t, -2, -1.9, t_ch + 0.9, t_ch + 1.5, kat0=10, luk=0)
+        if t > t_ch + 0.4:  # opuszcza rękę z markerem zaraz po drugiej kresce (marker nie zasłania CUDA dłużej niż 1 s)
+            pj = A.siega(pj, t, -2, -1.9, t_ch + 0.4, t_ch + 0.95, kat0=10, luk=0)
     kr = 6 * math.sin((t - t_re) * 14) * A.okno(t, t_re - 0.05, t_re + 0.3) * (1 - A.okno(t, t_re + 0.3, t_re + 0.5))
+    # w najeździe na plan Jensena tablica (plan dekoracji) odjeżdża o paralaksę: dłoń z markerem przesunięta o tyle
+    # samo, żeby końcówka szła po kresce (zmierzone w kadrze 2,0×: ok. 33 px w lewo, 8 px w dół)
+    k_nj = (1.0 - (1.0 - A.okno(t, t_ev - 0.15, t_ev + 0.1)) ** 3) * (1.0 - A.gladko(A.okno(t, t_ch + 0.4, t_ch + 0.8)))  # po kreskach bez poprawki
+    if k_nj > 0 and callable(pj):
+        pj0 = pj
+
+        def pj(s, pj0=pj0, k=k_nj):
+            r = pj0(s)
+            return (r[0] + 33 * k, r[1] - 8 * k) if isinstance(r, tuple) else r
     jen = K.lalka(st, t, "jensen", "jensen", flip=fl, przod=pj, tyl=8, mina=[(0.0, "neutral"), (t_re, "zlosc"), (t_cu, "neutral")],
                   kiwa=kr - 3 * A.okno(t, t_ch + 0.6, t_ch + 1.2), **ch)
     # na „every single chip” szybki najazd na podkreślane CUDA, na „rage” kamera wraca (błysk za oknem)
-    W.najazd(st, t, t_ev - 0.15, punkt_cuda(70, 10), W.P_DEKO + 0.004, m=2.6, dl=0.25, t1=t_ra - 0.25, dl1=0.35)
+    # przegląd 18.12.2026: najazd na plan tablicy (2,6×) wypychał Jensena za lewą krawędź — kreska rysowała się sama,
+    # a potem z krawędzi wchodziła ręka z markerem bez właściciela (Wytyczne 1.41); najazd na plan Jensena, kadr
+    # między jego twarzą a napisem, tak że widać, kto podkreśla
+    if jen is not None:
+        W.najazd(st, t, t_ev - 0.15, punkt_cuda(-30, -20), jen["p"], m=2.0, dl=0.25, t1=t_ra - 0.25, dl1=0.35)
     if jen is not None and t >= t_mk:
         W.w_dloni(st, t, "zielony marker", marker_zielony(), jen, (0.5, 0.95), 52, rot=-20)
     elif t < t_mk:

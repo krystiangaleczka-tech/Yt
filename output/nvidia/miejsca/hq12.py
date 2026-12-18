@@ -79,7 +79,8 @@ def klucz(seed=411):
     return KL.warstwa(im, rys)
 
 
-def scena(st, w, t, regal_swieci=0.0):
+def scena(st, w, t, regal_swieci=0.0, biurko_przed=False):
+    """biurko_przed — biurko w rzędzie przed aktorami: Jensen stoi ZA nim (hak_pytanie)."""
     W.okno(st, SZKLO, KL.okno(320, 490, (70, 74, 80), szpr=(2, 1)), KL.widok(480, 720, "miasto", "noc", seed=21))
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "beton", (70, 72, 78), seed=17))
@@ -98,7 +99,7 @@ def scena(st, w, t, regal_swieci=0.0):
                 st.put(W.J.glow(), x, y - 14, W.P.wzgorza + 0.004, w=90, anchor=(0.5, 0.5), mode="add", alpha=0.45 * k,
                        shadow=None, tint=SZMARAGD)
     W.mebel(st, t, "biurko", "hq12_biurko", KL.biurko(460, 230, (30, 30, 34), styl="szuflady", blat=(44, 44, 50), uchwyt=(150, 150, 156)),
-            980, 190, rzad="lalki", glebia=-0.006)
+            980, 190, rzad="przod" if biurko_przed else "lalki", glebia=0.0 if biurko_przed else -0.006)
     W.na_meblu(st, t, "laptop", KL.laptop(200, 140, kolor=(60, 62, 70), ekran=(40, 120, 70)), "biurko", 0.55, 70)
     W.rampa(st)
 
@@ -136,12 +137,17 @@ def s_hak_pytanie(st, w, t, T):
     """Z: Jensen od pierwszej klatki unosi wydruk wyników (kamera idzie za kartką w górę); na „said no” zerka na pieczątkę
     NO; na „ready for AI” regał kart rozbłyska."""
     t_no, t_ready = sl("hak_pytanie", "said"), sl("hak_pytanie", "ready")
-    A.kadr(st, t, T, "PB", na=(880, 450), ruch_="przejazd", typ_do="Z", seed=17, wejscie=(-40, 110, 1.0))
-    scena(st, w, t, regal_swieci=max(0.0, t - t_ready))
+    A.kadr(st, t, T, "PB", na=(930, 450), ruch_="przejazd", typ_do="Z", seed=17, wejscie=(-40, 110, 1.0))
+    # reżyser 18.12.2026 („postacie za jakimiś rzeczami a nie przed”): Jensen stał PRZED biurkiem, a rzeczy z blatu (karta,
+    # kartka NO) leżały na wysokości jego piersi przed nim — wyglądał, jakby stał w biurku. Teraz biurko stoi przed nim.
+    scena(st, w, t, regal_swieci=max(0.0, t - t_ready), biurko_przed=True)
     _stol_pamiatek(st, t)
     zerka = A.puls(t, t_no, 0.25, 0.7, 0.3)
     unosi = A.ruch(A.okno(t, -0.15, 0.6), 0.0, 0.08)
-    szk = K.lalka(st, t, "jensen", "jensen", 862, flip=1, przod=12 + 46 * unosi - 20 * zerka, tyl=8, kiwa=9 * zerka - 6 * (1 - unosi),
+    # za prawą, wolną częścią blatu (karta, kartka NO i laptop stoją na lewo od niego), przodem do pieczątki, regał kart tuż za nim
+    # wydruk na wysokość oczu, ponad laptopem (laptop do y ≈ 448; bark ≈ (1080, 479)); na „said no” opuszcza go trochę i zerka
+    wyd = (1050 - 13 * unosi, 478 - 58 * unosi + 18 * zerka)
+    szk = K.lalka(st, t, "jensen", "jensen", 1095, flip=-1, przod=lambda szk, c=wyd: c, tyl=8, kiwa=9 * zerka - 6 * (1 - unosi),
                   mina=[(0.0, "neutral"), (t_ready + 0.1, "zdziwienie")])
     W.w_dloni(st, t, "wydruk", W.wydruk_wynikow(), szk, (0.3, 0.8), 92, rot=-4)
     W.swiatlo(st, w, t, extra=(0.94, 1.0, 1.0))

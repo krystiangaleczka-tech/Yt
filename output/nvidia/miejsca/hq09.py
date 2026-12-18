@@ -92,7 +92,15 @@ def scena(st, w, t, alarm=0.0):
     W.mebel(st, t, "biurko", "hq09_biurko", KL.biurko(460, 240, (128, 132, 138), styl="metal", blat=(150, 152, 156)), 600, 190,
             rzad="lalki", glebia=-0.006)
     W.na_meblu(st, t, "telefon", KL.telefon(styl="przyciski", kolor=(60, 60, 66)), "biurko", 0.12, 40)
-    W.na_meblu(st, t, "papiery", KL.papiery(), "biurko", 0.32, 34)
+    # papiery osadzone 1 px w blat: arkusz ma miękki dolny brzeg, który przy najeździe w odmowa_powod (×2,6) dawał
+    # 2 px szpary pod stosem (kontrola „stoi na”)
+    u = K.uk(st, t)
+    x, y = u.powierzchnia("biurko", "blat", 0.32)
+    a = W.ark("papiery", KL.papiery())
+    pp = u.obiekty["biurko"]["p"] + 0.002
+    u.rzecz("papiery", a, x, y + 1.0, pp, (a.srodek, a.dol), 34)
+    u.relacje.append(("papiery", "biurko", "na blat"))
+    u.na_powierzchni("papiery", (x, y, pp), "papiery stoi na: biurko")
     W.rampa(st)
 
 
@@ -156,7 +164,7 @@ def s_odmowa_powod(st, w, t, T):
     A.kadr(st, t, T, "PS", na=(600, 470), do=(690, 480), typ_do="Z", ruch_="przejazd", od=1.3, przez=1.4, seed=11,
            wstrzas=[(t_no, 6)], wejscie=(-60, -50, 0.9))
     scena(st, w, t, alarm=0.25 + 0.25 * math.sin(t * 6))
-    W.na_meblu(st, t, "księga strat", ksiega_strat(), "biurko", 0.5, 28)
+    W.na_meblu(st, t, "księga strat", ksiega_strat(), "biurko", 0.5, 40)  # 28 → 40: „-$” czytelne (reżyser 18.12.2026)
     W.na_meblu(st, t, "kasetka", kasetka(), "biurko", 0.24, 34)
     u = K.uk(st, t)
     kx, ky = u.powierzchnia("biurko", "blat", 0.24)
@@ -173,6 +181,10 @@ def s_odmowa_powod(st, w, t, T):
     k = A.okno(t, t_no + 0.08, t_no + 0.9)
     x = A.tor(k, (0.0, cel[0]), (1.0, -260))
     y = cel[1] - 200 * math.sin(math.pi * k * 0.6)
-    W.rzecz(st, t, "koperta", W.koperta(stempel=t >= t_no), x, y, 58, W.P_LALKI - 0.004 + 0.05 * k, anchor=(0.5, 1.0),
+    W.rzecz(st, t, "koperta", W.koperta(stempel=t >= t_no), x, y, 70, W.P_LALKI - 0.004 + 0.05 * k, anchor=(0.5, 1.0),
             rot=-30 * k, sy=0.78 + 0.22 * A.gladko(min(1, k * 3)))
+    # reżyser 18.12.2026 „napisy mało czytelne”: koperta 58 → 70 i szybki najazd na nią tuż przed „no” — FREE GPU? i czerwone
+    # NO czytelne na telefonie (Wytyczne 1.39: puenta ma najazd)
+    # najazd na planie biurka (nie lalek): rzeczy na blacie nie rozjeżdżają się z blatem przy powiększeniu
+    W.najazd(st, t, t_no - 0.45, (cel[0], cel[1] - 40), u.obiekty["biurko"]["p"], m=2.6, dl=0.3)
     W.swiatlo(st, w, t, extra=(1.0, 0.97, 0.96))

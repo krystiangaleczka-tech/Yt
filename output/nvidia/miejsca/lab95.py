@@ -216,7 +216,9 @@ def malachowsky(st, t, x=X_MAL, **kw):
 
 def s_nv1_porty(st, w, t, T):
     """D, przejazd wzdłuż karty NV1 od pierwszej klatki: zawieszka SUNNYVALE, 1995; na „bolted” Priem wpina dwa pady w gniazda śledzia,
-    na „ports” diody karty mrugają; Priem kiwa głową i wraca do tablicy."""
+    na „ports” diody karty mrugają; Priem kiwa głową i unosi pięść nad padami („jest!”). Stoi za stołem do końca ujęcia:
+    wychodząc zza jego końca do tablicy był przecięty krawędzią stołu, a dłoń wystawała zza rogu blatu (reżyser 18.12.2026:
+    „postacie za jakimiś rzeczami a nie przed”)."""
     t_bolt, t_ports = sl("nv1_porty", "bolted"), sl("nv1_porty", "ports")
     A.kadr(st, t, T, "D", na=(450, 488), do=(610, 474), ruch_="panorama", od=0.0, przez=3.4, seed=51, wejscie=(-45, 0, 0.9))
     geo = scena(st, w, t, kula(brak=(BRAK,)))
@@ -251,13 +253,14 @@ def s_nv1_porty(st, w, t, T):
         q = A.gladko(A.okno(t, plan[0][1], plan[1][0] + 0.25))
         a, b = (porty[0][0] + 6, porty[0][1]), lezy[1]
         przod = lambda szk, q=q: (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
-    else:
-        przod = A.siega((porty[1][0] + 6, porty[1][1]), t, t_wraca - 1.0, t_wraca - 0.99, t_wraca, t_wraca + 0.35, kat0=14)
-    t_idzie = T - 1.5
-    ch = A.chod(t, (t_idzie, X_PRIEM_STOL), (T - 0.2, X_PRIEM_TABL), krok=7, pochyl=3)
-    if t < t_idzie:
-        ch = dict(x=X_PRIEM_STOL, hop=0.0, lean=-4 * A.puls(t, t_bolt - 0.6, 0.3, 1.2, 0.4))
-    fl = A.zwrot(t, t_idzie - 0.25, -1, 1, 0.25)
+    else:  # od gniazda 2 pięść w górę („jest!”) nad padami, z wyrzutem na „ports”: dłoń i ramię widać nad stołem
+        # (dłoń odłożona na blat chowała się za padem, a samo ramię za stołem — „ręka znikąd”, reżyser 18.12.2026)
+        q = A.gladko(A.okno(t, t_wraca, t_wraca + 0.35))
+        wyrzut = 12 * A.puls(t, t_ports + 0.15, 0.12, 0.1, 0.25)
+        a, b = (porty[1][0] + 6, porty[1][1]), (X_PRIEM_STOL - 43, 448 - wyrzut)  # bark ≈ (720, 479), pady do y ≈ 500
+        przod = lambda szk, q=q, b=b: (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
+    ch = dict(x=X_PRIEM_STOL, hop=0.0, lean=-4 * A.puls(t, t_bolt - 0.6, 0.3, 1.2, 0.4))
+    fl = -1
     szk = K.lalka(st, t, "priem", "priem", flip=fl, przod=przod, tyl=10, kiwa=6 * A.puls(t, t_ports + 0.3, 0.12, 0.1, 0.2),
                   mina=[(0.0, "neutral"), (t_ports + 0.2, "radosc")], **ch)
     for k in range(2):  # Malachowsky stoi przy tablicy poza kadrem: pojawia się na cięciu (WEJSCIA_NA_CIECIU)

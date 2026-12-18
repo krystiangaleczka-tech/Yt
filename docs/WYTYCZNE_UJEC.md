@@ -769,6 +769,10 @@ albo ostatnią literę („SA” zamiast „USA”).
 - Znak na napisie (skreślenie, podkreślenie, stempel) rysuje się w arkuszu rzeczy albo na jej planie, nie na planie
   „przód”: przy ruchu kamery paralaksa przesuwała kreskę przez „NV2” na górę liter i napis czytał się jak odwrócony (ocena
   próbek 17.12, `sega.kontrakt(skreslony=…)`).
+- Rzecz z napisem, która leci albo spada (kartka, banknot z nominałem, tabliczka), obraca się w locie najwyżej o ±90°.
+  Kartka ×250 zdmuchnięta przez prasę obracała się o 426° i w połowie lotu pokazywała „×250” do góry nogami — reżyser
+  18.12.2026: „na dole napis odbicie lustrzane” (`lab16.s_dgx_budowa`, teraz obrót do 61°). Wirowanie zostaje dla rzeczy
+  bez napisu.
 
 ### 1.35 Ujęcie płynie: akcja od pierwszej klatki, a ciągłość jest zapisana i sprawdzona
 Reżyser 4.12.2026 („Joulupukki”, po obejrzeniu całego filmu): „prawie w każdym ujęciu na początku się mało dzieje i im
@@ -856,6 +860,13 @@ Liczby poniżej są wartościami startowymi; przy wdrożeniu sprawdza się je na
   (`im.info["napisy"]`, `wspolne.zegar30`) — bez tego kontrola go nie widziała, a Jensen zasłaniał „30 DAYS” głową
   i dłonią przez 3 s (ocena próbek 17.12). Przy nowej dekoracji z napisem sprawdź w raporcie układu, że ma swój wiersz
   „napis cały i odsłonięty”.
+- **Napis ma rozmiar na telefon** (reżyser 18.12.2026, NVIDIA 31, 44, 52: „rozmazane teksty”, „napisy mało czytelne”):
+  litery w kadrze 1280 × 720 mają co najmniej 12 px wysokości w chwili, gdy widz ma je przeczytać. Stos kart
+  w stanford_haki miał jeden napis GEFORCE o literach ok. 7 px — teraz każda karta ma własny napis na gładkim polu.
+  Mały napis na rekwizycie (koperta FREE GPU?, księga „-$”) dostaje większy arkusz i szybki najazd przed swoim słowem
+  (1.39). Wzór, który ma się czytać jako piksele albo kratka, rysuje się gładkimi polami z krawędzią, nie fakturą papieru
+  (z fakturą maska PIXELS wyglądała jak rozmazane plamy). Napis, który w danym kadrze zawsze wychodzi za krawędź
+  (tabliczka „50 T” na belce prasy w detalu), usuwa się z arkusza albo przenosi — nie zostaje jako ucięta plama.
 
 ### 1.37 Lalka żyje w bezruchu: oddech, miny, przejścia z przyspieszeniem
 
@@ -911,6 +922,33 @@ dynamicznych zbliżeń i szybszych najazdów”; „Gdy Don Valentine krzyczy I'
   i jej kolor, zarost, kolor i krój ubrania, wzrost.
 - Kontrola: lista lalek w ujęciach (`grep "K.lalka"` w miejscach filmu) — jedna osoba nie ma dwóch kluczy.
 
+### 1.41 Dłoń ma właściciela w kadrze, a postać stoi wyraźnie przed meblem albo za nim
+
+**Reżyser 18.12.2026 (NVIDIA):** „trzeba poprawić ujęcie 22, bo co to za ręka znikąd tam jest? Tak samo prześledź
+początkowe 12 ujęć, bo tam też są jakieś dziwne rzeczy, np. postacie za jakimiś rzeczami, a nie przed”.
+
+- **Żadnej samej dłoni.** Dłoń i rękaw w kadrze należą do lalki, którą w tym kadrze widać (co najmniej głowę i bark).
+  Detal „dłoń księgowego kręci korbą” był osobnym wycinkiem rękawa z dłonią i wyglądał jak ręka znikąd
+  (riva_przychod). Zamiast tego cała lalka stoi za meblem i sięga do rzeczy (`K.lalka(…, przod=cel)`); w detalu kamera
+  bierze kadr tak, żeby jej głowa się mieściła.
+- **Najazd nie zostawia samej dłoni.** Gest postaci, która wypadnie z kadru przy najeździe, kończy się przed najazdem
+  (valentine_grozba: palec Valentine'a opada, zanim kamera najedzie na Jensena; wallstreet_bunt: wskazujący analityk
+  opuszcza rękę przed najazdem na Jensena). Najazd na plan dekoracji (`W.najazd(…, W.P_DEKO…)`) wypycha lalki
+  z przodu o paralaksę: Jensen podkreślający CUDA wyleciał za lewą krawędź, kreska rysowała się sama, a potem wchodziła
+  ręka z markerem bez właściciela (samotny_cuda). Kiedy postać coś rysuje albo wskazuje na dekoracji, najazd idzie na
+  plan tej postaci (`jen["p"]`), a jej dłoń dostaje poprawkę o przesunięcie paralaksy, żeby końcówka szła po kresce.
+- **Za meblem albo przed meblem, nigdy pomiędzy.** Kto stoi za biurkiem, ten jest za nim cały: biurko w rzędzie
+  „przód” zasłania go od pasa, a rzeczy z blatu nie leżą mu na piersi. Kto stoi przed biurkiem, zasłania je. Biurko
+  w tym samym rzędzie co lalka rysowało laptopa i kartę na torsie Jensena (hak_pytanie). Rzecz, którą postać pokazuje
+  zza biurka, unosi ponad to, co stoi na blacie (wydruk na wysokość oczu, nie za laptopem).
+- **Kto stoi za stołem, nie wychodzi za jego koniec**, bo koniec blatu przecina go jak kurtyna (nv1_porty: inżynier
+  wychodził do tablicy i był ucięty przez stół). Dłoń położona na blacie obok wyższej rzeczy wystaje zza niej bez ręki —
+  dłoń postaci zza mebla zostaje nad rzeczami na blacie (pięść w górę zamiast dłoni przy padzie). Rzecz przesuwana po
+  blacie do postaci za stołem zatrzymuje się przed nią, a jej dłoń leży na brzegu rzeczy (czek w valentine_grozba).
+- **Kontrola:** w arkuszu kontrolnym każdego ujęcia z meblem sprawdź w każdej klatce: czyja jest każda dłoń, kto stoi
+  w którym rzędzie, czy coś z blatu leży komuś na torsie. Na twarz i dłoń postaci, o której jest ujęcie, kontrola układu
+  `u.widac(…, 0.95)`.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -942,6 +980,10 @@ Zanim ujęcie trafi do Studio do oceny:
    - **Dźwięk**: przy opisie ujęcia przejdź listę `efekty.ZDARZENIA` — każde zdarzenie z osi czasu (0.4) ma swój
      dźwięk w tej samej sekundzie; wysuwanie lalek, opadanie płacht i gesty też.
    - **Wydarzenie się kończy**: na ostatniej klatce wzrost, przemarsz albo upadek jest skończony i stoi chwilę (1.18).
+   - **Dłonie i meble** (1.41): przy każdej dłoni w kadrze wskaż lalkę, do której należy — sama dłoń albo rękaw bez
+     głowy i barku w tym kadrze to błąd, także w klatce pełnego najazdu; przy każdym meblu zapisz, kto stoi za nim, a kto
+     przed nim — nic z blatu nie leży na torsie, nikt zza stołu nie wychodzi za jego koniec (reżyser 18.12.2026: „co to
+     za ręka znikąd”, „postacie za jakimiś rzeczami, a nie przed”).
    - **Pary cięć**: dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
      dnia, kto gdzie jest, kto co trzyma, co leży), i czy n+1 to kontynuuje. Gdzie wynikanie się rwie, wolno dodać krótkie
      ujęcie-pomost (reżyser 21.11, „Bonnie and Clyde”: „zobacz każde ujęcie n i sprawdź, czy n+1 i n−1 jest spójne w miarę
@@ -1333,6 +1375,7 @@ i błędy znalezione w kontroli.
 | NVIDIA po nowych czasach lektora (14.12, kontrola wykonawcy) | po J-cut i krótszych pauzach akcje zaplanowane na stare czasy nie zdążały: dźwignia poza zasięgiem ręki w chwili chwytu (ikos_sejf), maska przykładana, zanim Buck doszedł (stanford_haki), Jensen zasłaniał COMPANY 1 s (email_ai), Jensen nie zdążył usiąść przed cięciem (tatuaz_100) | po zmianie czasów lektora pełna kontrola układu i ciągłości całego filmu, nie tylko zmienionych kwestii; akcja skrócona albo cięcie z elipsą zapisane w rozpisce |
 | NVIDIA, ocena czterech próbek na telefon (16.12, reżyser wkleił ocenę Gemini) | „rozsypane czcionki (□□□)” w całym filmie (brak fontu w sparse checkout, cichy zapasowy font); kamera statyczna w puentach, nieczytelny monitor Hintona, gazeta Muska i tabliczka Denny's, zawieszki zasłaniały cel; Jensen bez reakcji na groźbę; szef Segi dwiema różnymi lalkami; Alex i Ilya jak klony; prasa H100 powtarzała gag DGX-1; reżyser: napis „I'LL K*** YOU” i piknięcie w lektorze | brak fontu = błąd (Podręcznik → Dziennik poprawek 14); 1.39 (najazd, mina, nic nie zasłania celu, tekst ekranu ≤ 2 linie); 1.40 (jedna osoba = jedna lalka, różne sylwetki); żaden gag dwa razy; `cenzura.py` |
 | NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
+| NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

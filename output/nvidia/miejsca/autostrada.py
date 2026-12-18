@@ -298,9 +298,14 @@ def s_alex_cuda(st, w, t, T):
         st.put(KL.spr("tabliczka KILL CUDA! przy budce", zw), x0, y0, W.P_LALKI - 0.01, h=128, anchor=(0.5, 1.0),
                rot=-8 + 5 * drz * math.sin(t * 23), shadow=(3, 5, 5, 0.4))
     else:
+        # koziołkuje w podmuchu; kiedy napis szedłby do góry nogami, widać tył planszy (bez napisu) — przegląd 18.12.2026:
+        # w 2,0 s „¡ADUC LLIK” odwrócone (Wytyczne 1.34: napis w locie nigdy nie stoi na głowie)
         q = A.okno(t, t_ha, t_ha + 0.9)
-        st.put(KL.spr("tabliczka KILL CUDA! przy budce", zw), x0 + 520 * q, y0 - 60 - 380 * q + 120 * q * q, W.P_LALKI - 0.01, h=128,
-               anchor=(0.5, 0.5), rot=-8 + 600 * q, shadow=(3, 8, 6, 0.3))
+        rot = -8 + 600 * q
+        tyl = 90 < rot % 360 < 270
+        zw_l = sys_zarzad().tabliczka_kill(tyl=True) if tyl else zw
+        st.put(KL.spr("tabliczka KILL CUDA! przy budce" + (" (tył)" if tyl else ""), zw_l), x0 + 520 * q,
+               y0 - 60 - 380 * q + 120 * q * q, W.P_LALKI - 0.01, h=128, anchor=(0.5, 0.5), rot=rot, shadow=(3, 8, 6, 0.3))
     W.swiatlo(st, w, t, dim=0.92, extra=(0.92, 1.0, 1.06))
 
 

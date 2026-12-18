@@ -62,12 +62,11 @@ def kolumna(seed=2109):
 
 @KL.klocek
 def belka(seed=2111):
-    """Belka prasy z siłownikiem (arkusz 320 × 70)."""
+    """Belka prasy z siłownikiem (arkusz 320 × 70). Bez tabliczki „50 T”: w detalu dgx_budowa belka wychodzi za górną
+    krawędź kadru i tabliczka była uciętym, rozmazanym napisem (reżyser 18.12.2026: „rozmazane teksty”)."""
     w, h = 320, 70
-    parts = [(KL.R(0, 0, w, 34), KL.sh(STAL, 0.8), dict(edge=2, shade=0.2)), (KL.R(w / 2 - 40, 30, w / 2 + 40, h), (200, 60, 50), dict(edge=2)),
-             (KL.R(16, 10, 70, 24), (240, 200, 60), dict(edge=1))]
-    im = KL.sklej(w, h, parts, seed)
-    return KL.warstwa(im, lambda d: KL.napis(d, (43, 17), "50 T", 11, (30, 30, 34), waga=900))
+    parts = [(KL.R(0, 0, w, 34), KL.sh(STAL, 0.8), dict(edge=2, shade=0.2)), (KL.R(w / 2 - 40, 30, w / 2 + 40, h), (200, 60, 50), dict(edge=2))]
+    return KL.sklej(w, h, parts, seed)
 
 
 @KL.klocek
@@ -145,7 +144,8 @@ def s_dgx_budowa(st, w, t, T):
     if t_in + 0.2 <= t < t_in + 1.4:  # kartka ×250 zdmuchnięta ciśnieniem: odlatuje w lewo
         q = A.okno(t, t_in + 0.2, t_in + 1.4)
         st.put(KL.spr("kartka ×250", kartka_250()), STOL_X - 150 - 260 * q, BLAT_Y - 60 - 120 * q + 160 * q * q,
-               W.U.RZEDY_WNETRZA["przy_scianie"] + 0.006, h=46, anchor=(0.5, 0.5), rot=-6 - 420 * q, shadow=(2, 5, 4, 0.3))
+               W.U.RZEDY_WNETRZA["przy_scianie"] + 0.006, h=46, anchor=(0.5, 0.5), rot=-6 - 55 * q, shadow=(2, 5, 4, 0.3))
+        # obrót do 61°, nie 426°: obrócona o ~180° kartka pokazywała „×250” do góry nogami, jak w lustrze (reżyser 18.12.2026)
     if t_dgx <= t < t_dgx + 0.8:  # złoty błysk skrzyni
         k = 1 - A.okno(t, t_dgx, t_dgx + 0.8)
         st.put(W.J.glow(), STOL_X, BLAT_Y - DGX_H / 2, W.P_LALKI, w=560, anchor=(0.5, 0.5), mode="add", alpha=0.7 * k, shadow=None,

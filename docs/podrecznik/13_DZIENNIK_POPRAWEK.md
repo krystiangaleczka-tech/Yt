@@ -246,6 +246,30 @@ początku próbki.
 | Cz. 3 0:00 (alex_zakup): „Krizhevsky” zjedzone na początku kwestii (Whisper: „Chris Husky”), w cz. 2 1:55 „Alex Krizhevsky” brzmi dobrze | Tekst mówiony `lektor_aktorskie.json`: „Alex Krizhevsky bolted…” — nazwisko w tym samym otoczeniu co w hinton_studenci; tekst rozpiski bez zmian. Do nagrania na nowo | Trudne nazwisko nie otwiera kwestii: przed nim imię albo krótkie słowo |
 | Cz. 4 0:47–0:48 (kolejka_h100): „GPUs were harder to get than drugs” zlane i przyspieszone (Whisper: same słowa w 0,9 s) | Tekst mówiony: „…Elon Musk joked: GPUs were harder to get — than drugs.” — pauza przed cytatem i przed puentą. Do nagrania na nowo | Puenta na końcu kwestii ma pauzę przed sobą w tekście mówionym |
 
+## 18.12.2026 — NVIDIA: ręka znikąd, postacie za meblami i rozmazane napisy
+
+Reżyser na czacie: „trzeba poprawić ujęcie 22, bo co to za ręka znikąd tam jest? Tak samo prześledź początkowe 12 ujęć,
+bo tam też są jakieś dziwne rzeczy, np. postacie za jakimiś rzeczami, a nie przed”. Do tego trzy uwagi w ujęciach
+w Studio z 18.12, 17:36 (ujęcia 31, 44, 52). Numery = kolejność ujęć w Studio.
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| 22 riva_przychod: osobny wycinek rękawa z dłonią kręcił korbą sumatora, nie było widać, czyja to ręka | Za biurkiem stoi pracownik (`inzynier1`, ten sam, który w 23 sięga do zegara) i ciągnie boczną dźwignię sumatora całą lalką | 1.41: dłoń należy do lalki widocznej w kadrze |
+| 6 hak_pytanie: biurko w rzędzie lalek, Jensen przed nim z laptopem i kartą na piersi; wydruk chował się za laptopem | Biurko w rzędzie „przód”, Jensen stoi za nim po prawej, przed regałem; wydruk uniesiony na wysokość oczu, ponad laptopa | 1.41: za meblem albo przed nim, rzeczy z blatu nie leżą na torsie |
+| 10 valentine_grozba: czek przesuwany po blacie wjeżdżał na Jensena i zasłaniał mu dłoń; przy najeździe na twarz w kadrze zostawała sama dłoń Valentine'a | Czek zatrzymuje się przed Jensenem, dłoń Jensena leży na jego brzegu; palec Valentine'a opada przed najazdem | 1.41: rzecz przesuwana do postaci zatrzymuje się przed nią; najazd nie zostawia samej dłoni |
+| 11 nv1_porty: inżynier wychodził za koniec stołu (stół ciął go jak kurtyna), a jego dłoń wystawała zza pada bez ręki | Zostaje za stołem; po wpięciu padów wyrzuca pięść w górę nad padami | 1.41: kto stoi za stołem, nie wychodzi za jego koniec; dłoń nad rzeczami na blacie |
+| 31 stanford_haki: „napisy … rozmazane … nie wiadomo, że to są jakieś hełmy pikselowe” — stos kart miał jeden napis GEFORCE o literach ok. 7 px, maska PIXELS z fakturą papieru wyglądała jak plamy | Każda karta ma własny napis GEFORCE (15 px na arkuszu) na gładkim polu; kwadraty maski gładkie, z krawędzią | 1.36: napis ≥ 12 px w kadrze, wzór z gładkich pól |
+| 44 odmowa_powod: „napisy mało czytelne” — koperta FREE GPU? i księga „-$” za małe w planie średnim | Księga 28 → 40, koperta 58 → 70, szybki najazd na kopertę 0,45 s przed „no” | 1.36 i 1.39: mały napis na rekwizycie dostaje najazd przed swoim słowem |
+| 52 dgx_budowa: „rozmazane teksty i na dole napis odbicie lustrzane” — tabliczka „50 T” na belce prasy zawsze ucięta górną krawędzią; kartka ×250 obracała się w locie o 426° i pokazywała napis do góry nogami | Tabliczka „50 T” usunięta z arkusza belki; kartka obraca się w locie tylko do 61° | 1.34: lecący napis obraca się najwyżej o ±90°; 1.36: napis zawsze za krawędzią usunąć |
+| 40 wallstreet_bunt (przegląd całego filmu, 18.12 wieczorem): w najeździe na Jensena z lewej krawędzi wchodziła wyciągnięta ręka analityka bez właściciela | Analityk opuszcza palec przed najazdem, machnięcie „precz” na „gone” odpada | 1.41: najazd nie zostawia samej dłoni |
+| 41 samotny_cuda (przegląd): najazd 2,6× na plan tablicy wypchnął Jensena za kadr — kreska CUDA rysowała się sama, potem z krawędzi wchodziła ręka z markerem | Najazd 2,0× na plan Jensena, kadr między twarzą a napisem; dłoń przesunięta o paralaksę, marker idzie po kresce | 1.41: postać rysująca na dekoracji zostaje w najeździe |
+| 48 alex_cuda (przegląd): porwana tabliczka KILL CUDA! koziołkowała o 600° i pokazywała napis do góry nogami | Kiedy napis szedłby na głowę, widać tył planszy (bez napisu) | 1.34: napis w locie nigdy nie stoi na głowie |
+
+Przegląd ujęć 1–12 klatka po klatce: 1–5, 7, 9 i 12 bez usterek. Wieczorem przegląd wszystkich 68 ujęć (8 klatek na
+ujęcie): poza 40, 41 i 48 bez usterek; 25 (Irimajiri odchodzi wzdłuż okna za oparciem krzesła) i 56 (Jensen siada
+w fotelu, przez chwilę ramię za oparciem) obejrzane z bliska i zostawione. Ujęcie 8 (dennys_trojka) zaczyna się od czarnej klatki
+(rozjaśnienie po ciemnym końcu 7) — zostawione jako przejście, do decyzji reżysera.
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie
@@ -278,6 +302,8 @@ początku próbki.
     zbliżenia co najmniej 20 %; ekran = lektor; sceny poważne bez gagów i akcentów muzycznych (Oryginalność; Rytm).
 14. Napisy w kadrze: font istnieje (brak = błąd, nie zapasowy font), arkusz kontrolny ujęć z napisami po każdej zmianie
     checkoutu; tekst na ekranie najwyżej 2 linie i z najazdem (NVIDIA 16.12: □□□ w całym filmie).
+15. Każda dłoń w kadrze ma swoją lalkę w tym kadrze; kto stoi za meblem, jest za nim cały (nic z blatu na torsie, nie
+    wychodzi za koniec stołu); lecący napis nie obraca się dalej niż o ±90°; litery napisu ≥ 12 px w kadrze (NVIDIA 18.12).
 15. Puenty: szybki najazd na twarz albo szczegół, mina na słowie, 1 s ciszy w muzyce przed puentą, finał narasta, koniec
     ostrym cięciem z dźwiękiem; prawdziwa osoba = jedna lalka, postacie razem różne sylwetką, żaden gag dwa razy
     (Wytyczne 1.39–1.40).

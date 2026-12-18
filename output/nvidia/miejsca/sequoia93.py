@@ -16,7 +16,8 @@ ZIELEN, MAHON, MOSIADZ = (50, 98, 74), (122, 62, 40), (204, 170, 92)
 BIURKO_X, BIURKO_H = 820, 150
 SIEDZISKO_Y = 588  # siedzisko fotela Valentine'a (biodra schowane za biurkiem)
 X_VAL, X_JEN = 890, 555
-FU_TEL, FU_CZEK0, FU_CZEK1 = 0.74, 0.56, 0.1
+FU_TEL, FU_CZEK0, FU_CZEK1 = 0.74, 0.56, 0.2  # czek staje przed Jensenem (0.1: zachodził na niego i chował jego dłoń —
+#                                               reżyser 18.12.2026 „postacie za jakimiś rzeczami a nie przed”)
 H_TEL, H_CZEK = 40, 38
 # kartki biznesplanu: gdzie lądują na podłodze (x, y, obrót) — za rampą, z lewej strony biurka
 LADUJA = ((352, 648, -14), (418, 664, 9), (470, 640, -5), (520, 668, 16), (566, 652, -10), (392, 628, 22), (446, 672, -20),
@@ -236,11 +237,12 @@ def s_valentine_grozba(st, w, t, T):
     if t < t_warn - 0.15:
         przod_v = A.siega(cel_v, t, -0.1, t_dot, t_pusc, t_pusc + 0.35, kat0=10)
     else:
-        przod_v = A.wskazuje(t, t_warn - 0.15, None, kat=112, kat0=10, drgnie=True)
+        # palec opada tuż przed najazdem na Jensena: w zbliżeniu przy krawędzi kadru zostawała sama dłoń (reżyser 18.12.2026)
+        przod_v = A.wskazuje(t, t_warn - 0.15, t_kill - 0.45, kat=112, kat0=10, drgnie=True)
     valentine(st, t, przod=przod_v, lean=-6 * A.puls(t, t_back, 0.3, 0.5, 0.3) - 7 * A.okno(t, t_warn, t_warn + 0.3),
               kiwa=-4 * A.okno(t, t_warn, t_warn + 0.3),
               mina=[(0.0, "zlosc"), (0.35, "neutral"), (t_warn, "zlosc")], mowi=[(t_lose, T - 0.2)])
-    cel_j = lambda szk: (cx - 22, by - H_CZEK * 0.55)
+    cel_j = lambda szk: (cx - 46, by - H_CZEK * 0.55)  # lewy brzeg czeku (połowa szerokości ≈ 43): dłoń na czeku, nie za nim
     gulp = A.puls(t, t_kill + 0.25, 0.1, 0.15, 0.25)
     szk_j = K.lalka(st, t, "jensen_mlody", "jensen_mlody", X_JEN, przod=A.siega(cel_j, t, t_stop - 0.1, t_stop + 0.35, t_warn, t_warn + 0.25, kat0=12),
                     lean=4 * A.puls(t, t_stop - 0.1, 0.4, t_warn - t_stop - 0.2, 0.25), kiwa=7 * gulp, sink=0.012 * gulp,

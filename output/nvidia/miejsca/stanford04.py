@@ -30,17 +30,24 @@ def _sciana():
 
 @KL.klocek
 def stos_kart(seed=1303):
-    """Stos czterech kart GeForce na dystansach (arkusz 150 × 120): zielone PCB, czarne radiatory, szare taśmy z boku."""
+    """Stos czterech kart GeForce na dystansach (arkusz 150 × 120): zielone PCB z napisem GEFORCE na każdej karcie, czarne
+    radiatory z prawej, szare taśmy z boku. Reżyser 18.12.2026: napis był jeden, 9 px na arkuszu (ok. 7 px w kadrze),
+    rozmazany — „nie wiadomo, że to są” karty; teraz każda karta ma czytelny napis na gładkim polu."""
     w, h = 150, 120
     parts = []
     for i in range(4):
         y = 8 + i * 28
-        parts += [(KL.R(0, y, w - 22, y + 18), (30, 120, 60), dict(edge=2)), (KL.R(30, y - 6, 80, y + 6), (36, 38, 42), dict(edge=1)),
-                  (KL.R(w - 22, y + 2, w - 4, y + 14), (170, 172, 176), dict(edge=1))]
-        parts += [(KL.R(10, y + 18, 16, y + 28), (150, 150, 156)), (KL.R(w - 40, y + 18, w - 34, y + 28), (150, 150, 156))]
+        parts += [(KL.R(0, y, w - 22, y + 20), (30, 120, 60), dict(edge=2, kind="gladki")),
+                  (KL.R(90, y - 5, 124, y + 6), (36, 38, 42), dict(edge=1)),
+                  (KL.R(w - 22, y + 3, w - 4, y + 15), (170, 172, 176), dict(edge=1))]
+        parts += [(KL.R(10, y + 20, 16, y + 28), (150, 150, 156)), (KL.R(w - 40, y + 20, w - 34, y + 28), (150, 150, 156))]
     parts.append((KL.R(w - 8, 10, w, h - 4), (186, 188, 192), dict(edge=1)))  # pionowa taśma z boku
     im = KL.sklej(w, h, parts, seed)
-    return KL.warstwa(im, lambda d: KL.napis(d, (50, 21), "GEFORCE", 9, (220, 255, 220), waga=900))
+
+    def rys(d):
+        for i in range(4):
+            KL.napis(d, (45, 8 + i * 28 + 11), "GEFORCE", 15, (236, 255, 236), waga=900)
+    return KL.warstwa(im, rys)
 
 
 @KL.klocek
@@ -74,7 +81,8 @@ def maska_pixels(seed=1309):
     kol = ((220, 70, 70), (70, 170, 90), (70, 110, 210), (240, 200, 70), (200, 90, 180), (80, 200, 210))
     for i in range(9):
         for j in range(4):
-            parts.append((KL.R(8 + i * 18.5, 8 + j * 16, 24 + i * 18.5, 22 + j * 16), kol[(i * 3 + j * 5) % 6]))
+            # gładkie kwadraty z ciemną fugą (siatka pikseli): z fakturą papieru wyglądały na rozmazane plamy (reżyser 18.12.2026)
+            parts.append((KL.R(8 + i * 18.5, 8 + j * 16, 24 + i * 18.5, 22 + j * 16), kol[(i * 3 + j * 5) % 6], dict(kind="gladki", edge=1)))
     im = KL.sklej(w, h, parts, seed)
 
     def rys(d):
