@@ -1,0 +1,47 @@
+{
+ "text": "Scientists hated hiding physics as fake video pixels.",
+ "slowa": [
+  {
+   "w": "Scientists",
+   "a": 0.0,
+   "b": 0.52
+  },
+  {
+   "w": "hated",
+   "a": 0.52,
+   "b": 1.02
+  },
+  {
+   "w": "hiding",
+   "a": 1.02,
+   "b": 1.34
+  },
+  {
+   "w": "physics",
+   "a": 1.34,
+   "b": 1.74
+  },
+  {
+   "w": "as",
+   "a": 1.74,
+   "b": 2.32
+  },
+  {
+   "w": "fake",
+   "a": 2.32,
+   "b": 2.58
+  },
+  {
+   "w": "video",
+   "a": 2.58,
+   "b": 2.9
+  },
+  {
+   "w": "pixels.",
+   "a": 2.9,
+   "b": 3.2
+  }
+ ],
+ "whisper": "Scientists hated hiding physics as fake video pixels.",
+ "zgodnosc": 1.0
+}

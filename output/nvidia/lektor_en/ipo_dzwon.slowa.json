@@ -1,0 +1,82 @@
+{
+ "text": "Wall Street took notice: Nvidia went public at $12 a share — remember that number.",
+ "slowa": [
+  {
+   "w": "Wall",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "Street",
+   "a": 0.22,
+   "b": 0.48
+  },
+  {
+   "w": "took",
+   "a": 0.48,
+   "b": 0.76
+  },
+  {
+   "w": "notice",
+   "a": 0.76,
+   "b": 1.18
+  },
+  {
+   "w": "and",
+   "a": 1.18,
+   "b": 1.72
+  },
+  {
+   "w": "video",
+   "a": 1.72,
+   "b": 2.0
+  },
+  {
+   "w": "went",
+   "a": 2.0,
+   "b": 2.2
+  },
+  {
+   "w": "public",
+   "a": 2.2,
+   "b": 2.52
+  },
+  {
+   "w": "at",
+   "a": 2.52,
+   "b": 2.74
+  },
+  {
+   "w": "$12",
+   "a": 2.74,
+   "b": 3.06
+  },
+  {
+   "w": "a",
+   "a": 3.06,
+   "b": 3.48
+  },
+  {
+   "w": "share,",
+   "a": 3.48,
+   "b": 3.78
+  },
+  {
+   "w": "remember",
+   "a": 4.12,
+   "b": 4.4
+  },
+  {
+   "w": "that",
+   "a": 4.4,
+   "b": 4.68
+  },
+  {
+   "w": "number.",
+   "a": 4.68,
+   "b": 4.94
+  }
+ ],
+ "whisper": "Wall Street took notice and video went public at $12 a share, remember that number.",
+ "zgodnosc": 0.889
+}

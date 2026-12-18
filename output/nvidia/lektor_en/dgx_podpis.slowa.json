@@ -1,0 +1,52 @@
+{
+ "text": "Jensen signed the lid: to the future of computing.",
+ "slowa": [
+  {
+   "w": "Jensen",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "signed",
+   "a": 0.32,
+   "b": 0.58
+  },
+  {
+   "w": "the",
+   "a": 0.58,
+   "b": 0.76
+  },
+  {
+   "w": "lid",
+   "a": 0.76,
+   "b": 0.98
+  },
+  {
+   "w": "to",
+   "a": 0.98,
+   "b": 1.34
+  },
+  {
+   "w": "the",
+   "a": 1.34,
+   "b": 1.46
+  },
+  {
+   "w": "future",
+   "a": 1.46,
+   "b": 1.7
+  },
+  {
+   "w": "of",
+   "a": 1.7,
+   "b": 1.82
+  },
+  {
+   "w": "computing.",
+   "a": 1.82,
+   "b": 2.16
+  }
+ ],
+ "whisper": "Jensen signed the lid to the future of computing.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,62 @@
+{
+ "text": "Jensen had to lay off about half of his hundred employees.",
+ "slowa": [
+  {
+   "w": "Jensen",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "had",
+   "a": 0.38,
+   "b": 0.66
+  },
+  {
+   "w": "to",
+   "a": 0.66,
+   "b": 0.84
+  },
+  {
+   "w": "lay",
+   "a": 0.84,
+   "b": 0.96
+  },
+  {
+   "w": "off",
+   "a": 0.96,
+   "b": 1.22
+  },
+  {
+   "w": "about",
+   "a": 1.22,
+   "b": 1.66
+  },
+  {
+   "w": "half",
+   "a": 1.66,
+   "b": 2.08
+  },
+  {
+   "w": "of",
+   "a": 2.08,
+   "b": 2.26
+  },
+  {
+   "w": "his",
+   "a": 2.26,
+   "b": 2.4
+  },
+  {
+   "w": "100",
+   "a": 2.4,
+   "b": 2.66
+  },
+  {
+   "w": "employees.",
+   "a": 2.66,
+   "b": 3.12
+  }
+ ],
+ "whisper": "Jensen had to lay off about half of his 100 employees.",
+ "zgodnosc": 0.952
+}

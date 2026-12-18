@@ -1,0 +1,57 @@
+{
+ "text": "Investors called CUDA a money pit and wanted it gone.",
+ "slowa": [
+  {
+   "w": "Investors",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "called",
+   "a": 0.44,
+   "b": 0.58
+  },
+  {
+   "w": "Koola,",
+   "a": 0.58,
+   "b": 1.02
+  },
+  {
+   "w": "a",
+   "a": 1.26,
+   "b": 1.34
+  },
+  {
+   "w": "money",
+   "a": 1.34,
+   "b": 1.54
+  },
+  {
+   "w": "pit",
+   "a": 1.54,
+   "b": 1.78
+  },
+  {
+   "w": "and",
+   "a": 1.78,
+   "b": 1.98
+  },
+  {
+   "w": "wanted",
+   "a": 1.98,
+   "b": 2.18
+  },
+  {
+   "w": "it",
+   "a": 2.18,
+   "b": 2.34
+  },
+  {
+   "w": "gone.",
+   "a": 2.34,
+   "b": 2.52
+  }
+ ],
+ "whisper": "Investors called Koola, a money pit and wanted it gone.",
+ "zgodnosc": 0.9
+}

@@ -1,0 +1,67 @@
+{
+ "text": "Their engine was CUDA — and the highway analysts hated finally had traffic.",
+ "slowa": [
+  {
+   "w": "Their",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "engine",
+   "a": 0.16,
+   "b": 0.5
+  },
+  {
+   "w": "was",
+   "a": 0.5,
+   "b": 0.72
+  },
+  {
+   "w": "CUDA",
+   "a": 0.72,
+   "b": 1.1
+  },
+  {
+   "w": "and",
+   "a": 1.1,
+   "b": 1.62
+  },
+  {
+   "w": "the",
+   "a": 1.62,
+   "b": 1.76
+  },
+  {
+   "w": "highway",
+   "a": 1.76,
+   "b": 2.0
+  },
+  {
+   "w": "analysts",
+   "a": 2.0,
+   "b": 2.5
+  },
+  {
+   "w": "hated",
+   "a": 2.5,
+   "b": 2.86
+  },
+  {
+   "w": "finally",
+   "a": 2.86,
+   "b": 3.34
+  },
+  {
+   "w": "had",
+   "a": 3.34,
+   "b": 3.54
+  },
+  {
+   "w": "traffic.",
+   "a": 3.54,
+   "b": 3.84
+  }
+ ],
+ "whisper": "Their engine was CUDA and the highway analysts hated finally had traffic.",
+ "zgodnosc": 1.0
+}

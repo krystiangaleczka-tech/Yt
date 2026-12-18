@@ -1,0 +1,77 @@
+{
+ "text": "He told a thousand machine-learning researchers to buy Nvidia — surely one was free?",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "told",
+   "a": 0.12,
+   "b": 0.26
+  },
+  {
+   "w": "a",
+   "a": 0.26,
+   "b": 0.38
+  },
+  {
+   "w": "thousand",
+   "a": 0.38,
+   "b": 0.68
+  },
+  {
+   "w": "machine",
+   "a": 0.68,
+   "b": 1.12
+  },
+  {
+   "w": "learning",
+   "a": 1.12,
+   "b": 1.42
+  },
+  {
+   "w": "researchers",
+   "a": 1.42,
+   "b": 1.98
+  },
+  {
+   "w": "to",
+   "a": 1.98,
+   "b": 2.2
+  },
+  {
+   "w": "buy",
+   "a": 2.2,
+   "b": 2.36
+  },
+  {
+   "w": "NVIDIA.",
+   "a": 2.36,
+   "b": 2.8
+  },
+  {
+   "w": "Truly",
+   "a": 3.18,
+   "b": 3.4
+  },
+  {
+   "w": "one",
+   "a": 3.4,
+   "b": 3.64
+  },
+  {
+   "w": "was",
+   "a": 3.64,
+   "b": 3.82
+  },
+  {
+   "w": "free.",
+   "a": 3.82,
+   "b": 4.04
+  }
+ ],
+ "whisper": "He told a thousand machine learning researchers to buy NVIDIA. Truly one was free.",
+ "zgodnosc": 0.929
+}

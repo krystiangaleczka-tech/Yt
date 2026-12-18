@@ -1,0 +1,62 @@
+{
+ "text": "Worse, Washington blocked sales of its top AI chips to China.",
+ "slowa": [
+  {
+   "w": "Worse,",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "Washington",
+   "a": 0.84,
+   "b": 1.24
+  },
+  {
+   "w": "blocked",
+   "a": 1.24,
+   "b": 1.72
+  },
+  {
+   "w": "sales",
+   "a": 1.72,
+   "b": 2.2
+  },
+  {
+   "w": "of",
+   "a": 2.2,
+   "b": 2.64
+  },
+  {
+   "w": "its",
+   "a": 2.64,
+   "b": 2.8
+  },
+  {
+   "w": "top",
+   "a": 2.8,
+   "b": 3.02
+  },
+  {
+   "w": "AI",
+   "a": 3.02,
+   "b": 3.34
+  },
+  {
+   "w": "chips",
+   "a": 3.34,
+   "b": 3.78
+  },
+  {
+   "w": "to",
+   "a": 3.78,
+   "b": 4.08
+  },
+  {
+   "w": "China.",
+   "a": 4.08,
+   "b": 4.38
+  }
+ ],
+ "whisper": "Worse, Washington blocked sales of its top AI chips to China.",
+ "zgodnosc": 1.0
+}

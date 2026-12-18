@@ -1,0 +1,67 @@
+{
+ "text": "Each $12 IPO share became 480 — and Nvidia rocketed past $3 trillion.",
+ "slowa": [
+  {
+   "w": "Each",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "$12",
+   "a": 0.2,
+   "b": 0.8
+  },
+  {
+   "w": "IPO",
+   "a": 0.8,
+   "b": 1.18
+  },
+  {
+   "w": "share",
+   "a": 1.18,
+   "b": 1.62
+  },
+  {
+   "w": "became",
+   "a": 1.62,
+   "b": 2.16
+  },
+  {
+   "w": "$480",
+   "a": 2.16,
+   "b": 3.16
+  },
+  {
+   "w": "and",
+   "a": 3.16,
+   "b": 3.72
+  },
+  {
+   "w": "Nvidia",
+   "a": 3.72,
+   "b": 4.04
+  },
+  {
+   "w": "rocketed",
+   "a": 4.04,
+   "b": 4.62
+  },
+  {
+   "w": "past",
+   "a": 4.62,
+   "b": 4.9
+  },
+  {
+   "w": "$3",
+   "a": 4.9,
+   "b": 5.28
+  },
+  {
+   "w": "trillion.",
+   "a": 5.28,
+   "b": 5.54
+  }
+ ],
+ "whisper": "Each $12 IPO share became $480 and Nvidia rocketed past $3 trillion.",
+ "zgodnosc": 1.0
+}

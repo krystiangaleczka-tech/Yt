@@ -1,0 +1,72 @@
+{
+ "text": "Nvidia survived — yet Jensen kept reminding everyone they were thirty days from ruin.",
+ "slowa": [
+  {
+   "w": "Nvidia",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "survived,",
+   "a": 0.36,
+   "b": 0.96
+  },
+  {
+   "w": "yet",
+   "a": 1.3,
+   "b": 1.4
+  },
+  {
+   "w": "Jensen",
+   "a": 1.4,
+   "b": 1.84
+  },
+  {
+   "w": "kept",
+   "a": 1.84,
+   "b": 2.04
+  },
+  {
+   "w": "reminding",
+   "a": 2.04,
+   "b": 2.42
+  },
+  {
+   "w": "everyone",
+   "a": 2.42,
+   "b": 2.86
+  },
+  {
+   "w": "they",
+   "a": 2.86,
+   "b": 3.14
+  },
+  {
+   "w": "were",
+   "a": 3.14,
+   "b": 3.28
+  },
+  {
+   "w": "30",
+   "a": 3.28,
+   "b": 3.56
+  },
+  {
+   "w": "days",
+   "a": 3.56,
+   "b": 3.82
+  },
+  {
+   "w": "from",
+   "a": 3.82,
+   "b": 4.04
+  },
+  {
+   "w": "ruin.",
+   "a": 4.04,
+   "b": 4.26
+  }
+ ],
+ "whisper": "Nvidia survived, yet Jensen kept reminding everyone they were 30 days from ruin.",
+ "zgodnosc": 0.96
+}

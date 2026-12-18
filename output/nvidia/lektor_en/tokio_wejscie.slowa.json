@@ -1,0 +1,57 @@
+{
+ "text": "Nearly broke, Jensen went to face Sega's boss, Shoichiro Irimajiri.",
+ "slowa": [
+  {
+   "w": "nearly",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "broke,",
+   "a": 0.28,
+   "b": 0.7
+  },
+  {
+   "w": "Jensen",
+   "a": 1.16,
+   "b": 1.68
+  },
+  {
+   "w": "went",
+   "a": 1.68,
+   "b": 1.86
+  },
+  {
+   "w": "to",
+   "a": 1.86,
+   "b": 2.06
+  },
+  {
+   "w": "face",
+   "a": 2.06,
+   "b": 2.3
+  },
+  {
+   "w": "Sega's",
+   "a": 2.3,
+   "b": 2.84
+  },
+  {
+   "w": "boss,",
+   "a": 2.84,
+   "b": 3.14
+  },
+  {
+   "w": "Shoichiro",
+   "a": 3.46,
+   "b": 4.02
+  },
+  {
+   "w": "Irimajiri.",
+   "a": 4.02,
+   "b": 5.14
+  }
+ ],
+ "whisper": "nearly broke, Jensen went to face Sega's boss, Shoichiro Irimajiri.",
+ "zgodnosc": 1.0
+}

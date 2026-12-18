@@ -1,0 +1,62 @@
+{
+ "text": "So Jensen hired Buck and pitched an idea everyone called crazy.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Jensen",
+   "a": 0.18,
+   "b": 0.6
+  },
+  {
+   "w": "hard",
+   "a": 0.6,
+   "b": 0.86
+  },
+  {
+   "w": "buck",
+   "a": 0.86,
+   "b": 1.12
+  },
+  {
+   "w": "and",
+   "a": 1.12,
+   "b": 1.44
+  },
+  {
+   "w": "pitched",
+   "a": 1.44,
+   "b": 1.72
+  },
+  {
+   "w": "an",
+   "a": 1.72,
+   "b": 1.92
+  },
+  {
+   "w": "idea",
+   "a": 1.92,
+   "b": 2.24
+  },
+  {
+   "w": "everyone",
+   "a": 2.24,
+   "b": 2.8
+  },
+  {
+   "w": "called",
+   "a": 2.8,
+   "b": 3.28
+  },
+  {
+   "w": "crazy.",
+   "a": 3.28,
+   "b": 3.72
+  }
+ ],
+ "whisper": "So Jensen hard buck and pitched an idea everyone called crazy.",
+ "zgodnosc": 0.909
+}

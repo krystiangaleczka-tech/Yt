@@ -1,0 +1,87 @@
+{
+ "text": "It hit $100. He cried like a baby — and his kids told him to control himself.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "hit",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "$100",
+   "a": 0.34,
+   "b": 0.78
+  },
+  {
+   "w": "he",
+   "a": 0.78,
+   "b": 1.3
+  },
+  {
+   "w": "cried",
+   "a": 1.3,
+   "b": 1.54
+  },
+  {
+   "w": "like",
+   "a": 1.54,
+   "b": 1.72
+  },
+  {
+   "w": "a",
+   "a": 1.72,
+   "b": 1.82
+  },
+  {
+   "w": "baby",
+   "a": 1.82,
+   "b": 2.12
+  },
+  {
+   "w": "and",
+   "a": 2.12,
+   "b": 2.6
+  },
+  {
+   "w": "his",
+   "a": 2.6,
+   "b": 2.72
+  },
+  {
+   "w": "kids",
+   "a": 2.72,
+   "b": 2.94
+  },
+  {
+   "w": "told",
+   "a": 2.94,
+   "b": 3.2
+  },
+  {
+   "w": "him",
+   "a": 3.2,
+   "b": 3.38
+  },
+  {
+   "w": "to",
+   "a": 3.38,
+   "b": 3.48
+  },
+  {
+   "w": "control",
+   "a": 3.48,
+   "b": 3.84
+  },
+  {
+   "w": "himself.",
+   "a": 3.84,
+   "b": 4.12
+  }
+ ],
+ "whisper": "It hit $100 he cried like a baby and his kids told him to control himself.",
+ "zgodnosc": 1.0
+}

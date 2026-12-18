@@ -1,0 +1,47 @@
+{
+ "text": "Bleeding cash after the crash, Nvidia said no.",
+ "slowa": [
+  {
+   "w": "bleeding",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "cash",
+   "a": 0.24,
+   "b": 0.52
+  },
+  {
+   "w": "after",
+   "a": 0.52,
+   "b": 0.84
+  },
+  {
+   "w": "the",
+   "a": 0.84,
+   "b": 1.0
+  },
+  {
+   "w": "crash,",
+   "a": 1.0,
+   "b": 1.34
+  },
+  {
+   "w": "Nvidia",
+   "a": 1.68,
+   "b": 1.94
+  },
+  {
+   "w": "said",
+   "a": 1.94,
+   "b": 2.2
+  },
+  {
+   "w": "no.",
+   "a": 2.2,
+   "b": 2.42
+  }
+ ],
+ "whisper": "bleeding cash after the crash, Nvidia said no.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,67 @@
+{
+ "text": "Moved by his honesty, Irimajiri turned $5 million into a lifeline investment.",
+ "slowa": [
+  {
+   "w": "Moved",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "by",
+   "a": 0.24,
+   "b": 0.38
+  },
+  {
+   "w": "his",
+   "a": 0.38,
+   "b": 0.54
+  },
+  {
+   "w": "honesty,",
+   "a": 0.54,
+   "b": 0.98
+  },
+  {
+   "w": "Yedimajiri",
+   "a": 1.54,
+   "b": 2.18
+  },
+  {
+   "w": "turned",
+   "a": 2.18,
+   "b": 2.74
+  },
+  {
+   "w": "$5",
+   "a": 2.74,
+   "b": 3.1
+  },
+  {
+   "w": "million",
+   "a": 3.1,
+   "b": 3.36
+  },
+  {
+   "w": "into",
+   "a": 3.36,
+   "b": 4.0
+  },
+  {
+   "w": "a",
+   "a": 4.0,
+   "b": 4.18
+  },
+  {
+   "w": "lifeline",
+   "a": 4.18,
+   "b": 4.62
+  },
+  {
+   "w": "investment.",
+   "a": 4.62,
+   "b": 5.02
+  }
+ ],
+ "whisper": "Moved by his honesty, Yedimajiri turned $5 million into a lifeline investment.",
+ "zgodnosc": 0.909
+}

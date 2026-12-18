@@ -49,3 +49,11 @@ Waga 3 psuje logikę, 2 widz wyłapie, 1 drobne.
 
 Narzędzia wgrywające ujęcia do Studio odmawiają pracy nad jednostką, która ma błędy wagi 3 (chyba że reżyser
 świadomie wymusi i zostanie to zapisane w dzienniku).
+
+## Jedna oś (8.12.2026)
+
+Film i każdy akt to łańcuch przyczyn i skutków wokół jednego konfliktu albo pytania z haka, a nie lista ciekawostek po
+kolei (reżyser 8.12: „jedna oś zamiast Wikipedii”). Pytanie z haka wraca w środku filmu — w kwestii albo w obrazie —
+i zamyka film klamrą: ostatnia scena odpowiada na pierwszą. Przed rozpiską wypisz przy każdym akcie, czym popycha oś;
+epizod, który jej nie popycha, wypada albo idzie jednym zdaniem do sąsiedniego ujęcia („Joulupukki” 3.12: akt III
+z ośmiu scenek → trzy skoki, 77 → 52 s; Dziennik poprawek). Recenzja sprawdza to w punkcie „Sens”.

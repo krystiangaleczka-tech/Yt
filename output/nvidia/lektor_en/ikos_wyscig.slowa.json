@@ -1,0 +1,82 @@
+{
+ "text": "With cash for one shot, they skipped the prototype and went straight to the factory.",
+ "slowa": [
+  {
+   "w": "With",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "cash",
+   "a": 0.14,
+   "b": 0.4
+  },
+  {
+   "w": "for",
+   "a": 0.4,
+   "b": 0.62
+  },
+  {
+   "w": "one",
+   "a": 0.62,
+   "b": 0.76
+  },
+  {
+   "w": "shot,",
+   "a": 0.76,
+   "b": 1.04
+  },
+  {
+   "w": "they",
+   "a": 1.28,
+   "b": 1.38
+  },
+  {
+   "w": "skipped",
+   "a": 1.38,
+   "b": 1.62
+  },
+  {
+   "w": "the",
+   "a": 1.62,
+   "b": 1.78
+  },
+  {
+   "w": "prototype",
+   "a": 1.78,
+   "b": 2.22
+  },
+  {
+   "w": "and",
+   "a": 2.22,
+   "b": 2.58
+  },
+  {
+   "w": "went",
+   "a": 2.58,
+   "b": 2.72
+  },
+  {
+   "w": "straight",
+   "a": 2.72,
+   "b": 2.96
+  },
+  {
+   "w": "to",
+   "a": 2.96,
+   "b": 3.16
+  },
+  {
+   "w": "the",
+   "a": 3.16,
+   "b": 3.24
+  },
+  {
+   "w": "factory.",
+   "a": 3.24,
+   "b": 3.52
+  }
+ ],
+ "whisper": "With cash for one shot, they skipped the prototype and went straight to the factory.",
+ "zgodnosc": 1.0
+}
