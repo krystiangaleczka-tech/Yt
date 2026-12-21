@@ -1,0 +1,16 @@
+{
+  "pipeline": "## Technika\n\nTeatr papierowy rysowany kodem w Pythonie, tą samą drogą co „NVIDIA” (szybka pracownia, Podręcznik 15): wspólne klocki i aktor z `output/pracownia`, jeden plik na dekorację, własne lalki i rekwizyty filmu, podgląd na żywo w Studio.\n\n- **Stan (21.12.2026):** rozpiska, plan miejsc i księga świata gotowe do oceny. Nic nie jest narysowane ani nagrane.\n- **Motywy, które zmieniają stan:** składane ramię, oliwiarka, regał z trzema lampkami, tablica PLANS, drzwi prezesa.\n- **W kadrze nie ma** logo ani postaci z gier: automaty tyłem, kartki rewersem, urządzenia własnego projektu.",
+  "method": "## Kolejność pracy\n\n1. Reżyser ocenia rozpiskę i plan miejsc.\n2. Lalki i rekwizyty-bohaterowie, potem dekoracje po kolei według `PLAN_MIEJSC.md`; jedna dekoracja = jeden plik, jeden arkusz klatek i jeden zapis w git.\n3. Po każdym akcie kontrole, recenzja i wpis w dzienniku.\n4. Lektor na znak reżysera. Kotwice w opisach same przeliczą się na czasy nagranych słów.\n5. Dźwięk i montaż w Studio. Render końcowy robi reżyser.\n\n## Zmiana historii\n\nStory Bible i księga świata (`ksiega.py`, decyzja w `decisions`) → `dane.py` → `kontrola_rozpiski.py` → `buduj.py` → `studio_projekt.py plan` → rysunek.",
+  "files": [
+    {"path": "docs/filmy/nintendo/KARTA.md", "role": "Karta filmu: idea, decyzje, etapy"},
+    {"path": "docs/filmy/nintendo/fakty.py", "role": "Fakty i źródła; tworzy FAKTY.md"},
+    {"path": "docs/filmy/nintendo/ujecia/dane.py", "role": "Rozpiska: ujęcia, kwestie, wydarzenia na słowach, retencja, ciągłość"},
+    {"path": "docs/filmy/nintendo/ujecia/miejsca.py", "role": "Miejsca: paleta, dekoracja, rekwizyt-bohater, ujęcia"},
+    {"path": "docs/filmy/nintendo/ujecia/ksiega.py", "role": "Story Bible i księga świata"},
+    {"path": "docs/filmy/nintendo/ujecia/plan.py", "role": "Składa plan filmu dla Studio"},
+    {"path": "docs/filmy/nintendo/ujecia/kontrola_rozpiski.py", "role": "Rytm, plany, miejsca, stroje, fakty i ciągłość jednym poleceniem"},
+    {"path": "docs/filmy/nintendo/ujecia/buduj.py", "role": "Tworzy ROZPISKA.md i PLAN_MIEJSC.md"},
+    {"path": "docs/filmy/nintendo/studio_projekt.py", "role": "Wgrywa projekt, szkice, plan i wpisy dziennika do Studio"},
+    {"path": "docs/filmy/nintendo/szkice/", "role": "Szkice A–D (archiwum; zatwierdzony D)"}
+  ]
+}

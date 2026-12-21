@@ -3,21 +3,28 @@
   python3 docs/filmy/nintendo/studio_projekt.py                        — projekt, źródła, fakty, import szkiców
   python3 docs/filmy/nintendo/studio_projekt.py log "co" "dlaczego" "wynik kontroli"   — wpis w dzienniku pracy
   python3 docs/filmy/nintendo/studio_projekt.py zatwierdz d "słowa reżysera"           — zapisuje zatwierdzenie szkicu, wydane przez reżysera
+  python3 docs/filmy/nintendo/studio_projekt.py plan                   — wgrywa rozpiskę i księgę świata, układa ujęcia na osi, kontrola ciągłości
 
-Studio musi działać (port 8876 albo DOCOS_API_PORT). Sam z siebie skrypt nie zatwierdza szkicu: wybiera reżyser. Uruchomiony drugi raz
+Studio musi działać (port 8876 albo DOCOS_API_PORT). Sam z siebie skrypt nie zatwierdza szkicu ani etapów planu: robi to reżyser. Uruchomiony drugi raz
 odświeża ten sam projekt (szuka go po tytule), więc można go puścić i w chmurze, i na komputerze reżysera.
 """
 import json
 import os
+import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE / "szkice")]
+REPO = HERE.parents[2]
+sys.path[:0] = [str(HERE), str(HERE / "szkice"), str(HERE / "ujecia")]
 from fakty import FAKTY, ZRODLA  # noqa: E402
 from warianty import IDEA_PL  # noqa: E402
+import plan  # noqa: E402
+from dane import kwestia  # noqa: E402
+from miejsca import MIEJSCA  # noqa: E402
 
 API = f"http://127.0.0.1:{os.environ.get('DOCOS_API_PORT', '8876')}/api"
 TYTUL = "The Repairman Who Saved Nintendo"
@@ -44,8 +51,47 @@ def projekt():
                                       "production_mode": "animation_2d"})["id"]
 
 
+def fakty_ujecia(klucz):
+    """Fakty, które wymieniają to ujęcie (także przez „reka_*”)."""
+    spis = [(f"fact_{f[0]}", re.findall(r"[a-z]+_(?:[a-z0-9]+|\*)", f[1])) for f in FAKTY]
+    return [i for i, uj in spis if any(klucz.startswith(u[:-1]) if u.endswith("*") else klucz == u for u in uj)]
+
+
+def wgraj_plan(pid):
+    """Plan, księga świata i ujęcia na osi. Szkice, dziennik, recenzje i uwagi reżysera przy ujęciach zostają."""
+    p = call("GET", f"/projects/{pid}")
+    flow = plan.plan(p["legacy"].get("production_flow"))
+    # podpis planów reżyserskich tym samym kodem co Studio; ZATWIERDZ puste, bo etapy zatwierdza reżyser
+    podpisany = subprocess.run(["node", "--experimental-strip-types", str(REPO / "output/nvidia/podpisy.mjs"), str(REPO / "apps/studio/src/flowTypes.ts")],
+                               input=json.dumps(flow), capture_output=True, text=True, check=True, env={**os.environ, "ZATWIERDZ": ""}).stdout
+    p = call("PUT", f"/projects/{pid}/flow", {"expected_revision": p["revision"], "flow": json.loads(podpisany)})
+    fps, stare, sceny, start = p["sequence"]["fps_num"] / p["sequence"]["fps_den"], {}, [], 0
+    for s in p["scenes"]:
+        stare[(s.get("legacy") or {}).get("klucz")] = s
+    for r in plan.wiersze():
+        s = stare.get(r["klucz"]) or {"mode": "search", "asset_id": None, "voice_asset_id": None, "variants": [], "role": "illustration", "locked": False,
+                                      "animation": "static", "timing": "estimated"}
+        auto = f"Kadr: {plan.KADR[r['kadr']]}, {plan.RUCH[r['ruch']]}. Miejsce: {MIEJSCA[r['miejsce']][1]}."
+        jego = [w for w in (s.get("director_notes") or "").split("\n") if w.strip() and not w.startswith("Kadr: ")]
+        klatki = max(1, round(r["sec"] * fps))
+        s.update(title=f"{r['scena']} · {r['ref']} · {r['tytul']}", narration=kwestia(r["snd"]), description=r["opis"], director_notes="\n".join([auto] + jego)[:3000],
+                 start=start, duration=klatki, search_query=r["tytul"], fact_ids=fakty_ujecia(r["klucz"]),
+                 legacy={**(s.get("legacy") or {}), "klucz": r["klucz"], "flow_act_id": f"act_{max(1, r['akt']):02d}", "flow_section_id": f"seq_d{r['akt']:02d}",
+                         "flow_outline_id": r["oid"], "flow_director_shot_id": r["sid"], "flow_director_beat_id": r["bid"], "flow_director_kind": plan.TYPE[r["kadr"]]})
+        sceny.append(s)
+        start += klatki
+    call("PATCH", f"/projects/{pid}", {"expected_revision": p["revision"], "changes": {"scenes": sceny}})
+    raport = call("POST", f"/projects/{pid}/continuity/check")
+    for i in raport["issues"]:
+        print(f"  [{i['severity']}] {i.get('ref') or i.get('unit')} {i['rule']}: {i['message']}")
+    t = raport["totals"]
+    print(f"plan wgrany: {len(sceny)} ujęć, {plan.tc(start / fps)} | kontrola ciągłości, waga 3 / 2 / 1: {t['3']} / {t['2']} / {t['1']}")
+
+
 def main():
     pid = projekt()
+    if len(sys.argv) > 1 and sys.argv[1] == "plan":
+        return wgraj_plan(pid)
     if len(sys.argv) > 1 and sys.argv[1] == "log":
         co, dlaczego, wynik = (sys.argv[2:] + ["", "", ""])[:3]
         r = call("POST", f"/projects/{pid}/flow/log", {"entry": {

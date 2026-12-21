@@ -10,8 +10,8 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
 - [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”); lektor nadal
   wstrzymany („Nie puszczaj tego jeszcze do lektora”)
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
-- [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
+- [ ] 3–4. Pierwsze 3 minuty i plan miejsc: gotowe, czekają na ocenę reżysera ([ROZPISKA.md](ROZPISKA.md), [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
+- [ ] 5. Rozpiska i księga świata gotowe do oceny (21.12.2026); rysunek po aktach dopiero po zatwierdzeniu planu miejsc
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
@@ -166,11 +166,23 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 | Ameryka | frachtowiec na oceanie | salon gier i ulica pod neonem | ciemny magazyn |
 | Warsztat | kąt narzędziowy, bursztyn | pracownia konstruktorów | pusty stół, 1997 |
 
-- Dekoracji na każde 2 minuty: co najmniej 8 (minimum to 4) · plenery 19 %.
+- Pełny plan z paletami i meblami: [PLAN_MIEJSC.md](PLAN_MIEJSC.md) (32 miejsca, 21 dekoracji). Na każde 2 minuty co najmniej 9 różnych miejsc
+  (minimum to 4), plenery to 17 % ujęć.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- […] po wyborze szkicu
+Rozpiska (21.12.2026): 85 ujęć, 7:40, kwestie i kolejność ze szkicu D. Wszystkie kontrole naraz:
+`python3 docs/filmy/nintendo/ujecia/kontrola_rozpiski.py`. Zero błędów znaczy tylko, że rozpiska trzyma zasady pracowni; czy jest dobra,
+ocenia reżyser.
+
+Co rozpiska zmienia wobec obrazów ze szkicu D (kwestie bez zmian), do oceny reżysera:
+
+- lekcja z monetą (`d_moneta`) dzieje się w salonie w Kioto, nie w Ameryce, bo tam pracowali Yokoi i Miyamoto;
+- w zbliżeniach dłoni widać też głowę i bark postaci (Wytyczne 1.41), więc tajemnicę prologu trzymają plecy konserwatora;
+- limuzyna ma dwa miejsca: podjazd (plener) i wnętrze;
+- tablica PLANS wisi w gabinecie do `d_trzeci`, a w ostatnim ujęciu wraca pusta w muzeum (to obraz, nie prawdziwy eksponat).
+
+Decyzje D1–D8 są w księdze świata (`ujecia/ksiega.py`). Nic nie jest narysowane ani nagrane.
 
 ## 9. Prognoza w ciemno
 
