@@ -37,6 +37,7 @@ MIEJSCA = {
     "magazyn_usa": ("Ameryka", "3 · ciemny magazyn, rzędy zgaszonych automatów", False),
     "ulica_usa": ("Ameryka", "4 · nocna ulica przed salonem gier, kolejka, neon w kałużach", True),
     "bar_usa": ("Ameryka", "5 · bar pod Seattle, zielona lampa nad bilardem, dym i drewno", False),
+    "usa56": ("Ameryka", "6 · fabryka kart w USA, 1956, czerwona cegła i ostre słońce", True),
     "deska81": ("Kioto 1981", "deska kreślarska pod oknem, papier i ołówki, poranek", False),
     "stol81": ("Kioto 1981", "detal · pulpit automatu z jednym guzikiem", False),
     "stol89": ("Kioto 1989", "detal · szuflada tanich części i szara obudowa", False),

@@ -278,14 +278,18 @@ D = dict(
     podejscie="Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawie 2000 martwych automatów i konserwator, "
               "który niesie prezesowi rysunki początkującego. Potem cofamy się o szesnaście lat i idziemy już tylko za nim: zabawka z listewek, "
               "dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.",
-    mocne="stawka od jedenastej sekundy, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu",
-    slabe="od 0:44 do 4:43 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
+    mocne="martwe automaty na pierwszej klatce i w pierwszej minucie, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, "
+          "ile zostało do magazynu",
+    slabe="między 0:38 a 4:15 magazyn wraca tylko w dwóch przypomnieniach (1:17 i 2:29), więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
     akty=[
-        (0, "Zapowiedź", [*zapowiedz(3, 5, 1, 2)] + [w("zap_4", kw="", sec=1.7,
-            opis="Skrót: gracz w norze hazardu ciska zużytą talię prosto w kamerę; ściemnienie.")]),
-        (0, "Kurtyna", [w_z(B, "kurtyna")]),
+        # Reżyser 21.12.2026: hak od pierwszej sekundy. Bez kurtyny startu; tytuł wisi na nitkach w d_pytanie.
+        (0, "Zapowiedź", [w(f"zap_{nr}", kw=IDEA_EN if nr == 3 else "", sec=sec)
+                          for nr, sec in ((3, 1.7), (5, 1.2), (2, 1.7), (1, 1.4))]),
         (0, "Magazyn, 1981", [
-            w_z(B, "b_magazyn"), w_z(B, "b_rodzina"),
+            w_z(B, "b_magazyn", lacz="",
+                opis="Zawieszka „AMERICA, 1981”: Minoru Arakawa (podpis) szarpie dźwignię światła w górę i w dół; rzędy automatów mrugają po "
+                     "horyzont i znowu gasną, ostatni tuż przy jego nosie."),
+            w_z(B, "b_rodzina"),
             w_z(B, "usa_telefon", kw="The boss's son-in-law begs Kyoto for a new game."), 
             w("art_malarz", kw="But the job lands on a staff artist whose ideas are usually turned down.", lacz="ale",
               opis="Słuchawka z Ameryki przelatuje na długim kablu przez całą pracownię i spada na deskę kreślarską; Shigeru Miyamoto (podpis) "
@@ -294,28 +298,32 @@ D = dict(
               "Zawieszka „KYOTO, 1981”: bardzo długi korytarz; mężczyzna w garniturze niesie plik kartek, z tylnej kieszeni wystaje mu "
               "oliwiarka i kapie na dywan.", "ale", st=1, ak=1, gag=1),
             n("d_pytanie", "korytarz", "Z", "naj", "So how did Nintendo's fate end up in a repairman's hands?",
-              "Zbliżenie: dłoń ze smugą smaru zatrzymuje się tuż przed klamką drzwi prezesa; światło zza drzwi gaśnie do jednej kreski.",
+              "Zbliżenie: dłoń ze smugą smaru zatrzymuje się tuż przed klamką drzwi prezesa; światło zza drzwi gaśnie do jednej kreski, "
+              "a na nitkach zjeżdża tytuł THE REPAIRMAN WHO SAVED NINTENDO (krój własny, bez logo).",
               "dlatego", st=1, ci=1),
         ]),
         (1, "Człowiek od maszyn", [
             n("d_start", "hala65", "PP", "jaz", "Sixteen years earlier, Nintendo made playing cards, and Gunpei Yokoi kept the machines running.",
               "Zawieszka „KYOTO, 1965”: ta sama dłoń, młodsza, z tą samą oliwiarką; Yokoi (podpis) biegnie od maszyny do maszyny, łapie kartę "
-              "w locie i mierzy ją linijką.", "dlatego", ak=1),
-            n("d_opowiesc", "brama65", "PO", "odj", "He liked to tell how gambling-den heavies used to storm in, blaming Nintendo's cards.",
-              "Noc, deszcz, brama fabryki: na płótnie za bramą cienie kilku mężczyzn w kapeluszach rosną z każdym słowem opowieści, aż ostatni "
-              "nie mieści się w kadrze; strażnik przesuwa stołek o krok w tył.", "ale", st=1, ak=1, gag=1),
+              "w locie i mierzy ją linijką; nad halą szyld PLAYING CARDS, SINCE 1889 (krój własny).", "dlatego", ak=1),
             n("d_klej", "hala65", "D", "naj", "The cards were coming unglued, so he drew the glue mixer a better blade.",
               "Detal: w kadzi z klejem kręci się krzywa łopatka; dłoń Yokoia wkłada nową, wirująca masa robi się gładka, a karta, która "
               "przed chwilą rozłaziła się na dwie, trzyma się jak drzwi sejfu.", "dlatego", ak=1, gag=1),
-            w("gang_bankrut", kw="But the scariest thing in the building was the accounts book: Nintendo was going broke.",
-              opis="Detal blatu prezesa: księga, w której czerwony atrament sam zalewa stronę i spycha kałamarz ku krawędzi."),
-            w("plan_rodzina", kw="Its president, Hiroshi Yamauchi, had run the family card business since he was twenty-two."),
-            *pula("plan_nora", "plan_talia"),
-            w("plan_rodziny", kw="But Yamauchi wanted respectable customers, so he put Disney characters on his cards."),
-            *pula("plan_przesyt", "plan_wszystko", "plan_taxi", "plan_ryz", "plan_1964", "plan_upadek", "plan_zasiew"),
+            w("gang_bankrut", kw="But the accounts were coming unglued too: Nintendo was going broke.",
+              opis="Detal blatu prezesa: księga rozkleja się dokładnie tak jak karty, a czerwony atrament sam zalewa stronę po stronie."),
+            # plany prezesa: 58 s → ok. 26 s (reżyser 21.12.2026), na końcu powrót do szkiców z 1981 r.
+            n("d_mala", "usa56", "PO", "odj", "Its president, Hiroshi Yamauchi, had toured the world's biggest card company and found it disappointingly small.",
+              "Zawieszka „USA, 1956”: Yamauchi (podpis) z walizką i lornetką staje pod szyldem WORLD'S BIGGEST; kamera odjeżdża, a drzwi fabryki "
+              "sięgają mu do kolan.", "dlatego", st=1, gag=1, ak=1),
+            w("plan_taxi", kw="So he tried taxis, and ended up fighting the drivers' union."),
+            w("plan_ryz", kw="Next he cooked up instant rice, and almost nobody wanted seconds."),
+            w("plan_upadek", kw="When even the cards stopped selling, he quietly braced himself for bankruptcy."),
+            w("plan_zasiew", kw="But the man who'd carry those sketches was already on the payroll, with time to kill."),
         ]),
         (2, "Ratunek pierwszy: składane ramię", [
-            *od_do("reka_dyplom", "reka_milosc"),
+            *od_do("reka_dyplom", "reka_milion"),
+            w("reka_dzieci", kw="So a quiet playing-card factory was now arming children."),
+            *pula("reka_awans", "reka_milosc"),
             n("d_regal", "gabinet", "PŚ", "naj", "So that's one rescue, and the warehouse is going to need the third.",
               "Yamauchi stawia złożone ramię na pustym regale z trzema wgłębieniami; ramię samo wysuwa się i puka w drugie i trzecie.",
               "dlatego", st=1, gag=1, pu=1),
@@ -324,7 +332,17 @@ D = dict(
         (3, "Ratunek drugi: dług i chory szofer", [
             *od_do("dlug_laser", "auto_grypa"),
             w("auto_yokoi", kw="So Yokoi himself had to drive the boss across town."),
-            *od_do("auto_pasazer", "auto_dwa"),
+            *od_do("auto_pasazer", "auto_sharp"),
+            n("d_zebranie", "warsztat80", "PO", "pan", "But over half of sales and marketing said a thing like that would never sell.",
+              "Zebranie: pudełeczko jedzie na nitce wzdłuż długiego stołu, każdy handlowiec odsuwa je dalej jednym palcem, aż spada z "
+              "końca prosto w dłonie Yokoia.", "ale", st=1, ak=1, gag=1),
+            n("d_natychmiast", "gabinet81", "Z", "naj", "Luckily, Yamauchi had already said do it right away, and nobody argued with Yamauchi.",
+              "Zbliżenie: brew prezesa unosi się o milimetr; za szybą drzwi cały dział sprzedaży odwraca się na pięcie.", "dlatego", ak=1, gag=1),
+            w("auto_gra", kw="So one sick day became the Game and Watch, and businessmen had something to hide behind newspapers."),
+            n("d_miliony", "zabawki66", "PO", "odj", "Yokoi would've been happy with a hundred thousand, but it sold tens of millions.",
+              "Ta sama ulica co przy ramieniu, teraz lato 1980: Yokoi wystawia przed sklep jeden skromny kartonik; ulica zapełnia się po "
+              "dachy ludźmi z nosami w dłoniach, a kartonik niesie tłum.", "ale", ak=1, gag=1, pu=1),
+            *pula("auto_splata", "auto_dwa"),
             w("auto_morze", kw="But the machines from that warehouse were already on their way to America."),
         ]),
         (4, "Ratunek trzeci: magazyn", [
@@ -350,7 +368,13 @@ D = dict(
             w("usa_srubki", kw="There, a tiny crew opened the machines by hand, the president's own daughter included.",
               opis="Magazyn: sześć osób z wkrętakami; Arakawa i Yoko, córka prezesa (podpis), mijają się pod automatami na deskach na kółkach, "
                    "stos śrubek rośnie."),
-            *pula("usa_czynsz", "usa_mario", "usa_nienawisc", "usa_bar", "usa_budzi", "usa_kolejka", "usa_bilans"),
+            n("d_licznik", "magazyn_usa", "PO", "odj", "But they had nearly two thousand to do, and no proof that anyone would play.",
+              "Tablica przy drzwiach: DONE 3; Arakawa ściera trójkę i z dumą pisze 4, a za nim rzędy czekających automatów ciągną się po "
+              "horyzont.", "ale", st=1, gag=1),
+            w("usa_mario", kw="They even named the game's little hero after the warehouse landlord, Mario Segale.",
+              opis="Zbliżenie: ktoś z ekipy odkręca z drzwi magazynu tabliczkę LANDLORD: MARIO SEGALE i przymierza ją po kolei do kubka, do "
+                   "wkrętaka i do pustej ramki HERO: ?; tam pasuje. Bohatera gry nie widać."),
+            *pula("usa_budzi", "usa_kolejka", "usa_bilans"),
             n("d_trzeci", "gabinet81", "PŚ", "naj", "That's three rescues, and none of them came from the president's plans.",
               "Regał z trzema wgłębieniami: ramię, kieszonkowa gra i teraz zwinięty plik kartek (rewersem do nas); Yamauchi zdejmuje ze ściany "
               "starą tablicę planów, żeby zrobić miejsce na większy regał.", "dlatego", gag=1, pu=1),
@@ -358,28 +382,26 @@ D = dict(
         (5, "Czego nikt nie chciał", [
             *od_do("sl_slawa", "yo_stol"),
             w("mu_fabryka", opis="Jasny poranek, zawieszka „UJI, KYOTO, 2024”: szeroko otwarta brama dawnej fabryki kart; tłum dzieci wbiega "
-                                 "do środka, strażnik przytrzymuje czapkę i stołek."),
+                                 "do środka, a strażnik w ostatniej chwili ratuje czapkę."),
             *pula("mu_monety", "mu_koniec"),
         ]),
     ],
     makro=("d_pytanie", "d_drzwi", "How did Nintendo's fate end up in a repairman's hands?"),
     petle=[
         ("b_magazyn", "usa_bilans", "Will anyone empty the warehouse?"),
-        ("kurtyna", "sl_slawa", "Which of the two got famous?"),
         ("gang_bankrut", "reka_milion", "Will the card factory go broke?"),
-        ("plan_wszystko", "plan_ryz", "Can he really sell anything?"),
-        ("plan_zasiew", "reka_milion", "Who on the payroll is the rescue?"),
+        ("plan_zasiew", "reka_milion", "How does a bored repairman rescue a factory?"),
         ("reka_wezwanie", "reka_rozkaz", "Will Yokoi be fired for the toy?"),
         ("d_regal", "d_trzeci", "What will fill the other two places on the shelf?"),
         ("auto_pasazer", "auto_gra", "Will the boss, stuck in the back seat, listen to him?"),
+        ("d_zebranie", "d_miliony", "Is the sales team right that it will never sell?"),
         ("auto_morze", "d_magazyn", "What went wrong with those machines on the way?"),
         ("usa_zaklad", "usa_budzi", "Will the son-in-law's bet ever pay off?"),
         ("reka_koniec", "dlug_suma", "What will the president's new plan cost?"),
         ("dlug_suma", "auto_splata", "How will they ever pay the debt back?"),
         ("art_rym", "yo_odejscie", "What becomes of the man who keeps saving them?"),
         ("art_popeye", "usa_budzi", "Can they save the game without Popeye?"),
-        ("usa_czynsz", "usa_mario", "Will the landlord throw them out?"),
-        ("usa_nienawisc", "usa_kolejka", "Will anyone play a game its own seller hates?"),
+        ("d_licznik", "usa_kolejka", "Will anyone play the thing they are building?"),
         ("gb_czesci", "gb_sto", "Can cheap grey parts beat colour?"),
         ("yo_stol", "mu_koniec", "What did Yokoi leave behind?"),
     ],

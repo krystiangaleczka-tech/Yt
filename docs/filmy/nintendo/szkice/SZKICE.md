@@ -1,13 +1,13 @@
 # Szkice ujęć — Nintendo (D i trzy wcześniejsze: A, B, C)
 
-Reżyser 21.12.2026: „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną osią aż do muzeum (A)”. To jest **szkic D**; A, B i C zostają do porównania.
+Reżyser 21.12.2026: „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną osią aż do muzeum (A)”. To jest **szkic D**, po uwagach z tego samego dnia: hak od pierwszej klatki, plany prezesa skrócone o połowę, wycięte sceny z yakuzą, czynszem i barami. A, B i C zostają tylko do porównania i nadal mają te sceny.
 
 Idea wspólna: **Firmy nie ratuje plan prezesa, tylko człowiek, na którego nikt nie liczył.**
 Pierwsze zdanie filmu: „The boss's plan doesn't save a company — the person nobody was counting on does.”
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [D · The Repairman, from the Warehouse](d/SCENARIUSZ.md) | 8:07 | 92 | 5.5 s | 33% | 16% | co najmniej 9 | 48 | 0 |
+| [D · The Repairman, from the Warehouse](d/SCENARIUSZ.md) | 7:33 | 84 | 5.6 s | 35% | 19% | co najmniej 8 | 45 | 0 |
 | [A · The Repairman](a/SCENARIUSZ.md) | 7:47 | 90 | 5.4 s | 35% | 17% | co najmniej 9 | 47 | 0 |
 | [B · Two Thousand Dead Machines](b/SCENARIUSZ.md) | 7:42 | 87 | 5.6 s | 34% | 17% | co najmniej 11 | 45 | 0 |
 | [C · The President's Bad Ideas](c/SCENARIUSZ.md) | 7:37 | 89 | 5.4 s | 32% | 16% | co najmniej 9 | 49 | 0 |
@@ -16,8 +16,8 @@ Pierwsze zdanie filmu: „The boss's plan doesn't save a company — the person 
 
 Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawie 2000 martwych automatów i konserwator, który niesie prezesowi rysunki początkującego. Potem cofamy się o szesnaście lat i idziemy już tylko za nim: zabawka z listewek, dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.
 
-- Mocne: stawka od jedenastej sekundy, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu.
-- Słabe: od 0:44 do 4:43 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi.
+- Mocne: martwe automaty na pierwszej klatce i w pierwszej minucie, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu.
+- Słabe: między 0:38 a 4:15 magazyn wraca tylko w dwóch przypomnieniach (1:17 i 2:29), więc środek muszą unieść gra Yokoia i prezesa oraz gagi.
 - Pytanie, które trzyma film: „How did Nintendo's fate end up in a repairman's hands?”
 
 ## A · The Repairman
