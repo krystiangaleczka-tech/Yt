@@ -990,6 +990,42 @@ def okno_kwestii(dzwiek, hak=False):
     return (start, nagranie(dzwiek) or len(slowa_kwestii(txt)) / TEMPO_EN)
 
 
+def _norm(s):
+    return re.sub(r"[^a-z0-9']", "", s.lower())
+
+
+def slowa_nagrania(dzwiek):
+    """Chwile słów kwestii (s od początku głosu) z pliku <klucz>.slowa.json po nagraniu; None, dopóki nagrania nie ma."""
+    import difflib
+    txt = kwestia(dzwiek)
+    if not txt or BEZ_NAGRAN[0] or not LEKTOR.exists():
+        return None
+    for f in LEKTOR.glob("*.slowa.json"):
+        meta = json.loads(f.read_text(encoding="utf-8"))
+        if meta.get("text") != txt:
+            continue
+        ws = [_norm(s) for s in slowa_kwestii(txt)]
+        rt = [(_norm(p), w["a"]) for w in meta["slowa"] for p in slowa_kwestii(w["w"])]
+        sm = difflib.SequenceMatcher(a=ws, b=[x[0] for x in rt], autojunk=False)
+        m = {}
+        for a, b, n in sm.get_matching_blocks():
+            for j in range(n):
+                m[a + j] = rt[b + j][1]
+        if not m:
+            return None
+        dl = nagranie(dzwiek) or max(m.values()) + 0.4
+        out, znane = [], sorted(m.items())
+        for i in range(len(ws)):
+            if i in m:
+                out.append(m[i])
+                continue
+            lo = max(((k, v) for k, v in znane if k < i), default=(-1, 0.0))
+            hi = min(((k, v) for k, v in znane if k > i), default=(len(ws), dl))
+            out.append(lo[1] + (hi[1] - lo[1]) * (i - lo[0]) / (hi[0] - lo[0]))
+        return out
+    return None
+
+
 def chwile(klucz):
     """Wydarzenia ujęcia: [(sekunda, kotwica albo "", tekst), ...]. Czasy słów rozkładają się równo na długość kwestii."""
     opis, dzwiek = SUROWE[klucz][4], SUROWE[klucz][5]

@@ -1,0 +1,338 @@
+"""Wspólne narzędzia miejsc filmu Nintendo (szybka pracownia, Podręcznik rozdz. 15).
+
+Każda dekoracja to jeden plik w tym katalogu: `scena(st, w, t, …)` buduje ją z klocków (output/pracownia/klocki.py),
+a funkcje `s_<klucz>(st, w, t, T)` grają w niej ujęcia. Tu jest to, co wspólne: chwile słów lektora, układ wnętrza,
+kamera, a na końcu rekwizyty-bohaterowie filmu (automat tyłem, składane ramię, oliwiarka, kartki, słuchawka).
+"""
+import math
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FILM = HERE.parent
+sys.path.insert(0, str(FILM))
+sys.path.insert(0, str(FILM.parent / "pracownia"))
+sys.path.insert(0, str(FILM.parents[1] / "docs/filmy/nintendo/ujecia"))
+sys.path.append(str(FILM.parent / "pierwszy-cesarz"))
+
+import aktor as A  # noqa: E402
+import klocki as KL  # noqa: E402
+import scena as SW  # noqa: E402
+import uklad as U  # noqa: E402
+import uklad_nt as K  # noqa: E402
+import zestaw as Z0  # noqa: E402
+import zestaw_nt as J  # noqa: E402
+from dane import HAK, kwestia, okno_kwestii, slowa_kwestii, slowa_nagrania, ujecia  # noqa: E402
+from papier import CX, CY, Cam, clamp, noise  # noqa: E402,F401
+from scena import P, RAMPA, STOPY, okrzyk, podpis, rampa, swiatlo, zawieszka_czas  # noqa: E402,F401
+
+# ---------- układ wnętrza w kadrze wzorcowym 1280 × 720 ----------
+SC_X0, SC_Y0, SC_W, SC_H = -400, -300, 2080, 1020  # arkusz ściany: x od -400 do 1680, y od -300 do 720
+POD_Y = 598  # górna krawędź podłogi (plan P.droga); listwa przypodłogowa ściany kończy się pod nią
+P_SC = U.RZEDY_WNETRZA["sciana"]
+P_KOR = U.RZEDY_WNETRZA["korytarz"]
+P_WIDOK = P_SC - 0.07
+P_DEKO = P_SC + 0.004
+P_LALKI = U.RZEDY_WNETRZA["lalki"]
+P_PRZOD = U.RZEDY_WNETRZA["przod"]
+P_TEKST = P.rekwizyty + 0.02
+
+_UJ = {u[2]: u for u in ujecia()}
+
+
+def _n(s):
+    return re.sub(r"[^a-z0-9']", "", s.lower())
+
+
+def sl(klucz, slowo, n=1):
+    """Chwila (s od początku ujęcia) wypowiedzenia `slowo` z nagrania albo tempa rozpiski."""
+    start, dl = okno_kwestii(_UJ[klucz][7], klucz in HAK)
+    ws = [_n(s) for s in slowa_kwestii(kwestia(_UJ[klucz][7]))]
+    cel = _n(slowa_kwestii(slowo)[0])
+    trafy = [i for i, s in enumerate(ws) if s.startswith(cel)]
+    if not trafy:
+        return start + dl * 0.5
+    i = trafy[min(n, len(trafy)) - 1]
+    real = slowa_nagrania(_UJ[klucz][7])
+    if real and len(real) == len(ws):
+        return start + real[i]
+    return start + dl * i / max(1, len(ws))
+
+
+def koniec_kw(klucz):
+    start, dl = okno_kwestii(_UJ[klucz][7], klucz in HAK)
+    return start + dl
+
+
+# ---------- dekoracja ----------
+
+def sciana(st, img, p=P_SC, x0=SC_X0, y0=SC_Y0):
+    st.put(KL.spr("sciana", img, rim=0, crop=False, pad=0), x0, y0, p, w=img.size[0], anchor=(0, 0), shadow=None)
+
+
+def okno(st, prost, rama, widok, p=P_SC, dx=0.0):
+    """Okno w otworze ściany: widok na dalszym planie (z zapasem na paralaksę), rama w otworze."""
+    x0, y0, x1, y1 = prost
+    st.put(KL.spr("widok", widok, rim=0, crop=False, pad=0), (x0 + x1) / 2 + dx, (y0 + y1) / 2, P_WIDOK, w=widok.size[0],
+           anchor=(0.5, 0.5), shadow=None)
+    st.put(KL.spr("rama", rama, rim=2, crop=False, pad=0), (x0 + x1) / 2, (y0 + y1) / 2, p + 0.002, w=x1 - x0,
+           anchor=(0.5, 0.5), shadow=(2, 3, 4, 0.4))
+
+
+def drzwi(st, prost, skrzydlo, korytarz, otwarcie=0.0, p=P_SC):
+    """Drzwi w otworze: korytarz za ścianą, skrzydło na zawiasie z lewej (otwarcie 0..1 zwęża skrzydło)."""
+    x0, y0, x1, y1 = prost
+    st.put(KL.spr("korytarz", korytarz, rim=0, crop=False, pad=0), (x0 + x1) / 2, y1 + 4, P_KOR, w=korytarz.size[0],
+           anchor=(0.5, 1.0), shadow=None)
+    sx = max(0.06, math.cos(math.radians(80 * clamp(otwarcie))))
+    st.put(KL.spr("skrzydlo", skrzydlo, rim=2), x0, y1, p + 0.015, w=x1 - x0, anchor=(0.0, 1.0), sx=sx,
+           shadow=(3, 2, 5, 0.45))
+
+
+def podloga(st, img, y=POD_Y):
+    st.put(KL.spr("podloga", img, rim=0, crop=False, pad=0), CX, y, P.droga, w=img.size[0], anchor=(0.5, 0.0), shadow=None)
+
+
+def lampa(st, t, x, img, h=150, y=-30, seed=760, swiatlo_=(1.0, 0.86, 0.56), alpha=0.26, w_swiatla=460, p=None):
+    """Lampa wisząca na kablu (kołysze się lekko) i jej światło (dodawane)."""
+    p = P_SC + 0.03 if p is None else p
+    Z0.hang(st, KL.spr("lampa", img), x, y, p, 1.0, t, seed, h=h, drop=200, sway=0.5, string=False)
+    st.put(J.glow(), x, y + h * 0.92, p + 0.002, w=w_swiatla, anchor=(0.5, 0.5), mode="add", alpha=alpha, shadow=None,
+           tint=swiatlo_)
+
+
+def deko(st, nazwa, img, x, y, h=None, w=None, p=P_DEKO, anchor=(0.5, 0.0), rot=0.0, rim=2, cien=(2, 4, 5, 0.42),
+         napisy=True, oprocz=()):
+    """Rzecz na ścianie albo przy niej (obraz, tablica, plakat, zegar, regał): wpis w układzie jako dekoracja.
+    napisy — każdy napis narysowany w klocku (KL.napis) dostaje kontrolę „cały i odsłonięty” (Wytyczne 1.36);
+    False — dekoracja bez napisów do czytania (tło, wzór); oprocz — obiekty, które zasłaniają napis celowo."""
+    u = K.uk(st, st.t)
+    kw = dict(h=h) if h else dict(w=w or img.size[0])
+    spr = KL.spr(nazwa, img, rim=rim)
+    u.put(nazwa, spr, x, y, p, "dekoracja", anchor=anchor, rot=rot, shadow=cien, **kw)
+    if napisy:
+        for x0, y0, x1, y1, txt in KL.napisy(img):
+            a = ark(nazwa, img)
+            u.napis(nazwa, a.ulamek(x0, y0) + a.ulamek(x1, y1), txt, oprocz)
+
+
+def y_siedzi(key, h, y_siedziska):
+    """Linia stóp lalki siedzącej (korpus bez nóg), przy której biodro leży na wysokości y_siedziska."""
+    f = J.figura(key)
+    return y_siedziska + (f.stopa - J.BIODRO) * h / f.wys
+
+
+def wstaje(key, t, t0, y_siedziska, h=312, dl=0.3, nogi=False):
+    """Lalka wstaje z siedziska w chwili t0: słownik y/siedzi/nogi do lalki (**wstaje(...)); przed t0 siedzi.
+    nogi — siedząca ma nogi zwieszone do podłogi (False: biodra zasłania przód siedziska, stolik albo lada)."""
+    k = A.gladko(A.okno(t, t0, t0 + dl))
+    ys = y_siedzi(key, h, y_siedziska)
+    siedzi = k < 0.5
+    return dict(y=ys + (STOPY - ys) * k, siedzi=siedzi, nogi=STOPY if (siedzi and nogi) else None)
+
+
+def mebel(st, t, nazwa, key, klocek, x, h, rzad="przod", glebia=0.0, y=STOPY):
+    """Mebel z klocka (arkusz, powierzchnie) na podłodze sceny: rejestr w układzie, wysuwa się jak każdy mebel."""
+    img, pows = klocek
+    U.rejestruj_mebel(key, img, pows)
+    return K.mebel(st, t, nazwa, key, x, h=h, y=y, rzad=rzad, glebia=glebia)
+
+
+_ARK = {}
+
+
+def ark(nazwa, img):
+    """Rzecz z klocka jako arkusz układu (chwyt, dno, środek liczone z arkusza)."""
+    k = (nazwa, id(img))
+    if k not in _ARK:
+        _ARK[k] = U.Ark(KL.spr(nazwa, img), img)
+    return _ARK[k]
+
+
+def rzecz(st, t, nazwa, img, x, y, h, p, anchor=(0.5, 1.0), rot=0.0, sx=1.0, z=0.0, **kw):
+    """Rzecz z klocka w (x, y) planu p (kotwica jako ułamek arkusza): wpis w układzie jako rzecz."""
+    u = K.uk(st, t)
+    u.put(nazwa, KL.spr(nazwa, img), x, y, p, "rzecz", h=h, anchor=anchor, rot=rot, sx=sx, z=z, **kw)
+
+
+def na_meblu(st, t, nazwa, img, mebel_n, fu, h, pow_="blat", **kw):
+    """Rzecz z klocka stoi na powierzchni mebla (dno na blacie, bez szpary)."""
+    return K.uk(st, t).na(nazwa, ark(nazwa, img), mebel_n, pow_, fu, h, **kw)
+
+
+def w_dloni(st, t, nazwa, img, szk, chwyt, h, rot=0.0, reka="przod", z=0.08, napis=True, **kw):
+    """Rzecz z klocka w dłoni: punkt chwytu (ułamek arkusza) w dłoni lalki. napis — rzecz z napisem nie odbija się
+    lustrzanie, gdy lalka patrzy w lewo (czytelny HYDRO BILL, GTX 580); chwyt przechodzi na drugą stronę arkusza."""
+    if szk is None:
+        return None
+    u = K.uk(st, t)
+    hx, hy = szk[reka]["dlon"]
+    fl = szk["flip"]
+    lustro = napis and fl < 0
+    kotw = ((1 - chwyt[0]) if lustro else chwyt[0], chwyt[1])
+    u.put(nazwa, KL.spr(nazwa, img), hx, hy, szk["p"] + 0.002, "rzecz", h=h, anchor=kotw, rot=rot * (1 if fl >= 0 else -1),
+          sx=1.0 if napis else fl, z=z, **kw)
+    u.dotyka(nazwa, (hx, hy, szk["p"]), f"{nazwa}: w dłoni", 3.0)
+    return hx, hy
+
+
+def niebo(st, pora="noc", seed=1, w=2800, y=-60, **kw):
+    """Niebo pleneru na planie najdalszym (KL.niebo: gradient pory dnia, chmury, gwiazdy, księżyc)."""
+    st.put(KL.spr(f"niebo {pora} {seed}", KL.niebo(w, 780, pora, seed=seed, **kw)), CX, y, P_WIDOK - 0.1, w=w,
+           anchor=(0.5, 0.0), shadow=None)
+
+
+def latarnia(st, x, y=150, h=560, p=None, swieci=1.0, barwa=(1.0, 0.86, 0.6), styl="wysiegnik", plama_y=700, seed=233):
+    """Latarnia uliczna z kloszem, snopem światła i plamą na ziemi (swieci 0..1)."""
+    p = P.wzgorza + 0.004 if p is None else p
+    deko(st, f"latarnia {x}", KL.latarnia(h, styl=styl, seed=seed), x, y, h=h, p=p, rim=1, napisy=False)
+    if swieci <= 0.01:
+        return
+    kx = x + (64 if styl == "wysiegnik" else 0) * h / 560
+    ky = y + (32 if styl == "wysiegnik" else 46) * h / 560
+    kol = tuple(int(255 * c) for c in barwa)
+    st.put(J.glow(), kx, ky, p + 0.002, w=300 * h / 560, anchor=(0.5, 0.5), mode="add", alpha=0.34 * swieci, shadow=None, tint=barwa)
+    st.put(KL.spr(f"snop {kol}", KL.snop(300, 520, kol)), kx, ky + 4, p + 0.001, h=plama_y - ky, anchor=(0.5, 0.0),
+           mode="add", alpha=0.3 * swieci, shadow=None)
+    st.put(KL.spr(f"plama {kol}", KL.plama(460, 90, kol)), kx, plama_y, P.wzgorza - 0.002, w=460 * h / 560, anchor=(0.5, 0.5),
+           mode="add", alpha=0.35 * swieci, shadow=None)
+
+
+def przechodnie(st, t, ludzie, y=606, p=None):
+    """Sylwetki tła idące chodnikiem przed fasadą: [(x0, prędkość px/s, wysokość, barwa, rodzaj, ziarno)] — x(t) = x0 + v·t,
+    krok podskakuje; poza kadrem (±200 px) nie kładzie się nic."""
+    p = P_SC + 0.008 if p is None else p
+    for i, (x0, v, h, kol, rodzaj, sd) in enumerate(ludzie):
+        x = x0 + v * t
+        if x < -260 or x > 1540:
+            continue
+        hop = 3 * abs(math.sin(t * 8.5 + i)) if v else 0.0
+        spr = KL.spr(f"przechodzień {sd}", KL.sylwetka(int(h), kol, rodzaj, seed=sd))
+        st.put(spr, x, y - hop, p, h=h, anchor=(0.5, 1.0), shadow=None, sx=-1.0 if v < 0 else 1.0)
+
+
+def pierwszy_plan(st, rodzaj, x, y=720, w=520, h=150, kolor=(34, 46, 40), seed=263, anchor=(0.5, 1.0)):
+    """Ciemna rzecz tuż przed kamerą (krzaki w rogu, gałąź z góry, barierka): głębia planu ogólnego.
+    Krzaki mają pod spodem KL.KRZAKI_ZAPAS px gęstwiny: arkusz schodzi o tyle niżej, pod dolną krawędź kadru."""
+    if rodzaj == "krzaki":
+        y += KL.KRZAKI_ZAPAS
+    st.put(KL.spr(f"pierwszy plan {rodzaj} {seed}", KL.pierwszy_plan(rodzaj, w, h, kolor, seed=seed)), x, y, P.rampa + 0.01, w=w,
+           anchor=anchor, shadow=None)
+
+
+def deszcz(st, t, n=70, seed=5, kat=0.18, alpha=0.22, p=None):
+    """Deszcz: krótkie ukośne kreski spadające przez cały kadr (alpha < 0,3 — nie zasłaniają twarzy ani napisów)."""
+    import random
+    p = P.rekwizyty - 0.005 if p is None else p
+    r = random.Random(seed)
+    for _ in range(n):
+        x0, y0, v, dl = r.uniform(-200, 1480), r.uniform(0, 760), r.uniform(900, 1300), r.uniform(18, 34)
+        y = (y0 + v * t) % 800 - 40
+        x = x0 + kat * (y - y0)
+        st.line([(x, y), (x + kat * dl, y + dl)], p, width=1.2, color=(200, 210, 230), alpha=alpha)
+
+
+def najazd(st, t, t0, cel, p, m=2.6, dl=0.3, t1=None, dl1=0.45):
+    """Szybki najazd na szczegół albo twarz (ocena 16.12.2026: „brakuje zbliżeń na emocje/detale… szybszych najazdów
+    w kluczowych momentach”; drobne napisy „za drobne na ekran telefonu… bez szybkiego najazdu kamery”).
+    Wołać PO A.kadr: od t0 w `dl` s kamera doskakuje (szybki start, miękkie hamowanie) do punktu `cel` planu `p`
+    z powiększeniem `m` (plan Z = 1,72, D = 2,2); od t1 (opcjonalnie) wraca do kadru z A.kadr w `dl1` s."""
+    from papier import Cam
+    k = 1.0 - (1.0 - A.okno(t, t0, t0 + dl)) ** 3
+    if t1 is not None:
+        k *= 1.0 - A.gladko(A.okno(t, t1, t1 + dl1))
+    if k <= 0.0:
+        return 0.0
+    c = st.cam
+    st.cam = Cam.mix(c, Cam(x=cel[0], y=cel[1], m=m, pf=p, truck=c.truck, dx=0.35 * c.dx, dy=0.35 * c.dy), k)
+    st.focus = st.cam.pf
+    return k
+
+
+def twarz(szk):
+    """Środek twarzy lalki (oczy–nos) w kadrze wzorcowym i jej plan: cel dla najazd()."""
+    x, y = (szk.get("punkt_g") or szk["punkt"])(155, 138)
+    return (x, y), szk["p"]
+
+
+# ---------- rekwizyty-bohaterowie filmu ----------
+
+AUTOMATY = ((52, 66, 104), (86, 96, 108), (110, 48, 56), (40, 92, 98), (122, 88, 52))  # laminat tylnych ścian (bez napisów)
+AUT_W, AUT_H = 200, 420  # arkusz automatu (człowiek 312 px przy lalkach → automat ok. 335 px)
+
+
+@KL.klocek
+def automat_tyl(wariant=0, folia=True, sk=1.0, kabel=True, klapa="zamknieta", seed=31):
+    """Automat do gier widziany od tyłu (arkusz 200 × 420, sk — skala): skrzynia z laminatu, tylna klapa z żaluzją
+    i zamkiem, listwa podświetlenia u góry, zwinięty kabel z wtyczką, kółka; folia — nowy, jeszcze w folii. Bez napisów
+    i bez grafik: gry nie widać (rozpiska, „bez logo i postaci z gier”). klapa: zamknieta | otwarta (widać elektronikę)."""
+    k = AUTOMATY[wariant % len(AUTOMATY)]
+    q = lambda *v: [x * sk for x in v]  # noqa: E731
+    R = lambda *v: KL.R(*q(*v))  # noqa: E731
+    Pw = lambda pts: KL.P([(x * sk, y * sk) for x, y in pts])  # noqa: E731
+    jasny = KL.mix(k, (236, 226, 200), 0.45)
+    parts = [
+        (KL.E(*q(40, 408, 12, 10)), (34, 32, 34)), (KL.E(*q(160, 408, 12, 10)), (34, 32, 34)),
+        (Pw([(16, 62), (184, 62), (188, 404), (12, 404)]), k, dict(edge=2, shade=0.18)),
+        (Pw([(6, 14), (194, 14), (190, 66), (10, 66)]), KL.sh(k, 0.78), dict(edge=2)),
+        (R(20, 26, 180, 40), KL.sh(k, 0.5), dict(cien=0.2)),
+        (R(12, 66, 20, 402), jasny, dict(kind="gladki")), (R(180, 66, 188, 402), jasny, dict(kind="gladki")),
+        (R(34, 92, 166, 330), KL.sh(k, 0.62) if klapa == "otwarta" else KL.sh(k, 1.16), dict(edge=1, shade=0.1)),
+    ]
+    if klapa == "otwarta":  # wnętrze: płytka, kineskop od tyłu, wiązka kabli
+        parts += [(KL.P([(x * sk, y * sk) for x, y in ((62, 112), (138, 112), (154, 176), (46, 176))]), (62, 66, 74), dict(edge=1)),
+                  (R(84, 98, 116, 116), (44, 46, 52)), (R(48, 206, 152, 292), (48, 110, 74), dict(edge=1))]
+        for i, (x, y) in enumerate(((58, 216), (86, 216), (116, 214), (60, 250), (96, 252), (126, 256))):
+            parts.append((R(x, y, x + 20, y + 24), ((34, 36, 40), (176, 150, 70), (50, 54, 60))[i % 3]))
+    else:
+        for y in range(108, 172, 12):
+            parts.append((R(54, y, 146, y + 6), KL.sh(k, 0.42), dict(cien=0.15)))
+        parts += [(KL.E(*q(150, 214, 6, 6)), (206, 184, 110), dict(edge=1)), (R(60, 196, 118, 226), (222, 216, 198), dict(kind="gladki", contrast=0.4))]
+    if kabel:
+        parts += [(KL.E(*q(98, 288, 24, 22)), (26, 26, 28), dict(cien=0.3)), (KL.E(*q(98, 288, 15, 13)), KL.sh(k, 1.05), dict(cien=0)),
+                  (KL.L([(x * sk, y * sk) for x, y in ((116, 296), (134, 320), (128, 352))], 5 * sk), (26, 26, 28)),
+                  (R(120, 350, 138, 370), (232, 226, 210), dict(edge=1))]
+    im = KL.sklej(AUT_W * sk, AUT_H * sk, parts, seed + wariant * 3)
+    if not folia:
+        return im
+
+    def rys(d):  # folia: jasne zagniecenia i węzeł u góry
+        import random
+        r = random.Random(seed + wariant)
+        for _ in range(11):
+            x, y = r.uniform(18, 160), r.uniform(30, 340)
+            dl, ob = r.uniform(30, 90), r.uniform(-16, 16)
+            d.polygon([(x * sk, y * sk), ((x + 5) * sk, (y + 2) * sk), ((x + ob + 3) * sk, (y + dl) * sk), ((x + ob) * sk, (y + dl) * sk)],
+                      fill=(226, 238, 246, r.randint(50, 105)))
+        d.rectangle([12 * sk, 16 * sk, 188 * sk, 402 * sk], fill=(200, 220, 234, 26))
+        for y in (74, 246, 384):
+            d.line([(12 * sk, y * sk), (188 * sk, (y + 5) * sk)], fill=(232, 240, 246, 90), width=max(1, int(3 * sk)))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def skrzynia(w=220, h=150, kolor=(150, 116, 76), napis="", seed=37):
+    """Drewniana skrzynia z desek z listwami i gwoździami."""
+    parts = [(KL.R(0, 0, w, h), kolor, dict(edge=2, shade=0.16))]
+    n = max(2, int(h / 38))
+    for i in range(n):
+        parts.append((KL.R(6, 6 + i * (h - 12) / n, w - 6, (i + 1) * (h - 12) / n + 2), KL.sh(kolor, 1.0 + 0.08 * (i % 2)), dict(edge=1, cien=0.3)))
+    parts += [(KL.R(0, 0, 18, h), KL.sh(kolor, 0.8), dict(edge=1)), (KL.R(w - 18, 0, w, h), KL.sh(kolor, 0.8), dict(edge=1))]
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        for x in (8, w - 10):
+            for y in range(12, int(h), 36):
+                d.ellipse([x - 2, y - 2, x + 3, y + 3], fill=(60, 50, 44, 230))
+        if napis:
+            KL.napis(d, (w / 2, h / 2), napis, 22, KL.sh(kolor, 0.4), waga=900)
+    return KL.warstwa(im, rys)
+
+
+def kabel(st, pts, p, width=4.0, color=(30, 28, 30), z=0.05, zwis=0.0, n=18):
+    """Kabel telefonu: łuk między dwoma punktami (zwis — o ile px opada w środku) albo łamana wygładzona."""
+    if len(pts) == 2:
+        (x0, y0), (x1, y1) = pts
+        pts = [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + 4 * zwis * (i / n) * (1 - i / n)) for i in range(n + 1)]
+    st.line(pts, p, width=width, color=color, alpha=0.96, z=z)
