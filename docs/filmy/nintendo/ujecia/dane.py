@@ -130,17 +130,16 @@ AKTY = [
                  "[0] skrót: rzędy automatów kołyszą się na nitkach w ciemnym magazynie i gasną od przodu w głąb; [=1,1] "
                  "ostatni blask znika, uderzenie.",
                  'Lektor EN: "The boss\'s plan doesn\'t save a company — the person nobody was counting on does."'),
-                ("zap_5", "Z", "naj", 1.2,
-                 "[0] skrót: mężczyzna widziany zza pleców (głowa i bark w kadrze) sięga do klamki wielkich drzwi; [=0,6] "
-                 "światło spod drzwi pada mu na rękaw; uderzenie.",
+                ("zap_1", "PP", "szarp", 1.2,
+                 "[0] skrót: garnek z ryżem podskakuje na palniku; [=0,5] pokrywka wystrzela w górę, uderzenie.",
                  ""),
                 ("zap_2", "D", "naj", 1.7,
                  "[0] skrót: składane ramię rozwija się z lewej przez cały kadr; [=0,9] łapie czerwoną piłkę w locie, "
                  "uderzenie.",
                  ""),
-                ("zap_1", "PP", "szarp", 1.4,
-                 "[0] skrót: garnek z ryżem podskakuje na palniku; [=0,5] pokrywka wystrzela pod sufit, uderzenie i "
-                 "ściemnienie.",
+                ("zap_5", "Z", "naj", 1.4,
+                 "[0] skrót: mężczyzna widziany zza pleców (głowa i bark w kadrze) sięga do klamki wielkich drzwi, światło "
+                 "spod drzwi pada mu na rękaw; [=0,8] dłoń zatrzymuje się tuż przed klamką, uderzenie i ciemność.",
                  ""),
             ]),
         ]),
@@ -168,7 +167,7 @@ AKTY = [
                  'Lektor EN: "The boss\'s son-in-law begs Kyoto for a new game."'),
                 ("art_malarz", "PP", "naj", None,
                  "[0] słuchawka z Ameryki wlatuje z lewej na długim kablu i leci przez całą pracownię; [staff artist] spada na "
-                 "deskę kreślarską, a Shigeru Miyamoto (podpis SHIGERU MIYAMOTO · STAFF ARTIST) łapie ją pędzlem w zębach; "
+                 "deskę kreślarską, a grafik (podpis STAFF ARTIST, bez nazwiska) łapie ją pędzlem w zębach; "
                  "[whose ideas] z kosza obok wysuwają się odrzucone kartki (rewersem do nas); [turned down] kosz pęka i kartki "
                  "zalewają podłogę.",
                  'Lektor EN: "But the job lands on a staff artist whose ideas are usually turned down."'),
@@ -323,7 +322,7 @@ AKTY = [
                  "na 1,000,000, a śnieg z daszku spada sprzedawcy na głowę.",
                  'Lektor EN: "Nobody had planned it, yet it became the company\'s first million-seller."'),
                 ("reka_dzieci", "PŚ", "szarp", None,
-                 "[0] pokój dziecka: spod kołdry wysuwa się ramię i zdejmuje śpiącemu ojcu okulary; [playing-card factory] "
+                 "[0] noc, ciasny kadr: łóżko dziecka i fotel śpiącego ojca; spod kołdry wysuwa się ramię i zdejmuje mu okulary; [playing-card factory] "
                  "zabiera mu gazetę; [arming] kapcia; [children] ojciec maca stopą po podłodze, a spod kołdry wychyla się już "
                  "drugie ramię.",
                  'Lektor EN: "So a quiet playing-card factory was now arming children."'),
@@ -438,8 +437,8 @@ AKTY = [
             ]),
             ("Sprzeciw", [
                 ("d_zebranie", "PO", "pan", None,
-                 "[0] zebranie w firmie: pudełeczko jedzie na nitce wzdłuż długiego stołu, pierwszy handlowiec odsuwa je "
-                 "jednym palcem; [sales and marketing] mija tabliczki SALES i MARKETING, każdy odsuwa je dalej; [never] ponad "
+                 "[0] zebranie w firmie: stół bez obrusa, zimne światło; pudełeczko jedzie na nitce wzdłuż blatu, pierwszy "
+                 "handlowiec odsuwa je jednym palcem; [sales and marketing] mija tabliczki SALES i MARKETING, każdy odsuwa je dalej; [never] ponad "
                  "połowa rąk unosi kartki NO; [sell] pudełeczko spada z końca stołu prosto w dłonie Yokoia.",
                  'Lektor EN: "But over half of sales and marketing said a thing like that would never sell."'),
                 ("d_natychmiast", "Z", "naj", None,
@@ -533,7 +532,7 @@ AKTY = [
                  "a stos odrzuconych kartek (rewersem do nas) zsuwa się z deski.",
                  'Lektor EN: "By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto."'),
                 ("d_moneta", "Z", "naj", None,
-                 "[0] salon gier w Kioto, papierowe lampiony: Miyamoto szarpie drążkiem automatu stojącego tyłem do nas; "
+                 "[0] salon gier, zawieszka KYOTO, papierowe lampiony i zielone światło: Miyamoto szarpie drążkiem automatu stojącego tyłem do nas; "
                  "[losing player] blask na jego twarzy gaśnie, zaciska zęby; [always reaches] sam sięga do kieszeni, pusta; "
                  "[one more coin] Yokoi (obok, głowa i bark w kadrze) bez słowa podsuwa mu dłoń pełną monet.",
                  'Lektor EN: "So Yokoi explained to him why a losing player always reaches for one more coin."'),
@@ -674,7 +673,7 @@ AKTY = [
             ]),
             ("Tęcza bez baterii", [
                 ("gb_szary", "PŚ", "naj", None,
-                 "[0] dwa postumenty, na nitkach opuszczają się na nie dwa urządzenia tyłem do nas; [Game Boy] zawieszka GAME "
+                 "[0] hala targowa: na dwa stojaki opuszczają się na nitkach dwa urządzenia tyłem do nas; [Game Boy] zawieszka GAME "
                  "BOY, 1989; [grey] szara poświata pada na twarze gapiów; [rival] z drugiego bije tęcza; [colour] gapie "
                  "odwracają się do tęczy, a przy szarym zostaje sam Yokoi.",
                  'Lektor EN: "So his team\'s Game Boy came out grey, while a rival glowed in colour."'),
@@ -689,7 +688,7 @@ AKTY = [
         ("Odejście", [
             ("Czerwone światło", [
                 ("vb_klapa", "PP", "szarp", None,
-                 "[0] hala targowa, zawieszka 1995: goście pochylają się do czerwonych gogli na stojakach; [red headset] "
+                 "[0] ta sama hala targowa, zawieszka 1995: goście pochylają się do czerwonych gogli na stojakach; [red headset] "
                  "prostują się i odchodzą w prawo jeden po drugim; [Virtual Boy] podpis VIRTUAL BOY nad stoiskiem; [flopped] "
                  "czerwone światło zostaje samo na Yokoiu z siwizną na skroniach.",
                  'Lektor EN: "Still, nobody rescues everything: his red headset, the Virtual Boy, flopped."'),
@@ -724,8 +723,8 @@ AKTY = [
                  "[folding arm] elegancki starszy pan goni piłkę po całej sali.",
                  'Lektor EN: "Visitors there spend coins to grab rolling balls with a folding arm."'),
                 ("mu_koniec", "Z", "odj", None,
-                 "[0] zbliżenie: dziewczynka za ladą (głowa i ramiona w kadrze) wysuwa ramię ku kamerze; [long gone] za nią na "
-                 "ścianie wisi pusta tablica PLANS z jedną pinezką; [nobody asked for] chwyt otwiera się tuż przed nami; "
+                 "[0] zbliżenie: dziewczynka za ladą (głowa i ramiona w kadrze) wysuwa ramię ku kamerze; [long gone] za nią "
+                 "zjeżdża na nitkach pusta tablica PLANS z jedną pinezką i zaraz odjeżdża w górę, poza kadr; [nobody asked for] chwyt otwiera się tuż przed nami; "
                  "[still reaching] światła rampy gasną jedno po drugim; [+0,2] ostatnie gaśnie ramię, wciąż otwarte.",
                  'Lektor EN: "The president\'s plans are long gone, but the toy nobody asked for is still reaching."'),
             ]),
@@ -737,20 +736,20 @@ AKTY = [
 CIAGLOSC_UJEC = {
     "zap_3": ("skok: zimne otwarcie na ruchu; lektor mówi ideę od pierwszej sekundy",
         "ciemny magazyn, rzędy automatów", "ostatni rząd gaśnie"),
-    "zap_5": ("skok: rytm uderzeń zapowiedzi",
-        "plecy mężczyzny i wielkie drzwi", "dłoń tuż przy klamce"),
-    "zap_2": ("skok: rytm uderzeń zapowiedzi, dłoń przy klamce → chwyt ramienia",
+    "zap_1": ("skok: rytm uderzeń zapowiedzi, zgaszony automat → czerwona kontrolka garnka",
+        "garnek na palniku", "pokrywka leci w górę"),
+    "zap_2": ("skok: rytm uderzeń zapowiedzi, pokrywka w locie → czerwona piłka w locie",
         "ramię wjeżdża z lewej", "piłka w chwycie"),
-    "zap_1": ("skok: finał zapowiedzi, czerwona piłka → czerwona kontrolka garnka",
-        "garnek na palniku", "ściemnienie po uderzeniu"),
-    "b_magazyn": ("skok: po ściemnieniu zapowiedzi światło zapala się w magazynie, zawieszka AMERICA, 1981",
+    "zap_5": ("skok: finał zapowiedzi, chwyt ramienia → dłoń, która sięga do klamki",
+        "plecy mężczyzny i wielkie drzwi", "dłoń tuż przed klamką, potem ciemność"),
+    "b_magazyn": ("skok: ciemność po klamce → światło zapala się, ale w martwym magazynie; zawieszka AMERICA, 1981",
         "Arakawa przy dźwigni światła", "ciemno, ostatni automat przy nosie Arakawy"),
     "b_rodzina": ("skok: automat, przy którym zgasło światło, wyjeżdża z magazynu na chodnik",
         "Arakawa pcha automat przez drzwi", "dwa automaty z kartką FREE, krzywy szyld"),
     "usa_telefon": ("skok: nikt nie wziął automatu z ulicy, więc Arakawa wraca do magazynu i dzwoni",
         "Arakawa ze słuchawką, w pół ukłonu", "sam kabel biegnie w prawo"),
     "art_malarz": ("skok: kierunek przez cięcie — kabel wyszedł w prawo → słuchawka wlatuje z lewej do pracowni w Kioto",
-        "słuchawka na kablu, pracownia w porannym świetle", "Miyamoto ze słuchawką, kartki po kostki"),
+        "słuchawka na kablu, pracownia w porannym świetle", "grafik ze słuchawką, kartki po kostki"),
     "d_niesie": ("skok: kartki z podłogi pracowni są już pod pachą mężczyzny na korytarzu",
         "plecy mężczyzny, kartki pod pachą", "ślad kropek na dywanie, drzwi PRESIDENT w głębi"),
     "d_pytanie": ("ciąg",
@@ -807,7 +806,7 @@ CIAGLOSC_UJEC = {
         "pracownik wiesza NO GAS", "auta oklejone telegramami CANCELLED"),
     "dlug_suma": ("skok: telegramy lecące z wiatrem → księga spada na blat w gabinecie",
         "księga w powietrzu nad blatem", "pęknięty blat, dwie księgi"),
-    "dlug_lata": ("ciąg",
+    "dlug_lata": ("skok: kamera podnosi się znad pękniętego blatu na cały gabinet",
         "ta sama księga, już na linie za prezesem", "gruba księga, błysk w trzecim miejscu regału"),
     "auto_grypa": ("skok: ciemny gabinet → jasny podjazd; pierwszy słoneczny kadr po długu",
         "szofer tuż przed kichnięciem", "czapka na masce, wzrok prezesa na Yokoiu"),
@@ -821,7 +820,7 @@ CIAGLOSC_UJEC = {
         "kalkulator pod śrubokrętem", "światło spomiędzy palców Yokoia"),
     "auto_sharp": ("skok: dokąd jechała limuzyna — sala spotkania, biały obrus",
         "winietki suną po stole", "dwaj prezesi, między nimi kalkulator"),
-    "d_zebranie": ("skok: stół spotkania z Sharpem → stół narady w firmie, kalkulator → gotowe pudełeczko",
+    "d_zebranie": ("skok: biały obrus znika, zostaje goły stół narady w firmie; kalkulator → gotowe pudełeczko",
         "pudełeczko na początku stołu", "pudełeczko w dłoniach Yokoia, las kartek NO"),
     "d_natychmiast": ("skok: sprzedawcy z narady idą ze skargą do prezesa",
         "Yamauchi ze stemplem, tłum za szybą", "plecy działu sprzedaży za szybą"),
@@ -833,7 +832,7 @@ CIAGLOSC_UJEC = {
         "Yokoi mija kolejkę dyrektorów", "smuga światła na martwych automatach"),
     "auto_splata": ("skok: za otwartymi drzwiami — biurko prezesa i ta sama księga długów",
         "stempel nad księgą", "prosty blat, pieniądze zamiast księgi"),
-    "auto_dwa": ("ciąg",
+    "auto_dwa": ("skok: kamera podnosi się znad spłaconej księgi na regał w tym samym gabinecie",
         "ten sam gabinet, Yamauchi odchodzi od biurka do regału", "dwie lampki, trzecie miejsce puste"),
     "auto_morze": ("skok: puste trzecie miejsce na regale → automaty w skrzyniach na oceanie, tydzień po tygodniu coraz dalej",
         "frachtowiec na fali, skrzynie na pokładzie", "statek płynie w prawo, TO AMERICA"),
@@ -847,7 +846,7 @@ CIAGLOSC_UJEC = {
         "Arakawa z latarką na skrzyni", "zgaszona latarka, ciemny magazyn"),
     "d_wybor": ("skok: powrót do rozmowy z prologu, tym razem z imieniem; ciemny magazyn → jasna pracownia",
         "Miyamoto ze słuchawką", "Miyamoto wskazuje na siebie, kartki na podłodze"),
-    "d_moneta": ("skok: pierwsza lekcja po pracy — z pracowni do salonu w Kioto (inny niż w Seattle: lampiony, zieleń)",
+    "d_moneta": ("skok: pierwsza lekcja po pracy — z pracowni do salonu gier w Kioto (zawieszka, lampiony i zieleń zamiast neonu)",
         "Miyamoto przy automacie, Yokoi obok", "dłoń Yokoia z monetami, wzrok Miyamoto"),
     "art_szkice": ("skok: po lekcji z monetą Miyamoto rysuje do późna",
         "ołówek w ruchu, kartki rewersem", "kartka leży pod schodami"),
@@ -887,11 +886,11 @@ CIAGLOSC_UJEC = {
         "ten sam stół, szuflada pod blatem", "przetarty układ z odbiciem Yokoia"),
     "gb_motto": ("ciąg",
         "przetarty układ siedzi już w płytce w doniczce", "płytka z szarym ekranem"),
-    "gb_szary": ("skok: szary ekran z doniczki → gotowe szare urządzenie na postumencie",
+    "gb_szary": ("skok: szary ekran z doniczki → gotowe szare urządzenie na stojaku targowym",
         "dwa urządzenia na nitkach", "tłum przy tęczy, Yokoi przy szarym"),
-    "gb_sto": ("skok: gapie z postumentów wsiedli do wagonu",
+    "gb_sto": ("skok: gapie z targów wsiedli do wagonu",
         "wagon pełen szarych ekraników", "licznik 100,000,000 nad drzwiami"),
-    "vb_klapa": ("skok: licznik i tłum → hala, z której tłum wychodzi, zawieszka 1995",
+    "vb_klapa": ("skok: licznik i tłum → ta sama hala targowa, z której tłum tym razem wychodzi; Yokoi znów zostaje sam",
         "goście przy czerwonych goglach", "Yokoi sam w czerwonym świetle"),
     "yo_odejscie": ("skok: samotny Yokoi z hali → Yokoi z kartonem w korytarzu prezesa, pierwszy raz idzie ku nam",
         "Yokoi z kartonem przy drzwiach", "pusty korytarz, zamknięte drzwi"),

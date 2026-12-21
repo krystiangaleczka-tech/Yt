@@ -17,7 +17,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(ROOT)]
 import dane  # noqa: E402
 import plan  # noqa: E402
 from fakty import FAKTY  # noqa: E402
-from miejsca import GDZIE, MIEJSCA, plener  # noqa: E402
+from miejsca import BAZY, MIEJSCA, bilans, dekoracja, plener  # noqa: E402
 from studio_core import continuity  # noqa: E402
 
 OKNO, DEKORACJI_W_OKNIE, JEDNA_DEKORACJA_MAX = 120, 4, 30.0
@@ -43,25 +43,26 @@ def kontrola_scenografii(rows):
     najmniej = 99
     for start in range(0, int(t) - OKNO + 1, 10):
         okno = [o for o in film if o[1] > start and o[0] < start + OKNO]
-        najmniej = min(najmniej, len({GDZIE[o[2]] for o in okno}))
+        najmniej = min(najmniej, len({dekoracja(o[2]) for o in okno}))
         if not any(plener(o[2]) for o in okno):
             bledy.append(f"{plan.tc(start)}–{plan.tc(start + OKNO)} bez pleneru")
     if najmniej < DEKORACJI_W_OKNIE:
-        bledy.append(f"tylko {najmniej} miejsca w którymś oknie 2 minut")
+        bledy.append(f"tylko {najmniej} dekoracje w którymś oknie 2 minut")
     ciag, naj = 0.0, (0.0, "")
     for i, (a, b, k, _kadr) in enumerate(film):
-        ciag = (ciag if i and GDZIE[film[i - 1][2]] == GDZIE[k] else 0.0) + b - a
+        ciag = (ciag if i and dekoracja(film[i - 1][2]) == dekoracja(k) else 0.0) + b - a
         naj = max(naj, (ciag, k))
     if naj[0] > JEDNA_DEKORACJA_MAX:
-        bledy.append(f"to samo miejsce {naj[0]:.0f} s z rzędu (do {naj[1]})")
+        bledy.append(f"ta sama dekoracja {naj[0]:.0f} s z rzędu (do {naj[1]})")
     ost, przerwa = 0.0, (0.0, "")
     for a, b, k, _kadr in film:
         if k in dane.GAG or k in dane.POWAGA:
             przerwa, ost = max(przerwa, (a - ost, k)), b
     if przerwa[0] > 27:
         bledy.append(f"{przerwa[0]:.0f} s bez gagu poza powagą (przed {przerwa[1]})")
-    return bledy, (f"zbliżenia i detale {zd:.0%}, plany ogólne {po:.0%}, pełne i średnie {srodek:.0%}, plenery {pl:.0%}, miejsc w 2 minutach co najmniej "
-                   f"{najmniej}, najdłużej w jednym miejscu {naj[0]:.0f} s, najdłużej bez gagu {przerwa[0]:.0f} s")
+    return bledy, (f"zbliżenia i detale {zd:.0%}, plany ogólne {po:.0%}, pełne i średnie {srodek:.0%}, plenery {pl:.0%}, dekoracji w 2 minutach co najmniej "
+                   f"{najmniej}, najdłużej w jednej dekoracji {naj[0]:.0f} s, najdłużej bez gagu {przerwa[0]:.0f} s, "
+                   f"teł do narysowania {len(bilans())}, w tym {sum(len(k) == 1 for k in bilans().values())} jednorazowych")
 
 
 def kontrola_powiazan(rows):
@@ -69,13 +70,15 @@ def kontrola_powiazan(rows):
     bledy, klucze = [], [r[2] for r in rows]
     for a, b in zip(klucze, klucze[1:]):
         rodzaj = dane.CIAGLOSC_UJEC[b][0]
-        if rodzaj == "ciąg" and MIEJSCA[GDZIE[a]][0] != MIEJSCA[GDZIE[b]][0] and b != "plan_zasiew":  # kamera zjeżdża przez strop w jednym ruchu
-            bledy.append(f"{b}: „ciąg”, a dekoracja się zmienia ({GDZIE[a]} → {GDZIE[b]})")
+        if rodzaj == "ciąg" and dekoracja(a) != dekoracja(b) and b != "plan_zasiew":  # kamera zjeżdża przez strop w jednym ruchu
+            bledy.append(f"{b}: „ciąg”, a dekoracja się zmienia ({dekoracja(a)} → {dekoracja(b)})")
         if rodzaj != "ciąg" and not rodzaj.startswith("skok: "):
             bledy.append(f"{b}: łącznik musi być „ciąg” albo „skok: co łączy”")
     spis = [k for m in MIEJSCA.values() for k in m[6]]
     if sorted(spis) != sorted(klucze):
         bledy.append(f"spis miejsc i rozpiska się różnią: {sorted(set(spis) ^ set(klucze))}")
+    if {m[0] for m in MIEJSCA.values()} != set(BAZY):
+        bledy.append(f"BAZY i MIEJSCA się różnią: {sorted({m[0] for m in MIEJSCA.values()} ^ set(BAZY))}")
     for r in rows:
         if r[3] in "ZD" and re.search(r"\b(dło[nń]|palc)", r[6]) and not re.search(r"głow[ay]|zbliżenie|scena poważna", r[6]):
             bledy.append(f"{r[2]}: dłoń w kadrze bez głowy i barku właściciela (Wytyczne 1.41)")

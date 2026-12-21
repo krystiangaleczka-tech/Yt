@@ -10,8 +10,10 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
 - [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”); lektor nadal
   wstrzymany („Nie puszczaj tego jeszcze do lektora”)
-- [ ] 3–4. Pierwsze 3 minuty i plan miejsc: gotowe, czekają na ocenę reżysera ([ROZPISKA.md](ROZPISKA.md), [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
-- [ ] 5. Rozpiska i księga świata gotowe do oceny (21.12.2026); rysunek po aktach dopiero po zatwierdzeniu planu miejsc
+- [x] 3–4. Pierwsze 3 minuty i plan miejsc: **zatwierdzone przez reżysera 21.12.2026** po pięciu korektach ([ROZPISKA.md](ROZPISKA.md),
+  [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
+- [ ] 5. Rozpiska i księga świata **zatwierdzone 21.12.2026** („Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do
+  lektora/rysowania”); trwa rysunek
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
@@ -102,7 +104,7 @@ ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (42 fakty, 36 źródeł, 5 przeczytanych wprost).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (43 fakty, 36 źródeł, 5 przeczytanych wprost).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
@@ -143,7 +145,7 @@ Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (42 fakt
 
 | Czas | Co się dzieje na scenie | Konflikt? | Kwestia EN |
 |---|---|---|---|
-| 0:00–0:06 | zapowiedź: 4 skróty; na pierwszej klatce rzędy automatów gasną w ciemnym magazynie, potem klamka prezesa, ramię, ryż | tak (obraz) | idea filmu |
+| 0:00–0:06 | zapowiedź: 4 skróty; na pierwszej klatce rzędy automatów gasną w ciemnym magazynie, potem garnek z ryżem, ramię, a na końcu klamka prezesa i ciemność | tak (obraz) | idea filmu |
 | 0:06–0:16 | **pierwszy konflikt**: te same automaty mrugają i gasną, nikt ich nie chce | tak | In an American warehouse, nearly two thousand brand-new arcade machines are already dead. |
 | 0:16–0:38 | telefon do Kioto, grafik z koszem odrzuconych pomysłów, człowiek z oliwiarką przed drzwiami prezesa; na końcu tytuł na nitkach | tak | So how did Nintendo's fate end up in a repairman's hands? |
 | 0:38–0:55 | 1965: konserwator, mieszadło kleju, czerwony atrament | tak | But the accounts were coming unglued too: Nintendo was going broke. |
@@ -166,8 +168,8 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 | Ameryka | frachtowiec na oceanie | salon gier i ulica pod neonem | ciemny magazyn |
 | Warsztat | kąt narzędziowy, bursztyn | pracownia konstruktorów | pusty stół, 1997 |
 
-- Pełny plan z paletami i meblami: [PLAN_MIEJSC.md](PLAN_MIEJSC.md) (32 miejsca, 21 dekoracji). Na każde 2 minuty co najmniej 9 różnych miejsc
-  (minimum to 4), plenery to 17 % ujęć.
+- Pełny plan z paletami i meblami: [PLAN_MIEJSC.md](PLAN_MIEJSC.md) (26 teł do narysowania, 8 z nich jednorazowych, razem 42 s). Na każde 2 minuty co najmniej
+  7 różnych teł (minimum to 4), plenery to 17 % ujęć.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
@@ -180,9 +182,19 @@ Co rozpiska zmienia wobec obrazów ze szkicu D (kwestie bez zmian), do oceny re�
 - lekcja z monetą (`d_moneta`) dzieje się w salonie w Kioto, nie w Ameryce, bo tam pracowali Yokoi i Miyamoto;
 - w zbliżeniach dłoni widać też głowę i bark postaci (Wytyczne 1.41), więc tajemnicę prologu trzymają plecy konserwatora;
 - limuzyna ma dwa miejsca: podjazd (plener) i wnętrze;
-- tablica PLANS wisi w gabinecie do `d_trzeci`, a w ostatnim ujęciu wraca pusta w muzeum (to obraz, nie prawdziwy eksponat).
+- tablica PLANS wisi w gabinecie do `d_trzeci`, a w ostatnim ujęciu pusta zjeżdża na nitkach i odjeżdża w górę: świadomy znak teatru,
+  nie eksponat na ścianie muzeum.
 
-Decyzje D1–D8 są w księdze świata (`ujecia/ksiega.py`). Nic nie jest narysowane ani nagrane.
+Korekty reżysera z 21.12.2026, wszystkie wprowadzone:
+
+- `art_malarz` (0:21): podpis STAFF ARTIST bez nazwiska; imię pada dopiero w `d_wybor` (4:52);
+- zapowiedź: magazyn, garnek, ramię, klamka. Cięcie w martwy magazyn idzie z klamki, a garnek wybucha na „doesn't save a company”;
+- `d_zebranie` gra w sali spotkań (bez obrusa, zimne światło), `gb_szary` na hali targowej, tej samej co `vb_klapa`;
+- jedno ID to jedno narysowane tło. Rozdzielone: hala kart i fasada muzeum, podjazd i wnętrze limuzyny, postój taksówek i sklep, warsztat
+  z 1965 r. i pracownia konstruktora. Połączone: salon w Kioto z salonem w Seattle, dwa detale stołów z ich pokojami;
+- `reka_dzieci` to ciasny kadr z kołdrą i fotelem, bez ścian.
+
+Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`). Nic nie jest narysowane ani nagrane.
 
 ## 9. Prognoza w ciemno
 

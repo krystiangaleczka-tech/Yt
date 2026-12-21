@@ -4,6 +4,7 @@
   python3 docs/filmy/nintendo/studio_projekt.py log "co" "dlaczego" "wynik kontroli"   — wpis w dzienniku pracy
   python3 docs/filmy/nintendo/studio_projekt.py zatwierdz d "słowa reżysera"           — zapisuje zatwierdzenie szkicu, wydane przez reżysera
   python3 docs/filmy/nintendo/studio_projekt.py plan                   — wgrywa rozpiskę i księgę świata, układa ujęcia na osi, kontrola ciągłości
+  python3 docs/filmy/nintendo/studio_projekt.py plan "słowa reżysera"  — jak wyżej i zapisuje zatwierdzenie etapów planu, wydane przez reżysera
 
 Studio musi działać (port 8876 albo DOCOS_API_PORT). Sam z siebie skrypt nie zatwierdza szkicu ani etapów planu: robi to reżyser. Uruchomiony drugi raz
 odświeża ten sam projekt (szuka go po tytule), więc można go puścić i w chmurze, i na komputerze reżysera.
@@ -57,13 +58,13 @@ def fakty_ujecia(klucz):
     return [i for i, uj in spis if any(klucz.startswith(u[:-1]) if u.endswith("*") else klucz == u for u in uj)]
 
 
-def wgraj_plan(pid):
+def wgraj_plan(pid, slowa=""):
     """Plan, księga świata i ujęcia na osi. Szkice, dziennik, recenzje i uwagi reżysera przy ujęciach zostają."""
     p = call("GET", f"/projects/{pid}")
     flow = plan.plan(p["legacy"].get("production_flow"))
-    # podpis planów reżyserskich tym samym kodem co Studio; ZATWIERDZ puste, bo etapy zatwierdza reżyser
+    # podpis planów reżyserskich tym samym kodem co Studio; etapy zatwierdza tylko reżyser, więc bez jego słów ZATWIERDZ jest puste
     podpisany = subprocess.run(["node", "--experimental-strip-types", str(REPO / "output/nvidia/podpisy.mjs"), str(REPO / "apps/studio/src/flowTypes.ts")],
-                               input=json.dumps(flow), capture_output=True, text=True, check=True, env={**os.environ, "ZATWIERDZ": ""}).stdout
+                               input=json.dumps(flow), capture_output=True, text=True, check=True, env={**os.environ, "ZATWIERDZ": "master,acts,sequences,outlines,direction" if slowa.strip() else ""}).stdout
     p = call("PUT", f"/projects/{pid}/flow", {"expected_revision": p["revision"], "flow": json.loads(podpisany)})
     fps, stare, sceny, start = p["sequence"]["fps_num"] / p["sequence"]["fps_den"], {}, [], 0
     for s in p["scenes"]:
@@ -85,13 +86,16 @@ def wgraj_plan(pid):
     for i in raport["issues"]:
         print(f"  [{i['severity']}] {i.get('ref') or i.get('unit')} {i['rule']}: {i['message']}")
     t = raport["totals"]
+    if slowa.strip():
+        call("POST", f"/projects/{pid}/flow/log", {"entry": {"who": "reżyser (z czatu, zapisał Claude)", "kind": "decyzja", "unit": 0, "summary": "Rozpiska i plan miejsc zatwierdzone",
+                                                             "details": slowa.strip(), "files": ["docs/filmy/nintendo/ROZPISKA.md", "docs/filmy/nintendo/PLAN_MIEJSC.md"]}})
     print(f"plan wgrany: {len(sceny)} ujęć, {plan.tc(start / fps)} | kontrola ciągłości, waga 3 / 2 / 1: {t['3']} / {t['2']} / {t['1']}")
 
 
 def main():
     pid = projekt()
     if len(sys.argv) > 1 and sys.argv[1] == "plan":
-        return wgraj_plan(pid)
+        return wgraj_plan(pid, sys.argv[2] if len(sys.argv) > 2 else "")
     if len(sys.argv) > 1 and sys.argv[1] == "log":
         co, dlaczego, wynik = (sys.argv[2:] + ["", "", ""])[:3]
         r = call("POST", f"/projects/{pid}/flow/log", {"entry": {

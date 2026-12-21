@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from dane import KOLEJNOSC, ujecia  # noqa: E402
-from miejsca import GDZIE, MIEJSCA  # noqa: E402
+from miejsca import BAZY, GDZIE, MIEJSCA  # noqa: E402
 
 _ROWS = ujecia()
 _REF = {r[2]: f"d{r[0]:02d}_{r[1]:02d}" for r in _ROWS}
@@ -34,7 +34,7 @@ def _miejsca():
     for a, b in zip(KOLEJNOSC, KOLEJNOSC[1:]):
         if GDZIE[a] != GDZIE[b]:
             sasiedzi.setdefault(GDZIE[a], []).append(GDZIE[b])
-    return [{"id": m, "name": x[1][0].upper() + x[1][1:], "note": f"Paleta: {x[3]}. Dekoracja: {x[4]}. Rekwizyt-bohater: {x[5]}." + (" Plener." if x[2] else ""),
+    return [{"id": m, "name": x[1][0].upper() + x[1][1:], "note": f"Paleta: {x[3]}. Tło {x[0]}: {BAZY[x[0]][0]}. Zmienia się: {x[4]}. Rekwizyt-bohater: {x[5]}." + (" Plener." if x[2] else ""),
              "connects": list(dict.fromkeys(sasiedzi.get(m, [])))} for m, x in MIEJSCA.items() if m != "zapowiedz"]
 
 
@@ -68,7 +68,7 @@ SWIAT = {
          "costume": "1965–66 kombinezon; od reka_awans koszula i krawat; 1980–81 garnitur z oliwiarką w kieszeni; 1995–96 siwe skronie. W prologu widać tylko plecy, bez imienia."},
         {"name": "Hiroshi Yamauchi", "aliases": ["Yamauchi", "Hiroshi"], "role": "Prezes Nintendo", "namedIn": od("d_mala"),
          "costume": "ciemny garnitur; do 1966 r. młody, od 1973 r. okulary i siwizna"},
-        {"name": "Shigeru Miyamoto", "aliases": ["Miyamoto", "Shigeru"], "role": "Grafik firmy, autor nowej gry", "namedIn": od("art_malarz"),
+        {"name": "Shigeru Miyamoto", "aliases": ["Miyamoto", "Shigeru"], "role": "Grafik firmy, autor nowej gry; w prologu tylko podpis STAFF ARTIST", "namedIn": od("d_wybor"),
          "costume": "kolorowy sweter, rozczochrane włosy, ołówek za uchem; na czerwonym dywanie ten sam ołówek"},
         {"name": "Minoru Arakawa", "aliases": ["Minoru"], "role": "Zięć prezesa, szef oddziału w USA", "namedIn": od("b_magazyn"),
          "costume": "jasna koszula z podwiniętymi rękawami, wąsy; od usa_srubki fartuch roboczy"},
@@ -161,10 +161,18 @@ SWIAT = {
         {"id": "D3", "text": "Wycięte: hotele na godziny, yakuza, awantura o czynsz, bary pod Seattle.", "at": "2026-12-21", "by": "reżyser"},
         {"id": "D4", "text": "Lektora nagrywamy dopiero na znak reżysera. Do tego czasu czasy słów są liczone z tempa 2,64 słowa na sekundę.", "at": "2026-12-21", "by": "reżyser"},
         {"id": "D5", "text": "Film bez kurtyn aktów i kart z tytułem aktu, jak w szkicu D. Akty dzieli oddech 1,5 s i zmiana miejsca.", "at": "2026-12-21", "by": "wykonawca, do oceny reżysera"},
-        {"id": "D6", "text": "Lekcja z monetą (d_moneta) dzieje się w małym salonie w Kioto, nie w Seattle: Yokoi i Miyamoto pracowali w Kioto.", "at": "2026-12-21", "by": "wykonawca, do oceny reżysera"},
+        {"id": "D6", "text": "Lekcja z monetą (d_moneta) dzieje się w salonie w Kioto, nie w Seattle: Yokoi i Miyamoto pracowali w Kioto.", "at": "2026-12-21", "by": "wykonawca, do oceny reżysera"},
         {"id": "D7", "text": "Detale z dłonią pokazują też głowę i bark postaci (Wytyczne 1.41). Prolog trzyma tajemnicę plecami mężczyzny, nie samą dłonią. Stempel CAN'T USE opuszcza się na nitce.",
          "at": "2026-12-21", "by": "wykonawca, do oceny reżysera"},
-        {"id": "D8", "text": "Stara tablica PLANS wisi obok regału aż do d_trzeci, bo tam prezes ją zdejmuje. W muzeum wraca pusta, z jedną pinezką; to obraz, nie prawdziwy eksponat.",
-         "at": "2026-12-21", "by": "wykonawca, do oceny reżysera"},
+        {"id": "D8", "text": "Stara tablica PLANS wisi obok regału aż do d_trzeci, bo tam prezes ją zdejmuje. W ostatnim ujęciu wraca pusta: zjeżdża na nitkach i odjeżdża w górę. "
+         "To świadomy znak teatru, jak zawieszki z datami, a nie eksponat na ścianie muzeum.", "at": "2026-12-21", "by": "wykonawca po uwadze reżysera („zostaw ją tylko, jeśli świadomie”)"},
+        {"id": "D9", "text": "Prolog: grafik ma podpis STAFF ARTIST bez nazwiska, imię pada dopiero w d_wybor. Zapowiedź w kolejności magazyn, garnek, ramię, klamka: "
+         "cięcie w magazyn idzie z klamki, a garnek wybucha na słowach „doesn't save a company”.", "at": "2026-12-21", "by": "reżyser"},
+        {"id": "D10", "text": "d_zebranie gra w sali spotkań (bez obrusa, zimne światło), gb_szary na hali targowej, w której sześć lat później gra vb_klapa. "
+         "Jedno ID dekoracji to jedno narysowane tło.", "at": "2026-12-21", "by": "reżyser"},
+        {"id": "D11", "text": "Lekcja z monetą używa tła salonu z Seattle z lampionami i zawieszką KYOTO. Pokój dziecka to ciasny kadr z kołdrą i fotelem, bez ścian.",
+         "at": "2026-12-21", "by": "wykonawca po uwadze reżysera"},
+        {"id": "D12", "text": "Rozpiska i plan miejsc zatwierdzone: „Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do lektora/rysowania”. "
+         "Znosi wstrzymanie lektora z D4.", "at": "2026-12-21", "by": "reżyser"},
     ],
 }

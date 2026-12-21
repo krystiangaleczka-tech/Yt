@@ -1,6 +1,6 @@
 # Rozpiska: The Repairman Who Saved Nintendo
 
-85 ujęć, 7:40, średnio 5,4 s na ujęcie. Do oceny reżysera; nic nie jest jeszcze narysowane ani nagrane.
+85 ujęć, 7:40, średnio 5,4 s na ujęcie. Zatwierdzona przez reżysera 21.12.2026 po pięciu korektach.
 
 Pod każdym ujęciem są wydarzenia z sekundą od początku ujęcia i słowami lektora, na których padają. Sekundy liczę z tempa lektora (2,64 słowa na sekundę), po nagraniu policzą się z prawdziwych czasów słów. Plik tworzy `ujecia/buduj.py`, poprawki wpisuj w `ujecia/dane.py`.
 
@@ -19,26 +19,26 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - 1,1 s: ostatni blask znika, uderzenie
 - *Przejście:* zimne otwarcie na ruchu; lektor mówi ideę od pierwszej sekundy. *Wejście:* ciemny magazyn, rzędy automatów. *Wyjście:* ostatni rząd gaśnie.
 
-**02 · 0:01 · 1,2 s · Mężczyzna widziany zza pleców**
-`zap_5` · zbliżenie, kamera: najazd · cztery skróty z gotowych ujęć
+**02 · 0:01 · 1,2 s · Garnek z ryżem podskakuje na palniku**
+`zap_1` · plan pełny, kamera: szarpnięcie kamery · cztery skróty z gotowych ujęć
 
-- 0,0 s: mężczyzna widziany zza pleców (głowa i bark w kadrze) sięga do klamki wielkich drzwi
-- 0,6 s: światło spod drzwi pada mu na rękaw; uderzenie
-- *Przejście:* rytm uderzeń zapowiedzi. *Wejście:* plecy mężczyzny i wielkie drzwi. *Wyjście:* dłoń tuż przy klamce.
+- 0,0 s: garnek z ryżem podskakuje na palniku
+- 0,5 s: pokrywka wystrzela w górę, uderzenie
+- *Przejście:* rytm uderzeń zapowiedzi, zgaszony automat → czerwona kontrolka garnka. *Wejście:* garnek na palniku. *Wyjście:* pokrywka leci w górę.
 
 **03 · 0:02 · 1,7 s · Składane ramię rozwija się z lewej przez cały kadr**
 `zap_2` · detal, kamera: najazd · cztery skróty z gotowych ujęć
 
 - 0,0 s: składane ramię rozwija się z lewej przez cały kadr
 - 0,9 s: łapie czerwoną piłkę w locie, uderzenie
-- *Przejście:* rytm uderzeń zapowiedzi, dłoń przy klamce → chwyt ramienia. *Wejście:* ramię wjeżdża z lewej. *Wyjście:* piłka w chwycie.
+- *Przejście:* rytm uderzeń zapowiedzi, pokrywka w locie → czerwona piłka w locie. *Wejście:* ramię wjeżdża z lewej. *Wyjście:* piłka w chwycie.
 
-**04 · 0:04 · 1,4 s · Garnek z ryżem podskakuje na palniku**
-`zap_1` · plan pełny, kamera: szarpnięcie kamery · cztery skróty z gotowych ujęć
+**04 · 0:04 · 1,4 s · Mężczyzna widziany zza pleców**
+`zap_5` · zbliżenie, kamera: najazd · cztery skróty z gotowych ujęć
 
-- 0,0 s: garnek z ryżem podskakuje na palniku
-- 0,5 s: pokrywka wystrzela pod sufit, uderzenie i ściemnienie
-- *Przejście:* finał zapowiedzi, czerwona piłka → czerwona kontrolka garnka. *Wejście:* garnek na palniku. *Wyjście:* ściemnienie po uderzeniu.
+- 0,0 s: mężczyzna widziany zza pleców (głowa i bark w kadrze) sięga do klamki wielkich drzwi, światło spod drzwi pada mu na rękaw
+- 0,8 s: dłoń zatrzymuje się tuż przed klamką, uderzenie i ciemność
+- *Przejście:* finał zapowiedzi, chwyt ramienia → dłoń, która sięga do klamki. *Wejście:* plecy mężczyzny i wielkie drzwi. *Wyjście:* dłoń tuż przed klamką, potem ciemność.
 
 ### Martwe automaty, 1981
 
@@ -51,10 +51,10 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - 1,3 s „nearly two thousand”: lampy zapalają się rząd po rzędzie i odsłaniają automaty po horyzont (boki bez napisów, folia jeszcze na nich)
 - 2,5 s „brand-new”: Arakawa szarpie dźwignię drugi raz, rzędy mrugają
 - 4,7 s „dead”: światło gaśnie z głębi ku nam, ostatni automat gaśnie tuż przy jego nosie
-- *Przejście:* po ściemnieniu zapowiedzi światło zapala się w magazynie, zawieszka AMERICA, 1981. *Wejście:* Arakawa przy dźwigni światła. *Wyjście:* ciemno, ostatni automat przy nosie Arakawy.
+- *Przejście:* ciemność po klamce → światło zapala się, ale w martwym magazynie; zawieszka AMERICA, 1981. *Wejście:* Arakawa przy dźwigni światła. *Wyjście:* ciemno, ostatni automat przy nosie Arakawy.
 
 **06 · 0:11 · 4,6 s · Nocna ulica przed magazynem: Arakawa dopycha automat**
-`b_rodzina` · plan pełny, kamera: najazd · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem, za każdym razem inny neon
+`b_rodzina` · plan pełny, kamera: najazd · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem
 
 > Nobody wants them, and they could sink Nintendo's whole American branch.
 
@@ -76,20 +76,20 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - *Przejście:* nikt nie wziął automatu z ulicy, więc Arakawa wraca do magazynu i dzwoni. *Wejście:* Arakawa ze słuchawką, w pół ukłonu. *Wyjście:* sam kabel biegnie w prawo.
 
 **08 · 0:21 · 5,8 s · Słuchawka z Ameryki wlatuje z lewej na długim kablu i leci przez…**
-`art_malarz` · plan pełny, kamera: najazd · Kioto, 1981: deska kreślarska pod oknem, poranek i późny wieczór
+`art_malarz` · plan pełny, kamera: najazd · Kioto, 1981: pracownia grafika, poranek i późny wieczór
 
 > But the job lands on a staff artist whose ideas are usually turned down.
 
 - 0,0 s: słuchawka z Ameryki wlatuje z lewej na długim kablu i leci przez całą pracownię
-- 2,1 s „staff artist”: spada na deskę kreślarską, a Shigeru Miyamoto (podpis SHIGERU MIYAMOTO · STAFF ARTIST) łapie ją pędzlem w zębach
+- 2,1 s „staff artist”: spada na deskę kreślarską, a grafik (podpis STAFF ARTIST, bez nazwiska) łapie ją pędzlem w zębach
 - 2,8 s „whose ideas”: z kosza obok wysuwają się odrzucone kartki (rewersem do nas)
 - 4,3 s „turned down”: kosz pęka i kartki zalewają podłogę
-- *Przejście:* kierunek przez cięcie — kabel wyszedł w prawo → słuchawka wlatuje z lewej do pracowni w Kioto. *Wejście:* słuchawka na kablu, pracownia w porannym świetle. *Wyjście:* Miyamoto ze słuchawką, kartki po kostki.
+- *Przejście:* kierunek przez cięcie — kabel wyszedł w prawo → słuchawka wlatuje z lewej do pracowni w Kioto. *Wejście:* słuchawka na kablu, pracownia w porannym świetle. *Wyjście:* grafik ze słuchawką, kartki po kostki.
 
 ### Korytarz prezesa, 1981
 
 **09 · 0:27 · 6,1 s · Zawieszka KYOTO, 1981**
-`d_niesie` · plan pełny, kamera: jazda za postacią · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
+`d_niesie` · plan pełny, kamera: jazda za postacią · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
 
 > And the man carrying his sketches to the president was hired to look after machines.
 
@@ -100,7 +100,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - *Przejście:* kartki z podłogi pracowni są już pod pachą mężczyzny na korytarzu. *Wejście:* plecy mężczyzny, kartki pod pachą. *Wyjście:* ślad kropek na dywanie, drzwi PRESIDENT w głębi.
 
 **10 · 0:33 · 5,4 s · Zbliżenie zza jego pleców**
-`d_pytanie` · zbliżenie, kamera: najazd · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
+`d_pytanie` · zbliżenie, kamera: najazd · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
 
 > So how did Nintendo's fate end up in a repairman's hands?
 
@@ -140,7 +140,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* zmierzona karta trafia nad kadź z klejem w tej samej hali. *Wyjście:* gładki klej, karta nie do rozerwania.
 
 **13 · 0:50 · 4,7 s · Blat prezesa z góry: kartki księgi już odklejają się od grzbietu…**
-`gang_bankrut` · detal, kamera: najazd · detal: blat prezesa z księgą długów, z góry
+`gang_bankrut` · detal, kamera: najazd · blat prezesa z księgą długów, z góry
 
 > But the accounts were coming unglued too: Nintendo was going broke.
 
@@ -163,7 +163,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - *Przejście:* czerwień atramentu → czerwona cegła, zawieszka USA, 1956; kwestia mówi, że to wcześniej („had toured”). *Wejście:* Yamauchi idzie z walizką w prawo. *Wyjście:* Yamauchi większy od fabryki.
 
 **15 · 1:01 · 4,6 s · Postój w Kioto, zawieszka 1960s**
-`plan_taxi` · plan ogólny, kamera: jazda za postacią · lata 60.: postój taksówek w dzień
+`plan_taxi` · plan ogólny, kamera: jazda za postacią · Kioto, lata 60.: postój taksówek w dzień
 
 > So he tried taxis, and ended up fighting the drivers' union.
 
@@ -186,7 +186,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 ### Noc w fabryce
 
 **17 · 1:11 · 5,6 s · Noc, jedna lampa**
-`plan_upadek` · zbliżenie, kamera: najazd · noc: jedna lampa, tablica PLANS w cieniu · **scena poważna**
+`plan_upadek` · zbliżenie, kamera: najazd · gabinet prezesa, noc · **scena poważna**
 
 > When even the cards stopped selling, he quietly braced himself for bankruptcy.
 
@@ -260,7 +260,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 ### Droga po burę
 
 **23 · 1:47 · 3,9 s · Długi korytarz w porannym świetle: Yokoi w kombinezonie idzie w…**
-`reka_drzwi` · plan ogólny, kamera: najazd · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
+`reka_drzwi` · plan ogólny, kamera: najazd · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
 
 > Yokoi walked in fully expecting to be chewed out.
 
@@ -270,7 +270,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - *Przejście:* palec prezesa wskazał górę → korytarz przed gabinetem, 1965. *Wejście:* Yokoi z ramieniem pod pachą na początku korytarza. *Wyjście:* maleńki Yokoi w wielkich drzwiach.
 
 **24 · 1:51 · 5,4 s · Yamauchi za biurkiem bez uśmiechu obraca ramię w dłoniach, Yokoi…**
-`reka_rozkaz` · plan średni, kamera: najazd · dzień, lata 60.: ciemne drewno, tablica PLANS i nowy regał
+`reka_rozkaz` · plan średni, kamera: najazd · gabinet prezesa, dzień, lata 60.
 
 > Instead, Yamauchi studied the thing and announced that he wanted to sell it.
 
@@ -281,7 +281,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - *Przejście:* drzwi jak szczęka → gabinet za nimi. *Wejście:* Yamauchi z ramieniem w dłoniach, Yokoi na baczność. *Wyjście:* kartka RICE w chwycie, pusta pinezka.
 
 **25 · 1:56 · 5,9 s · Wieczór, detal tablicy PLANS: Yamauchi**
-`reka_zaklad` · detal, kamera: najazd · noc: jedna lampa, tablica PLANS w cieniu
+`reka_zaklad` · detal, kamera: najazd · gabinet prezesa, noc
 
 > The man who failed at rice was now betting Christmas on a repairman's toy.
 
@@ -315,12 +315,12 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - 3,9 s „seller”: staje na 1,000,000, a śnieg z daszku spada sprzedawcy na głowę
 - *Przejście:* pudełko ULTRA HAND → witryna pełna takich pudełek, zawieszka DECEMBER 1966. *Wejście:* kolejka w śniegu, ramię wystrzela z drzwi. *Wyjście:* licznik 1,000,000, sprzedawca w śniegu.
 
-**28 · 2:14 · 4,3 s · Pokój dziecka: spod kołdry wysuwa się ramię i zdejmuje śpiącemu…**
-`reka_dzieci` · plan średni, kamera: szarpnięcie kamery · pokój dziecka, gwiazdka 1966
+**28 · 2:14 · 4,3 s · Noc, ciasny kadr: łóżko dziecka i fotel śpiącego ojca**
+`reka_dzieci` · plan średni, kamera: szarpnięcie kamery · gwiazdka 1966: łóżko dziecka i śpiący ojciec, ciasny kadr
 
 > So a quiet playing-card factory was now arming children.
 
-- 0,0 s: pokój dziecka: spod kołdry wysuwa się ramię i zdejmuje śpiącemu ojcu okulary
+- 0,0 s: noc, ciasny kadr: łóżko dziecka i fotel śpiącego ojca; spod kołdry wysuwa się ramię i zdejmuje mu okulary
 - 0,8 s „playing-card factory”: zabiera mu gazetę
 - 2,7 s „arming”: kapcia
 - 3,1 s „children”: ojciec maca stopą po podłodze, a spod kołdry wychyla się już drugie ramię
@@ -340,7 +340,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - *Przejście:* z domu z powrotem do hali; zabawka się sprzedała, więc Yokoi ma nową pracę. *Wejście:* Yokoi zdejmuje kombinezon w hali. *Wyjście:* pusty kombinezon na maszynie, oliwiarka odjeżdża w prawo.
 
 **30 · 2:24 · 5,0 s · Pracownia, 1969, bez kalkulatorów: para**
-`reka_milosc` · detal, kamera: najazd · pracownia konstruktora: 1969 bez kalkulatorów, 1979–80, 1982
+`reka_milosc` · detal, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > He even sold couples a meter that measured love through their hands.
 
@@ -351,7 +351,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - *Przejście:* oliwiarka odjechała w prawo → stoi już na półce nowej pracowni Yokoia. *Wejście:* para nad miernikiem LOVE. *Wyjście:* wskazówka na końcu skali.
 
 **31 · 2:29 · 5,6 s · Gabinet w dzień: Yamauchi stawia złożone ramię w pierwszym z…**
-`d_regal` · plan średni, kamera: najazd · dzień, lata 60.: ciemne drewno, tablica PLANS i nowy regał
+`d_regal` · plan średni, kamera: najazd · gabinet prezesa, dzień, lata 60.
 
 > So that's one rescue, and the warehouse is going to need the third.
 
@@ -362,7 +362,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - *Przejście:* z pracowni do gabinetu; ramię, na którym Yokoi zrobił karierę, dostaje miejsce na regale. *Wejście:* Yamauchi z ramieniem przed pustym regałem. *Wyjście:* lampka nad pierwszym miejscem, ramię puka w trzecie.
 
 **32 · 2:34 · 5,9 s · Yamauchi rozwija nową tablicę, dwa razy większą, papier idzie w…**
-`reka_koniec` · zbliżenie, kamera: najazd · dzień, lata 60.: ciemne drewno, tablica PLANS i nowy regał
+`reka_koniec` · zbliżenie, kamera: najazd · gabinet prezesa, dzień, lata 60.
 
 > But success gave the president a dangerous feeling: he had a plan again.
 
@@ -414,7 +414,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 ### Dług
 
 **36 · 2:56 · 4,5 s · Księga długów spada z góry na blat prezesa i podskakuje**
-`dlug_suma` · detal, kamera: najazd · detal: blat prezesa z księgą długów, z góry
+`dlug_suma` · detal, kamera: najazd · blat prezesa z księgą długów, z góry
 
 > That left five billion yen of debt on one desk.
 
@@ -424,7 +424,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - *Przejście:* telegramy lecące z wiatrem → księga spada na blat w gabinecie. *Wejście:* księga w powietrzu nad blatem. *Wyjście:* pęknięty blat, dwie księgi.
 
 **37 · 3:01 · 5,5 s · Yamauchi idzie przez gabinet w prawo, a za nim na linie jedzie…**
-`dlug_lata` · plan średni, kamera: statyczna · noc: jedna lampa, tablica PLANS w cieniu
+`dlug_lata` · plan średni, kamera: statyczna · gabinet prezesa, noc
 
 > And for six years it kept on growing, to seven billion or more.
 
@@ -433,7 +433,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 2,4 s „growing”: z każdą księga robi się grubsza
 - 3,1 s „seven billion”: na grzbiecie przeskakuje ¥7,000,000,000
 - 3,9 s „or more”: za jego plecami ramię na regale puka w puste trzecie miejsce, gdzie na chwilę świeci malutki automat
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ta sama księga, już na linie za prezesem. *Wyjście:* gruba księga, błysk w trzecim miejscu regału.
+- *Przejście:* kamera podnosi się znad pękniętego blatu na cały gabinet. *Wejście:* ta sama księga, już na linie za prezesem. *Wyjście:* gruba księga, błysk w trzecim miejscu regału.
 
 ### Chory szofer
 
@@ -470,7 +470,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ta sama limuzyna, lusterko. *Wyjście:* Yamauchi słucha, dłoń schodzi z klamki.
 
 **41 · 3:20 · 5,8 s · Przedział pociągu o zachodzie, smugi światła jadą po siedzeniach**
-`auto_pociag` · plan pełny, kamera: najazd · przedział i wagon o zachodzie: 1979, 1980, 1989
+`auto_pociag` · plan pełny, kamera: najazd · wagon o zachodzie: 1979, 1980, 1989
 
 > On a train he had seen a bored businessman playing with a pocket calculator.
 
@@ -481,7 +481,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - *Przejście:* to, o czym Yokoi mówi w aucie — za szybą limuzyny robi się szyba pociągu. *Wejście:* przedział w smugach zachodu, gazeta. *Wyjście:* uśmiech urzędnika w szybie, Yokoi patrzy.
 
 **42 · 3:26 · 5,5 s · Stół pracowni z góry, nad nim pochylony Yokoi**
-`auto_pomysl` · detal, kamera: najazd · pracownia konstruktora: 1969 bez kalkulatorów, 1979–80, 1982
+`auto_pomysl` · detal, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > Why not sell that man a game he could hide in his hands?
 
@@ -504,19 +504,19 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 5,0 s „calculator maker”: Yamauchi wyjmuje z kieszeni kalkulator i kładzie go między nimi
 - *Przejście:* dokąd jechała limuzyna — sala spotkania, biały obrus. *Wejście:* winietki suną po stole. *Wyjście:* dwaj prezesi, między nimi kalkulator.
 
-**44 · 3:38 · 6,1 s · Zebranie w firmie: pudełeczko jedzie na nitce wzdłuż długiego…**
-`d_zebranie` · plan ogólny, kamera: panorama · pracownia konstruktora: 1969 bez kalkulatorów, 1979–80, 1982
+**44 · 3:38 · 6,1 s · Zebranie w firmie: stół bez obrusa, zimne światło**
+`d_zebranie` · plan ogólny, kamera: panorama · narada w firmie: sprzedaż i reklama
 
 > But over half of sales and marketing said a thing like that would never sell.
 
-- 0,0 s: zebranie w firmie: pudełeczko jedzie na nitce wzdłuż długiego stołu, pierwszy handlowiec odsuwa je jednym palcem
+- 0,0 s: zebranie w firmie: stół bez obrusa, zimne światło; pudełeczko jedzie na nitce wzdłuż blatu, pierwszy handlowiec odsuwa je jednym palcem
 - 1,2 s „sales and marketing”: mija tabliczki SALES i MARKETING, każdy odsuwa je dalej
 - 4,6 s „never”: ponad połowa rąk unosi kartki NO
 - 5,0 s „sell”: pudełeczko spada z końca stołu prosto w dłonie Yokoia
-- *Przejście:* stół spotkania z Sharpem → stół narady w firmie, kalkulator → gotowe pudełeczko. *Wejście:* pudełeczko na początku stołu. *Wyjście:* pudełeczko w dłoniach Yokoia, las kartek NO.
+- *Przejście:* biały obrus znika, zostaje goły stół narady w firmie; kalkulator → gotowe pudełeczko. *Wejście:* pudełeczko na początku stołu. *Wyjście:* pudełeczko w dłoniach Yokoia, las kartek NO.
 
 **45 · 3:44 · 5,8 s · Yamauchi za biurkiem podnosi stempel, za szybą drzwi tłoczy się…**
-`d_natychmiast` · zbliżenie, kamera: najazd · 1980–1981: jaśniejszy, regał z lampkami, stara tablica PLANS obok niego (do d_trzeci)
+`d_natychmiast` · zbliżenie, kamera: najazd · gabinet prezesa, 1980–1981
 
 > Luckily, Yamauchi had already said do it right away, and nobody argued with Yamauchi.
 
@@ -529,7 +529,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 ### Game & Watch, 1980
 
 **46 · 3:50 · 6,9 s · Ten sam przedział, zawieszka 1980**
-`auto_gra` · plan pełny, kamera: jazda za postacią · przedział i wagon o zachodzie: 1979, 1980, 1989
+`auto_gra` · plan pełny, kamera: jazda za postacią · wagon o zachodzie: 1979, 1980, 1989
 
 > So one sick day became the Game and Watch, and businessmen had something to hide behind newspapers.
 
@@ -551,7 +551,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - *Przejście:* z wagonu na ulicę, ta sama gra w rękach przechodniów. *Wejście:* Yokoi z kartonikiem 100,000. *Wyjście:* kartonik niesiony przez tłum w prawo.
 
 **48 · 4:03 · 7,0 s · Ten sam korytarz, 1980: Yokoi w garniturze idzie w głąb wzdłuż…**
-`d_zaufanie` · plan pełny, kamera: jazda za postacią · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
+`d_zaufanie` · plan pełny, kamera: jazda za postacią · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
 
 > So the president's door stood open for Yokoi, and that dark warehouse would soon depend on it.
 
@@ -564,7 +564,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 ### Dwa ratunki
 
 **49 · 4:10 · 6,7 s · Yamauchi za biurkiem**
-`auto_splata` · detal, kamera: odjazd · detal: blat prezesa z księgą długów, z góry
+`auto_splata` · detal, kamera: odjazd · blat prezesa z księgą długów, z góry
 
 > The debt was gone in about a year, Yokoi wrote, with billions of yen to spare.
 
@@ -576,7 +576,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - *Przejście:* za otwartymi drzwiami — biurko prezesa i ta sama księga długów. *Wejście:* stempel nad księgą. *Wyjście:* prosty blat, pieniądze zamiast księgi.
 
 **50 · 4:17 · 4,9 s · Yamauchi stawia kieszonkową grę w drugim wgłębieniu regału, obok…**
-`auto_dwa` · plan średni, kamera: najazd · 1980–1981: jaśniejszy, regał z lampkami, stara tablica PLANS obok niego (do d_trzeci)
+`auto_dwa` · plan średni, kamera: najazd · gabinet prezesa, 1980–1981
 
 > That made two rescues, and neither one had been anybody's plan.
 
@@ -584,7 +584,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 0,5 s „two rescues”: zapala się druga lampka
 - 1,6 s „neither one”: kamera mija starą tablicę PLANS z pustymi pinezkami
 - 3,5 s „plan”: Yamauchi patrzy na trzecie, puste miejsce i przestaje się uśmiechać
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam gabinet, Yamauchi odchodzi od biurka do regału. *Wyjście:* dwie lampki, trzecie miejsce puste.
+- *Przejście:* kamera podnosi się znad spłaconej księgi na regał w tym samym gabinecie. *Wejście:* ten sam gabinet, Yamauchi odchodzi od biurka do regału. *Wyjście:* dwie lampki, trzecie miejsce puste.
 
 **51 · 4:21 · 5,8 s · Noc na oceanie: frachtowiec wspina się na falę z listew, skrzynie…**
 `auto_morze` · plan ogólny, kamera: najazd · frachtowiec: noc i dzień na oceanie
@@ -650,7 +650,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 ### Grafik i konserwator
 
 **56 · 4:52 · 5,1 s · Pracownia w Kioto: Shigeru Miyamoto ze słuchawką w dłoni ogląda…**
-`d_wybor` · plan pełny, kamera: najazd · Kioto, 1981: deska kreślarska pod oknem, poranek i późny wieczór
+`d_wybor` · plan pełny, kamera: najazd · Kioto, 1981: pracownia grafika, poranek i późny wieczór
 
 > By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto.
 
@@ -660,19 +660,19 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - 3,9 s „Shigeru Miyamoto”: podpis SHIGERU MIYAMOTO, a stos odrzuconych kartek (rewersem do nas) zsuwa się z deski
 - *Przejście:* powrót do rozmowy z prologu, tym razem z imieniem; ciemny magazyn → jasna pracownia. *Wejście:* Miyamoto ze słuchawką. *Wyjście:* Miyamoto wskazuje na siebie, kartki na podłodze.
 
-**57 · 4:57 · 6,1 s · Salon gier w Kioto, papierowe lampiony: Miyamoto szarpie drążkiem…**
-`d_moneta` · zbliżenie, kamera: najazd · mały salon gier w Kioto, 1981
+**57 · 4:57 · 6,1 s · Salon gier, zawieszka KYOTO, papierowe lampiony i zielone światło:…**
+`d_moneta` · zbliżenie, kamera: najazd · salon gier w Kioto, 1981
 
 > So Yokoi explained to him why a losing player always reaches for one more coin.
 
-- 0,0 s: salon gier w Kioto, papierowe lampiony: Miyamoto szarpie drążkiem automatu stojącego tyłem do nas
+- 0,0 s: salon gier, zawieszka KYOTO, papierowe lampiony i zielone światło: Miyamoto szarpie drążkiem automatu stojącego tyłem do nas
 - 2,4 s „losing player”: blask na jego twarzy gaśnie, zaciska zęby
 - 3,1 s „always reaches”: sam sięga do kieszeni, pusta
 - 4,2 s „one more coin”: Yokoi (obok, głowa i bark w kadrze) bez słowa podsuwa mu dłoń pełną monet
-- *Przejście:* pierwsza lekcja po pracy — z pracowni do salonu w Kioto (inny niż w Seattle: lampiony, zieleń). *Wejście:* Miyamoto przy automacie, Yokoi obok. *Wyjście:* dłoń Yokoia z monetami, wzrok Miyamoto.
+- *Przejście:* pierwsza lekcja po pracy — z pracowni do salonu gier w Kioto (zawieszka, lampiony i zieleń zamiast neonu). *Wejście:* Miyamoto przy automacie, Yokoi obok. *Wyjście:* dłoń Yokoia z monetami, wzrok Miyamoto.
 
 **58 · 5:03 · 5,4 s · Deska Miyamoto: kończy kartkę ołówkiem**
-`art_szkice` · detal, kamera: najazd · Kioto, 1981: deska kreślarska pod oknem, poranek i późny wieczór
+`art_szkice` · detal, kamera: najazd · Kioto, 1981: pracownia grafika, poranek i późny wieczór
 
 > The artist drew idea after idea, but drawings can't walk upstairs by themselves.
 
@@ -683,7 +683,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - *Przejście:* po lekcji z monetą Miyamoto rysuje do późna. *Wejście:* ołówek w ruchu, kartki rewersem. *Wyjście:* kartka leży pod schodami.
 
 **59 · 5:09 · 5,7 s · Yokoi w garniturze, teraz przodem do nas, podnosi kartki spod…**
-`d_drzwi` · plan ogólny, kamera: jazda za postacią · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
+`d_drzwi` · plan ogólny, kamera: jazda za postacią · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle
 
 > So the repairman picked them up and walked towards a door he knew.
 
@@ -697,7 +697,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 ### Gabinet prezesa, 1981
 
 **60 · 5:14 · 6,4 s · Gabinet, 1981: Yokoi kładzie na biurku odwrócone kartki**
-`art_rym` · plan pełny, kamera: najazd · 1980–1981: jaśniejszy, regał z lampkami, stara tablica PLANS obok niego (do d_trzeci)
+`art_rym` · plan pełny, kamera: najazd · gabinet prezesa, 1980–1981
 
 > Yokoi had once stood in that office with a toy, waiting to be shouted at.
 
@@ -708,7 +708,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - *Przejście:* za drzwiami, które nacisnął — biurko prezesa. *Wejście:* Yokoi z kartkami przy biurku. *Wyjście:* skulony cień z 1965 r., prosty Yokoi z 1981 r..
 
 **61 · 5:21 · 5,9 s · Yamauchi**
-`art_popeye` · detal, kamera: szarpnięcie kamery · 1980–1981: jaśniejszy, regał z lampkami, stara tablica PLANS obok niego (do d_trzeci)
+`art_popeye` · detal, kamera: szarpnięcie kamery · gabinet prezesa, 1980–1981
 
 > The president approved a Popeye game, but in the end they couldn't use Popeye.
 
@@ -721,7 +721,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 ### Nowa gra
 
 **62 · 5:27 · 6,6 s · Miyamoto za deską skreśla coś na kartce**
-`art_goryl` · plan średni, kamera: najazd · Kioto, 1981: deska kreślarska pod oknem, poranek i późny wieczór
+`art_goryl` · plan średni, kamera: najazd · Kioto, 1981: pracownia grafika, poranek i późny wieczór
 
 > So the artist swapped the sailor for a carpenter and the bully for a gorilla.
 
@@ -732,7 +732,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - *Przejście:* kartka ze stemplem CAN'T USE wraca na deskę Miyamoto. *Wejście:* Miyamoto z ołówkiem przed lusterkiem. *Wyjście:* Miyamoto z narysowanymi brwiami, lusterko na podłodze.
 
 **63 · 5:33 · 5,4 s · Pulpit automatu: drążek i jeden guzik, Miyamoto**
-`art_guzik` · detal, kamera: najazd · detal: pulpit automatu z jednym guzikiem obok deski
+`art_guzik` · detal, kamera: najazd · Kioto, 1981: pracownia grafika, poranek i późny wieczór
 
 > The machine had one spare button, so he turned it into a jump.
 
@@ -802,7 +802,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 ### Pusty magazyn
 
 **69 · 6:07 · 6,9 s · Nocna ulica: ciężarówka z automatami odjeżdża w prawo, kamera…**
-`usa_kolejka` · plan ogólny, kamera: jazda za postacią · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem, za każdym razem inny neon
+`usa_kolejka` · plan ogólny, kamera: jazda za postacią · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem
 
 > The game went on to sell tens of thousands of machines, and the American branch was safe.
 
@@ -825,7 +825,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - *Przejście:* z ulicy z powrotem do magazynu, z którego wszystko wyjechało. *Wejście:* Arakawa przy dźwigni, ciemność. *Wyjście:* pusty magazyn, dwa cienie na ścianie.
 
 **71 · 6:20 · 5,4 s · Zwinięty plik kartek**
-`d_trzeci` · plan średni, kamera: najazd · 1980–1981: jaśniejszy, regał z lampkami, stara tablica PLANS obok niego (do d_trzeci)
+`d_trzeci` · plan średni, kamera: najazd · gabinet prezesa, 1980–1981
 
 > That's three rescues, and none of them came from the president's plans.
 
@@ -842,7 +842,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 ### Kieszeń i krzyżak
 
 **72 · 6:25 · 5,1 s · Błyskają flesze przed kinem: Miyamoto z ołówkiem za uchem mruży…**
-`sl_slawa` · zbliżenie, kamera: odjazd · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem, za każdym razem inny neon
+`sl_slawa` · zbliżenie, kamera: odjazd · Ameryka, nocna ulica: pod magazynem, pod salonem gier i przed kinem
 
 > The artist became the most famous game maker in the world.
 
@@ -852,7 +852,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - *Przejście:* zwinięte kartki na regale → ich autor w fleszach. *Wejście:* Miyamoto w błysku fleszy. *Wyjście:* Yokoi z płaszczem na skraju kadru.
 
 **73 · 6:30 · 5,8 s · Pracownia, 1982: Yokoi wpycha do kieszeni spodni płytkę z wielkim…**
-`kz_kieszen` · plan pełny, kamera: najazd · pracownia konstruktora: 1969 bez kalkulatorów, 1979–80, 1982
+`kz_kieszen` · plan pełny, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > But the repairman had a smaller problem: a joystick doesn't fit into a pocket.
 
@@ -863,7 +863,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - *Przejście:* Yokoi odwiesił płaszcz sławnego kolegi i wrócił do warsztatu. *Wejście:* Yokoi mocuje się z kieszenią. *Wyjście:* płytka z drążkiem przed nosem Yokoia.
 
 **74 · 6:36 · 6,1 s · Yokoi**
-`kz_krzyz` · detal, kamera: najazd · detal: stół konstruktora z szufladą części
+`kz_krzyz` · detal, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > So Yokoi flattened it into a little cross, and most controllers still have one.
 
@@ -877,7 +877,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 ### Szary wygrywa
 
 **75 · 6:42 · 4,6 s · Wysuwa się szuflada OLD PARTS, nad nią Yokoi**
-`gb_czesci` · detal, kamera: najazd · detal: stół konstruktora z szufladą części
+`gb_czesci` · detal, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > He trusted old, cheap parts the way he trusted overlooked people.
 
@@ -887,7 +887,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam stół, szuflada pod blatem. *Wyjście:* przetarty układ z odbiciem Yokoia.
 
 **76 · 6:47 · 3,5 s · Yokoi z namaszczeniem podlewa konewką zwiędłą płytkę drukowaną w…**
-`gb_motto` · zbliżenie, kamera: najazd · pracownia konstruktora: 1969 bez kalkulatorów, 1979–80, 1982
+`gb_motto` · zbliżenie, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > His motto was lateral thinking with withered technology.
 
@@ -896,20 +896,20 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - 2,0 s „withered”: płytka prostuje się i wyrasta z niej mały szary ekran
 - *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* przetarty układ siedzi już w płytce w doniczce. *Wyjście:* płytka z szarym ekranem.
 
-**77 · 6:50 · 5,8 s · Dwa postumenty, na nitkach opuszczają się na nie dwa urządzenia…**
-`gb_szary` · plan średni, kamera: najazd · detal: stół konstruktora z szufladą części
+**77 · 6:50 · 5,8 s · Hala targowa: na dwa stojaki opuszczają się na nitkach dwa…**
+`gb_szary` · plan średni, kamera: najazd · hala targowa, 1989: szary i tęczowy
 
 > So his team's Game Boy came out grey, while a rival glowed in colour.
 
-- 0,0 s: dwa postumenty, na nitkach opuszczają się na nie dwa urządzenia tyłem do nas
+- 0,0 s: hala targowa: na dwa stojaki opuszczają się na nitkach dwa urządzenia tyłem do nas
 - 0,8 s „Game Boy”: zawieszka GAME BOY, 1989
 - 2,4 s „grey”: szara poświata pada na twarze gapiów
 - 3,5 s „rival”: z drugiego bije tęcza
 - 4,6 s „colour”: gapie odwracają się do tęczy, a przy szarym zostaje sam Yokoi
-- *Przejście:* szary ekran z doniczki → gotowe szare urządzenie na postumencie. *Wejście:* dwa urządzenia na nitkach. *Wyjście:* tłum przy tęczy, Yokoi przy szarym.
+- *Przejście:* szary ekran z doniczki → gotowe szare urządzenie na stojaku targowym. *Wejście:* dwa urządzenia na nitkach. *Wyjście:* tłum przy tęczy, Yokoi przy szarym.
 
 **78 · 6:56 · 6,1 s · Ten sam wagon co w 1980 r., teraz pod gazetami grają dzieci,…**
-`gb_sto` · plan ogólny, kamera: panorama · przedział i wagon o zachodzie: 1979, 1980, 1989
+`gb_sto` · plan ogólny, kamera: panorama · wagon o zachodzie: 1979, 1980, 1989
 
 > But the grey one won, and the family sold more than a hundred million.
 
@@ -917,23 +917,23 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - 0,5 s „grey one won”: tęczowy rywal na końcu wagonu gaśnie, bo skończyły mu się baterie
 - 2,0 s „the family”: pasażer z tęczą przysiada się do sąsiada z szarym
 - 4,2 s „hundred million”: nad drzwiami wagonu licznik przeskakuje na 100,000,000
-- *Przejście:* gapie z postumentów wsiedli do wagonu. *Wejście:* wagon pełen szarych ekraników. *Wyjście:* licznik 100,000,000 nad drzwiami.
+- *Przejście:* gapie z targów wsiedli do wagonu. *Wejście:* wagon pełen szarych ekraników. *Wyjście:* licznik 100,000,000 nad drzwiami.
 
 ### Odejście
 
-**79 · 7:02 · 4,6 s · Hala targowa, zawieszka 1995: goście pochylają się do czerwonych…**
-`vb_klapa` · plan pełny, kamera: szarpnięcie kamery · hala targowa, 1995
+**79 · 7:02 · 4,6 s · Ta sama hala targowa, zawieszka 1995: goście pochylają się do…**
+`vb_klapa` · plan pełny, kamera: szarpnięcie kamery · ta sama hala, 1995
 
 > Still, nobody rescues everything: his red headset, the Virtual Boy, flopped.
 
-- 0,0 s: hala targowa, zawieszka 1995: goście pochylają się do czerwonych gogli na stojakach
+- 0,0 s: ta sama hala targowa, zawieszka 1995: goście pochylają się do czerwonych gogli na stojakach
 - 1,6 s „red headset”: prostują się i odchodzą w prawo jeden po drugim
 - 2,7 s „Virtual Boy”: podpis VIRTUAL BOY nad stoiskiem
 - 3,5 s „flopped”: czerwone światło zostaje samo na Yokoiu z siwizną na skroniach
-- *Przejście:* licznik i tłum → hala, z której tłum wychodzi, zawieszka 1995. *Wejście:* goście przy czerwonych goglach. *Wyjście:* Yokoi sam w czerwonym świetle.
+- *Przejście:* licznik i tłum → ta sama hala targowa, z której tłum tym razem wychodzi; Yokoi znów zostaje sam. *Wejście:* goście przy czerwonych goglach. *Wyjście:* Yokoi sam w czerwonym świetle.
 
 **80 · 7:07 · 5,0 s · Ten sam korytarz w zimnym świetle, 1996**
-`yo_odejscie` · plan ogólny, kamera: odjazd · przedpokój prezesa pięć razy: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle · **scena poważna**
+`yo_odejscie` · plan ogólny, kamera: odjazd · przedpokój prezesa: 1981 od tyłu, 1965 rano, 1980 z kolejką, 1981 z twarzą, 1996 w zimnym świetle · **scena poważna**
 
 > He left after thirty-one years, and insisted the flop wasn't why.
 
@@ -955,7 +955,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - *Przejście:* pusty korytarz → pusta droga; zawieszki nie ma, datę mówi lektor. *Wejście:* mgła nad drogą. *Wyjście:* liść na asfalcie pod mgłą.
 
 **82 · 7:18 · 5,5 s · Pusty stół warsztatu, w świetle jednej lampy opada kurz**
-`yo_stol` · detal, kamera: najazd · 1997: pusty stół, jedna lampa · **scena poważna**
+`yo_stol` · detal, kamera: najazd · 1997: ten sam stół, pusty · **scena poważna**
 
 > He was hired to fix machines, so what exactly did he leave behind?
 
@@ -995,7 +995,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 > The president's plans are long gone, but the toy nobody asked for is still reaching.
 
 - 0,0 s: zbliżenie: dziewczynka za ladą (głowa i ramiona w kadrze) wysuwa ramię ku kamerze
-- 1,2 s „long gone”: za nią na ścianie wisi pusta tablica PLANS z jedną pinezką
+- 1,2 s „long gone”: za nią zjeżdża na nitkach pusta tablica PLANS z jedną pinezką i zaraz odjeżdża w górę, poza kadr
 - 3,1 s „nobody asked for”: chwyt otwiera się tuż przed nami
 - 4,6 s „still reaching”: światła rampy gasną jedno po drugim
 - 5,6 s: ostatnie gaśnie ramię, wciąż otwarte
