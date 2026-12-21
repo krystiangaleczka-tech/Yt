@@ -1,0 +1,12 @@
+The Repairman Who Saved Nintendo: nagranie lektora na PC z kartą NVIDIA
+=======================================================================
+
+1. Pobierz gałąź claude/dazzling-newton-8puv4q (git pull) w folderze repozytorium.
+2. Sprawdź, czy jest próbka głosu: pilot\assets\ref_en_teatr_nizej_0.25pt.wav (ta sama co przy NVIDII, nie ma jej w repo).
+3. Kliknij dwa razy output\nintendo\pc\1_nagraj_lektora.bat. Nagra 82 kwestie, obrobi je i zapisze czasy słów.
+   Przerwane nagrywanie wznawia się od miejsca przerwania.
+4. Odsłuchaj nazwy: Gunpei Yokoi, Hiroshi Yamauchi, Shigeru Miyamoto, Mario Segale, Ikegami, Kyoto.
+   Zła wymowa: podaj mi klucz kwestii (nazwa pliku) i jak ma brzmieć. Poprawia się ją w WYMOWA w output\nintendo\lektor_en.py.
+5. Wyślij do repo tylko pliki .json z output\nintendo\lektor_en\. Nagrania .wav zostają u Ciebie.
+
+Po tym kroku długości ujęć i chwile wydarzeń przeliczą się same z prawdziwego głosu.
