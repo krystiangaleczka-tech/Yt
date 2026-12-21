@@ -7,17 +7,17 @@ Pierwsze zdanie filmu: „The boss's plan doesn't save a company — the person 
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [D · The Repairman, from the Warehouse](d/SCENARIUSZ.md) | 8:05 | 92 | 5.5 s | 32% | 16% | co najmniej 10 | 48 | 0 |
-| [A · The Repairman](a/SCENARIUSZ.md) | 7:46 | 90 | 5.4 s | 35% | 16% | co najmniej 9 | 47 | 0 |
-| [B · Two Thousand Dead Machines](b/SCENARIUSZ.md) | 7:40 | 87 | 5.5 s | 34% | 17% | co najmniej 10 | 45 | 0 |
-| [C · The President's Bad Ideas](c/SCENARIUSZ.md) | 7:35 | 89 | 5.4 s | 32% | 16% | co najmniej 9 | 49 | 0 |
+| [D · The Repairman, from the Warehouse](d/SCENARIUSZ.md) | 8:07 | 92 | 5.5 s | 33% | 16% | co najmniej 9 | 48 | 0 |
+| [A · The Repairman](a/SCENARIUSZ.md) | 7:47 | 90 | 5.4 s | 35% | 17% | co najmniej 9 | 47 | 0 |
+| [B · Two Thousand Dead Machines](b/SCENARIUSZ.md) | 7:42 | 87 | 5.6 s | 34% | 17% | co najmniej 11 | 45 | 0 |
+| [C · The President's Bad Ideas](c/SCENARIUSZ.md) | 7:37 | 89 | 5.4 s | 32% | 16% | co najmniej 9 | 49 | 0 |
 
 ## D · The Repairman, from the Warehouse
 
 Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawie 2000 martwych automatów i konserwator, który niesie prezesowi rysunki początkującego. Potem cofamy się o szesnaście lat i idziemy już tylko za nim: zabawka z listewek, dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.
 
 - Mocne: stawka od jedenastej sekundy, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu.
-- Słabe: od 0:49 do 4:41 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi.
+- Słabe: od 0:44 do 4:43 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi.
 - Pytanie, które trzyma film: „How did Nintendo's fate end up in a repairman's hands?”
 
 ## A · The Repairman

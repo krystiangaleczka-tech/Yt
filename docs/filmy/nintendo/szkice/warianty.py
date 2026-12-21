@@ -210,7 +210,7 @@ C = dict(
         (1, "Runda pierwsza: karty", [
             w("plan_rodzina", kw="Yamauchi took over the family card business at twenty-two.", lacz="dlatego"),
             *pula("plan_nora", "plan_talia", "plan_rodziny", "plan_przesyt", "plan_wszystko"),
-            w("plan_ryz", kw="But the taxis ended in a fight, and the rice failed faster than it boiled.", lacz="ale"),
+            w("plan_ryz", kw="But the taxis ended in a fight, and almost nobody wanted seconds of the rice.", lacz="ale"),
             *pula("plan_1964", "plan_upadek"),
             w("gang_brama", kw="But he had another problem: furious gangsters were banging on the factory gate.", lacz="ale"),
             w("gang_karty", kw="They had lost serious money, and they blamed defective cards."),
@@ -279,15 +279,18 @@ D = dict(
               "który niesie prezesowi rysunki początkującego. Potem cofamy się o szesnaście lat i idziemy już tylko za nim: zabawka z listewek, "
               "dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.",
     mocne="stawka od jedenastej sekundy, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu",
-    slabe="od 0:49 do 4:41 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
+    slabe="od 0:44 do 4:43 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
     akty=[
         (0, "Zapowiedź", [*zapowiedz(3, 5, 1, 2)] + [w("zap_4", kw="", sec=1.7,
             opis="Skrót: gracz w norze hazardu ciska zużytą talię prosto w kamerę; ściemnienie.")]),
         (0, "Kurtyna", [w_z(B, "kurtyna")]),
         (0, "Magazyn, 1981", [
             w_z(B, "b_magazyn"), w_z(B, "b_rodzina"),
-            w_z(B, "usa_telefon", kw="The boss's son-in-law begs Kyoto for a new game."), w_z(B, "usa_zajeci"), w_z(B, "art_malarz"),
-            n("d_niesie", "korytarz", "PP", "jaz", "And the man carrying them to the president was hired to look after machines.",
+            w_z(B, "usa_telefon", kw="The boss's son-in-law begs Kyoto for a new game."), 
+            w("art_malarz", kw="But the job lands on a staff artist whose ideas are usually turned down.", lacz="ale",
+              opis="Słuchawka z Ameryki przelatuje na długim kablu przez całą pracownię i spada na deskę kreślarską; Shigeru Miyamoto (podpis) "
+                   "łapie ją pędzlem w zębach, a kosz obok pęka od odrzuconych kartek (rewersem do nas)."),
+            n("d_niesie", "korytarz", "PP", "jaz", "And the man carrying his sketches to the president was hired to look after machines.",
               "Zawieszka „KYOTO, 1981”: bardzo długi korytarz; mężczyzna w garniturze niesie plik kartek, z tylnej kieszeni wystaje mu "
               "oliwiarka i kapie na dywan.", "ale", st=1, ak=1, gag=1),
             n("d_pytanie", "korytarz", "Z", "naj", "So how did Nintendo's fate end up in a repairman's hands?",
@@ -298,9 +301,12 @@ D = dict(
             n("d_start", "hala65", "PP", "jaz", "Sixteen years earlier, Nintendo made playing cards, and Gunpei Yokoi kept the machines running.",
               "Zawieszka „KYOTO, 1965”: ta sama dłoń, młodsza, z tą samą oliwiarką; Yokoi (podpis) biegnie od maszyny do maszyny, łapie kartę "
               "w locie i mierzy ją linijką.", "dlatego", ak=1),
-            n("d_opowiesc", "brama65", "PO", "odj", "He liked to tell how frightening men once stormed in, furious about faulty cards.",
+            n("d_opowiesc", "brama65", "PO", "odj", "He liked to tell how gambling-den heavies used to storm in, blaming Nintendo's cards.",
               "Noc, deszcz, brama fabryki: na płótnie za bramą cienie kilku mężczyzn w kapeluszach rosną z każdym słowem opowieści, aż ostatni "
               "nie mieści się w kadrze; strażnik przesuwa stołek o krok w tył.", "ale", st=1, ak=1, gag=1),
+            n("d_klej", "hala65", "D", "naj", "The cards were coming unglued, so he drew the glue mixer a better blade.",
+              "Detal: w kadzi z klejem kręci się krzywa łopatka; dłoń Yokoia wkłada nową, wirująca masa robi się gładka, a karta, która "
+              "przed chwilą rozłaziła się na dwie, trzyma się jak drzwi sejfu.", "dlatego", ak=1, gag=1),
             w("gang_bankrut", kw="But the scariest thing in the building was the accounts book: Nintendo was going broke.",
               opis="Detal blatu prezesa: księga, w której czerwony atrament sam zalewa stronę i spycha kałamarz ku krawędzi."),
             w("plan_rodzina", kw="Its president, Hiroshi Yamauchi, had run the family card business since he was twenty-two."),
@@ -327,11 +333,13 @@ D = dict(
             n("d_magazyn", "magazyn_usa", "PO", "odj", "So here's that warehouse again, with nearly two thousand machines and no buyers.",
               "Ten sam magazyn co na początku: Arakawa siedzi na skrzyni z latarką, rzędy automatów stoją po horyzont; latarka też gaśnie.",
               "dlatego", st=1),
-            n("d_wybor", "warsztat80", "PŚ", "pan", "Everyone was busy with Game and Watch, so the job fell to that staff artist.",
-              "Pracownia: konstruktorzy z nosami w schematach; Yokoi idzie wzdłuż biurek z telefonem na długim kablu, mija jedno po drugim "
-              "i staje przy deszczułce z napisem ARTIST.", "dlatego", ak=1, gag=1),
-            w("art_wolny", kw="Shigeru Miyamoto's ideas were usually turned down, but now, by chance, he had a whole game."),
-            *pula("art_szkice"),
+            n("d_wybor", "deska81", "PP", "naj", "By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto.",
+              "Miyamoto ze słuchawką w dłoni ogląda się przez jedno i drugie ramię, czy na pewno mowa o nim; stos odrzuconych kartek "
+              "(rewersem do nas) zsuwa się z deski.", "dlatego", gag=1),
+            n("d_moneta", "salon_usa", "Z", "naj", "So Yokoi explained to him why a losing player always reaches for one more coin.",
+              "Zbliżenie: przy automacie stojącym tyłem do nas Miyamoto przegrywa, zaciska zęby i sam sięga do kieszeni; Yokoi bez słowa "
+              "podsuwa mu dłoń pełną monet.", "dlatego", gag=1, ak=1),
+            w("art_szkice", kw="The artist drew idea after idea, but drawings can't walk upstairs by themselves."),
             n("d_drzwi", "korytarz", "PO", "jaz", "So the repairman picked them up and walked towards a door he knew.",
               "Ten sam korytarz i ta sama oliwiarka w kieszeni co w prologu; drzwi, które w 1965 r. rosły z każdym krokiem, teraz "
               "maleją do zwykłych rozmiarów.", "dlatego", st=1, ak=1, pu=1),
@@ -358,7 +366,6 @@ D = dict(
     petle=[
         ("b_magazyn", "usa_bilans", "Will anyone empty the warehouse?"),
         ("kurtyna", "sl_slawa", "Which of the two got famous?"),
-        ("usa_zajeci", "auto_gra", "What hit is keeping Kyoto so busy?"),
         ("gang_bankrut", "reka_milion", "Will the card factory go broke?"),
         ("plan_wszystko", "plan_ryz", "Can he really sell anything?"),
         ("plan_zasiew", "reka_milion", "Who on the payroll is the rescue?"),

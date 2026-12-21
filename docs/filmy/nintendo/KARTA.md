@@ -28,10 +28,11 @@ Co badanie zmieniło w pomyśle (pełna lista ze źródłami: [FAKTY.md](FAKTY.m
 | Było w pomyśle | Co mówią źródła | Co z tym robimy |
 |---|---|---|
 | Karty „ręcznie malowane” | Robione ręcznie: druk z klocka i barwienie; malowanie się nie potwierdza | lektor: „handmade cards” |
-| Karty kupowała yakuza | Hazardziści tak. Najście wściekłych ludzi to opowieść Yokoia, którą jego biograf uważa za być może podkoloryzowaną; słowo „yakuza” dodaje dopiero Kotaku | nie jest hakiem; jedno ujęcie w akcie 1, „He liked to tell…”, do wycięcia bez śladu |
+| Karty kupowała yakuza | Hazardziści tak. Yokoi opowiadał o ludziach z szulerni, którzy wpadali z pretensjami o karty; jego biograf zaznacza, że mógł to ubarwić. Słowo „yakuza” dodaje dopiero Kotaku | nie jest hakiem; jedno ujęcie w akcie 1, „He liked to tell…”, do wycięcia bez śladu |
 | Hotele na godziny | Legenda z jednego zdania w książce z 1993 r. | **wycięte** (reżyser, 21.12.2026) |
 | Ryż i taksówki prawie zatopiły firmę | Ryż był klapą, taksówki skończyły się sporem ze związkiem kierowców; zysków nikt porządnie nie potwierdza. Pod ścianą postawiło firmę załamanie sprzedaży kart | „He tried taxis, and ended up fighting the drivers' union” |
-| Dług przed pierwszą grą kieszonkową | Nie 5 mld jenów, jak było w szkicach, tylko 7–8 mld; spłacone w rok (Yokoi, Bungeishunju 1996) | kwota podana jako wspomnienie Yokoia |
+| Dług przed pierwszą grą kieszonkową | 5 mld jenów w 1974 r. (Nikkei Business), ok. 7 mld w 1980 r. (Nikkei, Yokoi); spłacony w rok | obie kwoty w filmie: dług rośnie, więc rośnie stawka |
+| (nowe) Yokoi, człowiek od maszyn | Sądził, że przyjęto go tylko dlatego, że przepisy wymagały elektryka; naprawił mieszadło kleju, przez które karty się rozklejały | dwa nowe ujęcia: `d_klej` i `reka_dyplom` |
 | W 1981 r. ratuje grafik Miyamoto | Tak, a między nim a prezesem pośredniczył **Yokoi** (słowa Miyamoto w rozmowie wydanej przez Nintendo) | początek i główny zwrot szkicu D |
 
 **Popyt** (vidIQ, 21.12.2026, jedno wyszukiwanie za 5 kredytów, zostało 5): 47 filmów, głównie o Nintendo i dawnych grach, które wybiły się
@@ -97,14 +98,19 @@ ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (34 fakty, 35 źródeł).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (37 faktów, 34 źródła, 5 przeczytanych wprost).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
-- Trzy nośne fakty (dosłowne zdania i adresy: [FAKTY.md](FAKTY.md), pierwsza tabela): pośrednictwo Yokoia u prezesa **potwierdzone** słowami
-  Miyamoto, dług i jego spłata **potwierdzone** słowami Yokoia, wściekli ludzie w fabryce **tylko jako opowieść Yokoia**.
-- **W szkicu D niepewne zostają trzy rzeczy:** ta opowieść (`d_opowiesc`), projektanci zajęci Game & Watch (`usa_zajeci`, `d_wybor`; źródła
-  tylko wtórne) i ok. 30 dolarów dziennie w barach (`usa_bar`).
+- Fakty, na których stoi film (dosłowne zdania i adresy: [FAKTY.md](FAKTY.md), pierwsza tabela), przeczytane wprost u wydawców: pośrednictwo
+  Yokoia u prezesa i przypadek Miyamoto (Nintendo), dług i jego spłata (Yokoi w Bungeishunju, Nikkei Business), ludzie z szulerni (książka
+  o Yokoiu; pewne tylko, że tak opowiadał).
+- **W szkicu D niepewna została jedna rzecz:** próba automatu w dwóch barach pod Seattle (`usa_nienawisc`, `usa_bar`), znana z książek, których
+  nie czytałem. Hak nie zawiera już żadnego niepewnego zdania.
+- Uczciwa kontra do idei: sam Yokoi pisał, że w zwykłej firmie Game & Watch przepadłby na zebraniach, a uratowały go jednoosobowe rządy
+  Yamauchiego. Film to pokazuje: prezes za każdym razem mówi „tak”.
+- Trop do sprawdzenia: fabryka ryżu z 1961 r. stała w Uji, w dzielnicy Ogura, tak jak dzisiejsze muzeum. Jeśli to ten sam teren, finał
+  dostaje drugą klamrę.
 - Inscenizacja wymyślona przez nas: oliwiarka kapiąca na dywan i kartki pod pachą na korytarzu, rosnące cienie za bramą, regał z trzema miejscami, kanapka zabrana brygadziście, przypinane kartki
   PLAN, prezes szukający klamki w aucie, telefon wędrujący po biurkach, kartki próbujące zejść z deski, kurtynka na ekranie automatu,
   tablica wyników (C). Żadna postać nie dostaje zmyślonego cytatu.
@@ -130,9 +136,9 @@ Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (34 fakt
 | 0:00–0:06 | zapowiedź: 5 skrótów (automaty, klamka, ryż, ramię, karty) | — | idea filmu |
 | 0:06–0:11 | kurtyna startu | — | Nintendo needed two of them, and only one ever got famous. |
 | 0:11–0:21 | **pierwszy konflikt**: rzędy automatów gasną, nikt ich nie chce | tak | In an American warehouse, nearly two thousand brand-new arcade machines are already dead. |
-| 0:21–0:49 | telefon do Kioto, zajęci projektanci, grafik i człowiek z oliwiarką przed drzwiami prezesa | tak | So how did Nintendo's fate end up in a repairman's hands? |
-| 0:49–1:07 | 1965: konserwator, cienie za bramą, czerwony atrament | tak | But the scariest thing in the building was the accounts book: Nintendo was going broke. |
-| 1:07–2:05 | plany prezesa: Disney, taksówki, ryż, widmo bankructwa (powaga), w warsztacie zapala się lampa | tak | So he cooked up instant rice, and it failed faster than it boiled. |
+| 0:21–0:44 | telefon do Kioto, grafik z koszem odrzuconych pomysłów i człowiek z oliwiarką przed drzwiami prezesa | tak | So how did Nintendo's fate end up in a repairman's hands? |
+| 0:44–1:07 | 1965: konserwator, cienie za bramą, mieszadło kleju, czerwony atrament | tak | But the scariest thing in the building was the accounts book: Nintendo was going broke. |
+| 1:07–2:05 | plany prezesa: Disney, taksówki, ryż, widmo bankructwa (powaga), w warsztacie zapala się lampa | tak | So he cooked up instant rice, and almost nobody wanted seconds. |
 | 2:05–3:00 | ramię, kanapka brygadzisty, wezwanie, drzwi prezesa, milion sztuk | tak | Yokoi walked in fully expecting to be chewed out. |
 
 Pierwszy konflikt: 0:11 · najdłuższy odcinek ryzyka: 1:07–2:05, bo widz czeka na powrót do magazynu, a dostaje plany prezesa. Gdyby pilotaż
@@ -151,7 +157,7 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 | Ameryka | frachtowiec na oceanie | salon gier i ulica pod neonem | ciemny magazyn, bar pod Seattle |
 | Warsztat | kąt narzędziowy, bursztyn | pracownia konstruktorów | pusty stół, 1997 |
 
-- Dekoracji na każde 2 minuty: co najmniej 10 (minimum to 4) · plenery 16 %.
+- Dekoracji na każde 2 minuty: co najmniej 9 (minimum to 4) · plenery 16 %.
 
 ## 6–8. Produkcja, kontrole, publikacja
 

@@ -103,7 +103,7 @@ u("plan_wszystko", "gabinet", "Z", "naj", "So the president decided he could sel
 u("plan_taxi", "taxi61", "PO", "jaz", "He tried taxis, and ended up fighting the drivers' union.",
   "Postój w Kioto, zawieszka „1960s”: taksówki ruszają równo jak w balecie; na „union” wszystkie naraz hamują, kierowcy wysiadają "
   "i siadają na maskach.", "dlatego", st=1, ak=1, gag=1)
-u("plan_ryz", "kuchnia61", "PP", "szarp", "So he cooked up instant rice, and it failed faster than it boiled.",
+u("plan_ryz", "kuchnia61", "PP", "szarp", "So he cooked up instant rice, and almost nobody wanted seconds.",
   "Biała fabryka: Yamauchi z łyżką kosztuje przed komisją, przełyka z trudem; pokrywka wylatuje, ryż oblepia komisję po czubki "
   "kapeluszy.", "dlatego", st=1, ak=1, gag=1)
 u("plan_1964", "magazyn_kart", "PO", "odj", "By now the card boom was over too, and losses piled up at the door.",
@@ -115,19 +115,19 @@ u("plan_zasiew", "warsztat65", "D", "naj", "But his rescue was already on the pa
   "Ciemność; w dole zapala się bursztynowa lampa warsztatu, a dłoń w kombinezonie skręca dwie listewki.", "ale", p="a")
 
 # ── Ramię, 1965–1970 ──
-u("reka_dyplom", "hala65", "PP", "naj", "Yokoi had studied electronics, and now he stared at card machines all day.",
-  "Yokoi na stołku przed maszyną; karty lecą, głowa opada mu w ich rytmie, dyplom służy za podkładkę pod kubek.", "ale", gag=1)
-u("reka_warsztat", "warsztat65", "PŚ", "naj", "So he slipped into the company's machine shop and built himself a toy.",
+u("reka_dyplom", "hala65", "PP", "naj", "Yokoi suspected he'd been hired only because a new law demanded an electrical engineer.",
+  "Yokoi na stołku przed maszyną; urzędnik przystawia mu na czole pieczątkę ELECTRICIAN: YES i wychodzi; głowa opada mu w rytm kart, dyplom służy za podkładkę pod kubek.", "ale", gag=1)
+u("reka_warsztat", "warsztat65", "PŚ", "naj", "With almost nothing to do, he slipped into the machine shop and built himself a toy.",
   "Po godzinach: Yokoi ogląda się przez ramię i dokłada kolejną listewkę; konstrukcja rozciąga się harmonijką.", "dlatego", ak=1)
 u("reka_chwyt", "hala65", "PO", "jaz", "It was a folding arm that snatched things from across the room.",
   "Cała hala: ramię wysuwa się nad maszynami i zabiera brygadziście kanapkę sprzed ust; brygadzista gryzie powietrze.",
   "dlatego", ak=1, gag=1)
-u("reka_wezwanie", "hala65", "Z", "szarp", "But word of it reached the president, and the president sent for him.",
-  "Zbliżenie: ramię zwija się Yokoiowi za plecy; na jego twarz pada cień posłańca z kartką PRESIDENT'S OFFICE.", "ale", st=1, ak=1)
+u("reka_wezwanie", "hala65", "Z", "szarp", "But the president saw it, and told him to bring that thing to the office.",
+  "Zbliżenie: ramię łapie czyjś krawat; Yokoi idzie wzrokiem po krawacie w górę, aż do twarzy prezesa.", "ale", st=1, ak=1)
 u("reka_drzwi", "korytarz", "PO", "naj", "Yokoi walked in fully expecting to be chewed out.",
   "Długi korytarz: mały Yokoi z zabawką pod pachą idzie do wielkich drzwi, które z każdym krokiem robią się większe.",
   "dlatego", st=1, ak=1, gag=1)
-u("reka_rozkaz", "gabinet", "PŚ", "naj", "Instead, Yamauchi studied the thing and told him to turn it into a product.",
+u("reka_rozkaz", "gabinet", "PŚ", "naj", "Instead, Yamauchi studied the thing and announced that he wanted to sell it.",
   "Yamauchi bez uśmiechu ściska rączki, ramię przez cały gabinet zdejmuje z tablicy kartkę PLAN; obaj patrzą na pustą pinezkę.",
   "ale", ak=1, gag=1)
 u("reka_zaklad", "gabinet_noc", "D", "naj", "The man who failed at rice was now betting Christmas on a repairman's toy.",
@@ -151,15 +151,15 @@ u("reka_koniec", "gabinet", "Z", "naj", "But success gave the president a danger
 # ── Laser, dług i chory szofer, 1973–1980 ──
 u("dlug_laser", "kregielnia73", "PO", "naj", "He would turn old bowling alleys into laser shooting ranges.",
   "Zawieszka „1973”: kręgle zjeżdżają w dół, z sufitu na nitkach opuszczają się gliniane rzutki i czerwone smugi.", "dlatego", ak=1)
-u("dlug_kredyt", "kregielnia73", "PP", "pan", "Yokoi built the guns, crowds came, and Nintendo borrowed heavily to build more.",
+u("dlug_kredyt", "kregielnia73", "PP", "pan", "Yokoi built the guns, orders poured in, and Nintendo borrowed heavily to keep up.",
   "Goście w garniturach strzelają do cieni ptaków; za ladą kasjer zamiast biletów stempluje LOAN, LOAN, LOAN.", "dlatego", st=1, gag=1, ak=1)
-u("dlug_ropa", "stacja73", "PO", "odj", "But the oil crisis hit, and nearly every order was cancelled.",
+u("dlug_ropa", "stacja73", "PO", "odj", "But the oil crisis hit, and the orders were cancelled one after another.",
   "Świt nad stacją benzynową z kartką NO GAS; kolejka aut bez końca, wiatr niesie telegramy CANCELLED między maskami.", "ale", st=1, ak=1)
-u("dlug_suma", "biurko", "D", "naj", "That left seven or eight billion yen of debt, as Yokoi remembered it.",
-  "Detal: księga długów spada na blat, blat pęka, pod nim druga księga; cyfry ¥8,000,000,000 nie mieszczą się na stronie.",
+u("dlug_suma", "biurko", "D", "naj", "That left five billion yen of debt on one desk.",
+  "Detal: księga długów spada na blat, blat pęka, pod nim druga księga; cyfry ¥5,000,000,000 nie mieszczą się na stronie.",
   "dlatego", st=1, ak=1, pu=1)
-u("dlug_lata", "gabinet_noc", "PŚ", "stat", "For about seven years the company dragged that debt behind it.",
-  "Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica i żłobi podłogę; kalendarz zrzuca kartki.", "dlatego", st=1)
+u("dlug_lata", "gabinet_noc", "PŚ", "stat", "And for six years it kept on growing, to seven billion or more.",
+  "Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica, z każdą zrzuconą kartką kalendarza grubsza, i żłobi podłogę.", "dlatego", st=1)
 u("auto_grypa", "limuzyna80", "PP", "szarp", "The way out appeared the day the president's chauffeur called in sick.",
   "Podjazd: szofer kicha tak, że czapka ląduje na masce limuzyny; Yamauchi stoi z teczką i patrzy na zegarek.", "ale", ak=1, gag=1)
 u("auto_yokoi", "limuzyna80", "PŚ", "naj", "So his head of development had to drive him across town: Gunpei Yokoi.",
@@ -242,7 +242,7 @@ u("usa_mario", "magazyn_usa", "Z", "naj", "So they calmed him down, and named th
 u("usa_nienawisc", "salon_usa", "PP", "pan", "The sales manager hated the game, because it looked like nothing else on the market.",
   "Handlowiec w garniturze stoi przed automatem (tyłem do nas), blask gry pada mu na twarz; zasłania ekran kurtynką i wiesza "
   "na niej SOLD OUT, żeby nikt nie pytał.", "ale", st=1, gag=1)
-u("usa_bar", "bar_usa", "PO", "naj", "But two bars tried it, and the machine swallowed about thirty dollars a day.",
+u("usa_bar", "bar_usa", "PO", "naj", "But two bars tried it, and the machine went on swallowing coins all night.",
   "Bar pod Seattle: bilard stoi pusty, wszyscy tłoczą się przy automacie; barman wynosi monety w kuflach.", "ale", ak=1, gag=1)
 u("usa_budzi", "magazyn_usa", "PO", "odj", "They called it Donkey Kong, and the dead machines woke up.",
   "Rzędy automatów stojących tyłem zapalają się od przodu sceny aż po horyzont; ekipa stoi w kolorowym blasku, wkrętaki opadają.",
