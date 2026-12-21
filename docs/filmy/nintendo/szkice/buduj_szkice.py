@@ -1,9 +1,10 @@
-"""Buduje i sprawdza szkice ujęć A, B, C filmu o Nintendo.
+"""Buduje i sprawdza szkice ujęć A, B, C, D filmu o Nintendo.
 
-  python3 docs/filmy/nintendo/szkice/buduj_szkice.py                 — a|b|c/szkic.json, SZKICE.md, kontrola tempa i powtórzeń
-  python3 scripts/kontrola_retencji.py docs/filmy/nintendo/szkice/a  — łańcuch napięcia (a/dane.py czyta stąd modul("a"))
+  python3 docs/filmy/nintendo/szkice/buduj_szkice.py                 — a|b|c|d/szkic.json, SZKICE.md, kontrola tempa i powtórzeń
+  python3 scripts/kontrola_retencji.py docs/filmy/nintendo/szkice/d  — łańcuch napięcia (d/dane.py czyta stąd modul("d"))
 
-Kod wyjścia 1, gdy którakolwiek kontrola ma błąd. Czasy liczone z tempa lektora (2,64 słowa/s) i pauz z rozdziału „Retencja”.
+Kod wyjścia 1, gdy którakolwiek kontrola ma błąd. Zero błędów znaczy tylko, że szkic trzyma zasady (długość, rytm, pętle,
+powtórzenia); czy scenariusz jest dobry, ocenia reżyser. Czasy liczone z tempa lektora (2,64 słowa/s) i pauz z rozdziału „Retencja”.
 """
 import glob
 import json
@@ -218,7 +219,9 @@ def zapisz(kod):
 
 
 def main():
-    md = ["# Szkice ujęć — Nintendo (A, B, C)", "", f"Idea wspólna: **{IDEA_PL}**", f"Pierwsze zdanie filmu: „{IDEA_EN}”", "",
+    md = ["# Szkice ujęć — Nintendo (D i trzy wcześniejsze: A, B, C)", "",
+          "Reżyser 21.12.2026: „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną "
+          "osią aż do muzeum (A)”. To jest **szkic D**; A, B i C zostają do porównania.", "", f"Idea wspólna: **{IDEA_PL}**", f"Pierwsze zdanie filmu: „{IDEA_EN}”", "",
           "| Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |",
           "|---|---|---|---|---|---|---|---|---|"]
     opisy, zle = [], False
@@ -238,7 +241,8 @@ def main():
     print(f"powtórzenia z innych filmów ({ile} kwestii): {len(trafy)}")
     for tr in trafy:
         print("  ", *tr, sep=" | ")
-    md += opisy + ["", "Wybiera reżyser. Do wyboru nic nie jest rysowane.", ""]
+    md += opisy + ["", "Zero błędów tempa znaczy tylko tyle, że szkic trzyma zasady pracowni. Czy to dobry scenariusz, ocenia reżyser; do zatwierdzenia "
+                   "nic nie jest rysowane ani nagrywane.", ""]
     (HERE / "SZKICE.md").write_text("\n".join(md), encoding="utf-8")
     sys.exit(1 if zle or trafy else 0)
 

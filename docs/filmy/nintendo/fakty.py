@@ -1,9 +1,10 @@
 """Fakty i źródła filmu o Nintendo (jedno miejsce: stąd biorą je FAKTY.md i projekt w Studio).
 
 Status: VERIFIED — co najmniej dwa niezależne źródła albo wypowiedź samego uczestnika u wydawcy;
-UNVERIFIED — jedno źródło albo źródła rozbieżne: lektor mówi „reportedly” albo fakt czeka na potwierdzenie przed nagraniem;
+UNVERIFIED — tylko źródła wtórne albo rozbieżne: lektor mówi to z zastrzeżeniem albo fakt czeka na potwierdzenie przed nagraniem;
 DISPUTED — legenda, w filmie tylko jako legenda.
 Sprawdzone 21.12.2026 przez wyszukiwarkę (treść stron podana w wynikach); samych stron nie dało się otworzyć (sieć środowiska).
+Druga tura tego samego dnia, po uwagach reżysera: trzy nośne fakty i taksówki w źródłach pierwotnych albo japońskich (NOSNE).
 """
 
 ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
@@ -14,7 +15,6 @@ ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
     "src_inc": ("Nintendo Used to Operate a Taxi Company, and Allegedly a Love Hotel", "Inc.", "prasa", "https://www.inc.com/sarah-sicard/nintendo-used-to-operate-a-taxi-company-and-allegedly-a-love-hotel/91109471"),
     "src_toyokeizai": ("Historia Nintendo sprzed gier (po japońsku)", "Toyo Keizai Online", "prasa japońska", "https://toyokeizai.net/articles/-/865526"),
     "src_shashi": ("Nintendo, 7974: historia spółki (po japońsku)", "the-shashi", "historia spółki ze sprawozdań", "https://the-shashi.com/tse/7974/"),
-    "src_spacegroup": ("5 Billion Yen Debt in 1973", "Spacegroup", "prasa", "https://www.spacegroup.no/5-billion-yen-debt-in-1973-how-a-card-manufacturers-laser-ball-trap-reached-our-living-rooms/"),
     "src_nin_history": ("Company History", "Nintendo, historia firmy", "dokument spółki", "https://www.nintendo.co.jp/corporate/en/history/index.html"),
     "src_wiki_history": ("History of Nintendo", "Wikipedia (mapa do źródeł)", "encyklopedia", "https://en.wikipedia.org/wiki/History_of_Nintendo"),
     "src_laser_jp": ("Tajemnice Laser Clay: streszczenie wykładu Isao Yamazakiego (po japońsku)", "michsuzuki, 2016", "relacja badacza", "https://michsuzuki.hatenablog.com/entry/2016/04/17/202031"),
@@ -35,35 +35,43 @@ ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
     "src_fortune93": ("Why Nintendo Rules: recenzja książki D. Sheffa Game Over", "Fortune, 1993", "magazyn z epoki", "https://fortune.com/article/why-nintendo-rules-game-over-book/"),
     "src_museum": ("Nintendo Museum", "nippon.com", "prasa", "https://www.nippon.com/en/guide-to-japan/gu900287/"),
     "src_soranews": ("Nintendo to convert former Kyoto factory into museum", "SoraNews24, 2021", "prasa", "https://soranews24.com/2021/06/02/nintendo-to-convert-former-kyoto-factory-into-museum-of-the-companys-history/"),
+    "src_bunshun": ("Dlaczego odszedłem z Nintendo (私はなぜ任天堂を辞めたか)", "Gunpei Yokoi, Bungeishunju, listopad 1996; przedruk Bunshun Online", "relacja człowieka, pierwotne", "https://bunshun.jp/articles/-/6659"),
+    "src_iwata_jp": ("Iwata Asks: New Super Mario Bros. Wii, tom 1, oryginał japoński (社長が訊く)", "Nintendo, wersja japońska; Satoru Iwata rozmawia z Shigeru Miyamoto", "relacja człowieka, pierwotne", "https://www.nintendo.co.jp/wii/interview/smnj/vol1/index.html"),
+    "src_makino": ("Nintendo Nostalgia: Gunpei Yokoi i jego czasy (任天堂ノスタルジー)", "Takefumi Makino, Kadokawa; fragment w księgarni BookLive", "książka o Yokoiu", "https://booklive.jp/product/index/title_id/319899/vol_no/001"),
+    "src_nikkei": ("Jak Nintendo potknęło się o obce branże (po japońsku)", "Nikkei Business, 2022; Isao Yamazaki", "prasa gospodarcza, badacz historii firmy", "https://business.nikkei.com/atcl/plus/00003/033100016/"),
+    "src_nikkei_taxi": ("Taksówki Nintendo (po japońsku)", "Nikkei Business, 2022; Isao Yamazaki", "prasa gospodarcza, badacz historii firmy", "https://business.nikkei.com/atcl/plus/00003/032900015/"),
+    "src_nico_gw": ("Jak powstało Game & Watch (po japońsku)", "Niconico News", "prasa japońska", "https://news.nicovideo.jp/watch/nw4035903"),
+    "src_gamedev_dk": ("The Secret History of Donkey Kong", "Game Developer", "prasa branżowa", "https://www.gamedeveloper.com/business/the-secret-history-of-i-donkey-kong-i-"),
+    "src_wiki_dk_jp": ("Donkey Kong (po japońsku)", "Wikipedia japońska (mapa do źródeł)", "encyklopedia", "https://ja.wikipedia.org/wiki/ドンキーコング"),
 }
 
 V, U, D = "VERIFIED", "UNVERIFIED", "DISPUTED"
 FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to lektor)
     ("karty_1889", "plan_nora", "Od 1889 r. firma robiła karty hanafuda ręcznie; najlepszymi klientami byli hazardziści.", ["src_kotaku_yakuza", "src_shashi"], V, "„Ręcznie malowane” się nie potwierdza: były drukowane z klocka i barwione. Lektor mówi „handmade”."),
-    ("nos", "plan_talia", "W szulerniach Osaki i Kioto chęć gry pokazywano, pocierając nos.", ["src_kotaku_yakuza"], U, "Jedna książka (Gorges, Yamazaki), cytowana przez Kotaku."),
     ("nowa_talia", "plan_talia", "Zawodowcy otwierali nową talię na każdą grę.", ["src_kotaku_yakuza", "src_inc"], V, "Kilka źródeł wtórnych, zgodnych ze sobą."),
-    ("yakuza_1965", "gang_brama, gang_karty, gang_yokoi", "Ludzie z miejscowej mafii przychodzili do Nintendo bardzo źli, bo wadliwe karty kosztowały ich dużo pieniędzy; Yokoi pilnował maszyn, żeby wad nie było.", ["src_kotaku_yakuza"], U, "Wspomnienie samego Yokoia, ale znam je tylko z jednego miejsca (Kotaku za The History of Nintendo). To hak filmu: przed nagraniem lektora warto sprawdzić w książce. Szturm na bramę w deszczu to inscenizacja."),
+    ("yakuza_1965", "d_opowiesc; w A, B i C: gang_brama, gang_karty, gang_yokoi", "Yokoi opowiadał, że do Nintendo wpadli kiedyś groźnie wyglądający ludzie z pretensjami o karty; on sam pilnował wtedy maszyn.", ["src_makino", "src_kotaku_yakuza"], U, "Autor książki o Yokoiu sam zastrzega, że Yokoi mógł tę historię podkoloryzować. We fragmencie, który widać w księgarni, nie pada słowo „yakuza”; o mafii pisze dopiero Kotaku. Dlatego w D to jedno ujęcie w akcie 1, ze słowami „He liked to tell”, a rosnące cienie pokazują, że to opowieść. Da się je wyciąć bez śladu."),
     ("yamauchi_22", "plan_rodzina, c_prezes", "Hiroshi Yamauchi przejął firmę w 1949 r., mając 22 lata, i odszedł w 2002 r.", ["src_smithsonian_y", "src_shashi"], V, ""),
     ("disney", "plan_rodziny", "Karty z postaciami Disneya (1959) trafiły do rodzin i dobrze się sprzedawały.", ["src_nin_history", "src_wiki_history"], V, "W kadrze talie tylko rewersem, bez postaci."),
-    ("taksowki", "plan_taxi", "Firma taksówkowa z lat 60. miała się dobrze, dopóki związek kierowców nie zażądał podwyżek.", ["src_inc", "src_wiki_history"], V, "Poprawka do pomysłu: taksówki nie zatopiły firmy. Lektor: „reportedly”."),
-    ("ryz", "plan_ryz", "Ryż błyskawiczny okazał się szybką klapą.", ["src_inc", "src_toyokeizai"], V, ""),
-    ("hotele", "plan_hotel", "Hotele na godziny.", ["src_automaton", "src_kotaku_yakuza"], D, "Legenda: jedno zdanie w książce D. Sheffa z 1993 r. Badacz Isao Yamazaki uważa to za bardzo mało prawdopodobne, a sprawozdania spółki od 1962 r. nic takiego nie pokazują. Lektor mówi o tym jednym zdaniem, jako o micie z internetu; można też wyciąć."),
-    ("kryzys_1964", "plan_1964, plan_upadek", "Po 1964 r. sprzedaż kart stanęła, firma miała straty, a Yamauchi liczył się z bankructwem.", ["src_shashi", "src_toyokeizai"], V, "To załamanie kart i straty, a nie same taksówki i ryż, postawiły firmę pod ścianą."),
-    ("ramie", "reka_*", "Konserwator Yokoi zbudował w pracy składane ramię; wezwany do prezesa spodziewał się bury, a dostał polecenie zrobić z niego zabawkę na święta.", ["src_vice_yokoi", "src_beforemario"], V, "Escapist ma inną wersję (prezes sam poprosił o coś na święta). Idziemy za autobiografią Yokoia. Zabranie kanapki brygadziście to nasz gag."),
+    ("taksowki", "plan_taxi", "Nintendo miało w latach 60. udziały w firmie taksówkowej Daiya; skończyło się sporem ze związkiem kierowców i oddaniem firmy w 1969 r.", ["src_nikkei_taxi", "src_shashi"], V, "Tego, czy taksówki zarabiały, nie potwierdza żadne porządne źródło, więc zdanie o ich sukcesie wypadło."),
+    ("ryz", "plan_ryz", "Ryż błyskawiczny okazał się szybką klapą.", ["src_shashi", "src_toyokeizai", "src_inc"], V, ""),
+    ("hotele", "nie ma w filmie", "Hotele na godziny.", ["src_automaton", "src_kotaku_yakuza"], D, "Wycięte decyzją reżysera 21.12.2026. Legenda: jedno zdanie w książce D. Sheffa z 1993 r.; sprawozdania spółki nic takiego nie pokazują. Zostaje tu na wypadek pytań w komentarzach."),
+    ("kryzys_1964", "gang_bankrut, plan_1964, plan_upadek", "Po 1964 r. sprzedaż kart stanęła, firma miała straty, a Yamauchi liczył się z bankructwem.", ["src_shashi", "src_nikkei", "src_toyokeizai"], V, "To załamanie kart i straty, a nie same taksówki i ryż, postawiły firmę pod ścianą."),
+    ("ramie", "reka_*", "Konserwator Yokoi zbudował w pracy składane ramię; wezwany do prezesa spodziewał się bury, a usłyszał, że ma z niego powstać towar na sprzedaż.", ["src_bunshun", "src_nikkei", "src_vice_yokoi"], V, "Słowa samego Yokoia. Prezes mówił o towarze, nie o grze, więc kwestia brzmi teraz „turn it into a product”. Zabranie kanapki brygadziście to nasz gag."),
     ("milion", "reka_milion", "Ultra Hand (1966) to pierwszy produkt firmy sprzedany w ponad milionie sztuk.", ["src_beforemario", "src_vice_yokoi"], V, "Inne źródła: 1,2–1,4 mln. Lektor mówi tylko „million-seller”."),
     ("love_tester", "reka_milosc", "Yokoi zrobił miernik miłości dla par (Love Tester, 1969).", ["src_vice_yokoi", "src_beforemario"], V, ""),
     ("laser", "dlug_*", "Strzelnice laserowe w dawnych kręgielniach, 1973: tłumy, inwestycje, kryzys naftowy, anulowane zamówienia i dług.", ["src_laser_jp", "src_atwiki", "src_shashi"], V, ""),
-    ("dlug_kwota", "dlug_suma, dlug_lata", "Dług wynosił ok. 5 mld jenów i ciągnął się ok. 7 lat.", ["src_spacegroup"], U, "Kwoty nie ma w dokumentach spółki, które znam. Lektor: „a reported five billion yen”, „about seven years”."),
-    ("grypa", "auto_*", "Szofer zachorował na grypę, Yokoi prowadził auto prezesa i opowiedział mu o kieszonkowej grze; wpadł na nią, widząc w pociągu znudzonego biznesmena z kalkulatorem; na spotkaniu prezes siedział obok szefa Sharpa.", ["src_vice_yokoi", "src_engadget_gw"], V, "Relacja Yokoia. Próba wyjścia prezesa z auta to nasz gag."),
-    ("splata", "auto_splata", "Game & Watch spłacił dług i dał kilka miliardów jenów nadwyżki.", ["src_atwiki"], U, "Jedno źródło japońskie (ok. 4 mld jenów). Lektor: „reportedly”."),
-    ("radar", "usa_*", "Arakawa, zięć prezesa, zamówił 3000 automatów Radar Scope; rejs trwał 4 miesiące; ok. 2000 zostało w magazynie; poprosił Kioto o nową grę do tych samych szaf.", ["src_wiki_radar", "src_avclub", "src_nin_classic"], V, "Niesprzedane automaty potwierdza też sam Miyamoto w wywiadzie Nintendo."),
-    ("miyamoto", "art_malarz, art_wolny", "Miyamoto, grafik firmy, dostał zadanie, bo nikt inny nie był wolny (jego żart).", ["src_iwata_nsmb", "src_nin_classic"], V, ""),
-    ("malarze", "art_zart", "Yamauchi miał powiedzieć, że potrzebuje inżynierów, nie malarzy.", ["src_stanford"], U, "Anegdota wtórna. Lektor: „reportedly”."),
-    ("szkice", "art_niesie, art_yokoi, b_ryzyko", "Yokoi zaniósł pomysły Miyamoto do prezesa i jeden z nich zatwierdzono.", ["src_iwata_nsmb"], V, "Słowa Miyamoto: „Yokoi-san brought these ideas to the President's attention”. To najważniejszy fakt filmu, mało kto go zna. Że Yokoi ryzykował własnym nazwiskiem (szkic B), to nasza interpretacja: nadzorował projekt."),
+    ("dlug_kwota", "dlug_suma, dlug_lata", "Przed Game & Watch firma miała, jak pisze Yokoi, 7 albo 8 mld jenów długu.", ["src_bunshun"], V, "Poprzednie 5 mld było błędne, z jednego słabego źródła. Yokoi zastrzega, że nie znał się na finansach, dlatego lektor mówi „as Yokoi remembered it”. „About seven years” to czas od 1973 do 1980 r."),
+    ("grypa", "auto_*", "Szofer prezesa się rozchorował, Yokoi prowadził auto i opowiedział prezesowi o kieszonkowej grze; wpadł na nią, widząc biznesmena bawiącego się kalkulatorem; na spotkaniu prezes siedział obok szefa Sharpa.", ["src_vice_yokoi", "src_nico_gw", "src_engadget_gw"], V, "Wspomnienie Yokoia. Źródła japońskie piszą o przeziębieniu, więc zamiast „flu” jest „called in sick”. Jedno źródło umieszcza biznesmena na lotnisku, reszta w pociągu. Próba wyjścia prezesa z auta to nasz gag."),
+    ("splata", "auto_splata", "Rok po premierze Game & Watch dług był spłacony, a w banku leżało ok. 4 mld jenów.", ["src_bunshun", "src_atwiki"], V, "Słowa samego Yokoia; lektor: „Yokoi wrote”."),
+    ("radar", "usa_*, b_magazyn, b_rodzina, d_magazyn", "Arakawa, zięć prezesa, zamówił 3000 automatów Radar Scope; rejs trwał 4 miesiące; ok. 2000 zostało w magazynie; poprosił Kioto o nową grę do tych samych szaf.", ["src_wiki_radar", "src_gamedev_dk", "src_nin_classic"], V, "Źródła angielskie mówią o 2000, jedno japońskie o 1800, dlatego lektor mówi „nearly two thousand”. Niesprzedane automaty potwierdza rozmowa z Miyamoto wydana przez Nintendo."),
+    ("miyamoto", "art_malarz, art_wolny", "Miyamoto był grafikiem firmy, jego pomysły zwykle odrzucano, a całą grę dostał przypadkiem.", ["src_iwata_jp", "src_iwata_nsmb"], V, "Jego własne słowa. Żart „nikt inny nie był wolny” się nie potwierdził i wypadł."),
+    ("zajeci", "usa_zajeci, d_wybor", "Główni projektanci byli zajęci serią Game & Watch.", ["src_wiki_dk_jp"], U, "Tylko źródła wtórne, w tym japońskie, które dodają, że Miyamoto wskazał właśnie Yokoi. Warto potwierdzić w książce Yokoia, bo kwestia jest w haku."),
+    ("malarze", "art_zart (nie ma w D)", "Yamauchi miał powiedzieć, że potrzebuje inżynierów, nie malarzy.", ["src_stanford"], U, "Anegdota wtórna. Lektor: „reportedly”."),
+    ("szkice", "d_niesie, d_drzwi, art_niesie, art_yokoi, b_ryzyko", "Yokoi pośredniczył między Miyamoto a prezesem i jeden z pomysłów zatwierdzono.", ["src_iwata_jp", "src_iwata_nsmb"], V, "Słowa Miyamoto w obu wersjach językowych. To najważniejszy fakt filmu. Korytarz i kartki pod pachą to nasza inscenizacja tego pośrednictwa. Że Yokoi ryzykował własnym nazwiskiem (szkic B), to interpretacja, w D jej nie ma."),
     ("popeye", "art_popeye, art_goryl", "Zatwierdzona gra miała być o Popeye'u, ale nie można było go użyć.", ["src_iwata_nsmb", "src_nin_classic"], V, ""),
     ("guzik", "art_guzik", "Pulpit miał jeden guzik, więc został skok.", ["src_iwata_nsmb"], V, ""),
     ("ikegami", "art_kod", "Kod napisała firma Ikegami Tsushinki.", ["src_ikegami"], V, "Potwierdza to też spór sądowy obu firm od 1983 r., zakończony ugodą."),
-    ("ekipa", "usa_srubki", "Automaty przerabiało ręcznie kilka osób, w tym żona Arakawy.", ["src_wiki_radar", "src_avclub"], V, ""),
+    ("ekipa", "usa_srubki", "Automaty przerabiało ręcznie kilka osób, w tym Yoko Arakawa, żona Arakawy i córka prezesa.", ["src_wiki_radar", "src_avclub"], V, ""),
     ("czynsz", "usa_czynsz, usa_mario", "Właściciel magazynu Mario Segale przyszedł po zaległy czynsz; jego imieniem nazwano bohatera gry.", ["src_seattletimes"], V, "Imię po Segalem jest pewne; scena awantury o czynsz pochodzi z książki D. Sheffa, dlatego „reportedly”."),
     ("bary", "usa_nienawisc, usa_bar", "Szef sprzedaży nie znosił gry; w dwóch barach pod Seattle automat zarabiał ok. 30 dolarów dziennie.", ["src_wiki_radar"], U, "Powtarzane za książkami; Arakawa wspominał ok. 35 dolarów pierwszego dnia. Lektor: „about thirty”."),
     ("sprzedaz_dk", "usa_kolejka", "Donkey Kong sprzedał się w dziesiątkach tysięcy automatów i uratował oddział w USA.", ["src_avclub", "src_nin_classic"], V, "Źródła się różnią (ok. 60 tys. i 132 tys.), więc lektor nie podaje liczby."),
@@ -76,11 +84,26 @@ FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to 
 ]
 
 
+NOSNE = [  # trzy fakty, na których stoi film: (co mówimy, co jest w źródle, gdzie to otworzyć i czego szukać)
+    ("Yokoi zaniósł prezesowi pomysły Miyamoto", "横井さんが社長との窓口となってくれて、そのうちの１点に会社の承認が下りました", "Yokoi był naszym pośrednikiem u prezesa i firma zatwierdziła jeden z pomysłów.", "src_iwata_jp",
+     "Potwierdzone słowami Miyamoto."),
+    ("Siedem albo osiem miliardów jenów długu, spłacone w rok", "売り出して1年後には借金を全部返済し、40億ぐらいの銀行預金ができました", "Rok po premierze spłaciliśmy cały dług i mieliśmy około 4 miliardów w banku.", "src_bunshun",
+     "Potwierdzone słowami Yokoia. Kwotę długu (70–80 oku, czyli 7–8 mld) podaje zdanie wcześniej."),
+    ("Groźni ludzie wściekli o karty", "怖い形相をした団体さんが任天堂に乗りこんでき…", "Do Nintendo wpadła grupa ludzi o groźnych minach…", "src_makino",
+     "Tylko opowieść Yokoia, być może podkoloryzowana. Nie jest już hakiem."),
+]
+
+
 def tabela():
-    ST = {V: "potwierdzone", U: "jedno źródło", D: "legenda"}
+    ST = {V: "potwierdzone", U: "niepewne", D: "legenda"}
     L = ["# Fakty filmu o Nintendo", "", "Plik tworzy `python3 docs/filmy/nintendo/fakty.py`; poprawki wpisuj w `fakty.py`.", "",
          "Sprawdzone 21.12.2026 przez wyszukiwarkę. Samych stron nie dało się otworzyć, bo sieć tego środowiska je blokuje; "
-         "fakty z oznaczeniem „jedno źródło” trzeba potwierdzić przed nagraniem lektora.", "",
+         "fakty z oznaczeniem „niepewne” trzeba potwierdzić przed nagraniem lektora.", "",
+         "## Trzy nośne fakty: co dokładnie jest w źródle", "",
+         "Cytaty pochodzą z wyników wyszukiwarki. Przed lektorem wystarczy otworzyć trzy strony i znaleźć na nich te zdania.", "",
+         "| W filmie | Zdanie w źródle | Po polsku | Gdzie | Wniosek |", "|---|---|---|---|---|",
+         *(f"| {a} | {b} | {c} | [{ZRODLA[d][1].split(';')[0]}]({ZRODLA[d][3]}) | {e} |" for a, b, c, d, e in NOSNE), "",
+         "## Wszystkie fakty", "",
          "| Fakt | Status | Źródła | Jak mówi to lektor, uwagi | Ujęcia |", "|---|---|---|---|---|"]
     for _id, uj, tw, zr, st, uw in FAKTY:
         L.append(f"| {tw} | {ST[st]} | {', '.join(f'[{ZRODLA[z][1].split(';')[0].split(',')[0]}]({ZRODLA[z][3]})' for z in zr)} | {uw} | `{uj}` |")

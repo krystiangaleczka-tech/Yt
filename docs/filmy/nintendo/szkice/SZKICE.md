@@ -1,13 +1,24 @@
-# Szkice ujęć — Nintendo (A, B, C)
+# Szkice ujęć — Nintendo (D i trzy wcześniejsze: A, B, C)
+
+Reżyser 21.12.2026: „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną osią aż do muzeum (A)”. To jest **szkic D**; A, B i C zostają do porównania.
 
 Idea wspólna: **Firmy nie ratuje plan prezesa, tylko człowiek, na którego nikt nie liczył.**
 Pierwsze zdanie filmu: „The boss's plan doesn't save a company — the person nobody was counting on does.”
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [A · The Repairman](a/SCENARIUSZ.md) | 7:48 | 91 | 5.4 s | 35% | 16% | co najmniej 9 | 48 | 0 |
-| [B · Two Thousand Dead Machines](b/SCENARIUSZ.md) | 7:43 | 88 | 5.5 s | 34% | 17% | co najmniej 11 | 46 | 0 |
-| [C · The President's Bad Ideas](c/SCENARIUSZ.md) | 7:36 | 90 | 5.3 s | 32% | 16% | co najmniej 9 | 50 | 0 |
+| [D · The Repairman, from the Warehouse](d/SCENARIUSZ.md) | 8:05 | 92 | 5.5 s | 32% | 16% | co najmniej 10 | 48 | 0 |
+| [A · The Repairman](a/SCENARIUSZ.md) | 7:46 | 90 | 5.4 s | 35% | 16% | co najmniej 9 | 47 | 0 |
+| [B · Two Thousand Dead Machines](b/SCENARIUSZ.md) | 7:40 | 87 | 5.5 s | 34% | 17% | co najmniej 10 | 45 | 0 |
+| [C · The President's Bad Ideas](c/SCENARIUSZ.md) | 7:35 | 89 | 5.4 s | 32% | 16% | co najmniej 9 | 49 | 0 |
+
+## D · The Repairman, from the Warehouse
+
+Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawie 2000 martwych automatów i konserwator, który niesie prezesowi rysunki początkującego. Potem cofamy się o szesnaście lat i idziemy już tylko za nim: zabawka z listewek, dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.
+
+- Mocne: stawka od jedenastej sekundy, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, ile zostało do magazynu.
+- Słabe: od 0:49 do 4:41 magazyn wraca tylko w dwóch przypomnieniach, więc środek muszą unieść gra Yokoia i prezesa oraz gagi.
+- Pytanie, które trzyma film: „How did Nintendo's fate end up in a repairman's hands?”
 
 ## A · The Repairman
 
@@ -33,4 +44,4 @@ Idziemy za prezesem Yamauchim. Film jest meczem: plan prezesa kontra przypadek, 
 - Słabe: tytuł o konserwatorze pasuje słabiej (lepszy byłby inny); widz lubi Yokoia, a tu wchodzi on dopiero w 1:35.
 - Pytanie, które trzyma film: „How did a man with such bad ideas build Nintendo?”
 
-Wybiera reżyser. Do wyboru nic nie jest rysowane.
+Zero błędów tempa znaczy tylko tyle, że szkic trzyma zasady pracowni. Czy to dobry scenariusz, ocenia reżyser; do zatwierdzenia nic nie jest rysowane ani nagrywane.

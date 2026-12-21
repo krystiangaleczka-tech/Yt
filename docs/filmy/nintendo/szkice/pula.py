@@ -1,6 +1,6 @@
-"""Wspólna pula ujęć szkiców filmu o Nintendo. Warianty A/B/C (warianty.py) biorą z niej ujęcia i zmieniają kwestie.
+"""Wspólna pula ujęć szkiców filmu o Nintendo. Warianty A–D (warianty.py) biorą z niej ujęcia i zmieniają kwestie.
 
-Fakty i źródła każdej kwestii: ../KARTA.md, sekcja 2. Zasada reżysera: bez logo i postaci z gier w kadrze — automat stoi
+Fakty i źródła każdej kwestii: ../fakty.py (tabela: ../FAKTY.md). Zasada reżysera: bez logo i postaci z gier w kadrze — automat stoi
 tyłem albo bokiem, ekran świeci na twarze, rysunki widać od odwrotnej strony; nazwy gier mówi tylko lektor.
 """
 
@@ -90,9 +90,9 @@ u("plan_rodzina", "gabinet", "PP", "pan", "Hiroshi Yamauchi had run the family c
 u("plan_nora", "nora", "D", "naj", "It had sold handmade cards since 1889, but its best customers were gamblers.",
   "Detal: dłoń rzemieślnika odbija kartę z drewnianego klocka; gotowa karta jedzie na nitce w bok i ląduje w dłoni gracza "
   "z sygnetem, w norze hazardu obok.", "ale", ak=1)
-u("plan_talia", "nora", "PO", "odj", "They called a game by rubbing their noses, and opened a fresh deck every time.",
-  "Nora hazardu, świece: gracz pociera nos, odźwierny pociera nos, po chwili cała sala; jeden zwyczajnie kicha i też dostaje "
-  "karty. Zużyte talie lecą za plecy, stos przerasta stół.", "dlatego", gag=1, ak=1)
+u("plan_talia", "nora", "PO", "odj", "They opened a fresh deck for every single game, so business was wonderful.",
+  "Nora hazardu, świece: po każdym rozdaniu cały stół zgodnie ciska talię za plecy i dostaje nową; stos zużytych talii przerasta "
+  "stół, aż jeden gracz rozdaje, siedząc na nim jak na tronie.", "dlatego", gag=1, ak=1)
 u("plan_rodziny", "sklep59", "PP", "naj", "But he wanted respectable customers, so he put Disney characters on his cards.",
   "Słoneczny sklep, zawieszka „1959”: matki i dzieci w kolejce, talie w papierkach obrócone rewersem; gangster w kapeluszu "
   "grzecznie stoi na końcu z siatką na zakupy.", "ale", gag=1)
@@ -100,15 +100,12 @@ u("plan_przesyt", "magazyn_kart", "PŚ", "odj", "Families loved them, but a fami
   "Magazyn: stos talii rośnie, sprzedawca dostawia drabinę, stos rośnie dalej, a w drzwiach nie ma nikogo.", "dlatego", st=1, ak=1)
 u("plan_wszystko", "gabinet", "Z", "naj", "So the president decided he could sell anything at all.",
   "Zbliżenie: Yamauchi zdejmuje z tablicy kartkę CARDS i z powagą przypina ANYTHING.", "dlatego", st=1, gag=1)
-u("plan_taxi", "taxi61", "PO", "jaz", "His taxis reportedly did fine, until the drivers' union demanded better pay.",
+u("plan_taxi", "taxi61", "PO", "jaz", "He tried taxis, and ended up fighting the drivers' union.",
   "Postój w Kioto, zawieszka „1960s”: taksówki ruszają równo jak w balecie; na „union” wszystkie naraz hamują, kierowcy wysiadają "
   "i siadają na maskach.", "dlatego", st=1, ak=1, gag=1)
 u("plan_ryz", "kuchnia61", "PP", "szarp", "So he cooked up instant rice, and it failed faster than it boiled.",
   "Biała fabryka: Yamauchi z łyżką kosztuje przed komisją, przełyka z trudem; pokrywka wylatuje, ryż oblepia komisję po czubki "
   "kapeluszy.", "dlatego", st=1, ak=1, gag=1)
-u("plan_hotel", "gabinet", "PŚ", "pan", "The internet adds love hotels, but company filings show no trace of a single one.",
-  "Ręka maszynisty wsuwa zza kulis różowy neon HOTEL; urzędnik z lupą sprawdza półkę rocznych sprawozdań, kręci głową, neon "
-  "odjeżdża ze wstydem.", "ale", gag=1, ak=1)
 u("plan_1964", "magazyn_kart", "PO", "odj", "By now the card boom was over too, and losses piled up at the door.",
   "Magazyn w półmroku: listonosz wrzuca czerwone koperty, które zasypują drzwi; światło gaśnie rząd po rzędzie.", "ale", st=1, ak=1)
 u("plan_upadek", "gabinet_noc", "Z", "naj", "Now Yamauchi quietly braced himself for bankruptcy.",
@@ -130,7 +127,7 @@ u("reka_wezwanie", "hala65", "Z", "szarp", "But word of it reached the president
 u("reka_drzwi", "korytarz", "PO", "naj", "Yokoi walked in fully expecting to be chewed out.",
   "Długi korytarz: mały Yokoi z zabawką pod pachą idzie do wielkich drzwi, które z każdym krokiem robią się większe.",
   "dlatego", st=1, ak=1, gag=1)
-u("reka_rozkaz", "gabinet", "PŚ", "naj", "Instead, Yamauchi studied the thing and told him to turn it into a game.",
+u("reka_rozkaz", "gabinet", "PŚ", "naj", "Instead, Yamauchi studied the thing and told him to turn it into a product.",
   "Yamauchi bez uśmiechu ściska rączki, ramię przez cały gabinet zdejmuje z tablicy kartkę PLAN; obaj patrzą na pustą pinezkę.",
   "ale", ak=1, gag=1)
 u("reka_zaklad", "gabinet_noc", "D", "naj", "The man who failed at rice was now betting Christmas on a repairman's toy.",
@@ -151,19 +148,19 @@ u("reka_milosc", "warsztat80", "D", "naj", "He even sold couples a meter that me
 u("reka_koniec", "gabinet", "Z", "naj", "But success gave the president a dangerous feeling: he had a plan again.",
   "Zbliżenie: Yamauchi rozwija nową, dwa razy większą tablicę; pinezki w jego dłoni błyszczą jak naboje.", "ale", st=1, gag=1, p="a")
 
-# ── Laser, dług i grypa szofera, 1973–1980 ──
+# ── Laser, dług i chory szofer, 1973–1980 ──
 u("dlug_laser", "kregielnia73", "PO", "naj", "He would turn old bowling alleys into laser shooting ranges.",
   "Zawieszka „1973”: kręgle zjeżdżają w dół, z sufitu na nitkach opuszczają się gliniane rzutki i czerwone smugi.", "dlatego", ak=1)
 u("dlug_kredyt", "kregielnia73", "PP", "pan", "Yokoi built the guns, crowds came, and Nintendo borrowed heavily to build more.",
   "Goście w garniturach strzelają do cieni ptaków; za ladą kasjer zamiast biletów stempluje LOAN, LOAN, LOAN.", "dlatego", st=1, gag=1, ak=1)
 u("dlug_ropa", "stacja73", "PO", "odj", "But the oil crisis hit, and nearly every order was cancelled.",
   "Świt nad stacją benzynową z kartką NO GAS; kolejka aut bez końca, wiatr niesie telegramy CANCELLED między maskami.", "ale", st=1, ak=1)
-u("dlug_suma", "biurko", "D", "naj", "That left a reported five billion yen of debt on one desk.",
-  "Detal: księga długów spada na blat, blat pęka, pod nim druga księga; cyfry ¥5,000,000,000 nie mieszczą się na stronie.",
+u("dlug_suma", "biurko", "D", "naj", "That left seven or eight billion yen of debt, as Yokoi remembered it.",
+  "Detal: księga długów spada na blat, blat pęka, pod nim druga księga; cyfry ¥8,000,000,000 nie mieszczą się na stronie.",
   "dlatego", st=1, ak=1, pu=1)
 u("dlug_lata", "gabinet_noc", "PŚ", "stat", "For about seven years the company dragged that debt behind it.",
   "Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica i żłobi podłogę; kalendarz zrzuca kartki.", "dlatego", st=1)
-u("auto_grypa", "limuzyna80", "PP", "szarp", "The way out appeared the day the president's chauffeur caught the flu.",
+u("auto_grypa", "limuzyna80", "PP", "szarp", "The way out appeared the day the president's chauffeur called in sick.",
   "Podjazd: szofer kicha tak, że czapka ląduje na masce limuzyny; Yamauchi stoi z teczką i patrzy na zegarek.", "ale", ak=1, gag=1)
 u("auto_yokoi", "limuzyna80", "PŚ", "naj", "So his head of development had to drive him across town: Gunpei Yokoi.",
   "Czapka szofera spada na głowę Yokoiowi i zasłania mu oczy; rusza z piskiem, Yamauchi wciska się w fotel.", "dlatego", ak=1, gag=1)
@@ -178,9 +175,9 @@ u("auto_pomysl", "warsztat80", "D", "naj", "Why not sell that man a game he coul
 u("auto_sharp", "sala_spotkan", "PŚ", "pan", "At that very meeting, the president sat next to the head of Sharp, the calculator maker.",
   "Długi stół: winietki przesuwają się na nitkach, aż dwaj prezesi siedzą ramię w ramię; Yamauchi wyjmuje z kieszeni kalkulator.",
   "dlatego", ak=1)
-u("auto_gra", "pociag", "PP", "jaz", "So a case of flu became the Game and Watch, and it sold in the millions.",
+u("auto_gra", "pociag", "PP", "jaz", "So one sick day became the Game and Watch, and it sold in the millions.",
   "Ten sam przedział: gazety opadają jedna po drugiej, cały wagon garniturów gra pod nimi; konduktor też.", "dlatego", ak=1, gag=1)
-u("auto_splata", "biurko", "D", "odj", "It reportedly wiped out the debt with billions of yen to spare.",
+u("auto_splata", "biurko", "D", "odj", "The debt was gone in about a year, Yokoi wrote, with billions of yen to spare.",
   "Detal: dłoń prezesa stempluje PAID, pęknięty blat prostuje się, księga chudnie do jednej kartki.", "dlatego", ak=1, pu=1)
 u("auto_dwa", "gabinet81", "PŚ", "naj", "That made two rescues, and neither one had been anybody's plan.",
   "Yamauchi stawia na regale kieszonkową grę obok składanego ramienia i długo patrzy na trzecie, puste miejsce.", "dlatego", st=1, pu=1)
@@ -197,13 +194,13 @@ u("usa_zaklad", "salon_usa", "Z", "naj", "So Yamauchi's son-in-law bet most of t
   "dlatego", st=1, gag=1)
 u("usa_rejs", "statek80", "PP", "stat", "The voyage from Japan took four months, and by then players had moved on.",
   "Pokład: marynarzowi rośnie broda, mewa zakłada gniazdo na skrzyni, pisklęta odlatują.", "ale", st=1, gag=1, ak=1)
-u("usa_magazyn", "magazyn_usa", "PO", "odj", "Two thousand of them ended up unsold in a dark warehouse.",
+u("usa_magazyn", "magazyn_usa", "PO", "odj", "Nearly two thousand of them ended up unsold in a dark warehouse.",
   "Magazyn: Arakawa pociąga dźwignię światła, zapalają się rzędy automatów aż po horyzont, a potem gasną jeden po drugim.",
   "dlatego", st=1, ak=1, ci=1, p="b")
 u("usa_telefon", "magazyn_usa", "Z", "naj", "So he begged Kyoto for a new game to put inside the old machines.",
   "Zbliżenie: Arakawa ze słuchawką kłania się przed telefonem coraz niżej, aż znika pod kadrem; zostaje sam kabel.",
   "dlatego", st=1, gag=1)
-u("usa_zajeci", "warsztat80", "PO", "pan", "But Kyoto's top designers were all busy with other projects.",
+u("usa_zajeci", "warsztat80", "PO", "pan", "But Kyoto's main designers were all busy with that new hit.",
   "Pracownia: rząd konstruktorów z nosami w schematach; dzwoniący telefon wędruje od biurka do biurka, każdy odsuwa go łokciem.",
   "ale", st=1, gag=1, ak=1)
 u("art_malarz", "deska81", "PP", "naj", "That left a staff artist who had never designed a game of his own.",
@@ -211,8 +208,8 @@ u("art_malarz", "deska81", "PP", "naj", "That left a staff artist who had never 
 u("art_zart", "gabinet81", "PŚ", "naj", "When he was hired, Yamauchi reportedly grumbled that he needed engineers, not painters.",
   "Wspomnienie, zawieszka „1977”: Yamauchi ogląda teczkę rysunków do góry nogami; młody Miyamoto delikatnie ją odwraca.",
   "ale", gag=1)
-u("art_wolny", "deska81", "Z", "stat", "Miyamoto later joked that nobody else was available.",
-  "Zbliżenie: Miyamoto ogląda się w lewo i w prawo na puste krzesła, wzrusza ramionami i ostrzy ołówek.", "dlatego", gag=1)
+u("art_wolny", "deska81", "Z", "stat", "His ideas were usually turned down, but now, by pure chance, he had a whole game.",
+  "Zbliżenie: Miyamoto odsuwa łokciem stos odrzuconych kartek (rewersem do nas), ogląda się, czy na pewno mowa o nim, i ostrzy ołówek.", "dlatego", gag=1)
 u("art_szkice", "deska81", "D", "naj", "He drew idea after idea, but drawings can't walk upstairs by themselves.",
   "Detal: kartki widać tylko od spodu, ołówek prześwituje; jedna próbuje zejść z deski na papierowych rogach i spada.",
   "ale", st=1, gag=1, ak=1)

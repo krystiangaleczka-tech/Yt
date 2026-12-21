@@ -7,8 +7,9 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 ## Etapy
 
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera: „Odpal docos i robimy film o Nintendo” (21.12.2026)
-- [ ] 2. Szkice ujęć A/B/C gotowe, zero błędów kontroli — **czeka na wybór reżysera**
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu A)
+- [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
+- [ ] 2a. Szkic D — **czeka na zatwierdzenie reżysera**; lektor wstrzymany („Nie puszczaj tego jeszcze do lektora”)
+- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
@@ -27,17 +28,38 @@ Co badanie zmieniło w pomyśle (pełna lista ze źródłami: [FAKTY.md](FAKTY.m
 | Było w pomyśle | Co mówią źródła | Co z tym robimy |
 |---|---|---|
 | Karty „ręcznie malowane” | Robione ręcznie: druk z klocka i barwienie; malowanie się nie potwierdza | lektor: „handmade cards” |
-| Karty kupowała yakuza | Tak. Yokoi wspominał ludzi z miejscowej mafii, wściekłych o wadliwe karty | hak filmu; jedno źródło pośrednie, do sprawdzenia w książce przed lektorem |
-| Hotele na godziny | Legenda: jedno zdanie w książce z 1993 r., sprawozdania spółki nic nie pokazują | jedno zdanie jako mit z internetu, łatwe do wycięcia |
-| Ryż i taksówki prawie zatopiły firmę | Ryż był klapą, ale taksówki szły dobrze, dopóki związek nie zażądał podwyżek. Pod ścianą postawiło firmę załamanie sprzedaży kart | kolejność przyczyn w akcie 1 jest poprawiona |
-| W 1981 r. ratuje grafik Miyamoto | Tak, a jego szkice zaniósł prezesowi **Yokoi**, ten sam konserwator (słowa Miyamoto w wywiadzie Nintendo) | główny zwrot filmu we wszystkich szkicach |
+| Karty kupowała yakuza | Hazardziści tak. Najście wściekłych ludzi to opowieść Yokoia, którą jego biograf uważa za być może podkoloryzowaną; słowo „yakuza” dodaje dopiero Kotaku | nie jest hakiem; jedno ujęcie w akcie 1, „He liked to tell…”, do wycięcia bez śladu |
+| Hotele na godziny | Legenda z jednego zdania w książce z 1993 r. | **wycięte** (reżyser, 21.12.2026) |
+| Ryż i taksówki prawie zatopiły firmę | Ryż był klapą, taksówki skończyły się sporem ze związkiem kierowców; zysków nikt porządnie nie potwierdza. Pod ścianą postawiło firmę załamanie sprzedaży kart | „He tried taxis, and ended up fighting the drivers' union” |
+| Dług przed pierwszą grą kieszonkową | Nie 5 mld jenów, jak było w szkicach, tylko 7–8 mld; spłacone w rok (Yokoi, Bungeishunju 1996) | kwota podana jako wspomnienie Yokoia |
+| W 1981 r. ratuje grafik Miyamoto | Tak, a między nim a prezesem pośredniczył **Yokoi** (słowa Miyamoto w rozmowie wydanej przez Nintendo) | początek i główny zwrot szkicu D |
 
-Popyt: vidIQ nie był pytany (wyszukiwanie kosztuje 5 z 10 kredytów, decyzja reżysera). Wyszukiwarka nie znalazła filmu o tym samym
-tytule; są podobne: „The Bored Engineer Who Saved Nintendo” i „How A Stolen Idea Saved Nintendo”. Naszą różnicą jest to, że ten sam
-człowiek stoi także za rokiem 1981.
+**Popyt** (vidIQ, 21.12.2026, jedno wyszukiwanie za 5 kredytów, zostało 5): 47 filmów, głównie o Nintendo i dawnych grach, które wybiły się
+ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy:
+
+| Film | Kanał (subskrypcje) | Wyświetlenia | Ile razy ponad normę kanału |
+|---|---|---|---|
+| Why Nintendo Walked Away From Rare | Bistendo (15,6 tys.) | 836 tys. | 6,5 |
+| The Evolution of Nintendo (1889–2100) | The Morphing Eye (3,6 tys.) | 248 tys. | 81 |
+| How Capcom Accidentally Created The Red Dead Series | TrollLogic (2 tys.) | 205 tys. | 328 |
+| How Nintendo Went From Its Worst Console to Its Best | Behind the Cartridge (2,1 tys.) | 178 tys. | 1,9 |
+| Modern Gaming Needs More Iwatas | Monado Boy (1,9 tys.) | 100 tys. | 158 |
+| Nintendo Had 20 Bytes Left. They Made a Crown. | Games in Motion (1,9 tys.) | 18 tys. | 11 |
+| The Gameboy Creator's Final Console: Yokoi's (Wonder)Swan song | IndieAlpaca (20,3 tys.) | 12 tys. | 3,4 |
+| Nintendo: 137 Years of Reinventing Play in 27 Minutes | Turtle History (1,6 tys.) | 1,1 tys. | 5,2 |
+
+- Temat żyje i małe kanały potrafią się na nim wybić. Mocno idą filmy o **jednej dziwnej decyzji albo przypadku** (Rare, Capcom, 20 bajtów).
+  Jedyny film z nazwiskiem Yokoia w tytule ma 12 tys. wyświetleń. Wniosek: start w magazynie, a nazwisko Yokoia poza tytułem.
+- Kronika dała wyniki skrajne: „137 lat” ma 1,1 tys., a pięciominutowy montaż AI „Evolution of Nintendo” 248 tys. To nie rozstrzyga niczego
+  na korzyść kroniki ani przeciw niej.
+- Czego to nie mówi: narzędzie pokazuje tylko filmy, którym się udało, więc nie wiadomo, ile podobnych przepadło. Nie zna też klikalności
+  naszego tytułu. Tę pokaże dopiero Test & Compare po publikacji.
+- Wyszukiwarka nie znalazła filmu, który łączy magazyn z 1981 r. z Yokoiem; podobne: „The Bored Engineer Who Saved Nintendo” i „How A Stolen
+  Idea Saved Nintendo”.
 
 | Kąt | Jedno zdanie | Bohater | Zwrot | Co widz wie na końcu | Scena akcji na start |
 |---|---|---|---|---|---|
+| **D · hybryda B + A** | Skąd los Nintendo wziął się w rękach konserwatora? | Gunpei Yokoi | do drzwi prezesa wraca ten sam człowiek co w 1965 r. | kto naprawdę stał za ratunkiem z 1981 r. | prawie 2000 automatów gaśnie rząd po rzędzie |
 | A · The Repairman | Człowiek od pilnowania maszyn trzy razy stoi za ratunkiem firmy | Gunpei Yokoi | to on niesie do prezesa szkice Miyamoto | kto naprawdę stał za Donkey Kongiem i Game Boyem | gangsterzy walą w bramę fabryki kart |
 | B · Two Thousand Dead Machines | Kto odważy się zanieść szkice początkującego? | noc 1981 i jej nieznany posłaniec | posłańcem jest konserwator sprzed 16 lat | dlaczego sławny został tylko jeden z dwóch | 2000 automatów gaśnie rząd po rzędzie |
 | C · The President's Bad Ideas | Mecz: plan prezesa kontra przypadek | Hiroshi Yamauchi | przegrywa 0:3, ale to on za każdym razem wpuszcza zwycięzcę | że talentem prezesa było poznać cudzy dobry pomysł | ryż wybucha prezesowi w twarz |
@@ -46,7 +68,7 @@ człowiek stoi także za rokiem 1981.
   „The boss's plan doesn't save a company — the person nobody was counting on does.”
 - Da się z nią nie zgodzić: wielu powie, że Nintendo uratował upór i nos prezesa. Szkic C mówi to wprost, A i B pokazują to
   gestem (Yamauchi za każdym razem mówi „tak”).
-- Próby idei (szkic A): `reka_drzwi` (mógł zostać zwolniony), `reka_zaklad` (święta postawione na zabawkę), `art_niesie` (szkice
+- Próby idei (szkic D): `reka_drzwi` (mógł zostać zwolniony), `reka_zaklad` (święta postawione na zabawkę), `d_drzwi` (szkice
   mogły zostać na biurku), `gb_szary` (rywal świeci kolorem). Dowód: `mu_koniec`.
 - Tytuł roboczy EN: The Repairman Who Saved Nintendo
 
@@ -62,9 +84,9 @@ człowiek stoi także za rokiem 1981.
 | **ten film** | **człowiek z zaplecza kontra plan z góry** | **lektor mówi poważnie, obraz mu przeczy** | **rywalizacja planu z przypadkiem, trzy razy ten sam człowiek przy tych samych drzwiach** | **„The … Who …”** | **jeden przedmiot przez cały kadr: składane ramię sięga po dawny szyld fabryki** |
 
 - Test pięciu filmów: zaliczony. Kąt, humor, dramaturgia, typ tytułu i miniatura są inne niż w filmie o NVIDII.
-- Punkt widzenia (szkic A): oczami Yokoia. Stanowisko lektora: prezes nie był głupcem, po prostu to nie jego plany ratowały firmę.
-- Jedna oś (szkic A): pytanie z haka „How did a man hired to watch machines rescue the entire business?” · wraca w środku przy trzecim,
-  pustym miejscu na regale (`auto_dwa`) · klamra: ramię z 1965 r. łapie piłki w muzeum.
+- Punkt widzenia (szkic D): oczami Yokoia. Stanowisko lektora: prezes nie był głupcem, po prostu to nie jego plany ratowały firmę.
+- Jedna oś (szkic D): pytanie z haka „So how did Nintendo's fate end up in a repairman's hands?” · regał prezesa z trzema miejscami liczy
+  ratunki (`d_regal`, `auto_dwa`, `d_trzeci`), więc widz wie, ile zostało do magazynu · klamra: ramię z 1965 r. łapie piłki w muzeum.
 - Szkielet: trzy ratunki rosnącej stawki (zabawka, dług, cały oddział) i za każdym razem ten sam korytarz do drzwi prezesa.
 - Granica tonu, bez żartów i bez akcentów muzycznych: `plan_upadek` (widmo bankructwa), `yo_odejscie`, `yo_droga`, `yo_stol`, a w C
   także `c_prezes`.
@@ -75,45 +97,46 @@ człowiek stoi także za rokiem 1981.
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (34 fakty, 28 źródeł).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (34 fakty, 35 źródeł).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
-- Spoza Wikipedii w haku: wściekli gangsterzy i wadliwe karty (wspomnienie Yokoia). W puencie: Yokoi niosący szkice do prezesa (słowa
-  Miyamoto) i składane ramię, którym dziś gra się w muzeum.
-- **Do potwierdzenia przed nagraniem lektora** (jedno źródło): wspomnienie Yokoia o gangsterach, pocieranie nosa, kwota długu
-  5 mld jenów, spłata długu przez Game & Watch, „inżynierowie, nie malarze”, 30 dolarów dziennie w barach, prezes, który nigdy nie grał (tylko C).
-- Stron nie dało się otworzyć w tym środowisku (sieć je blokuje); treść pochodzi z wyników wyszukiwarki.
-- Inscenizacja wymyślona przez nas: szturm na bramę i jej podpieranie stołkiem, kanapka zabrana brygadziście, przypinane kartki
+- Trzy nośne fakty (dosłowne zdania i adresy: [FAKTY.md](FAKTY.md), pierwsza tabela): pośrednictwo Yokoia u prezesa **potwierdzone** słowami
+  Miyamoto, dług i jego spłata **potwierdzone** słowami Yokoia, wściekli ludzie w fabryce **tylko jako opowieść Yokoia**.
+- **W szkicu D niepewne zostają trzy rzeczy:** ta opowieść (`d_opowiesc`), projektanci zajęci Game & Watch (`usa_zajeci`, `d_wybor`; źródła
+  tylko wtórne) i ok. 30 dolarów dziennie w barach (`usa_bar`).
+- Inscenizacja wymyślona przez nas: oliwiarka kapiąca na dywan i kartki pod pachą na korytarzu, rosnące cienie za bramą, regał z trzema miejscami, kanapka zabrana brygadziście, przypinane kartki
   PLAN, prezes szukający klamki w aucie, telefon wędrujący po biurkach, kartki próbujące zejść z deski, kurtynka na ekranie automatu,
   tablica wyników (C). Żadna postać nie dostaje zmyślonego cytatu.
 
 ## 3. Szkice i opakowanie
 
-- Szkice: [porównanie](szkice/SZKICE.md) · [A](szkice/a/SCENARIUSZ.md) · [B](szkice/b/SCENARIUSZ.md) · [C](szkice/c/SCENARIUSZ.md) ·
-  wybór reżysera: […]
-- Rekomendacja wykonawcy: **A**. Jeden bohater od początku do końca, tytuł i pierwsza minuta obiecują to samo, klamra jest najmocniejsza.
+- Szkice: [porównanie](szkice/SZKICE.md) · **[D](szkice/d/SCENARIUSZ.md)** · [A](szkice/a/SCENARIUSZ.md) · [B](szkice/b/SCENARIUSZ.md) ·
+  [C](szkice/c/SCENARIUSZ.md)
+- Wybór reżysera (21.12.2026): „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną
+  osią aż do muzeum (A).” · zatwierdzenie szkicu D: […]
 - Opakowanie — trzy pary do Test & Compare:
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
-| 1 | The Repairman Who Saved Nintendo | składane ramię przez cały kadr łapie spadający szyld PLAYING CARDS; mały człowiek w kombinezonie na końcu ramienia | konserwator i bankrutująca fabryka kart |
-| 2 | Nintendo Was Dying. Then the Repairman Got Bored. | wielkie drzwi prezesa, przed nimi maleńki konserwator z zabawką za plecami | gangsterzy, dług i człowiek od maszyn |
-| 3 | The Man Behind Donkey Kong You've Never Heard Of | rząd ciemnych automatów tyłem, jeden świeci i oświetla postać z plikiem kartek, twarz w cieniu | pytanie, kto stał za ratunkiem (najlepiej do szkicu B) |
+| 1 | The Repairman Who Saved Nintendo | ciemne rzędy automatów tyłem, między nimi mały człowiek w kombinezonie; składane ramię sięga przez cały kadr po jedyny świecący | magazyn i konserwatora |
+| 2 | Nintendo Had 2,000 Dead Machines. Then the Repairman Walked In. | wielkie drzwi prezesa, przed nimi maleńki człowiek z plikiem kartek i oliwiarką w kieszeni | dokładnie prolog szkicu D |
+| 3 | The Man Behind Donkey Kong You've Never Heard Of | rząd ciemnych automatów tyłem, jeden świeci i oświetla postać z plikiem kartek, twarz w cieniu | pytanie, kto stał za ratunkiem |
 
-## 4. Pierwsze 3 minuty (szkic A)
+## 4. Pierwsze 3 minuty (szkic D)
 
 | Czas | Co się dzieje na scenie | Konflikt? | Kwestia EN |
 |---|---|---|---|
-| 0:00–0:06 | zapowiedź: 5 skrótów (ryż, ramię, automaty, karty, klamka) | — | idea filmu |
-| 0:06–0:11 | kurtyna startu | — | This one was saved by a repairman, again and again. |
-| 0:11–0:20 | **pierwszy konflikt**: gangsterzy wyginają bramę fabryki | tak | Furious gangsters keep turning up at a playing-card factory in Kyoto. |
-| 0:20–0:43 | konserwator przy maszynach, księga zalana czerwienią, pytanie filmu | tak | So how did a man hired to watch machines rescue the entire business? |
-| 0:43–1:40 | plany prezesa: Disney, taksówki, ryż, mit o hotelach | tak | So he cooked up instant rice, and it failed faster than it boiled. |
-| 1:40–2:00 | bankructwo w drzwiach (powaga), w warsztacie zapala się lampa | tak | But his rescue was already on the payroll, with time to kill. |
-| 2:00–3:00 | ramię, kanapka brygadzisty, wezwanie, drzwi prezesa, milion sztuk | tak | Yokoi walked in fully expecting to be chewed out. |
+| 0:00–0:06 | zapowiedź: 5 skrótów (automaty, klamka, ryż, ramię, karty) | — | idea filmu |
+| 0:06–0:11 | kurtyna startu | — | Nintendo needed two of them, and only one ever got famous. |
+| 0:11–0:21 | **pierwszy konflikt**: rzędy automatów gasną, nikt ich nie chce | tak | In an American warehouse, nearly two thousand brand-new arcade machines are already dead. |
+| 0:21–0:49 | telefon do Kioto, zajęci projektanci, grafik i człowiek z oliwiarką przed drzwiami prezesa | tak | So how did Nintendo's fate end up in a repairman's hands? |
+| 0:49–1:07 | 1965: konserwator, cienie za bramą, czerwony atrament | tak | But the scariest thing in the building was the accounts book: Nintendo was going broke. |
+| 1:07–2:05 | plany prezesa: Disney, taksówki, ryż, widmo bankructwa (powaga), w warsztacie zapala się lampa | tak | So he cooked up instant rice, and it failed faster than it boiled. |
+| 2:05–3:00 | ramię, kanapka brygadzisty, wezwanie, drzwi prezesa, milion sztuk | tak | Yokoi walked in fully expecting to be chewed out. |
 
-Pierwszy konflikt: 0:11 · pierwszych 3 minut bez akcji nie ma dłużej niż kilkanaście sekund (kontrola tempa: 0 błędów).
+Pierwszy konflikt: 0:11 · najdłuższy odcinek ryzyka: 1:07–2:05, bo widz czeka na powrót do magazynu, a dostaje plany prezesa. Gdyby pilotaż
+pokazał tam spadek, pierwsze do skrócenia są `plan_talia` i `plan_przesyt`.
 
 ## 5. Scenografia
 
@@ -124,11 +147,11 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 | Fabryka kart | ulica nocą, deszcz, 1965 | hala maszyn | inna fabryka firmy jako muzeum, 2024 |
 | Świat kart | nora hazardu przy świecach | słoneczny sklep, 1959 | magazyn niechcianych talii |
 | Gabinet prezesa | dzień, tablica planów | noc, jedna lampa | 1981, regał zabawek |
-| Korytarz do drzwi prezesa | Yokoi z zabawką, 1965 | ktoś z kartkami, 1981 | Yokoi z kartonem, 1996 |
+| Korytarz do drzwi prezesa | Yokoi z zabawką, 1965 | Yokoi z kartkami i oliwiarką, 1981 (prolog i akt 4) | Yokoi z kartonem, 1996 |
 | Ameryka | frachtowiec na oceanie | salon gier i ulica pod neonem | ciemny magazyn, bar pod Seattle |
 | Warsztat | kąt narzędziowy, bursztyn | pracownia konstruktorów | pusty stół, 1997 |
 
-- Dekoracji na każde 2 minuty: co najmniej 9 (minimum to 4) · plenery 16 %.
+- Dekoracji na każde 2 minuty: co najmniej 10 (minimum to 4) · plenery 16 %.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
