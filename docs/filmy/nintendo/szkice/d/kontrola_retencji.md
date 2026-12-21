@@ -1,12 +1,12 @@
-# Kontrola retencji (7:33.4)
+# Kontrola retencji (7:40.1)
 
 Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 
 - idea: „Firmy nie ratuje plan prezesa, tylko człowiek, na którego nikt nie liczył.” — otwarcie: zap_3; próby: reka_drzwi, reka_zaklad, d_drzwi, gb_szary; dowód: mu_koniec
-- przerwy głosu: średnio 0.60 s, najdłuższa 1.6 s
-- kwestie zaczynane datą/„a potem”: 0 z 81
-- łączniki: ale 23, dlatego 56, bez łącznika 0
-- ujęć ze stawką: 37 z 84, pierwsza w 0:06.0
+- przerwy głosu: średnio 0.59 s, najdłuższa 1.6 s
+- kwestie zaczynane datą/„a potem”: 0 z 82
+- łączniki: ale 23, dlatego 57, bez łącznika 0
+- ujęć ze stawką: 38 z 85, pierwsza w 0:06.0
 - pętle: makro tak, mikro 16
 - checkpoint obietnicy: auto_grypa w 3:06.7 (41 %)
 
@@ -58,40 +58,41 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 3:44.3 | `d_natychmiast` | DLATEGO |  |  | 0.4 s | Luckily, Yamauchi had already said do it right away, and nobody argued with Yamauchi. |
 | 3:50.1 | `auto_gra` | DLATEGO |  | ■ Will the boss, stuck in the back seat, listen to him? | 0.5 s | So one sick day became the Game and Watch, and businessmen had something to hide behind newspapers. |
 | 3:57.0 | `d_miliony` | ALE |  | ■ Is the sales team right that it will never sell? | 0.5 s | Yokoi would've been happy with a hundred thousand, but it sold tens of millions. |
-| 4:03.0 | `auto_splata` | DLATEGO |  | ■ How will they ever pay the debt back? | 0.7 s | The debt was gone in about a year, Yokoi wrote, with billions of yen to spare. |
-| 4:09.8 | `auto_dwa` | DLATEGO | ● |  | 0.7 s | That made two rescues, and neither one had been anybody's plan. |
-| 4:14.7 | `auto_morze` | ALE | ● | ▶ What went wrong with those machines on the way? | 0.7 s | But the machines from that warehouse were already on their way to America. |
-| 4:20.5 | `usa_test` | DLATEGO |  |  | 1.5 s | The game inside them, Radar Scope, had looked like a hit in test arcades in Seattle. |
-| 4:27.6 | `usa_zaklad` | DLATEGO | ● | ▶ Will the son-in-law's bet ever pay off? | 0.4 s | So Yamauchi's son-in-law bet most of the American branch's money on three thousand machines. |
-| 4:34.1 | `usa_rejs` | ALE | ● |  | 0.4 s | The voyage from Japan took four months, and by then players had moved on. |
-| 4:39.9 | `d_magazyn` | DLATEGO | ● | ■ What went wrong with those machines on the way? | 0.5 s | So here's that warehouse again, with nearly two thousand machines and no buyers. |
-| 4:45.3 | `d_wybor` | DLATEGO |  |  | 0.5 s | By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto. |
-| 4:51.0 | `d_moneta` | DLATEGO |  |  | 0.8 s | So Yokoi explained to him why a losing player always reaches for one more coin. |
-| 4:57.1 | `art_szkice` | ALE | ● |  | 0.4 s | The artist drew idea after idea, but drawings can't walk upstairs by themselves. |
-| 5:02.5 | `d_drzwi` | DLATEGO | ● | ■ How did Nintendo's fate end up in a repairman's hands?<br>◆ próba idei | 0.5 s | So the repairman picked them up and walked towards a door he knew. |
-| 5:08.2 | `art_rym` | DLATEGO | ● | ▶ What becomes of the man who keeps saving them? | 0.8 s | Yokoi had once stood in that office with a toy, waiting to be shouted at. |
-| 5:14.3 | `art_popeye` | ALE | ● | ▶ Can they save the game without Popeye? | 0.4 s | The president approved a Popeye game, but in the end they couldn't use Popeye. |
-| 5:20.1 | `art_goryl` | DLATEGO |  |  | 0.5 s | So the artist swapped the sailor for a carpenter and the bully for a gorilla. |
-| 5:26.2 | `art_guzik` | DLATEGO |  |  | 0.4 s | The machine had one spare button, so he turned it into a jump. |
-| 5:31.6 | `art_kod` | DLATEGO |  |  | 0.5 s | An outside firm, Ikegami, wrote the code, and the parts went to America. |
-| 5:37.3 | `usa_srubki` | DLATEGO |  |  | 0.8 s | There, a tiny crew opened the machines by hand, the president's own daughter included. |
-| 5:43.3 | `d_licznik` | ALE | ● | ▶ Will anyone play the thing they are building? | 0.7 s | But they had nearly two thousand to do, and no proof that anyone would play. |
-| 5:49.6 | `usa_mario` | DLATEGO |  |  | 0.6 s | They even named the game's little hero after the warehouse landlord, Mario Segale. |
-| 5:55.0 | `usa_budzi` | DLATEGO |  | ■ Will the son-in-law's bet ever pay off?<br>■ Can they save the game without Popeye? | 0.5 s | They called it Donkey Kong, and the dead machines woke up. |
-| 5:59.6 | `usa_kolejka` | DLATEGO |  | ■ Will anyone play the thing they are building? | 0.4 s | The game went on to sell tens of thousands of machines, and the American branch was safe. |
-| 6:06.5 | `usa_bilans` | DLATEGO |  | ■ Will anyone empty the warehouse? | 0.5 s | One boss's plan filled that warehouse, and a painter and a repairman emptied it. |
-| 6:12.7 | `d_trzeci` | DLATEGO |  | ■ What will fill the other two places on the shelf? | 0.9 s | That's three rescues, and none of them came from the president's plans. |
-| 6:18.1 | `sl_slawa` | DLATEGO |  |  | 1.5 s | The artist became the most famous game maker in the world. |
-| 6:23.2 | `kz_kieszen` | ALE | ● |  | 0.3 s | But the repairman had a smaller problem: a joystick doesn't fit into a pocket. |
-| 6:29.0 | `kz_krzyz` | DLATEGO |  |  | 0.5 s | So Yokoi flattened it into a little cross, and most controllers still have one. |
-| 6:35.1 | `gb_czesci` | DLATEGO |  | ▶ Can cheap grey parts beat colour? | 0.8 s | He trusted old, cheap parts the way he trusted overlooked people. |
-| 6:39.7 | `gb_motto` | DLATEGO |  |  | 0.4 s | His motto was lateral thinking with withered technology. |
-| 6:43.2 | `gb_szary` | DLATEGO | ● | ◆ próba idei | 0.5 s | So his team's Game Boy came out grey, while a rival glowed in colour. |
-| 6:49.0 | `gb_sto` | ALE |  | ■ Can cheap grey parts beat colour? | 0.5 s | But the grey one won, and the family sold more than a hundred million. |
-| 6:55.1 | `vb_klapa` | ALE | ● |  | 0.8 s | Still, nobody rescues everything: his red headset, the Virtual Boy, flopped. |
-| 6:59.7 | `yo_odejscie` | DLATEGO | ● | ■ What becomes of the man who keeps saving them? | 0.4 s | He left after thirty-one years, and insisted the flop wasn't why. |
-| 7:04.7 | `yo_droga` | ALE | ● |  | 0.5 s | He was killed on the road in October 1997, at fifty-six. |
-| 7:11.1 | `yo_stol` | DLATEGO | ● | ▶ What did Yokoi leave behind? | 1.1 s | He was hired to fix machines, so what exactly did he leave behind? |
-| 7:16.5 | `mu_fabryka` | DLATEGO |  |  | 0.5 s | One of the old card factories has been turned into Nintendo's museum. |
-| 7:21.5 | `mu_monety` | DLATEGO |  |  | 0.5 s | Visitors there spend coins to grab rolling balls with a folding arm. |
-| 7:26.8 | `mu_koniec` | ALE |  | ■ What did Yokoi leave behind?<br>◆ dowód idei | 0.8 s | The president's plans are long gone, but the toy nobody asked for is still reaching. |
+| 4:03.0 | `d_zaufanie` | DLATEGO | ● |  | 0.7 s | So the president's door stood open for Yokoi, and that dark warehouse would soon depend on it. |
+| 4:09.9 | `auto_splata` | DLATEGO |  | ■ How will they ever pay the debt back? | 0.5 s | The debt was gone in about a year, Yokoi wrote, with billions of yen to spare. |
+| 4:16.5 | `auto_dwa` | DLATEGO | ● |  | 0.5 s | That made two rescues, and neither one had been anybody's plan. |
+| 4:21.4 | `auto_morze` | ALE | ● | ▶ What went wrong with those machines on the way? | 0.7 s | But the machines from that warehouse were already on their way to America. |
+| 4:27.2 | `usa_test` | DLATEGO |  |  | 1.5 s | The game inside them, Radar Scope, had looked like a hit in test arcades in Seattle. |
+| 4:34.3 | `usa_zaklad` | DLATEGO | ● | ▶ Will the son-in-law's bet ever pay off? | 0.4 s | So Yamauchi's son-in-law bet most of the American branch's money on three thousand machines. |
+| 4:40.8 | `usa_rejs` | ALE | ● |  | 0.4 s | The voyage from Japan took four months, and by then players had moved on. |
+| 4:46.6 | `d_magazyn` | DLATEGO | ● | ■ What went wrong with those machines on the way? | 0.5 s | So here's that warehouse again, with nearly two thousand machines and no buyers. |
+| 4:52.0 | `d_wybor` | DLATEGO |  |  | 0.5 s | By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto. |
+| 4:57.7 | `d_moneta` | DLATEGO |  |  | 0.8 s | So Yokoi explained to him why a losing player always reaches for one more coin. |
+| 5:03.8 | `art_szkice` | ALE | ● |  | 0.4 s | The artist drew idea after idea, but drawings can't walk upstairs by themselves. |
+| 5:09.2 | `d_drzwi` | DLATEGO | ● | ■ How did Nintendo's fate end up in a repairman's hands?<br>◆ próba idei | 0.5 s | So the repairman picked them up and walked towards a door he knew. |
+| 5:14.9 | `art_rym` | DLATEGO | ● | ▶ What becomes of the man who keeps saving them? | 0.8 s | Yokoi had once stood in that office with a toy, waiting to be shouted at. |
+| 5:21.0 | `art_popeye` | ALE | ● | ▶ Can they save the game without Popeye? | 0.4 s | The president approved a Popeye game, but in the end they couldn't use Popeye. |
+| 5:26.8 | `art_goryl` | DLATEGO |  |  | 0.5 s | So the artist swapped the sailor for a carpenter and the bully for a gorilla. |
+| 5:32.9 | `art_guzik` | DLATEGO |  |  | 0.4 s | The machine had one spare button, so he turned it into a jump. |
+| 5:38.3 | `art_kod` | DLATEGO |  |  | 0.5 s | An outside firm, Ikegami, wrote the code, and the parts went to America. |
+| 5:44.0 | `usa_srubki` | DLATEGO |  |  | 0.8 s | There, a tiny crew opened the machines by hand, the president's own daughter included. |
+| 5:50.0 | `d_licznik` | ALE | ● | ▶ Will anyone play the thing they are building? | 0.7 s | But they had nearly two thousand to do, and no proof that anyone would play. |
+| 5:56.3 | `usa_mario` | DLATEGO |  |  | 0.6 s | They even named the game's little hero after the warehouse landlord, Mario Segale. |
+| 6:01.7 | `usa_budzi` | DLATEGO |  | ■ Will the son-in-law's bet ever pay off?<br>■ Can they save the game without Popeye? | 0.5 s | They called it Donkey Kong, and the dead machines woke up. |
+| 6:06.3 | `usa_kolejka` | DLATEGO |  | ■ Will anyone play the thing they are building? | 0.4 s | The game went on to sell tens of thousands of machines, and the American branch was safe. |
+| 6:13.2 | `usa_bilans` | DLATEGO |  | ■ Will anyone empty the warehouse? | 0.5 s | One boss's plan filled that warehouse, and a painter and a repairman emptied it. |
+| 6:19.4 | `d_trzeci` | DLATEGO |  | ■ What will fill the other two places on the shelf? | 0.9 s | That's three rescues, and none of them came from the president's plans. |
+| 6:24.8 | `sl_slawa` | DLATEGO |  |  | 1.5 s | The artist became the most famous game maker in the world. |
+| 6:29.9 | `kz_kieszen` | ALE | ● |  | 0.3 s | But the repairman had a smaller problem: a joystick doesn't fit into a pocket. |
+| 6:35.7 | `kz_krzyz` | DLATEGO |  |  | 0.5 s | So Yokoi flattened it into a little cross, and most controllers still have one. |
+| 6:41.8 | `gb_czesci` | DLATEGO |  | ▶ Can cheap grey parts beat colour? | 0.8 s | He trusted old, cheap parts the way he trusted overlooked people. |
+| 6:46.4 | `gb_motto` | DLATEGO |  |  | 0.4 s | His motto was lateral thinking with withered technology. |
+| 6:49.9 | `gb_szary` | DLATEGO | ● | ◆ próba idei | 0.5 s | So his team's Game Boy came out grey, while a rival glowed in colour. |
+| 6:55.7 | `gb_sto` | ALE |  | ■ Can cheap grey parts beat colour? | 0.5 s | But the grey one won, and the family sold more than a hundred million. |
+| 7:01.8 | `vb_klapa` | ALE | ● |  | 0.8 s | Still, nobody rescues everything: his red headset, the Virtual Boy, flopped. |
+| 7:06.4 | `yo_odejscie` | DLATEGO | ● | ■ What becomes of the man who keeps saving them? | 0.4 s | He left after thirty-one years, and insisted the flop wasn't why. |
+| 7:11.4 | `yo_droga` | ALE | ● |  | 0.5 s | He was killed on the road in October 1997, at fifty-six. |
+| 7:17.8 | `yo_stol` | DLATEGO | ● | ▶ What did Yokoi leave behind? | 1.1 s | He was hired to fix machines, so what exactly did he leave behind? |
+| 7:23.2 | `mu_fabryka` | DLATEGO |  |  | 0.5 s | One of the old card factories has been turned into Nintendo's museum. |
+| 7:28.2 | `mu_monety` | DLATEGO |  |  | 0.5 s | Visitors there spend coins to grab rolling balls with a folding arm. |
+| 7:33.5 | `mu_koniec` | ALE |  | ■ What did Yokoi leave behind?<br>◆ dowód idei | 0.8 s | The president's plans are long gone, but the toy nobody asked for is still reaching. |

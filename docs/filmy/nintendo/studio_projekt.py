@@ -2,8 +2,9 @@
 
   python3 docs/filmy/nintendo/studio_projekt.py                        — projekt, źródła, fakty, import szkiców
   python3 docs/filmy/nintendo/studio_projekt.py log "co" "dlaczego" "wynik kontroli"   — wpis w dzienniku pracy
+  python3 docs/filmy/nintendo/studio_projekt.py zatwierdz d "słowa reżysera"           — zapisuje zatwierdzenie szkicu, wydane przez reżysera
 
-Studio musi działać (port 8876 albo DOCOS_API_PORT). Skrypt nie zatwierdza szkicu: wybiera reżyser. Uruchomiony drugi raz
+Studio musi działać (port 8876 albo DOCOS_API_PORT). Sam z siebie skrypt nie zatwierdza szkicu: wybiera reżyser. Uruchomiony drugi raz
 odświeża ten sam projekt (szuka go po tytule), więc można go puścić i w chmurze, i na komputerze reżysera.
 """
 import json
@@ -53,6 +54,14 @@ def main():
         print("dziennik:", "zapisane" if r else r)
         return
     p = call("GET", f"/projects/{pid}")
+    if len(sys.argv) > 1 and sys.argv[1] == "zatwierdz":
+        if len(sys.argv) != 4 or not sys.argv[3].strip():
+            raise SystemExit('Użycie: studio_projekt.py zatwierdz <a|b|c|d> "słowa reżysera"')
+        call("POST", f"/projects/{pid}/sketches/approve", {"variant_id": f"szkic_{sys.argv[2]}", "expected_revision": p["revision"],
+                                                           "who": "reżyser (z czatu, zapisał Claude)", "note": sys.argv[3]})
+        s = call("GET", f"/projects/{pid}/sketches")
+        print("zatwierdzony:", s["sketches"]["approved"]["title"], "| stan:", s["state"])
+        return
     zmiany = {
         "sources": [{"id": i, "provider": "web", "title": t, "author": f"{a} ({r})", "url": u, "accessed_at": DATA}
                     for i, (t, a, r, u) in ZRODLA.items()],
@@ -60,7 +69,7 @@ def main():
                    "status": st, "note": f"{uw} Ujęcia: {uj}".strip(), "checked_at": DATA} for i, uj, tw, zr, st, uw in FAKTY],
         "development": {**(p.get("development") or {}), "topic_area": "Historia Nintendo sprzed gier i ratunek z 1981 r.",
                         "viewer_promise": IDEA_PL, "target_minutes": 8,
-                        "constraints": "Bez logo i postaci z gier w kadrze. Bez hoteli na godziny. Do zatwierdzenia szkicu nic nie rysujemy i nie nagrywamy lektora."},
+                        "constraints": "Bez logo i postaci z gier w kadrze. Bez hoteli na godziny. Szkic D zatwierdzony; lektora nagrywamy dopiero na znak reżysera."},
     }
     p = call("PATCH", f"/projects/{pid}", {"expected_revision": p["revision"], "changes": zmiany})
     call("POST", f"/projects/{pid}/sketches/import", {"path": str(HERE / "szkice"), "expected_revision": p["revision"], "who": "Claude"})

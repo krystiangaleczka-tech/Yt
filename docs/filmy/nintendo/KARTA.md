@@ -8,7 +8,8 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera: „Odpal docos i robimy film o Nintendo” (21.12.2026)
 - [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
-- [ ] 2a. Szkic D — **czeka na zatwierdzenie reżysera**; lektor wstrzymany („Nie puszczaj tego jeszcze do lektora”)
+- [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”); lektor nadal
+  wstrzymany („Nie puszczaj tego jeszcze do lektora”)
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
@@ -34,6 +35,7 @@ Co badanie zmieniło w pomyśle (pełna lista ze źródłami: [FAKTY.md](FAKTY.m
 | Dług przed pierwszą grą kieszonkową | 5 mld jenów w 1974 r. (Nikkei Business), ok. 7 mld w 1980 r. (Nikkei, Yokoi); spłacony w rok | obie kwoty w filmie: dług rośnie, więc rośnie stawka |
 | (nowe) Yokoi, człowiek od maszyn | Sądził, że przyjęto go tylko dlatego, że przepisy wymagały elektryka; naprawił mieszadło kleju, przez które karty się rozklejały | dwa nowe ujęcia: `d_klej` i `reka_dyplom` |
 | (nowe) Kto był przeciw Game & Watch | Ponad połowa sprzedaży i reklamy mówiła „coś takiego się nie sprzeda”; prezes kazał robić od razu (Yokoi, 1996) | dwa nowe ujęcia: `d_zebranie` i `d_natychmiast` |
+| (nowe) Zaufanie prezesa | Opinie Yokoia omijały dyrektorów i trafiały prosto do prezesa (Yokoi, 1996); że to skutek sukcesu Game & Watch, nie pisze | zdanie-most `d_zaufanie` mówi o otwartych drzwiach, a nie o przyczynie |
 | (nowe) Awantura o czynsz i imię Mario | Imię po właścicielu magazynu potwierdził Miyamoto; awanturze zaprzeczył w 2012 r. dawny szef magazynu Don James | awantura **wycięta**, zostaje samo imię (`usa_mario`) |
 | W 1981 r. ratuje grafik Miyamoto | Tak, a między nim a prezesem pośredniczył **Yokoi** (słowa Miyamoto w rozmowie wydanej przez Nintendo) | początek i główny zwrot szkicu D |
 
@@ -100,7 +102,7 @@ ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (41 faktów, 36 źródeł, 5 przeczytanych wprost).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (42 fakty, 36 źródeł, 5 przeczytanych wprost).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
@@ -125,7 +127,10 @@ Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (41 fakt
 - Wybór reżysera (21.12.2026): „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną
   osią aż do muzeum (A).”
 - Uwagi do szkicu D (21.12.2026): „pokaż 0:00–0:11, skróć 1:07–2:05 o połowę i wytnij yakuzę, czynsz oraz bary” → wprowadzone, 7:33
-  zamiast 8:07 · zatwierdzenie szkicu D: […]
+  zamiast 8:07
+- Zatwierdzenie szkicu D (21.12.2026): „wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”. Łatka: `d_zaufanie` w 4:03 („So the
+  president's door stood open for Yokoi, and that dark warehouse would soon depend on it.”) i mignięcie automatu na regale w `dlug_lata`
+  (3:01), bo zdanie o sukcesie Game & Watch nie może paść przed sukcesem. Długość po łatce: 7:40
 - Opakowanie — trzy pary do Test & Compare:
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
@@ -146,8 +151,8 @@ Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (41 fakt
 | 1:23–2:29 | ramię, kanapka brygadzisty, wezwanie, drzwi prezesa, milion sztuk, miernik miłości | tak | Yokoi walked in fully expecting to be chewed out. |
 | 2:29–3:07 | regał z pustym miejscem na magazyn, strzelnice, kryzys naftowy, dług | tak | So that's one rescue, and the warehouse is going to need the third. |
 
-Kwestia o martwych automatach pada w 0:06 (było 0:11), kurtyny startu nie ma. Najdłuższy odcinek bez magazynu: 2:35–4:15, bo dług i Game &
-Watch dzieją się przed nim. Gdyby pilotaż pokazał tam spadek, pierwsze do skrócenia są `reka_milosc` i `auto_pociag`.
+Kwestia o martwych automatach pada w 0:06 (było 0:11), kurtyny startu nie ma. W bloku o długu i Game & Watch magazyn
+wraca na obrazie w 3:01 i w zdaniu-moście w 4:03; najdłużej bez niego jest między 3:07 a 4:03. Gdyby pilotaż pokazał tam spadek, pierwsze do skrócenia są `reka_milosc` i `auto_pociag`.
 
 ## 5. Scenografia
 

@@ -280,7 +280,7 @@ D = dict(
               "dług, kieszonkowa gra, magazyn, a na końcu to samo ramię w muzeum.",
     mocne="martwe automaty na pierwszej klatce i w pierwszej minucie, jeden bohater do końca; na regale prezesa przybywają kolejne ratunki, więc widz wie, "
           "ile zostało do magazynu",
-    slabe="między 0:38 a 4:15 magazyn wraca tylko w dwóch przypomnieniach (1:17 i 2:29), więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
+    slabe="między 0:38 a 4:21 magazyn wraca tylko w kwestiach z 1:17, 2:29 i 4:03 oraz na obrazie w 3:01, więc środek muszą unieść gra Yokoia i prezesa oraz gagi",
     akty=[
         # Reżyser 21.12.2026: hak od pierwszej sekundy. Bez kurtyny startu; tytuł wisi na nitkach w d_pytanie.
         (0, "Zapowiedź", [w(f"zap_{nr}", kw=IDEA_EN if nr == 3 else "", sec=sec)
@@ -330,7 +330,10 @@ D = dict(
             w("reka_koniec"),
         ]),
         (3, "Ratunek drugi: dług i chory szofer", [
-            *od_do("dlug_laser", "auto_grypa"),
+            *od_do("dlug_laser", "dlug_suma"),
+            w("dlug_lata", opis="Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica, z każdą zrzuconą kartką kalendarza grubsza; "
+                                "za jego plecami ramię na regale puka w puste trzecie miejsce, gdzie na sekundę zapala się i gaśnie malutki automat."),
+            w("auto_grypa"),
             w("auto_yokoi", kw="So Yokoi himself had to drive the boss across town."),
             *od_do("auto_pasazer", "auto_sharp"),
             n("d_zebranie", "warsztat80", "PO", "pan", "But over half of sales and marketing said a thing like that would never sell.",
@@ -342,6 +345,11 @@ D = dict(
             n("d_miliony", "zabawki66", "PO", "odj", "Yokoi would've been happy with a hundred thousand, but it sold tens of millions.",
               "Ta sama ulica co przy ramieniu, teraz lato 1980: Yokoi wystawia przed sklep jeden skromny kartonik; ulica zapełnia się po "
               "dachy ludźmi z nosami w dłoniach, a kartonik niesie tłum.", "ale", ak=1, gag=1, pu=1),
+            # most do 1981 r. w bloku 2:35–4:20 (reżyser 21.12.2026)
+            n("d_zaufanie", "korytarz", "PP", "jaz", "So the president's door stood open for Yokoi, and that dark warehouse would soon depend on it.",
+              "Ten sam korytarz co w prologu: drzwi prezesa uchylają się same, zanim Yokoi zapuka, a dyrektorzy z teczkami stoją w kolejce pod "
+              "ścianą; smuga światła zza drzwi biegnie po podłodze i na końcu wydobywa z mroku pierwszy rząd martwych automatów.",
+              "dlatego", st=1, gag=1),
             *pula("auto_splata", "auto_dwa"),
             w("auto_morze", kw="But the machines from that warehouse were already on their way to America."),
         ]),

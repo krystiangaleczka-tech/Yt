@@ -150,7 +150,7 @@ Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawi
 
 > That left five billion yen of debt on one desk.
 
-**37 · 3:01** · plan średni · Gabinet prezesa — Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica, z każdą zrzuconą kartką kalendarza grubsza, i żłobi podłogę.
+**37 · 3:01** · plan średni · Gabinet prezesa — Yamauchi idzie przez gabinet, za nim na linie jedzie księga jak kotwica, z każdą zrzuconą kartką kalendarza grubsza; za jego plecami ramię na regale puka w puste trzecie miejsce, gdzie na sekundę zapala się i gaśnie malutki automat.
 
 > And for six years it kept on growing, to seven billion or more.
 
@@ -194,154 +194,158 @@ Hybryda wskazana przez reżysera. Zaczynamy w ciemnym magazynie w 1981 r.: prawi
 
 > Yokoi would've been happy with a hundred thousand, but it sold tens of millions.
 
-**48 · 4:03** · detal · Gabinet prezesa — Detal: dłoń prezesa stempluje PAID, pęknięty blat prostuje się, księga chudnie do jednej kartki.
+**48 · 4:03** · plan pełny · Gabinet prezesa — Ten sam korytarz co w prologu: drzwi prezesa uchylają się same, zanim Yokoi zapuka, a dyrektorzy z teczkami stoją w kolejce pod ścianą; smuga światła zza drzwi biegnie po podłodze i na końcu wydobywa z mroku pierwszy rząd martwych automatów.
+
+> So the president's door stood open for Yokoi, and that dark warehouse would soon depend on it.
+
+**49 · 4:09** · detal · Gabinet prezesa — Detal: dłoń prezesa stempluje PAID, pęknięty blat prostuje się, księga chudnie do jednej kartki.
 
 > The debt was gone in about a year, Yokoi wrote, with billions of yen to spare.
 
-**49 · 4:09** · plan średni · Gabinet prezesa — Yamauchi stawia na regale kieszonkową grę obok składanego ramienia i długo patrzy na trzecie, puste miejsce.
+**50 · 4:16** · plan średni · Gabinet prezesa — Yamauchi stawia na regale kieszonkową grę obok składanego ramienia i długo patrzy na trzecie, puste miejsce.
 
 > That made two rescues, and neither one had been anybody's plan.
 
-**50 · 4:14** · plan ogólny · Ameryka — Noc na oceanie: frachtowiec przechyla się na falach z listew, skrzynie jadą po pokładzie w jedną, potem w drugą stronę.
+**51 · 4:21** · plan ogólny · Ameryka — Noc na oceanie: frachtowiec przechyla się na falach z listew, skrzynie jadą po pokładzie w jedną, potem w drugą stronę.
 
 > But the machines from that warehouse were already on their way to America.
 
-## Akt 4 · Ratunek trzeci: magazyn (4:20)
+## Akt 4 · Ratunek trzeci: magazyn (4:27)
 
-**51 · 4:20** · plan pełny · Ameryka — Salon gier: trzej gracze tłoczą się przy jednym automacie (ekran odwrócony, blask na twarzach); Arakawa z podpisem liczy monety i zapala się jak neon.
+**52 · 4:27** · plan pełny · Ameryka — Salon gier: trzej gracze tłoczą się przy jednym automacie (ekran odwrócony, blask na twarzach); Arakawa z podpisem liczy monety i zapala się jak neon.
 
 > The game inside them, Radar Scope, had looked like a hit in test arcades in Seattle.
 
-**52 · 4:27** · zbliżenie · Ameryka — Zbliżenie: Minoru Arakawa podpisuje zamówienie; zero po zerze dopisuje się samo, uśmiech zostaje, brew zaczyna drgać.
+**53 · 4:34** · zbliżenie · Ameryka — Zbliżenie: Minoru Arakawa podpisuje zamówienie; zero po zerze dopisuje się samo, uśmiech zostaje, brew zaczyna drgać.
 
 > So Yamauchi's son-in-law bet most of the American branch's money on three thousand machines.
 
-**53 · 4:34** · plan pełny · Ameryka — Pokład: marynarzowi rośnie broda, mewa zakłada gniazdo na skrzyni, pisklęta odlatują.
+**54 · 4:40** · plan pełny · Ameryka — Pokład: marynarzowi rośnie broda, mewa zakłada gniazdo na skrzyni, pisklęta odlatują.
 
 > The voyage from Japan took four months, and by then players had moved on.
 
-**54 · 4:39** · plan ogólny · Ameryka — Ten sam magazyn co na początku: Arakawa siedzi na skrzyni z latarką, rzędy automatów stoją po horyzont; latarka też gaśnie.
+**55 · 4:46** · plan ogólny · Ameryka — Ten sam magazyn co na początku: Arakawa siedzi na skrzyni z latarką, rzędy automatów stoją po horyzont; latarka też gaśnie.
 
 > So here's that warehouse again, with nearly two thousand machines and no buyers.
 
-**55 · 4:45** · plan pełny · Kioto 1981 — Miyamoto ze słuchawką w dłoni ogląda się przez jedno i drugie ramię, czy na pewno mowa o nim; stos odrzuconych kartek (rewersem do nas) zsuwa się z deski.
+**56 · 4:52** · plan pełny · Kioto 1981 — Miyamoto ze słuchawką w dłoni ogląda się przez jedno i drugie ramię, czy na pewno mowa o nim; stos odrzuconych kartek (rewersem do nas) zsuwa się z deski.
 
 > By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto.
 
-**56 · 4:51** · zbliżenie · Ameryka — Zbliżenie: przy automacie stojącym tyłem do nas Miyamoto przegrywa, zaciska zęby i sam sięga do kieszeni; Yokoi bez słowa podsuwa mu dłoń pełną monet.
+**57 · 4:57** · zbliżenie · Ameryka — Zbliżenie: przy automacie stojącym tyłem do nas Miyamoto przegrywa, zaciska zęby i sam sięga do kieszeni; Yokoi bez słowa podsuwa mu dłoń pełną monet.
 
 > So Yokoi explained to him why a losing player always reaches for one more coin.
 
-**57 · 4:57** · detal · Kioto 1981 — Detal: kartki widać tylko od spodu, ołówek prześwituje; jedna próbuje zejść z deski na papierowych rogach i spada.
+**58 · 5:03** · detal · Kioto 1981 — Detal: kartki widać tylko od spodu, ołówek prześwituje; jedna próbuje zejść z deski na papierowych rogach i spada.
 
 > The artist drew idea after idea, but drawings can't walk upstairs by themselves.
 
-**58 · 5:02** · plan ogólny · Gabinet prezesa — Ten sam korytarz i ta sama oliwiarka w kieszeni co w prologu; drzwi, które w 1965 r. rosły z każdym krokiem, teraz maleją do zwykłych rozmiarów.
+**59 · 5:09** · plan ogólny · Gabinet prezesa — Ten sam korytarz i ta sama oliwiarka w kieszeni co w prologu; drzwi, które w 1965 r. rosły z każdym krokiem, teraz maleją do zwykłych rozmiarów.
 
 > So the repairman picked them up and walked towards a door he knew.
 
-**59 · 5:08** · plan pełny · Gabinet prezesa — Yokoi kładzie kartki na biurku; na ścianie za nim cień — ten sam człowiek w kombinezonie ze składanym ramieniem pod pachą.
+**60 · 5:14** · plan pełny · Gabinet prezesa — Yokoi kładzie kartki na biurku; na ścianie za nim cień — ten sam człowiek w kombinezonie ze składanym ramieniem pod pachą.
 
 > Yokoi had once stood in that office with a toy, waiting to be shouted at.
 
-**60 · 5:14** · detal · Gabinet prezesa — Detal: stempel APPROVED spada na odwróconą kartkę; zaraz potem zza kadru wchodzi drugi stempel, CAN'T USE, i spycha pierwszy.
+**61 · 5:21** · detal · Gabinet prezesa — Detal: stempel APPROVED spada na odwróconą kartkę; zaraz potem zza kadru wchodzi drugi stempel, CAN'T USE, i spycha pierwszy.
 
 > The president approved a Popeye game, but in the end they couldn't use Popeye.
 
-**61 · 5:20** · plan średni · Kioto 1981 — Miyamoto za deską, kartki tyłem do nas: przymierza przed lustrem miny osiłka i bohatera, brwi rysuje sobie ołówkiem.
+**62 · 5:26** · plan średni · Kioto 1981 — Miyamoto za deską, kartki tyłem do nas: przymierza przed lustrem miny osiłka i bohatera, brwi rysuje sobie ołówkiem.
 
 > So the artist swapped the sailor for a carpenter and the bully for a gorilla.
 
-**62 · 5:26** · detal · Kioto 1981 — Detal pulpitu: palec wciska jedyny guzik i sam podskakuje; za nim podskakują ołówek, kubek i cały stół.
+**63 · 5:32** · detal · Kioto 1981 — Detal pulpitu: palec wciska jedyny guzik i sam podskakuje; za nim podskakują ołówek, kubek i cały stół.
 
 > The machine had one spare button, so he turned it into a jump.
 
-**63 · 5:31** · plan ogólny · Ameryka — Noc na oceanie: na dziobie frachtowca jedno małe pudełko z układami, przywiązane jak skarb; fale z listew ustępują mu z drogi.
+**64 · 5:38** · plan ogólny · Ameryka — Noc na oceanie: na dziobie frachtowca jedno małe pudełko z układami, przywiązane jak skarb; fale z listew ustępują mu z drogi.
 
 > An outside firm, Ikegami, wrote the code, and the parts went to America.
 
-**64 · 5:37** · plan pełny · Ameryka — Magazyn: sześć osób z wkrętakami; Arakawa i Yoko, córka prezesa (podpis), mijają się pod automatami na deskach na kółkach, stos śrubek rośnie.
+**65 · 5:44** · plan pełny · Ameryka — Magazyn: sześć osób z wkrętakami; Arakawa i Yoko, córka prezesa (podpis), mijają się pod automatami na deskach na kółkach, stos śrubek rośnie.
 
 > There, a tiny crew opened the machines by hand, the president's own daughter included.
 
-**65 · 5:43** · plan ogólny · Ameryka — Tablica przy drzwiach: DONE 3; Arakawa ściera trójkę i z dumą pisze 4, a za nim rzędy czekających automatów ciągną się po horyzont.
+**66 · 5:50** · plan ogólny · Ameryka — Tablica przy drzwiach: DONE 3; Arakawa ściera trójkę i z dumą pisze 4, a za nim rzędy czekających automatów ciągną się po horyzont.
 
 > But they had nearly two thousand to do, and no proof that anyone would play.
 
-**66 · 5:49** · zbliżenie · Ameryka — Zbliżenie: ktoś z ekipy odkręca z drzwi magazynu tabliczkę LANDLORD: MARIO SEGALE i przymierza ją po kolei do kubka, do wkrętaka i do pustej ramki HERO: ?; tam pasuje. Bohatera gry nie widać.
+**67 · 5:56** · zbliżenie · Ameryka — Zbliżenie: ktoś z ekipy odkręca z drzwi magazynu tabliczkę LANDLORD: MARIO SEGALE i przymierza ją po kolei do kubka, do wkrętaka i do pustej ramki HERO: ?; tam pasuje. Bohatera gry nie widać.
 
 > They even named the game's little hero after the warehouse landlord, Mario Segale.
 
-**67 · 5:55** · plan ogólny · Ameryka — Rzędy automatów stojących tyłem zapalają się od przodu sceny aż po horyzont; ekipa stoi w kolorowym blasku, wkrętaki opadają.
+**68 · 6:01** · plan ogólny · Ameryka — Rzędy automatów stojących tyłem zapalają się od przodu sceny aż po horyzont; ekipa stoi w kolorowym blasku, wkrętaki opadają.
 
 > They called it Donkey Kong, and the dead machines woke up.
 
-**68 · 5:59** · plan ogólny · Ameryka — Nocna ulica: kolejka do salonu skręca za róg, za następny róg i wchodzi do kadru z drugiej strony.
+**69 · 6:06** · plan ogólny · Ameryka — Nocna ulica: kolejka do salonu skręca za róg, za następny róg i wchodzi do kadru z drugiej strony.
 
 > The game went on to sell tens of thousands of machines, and the American branch was safe.
 
-**69 · 6:06** · zbliżenie · Ameryka — Pusty magazyn: Arakawa pociąga dźwignię światła, a zapala się tylko jedna lampa nad gołą podłogą; oddycha pierwszy raz.
+**70 · 6:13** · zbliżenie · Ameryka — Pusty magazyn: Arakawa pociąga dźwignię światła, a zapala się tylko jedna lampa nad gołą podłogą; oddycha pierwszy raz.
 
 > One boss's plan filled that warehouse, and a painter and a repairman emptied it.
 
-**70 · 6:12** · plan średni · Gabinet prezesa — Regał z trzema wgłębieniami: ramię, kieszonkowa gra i teraz zwinięty plik kartek (rewersem do nas); Yamauchi zdejmuje ze ściany starą tablicę planów, żeby zrobić miejsce na większy regał.
+**71 · 6:19** · plan średni · Gabinet prezesa — Regał z trzema wgłębieniami: ramię, kieszonkowa gra i teraz zwinięty plik kartek (rewersem do nas); Yamauchi zdejmuje ze ściany starą tablicę planów, żeby zrobić miejsce na większy regał.
 
 > That's three rescues, and none of them came from the president's plans.
 
-## Akt 5 · Czego nikt nie chciał (6:18)
+## Akt 5 · Czego nikt nie chciał (6:24)
 
-**71 · 6:18** · zbliżenie · Ameryka — Flesze przed kinem: Miyamoto na czerwonym dywanie z ołówkiem za uchem; na skraju kadru Yokoi trzyma mu płaszcz.
+**72 · 6:24** · zbliżenie · Ameryka — Flesze przed kinem: Miyamoto na czerwonym dywanie z ołówkiem za uchem; na skraju kadru Yokoi trzyma mu płaszcz.
 
 > The artist became the most famous game maker in the world.
 
-**72 · 6:23** · plan pełny · Warsztat — Yokoi wkłada do kieszeni spodni płytkę z wielkim drążkiem; siada, podskakuje i wyjmuje ją z pretensją w oczach.
+**73 · 6:29** · plan pełny · Warsztat — Yokoi wkłada do kieszeni spodni płytkę z wielkim drążkiem; siada, podskakuje i wyjmuje ją z pretensją w oczach.
 
 > But the repairman had a smaller problem: a joystick doesn't fit into a pocket.
 
-**73 · 6:29** · detal · Kioto 1989 — Detal: młotek uderza w drążek, zostaje płaski krzyżak; dokoła zjeżdżają na nitkach coraz nowsze pady (bez znaków firm), każdy z takim samym krzyżakiem.
+**74 · 6:35** · detal · Kioto 1989 — Detal: młotek uderza w drążek, zostaje płaski krzyżak; dokoła zjeżdżają na nitkach coraz nowsze pady (bez znaków firm), każdy z takim samym krzyżakiem.
 
 > So Yokoi flattened it into a little cross, and most controllers still have one.
 
-**74 · 6:35** · detal · Kioto 1989 — Detal: szuflada z napisem OLD PARTS; dłoń Yokoia mija błyszczące nowe układy i wybiera zakurzony, przeciera go rękawem.
+**75 · 6:41** · detal · Kioto 1989 — Detal: szuflada z napisem OLD PARTS; dłoń Yokoia mija błyszczące nowe układy i wybiera zakurzony, przeciera go rękawem.
 
 > He trusted old, cheap parts the way he trusted overlooked people.
 
-**75 · 6:39** · zbliżenie · Warsztat — Zbliżenie: Yokoi z namaszczeniem podlewa konewką zwiędłą płytkę drukowaną w doniczce; wyrasta z niej mały ekran.
+**76 · 6:46** · zbliżenie · Warsztat — Zbliżenie: Yokoi z namaszczeniem podlewa konewką zwiędłą płytkę drukowaną w doniczce; wyrasta z niej mały ekran.
 
 > His motto was lateral thinking with withered technology.
 
-**76 · 6:43** · plan średni · Kioto 1989 — Na dwóch postumentach dwa urządzenia tyłem do nas: z jednego bije tęcza na twarze gapiów, z drugiego szara poświata; gapie odwracają się do tęczy.
+**77 · 6:49** · plan średni · Kioto 1989 — Na dwóch postumentach dwa urządzenia tyłem do nas: z jednego bije tęcza na twarze gapiów, z drugiego szara poświata; gapie odwracają się do tęczy.
 
 > So his team's Game Boy came out grey, while a rival glowed in colour.
 
-**77 · 6:49** · plan ogólny · Podróż — Ten sam wagon, 1989: teraz pod gazetami grają dzieci, babcie i mnich; tęczowy rywal gaśnie, bo skończyły mu się baterie.
+**78 · 6:55** · plan ogólny · Podróż — Ten sam wagon, 1989: teraz pod gazetami grają dzieci, babcie i mnich; tęczowy rywal gaśnie, bo skończyły mu się baterie.
 
 > But the grey one won, and the family sold more than a hundred million.
 
-**78 · 6:55** · plan pełny · Kioto 1995 — Hala targowa, zawieszka „1995”: goście pochylają się do czerwonych gogli i odchodzą jeden po drugim; Yokoi zostaje sam w czerwonym świetle.
+**79 · 7:01** · plan pełny · Kioto 1995 — Hala targowa, zawieszka „1995”: goście pochylają się do czerwonych gogli i odchodzą jeden po drugim; Yokoi zostaje sam w czerwonym świetle.
 
 > Still, nobody rescues everything: his red headset, the Virtual Boy, flopped.
 
-**79 · 6:59** · plan ogólny · Gabinet prezesa — Scena poważna: ten sam korytarz trzeci raz, teraz Yokoi idzie od drzwi w naszą stronę, z jednym kartonem.
+**80 · 7:06** · plan ogólny · Gabinet prezesa — Scena poważna: ten sam korytarz trzeci raz, teraz Yokoi idzie od drzwi w naszą stronę, z jednym kartonem.
 
 > He left after thirty-one years, and insisted the flop wasn't why.
 
-**80 · 7:04** · plan ogólny · Podróż — Scena poważna, bez ludzi i bez aut: pusta droga we mgle, jeden liść spada na asfalt. Muzyka milknie.
+**81 · 7:11** · plan ogólny · Podróż — Scena poważna, bez ludzi i bez aut: pusta droga we mgle, jeden liść spada na asfalt. Muzyka milknie.
 
 > He was killed on the road in October 1997, at fifty-six.
 
-**81 · 7:11** · detal · Warsztat — Scena poważna: pusty stół warsztatu, na nim złożone ramię z listewek; lampa przygasa.
+**82 · 7:17** · detal · Warsztat — Scena poważna: pusty stół warsztatu, na nim złożone ramię z listewek; lampa przygasa.
 
 > He was hired to fix machines, so what exactly did he leave behind?
 
-**82 · 7:16** · plan ogólny · Fabryka kart — Jasny poranek, zawieszka „UJI, KYOTO, 2024”: szeroko otwarta brama dawnej fabryki kart; tłum dzieci wbiega do środka, a strażnik w ostatniej chwili ratuje czapkę.
+**83 · 7:23** · plan ogólny · Fabryka kart — Jasny poranek, zawieszka „UJI, KYOTO, 2024”: szeroko otwarta brama dawnej fabryki kart; tłum dzieci wbiega do środka, a strażnik w ostatniej chwili ratuje czapkę.
 
 > One of the old card factories has been turned into Nintendo's museum.
 
-**83 · 7:21** · plan pełny · Muzeum — Długa lada z torami: rząd dorosłych i dzieci ze składanymi ramionami; elegancki starszy pan goni piłkę po całej sali.
+**84 · 7:28** · plan pełny · Muzeum — Długa lada z torami: rząd dorosłych i dzieci ze składanymi ramionami; elegancki starszy pan goni piłkę po całej sali.
 
 > Visitors there spend coins to grab rolling balls with a folding arm.
 
-**84 · 7:26** · zbliżenie · Muzeum — Zbliżenie: ramię wysuwa się nad ladą ku kamerze, otwiera chwyt i zostaje otwarte; światła rampy gasną, ono gaśnie ostatnie.
+**85 · 7:33** · zbliżenie · Muzeum — Zbliżenie: ramię wysuwa się nad ladą ku kamerze, otwiera chwyt i zostaje otwarte; światła rampy gasną, ono gaśnie ostatnie.
 
 > The president's plans are long gone, but the toy nobody asked for is still reaching.

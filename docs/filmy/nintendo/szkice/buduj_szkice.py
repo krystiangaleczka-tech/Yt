@@ -221,8 +221,8 @@ def zapisz(kod):
 def main():
     md = ["# Szkice ujęć — Nintendo (D i trzy wcześniejsze: A, B, C)", "",
           "Reżyser 21.12.2026: „Hybryda B + A. Otwierasz kryzysem w magazynie z 1981 r. (B), potem cofasz się do Yokoia i prowadzisz jedną "
-          "osią aż do muzeum (A)”. To jest **szkic D**, po uwagach z tego samego dnia: hak od pierwszej klatki, plany "
-          "prezesa skrócone o połowę, wycięte sceny z yakuzą, czynszem i barami. A, B i C zostają tylko do porównania i nadal mają te sceny.", "", f"Idea wspólna: **{IDEA_PL}**", f"Pierwsze zdanie filmu: „{IDEA_EN}”", "",
+          "osią aż do muzeum (A)”. To jest **szkic D, zatwierdzony przez reżysera 21.12.2026**, po uwagach z tego samego dnia: hak od pierwszej klatki, plany "
+          "prezesa skrócone o połowę, wycięte sceny z yakuzą, czynszem i barami, zdanie-most do 1981 r. A, B i C zostają tylko do porównania i nadal mają te sceny.", "", f"Idea wspólna: **{IDEA_PL}**", f"Pierwsze zdanie filmu: „{IDEA_EN}”", "",
           "| Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |",
           "|---|---|---|---|---|---|---|---|---|"]
     opisy, zle = [], False
@@ -242,8 +242,8 @@ def main():
     print(f"powtórzenia z innych filmów ({ile} kwestii): {len(trafy)}")
     for tr in trafy:
         print("  ", *tr, sep=" | ")
-    md += opisy + ["", "Zero błędów tempa znaczy tylko tyle, że szkic trzyma zasady pracowni. Czy to dobry scenariusz, ocenia reżyser; do zatwierdzenia "
-                   "nic nie jest rysowane ani nagrywane.", ""]
+    md += opisy + ["", "Zero błędów tempa znaczy tylko tyle, że szkic trzyma zasady pracowni. Czy to dobry scenariusz, ocenia reżyser. Lektora nagrywamy "
+                   "dopiero na jego znak.", ""]
     (HERE / "SZKICE.md").write_text("\n".join(md), encoding="utf-8")
     sys.exit(1 if zle or trafy else 0)
 
