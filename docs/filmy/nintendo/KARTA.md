@@ -98,15 +98,15 @@ ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (37 faktów, 34 źródła, 5 przeczytanych wprost).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (38 faktów, 34 źródła, 5 przeczytanych wprost).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
 - Fakty, na których stoi film (dosłowne zdania i adresy: [FAKTY.md](FAKTY.md), pierwsza tabela), przeczytane wprost u wydawców: pośrednictwo
   Yokoia u prezesa i przypadek Miyamoto (Nintendo), dług i jego spłata (Yokoi w Bungeishunju, Nikkei Business), ludzie z szulerni (książka
   o Yokoiu; pewne tylko, że tak opowiadał).
-- **W szkicu D niepewna została jedna rzecz:** próba automatu w dwóch barach pod Seattle (`usa_nienawisc`, `usa_bar`), znana z książek, których
-  nie czytałem. Hak nie zawiera już żadnego niepewnego zdania.
+- **W szkicu D niepewne zostały dwie rzeczy,** obie z książek, których nie czytałem: awantura o czynsz (`usa_czynsz`, lektor mówi „reportedly”)
+  i próba automatu w dwóch barach pod Seattle (`usa_nienawisc`, `usa_bar`). Hak nie zawiera już żadnego niepewnego zdania.
 - Uczciwa kontra do idei: sam Yokoi pisał, że w zwykłej firmie Game & Watch przepadłby na zebraniach, a uratowały go jednoosobowe rządy
   Yamauchiego. Film to pokazuje: prezes za każdym razem mówi „tak”.
 - Trop do sprawdzenia: fabryka ryżu z 1961 r. stała w Uji, w dzielnicy Ogura, tak jak dzisiejsze muzeum. Jeśli to ten sam teren, finał
