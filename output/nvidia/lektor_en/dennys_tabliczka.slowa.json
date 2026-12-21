@@ -1,0 +1,72 @@
+{
+ "text": "Even that East San Jose Denny's bolted a plaque above their corner booth.",
+ "slowa": [
+  {
+   "w": "even",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "that",
+   "a": 0.22,
+   "b": 0.42
+  },
+  {
+   "w": "East",
+   "a": 0.42,
+   "b": 0.58
+  },
+  {
+   "w": "San",
+   "a": 0.58,
+   "b": 0.86
+  },
+  {
+   "w": "Jose",
+   "a": 0.86,
+   "b": 1.04
+  },
+  {
+   "w": "Denny's",
+   "a": 1.04,
+   "b": 1.5
+  },
+  {
+   "w": "bolted",
+   "a": 1.5,
+   "b": 1.84
+  },
+  {
+   "w": "a",
+   "a": 1.84,
+   "b": 1.96
+  },
+  {
+   "w": "plaque",
+   "a": 1.96,
+   "b": 2.14
+  },
+  {
+   "w": "above",
+   "a": 2.14,
+   "b": 2.36
+  },
+  {
+   "w": "their",
+   "a": 2.36,
+   "b": 2.58
+  },
+  {
+   "w": "corner",
+   "a": 2.58,
+   "b": 2.86
+  },
+  {
+   "w": "booth.",
+   "a": 2.86,
+   "b": 3.12
+  }
+ ],
+ "whisper": "even that East San Jose Denny's bolted a plaque above their corner booth.",
+ "zgodnosc": 1.0
+}

@@ -22,6 +22,10 @@
 - Zasady wspólne dla wszystkich filmów są w **Podręczniku pracowni** (`docs/podrecznik/`, w aplikacji: Podręcznik
   pracowni). Przed pracą nad sekwencją, dniem albo ujęciami przeczytaj rozdziały „Jak pracujemy”, „Sekwencja, świat
   i ciągłość” i „Rytm”. Narzędzia i pliki konkretnego filmu są w jego warsztacie (Continuity Editor → Warsztat).
+- Przed napisaniem albo zmianą scenariusza (szkic, kwestie lektora w rozpisce) przeczytaj rozdział „Retencja” Podręcznika
+  (`docs/podrecznik/16_RETENCJA.md`): każdy film ma jedną ideę (zdanie, którego dowodzi historia; lektor mówi je jako pierwsze zdanie prologu), łańcuch ALE/DLATEGO zamiast kroniki, pętle, stawka co ~40 s, krótkie przerwy
+  głosu z J-cut. Po zmianie uruchom `python3 scripts/kontrola_retencji.py docs/filmy/<film>/ujecia` — zero błędów,
+  zanim cokolwiek zostanie narysowane. Cel reżysera: średni czas obejrzenia co najmniej 4:00.
 - Ujęcia wynikają ze stanu świata: przed rozpisaniem jednostki (dnia) przeczytaj jej wejście w księdze świata
   (Continuity Editor → Świat), po rozpisaniu dopisz, co zasiewa, zużywa i rozwiązuje, i uruchom kontrolę ciągłości
   (`POST /api/projects/{id}/continuity/check`). Zero błędów wagi 3, zanim cokolwiek zostanie narysowane albo wgrane.

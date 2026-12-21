@@ -1,0 +1,57 @@
+{
+ "text": "But gamers never asked for it, and profit margins bled.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "gamers",
+   "a": 0.14,
+   "b": 0.52
+  },
+  {
+   "w": "never",
+   "a": 0.52,
+   "b": 0.9
+  },
+  {
+   "w": "asked",
+   "a": 0.9,
+   "b": 1.26
+  },
+  {
+   "w": "for",
+   "a": 1.26,
+   "b": 1.48
+  },
+  {
+   "w": "it",
+   "a": 1.48,
+   "b": 1.7
+  },
+  {
+   "w": "and",
+   "a": 1.7,
+   "b": 1.94
+  },
+  {
+   "w": "profit",
+   "a": 1.94,
+   "b": 2.26
+  },
+  {
+   "w": "margins",
+   "a": 2.26,
+   "b": 2.7
+  },
+  {
+   "w": "bled.",
+   "a": 2.7,
+   "b": 3.16
+  }
+ ],
+ "whisper": "but gamers never asked for it and profit margins bled.",
+ "zgodnosc": 1.0
+}

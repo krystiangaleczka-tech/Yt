@@ -1,0 +1,67 @@
+{
+ "text": "Nvidia squeezed the power of 250 servers into one DGX-1 box.",
+ "slowa": [
+  {
+   "w": "Nvidia",
+   "a": 0.0,
+   "b": 0.48
+  },
+  {
+   "w": "squeezed",
+   "a": 0.48,
+   "b": 1.18
+  },
+  {
+   "w": "the",
+   "a": 1.18,
+   "b": 1.44
+  },
+  {
+   "w": "power",
+   "a": 1.44,
+   "b": 1.74
+  },
+  {
+   "w": "of",
+   "a": 1.74,
+   "b": 2.14
+  },
+  {
+   "w": "250",
+   "a": 2.14,
+   "b": 2.8
+  },
+  {
+   "w": "servers",
+   "a": 2.8,
+   "b": 3.42
+  },
+  {
+   "w": "into",
+   "a": 3.42,
+   "b": 4.0
+  },
+  {
+   "w": "one",
+   "a": 4.0,
+   "b": 4.24
+  },
+  {
+   "w": "DGX",
+   "a": 4.24,
+   "b": 4.74
+  },
+  {
+   "w": "-1",
+   "a": 4.74,
+   "b": 4.92
+  },
+  {
+   "w": "box.",
+   "a": 4.92,
+   "b": 5.14
+  }
+ ],
+ "whisper": "Nvidia squeezed the power of 250 servers into one DGX -1 box.",
+ "zgodnosc": 1.0
+}

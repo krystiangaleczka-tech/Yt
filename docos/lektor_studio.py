@@ -201,8 +201,10 @@ def podejscia(lektor, teatr_papierowy=False):
     lektor = Path(lektor)
     pod = lektor / "podejscia"
     wybor = json.loads((pod / "wybor.json").read_text(encoding="utf-8")) if (pod / "wybor.json").exists() else {}
+    # KLUCZE=a,b,c — tylko te kwestie (dwa procesy na połowach kwestii przerabiają film dwa razy szybciej na Macu)
+    tylko = set(filter(None, os.environ.get("KLUCZE", "").split(",")))
     for meta_path in sorted(pod.glob("*.json")):
-        if meta_path.name == "wybor.json":
+        if meta_path.name == "wybor.json" or (tylko and meta_path.stem not in tylko):
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         klucz = meta_path.stem
@@ -224,10 +226,11 @@ def podejscia(lektor, teatr_papierowy=False):
             dl = round(sf.info(str(takes[z][0])).duration, 3)
             stan = {"text": meta["text"], "spoken": meta["spoken"], "podejscie": int(z),
                     "wybral": "reżyser" if rez else "automat", "probka": meta["probka"],
-                    "teatr": {"tempo": TEMPO, "ziarno_pauz": pauzy_lektora.ziarno_kwestii(klucz), "podejscie_s": dl}}
+                    "teatr": {"tempo": TEMPO, "ziarno_pauz": pauzy_lektora.ziarno_kwestii(klucz), "podejscie_s": dl,
+                              "pauzy_skala": pauzy_lektora._SK}}  # zmiana PAUZY_SKALA przerabia kwestię (16.12.2026)
             if dst.exists() and dst_meta.exists():
                 stare = json.loads(dst_meta.read_text(encoding="utf-8"))
-                if {k: v for k, v in stare.items() if k not in ("duration", "pauzy")} == stan:
+                if {k: v for k, v in stare.items() if k not in ("duration", "pauzy", "cenzura")} == stan:
                     continue
             raport = teatr(takes[z][0], dst, meta["spoken"], klucz)
             nowe = {**stan, "duration": round(sf.info(str(dst)).duration, 3), "pauzy": raport}

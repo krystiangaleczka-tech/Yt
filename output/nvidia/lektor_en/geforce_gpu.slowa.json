@@ -1,0 +1,97 @@
+{
+ "text": "Nvidia doubled down: GeForce 256 was sold as the first GPU, taking 3D math off the CPU.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "NVIDIA",
+   "a": 0.14,
+   "b": 0.52
+  },
+  {
+   "w": "Double",
+   "a": 0.52,
+   "b": 0.78
+  },
+  {
+   "w": "Down,",
+   "a": 0.78,
+   "b": 1.14
+  },
+  {
+   "w": "GeForce",
+   "a": 1.52,
+   "b": 2.1
+  },
+  {
+   "w": "256",
+   "a": 2.1,
+   "b": 2.68
+  },
+  {
+   "w": "was",
+   "a": 2.68,
+   "b": 3.22
+  },
+  {
+   "w": "sold",
+   "a": 3.22,
+   "b": 3.54
+  },
+  {
+   "w": "as",
+   "a": 3.54,
+   "b": 3.84
+  },
+  {
+   "w": "the",
+   "a": 3.84,
+   "b": 3.98
+  },
+  {
+   "w": "first",
+   "a": 3.98,
+   "b": 4.16
+  },
+  {
+   "w": "GPU,",
+   "a": 4.16,
+   "b": 4.68
+  },
+  {
+   "w": "taking",
+   "a": 5.34,
+   "b": 5.6
+  },
+  {
+   "w": "3D",
+   "a": 5.6,
+   "b": 6.04
+  },
+  {
+   "w": "math",
+   "a": 6.04,
+   "b": 6.32
+  },
+  {
+   "w": "off",
+   "a": 6.32,
+   "b": 6.66
+  },
+  {
+   "w": "the",
+   "a": 6.66,
+   "b": 6.84
+  },
+  {
+   "w": "CPU.",
+   "a": 6.84,
+   "b": 7.12
+  }
+ ],
+ "whisper": "In NVIDIA Double Down, GeForce 256 was sold as the first GPU, taking 3D math off the CPU.",
+ "zgodnosc": 0.903
+}

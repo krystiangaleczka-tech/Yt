@@ -1,0 +1,67 @@
+{
+ "text": "So why was the company that said no suddenly ready for AI?",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "why",
+   "a": 0.18,
+   "b": 0.4
+  },
+  {
+   "w": "was",
+   "a": 0.4,
+   "b": 0.56
+  },
+  {
+   "w": "the",
+   "a": 0.56,
+   "b": 0.7
+  },
+  {
+   "w": "company",
+   "a": 0.7,
+   "b": 1.06
+  },
+  {
+   "w": "that",
+   "a": 1.06,
+   "b": 1.24
+  },
+  {
+   "w": "said",
+   "a": 1.24,
+   "b": 1.54
+  },
+  {
+   "w": "no",
+   "a": 1.54,
+   "b": 1.82
+  },
+  {
+   "w": "suddenly",
+   "a": 1.82,
+   "b": 2.14
+  },
+  {
+   "w": "ready",
+   "a": 2.14,
+   "b": 2.48
+  },
+  {
+   "w": "for",
+   "a": 2.48,
+   "b": 2.8
+  },
+  {
+   "w": "AI?",
+   "a": 2.8,
+   "b": 3.28
+  }
+ ],
+ "whisper": "So why was the company that said no suddenly ready for AI?",
+ "zgodnosc": 1.0
+}

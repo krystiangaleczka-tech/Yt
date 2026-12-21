@@ -1,0 +1,638 @@
+{
+ "film": "nvidia",
+ "wariant": "C",
+ "tytul": "C · Squares vs Triangles",
+ "scenariusz": "# C · Squares vs Triangles\n\nTrzy nierówne pojedynki dziwaka branży: NV1 przeciw DirectX/3dfx, CUDA przeciw Wall Street i karty graczy przeciw superkomputerom.\n\n## 01. zap_1 (plan pełny, 0.9 s)\nSkrót: korona 3dfx drży na podium; uderzenie.\n\n\"Nvidia chose the wrong shape — then outlived every giant that laughed.\"\n\n## 02. zap_2 (plan pełny, 1.2 s)\nSkrót: szafa IKOS połyka sejf; uderzenie.\n\n## 03. zap_3 (plan pełny, 0.9 s)\nSkrót: Wall Street krzyczy KILL CUDA; uderzenie.\n\n## 04. zap_4 (plan pełny, 1.2 s)\nSkrót: sypialnia w Toronto topi śnieg; uderzenie.\n\n## 05. zap_5 (plan pełny, 1.8 s)\nSkrót: DGX-1 rozbłyska w OpenAI; wyciemnienie.\n\n## 06. kurtyna (karta, 2.9 s)\nKurtyna otwiera stół inżynierski z kartą NV1 (1995).\n\n\"How does a doomed startup beat three empires?\"\n\n## 07. nv1_porty (detal, 7.41 s)\nDetal płytki NV1 na ciemnym stole (zawieszka „1995 · NV1”): zbliżenie na dwa gniazda padów Sega Saturn, w które wpinają się wtyki.\n\n\"Their 1995 NV1 chip even bolted Sega Saturn gamepad ports onto PCs.\"\n\n## 08. nv1_kwadraty (plan średni, 5.52 s)\nNa ciemnej tablicy układają się błyszczące zielone kwadraty tworząc kulę; Curtis i Chris dumnie kiwają głowami.\n\n\"Instead of triangles, Nvidia gambled everything on curved squares called quads.\"\n\n## 09. nv1_mlot (plan pełny, 5.9 s)\nZ góry spada gigantyczny stalowy trójkąt „DIRECTX” i rozgniata zielone kwadraty na drzazgi; kamera drży, kawałki rozlatują się.\n\n\"Then Microsoft built DirectX strictly on triangles, turning Nvidia's squares to junk.\"\n\n## 10. dennys_trojka (plan pełny, 6.0 s)\nNocna loża Denny's: młody Jensen, Chris i Curtis nad stolikiem z kubkami; zjeżdżają podpisy, na środku serwetka ze szkicem 3D.\n\n\"Jensen Huang, Chris Malachowsky, and Curtis Priem pooled $40,000 at Denny's.\"\n\n## 11. dennys_nazwa (detal, 5.62 s)\nDetal serwetki: ręka z długopisem skreśla „NVISION”, pisze „INVIDIA” → „NVIDIA”; kropla kawy barwi napis szmaragdowym blaskiem.\n\n\"They wanted rivals green with envy — picking Latin invidia for Nvidia.\"\n\n## 12. dennys_wyjscie (plan średni, 6.1 s)\nCała trójka zrywa się z loży z serwetką i wychodzi w prawo; dzbanek trzęsie się od pośpiechu, kelnerka zastyga z otwartą buzią.\n\n\"All three quit their jobs to put 3D graphics inside home computers.\"\n\n## 13. valentine_tel (plan średni, 5.62 s)\nGabinet Sequoia 1993: Don Valentine z podpisem podnosi ciężką czarną słuchawkę; ze słuchawki wyskakuje dymek „GIVE HIM MONEY!”.\n\n\"Jensen's former boss Wilf Corrigan called venture legend Don Valentine directly.\"\n\n## 14. valentine_pitch (plan pełny, 6.0 s)\nMłody Jensen wchodzi z lewej, potyka się przy biurku i wyrzuca stos kartek biznesplanu w powietrze; Valentine patrzy kamienną twarzą.\n\n\"Jensen later admitted he bombed the pitch, scattering half-written pages everywhere.\"\n\n## 15. valentine_grozba (zbliżenie, 6.2 s)\nZbliżenie na Valentine'a: przesuwa czek „$2 MILLION” po blacie i dźga palcem z tabliczką „DON'T LOSE IT!”; Jensen przełyka ślinę.\n\n\"Valentine wired $2 million anyway, then warned: lose it, I'll kill you.\"\n\n## 16. nv1_polki (plan pełny, 6.1 s)\nStart-up Santa Clara 1996: z góry spada sterta zwróconych pudełek NV1; nad drzwiami zegar przeskakuje z 90 na „30 DAYS”.\n\n\"Developers walked away, Sega's console deal collapsed, and cash ran nearly dry.\"\n\n## 17. zwolnienia_96 (plan ogólny, 6.37 s)\nScena poważna bez gagów: puste biurka w półmroku, trzy sylwetki wynoszą szare kartony w prawo przez otwarte drzwi.\n\n\"Jensen laid off 60% of his staff, leaving under forty engineers behind.\"\n\n## 18. tokio_wejscie (plan pełny, 6.0 s)\nScena poważna: nocny gabinet shoji w Tokio (zawieszka „TOKYO, 1996”); z lewej wchodzi Jensen z teczką NV2, za stołem Irimajiri z podpisem.\n\n\"Nearly broke, Jensen flew to Tokyo to face Sega president Shoichiro Irimajiri.\"\n\n## 19. tokio_spowiedz (zbliżenie, 7.13 s)\nScena poważna bez gagów: zbliżenie na stół shoji; Jensen kładzie kontrakt NV2 i cofa ręce; w świetle lampy papier drży.\n\n\"He admitted their NV2 chip failed, begged Sega to cancel — yet still pay.\"\n\n## 20. tokio_ratunek (plan średni, 6.2 s)\nScena poważna: Irimajiri kłania się i podaje oburącz kopertę „$5 MILLION”; za oknem wstaje chłodny świt nad Tokio.\n\n\"Moved by his honesty, Irimajiri turned $5 million into a lifeline investment.\"\n\n## 21. ikos_sejf (plan pełny, 6.37 s)\nSanta Clara 1996: otwarty stalowy sejf „$3M”; wielka szafa „IKOS · $1M” zjeżdża na nitkach i jednym kłapnięciem połyka trzecią część gotówki.\n\n\"Down to $3 million, Jensen spent $1 million on a massive IKOS emulator.\"\n\n## 22. ikos_wyscig (plan średni, 6.0 s)\nInżynierowie biegną z rolkami schematów wokół szafy IKOS; zielone lampki migają coraz szybciej, kalendarz zrzuca kartki od 1 do 9.\n\n\"With cash for one shot, engineers squeezed two years into nine months.\"\n\n## 23. riva_premiera (plan pełny, 7.89 s)\nCiemny stół inżynierski 1997: błyszcząca zielona karta RIVA 128 wjeżdża na środek, taśma wyrzuca kolumnę pudełek „1,000,000 SOLD”.\n\n\"In August 1997, the triangle-powered RIVA 128 sold one million chips fast.\"\n\n## 24. riva_przychod (detal, 7.51 s)\nDetal wykresu kwartalnego na ciemnym tle: słupek skacze czterokrotnie z „$5.5M” na „$23.5M”, iskry strzelają nad skalą.\n\n\"Quarterly revenue rocketed from $5.5 million to $23.5 million in four months.\"\n\n## 25. riva_zegar (zbliżenie, 6.62 s)\nZbliżenie na zegar „30 DAYS” w biurze: ręka sięga, żeby go wyłączyć, ale Jensen łapie ją i zawiesza zegar jeszcze wyżej.\n\n\"Nvidia survived — yet Jensen kept reminding everyone they were thirty days from ruin.\"\n\n## 26. ipo_dzwon (plan ogólny, 8.27 s)\nParkiet Nasdaq 1999 (zawieszka „JANUARY 22, 1999”): dzwon bije, tablica rozbłyska „NVDA · $12”, spada dokument SEC S-1.\n\n\"In January 1999, Nvidia hit Nasdaq at $12 after $92.7 million in sales.\"\n\n## 27. sega_sprzedaz (plan średni, 6.37 s)\nGabinet w Tokio: urzędnik Segi zadowolony podbija kwit „$5M → $15M” i wychodzi; za oknem zielony wykres przebija dach wieżowca.\n\n\"Sega cashed out its $5 million lifeline for $15 million, decades too early.\"\n\n## 28. geforce_gpu (detal, 7.51 s)\nDetal płyty głównej 1999: spocony CPU ledwo dźwiga górę wielokątów; na „GPU” chip GEFORCE 256 zjeżdża obok i przejmuje ciężar jedną ręką.\n\n\"Months later, GeForce 256 coined the word GPU, lifting math off CPUs.\"\n\n## 29. dfx_krol (plan pełny, 7.13 s)\nNeonowa arena targów 3D 1999: wielki prezes 3dfx z podpisem i złotą koroną „VOODOO” stoi na wysokim podium, po lewej stoisko NVIDII.\n\n\"One rival ruled 3D gaming like royalty: 3dfx, makers of Voodoo cards.\"\n\n## 30. dfx_wyscig (plan pełny, 7.13 s)\nPo lewej co pół sekundy wyskakują zielone pudełka „6 MONTHS”; po prawej podium 3dfx trzęsie się, a ich spóźnione pudełko pęka na pół.\n\n\"Nvidia shipped faster chips every six months until 3dfx stumbled and cracked.\"\n\n## 31. dfx_korona (plan pełny, 7.51 s)\nZłota korona 3dfx spada z podium na umowę SEC „$70 MILLION”; zielone światło zalewa całą arenę, rywal znika za kulisą.\n\n\"In December 2000, Nvidia bought 3dfx's patents for $70 million in cash.\"\n\n## 32. priem_odchodzi (plan średni, 7.61 s)\nBiuro Santa Clara: Curtis Priem wrzuca plik akcji do pudła „CHARITY”, macha i wychodzi w lewo; zegar 30 DAYS wciąż tyka.\n\n\"Co-founder Curtis Priem sold his shares by 2006, giving hundreds of millions away.\"\n\n## 33. stanford_buck (plan pełny, 6.0 s)\nLaboratorium Stanforda (zawieszka „STANFORD, 2004”): młody Ian Buck z podpisem podłącza stos kart kablami do tablicy „BROOK GPU”.\n\n\"At Stanford, PhD student Ian Buck hacked gaming cards to run science.\"\n\n## 34. stanford_haki (zbliżenie, 6.37 s)\nZbliżenie na tablicę: wzory matematyczne zakładają pikselowe hełmy i wskakują do karty; Ian Buck kręci głową i ściera kredę.\n\n\"Scientists hated disguising physics equations as fake video-game pixels just to compute.\"\n\n## 35. buck_rekrutacja (plan średni, 6.75 s)\nZ lewej wchodzi Jensen w nowej czarnej skórzanej kurtce; ściska dłoń Iana Bucka i obaj wychodzą w prawo z kartą pod pachą.\n\n\"Jensen hired Buck in 2004 and pitched an idea everyone called crazy.\"\n\n## 36. cuda_pomysl (plan średni, 6.25 s)\nCiemne laboratorium krzemu Santa Clara 2006: Jensen i Buck przed schematem chipu; na „free” ekran zapala się szmaragdową kratką.\n\n\"Put a science engine inside every gaming chip — and ship software free.\"\n\n## 37. cuda_wafel (detal, 7.13 s)\nDetal okrągłego wafla krzemowego (zawieszka „2006 · CUDA”): w każdy mały kwadracik wpada świecący szmaragdowy rdzeń „CUDA”.\n\n\"In November 2006, CUDA embedded general-computing silicon inside every consumer graphics chip.\"\n\n## 38. cuda_koszt (plan pełny, 6.0 s)\nW laboratorium gracz w słuchawkach ogląda pudełko z tabliczką „CUDA?”, a stos złotych monet na wadze marży zjeżdża w dół.\n\n\"Gamers never requested it, scientists lacked money, and Nvidia's profit margins bled.\"\n\n## 39. cuda_brak_klienta (plan ogólny, 6.47 s)\nSzeroka szmaragdowa autostrada obwodów ciągnie się w głąb ciemnej sceny — jedzie po niej jeden malutki samochodzik „LAB”.\n\n\"Jensen spent hundreds of millions building a ten-lane highway with zero traffic.\"\n\n## 40. bump_dym (plan pełny, 6.75 s)\nCiemne laboratorium (zawieszka „JULY 2008”): trzy rzędy papierowych laptopów strzelają iskrami i puszczają jasny dym na ciemnym tle.\n\n\"In July 2008, defective solder inside laptop chips sparked mass hardware failures.\"\n\n## 41. bump_sec (detal, 7.89 s)\nDetal formularza „SEC FORM 10-Q” na ciemnym stole: ciężki czerwony stempel „-$196 MILLION” uderza w papier, słupek zysku pęka.\n\n\"SEC filings revealed a brutal $196 million charge to fix broken laptops.\"\n\n## 42. krach_80 (plan pełny, 7.13 s)\nScena poważna bez gagów: ekran giełdowy w ciemnym biurze — czerwona linia leci pionowo w dół z napisem „-80%”.\n\n\"When the 2008 crash struck, Nvidia's stock plunged nearly 80% in months.\"\n\n## 43. wallstreet_bunt (plan pełny, 6.0 s)\nZ lewej wchodzi czterech analityków w garniturach z wysokimi tabliczkami „KILL CUDA!” w stronę stojącego po prawej Jensena.\n\n\"Furious Wall Street analysts demanded Jensen kill CUDA and cut research immediately.\"\n\n## 44. samotny_cuda (zbliżenie, 6.2 s)\nScena poważna bez gagów: analitycy odchodzą w mrok; zbliżenie na Jensena podkreślającego zielone „CUDA”, nad nim tyka „30 DAYS”.\n\n\"Jensen refused, keeping CUDA inside every single chip despite Wall Street's rage.\"\n\n## 45. powrot_2009 (plan pełny, 6.75 s)\nPowrót do gabinetu w Toronto (zawieszka „TORONTO, 2009”): prof. Hinton z podpisem kończy pisać; koperta „FREE GPU?” leci w prawo.\n\n\"That crisis explains Geoffrey Hinton's famous 2009 email asking for free hardware.\"\n\n## 46. hinton_cytat (zbliżenie, 6.75 s)\nZbliżenie na ekran CRT z tekstem „1,000 RESEARCHERS · 1 FREE CARD?”; w okularach Hintona migają setki małych kart.\n\n\"He told a thousand machine-learning researchers to buy Nvidia — surely one was free?\"\n\n## 47. odmowa_powod (plan średni, 6.0 s)\nKoperta wpada z lewej na stos rachunków Bumpgate; dłoń w pośpiechu wali pieczątką „NO” i odrzuca kopertę w lewo.\n\n\"Counting every dollar after the crash, Nvidia barely noticed and said no.\"\n\n## 48. hinton_studenci (plan pełny, 6.25 s)\nKoperta z pieczątką NO spada na biurko w Toronto; Hinton wzrusza ramionami, z prawej wchodzą Alex Krizhevsky i Ilya Sutskever z podpisami.\n\n\"Hinton shrugged and sent two students — Alex Krizhevsky and Ilya Sutskever — shopping.\"\n\n## 49. alex_zakup (plan pełny, 8.27 s)\nSypialnia w Toronto (zawieszka „TORONTO, 2012”): Alex przy otwartej obudowie wciska dwie świecące zielone karty „GTX 580”.\n\n\"In 2012, Krizhevsky bolted two GeForce GTX 580 cards into his bedroom desktop.\"\n\n## 50. alex_prad (plan średni, 6.37 s)\nKomputer trzęsie biurkiem, fale ciepła unoszą się na ciemnej ścianie, śnieg za oknem spływa, a tata zagląda z długim rachunkiem „ELECTRIC BILL”.\n\n\"Training ran so hot that his parents quietly paid a massive electric bill.\"\n\n## 51. alex_cuda (detal, 6.0 s)\nDetal szmaragdowej autostrady CUDA: nagle zamiast jednego auta pędzą po niej tysiące świetlnych impulsów neuronowych.\n\n\"Their secret engine was CUDA — the empty highway Wall Street wanted dead.\"\n\n## 52. alex_wygrana (detal, 7.23 s)\nDetal tablicy „IMAGENET 2012”: zielony puchar „ALEXNET” rozbija rekord, a małe lalki rywali z gigantów upuszczają notatki.\n\n\"AlexNet crushed the 2012 ImageNet contest, making older AI methods instantly obsolete.\"\n\n## 53. email_ai (plan pełny, 6.37 s)\nCiemno-szmaragdowa hala w Santa Clara 2012: Jensen ściera z tablicy „GAMING ONLY” i pisze wielkimi literami „AI COMPANY”.\n\n\"Jensen read the news and pivoted all of Nvidia to deep learning overnight.\"\n\n## 54. dally_cytat (plan średni, 6.75 s)\nW hali zjeżdżają w rzędach dziesiątki kart „CUDA READY”, a profesor Bill Dally z podpisem przesuwa zegar o „+10 YEARS”.\n\n\"Stanford's Bill Dally said without Jensen's CUDA bet, AI would lag ten years.\"\n\n## 55. dgx_budowa (detal, 7.89 s)\nDetal na ciemnym stole: 250 malutkich szarych serwerów wjeżdża z obu stron i sprasowuje się w jedną czarno-złotą skrzynię „DGX-1”.\n\n\"Nvidia engineered the DGX-1: eight chips packing 250 servers inside one box.\"\n\n## 56. dgx_niesie (plan pełny, 8.27 s)\nLoft OpenAI w San Francisco (zawieszka „SAN FRANCISCO, 2016”): drzwi otwierają się z lewej, Jensen wnosi ciężką skrzynię DGX-1 na stół.\n\n\"In August 2016, Jensen personally hand-delivered the very first DGX-1 to OpenAI.\"\n\n## 57. dgx_ilya (plan średni, 6.75 s)\nPo prawej podchodzi Ilya Sutskever i ściska rękę Jensena nad DGX-1; na chwilę miga echo pieczątki NO, którą skrzynia przykrywa.\n\n\"Waiting there was Ilya Sutskever — the same student refused back in 2009.\"\n\n## 58. dgx_podpis (zbliżenie, 6.57 s)\nZbliżenie na pokrywę DGX-1: dłoń Jensena kreśli „TO THE FUTURE OF COMPUTING”, a skrzynia rozbłyska szmaragdowym światłem.\n\n\"Jensen signed the lid in marker: to the future of computing and humanity.\"\n\n## 59. tatuaz_100 (plan pełny, 7.89 s)\nNeonowy salon tatuażu (zawieszka „2017 · $100”): ekran pokazuje „$100”, Jensen podwija rękaw przed tatuażystą z brzęczącą igłą.\n\n\"When Nvidia passed $100 in 2017, Jensen honored an old bet: a logo tattoo.\"\n\n## 60. tatuaz_placz (zbliżenie, 6.37 s)\nZbliżenie na fotel: przy dotknięciu igły z oczu Jensena tryskają dwie komiczne papierowe fontanny łez; dzieci łapią się za głowy „DAD, RELAX!”.\n\n\"The tough CEO laughed he cried like a baby while his kids watched.\"\n\n## 61. splity_480 (detal, 8.27 s)\nDetal na ciemnym tle: pojedynczy bilet „1999 · $12” rozkłada się w gigantyczny szmaragdowy wachlarz „480 SHARES”.\n\n\"By 2024, one $12 IPO share split into 480 shares worth trillions.\"\n\n## 62. dennys_tabliczka (plan pełny, 6.75 s)\nTa sama czerwona loża Denny's w jasnym świetle dnia 2023: nad stolikiem zjeżdża mosiężna tabliczka „THE $1 TRILLION BOOTH”, kawa paruje.\n\n\"Even that East San Jose Denny's bolted a bronze plaque above their corner booth.\"\n\n## 63. klamra_koniec (plan średni, 8.52 s)\nKlamra na stole w hali: obok lśniącego chipu leży oprawiona pieczątka „NO”, a nad nimi cicho tyka zegar „30 DAYS”; rampa gaśnie.\n\n\"They refused one free card, yet won AI because their thirty-day clock never stopped. Paper Theatre.\"",
+ "ujecia": [
+  {
+   "nr": 1,
+   "klucz": "zap_1",
+   "sekundy": 0.9,
+   "opis": "Skrót: korona 3dfx drży na podium; uderzenie.",
+   "kwestia": "Nvidia chose the wrong shape — then outlived every giant that laughed.",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ",
+   "start": 0.0
+  },
+  {
+   "nr": 2,
+   "klucz": "zap_2",
+   "sekundy": 1.2,
+   "opis": "Skrót: szafa IKOS połyka sejf; uderzenie.",
+   "kwestia": "",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ",
+   "start": 0.9
+  },
+  {
+   "nr": 3,
+   "klucz": "zap_3",
+   "sekundy": 0.9,
+   "opis": "Skrót: Wall Street krzyczy KILL CUDA; uderzenie.",
+   "kwestia": "",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ",
+   "start": 2.1
+  },
+  {
+   "nr": 4,
+   "klucz": "zap_4",
+   "sekundy": 1.2,
+   "opis": "Skrót: sypialnia w Toronto topi śnieg; uderzenie.",
+   "kwestia": "",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ",
+   "start": 3.0
+  },
+  {
+   "nr": 5,
+   "klucz": "zap_5",
+   "sekundy": 1.8,
+   "opis": "Skrót: DGX-1 rozbłyska w OpenAI; wyciemnienie.",
+   "kwestia": "",
+   "kadr": "plan pełny",
+   "znacznik": "ZAPOWIEDŹ",
+   "start": 4.2
+  },
+  {
+   "nr": 6,
+   "klucz": "kurtyna",
+   "sekundy": 2.9,
+   "opis": "Kurtyna otwiera stół inżynierski z kartą NV1 (1995).",
+   "kwestia": "How does a doomed startup beat three empires?",
+   "kadr": "karta",
+   "znacznik": "KURTYNA",
+   "start": 6.0
+  },
+  {
+   "nr": 7,
+   "klucz": "nv1_porty",
+   "sekundy": 7.41,
+   "opis": "Detal płytki NV1 na ciemnym stole (zawieszka „1995 · NV1”): zbliżenie na dwa gniazda padów Sega Saturn, w które wpinają się wtyki.",
+   "kwestia": "Their 1995 NV1 chip even bolted Sega Saturn gamepad ports onto PCs.",
+   "kadr": "detal",
+   "znacznik": "HAK: KWADRATY VS TRÓJKĄTY",
+   "start": 8.9
+  },
+  {
+   "nr": 8,
+   "klucz": "nv1_kwadraty",
+   "sekundy": 5.52,
+   "opis": "Na ciemnej tablicy układają się błyszczące zielone kwadraty tworząc kulę; Curtis i Chris dumnie kiwają głowami.",
+   "kwestia": "Instead of triangles, Nvidia gambled everything on curved squares called quads.",
+   "kadr": "plan średni",
+   "znacznik": "HAK: KWADRATY VS TRÓJKĄTY",
+   "start": 16.31
+  },
+  {
+   "nr": 9,
+   "klucz": "nv1_mlot",
+   "sekundy": 5.9,
+   "opis": "Z góry spada gigantyczny stalowy trójkąt „DIRECTX” i rozgniata zielone kwadraty na drzazgi; kamera drży, kawałki rozlatują się.",
+   "kwestia": "Then Microsoft built DirectX strictly on triangles, turning Nvidia's squares to junk.",
+   "kadr": "plan pełny",
+   "znacznik": "HAK: KWADRATY VS TRÓJKĄTY",
+   "start": 21.83
+  },
+  {
+   "nr": 10,
+   "klucz": "dennys_trojka",
+   "sekundy": 6.0,
+   "opis": "Nocna loża Denny's: młody Jensen, Chris i Curtis nad stolikiem z kubkami; zjeżdżają podpisy, na środku serwetka ze szkicem 3D.",
+   "kwestia": "Jensen Huang, Chris Malachowsky, and Curtis Priem pooled $40,000 at Denny's.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · Diner w San Jose",
+   "start": 27.73
+  },
+  {
+   "nr": 11,
+   "klucz": "dennys_nazwa",
+   "sekundy": 5.62,
+   "opis": "Detal serwetki: ręka z długopisem skreśla „NVISION”, pisze „INVIDIA” → „NVIDIA”; kropla kawy barwi napis szmaragdowym blaskiem.",
+   "kwestia": "They wanted rivals green with envy — picking Latin invidia for Nvidia.",
+   "kadr": "detal",
+   "znacznik": "AKT 1 · Diner w San Jose",
+   "start": 33.73
+  },
+  {
+   "nr": 12,
+   "klucz": "dennys_wyjscie",
+   "sekundy": 6.1,
+   "opis": "Cała trójka zrywa się z loży z serwetką i wychodzi w prawo; dzbanek trzęsie się od pośpiechu, kelnerka zastyga z otwartą buzią.",
+   "kwestia": "All three quit their jobs to put 3D graphics inside home computers.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 1 · Diner w San Jose",
+   "start": 39.35
+  },
+  {
+   "nr": 13,
+   "klucz": "valentine_tel",
+   "sekundy": 5.62,
+   "opis": "Gabinet Sequoia 1993: Don Valentine z podpisem podnosi ciężką czarną słuchawkę; ze słuchawki wyskakuje dymek „GIVE HIM MONEY!”.",
+   "kwestia": "Jensen's former boss Wilf Corrigan called venture legend Don Valentine directly.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 1 · Pitch w Sequoia",
+   "start": 45.45
+  },
+  {
+   "nr": 14,
+   "klucz": "valentine_pitch",
+   "sekundy": 6.0,
+   "opis": "Młody Jensen wchodzi z lewej, potyka się przy biurku i wyrzuca stos kartek biznesplanu w powietrze; Valentine patrzy kamienną twarzą.",
+   "kwestia": "Jensen later admitted he bombed the pitch, scattering half-written pages everywhere.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · Pitch w Sequoia",
+   "start": 51.07
+  },
+  {
+   "nr": 15,
+   "klucz": "valentine_grozba",
+   "sekundy": 6.2,
+   "opis": "Zbliżenie na Valentine'a: przesuwa czek „$2 MILLION” po blacie i dźga palcem z tabliczką „DON'T LOSE IT!”; Jensen przełyka ślinę.",
+   "kwestia": "Valentine wired $2 million anyway, then warned: lose it, I'll kill you.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 1 · Pitch w Sequoia",
+   "start": 57.07
+  },
+  {
+   "nr": 16,
+   "klucz": "nv1_polki",
+   "sekundy": 6.1,
+   "opis": "Start-up Santa Clara 1996: z góry spada sterta zwróconych pudełek NV1; nad drzwiami zegar przeskakuje z 90 na „30 DAYS”.",
+   "kwestia": "Developers walked away, Sega's console deal collapsed, and cash ran nearly dry.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · Pułapka NV1",
+   "start": 63.27
+  },
+  {
+   "nr": 17,
+   "klucz": "zwolnienia_96",
+   "sekundy": 6.37,
+   "opis": "Scena poważna bez gagów: puste biurka w półmroku, trzy sylwetki wynoszą szare kartony w prawo przez otwarte drzwi.",
+   "kwestia": "Jensen laid off 60% of his staff, leaving under forty engineers behind.",
+   "kadr": "plan ogólny",
+   "znacznik": "AKT 1 · 30 dni od śmierci",
+   "start": 69.37
+  },
+  {
+   "nr": 18,
+   "klucz": "tokio_wejscie",
+   "sekundy": 6.0,
+   "opis": "Scena poważna: nocny gabinet shoji w Tokio (zawieszka „TOKYO, 1996”); z lewej wchodzi Jensen z teczką NV2, za stołem Irimajiri z podpisem.",
+   "kwestia": "Nearly broke, Jensen flew to Tokyo to face Sega president Shoichiro Irimajiri.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · 30 dni od śmierci",
+   "start": 75.74
+  },
+  {
+   "nr": 19,
+   "klucz": "tokio_spowiedz",
+   "sekundy": 7.13,
+   "opis": "Scena poważna bez gagów: zbliżenie na stół shoji; Jensen kładzie kontrakt NV2 i cofa ręce; w świetle lampy papier drży.",
+   "kwestia": "He admitted their NV2 chip failed, begged Sega to cancel — yet still pay.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 1 · 30 dni od śmierci",
+   "start": 81.74
+  },
+  {
+   "nr": 20,
+   "klucz": "tokio_ratunek",
+   "sekundy": 6.2,
+   "opis": "Scena poważna: Irimajiri kłania się i podaje oburącz kopertę „$5 MILLION”; za oknem wstaje chłodny świt nad Tokio.",
+   "kwestia": "Moved by his honesty, Irimajiri turned $5 million into a lifeline investment.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 1 · 30 dni od śmierci",
+   "start": 88.87
+  },
+  {
+   "nr": 21,
+   "klucz": "ikos_sejf",
+   "sekundy": 6.37,
+   "opis": "Santa Clara 1996: otwarty stalowy sejf „$3M”; wielka szafa „IKOS · $1M” zjeżdża na nitkach i jednym kłapnięciem połyka trzecią część gotówki.",
+   "kwestia": "Down to $3 million, Jensen spent $1 million on a massive IKOS emulator.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · Ostatni strzał: RIVA 128",
+   "start": 95.07
+  },
+  {
+   "nr": 22,
+   "klucz": "ikos_wyscig",
+   "sekundy": 6.0,
+   "opis": "Inżynierowie biegną z rolkami schematów wokół szafy IKOS; zielone lampki migają coraz szybciej, kalendarz zrzuca kartki od 1 do 9.",
+   "kwestia": "With cash for one shot, engineers squeezed two years into nine months.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 1 · Ostatni strzał: RIVA 128",
+   "start": 101.44
+  },
+  {
+   "nr": 23,
+   "klucz": "riva_premiera",
+   "sekundy": 7.89,
+   "opis": "Ciemny stół inżynierski 1997: błyszcząca zielona karta RIVA 128 wjeżdża na środek, taśma wyrzuca kolumnę pudełek „1,000,000 SOLD”.",
+   "kwestia": "In August 1997, the triangle-powered RIVA 128 sold one million chips fast.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 1 · Ostatni strzał: RIVA 128",
+   "start": 107.44
+  },
+  {
+   "nr": 24,
+   "klucz": "riva_przychod",
+   "sekundy": 7.51,
+   "opis": "Detal wykresu kwartalnego na ciemnym tle: słupek skacze czterokrotnie z „$5.5M” na „$23.5M”, iskry strzelają nad skalą.",
+   "kwestia": "Quarterly revenue rocketed from $5.5 million to $23.5 million in four months.",
+   "kadr": "detal",
+   "znacznik": "AKT 1 · Ostatni strzał: RIVA 128",
+   "start": 115.33
+  },
+  {
+   "nr": 25,
+   "klucz": "riva_zegar",
+   "sekundy": 6.62,
+   "opis": "Zbliżenie na zegar „30 DAYS” w biurze: ręka sięga, żeby go wyłączyć, ale Jensen łapie ją i zawiesza zegar jeszcze wyżej.",
+   "kwestia": "Nvidia survived — yet Jensen kept reminding everyone they were thirty days from ruin.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 1 · Ostatni strzał: RIVA 128",
+   "start": 122.84
+  },
+  {
+   "nr": 26,
+   "klucz": "ipo_dzwon",
+   "sekundy": 8.27,
+   "opis": "Parkiet Nasdaq 1999 (zawieszka „JANUARY 22, 1999”): dzwon bije, tablica rozbłyska „NVDA · $12”, spada dokument SEC S-1.",
+   "kwestia": "In January 1999, Nvidia hit Nasdaq at $12 after $92.7 million in sales.",
+   "kadr": "plan ogólny",
+   "znacznik": "AKT 2 · IPO i narodziny GPU",
+   "start": 129.46
+  },
+  {
+   "nr": 27,
+   "klucz": "sega_sprzedaz",
+   "sekundy": 6.37,
+   "opis": "Gabinet w Tokio: urzędnik Segi zadowolony podbija kwit „$5M → $15M” i wychodzi; za oknem zielony wykres przebija dach wieżowca.",
+   "kwestia": "Sega cashed out its $5 million lifeline for $15 million, decades too early.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 2 · IPO i narodziny GPU",
+   "start": 137.73
+  },
+  {
+   "nr": 28,
+   "klucz": "geforce_gpu",
+   "sekundy": 7.51,
+   "opis": "Detal płyty głównej 1999: spocony CPU ledwo dźwiga górę wielokątów; na „GPU” chip GEFORCE 256 zjeżdża obok i przejmuje ciężar jedną ręką.",
+   "kwestia": "Months later, GeForce 256 coined the word GPU, lifting math off CPUs.",
+   "kadr": "detal",
+   "znacznik": "AKT 2 · IPO i narodziny GPU",
+   "start": 144.1
+  },
+  {
+   "nr": 29,
+   "klucz": "dfx_krol",
+   "sekundy": 7.13,
+   "opis": "Neonowa arena targów 3D 1999: wielki prezes 3dfx z podpisem i złotą koroną „VOODOO” stoi na wysokim podium, po lewej stoisko NVIDII.",
+   "kwestia": "One rival ruled 3D gaming like royalty: 3dfx, makers of Voodoo cards.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 2 · Pojedynek z 3dfx",
+   "start": 151.61
+  },
+  {
+   "nr": 30,
+   "klucz": "dfx_wyscig",
+   "sekundy": 7.13,
+   "opis": "Po lewej co pół sekundy wyskakują zielone pudełka „6 MONTHS”; po prawej podium 3dfx trzęsie się, a ich spóźnione pudełko pęka na pół.",
+   "kwestia": "Nvidia shipped faster chips every six months until 3dfx stumbled and cracked.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 2 · Pojedynek z 3dfx",
+   "start": 158.74
+  },
+  {
+   "nr": 31,
+   "klucz": "dfx_korona",
+   "sekundy": 7.51,
+   "opis": "Złota korona 3dfx spada z podium na umowę SEC „$70 MILLION”; zielone światło zalewa całą arenę, rywal znika za kulisą.",
+   "kwestia": "In December 2000, Nvidia bought 3dfx's patents for $70 million in cash.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 2 · Pojedynek z 3dfx",
+   "start": 165.87
+  },
+  {
+   "nr": 32,
+   "klucz": "priem_odchodzi",
+   "sekundy": 7.61,
+   "opis": "Biuro Santa Clara: Curtis Priem wrzuca plik akcji do pudła „CHARITY”, macha i wychodzi w lewo; zegar 30 DAYS wciąż tyka.",
+   "kwestia": "Co-founder Curtis Priem sold his shares by 2006, giving hundreds of millions away.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 2 · Pojedynek z 3dfx",
+   "start": 173.38
+  },
+  {
+   "nr": 33,
+   "klucz": "stanford_buck",
+   "sekundy": 6.0,
+   "opis": "Laboratorium Stanforda (zawieszka „STANFORD, 2004”): młody Ian Buck z podpisem podłącza stos kart kablami do tablicy „BROOK GPU”.",
+   "kwestia": "At Stanford, PhD student Ian Buck hacked gaming cards to run science.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 2 · Dziwak ze Stanforda",
+   "start": 180.99
+  },
+  {
+   "nr": 34,
+   "klucz": "stanford_haki",
+   "sekundy": 6.37,
+   "opis": "Zbliżenie na tablicę: wzory matematyczne zakładają pikselowe hełmy i wskakują do karty; Ian Buck kręci głową i ściera kredę.",
+   "kwestia": "Scientists hated disguising physics equations as fake video-game pixels just to compute.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 2 · Dziwak ze Stanforda",
+   "start": 186.99
+  },
+  {
+   "nr": 35,
+   "klucz": "buck_rekrutacja",
+   "sekundy": 6.75,
+   "opis": "Z lewej wchodzi Jensen w nowej czarnej skórzanej kurtce; ściska dłoń Iana Bucka i obaj wychodzą w prawo z kartą pod pachą.",
+   "kwestia": "Jensen hired Buck in 2004 and pitched an idea everyone called crazy.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 2 · Dziwak ze Stanforda",
+   "start": 193.36
+  },
+  {
+   "nr": 36,
+   "klucz": "cuda_pomysl",
+   "sekundy": 6.25,
+   "opis": "Ciemne laboratorium krzemu Santa Clara 2006: Jensen i Buck przed schematem chipu; na „free” ekran zapala się szmaragdową kratką.",
+   "kwestia": "Put a science engine inside every gaming chip — and ship software free.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 2 · Dziwak ze Stanforda",
+   "start": 200.11
+  },
+  {
+   "nr": 37,
+   "klucz": "cuda_wafel",
+   "sekundy": 7.13,
+   "opis": "Detal okrągłego wafla krzemowego (zawieszka „2006 · CUDA”): w każdy mały kwadracik wpada świecący szmaragdowy rdzeń „CUDA”.",
+   "kwestia": "In November 2006, CUDA embedded general-computing silicon inside every consumer graphics chip.",
+   "kadr": "detal",
+   "znacznik": "AKT 3 · Zakład na CUDA",
+   "start": 206.36
+  },
+  {
+   "nr": 38,
+   "klucz": "cuda_koszt",
+   "sekundy": 6.0,
+   "opis": "W laboratorium gracz w słuchawkach ogląda pudełko z tabliczką „CUDA?”, a stos złotych monet na wadze marży zjeżdża w dół.",
+   "kwestia": "Gamers never requested it, scientists lacked money, and Nvidia's profit margins bled.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Zakład na CUDA",
+   "start": 213.49
+  },
+  {
+   "nr": 39,
+   "klucz": "cuda_brak_klienta",
+   "sekundy": 6.47,
+   "opis": "Szeroka szmaragdowa autostrada obwodów ciągnie się w głąb ciemnej sceny — jedzie po niej jeden malutki samochodzik „LAB”.",
+   "kwestia": "Jensen spent hundreds of millions building a ten-lane highway with zero traffic.",
+   "kadr": "plan ogólny",
+   "znacznik": "AKT 3 · Zakład na CUDA",
+   "start": 219.49
+  },
+  {
+   "nr": 40,
+   "klucz": "bump_dym",
+   "sekundy": 6.75,
+   "opis": "Ciemne laboratorium (zawieszka „JULY 2008”): trzy rzędy papierowych laptopów strzelają iskrami i puszczają jasny dym na ciemnym tle.",
+   "kwestia": "In July 2008, defective solder inside laptop chips sparked mass hardware failures.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Katastrofa 2008",
+   "start": 225.96
+  },
+  {
+   "nr": 41,
+   "klucz": "bump_sec",
+   "sekundy": 7.89,
+   "opis": "Detal formularza „SEC FORM 10-Q” na ciemnym stole: ciężki czerwony stempel „-$196 MILLION” uderza w papier, słupek zysku pęka.",
+   "kwestia": "SEC filings revealed a brutal $196 million charge to fix broken laptops.",
+   "kadr": "detal",
+   "znacznik": "AKT 3 · Katastrofa 2008",
+   "start": 232.71
+  },
+  {
+   "nr": 42,
+   "klucz": "krach_80",
+   "sekundy": 7.13,
+   "opis": "Scena poważna bez gagów: ekran giełdowy w ciemnym biurze — czerwona linia leci pionowo w dół z napisem „-80%”.",
+   "kwestia": "When the 2008 crash struck, Nvidia's stock plunged nearly 80% in months.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Katastrofa 2008",
+   "start": 240.6
+  },
+  {
+   "nr": 43,
+   "klucz": "wallstreet_bunt",
+   "sekundy": 6.0,
+   "opis": "Z lewej wchodzi czterech analityków w garniturach z wysokimi tabliczkami „KILL CUDA!” w stronę stojącego po prawej Jensena.",
+   "kwestia": "Furious Wall Street analysts demanded Jensen kill CUDA and cut research immediately.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Katastrofa 2008",
+   "start": 247.73
+  },
+  {
+   "nr": 44,
+   "klucz": "samotny_cuda",
+   "sekundy": 6.2,
+   "opis": "Scena poważna bez gagów: analitycy odchodzą w mrok; zbliżenie na Jensena podkreślającego zielone „CUDA”, nad nim tyka „30 DAYS”.",
+   "kwestia": "Jensen refused, keeping CUDA inside every single chip despite Wall Street's rage.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 3 · Katastrofa 2008",
+   "start": 253.73
+  },
+  {
+   "nr": 45,
+   "klucz": "powrot_2009",
+   "sekundy": 6.75,
+   "opis": "Powrót do gabinetu w Toronto (zawieszka „TORONTO, 2009”): prof. Hinton z podpisem kończy pisać; koperta „FREE GPU?” leci w prawo.",
+   "kwestia": "That crisis explains Geoffrey Hinton's famous 2009 email asking for free hardware.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Powrót do odmowy 2009",
+   "start": 259.93
+  },
+  {
+   "nr": 46,
+   "klucz": "hinton_cytat",
+   "sekundy": 6.75,
+   "opis": "Zbliżenie na ekran CRT z tekstem „1,000 RESEARCHERS · 1 FREE CARD?”; w okularach Hintona migają setki małych kart.",
+   "kwestia": "He told a thousand machine-learning researchers to buy Nvidia — surely one was free?",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 3 · Powrót do odmowy 2009",
+   "start": 266.68
+  },
+  {
+   "nr": 47,
+   "klucz": "odmowa_powod",
+   "sekundy": 6.0,
+   "opis": "Koperta wpada z lewej na stos rachunków Bumpgate; dłoń w pośpiechu wali pieczątką „NO” i odrzuca kopertę w lewo.",
+   "kwestia": "Counting every dollar after the crash, Nvidia barely noticed and said no.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 3 · Powrót do odmowy 2009",
+   "start": 273.43
+  },
+  {
+   "nr": 48,
+   "klucz": "hinton_studenci",
+   "sekundy": 6.25,
+   "opis": "Koperta z pieczątką NO spada na biurko w Toronto; Hinton wzrusza ramionami, z prawej wchodzą Alex Krizhevsky i Ilya Sutskever z podpisami.",
+   "kwestia": "Hinton shrugged and sent two students — Alex Krizhevsky and Ilya Sutskever — shopping.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 3 · Powrót do odmowy 2009",
+   "start": 279.43
+  },
+  {
+   "nr": 49,
+   "klucz": "alex_zakup",
+   "sekundy": 8.27,
+   "opis": "Sypialnia w Toronto (zawieszka „TORONTO, 2012”): Alex przy otwartej obudowie wciska dwie świecące zielone karty „GTX 580”.",
+   "kwestia": "In 2012, Krizhevsky bolted two GeForce GTX 580 cards into his bedroom desktop.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 4 · Sypialnia w Toronto",
+   "start": 285.68
+  },
+  {
+   "nr": 50,
+   "klucz": "alex_prad",
+   "sekundy": 6.37,
+   "opis": "Komputer trzęsie biurkiem, fale ciepła unoszą się na ciemnej ścianie, śnieg za oknem spływa, a tata zagląda z długim rachunkiem „ELECTRIC BILL”.",
+   "kwestia": "Training ran so hot that his parents quietly paid a massive electric bill.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 4 · Sypialnia w Toronto",
+   "start": 293.95
+  },
+  {
+   "nr": 51,
+   "klucz": "alex_cuda",
+   "sekundy": 6.0,
+   "opis": "Detal szmaragdowej autostrady CUDA: nagle zamiast jednego auta pędzą po niej tysiące świetlnych impulsów neuronowych.",
+   "kwestia": "Their secret engine was CUDA — the empty highway Wall Street wanted dead.",
+   "kadr": "detal",
+   "znacznik": "AKT 4 · Sypialnia w Toronto",
+   "start": 300.32
+  },
+  {
+   "nr": 52,
+   "klucz": "alex_wygrana",
+   "sekundy": 7.23,
+   "opis": "Detal tablicy „IMAGENET 2012”: zielony puchar „ALEXNET” rozbija rekord, a małe lalki rywali z gigantów upuszczają notatki.",
+   "kwestia": "AlexNet crushed the 2012 ImageNet contest, making older AI methods instantly obsolete.",
+   "kadr": "detal",
+   "znacznik": "AKT 4 · Sypialnia w Toronto",
+   "start": 306.32
+  },
+  {
+   "nr": 53,
+   "klucz": "email_ai",
+   "sekundy": 6.37,
+   "opis": "Ciemno-szmaragdowa hala w Santa Clara 2012: Jensen ściera z tablicy „GAMING ONLY” i pisze wielkimi literami „AI COMPANY”.",
+   "kwestia": "Jensen read the news and pivoted all of Nvidia to deep learning overnight.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 4 · Zwrot w jedną noc",
+   "start": 313.55
+  },
+  {
+   "nr": 54,
+   "klucz": "dally_cytat",
+   "sekundy": 6.75,
+   "opis": "W hali zjeżdżają w rzędach dziesiątki kart „CUDA READY”, a profesor Bill Dally z podpisem przesuwa zegar o „+10 YEARS”.",
+   "kwestia": "Stanford's Bill Dally said without Jensen's CUDA bet, AI would lag ten years.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 4 · Zwrot w jedną noc",
+   "start": 319.92
+  },
+  {
+   "nr": 55,
+   "klucz": "dgx_budowa",
+   "sekundy": 7.89,
+   "opis": "Detal na ciemnym stole: 250 malutkich szarych serwerów wjeżdża z obu stron i sprasowuje się w jedną czarno-złotą skrzynię „DGX-1”.",
+   "kwestia": "Nvidia engineered the DGX-1: eight chips packing 250 servers inside one box.",
+   "kadr": "detal",
+   "znacznik": "AKT 4 · Zwrot w jedną noc",
+   "start": 326.67
+  },
+  {
+   "nr": 56,
+   "klucz": "dgx_niesie",
+   "sekundy": 8.27,
+   "opis": "Loft OpenAI w San Francisco (zawieszka „SAN FRANCISCO, 2016”): drzwi otwierają się z lewej, Jensen wnosi ciężką skrzynię DGX-1 na stół.",
+   "kwestia": "In August 2016, Jensen personally hand-delivered the very first DGX-1 to OpenAI.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 4 · Klamra 2016: OpenAI",
+   "start": 334.56
+  },
+  {
+   "nr": 57,
+   "klucz": "dgx_ilya",
+   "sekundy": 6.75,
+   "opis": "Po prawej podchodzi Ilya Sutskever i ściska rękę Jensena nad DGX-1; na chwilę miga echo pieczątki NO, którą skrzynia przykrywa.",
+   "kwestia": "Waiting there was Ilya Sutskever — the same student refused back in 2009.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 4 · Klamra 2016: OpenAI",
+   "start": 342.83
+  },
+  {
+   "nr": 58,
+   "klucz": "dgx_podpis",
+   "sekundy": 6.57,
+   "opis": "Zbliżenie na pokrywę DGX-1: dłoń Jensena kreśli „TO THE FUTURE OF COMPUTING”, a skrzynia rozbłyska szmaragdowym światłem.",
+   "kwestia": "Jensen signed the lid in marker: to the future of computing and humanity.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 4 · Klamra 2016: OpenAI",
+   "start": 349.58
+  },
+  {
+   "nr": 59,
+   "klucz": "tatuaz_100",
+   "sekundy": 7.89,
+   "opis": "Neonowy salon tatuażu (zawieszka „2017 · $100”): ekran pokazuje „$100”, Jensen podwija rękaw przed tatuażystą z brzęczącą igłą.",
+   "kwestia": "When Nvidia passed $100 in 2017, Jensen honored an old bet: a logo tattoo.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 4 · Cena obsesji i klamra",
+   "start": 356.15
+  },
+  {
+   "nr": 60,
+   "klucz": "tatuaz_placz",
+   "sekundy": 6.37,
+   "opis": "Zbliżenie na fotel: przy dotknięciu igły z oczu Jensena tryskają dwie komiczne papierowe fontanny łez; dzieci łapią się za głowy „DAD, RELAX!”.",
+   "kwestia": "The tough CEO laughed he cried like a baby while his kids watched.",
+   "kadr": "zbliżenie",
+   "znacznik": "AKT 4 · Cena obsesji i klamra",
+   "start": 364.04
+  },
+  {
+   "nr": 61,
+   "klucz": "splity_480",
+   "sekundy": 8.27,
+   "opis": "Detal na ciemnym tle: pojedynczy bilet „1999 · $12” rozkłada się w gigantyczny szmaragdowy wachlarz „480 SHARES”.",
+   "kwestia": "By 2024, one $12 IPO share split into 480 shares worth trillions.",
+   "kadr": "detal",
+   "znacznik": "AKT 4 · Cena obsesji i klamra",
+   "start": 370.41
+  },
+  {
+   "nr": 62,
+   "klucz": "dennys_tabliczka",
+   "sekundy": 6.75,
+   "opis": "Ta sama czerwona loża Denny's w jasnym świetle dnia 2023: nad stolikiem zjeżdża mosiężna tabliczka „THE $1 TRILLION BOOTH”, kawa paruje.",
+   "kwestia": "Even that East San Jose Denny's bolted a bronze plaque above their corner booth.",
+   "kadr": "plan pełny",
+   "znacznik": "AKT 4 · Cena obsesji i klamra",
+   "start": 378.68
+  },
+  {
+   "nr": 63,
+   "klucz": "klamra_koniec",
+   "sekundy": 8.52,
+   "opis": "Klamra na stole w hali: obok lśniącego chipu leży oprawiona pieczątka „NO”, a nad nimi cicho tyka zegar „30 DAYS”; rampa gaśnie.",
+   "kwestia": "They refused one free card, yet won AI because their thirty-day clock never stopped. Paper Theatre.",
+   "kadr": "plan średni",
+   "znacznik": "AKT 4 · Cena obsesji i klamra",
+   "start": 385.43
+  }
+ ]
+}

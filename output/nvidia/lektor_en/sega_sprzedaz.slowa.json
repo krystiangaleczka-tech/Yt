@@ -1,0 +1,47 @@
+{
+ "text": "Sega cashed out $15 million — decades too early.",
+ "slowa": [
+  {
+   "w": "Sega",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "cashed",
+   "a": 0.36,
+   "b": 0.92
+  },
+  {
+   "w": "out",
+   "a": 0.92,
+   "b": 1.04
+  },
+  {
+   "w": "$15",
+   "a": 1.04,
+   "b": 1.4
+  },
+  {
+   "w": "million",
+   "a": 1.4,
+   "b": 1.72
+  },
+  {
+   "w": "decades",
+   "a": 1.72,
+   "b": 2.56
+  },
+  {
+   "w": "too",
+   "a": 2.56,
+   "b": 3.08
+  },
+  {
+   "w": "early.",
+   "a": 3.08,
+   "b": 3.34
+  }
+ ],
+ "whisper": "Sega cashed out $15 million decades too early.",
+ "zgodnosc": 1.0
+}

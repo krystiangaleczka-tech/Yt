@@ -1,0 +1,82 @@
+{
+ "text": "Gaming sales fell by a third, unsold chips piled up, and Nvidia's stock lost two-thirds.",
+ "slowa": [
+  {
+   "w": "Gaming",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "sales",
+   "a": 0.26,
+   "b": 0.72
+  },
+  {
+   "w": "fell",
+   "a": 0.72,
+   "b": 1.08
+  },
+  {
+   "w": "by",
+   "a": 1.08,
+   "b": 1.32
+  },
+  {
+   "w": "a",
+   "a": 1.32,
+   "b": 1.44
+  },
+  {
+   "w": "third,",
+   "a": 1.44,
+   "b": 1.7
+  },
+  {
+   "w": "unsold",
+   "a": 1.98,
+   "b": 2.42
+  },
+  {
+   "w": "chips",
+   "a": 2.42,
+   "b": 2.78
+  },
+  {
+   "w": "piled",
+   "a": 2.78,
+   "b": 3.34
+  },
+  {
+   "w": "up,",
+   "a": 3.34,
+   "b": 3.46
+  },
+  {
+   "w": "Nvidia",
+   "a": 3.74,
+   "b": 4.04
+  },
+  {
+   "w": "stock",
+   "a": 4.04,
+   "b": 4.42
+  },
+  {
+   "w": "lost",
+   "a": 4.42,
+   "b": 4.76
+  },
+  {
+   "w": "two",
+   "a": 4.76,
+   "b": 5.04
+  },
+  {
+   "w": "-thirds.",
+   "a": 5.04,
+   "b": 5.3
+  }
+ ],
+ "whisper": "Gaming sales fell by a third, unsold chips piled up, Nvidia stock lost two -thirds.",
+ "zgodnosc": 0.903
+}

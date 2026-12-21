@@ -1,0 +1,77 @@
+{
+ "text": "So his students bought two gaming cards and turned a bedroom into an oven.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "his",
+   "a": 0.12,
+   "b": 0.24
+  },
+  {
+   "w": "students",
+   "a": 0.24,
+   "b": 0.66
+  },
+  {
+   "w": "bought",
+   "a": 0.66,
+   "b": 0.98
+  },
+  {
+   "w": "two",
+   "a": 0.98,
+   "b": 1.26
+  },
+  {
+   "w": "gaming",
+   "a": 1.26,
+   "b": 1.54
+  },
+  {
+   "w": "cards",
+   "a": 1.54,
+   "b": 2.02
+  },
+  {
+   "w": "and",
+   "a": 2.02,
+   "b": 2.32
+  },
+  {
+   "w": "turned",
+   "a": 2.32,
+   "b": 2.56
+  },
+  {
+   "w": "the",
+   "a": 2.56,
+   "b": 2.7
+  },
+  {
+   "w": "bedroom",
+   "a": 2.7,
+   "b": 3.04
+  },
+  {
+   "w": "into",
+   "a": 3.04,
+   "b": 3.42
+  },
+  {
+   "w": "an",
+   "a": 3.42,
+   "b": 3.62
+  },
+  {
+   "w": "oven.",
+   "a": 3.62,
+   "b": 3.78
+  }
+ ],
+ "whisper": "So his students bought two gaming cards and turned the bedroom into an oven.",
+ "zgodnosc": 0.929
+}

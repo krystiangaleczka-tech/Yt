@@ -1,0 +1,67 @@
+{
+ "text": "SEC filings revealed a brutal $196 million charge to fix broken laptops.",
+ "slowa": [
+  {
+   "w": "SEC",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "filings",
+   "a": 0.44,
+   "b": 1.2
+  },
+  {
+   "w": "revealed",
+   "a": 1.2,
+   "b": 1.44
+  },
+  {
+   "w": "a",
+   "a": 1.44,
+   "b": 1.66
+  },
+  {
+   "w": "brutal",
+   "a": 1.66,
+   "b": 1.98
+  },
+  {
+   "w": "$196",
+   "a": 1.98,
+   "b": 3.12
+  },
+  {
+   "w": "million",
+   "a": 3.12,
+   "b": 3.38
+  },
+  {
+   "w": "charge",
+   "a": 3.38,
+   "b": 3.96
+  },
+  {
+   "w": "to",
+   "a": 3.96,
+   "b": 4.44
+  },
+  {
+   "w": "fix",
+   "a": 4.44,
+   "b": 4.62
+  },
+  {
+   "w": "broken",
+   "a": 4.62,
+   "b": 4.98
+  },
+  {
+   "w": "laptops.",
+   "a": 4.98,
+   "b": 5.3
+  }
+ ],
+ "whisper": "SEC filings revealed a brutal $196 million charge to fix broken laptops.",
+ "zgodnosc": 1.0
+}

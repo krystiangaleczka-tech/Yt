@@ -1,0 +1,102 @@
+{
+ "text": "The winner isn't whoever predicts the future — it's whoever survives and won't drop their bet when everyone says quit.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "winner",
+   "a": 0.12,
+   "b": 0.34
+  },
+  {
+   "w": "isn't",
+   "a": 0.34,
+   "b": 0.78
+  },
+  {
+   "w": "whoever",
+   "a": 0.78,
+   "b": 1.0
+  },
+  {
+   "w": "predicts",
+   "a": 1.0,
+   "b": 1.6
+  },
+  {
+   "w": "the",
+   "a": 1.6,
+   "b": 1.66
+  },
+  {
+   "w": "future.",
+   "a": 1.66,
+   "b": 2.0
+  },
+  {
+   "w": "It's",
+   "a": 2.42,
+   "b": 2.62
+  },
+  {
+   "w": "whoever",
+   "a": 2.62,
+   "b": 2.78
+  },
+  {
+   "w": "survives",
+   "a": 2.78,
+   "b": 3.36
+  },
+  {
+   "w": "and",
+   "a": 3.36,
+   "b": 3.66
+  },
+  {
+   "w": "won't",
+   "a": 3.66,
+   "b": 3.92
+  },
+  {
+   "w": "drop",
+   "a": 3.92,
+   "b": 4.08
+  },
+  {
+   "w": "their",
+   "a": 4.08,
+   "b": 4.22
+  },
+  {
+   "w": "bet",
+   "a": 4.22,
+   "b": 4.48
+  },
+  {
+   "w": "when",
+   "a": 4.48,
+   "b": 4.72
+  },
+  {
+   "w": "everyone",
+   "a": 4.72,
+   "b": 4.96
+  },
+  {
+   "w": "says",
+   "a": 4.96,
+   "b": 5.22
+  },
+  {
+   "w": "quit.",
+   "a": 5.22,
+   "b": 5.5
+  }
+ ],
+ "whisper": "The winner isn't whoever predicts the future. It's whoever survives and won't drop their bet when everyone says quit.",
+ "zgodnosc": 1.0
+}

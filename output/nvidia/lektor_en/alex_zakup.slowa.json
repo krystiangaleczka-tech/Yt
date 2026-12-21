@@ -1,0 +1,77 @@
+{
+ "text": "Krizhevsky bolted two GeForce GTX 580 cards into his bedroom desktop — CUDA already inside.",
+ "slowa": [
+  {
+   "w": "Alex",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "Klyzewski",
+   "a": 0.32,
+   "b": 1.2
+  },
+  {
+   "w": "bolted",
+   "a": 1.2,
+   "b": 1.86
+  },
+  {
+   "w": "2G4's",
+   "a": 1.86,
+   "b": 2.54
+  },
+  {
+   "w": "GTX",
+   "a": 2.54,
+   "b": 3.16
+  },
+  {
+   "w": "580",
+   "a": 3.16,
+   "b": 3.58
+  },
+  {
+   "w": "cards",
+   "a": 3.58,
+   "b": 3.92
+  },
+  {
+   "w": "into",
+   "a": 3.92,
+   "b": 4.48
+  },
+  {
+   "w": "his",
+   "a": 4.48,
+   "b": 4.64
+  },
+  {
+   "w": "bedroom",
+   "a": 4.64,
+   "b": 4.94
+  },
+  {
+   "w": "desktop,",
+   "a": 4.94,
+   "b": 5.48
+  },
+  {
+   "w": "Kuda",
+   "a": 5.92,
+   "b": 6.2
+  },
+  {
+   "w": "already",
+   "a": 6.2,
+   "b": 6.5
+  },
+  {
+   "w": "inside.",
+   "a": 6.5,
+   "b": 6.86
+  }
+ ],
+ "whisper": "Alex Klyzewski bolted 2G4's GTX 580 cards into his bedroom desktop, Kuda already inside.",
+ "zgodnosc": 0.72
+}

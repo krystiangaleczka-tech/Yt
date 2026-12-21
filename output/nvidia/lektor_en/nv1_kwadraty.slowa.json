@@ -1,0 +1,72 @@
+{
+ "text": "Worse, instead of triangles, Nvidia gambled everything on curved squares called quads.",
+ "slowa": [
+  {
+   "w": "worse",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "instead",
+   "a": 0.32,
+   "b": 0.74
+  },
+  {
+   "w": "of",
+   "a": 0.74,
+   "b": 0.92
+  },
+  {
+   "w": "triangles",
+   "a": 0.92,
+   "b": 1.46
+  },
+  {
+   "w": "and",
+   "a": 1.46,
+   "b": 1.94
+  },
+  {
+   "w": "video",
+   "a": 1.94,
+   "b": 2.16
+  },
+  {
+   "w": "gambled",
+   "a": 2.16,
+   "b": 2.62
+  },
+  {
+   "w": "everything",
+   "a": 2.62,
+   "b": 2.98
+  },
+  {
+   "w": "on",
+   "a": 2.98,
+   "b": 3.26
+  },
+  {
+   "w": "curved",
+   "a": 3.26,
+   "b": 3.52
+  },
+  {
+   "w": "squares",
+   "a": 3.52,
+   "b": 4.02
+  },
+  {
+   "w": "called",
+   "a": 4.02,
+   "b": 4.34
+  },
+  {
+   "w": "quads.",
+   "a": 4.34,
+   "b": 4.84
+  }
+ ],
+ "whisper": "worse instead of triangles and video gambled everything on curved squares called quads.",
+ "zgodnosc": 0.88
+}

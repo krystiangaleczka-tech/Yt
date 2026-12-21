@@ -1,0 +1,77 @@
+{
+ "text": "And 2008 struck twice: first, defective solder inside laptop chips sparked mass hardware failures.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "2008",
+   "a": 0.16,
+   "b": 0.86
+  },
+  {
+   "w": "struck",
+   "a": 0.86,
+   "b": 1.2
+  },
+  {
+   "w": "twice.",
+   "a": 1.2,
+   "b": 1.68
+  },
+  {
+   "w": "First,",
+   "a": 2.22,
+   "b": 2.54
+  },
+  {
+   "w": "defective",
+   "a": 2.88,
+   "b": 3.36
+  },
+  {
+   "w": "solder",
+   "a": 3.36,
+   "b": 3.64
+  },
+  {
+   "w": "inside",
+   "a": 3.64,
+   "b": 3.96
+  },
+  {
+   "w": "laptop",
+   "a": 3.96,
+   "b": 4.4
+  },
+  {
+   "w": "chips",
+   "a": 4.4,
+   "b": 4.74
+  },
+  {
+   "w": "sparked",
+   "a": 4.74,
+   "b": 5.14
+  },
+  {
+   "w": "mass",
+   "a": 5.14,
+   "b": 5.5
+  },
+  {
+   "w": "hardware",
+   "a": 5.5,
+   "b": 5.78
+  },
+  {
+   "w": "failures.",
+   "a": 5.78,
+   "b": 6.24
+  }
+ ],
+ "whisper": "and 2008 struck twice. First, defective solder inside laptop chips sparked mass hardware failures.",
+ "zgodnosc": 1.0
+}

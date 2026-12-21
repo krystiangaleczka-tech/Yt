@@ -1,0 +1,87 @@
+{
+ "text": "Yet Jensen raised research spending almost 40%, doubling down on H100, a chip built for AI.",
+ "slowa": [
+  {
+   "w": "Yet",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "Jensen",
+   "a": 0.24,
+   "b": 0.8
+  },
+  {
+   "w": "raised",
+   "a": 0.8,
+   "b": 1.1
+  },
+  {
+   "w": "research",
+   "a": 1.1,
+   "b": 1.56
+  },
+  {
+   "w": "spending",
+   "a": 1.56,
+   "b": 1.94
+  },
+  {
+   "w": "almost",
+   "a": 1.94,
+   "b": 2.38
+  },
+  {
+   "w": "40%,",
+   "a": 2.38,
+   "b": 3.18
+  },
+  {
+   "w": "doubling",
+   "a": 3.18,
+   "b": 3.68
+  },
+  {
+   "w": "down",
+   "a": 3.68,
+   "b": 3.96
+  },
+  {
+   "w": "on",
+   "a": 3.96,
+   "b": 4.14
+  },
+  {
+   "w": "H100,",
+   "a": 4.14,
+   "b": 4.78
+  },
+  {
+   "w": "a",
+   "a": 5.08,
+   "b": 5.18
+  },
+  {
+   "w": "chip",
+   "a": 5.18,
+   "b": 5.38
+  },
+  {
+   "w": "built",
+   "a": 5.38,
+   "b": 5.76
+  },
+  {
+   "w": "for",
+   "a": 5.76,
+   "b": 6.0
+  },
+  {
+   "w": "AI.",
+   "a": 6.0,
+   "b": 6.26
+  }
+ ],
+ "whisper": "Yet Jensen raised research spending almost 40%, doubling down on H100, a chip built for AI.",
+ "zgodnosc": 1.0
+}
