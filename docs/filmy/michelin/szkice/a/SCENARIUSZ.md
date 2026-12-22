@@ -1,6 +1,8 @@
-# A · Let Me Out
+# A · Let Me Out (wersja finalna)
 
-Przeplot z karty. Bras prosi, żeby go wypisać, i czeka; między jego scenami w dwóch krótkich wejściach powstaje książka, od której zależy. W połowie dowiadujemy się, że powód powrotu od dawna jest w niej wydrukowany, ale nie wiemy jaki.
+Jedna oś: kucharz prosi, żeby go wypisać. Najpierw widzimy, jak z darmowej książeczki dla kierowców zrobił się sędzia, któremu trudno się sprzeciwić. Potem Bras od niego ucieka, wraca wbrew sobie i okazuje się, że w tym interesie nigdy nie był klientem.
+
+Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęciach to czasy filmu.
 
 ## Hak (0:00)
 
@@ -18,7 +20,7 @@ Przeplot z karty. Bras prosi, żeby go wypisać, i czeka; między jego scenami w
 
 **04 · 0:15** · plan średni · Płaskowyż Aubrac — Świt nad płaskowyżem: kucharz stoi przed domem bez nitek i pierwszy raz oddycha do końca; czapka sama się prostuje. *Opona: leży w trawie jako kwietnik.*
 
-> So they let him go.
+> So they let him out.
 
 **05 · 0:18** · zbliżenie · Kuchnia Brasa — Nocna kuchnia, zbliżenie: dwie gwiazdy spadają z sufitu na blat, brzęk; trzecia nitka zwisa pusta i kiwa się kucharzowi przed nosem. *Opona: wisi na haku między patelniami.*
 
@@ -32,312 +34,358 @@ Przeplot z karty. Bras prosi, żeby go wypisać, i czeka; między jego scenami w
 
 > So why can't a chef say no to a company that sells tires?
 
-## Akt 1 · List (0:36)
+*Oddech +1,4 s: łańcuch przy drzwiach, papier szura po progu; tytuł.*
 
-**08 · 0:36** · plan ogólny · Płaskowyż Aubrac — Zachód: mały dom ze szkła na wielkim pustym wzgórzu, podpis SÉBASTIEN BRAS; krowa zagląda przez okno do karty dań. *Opona: huśtawka na jedynym drzewie.*
+## Akt 1 · 1900: za mało zużytej gumy (0:37)
+
+**08 · 0:37** · plan ogólny · Płaskowyż Aubrac — Zachód: mały dom ze szkła na wielkim pustym wzgórzu, podpis SÉBASTIEN BRAS; krowa zagląda przez okno do karty dań. *Opona: huśtawka na jedynym drzewie.*
 
 > His name is Sébastien Bras, and his restaurant sits alone on a high plateau in France.
 
-**09 · 0:42** · plan pełny · Kuchnia Brasa — Ojciec zdejmuje z haka ciężki pęk gwiazd i zakłada go synowi na szyję jak medal; syn schodzi o pół metra w dół. Zawieszka „1999”. *Opona: leży pod nogą krzywego stołu.*
+**09 · 0:44** · plan ogólny · Droga — Zawieszka „FRANCE, 1900”: pusty kredowy trakt po horyzont, dwaj bracia z wózkiem książek; mija ich ślimak. *Opona: koło ich wózka.*
 
-> His father had won the third star, so he'd inherited the pressure along with the kitchen.
+> But the company he's asking once had the opposite problem: hardly anyone to sell to.
 
-**10 · 0:49** · detal · Kuchnia Brasa — Detal: pęseta układa listek na talerzu, na którym leży ich już kilkadziesiąt; ostatni kwiatek kichnięciem zdmuchuje pół sałatki. *Opona: odbija się w srebrnej pokrywie.*
-
-> The family's famous salad has up to sixty ingredients, and it changes every day.
-
-**11 · 0:55** · plan średni · Sala jadalna — Kelner niesie jeden talerz przez całą salę po linie jak akrobata; sala wstrzymuje oddech, świece przygasają. *Opona: oprawia lustro nad kominkiem.*
-
-> But a single bad plate, he said, could cost him his reputation.
-
-**12 · 1:00** · plan ogólny · Sala jadalna — Jeden stolik w stożku światła, przy nim gość bez twarzy, w kapeluszu; światło gaśnie i zapala się, a krzesło jest puste, tylko się buja. *Opona: podstawa parasola przy drzwiach.*
-
-> Inspectors came two or three times a year, and they never said when.
-
-**13 · 1:05** · plan pełny · Kuchnia Brasa — Zawieszka „SEPTEMBER 2017”: Bras wyrywa z grubej książki jedną stronę, swoją, i przypina ją do drzwi lodówki obok listy zakupów. *Opona: wisi na haku między patelniami.*
-
-> So he announced that he was opening a new chapter, without the guide.
-
-**14 · 1:11** · zbliżenie · Sala jadalna — Zbliżenie przy wielkim oknie: Bras zdejmuje z szyi ciężką nitkę i patrzy na ślad, jaki zostawiła; za szybą przelatuje ptak. *Opona: za szybą, jako kwietnik w trawie.*
-
-> He might be less famous, he said, but at least he'd feel free.
-
-**15 · 1:16** · plan pełny · Biuro przewodnika — Okienko podawcze: urzędnik obraca kopertę, przymierza ją do przegródek STARS IN, STARS IN, STARS IN; przegródki RETURNS nie ma. *Opona: przycisk do papierów wielkości biurka.*
-
-> But the guide wasn't sure what to do with a request like that.
-
-**16 · 1:22** · zbliżenie · Biuro przewodnika — Urzędnik wychyla się z okienka, wskazuje palcem ponad ramieniem kucharza: za nim czeka długa kolejka ludzi w rękawiczkach do jazdy. *Opona: przycisk do papierów wielkości biurka.*
-
-> Because the book, it said, isn't meant for restaurateurs. It's meant for customers.
-
-## Akt 1 · Dwanaście książek na auto (1:27)
-
-**17 · 1:27** · plan ogólny · Droga — Zawieszka „FRANCE, 1900”: pusty kredowy trakt po horyzont, dwaj bracia z wózkiem książek; mija ich ślimak. *Opona: koło ich wózka.*
-
-> But when that book was born, there were hardly any customers to write it for.
-
-**18 · 1:34** · plan pełny · Droga — Jedyne auto na drodze kaszle, staje i kicha dymem; bracia (podpisy ANDRÉ, ÉDOUARD) biegną za nim z książką. *Opona: na aucie i na ramieniu Édouarda.*
+**10 · 0:50** · plan pełny · Droga — Jedyne auto na drodze kaszle, staje i kicha dymem; bracia (podpisy ANDRÉ, ÉDOUARD) biegną za nim z książką. *Opona: na aucie i na ramieniu Édouarda.*
 
 > Two brothers named Michelin made tires, and France had fewer than three thousand cars.
 
-**19 · 1:39** · plan średni · Drukarnia — Prasa wypluwa książki; kierowca wyciąga rękę po jedną, a na kolana spada mu dwanaście, auto siada na osiach. *Opona: koło zamachowe prasy.*
+**11 · 0:56** · detal · Garaż — Wozownia w kurzu i słońcu: auto stoi pod koronkowym obrusem, na masce wysiaduje kura; pająk kończy sieć między szprychami. *Opona: jej koło pod pajęczyną, w środku kadru.*
 
-> So they printed thirty-five thousand guides and gave them away, twelve for every car.
+> And a tire that never leaves the garage never needs replacing.
 
-**20 · 1:45** · detal · Droga — Detal: książka rozkłada się w papierową makietę: hotelik, mechanik, a na końcu droga, która wyjeżdża poza kadr. *Opona: leży na stronie jako rysunek.*
+**12 · 1:00** · plan pełny · Góra i mapa — Ściana z mapą Francji: Édouard wbija pinezkę blisko domu, André przekłada ją dalej, Édouard jeszcze dalej; ostatnia ląduje na ramie. *Opona: obciążnik na sznurku od mapy.*
 
-> Inside were hotels, mechanics, and how to change a tire, so people would drive farther.
+> So the brothers had to give people somewhere to go, the farther the better.
 
-**21 · 1:52** · detal · Drukarnia — Detal: opona toczy się po mapie i z każdym centymetrem jest cieńsza; na końcu zostaje obrączka, którą André wsuwa na palec. *Opona: sama gra główną rolę.*
+**13 · 1:06** · plan średni · Drukarnia — Prasa wypluwa książki; kierowca wyciąga rękę po jedną, a na kolana spada mu dwanaście, auto siada na osiach. *Opona: koło zamachowe prasy.*
+
+> They printed thirty-five thousand guides and gave them away, twelve for every car.
+
+**14 · 1:12** · detal · Droga — Detal: książka rozkłada się w papierową makietę: mechanik, dystrybutor, hotelik, talerz; na końcu droga, która wyjeżdża poza kadr. *Opona: leży na stronie jako rysunek.*
+
+> Inside was how to change a tire, buy gas, find a bed, and find dinner.
+
+**15 · 1:18** · plan ogólny · Droga — Kredowy trakt: auto mija drogowskaz HOME; pasażer grzecznie przekręca go tak, żeby pokazywał przed siebie. *Opona: zapasowa przypięta z tyłu auta.*
+
+> Everything a driver could need, except a reason to turn back.
+
+**16 · 1:23** · detal · Drukarnia — Detal: opona toczy się po mapie i z każdym centymetrem jest cieńsza; na końcu zostaje obrączka, którą André wsuwa na palec. *Opona: sama gra główną rolę.*
 
 > Because every extra mile wore away a little more rubber.
 
-**22 · 1:56** · plan pełny · Garaż — Garaż: krzywy stół stoi równo dzięki trzem książkom; André wyciąga jedną, stół przechyla się, a narzędzia zjeżdżają mechanikowi na stopę. *Opona: stos pod ścianą.*
+**17 · 1:27** · plan średni · Kuchnia Brasa — Nocna kuchnia: ta sama chuda książeczka leży na blacie, tylko urosła do wielkości drzwi; Bras próbuje ją domknąć plecami. *Opona: wisi na haku między patelniami.*
 
-> But the story goes that a tire shop was using the guides to prop up a workbench.
+> But that's the very book Bras couldn't get out of, more than a century later.
 
-**23 · 2:03** · zbliżenie · Garaż — Zbliżenie: André zdmuchuje z okładki wióry i ołówkiem dopisuje cenę; mechanik wyciąga z kieszeni guzik zamiast monety. *Opona: stos pod ścianą.*
+**18 · 1:33** · zbliżenie · Sala jadalna — Stożek światła: książeczka siedzi przy stoliku pod serwetą, jak gość; Bras stawia przed nią talerz i czeka, mnąc ścierkę. *Opona: podstawa parasola przy drzwiach.*
+
+> So where does a free booklet for drivers get that kind of power over a chef?
+
+## Akt 1 · Maszyna zaufania (1:40)
+
+**19 · 1:40** · plan pełny · Garaż — Garaż: krzywy stół stoi równo dzięki trzem książkom; André wyciąga jedną, stół przechyla się, a narzędzia zjeżdżają mechanikowi na stopę. *Opona: stos pod ścianą.*
+
+> The story goes that a tire shop was using the free guides to prop up a workbench.
+
+**20 · 1:47** · zbliżenie · Garaż — Zbliżenie: André zdmuchuje z okładki wióry i ołówkiem dopisuje cenę; mechanik wyciąga z kieszeni guzik zamiast monety. *Opona: stos pod ścianą.*
 
 > So André Michelin decided that people only respect what they pay for.
 
-## Akt 1 · Bez odpowiedzi (2:08)
+*Oddech +0,3 s: guzik zamiast monety dzwoni o ladę.*
 
-**24 · 2:08** · plan średni · Kuchnia Brasa — Serwis w pełnym biegu: dzwoni telefon, cała kuchnia zastyga z łyżkami w górze; to budzik do jajek. *Opona: taboret przy kuchence.*
+**21 · 1:52** · plan pełny · Drukarnia — Rozłożona strona większa od człowieka: rowery, auta, lampy i wąsaci sprzedawcy krzyczą z ramek jeden przez drugiego. *Opona: koło zamachowe prasy.*
 
-> But Bras was paying with his nerves, and the guide still hadn't answered.
+> But the early editions had been partly paid for by advertisers.
 
-**25 · 2:14** · plan pełny · Sala jadalna — Bras patrzy przez okrągłe okienko w drzwiach; każdy gość, którego mija kamera, właśnie coś zapisuje: krzyżówka, rachunek, list miłosny. *Opona: rama okrągłego okienka.*
+**22 · 1:57** · plan średni · Drukarnia — Édouard przybija cenę 7 FRANCS, a André otwiera okno i wyrzuca krzyczące ramki jedną po drugiej; ostatni sprzedawca trzyma się framugi. *Opona: koło zamachowe prasy.*
 
-> So until it did, any guest at any table could still be the one.
+> So once people had to pay seven francs for it, the brothers threw the advertisements out.
 
-**26 · 2:19** · plan ogólny · Płaskowyż Aubrac — Płaskowyż w śniegu: listonosz brnie pod górę do skrzynki, zagląda do środka, wzrusza ramionami i zjeżdża w dół na torbie. *Opona: sanki dzieci przed domem.*
+*Oddech +0,5 s: okno, cichnący krzyk sprzedawcy.*
 
-> Autumn turned to snow up there, and the book still kept quiet.
+**23 · 2:04** · zbliżenie · Archiwum — Zbliżenie: chuda, cicha książka na ladzie rozgląda się, komu się ukłonić; zostają tylko dwie dłonie w rękawiczkach do jazdy. *Opona: okrągły dzwonek na ladzie, w miniaturze.*
 
-## Akt 1 · Książka, która umie milczeć (2:25)
+> That left one customer to please: the driver holding the book.
 
-**27 · 2:25** · plan ogólny · Archiwum — Regał z rocznikami w snopie światła: jedna książka szepcze, archiwista ucisza ją palcem; książka zamyka się z obrazą. *Opona: koło drabiny przy regale.*
+**24 · 2:08** · zbliżenie · Miasteczko — Zbliżenie: za gazetą z dziurami na oczy pracuje widelec; ręka w rękawiczce odsuwa darmowy deser i kładzie na stole monety. *Opona: okrągły cień na ścianie, od koła przed oknem.*
 
-> But then, keeping quiet was something this book had learned long ago.
+> So the brothers sent people out to eat in secret, and inspectors still pay for every meal.
 
-**28 · 2:30** · plan pełny · Drukarnia — Rozłożona strona większa od człowieka: rowery, auta, lampy i wąsaci sprzedawcy krzyczą z ramek jeden przez drugiego. *Opona: koło zamachowe prasy.*
+**25 · 2:15** · plan pełny · Miasteczko — Bistro: kucharz przekrzykuje się z wąsatym szyldem i wygrywa; odwraca się do gazety przy stoliku i sam milknie, zdejmując czapkę. *Opona: przewieszona przez oparcie krzesła.*
 
-> Its early editions had been partly paid for by advertisers.
+> You can argue with an ad. It's harder to argue with a judge who paid for dinner.
 
-**29 · 2:34** · plan średni · Drukarnia — Édouard przybija cenę 7 FRANCS, a André otwiera okno i wyrzuca krzyczące ramki jedną po drugiej; ostatni sprzedawca trzyma się framugi. *Opona: koło zamachowe prasy.*
+*Oddech +0,3 s: widelec odłożony na talerz.*
 
-> But once people had to pay seven francs for it, the brothers threw the advertisements out.
+**26 · 2:23** · plan ogólny · Sala jadalna — Jeden stolik w stożku światła, przy nim gość bez twarzy, w kapeluszu; światło gaśnie i zapala się, a krzesło jest puste, tylko się buja. *Opona: podstawa parasola przy drzwiach.*
 
-**30 · 2:40** · detal · Archiwum — Detal: chuda, pusta książka na ladzie, obok siedem monet; monety powoli odsuwają się od książki. *Opona: okrągły dzwonek na ladzie, w miniaturze.*
+> And that's who Bras was cooking for, two or three times a year, never knowing when.
 
-> That left a book that had to be worth the money all by itself.
+**27 · 2:29** · plan ogólny · Miasteczko — Rynek o poranku: na szyldy spadają z nitek małe gwiazdy; kucharze wychodzą w szlafrokach i patrzą w niebo, skąd to leci. *Opona: wystawiona przed garażem na rogu.*
 
-**31 · 2:46** · plan pełny · Miasteczko — Bistro: kierowca w goglach omija strony z hotelami i mechanikami, przystawia nos do działu z restauracjami i zaczyna go lizać. *Opona: przewieszona przez oparcie krzesła.*
+> The verdict was a small star, and forty-six restaurants got one in 1926.
 
-> But what readers really wanted to know was where to eat.
+**28 · 2:36** · plan średni · Góra i mapa — Wielka mapa: trzy gwiazdy na nitkach ciągną za sobą czerwoną nić jak miarkę krawiecką; każda następna rozwija ją dalej od domu. *Opona: szpulka, z której schodzi nić.*
 
-**32 · 2:51** · zbliżenie · Miasteczko — Zbliżenie: za gazetą z wyciętymi dziurami na oczy pracuje widelec; gazeta przeżuwa i kiwa z uznaniem. *Opona: okrągły cień na ścianie, od koła przed oknem.*
+> But one star became three, and what they measured was the drive.
 
-> So the brothers hired people to eat in secret and report back.
+**29 · 2:41** · plan pełny · Droga — Rozstaje: wbija się pierwszy drogowskaz z jedną gwiazdą; auto grzecznie zwalnia obok niego. *Opona: na aucie.*
 
-**33 · 2:56** · plan ogólny · Miasteczko — Rynek o poranku: na szyldy spadają z nitek małe gwiazdy; kucharze wychodzą w szlafrokach i patrzą w niebo, skąd to leci. *Opona: wystawiona przed garażem na rogu.*
+> One star: high-quality cooking, worth a stop.
 
-> That's how forty-six restaurants got a small star beside their names in 1926.
-
-**34 · 3:02** · detal · Miasteczko — Detal: kucharz odwraca gwiazdę, szuka nadawcy; z tyłu jest tylko nitka, która idzie w górę, poza kadr. *Opona: odbija się w szybie bistra.*
-
-> But the star didn't come with a return address.
-
-## Akt 2 · Wolny (3:06)
-
-**35 · 3:06** · plan pełny · Płaskowyż Aubrac — Śnieg: Bras stoi sam na środku białego pola, za nim ani jednego śladu stóp prócz jego własnych; krowa kiwa mu z daleka. *Opona: sanki oparte o płot.*
-
-> So no three-star chef in France had ever simply asked to leave and stayed open.
-
-**36 · 3:13** · detal · Biuro przewodnika — Zawieszka „JANUARY 2018”: nożyczki wycinają z wielkiej strony jeden mały prostokąt; w książce zostaje dziura w kształcie domku. *Opona: przycisk do papierów, na którym leży strona.*
-
-> But after four months, the guide gave in and left him out.
-
-**37 · 3:18** · plan średni · Biuro przewodnika — Urzędnik podaje przez okienko gumkę do ścierania na srebrnej tacy; Bras ściera swoje nazwisko, a urzędnik zdmuchuje okruszki. *Opona: przycisk do papierów wielkości biurka.*
-
-> It's difficult, it said, to keep a restaurant that doesn't wish to be there.
-
-**38 · 3:24** · plan pełny · Kuchnia Brasa — Słońce, zioła, cisza: Bras próbuje sosu, dosypuje szczyptę i pierwszy raz uśmiecha się do garnka, nie do drzwi. *Opona: stoi w niej doniczka z miętą.*
-
-> So for a whole year he cooked without wondering who was watching.
-
-**39 · 3:29** · zbliżenie · Archiwum — Archiwum: światło latarki ślizga się po starej stronie i zatrzymuje na trzech krótkich linijkach; zanim je przeczytamy, latarka gaśnie. *Opona: koło drabiny przy regale.*
-
-> But the reason he'd be back was already printed in that book, in three short lines.
-
-## Akt 3 · Duchy przy stolikach (3:36)
-
-**40 · 3:36** · plan pełny · Sala jadalna — Stożek światła, przy stoliku kapelusz i płaszcz; kelner podnosi kapelusz, a pod nim jest drugi kapelusz. *Opona: podstawa parasola przy drzwiach.*
-
-> Its inspectors decide who gets which line, and hardly anyone ever meets an inspector.
-
-**41 · 3:43** · plan ogólny · Przedmieście — Przedmieście: mężczyzna wraca z teczką, a sąsiedzi nad żywopłotem licytują się tabliczkami SPY?, DENTIST?, SPY! *Opona: huśtawka w ogródku.*
-
-> One former inspector says even his neighbors never knew what he did.
-
-**42 · 3:48** · plan średni · Przedmieście — Znajomy w czapce kucharza macha z chodnika; mężczyzna wchodzi za krzak, a krzak na nitkach odchodzi z nim w bok. *Opona: huśtawka w ogródku.*
-
-> He avoided friends who worked in restaurants, so he wouldn't have to lie to them.
-
-**43 · 3:54** · detal · Droga — Detal: licznik kilometrów w aucie liczy obiady; na każdym przeskoku pasek kierowcy puszcza jedną dziurkę. *Opona: zapasowa na tylnym siedzeniu, zapięta pasem.*
-
-> On average, an inspector eats three hundred of these meals a year.
-
-**44 · 3:59** · plan ogólny · Sala jadalna — Pełna sala: reflektor śledczy przesuwa się po stolikach; każdy, na kogo padnie, podnosi ręce, także pies. *Opona: oprawia lustro nad kominkiem.*
-
-> So in a dining room like the one Bras runs, everybody looks guilty.
-
-**45 · 4:04** · zbliżenie · Sala jadalna — Zbliżenia w jednym ruchu kamery: samotny gość wącha widelec, para szepcze; oboje naraz odwracają się prosto do nas. *Opona: rama okrągłego okienka w drzwiach.*
-
-> Is it the man eating alone, or the couple who whisper after every bite?
-
-**46 · 4:10** · detal · Sala jadalna — Detal: na pustym talerzu leży wizytówka NOT A GHOST; kelner sięga po nią, a wizytówka przelatuje mu przez palce. *Opona: podstawa parasola przy drzwiach.*
-
-> Some used to leave a business card, to show they weren't ghosts.
-
-**47 · 4:15** · plan średni · Sala jadalna — Kelner czeka z tacą; świeca gaśnie, zapala się: talerz pusty i czysty, serwetka złożona, żadnej wizytówki. Kelner zagląda pod stół. *Opona: podstawa parasola przy drzwiach.*
-
-> But that custom is gone, so now the ghosts don't even leave a card.
-
-## Akt 3 · Rachunek (4:21)
-
-**48 · 4:21** · plan pełny · Biuro przewodnika — Pokój rachunków: przez drzwi wjeżdża rachunek z restauracji długi jak dywan i owija księgowego po szyję. *Opona: fotel księgowego.*
-
-> But ghosts run up quite a bill.
-
-**49 · 4:24** · detal · Biuro przewodnika — Detal: wykres na nitkach spada w dół, przebija blat i podłogę; z dziury wylatuje kurz. *Opona: fotel księgowego.*
-
-> The guide was losing more than fifteen million euros a year by 2011.
-
-**50 · 4:30** · plan średni · Archiwum — Gablota: konsultanci w garniturach przykrywają książkę szkłem i stawiają obok słupki ze sznurem; książka puka od środka. *Opona: eksponat w sąsiedniej gablocie.*
-
-> Consultants warned the company that it could end up as a relic.
-
-**51 · 4:35** · plan ogólny · Drukarnia — Drukarnia: dłoń zawisa nad wielką dźwignią STOP, cofa się i zamiast tego poleruje dźwignię rękawem; prasa rusza. *Opona: koło zamachowe prasy.*
-
-> Closing it would have been the easy choice. But the company kept on printing.
-
-**52 · 4:41** · zbliżenie · Archiwum — Archiwum: zegar pokazuje, że wszyscy wyszli; stara książka uchyla okładkę, rozgląda się i na palcach schodzi z półki. *Opona: koło drabiny przy regale.*
-
-> And that only makes sense if the book was doing some other job.
-
-## Akt 3 · Z powrotem (4:47)
-
-**53 · 4:47** · plan pełny · Biuro przewodnika — Zawieszka „SEPTEMBER 2018”: ktoś odkręca z drzwi starą tabliczkę DIRECTOR i przykręca identyczną; klamka zmienia stronę. *Opona: wycieraczka przed drzwiami.*
-
-> But the guide got a new director, and months later it changed its mind.
-
-**54 · 4:53** · plan średni · Kuchnia Brasa — Zawieszka „JANUARY 2019”: gwiazdy lądują w garnku, sos chlapie na lodówkę, na kartkę z wyrwaną stroną; Bras zakręca kran, choć nie leci. *Opona: wisi na haku między patelniami.*
-
-> So Bras was back in the guide, with two stars, and nobody was more surprised.
-
-**55 · 4:59** · plan pełny · Miasto — Scena poważna: przed starą gospodą rodzina patrzy, jak nitka zabiera z szyldu jedną z trzech gwiazd; nikt się nie odzywa. *Opona: oparta o ścianę gospody, w cieniu.*
-
-> That same day, a family in Alsace lost its third star after fifty-one years.
-
-**56 · 5:05** · zbliżenie · Sala jadalna — Scena poważna: Bras przy wielkim oknie, na szybie odbijają się dwie gwiazdy, dokładnie na jego ramionach. *Opona: za szybą, w trawie, prawie zarośnięta.*
-
-> Bras called the decision contradictory, and said it had left him with doubts.
-
-**57 · 5:10** · detal · Kuchnia Brasa — Scena poważna, detal: na ciężkiej pokrywie szybkowaru drży zawór; cicho, bez akcentu muzycznego. *Opona: wisi w tle, nieostra.*
-
-> He felt the message was that a restaurant has no choice but to live under pressure.
-
-**58 · 5:17** · plan pełny · Drzwi restauracji — Sień nocą: klucz w zamku obraca się sam, od zewnątrz; Bras stoi po naszej stronie i patrzy na klamkę. *Opona: dalej blokuje drzwi, na nic.*
-
-> What one director had allowed, the next could simply undo.
-
-## Akt 4 · Trzy linijki (5:22)
-
-**59 · 5:22** · plan średni · Archiwum — Archiwum: latarka znowu się zapala na tej samej stronie; litery odklejają się z papieru i wyjeżdżają z kadru na małych kołach. *Opona: koło drabiny przy regale.*
-
-> But look again at those three short lines.
-
-**60 · 5:26** · plan pełny · Droga — Rozstaje: wbija się pierwszy drogowskaz z jedną gwiazdą; auto grzecznie zwalnia obok niego. *Opona: na aucie.*
-
-> One star: a very good restaurant in its category.
-
-**61 · 5:30** · plan średni · Droga — Drugi drogowskaz wygina drogę jak makaron; auto skręca z trasy razem z asfaltem. *Opona: na aucie.*
+**30 · 2:45** · plan średni · Droga — Drugi drogowskaz wygina drogę jak makaron; auto skręca z trasy razem z asfaltem. *Opona: na aucie.*
 
 > Two stars: excellent cooking, worth a detour.
 
-**62 · 5:33** · plan ogólny · Droga — Trzeci drogowskaz rozwija drogę po horyzont, aż pod samotny dom na wzgórzu; pasażer wyrzuca przez okno wszystkie inne plany. *Opona: na aucie, już cieńsza.*
+**31 · 2:48** · plan ogólny · Droga — Trzeci drogowskaz rozwija drogę po horyzont, aż pod samotny dom na wzgórzu; pasażer wyrzuca przez okno wszystkie inne plany. *Opona: na aucie, już cieńsza.*
 
 > Three stars: exceptional cuisine, worth a special journey.
 
-**63 · 5:36** · zbliżenie · Droga — Zbliżenie: Bras odwraca drogowskaz, na którym wisiał jak medal; z drugiej strony jest strzałka. Cisza. *Opona: za jego plecami, na aucie.*
+**32 · 2:51** · detal · Droga — Detal: po mapie toczy się czarne kółko i zostawia za sobą okruszki jak gumka do ścierania; na końcu trasy czeka widelec. *Opona: samo czarne kółko, coraz cieńsze.*
 
-> That isn't a grade for the chef. Those are driving directions.
+> So the better the dinner, the longer the drive, and the more rubber you leave behind.
 
-**64 · 5:42** · detal · Droga — Ten sam kredowy trakt co w 1900 r., detal: opona toczy się po mapie i chudnie; na końcu mapy leży widelec. *Opona: wreszcie w środku kadru.*
+*Oddech +0,5 s: kurtyna, w oddali wiatr płaskowyżu.*
 
-> Because the farther you drive for dinner, the faster your tires wear out.
+## Akt 2 · Pułapka doskonałości (2:59)
 
-**65 · 5:47** · plan pełny · Płaskowyż Aubrac — Turysta wysiada przed domem Brasa z miną, że to przypadek; za nim ciągnie się 600 km śladu opon. Krowa nie wierzy. *Opona: huśtawka na jedynym drzewie, teraz w słońcu.*
+**33 · 2:59** · plan ogólny · Płaskowyż Aubrac — Świt, mgła: droga kończy się pod samotnym domem; w oknie kuchni już się świeci, a przed drzwiami stoi kolejka aut z pustymi żołądkami. *Opona: na pierwszym aucie w kolejce.*
 
-> And nobody ends up on a lonely plateau in southern France by accident.
+> But somebody has to cook at the end of that special journey.
 
-**66 · 5:52** · plan ogólny · Cała scena teatru — Kamera odjeżdża na cały teatr: reflektory zapalają się po kolei i wyłuskują opony: taboret, rama lustra, huśtawka, fotel, koło prasy. *Opona: wszystkie naraz, każda na swoim miejscu.*
+**34 · 3:04** · plan pełny · Kuchnia Brasa — Ojciec zdejmuje z haka ciężki pęk gwiazd i zakłada go synowi na szyję jak medal; syn schodzi o pół metra w dół. Zawieszka „1999”. *Opona: leży pod nogą krzywego stołu.*
 
-> There's been a tire in every scene so far, and nobody said a word.
+> Bras had inherited that third star from his father, along with the pressure.
 
-**67 · 5:58** · plan pełny · Cała scena teatru — Na środek pustej sceny zjeżdża jedna papierowa gwiazda; reflektor za nią rzuca na kurtynę cień, i jest to cień opony. *Opona: jako cień gwiazdy.*
+**35 · 3:10** · detal · Kuchnia Brasa — Detal: pęseta układa listek na talerzu, na którym leży ich już kilkadziesiąt; ostatni kwiatek kichnięciem zdmuchuje pół sałatki. *Opona: odbija się w srebrnej pokrywie.*
 
-> The star is the best tire ad ever made, and it never mentions a tire.
+> The family's famous salad has up to sixty ingredients, and it changes every day.
 
-**68 · 6:05** · plan średni · Biuro przewodnika — Podpis GWENDAL POULLENNEC: dyrektor uprzejmie oddaje Brasowi kopertę z początku filmu; róg gwiazdy dalej wystaje. *Opona: wycieraczka przed drzwiami, teraz oświetlona.*
+**36 · 3:15** · plan średni · Sala jadalna — Kelner niesie jeden talerz przez całą salę po linie jak akrobata; sala wstrzymuje oddech, świece przygasają. *Opona: oprawia lustro nad kominkiem.*
 
-> The guide's director says a chef can't give his stars back, because they don't belong to him.
+> But a single bad plate, he said, could cost him his reputation.
 
-**69 · 6:12** · zbliżenie · Biuro przewodnika — Zbliżenie: na ścianie za dyrektorem zdjęcie z młodości, on sam z wielką oponą pod pachą; dyrektor poprawia ramkę. *Opona: na zdjęciu.*
+*Oddech +0,5 s: sala wstrzymuje oddech, świece przygasają.*
 
-> And he should know: he started out at the company as a tire salesman.
+**37 · 3:21** · plan ogólny · Sala jadalna — Pełna sala: reflektor śledczy przesuwa się po stolikach; każdy, na kogo padnie, podnosi ręce, także pies. *Opona: oprawia lustro nad kominkiem.*
 
-## Akt 4 · Kto płaci (6:18)
+> So in his dining room, everybody looked guilty.
 
-**70 · 6:18** · plan ogólny · Miasto — Plac przed ratuszem, orkiestra: burmistrz wręcza czek wielki jak drzwi, na tacy; orkiestra gra, zanim ktokolwiek zdąży coś zjeść. *Opona: bęben orkiestry.*
+**38 · 3:24** · zbliżenie · Sala jadalna — Zbliżenia w jednym ruchu kamery: samotny gość wącha widelec, para szepcze; oboje naraz odwracają się prosto do nas. *Opona: rama okrągłego okienka w drzwiach.*
 
-> These days, tourism boards often pay to bring the guide to town.
+> Was it the man eating alone, or the couple who whispered after every bite?
 
-**71 · 6:23** · plan średni · Miasto — Kucharz staje w kolejce do okienka CUSTOMERS; strażnik grzecznie przestawia go do kolejki MENU i podaje chochlę. *Opona: bęben orkiestry.*
+**39 · 3:30** · plan pełny · Kuchnia Brasa — Zawieszka „SEPTEMBER 2017”: Bras wyrywa z grubej książki jedną stronę, swoją, i przypina ją do drzwi lodówki obok listy zakupów. *Opona: wisi na haku między patelniami.*
+
+> So in September 2017 he officially asked the guide to leave him out.
+
+**40 · 3:36** · zbliżenie · Sala jadalna — Zbliżenie przy wielkim oknie: Bras zdejmuje z szyi ciężką nitkę i patrzy na ślad, jaki zostawiła; za szybą przelatuje ptak. *Opona: za szybą, jako kwietnik w trawie.*
+
+> He might be less famous, he said, but at least he'd feel free.
+
+**41 · 3:42** · zbliżenie · Biuro przewodnika — Urzędnik wychyla się z okienka, wskazuje palcem ponad ramieniem kucharza: za nim czeka długa kolejka ludzi w rękawiczkach do jazdy. *Opona: przycisk do papierów wielkości biurka.*
+
+> But the guide said the book isn't meant for restaurateurs. It's meant for customers.
+
+**42 · 3:48** · plan ogólny · Płaskowyż Aubrac — Płaskowyż w śniegu: listonosz brnie pod górę do skrzynki, zagląda do środka, wzrusza ramionami i zjeżdża w dół na torbie. *Opona: sanki dzieci przed domem.*
+
+> Autumn turned to snow up there, and there was still no answer.
+
+**43 · 3:53** · detal · Biuro przewodnika — Zawieszka „JANUARY 2018”: nożyczki wycinają z wielkiej strony jeden mały prostokąt; w książce zostaje dziura w kształcie domku. *Opona: przycisk do papierów, na którym leży strona.*
+
+> But after four months, the guide gave in and left him out.
+
+*Oddech +0,2 s: nożyczki, wycięta kartka spada na blat.*
+
+**44 · 3:58** · plan pełny · Płaskowyż Aubrac — Śnieg: Bras stoi sam na środku białego pola, za nim ani jednego śladu stóp prócz jego własnych; krowa kiwa mu z daleka. *Opona: sanki oparte o płot.*
+
+> No three-star chef in France had ever simply asked to leave and stayed open.
+
+**45 · 4:04** · plan pełny · Kuchnia Brasa — Słońce, zioła, cisza: Bras próbuje sosu, dosypuje szczyptę i pierwszy raz uśmiecha się do garnka, nie do drzwi. *Opona: stoi w niej doniczka z miętą.*
+
+> So for a whole year he cooked without wondering who was watching.
+
+**46 · 4:09** · zbliżenie · Archiwum — Bras gasi lampę w kuchni; ciemność przechodzi w archiwum: rząd grubych roczników i jedno wolne miejsce na następny. Cisza i bezruch: czysty punkt na przerwę reklamową. *Opona: koło drabiny przy regale.*
+
+> There was just one problem: the guide comes out every year.
+
+*Oddech +0,8 s: PUNKT MID-ROLL: pstryk lampy, cisza, daleko rusza prasa drukarska.*
+
+## Akt 3 · The permission lasted one year (4:15)
+
+**47 · 4:15** · plan pełny · Biuro przewodnika — Zawieszka „SEPTEMBER 2018”: ktoś odkręca z drzwi starą tabliczkę DIRECTOR i przykręca identyczną; klamka zmienia stronę. *Opona: wycieraczka przed drzwiami.*
+
+> But the guide got a new director, and months later it changed its mind.
+
+**48 · 4:22** · plan średni · Kuchnia Brasa — Zawieszka „JANUARY 2019”: gwiazdy lądują w garnku, sos chlapie na lodówkę, na kartkę z wyrwaną stroną; Bras zakręca kran, choć nie leci. *Opona: wisi na haku między patelniami.*
+
+> So Bras was back in the guide, with two stars, and nobody was more surprised.
+
+**49 · 4:28** · zbliżenie · Kalendarz — Kalendarz: cztery grube kartki z datami czekania leżą na podłodze jak zaspa; ostatnia kartka wolności zwija się w rulon i chowa. *Opona: rama zegara nad kalendarzem.*
+
+> He had waited four months for permission to leave. The permission lasted one year.
+
+*Oddech +1,4 s: jedna kartka spada w ciszy.*
+
+**50 · 4:36** · plan pełny · Drzwi restauracji — Sień nocą: klucz w zamku obraca się sam, od zewnątrz; Bras stoi po naszej stronie i patrzy na klamkę. *Opona: dalej blokuje drzwi, na nic.*
+
+> What one director had allowed, the next could simply undo.
+
+**51 · 4:40** · zbliżenie · Sala jadalna — Scena poważna: Bras przy wielkim oknie, na szybie odbijają się dwie gwiazdy, dokładnie na jego ramionach. *Opona: za szybą, w trawie, prawie zarośnięta.*
+
+> Bras called the decision contradictory, and said it had left him with doubts.
+
+**52 · 4:46** · detal · Kuchnia Brasa — Scena poważna, detal: na ciężkiej pokrywie szybkowaru drży zawór; cicho, bez akcentu muzycznego. *Opona: wisi w tle, nieostra.*
+
+> He felt the message was that a restaurant has no choice but to live under pressure.
+
+*Oddech +1,4 s: zawór szybkowaru drży, bez muzyki.*
+
+**53 · 4:54** · plan pełny · Miasto — Scena poważna: przed starą gospodą rodzina patrzy, jak nitka zabiera z szyldu jedną z trzech gwiazd; nikt się nie odzywa. *Opona: oparta o ścianę gospody, w cieniu.*
+
+> That same day, a family in Alsace lost its third star after fifty-one years.
+
+**54 · 5:00** · plan pełny · Sala jadalna — Stożek światła: Bras z kopertą w ręku staje przed kapeluszem i płaszczem; podnosi kapelusz, a pod nim jest drugi kapelusz. *Opona: podstawa parasola przy drzwiach.*
+
+> But there was nobody to argue with, because hardly anyone ever meets an inspector.
+
+**55 · 5:06** · plan ogólny · Przedmieście — Przedmieście: mężczyzna wraca z teczką, a sąsiedzi nad żywopłotem licytują się tabliczkami SPY?, DENTIST?, SPY! *Opona: huśtawka w ogródku.*
+
+> One former inspector says even his neighbors never knew what he did.
+
+**56 · 5:11** · detal · Sala jadalna — Detal: na pustym talerzu leży wizytówka NOT A GHOST; kelner sięga po nią, a wizytówka przelatuje mu przez palce. *Opona: podstawa parasola przy drzwiach.*
+
+> Some used to leave a business card, to show they weren't ghosts.
+
+**57 · 5:16** · plan średni · Sala jadalna — Kelner czeka z tacą; świeca gaśnie, zapala się: talerz pusty i czysty, serwetka złożona, żadnej wizytówki. Kelner zagląda pod stół. *Opona: podstawa parasola przy drzwiach.*
+
+> But that custom is gone, so now the ghosts don't even leave a card.
+
+**58 · 5:22** · plan średni · Sala jadalna — Pełna sala: Bras niesie rachunek od stolika do stolika; goście jeden po drugim znikają pod obrusami, zostają same kapelusze. *Opona: oprawia lustro nad kominkiem.*
+
+> So if the chef doesn't get a say, who's been paying for all those dinners?
+
+*Oddech +0,5 s: kurtyna, dzwonek kasy.*
+
+## Akt 4 · Miasta jako nowi klienci (5:29)
+
+**59 · 5:29** · plan pełny · Biuro przewodnika — Pokój rachunków: przez drzwi wjeżdża rachunek z restauracji długi jak dywan i owija księgowego po szyję. *Opona: fotel księgowego.*
+
+> For years it was the company, and ghosts run up quite a bill.
+
+**60 · 5:35** · detal · Biuro przewodnika — Detal: wykres na nitkach spada w dół, przebija blat i podłogę; z dziury wylatuje kurz. *Opona: fotel księgowego.*
+
+> The guide was losing more than fifteen million euros a year by 2011.
+
+**61 · 5:42** · plan średni · Archiwum — Gablota: konsultanci w garniturach przykrywają książkę szkłem i stawiają obok słupki ze sznurem; książka puka od środka. *Opona: eksponat w sąsiedniej gablocie.*
+
+> Consultants warned the company that it could end up as a relic.
+
+**62 · 5:47** · plan ogólny · Drukarnia — Drukarnia: dłoń zawisa nad wielką dźwignią STOP, cofa się i zamiast tego poleruje dźwignię rękawem; prasa rusza. *Opona: koło zamachowe prasy.*
+
+> Closing it would have been the easy choice. But the company kept on printing.
+
+**63 · 5:52** · zbliżenie · Płaskowyż Aubrac — Noc na płaskowyżu: stara książka na palcach idzie przez śnieg pod jedyne świecące okno; w oknie Bras zasłania firankę. *Opona: sanki, na których zjeżdża książka.*
+
+> That only makes sense if the book was doing some other job.
+
+**64 · 5:57** · plan ogólny · Miasto — Plac przed ratuszem, orkiestra: burmistrz wręcza czek wielki jak drzwi, na tacy; orkiestra gra, zanim ktokolwiek zdąży coś zjeść. *Opona: bęben orkiestry.*
+
+> But these days, tourism boards often pay to bring the guide to town.
+
+**65 · 6:03** · plan ogólny · Góra i mapa — Wielki stół z mapą Ameryki: trzynaście rąk wbija chorągiewki i każda podaje obok kopertę; ostatnia spóźnialska wbija swoją w kanapkę. *Opona: podkładka pod kawę na rogu mapy.*
+
+> All thirteen guides started in North America since 2019 came with a deal like that.
+
+**66 · 6:10** · plan pełny · Miasto — Bulwar w złotej godzinie: pięciu burmistrzów w kapeluszach wrzuca po worku monet do jednego parkometru; parkometr drukuje menu. *Opona: szyld warsztatu nad bulwarem.*
+
+> For the one in Texas, five cities paid two hundred and seventy thousand dollars each.
+
+**67 · 6:16** · zbliżenie · Miasto — Zbliżenie: burmistrz zagląda do pudełka z prezentem: gwiazdy brak, jest kapelusz i płaszcz; za kapeluszem ustawia się wycieczka. *Opona: bęben orkiestry.*
+
+> That doesn't buy stars. It buys inspectors, and the hope that tourists will follow.
+
+**68 · 6:22** · plan średni · Droga — Ten sam kredowy trakt co w 1900 r.: zamiast dwóch braci książki rozdaje burmistrz, a za nim stoi korek aut po horyzont. *Opona: na każdym aucie w korku.*
+
+> It's 1900 all over again: somebody pays so that you'll get up and go somewhere.
+
+**69 · 6:29** · plan średni · Miasto — Bras staje w kolejce do okienka CUSTOMERS; strażnik grzecznie przestawia go do kolejki MENU i podaje chochlę. *Opona: bęben orkiestry.*
 
 > But the guide says it's still a service for the end user, not for the industry.
 
-**72 · 6:29** · detal · Biuro przewodnika — Detal urny do głosowania: wpada czek, wpada bilet parkingowy; chochla kucharza nie mieści się w szparze. *Opona: przycisk do papierów wielkości biurka.*
+**70 · 6:35** · zbliżenie · Góra i mapa — Zbliżenie: kartograf przypina Brasa pinezką za fartuch do mapy, z metką na nitce; Bras w powietrzu dalej miesza w rondlu. *Opona: pieczątka kartografa.*
 
-> So whoever pays the bill, the chef still doesn't get a vote.
+> So the chef was never the customer. He's the merchandise, pinned to a map.
 
-**73 · 6:34** · plan ogólny · Góra i mapa — Z wielkiej mapy wystaje góra z domem na szczycie; góra podaje kartografowi wypowiedzenie, on przybija je pinezką do jej zbocza. *Opona: pieczątka kartografa.*
+*Oddech +0,5 s: pinezka wbija się w mapę.*
 
-> A restaurant can't resign from it any more than a mountain can resign from a map.
+**71 · 6:42** · detal · Biuro przewodnika — Detal urny do głosowania: wpada czek, wpada bilet parkingowy; chochla kucharza nie mieści się w szparze. *Opona: przycisk do papierów wielkości biurka.*
 
-## Akt 4 · Auto pod górę (6:41)
+> And whoever pays the bill, the merchandise doesn't get a vote.
 
-**74 · 6:41** · plan średni · Płaskowyż Aubrac — Przed domem na nitkach zmieniają się tabliczki: 3, 0, 2, 1; Bras zamiata pod nimi śnieg i nie podnosi głowy. *Opona: sanki oparte o płot, nikt ich już nie chowa.*
+*Oddech +0,5 s: kurtyna, chochla spada obok urny.*
+
+## Akt 5 · Człowiek od opon (6:47)
+
+**72 · 6:47** · plan średni · Biuro przewodnika — Podpis GWENDAL POULLENNEC: dyrektor uprzejmie oddaje Brasowi kopertę z początku filmu; róg gwiazdy dalej wystaje. *Opona: wycieraczka przed drzwiami, teraz oświetlona.*
+
+> The guide's director says a chef can't give his stars back, because they don't belong to him.
+
+**73 · 6:55** · zbliżenie · Biuro przewodnika — Zbliżenie: na ścianie za dyrektorem zdjęcie z młodości, on sam z wielką oponą pod pachą; dyrektor poprawia ramkę. *Opona: na zdjęciu.*
+
+> And he should know: he started out at the company as a tire salesman.
+
+*Oddech +0,5 s: ramka zdjęcia stuka o ścianę.*
+
+**74 · 7:01** · plan średni · Płaskowyż Aubrac — Przed domem na nitkach zmieniają się tabliczki: 3, 0, 2, 1; Bras zamiata pod nimi śnieg i nie podnosi głowy. *Opona: sanki oparte o płot, nikt ich już nie chowa.*
 
 > Bras had three stars, asked for none, got two, and today he's down to one.
 
-**75 · 6:47** · plan pełny · Kuchnia Brasa — Kuchnia w parze, jak w pierwszym ujęciu, tylko bez nitek: Bras miesza obiema rękami i podaje talerz prosto do nas. *Opona: stoi obok kuchenki, on już na niej nie siada.*
+**75 · 7:07** · plan pełny · Kuchnia Brasa — Kuchnia w parze, jak w pierwszym ujęciu, tylko bez nitek: Bras miesza obiema rękami i podaje talerz prosto do nas. *Opona: stoi obok kuchenki, on już na niej nie siada.*
 
 > But he's still up there, cooking for whoever walks through the door.
 
-**76 · 6:52** · detal · Kuchnia Brasa — Detal: pęseta kładzie na sałatce ostatni kwiatek; tym razem nikt nie kicha. Jeden listek ma kształt gwiazdy i ląduje w koszu. *Opona: odbija się w srebrnej pokrywie.*
+**76 · 7:12** · detal · Kuchnia Brasa — Detal: pęseta kładzie na sałatce ostatni kwiatek; tym razem nikt nie kicha. Jeden listek ma kształt gwiazdy i ląduje w koszu. *Opona: odbija się w srebrnej pokrywie.*
 
 > He's said he no longer worries about the stars, or the guide's strategies.
 
-**77 · 6:58** · plan ogólny · Droga — Noc: dwa światła wspinają się serpentyną do jedynego okna na płaskowyżu; w oknie firanka odsuwa się o centymetr. *Opona: na aucie, w świetle księżyca.*
+**77 · 7:18** · plan ogólny · Góra i mapa — Z wielkiej mapy wystaje góra z domem na szczycie; góra podaje kartografowi wypowiedzenie, on przybija je pinezką do jej zbocza. *Opona: pieczątka kartografa.*
 
-> But tonight a car is climbing that hill, and nobody knows who's driving.
+> But he can't resign from the guide, any more than a mountain can resign from a map.
 
-**78 · 7:03** · detal · Droga — Detal lusterka wstecznego: widać tylko kapelusz; z tylnego siedzenia burczy brzuch, kapelusz podskakuje. *Opona: zapasowa na tylnym siedzeniu, zapięta pasem.*
+*Oddech +0,5 s: pinezka, echo po dolinie.*
 
-> It could be an inspector, or it could just be somebody hungry.
+**78 · 7:25** · plan pełny · Płaskowyż Aubrac — Turysta wysiada przed domem Brasa z miną, że to przypadek; za nim ciągnie się 600 km śladu opon. Krowa nie wierzy. *Opona: huśtawka na jedynym drzewie, teraz w słońcu.*
 
-**79 · 7:08** · plan pełny · Droga — Auto staje pod domem, światła gasną; na żwirze zostaje ślad bieżnika, który prowadzi pod same drzwi. Cisza, wyciemnienie. *Opona: jej ślad na żwirze, w środku kadru.*
+> And nobody ends up on a lonely plateau in southern France by accident.
 
-> Because to find out if he's worth the journey, you still have to drive.
+**79 · 7:31** · plan średni · Archiwum — Archiwum: latarka trafia na starą stronę z trzema krótkimi linijkami; litery odklejają się z papieru i wyjeżdżają z kadru na małych kołach. *Opona: koło drabiny przy regale.*
+
+> So look again at what those three stars say: stop, detour, special journey.
+
+## Akt 5 · Payoff (7:37)
+
+**80 · 7:37** · zbliżenie · Droga — Zbliżenie: Bras odwraca drogowskaz, na którym wisiał jak medal; z drugiej strony jest strzałka. Cisza. *Opona: za jego plecami, na aucie.*
+
+> That isn't a grade for the chef. Those are driving directions.
+
+*Oddech +1,4 s: drogowskaz skrzypi i staje.*
+
+**81 · 7:43** · plan ogólny · Cała scena teatru — Kamera odjeżdża na cały teatr: reflektory zapalają się po kolei i wyłuskują opony: taboret, rama lustra, huśtawka, fotel, koło prasy. *Opona: wszystkie naraz, każda na swoim miejscu.*
+
+> There's been a tire in every scene so far, and nobody said a word.
+
+*Oddech +0,3 s: reflektory zapalają się po kolei.*
+
+**82 · 7:50** · plan pełny · Cała scena teatru — Na środek pustej sceny zjeżdża jedna papierowa gwiazda; reflektor za nią rzuca na kurtynę cień, i jest to cień opony. *Opona: jako cień gwiazdy.*
+
+> The star is the best tire ad ever made, and it never mentions a tire.
+
+**83 · 7:56** · plan ogólny · Droga — Noc: dwa światła wspinają się serpentyną do jedynego okna na płaskowyżu; w środku widać tylko kapelusz. Auto staje, na żwirze zostaje ślad bieżnika pod same drzwi, a w oknie Bras sięga po talerz. *Opona: jej ślad na żwirze, w środku kadru.*
+
+*Bez lektora 9,5 s: silnik pod górę, żwir, drzwi auta, dzwonek przy wejściu.*
+
+**84 · 8:05** · plan pełny · Cała scena teatru — Na nitkach zjeżdża tabliczka THANKS FOR WATCHING, a opony ze wszystkich scen wtaczają się i kłaniają. Miejsce na ekran końcowy, tak żeby nie zasłaniał lalek. *Opona: wszystkie, w ukłonie.*
+
+*Bez lektora 11,0 s: motyw końcowy.*

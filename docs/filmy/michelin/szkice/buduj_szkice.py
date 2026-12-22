@@ -1,4 +1,7 @@
-"""Buduje i sprawdza szkice A, B, C filmu o Brasie i przewodniku Michelin (wzór: docs/filmy/nintendo/szkice/buduj_szkice.py).
+"""Buduje i sprawdza szkice filmu o Brasie i przewodniku Michelin (wzór: docs/filmy/nintendo/szkice/buduj_szkice.py).
+
+A to wersja finalna (reżyser 22.12.2026), B i C zostają do wglądu. A ma dwie długości: sam tekst (limit W["tekst"]) i film z pauzami
+oddechowymi, efektami i końcówką bez lektora (W["film"]); wszystkie kontrole patrzą na film, bo to ogląda widz.
 
   python3 docs/filmy/michelin/szkice/buduj_szkice.py                 — a|b|c/szkic.json i SCENARIUSZ.md, SZKICE.md, kontrola tempa,
                                                                         decyzji reżysera i powtórzeń z innych filmów
@@ -12,6 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -24,8 +28,13 @@ TEMPO = 2.64
 ODDECH_START, ODDECH_AKT, ODDECH_HAK, ODDECH_DOM = 0.2, 0.30, -0.20, -0.30
 PAUZA = {"u": 0.75, "b": 0.85, "s": 0.95, "a": 1.20}
 PAUZA_HAK, PAUZA_PUENTA, PAUZA_CISZA = 0.65, 1.0, 1.4
-DLUGOSC = (410, 450)  # reżyser 22.12.2026: „Zakaz wydłużania na siłę do 7:30”
-HISTORIA_MAX, BEZ_BRASA_MAX = 90.0, 45.0  # reżyser 22.12.2026: lata 1900–1926 maks. 90 s, przeplatane Brasem
+TEMPA_NAGRAN = {"plan": TEMPO, "NVIDIA": 2.73, "Pierwszy cesarz": 2.86}  # słowa/s zmierzone w nagraniach EN tych filmów
+PROG_REKLAM = 480  # reklamy w środku filmu: od 8:00
+DLUGOSC = (410, 465)  # sam tekst; reżyser 22.12.2026 podniósł limit z 7:30 do 7:35–7:45, żeby film z pauzami miał 8:10–8:20
+STRUKTURA_TOLERANCJA = 8  # o tyle sekund część może się zacząć wcześniej albo później niż w strukturze reżysera
+ZDANIA_REZYSERA = {"b_pozwolenie": "He had waited four months for permission to leave. The permission lasted one year.",
+                   "pay_reklama": "The star is the best tire ad ever made, and it never mentions a tire."}
+HISTORIA_MAX, BEZ_BRASA_MAX = 90.0, 45.0  # reżyser 22.12.2026: „maks. 90 s albo przeplataj”; w A przeplot, więc własny limit historia_max
 KADR = {"PO": "plan ogólny", "PP": "plan pełny", "PŚ": "plan średni", "Z": "zbliżenie", "D": "detal"}
 STOP = {"the", "a", "of", "and", "to", "in", "his", "was", "he", "it", "that", "on", "for", "with", "as", "at", "by", "from", "her",
         "is", "an", "this", "had", "were", "they", "their", "him", "she", "be", "or", "but", "so", "who", "not", "its"}
@@ -34,7 +43,7 @@ HAK_ZATWIERDZONY = [  # brzmienie z werdyktów reżysera z 22.12.2026; zmiana ty
     "This chef has three stars, the highest honor a restaurant can get.",
     "But he's asking a tire company to take them back.",
     "Because any of today's five hundred plates could be the one its inspectors judge.",
-    "So they let him go.",
+    "So they let him out.",
     "But a year later he's back in the book, with two stars he didn't want.",
     "Other chefs got out by closing their restaurants. He just wanted to keep cooking.",
     "So why can't a chef say no to a company that sells tires?",
@@ -46,17 +55,21 @@ def liczba_slow(t):
     return len(re.findall(r"[\w']+", re.sub(r"\b\d{4}\b", "x x x", t)))
 
 
-def plaska(kod):
-    """Ujęcia wariantu z długością: lista (akt, sekwencja, ujęcie, sekundy, start głosu)."""
+def plaska(kod, pauzy=True, tempo=TEMPO):
+    """Ujęcia wariantu z długością: lista (akt, sekwencja, ujęcie, sekundy, start głosu). Bez `pauzy` zostaje sam tekst."""
     out, uzyte, byl_akt = [], [], set()
     for akt, sc, uj in WARIANTY[kod]["akty"]:
-        for i, x in enumerate(uj):
+        for x in uj:
+            if not x["kw"]:
+                if pauzy:
+                    out.append((akt, sc, x, x["sek"], 0.0))
+                continue
             start = (ODDECH_START if not out else ODDECH_AKT if akt >= 2 and akt not in byl_akt
                      else ODDECH_HAK if akt == 0 else ODDECH_DOM)
             byl_akt.add(akt)
             pauza = PAUZA_HAK if akt == 0 else PAUZA[x["p"]]
             pauza = max(pauza, PAUZA_PUENTA if x["pu"] else 0, PAUZA_CISZA if x["ci"] else 0)
-            mowa = liczba_slow(x["kw"]) / TEMPO
+            mowa = liczba_slow(x["kw"]) / tempo
             baza = round(start + mowa + pauza, 1)
             sec = baza
             for krok in [0] + [z * d for d in range(1, 12) for z in (1, -1)]:
@@ -66,13 +79,13 @@ def plaska(kod):
                 sec = kand
                 break
             uzyte.append(sec)
-            out.append((akt, sc, x, sec, start))
+            out.append((akt, sc, x, round(sec + (x.get("oddech", (0,))[0] if pauzy else 0), 1), start))
     return out
 
 
-def modul(kod):
+def modul(kod, pauzy=True):
     """Interfejs rozpiski (`dane.py`) dla scripts/kontrola_retencji.py."""
-    W, lista = WARIANTY[kod], plaska(kod)
+    W, lista = WARIANTY[kod], plaska(kod, pauzy)
     x_po_kw = {x["kw"]: s for _a, _s, x, _t, s in lista}
 
     def ujecia(akt=None):
@@ -80,7 +93,8 @@ def modul(kod):
         for a, _sc, x, sec, _st in lista:
             licz[a] = licz.get(a, 0) + 1
             if akt is None or a == akt:
-                out.append((a, licz[a], x["k"], x["kadr"], x["ruch"], sec, x["opis"], f'Lektor EN: "{x["kw"]}"'))
+                out.append((a, licz[a], x["k"], x["kadr"], x["ruch"], sec, x["opis"],
+                            f'Lektor EN: "{x["kw"]}"' if x["kw"] else x["oddech"][1]))
         return out
 
     def kwestia(dzwiek):
@@ -91,7 +105,7 @@ def modul(kod):
         kw = kwestia(dzwiek)
         return x_po_kw[kw], liczba_slow(kw) / TEMPO
 
-    uj = [(a, x) for a, _s, x, _t, _o in lista]
+    uj = [(a, x) for a, _s, x, _t, _o in lista if x["kw"]]
     ostatnie = {[x["k"] for a, x in uj if a == akt][-1] for akt in {a for a, _x in uj} if 1 <= akt < max(a for a, _x in uj)}
     retencja = {
         "idea": {"zdanie": IDEA_PL, "proby": W["proby"], "dowod": W["dowod"], "bez_otwarcia": BEZ_OTWARCIA},
@@ -105,9 +119,9 @@ def modul(kod):
     return dict(ujecia=ujecia, kwestia=kwestia, okno_kwestii=okno_kwestii, HAK={x["k"] for a, x in uj if a == 0}, RETENCJA=retencja)
 
 
-def os_czasu(kod):
+def os_czasu(kod, pauzy=True, tempo=TEMPO):
     t, osi = 0.0, []
-    for _a, _sc, x, sec, _o in plaska(kod):
+    for _a, _sc, x, sec, _o in plaska(kod, pauzy, tempo):
         osi.append((t, t + sec, x))
         t += sec
     return osi, t
@@ -159,7 +173,8 @@ def kontrola_tempa(kod):
     bledy += [f"{x['k']}: gag w scenie poważnej" for x in uj if x["gag"] and x["pow"]]
     bledy += [f"{x['k']}: kwestia ma {liczba_slow(x['kw'])} słów (maks. 17)" for x in uj if liczba_slow(x["kw"]) > 17]
     for pole, nazwa in (("k", "klucz"), ("kw", "kwestia")):
-        if len({x[pole] for x in uj}) != len(uj):
+        wartosci = [x[pole] for x in uj if x[pole]]
+        if len(set(wartosci)) != len(wartosci):
             bledy.append(f"powtórzony {nazwa}")
     if any('"' in x["kw"] for x in uj):
         bledy.append("cudzysłów prosty w kwestii")
@@ -174,27 +189,59 @@ def kontrola_rezysera(kod):
     start = {x["k"]: a for a, _b, x in osi}
     if [x["kw"] for x in uj[:7]] != HAK_ZATWIERDZONY:
         bledy.append("hak różni się od zatwierdzonego brzmienia")
-    if not DLUGOSC[0] <= T <= DLUGOSC[1]:
-        bledy.append(f"długość {T:.0f} s poza {DLUGOSC[0]}–{DLUGOSC[1]} s")
+    tekst, limit = os_czasu(kod, pauzy=False)[1], W.get("tekst", DLUGOSC)
+    if not limit[0] <= tekst <= limit[1]:
+        bledy.append(f"sam tekst {mmss(tekst)} poza {mmss(limit[0])}–{mmss(limit[1])}")
     historia = sum(b - a for a, b, x in osi if x["hi"])
-    if historia > HISTORIA_MAX:
-        bledy.append(f"lata 1900–1926: {historia:.0f} s (maks. {HISTORIA_MAX:.0f} s)")
+    if historia > W.get("historia_max", HISTORIA_MAX):
+        bledy.append(f"lata 1900–1936: {historia:.0f} s (maks. {W.get('historia_max', HISTORIA_MAX):.0f} s)")
     bez = najdluzszy_ciag(osi, lambda x: not x["br"])
     if bez[0] > BEZ_BRASA_MAX:
         bledy.append(f"{bez[0]:.0f} s bez Brasa (do {bez[1]}; maks. {BEZ_BRASA_MAX:.0f} s)")
     if any(not x["op"] for x in uj):
         bledy.append("ujęcie bez opony w tle")
     opony = [a for a, _b, x in osi if re.search(r"\btires?\b", x["kw"])]
-    cisza_od = max(a for a in opony if a < start["pay_guma"])
+    wraca, odpowiedz = start[W.get("opona_wraca", "pay_guma")], start[W.get("odpowiedz", "pay_linijki")]
+    cisza_od = max(a for a in opony if a < wraca)
     if cisza_od > start[W["obietnica"]]:
         bledy.append("słowo „tire” pada między punktem obietnicy a payoffem")
     for x in uj:
-        if re.search(r"\bis losing\b|\bloses\b|\bschool|five hundred meals", x["kw"]):
+        if re.search(r"\bis losing\b|\bloses\b|\bschool|five hundred meals|let him go", x["kw"]):
             bledy.append(f"{x['k']}: zwrot wykluczony przez reżysera")
     if start[W["dowod"]] < start["pay_wskazowki"]:
         bledy.append("teza pada przed payoffem")
-    return dict(historia=historia, bez=bez[0], cisza=start["pay_guma"] - cisza_od, obietnica=start[W["obietnica"]], odpowiedz=start["pay_linijki"],
-                teza=start[W["dowod"]], bledy=bledy)
+    if "film" in W:
+        bledy += kontrola_finalna(kod, osi, T, start)
+    return dict(historia=historia, bez=bez[0], cisza=wraca - cisza_od, obietnica=start[W["obietnica"]], odpowiedz=odpowiedz,
+                teza=start[W["dowod"]], tekst=tekst, bledy=bledy)
+
+
+def czesci(kod):
+    """Początek każdej części na osi filmu: {nazwa: sekundy}."""
+    t, out = 0.0, {}
+    for _a, sc, _x, sec, _o in plaska(kod):
+        out.setdefault(sc, t)
+        t += sec
+    return out
+
+
+def kontrola_finalna(kod, osi, T, start):
+    """Wersja finalna: struktura 8:15, próg reklam i zdania podane przez reżysera słowo w słowo."""
+    W, bledy, kw = WARIANTY[kod], [], {x["k"]: x["kw"] for _a, _b, x in osi}
+    if not W["film"][0] <= T <= W["film"][1]:
+        bledy.append(f"film z pauzami {mmss(T)} poza {mmss(W['film'][0])}–{mmss(W['film'][1])}")
+    poczatki = czesci(kod)
+    for nazwa, plan in W["struktura"].items():
+        if abs(poczatki[nazwa] - plan) > STRUKTURA_TOLERANCJA:
+            bledy.append(f"część „{nazwa}” zaczyna się w {mmss(poczatki[nazwa])}, w strukturze {mmss(plan)}")
+    bledy += [f"{k}: brzmienie inne niż podał reżyser" for k, zdanie in ZDANIA_REZYSERA.items() if kw.get(k) != zdanie]
+    przerwa = start[W["midroll"]]
+    if not 240 <= przerwa <= 265:
+        bledy.append(f"punkt mid-roll w {mmss(przerwa)}, ma być ok. 4:15")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from kontrola_retencji import kontrola
+    bledy += [f"sam tekst, retencja: {b}" for b in kontrola(SimpleNamespace(**modul(kod, pauzy=False)))[1]]
+    return bledy
 
 
 def powtorzenia():
@@ -229,13 +276,19 @@ def mmss(t):
 def zapisz(kod):
     W, t, uj, prev = WARIANTY[kod], 0.0, [], None
     md = [f"# {W['tytul']}", "", W["podejscie"], ""]
+    if "film" in W:
+        md += [f"Sam tekst {mmss(os_czasu(kod, pauzy=False)[1])}, film z pauzami i końcówką bez lektora {mmss(os_czasu(kod)[1])}. Czasy przy "
+               "ujęciach to czasy filmu.", ""]
     for i, (akt, sc, x, sec, _o) in enumerate(plaska(kod), 1):
         if (akt, sc) != prev:
             md += [f"## {sc if akt == 0 else f'Akt {akt} · {sc}'} ({mmss(t)})", ""]
             prev = (akt, sc)
-        md += [f"**{i:02d} · {mmss(t)}** · {KADR[x['kadr']]} · {MIEJSCA[x['m']][0]} — {x['opis']} *Opona: {x['op']}.*", "",
-               f"> {x['kw']}", ""]
-        uj.append({"nr": i, "klucz": x["k"], "sekundy": sec, "opis": f"{x['opis']} Opona: {x['op']}.", "kwestia": x["kw"],
+        md += [f"**{i:02d} · {mmss(t)}** · {KADR[x['kadr']]} · {MIEJSCA[x['m']][0]} — {x['opis']} *Opona: {x['op']}.*", ""]
+        md += [f"> {x['kw']}", ""] if x["kw"] else []
+        oddech = f"{'Oddech +' if x['kw'] else 'Bez lektora '}{x['oddech'][0]:.1f} s: {x['oddech'][1]}.".replace(".", ",", 1) \
+            if "oddech" in x else ""
+        md += [f"*{oddech}*", ""] if oddech else []
+        uj.append({"nr": i, "klucz": x["k"], "sekundy": sec, "opis": f"{x['opis']} Opona: {x['op']}. {oddech}".strip(), "kwestia": x["kw"],
                    "kadr": KADR[x["kadr"]], "znacznik": f"AKT {akt} · {sc}" if akt else sc.upper(), "start": round(t, 2)})
         t += sec
     dane = {"film": FILM, "wariant": kod.upper(), "tytul": W["tytul"], "scenariusz": "\n".join(md), "ujecia": uj}
@@ -244,33 +297,60 @@ def zapisz(kod):
     (HERE / kod / "SCENARIUSZ.md").write_text("\n".join(md), encoding="utf-8")
 
 
+def opis_finalny(kod):
+    """Rozdział SZKICE.md o wersji finalnej: długości, oś reżysera, pauzy i zapas do progu reklam."""
+    W, lista, poczatki = WARIANTY[kod], plaska(kod), czesci(kod)
+    tekst, film = os_czasu(kod, pauzy=False)[1], os_czasu(kod)[1]
+    t, pauzy = 0.0, []
+    for _a, _sc, x, sec, _o in lista:
+        t += sec
+        if "oddech" in x:
+            pauzy.append(f"| {mmss(t - x['oddech'][0])} | {x['oddech'][0]:.1f} s".replace(".", ",") + f" | {x['oddech'][1]} |")
+    return ["## Wersja finalna", "", W["podejscie"], "",
+            f"**Sam tekst {mmss(tekst)}, z pauzami i końcówką bez lektora {mmss(film)}.** [Pełny scenariusz]({kod}/SCENARIUSZ.md).", "",
+            f"- Mocne: {W['mocne']}.", f"- Słabe: {W['slabe']}.", "",
+            "| Część | W strukturze reżysera | W szkicu |", "|---|---|---|", "| Hak | 0:00 | 0:00 |",
+            *[f"| {nazwa} | {mmss(plan)} | {mmss(poczatki[nazwa])} |" for nazwa, plan in W["struktura"].items()], "",
+            f"### Czy film na pewno przekroczy {mmss(PROG_REKLAM)}", "",
+            "Szkic liczy 2,64 słowa/s. Nagrania poprzednich filmów miały inne tempo: NVIDIA z przyspieszeniem 8 %, „Pierwszy cesarz” "
+            "z głosu autora. Dlatego tego lektora nie przyspieszamy, a długość sprawdzamy zaraz po nagraniu, przed rysowaniem ujęć.", "",
+            "| Tempo lektora | Sam tekst | Film | Zapas do 8:00 |", "|---|---|---|---|",
+            *[f"| {nazwa}: {tempo:.2f} słowa/s".replace(".", ",") + f" | {mmss(os_czasu(kod, False, tempo)[1])} | "
+              f"{mmss(os_czasu(kod, True, tempo)[1])} | {os_czasu(kod, True, tempo)[1] - PROG_REKLAM:+.0f} s |"
+              for nazwa, tempo in TEMPA_NAGRAN.items()], "",
+            f"### Pauzy i efekty ({film - tekst:.0f} s ponad tekst)", "", "| Od | Ile | Co słychać |", "|---|---|---|", *pauzy, ""]
+
+
 def main():
     wiersze, opisy, zle = [], [], False
     for kod, W in WARIANTY.items():
         zapisz(kod)
         s, r = kontrola_tempa(kod), kontrola_rezysera(kod)
         zle |= bool(s["bledy"] or r["bledy"])
-        wiersze.append(f"| [{W['tytul']}]({kod}/SCENARIUSZ.md) | {mmss(s['T'])} | {s['ujec']} | {s['sr']:.1f} s | {r['historia']:.0f} s | "
-                       f"{r['bez']:.0f} s | {mmss(r['obietnica'])} ({r['obietnica'] / s['T']:.0%}) | {mmss(r['odpowiedz'])} "
-                       f"({r['odpowiedz'] / s['T']:.0%}) | {s['gagi']} | {len(s['bledy']) + len(r['bledy'])} |")
-        opisy += [f"## {W['tytul']}", "", W["podejscie"], "", f"- Mocne: {W['mocne']}.", f"- Słabe: {W['slabe']}.", ""]
-        print(f"[{kod.upper()}] {mmss(s['T'])} | ujęć {s['ujec']} | śr. {s['sr']:.2f} s | słów {s['slow']} | Z+D {s['zd']:.0%} | plener "
-              f"{s['plener']:.0%} | dek. {s['dek']} | gagi {s['gagi']}, przerwa {s['gag_przerwa']:.0f} s | historia {r['historia']:.0f} s | bez "
-              f"Brasa {r['bez']:.0f} s | obietnica {r['obietnica'] / s['T']:.0%} | odpowiedź {r['odpowiedz'] / s['T']:.0%} | teza "
-              f"{r['teza'] / s['T']:.0%} | bez „tire” {r['cisza']:.0f} s")
+        wiersze.append(f"| [{W['tytul']}]({kod}/SCENARIUSZ.md) | {mmss(r['tekst'])} | {mmss(s['T'])} | {s['ujec']} | {s['sr']:.1f} s | "
+                       f"{r['historia']:.0f} s | {r['bez']:.0f} s | {mmss(r['obietnica'])} ({r['obietnica'] / s['T']:.0%}) | "
+                       f"{mmss(r['odpowiedz'])} ({r['odpowiedz'] / s['T']:.0%}) | {s['gagi']} | {len(s['bledy']) + len(r['bledy'])} |")
+        opisy += opis_finalny(kod) if "film" in W else [
+            f"## Niewybrany: {W['tytul']}", "", W["podejscie"], "", f"- Mocne: {W['mocne']}.", f"- Słabe: {W['slabe']}.", ""]
+        print(f"[{kod.upper()}] tekst {mmss(r['tekst'])}, film {mmss(s['T'])} | ujęć {s['ujec']} | śr. {s['sr']:.2f} s | słów {s['slow']} | "
+              f"Z+D {s['zd']:.0%} | plener {s['plener']:.0%} | dek. {s['dek']} | gagi {s['gagi']}, przerwa {s['gag_przerwa']:.0f} s | historia "
+              f"{r['historia']:.0f} s | bez Brasa {r['bez']:.1f} s | obietnica {r['obietnica'] / s['T']:.0%} | odpowiedź "
+              f"{r['odpowiedz'] / s['T']:.0%} | teza {r['teza'] / s['T']:.0%} | bez „tire” {r['cisza']:.0f} s")
         for b in s["bledy"] + r["bledy"]:
             print("  BŁĄD:", b)
+    for nazwa, tempo in TEMPA_NAGRAN.items():
+        film = os_czasu("a", True, tempo)[1]
+        print(f"  tempo {nazwa} {tempo:.2f} słowa/s → film {mmss(film)} ({film - PROG_REKLAM:+.0f} s do progu {mmss(PROG_REKLAM)})")
     trafy, ile = powtorzenia()
     print(f"powtórzenia z innych filmów ({ile} kwestii): {len(trafy)}")
     for tr in trafy:
         print("  ", *tr, sep=" | ")
     md = ["# Szkice ujęć: He Quit the Michelin Guide. It Put Him Back.", "",
-          "Trzy drogi od tego samego haka do tego samego payoffu. Hak (0:00–0:38) i payoff z oponami są zatwierdzone przez reżysera "
-          "22.12.2026, więc są wspólne; różni się wszystko pomiędzy.", "", f"Idea (pada dopiero w payoffie): **{IDEA_PL}**", "",
-          "| Szkic | Długość | Ujęć | Śr. ujęcie | Lata 1900–1926 | Najdłużej bez Brasa | Punkt obietnicy | Odpowiedź od | Gagi | "
-          "Błędy |", "|---|---|---|---|---|---|---|---|---|---|", *wiersze, "", *opisy,
-          "Zero błędów znaczy tyle, że szkic trzyma zasady pracowni i zmierzalne uwagi reżysera. Czy to dobry scenariusz, ocenia reżyser. "
-          "Czasy są policzone z tempa lektora; pauzy oddechowe i efekty mogą dodać 10–15 s, a tekstu nikt pod nie nie dopisuje.", ""]
+          "Reżyser 22.12.2026: „bierzemy Szkic A i robimy z niego wersję finalną pod próg mid-rolli na YouTube”. B i C zostają do wglądu.", "",
+          f"Idea (pada dopiero na końcu): **{IDEA_PL}**", "",
+          "| Szkic | Sam tekst | Film | Ujęć | Śr. ujęcie | Lata 1900–1936 | Najdłużej bez Brasa | Punkt obietnicy | Odpowiedź od | Gagi | "
+          "Błędy |", "|---|---|---|---|---|---|---|---|---|---|---|", *wiersze, "", *opisy,
+          "Zero błędów znaczy tyle, że szkic trzyma zasady pracowni i zmierzalne uwagi reżysera. Czy to dobry scenariusz, ocenia reżyser.", ""]
     (HERE / "SZKICE.md").write_text("\n".join(md), encoding="utf-8")
     sys.exit(1 if zle or trafy else 0)
 

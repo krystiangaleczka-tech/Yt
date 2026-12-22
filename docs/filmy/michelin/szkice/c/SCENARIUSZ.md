@@ -18,7 +18,7 @@ Po haku wsiadamy do auta z kimś, kogo Bras nigdy nie pozna: z inspektorem bez t
 
 **04 · 0:15** · plan średni · Płaskowyż Aubrac — Świt nad płaskowyżem: kucharz stoi przed domem bez nitek i pierwszy raz oddycha do końca; czapka sama się prostuje. *Opona: leży w trawie jako kwietnik.*
 
-> So they let him go.
+> So they let him out.
 
 **05 · 0:18** · zbliżenie · Kuchnia Brasa — Nocna kuchnia, zbliżenie: dwie gwiazdy spadają z sufitu na blat, brzęk; trzecia nitka zwisa pusta i kiwa się kucharzowi przed nosem. *Opona: wisi na haku między patelniami.*
 

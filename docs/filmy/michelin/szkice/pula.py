@@ -34,6 +34,10 @@ MIEJSCA = {
     "gablota": ("Archiwum", "gablota muzealna, zimne światło", False),
     "drukarnia": ("Drukarnia", "prasa i stosy książek, granat i papierowa biel", False),
     "garaz": ("Garaż", "warsztat około 1919 r., smar, bursztynowa lampa", False),
+    "wozownia": ("Garaż", "wozownia przy willi, 1900, kurz w słońcu", False),
+    "mapa1900": ("Góra i mapa", "ściana z mapą Francji, 1900, lampa naftowa", False),
+    "mapa_usa": ("Góra i mapa", "stół z mapą Ameryki, jasna sala konferencyjna", False),
+    "teksas": ("Miasto", "3 · bulwar z szyldami w złotej godzinie", True),
     "ulica26": ("Miasteczko", "rynek z bistrami, 1926, poranek", True),
     "bistro26": ("Miasteczko", "wnętrze bistra, 1926, kraciaste obrusy", False),
     "domki": ("Przedmieście", "rząd domków inspektora, wieczór, zraszacze", True),
@@ -63,7 +67,7 @@ u("hak_prosba", "talerz", "D", "naj", "But he's asking a tire company to take th
 u("hak_talerze", "sala_pelna", "PO", "pan", "Because any of today's five hundred plates could be the one its inspectors judge.",
   "Pełna sala: talerze suną po nitkach nad stolikami; na „inspectors” wszyscy goście naraz zasłaniają twarze kartami dań, a nad kartami "
   "zostają same oczy.", "oprawia lustro nad kominkiem", "dlatego", br=1, st=1, gag=1, ak=1)
-u("hak_wolny", "plat_swit", "PŚ", "stat", "So they let him go.",
+u("hak_wolny", "plat_swit", "PŚ", "stat", "So they let him out.",
   "Świt nad płaskowyżem: kucharz stoi przed domem bez nitek i pierwszy raz oddycha do końca; czapka sama się prostuje.",
   "leży w trawie jako kwietnik", "dlatego", br=1)
 u("hak_powrot", "kuchnia_noc", "Z", "szarp", "But a year later he's back in the book, with two stars he didn't want.",
