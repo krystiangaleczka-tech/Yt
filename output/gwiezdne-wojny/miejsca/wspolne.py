@@ -496,7 +496,8 @@ def blisko(cel, reka="przod"):
     """Cel dłoni przycięty do długości ręki: gest sięga w stronę rzeczy, a kończy się tam, gdzie kończy się ręka.
     Tylko do gestów i rzeczy, które kładzie się w dłoni (rysowanych od szk[...]["dlon"]), nie do chwytania stałych rzeczy."""
     def g(szk):
-        x, y = cel(szk) if callable(cel) else cel
+        q = cel(szk) if callable(cel) else cel
+        x, y = A.dlon_z_kata(szk, q, reka) if isinstance(q, (int, float)) else q  # liczba: kąt ręki (A.siega przed startem gestu)
         b = szk["bark_" + reka]
         d, L = math.hypot(x - b[0], y - b[1]), sum(szk["L"]) - 1.5
         k = min(1.0, L / max(d, 1e-6))

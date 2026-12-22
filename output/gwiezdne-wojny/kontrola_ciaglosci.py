@@ -98,6 +98,8 @@ def na_cieciu(i):
     uzyte = set()
     przed = {k_: v_ for k_, v_ in przed.items() if v_["na_scenie"]}
     for nm, o in przed.items():
+        if nm in wej and nm not in po:
+            continue  # wpisane w dane.py razem z powodem: na cięciu już jej nie ma
         if nm in po:
             c, m = po[nm], nm
         elif po_key.get(o["key"]):

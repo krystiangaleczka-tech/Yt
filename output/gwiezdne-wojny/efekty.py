@@ -67,6 +67,31 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "tło: wiatr w trawie": "wiatr w wysokiej trawie, daleki bęben (1, w pętli)",
     "tło: ulica studia": "upał, cykady, daleki samochód (1, w pętli)",
     "tło: gabinet": "wytłumiony gabinet, zegar stojący (1, w pętli)",
+    "plaster": "plaster rozwijany i przyklejany, ciche trzaśnięcie (1)",
+    "pilnik": "pilnik po grubej tekturze, trzy krótkie ruchy (2)",
+    "włącznik": "klik włącznika światła (1)",
+    "tektura: zderzenie": "trzy grube tektury zderzają się krawędziami (1)",
+    "koła: po szynie": "drewno sunie po szynie (1)",
+    "lód: szron": "szron rośnie, drobne trzaski (1)",
+    "lód: zamarza": "nagłe zamarznięcie, jeden głęboki trzask (1)",
+    "lód: rozbicie": "bryła lodu pęka od uderzenia, odłamki po drewnie (1)",
+    "tkanina: owija": "wełniany szalik owijany wokół czegoś twardego (3)",
+    "banknot": "jeden banknot szeleści i zostaje w dłoni (2)",
+    "brama: łańcuch": "blaszana brama podciągana na łańcuchu, szarpnięciami (1)",
+    "guma: klinuje się": "napompowana guma piszczy o metal (2)",
+    "drewno: wyrwanie": "futryna puszcza ze ściany, trzask i kurz (1)",
+    "pudło: trzęsie się": "tekturowe pudło pełne drobiazgów (1)",
+    "szkło: filtr": "metalowy pierścień ze szkłem upada na drewno (3)",
+    "flesz": "flesz starej lampy: krótki trzask żarówki (1)",
+    "flesz: ładowanie": "cichy, rosnący pisk kondensatora (1)",
+    "taczka": "metalowa taczka po trawie, brzęk zegarów (1, w pętli)",
+    "metal: rura": "rura wyciągnięta z blachy i rzucona na stertę złomu (2)",
+    "guma: siada": "opona siada z westchnieniem (1)",
+    "budzik": "dzwonek mechanicznego budzika, 1 s (1)",
+    "tło: hala biura": "biurowy korytarz, świetlówki (1, w pętli)",
+    "tło: parking w upale": "upał, cykady, daleka autostrada (1, w pętli)",
+    "tło: sklep w Londynie": "ciasny sklep, deszcz za szybą, zegar (1, w pętli)",
+    "tło: świt na lotnisku": "wiatr w trawie, daleki skowronek (1, w pętli)",
     "tło: marmurowy hol": "pusty hol z długim pogłosem (1, w pętli)",
 }
 
@@ -166,6 +191,62 @@ def z_prawa_zabawki(c, T):
             (c["wpada"], "kosz: wiklina", "kartka wpada do kosza"), (c["kapelusz"], "kapelusz: filc", "kapelusz nakrywa kosz"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 2")]
 
 
+def z_szkice_krew(c, T):
+    return [(0.0, "tło: noc w pokoju", "tło przez całe ujęcie"), (0.0, "kurtyna", "kurtyna się rozsuwa, akt 2"), (0.05, "ołówek", "skreśla pierwsze słowo"), (c["pisze"], "ołówek", "pisze następne"), (c["skresla2"], "ołówek", "skreśla i to"),
+            (c["plaster"], "plaster", "plaster na palcu")]
+
+
+def z_szkic_general(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(q, "maszyna: klawisz", f"HERO: GENERAL, litera {i + 1}") for i, q in enumerate(c["general"])] + [(q, "maszyna: klawisz", f"AGE 60, znak {i + 1}") for i, q in enumerate(c["wiek"])] + [
+        (c["broda"], "papier: przyklejenie", "siwa broda na karcie"), (c["garbi"], "papier: gruba karta", "karta się garbi"), (c["sapie"], "kurz: puf", "karta sapie")]
+
+
+def z_szkic_syn(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "ołówek", "czerwona kreska przez GENERAL"), (c["broda"], "papier: odklejanie", "broda schodzi z karty"), (c["artysta"], "maszyna: klawisz mocno", "ARTIST"), (c["beret"], "kapelusz: filc", "beret ląduje na karcie"),
+            (c["olowek"], "ołówek", "wielki ołówek sięga do karty"), (c["odpycha"], "papier: gruba karta", "karta odpycha ołówek")]
+
+
+def z_szkic_dziewczyna(c, T):
+    a, b = c["arkusze"]
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.05, "ołówek", "ołówek szuka miejsca"), (a, "papier: strona", "przelatuje pierwszy miesiąc 1975"), (b, "papier: strona", "przelatuje drugi miesiąc"),
+            (c["s"] - 0.34, "kamera: świst", "szybki najazd na HE"), (c["s"], "papier: przyklejenie", "S przed HE"), (c["kiwa"], "papier: gruba karta", "karta kiwa")]
+
+
+def z_d_trzy(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "koła: po szynie", "trzy okładki jadą po szynach"), (c["zderzenie"], "tektura: zderzenie", "zderzają się brzegami"), (c["odskok"], "papier: spada", "odskakują"),
+            (c["pilnik"], "pilnik", "Lucas podpiłowuje brzeg")]
+
+
+def z_fox_efekty(c, T):
+    return [(0.0, "tło: hala biura", "tło przez całe ujęcie"), (0.0, "ruch: kroki", "urzędnik pcha karton"), (c["wklada"], "metal: sprężynka", "lampka nie mieści się do kartonu"), (c["zjezdza"], "koła: po szynie", "stół zjeżdża za drzwi"),
+            (c["za_drzwi"], "drzwi: domknięcie", "drzwi za kartonem"), (c["gasi"], "włącznik", "gasi światło")]
+
+
+def z_ilm_magazyn(c, T):
+    return [(0.0, "tło: parking w upale", "tło przez całe ujęcie"), (0.0, "brama: łańcuch", "brama idzie w górę"), (c["wchodzi"] - 0.6, "ruch: kroki", "studentka i brodacz wchodzą"), (c["klinuje"], "guma: klinuje się", "basen klinuje się w bramie"),
+            (c["puszcza"], "drewno: wyrwanie", "wchodzi razem z futryną"), (c["puszcza"] + 0.05, "kurz: puf", "kurz spod futryny")]
+
+
+def z_fox_stop(c, T):
+    return [(0.0, "tło: gabinet", "tło przez całe ujęcie"), (0.0, "lód: szron", "szron biegnie po stole"), (c["zastyga"], "lód: szron", "zarząd zastyga, rosną sople"), (c["lod"], "lód: zamarza", "maszynopis w bryle lodu")] + [
+        (q, "tkanina: owija", f"szalik, zwój {i + 1}") for i, q in enumerate(c["szalik"])]
+
+
+def z_d_budzet(c, T):
+    return [(0.0, "tło: gabinet", "tło przez całe ujęcie"), (c["rozbija"], "lód: rozbicie", "pieczątka YES rozbija lód"), (c["rozbija"] + 0.01, "pieczątka", "YES na maszynopisie"), (c["rozbija"] + 0.8, "ruch: kroki", "Ladd wychodzi"), (c["kwota"] - 0.12, "kamera: świst", "szybki najazd na kwotę"),
+            (c["siada"], "banknot", "banknot siada na dłoni"), (c["odwraca"], "banknot", "Lucas sprawdza drugą stronę")]
+
+
+def z_d_lampa(c, T):
+    return [(0.0, "tło: sklep w Londynie", "tło przez całe ujęcie"), (0.0, "pudło: trzęsie się", "ktoś szuka w pudle")] + [(q + 0.75, "szkło: filtr", f"filtr {i + 1} spada") for i, q in enumerate(c["filtry"])] + [
+        (c["wynurza"], "kurz: puf", "Christian wynurza się z pudła"), (c["najazd"], "kamera: świst", "szybki najazd na uchwyt"), (c["najazd"] + 0.3, "flesz: ładowanie", "lampa się ładuje"), (c["blysk"], "flesz", "zwykły flesz")]
+
+
+def z_d_kokpit(c, T):
+    return [(0.0, "tło: świt na lotnisku", "tło przez całe ujęcie"), (0.0, "taczka", "taczka jedzie"), (c["rura"], "metal: rura", "rura wychodzi z silnika"), (c["wrzuca"], "metal: rura", "rura na stercie"), (c["siada"], "guma: siada", "taczka siada na kole"),
+            (c["stroz"], "ruch: kroki", "stróż wychodzi spod skrzydła"), (c["daje"], "metal: dźwięk na marmurze", "budzik na zegarach"), (c["dzwoni"], "budzik", "budzik dzwoni"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 3")]
+
+
 def zdarzenia(klucz):
     """[(sekunda od początku ujęcia, kategoria, opis)] — po czasie; sprawdza kategorie i zakres."""
     i = render.KOL.index(klucz)
@@ -192,7 +273,7 @@ def main():
             uzyte[kat] = uzyte.get(kat, 0) + 1
             md.append(f"| {q:.2f} | {kat} | {opis} |".replace(".", ",", 1))
         md.append("")
-    md += ["## Pliki potrzebne do prologu", "", "| dźwięk | czego szukać | użyć |", "|---|---|---|"] + [f"| {kat} | {KATEGORIE[kat]} | {n} |" for kat, n in sorted(uzyte.items())]
+    md += ["## Pliki potrzebne", "", "| dźwięk | czego szukać | użyć |", "|---|---|---|"] + [f"| {kat} | {KATEGORIE[kat]} | {n} |" for kat, n in sorted(uzyte.items())]
     RAPORT.write_text("\n".join(md) + "\n", encoding="utf-8")
     nieuzyte = set(KATEGORIE) - set(uzyte)
     print(f"ujęć {len(klucze) - len(brak)}, zdarzeń {sum(uzyte.values())}, kategorii {len(uzyte)}; bez listy: {brak or 'brak'}; kategorie bez użycia: {sorted(nieuzyte) or 'brak'}")

@@ -219,57 +219,224 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | 4,61 | kapelusz: filc | kapelusz nakrywa kosz |
 | 5,08 | kurtyna | kurtyna się domyka, naklejka 2 |
 
-## Pliki potrzebne do prologu
+## 16. szkice_krew (85.7 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: noc w pokoju | tło przez całe ujęcie |
+| 0,00 | kurtyna | kurtyna się rozsuwa, akt 2 |
+| 0,05 | ołówek | skreśla pierwsze słowo |
+| 2,97 | ołówek | pisze następne |
+| 3,80 | ołówek | skreśla i to |
+| 4,90 | plaster | plaster na palcu |
+
+## 17. szkic_general (92.8 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pusta scena | tło przez całe ujęcie |
+| 0,00 | maszyna: klawisz | HERO: GENERAL, litera 1 |
+| 0,09 | maszyna: klawisz | HERO: GENERAL, litera 2 |
+| 0,17 | maszyna: klawisz | HERO: GENERAL, litera 3 |
+| 0,26 | maszyna: klawisz | HERO: GENERAL, litera 4 |
+| 0,34 | maszyna: klawisz | HERO: GENERAL, litera 5 |
+| 0,43 | maszyna: klawisz | HERO: GENERAL, litera 6 |
+| 0,51 | maszyna: klawisz | HERO: GENERAL, litera 7 |
+| 0,72 | maszyna: klawisz | AGE 60, znak 1 |
+| 0,80 | maszyna: klawisz | AGE 60, znak 2 |
+| 0,89 | maszyna: klawisz | AGE 60, znak 3 |
+| 0,97 | maszyna: klawisz | AGE 60, znak 4 |
+| 1,06 | maszyna: klawisz | AGE 60, znak 5 |
+| 1,15 | maszyna: klawisz | AGE 60, znak 6 |
+| 1,64 | papier: przyklejenie | siwa broda na karcie |
+| 2,73 | papier: gruba karta | karta się garbi |
+| 3,15 | kurz: puf | karta sapie |
+
+## 18. szkic_syn (97.4 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pusta scena | tło przez całe ujęcie |
+| 0,00 | ołówek | czerwona kreska przez GENERAL |
+| 0,34 | papier: odklejanie | broda schodzi z karty |
+| 2,33 | maszyna: klawisz mocno | ARTIST |
+| 2,77 | kapelusz: filc | beret ląduje na karcie |
+| 3,32 | ołówek | wielki ołówek sięga do karty |
+| 3,97 | papier: gruba karta | karta odpycha ołówek |
+
+## 19. szkic_dziewczyna (102.8 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pusta scena | tło przez całe ujęcie |
+| 0,05 | ołówek | ołówek szuka miejsca |
+| 1,20 | papier: strona | przelatuje pierwszy miesiąc 1975 |
+| 1,64 | papier: strona | przelatuje drugi miesiąc |
+| 3,20 | kamera: świst | szybki najazd na HE |
+| 3,54 | papier: przyklejenie | S przed HE |
+| 4,24 | papier: gruba karta | karta kiwa |
+
+## 20. d_trzy (108.6 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pusta scena | tło przez całe ujęcie |
+| 0,00 | koła: po szynie | trzy okładki jadą po szynach |
+| 1,61 | tektura: zderzenie | zderzają się brzegami |
+| 1,71 | papier: spada | odskakują |
+| 3,01 | pilnik | Lucas podpiłowuje brzeg |
+
+## 21. fox_efekty (113.2 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: hala biura | tło przez całe ujęcie |
+| 0,00 | ruch: kroki | urzędnik pcha karton |
+| 1,05 | metal: sprężynka | lampka nie mieści się do kartonu |
+| 2,35 | koła: po szynie | stół zjeżdża za drzwi |
+| 2,90 | drzwi: domknięcie | drzwi za kartonem |
+| 3,92 | włącznik | gasi światło |
+
+## 22. ilm_magazyn (119.7 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: parking w upale | tło przez całe ujęcie |
+| 0,00 | brama: łańcuch | brama idzie w górę |
+| 1,80 | ruch: kroki | studentka i brodacz wchodzą |
+| 3,61 | guma: klinuje się | basen klinuje się w bramie |
+| 4,64 | drewno: wyrwanie | wchodzi razem z futryną |
+| 4,69 | kurz: puf | kurz spod futryny |
+
+## 23. fox_stop (125.5 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: gabinet | tło przez całe ujęcie |
+| 0,00 | lód: szron | szron biegnie po stole |
+| 0,89 | lód: szron | zarząd zastyga, rosną sople |
+| 1,97 | lód: zamarza | maszynopis w bryle lodu |
+| 2,39 | tkanina: owija | szalik, zwój 1 |
+| 2,71 | tkanina: owija | szalik, zwój 2 |
+| 3,03 | tkanina: owija | szalik, zwój 3 |
+
+## 24. d_budzet (129.7 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: gabinet | tło przez całe ujęcie |
+| 1,26 | lód: rozbicie | pieczątka YES rozbija lód |
+| 1,27 | pieczątka | YES na maszynopisie |
+| 2,06 | ruch: kroki | Ladd wychodzi |
+| 2,71 | kamera: świst | szybki najazd na kwotę |
+| 3,28 | banknot | banknot siada na dłoni |
+| 5,10 | banknot | Lucas sprawdza drugą stronę |
+
+## 25. d_lampa (136.2 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: sklep w Londynie | tło przez całe ujęcie |
+| 0,00 | pudło: trzęsie się | ktoś szuka w pudle |
+| 0,77 | szkło: filtr | filtr 1 spada |
+| 1,25 | szkło: filtr | filtr 2 spada |
+| 1,70 | szkło: filtr | filtr 3 spada |
+| 1,87 | kurz: puf | Christian wynurza się z pudła |
+| 2,15 | szkło: filtr | filtr 4 spada |
+| 3,75 | kamera: świst | szybki najazd na uchwyt |
+| 4,05 | flesz: ładowanie | lampa się ładuje |
+| 5,43 | flesz | zwykły flesz |
+
+## 26. d_kokpit (143.1 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: świt na lotnisku | tło przez całe ujęcie |
+| 0,00 | taczka | taczka jedzie |
+| 2,73 | metal: rura | rura wychodzi z silnika |
+| 3,35 | metal: rura | rura na stercie |
+| 3,45 | guma: siada | taczka siada na kole |
+| 3,92 | ruch: kroki | stróż wychodzi spod skrzydła |
+| 5,72 | metal: dźwięk na marmurze | budzik na zegarach |
+| 6,19 | budzik | budzik dzwoni |
+| 6,78 | kurtyna | kurtyna się domyka, naklejka 3 |
+
+## Pliki potrzebne
 
 | dźwięk | czego szukać | użyć |
 |---|---|---|
-| drzwi: domknięcie | ciężkie drzwi z litego drewna, głuche domknięcie w marmurowym holu (1) | 1 |
+| banknot | jeden banknot szeleści i zostaje w dłoni (2) | 2 |
+| brama: łańcuch | blaszana brama podciągana na łańcuchu, szarpnięciami (1) | 1 |
+| budzik | dzwonek mechanicznego budzika, 1 s (1) | 1 |
+| drewno: wyrwanie | futryna puszcza ze ściany, trzask i kurz (1) | 1 |
+| drzwi: domknięcie | ciężkie drzwi z litego drewna, głuche domknięcie w marmurowym holu (1) | 2 |
 | drzwi: trzask | ciężkie drzwi zatrzaskują się, długi pogłos holu (1) | 1 |
-| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 9 |
-| kapelusz: filc | filc kładziony na wiklinie, stłumione puknięcie (2) | 1 |
+| flesz | flesz starej lampy: krótki trzask żarówki (1) | 1 |
+| flesz: ładowanie | cichy, rosnący pisk kondensatora (1) | 1 |
+| guma: klinuje się | napompowana guma piszczy o metal (2) | 1 |
+| guma: siada | opona siada z westchnieniem (1) | 1 |
+| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 12 |
+| kapelusz: filc | filc kładziony na wiklinie, stłumione puknięcie (2) | 2 |
 | kosz: wiklina | coś lekkiego wpada do wiklinowego kosza (1) | 1 |
-| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 1 |
-| kurz: puf | miękkie sapnięcie kurzu (2) | 3 |
+| koła: po szynie | drewno sunie po szynie (1) | 2 |
+| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 3 |
+| kurz: puf | miękkie sapnięcie kurzu (2) | 6 |
+| lód: rozbicie | bryła lodu pęka od uderzenia, odłamki po drewnie (1) | 1 |
+| lód: szron | szron rośnie, drobne trzaski (1) | 2 |
+| lód: zamarza | nagłe zamarznięcie, jeden głęboki trzask (1) | 1 |
 | maszyna: kartka z wałka | szybkie wyrwanie kartki z wałka (1) | 1 |
-| maszyna: klawisz | uderzenie czcionki mechanicznej maszyny do pisania, suche, blisko (5) | 11 |
-| maszyna: klawisz mocno | to samo, uderzone z siłą, z dociskiem wałka (3) | 3 |
+| maszyna: klawisz | uderzenie czcionki mechanicznej maszyny do pisania, suche, blisko (5) | 24 |
+| maszyna: klawisz mocno | to samo, uderzone z siłą, z dociskiem wałka (3) | 4 |
 | maszyna: powrót wózka | dźwignia, terkot wózka i dzwonek (1) | 1 |
-| metal: dźwięk na marmurze | mała blaszka uderza o marmur i się toczy (1) | 1 |
+| metal: dźwięk na marmurze | mała blaszka uderza o marmur i się toczy (1) | 2 |
 | metal: gwóźdź | gwóźdź puszcza i dzwoni o marmur (1) | 2 |
+| metal: rura | rura wyciągnięta z blachy i rzucona na stertę złomu (2) | 2 |
 | metal: spinacz | spinacz biurowy zatrzaskuje się na pliku (1) | 1 |
-| metal: sprężynka | mała sprężynka odskakuje i drga (1) | 1 |
-| ołówek | szybkie rysowanie grubym ołówkiem (2) | 2 |
-| papier: gruba karta | otwarcie i zamknięcie twardej okładki (2) | 3 |
-| papier: odklejanie | taśma albo naklejka odrywana jednym ruchem (2) | 3 |
-| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 6 |
-| papier: spada | lekki szelest kartki na podłodze (2) | 4 |
-| papier: strona | przewrócenie pojedynczej strony, suche (4) | 23 |
+| metal: sprężynka | mała sprężynka odskakuje i drga (1) | 2 |
+| ołówek | szybkie rysowanie grubym ołówkiem (2) | 8 |
+| papier: gruba karta | otwarcie i zamknięcie twardej okładki (2) | 6 |
+| papier: odklejanie | taśma albo naklejka odrywana jednym ruchem (2) | 4 |
+| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 8 |
+| papier: spada | lekki szelest kartki na podłodze (2) | 5 |
+| papier: strona | przewrócenie pojedynczej strony, suche (4) | 25 |
 | papier: zwinięcie | gruby papier odskakuje i się zwija (2) | 4 |
-| pieczątka | drewniana pieczątka o papier na twardym blacie (4) | 7 |
+| pieczątka | drewniana pieczątka o papier na twardym blacie (4) | 8 |
 | pieczątka: filc | pieczątka trafia w filc zamiast w papier, głucho (1) | 1 |
 | pieczątka: wielka | ciężkie uderzenie drewna, niski dół, krótki pogłos hali (1) | 2 |
+| pilnik | pilnik po grubej tekturze, trzy krótkie ruchy (2) | 1 |
+| plaster | plaster rozwijany i przyklejany, ciche trzaśnięcie (1) | 1 |
 | porcelana: staje | krótki brzęk łyżeczki o spodek (1) | 2 |
 | porcelana: sunie | filiżanka na spodku jedzie po drewnie i brzęka (1) | 1 |
+| pudło: trzęsie się | tekturowe pudło pełne drobiazgów (1) | 1 |
 | rakieta: spalone | ciche skwierczenie osmalonych włosów (1) | 1 |
 | rakieta: syk | krótki syk zimnego ognia, papierowa rakieta na drucie (2) | 2 |
 | roleta | płócienna roleta okienka opada i stuka listwą (3) | 5 |
-| ruch: kroki | kroki w butach po scenicznych deskach (4) | 11 |
+| ruch: kroki | kroki w butach po scenicznych deskach (4) | 15 |
 | ruch: poślizg | zjazd po trawie i ziemi, zakończony głuchym upadkiem (2) | 1 |
 | ruch: skok | skok na poduszce, sprężyny i miękkie lądowanie (3) | 3 |
+| szkło: filtr | metalowy pierścień ze szkłem upada na drewno (3) | 4 |
 | tablica: kołysze się | karton stuka o drewno, coraz ciszej (1) | 1 |
 | tablica: upadek | duży karton uderza krawędzią, potem pada na płask na marmur (1) | 1 |
+| taczka | metalowa taczka po trawie, brzęk zegarów (1, w pętli) | 1 |
 | talerz | talerz podniesiony z obrusa i odstawiony, brzęk sztućców (2) | 1 |
+| tektura: zderzenie | trzy grube tektury zderzają się krawędziami (1) | 1 |
 | telewizor: przełączenie | klik gałki i skok głośności (1) | 1 |
 | telewizor: szum | szum pustego kanału lampowego telewizora (1, w pętli) | 1 |
+| tkanina: owija | wełniany szalik owijany wokół czegoś twardego (3) | 3 |
 | tkanina: szarpnięcie | jedno szarpnięcie obrusa, trzepot (2) | 1 |
-| tło: gabinet | wytłumiony gabinet, zegar stojący (1, w pętli) | 2 |
+| tło: gabinet | wytłumiony gabinet, zegar stojący (1, w pętli) | 4 |
+| tło: hala biura | biurowy korytarz, świetlówki (1, w pętli) | 1 |
 | tło: marmurowy hol | pusty hol z długim pogłosem (1, w pętli) | 2 |
-| tło: noc w pokoju | cichy pokój, zegar za ścianą, noc za oknem (1, w pętli) | 1 |
+| tło: noc w pokoju | cichy pokój, zegar za ścianą, noc za oknem (1, w pętli) | 2 |
+| tło: parking w upale | upał, cykady, daleka autostrada (1, w pętli) | 1 |
 | tło: pokój zimą | cichy pokój, wiatr za szybą (1, w pętli) | 1 |
 | tło: poranek w domu | dom w sobotni ranek, ptaki za oknem (1, w pętli) | 2 |
-| tło: pusta scena | powietrze pustej sali, bardzo cicho (1, w pętli) | 3 |
+| tło: pusta scena | powietrze pustej sali, bardzo cicho (1, w pętli) | 7 |
 | tło: restauracja | gwar, sztućce, daleki fortepian (1, w pętli) | 1 |
+| tło: sklep w Londynie | ciasny sklep, deszcz za szybą, zegar (1, w pętli) | 1 |
 | tło: ulica studia | upał, cykady, daleki samochód (1, w pętli) | 1 |
 | tło: urząd | hala z okienkami, daleki szmer (1, w pętli) | 1 |
 | tło: wiatr w trawie | wiatr w wysokiej trawie, daleki bęben (1, w pętli) | 1 |
+| tło: świt na lotnisku | wiatr w trawie, daleki skowronek (1, w pętli) | 1 |
 | worek | ciągnięty i puszczony płócienny worek, głuche klapnięcie (2) | 2 |
+| włącznik | klik włącznika światła (1) | 1 |

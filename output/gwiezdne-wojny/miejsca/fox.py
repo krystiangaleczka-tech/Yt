@@ -5,7 +5,7 @@ Warianty w jednym pliku: A — stół w poprzek, słońce przez zasłony, 1973 (
 E — narożnik stołu, różowy wieczór i konfetti (`fox_drugi`).
 """
 from wspolne import *  # noqa: F401,F403
-from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
+from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageChops, ImageDraw, math, np
 from brama import _reczna_pieczec, _skrypt
 
 MUSZT, ORZECH, KREM, LOD = (201, 152, 43), (90, 58, 34), (239, 224, 189), (169, 212, 230)
@@ -298,3 +298,429 @@ def s_prawa_zabawki(st, w, t, T):
     zaslona(st, t, T, 2)
     rampa(st)
     swiatlo(st, w, t, barwa=(1.05, 1.0, 0.9), dim=1.05)
+
+
+# ---------- wariant B: zmierzch, potem ciemność; karton EFFECTS wyjeżdża za drzwi (fox_efekty) ----------
+DRZ = (980, 232, 1150, 604)  # otwór drzwi w rogu gabinetu (sięga podłogi)
+
+
+@KL.klocek
+def _sciana_fb(w=2300, h=1000):
+    """Ta sama ściana o zmierzchu, z wyciętym otworem drzwi i futryną."""
+    im = _sciana_f(ton=0.86).copy()
+    x0, y0, x1, y1 = DRZ
+    KL._przyklej(im, KL.sklej(w, h, [(KL.R(x0 + 510 - 18, y0 + 300 - 18, x1 + 510 + 18, h), KL.sh(ORZECH, 1.6), GL2)], 1051), 0, 0)
+    return KL.wytnij(im, [(x0 + 510, y0 + 300, x1 + 510, h)])
+
+
+@KL.klocek
+def _korytarz_f(w=520, h=520, seed=1053):
+    """Jasny korytarz za drzwiami: kremowa ściana, lampka, dywan."""
+    return KL.sklej(w, h, [(KL.R(0, 0, w, h), (246, 222, 168), TLO), (KL.R(0, 300, w, 372), (198, 150, 96), GL), (KL.R(0, 372, w, h), (156, 70, 58), GL), (KL.R(w * 0.62 - 9, 116, w * 0.62 + 9, 170), (150, 106, 62), GL), (KL.P([(w * 0.62 - 22, 66), (w * 0.62 + 22, 66), (w * 0.62 + 36, 124), (w * 0.62 - 36, 124)]), (255, 246, 214), GL2)], seed)
+
+
+@KL.klocek
+def _skrzydlo(w=70, h=390, seed=1055):
+    """Skrzydło drzwi otwarte do gabinetu (w skrócie)."""
+    k = KL.sh(ORZECH, 1.3)
+    return KL.sklej(w, h, [(KL.P([(2, 8), (w - 2, 26), (w - 2, h - 34), (2, h - 4)]), k, dict(edge=2, shade=0.2)), (KL.P([(14, 50), (w - 12, 62), (w - 12, 170), (14, 166)]), KL.sh(k, 0.8), GL), (KL.P([(14, 200), (w - 12, 202), (w - 12, h - 74), (14, h - 56)]), KL.sh(k, 0.8), GL), (KL.E(w - 14, h * 0.5, 5, 7), (214, 170, 84), GL)], seed)
+
+
+@KL.klocek
+def karton_fx(w=210, h=170, seed=1057):
+    """Otwarty karton EFFECTS: klapy na boki, w środku wystają małe rekwizyty bez kształtów z filmu (rolka, szpulka, reflektorek)."""
+    k = (196, 154, 104)
+    parts = [(KL.R(w * 0.2, 6, w * 0.34, 60), (92, 100, 112), GL), (KL.E(w * 0.27, 14, 22, 12), (206, 208, 206), GL), (KL.E(w * 0.55, 34, 27, 27), (64, 62, 70), GL), (KL.E(w * 0.55, 34, 10, 10), (196, 190, 176), GL), (KL.R(w * 0.7, 18, w * 0.76, 60), (206, 92, 62), GL),
+             (KL.P([(8, 52), (30, 40), (w * 0.4, 52)]), KL.sh(k, 0.8), GL), (KL.P([(10, 50), (w - 10, 50), (w - 14, h - 3), (14, h - 3)]), k, dict(edge=2, shade=0.1)), (KL.P([(10, 50), (w - 10, 50), (w - 11, 62), (11, 62)]), KL.sh(k, 1.18), GL), (KL.P([(1, 60), (12, 49), (14, 92), (3, 98)]), KL.sh(k, 0.88), GL), (KL.P([(w - 1, 60), (w - 12, 49), (w - 14, 92), (w - 3, 98)]), KL.sh(k, 0.84), GL)]
+    im = KL.sklej(w, h, parts, seed)
+    KL.napis(ImageDraw.Draw(im), (w / 2, 116), "EFFECTS", 38, (64, 40, 28), waga=900)
+    return im
+
+
+def cz_fox_efekty():
+    wh, no = sl("fox_efekty", "whole"), sl("fox_efekty", "nobody")
+    return dict(pcha=0.0, wklada=1.05, zjezdza=wh, za_drzwi=wh + 0.55, gasi=no + 0.05)
+
+
+def s_fox_efekty(st, w, t, T):
+    """Karton EFFECTS jedzie po długim stole i spada za drzwi, specjalista idzie za nim z lampką i z przyzwyczajenia gasi światło."""
+    cz = cz_fox_efekty()
+    zj, za, ga = cz["zjezdza"], cz["za_drzwi"], cz["gasi"]
+    KON = 838  # koniec stołu
+    KXx = A.tor(t, (0.0, 420), (zj - 0.35, 742), (zj, KON - 40))
+    kadr(st, t, T, "PO", na=(560 + 200 * A.gladko(A.okno(t, 0.1, zj + 0.3)), 432), ruch_="stoi", pf=P_LALKI, seed=21, drift=0.5, mnoznik=1.30 + 0.05 * A.okno(t, zj, ga), wejscie=(-60, 0, 0.5))
+    u = uk(st, t)
+    x0, y0, x1, y1 = DRZ
+    with u.obiekt("korytarz", "dekoracja", rzad="korytarz", p=0.47):
+        st.put(KL.spr("korytarz", _korytarz_f(), rim=0, crop=False, pad=0), (x0 + x1) / 2, y1 + 46, 0.47, w=420, anchor=(0.5, 1.0), shadow=None)
+    tlo(st, _sciana_fb())
+    podloga(st, KL.podloga(2300, 200, "parkiet", (150, 104, 62)), y=POD_Y)
+    klad(st, "skrzydło drzwi", _skrzydlo(), x1 + 6, y1 + 22, P_SC + 0.012, h=398, rodzaj="dekoracja", anchor=(0.0, 1.0), blur=0)
+    for i, x in enumerate((60, 420, 800)):
+        klad(st, f"zasłona {i}", zaslona_m(), x, 606, P_SC + 0.02 + 0.001 * i, w=250, rodzaj="dekoracja", rot=0.25 * math.sin(t * 0.9 + i), blur=None, sx=1 if i % 2 else -1, cien=(8, 6, 12, 0.35))
+    im = _stol_koniec().transpose(Image.FLIP_LEFT_RIGHT)
+    with u.obiekt("stół", "mebel", rzad="lalki", p=P_BLAT):
+        st.put(KL.spr("stół prawy koniec", im, crop=False, pad=0), KON + 40, BLAT_Y0 - 2, P_BLAT, w=im.size[0], anchor=(1.0, 0.0), shadow=(6, 12, 14, 0.45), blur=0)
+    # karton: po blacie, przez próg do korytarza
+    if t < zj:
+        klad(st, "karton EFFECTS", karton_fx(), KXx, BLAT_Y1 - 14, P_BLAT + 0.0004, w=168, rot=1.2 * math.sin(t * 17), cien=(8, 5, 8, 0.45))
+        if 0.3 < t < zj - 0.3:
+            u.napis("karton EFFECTS", (0.12, 0.56, 0.88, 0.82), "EFFECTS")
+    else:
+        q = A.okno(t, zj, za)
+        x = KON - 40 + (1066 - KON + 40) * q
+        y = BLAT_Y1 - 14 - 56 * math.sin(math.pi * min(1, q * 1.15)) + 40 * q ** 2
+        pp = P_BLAT + 0.0004 if q < 0.62 else 0.476
+        klad(st, "karton EFFECTS", karton_fx(), x, y, pp, w=168 if q < 0.62 else 150, rot=26 * q if q < 1 else 6 * math.exp(-6 * (t - za)), cien=(8, 5, 8, 0.45), blur=0)
+        kurz(st, t, za, 1066, y1 + 14, 0.477, sila=0.8, ile=6, seed=4)
+    # urzędnik pcha karton, potem prostuje się, otrzepuje ręce i odchodzi w lewo
+    UX = min(KXx - 138, 640)
+    koniec = A.gladko(A.okno(t, zj - 0.05, zj + 0.35))
+    od = zj + 0.45
+    r = A.chod(t, (od, UX), (od + 1.15, 60)) if t > od else dict(x=UX, hop=0, lean=0)
+
+    def pcha(s):
+        a = (KXx - 78, BLAT_Y1 - 66)
+        b = s["punkt"](206, 330 + 14 * math.sin(t * 22))
+        return a[0] + (b[0] - a[0]) * koniec, a[1] + (b[1] - a[1]) * koniec
+    if r["x"] > 90:
+        u.lalka("urzędnik Foxa", "urzednik3", r["x"], 394, y=y_siedzi("urzednik3", 394, 606 - 14 * A.gladko(A.okno(t, od - 0.1, od + 0.2))), flip=1.0 if t < od else -1.0, siedzi=True, rece=RECE, hop=r["hop"], lean=7 * (1 - koniec) + r["lean"], przod=blisko(pcha), tyl=blisko(lambda s: (pcha(s)[0] - 8, pcha(s)[1] + 26), "tyl"),
+                mina=[(0, "neutral"), (zj + 0.1, "radosc")], wejscie=False, kiwa=4)
+    # specjalista: idzie za stołem obok kartonu, próbuje włożyć lampkę; w progu gasi światło i wychodzi na korytarz
+    prog = 1016
+    r = A.chod(t, (0.0, 520), (zj - 0.35, 842), (zj + 0.55, 960), (ga - 0.45, prog))
+    lx = r["x"] + 250 * A.gladko(A.okno(t, ga + 0.32, ga + 1.7))
+    gleb = A.okno(t, ga + 0.32, ga + 0.62)
+    wkl = A.puls(t, cz["wklada"], 0.25, 0.35, 0.3) + A.puls(t, 0.05, 0.2, 0.25, 0.3)
+    sieg = A.gladko(A.okno(t, ga - 0.32, ga - 0.02)) * (1 - A.gladko(A.okno(t, ga + 0.12, ga + 0.4)))
+    wyl = (x0 - 34, 420)
+    fl = 1.0 if t < ga - 0.42 or t > ga + 0.3 else -1.0
+    przy = t < zj  # przy kartonie patrzy na niego, potem w stronę drzwi
+
+    def przod(s):
+        a = s["punkt"](236, 300)
+        c = (KXx + 34, BLAT_Y1 - 128)
+        return a[0] + (c[0] - a[0]) * wkl, a[1] + (c[1] - a[1]) * wkl
+
+    def gasi(s):
+        a = A.dlon_z_kata(s, 12)
+        return a[0] + (wyl[0] - a[0]) * sieg, a[1] + (wyl[1] - a[1]) * sieg
+    if lx < 1250:
+        fl_ = -1.0 if przy else fl
+        S_ = u.lalka("specjalista od efektów", "efekciarz", lx, 392, y=STOPY - 20 - 20 * A.gladko(A.okno(t, zj, zj + 0.5)), flip=fl_, hop=r["hop"], lean=r["lean"], przod=blisko(przod) if t < ga - 0.42 else blisko(gasi) if fl < 0 else 12,
+                     tyl=lambda s: s["punkt"](170, 320), rece=RECE if przy else 0.0, mina=[(0, "strach"), (zj, "zdziwienie"), (zj + 0.6, "zmeczenie")], wejscie=False, kiwa=6 * wkl, rzad="lalki" if gleb <= 0 else ("lalki", "korytarz", A.gladko(gleb)), twarz_zakryta=t > ga)
+        hx, hy = S_["przod"]["dlon"] if t < ga - 0.42 else S_["punkt"](170, 318)
+        klad(st, "lampka specjalisty", KL.lampka(150, (196, 92, 62)), hx + 2, hy + 34, S_["p"] + (RECE if przy else 0) + 0.0008, h=92, rot=-10 + 22 * wkl, z=0.05)
+    klad(st, "wyłącznik", _wylacznik(), wyl[0], wyl[1], P_SC + 0.004, h=34, rodzaj="dekoracja", anchor=(0.5, 0.5), blur=0)
+    rampa(st)
+    if t < ga:
+        swiatlo(st, w, t, barwa=(1.02, 0.96, 0.92), dim=0.98)
+    else:
+        with u.obiekt("smuga z korytarza", "dekoracja", p=P.droga + 0.002):
+            st.put(KL.spr("smuga", _smuga(), rim=0, crop=False, pad=0), x1 + 2, y1 - 4, P.droga + 0.002, w=560, anchor=(1.0, 0.0), mode="add", alpha=0.6, shadow=None, blur=0)
+        swiatlo(st, w, t, barwa=(0.86, 0.88, 1.0), dim=0.92, reflektor=((x0 + x1) / 2 - 60, 500, P_SC, 330, 0.66))
+
+
+@KL.klocek
+def _smuga(w=560, h=150):
+    """Smuga światła z korytarza na podłodze: wąska przy progu, szeroka przy widzu."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).polygon([(w - 172, 0), (w - 4, 0), (w - 30, h), (20, h)], fill=(255, 220, 150, 235))
+    return im
+
+
+@KL.klocek
+def _wylacznik(w=30, h=44, seed=1059):
+    return KL.sklej(w, h, [(KL.R(1, 1, w - 1, h - 1), (232, 220, 190), GL2), (KL.R(w * 0.36, h * 0.28, w * 0.64, h * 0.72), (120, 92, 62), GL)], seed)
+
+
+# ---------- wariant C: stół w głąb, zarząd na końcu, lód (fox_stop, d_budzet) ----------
+ZX, ZY = 640, 618  # maszynopis: środek i dół, stoi na bliższym końcu stołu
+
+
+@KL.klocek
+def _stol_glab(w=1120, h=330, seed=1061):
+    """Stół widziany wzdłuż: wąski daleki koniec, szeroki bliski, jasny połysk pośrodku."""
+    im = KL.sklej(w, h, [(KL.P([(w * 0.30, 4), (w * 0.70, 4), (w - 6, h - 74), (6, h - 74)]), KL.sh(ORZECH, 1.35), dict(kind="gladki", contrast=1.1, edge=3)), (KL.R(4, h - 78, w - 4, h - 52), KL.sh(ORZECH, 1.7), GL2), (KL.R(20, h - 54, w - 20, h - 2), KL.sh(ORZECH, 0.8), GL)], seed)
+
+    def rys(d):
+        for i in range(15):
+            u = 0.32 + 0.36 * i / 14
+            d.line([(w * u, 8), (w * (0.5 + (u - 0.5) * 2.7), h - 82)], fill=KL.sh(ORZECH, 1.12) + (120,), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _szron(k=1.0, w=1120, h=330, seed=1063):
+    """Szron biegnie po blacie od maszynopisu (dół) do zarządu (góra): jasne igły i płatki. k — ile stołu już pokrył."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if k <= 0.01:
+        return im
+    r = np.random.default_rng(seed)
+    d = ImageDraw.Draw(im)
+    gr = (h - 80) * (1 - k)
+    for i in range(520):
+        v = r.uniform(0, 1)
+        y = 6 + (h - 86) * v
+        if y < gr + 16 * math.sin(i):
+            continue
+        pol = w * (0.20 + 0.29 * v)
+        x = w / 2 + r.uniform(-pol, pol)
+        s = r.uniform(5, 17) * (0.5 + 0.6 * v)
+        a0 = r.uniform(0, 3.14)
+        for j in range(3):
+            a = a0 + j * math.pi / 3
+            d.line([(x - s * math.cos(a), y - 0.5 * s * math.sin(a)), (x + s * math.cos(a), y + 0.5 * s * math.sin(a))], fill=(232, 246, 252, 235), width=2)
+    pod = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    y0 = max(6, gr)
+    p0 = w * (0.20 + 0.29 * (y0 - 6) / (h - 86))
+    brz = [(w / 2 - p0 + 2 * p0 * i / 24, y0 + (14 if i % 2 else -10) + r.uniform(-6, 6)) for i in range(25)]
+    ImageDraw.Draw(pod).polygon(brz + [(w - 14, h - 80), (14, h - 80)], fill=(186, 222, 238, 165))
+    pod.alpha_composite(im)
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).polygon([(w * 0.30, 5), (w * 0.70, 5), (w - 8, h - 76), (8, h - 76)], fill=255)
+    pod.putalpha(ImageChops.multiply(pod.getchannel("A"), m))
+    return pod
+
+
+@KL.klocek
+def _sople(w=1500, h=230, seed=1065, gestosc=34):
+    """Sople rosnące z sufitu (góra arkusza = sufit)."""
+    r = np.random.default_rng(seed)
+    parts = []
+    for i in range(gestosc):
+        x = w * (i + 0.5) / gestosc + r.uniform(-12, 12)
+        L, b = r.uniform(0.35, 1.0) * h, r.uniform(12, 24)
+        parts.append((KL.P([(x - b, 0), (x + b, 0), (x + 3, L * 0.6), (x, L), (x - 4, L * 0.55)]), KL.sh(LOD, r.uniform(0.92, 1.16)), dict(kind="gladki", edge=1, shade=0.2)))
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def _bryla(w=250, h=260, seed=1067, tyl=False):
+    """Bryła lodu: tylna ściana albo półprzezroczysty przód z refleksami."""
+    im = KL.sklej(w, h, [(KL.P([(14, 26), (w * 0.3, 6), (w - 22, 12), (w - 5, 44), (w - 10, h - 8), (w * 0.6, h - 3), (10, h - 10), (4, h * 0.5)]), LOD if tyl else (206, 234, 246), dict(kind="gladki", edge=3, contrast=0.8))], seed)
+    if tyl:
+        return im
+    a = im.getchannel("A").point(lambda q: int(q * 0.46))
+    im.putalpha(a)
+    return KL.warstwa(im, lambda d: (d.line([(30, 40), (22, h - 40)], fill=(255, 255, 255, 230), width=7), d.line([(48, 34), (44, h * 0.42)], fill=(255, 255, 255, 190), width=4), d.line([(w - 36, 60), (w - 30, h - 34)], fill=(140, 190, 214, 210), width=5),
+                                     d.polygon([(14, 26), (w * 0.3, 6), (w - 22, 12), (w - 5, 44), (w * 0.7, 50), (20, 52)], fill=(240, 250, 254, 150)), d.line([(20, 52), (w * 0.7, 50), (w - 5, 44)], fill=(255, 255, 255, 230), width=3),
+                                     d.line([(w * 0.62, h * 0.55), (w * 0.72, h * 0.68), (w * 0.66, h * 0.8)], fill=(255, 255, 255, 170), width=3)))
+
+
+@KL.klocek
+def _szalik(w=280, h=66, seed=1069):
+    """Wełniany szalik w pasy (pas owijający bryłę)."""
+    a, b = (190, 62, 56), (240, 220, 180)
+    parts = [(KL.P([(2, 8), (w * 0.5, 14), (w - 2, 6), (w - 3, h - 12), (w * 0.5, h - 3), (3, h - 9)]), a, dict(edge=2, rough=1.6))]
+    parts += [(KL.P([(x, 11), (x + 20, 12), (x + 20, h - 9), (x, h - 9)]), b, dict(kind="papier" if False else "gladki", cien=0)) for x in range(26, w - 24, 46)]
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def _szalik_kon(w=54, h=130, seed=1071):
+    a, b = (190, 62, 56), (240, 220, 180)
+    parts = [(KL.P([(4, 2), (w - 4, 2), (w - 2, h - 20), (2, h - 18)]), a, dict(edge=2))] + [(KL.R(5, y, w - 5, y + 14), b, dict(kind="gladki", cien=0)) for y in (26, 66)] + [(KL.L([(8 + i * 9, h - 22), (7 + i * 9, h - 3)], 3), b, dict(kind="gladki", cien=0)) for i in range(5)]
+    return KL.sklej(w, h, parts, seed)
+
+
+def scena_c(st, t, szron=0.0, sople=0.0, zarzad=True, zamarz=False, miny="neutral", ruchy=None):
+    """Gabinet wzdłuż stołu: na dalekim końcu troje z zarządu, z przodu maszynopis. szron, sople — 0..1."""
+    u = uk(st, t)
+    tlo(st, _sciana_f(ton=1.0 - 0.10 * szron))
+    podloga(st, KL.podloga(2300, 200, "parkiet", (150, 104, 62)), y=POD_Y)
+    for i, x in enumerate((20, 300, 980, 1260)):
+        klad(st, f"zasłona {i}", zaslona_m(), x, 606, P_SC + 0.02 + 0.001 * i, w=250, rodzaj="dekoracja", rot=0.25 * math.sin(t * 0.9 + i) * (1 - szron), blur=None, sx=1 if i % 2 else -1, cien=(8, 6, 12, 0.35))
+    ts = 0.0 if zamarz else t
+    PZ = RZEDY["przy_scianie"]
+    for i, (kl, x) in enumerate((("zarzad1", 545), ("zarzad2", 665), ("zarzad3", 785))):
+        rr = (ruchy or {}).get(i, {})
+        klad(st, f"fotel zarządu {i}", _fotel_f(), x, 526, PZ - 0.004, w=134, rodzaj="mebel", rzad="przy_scianie", blur=0)
+        if zarzad:
+            u.lalka(f"zarząd {i + 1}", kl, x, 290, y=y_siedzi(kl, 290, 486), flip=(1.0, 1.0, -1.0)[i], siedzi=True, rzad="przy_scianie", mina=miny if isinstance(miny, str) else miny[i], zywa=not zamarz, mrugaj=not zamarz, wejscie=False, blur=0,
+                    **{"przod": 20, "tyl": 10, **rr}, tint=(1 - 0.24 * szron * zamarz, 1 - 0.06 * szron * zamarz, 1.0 + 0.06 * szron * zamarz))
+    with u.obiekt("stół w głąb", "mebel", rzad="lalki", p=P_BLAT):
+        st.put(KL.spr("stół w głąb", _stol_glab(), crop=False, pad=0), CX, 446, P_BLAT, w=1120, anchor=(0.5, 0.0), shadow=(6, 12, 14, 0.45), blur=0)
+    if szron > 0.01:
+        klad(st, "szron", _szron(round(szron * 16) / 16), CX, 446, P_BLAT + 0.0001, w=1120, rodzaj="dekoracja", anchor=(0.5, 0.0), cien=None, rim=0)
+    if sople > 0.01:
+        klad(st, "sople", _sople(), CX, 96, P_LALKI - 0.02, w=1500, rodzaj="dekoracja", anchor=(0.5, 0.0), sy=max(0.03, sople), cien=(6, 10, 10, 0.3))
+        klad(st, "sople bliżej", _sople(seed=1066, gestosc=22), CX + 30, 60, P_LALKI + 0.02, w=1700, rodzaj="dekoracja", anchor=(0.5, 0.0), sy=max(0.03, 0.8 * sople), cien=None, blur=None)
+
+
+def _lod(st, t, k, szalik=0.0, drzy=0.0, peka=0):
+    """Maszynopis w bryle lodu (k — ile bryły narosło), owinięty szalikiem (0..3 zwoje)."""
+    x = ZX + drzy
+    klad(st, "maszynopis", maszynopis(200, 240, "THE STAR WARS" if False else "", 5, seed=1073), x, ZY - 8, P_BLAT + 0.0004, h=176, rodzaj="rzecz", cien=(6, 6, 8, 0.4))
+    if k > 0.02:
+        klad(st, "bryła (tył)", _bryla(tyl=True), x, ZY + 4, P_BLAT + 0.0003, h=226 * k, rodzaj="rzecz", cien=(12, 10, 12, 0.4))
+        klad(st, "bryła lodu", _bryla(), x, ZY + 4, P_BLAT + 0.0006, h=226 * k, rodzaj="rzecz", cien=None)
+    for i, y in enumerate((72, 116, 160)):
+        q = max(0.0, min(1.0, szalik - i))
+        if q > 0:
+            klad(st, f"szalik {i}", _szalik(seed=1069 + i), x + 118, ZY - y + 26, P_BLAT + 0.0008 + 0.0001 * i, w=236, anchor=(1.0, 0.5), sx=q, rot=(-4, 5, -3)[i], cien=(3, 5, 5, 0.4))
+    if szalik >= 3:
+        klad(st, "koniec szalika", _szalik_kon(), x + 58, ZY - 136, P_BLAT + 0.0012, w=44, anchor=(0.5, 0.0), rot=5 * math.sin(t * 4) - 6, cien=(3, 5, 5, 0.4))
+
+
+def cz_fox_stop():
+    ne, fr = sl("fox_stop", "nervous"), sl("fox_stop", "froze")
+    return dict(szron=0.0, zastyga=ne + 0.05, lod=fr, szalik=[fr + 0.42, fr + 0.74, fr + 1.06])
+
+
+def s_fox_stop(st, w, t, T):
+    """Szron biegnie po stole do zarządu, zarząd zastyga w pół gestu, z sufitu rosną sople, maszynopis zamarza; sekretarka owija go szalikiem."""
+    cz = cz_fox_stop()
+    zs, lo, sz = cz["zastyga"], cz["lod"], cz["szalik"]
+    kadr(st, t, T, "PO", na=(640, 414), ruch_="stoi", pf=P_LALKI, seed=22, drift=0.4, mnoznik=1.42 - 0.10 * A.gladko(A.okno(t, 0.0, T)), wejscie=(0, 40, 0.45), wstrzas=[(lo, 6)])
+    u = uk(st, t)
+    kk = A.okno(t, -0.25, zs)
+    tz = min(t, zs)  # gesty liczone do chwili zamarznięcia
+    ruchy = {0: dict(przod=lambda s: s["punkt"](250, 180 + 26 * math.sin(tz * 9)), tyl=20), 1: dict(przod=60 + 30 * math.sin(tz * 7), tyl=40 - 20 * math.sin(tz * 7)), 2: dict(przod=lambda s: s["punkt"](246, 210 + 20 * math.cos(tz * 8)), tyl=12)}
+    scena_c(st, t, szron=min(1.0, kk), sople=A.gladko(A.okno(t, zs - 0.05, zs + 0.9)), zamarz=t >= zs, miny=("strach", "zdziwienie", "strach"), ruchy=ruchy)
+    kl = A.ruch(A.okno(t, lo - 0.10, lo + 0.14), 0.0, 0.08)
+    ile = sum(A.gladko(A.okno(t, q, q + 0.26)) for q in sz)
+    _lod(st, t, kl, szalik=ile, drzy=2.4 * math.sin(t * 60) * (t < lo) * A.okno(t, zs, lo))
+    kreski(st, t, lo + 0.02, ZX, ZY - 110, P_LALKI + 0.004, r=150, ile=12, trwa=0.2)
+    # sekretarka z szalikiem
+    r = A.chod(t, (lo - 0.95, 1230), (sz[0] - 0.05, 846))
+    if t > lo - 0.95:
+        faza = ile % 1.0
+        kr = math.sin(math.pi * faza)
+
+        def przod(s):
+            a = s["punkt"](236, 280)
+            c = (ZX + 112 - 76 * kr, ZY - 98 - 40 * math.floor(min(2.0, ile)) * 0.9)
+            k = A.gladko(A.okno(t, sz[0] - 0.3, sz[0]))
+            return a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k
+        S = u.lalka("sekretarka", "sekretarka", r["x"], 372, y=STOPY, flip=-1.0, hop=r["hop"], lean=r["lean"] + 5 * kr, przod=blisko(przod), tyl=blisko(lambda s: s["punkt"](226, 320), "tyl"), mina=[(0, "strach"), (sz[0], "neutral"), (sz[2] + 0.2, "radosc")], wejscie=False, kiwa=5, rece=RECE)
+        if ile < 3:
+            hx, hy = S["przod"]["dlon"]
+            klad(st, "szalik w rękach", _szalik_kon(), hx + 2, hy - 6, S["p"] + RECE + 0.0004, w=40, anchor=(0.5, 0.0), rot=10 * math.sin(t * 10), z=0.05, cien=(3, 5, 5, 0.4))
+    for i in range(12):  # drobny śnieg z sufitu
+        q = (t * 0.42 + i * 0.137) % 1.0
+        if t > zs:
+            klad(st, f"płatek {i}", _platek(i % 3), 330 + 58 * i + 18 * math.sin(t * 2 + i), 130 + 520 * q, RZEDY["przy_scianie"] - 0.008, w=12, rodzaj="dekoracja", anchor=(0.5, 0.5), rot=90 * q, cien=None, alpha=min(1, 2 * (t - zs)))
+    podpis(st, t, "OCTOBER 1975", 352, 238, t0=-0.1, trwanie=2.6)
+    rampa(st)
+    k = A.okno(t, 0, zs + 0.3)
+    swiatlo(st, w, t, barwa=(1.02 - 0.16 * k, 1.0 - 0.02 * k, 0.96 + 0.12 * k), dim=1.03)
+
+
+@KL.klocek
+def _platek(i=0, w=22):
+    im = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for j in range(3):
+        a = j * math.pi / 3 + 0.3 * i
+        d.line([(w / 2 - 9 * math.cos(a), w / 2 - 9 * math.sin(a)), (w / 2 + 9 * math.cos(a), w / 2 + 9 * math.sin(a))], fill=(240, 250, 255, 245), width=3)
+    return im
+
+
+@KL.klocek
+def _odlamek(i=0, w=74, seed=1075):
+    r = np.random.default_rng(seed + i)
+    pk = [(w / 2 + w * r.uniform(0.28, 0.48) * math.cos(a), w / 2 + w * r.uniform(0.28, 0.48) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 5 + i % 2, endpoint=False)]
+    im = KL.sklej(w, w, [(KL.P(pk), KL.sh(LOD, 1.0 + 0.1 * (i % 3)), dict(kind="gladki", edge=2, shade=0.25))], seed + i)
+    return KL.warstwa(im, lambda d: d.line([pk[0], ((pk[0][0] + pk[2][0]) / 2, (pk[0][1] + pk[2][1]) / 2)], fill=(255, 255, 255, 220), width=3))
+
+
+def cz_d_budzet():
+    ga, ei = sl("d_budzet", "gave"), sl("d_budzet", "eight")
+    return dict(zamach=0.0, rozbija=ga + 0.04, wznosi=ga + 0.5, siada=ei + 0.55, kwota=ei + 0.1, odwraca=koniec_kw("d_budzet") + 0.1)
+
+
+def s_d_budzet(st, w, t, T):
+    """Pieczątka YES Ladda rozbija lód; z odłamków unosi się jeden banknot i siada Lucasowi na dłoni, a on sprawdza, czy z drugiej strony nie ma drugiego."""
+    cz = cz_d_budzet()
+    ro, wz, si, kw, od = cz["rozbija"], cz["wznosi"], cz["siada"], cz["kwota"], cz["odwraca"]
+    kadr(st, t, T, "PO", na=(640 + 60 * A.gladko(A.okno(t, wz, si)), 446 - 10 * A.okno(t, wz, si)), ruch_="stoi", pf=P_LALKI, seed=23, drift=0.4, mnoznik=1.62 + 0.10 * A.okno(t, 0, ro), wejscie=(-30, -20, 0.4), wstrzas=[(ro, 14)])
+    najazd(st, t, kw - 0.12, (800, 446), P_LALKI, m=1.84, dl=0.3)
+    u = uk(st, t)
+    tak = t >= ro
+    od_ = A.gladko(A.okno(t, ro, ro + 0.6))
+    ruchy = {i: dict(przod=lambda s: s["punkt"](240, 190), tyl=16) for i in range(3)} if not tak else {i: dict(przod=30 + 10 * i + 20 * math.sin(t * 8 + i) * (t < ro + 1.2), tyl=10) for i in range(3)}
+    scena_c(st, t, szron=1.0 - 0.75 * od_, sople=1 - 0.6 * od_, zamarz=not tak, miny=("strach", "zdziwienie", "strach") if not tak else ("zmeczenie", "neutral", "zmeczenie"), ruchy=ruchy)
+    # maszynopis w lodzie, potem z odciskiem YES
+    if not tak:
+        _lod(st, t, 1.0, szalik=3)
+    else:
+        klad(st, "maszynopis", _maszynopis_tak(), ZX, ZY - 8, P_BLAT + 0.0004, h=176, cien=(6, 6, 8, 0.4), rot=5 * math.exp(-5 * (t - ro)) * math.sin((t - ro) * 26))
+        if t > ro + 0.8:
+            u.napis("maszynopis", (0.12, 0.30, 0.88, 0.62), "YES")
+        r = np.random.default_rng(11)
+        for i in range(16):  # odłamki
+            vx, vy, g = r.uniform(-520, 520), r.uniform(-330, -120), 1700
+            dt = t - ro
+            x, y = ZX + r.uniform(-80, 80) + vx * dt, ZY - r.uniform(30, 160) + vy * dt + g * dt * dt / 2
+            dno = ZY + 2 + 20 * r.random()
+            wys = y < dno
+            if not wys:
+                # czas lądowania
+                y0 = ZY - 110
+                dl = (-vy + math.sqrt(vy * vy + 2 * g * max(1, dno - y0))) / g
+                x, y = ZX + vx * min(dt, dl), dno
+            if 200 < x < 1080:
+                klad(st, f"odłamek {i}", _odlamek(i % 6), x, y, P_BLAT + 0.0016 + 0.00005 * i, w=20 + 24 * r.random(), anchor=(0.5, 0.8), rot=(300 * dt * (1 if vx > 0 else -1)) if wys else 40 * i, cien=(4, 6, 6, 0.4))
+        q = A.okno(t, ro, ro + 0.5)
+        if q < 1:
+            klad(st, "zrzucony szalik", _szalik(), ZX - 120 * q, ZY - 96 - 60 * math.sin(math.pi * q) + 190 * q ** 2, P_BLAT + 0.0018, w=236, anchor=(0.5, 0.5), rot=-60 * q, cien=(3, 5, 5, 0.4))
+        kreski(st, t, ro, ZX, ZY - 100, P_LALKI + 0.006, r=170, ile=16, trwa=0.24)
+    # Ladd z lewej: zamach i uderzenie
+    H_ = 396
+    zam = A.gladko(A.okno(t, -0.2, ro - 0.16))
+    ud = A.okno(t, ro - 0.14, ro) ** 1.8
+    wr = A.gladko(A.okno(t, ro + 0.22, ro + 0.6))
+    wy = ro + 0.75
+
+    def l_przod(s):
+        a, b = s["punkt"](262, 230), (468, 336)
+        c = (ZX - 84, ZY - 158)
+        x, y = a[0] + (b[0] - a[0]) * zam, a[1] + (b[1] - a[1]) * zam
+        x, y = x + (c[0] - x) * ud, y + (c[1] - y) * ud
+        e = s["punkt"](238, 330)
+        return x + (e[0] - x) * wr, y + (e[1] - y) * wr
+    wyj = A.chod(t, (wy, 400), (wy + 1.0, 90))  # po stemplu wychodzi w lewo
+    R = u.lalka("Ladd", "ladd", wyj["x"] + 34 * ud * (1 - wr), H_, y=STOPY + 26, flip=1.0 if t < wy - 0.1 else -1.0, hop=wyj["hop"], lean=-6 * zam * (1 - ud) + 16 * ud * (1 - wr) + wyj["lean"], przod=blisko(l_przod), tyl=blisko(lambda s: (350, 540) if t < wy - 0.1 else s["punkt"](190, 330), "tyl"), mina=[(0, "zlosc"), (ro + 0.1, "radosc")], wejscie=False, kiwa=4, rece=RECE + 0.001)
+    hx, hy = R["przod"]["dlon"]
+    klad(st, "pieczątka YES", _reczna_pieczec(kol=(38, 122, 74)), hx + 4, hy + 44, R["p"] + RECE + 0.0016, w=72, rot=-34 * zam * (1 - ud), z=0.06, cien=(4, 8, 6, 0.4))
+    # Lucas z prawej: patrzy, banknot siada mu na dłoni, odwraca go
+    lap = A.gladko(A.okno(t, wz + 0.2, si - 0.2))
+    DX_, DY_ = 782, 478
+    obrot = A.okno(t, od, od + 0.34)
+    zajrz = A.gladko(A.okno(t, od - 0.2, od)) * (1 - A.gladko(A.okno(t, od + 0.75, od + 1.0)))
+    L = u.lalka("Lucas", "lucas75", 878, 392, y=STOPY + 22, flip=-1.0, lean=3 * lap, przod=blisko(A.siega((DX_, DY_), t, wz + 0.2, si - 0.2, kat0=38)), tyl=blisko(lambda s: (868 + (DX_ + 34 - 868) * zajrz, 540 + (DY_ - 18 - 540) * zajrz), "tyl"), rece=RECE,
+                mina=[(0, "strach"), (ro, "zdziwienie"), (ro + 0.4, "radosc"), (si + 0.05, "zdziwienie"), (od + 0.45, "zmeczenie")], wejscie=False, kiwa=5 + 11 * zajrz)
+    hx, hy = L["przod"]["dlon"]
+    if t > wz:
+        q = A.okno(t, wz, si)
+        bx = ZX + 20 + (hx - 4 - ZX - 20) * A.gladko(q) + 44 * math.sin(q * 9) * (1 - q)
+        by = ZY - 90 + (hy - 6 - ZY + 90) * q - 34 * math.sin(math.pi * q ** 0.8)
+        sx = math.cos(math.pi * obrot)
+        klad(st, "banknot", banknot(tyl=sx < 0), bx, by - 14 * math.sin(math.pi * obrot), L["p"] + RECE + 0.0012, w=112, anchor=(0.5, 0.62), rot=(24 * math.sin(q * 11) * (1 - q) if q < 1 else 0) - 4, sx=max(0.05, abs(sx)), z=0.07, cien=(4, 7, 7, 0.4))
+    if t > kw - 0.2:
+        q = A.ruch(A.okno(t, kw - 0.2, kw + 0.15), 0.0, 0.06)
+        ex = A.gladko(A.okno(t, od - 0.3, od))
+        klad(st, "kwota", _kwota(), 1032, 300 - 190 * (1 - q) - 220 * ex, P_LALKI + 0.008, w=146, rodzaj="rzecz", anchor=(0.5, 0.0), rot=-2 + 1.2 * math.sin(t * 2.6), cien=(5, 8, 8, 0.4))
+        if kw + 0.35 < t < od - 0.35:
+            u.napis("kwota", (0.06, 0.14, 0.94, 0.86), "$8.5 MILLION")
+    rampa(st)
+    swiatlo(st, w, t, barwa=(0.88 + 0.14 * od_, 0.99, 1.07 - 0.11 * od_), dim=1.03)
+
+
+@KL.klocek
+def _kwota():
+    """Kartonik z kwotą w dwóch wierszach: $8.5 / MILLION."""
+    im = tabliczka("", 300, 176)
+    d = ImageDraw.Draw(im)
+    KL.napis(d, (150, 66), "$8.5", 92, (44, 34, 36), waga=800)
+    KL.napis(d, (150, 136), "MILLION", 50, (44, 34, 36), waga=800)
+    return im
+
+
+@KL.klocek
+def _maszynopis_tak():
+    im = maszynopis(200, 240, "", 5, seed=1073).copy()
+    o = odcisk("YES", w=150, kol=(38, 122, 74), seed=11, tlo=True).rotate(7, resample=Image.BICUBIC, expand=True)
+    im.alpha_composite(o, (int(100 - o.size[0] / 2), int(110 - o.size[1] / 2)))
+    return im

@@ -233,9 +233,13 @@ PRZEMIANY = {}            # klucz → [(wycinek przed, wycinek po)] — dopisywa
 WEJSCIA_W_UJECIU = {      # klucz → postacie, które wchodzą albo wychodzą w trakcie ujęcia i jak
     "forteca": ("pierwszy chłop", "drugi chłop"),        # zjeżdżają ze zbocza za wysoką trawę
     "studia_nie": ("urzędnik 1", "urzędnik 2", "urzędnik 3"),  # wstają zza parapetu okienka i siadają z powrotem
+    "d_trzy": ("Lucas",),                                # wychodzi zza trzeciej okładki w szparę między okładkami
+    "ilm_magazyn": ("studentka", "brodacz", "człowiek z basenem"),  # wchodzą z parkingu i znikają w głębi hali
+    "d_kokpit": ("stróż",),                              # wychyla się spod skrzydła
 }
-WEJSCIA_NA_CIECIU = {     # klucz → postacie obecne od cięcia mimo „ciągu”
+WEJSCIA_NA_CIECIU = {     # klucz → postacie, które mimo „ciągu” pojawiają się albo znikają na cięciu
     "prawa_zabawki": ("urzędnik Foxa",),                 # Ladd wychodzi w prawo, jego miejsce zajmuje urzędnik
+    "d_budzet": ("Ladd", "Lucas", "sekretarka"),         # inny dzień: przyszli Ladd i Lucas, sekretarki już nie ma, zarząd dalej zamarznięty
 }
 
 

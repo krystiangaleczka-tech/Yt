@@ -4,7 +4,7 @@ Warianty w jednym pliku: A — krzesło agenta z przodu, zima 1973 (`d_agent`), 
 (`szkice_krew`), C — to samo okno w nocy, deszcz i jedna lampa, 1978 (`lucas_sam`, akt 4).
 """
 from wspolne import *  # noqa: F401,F403
-from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
+from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
 
 POPIEL, LINIE, DZINS, PLASTER = (141, 144, 150), (236, 230, 201), (93, 118, 145), (224, 169, 130)
 OKNO = (486, 118, 724, 398)
@@ -241,3 +241,146 @@ def s_d_agent(st, w, t, T):
     rampa(st)
     klad(st, "światło z okna", KL.snop(300, 620), 610, 130, 0.72, w=520, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=-10, cien=None, mode="add", alpha=0.20)
     swiatlo(st, w, t, barwa=(0.98, 1.0, 1.04), dim=1.06)
+
+
+# ---------- wariant B: samo biurko, zmierzch, plastry (szkice_krew) ----------
+
+@KL.klocek
+def plaster_(w=86, seed=731):
+    """Zwykły plaster: zaokrąglony pasek z jaśniejszym środkiem i kropkami."""
+    h = int(w * 0.36)
+    im = KL.sklej(w, h, [(KL.M(KL.R(h / 2, 2, w - h / 2, h - 2), KL.E(h / 2, h / 2, h / 2 - 2, h / 2 - 2), KL.E(w - h / 2, h / 2, h / 2 - 2, h / 2 - 2)), PLASTER, dict(kind="gladki", edge=1)),
+                         (KL.R(w * 0.34, 3, w * 0.66, h - 3), KL.sh(PLASTER, 1.12), dict(kind="gladki", cien=0))], seed)
+    return KL.warstwa(im, lambda d: [d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(150, 96, 66, 200)) for x in (w * 0.16, w * 0.24, w * 0.76, w * 0.84) for y in (h * 0.36, h * 0.64)])
+
+
+@KL.klocek
+def olowek_(w=190, seed=733, plastry=2):
+    """Gruby żółty ołówek: grafit z prawej, gumka z lewej, na środku plastry."""
+    h = int(w * 0.13)
+    im = KL.sklej(w, h, [(KL.R(3, 3, w * 0.1, h - 3), (214, 128, 122), GL), (KL.R(w * 0.09, 2, w * 0.15, h - 2), (190, 188, 180), GL), (KL.R(w * 0.14, 2, w * 0.86, h - 2), (232, 178, 58), dict(kind="gladki", edge=1, shade=0.2)),
+                         (KL.P([(w * 0.855, 2), (w * 0.97, h * 0.42), (w * 0.97, h * 0.58), (w * 0.855, h - 2)]), (232, 200, 156), GL), (KL.P([(w * 0.94, h * 0.33), (w - 2, h / 2), (w * 0.94, h * 0.67)]), (46, 44, 50), GL)], seed)
+    for i in range(plastry):
+        q = plaster_(int(h * 1.9)).rotate(78 + 14 * i, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(q.crop((0, 0, q.size[0], min(q.size[1], h))) if q.size[1] <= h else q.resize((int(q.size[0] * h / q.size[1]), h)), (int(w * (0.36 + 0.2 * i)), 0))
+    return im
+
+
+@KL.klocek
+def _arkusz_b(w=420, h=300, seed=735):
+    """Jedna żółtawa kartka w linie na pochyłym pulpicie; oprócz dopisywanych słów jest pusta."""
+    im = KL.sklej(w, h, [(KL.P([(2, h - 12), (18, 6), (w - 18, 6), (w - 2, h - 12), (w - 3, h - 2), (3, h - 2)]), (118, 86, 58), dict(kind="gladki", edge=2, contrast=1.1)),
+                         (KL.P([(24, h - 22), (37, 16), (w - 37, 14), (w - 24, h - 24)]), LINIE, dict(kind="gladki", edge=1, contrast=0.6))], seed)
+
+    def rys(d):
+        for i in range(8):
+            y = 52 + i * 28
+            a = 13 * (h - y) / h
+            d.line([(30 + a, y), (w - 30 - a, y)], fill=(120, 156, 190, 150), width=2)
+        d.line([(72, 18), (62, h - 24)], fill=(206, 110, 100, 170), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _slowo(txt="THE", w=150, seed=737):
+    """Jedno słowo wypisane grubym ołówkiem drukowanymi literami."""
+    im = Image.new("RGBA", (w, 74), (0, 0, 0, 0))
+    KL.napis(ImageDraw.Draw(im), (w / 2, 37), txt, 58, (52, 50, 58, 245), waga=800)
+    return tusz(im, 0.35, seed)
+
+
+@KL.klocek
+def _skreslenie(k=1.0, w=190, h=70, seed=739):
+    """Dwie grube kreski ołówka przez słowo (słowo dalej widać); k — ile już narysowane."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    r = np.random.default_rng(seed)
+    d = ImageDraw.Draw(im)
+    for j, (y0, y1) in enumerate(((h * 0.58, h * 0.42), (h * 0.44, h * 0.62))):
+        q = min(1.0, max(0.0, k * 2 - j))
+        if q > 0:
+            pk = [(5 + (w - 10) * i / 12, y0 + (y1 - y0) * i / 12 + r.uniform(-2, 2)) for i in range(13)][:max(2, int(round(13 * q)))]
+            d.line(pk, fill=(42, 40, 48, 248), width=8, joint="curve")
+    return im
+
+
+def cz_szkice_krew():
+    wh, bl = sl("szkice_krew", "whenever"), sl("szkice_krew", "bled")
+    return dict(skresla=0.0, wzdycha=1.15, pisze=wh + 0.02, skresla2=wh + 0.85, plaster=bl + 0.05, dmucha=bl + 1.05)
+
+
+def s_szkice_krew(st, w, t, T):
+    """Lucas skreśla jedyne słowo na stronie, dopisuje następne, też je skreśla i zakleja kartkę plastrem. Żadnej krwi."""
+    cz = cz_szkice_krew()
+    wz, pi, s2, pl, dm = cz["wzdycha"], cz["pisze"], cz["skresla2"], cz["plaster"], cz["dmucha"]
+    kadr(st, t, T, "PO", na=(672 + 26 * A.gladko(A.okno(t, 0.3, pl)), 446 + 16 * A.gladko(A.okno(t, 0.3, pl))), ruch_="stoi", pf=P_LALKI, seed=16, drift=0.5, mnoznik=1.60 + 0.24 * A.gladko(A.okno(t, 0.2, pl)), wejscie=(0, -40, 0.5))
+    scena_p(st, t, pora="zmierzch", biurko=None)
+    u = uk(st, t)
+    lampa(st, t, 806, KL.lampa("klosz", (96, 116, 104)), h=70, y=128, alpha=0.42, w_swiatla=560, p=0.7)
+    klad(st, "kapelusz", kapelusz(True), 322, 334, P_SC + 0.01, w=120, rodzaj="rzecz", rot=-6)
+    H_, SIEDZ = 404, 580
+    # biurko: szeroki blat przed Lucasem, na nim pulpit z kartką
+    klad(st, "biurko z drzwi", _biurko_k(), 690, 846, P_BLAT, w=700, rodzaj="mebel", rzad="lalki")
+    AX, AY = 786, 634  # środek dołu pulpitu
+    klad(st, "kartka", _arkusz_b(), AX, AY, P_BLAT + 0.0002, w=286, cien=(8, 8, 10, 0.45))
+    S1, S2 = (AX - 52, AY - 142), (AX - 56, AY - 86)
+    klad(st, "słowo 1", _slowo("THE"), *S1, P_BLAT + 0.0003, w=92, anchor=(0.5, 0.5), rot=-2, cien=None)
+    k1 = A.okno(t, -0.5, 0.62)
+    if t >= 0.0:
+        klad(st, "skreślenie 1", _skreslenie(round(k1 * 12) / 12), *S1, P_BLAT + 0.0004, w=112, anchor=(0.5, 0.5), cien=None)
+    kp = A.okno(t, pi, pi + 0.42)
+    if kp > 0:
+        klad(st, "słowo 2", _slowo("A"), S2[0], S2[1], P_BLAT + 0.0003, w=92, anchor=(0.5, 0.5), rot=3, cien=None, alpha=min(1, kp * 1.6))
+    k2 = A.okno(t, s2, s2 + 0.6)
+    if k2 > 0:
+        klad(st, "skreślenie 2", _skreslenie(round(k2 * 12) / 12, seed=740), S2[0], S2[1], P_BLAT + 0.0004, w=82, anchor=(0.5, 0.5), cien=None)
+    # dłoń z ołówkiem: idzie po słowach
+    def pisak():
+        if t < 0.62:
+            return S1[0] - 50 + 100 * ((k1 * 2) % 1.0 if k1 < 1 else 1.0), S1[1] + 6 * math.sin(k1 * 6)
+        if t < pi:
+            q = A.gladko(A.okno(t, 0.62, pi - 0.1))
+            return S1[0] + 50 + (S2[0] - 16 - S1[0] - 50) * q, S1[1] + 10 + (S2[1] + 18 - S1[1] - 10) * q - 34 * math.sin(math.pi * q) + 3 * math.sin(t * 9)
+        if t < s2:
+            return S2[0] - 16 + 30 * kp, S2[1] + 18 * math.cos(kp * 14)
+        if k2 < 1:
+            return S2[0] - 36 + 72 * ((k2 * 2) % 1.0), S2[1] + 6 * math.sin(k2 * 6)
+        q = A.gladko(A.okno(t, s2 + 0.6, s2 + 1.0))
+        return S2[0] + 36 - 66 * q, S2[1] + 66 * q
+    px, py = pisak()
+    prz = A.gladko(A.okno(t, pl - 0.42, pl - 0.08)) * (1 - A.gladko(A.okno(t, pl + 0.28, pl + 0.7)))  # druga ręka przykleja plaster
+
+    def tyl(s):
+        a = (AX - 142, AY - 34)
+        c = (S2[0] - 34, S2[1] - 6)
+        return a[0] + (c[0] - a[0]) * prz, a[1] + (c[1] - a[1]) * prz - 26 * math.sin(math.pi * prz)
+    dmu = A.puls(t, dm, 0.2, 0.35, 0.3)
+    L = u.lalka("Lucas", "lucas71", 606, H_, y=y_siedzi("lucas71", H_, SIEDZ), flip=1.0, siedzi=True, rece=RECE, lean=2 + 3 * dmu + 2 * math.sin(math.pi * A.okno(t, wz, wz + 0.8)), przod=blisko((px - 44, py + 24)), tyl=blisko(tyl, "tyl"),
+                mina=[(0, "zlosc"), (0.7, "zmeczenie"), (pi, "neutral"), (s2, "zlosc"), (pl + 0.05, "zmeczenie"), (dm + 0.1, "zdziwienie")], wejscie=False, kiwa=6 + 4 * math.sin(t * 2.2) + 4 * dmu)
+    hx, hy = L["przod"]["dlon"]
+    kat = -28 + 5 * math.sin(t * 26) * (k1 < 1 or 0 < k2 < 1)
+    klad(st, "ołówek", olowek_(), hx, hy - 2, L["p"] + RECE + 0.0003, w=118, anchor=(0.42, 0.5), rot=kat, cien=(3, 4, 4, 0.4), z=0.05)
+    for i, (r_, x, y, a) in enumerate((("przod", 5, 1, 64), ("przod", -7, 5, 40), ("tyl", 4, 3, 70), ("tyl", -8, 6, 48))):
+        dx, dy = L[r_]["dlon"]
+        klad(st, f"plaster na palcu {i}", plaster_(), dx + x, dy + y, L["p"] + RECE + 0.0004, w=23, anchor=(0.5, 0.5), rot=a, cien=None, z=0.08)
+    # plaster na kartkę
+    if t > pl - 0.42:
+        if t < pl:
+            tx, ty = L["tyl"]["dlon"]
+            q = (tx + 12, ty + 6, -14 + 12 * math.sin(t * 22), 0.9)
+        else:
+            q = (S2[0] - 2, S2[1] - 2, -9, 1.0 + 0.12 * A.puls(t, pl, 0.03, 0.03, 0.12))
+        klad(st, "plaster na kartce", plaster_(), q[0], q[1], L["p"] + RECE + 0.0005 if t < pl else P_BLAT + 0.0005, w=104 * q[3], anchor=(0.5, 0.5), rot=q[2], cien=(3, 4, 4, 0.45), z=0.09 if t < pl else 0)
+    kreski(st, t, pl, S2[0], S2[1], P_LALKI + 0.004, r=62, ile=9, trwa=0.18)
+    if 1.0 < t < s2 - 0.05:
+        u.napis("słowo 1", (0.02, 0.06, 0.98, 0.94), "THE", ("skreślenie 1", "ołówek"))
+    # kulki papieru po kolana: z przodu, jedna się stacza
+    r = np.random.default_rng(9)
+    for i in range(16):
+        x = 250 + 54 * i + r.uniform(-14, 14)
+        klad(st, f"kulka z przodu {i}", kulka(58, 711 + i % 5), x, 742 - 30 * (i % 2) - 14 * (i % 3) + 1.5 * math.sin(t * 2 + i), P_PRZOD + 0.0002 * i, w=74 + 22 * r.random(), rodzaj="dekoracja", rot=40 * i, cien=(4, 6, 6, 0.4))
+    q = A.okno(t, s2 + 0.1, s2 + 0.9)
+    if 0 < q < 1:
+        klad(st, "tocząca się kulka", kulka(58, 713), 968 + 60 * q, 580 + 200 * q ** 2.2, P_PRZOD - 0.002, w=54, anchor=(0.5, 0.5), rot=420 * q)
+    rampa(st)
+    odslona(st, t, 2)
+    swiatlo(st, w, t, barwa=(1.06, 0.99, 0.90), dim=0.98)

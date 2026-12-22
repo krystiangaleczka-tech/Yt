@@ -5,7 +5,7 @@ Warianty w jednym pliku: A — okładka leży na pulpicie, patrzymy z góry pod 
 okładki, brzeg stołu, 1978, światło od środka, cegła) dochodzą z kolejnymi aktami w tym pliku.
 """
 from wspolne import *  # noqa: F401,F403
-from wspolne import A, BIEL, CX, CZERWIEN, KL, P, P_LALKI, ZLOTO, Image, clamp, math, np
+from wspolne import A, BIEL, CX, STOPY, CZERWIEN, KL, P, P_LALKI, ZLOTO, Image, clamp, math, np
 
 DAB = (134, 92, 56)
 P_KURT, P_DESKI, P_PULPIT, P_STR = 0.52, 0.66, 0.74, P.lalki
@@ -411,3 +411,105 @@ def s_d_pytanie(st, w, t, T):
     # reflektor z lewej
     swieci(st, 250, 40, 1500, P_LALKI + 0.03, alpha=0.20, barwa=(1.0, 0.90, 0.66), sy=0.8)
     swiatlo(st, w, t, barwa=(1.03, 0.98, 0.92), dim=1.05, reflektor=(640, 300, P_LALKI, 780, 0.8))
+
+
+# ---------- wariant C: trzy okładki jadą po szynach i nie pasują do siebie (d_trzy) ----------
+O3 = (("GENERAL", (164, 40, 42), 0), ("ARTIST", (186, 70, 44), 1), ("SHE", (138, 34, 62), 2))
+O3W, O3H, O3Y = 270, 356, 640
+
+
+@KL.klocek
+def _brzeg3(nr=0, w=O3W + 80, h=O3H, seed=241):
+    """Okładka z brzegami jak w układance (każda inna, żadna nie pasuje do sąsiedniej), na niej naklejka z rolą."""
+    txt, kol, _ = O3[nr]
+    x0, x1 = 40, w - 40
+    lewy = (((0, 0), (0, 1)), ((0, 0), (0, 0.22), (-30, 0.30), (0, 0.40), (0, 0.60), (30, 0.70), (0, 0.80), (0, 1)), ((0, 0), (0, 0.46), (-34, 0.52), (-34, 0.66), (0, 0.72), (0, 1)))[nr]
+    prawy = (((0, 1), (0, 0.72), (34, 0.62), (26, 0.48), (0, 0.42), (0, 0)), ((0, 1), (0, 0.38), (30, 0.30), (30, 0.16), (0, 0.10), (0, 0)), ((0, 1), (0, 0)))[nr]
+    pts = [(x0 + dx, 6 + (h - 12) * v) for dx, v in lewy] + [(x1 + dx, 6 + (h - 12) * v) for dx, v in prawy]
+    if lewy[0][1] == 0:  # obieg: lewy brzeg z góry na dół, prawy z dołu na górę
+        pass
+    im = pogniec(KL.sklej(w, h, [(KL.P(pts), kol, dict(kind="gladki", edge=3, contrast=1.1, shade=0.12))], seed + nr), seed + nr, 0.7)
+
+    def rys(d):
+        d.rounded_rectangle([x0 + 30, 26, x1 - 30, h - 26], radius=8, outline=ZLOTO + (210,), width=4)
+        for v in (0.12, 0.88):
+            d.ellipse([w / 2 - 9, h * v - 9, w / 2 + 9, h * v + 9], fill=(196, 152, 74, 255), outline=(110, 78, 34, 255), width=2)
+    KL.warstwa(im, rys)
+    n = naklejka(txt, 196, 80, seed=60 + nr, rozmiar=42 if len(txt) > 5 else 54).rotate((3, -4, 2)[nr], resample=Image.BICUBIC, expand=True)
+    im.alpha_composite(n, (int(w / 2 - n.size[0] / 2), int(h * 0.40 - n.size[1] / 2)))
+    return im
+
+
+@KL.klocek
+def _pilnik(w=130, seed=251):
+    """Pilnik do paznokci: metalowe ostrze i różowa rączka."""
+    return KL.sklej(w, 22, [(KL.P([(w * 0.34, 5), (w * 0.94, 6), (w - 3, 11), (w * 0.94, 16), (w * 0.34, 17)]), (188, 192, 196), GL), (KL.P([(4, 6), (w * 0.36, 3), (w * 0.36, 19), (4, 16)]), (206, 104, 112), GL)], seed)
+
+
+def cz_d_trzy():
+    ma, di = sl("d_trzy", "master"), sl("d_trzy", "different")
+    return dict(jada=0.0, zderzenie=ma + 0.02, odskok=ma + 0.12, pilnik=di - 0.1)
+
+
+def s_d_trzy(st, w, t, T):
+    """Trzy okładki zjeżdżają się po szynach, zderzają i nie pasują żadnym brzegiem; Lucas ukradkiem podpiłowuje jedną pilnikiem."""
+    cz = cz_d_trzy()
+    zd, pi = cz["zderzenie"], cz["pilnik"]
+    pat = A.gladko(A.okno(t, pi - 0.4, pi + 0.1))
+    kadr(st, t, T, "PO", na=(650 + 26 * pat, 424), ruch_="stoi", pf=P_LALKI, seed=20, drift=0.5, mnoznik=1.36 - 0.10 * A.gladko(A.okno(t, 0.1, zd + 0.3)) + 0.06 * pat, wejscie=(0, 20, 0.4), wstrzas=[(zd, 10)])
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=P_KURT):
+        st.put(KL.spr("kurtyna", kurtyna(), rim=0, crop=False, pad=0), CX, 250, P_KURT, w=2300, anchor=(0.5, 0.5), shadow=None)
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=P_DESKI):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 566, P_DESKI, w=2400, anchor=(0.5, 0.0), sy=1.4, shadow=None)
+    klad(st, "szyna", drazek(), CX, O3Y + 12, P_LALKI - 0.02, w=2200, rodzaj="dekoracja", blur=0)
+    q = A.okno(t, -0.30, zd) ** 1.6
+    dt = max(0.0, t - zd)
+    od = math.exp(-5 * dt) * math.sin(dt * 24)
+    osi = A.gladko(A.okno(t, zd, zd + 0.3))
+    X = [60 + (614 - O3W - 60) * q - 26 * osi - 10 * od, 620 + 0 * q, 1240 + (626 + O3W - 1240) * q + 128 * osi + 14 * od]
+    YS = [O3Y, O3Y - (1 - q) * 270 - 4 * abs(od), O3Y]
+    pily = A.okno(t, pi, pi + 0.1) * math.sin(t * 34)
+    ROT = [-2.5 * osi + 3 * od, 1.6 * osi - 3 * od, 2.4 * osi - 3 * od + 0.4 * pily]
+    P3 = P_LALKI - 0.012
+    for i in (1, 0, 2):
+        pp = P3 + 0.001 * i
+        if YS[i] >= O3Y - 6:
+            cien_na(st, X[i] + 14, O3Y + 4, O3W + 60, pp - 0.0005, 0.6, sy=0.08)
+        else:
+            for dx in (-80, 80):
+                st.line([(X[i] + dx, -260), (X[i] + dx, YS[i] - O3H + 12)], pp - 0.0004, width=2.0, color=(196, 176, 130), alpha=0.8)
+        klad(st, f"okładka {O3[i][0]}", _brzeg3(i), X[i], YS[i], pp, w=O3W + 80, rodzaj="rzecz", rot=ROT[i], cien=(12, 10, 14, 0.45))
+        if zd + 0.4 < t < pi - 0.4:
+            u.napis(f"okładka {O3[i][0]}", (0.26, 0.30, 0.74, 0.50), O3[i][0])
+    for i, x in enumerate((620 - O3W / 2, 620 + O3W / 2)):
+        kreski(st, t, zd, x, 470, P_LALKI + 0.004, r=110, ile=12, trwa=0.22)
+        kurz(st, t, zd + 0.02 * i, x, O3Y, P_LALKI - 0.005, sila=1.1, ile=7, seed=5 + i)
+    # Lucas wychodzi zza trzeciej okładki w szparę i podpiłowuje jej wystający ząb
+    LB = X[2] - O3W / 2 - 20  # ząb lewego brzegu trzeciej okładki
+    oglada = A.puls(t, pi + 0.42, 0.08, 0.22, 0.10)
+    if t > zd + 0.3:
+        r = A.chod(t, (zd + 0.3, 1000), (pi - 0.22, 826))
+
+        def przod(s):
+            a = A.dlon_z_kata(s, 24)
+            k = A.gladko(A.okno(t, pi - 0.35, pi - 0.05)) * (1 - 0.55 * oglada)
+            c = (LB - 22 + 11 * pily, 508 + 9 * pily)
+            return a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k
+        fl = -1.0 if t < pi - 0.4 or oglada > 0.5 else 1.0
+        L = u.lalka("Lucas", "lucas75", r["x"], 330, y=O3Y + 4, flip=fl, hop=r["hop"], lean=6 * A.okno(t, pi - 0.3, pi) * fl, przod=blisko(przod) if fl > 0 else 12, tyl=10, rece=0.004 if fl > 0 else 0.0, glebia=-0.55,
+                    mina=[(0, "neutral"), (pi + 0.38, "strach"), (pi + 0.8, "neutral")], wejscie=False, kiwa=6, twarz_zakryta=t < pi - 0.2)
+        if t > pi - 0.4 and fl > 0:
+            hx, hy = L["przod"]["dlon"]
+            klad(st, "pilnik", _pilnik(), hx, hy, P_LALKI + 0.001, w=78, anchor=(0.16, 0.5), rot=-14, z=0.06)
+        for i in range(10):  # czerwone opiłki
+            q = (t * 2.0 + i * 0.37) % 1.0
+            if t > pi + q * 0.5:
+                klad(st, f"opiłek {i}", _opilek(i % 3), LB - 6 - 22 * q + 8 * math.sin(i * 3), 512 + 128 * q ** 1.6, P_LALKI + 0.0012, w=9, anchor=(0.5, 0.5), rot=300 * q + i * 40, cien=None)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.0, 1.0, 1.0), dim=1.16)
+
+
+@KL.klocek
+def _opilek(i=0, seed=253):
+    return KL.sklej(14, 14, [(KL.P([(2, 5 + i), (11, 2), (12, 9), (4, 12)]), (138, 34, 62), dict(kind="gladki", cien=0))], seed + i)
