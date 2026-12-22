@@ -30,6 +30,9 @@ ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
     "src_huff": ("Was Darth Vader Not Originally Luke's Father?", "Brian Cronin, HuffPost", "prasa", "https://www.huffpost.com/brian-cronin/was-darth-vader-not-origi_b_7788770.html"),
     "src_lucasfilm": ("Defining Moments: I Am Your Father", "Lucasfilm", "historia firmy, relacje aktorów", "https://www.lucasfilm.com/news/defining-moments-i-am-your-father/"),
     "src_flash": ("Flash Gordon Movie Facts", "Mental Floss", "prasa", "https://www.mentalfloss.com/entertainment/movies/flash-gordon-movie-facts"),
+    "src_looper": ("How Star Wars Almost Didn't Happen", "Looper", "prasa", "https://looper.com/63084/star-wars-almost-didnt-happen"),
+    "src_gamesradar": ("The Story Behind Star Wars", "GamesRadar; słowa F. F. Coppoli", "relacja człowieka przez prasę", "https://www.gamesradar.com/the-story-behind-star-wars"),
+    "src_palm": ("Cartoons and Caricatures", "The Palm, strona restauracji", "strona firmy", "https://thepalm.com/cartoons-and-caricatures"),
     "src_jerz": ("How Copyright Law Gave Us Star Wars", "Dennis G. Jerz, Seton Hill University, 2013; wspomnienie F. F. Coppoli", "relacja człowieka", "https://jerz.setonhill.edu/blog/2013/12/29/how-copyright-law-gave-us-star-wars"),
     "src_whills": ("Journal of the Whills (1973)", "Lost Media Wiki", "archiwum miłośników", "https://lostmediawiki.com/Journal_of_the_Whills_(partially_lost_original_outline_for_Star_Wars;_1973)"),
     "src_bfi": ("Star Wars and The Hidden Fortress", "British Film Institute", "instytut filmowy", "https://www.bfi.org.uk/features/star-wars-conquered-cinema-hidden-fortress"),
@@ -96,7 +99,7 @@ ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
 }
 
 # przeczytane wprost 22.12.2026
-OTWARTE = ("src_taylor", "src_oral", "src_kurtz", "src_aheritage", "src_illinois", "src_dog_title", "src_sw50", "src_space",
+OTWARTE = ("src_looper", "src_gamesradar", "src_palm", "src_taylor", "src_oral", "src_kurtz", "src_aheritage", "src_illinois", "src_dog_title", "src_sw50", "src_space",
            "src_inverse2", "src_eden", "src_wiki_sw", "src_szostak", "src_totalfilm", "src_dog_seq", "src_wiki_seq", "src_deseret",
            "src_variety26", "src_tc", "src_iger", "src_whelan", "src_kennedy", "src_dog_uw", "src_space_uw", "src_stagecraft",
            "src_wiki_tv", "src_zeal", "src_toofast", "src_julien", "src_time78", "src_prevue", "src_rinzler", "src_kaminski",
@@ -124,6 +127,8 @@ FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to 
     ("premiera_1980", "kino_1980", "Film z 1980 r. zaczyna się napisem „Episode V” i ujawnia, kto jest ojcem.", ["src_dog_title", "src_lucasfilm"], V, ""),
     ("flash", "flash_chce, flash_odmowa, flash_dlaczego", "Lucas chciał przerobić „Flasha Gordona”, ale praw nie dostał.", ["src_flash", "src_jerz"], V, "Powód jest sporny: Kurtz mówił o cenie, Lucas o Fellinim. Lektor podaje obie wersje."),
     ("wlasny", "flash_wlasny", "Coppola wspominał, że Lucas powiedział wtedy: „Well, I'll just invent my own”.", ["src_jerz", "src_flash"], V, "Wspomnienie, dlatego „as Francis Ford Coppola remembers it”."),
+    ("flash_rok", "flash_odmowa", "Rozmowa o prawach do „Flasha Gordona” była w 1971 r.: Lucas i Coppola zajrzeli do King Features, szukając pieniędzy na „American Graffiti”.", ["src_looper", "src_gamesradar"], V, "Tylko rok na zawieszce, lektor go nie mówi. Looper podaje rok wprost, GamesRadar stawia obiad przed sierpniem 1971 r."),
+    ("palm", "flash_wlasny", "Coppola pamiętał, że Lucas powiedział to przy obiedzie w nowojorskiej restauracji Palm. Jej ściany pokrywały rysunki rysowników King Features, czyli firmy, która mu odmówiła.", ["src_gamesradar", "src_palm"], V, "Tylko dekoracja: ściana w rysunkach, własnych, bez postaci z komiksów. Lektor o tym nie mówi."),
     ("whills", "whills_dwie, whills_agent, whills_zasiew, d_agent", "Pierwsza próba ze stycznia 1973 r.: dwie odręczne strony o niejakim Mace Windy; agent nic z nich nie zrozumiał.", ["src_illinois", "src_whills"], V, ""),
     ("windu", "windu, windu_lata", "W 1999 r. w Epizodzie I pojawia się Mace Windu.", ["src_illinois", "src_windu", "src_wiki_tpm"], V, "Od 1973 do 1999 r. minęło 26 lat. Puenta filmu."),
     ("kurosawa", "forteca, roboty", "Pierwsze streszczenie fabuły (1973) mocno czerpało z „Ukrytej fortecy” Kurosawy; dwaj chłopi stali się dwoma robotami.", ["src_bfi", "src_taylor"], V, ""),

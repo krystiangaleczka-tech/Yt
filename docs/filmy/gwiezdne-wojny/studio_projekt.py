@@ -78,7 +78,7 @@ def main():
                    "status": st, "note": f"{uw} Ujęcia: {uj}".strip(), "checked_at": DATA} for i, uj, tw, zr, st, uw in FAKTY],
         "development": {**(p.get("development") or {}), "topic_area": "Jak powstała idea „Gwiezdnych wojen”, dlaczego 4-5-6 przed 1-2-3 i skąd wzięły się 7-8-9 i sprzedaż Disneyowi",
                         "viewer_promise": WARIANTY["d"]["idea_pl"], "target_minutes": 8,
-                        "constraints": "Bez postaci, statków, logo i kroju tytułowego z filmu w kadrze. Obraz opiera się na okładkach scenariuszy, pieczątkach REJECTED, kalendarzach i maszynopisach. Długość 8:10–8:15. Tytuł: „Star Wars Was Never Planned. The Numbers Prove It.”; do testu A/B „Everyone Said No to Star Wars. Then It Said No to Lucas.”. Bez wątku seriali. Szkic D czeka na ostateczne zatwierdzenie reżysera; do tego czasu nic nie rysować ani nie nagrywać."},
+                        "constraints": "Bez postaci, statków, logo i kroju tytułowego z filmu w kadrze. Obraz opiera się na okładkach scenariuszy, pieczątkach REJECTED, kalendarzach i maszynopisach. Szkic D ma 8:11, gotowe audio 8:20–8:30 (oddechy z rekwizytem: plan/oddechy.py). Tytuł: „Star Wars Was Never Planned. The Numbers Prove It.”; do testu A/B „Everyone Said No to Star Wars. Then It Said No to Lucas.”. Bez wątku seriali. Szkic D zatwierdzony przez reżysera 22.12.2026. Finalna miniatura i tytuł A/B: do klepnięcia 23.12.2026, po odnowieniu kredytów vidIQ."},
     }
     p = call("PATCH", f"/projects/{pid}", {"expected_revision": p["revision"], "changes": zmiany})
     call("POST", f"/projects/{pid}/sketches/import", {"path": str(HERE / "szkice"), "expected_revision": p["revision"], "who": "Claude"})

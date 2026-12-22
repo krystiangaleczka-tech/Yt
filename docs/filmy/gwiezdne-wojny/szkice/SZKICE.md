@@ -2,7 +2,7 @@
 
 Pomysł reżysera (22.12.2026): „jak powstała idea gwiezdnych wojen (…) dlaczego wyszły 4-5-6, a potem 1-2-3”. Każdy szkic ma inny kąt, własną ideę i własną odpowiedź na to pytanie.
 
-Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej archiwistki)”. Druga tura (22.12.2026): tytuł „Star Wars Was Never Planned. The Numbers Prove It.”, bez wątku seriali, 8:10–8:15, mocniejszy finał o sprzedaży i konspektach. To jest **szkic D: czeka na ostateczne zatwierdzenie**. A, B i C zostają tylko do porównania. Nic nie jest jeszcze narysowane ani nagrane.
+Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej archiwistki)”. Druga tura (22.12.2026): tytuł „Star Wars Was Never Planned. The Numbers Prove It.”, bez wątku seriali, 8:10–8:15, mocniejszy finał o sprzedaży i konspektach. To jest **szkic D, zatwierdzony przez reżysera 22.12.2026**. A, B i C zostają tylko do porównania. Oddechy (cel 8:20–8:30) są w planie: [PLAN_3_MINUTY.md](../PLAN_3_MINUTY.md).
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|

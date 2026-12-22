@@ -1,6 +1,6 @@
 # Karta filmu: jak powstała idea „Gwiezdnych wojen”
 
-Paper Theatre · lektor EN · 16:9 · cel 8:10–8:15 · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
+Paper Theatre · lektor EN · 16:9 · szkic 8:11, cel audio 8:20–8:30 · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
 Came From” (tytuł roboczy; zakłada go `python3 docs/filmy/gwiezdne-wojny/studio_projekt.py`, w chmurze i na komputerze reżysera) ·
 silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
@@ -10,8 +10,8 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
   wojen i np. Porusz też m.in. wątek dlaczego wyszły 4-5-6, a potem 1-2-3”, potem „Odpal docos i lecisz”
 - [x] 2. Szkice A/B/C — wybór reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B
   (bez wymyślonej archiwistki)” → szkic D
-- [ ] 2a. Szkic D — poprawiony po drugiej turze uwag, tytuł wybrany, **czeka na ostateczne zatwierdzenie** ([KONSPEKT.md](KONSPEKT.md))
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
+- [x] 2a. Szkic D — zatwierdzony (22.12.2026): „zatwierdzaj szkic D v2 i puszczaj agenta w plan pierwszych 3 minut oraz scenografię” ([KONSPEKT.md](KONSPEKT.md))
+- [ ] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — gotowe, **czekają na decyzję reżysera**
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
@@ -39,6 +39,11 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
   kontra Kathleen Kennedy o „paru akapitach”.
 - „Wyczyść i zweryfikuj wszystkie 12 flag ⚠”.
 - „Do mojego ostatecznego zatwierdzenia nadal nic nie rysuj ani nie nagrywaj.”
+
+**Przy zatwierdzeniu (22.12.2026):**
+
+- „W planie ujęć wymuś wyraźne pauzy „oddechowe” (1–2 s na zrywanie naklejek i rekwizyty), żeby docelowe audio dobiło bezpiecznie do 8:20–8:30”.
+- „Finalną koncepcję miniatury i tytułu A/B klepnij dopiero jutro (23.12), jak odnowią się kredyty.”
 
 ## 1. Pomysł i badanie
 
@@ -148,8 +153,9 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
 ## 3. Szkice i opakowanie
 
 - Szkice: [porównanie](szkice/SZKICE.md) · **[D](szkice/d/SCENARIUSZ.md)** (8:11) · [B](szkice/b/SCENARIUSZ.md) (7:57) · [A](szkice/a/SCENARIUSZ.md) (7:37) · [C](szkice/c/SCENARIUSZ.md) (7:46)
-- Wybór reżysera (22.12.2026): baza A, przerobiona na hybrydę → szkic D; tytuł 1 (22.12.2026); zatwierdzenie D: […]
+- Wybór reżysera (22.12.2026): baza A, przerobiona na hybrydę → szkic D; tytuł 1 (22.12.2026); zatwierdzenie D: 22.12.2026
 - Opakowanie. **Tytuł filmu wybrał reżyser: 1. Do testu A/B (Test & Compare) idzie z nim tytuł 3.** Tytuł 2 zostaje w zapasie.
+- Miniatury niżej to propozycje. Finalną koncepcję i parę A/B zatwierdza reżyser 23.12.2026, po sprawdzeniu w vidIQ.
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
@@ -157,38 +163,27 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
 | 2 (zapas) | Star Wars Crossed Out Its Own Episode One | dłoń zrywa z okładki pasek z napisem ONE | pytanie z 0:21 |
 | **3 — test A/B** | Everyone Said No to Star Wars. Then It Said No to Lucas. | okładka cała w pieczątkach REJECTED, ostatnia przykrywa nazwisko autora | deszcz pieczątek w 0:15 |
 
-## 4. Pierwsze 3 minuty (szkic D)
+## 4. Pierwsze 3 minuty
 
-| Czas | Co się dzieje na scenie | Konflikt? | Kwestia EN |
-|---|---|---|---|
-| 0:00–0:06 | maszyna wybija EPISODE ONE; bez zapowiedzi ze skrótów (wytyczna reżysera) | nie | idea filmu |
-| 0:06–0:28 | teczka z 1975 r., zapowiedź Episode Two, zrywanie ONE, deszcz pieczątek REJECTED, pytanie | tak, od 0:15 | But today that same movie is Episode Four, and it almost never got made. |
-| 0:28–0:33 | karta tytułowa spada z drzwi | tak | It starts with a refusal that had nothing to do with Star Wars. |
-| 0:33–1:23 | Flash Gordon, drzwi, obrus z kosmosem, agent, Kurosawa, bramy wytwórni, Fox | tak | But the people who owned the rights sent him away with nothing. |
-| 1:23–2:27 | spis ról z trzema bohaterami, zamknięty dział efektów, bryła lodu, lampa błyskowa, złom | tak | Those aren't slices of one master plan; they're three different stories. |
-| 2:27–3:02 | deszcz w Tunezji, hala, rachunek, szpital, montaż do kosza | tak | The next day, Lucas was in the hospital with chest pains. |
+Pełny plan ujęć 1–32, z chwilami akcji na słowach lektora, kamerą, dźwiękiem i oddechami: **[PLAN_3_MINUTY.md](PLAN_3_MINUTY.md)**. Dane: `plan/pierwsze3.py` i `plan/oddechy.py`,
+składa i sprawdza je `python3 docs/filmy/gwiezdne-wojny/plan/buduj.py`.
+
+- Cały film z oddechami 8:24, ujęcia 1–32 kończą się w 3:07. Średnia przerwa głosu 0,75 s, 0 błędów i 0 uwag kontroli retencji.
+- Pierwszy konflikt 0:15, 24 ujęcia z akcją przed 3:07, 19 miejsc.
 
 ## 5. Scenografia
 
-Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` w `szkice/pula.py`):
+Miejsca, palety, warianty i kolejność rysowania: **[PLAN_MIEJSC.md](PLAN_MIEJSC.md)**, paski kolorów: [PALETY.png](PALETY.png). Dane: `plan/miejsca.py`.
 
-| Sceneria | Podejście 1 | Podejście 2 | Podejście 3 |
-|---|---|---|---|
-| Maszynopis (D) | biurko z maszyną, 1975 | okładka i spis ról na całą scenę | magazyn scenariuszy |
-| Odmowy (D) | aleja bram z pieczątkami, 1973 | okienka podawcze, Lucas za szybą, 2008 | puste okienko, Lucas przed szybą, 2013 |
-| Kalifornia (D) | ranczo w latach 80. | ta sama huśtawka, 2011–2012 | to samo wzgórze dzisiaj |
-| Kontrakt i narada (D) | szklany stół nad miastem, 2012 | pusta restauracja o świcie, 2011 | stół na ranczu pod jedną lampą |
-| Kino | ulica z kolejką, 1977 | ciemna sala, 1980 i 1981 | hol i namioty, 1998–1999 |
-| Archiwum | stół z teczkami | ściana z korkiem | regały i drabina |
-| Drzwi | biuro właściciela praw | aleja wytwórni | gabinet Foxa |
-| Pokój do pisania | zima 1973 | deszcz, 1978 | jesień 1994 |
-| Burze | Tunezja 1976 | Norwegia 1979 (tylko A) | Tunezja 1997 |
-
-- Szkic D: co najmniej 9 dekoracji na każde 2 minuty (minimum to 4) · plenery 18 %.
+- 36 miejsc w 30 plikach, 10 plenerów (18 % czasu), co najmniej 9 miejsc na każde 2 minuty.
+- Każda sceneria, do której film wraca trzy razy albo częściej, ma co najmniej trzy podejścia.
+- Ujęcia, w których szkic mówi o samej dłoni, mają zapisanego właściciela dłoni w kadrze (Wytyczne 1.41).
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- […] po zatwierdzeniu szkicu D
+- Długość: przed nagraniem całości zmierzyć pięć próbnych kwestii. Szkic liczy 2,64 słowa/s, a przy tempie nagrań „NVIDII” i „Pierwszego cesarza” wyszłoby 2,86 i sam szkic miałby 7:37.
+  Najpierw obróbka bez przyspieszenia (`TEATR_TEMPO=1.00`), potem zawory (`plan/oddechy.py <katalog lektora>`), które dociągają film do 8:20.
+- Montaż nie skraca oddechów z listy w [PLAN_3_MINUTY.md](PLAN_3_MINUTY.md).
 
 ## 9. Prognoza w ciemno
 

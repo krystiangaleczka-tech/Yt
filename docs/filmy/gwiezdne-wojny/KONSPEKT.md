@@ -2,7 +2,8 @@
 
 **Star Wars Was Never Planned. The Numbers Prove It.**
 
-Stan: **czeka na ostateczne zatwierdzenie reżysera** (22.12.2026). 8:11, 83 ujęcia, 0 znaczników ⚠. Nic nie jest narysowane ani nagrane. Pełny tekst:
+Stan: **zatwierdzony przez reżysera** (22.12.2026). 8:11 w szkicu, 8:24 z oddechami, 83 ujęcia, 0 znaczników ⚠. Dalej: [plan pierwszych 3 minut](PLAN_3_MINUTY.md)
+i [plan miejsc](PLAN_MIEJSC.md). Nic nie jest narysowane ani nagrane. Pełny tekst:
 [szkice/d/SCENARIUSZ.md](szkice/d/SCENARIUSZ.md), źródła: [FAKTY.md](FAKTY.md).
 
 - **Tytuł:** 1, wybrany przez reżysera. Miniatura: okładka scenariusza, ONE przekreślone, krzywo naklejone FOUR.
