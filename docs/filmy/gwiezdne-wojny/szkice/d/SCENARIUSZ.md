@@ -1,6 +1,6 @@
-# D · Star Wars Was Never Planned
+# D · Star Wars Was Never Planned. The Numbers Prove It.
 
-Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka puchnie, a na końcu odmowę dostaje sam autor. Nowy ostatni akt odpowiada, skąd wzięły się części 7-8-9, sprzedaż i seriale.
+Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka puchnie, a na końcu odmowę dostaje sam autor. Dwa ostatnie akty odpowiadają, dlaczego Lucas sprzedał firmę i skąd wzięły się części 7-8-9.
 
 ## Prolog · Maszynopis (0:00)
 
@@ -8,11 +8,9 @@ Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z nap
 
 > Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.
 
-**02 · 0:06** · zbliżenie · Maszynopis — Zbliżenie: strona tytułowa w teczce ze złotym tłoczeniem, w rogu kartka z kalendarza JANUARY 1975; reszta liter zatarta, czytelne tylko EPISODE ONE.
+**02 · 0:06** · zbliżenie · Maszynopis — Zbliżenie: czerwona okładka ze złotym tłoczeniem uchyla się na białą stronę tytułową, w rogu kartka z kalendarza JANUARY 1975; reszta liter zatarta, czytelne tylko EPISODE ONE.
 
 > This is the Star Wars script from January 1975, and it says Episode One.
-
-⚠ **Przed lektorem:** obejrzeć skan strony tytułowej z 1975 r.; opis mamy z książki Chrisa Taylora.
 
 **03 · 0:12** · detal · Maszynopis — Detal: strony kartkują się same do końca; na ostatniej wyskakuje EPISODE TWO, a kartka pod nią jest pusta.
 
@@ -194,160 +192,160 @@ Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z nap
 
 > And in those handwritten pages, the villain turns out to be the hero's father.
 
-**46 · 4:21** · plan pełny · Maszynopis — Okładka dalszego ciągu: dłoń zrywa TWO, przykleja FIVE i dociska pięścią; od uderzenia III i IV spadają z półki w tle.
+**46 · 4:21** · plan pełny · Maszynopis — Dwie białe strony tytułowe pod tą samą datownikową pieczątką APRIL 1978, na jednej TWO, na drugiej FIVE; dłoń dociska FIVE pięścią i od uderzenia III i IV spadają z półki w tle.
 
-> Early copies still said Episode Two, but within months the title page said Episode Five.
+> But two title pages survive from April 1978: one says Episode Two, one Episode Five.
 
-⚠ **Przed lektorem:** miesiąc zmiany z II na V jest rozbieżny w źródłach (kwiecień albo sierpień 1978), dlatego „within months”; sprawdzić w książce J. W. Rinzlera.
-
-**47 · 4:27** · zbliżenie · Kalendarz — Kalendarz 1978: nitka łączy kartkę FATHER z kartką FIVE; dłoń otwiera teczkę QUOTES, a w środku siedzi tylko mól i wzrusza skrzydłami.
+**47 · 4:28** · zbliżenie · Kalendarz — Kalendarz 1978: nitka łączy kartkę FATHER z kartką FIVE; dłoń otwiera teczkę QUOTES, a w środku siedzi tylko mól i wzrusza skrzydłami.
 
 > The dates suggest the father did that, though we found no quote from Lucas saying so.
-
-⚠ **Przed lektorem:** to wniosek z dat, a nie słowa Lucasa; kwestia ma to mówić wprost i nie wolno jej skrócić o drugą połowę.
 
 **48 · 4:34** · plan pełny · Maszynopis — Dwie okładki obok siebie: na jednej FIVE, na drugiej puste miejsce po numerze; karteczka FOUR sama sfruwa z góry i przykleja się krzywo.
 
 > And if the sequel is Five, the old movie has to become Four.
 
-**49 · 4:39** · plan ogólny · Kalendarz — Szeroko: na ścianie obok kalendarza wiszą trzy puste okładki, tak wielkie, że Lucas musi się schylić, żeby pod nimi przejść.
+**49 · 4:40** · plan ogólny · Kalendarz — Szeroko: na ścianie obok kalendarza wiszą trzy puste okładki, tak wielkie, że Lucas musi się schylić, żeby pod nimi przejść.
 
 > That leaves three empty places in front, just the right size for a villain's past.
 
-**50 · 4:45** · detal · Kino — Detal: kabina projekcyjna; dłoń operatora wkleja w starą taśmę świeży pasek z napisem EPISODE IV, a z projektora wylatuje obłoczek kurzu z 1977 r.
+**50 · 4:46** · detal · Kino — Detal: kabina projekcyjna; dłoń operatora wkleja w starą taśmę świeży pasek z napisem EPISODE IV, a z projektora wylatuje obłoczek kurzu z 1977 r.
 
 > So in April 1981, the first movie finally had a Four pasted onto it.
 
-**51 · 4:52** · plan pełny · Drzwi — Aleja wytwórni: Lucas pcha taczkę z maszynopisem wyższym od palm; przecina go piłą i odjeżdża ze środkowym plastrem jak z arbuzem.
+**51 · 4:53** · plan pełny · Drzwi — Aleja wytwórni: Lucas pcha taczkę z maszynopisem wyższym od palm; przecina go piłą i odjeżdża ze środkowym plastrem jak z arbuzem.
 
 > Lucas tells it differently: one enormous script, cut up, starting in the middle.
-
-⚠ **Przed lektorem:** sporne: tak mówi Lucas, więc „Lucas tells it differently” musi zostać.
 
 **52 · 4:58** · zbliżenie · Maszynopis — Zbliżenie: Kurtz otwiera wielkie pudło po maszynopisie; w środku jedna mała kartka i mól ze sceny z kalendarzem.
 
 > That's not true, said Kurtz; there wasn't enough material for other movies.
 
-⚠ **Przed lektorem:** sporne: tak mówi Kurtz, więc „said Kurtz” musi zostać.
+**53 · 5:03** · plan pełny · Maszynopis — Magazyn scenariuszy: z półki zsuwa się żółty blok w linie, zapisany ręcznie, EPISODE ONE do EPISODE SIX jedno pod drugim; datownik szuka na nim daty i w końcu stempluje znak zapytania.
 
-**53 · 5:03** · plan pełny · Maszynopis — Magazyn scenariuszy: z półki zsuwa się pożółkły konspekt EPISODE SIX; datownik szuka na nim daty i w końcu stempluje znak zapytania.
+> And one undated, handwritten outline even calls this same movie Episode Six.
 
-> And one undated outline even calls this same movie Episode Six.
-
-⚠ **Przed lektorem:** konspekt nie ma daty; nie mówić, że powstał przed szkicem z 1975 r.
-
-**54 · 5:07** · plan pełny · Maszynopis — Z najwyższej półki zjeżdża na sznurku jedyna cienka teczka; kurz na niej jest grubszy od teczki.
+**54 · 5:08** · plan pełny · Maszynopis — Z najwyższej półki zjeżdża na sznurku jedyna cienka teczka; kurz na niej jest grubszy od teczki.
 
 > In fairness, Lucas did have notes on the past, around fifteen pages of them.
 
-**55 · 5:13** · detal · Maszynopis — Detal: cienka teczka wsunięta pod okładkę EPISODE ONE; dłoń otwiera okładkę i strony w środku są białe, jedna po drugiej.
+**55 · 5:14** · detal · Maszynopis — Detal: cienka teczka wsunięta pod okładkę EPISODE ONE; dłoń otwiera okładkę i strony w środku są białe, jedna po drugiej.
 
 > But notes aren't finished scripts, so the past still had to be invented.
 
-## Akt 5 · Szesnaście lat (5:19)
+## Akt 5 · Szesnaście lat (5:20)
 
-**56 · 5:19** · plan ogólny · Kalifornia — Kalifornia: huśtawka na dębie, pory roku przesuwają się na szynach; trzy puste okładki stoją przy skrzynce na listy i żółkną.
+**56 · 5:20** · plan ogólny · Kalifornia — Kalifornia: huśtawka na dębie, pory roku przesuwają się na szynach; trzy puste okładki stoją przy skrzynce na listy i żółkną.
 
 > But after the third film he stopped, and the wait lasted sixteen years.
 
-**57 · 5:25** · plan średni · Kalifornia — Lucas buja huśtawkę, dziecko w kartonowym pudełku robi „ziuum”; wiatr przerzuca strony pustych okładek przy skrzynce.
+**57 · 5:26** · plan średni · Kalifornia — Lucas buja huśtawkę, dziecko w kartonowym pudełku robi „ziuum”; wiatr przerzuca strony pustych okładek przy skrzynce.
 
 > He wanted to raise his kids, and the past had one practical problem.
 
-**58 · 5:30** · plan ogólny · Warsztat efektów — Magazyn: modelarze dostawiają kolejne piętro papierowego miasta; miasto wybija dach, przechyla się i składa jak harmonijka.
+**58 · 5:32** · plan ogólny · Warsztat efektów — Magazyn: modelarze dostawiają kolejne piętro papierowego miasta; miasto wybija dach, przechyla się i składa jak harmonijka.
 
 > But the beginning needed enormous cities, and nobody could build models that big.
 
-**59 · 5:36** · plan pełny · Warsztat efektów — Ciemny pokój: programistka wciska Enter, z monitora wysuwa się ogromny papierowy pysk i delikatnie zjada jej kanapkę.
+**59 · 5:37** · plan pełny · Warsztat efektów — Ciemny pokój: programistka wciska Enter, z monitora wysuwa się ogromny papierowy pysk i delikatnie zjada jej kanapkę.
 
 > But in 1993, his own effects company brought dinosaurs back with computers.
 
-**60 · 5:42** · plan ogólny · Kino — Majowa noc: namioty na chodniku, latarki; z dachu kina zjeżdża na linie pierwsza z trzech okładek, już z napisem EPISODE ONE, i wszyscy podnoszą głowy.
+**60 · 5:43** · plan ogólny · Kino — Majowa noc: namioty na chodniku, latarki; z dachu kina zjeżdża na linie pierwsza z trzech okładek, już z napisem EPISODE ONE, i wszyscy podnoszą głowy.
 
 > So in May 1999, a movie called Episode One finally opens.
 
-## Akt 6 · Odmowa dla autora (5:48)
+## Akt 6 · Cztery miliardy (5:49)
 
-**61 · 5:48** · plan pełny · Odmowy — Zawieszka „2008”: rząd okienek podawczych, ale teraz za szybą siedzi sam Lucas; stempluje REJECTED na VII, VIII i IX i opuszcza roletę CLOSED.
+**61 · 5:49** · plan pełny · Odmowy — Zawieszka „2008”: rząd okienek podawczych, ale teraz za szybą siedzi sam Lucas; stempluje REJECTED na VII, VIII i IX i opuszcza roletę CLOSED.
 
 > With six films done, he ruled out Seven, Eight and Nine: there isn't any story, he said.
 
-**62 · 5:55** · detal · Kalendarz — Detal: kartki kalendarza lecą wstecz; na kolejnych przekreślone liczby 12, 9 i 6, a ołówek nie ma już gumki.
+**62 · 5:56** · detal · Kalendarz — Detal: kartki kalendarza lecą wstecz do 1980 i 1978; na jednej przekreślone 9, na drugiej przekreślone 12, a ołówek nie ma już gumki.
 
-> But he'd once talked about nine films, and the press had even counted twelve.
+> Yet he'd once planned twelve movies, and by 1980 he'd cut that to nine.
 
-⚠ **Przed lektorem:** Lucas twierdził później, że „dwanaście” wymyśliła prasa; przypisanie do prasy musi zostać.
+**63 · 6:03** · plan ogólny · Restauracja — Zawieszka „MAY 2011”: pusta restauracja, jeden stolik; przed Bobem Igerem (podpis) mały jogurt, przed Lucasem omlet większy od talerza. Spod serwetki Igera wysuwa się róg umowy, Lucas przykrywa go omletem.
 
-**63 · 6:01** · plan ogólny · Kalifornia — Jesień 2012: Lucas z rancza skrada się do własnego okienka, zdrapuje REJECTED z trzech okładek i chowa je pod sweter; sweter robi się kwadratowy.
+> But when Disney's boss, Bob Iger, asked over breakfast if he'd ever sell, Lucas said not yet.
 
-> But he changed his mind, began preparing all three, and even talked to the actors.
+**64 · 6:10** · plan pełny · Kalifornia — Zima na wzgórzu: siedem kartek z kalendarza odlatuje z dębu; Lucas wyciąga słuchawkę ze skrzynki na listy, a sznur owija się wokół całej huśtawki.
 
-**64 · 6:07** · plan średni · Kalifornia — Ta sama huśtawka: Lucas wiesza na niej kartkę RESERVED; kalendarz na dziesięć lat zwija się w rulon i toczy ze wzgórza.
+> Seven months later, it was Lucas who picked up the phone.
+
+**65 · 6:14** · plan średni · Kontrakt — Iger ciągnie okładkę do siebie, a Lucas trzyma przykręcone do niej koło sterowe; obaj lądują na podłodze, siadają i lądują drugi raz.
+
+> But he wanted to sell the company and still steer the story, so talks collapsed twice.
+
+**66 · 6:21** · plan ogólny · Odmowy — Noc przy własnym okienku: Lucas podnosi roletę CLOSED, zdrapuje REJECTED z trzech okładek i chowa je pod sweter; sweter robi się kwadratowy.
+
+> But he'd taken back his own no: he'd started a new trilogy and talked to the actors.
+
+**67 · 6:28** · plan średni · Kalifornia — Ta sama huśtawka: Lucas wiesza na niej kartkę RESERVED; kalendarz na dziesięć lat zwija się w rulon i toczy ze wzgórza.
 
 > But a trilogy takes ten years, and with a daughter coming, he chose to be a father.
 
-**65 · 6:14** · plan ogólny · Kontrakt — Zawieszka „OCTOBER 2012”: szklany stół nad miastem; Lucas kładzie na nim klucze, sejf i okładkę grubą od naklejek, a z drugiej strony wjeżdża umowa na wózku widłowym.
+**68 · 6:35** · plan ogólny · Kontrakt — Zawieszka „OCTOBER 2012”: szklany stół nad miastem; Lucas odkręca koło sterowe, kładzie obok klucze i okładkę grubą od naklejek, a z drugiej strony wjeżdża umowa na wózku widłowym.
 
 > So in 2012 he sold all of Lucasfilm to Disney, for about four billion dollars.
 
-**66 · 6:21** · zbliżenie · Kontrakt — Zbliżenie: ogromna dłoń w mankiecie bardzo delikatnie nakrywa okładkę parasolem.
+**69 · 6:42** · detal · Kontrakt — Detal: z podszewki kapelusza wypada na stół ta sama cieniutka kartka, którą kiedyś zmieciono do kosza; szkło pod nią pęka od ciężaru.
+
+> And inside that deal were the sequel rights that had once seemed worthless.
+
+**70 · 6:47** · zbliżenie · Kontrakt — Zbliżenie: ogromna dłoń w mankiecie bardzo delikatnie nakrywa okładkę parasolem.
 
 > He wanted a giant to protect it.
 
-**67 · 6:24** · detal · Kontrakt — Detal: atrament na umowie jeszcze mokry, a na okładce już ląduje SEVEN i odbija podpis w lustrze.
+**71 · 6:50** · plan pełny · Kalifornia — Wzgórze: Lucas na huśtawce krzyczy rady do słuchawki ze skrzynki na listy; sznur ciągnie się po trawie i kończy wtyczką, której nikt nie podłączył.
 
-> But giants don't buy things to lock them away: Episode Seven was announced that very same day.
+> But the giant took the wheel: he could still advise, but nobody had to listen.
 
-**68 · 6:31** · plan średni · Kontrakt — Bob Iger (podpis) uprzejmie przyjmuje od Lucasa trzy konspekty, wkłada je do pięknej ramki i odwraca ramkę do ściany.
+**72 · 6:57** · detal · Kontrakt — Detal: atrament na umowie jeszcze mokry, a na okładce już ląduje SEVEN i odbija podpis w lustrze.
 
-> Disney's boss writes in his memoir that they bought Lucas's outlines, then told a different story.
+> And giants don't buy things to lock them away: Episode Seven was announced that very same day.
 
-⚠ **Przed lektorem:** sporne: wersja Igera; Kathleen Kennedy mówi, że były tylko „a couple of paragraphs”. Sprawdzić zdanie w pamiętniku.
+## Akt 7 · Odmowa dla autora (7:04)
 
-**69 · 6:38** · zbliżenie · Odmowy — Zbliżenie: puste okienko podawcze; Lucas stoi po tej stronie szyby co w 1973 r. Pieczątka opada powoli i bez dźwięku.
+**73 · 7:04** · plan ogólny · Narada — Długi stół w półmroku: Lucas kładzie trzy koperty z lakiem dokładnie w kręgu lampy, poprawia każdą o milimetr i liczy je jeszcze raz.
+
+> Lucas had given Disney his outlines for three new films: exactly three copies.
+
+**74 · 7:10** · plan średni · Kontrakt — Iger uprzejmie przyjmuje konspekty, oprawia je w piękną ramkę, wiesza i odwraca obrazem do ściany.
+
+> But Iger writes in his memoir that they bought them with no duty to use them.
+
+**75 · 7:17** · zbliżenie · Maszynopis — Magazyn scenariuszy: Kennedy (podpis) otwiera gruby segregator SEVEN, EIGHT, NINE; w środku dwa papierowe akapity i ten sam mól, już z walizką.
+
+> But Kathleen Kennedy, who ran Lucasfilm next, remembers only a couple of paragraphs.
+
+**76 · 7:22** · detal · Kontrakt — Detal: z umowy zwisa luźna nitka; Lucas zawiązuje ją sobie na palcu na pamiątkę, a drugi koniec nie jest do niczego przywiązany.
+
+> Either way, Iger writes, Lucas took that purchase as a quiet promise.
+
+**77 · 7:27** · plan pełny · Narada — Ten sam stół: ktoś rozkłada na nim nową okładkę SEVEN, wielką jak obrus; Lucas podnosi róg i szuka pod spodem swoich trzech kopert.
+
+> But at an early meeting about Seven, he learned the story wasn't his.
+
+**78 · 7:32** · zbliżenie · Odmowy — Zbliżenie: okienko podawcze, przy którym w 2008 r. sam stemplował; teraz stoi po drugiej stronie szyby. Nitka zsuwa się z palca, a pieczątka opada powoli i bez dźwięku.
 
 > The same memoir says Lucas felt betrayed: the last rejection in this story hit its author.
 
-⚠ **Przed lektorem:** cytat Igera znam z prasy; sprawdzić w książce „The Ride of a Lifetime”.
+**79 · 7:40** · plan ogólny · Pokaz dla twórcy — Pusta sala, jeden fotel, snop światła z tyłu. Na kolanach Lucasa leży okładka SEVEN: gładka, bez jednej naklejki i bez jednego przekreślenia; szuka na niej palcem choć jednego rogu do oderwania.
 
-**70 · 6:44** · plan pełny · Maszynopis — Magazyn scenariuszy: Lucas podaje kolejne tomy, pracownik układa je w wieżę i musi przebić się głową przez sufit.
+> And when he finally saw it, Iger writes, his verdict was: there's nothing new.
 
-> As for all those series, Lucas wanted one first, and had at least fifty scripts written.
+**80 · 7:45** · plan ogólny · Kalifornia — Niskie słońce, pusta huśtawka: wiatr wyciąga spod swetra siwego Lucasa trzy puste okładki; goni je po wzgórzu z rolką taśmy.
 
-**71 · 6:51** · detal · Maszynopis — Detal: metka z ceną zjeżdża z pierwszego scenariusza i rozwija się aż na podłogę; półka jęczy i wygina się w uśmiech.
+> But ask him today, and he says he had three more movies to make.
 
-> But every episode would have cost as much as a movie, so they went on a shelf.
+**81 · 7:51** · plan ogólny · Kalendarz — Kalendarz wielki jak kurtyna klapie jak tablica odlotów: przy każdym słowie przeskakuje cyfra; dłonie z klejem i nożyczkami nie nadążają i na końcu przyklejają się do siebie.
 
-⚠ **Przed lektorem:** koszt odcinka zna tylko producent Rick McCallum (podcast).
+> One became Four, Two became Five, and twelve became nine, then six, then nine again.
 
-**72 · 6:58** · plan ogólny · Warsztat efektów — Ciemna hala: na półkolistej ścianie wydmy, pstryk, lodowiec, pstryk, dżungla; technik w sandałach za każdym razem zmienia czapkę.
-
-> But his old effects company later built a wall of screens that could become any planet.
-
-**73 · 7:04** · plan ogólny · Miasto — Zmierzch nad dachami: w jednym oknie zapala się niebieski blask, potem w siedmiu; na antenach przysiadają tomy scenariuszy jak gołębie.
-
-> And Disney had a new streaming service to fill, so one live-action series became seven.
-
-⚠ **Przed lektorem:** w dniu nagrania policzyć jeszcze raz seriale aktorskie (22.12.2026: siedem).
-
-**74 · 7:11** · zbliżenie · Dom rodzinny — Ten sam pokój co w latach 50.: na ekranie tabliczka CHAPTER 1; siwy chłopiec w tej samej piżamie zdąża z płatkami na sam początek.
-
-> The first one even came out in weekly numbered chapters, just like Flash Gordon.
-
-**75 · 7:17** · plan pełny · Kino — Ulica przed kinem nocą: kolejka z krzesłami i kocami przechodzi przez drzwi zwykłego domu i siada na jednej kanapie.
-
-> So a movie born from a serial he couldn't buy had turned into a serial.
-
-**76 · 7:23** · zbliżenie · Kontrakt — Zbliżenie: Iger za szklanym stołem, woda z pudełek z serialami sięga mu do krawata; uprzejmie zamawia mniejszą szklankę.
-
-> Even Disney's boss later admitted they'd lost a little focus by making too much.
-
-⚠ **Przed lektorem:** Iger mówił głównie o Marvelu i całym serwisie; potwierdzić, że wolno to odnieść do tych seriali, albo wyciąć kwestię.
-
-**77 · 7:29** · plan ogólny · Maszynopis — Okładka z 1975 r., gruba jak cegła: naklejki odrywają się jedna po drugiej, FOUR, FIVE, TWELVE, NINE, aż zostaje pierwsze ONE.
+**82 · 7:58** · plan ogólny · Maszynopis — Okładka z 1975 r., gruba jak cegła: naklejki odrywają się jedna po drugiej, FOUR, FIVE, TWELVE, NINE, aż zostaje pierwsze ONE.
 
 > So was there ever a plan? There were several, and every single one got crossed out.
 
-**78 · 7:36** · detal · Maszynopis — To samo biurko co w pierwszej klatce: dłonie wkręcają czystą kartkę, czcionka wybija EPISODE i staje; kursor światła czeka na numer, lampa gaśnie.
+**83 · 8:05** · detal · Maszynopis — To samo biurko co w pierwszej klatce: dłonie wkręcają czystą kartkę, czcionka wybija EPISODE i staje; kursor światła czeka na numer, lampa gaśnie.
 
 > You get told no, cross out the number, and type the next page.

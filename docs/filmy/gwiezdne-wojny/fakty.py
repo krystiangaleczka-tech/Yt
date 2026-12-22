@@ -79,18 +79,33 @@ ZRODLA = {  # id: (tytuł, autor albo wydawca, rodzaj, adres)
     "src_wiki_ch1": ("Chapter 1: The Mandalorian", "Wikipedia (mapa do źródeł)", "encyklopedia", "https://en.wikipedia.org/wiki/Chapter_1:_The_Mandalorian"),
     "src_zeal": ("Bob Iger Admits Marvel Lost Focus by Making Too Much", "Yahoo Entertainment, 2025; słowa Boba Igera", "relacja człowieka przez prasę", "https://www.yahoo.com/entertainment/articles/disney-boss-bob-iger-admits-213200765.html"),
     "src_toofast": ("Bob Iger Takes Blame for Too Much Star Wars Too Soon", "Empire, 2018; słowa Boba Igera", "relacja człowieka przez prasę", "https://www.empireonline.com/movies/news/disney-ceo-bob-iger-takes-blame-much-star-wars-soon/"),
+    "src_julien": ("Original Screenplay from January 1975, copy #4", "Julien's Auctions, 2014; zdjęcia okładki i strony tytułowej", "dokument na zdjęciu", "https://www.bidsquare.com/online-auctions/juliens/original-screenplay-from-january-1975-adventures-of-the-starkiller-episode-one-the-star-wars-by-george-lucas-copy-4-from-the-production-135122"),
+    "src_time78": ("George Lucas' Galactic Empire", "Time, 6.03.1978", "prasa z epoki", "https://time.com/archive/6849737/show-business-george-lucas-galactic-empire"),
+    "src_prevue": ("Star Wars, cytaty: George Lucas w rozmowie z Jimem Steranko, Prevue nr 42, 1980", "Wikiquote; zapis wywiadu", "relacja człowieka przez prasę", "https://en.wikiquote.org/wiki/Star_Wars"),
+    "src_rinzler": ("The Long, Winding and Shapeshifting Trail to Episodes VII, VIII and IX", "J. W. Rinzler z Lucasfilmu, 2012, przedruk w Star Wars News Net", "historyk firmy, z archiwum", "https://www.starwarsnewsnet.com/2012/11/george-lucas-plans-for-future-of-star.html"),
+    "src_kaminski": ("Lost Star Wars Stories", "Michael Kaminski, autor The Secret History of Star Wars (kopia jego strony)", "badacz", "http://fd.noneinc.com/secrethistoryofstarwarscom/secrethistoryofstarwars.com/loststarwarsstories.html"),
+    "src_thr": ("Bob Iger Reveals George Lucas Felt Betrayed by Disney's Star Wars Plans", "The Hollywood Reporter, 2019; cytaty z książki Igera", "relacja człowieka przez prasę", "https://www.hollywoodreporter.com/movies/movie-features/disneys-bob-iger-says-george-lucas-felt-betrayed-by-star-wars-plans-1242953/"),
+    "src_itm": ("George Lucas Felt Betrayed by Disney", "Inside the Magic, 2019; dłuższy fragment książki Igera", "relacja człowieka przez prasę", "https://insidethemagic.net/2019/09/george-lucas-felt-betrayed/"),
+    "src_slash": ("How George Lucas Got Edged Out of The Force Awakens", "SlashFilm, 2019; dłuższy fragment książki Igera", "relacja człowieka przez prasę", "https://www.slashfilm.com/569281/george-lucas-the-force-awakens"),
+    "src_sr_iger": ("The True Disney Star Wars Story", "Screen Rant, 2019; streszczenie i cytaty z książki Igera", "relacja człowieka przez prasę", "https://screenrant.com/star-wars-disney-true-story-revealed-bob-iger/"),
+    "src_short": ("Disney Buys Lucasfilm: The Fight for Creative Control", "Shortform, 2021; streszczenie książki Igera", "streszczenie książki", "https://www.shortform.com/blog/disney-buys-lucasfilm/"),
+    "src_cbrew": ("How Disney Bought Lucasfilm", "Cartoon Brew, 2013; fragment reportażu Bloomberg Businessweek", "prasa, rozmowy z uczestnikami", "https://www.cartoonbrew.com/disney/how-disney-bought-lucasfilm-78878.html"),
+    "src_abc": ("Disney to Acquire Lucasfilm for $4 Billion", "ABC News, 30.10.2012; za komunikatem Disneya", "prasa z dnia", "https://abcnews.go.com/blogs/business/2012/10/disney-to-acquire-lucasfilms-for-4-billion"),
+    "src_kk": ("Kathleen Kennedy Says George Lucas Only Left a Couple of Paragraphs", "The Playlist, 2.10.2026; za Bloomberg Screentime", "relacja człowieka przez prasę", "https://theplaylist.net/kathleen-kennedy-george-lucas-star-wars-sequel-trilogy-treatments-20261002/"),
+    "src_kk2": ("George Lucas' Star Wars Sequel Story Rumors Debunked by Kathleen Kennedy", "Yahoo / ComingSoon, 2026; słowa Kathleen Kennedy", "relacja człowieka przez prasę", "https://www.yahoo.com/entertainment/movies/articles/george-lucas-star-wars-sequel-111500379.html"),
 }
 
 # przeczytane wprost 22.12.2026
 OTWARTE = ("src_taylor", "src_oral", "src_kurtz", "src_aheritage", "src_illinois", "src_dog_title", "src_sw50", "src_space",
            "src_inverse2", "src_eden", "src_wiki_sw", "src_szostak", "src_totalfilm", "src_dog_seq", "src_wiki_seq", "src_deseret",
            "src_variety26", "src_tc", "src_iger", "src_whelan", "src_kennedy", "src_dog_uw", "src_space_uw", "src_stagecraft",
-           "src_wiki_tv", "src_zeal", "src_toofast",
+           "src_wiki_tv", "src_zeal", "src_toofast", "src_julien", "src_time78", "src_prevue", "src_rinzler", "src_kaminski",
+           "src_thr", "src_itm", "src_slash", "src_sr_iger", "src_short", "src_cbrew", "src_abc", "src_kk", "src_kk2",
            "src_wiki_esb", "src_wiki_tpm")
 
 V, U, D = "VERIFIED", "UNVERIFIED", "DISPUTED"
 FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to lektor)
-    ("jeden_1975", "b_folder, b_jeden, b_teczka, b_koniec, d_jeden", "Drugi szkic scenariusza (styczeń 1975) nosił tytuł „Adventures of the Starkiller, Episode One: The Star Wars” i leżał w teczce ze złotym tłoczeniem.", ["src_taylor"], V, "Najważniejszy fakt filmu, w książce opartej na rozmowach i papierach. Przed nagraniem warto obejrzeć skan strony tytułowej."),
+    ("jeden_1975", "b_folder, b_jeden, b_teczka, b_koniec, d_jeden", "Drugi szkic scenariusza (styczeń 1975) nosił tytuł „Adventures of the Starkiller, Episode One: The Star Wars” i miał okładkę ze złotym tłoczeniem.", ["src_julien", "src_taylor"], V, "Najważniejszy fakt filmu. Obejrzałem zdjęcie strony tytułowej egzemplarza nr 4: „(episode one)”, „SECOND DRAFT, January 28, 1975”; okładka jest czerwona, litery złote."),
     ("dwa_1975", "b_dwa, b_naprzod, d_dwa", "Ten sam szkic kończył się zapowiedzią dalszego ciągu: „The Adventures of the Starkiller Episode II: The Princess of Ondos”.", ["src_taylor"], V, "W tym scenariuszu numery szły do przodu: od jedynki do dwójki. Mówimy tylko o nim, bo jest też niedatowany konspekt z innymi numerami (niżej)."),
     ("bez_numeru", "b_premiera, b_gdzie, kina32", "W 1977 r. film wszedł do kin jako samo „Star Wars”, bez numeru i podtytułu; w dniu premiery grały go 32 kina.", ["src_dog_title", "src_aheritage"], V, "Tak samo wznowienia z 1978 i 1979 r."),
     ("cztery_1981", "b_cztery, dopis, d_cztery", "Napis „Episode IV – A New Hope” dodano na wznowienie z kwietnia 1981 r.", ["src_dog_title", "src_inverse"], V, "Jedna starsza książka podaje 1978 r.; Den of Geek i Inverse zgodnie 1981."),
@@ -102,9 +117,9 @@ FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to 
     ("brackett", "brackett_wejscie, brackett_duch", "Leigh Brackett napisała szkic dalszego ciągu (luty 1978); ojciec Luke'a jest w nim duchem, a Vader kimś innym.", ["src_wiki_esb", "src_dog_brackett", "src_huff"], V, ""),
     ("brackett_smierc", "brackett_smierc", "Leigh Brackett zmarła na raka kilka tygodni po oddaniu szkicu (marzec 1978).", ["src_wiki_esb", "src_dog_brackett"], V, "Źródła podają 18 albo 24 marca, więc lektor mówi „just weeks after”. Scena poważna."),
     ("ojciec", "lucas_sam, lucas_ojciec, c_sklejone", "W następnym, odręcznym szkicu Lucasa Vader jest ojcem Luke'a.", ["src_szostak", "src_wiki_esb", "src_huff"], V, "Za książką J. W. Rinzlera. Lucas twierdzi, że planował to od początku; Phil Szostak z Lucasfilmu potwierdza, że w szkicach pojawia się to dopiero w kwietniu 1978 r."),
-    ("skok", "b_dwojka, numer_piec, liczenie, d_skok", "W 1978 r. dalszy ciąg przeszedł z „Episode II” na „Episode V”.", ["src_eden", "src_inverse2", "src_wiki_sw", "src_wiki_esb"], V, "Najmocniejszy dowód filmu. Sam skok jest pewny (skany, dwie książki). Dzień nie: jedni wskazują kwiecień, inni sierpień 1978, a rysunek techniczny z 18.12.1978 ma jeszcze „Episode II”. Dlatego „within months”."),
+    ("skok", "b_dwojka, numer_piec, liczenie, d_skok", "W 1978 r. dalszy ciąg przeszedł z „Episode II” na „Episode V”.", ["src_eden", "src_inverse2", "src_wiki_sw", "src_wiki_esb"], V, "Najmocniejszy dowód filmu. Obejrzałem oba skany: strona z „Episode II” i strona z „Episode V” (drugi szkic George'a Lucasa) mają tę samą datę, kwiecień 1978. Która powstała pierwsza, nie wiadomo, a rysunek techniczny z 18.12.1978 ma jeszcze „Episode II”."),
     ("maszynopis", "lucas_znika", "Maszynopis pomijał tajemnicę; Lucas tłumaczył to obawą przed przeciekami.", ["src_wiki_esb"], U, "Znam to tylko z Wikipedii, która cytuje książkę J. W. Rinzlera (s. 38–59). **Do sprawdzenia w książce przed nagraniem.**"),
-    ("szostka", "b_szesc, d_szostka", "Istnieje wczesny konspekt, w którym pierwszy film to „Episode Six”: część I jest wstępem, II–IV to wojny klonów, V epilog.", ["src_eden", "src_inverse2"], V, "Uczciwa kontra: Lucas myślał o przeszłości bohaterów wcześniej niż w 1978 r. Data konspektu nieznana, dlatego „undated”."),
+    ("szostka", "b_szesc, d_szostka", "Istnieje odręczny konspekt, w którym pierwszy film to „Episode Six”: część I jest wstępem, II–IV to wojny klonów, V epilog.", ["src_eden", "src_rinzler", "src_inverse2"], V, "Obejrzałem skan: żółta kartka w linie, bez daty. J. W. Rinzler z Lucasfilmu umieszcza go w czasie planu na 12 filmów, czyli ok. 1978 r."),
     ("falszywa", "plan_falsz, plan_hamill", "Aktor w kostiumie dostał fałszywą kwestię, a Hamill poznał prawdziwą tuż przed ujęciem.", ["src_lucasfilm", "src_wiki_esb"], V, "Brzmienie fałszywej kwestii różni się w źródłach, więc lektor go nie podaje."),
     ("premiera_1980", "kino_1980", "Film z 1980 r. zaczyna się napisem „Episode V” i ujawnia, kto jest ojcem.", ["src_dog_title", "src_lucasfilm"], V, ""),
     ("flash", "flash_chce, flash_odmowa, flash_dlaczego", "Lucas chciał przerobić „Flasha Gordona”, ale praw nie dostał.", ["src_flash", "src_jerz"], V, "Powód jest sporny: Kurtz mówił o cenie, Lucas o Fellinim. Lektor podaje obie wersje."),
@@ -149,45 +164,58 @@ FAKTY = [  # (id, ujęcia, twierdzenie, źródła, status, uwaga i jak mówi to 
     ("dzwieki", "c_dzwiek, c_maszt, c_oddech", "Dźwięk miecza to silnik projektora i telewizor, strzał to młotek i odciąg masztu radiowego, a oddech to aparat nurkowy.", ["src_burtt", "src_burtt2"], V, "Tylko szkic C."),
     ("pies", "c_pies, c_obroza", "Pies Lucasa, Indiana, jeździł na przednim fotelu i podsunął pomysł na drugiego pilota; imię dostał potem inny bohater.", ["src_dog"], V, "Tylko szkic C."),
     ("napis_seriale", "c_napis", "Przewijany tekst na początku jest wzorowany na serialach o Flashu Gordonie.", ["src_kurtz"], V, "Tylko szkic C."),
-    # ── szkic D: 7-8-9, sprzedaż, seriale ──
-    ("wniosek_ojciec", "d_wniosek", "Związek między „ojcem” a przeskokiem numeru to wniosek z dat z 1978 r., a nie słowa Lucasa.", ["src_szostak", "src_eden", "src_wiki_sw"], U, "Lektor mówi to wprost: „The dates suggest…, though we found no quote from Lucas”. Tak samo rozumuje badacz Michael Kaminski."),
+    # ── szkic D: sprzedaż i 7-8-9 ──
+    ("wniosek_ojciec", "d_wniosek", "Numer V i ojciec pojawiają się w tym samym drugim szkicu Lucasa z kwietnia 1978 r. Że jedno wymusiło drugie, to wniosek z dat.", ["src_eden", "src_szostak", "src_wiki_sw"], V, "Lektor mówi to wprost: „The dates suggest…, though we found no quote from Lucas”. Tak samo rozumuje badacz Michael Kaminski. Drugiej połowy zdania nie wolno wyciąć."),
     ("nie_2008", "d_nie2008", "Lucas w 2008 r.: „There will definitely be no Episodes VII–IX. That's because there isn't any story. I mean, I never thought of anything!”", ["src_totalfilm", "src_wiki_seq"], V, "Rozmowa z Total Film. Najmocniejsze zdanie dla tezy o improwizacji."),
-    ("dziewiec", "d_dwanascie", "W 1980 r. Lucas mówił o sadze z dziewięciu części; w prasie padało też dwanaście.", ["src_dog_seq", "src_wiki_seq"], D, "Lucas mówił później, że „dwanaście” wymyślili dziennikarze, dlatego „the press had even counted twelve”."),
-    ("zmiana_2012", "d_zmiana", "Przed sprzedażą Lucas sam zaczął następną trylogię i rozmawiał z aktorami.", ["src_deseret", "src_variety26", "src_wiki_seq"], V, "Jego słowa: „I was starting the next trilogy; I talked to the actors”. W 2026 r.: „I had three more Star Wars to make”. Czyli „nie chciał 7-8-9” jest prawdą tylko do ok. 2012 r."),
+    ("dwanascie", "d_dwanascie, d_bilans", "W 1978 r. plan mówił o dwunastu filmach, a w 1980 r. Lucas ograniczył go do dziewięciu.", ["src_time78", "src_prevue", "src_rinzler", "src_kaminski", "src_dog_seq", "src_wiki_seq"], V, "„Time” z 1978 r.: „Star Wars II and the ten, count 'em, ten other planned sequels”. Lucas w 1980 r.: „Essentially, there were twelve films. It's a nine-part saga”. Poprawka: liczba pochodzi od Lucasa, a nie z prasy. Ok. 2006 r. zrzucił na media tylko „trzy trylogie” („created by the media, not me”), a sam mówił o nich wiele razy. Po „szóstce” uznał sagę za skończoną. Filmów głównej sagi jest dziś dziewięć."),
+    ("sniadanie", "d_sniadanie", "W maju 2011 r. Bob Iger zapytał Lucasa przy śniadaniu w zamkniętej na tę okazję restauracji, czy sprzeda firmę. Lucas: „I'm not ready to pursue that now. But when I am, I'd love to talk”.", ["src_cbrew", "src_sr_iger", "src_short"], V, "Omlet Lucasa i jogurt Igera są w reportażu Businessweeka. Umowa pod serwetką to nasza inscenizacja."),
+    ("telefon", "d_telefon", "Siedem miesięcy później Lucas sam się odezwał i był gotów rozmawiać.", ["src_sr_iger", "src_short"], V, "Za książką Igera."),
+    ("ster", "d_sterowanie, d_doradca", "Lucas chciał zachować kontrolę nad historią i rozmowy dwa razy stanęły. W końcu zgodził się tylko doradzać, a Disney nie musiał go słuchać.", ["src_sr_iger", "src_short", "src_itm"], V, "Iger: „he reluctantly agreed to be available to consult with us at our request (…) we would be under no obligation”."),
+    ("zmiana_2012", "d_zmiana", "Przed sprzedażą Lucas sam zaczął następną trylogię i rozmawiał z aktorami.", ["src_deseret", "src_variety26", "src_wiki_seq"], V, "Jego słowa: „I was starting the next trilogy; I talked to the actors”. Czyli „nie chciał 7-8-9” jest prawdą tylko do ok. 2012 r."),
     ("corka", "d_corka", "Zrezygnował, bo trylogia to 10 lat, a spodziewał się córki: „I'd rather raise my daughter and enjoy life for a while”.", ["src_deseret"], V, "Drugi powód z 2026 r.: chciał jeszcze zbudować muzeum (src_variety26)."),
-    ("sprzedaz", "d_sprzedaz", "30.10.2012 Disney ogłosił kupno Lucasfilmu za 4,05 mld dolarów.", ["src_npr12", "src_space12", "src_tc"], V, ""),
+    ("sprzedaz", "d_sprzedaz", "30.10.2012 Disney ogłosił kupno Lucasfilmu za 4,05 mld dolarów; firma należała w całości do Lucasa.", ["src_abc", "src_npr12", "src_space12", "src_tc"], V, ""),
+    ("prawa_w_umowie", "d_prawa", "Razem z firmą przeszły prawa do dalszych ciągów, które Lucas zatrzymał w latach 70.", ["src_abc", "src_space12"], V, "Disney kupił całą firmę, właściciela praw do marki. Kartka z kapelusza to nasza inscenizacja, powrót rekwizytu z 1:17."),
     ("ochrona", "d_ochrona", "Lucas chciał oddać firmę „a larger entity which could protect it”.", ["src_tc"], V, "Jego słowa z dnia sprzedaży."),
     ("siodemka", "d_siodemka", "Tego samego dnia Disney zapowiedział Epizod VII na 2015 r., a potem kolejne części.", ["src_space12", "src_npr12"], V, "Dlatego 7-8-9 powstały mimo wcześniejszego „nie”: Lucas zmienił zdanie, a prawo do decyzji sprzedał."),
-    ("konspekty", "d_konspekty", "Iger pisze, że Disney kupił konspekty Lucasa bez obowiązku ich użycia i poszedł w inną stronę.", ["src_iger", "src_whelan", "src_kennedy"], D, "Kathleen Kennedy mówi w 2026 r., że były tylko „a couple of paragraphs”. Dlatego lektor podaje, że to wersja Igera z pamiętnika."),
-    ("zdrada", "d_zdrada", "Iger: „George felt betrayed”, gdy usłyszał, że nie użyto jego historii.", ["src_iger", "src_whelan"], V, "Cytat z pamiętnika przez prasę. „Last rejection” to nasz komentarz."),
-    ("underworld", "d_scenariusze", "Lucas od 2005 r. szykował własny serial aktorski; powstało co najmniej 50 scenariuszy.", ["src_dog_uw", "src_space_uw"], V, "Den of Geek podaje 50, producent Rick McCallum ponad 60, dlatego „at least fifty”."),
-    ("koszt", "d_polka", "McCallum: odcinek był „bigger than the films”, najtaniej 40 mln dolarów, więc serial odłożono.", ["src_space_uw"], V, "Słowa producenta z podcastu, przez prasę. Kwoty w filmie nie ma."),
-    ("ekrany", "d_sciana", "ILM zbudował dla pierwszego serialu ścianę ekranów StageCraft.", ["src_stagecraft"], V, "Bluff z ILM: to przełom, którego Lucas szukał, gdy myślał o serialu aktorskim."),
-    ("siedem", "d_siedem", "Disney+ ruszył 12.11.2019 razem z pierwszym serialem aktorskim; do 2024 r. powstało ich siedem.", ["src_wiki_tv", "src_zeal"], V, "Mandalorian, Boba Fett, Obi-Wan Kenobi, Andor, Ahsoka, Acolyte, Skeleton Crew. Animacji nie liczymy, dlatego „live-action”. Powód potwierdza Iger: „our zeal to flood our streaming platform with more content”."),
-    ("za_duzo", "d_zalew", "Iger w 2025 r.: „we lost a little focus by making too much”.", ["src_zeal", "src_toofast"], U, "Zdanie dotyczy całego serwisu, a najbardziej Marvela. O samych „Gwiezdnych wojnach” mówił w 2018 r. „too much, too fast”, ale o filmach. **Przed nagraniem potwierdzić, że cytat pasuje do seriali tej marki.**"),
-    ("rozdzialy", "d_rozdzialy", "Pierwszy serial ukazywał się co tydzień, a odcinki to „Chapter 1”, „Chapter 2”…", ["src_wiki_ch1", "src_wiki_tv"], V, "Pierwszy odcinek 12 listopada, drugi już 15 listopada, dalej co tydzień. „Just like Flash Gordon” to nasze porównanie."),
+    ("konspekty", "d_koperty, d_konspekty", "Iger: Lucas skończył konspekty trzech filmów i przysłał trzy kopie. Disney je kupił z zapisem, że nie musi ich użyć.", ["src_itm", "src_thr", "src_slash"], V, "Trzy redakcje cytują ten sam fragment: „three copies of the outlines”, „we would not be contractually obligated to adhere to the plot lines”. Lektor mówi, że to pamiętnik Igera."),
+    ("akapity", "d_akapity", "Kathleen Kennedy, następna szefowa Lucasfilmu: „We had a couple of paragraphs. He didn't really have story treatments”.", ["src_kk", "src_kk2", "src_kennedy"], D, "Kontra do wersji Igera; film podaje obie i mówi „Either way”. Dwa akapity wypadające z segregatora to nasza inscenizacja."),
+    ("obietnica", "d_obietnica, d_spotkanie", "Iger: Lucas uznał kupno konspektów za „a tacit promise”, a na jednym z pierwszych spotkań o „siódemce” zrozumiał, że to nie jego historia.", ["src_thr", "src_slash", "src_whelan"], V, "„Early on (…) it dawned on him that we weren't using one of the stories he submitted”. Dlatego „an early meeting”, a nie „the first”."),
+    ("zdrada", "d_zdrada", "Iger: „George felt betrayed”.", ["src_thr", "src_iger", "src_itm"], V, "Pięć redakcji cytuje to samo zdanie z książki. „Last rejection” to nasz komentarz."),
+    ("nic_nowego", "d_nowego", "Po pokazie „siódemki” Lucas powiedział: „There's nothing new”.", ["src_thr", "src_slash", "src_sr_iger"], V, "Wersja Igera, dlatego lektor mówi „Iger writes”. Samego Igera mogło tam nie być: pokaz urządziła Kathleen Kennedy."),
+    ("trzy_2026", "d_trzy2026", "Lucas w 2026 r.: „I had three more ‘Star Wars’ to make”.", ["src_variety26"], V, "Jego słowa z CBS Sunday Morning."),
 ]
 
 # kwestie bez nowego twierdzenia: pytania, wnioski i zdania-mosty lektora
 KOMENTARZ = {"zap_1", "zap_5", "zap_6", "b_pytanie", "b_tytul", "b_regal", "trzy_puste", "b_sens", "zna_koniec", "a_numer", "a_pytanie",
              "a_tytul", "a_cisza", "a_bilans", "a_koniec", "c_zarzut", "c_numer", "c_pytanie", "c_tytul", "c_stawka", "c_wyrok", "c_ale",
-             "c_koniec", "d_maszyna", "d_pytanie", "d_tytul", "d_notatki", "d_serial", "d_plan", "d_koniec"}
+             "c_koniec", "d_maszyna", "d_pytanie", "d_tytul", "d_notatki", "d_plan", "d_koniec"}
 
-# szkic D: co potwierdzić, zanim nagra się lektora (znaczniki ⚠ w SCENARIUSZ.md i w Studio)
-PRZED_LEKTOREM = {
-    "d_jeden": "obejrzeć skan strony tytułowej z 1975 r.; opis mamy z książki Chrisa Taylora.",
-    "d_skok": "miesiąc zmiany z II na V jest rozbieżny w źródłach (kwiecień albo sierpień 1978), dlatego „within months”; sprawdzić w książce J. W. Rinzlera.",
-    "d_wniosek": "to wniosek z dat, a nie słowa Lucasa; kwestia ma to mówić wprost i nie wolno jej skrócić o drugą połowę.",
-    "lucas_wersja": "sporne: tak mówi Lucas, więc „Lucas tells it differently” musi zostać.",
-    "kurtz_nieprawda": "sporne: tak mówi Kurtz, więc „said Kurtz” musi zostać.",
-    "d_szostka": "konspekt nie ma daty; nie mówić, że powstał przed szkicem z 1975 r.",
-    "d_dwanascie": "Lucas twierdził później, że „dwanaście” wymyśliła prasa; przypisanie do prasy musi zostać.",
-    "d_konspekty": "sporne: wersja Igera; Kathleen Kennedy mówi, że były tylko „a couple of paragraphs”. Sprawdzić zdanie w pamiętniku.",
-    "d_zdrada": "cytat Igera znam z prasy; sprawdzić w książce „The Ride of a Lifetime”.",
-    "d_polka": "koszt odcinka zna tylko producent Rick McCallum (podcast).",
-    "d_siedem": "w dniu nagrania policzyć jeszcze raz seriale aktorskie (22.12.2026: siedem).",
-    "d_zalew": "Iger mówił głównie o Marvelu i całym serwisie; potwierdzić, że wolno to odnieść do tych seriali, albo wyciąć kwestię.",
-}
+# szkic D: co jeszcze potwierdzić przed nagraniem (znacznik ⚠ pokazują SCENARIUSZ.md i Studio); 22.12.2026 puste
+PRZED_LEKTOREM = {}
+
+SPRAWDZONE = [  # dwanaście flag z pierwszej wersji szkicu D: (ujęcie, wynik, jak sprawdzone)
+    ("d_jeden", "potwierdzone", "Obejrzałem zdjęcie strony tytułowej egzemplarza nr 4: „(episode one)”, 28 stycznia 1975."),
+    ("d_skok", "zmieniona kwestia", "Obejrzałem dwie strony tytułowe z tą samą datą, kwiecień 1978: jedna „Episode II”, druga „Episode V”. Zamiast „within months” lektor mówi właśnie to."),
+    ("d_wniosek", "potwierdzone jako wniosek", "„Episode V” stoi na tym samym szkicu, w którym pojawia się ojciec. Cytatu Lucasa nadal nie ma i lektor to mówi."),
+    ("lucas_wersja", "potwierdzone jako jego wersja", "Lucas w 1980 r.: „I took the screenplay and divided it into three stories”."),
+    ("kurtz_nieprawda", "potwierdzone jako jego wersja", "Słowa Kurtza w książce Taylora: „That's not true”."),
+    ("d_szostka", "zmieniona kwestia", "Obejrzałem skan: odręczna żółta kartka bez daty. Doszło słowo „handwritten”."),
+    ("d_dwanascie", "poprawiony błąd", "Dwunastu filmów nie wymyśliła prasa: mówił o nich sam Lucas (1978 i 1980). Kwestia napisana od nowa."),
+    ("d_konspekty", "zmieniona kwestia", "Fragment książki Igera przeczytany w trzech redakcjach, a kontra Kathleen Kennedy ma własne zdanie."),
+    ("d_zdrada", "potwierdzone", "To samo zdanie z książki Igera cytuje pięć redakcji. Samej książki nie miałem w ręku."),
+    ("d_polka", "wycięte", "Wątek seriali wypadł."),
+    ("d_siedem", "wycięte", "Wątek seriali wypadł."),
+    ("d_zalew", "wycięte", "Kwestia z 7:23 wypadła."),
+]
+
+NA_SHORTSA = [  # sprawdzone fakty spoza osi filmu: (fakt, źródła, uwaga)
+    ("Lucas od 2005 r. szykował własny serial aktorski i miał co najmniej 50 scenariuszy.", ["src_dog_uw", "src_space_uw"], "Den of Geek podaje 50, producent Rick McCallum ponad 60."),
+    ("Odcinek był „bigger than the films” i kosztowałby ok. 40 mln dolarów, więc scenariusze poszły na półkę.", ["src_space_uw"], "Jedno źródło: słowa McCalluma z podcastu."),
+    ("Dopiero ściana ekranów z ILM pozwoliła taki serial nakręcić.", ["src_stagecraft"], "Słowa Richarda Bluffa z ILM."),
+    ("Disney+ ruszył razem z pierwszym serialem, a dziś jest ich siedem.", ["src_wiki_tv", "src_zeal"], "Policzyć jeszcze raz przed użyciem."),
+    ("Pierwszy serial wychodził w tygodniowych rozdziałach, jak „Flash Gordon”, którego Lucas nie mógł kupić.", ["src_wiki_ch1", "src_wiki_tv"], "Najlepsza klamra na Shortsa."),
+    ("Iger przyznał, że robili „too much, too fast”.", ["src_toofast"], "2018 r., mówił o filmach, nie o serialach."),
+]
 
 NOSNE = [  # fakty, na których stoi film: (co mówimy, zdanie w źródle, po polsku, źródło, wniosek)
     ("W 1975 r. ten film nazywał się „Episode One”", "Now titled “Adventures of the Starkiller, Episode One: The Star Wars,” … Lucas wrapped it in a gold-embossed folder", "Nosił teraz tytuł „Przygody Starkillera, epizod pierwszy: Gwiezdne wojny”; Lucas oprawił go w teczkę ze złotym tłoczeniem.", "src_taylor",
@@ -200,8 +228,8 @@ NOSNE = [  # fakty, na których stoi film: (co mówimy, zdanie w źródle, po po
      "Potwierdzone słowami producenta."),
     ("Kurtz przeczy wersji o pociętym scenariuszu", "“That's not true,” Kurtz says bluntly … “there wasn't enough material to do other movies.”", "„To nieprawda” – mówi Kurtz bez ogródek; „nie było dość materiału na inne filmy”.", "src_taylor",
      "Jego słowa przeciw słowom Lucasa. Film podaje obie strony."),
-    ("Dalszy ciąg przeskoczył z II na V", "Multiple early screenplay drafts of Star Wars were subtitled “Episode One”, and early drafts of Empire were called “Episode II”.", "Wczesne szkice „Gwiezdnych wojen” miały podtytuł „Episode One”, a wczesne szkice „Imperium” nazywały się „Episode II”.", "src_wiki_sw",
-     "Za książkami Kaminskiego (s. 504) i Taylora (s. 169); skany stron tytułowych pokazuje Terence Eden."),
+    ("Dalszy ciąg przeskoczył z II na V", "STAR WARS Episode II … APRIL 1978 / STAR WARS Episode V … SECOND DRAFT BY GEORGE LUCAS … April 1978", "Dwie strony tytułowe z kwietnia 1978 r.: na jednej epizod II, na drugiej (drugi szkic George'a Lucasa) epizod V.", "src_eden",
+     "Obejrzane na skanach. Tę samą zmianę opisują książki Kaminskiego i Taylora."),
     ("Ojciec pojawia się dopiero w 1978 r.", "Darth Vader is not Luke Skywalker's father until the April 1, 1978 second draft", "Darth Vader nie jest ojcem Luke'a aż do drugiego szkicu z 1 kwietnia 1978 r.", "src_szostak",
      "Potwierdza pracownik Lucasfilmu. Że to właśnie ojciec wymusił nowe numery, to wniosek (tak pisze badacz M. Kaminski), a nie słowa Lucasa."),
     ("Dlaczego początek czekał", "Episode I wasn't doable for a long time, so I waited until we had the technology to do it.", "Epizodu I długo nie dało się zrobić, więc czekałem, aż będzie technika.", "src_oral",
@@ -214,8 +242,10 @@ NOSNE = [  # fakty, na których stoi film: (co mówimy, zdanie w źródle, po po
      "Potwierdzone jego słowami."),
     ("Disney miał inną historię", "George knew we weren't contractually bound to anything, but he thought that our buying the story treatments was a tacit promise that we'd follow them", "George wiedział, że umowa do niczego nas nie zobowiązuje, ale uznał kupno konspektów za cichą obietnicę.", "src_iger",
      "Wersja Igera; Kathleen Kennedy podważa, że konspekty były pełne."),
-    ("Skąd tyle seriali", "In our zeal to flood our streaming platform with more content, we turned to all of our creative engines", "W zapale, żeby zalać nasz serwis treścią, zaprzęgliśmy wszystkie nasze zespoły twórcze.", "src_zeal",
-     "Potwierdza powód; mówi o całym serwisie, z naciskiem na Marvela."),
+    ("Dwanaście, potem dziewięć", "Essentially, there were twelve films. It's a nine-part saga that has a beginning, a middle and an end.", "W zasadzie było dwanaście filmów. To dziewięcioczęściowa saga, która ma początek, środek i koniec.", "src_prevue",
+     "Słowa Lucasa z 1980 r.; dwunastkę podał też „Time” w 1978 r."),
+    ("Kontra Kathleen Kennedy", "We had a couple of paragraphs. He didn't really have story treatments.", "Mieliśmy parę akapitów. On właściwie nie miał konspektów.", "src_kk2",
+     "Jej słowa z 2026 r., w filmie jednym zdaniem."),
 ]
 
 
@@ -237,6 +267,11 @@ def tabela():
          "| Fakt | Status | Źródła | Jak mówi to lektor, uwagi | Ujęcia |", "|---|---|---|---|---|"]
     for _id, uj, tw, zr, st, uw in FAKTY:
         L.append(f"| {tw} | {ST[st]} | {', '.join(zrodlo(z) for z in zr)} | {uw} | `{uj}` |")
+    L += ["", "## Dwanaście flag szkicu D: jak zostały sprawdzone", "", "| Ujęcie | Wynik | Jak |", "|---|---|---|",
+          *(f"| `{k}` | {w} | {j} |" for k, w, j in SPRAWDZONE), "",
+          "## Odłożone na Shortsa", "", "Sprawdzone fakty, które nie popychają osi filmu (wątek seriali wycięty 22.12.2026).", "",
+          "| Fakt | Źródła | Uwaga |", "|---|---|---|",
+          *(f"| {f} | {', '.join(zrodlo(z) for z in zr)} | {u} |" for f, zr, u in NA_SHORTSA)]
     return "\n".join(L) + "\n"
 
 
@@ -253,6 +288,6 @@ if __name__ == "__main__":
     Path(__file__).with_name("FAKTY.md").write_text(tabela(), encoding="utf-8")
     bez, nieznane = pokrycie()
     print({s: sum(f[4] == s for f in FAKTY) for s in (V, U, D)}, len(FAKTY), "faktów,", len(ZRODLA), "źródeł, nieużyte:",
-          sorted(set(ZRODLA) - {z for f in FAKTY for z in f[3]}))
+          sorted(set(ZRODLA) - {z for f in FAKTY for z in f[3]} - {z for f in NA_SHORTSA for z in f[1]}))
     print("kwestie bez faktu:", bez or "brak", "| klucze spoza szkiców:", nieznane or "brak")
     sys.exit(1 if bez or nieznane else 0)

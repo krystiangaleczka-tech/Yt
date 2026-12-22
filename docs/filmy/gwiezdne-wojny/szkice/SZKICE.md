@@ -2,21 +2,21 @@
 
 Pomysł reżysera (22.12.2026): „jak powstała idea gwiezdnych wojen (…) dlaczego wyszły 4-5-6, a potem 1-2-3”. Każdy szkic ma inny kąt, własną ideę i własną odpowiedź na to pytanie.
 
-Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej archiwistki)”, z nowym wątkiem o częściach 7-8-9, sprzedaży Disneyowi i serialach. To jest **szkic D: czeka na zatwierdzenie**. A, B i C zostają tylko do porównania. Nic nie jest jeszcze narysowane ani nagrane.
+Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej archiwistki)”. Druga tura (22.12.2026): tytuł „Star Wars Was Never Planned. The Numbers Prove It.”, bez wątku seriali, 8:10–8:15, mocniejszy finał o sprzedaży i konspektach. To jest **szkic D: czeka na ostateczne zatwierdzenie**. A, B i C zostają tylko do porównania. Nic nie jest jeszcze narysowane ani nagrane.
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [D · Star Wars Was Never Planned](d/SCENARIUSZ.md) | 7:42 | 78 | 5.9 s | 32% | 20% | co najmniej 11 | 59 | 0 |
+| [D · Star Wars Was Never Planned. The Numbers Prove It.](d/SCENARIUSZ.md) | 8:11 | 83 | 5.9 s | 30% | 18% | co najmniej 9 | 61 | 0 |
 | [A · Everyone Said No to Star Wars](a/SCENARIUSZ.md) | 7:37 | 83 | 5.8 s | 29% | 28% | co najmniej 9 | 58 | 0 |
 | [B · Star Wars Was Episode One. Then It Wasn't.](b/SCENARIUSZ.md) | 7:57 | 88 | 5.7 s | 39% | 17% | co najmniej 11 | 63 | 0 |
 | [C · Star Wars Is Made of Junk](c/SCENARIUSZ.md) | 7:46 | 85 | 5.7 s | 35% | 17% | co najmniej 12 | 59 | 0 |
 
-## D · Star Wars Was Never Planned
+## D · Star Wars Was Never Planned. The Numbers Prove It.
 
-Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka puchnie, a na końcu odmowę dostaje sam autor. Nowy ostatni akt odpowiada, skąd wzięły się części 7-8-9, sprzedaż i seriale.
+Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka puchnie, a na końcu odmowę dostaje sam autor. Dwa ostatnie akty odpowiadają, dlaczego Lucas sprzedał firmę i skąd wzięły się części 7-8-9.
 
-- Mocne: jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek (serial, którego nie mógł kupić, wraca jako serial).
-- Słabe: bardzo gęsty: 45 lat w ośmiu minutach; ostatni akt ma dużo nowych nazw i dat, więc muszą go nieść okładka i pieczątka.
+- Mocne: jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek (na starcie odsyłają go właściciele cudzego bohatera, na końcu właściciele jego własnego).
+- Słabe: bardzo gęsty: ponad 50 lat w ośmiu minutach; dwa ostatnie akty dzieją się głównie przy stołach, więc muszą je nieść rekwizyty: koło sterowe, koperty, nitka i pieczątka.
 - Idea: **Wielkich sag nikt nie planuje, tylko się je improwizuje, a ta ma na to dowód w swoich numerach.**
 - Pierwsze zdanie filmu: „Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.”
 - Pytanie, które trzyma film: „How does One become Four, and was there ever a plan at all?”

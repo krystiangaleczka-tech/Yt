@@ -1,6 +1,6 @@
 # Karta filmu: jak powstała idea „Gwiezdnych wojen”
 
-Paper Theatre · lektor EN · 16:9 · cel 7:30–8:00 · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
+Paper Theatre · lektor EN · 16:9 · cel 8:10–8:15 · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
 Came From” (tytuł roboczy; zakłada go `python3 docs/filmy/gwiezdne-wojny/studio_projekt.py`, w chmurze i na komputerze reżysera) ·
 silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
@@ -10,7 +10,7 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
   wojen i np. Porusz też m.in. wątek dlaczego wyszły 4-5-6, a potem 1-2-3”, potem „Odpal docos i lecisz”
 - [x] 2. Szkice A/B/C — wybór reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B
   (bez wymyślonej archiwistki)” → szkic D
-- [ ] 2a. Szkic D — gotowy, **czeka na zatwierdzenie i wybór tytułu** ([KONSPEKT.md](KONSPEKT.md))
+- [ ] 2a. Szkic D — poprawiony po drugiej turze uwag, tytuł wybrany, **czeka na ostateczne zatwierdzenie** ([KONSPEKT.md](KONSPEKT.md))
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
@@ -31,6 +31,15 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 5. Nowy wątek: „dlaczego mimo iż Lucas nie chciał części po 3 części, jednak wypuścili 7,8,9 i dlaczego sprzedali prawa dla Disney o dlaczego
    powstały te wszystkie serialiki”.
 
+**Druga tura (22.12.2026), ma pierwszeństwo przed punktami 4 i 5:**
+
+- Tytuł: „bierzemy 1 („Star Wars Was Never Planned. The Numbers Prove It.”); tytuł 3 zapisz w karcie do testu A/B”.
+- „Wytnij wątek seriali (50 skryptów, ściany LED, Disney+) oraz słabą kwestię z 7:23”.
+- „Dobij długość do 8:10–8:15 (próg mid-rolli)”. Odzyskany czas na finał: sprzedaż Disneya, odrzucenie konspektów Lucasa (Iger) i jednym zdaniem
+  kontra Kathleen Kennedy o „paru akapitach”.
+- „Wyczyść i zweryfikuj wszystkie 12 flag ⚠”.
+- „Do mojego ostatecznego zatwierdzenia nadal nic nie rysuj ani nie nagrywaj.”
+
 ## 1. Pomysł i badanie
 
 Odpowiedź na pytanie reżysera w jednym zdaniu: 4-5-6 wyszły przed 1-2-3, bo **1-2-3 jeszcze nie istniały**. Numery przyszły później,
@@ -45,11 +54,11 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 | Numer IV wziął się z wielkiego planu | Producent Gary Kurtz: bawili się pomysłem „Episode III, IV, or V”, bo do seriali o Flashu Gordonie wchodziło się w połowie. Fox się nie zgodził | podejrzany nr 2 |
 | Scenariusz był za długi, więc Lucas pociął go na części | Tak mówi Lucas. Kurtz: „That's not true”. Szkice to trzy różne historie | lektor podaje obie strony i mówi, kto tak twierdzi |
 | Vader od początku był ojcem | W szkicu Leigh Brackett (luty 1978) ojciec jest duchem, a Vader kimś innym. Ojcem zostaje w szkicu z kwietnia 1978 r.; potwierdza to pracownik Lucasfilmu | główny zwrot filmu |
-| (nowe) Kiedy pojawiły się puste miejsca I, II, III | W 1978 r. dalszy ciąg przeskoczył na stronach tytułowych z „Episode II” na „Episode V” | najmocniejszy dowód filmu (`b_dwojka`, `numer_piec`, w D `d_skok`) |
+| (nowe) Kiedy pojawiły się puste miejsca I, II, III | Z kwietnia 1978 r. są dwie strony tytułowe dalszego ciągu: na jednej „Episode II”, na drugiej „Episode V” | najmocniejszy dowód filmu (`b_dwojka`, `numer_piec`, w D `d_skok`) |
 | (nowe) Dlaczego 16 lat przerwy | Lucas: dzieci i technika („I had cities, but I couldn't build models that big”) | akt 5 szkicu B |
 | (nowe) Mace Windu z 1999 r. | „Mace Windy” to nazwisko z dwóch odręcznych stron z 1973 r. | klamra szkicu B, w D nie ma |
-| Lucas nie chciał 7-8-9, a Disney zrobił je wbrew niemu | Do ok. 2008 r. nie chciał. W 2012 r. sam zaczął trylogię, potem wolał wychowywać córkę i sprzedał firmę. Disney kupił konspekty, ale opowiedział inną historię (wersja Igera) | akt 6 szkicu D |
-| Seriale to pomysł Disneya | Lucas szykował własny serial od 2005 r. (co najmniej 50 scenariuszy), ale był za drogi. Potem przyszła ściana ekranów i nowy serwis do zapełnienia | akt 6 szkicu D i klamra z Flashem Gordonem |
+| Lucas nie chciał 7-8-9, a Disney zrobił je wbrew niemu | Do ok. 2008 r. nie chciał. W 2012 r. sam zaczął trylogię, potem wolał wychowywać córkę i sprzedał firmę. Disney kupił konspekty, ale opowiedział inną historię (wersja Igera) | akty 6 i 7 szkicu D |
+| Seriale to pomysł Disneya | Lucas szykował własny serial od 2005 r. (co najmniej 50 scenariuszy), ale był za drogi. Potem przyszła ściana ekranów i nowy serwis do zapełnienia | wycięte z filmu przez reżysera; fakty czekają na Shortsa ([FAKTY.md](FAKTY.md)) |
 
 **Popyt: niesprawdzony liczbami.** vidIQ ma 0 kredytów (odnowienie 23.12.2026), a TubeAlfred wymaga logowania. Wiem tylko tyle:
 
@@ -63,7 +72,7 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 
 | Kąt | Jedno zdanie | Bohater | Zwrot | Co widz wie na końcu | Scena akcji na start |
 |---|---|---|---|---|---|
-| **D · Star Wars Was Never Planned** (hybryda reżysera) | Był w ogóle jakiś plan? | Lucas i jedna okładka, na której zmienia się numer | ostatnią odmowę dostaje sam autor | że numery przesuwały się razem z planem, i skąd 7-8-9 oraz seriale | maszyna wybija EPISODE ONE, a dłoń zrywa ONE i nakleja FOUR |
+| **D · Star Wars Was Never Planned** (hybryda reżysera) | Był w ogóle jakiś plan? | Lucas i jedna okładka, na której zmienia się numer | ostatnią odmowę dostaje sam autor | że numery przesuwały się razem z planem, dlaczego Lucas sprzedał firmę i skąd 7-8-9 | maszyna wybija EPISODE ONE, a dłoń zrywa ONE i nakleja FOUR |
 | B · Star Wars Was Episode One. Then It Wasn't. | Jak jeden film przeszedł od „One” przez nic do „Four”? | cyfra i archiwistka, która ją goni | winny jest ojciec: przeszłość złoczyńcy potrzebowała miejsca z przodu | że początek powstał na końcu | na widownię spada ogromna papierowa IV |
 | A · Everyone Said No to Star Wars | Każda odmowa zmieniła ten film | George Lucas | gdy nikt już nie odmawia, robi się trudniej | skąd różnica między 4-5-6 a 1-2-3 | bramy wytwórni zatrzaskują się falą |
 | C · Star Wars Is Made of Junk | Proces o kradzież całej galaktyki | rzeczy: lampa, złom, psia obroża, numer | winny pożyczek, ale nikt nie umie wyjąć swojego kawałka | z czego to naprawdę zrobiono | na stół dowodowy spada lampa błyskowa |
@@ -95,7 +104,7 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 - Punkt widzenia (D): idziemy za Lucasem, a obrazem rządzi okładka. Stanowisko lektora: improwizacja nie jest zarzutem, tylko sposobem, w jaki to
   powstało.
 - Jedna oś (D): „So how does One become Four, and was there ever a plan at all?” · numer na okładce pokazuje, gdzie jesteśmy · klamra: ta sama maszyna
-  do pisania w pierwszej i ostatniej klatce, a zakaz „Flasha Gordona” z 0:45 wraca w 7:11 jako serial w odcinkach.
+  do pisania w pierwszej i ostatniej klatce, a „bezwartościowa” kartka z prawami z 1:17 wraca w 6:42 w umowie za cztery miliardy.
 - Granica tonu, bez żartów i bez akcentów muzycznych: `szpital`, `brackett_smierc`, `lucas_sam`, w D także `d_zdrada`, w A `a_przysiega`.
 - Palety: pomarańcz i turkus kina 1977, zielona lampa i mahoń archiwum, musztarda gabinetu Foxa, ochra Tunezji, złoto Kalifornii. Bez hanafudowego
   cynobru i warsztatowego bursztynu z Nintendo.
@@ -104,14 +113,27 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (75 faktów, 68 źródeł, 29 przeczytanych wprost). Skrypt `fakty.py` sprawdza, czy
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (77 faktów, 82 źródła, 43 przeczytane wprost). Skrypt `fakty.py` sprawdza, czy
 każda kwestia ma fakt albo jest oznaczona jako komentarz.
 
 - Rodzaje źródeł: książka o filmie (Chris Taylor, fragment w Salonie), relacje ludzi (Lucas i Kurtz), archiwum scenariuszy (Uniwersytet
   Illinois), skany stron tytułowych, magazyny i prasa. Wikipedia tylko jako mapa.
 - Fakty spoza streszczeń: w haku teczka ze złotym tłoczeniem i „Episode One”, w puencie Mace Windy z dwóch odręcznych stron.
-- **Do potwierdzenia przed nagraniem w szkicu D:** dwanaście znaczników ⚠ przy ujęciach (`PRZED_LEKTOREM` w `fakty.py`, tabela w
-  [KONSPEKT.md](KONSPEKT.md)).
+- **Szkic D: 0 znaczników ⚠.** Dwanaście flag z pierwszej wersji sprawdzonych 22.12.2026: pięć potwierdzonych bez zmian, cztery z poprawioną
+  kwestią, trzy wycięte z wątkiem seriali (tabela w [KONSPEKT.md](KONSPEKT.md) i w FAKTY.md).
+
+**Fakty niecodzienne** (Podręcznik → Oryginalność 3), siedmiu kandydatów, z tego hak i trzy zwroty:
+
+| „Zaraz, a dlaczego?” | Źródło | Status | Czym to pokażę (rekwizyt, ruch) | Gdzie w filmie |
+|---|---|---|---|---|
+| Czwarta część nosiła na okładce „Episode One” | strona tytułowa z 28.01.1975 | potwierdzony skanem | dłoń zrywa ONE i krzywo nakleja FOUR | **hak**, 0:06–0:21 |
+| Z jednego miesiąca są dwie strony tytułowe: „Episode II” i „Episode V” | skany u Terence'a Edena | potwierdzony skanem | dwie kartki pod tą samą pieczątką APRIL 1978 | **zwrot 1**, 4:21 |
+| Lucas sam wykluczył 7-8-9, a potem sam je zaczął | Total Film 2008; Lucas w książce z 2020 r. i w 2026 r. | potwierdzony | własne okienko: pieczątka REJECTED, potem zdrapywanie jej nocą | **zwrot 2**, 5:49 i 6:21 |
+| Disney kupił jego konspekty i ich nie użył | pamiętnik Boba Igera; Kathleen Kennedy | potwierdzony, zakres sporny | trzy koperty, ramka odwrócona do ściany, nitka na palcu | **zwrot 3**, 7:04–7:32 |
+| „Bezwartościowe” prawa do dalszych ciągów były w umowie za cztery miliardy | Kurtz; ABC News | potwierdzony | ta sama kartka wypada z kapelusza i szkło pęka | klamra, 6:42 |
+| Plan mówił o dwunastu filmach | „Time” 1978; Lucas 1980 | potwierdzony | kartki kalendarza lecą wstecz | jedno zdanie, 5:56 |
+| Lucas miał 50 scenariuszy serialu, na który nie było go stać | Den of Geek; producent | potwierdzony | półka uginająca się od scenariuszy | **Shorts** |
+
 - **Do potwierdzenia tylko w szkicach A–C:**
   - `lucas_znika`: maszynopis pomijał ojca. Znam to z Wikipedii za książką J. W. Rinzlera „The Making of The Empire Strikes Back”, s. 38–59.
   - `burza97`: że Lucas uznał burzę za dobry znak, pisze jedno słabsze źródło.
@@ -120,20 +142,20 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
 - Wniosek, a nie fakt: że to przeszłość ojca wymusiła numery I–III. Tak pisze badacz Michael Kaminski, a daty się zgadzają, ale Lucas tego nie
   powiedział. W szkicu D lektor mówi to wprost (`d_wniosek`).
 - Wypadło po sprawdzeniu: odmowa Disneya, „burza pół wieku” w Norwegii, dokładna liczba gotowych efektów, brzmienie fałszywej kwestii na planie.
-- Inscenizacja wymyślona przez nas w D: okładka, która puchnie od naklejek, ożywione pieczątki, chmura z walizką, Lucas za własnym okienkiem. W B także archiwistka i cyfry jako postacie. Wspólne: tort z teczek, kosmos na obrusie, taczka
+- Inscenizacja wymyślona przez nas w D: okładka, która puchnie od naklejek, ożywione pieczątki, Lucas za własnym okienkiem, umowa pod serwetką, koło sterowe, kartka w kapeluszu, nitka na palcu. W B także archiwistka i cyfry jako postacie. Wspólne: tort z teczek, kosmos na obrusie, taczka
   z maszynopisem, dłoń na pustym koszu w gabinecie Foxa. Żadna postać nie dostaje zmyślonego cytatu.
 
 ## 3. Szkice i opakowanie
 
-- Szkice: [porównanie](szkice/SZKICE.md) · **[D](szkice/d/SCENARIUSZ.md)** (7:42) · [B](szkice/b/SCENARIUSZ.md) (7:57) · [A](szkice/a/SCENARIUSZ.md) (7:37) · [C](szkice/c/SCENARIUSZ.md) (7:46)
-- Wybór reżysera (22.12.2026): baza A, przerobiona na hybrydę → szkic D; zatwierdzenie D: […]
-- Opakowanie, trzy pary do Test & Compare (dla szkicu D; tytuł wybiera reżyser):
+- Szkice: [porównanie](szkice/SZKICE.md) · **[D](szkice/d/SCENARIUSZ.md)** (8:11) · [B](szkice/b/SCENARIUSZ.md) (7:57) · [A](szkice/a/SCENARIUSZ.md) (7:37) · [C](szkice/c/SCENARIUSZ.md) (7:46)
+- Wybór reżysera (22.12.2026): baza A, przerobiona na hybrydę → szkic D; tytuł 1 (22.12.2026); zatwierdzenie D: […]
+- Opakowanie. **Tytuł filmu wybrał reżyser: 1. Do testu A/B (Test & Compare) idzie z nim tytuł 3.** Tytuł 2 zostaje w zapasie.
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
-| 1 (polecam) | Star Wars Was Never Planned. The Numbers Prove It. | okładka scenariusza, ONE przekreślone, krzywo naklejone FOUR | pierwsza klatka i zrywanie numeru w 0:15 |
-| 2 | Star Wars Crossed Out Its Own Episode One | dłoń zrywa z okładki pasek z napisem ONE | pytanie z 0:21 |
-| 3 | Everyone Said No to Star Wars. Then It Said No to Lucas. | okładka cała w pieczątkach REJECTED, ostatnia przykrywa nazwisko autora | deszcz pieczątek w 0:15 |
+| **1 — tytuł filmu** | Star Wars Was Never Planned. The Numbers Prove It. | okładka scenariusza, ONE przekreślone, krzywo naklejone FOUR | pierwsza klatka i zrywanie numeru w 0:15 |
+| 2 (zapas) | Star Wars Crossed Out Its Own Episode One | dłoń zrywa z okładki pasek z napisem ONE | pytanie z 0:21 |
+| **3 — test A/B** | Everyone Said No to Star Wars. Then It Said No to Lucas. | okładka cała w pieczątkach REJECTED, ostatnia przykrywa nazwisko autora | deszcz pieczątek w 0:15 |
 
 ## 4. Pierwsze 3 minuty (szkic D)
 
@@ -154,18 +176,19 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 |---|---|---|---|
 | Maszynopis (D) | biurko z maszyną, 1975 | okładka i spis ról na całą scenę | magazyn scenariuszy |
 | Odmowy (D) | aleja bram z pieczątkami, 1973 | okienka podawcze, Lucas za szybą, 2008 | puste okienko, Lucas przed szybą, 2013 |
-| Kalifornia (D) | ranczo w latach 80. | ta sama huśtawka, jesień 2012 | dachy z niebieskim blaskiem |
+| Kalifornia (D) | ranczo w latach 80. | ta sama huśtawka, 2011–2012 | to samo wzgórze dzisiaj |
+| Kontrakt i narada (D) | szklany stół nad miastem, 2012 | pusta restauracja o świcie, 2011 | stół na ranczu pod jedną lampą |
 | Kino | ulica z kolejką, 1977 | ciemna sala, 1980 i 1981 | hol i namioty, 1998–1999 |
 | Archiwum | stół z teczkami | ściana z korkiem | regały i drabina |
 | Drzwi | biuro właściciela praw | aleja wytwórni | gabinet Foxa |
 | Pokój do pisania | zima 1973 | deszcz, 1978 | jesień 1994 |
 | Burze | Tunezja 1976 | Norwegia 1979 (tylko A) | Tunezja 1997 |
 
-- Szkic D: co najmniej 11 dekoracji na każde 2 minuty (minimum to 4) · plenery 20 %.
+- Szkic D: co najmniej 9 dekoracji na każde 2 minuty (minimum to 4) · plenery 18 %.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- […] po zatwierdzeniu szkicu D i tytułu
+- […] po zatwierdzeniu szkicu D
 
 ## 9. Prognoza w ciemno
 

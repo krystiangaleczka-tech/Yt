@@ -60,11 +60,12 @@ MIEJSCA = {
     "polka": ("Maszynopis", "4 · magazyn scenariuszy, półki po sufit, kurz w smudze światła", False),
     "okienko": ("Odmowy", "rząd okienek podawczych, pieczątki REJECTED, ostre górne światło", False),
     "kalendarz": ("Kalendarz", "kalendarz ścienny wielki jak kurtyna, kartki spadają na proscenium", False),
-    "ranczo12": ("Kalifornia", "2 · to samo wzgórze jesienią 2012, skrzynka na listy, długi cień dębu", True),
+    "ranczo12": ("Kalifornia", "2 · to samo wzgórze, 2011–2012, skrzynka na listy, długi cień dębu", True),
+    "ranczo26": ("Kalifornia", "3 · to samo wzgórze dzisiaj, siwa trawa, niskie złote słońce", True),
+    "sniadanie": ("Restauracja", "zamknięta sala o świcie, maj 2011, krzesła na stołach, jeden nakryty stolik", False),
     "umowa12": ("Kontrakt", "szklany stół wysoko nad miastem, październik 2012, granat i chrom", False),
-    "sciana": ("Warsztat efektów", "4 · półkolista ściana ekranów w ciemnej hali, na niej świt nad wydmami", False),
-    "dachy": ("Miasto", "dachy i anteny o zmierzchu, w każdym oknie ten sam niebieski blask", True),
-    "salon": ("Dom rodzinny", "2 · ten sam pokój dzisiaj, kanapa, zimny blask telewizora", False),
+    "narada": ("Narada", "długi stół na ranczu wieczorem, jedna lampa nad środkiem, zieleń i miedź", False),
+    "pokaz15": ("Pokaz dla twórcy", "2 · mała sala projekcyjna, grudzień 2015, jeden zajęty fotel, chłodny snop światła", False),
     "pokaz99": ("Pokaz dla twórcy", "sala projekcyjna 1999, rząd foteli, cisza, stal i błękit", False),
 }
 

@@ -3,7 +3,7 @@
 A · Everyone Said No to Star Wars        — drabina odmów; 4-5-6 powstały pod naciskiem „nie”, 1-2-3, gdy nikt już nie odmawiał
 B · Star Wars Was Episode One. Then It Wasn't. — śledztwo w sprawie numeru; trzech podejrzanych i cyfra, która ucieka
 C · Star Wars Is Made of Junk             — proces o kradzież; dowody to cudze skrawki, a z resztek powstaje początek
-D · Star Wars Was Never Planned           — hybryda reżysera: odmowy z A, numery z B, złom z C i nowy akt o 7-8-9, Disneyu i serialach
+D · Star Wars Was Never Planned. The Numbers Prove It. — hybryda reżysera: odmowy z A, numery z B, złom z C, finał o sprzedaży i 7-8-9
 
 Każdy szkic ma własną ideę (pole idea_en: pierwsze zdanie filmu) i każdy odpowiada na pytanie reżysera: dlaczego 4-5-6 przed 1-2-3.
 """
@@ -362,21 +362,21 @@ C = dict(
 # W kadrze okładki, pieczątki REJECTED, kalendarze i maszynopisy; żadnych postaci, statków ani logo z filmu.
 D_EN = "Great sagas aren't planned. They're improvised, and this one has the numbers to prove it."
 D = dict(
-    kod="d", tytul="D · Star Wars Was Never Planned", znaczniki=True, maks=480,
+    kod="d", tytul="D · Star Wars Was Never Planned. The Numbers Prove It.", znaczniki=True, min=490, maks=495,
     idea_en=D_EN, idea_pl="Wielkich sag nikt nie planuje, tylko się je improwizuje, a ta ma na to dowód w swoich numerach.",
     podejscie="Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: "
               "każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka "
-              "puchnie, a na końcu odmowę dostaje sam autor. Nowy ostatni akt odpowiada, skąd wzięły się części 7-8-9, sprzedaż i seriale.",
+              "puchnie, a na końcu odmowę dostaje sam autor. Dwa ostatnie akty odpowiadają, dlaczego Lucas sprzedał firmę i skąd wzięły się części 7-8-9.",
     mocne="jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek "
-          "(serial, którego nie mógł kupić, wraca jako serial)",
-    slabe="bardzo gęsty: 45 lat w ośmiu minutach; ostatni akt ma dużo nowych nazw i dat, więc muszą go nieść okładka i pieczątka",
+          "(na starcie odsyłają go właściciele cudzego bohatera, na końcu właściciele jego własnego)",
+    slabe="bardzo gęsty: ponad 50 lat w ośmiu minutach; dwa ostatnie akty dzieją się głównie przy stołach, więc muszą je nieść rekwizyty: koło sterowe, koperty, nitka i pieczątka",
     akty=[
         (0, "Maszynopis", [
             n("d_maszyna", "maszyna75", "D", "naj", D_EN,
               "Od pierwszej klatki: czcionki maszyny wbijają w papier wielkie litery EPISODE ONE; przy każdym uderzeniu zielona lampa "
               "podskakuje, a filiżanka jedzie bliżej krawędzi biurka.", ak=1, gag=1),
             n("d_jeden", "okladka", "Z", "naj", "This is the Star Wars script from January 1975, and it says Episode One.",
-              "Zbliżenie: strona tytułowa w teczce ze złotym tłoczeniem, w rogu kartka z kalendarza JANUARY 1975; reszta liter zatarta, czytelne "
+              "Zbliżenie: czerwona okładka ze złotym tłoczeniem uchyla się na białą stronę tytułową, w rogu kartka z kalendarza JANUARY 1975; reszta liter zatarta, czytelne "
               "tylko EPISODE ONE.", "dlatego"),
             n("d_dwa", "okladka", "D", "szarp", "Its last page even promises Episode Two.",
               "Detal: strony kartkują się same do końca; na ostatniej wyskakuje EPISODE TWO, a kartka pod nią jest pusta.", "dlatego", ak=1),
@@ -453,8 +453,9 @@ D = dict(
             w("brackett_smierc"), w("lucas_sam"),
             w("lucas_ojciec", m="obsada", opis="Detal: ołówek łączy łukiem dwie linijki spisu ról, VILLAIN i FATHER; kartka sama składa się na "
                                                "pół i linijki nachodzą na siebie co do litery."),
-            n("d_skok", "okladka", "PP", "szarp", "Early copies still said Episode Two, but within months the title page said Episode Five.",
-              "Okładka dalszego ciągu: dłoń zrywa TWO, przykleja FIVE i dociska pięścią; od uderzenia III i IV spadają z półki w tle.", "ale",
+            n("d_skok", "okladka", "PP", "szarp", "But two title pages survive from April 1978: one says Episode Two, one Episode Five.",
+              "Dwie białe strony tytułowe pod tą samą datownikową pieczątką APRIL 1978, na jednej TWO, na drugiej FIVE; dłoń dociska FIVE pięścią i od "
+              "uderzenia III i IV spadają z półki w tle.", "ale",
               st=1, ak=1, gag=1, pu=1),
             n("d_wniosek", "kalendarz", "Z", "naj", "The dates suggest the father did that, though we found no quote from Lucas saying so.",
               "Kalendarz 1978: nitka łączy kartkę FATHER z kartką FIVE; dłoń otwiera teczkę QUOTES, a w środku siedzi tylko mól i wzrusza "
@@ -469,8 +470,8 @@ D = dict(
             w("lucas_wersja"),
             w("kurtz_nieprawda", m="polka", opis="Zbliżenie: Kurtz otwiera wielkie pudło po maszynopisie; w środku jedna mała kartka i mól ze "
                                                  "sceny z kalendarzem."),
-            n("d_szostka", "polka", "PP", "naj", "And one undated outline even calls this same movie Episode Six.",
-              "Magazyn scenariuszy: z półki zsuwa się pożółkły konspekt EPISODE SIX; datownik szuka na nim daty i w końcu stempluje znak "
+            n("d_szostka", "polka", "PP", "naj", "And one undated, handwritten outline even calls this same movie Episode Six.",
+              "Magazyn scenariuszy: z półki zsuwa się żółty blok w linie, zapisany ręcznie, EPISODE ONE do EPISODE SIX jedno pod drugim; datownik szuka na nim daty i w końcu stempluje znak "
               "zapytania.", "dlatego", st=1, gag=1),
             w("uczciwie", m="polka", opis="Z najwyższej półki zjeżdża na sznurku jedyna cienka teczka; kurz na niej jest grubszy od teczki."),
             n("d_notatki", "okladka", "D", "naj", "But notes aren't finished scripts, so the past still had to be invented.",
@@ -486,52 +487,69 @@ D = dict(
             w("jeden_1999", opis="Majowa noc: namioty na chodniku, latarki; z dachu kina zjeżdża na linie pierwsza z trzech okładek, już z "
                                  "napisem EPISODE ONE, i wszyscy podnoszą głowy."),
         ]),
-        (6, "Odmowa dla autora", [
+        (6, "Cztery miliardy", [
             n("d_nie2008", "okienko", "PP", "szarp", "With six films done, he ruled out Seven, Eight and Nine: there isn't any story, he said.",
               "Zawieszka „2008”: rząd okienek podawczych, ale teraz za szybą siedzi sam Lucas; stempluje REJECTED na VII, VIII i IX i opuszcza roletę CLOSED.",
               "dlatego", st=1, ak=1, gag=1),
-            n("d_dwanascie", "kalendarz", "D", "naj", "But he'd once talked about nine films, and the press had even counted twelve.",
-              "Detal: kartki kalendarza lecą wstecz; na kolejnych przekreślone liczby 12, 9 i 6, a ołówek nie ma już gumki.", "ale", gag=1),
-            n("d_zmiana", "ranczo12", "PO", "jaz", "But he changed his mind, began preparing all three, and even talked to the actors.",
-              "Jesień 2012: Lucas z rancza skrada się do własnego okienka, zdrapuje REJECTED z trzech okładek i chowa je pod sweter; sweter robi "
-              "się kwadratowy.", "ale", st=1, ak=1, gag=1),
+            n("d_dwanascie", "kalendarz", "D", "naj", "Yet he'd once planned twelve movies, and by 1980 he'd cut that to nine.",
+              "Detal: kartki kalendarza lecą wstecz do 1980 i 1978; na jednej przekreślone 9, na drugiej przekreślone 12, a ołówek nie ma już gumki.",
+              "ale", gag=1),
+            n("d_sniadanie", "sniadanie", "PO", "pan", "But when Disney's boss, Bob Iger, asked over breakfast if he'd ever sell, Lucas said not yet.",
+              "Zawieszka „MAY 2011”: pusta restauracja, jeden stolik; przed Bobem Igerem (podpis) mały jogurt, przed Lucasem omlet większy od talerza. "
+              "Spod serwetki Igera wysuwa się róg umowy, Lucas przykrywa go omletem.", "ale", st=1, ak=1, gag=1),
+            n("d_telefon", "ranczo12", "PP", "jaz", "Seven months later, it was Lucas who picked up the phone.",
+              "Zima na wzgórzu: siedem kartek z kalendarza odlatuje z dębu; Lucas wyciąga słuchawkę ze skrzynki na listy, a sznur owija się "
+              "wokół całej huśtawki.", "ale", ak=1, gag=1),
+            n("d_sterowanie", "umowa12", "PŚ", "szarp", "But he wanted to sell the company and still steer the story, so talks collapsed twice.",
+              "Iger ciągnie okładkę do siebie, a Lucas trzyma przykręcone do niej koło sterowe; obaj lądują na podłodze, siadają i lądują drugi raz.",
+              "ale", st=1, ak=1, gag=1),
+            n("d_zmiana", "okienko", "PO", "jaz", "But he'd taken back his own no: he'd started a new trilogy and talked to the actors.",
+              "Noc przy własnym okienku: Lucas podnosi roletę CLOSED, zdrapuje REJECTED z trzech okładek i chowa je pod sweter; sweter robi się "
+              "kwadratowy.", "ale", st=1, ak=1, gag=1),
             n("d_corka", "ranczo12", "PŚ", "naj", "But a trilogy takes ten years, and with a daughter coming, he chose to be a father.",
               "Ta sama huśtawka: Lucas wiesza na niej kartkę RESERVED; kalendarz na dziesięć lat zwija się w rulon i toczy ze wzgórza.", "ale",
               st=1, gag=1, pu=1),
             n("d_sprzedaz", "umowa12", "PO", "odj", "So in 2012 he sold all of Lucasfilm to Disney, for about four billion dollars.",
-              "Zawieszka „OCTOBER 2012”: szklany stół nad miastem; Lucas kładzie na nim klucze, sejf i okładkę grubą od naklejek, a z drugiej "
-              "strony wjeżdża umowa na wózku widłowym.", "dlatego", st=1, ak=1, gag=1),
+              "Zawieszka „OCTOBER 2012”: szklany stół nad miastem; Lucas odkręca koło sterowe, kładzie obok klucze i okładkę grubą od naklejek, a z "
+              "drugiej strony wjeżdża umowa na wózku widłowym.", "dlatego", st=1, ak=1, gag=1, pu=1),
+            n("d_prawa", "umowa12", "D", "naj", "And inside that deal were the sequel rights that had once seemed worthless.",
+              "Detal: z podszewki kapelusza wypada na stół ta sama cieniutka kartka, którą kiedyś zmieciono do kosza; szkło pod nią pęka od ciężaru.",
+              "dlatego", ak=1, gag=1),
             n("d_ochrona", "umowa12", "Z", "naj", "He wanted a giant to protect it.",
               "Zbliżenie: ogromna dłoń w mankiecie bardzo delikatnie nakrywa okładkę parasolem.", "dlatego"),
-            n("d_siodemka", "umowa12", "D", "szarp", "But giants don't buy things to lock them away: Episode Seven was announced that very same day.",
-              "Detal: atrament na umowie jeszcze mokry, a na okładce już ląduje SEVEN i odbija podpis w lustrze.", "ale", ak=1, gag=1),
-            n("d_konspekty", "umowa12", "PŚ", "pan", "Disney's boss writes in his memoir that they bought Lucas's outlines, then told a different story.",
-              "Bob Iger (podpis) uprzejmie przyjmuje od Lucasa trzy konspekty, wkłada je do pięknej ramki i odwraca ramkę do ściany.", "ale",
-              st=1, gag=1),
-            n("d_zdrada", "okienko", "Z", "stat", "The same memoir says Lucas felt betrayed: the last rejection in this story hit its author.",
-              "Zbliżenie: puste okienko podawcze; Lucas stoi po tej stronie szyby co w 1973 r. Pieczątka opada powoli i bez dźwięku.",
-              "dlatego", st=1, pu=1, pow_=1),
-            n("d_scenariusze", "polka", "PP", "jaz", "As for all those series, Lucas wanted one first, and had at least fifty scripts written.",
-              "Magazyn scenariuszy: Lucas podaje kolejne tomy, pracownik układa je w wieżę i musi przebić się głową przez sufit.", "ale", ak=1,
-              gag=1),
-            n("d_polka", "polka", "D", "naj", "But every episode would have cost as much as a movie, so they went on a shelf.",
-              "Detal: metka z ceną zjeżdża z pierwszego scenariusza i rozwija się aż na podłogę; półka jęczy i wygina się w uśmiech.", "ale",
-              st=1, gag=1),
-            n("d_sciana", "sciana", "PO", "szarp", "But his old effects company later built a wall of screens that could become any planet.",
-              "Ciemna hala: na półkolistej ścianie wydmy, pstryk, lodowiec, pstryk, dżungla; technik w sandałach za każdym razem zmienia "
-              "czapkę.", "ale", ak=1, gag=1),
-            n("d_siedem", "dachy", "PO", "jaz", "And Disney had a new streaming service to fill, so one live-action series became seven.",
-              "Zmierzch nad dachami: w jednym oknie zapala się niebieski blask, potem w siedmiu; na antenach przysiadają tomy scenariuszy jak "
-              "gołębie.", "dlatego", st=1, ak=1, gag=1),
-            n("d_rozdzialy", "salon", "Z", "naj", "The first one even came out in weekly numbered chapters, just like Flash Gordon.",
-              "Ten sam pokój co w latach 50.: na ekranie tabliczka CHAPTER 1; siwy chłopiec w tej samej piżamie zdąża z płatkami na sam "
-              "początek.", "dlatego", gag=1, pu=1),
-            n("d_serial", "kino99", "PP", "odj", "So a movie born from a serial he couldn't buy had turned into a serial.",
-              "Ulica przed kinem nocą: kolejka z krzesłami i kocami przechodzi przez drzwi zwykłego domu i siada na jednej kanapie.",
+            n("d_doradca", "ranczo12", "PP", "naj", "But the giant took the wheel: he could still advise, but nobody had to listen.",
+              "Wzgórze: Lucas na huśtawce krzyczy rady do słuchawki ze skrzynki na listy; sznur ciągnie się po trawie i kończy wtyczką, której nikt nie "
+              "podłączył.", "ale", st=1, gag=1, pu=1),
+            n("d_siodemka", "umowa12", "D", "szarp", "And giants don't buy things to lock them away: Episode Seven was announced that very same day.",
+              "Detal: atrament na umowie jeszcze mokry, a na okładce już ląduje SEVEN i odbija podpis w lustrze.", "dlatego", ak=1, gag=1),
+        ]),
+        (7, "Odmowa dla autora", [
+            n("d_koperty", "narada", "PO", "jaz", "Lucas had given Disney his outlines for three new films: exactly three copies.",
+              "Długi stół w półmroku: Lucas kładzie trzy koperty z lakiem dokładnie w kręgu lampy, poprawia każdą o milimetr i liczy je jeszcze raz.",
               "dlatego", ak=1, gag=1),
-            n("d_zalew", "umowa12", "Z", "naj", "Even Disney's boss later admitted they'd lost a little focus by making too much.",
-              "Zbliżenie: Iger za szklanym stołem, woda z pudełek z serialami sięga mu do krawata; uprzejmie zamawia mniejszą szklankę.",
-              "ale", st=1, gag=1),
+            n("d_konspekty", "umowa12", "PŚ", "pan", "But Iger writes in his memoir that they bought them with no duty to use them.",
+              "Iger uprzejmie przyjmuje konspekty, oprawia je w piękną ramkę, wiesza i odwraca obrazem do ściany.", "ale", st=1, ak=1, gag=1),
+            n("d_akapity", "polka", "Z", "naj", "But Kathleen Kennedy, who ran Lucasfilm next, remembers only a couple of paragraphs.",
+              "Magazyn scenariuszy: Kennedy (podpis) otwiera gruby segregator SEVEN, EIGHT, NINE; w środku dwa papierowe akapity i ten sam mól, już "
+              "z walizką.", "ale", st=1, gag=1),
+            n("d_obietnica", "umowa12", "D", "naj", "Either way, Iger writes, Lucas took that purchase as a quiet promise.",
+              "Detal: z umowy zwisa luźna nitka; Lucas zawiązuje ją sobie na palcu na pamiątkę, a drugi koniec nie jest do niczego przywiązany.",
+              "ale", st=1),
+            n("d_spotkanie", "narada", "PP", "odj", "But at an early meeting about Seven, he learned the story wasn't his.",
+              "Ten sam stół: ktoś rozkłada na nim nową okładkę SEVEN, wielką jak obrus; Lucas podnosi róg i szuka pod spodem swoich trzech kopert.",
+              "ale", st=1, ak=1),
+            n("d_zdrada", "okienko", "Z", "stat", "The same memoir says Lucas felt betrayed: the last rejection in this story hit its author.",
+              "Zbliżenie: okienko podawcze, przy którym w 2008 r. sam stemplował; teraz stoi po drugiej stronie szyby. Nitka zsuwa się z palca, a "
+              "pieczątka opada powoli i bez dźwięku.", "dlatego", st=1, pu=1, pow_=1, ci=1),
+            n("d_nowego", "pokaz15", "PO", "odj", "And when he finally saw it, Iger writes, his verdict was: there's nothing new.",
+              "Pusta sala, jeden fotel, snop światła z tyłu. Na kolanach Lucasa leży okładka SEVEN: gładka, bez jednej naklejki i bez jednego "
+              "przekreślenia; szuka na niej palcem choć jednego rogu do oderwania.", "dlatego", st=1),
+            n("d_trzy2026", "ranczo26", "PO", "jaz", "But ask him today, and he says he had three more movies to make.",
+              "Niskie słońce, pusta huśtawka: wiatr wyciąga spod swetra siwego Lucasa trzy puste okładki; goni je po wzgórzu z rolką taśmy.", "ale",
+              st=1, ak=1, gag=1),
+            n("d_bilans", "kalendarz", "PO", "szarp", "One became Four, Two became Five, and twelve became nine, then six, then nine again.",
+              "Kalendarz wielki jak kurtyna klapie jak tablica odlotów: przy każdym słowie przeskakuje cyfra; dłonie z klejem i nożyczkami nie "
+              "nadążają i na końcu przyklejają się do siebie.", "dlatego", ak=1, gag=1),
             n("d_plan", "okladka", "PO", "odj", "So was there ever a plan? There were several, and every single one got crossed out.",
               "Okładka z 1975 r., gruba jak cegła: naklejki odrywają się jedna po drugiej, FOUR, FIVE, TWELVE, NINE, aż zostaje pierwsze ONE.",
               "dlatego", st=1, ak=1, pu=1),
@@ -543,10 +561,10 @@ D = dict(
     makro=("d_pytanie", "d_plan", "How does One become Four, and was there ever a plan at all?"),
     petle=[
         ("d_cztery", "dopis", "Who turned One into Four?"),
-        ("serial_srodek", "d_rozdzialy", "Why do those weekly chapters matter?"),
+        ("serial_srodek", "kurtz_serial", "Why do those weekly chapters matter?"),
         ("flash_odmowa", "flash_wlasny", "What does he do without Flash Gordon?"),
         ("d_agent", "ladd_tak", "Will anyone say yes to something nobody understands?"),
-        ("prawa_zabawki", "finansuje", "What will those worthless rights be good for?"),
+        ("prawa_zabawki", "d_prawa", "What will those worthless rights be good for?"),
         ("szkice_krew", "fox_stop", "Will he ever finish the script?"),
         ("fox_efekty", "d_kokpit", "Can he make it without an effects department?"),
         ("pustynia_deszcz", "premiera_kolejka", "Will the movie survive its own shoot?"),
@@ -556,10 +574,10 @@ D = dict(
         ("brackett_duch", "lucas_ojciec", "If he isn't the father, who is the villain?"),
         ("trzy_puste", "jeden_1999", "Will the three empty places ever be filled?"),
         ("d_nie2008", "d_siodemka", "Then where did Episode Seven come from?"),
-        ("d_konspekty", "d_zdrada", "What happened to his own ending?"),
-        ("d_scenariusze", "d_siedem", "Why are there suddenly so many series?"),
+        ("d_sniadanie", "d_sprzedaz", "Will he ever let it go?"),
+        ("d_koperty", "d_zdrada", "What will they do with his own ending?"),
     ],
-    obietnica="kurtz_srodek", proby=["fox_stop", "szpital", "lucas_wersja", "uczciwie"], dowod="d_plan",
+    obietnica="d_skok", proby=["fox_stop", "szpital", "lucas_wersja", "uczciwie"], dowod="d_plan",
 )
 
 WARIANTY = {"d": D, "a": A, "b": B, "c": C}

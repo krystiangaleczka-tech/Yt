@@ -76,9 +76,9 @@ def main():
                     for i, (t, a, r, u) in ZRODLA.items()],
         "facts": [{"id": f"fact_{i}", "claim": tw, "source": "; ".join(ZRODLA[z][0] for z in zr), "source_id": zr[0], "url": ZRODLA[zr[0]][3],
                    "status": st, "note": f"{uw} Ujęcia: {uj}".strip(), "checked_at": DATA} for i, uj, tw, zr, st, uw in FAKTY],
-        "development": {**(p.get("development") or {}), "topic_area": "Jak powstała idea „Gwiezdnych wojen”, dlaczego 4-5-6 przed 1-2-3 i skąd wzięły się 7-8-9, sprzedaż Disneyowi i seriale",
+        "development": {**(p.get("development") or {}), "topic_area": "Jak powstała idea „Gwiezdnych wojen”, dlaczego 4-5-6 przed 1-2-3 i skąd wzięły się 7-8-9 i sprzedaż Disneyowi",
                         "viewer_promise": WARIANTY["d"]["idea_pl"], "target_minutes": 8,
-                        "constraints": "Bez postaci, statków, logo i kroju tytułowego z filmu w kadrze. Obraz opiera się na okładkach scenariuszy, pieczątkach REJECTED, kalendarzach i maszynopisach. Długość 7:30–8:00. Szkic D (hybryda A + B) czeka na zatwierdzenie reżysera; przed lektorem sprawdzić znaczniki ⚠."},
+                        "constraints": "Bez postaci, statków, logo i kroju tytułowego z filmu w kadrze. Obraz opiera się na okładkach scenariuszy, pieczątkach REJECTED, kalendarzach i maszynopisach. Długość 8:10–8:15. Tytuł: „Star Wars Was Never Planned. The Numbers Prove It.”; do testu A/B „Everyone Said No to Star Wars. Then It Said No to Lucas.”. Bez wątku seriali. Szkic D czeka na ostateczne zatwierdzenie reżysera; do tego czasu nic nie rysować ani nie nagrywać."},
     }
     p = call("PATCH", f"/projects/{pid}", {"expected_revision": p["revision"], "changes": zmiany})
     call("POST", f"/projects/{pid}/sketches/import", {"path": str(HERE / "szkice"), "expected_revision": p["revision"], "who": "Claude"})
