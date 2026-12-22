@@ -100,7 +100,7 @@ def starszy(st, t, x, fl, cel, chwyt, **kw):
     return K.lalka(st, t, "starszy pan", "starszy_pan", x, h=316, flip=fl, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), **kw)
 
 
-X_SP = 1168  # gdzie starszy pan staje na końcu
+X_SP = 1118  # gdzie starszy pan staje na końcu
 
 
 def s_mu_monety(st, w, t, T):
@@ -119,9 +119,9 @@ def s_mu_monety(st, w, t, T):
         wy_ = A.okno(t, ta - 0.1, ta + 0.1)
         zl = A.okno(t, ta + 0.2, ta + 0.3)  # szczęki zamykają się na piłce
         pod = A.gladko(A.okno(t, ta + 0.4, ta + 0.8))
-        L = 34 + 58 * wy + 4 * math.sin(t * 6 + i) * (t < ta)
+        L = 34 + (58 if kid else 18 if i == 0 else 42) * wy + 4 * math.sin(t * 6 + i) * (t < ta)
         ux = x + 46 * f
-        cel = (ux + L * f, uy + 12 * wy - 30 * pod)
+        cel = (ux + L * f, uy + 12 * wy - (30 if kid else 4) * pod)  # dorosły trzyma piłkę nisko, żeby nie zasłonić sąsiada
         r = W.ramie(st, t, f"ramię {i}", ux, uy, cel, P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=(0.25 + 0.75 * wy_) * (1 - 0.8 * zl), wariant="plastik", szcz=44)
         # żeton: z dłoni do szczeliny
         wrz = A.okno(t, tz - 0.3, tz)
@@ -135,12 +135,12 @@ def s_mu_monety(st, w, t, T):
             W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), cel[0] + 24 * f, cel[1], 26, P_LADA + 0.0065, anchor=(0.5, 0.5), rot=20 * pod)
         elif t > ta - 0.6:  # jedzie prosto pod ramię
             q = (t - ta - 0.2) / 0.8
-            W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), ux + (92 + 24) * f + 150 * q, Y_BL - 1 - 12, 26, P_LADA + 0.0045, anchor=(0.5, 0.5), rot=(q * 400) % 360)
+            W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), ux + (58 + (34 if kid else -6 if i == 0 else 18) + 24) * f + 150 * q, Y_BL - 1 - 12, 26, P_LADA + 0.0045, anchor=(0.5, 0.5), rot=(q * 400) % 360)
         K.lalka(st, t, n, key, x, h=h, flip=f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=tyl, hop=9 * abs(math.sin(t * 9 + i)) * A.okno(t, ta + 0.45, ta + 0.5) * (1 - A.okno(t, ta + 1.1, ta + 1.3)), lean=A.tor(t, (0, 2), (ta - 0.06, -4), (ta + 0.12, 7), (ta + 0.6, 0)), kiwa=A.tor(t, (0, 4), (tz - 0.2, 12), (tz + 0.3, 6), (ta, 8), (ta + 0.5, -4)) + 2 * math.sin(t * 3 + i),
                 mina=[(0.0, "neutral"), (tz + 0.1, "radosc" if i % 2 else "neutral"), (ta, "zdziwienie"), (ta + 0.4, "radosc")])
     # starszy pan: piłka odbija się od ściany z prawej i wraca mu nad ramieniem
     t0 = t_f - 0.75
-    xb = A.tor(t, (t0, 1020), (t_f - 0.1, 1290), (t_f + 0.45, 1010), (T, 1060), przestrzal=0.0)
+    xb = A.tor(t, (t0, 1020), (t_f - 0.1, 1290), (t_f + 0.45, 962), (T, 1004), przestrzal=0.0)
     yb = 640 - 118 * abs(math.sin((t - t0) * 6.2))
     if t > t0:
         W.rzecz(st, t, "uciekająca piłka", W.pilka(20, CZERW, seed=69), xb, yb, 38, W.P_PRZOD + 0.02, anchor=(0.5, 0.5), rot=(xb * 3) % 360)
@@ -189,8 +189,8 @@ def s_mu_koniec(st, w, t, T):
     drugiej; ostatnie gaśnie ramię, wciąż otwarte."""
     from gabinet import pinezka, tablica_plans
     t_p, t_l, t_b, t_n, t_s = sl("mu_koniec", "plans"), sl("mu_koniec", "long"), sl("mu_koniec", "but"), sl("mu_koniec", "nobody"), sl("mu_koniec", "still")
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 512)), (t_l, (662, 440)), (t_b + 0.3, (668, 450)), (t_n, (680, 546)), (t_n + 0.4, (684, 556)), (t_s, (682, 552)), (T, (680, 546))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 1.10), (t_l, 0.84), (t_b + 0.3, 0.88), (t_n, 1.10), (t_n + 0.4, 1.04), (t_s, 0.98), (T, 0.88)))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 512)), (t_l, (690, 440)), (t_b + 0.3, (676, 450)), (t_n, (680, 546)), (t_n + 0.4, (684, 556)), (t_s, (682, 552)), (T, (680, 546))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.10), (t_l, 0.79), (t_b + 0.3, 0.86), (t_n, 1.10), (t_n + 0.4, 1.04), (t_s, 0.98), (T, 0.88)))
     gas = [t_s - 0.05 + 0.15 * i for i in (0, 6, 1, 5, 2, 4, 3)]
     kol = sorted(range(7), key=lambda j: (0, 6, 1, 5, 2, 4, 3).index(j))
     moc = [1.0] * 7
@@ -213,12 +213,14 @@ def s_mu_koniec(st, w, t, T):
     wys = A.tor(t, (0.0, 0.16), (0.5, 0.46), (t_l, 0.52), (t_b + 0.35, 0.60), (t_n - 0.28, 0.60), (t_n - 0.02, 1.0), (T, 1.0), przestrzal=0.0)
     otw = A.tor(t, (0.0, 0.25), (t_n - 0.1, 0.15), (t_n + 0.14, 1.0), (T, 1.0), przestrzal=0.05)
     for i, (n, key, x, h, f) in enumerate(GOSCIE):
-        if n == "dziewczynka":
+        if n in ("dziewczynka", "mama"):  # mama stoi już poza kadrem
             continue
+        pn = {"tata": 4, "dziecko 4": 12}.get(n, 30)
+        dl_ = {"tata": 16, "dziecko 4": 8}.get(n, 22)
         uy = Y_BL - (22 if h < 290 else 34)
         ku = 1.0 if x < 640 else -1.0
-        r = W.ramie(st, t, f"ramię {i}", x + 46 * f, uy, (x + (46 + 34 + 58 * 0.38) * f, uy + 4 - 30), P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=0.2, wariant="plastik", szcz=44)
-        W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), x + (46 + 34 + 22 + 24) * f, uy - 26, 26, P_LADA + 0.0065, anchor=(0.5, 0.5))
+        r = W.ramie(st, t, f"ramię {i}", x + 46 * f, uy, (x + (46 + 34 + dl_) * f, uy + 4 - pn), P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=0.2, wariant="plastik", szcz=44)
+        W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), x + (46 + 34 + dl_ + 24) * f, uy + 4 - pn, 26, P_LADA + 0.0065, anchor=(0.5, 0.5))
         K.lalka(st, t, n, key, x, h=h, flip=ku if ku == f else f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), lean=1.5 * math.sin(t * 1.4 + i), kiwa=5 * math.sin(t * 1.7 + i), mina="radosc", mrugaj=True)
     starszy(st, t, X_SP, -1.0, (X_SP - 46 - 52, 560), 0.4, lean=2, kiwa=4 + 2 * math.sin(t * 2), mina="radosc", hop=0)
     # dziewczynka: obie dłonie na rączkach, z wysiłkiem wysuwa ramię ku nam

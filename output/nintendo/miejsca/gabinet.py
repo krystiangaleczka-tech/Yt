@@ -615,15 +615,15 @@ def s_art_popeye(st, w, t, T):
         W.rzecz(st, t, "stempel", W.stempel(), XP + 92, Y_BLAT + 8, 62, W.P_PRZOD + 0.005)
     if t > t_e - 0.1:  # drugi, większy stempel na nitkach
         yk = YP - 34
-        y = A.tor(t, (t_e - 0.1, 200), (t_e + 0.6, 330), (t_c - 0.26, 330), (t_c - 0.09, yk - 70), (t_c, yk), (t_c + 0.34, yk), (t_c + 0.52, yk - 26), (t_c + 0.98, 236))
+        y = A.tor(t, (t_e - 0.1, 200), (t_e + 0.6, 330), (t_c - 0.26, 330), (t_c - 0.12, yk - 40), (t_c, yk), (t_c + 0.34, yk), (t_c + 0.52, yk - 26), (t_c + 0.98, 236))
         img = W.stempel(150, 120, (86, 50, 40), seed=74)
         sw = 2.5 * math.sin(t * 5) * (t < t_c - 0.2)
         sw -= 124 * (1 - A.gladko(A.okno(t, t_c - 0.12, t_c - 0.01))) + 124 * A.gladko(A.okno(t, t_c + 0.34, t_c + 0.56))  # nadlatuje z lewej, obok głowy prezesa
         for dx in (-26, 26):
-            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 65)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
+            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 58)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
         if t > t_c:
             _odbitka(st, t, "CAN'T USE", (196, 40, 36), XP + 6, YP - 36, 56, 5, p=W.P_PRZOD + 0.0048)
-        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 76, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
+        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 68, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
     W.swiatlo(st, w, t, dim=1.0, extra=(1.03, 1.02, 0.97))
 
 

@@ -205,7 +205,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - 1,2 s „carry those sketches”: światło wydobywa Yokoia w kombinezonie nad stołem (głowa, bark i dłonie w kadrze)
 - 3,9 s „payroll”: na ścianie lista PAYROLL z nazwiskiem YOKOI na samym dole
 - 4,6 s „time to kill”: Yokoi skręca śrubką dwie listewki na krzyż i rozchyla je jak nożyce
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ciemność po lampie prezesa, kamera zjeżdża przez strop. *Wyjście:* dwie skręcone listewki w dłoniach Yokoia.
+- *Przejście:* ciemność po lampie prezesa → kamera zjeżdża przez strop piętro niżej, do warsztatu. *Wejście:* ciemność po lampie prezesa, kamera zjeżdża przez strop. *Wyjście:* dwie skręcone listewki w dłoniach Yokoia.
 
 ## Akt 2 · Ratunek pierwszy: składane ramię (1:23–2:40)
 
@@ -289,7 +289,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 - 2,7 s „betting”: wiesza na pustej pinezce złożone ramię
 - 3,1 s „Christmas”: obok wisi kalendarz DECEMBER, za oknem zaczyna padać śnieg
 - 4,2 s „repairman's toy”: cień ramienia rośnie na ścianie wyżej niż cień prezesa
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam gabinet wieczorem, kartka RICE w dłoni prezesa. *Wyjście:* ramię na pinezce, wielki cień na ścianie.
+- *Przejście:* ten sam dzień, wieczorem; kartka RICE zdjęta z tablicy jest już w dłoni prezesa. *Wejście:* ten sam gabinet wieczorem, kartka RICE w dłoni prezesa. *Wyjście:* ramię na pinezce, wielki cień na ścianie.
 
 ### Gwiazdka 1966
 
@@ -398,7 +398,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 1,2 s „orders”: z góry sypią się kartki ORDER
 - 3,1 s „borrowed”: kasjer za ladą zamiast biletów stempluje LOAN
 - 4,2 s „keep up”: LOAN, LOAN, LOAN, aż stempel zaczyna dymić
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* lada strzelnicy, Yokoi ze strzelbą na światło. *Wyjście:* kasjer z dymiącym stemplem LOAN.
+- *Przejście:* czerwona smuga przez halę → strzelba na światło nad ladą tej samej hali. *Wejście:* lada strzelnicy, Yokoi ze strzelbą na światło. *Wyjście:* kasjer z dymiącym stemplem LOAN.
 
 **35 · 2:51 · 5,5 s · Świt, zawieszka OIL CRISIS, 1973**
 `dlug_ropa` · plan ogólny, kamera: odjazd · stacja benzynowa bez paliwa, świt
@@ -775,7 +775,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - 0,8 s „nearly two thousand”: z dumą pisze 4, pod spodem stoi TO DO: NEARLY 2,000
 - 3,1 s „no proof”: kamera odjeżdża i odsłania za nim rzędy czekających automatów po horyzont
 - 5,0 s „play”: kreda łamie mu się w palcach
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam magazyn, Arakawa przy tablicy. *Wyjście:* DONE 4, rzędy po horyzont, złamana kreda.
+- *Przejście:* śrubka z dłoni Yoko → kreda w palcach Arakawy przy tablicy. *Wejście:* ten sam magazyn, Arakawa przy tablicy. *Wyjście:* DONE 4, rzędy po horyzont, złamana kreda.
 
 **67 · 5:57 · 5,4 s · Yoko stoi przy drzwiach magazynu i odkręca tabliczkę LANDLORD:…**
 `usa_mario` · zbliżenie, kamera: najazd · Ameryka, 1981: ciemny magazyn, rzędy automatów po horyzont
@@ -786,7 +786,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - 1,6 s „little hero”: przymierza ją do kubka, potem do wkrętaka
 - 3,5 s „landlord”: do pustej ramki HERO: ?
 - 3,9 s „Mario Segale”: pasuje, a cała ekipa kiwa głowami. Bohatera gry nie widać
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam magazyn, Yoko przy drzwiach. *Wyjście:* tabliczka w ramce HERO.
+- *Przejście:* złamana kreda przy DONE → śrubokręt w tabliczce na drzwiach. *Wejście:* ten sam magazyn, Yoko przy drzwiach. *Wyjście:* tabliczka w ramce HERO.
 
 **68 · 6:02 · 4,7 s · Arakawa pcha w górę tę samą dźwignię światła co w prologu**
 `usa_budzi` · plan ogólny, kamera: odjazd · Ameryka, 1981: ciemny magazyn, rzędy automatów po horyzont
@@ -797,7 +797,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - 0,8 s „Donkey Kong”: zawieszka DONKEY KONG, 1981 (krój własny)
 - 2,4 s „dead machines”: automaty stojące tyłem zapalają się od pierwszego rzędu
 - 3,1 s „woke up”: fala kolorów dochodzi po horyzont, ekipa opuszcza wkrętaki
-- *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ten sam magazyn, Arakawa przy dźwigni. *Wyjście:* wszystkie rzędy świecą.
+- *Przejście:* tabliczka w ramce HERO → dłoń Arakawy na dźwigni światła. *Wejście:* ten sam magazyn, Arakawa przy dźwigni. *Wyjście:* wszystkie rzędy świecą.
 
 ### Pusty magazyn
 

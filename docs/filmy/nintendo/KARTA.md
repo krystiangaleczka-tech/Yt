@@ -12,8 +12,8 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 3–4. Pierwsze 3 minuty i plan miejsc: **zatwierdzone przez reżysera 21.12.2026** po pięciu korektach ([ROZPISKA.md](ROZPISKA.md),
   [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
 - [ ] 5. Rozpiska i księga świata **zatwierdzone 21.12.2026** („Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do
-  lektora/rysowania”); trwa rysunek: **zapowiedź i prolog gotowe do oceny stylu 22.12.2026** (13 z 85 ujęć, w tym 4 skróty zapowiedzi;
-  6 z 26 teł), reszta czeka na zdanie reżysera
+  lektora/rysowania”). Styl prologu przyjęty słowami **„Rysuj cały film”** (22.12.2026); narysowane wszystkie 85 ujęć na 26 tłach,
+  czekają na ocenę gry i rytmu przez reżysera
 - [ ] 6. Lektor i dźwięk — zestaw nagrania gotowy (`output/nintendo/pc/1_nagraj_lektora.bat`, na komputerze reżysera, jeszcze niesprawdzony
   na Windows); do czasu nagrania ujęcia chodzą na czasach szacowanych ze słów
 - [ ] 7. Kontrole
@@ -199,19 +199,48 @@ Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`).
 
 ### Stan rysunku (22.12.2026)
 
+Reżyser przyjął styl prologu i lalek słowami „Rysuj cały film” (22.12.2026). Narysowane są wszystkie 85 ujęć na 26 tłach. Na ocenę gry
+i rytmu przez reżysera czeka cały film. Nic nie jest jeszcze nagrane: czasy są szacowane ze słów i przeliczą się po nagraniu lektora.
+
 | Tło (`output/nintendo/miejsca/`) | Narysowane ujęcia |
 |---|---|
-| `magazyn.py` | zap_3, b_magazyn, usa_telefon |
-| `ulica_usa.py` | b_rodzina |
-| `pracownia81.py` | art_malarz |
-| `korytarz.py` | d_niesie, d_pytanie, d_drzwi (skrót: zap_5) |
+| `magazyn.py` | zap_3, b_magazyn, usa_telefon, d_magazyn, usa_srubki, d_licznik, usa_mario, usa_budzi, usa_bilans |
+| `ulica_usa.py` | b_rodzina, usa_kolejka, sl_slawa |
+| `pracownia81.py` | art_malarz, d_wybor, art_szkice, art_goryl, art_guzik |
+| `korytarz.py` | d_niesie, d_pytanie, reka_drzwi, d_zaufanie, d_drzwi, yo_odejscie (skrót: zap_5) |
+| `hala_kart.py` | d_start, d_klej, reka_dyplom, reka_chwyt, reka_wezwanie, reka_awans |
+| `ksiega_z_gory.py` | gang_bankrut, dlug_suma, auto_splata |
+| `usa56.py` | d_mala |
+| `postoj.py` | plan_taxi |
 | `ryz.py` | plan_ryz (skrót: zap_1) |
-| `warsztat.py` | reka_nazwa (skrót: zap_2) |
+| `gabinet.py` | plan_upadek, reka_rozkaz, reka_zaklad, d_regal, reka_koniec, dlug_lata, d_natychmiast, auto_dwa, art_rym, art_popeye, d_trzeci |
+| `warsztat.py` | plan_zasiew, reka_warsztat, reka_nazwa, yo_stol (skrót: zap_2) |
+| `sklep_toys.py` | reka_milion, d_miliony |
+| `koldra.py` | reka_dzieci |
+| `konstruktor.py` | reka_milosc, auto_pomysl, kz_kieszen, kz_krzyz, gb_czesci, gb_motto |
+| `strzelnica.py` | dlug_laser, dlug_kredyt |
+| `stacja.py` | dlug_ropa |
+| `podjazd.py` | auto_grypa |
+| `limuzyna.py` | auto_yokoi, auto_pasazer |
+| `pociag.py` | auto_pociag, auto_gra, gb_sto |
+| `spotkanie.py` | auto_sharp, d_zebranie |
+| `statek.py` | auto_morze, usa_rejs, art_kod |
+| `salon.py` | usa_test, usa_zaklad, d_moneta |
+| `targi.py` | gb_szary, vb_klapa |
+| `droga.py` | yo_droga |
+| `muzeum_fasada.py` | mu_fabryka |
+| `muzeum.py` | mu_monety, mu_koniec |
+
+Co rysunek zmienia wobec rozpiski i planu, do oceny reżysera:
 
 - Automaty stoją tyłem, ale widać ich bok: daszek, wnękę i pulpit z drążkiem. Z samą tylną klapą wyglądały jak szafki szatniowe,
   a lektor mówi w tej chwili o automatach do gier.
-- W zapowiedzi pudełko ULTRA HAND jeszcze nie zjeżdża, żeby nie zdradzić nazwy przed ujęciem reka_nazwa.
-- `kontrola_scenografii.py` liczy cały film, więc zaliczy się dopiero po narysowaniu reszty miejsc. Nic nie jest jeszcze nagrane.
+- W zapowiedzi pudełko ULTRA HAND jeszcze nie zjeżdża, żeby nie zdradzić nazwy przed ujęciem `reka_nazwa`.
+- Sześć cięć w tym samym miejscu (`reka_zaklad`, `plan_zasiew`, `dlug_kredyt`, `d_licznik`, `usa_mario`, `usa_budzi`) jest skokiem
+  w czasie, a nie ciągłym ruchem: ludzie stoją tam już inaczej i trudno było udawać, że tylko przeszli.
+- `yo_droga`: pusta jesienna droga w porannej mgle, bez auta, ludzi i śladu wypadku. Ujęcie jest poważne, bez gagów.
+- `mu_koniec`: składane ramię wysuwa się w dół ku widzowi i zostaje jako ostatnie, gdy reszta gaśnie. Na tablicy PLANS zostaje samotna pinezka.
+- W muzeum zwiedzający obsługują ramiona przy ladzie z monetami; tablica MUSEUM zjeżdża na nitkach.
 
 ## 9. Prognoza w ciemno
 

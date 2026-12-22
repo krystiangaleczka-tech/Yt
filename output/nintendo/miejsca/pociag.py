@@ -213,7 +213,7 @@ def pasazer(st, t, i, key, x, sk, t_opad, y_s=Y_SIEDZ, gra="gra", mina_po="rados
     k = W.siedzi_na(key, y_s, h=hh)
     chw = lambda dx, dy: (lambda s: (s["punkt"](150, 300)[0] + dx, s["punkt"](150, 300)[1] + dy))  # noqa: E731
     trz = 1 - op
-    szk = K.lalka(st, t, nr, key, x, h=hh, flip=fl, wejscie=False, glebia=-0.02, **k, twarz_zakryta=op < 0.95,
+    szk = K.lalka(st, t, nr, key, x, h=hh, flip=fl, wejscie=False, glebia=-0.02, **k, twarz_zakryta=op < 0.95 or (gaz and i < 2),  # dwaj pierwsi opuszczają gazety już poza kadrem
                   przod=W.dosieg(chw(fl * (24 + 38 * trz), 2 - 46 * trz + pst)), tyl=W.dosieg(chw(-fl * (24 + 38 * trz), 2 - 46 * trz - pst), "tyl"),
                   mina=[(0.0, "neutral"), (t_opad + 0.1, mina_po)], kiwa=A.tor(t, (0, 4), (t_opad, 4), (t_opad + 0.2, 15)) + 1.5 * math.sin(t * 3 + i), lean=1.5 * math.sin(t * 2.2 + i * 1.3))
     if not szk:

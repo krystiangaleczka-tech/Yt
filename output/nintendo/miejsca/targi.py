@@ -144,7 +144,7 @@ def s_vb_klapa(st, w, t, T):
             continue
         nach = (1 - A.gladko(A.okno(t, ta - 0.1, ta + 0.12))) if przy else 0.0
         K.lalka(st, t, key, key, x, h=h, flip=f0 if t < ta + 0.12 else A.zwrot(t, ta + 0.12, f0, 1.0, dl=0.16), wejscie=False, hop=hop, lean=lean + 17 * nach + (1.5 * math.sin(t * 3 + i) if t < ta else 0), glebia=-0.004 - 0.001 * i, przod=A.tor(t, (0, 62 if przy else 24), (ta, 62 if przy else 30), (ta + 0.25, 12)) + 4 * math.sin(t * 6 + i), tyl=(40 if przy and t < ta else 12) + 6 * math.sin(t * 5 + i),
-                kiwa=15 * nach + A.tor(t, (0, 0), (ta - 0.1, 0), (ta + 0.1, -9), (ta + 0.5, 4)) + 2 * math.sin(t * 4 + i), mina=[(0.0, "neutral"), (ta, "zlosc" if i % 2 == 0 else "neutral")], tint=(1.0, 0.72, 0.72))
+                kiwa=15 * nach + A.tor(t, (0, 0), (ta - 0.1, 0), (ta + 0.1, -9), (ta + 0.5, 4)) + 2 * math.sin(t * 4 + i), mina=[(0.0, "neutral"), (ta, "zlosc" if i % 2 == 0 else "neutral")], tint=(1.0, 0.72, 0.72), twarz_zakryta=t > ta and abs(x - X_T) < 110)  # wychodząc, mija stojak z goglami
     K.lalka(st, t, "yokoi", "yokoi_siwy", 306, h=318, flip=1.0, wejscie=False, przod=A.tor(t, (0, 46), (t_r, 50), (t_r + 0.7, 70), (t_f - 0.1, 40), (t_f + 0.3, 10), (T, 9)), tyl=12, lean=A.tor(t, (0, 4), (t_r, 4), (t_r + 0.7, 6), (t_f, 0), (T, -1)), kiwa=A.tor(t, (0, 4), (t_r + 0.2, -4), (t_v, -6), (t_f, 0), (t_f + 0.35, 11), (T, 12)),
             mina=[(0.0, "radosc"), (t_r + 0.35, "zdziwienie"), (t_f - 0.1, "neutral")], tint=(1.06, 0.74 - 0.12 * ga, 0.72 - 0.14 * ga))
     st.put(W.J.glow(), 340, 460, W.P_LALKI + 0.012, w=560, anchor=(0.5, 0.5), mode="add", alpha=(0.14 + 0.36 * ga) * mig, shadow=None, tint=(1.0, 0.16, 0.12))

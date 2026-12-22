@@ -107,7 +107,7 @@ def s_usa_test(st, w, t, T):
         blask(st, t + i, x + 30, 330, 0.719, w=360, kol=((1.0, 0.5, 0.8), (0.6, 1.0, 0.7), (1.0, 0.8, 0.4))[i], k=0.6)
     # testowany automat stoi przodem do graczy, tyłem do nas; gracze za nim, twarze w blasku
     X_A = 330
-    GR = (("gracz_1", X_A - 176, 350, 1.0), ("gracz_2", X_A + 2, 378, 1.0), ("gracz_3", X_A + 136, 326, -1.0))
+    GR = (("gracz_1", X_A - 192, 352, 1.0), ("gracz_2", X_A + 2, 378, 1.0), ("gracz_3", X_A + 136, 326, -1.0))
     traf = 0.5 + 0.5 * math.sin(t * 2.6)
     for i, (key, x, h, fl) in enumerate(GR if t < t_s + 0.3 else ()):  # dalej są już poza kadrem
         nap = 6 * math.sin(t * 5.2 + i * 2.1)
