@@ -726,3 +726,52 @@ def krzeslo_giete(h=300, kol=(110, 66, 40), siedz=(150, 52, 50), seed=82):
     return KL.sklej(w, h, [(KL.L([(w * 0.2, h), (w * 0.17, h * 0.5), (w * 0.12, h * 0.08)], g), kol, GL), (KL.L([(w * 0.12, h * 0.06), (w * 0.4, h * 0.02), (w * 0.5, h * 0.2), (w * 0.44, h * 0.52)], g), KL.sh(kol, 0.85), GL),
                            (KL.L([(w * 0.82, h), (w * 0.78, h * 0.54)], g), kol, GL), (KL.L([(w * 0.56, h * 0.96), (w * 0.54, h * 0.56)], g * 0.8), KL.sh(kol, 0.7), GL),
                            (KL.P([(w * 0.12, h * 0.5), (w * 0.9, h * 0.5), (w * 0.94, h * 0.57), (w * 0.1, h * 0.57)]), siedz, GL2)], seed)
+
+
+def wstega(st, t, nazwa, pts, img, p, krok, h=None, z=0.0, rodzaj="rzecz", przes=0.0, ile=None, cien=(3, 5, 5, 0.35)):
+    """Wstęga z ogniw (taśma filmowa, rachunek): ogniwo img(i) co `krok` px wzdłuż łamanej pts; przes — przesunięcie wzdłuż wstęgi (jazda taśmy).
+    i = 0 to ogniwo najbliżej pts[0]. Całość to jeden obiekt sceny."""
+    dl = [0.0]
+    for (a, b), (c, d) in zip(pts, pts[1:]):
+        dl.append(dl[-1] + math.hypot(c - a, d - b))
+    if dl[-1] < 2:
+        return
+    u = uk(st, t)
+    with u.obiekt(nazwa, rodzaj, p=p):
+        j, s = 0, (przes % krok) + 0.0
+        i0 = -int(przes // krok)
+        n = 0
+        while s <= dl[-1] and (ile is None or n < ile):
+            while j < len(dl) - 2 and dl[j + 1] < s:
+                j += 1
+            q = (s - dl[j]) / max(1e-6, dl[j + 1] - dl[j])
+            (a, b), (c, d) = pts[j], pts[j + 1]
+            im = img(n + i0)
+            st.put(KL.spr(nazwa, im, rim=0, crop=False, pad=0), a + (c - a) * q, b + (d - b) * q, p, w=krok + 1.5, anchor=(0.5, 0.5), rot=math.degrees(math.atan2(d - b, c - a)), shadow=cien, blur=0, z=z + 0.00001 * n)
+            s += krok
+            n += 1
+
+
+def krzywa(*pkt, n=14):
+    """Gładka krzywa przez punkty (Catmull–Rom) jako łamana do `wstega`."""
+    P_ = [pkt[0], *pkt, pkt[-1]]
+    out = []
+    for k in range(1, len(P_) - 2):
+        a, b, c, d = P_[k - 1], P_[k], P_[k + 1], P_[k + 2]
+        for q in np.linspace(0, 1, n, endpoint=False):
+            out.append(tuple(0.5 * (2 * b[m] + (c[m] - a[m]) * q + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * q * q + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * q ** 3) for m in (0, 1)))
+    return out + [pkt[-1]]
+
+
+@KL.klocek
+def ogniwo(jasne=0, w=68, h=56, seed=95, kol=(201, 131, 49)):
+    """Jedna klatka taśmy filmowej: bursztyn, dwa rzędy perforacji, puste okienko."""
+    im = Image.new("RGBA", (w, h), kol + (255,))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w, 11], fill=(92, 56, 28, 255))
+    d.rectangle([0, h - 12, w, h], fill=(92, 56, 28, 255))
+    for x in range(5, w, 17):
+        d.rounded_rectangle([x, 3, x + 8, 8], radius=2, fill=(246, 230, 196, 255))
+        d.rounded_rectangle([x, h - 9, x + 8, h - 4], radius=2, fill=(246, 230, 196, 255))
+    d.rounded_rectangle([5, 15, w - 6, h - 16], radius=3, fill=((236, 190, 112), (224, 168, 88), (246, 210, 142))[jasne % 3] + (255,))
+    return im

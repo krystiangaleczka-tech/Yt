@@ -88,6 +88,40 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "metal: rura": "rura wyciągnięta z blachy i rzucona na stertę złomu (2)",
     "guma: siada": "opona siada z westchnieniem (1)",
     "budzik": "dzwonek mechanicznego budzika, 1 s (1)",
+    "deszcz: ulewa": "nagły ciężki deszcz na płótnie i metalu (1, w pętli)",
+    "sanie": "ciężkie sanie ciągnięte po piasku, skrzyp drewna (1, w pętli)",
+    "parasol": "duży parasol otwiera się albo łopoce (2)",
+    "śmiech: ekipa": "krótki śmiech trzech osób w dużej hali (2)",
+    "napój: pryska": "ktoś parska w filiżankę (1)",
+    "wentylator": "stary wentylator na stojaku, metaliczny klekot (1, w pętli)",
+    "maszyna licząca": "klawisz i korba biurowej maszyny liczącej (3)",
+    "szkło: klosz": "szklany klosz podniesiony z drewnianej podstawy, dźwięczny (1)",
+    "zegar: sekundnik": "suchy skok sekundnika szpitalnego zegara (1, co sekundę)",
+    "taśma: szelest": "taśma filmowa leci przez palce i układa się w kosz (1, w pętli)",
+    "kosz: harmonijka": "płócienny kosz składa się na sprężynie, potem odskakuje (1)",
+    "szpula": "metalowa szpula toczy się po blacie i staje (2)",
+    "nożyczki": "cięcie taśmy filmowej ciężkimi nożyczkami (4)",
+    "sklejarka": "docisk taśmy klejącej na sklejarce, klapnięcie (3)",
+    "łokcie na papier": "dwa rękawy naraz kładą się na papierze (1)",
+    "papier: szurnięcie": "gruby kartonik zjeżdża po papierze na blat (3, każdy o ton niżej)",
+    "łyżka: płatki": "łyżka w misce płatków i chrupnięcie (3)",
+    "telewizor: gaśnie": "obraz lampowego telewizora zwija się do kropki (1)",
+    "papier: sunie po stole": "twarda okładka rzucona po długim stole (1)",
+    "szklanki: brzęk": "rząd szklanek podskakuje od uderzenia w stół (1)",
+    "sznur": "gruby sznur szybko odwija się z bloku (2)",
+    "żarówki: bieg": "przekaźniki szyldu kina przełączają żarówki (1, w pętli)",
+    "żarówki: gasną": "kaskada wyłączników, jeden po drugim (1)",
+    "żarówki: zapala się": "jeden przekaźnik i cichy brzęk żarówek (1)",
+    "dmuchnięcie": "krótkie dmuchnięcie w kurz (1)",
+    "rękaw po szkle": "materiał przeciera gładki panel (2)",
+    "krzesło": "krzesło wyszarpnięte spod kogoś, nogi po podłodze (1)",
+    "tłum: kolejka": "gwar długiej kolejki na ulicy, coraz głośniejszy (1, w pętli)",
+    "tło: pustynia": "gorący wiatr po piasku (1, w pętli)",
+    "tło: hala zdjęciowa": "wielka hala, daleki młotek (1, w pętli)",
+    "tło: szpital w nocy": "nocny korytarz szpitala, bardzo cicho (1, w pętli)",
+    "tło: montażownia": "nocna montażownia, szum przeglądarki (1, w pętli)",
+    "tło: ulica wieczorem": "letni wieczór w mieście, auta i neon (1, w pętli)",
+    "tło: bar": "mały bar, sztućce i lada (1, w pętli)",
     "tło: hala biura": "biurowy korytarz, świetlówki (1, w pętli)",
     "tło: parking w upale": "upał, cykady, daleka autostrada (1, w pętli)",
     "tło: sklep w Londynie": "ciasny sklep, deszcz za szybą, zegar (1, w pętli)",
@@ -245,6 +279,64 @@ def z_d_lampa(c, T):
 def z_d_kokpit(c, T):
     return [(0.0, "tło: świt na lotnisku", "tło przez całe ujęcie"), (0.0, "taczka", "taczka jedzie"), (c["rura"], "metal: rura", "rura wychodzi z silnika"), (c["wrzuca"], "metal: rura", "rura na stercie"), (c["siada"], "guma: siada", "taczka siada na kole"),
             (c["stroz"], "ruch: kroki", "stróż wychodzi spod skrzydła"), (c["daje"], "metal: dźwięk na marmurze", "budzik na zegarach"), (c["dzwoni"], "budzik", "budzik dzwoni"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 3")]
+
+
+def z_pustynia_deszcz(c, T):
+    return [(0.0, "tło: pustynia", "tło przez całe ujęcie"), (0.0, "kurtyna", "kurtyna się rozsuwa, naklejka 3"), (0.1, "sanie", "ekipa ciągnie kamerę"), (c["staja"], "kurz: puf", "sanie stają w piasku"),
+            (c["leje"], "deszcz: ulewa", "chmura puszcza deszcz"), (c["parasol"], "parasol", "parasol przechodzi nad kamerę, ludzie mokną")]
+
+
+def z_hala_smiech(c, T):
+    return [(0.0, "tło: hala zdjęciowa", "tło przez całe ujęcie"), (0.0, "śmiech: ekipa", "ekipa czyta maszynopis"), (c["pryska"], "napój: pryska", "ktoś parska w filiżankę")] + [(q, "papier: strona", f"kartka {i + 1} na sznurku") for i, q in enumerate(c["wiesza"])]
+
+
+def z_ilm_garstka(c, T):
+    return [(0.0, "wentylator", "tło przez całe ujęcie"), (0.0, "maszyna licząca", "rachunek wychodzi z maszyny"), (0.7, "maszyna licząca", "kolejne zera"), (1.3, "maszyna licząca", "kolejne zera"), (c["idzie"], "ruch: kroki", "Lucas idzie pod prąd"),
+            (c["podnosi"], "szkło: klosz", "klosz w górę"), (c["podnosi"] + 0.02, "kamera: świst", "szybki najazd na garstkę klatek")]
+
+
+def z_szpital(c, T):
+    return [(0.0, "tło: szpital w nocy", "tło przez całe ujęcie, bez muzyki"), (0.0, "zegar: sekundnik", "skok co sekundę"), (c["banknot"] + 0.5, "banknot", "jedyny banknot na szafce")]
+
+
+def z_montaz_kosz(c, T):
+    return [(0.0, "tło: montażownia", "tło przez całe ujęcie"), (0.0, "taśma: szelest", "kilometr taśmy leci do kosza"), (c["sklada"], "kosz: harmonijka", "kosz się składa"), (c["spada"], "kamera: świst", "kosz odskakuje"),
+            (c["laduje"], "worek", "ląduje w większym koszu"), (c["szpula"], "szpula", "wtacza się pusta szpula")]
+
+
+def z_montaz_troje(c, T):
+    z = [(0.0, "tło: montażownia", "tło przez całe ujęcie")] + [(0.28 + 0.56 * i, "nożyczki", "cięcie w rytmie") for i in range(int((c["prosto"] - 0.4) / 0.56))]
+    return z + [(c["marcia"] + 0.3, "sklejarka", "klej: Marcia Lucas"), (c["chew"] + 0.3, "sklejarka", "klej: Richard Chew"), (c["hirsch"] + 0.2, "sklejarka", "klej: Paul Hirsch"), (c["prosto"], "taśma: szelest", "taśma napina się w jedną linię")]
+
+
+def z_kurtz_pomysl(c, T):
+    return [(0.0, "tło: montażownia", "tło przez całe ujęcie"), (c["lokcie"] - 0.9, "ruch: kroki", "montażystka za plecami"), (c["lokcie"], "łokcie na papier", "obaj zakrywają okładkę"), (c["odchodzi"], "ruch: kroki", "montażystka odchodzi"),
+            (c["rozsuwa"], "kamera: świst", "szybki najazd na pół cyfry")]
+
+
+def z_kurtz_srodek(c, T):
+    return [(0.0, "tło: montażownia", "tło przez całe ujęcie")] + [(q, "papier: przyklejenie", "Lucas dociska III") for q in (0.2, 0.62, 1.04)] + [(q, "papier: przyklejenie", f"{n} na okładce") for q, n in zip(c["klade"][1:], ("IV", "V"))] + [
+        (q, "papier: szurnięcie", f"{n} zjeżdża") for q, n in zip(c["zjazd"], ("III", "IV", "V"))]
+
+
+def z_kurtz_serial(c, T):
+    return [(0.0, "tło: poranek w domu", "tło przez całe ujęcie"), (c["siada"], "ruch: skok", "chłopiec siada"), (c["dosiada"] + 0.42, "ruch: skok", "dosiada się Lucas"), (c["dosiada"] + 0.60, "ruch: skok", "dosiada się Kurtz")] + [
+        (q + 0.2, "łyżka: płatki", "chrupnięcie") for q in c["chrup"]] + [(c["gasnie"] + 0.55, "telewizor: gaśnie", "gaśnie CHAPTER 8")]
+
+
+def z_fox_nie(c, T):
+    return [(0.0, "tło: gabinet", "tło przez całe ujęcie"), (0.0, "papier: sunie po stole", "okładka z IV jedzie do prezesa"), (c["spada"], "sznur", "pieczątka spada na sznurze"), (c["uderza"], "pieczątka: wielka", "REJECTED"),
+            (c["uderza"] + 0.03, "szklanki: brzęk", "szklanki na całym stole"), (c["wstaje"], "sznur", "pieczątka idzie w górę"), (c["krawat"], "tkanina: szarpnięcie", "prezes podnosi krawat")]
+
+
+def z_kina32(c, T):
+    return [(0.0, "tło: ulica wieczorem", "tło przez całe ujęcie"), (0.0, "żarówki: bieg", "żarówki biegną dookoła szyldu"), (c["dmucha"], "dmuchnięcie", "bileter dmucha na puste miejsce"), (c["przeciera"], "rękaw po szkle", "przeciera rękawem"),
+            (c["gasnie"], "żarówki: gasną", "szyld gaśnie"), (c["zapala"], "żarówki: zapala się", "zostaje samo 32"), (c["zapala"] + 0.01, "kamera: świst", "szybki najazd na 32")]
+
+
+def z_premiera_kolejka(c, T):
+    return [(0.0, "tło: ulica wieczorem", "tło do odjazdu"), (0.0, "tłum: kolejka", "gwar rośnie do odjazdu, za szybą cichnie"), (c["wychodzi"], "ruch: kroki", "koniec kolejki wychodzi zza rogu"), (c["odjazd"], "kamera: świst", "odjazd do baru"),
+            (c["bar"], "tło: bar", "tło od odjazdu do końca"), (c["bierze"], "krzesło", "ktoś zabiera krzesło"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 4")]
 
 
 def zdarzenia(klucz):

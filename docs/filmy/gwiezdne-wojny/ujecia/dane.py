@@ -236,10 +236,14 @@ WEJSCIA_W_UJECIU = {      # klucz → postacie, które wchodzą albo wychodzą w
     "d_trzy": ("Lucas",),                                # wychodzi zza trzeciej okładki w szparę między okładkami
     "ilm_magazyn": ("studentka", "brodacz", "człowiek z basenem"),  # wchodzą z parkingu i znikają w głębi hali
     "d_kokpit": ("stróż",),                              # wychyla się spod skrzydła
+    "premiera_kolejka": ("Lucas",),                      # wjeżdża w kadr od dołu razem z wnętrzem baru (kamera się cofa)
 }
 WEJSCIA_NA_CIECIU = {     # klucz → postacie, które mimo „ciągu” pojawiają się albo znikają na cięciu
     "prawa_zabawki": ("urzędnik Foxa",),                 # Ladd wychodzi w prawo, jego miejsce zajmuje urzędnik
     "d_budzet": ("Ladd", "Lucas", "sekretarka"),         # inny dzień: przyszli Ladd i Lucas, sekretarki już nie ma, zarząd dalej zamarznięty
+    "montaz_troje": ("Lucas", "Marcia Lucas", "Richard Chew", "Paul Hirsch"),  # inny dzień przy tym samym stole: nowa trójka montażystów
+    "kurtz_pomysl": ("Marcia Lucas", "Richard Chew", "Paul Hirsch", "Lucas", "Gary Kurtz"),  # inny dzień przy tym samym stole
+    "premiera_kolejka": ("bileter",) + tuple(f"widz {i}" for i in range(1, 16)),  # ta sama fasada, dzień premiery: kolejka już stoi
 }
 
 

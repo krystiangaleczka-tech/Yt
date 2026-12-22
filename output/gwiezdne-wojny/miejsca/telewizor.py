@@ -303,3 +303,94 @@ def s_serial_srodek(st, w, t, T):
     rampa(st)
     swieci(st, 1046, 420, 560, P_SC + 0.03, alpha=0.16, barwa=(1.0, 0.84, 0.5))
     swiatlo(st, w, t, barwa=(1.03, 1.0, 0.95), dim=1.05)
+
+
+# =====================================================================================================================
+# WARIANT C — TEN SAM POKÓJ WE WSPOMNIENIU: KANAPA, TROJE W PIŻAMACH (kurtz_serial)
+# =====================================================================================================================
+@KL.klocek
+def _kanapa(w=560, h=260, seed=541, przod=False):
+    """Kanapa z lat 50.: oparcie z guzikami, siedzisko, podłokietniki; przod — sama listwa siedziska i nóżki."""
+    k = (176, 92, 70)
+    if przod:
+        return KL.sklej(w, h, [(KL.R(46, 150, w - 46, 206), KL.sh(k, 0.92), dict(edge=2, shade=0.15)), (KL.R(40, 200, w - 40, 226), KL.sh(k, 0.7), GL2), (KL.P([(60, 224), (84, 224), (76, h - 2), (66, h - 2)]), (110, 74, 46), GL), (KL.P([(w - 84, 224), (w - 60, 224), (w - 66, h - 2), (w - 76, h - 2)]), (110, 74, 46), GL),
+                               (KL.M(KL.R(4, 104, 56, 214), KL.E(30, 104, 27, 20)), KL.sh(k, 1.1), dict(edge=2, shade=0.2)), (KL.M(KL.R(w - 56, 104, w - 4, 214), KL.E(w - 30, 104, 27, 20)), KL.sh(k, 1.1), dict(edge=2, shade=0.2))], seed)
+    im = KL.sklej(w, h, [(KL.M(KL.R(34, 26, w - 34, 190), KL.E(70, 32, 40, 26), KL.E(w - 70, 32, 40, 26)), KL.sh(k, 0.96), dict(edge=3, shade=0.12)), (KL.R(44, 134, w - 44, 176), KL.sh(k, 1.16), GL2)], seed)
+    return KL.warstwa(im, lambda d: [d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=KL.sh(k, 0.62) + (255,)) for x in range(96, w - 60, 74) for y in (62, 100)])
+
+
+def cz_kurtz_serial():
+    sa, mi = sl("kurtz_serial", "saturday"), sl("kurtz_serial", "missed")
+    return dict(siada=0.12, dosiada=sa + 0.05, chrup=[sa + 1.25, sa + 1.55, sa + 1.85], gasnie=mi + 0.02, glowy=mi + 0.16)
+
+
+def s_kurtz_serial(st, w, t, T):
+    """Chłopiec z miską siada przed telewizorem; dosiadają się dorosły Lucas i Kurtz w takich samych piżamach; CHAPTER 8 gaśnie, troje przechyla głowy."""
+    cz = cz_kurtz_serial()
+    si, do, ga, gl = cz["siada"], cz["dosiada"], cz["gasnie"], cz["glowy"]
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 640), (do + 0.5, 700), (ga, 716)), 428), ruch_="stoi", pf=P_LALKI, seed=35, drift=0.4, mnoznik=1.20 + 0.08 * A.gladko(A.okno(t, do + 0.4, ga)), wejscie=(-40, 0, 0.4))
+    najazd(st, t, gl + 0.02, (846, 402), P_LALKI, m=1.47, dl=0.42)
+    u = uk(st, t)
+    krzyw = 24 * A.ruch(A.okno(t, ga, ga + 0.4), 0.0, 0.25)
+    ex, ey = scena(st, t, ekran="rozdzial", wisi=krzyw)
+    ciemno = A.gladko(A.okno(t, ga + 0.55, ga + 0.85))
+    if ciemno > 0:
+        with u.obiekt("ekran gaśnie", "dekoracja", rzad="przy_scianie", p=P_TV - 0.0005):
+            st.put(KL.spr("ekran gaśnie", _czern(), rim=0, crop=False, pad=0), ex, ey, P_TV - 0.0005, w=200 * TV_H / 330, anchor=(0.5, 0.5), alpha=0.9 * ciemno, shadow=None, blur=0)
+    KX_, KY_ = 850, 704
+    ug = sum(A.puls(t, q, 0.06, 0.03, 0.22) for q in (si + 0.18, do + 0.42, do + 0.60))
+    klad(st, "kanapa", _kanapa(), KX_, KY_, P_LALKI - 0.004, w=560, sy=1 - 0.02 * ug, rodzaj="mebel", rzad="lalki")
+    SIE = KY_ - 260 + 150 + 5 * ug
+    przech = 21 * A.ruch(A.okno(t, gl, gl + 0.34), 0.0, 0.06)
+
+    def je(q0, faza):  # ręka z łyżką: z miski do ust i z powrotem
+        return max(A.puls(t, q0, 0.20, 0.10, 0.22), A.puls(t, q0 + 1.05 + faza, 0.20, 0.10, 0.22) * (t < gl))
+    osoby = (("Lucas (chłopiec)", "lucas_dz", KX_, 250, si, cz["chrup"][1]), ("Lucas", "lucas77p", KX_ - 146, 366, do + 0.42, cz["chrup"][0]), ("Gary Kurtz", "kurtz_p", KX_ + 146, 372, do + 0.60, cz["chrup"][2]))
+    for i, (nz, key, x, h_, siad, chr_) in enumerate(osoby):
+        dorosly = i > 0
+        if dorosly:  # wchodzą: Lucas z lewej zza telewizora, Kurtz z prawej z korytarza
+            t0 = do - (1.0 if i == 1 else 0.55)
+            if t < t0:
+                continue
+            r = A.chod(t, (t0, x + (-690 if i == 1 else 420)), (siad - 0.16, x))
+            if t < siad - 0.16:
+                xx, y, sd, ng, hop, ln = r["x"], STOPY - 6, False, None, r["hop"], r["lean"]
+            else:
+                q = A.okno(t, siad - 0.16, siad)
+                ys = y_siedzi(key, h_, SIE + 26)
+                xx, y, sd, ng, hop, ln = x, STOPY - 6 + (ys - STOPY + 6) * A.gladko(q), q > 0.5, STOPY - 4 if q > 0.5 else None, 0, 0
+        else:
+            q = A.okno(t, 0.0, siad)
+            podsk = 24 * A.puls(t, do + 0.42, 0.10, 0.02, 0.16) + 30 * A.puls(t, do + 0.62, 0.10, 0.02, 0.18)
+            ys = y_siedzi(key, h_, SIE + 14)
+            xx, y, sd, ng, hop, ln = x - 30 * (1 - A.gladko(q)), ys - 46 * (1 - q) - podsk, True, KY_ - 14 - podsk * 0.9 - 40 * (1 - q), 0, 0
+        idzie = dorosly and t < siad - 0.16
+        fl = -1.0 if not (i == 1 and idzie) else 1.0
+        j_ = je(chr_, 0.12 * i)
+
+        def lyzka(s, j_=j_):
+            a, b = s["punkt"](206, 300), s["punkt"](214, 170)
+            return a[0] + (b[0] - a[0]) * j_, a[1] + (b[1] - a[1]) * j_
+        s = u.lalka(nz, key, xx, h_, y=y, flip=fl, siedzi=sd, nogi=ng, hop=hop, lean=ln, przod=blisko(lyzka), tyl=blisko(lambda s: s["punkt"](212, 326), "tyl"), mina=[(0, "radosc"), (do + 0.3, "zdziwienie" if i == 0 else "radosc"), (do + 1.1, "radosc"), (ga, "zdziwienie")], wejscie=False, kiwa=przech - 6 * j_)
+        mx, my = s["punkt"](214, 330)
+        klad(st, f"miska: {nz}", miska(), mx, my + 16, s["p"] + 0.0026, w=50 if i == 0 else 62, z=0.05, cien=(3, 4, 5, 0.4))
+        hx, hy = s["przod"]["dlon"]
+        if j_ > 0.02:
+            klad(st, f"łyżka: {nz}", _lyzka(), hx + 4 * fl, hy, s["p"] + 0.0030, w=40, anchor=(0.2, 0.5), sx=fl, rot=-26 * fl, z=0.06, cien=(2, 3, 3, 0.35))
+    klad(st, "kanapa (przód)", _kanapa(przod=True), KX_, KY_, P_LALKI + 0.0004, w=560, sy=1 - 0.02 * ug, rodzaj="mebel", rzad="lalki", cien=(6, 8, 10, 0.35))
+    swieci(st, ex + 60, ey, 760, P_LALKI + 0.012, alpha=0.16 * (1 - 0.8 * ciemno), barwa=(0.8, 0.94, 1.0), sy=0.8)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.02, 1.0, 0.97), dim=1.05 - 0.10 * ciemno)
+
+
+@KL.klocek
+def _czern(w=200, h=172):
+    im = Image.new("RGBA", (w, h), (20, 24, 26, 255))
+    ImageDraw.Draw(im).ellipse([w / 2 - 5, h / 2 - 3, w / 2 + 5, h / 2 + 3], fill=(220, 236, 240, 255))
+    return im
+
+
+@KL.klocek
+def _lyzka(w=60, h=16):
+    return KL.sklej(w, h, [(KL.R(2, 6, 42, 10), (186, 190, 194), GL), (KL.E(48, 8, 10, 6), (206, 210, 214), GL)], 543)
+

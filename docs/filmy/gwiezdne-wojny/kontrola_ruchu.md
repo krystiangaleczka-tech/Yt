@@ -32,3 +32,15 @@ Błędów: 0. Uwag: 0.
 | 24 | d_budzet | 42 | 50 | 0 | 8 | 0.25 | OK |
 | 25 | d_lampa | 48 | 20 | 25 | 7 | 0.08 | OK |
 | 26 | d_kokpit | 46 | 22 | 29 | 4 | 0.08 | OK |
+| 27 | pustynia_deszcz | 37 | 34 | 13 | 16 | 0.42 | OK |
+| 28 | hala_smiech | 34 | 31 | 20 | 15 | 0.08 | OK |
+| 29 | ilm_garstka | 30 | 30 | 30 | 11 | 0.08 | OK |
+| 30 | szpital | 35 | 5 | 25 | 35 | 0.08 | OK |
+| 31 | montaz_kosz | 20 | 17 | 30 | 33 | 0.08 | OK |
+| 32 | montaz_troje | 31 | 27 | 27 | 15 | 0.08 | OK |
+| 33 | kurtz_pomysl | 22 | 37 | 33 | 7 | 0.08 | OK |
+| 34 | kurtz_srodek | 14 | 40 | 19 | 27 | 0.08 | OK |
+| 35 | kurtz_serial | 55 | 26 | 6 | 13 | 0.08 | OK |
+| 36 | fox_nie | 66 | 18 | 12 | 4 | 0.33 | OK |
+| 37 | kina32 | 54 | 25 | 20 | 1 | 0.33 | OK |
+| 38 | premiera_kolejka | 26 | 29 | 19 | 27 | 0.33 | OK |

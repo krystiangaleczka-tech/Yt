@@ -4,158 +4,74 @@ Zapis ciągłości: `docs/filmy/gwiezdne-wojny/ujecia/dane.py` → `CIAGLOSC_UJE
 
 Błędów: 0.
 
-## 1. d_maszyna — skok: film zaczyna się w środku uderzenia, bez zapowiedzi i bez kurtyny
+## 27. pustynia_deszcz — skok: dzwonek budzika z poprzedniego aktu budzi ekipę na wydmie
 
-- wejście: Czcionka E jest już w powietrzu; EPISODE wybija się litera po literze
-- wyjście: Filiżanka, która jechała od uderzeń, staje z połową spodka za krawędzią biurka
+- wejście: Kurtyna odsłania upał: ekipa w kapeluszach już idzie pod górę z kamerą; zawieszka z miejscem i rokiem
+- wyjście: Leje na wszystkich; ekipa nakrywa jedynym parasolem kamerę, a sama moknie
 - OK
 
-## 2. d_jeden — skok: te same dwa słowa: z kartki w maszynie na stronę tytułową
+## 28. hala_smiech — skok: deszcz na wydmie → mokre kartki w hali
 
-- wejście: Ciężka czerwona okładka już się otwiera, tym samym ruchem w górę, którym kartka wyszła z maszyny
-- wyjście: Światło lampy przesuwa się po stronie: reszta liter jest zatarta, czytelne zostaje tylko EPISODE ONE
+- wejście: Technik już czyta scenariusz na głos, reszta trzęsie się nad filiżankami
+- wyjście: Mokre kartki wiszą na sznurku jak pranie, śmiech idzie dalej
 - OK
 
-## 3. d_dwa — ciąg
+## 29. ilm_garstka — skok: sznur z kartkami → wstęga rachunku
 
-- wejście: ten sam scenariusz, od pierwszej strony do ostatniej; Strony już się kartkują, jakby od przeciągu
-- wyjście: Ostatnia strona staje, EPISODE TWO wyskakuje na papierowej sprężynce; kartka pod spodem jest pusta
+- wejście: Rachunek już toczy się ze stołu w stronę drzwi, wentylatory szarpią go na boki
+- wyjście: Podnosi szklany klosz: pod nim leży kilka klatek filmu
 - OK
 
-## 4. d_cztery — skok: ta sama okładka, teraz w dłoniach człowieka przy okienku
+## 30. szpital — skok: maszyna licząca staje, zostaje tykanie zegara
 
-- wejście: Lucas (bez podpisu) już trzyma okładkę na ladzie i odrywa róg ONE; naklejka puszcza z trzaskiem
-- wyjście: ostatnia, największa pieczątka spada na okładkę i okładka zwija się jak naleśnik na przedramionach Lucasa
+- wejście: Lucas już siedzi na brzegu łóżka, w płaszczu na piżamie; firanka porusza się od oddechu nocy
+- wyjście: Lucas wyjmuje z kieszeni jedyny banknot i kładzie go na szafce; słychać tylko zegar
 - OK
 
-## 5. d_pytanie — skok: ta sama naklejka, powiększona na całą scenę
+## 31. montaz_kosz — skok: tykanie zegara = stukot taśmy
 
-- wejście: Spod krzywego FOUR już wystaje róg ONE
-- wyjście: oba rogi naklejki ONE odskakują naraz; Lucas zastyga z dłońmi na dwóch końcach okładki, muzyka milczy
+- wejście: Kilometr taśmy już wjeżdża do kosza
+- wyjście: Ląduje w większym koszu, a na stół wjeżdża pusta szpula
 - OK
 
-## 6. d_tytul — skok: pstryknięcie rogu naklejki staje się stuknięciem drzwi
+## 32. montaz_troje — ciąg
 
-- wejście: Skrzydło ogromnych drzwi domyka się, a tytuł wisi na nim na dwóch gwoździach i jeszcze się kołysze
-- wyjście: Tytuł zrywa się z drugiego gwoździa i spada na marmur jeszcze pod ostatnimi słowami, bez pauzy po kwestii
+- wejście: ten sam stół, pusta szpula z poprzedniego ujęcia już się napełnia; Nożyczki już tną, pasek taśmy idzie z rąk do rąk
+- wyjście: Ostatni klej i taśma układa się w jedną równą linię przez cały kadr
 - OK
 
-## 7. flash_chce — skok: łoskot tytułu na marmurze = start rakiety z ekranu
+## 33. kurtz_pomysl — ciąg
 
-- wejście: Chłopiec już podskakuje na poduszce przed śnieżącym telewizorem; podpis przy jego kapciach
-- wyjście: Chłopiec łapie ją i przytula; radość
+- wejście: ten sam stół montażowy, sklejona taśma leży jeszcze z boku; Lucas i Kurtz już pochylają się nad okładką, ramię w ramię; okulary Kurtza zjeżdżają na czubek nosa
+- wyjście: Montażystka znika, łokcie się rozsuwają; spod rękawa wystaje pół cyfry
 - OK
 
-## 8. serial_srodek — ciąg
+## 34. kurtz_srodek — skok: ta sama okładka spod łokci, teraz na całą scenę
 
-- wejście: ten sam chłopiec, ta sama rakieta; bliżej drzwi; Chłopiec już biegnie z miską płatków, rakieta pod pachą; mijając kalendarz, zrywa SATURDAY
-- wyjście: Chłopiec cofa się za drzwi i sprawdza, czy to na pewno ten pokój
+- wejście: Lucas już przyciska do okładki wyciętą z papieru III, Kurtz trzyma w zapasie resztę
+- wyjście: cyfra V odkleja się jako ostatnia i zjeżdża na brzeg stołu
 - OK
 
-## 9. flash_odmowa — skok: chłopiec wychodzi za drzwi z rakietą, dorosły wchodzi z nią do holu
+## 35. kurtz_serial — skok: cyfra spada z brzegu stołu, w pokoju wspomnień chłopiec siada na poduszce
 
-- wejście: Zawieszka z rokiem; dorosły Lucas już idzie po marmurze z tą samą rakietą pod pachą, większą niż w dzieciństwie
-- wyjście: odcięty dziób rakiety toczy się po marmurze do buta Lucasa
+- wejście: Chłopiec w piżamie już siada przed telewizorem z miską płatków
+- wyjście: Na ekranie gaśnie tabliczka CHAPTER 8; wszyscy troje przechylają głowy w tę samą stronę
 - OK
 
-## 10. flash_wlasny — skok: rakieta bez dzioba trafia z marmuru pod krzesło
+## 36. fox_nie — skok: trzy miski płatków zostają, przez kadr przejeżdża okładka
 
-- wejście: Pod ścianą pełną cudzych rysunków Lucas już rysuje na obrusie własne planety; ucięta rakieta stoi oparta o krzesło
-- wyjście: Kelner ściąga obrus razem z galaktyką; kieliszki zostają na miejscu
+- wejście: Okładka z naklejonym IV już sunie po długim stole w stronę prezesa
+- wyjście: Podnosi się: odcisk leży na cyfrze, na stole i na krawacie prezesa
 - OK
 
-## 11. d_agent — skok: obrus z rysunkami wylatuje w prawo, kartki wlatują z lewej
+## 37. kina32 — skok: przekreślona cyfra ze stołu = puste miejsce na szyldzie
 
-- wejście: Dwie odręczne kartki już wlatują agentowi do rąk; czyta pierwszą normalnie
-- wyjście: Bierze lupę i czyta od tyłu; oddaje kartkę Lucasowi dwoma palcami
+- wejście: Żarówki szyldu już biegną; na środku świeci pusty prostokąt po cyfrze, zawieszka z datą zjeżdża obok
+- wyjście: Żarówki gasną i zapala się tylko mały rządek: 32
 - OK
 
-## 12. forteca — skok: kartka oddana przez agenta zwija się w grzbiet góry
+## 38. premiera_kolejka — ciąg
 
-- wejście: Trawa faluje, generał i księżniczka już idą dostojnie grzbietem
-- wyjście: Worek puszcza i obaj zjeżdżają ze zbocza
-- OK
-
-## 13. studia_nie — skok: ten sam kierunek marszu: z grzbietu góry na aleję
-
-- wejście: Lucas już idzie wzdłuż bram z maszynopisem pod pachą
-- wyjście: trzeci urzędnik z rozpędu stempluje Lucasowi kapelusz
-- OK
-
-## 14. ladd_tak — skok: podstemplowany kapelusz wchodzi do gabinetu
-
-- wejście: Ladd już przerzuca kartki; Lucas siedzi naprzeciwko z pieczątką REJECTED na kapeluszu
-- wyjście: Zamiast w kartki patrzy na Lucasa i stawia pieczątkę YES
-- OK
-
-## 15. prawa_zabawki — ciąg
-
-- wejście: ten sam stół, chwilę po pieczątce YES; Urzędnik już zgarnia papiery z blatu przedramieniem
-- wyjście: Lucas nakrywa kosz kapeluszem i bardzo wolno wychodzi; kurtyna
-- OK
-
-## 16. szkice_krew — skok: kurtyna z krzywo naklejoną dwójką; za nią pokój do pisania
-
-- wejście: Kurtyna się rozsuwa, a Lucas już skreśla jedyne słowo na stronie
-- wyjście: Zakleja kartkę plastrem; plastry ma na wszystkich palcach i na ołówku. Żadnej krwi
-- OK
-
-## 17. szkic_general — skok: ta sama kartka spod plastra, wielka jak ściana
-
-- wejście: Na wielkim spisie ról czcionki już wybijają HERO: GENERAL, AGE 60
-- wyjście: Kartka się garbi i sapie
-- OK
-
-## 18. szkic_syn — ciąg
-
-- wejście: ta sama kartka i ten sam Lucas na drabince; Gruba czerwona kreska już przekreśla GENERAL, broda spada
-- wyjście: Lucas podaje jej ołówek jak miecz; kartka odpycha go rogiem
-- OK
-
-## 19. szkic_dziewczyna — ciąg
-
-- wejście: ta sama linijka, bliżej; ARTIST jest już przekreślony, ołówek większy od Lucasa szuka wolnego miejsca
-- wyjście: Przed HE dokleja się litera S i robi się SHE
-- OK
-
-## 20. d_trzy — skok: trzy skreślone role = trzy osobne okładki
-
-- wejście: Trzy okładki już suną ku sobie jak kawałki układanki
-- wyjście: Lucas ukradkiem podpiłowuje jedną pilnikiem do paznokci
-- OK
-
-## 21. fox_efekty — skok: podpiłowana okładka zostaje na stole, po którym jedzie karton
-
-- wejście: Urzędnik już pcha po długim stole karton EFFECTS; specjalista od efektów idzie obok i próbuje jeszcze włożyć do niego swoją lampkę
-- wyjście: W progu z przyzwyczajenia gasi światło; w ciemnym gabinecie zostaje smuga z korytarza i pusty stół
-- OK
-
-## 22. ilm_magazyn — skok: gaśnie światło w gabinecie, podnosi się brama w pełnym słońcu
-
-- wejście: Brama magazynu już się podnosi, asfalt faluje od gorąca; zawieszka z miejscem i rokiem
-- wyjście: Ktoś z dmuchanym basenem klinuje się w bramie i wchodzi razem z nią
-- OK
-
-## 23. fox_stop — skok: największy upał filmu i zaraz największy mróz
-
-- wejście: Szron już biegnie po stole od maszynopisu do zarządu; zawieszka z datą
-- wyjście: Maszynopis jest w bryle lodu; sekretarka owija ją szalikiem
-- OK
-
-## 24. d_budzet — ciąg
-
-- wejście: ta sama bryła, z bliska; Ladd już bierze zamach pieczątką YES
-- wyjście: Lucas odwraca jedyny banknot i sprawdza, czy z drugiej strony nie ma drugiego
-- OK
-
-## 25. d_lampa — skok: jeden banknot → sklep, w którym za tyle da się coś kupić
-
-- wejście: Wielkie pudło na zakurzonej półce już się trzęsie, lecą z niego stare filtry
-- wyjście: Uchwyt błyska zwykłym fleszem, sprzedawca mruży oczy; metka z ceną dalej wisi. Żadnego świetlnego ostrza
-- OK
-
-## 26. d_kokpit — skok: ten sam Christian, ten sam kierunek; ze sklepu na złomowisko
-
-- wejście: Taczka z zegarami i rurami już jedzie, Christian pcha ją przez brzask
-- wyjście: stróż dokłada na taczkę własny budzik, budzik dzwoni; kurtyna
+- wejście: ta sama fasada, kamera odjeżdża od szyldu na całą ulicę; Kolejka już skręca za róg, ludzie dochodzą truchtem na jej koniec
+- wyjście: ktoś zabiera Lucasowi krzesło, dopiero wtedy Lucas się ogląda; kurtyna
 - OK

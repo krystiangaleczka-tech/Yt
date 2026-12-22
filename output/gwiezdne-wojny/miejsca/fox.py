@@ -724,3 +724,121 @@ def _maszynopis_tak():
     o = odcisk("YES", w=150, kol=(38, 122, 74), seed=11, tlo=True).rotate(7, resample=Image.BICUBIC, expand=True)
     im.alpha_composite(o, (int(100 - o.size[0] / 2), int(110 - o.size[1] / 2)))
     return im
+
+
+# =====================================================================================================================
+# WARIANT D — KONIEC STOŁU, PREZES Z BLISKA, BIAŁE ŚWIATŁO, WIOSNA 1977 (fox_nie)
+# =====================================================================================================================
+@KL.klocek
+def _wielka_pieczec(w=360, h=560, seed=1081):
+    """Pieczątka wielka jak fortepian: toczona rączka, mosiężne okucie, guma; u góry ucho na sznur."""
+    d_, m = (126, 74, 44), (206, 160, 74)
+    c = w / 2
+    par = [(KL.E(c, 26, 20, 20), m, GL2), (KL.E(c, 26, 9, 9), KL.sh(d_, 0.4), GL), (KL.E(c, 108, 74, 70), d_, dict(edge=3, shade=0.22)), (KL.P([(c - 34, 160), (c + 34, 160), (c + 48, 372), (c - 48, 372)]), KL.sh(d_, 0.92), dict(edge=2, shade=0.2)), (KL.R(c - 54, 226, c + 54, 250), m, GL2),
+           (KL.P([(c - 70, 364), (c + 70, 364), (w - 14, 428), (14, 428)]), KL.sh(d_, 1.06), dict(edge=2, shade=0.12)), (KL.R(4, 424, w - 4, 508), d_, dict(edge=3, shade=0.12)), (KL.R(4, 440, w - 4, 454), m, GL), (KL.R(10, 506, w - 10, h - 3), STEMPEL, dict(kind="gladki", edge=2))]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _szklanka(w=40, h=58, woda=0.55):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(7, h * (1 - woda)), (w - 7, h * (1 - woda)), (w - 9, h - 5), (9, h - 5)], fill=(150, 200, 216, 210))
+    d.line([(4, 3), (8, h - 4), (w - 8, h - 4), (w - 4, 3)], fill=(236, 246, 250, 255), width=3)
+    d.ellipse([3, 0, w - 4, 8], outline=(236, 246, 250, 255), width=2)
+    return im
+
+
+@KL.klocek
+def _krawat_l(slad=False, w=50, h=196, seed=1085):
+    """Krawat prezesa (węzeł u góry, szpic na dole); slad — prawy skraj odcisku REJECTED na szpicu."""
+    im = KL.sklej(w, h, [(KL.P([(17, 4), (33, 4), (36, 22), (14, 22)]), KL.sh((170, 60, 54), 0.85), GL), (KL.P([(16, 20), (34, 20), (46, h - 34), (25, h - 3), (4, h - 34)]), (58, 96, 140), GL2)], seed)
+    d = ImageDraw.Draw(im)
+    for y in range(34, h - 40, 26):
+        d.line([(14 - (y > 90) * 4, y + 12), (37 + (y > 90) * 4, y)], fill=(226, 206, 150, 235), width=5)
+    if slad:
+        o = odcisk(w=300, seed=9, tlo=True).crop((226, 0, 300, 96)).rotate(82, resample=Image.BICUBIC, expand=True)
+        maska = im.split()[3]
+        n = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        n.alpha_composite(o.crop((22, 0, 72, o.size[1])), (0, h - 92))
+        a = np.asarray(n).copy()
+        a[..., 3] = np.minimum(a[..., 3], np.asarray(maska))
+        im.alpha_composite(Image.fromarray(a, "RGBA"))
+    return im
+
+
+def cz_fox_nie():
+    be, co, au = sl("fox_nie", "because"), sl("fox_nie", "confuse"), sl("fox_nie", "audience")
+    return dict(sunie=0.0, dojezdza=be - 0.30, spada=be - 0.12, uderza=be + 0.10, wstaje=co - 0.05, krawat=au - 0.05)
+
+
+def s_fox_nie(st, w, t, T):
+    """Okładka z IV jedzie po stole do prezesa; z góry na sznurze spada wielka pieczątka i odbija się na cyfrze, stole i krawacie."""
+    from montaz import _okladka_st, cyfra_rz
+    cz = cz_fox_nie()
+    do, sp, ud, ws, kr = cz["dojezdza"], cz["spada"], cz["uderza"], cz["wstaje"], cz["krawat"]
+    gora = A.puls(t, sp - 0.10, 0.10, 0.02, 0.16)  # szarpnięcie w górę do pieczątki
+    X0 = 622
+    x = A.tor(t, (0.0, 96), (do, X0), przestrzal=0.03) if t < do + 0.3 else X0
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 590), (do, 672)), 418 - 74 * gora), ruch_="stoi", pf=P_LALKI, seed=36, drift=0.4, mnoznik=1.24 + 0.10 * A.gladko(A.okno(t, ud, ws)), wejscie=(-50, 0, 0.3), wstrzas=[(ud, 12)])
+    najazd(st, t, ws + 0.16, (690, 474), P_LALKI, m=1.72, dl=0.3)
+    u = uk(st, t)
+    scena_a(st, t, zaslony=(-60, 300, 1010, 1330))
+    swieci(st, 640, 250, 1200, P_SC + 0.035, alpha=0.24, barwa=(0.92, 0.98, 1.0), sy=0.7)
+    drg = math.exp(-5 * max(0, t - ud)) * math.sin(max(0, t - ud) * 38) if t > ud else 0.0
+    PX = 858
+    klad(st, "fotel prezesa", _fotel_f(), PX + 14, 640, P_LALKI - 0.006, w=256, rodzaj="mebel", rzad="lalki", blur=0)
+    # szklanki na całym stole podskakują
+    for i, sx_ in enumerate((60, 190, 322, 430, 1004, 1110, 1230)):
+        hop = 34 * math.sin(math.pi * A.okno(t, ud + 0.02 * i, ud + 0.02 * i + 0.26)) + 9 * math.sin(math.pi * A.okno(t, ud + 0.02 * i + 0.26, ud + 0.02 * i + 0.42))
+        klad(st, f"szklanka {i}", _szklanka(), sx_, 540 + 8 * (i % 2) - hop, P_BLAT + 0.0002, w=34, rot=9 * drg * (1 if i % 2 else -1), cien=(3, 5, 5, 0.35))
+    # okładka z cyfrą
+    OY_ = 584
+    odb = t >= ud
+    klad(st, "okładka na stole", _okladka_st(), x, OY_, P_BLAT + 0.0006, w=246, sy=0.98, rot=1.5 * (t < do), cien=(5, 7, 7, 0.4))
+    klad(st, "cyfra IV", cyfra_rz("IV"), x + 2, OY_ - 20, P_BLAT + 0.0008, w=106, sy=0.62, rot=-3, cien=(3, 4, 4, 0.4))
+    if t < do:
+        for i in range(4):  # smugi za sunącą okładką
+            st.line([(x - 150 - 26 * i, OY_ - 20 - 18 * i), (x - 230 - 40 * i, OY_ - 20 - 18 * i)], P_BLAT + 0.0009, width=2.4, color=(246, 232, 204), alpha=0.7)
+    if odb:
+        klad(st, "odcisk REJECTED", odcisk(w=300, seed=9, tlo=True), x + 46, OY_ - 24, P_BLAT + 0.0010, w=330, sy=0.66, anchor=(0.5, 0.5), rot=-4, cien=None)
+        if t > ws + 0.34:
+            u.napis("odcisk REJECTED", (0.06, 0.14, 0.94, 0.86), "REJECTED", oprocz=("prezes",))
+    # prezes: patrzy na okładkę, na pieczątkę przed nosem, na krawat
+    od = A.gladko(A.okno(t, sp, ud + 0.05))
+    za = A.gladko(A.okno(t, ws, ws + 0.3))
+    ku = A.gladko(A.okno(t, kr, kr + 0.3))
+    H_ = 404
+
+    def przod(s):
+        a = (PX - 92, 566)
+        g = s["punkt"](236, 300)
+        c = (a[0] + (g[0] - a[0]) * od, a[1] + (g[1] - a[1]) * od)
+        k = (KRX - 34, 486)
+        return c[0] + (k[0] - c[0]) * ku, c[1] + (k[1] - c[1]) * ku
+    KRX = 774
+    R = u.lalka("prezes", "prezes", PX + 24 * od * (1 - za), H_, y=y_siedzi("prezes", H_, 602) - 14 * math.sin(math.pi * A.okno(t, ud, ud + 0.24)), flip=-1.0, siedzi=True, rece=RECE + 0.0016, lean=12 - 19 * od * (1 - za), przod=blisko(przod), tyl=blisko((PX + 40, 566), "tyl"),
+                mina=[(0, "neutral"), (sp, "strach"), (ws, "zdziwienie"), (kr + 0.05, "zlosc")], wejscie=False, kiwa=8 * (1 - od) - 9 * od * (1 - za) + 13 * za + 4 * math.sin(t * 3))
+    # krawat leży szpicem na stole, więc pieczątka przybija i jego
+    nx, ny = R["punkt"](158, 196)
+    hx, hy = R["przod"]["dlon"]
+    ex, ey = 768 + (hx - 30 - 768) * ku, 580 + (hy + 16 - 580) * ku
+    dl_ = max(math.hypot(ex - nx, ey - ny), 158 * min(1.0, ku * 3))
+    klad(st, "krawat", _krawat_l(slad=odb), nx, ny, P_LALKI + 0.0014 if not odb else P_LALKI + 0.0021, h=dl_ + 6, anchor=(0.5, 0.02), rot=math.degrees(math.atan2(ey - ny, ex - nx)) - 90, cien=(3, 5, 5, 0.4), z=0.02)
+    # wielka pieczątka na sznurze
+    if sp - 0.12 < t < ws + 0.7:
+        dol = OY_ + 4
+        if t < ud:
+            y = -170 + (dol + 170) * A.okno(t, sp - 0.12, ud) ** 1.8
+        elif t < ws:
+            y = dol - 5 * abs(drg)
+        else:
+            y = dol - 900 * A.okno(t, ws, ws + 0.62) ** 1.7
+        PXx = x + 12
+        klad(st, "wielka pieczątka", _wielka_pieczec(), PXx, y, P_LALKI + 0.0060, w=316, rot=0.8 * drg + 2.0 * math.sin((t - ws) * 9) * (t > ws), cien=(12, 16, 16, 0.45))
+        st.line([(PXx, y - 316 * 560 / 360 + 14), (PXx + 4, -420)], P_LALKI + 0.0059, width=6.0, color=(206, 178, 128), alpha=1.0)
+    kurz(st, t, ud, x + 30, OY_ - 4, P_LALKI + 0.0068, sila=1.6, ile=12, seed=8)
+    kreski(st, t, ud, x + 30, OY_ - 40, P_LALKI + 0.0070, r=196, ile=14, trwa=0.2)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(0.99, 1.0, 1.03), dim=1.10)
+

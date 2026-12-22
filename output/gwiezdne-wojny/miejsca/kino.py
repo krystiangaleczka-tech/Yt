@@ -1,0 +1,344 @@
+"""Ulica przed kinem (`kino`): szyld z żarówek w zbliżeniu (`kina32`) i cała ulica zza okna baru (`premiera_kolejka`); wariant B — 1999."""
+from wspolne import *  # noqa: F401,F403
+from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
+
+TURKUS, POMAR, GRANAT, ZAR = (31, 143, 147), (239, 138, 52), (35, 42, 77), (255, 217, 138)
+
+
+# ------------------------------------------------------------------------------------------------ szyld z żarówkami
+SZ_W, SZ_H = 900, 420  # arkusz szyldu
+
+
+@KL.klocek
+def _szyld_k(slad=True, w=SZ_W, h=SZ_H, seed=1701):
+    """Daszek kina: pomarańczowa rama na żarówki, podświetlony panel z szynami, czarne litery; po numerze został jaśniejszy prostokąt."""
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), POMAR, dict(edge=3)), (KL.R(44, 44, w - 44, h - 44), GRANAT, GL2), (KL.R(54, 54, w - 54, h - 54), (250, 238, 206), dict(kind="gladki", contrast=0.5, edge=1))], seed)
+
+    def rys(d):
+        for y in (68, 206, 222, 352):
+            d.line([(58, y), (w - 58, y)], fill=(178, 160, 126, 255), width=4)
+        d.text((w / 2, 137), "STAR WARS", font=KL.font(118, 900), fill=(34, 32, 40, 255), anchor="mm")
+        if slad:
+            d.rectangle([w / 2 - 128, 232, w / 2 + 128, 344], fill=(255, 250, 236, 255), outline=(206, 188, 150, 255), width=3)
+            for x, y in ((-116, 244), (116, 244), (-116, 332), (116, 332)):
+                d.ellipse([w / 2 + x - 5, y - 5, w / 2 + x + 5, y + 5], fill=(120, 108, 92, 255))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _zarowka(swieci_=True, d_=40):
+    im = Image.new("RGBA", (d_, d_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = d_ / 2
+    if swieci_:
+        for i in range(8, 0, -1):
+            d.ellipse([c - 9 - i, c - 9 - i, c + 9 + i, c + 9 + i], fill=ZAR + (int(20 + 12 * (8 - i)),))
+        d.ellipse([c - 10, c - 10, c + 10, c + 10], fill=(255, 244, 206, 255))
+    else:
+        d.ellipse([c - 10, c - 10, c + 10, c + 10], fill=(126, 88, 56, 255), outline=(86, 58, 40, 255), width=2)
+        d.ellipse([c - 5, c - 6, c, c - 1], fill=(170, 130, 94, 255))
+    return im
+
+
+def _obwod(n_x=22, n_y=9, w=SZ_W, h=SZ_H):
+    """Środki żarówek na ramie szyldu, po kolei dookoła."""
+    a = [(24 + (w - 48) * i / n_x, 24) for i in range(n_x)] + [(w - 24, 24 + (h - 48) * i / n_y) for i in range(n_y)]
+    return a + [(w - x, h - y) for x, y in a]
+
+
+CYFRY_7 = {"3": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"), "2": ("01110", "10001", "00001", "00110", "01000", "10000", "11111")}
+
+
+def szyld_kina(st, t, x, y, p, w, gasnie=None, zapala=None, slad=True, co=1, biegna=True):
+    """Szyld ze środkiem górnego brzegu w (x, y); żarówki biegną, od `gasnie` gasną kaskadą, od `zapala` świeci samo 32."""
+    k = w / SZ_W
+    u = uk(st, t)
+    with u.obiekt("szyld kina", "dekoracja", p=p):
+        st.put(KL.spr(f"szyld kina {slad}", _szyld_k(slad), rim=0, crop=False, pad=0), x, y, p, w=w, anchor=(0.5, 0.0), shadow=(10, 14, 16, 0.45), blur=0)
+        ob = _obwod()[::co]
+        for i, (bx, by) in enumerate(ob):
+            on = (i - int(t * 11)) % 3 != 0 if biegna else True
+            if gasnie is not None and t > gasnie + 0.32 * i / len(ob):
+                on = False
+            st.put(KL.spr(f"żarówka {on}", _zarowka(on), rim=0, crop=False, pad=0), x + (bx - SZ_W / 2) * k, y + by * k, p + 0.0002, w=40 * k * (1.25 if co > 1 else 1.0), anchor=(0.5, 0.5), shadow=None, blur=0)
+        if zapala is not None and t > gasnie:
+            sciemn = A.gladko(A.okno(t, gasnie, gasnie + 0.3))
+            st.put(KL.spr("cień szyldu", _cien_sz(), rim=0, crop=False, pad=0), x, y, p + 0.0001, w=w, anchor=(0.5, 0.0), alpha=0.72 * sciemn, shadow=None, blur=0)
+            for j, c in enumerate("32"):
+                for r_, wiersz in enumerate(CYFRY_7[c]):
+                    for q, bit in enumerate(wiersz):
+                        on = bit == "1" and t > zapala + 0.012 * (r_ * 2 + q + 5 * j)
+                        if bit == "1":
+                            st.put(KL.spr(f"żarówka {on}", _zarowka(on), rim=0, crop=False, pad=0), x + (-86 + 104 * j + q * 17) * k, y + (238 + 16.5 * r_) * k, p + 0.0003, w=25 * k, anchor=(0.5, 0.5), shadow=None, blur=0)
+
+
+@KL.klocek
+def _cien_sz(w=SZ_W, h=SZ_H):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle([44, 44, w - 44, h - 44], fill=(26, 28, 56, 255))
+    return im
+
+
+# ------------------------------------------------------------------------------------------------ szyld z bliska (kina32)
+@KL.klocek
+def _sciana_k(w=2300, h=1000, seed=1705):
+    """Turkusowa fasada kina: pionowe żebra art déco, gzyms, wieczorne niebo z boków."""
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), GRANAT, TLO), (KL.R(560, 60, w - 560, h), TURKUS, dict(TLO, edge=3))] + [(KL.R(x, 60, x + 22, h), KL.sh(TURKUS, 1.22 if (x // 74) % 2 else 0.82), GL2) for x in range(596, w - 580, 74)] + [(KL.R(540, 40, w - 540, 74), POMAR, GL2)], seed)
+    return im
+
+
+@KL.klocek
+def _drabina(w=150, h=560, seed=1707):
+    k = (196, 160, 108)
+    return KL.sklej(w, h, [(KL.R(22, y, w - 22, y + 13), KL.sh(k, 0.9), GL) for y in range(34, h - 20, 62)] + [(KL.P([(26, 3), (42, 3), (22, h - 3), (4, h - 3)]), k, GL2), (KL.P([(w - 42, 3), (w - 26, 3), (w - 4, h - 3), (w - 22, h - 3)]), k, GL2)], seed)
+
+
+@KL.klocek
+def _dmuch(w=120, h=50):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, (y, dl) in enumerate(((10, 0.75), (24, 1.0), (38, 0.7))):
+        d.line([(w - 8, y), (w - 8 - (w - 20) * dl, y + (i - 1) * 6)], fill=(255, 252, 240, 235), width=5)
+        d.arc([w - 8 - (w - 20) * dl - 2, y + (i - 1) * 6 - 12, w - 8 - (w - 20) * dl + 12, y + (i - 1) * 6 + 1], 90, 300, fill=(255, 252, 240, 235), width=4)
+    return im
+
+
+def cz_kina32():
+    no, th = sl("kina32", "no"), sl("kina32", "thirty")
+    return dict(zawieszka=0.10, dmucha=no - 0.02, przeciera=no + 0.62, gasnie=th - 0.10, zapala=th + 0.18)
+
+
+def s_kina32(st, w, t, T):
+    """Żarówki biegną dookoła szyldu, a w środku pusty prostokąt; bileter dmucha i przeciera; żarówki gasną i zostaje małe 32."""
+    cz = cz_kina32()
+    dm, pr, ga, za = cz["dmucha"], cz["przeciera"], cz["gasnie"], cz["zapala"]
+    j = A.gladko(A.okno(t, 0.0, dm - 0.2))
+    kadr(st, t, T, "PO", na=(604 + 56 * j, 318 + 44 * j), ruch_="stoi", pf=P_LALKI, seed=37, drift=0.4, mnoznik=1.44 - 0.16 * j + 0.08 * A.gladko(A.okno(t, dm, ga)), wejscie=(-60, 0, 0.35))
+    najazd(st, t, za - 0.10, (640, 352), P_LALKI, m=1.52, dl=0.3)
+    u = uk(st, t)
+    tlo(st, _sciana_k(), y0=-300, p=P_SC)
+    SX, SY, SW = 640, 150, 780
+    k = SW / SZ_W
+    P_S = P_LALKI - 0.010
+    szyld_kina(st, t, SX, SY, P_S, SW, gasnie=ga, zapala=za)
+    sw = 1 - 0.85 * A.okno(t, ga, ga + 0.35)
+    swieci(st, SX, SY + 180, 1150, P_S + 0.0006, alpha=0.20 * sw + 0.02 * math.sin(t * 23) * sw, barwa=(1.0, 0.86, 0.56), sy=0.6)
+    if t < dm + 0.8:
+        u.napis("szyld kina", (0.10, 0.17, 0.90, 0.47), "STAR WARS", oprocz=("bileter",)) if t > 1.6 else None
+    if t > za + 0.45:
+        u.napis("szyld kina", (0.37, 0.55, 0.63, 0.83), "32", oprocz=("bileter",))
+        swieci(st, SX, SY + 292 * k, 330, P_S + 0.0008, alpha=0.34, barwa=(1.0, 0.86, 0.56))
+    podpis(st, t, "MAY 25, 1977", 402, 404, t0=cz["zawieszka"], trwanie=T)
+    # bileter na drabinie: dmucha na puste miejsce, przeciera rękawem, patrzy na 32
+    BX = 902
+    klad(st, "drabina", _drabina(), BX + 6, 905, P_LALKI - 0.003, w=158, rodzaj="mebel", rzad="lalki", rot=-1.2)
+    na = A.puls(t, dm - 0.42, 0.36, 0.02, 0.16)  # nabiera powietrza
+    dmu = A.puls(t, dm, 0.08, 0.34, 0.2)
+    wyc = A.okno(t, pr - 0.18, pr) * (1 - A.gladko(A.okno(t, ga - 0.1, ga + 0.25)))
+    sx = SX + 40 + 74 * math.cos((t - pr) * 7.5) if t > pr else SX + 114
+    cy = SY + 288 * k
+
+    def przod(s):
+        g = (BX - 60, 502)
+        q = (max(s["bark_przod"][0] - 180, sx), cy + 10 * math.sin((t - pr) * 15)) if "bark_przod" in s else (sx, cy)
+        return g[0] + (q[0] - g[0]) * wyc, g[1] + (q[1] - g[1]) * wyc
+    chw = A.gladko(A.okno(t, za - 0.05, za + 0.25))
+    B = u.lalka("bileter", "bileter", BX - 34 * dmu - 40 * wyc + 10 * chw, 400, y=736, flip=-1.0, lean=-5 * na + 12 * dmu + 9 * wyc - 6 * chw, przod=blisko(przod), tyl=blisko((BX + 52, 544), "tyl"), mina=[(0, "neutral"), (dm - 0.4, "zdziwienie"), (pr, "radosc"), (ga, "strach"), (za + 0.2, "zdziwienie")], wejscie=False, kiwa=-6 * na + 8 * dmu + 4 * wyc + 5 * chw + 3 * math.sin(t * 2.4) * (t < dm - 0.4))
+    if t > pr - 0.2 and wyc > 0.05:
+        hx, hy = B["przod"]["dlon"]
+        for i in range(3):
+            kurz(st, t, pr + 0.42 * i, hx, hy, P_LALKI + 0.004, sila=0.5, ile=4, seed=21 + i)
+    if dmu > 0.02:
+        ux, uy = B["punkt_g"](196, 146)
+        klad(st, "dmuchnięcie", _dmuch(), ux - 8, uy + 4, P_LALKI + 0.003, w=120 * (0.5 + 0.5 * dmu), anchor=(1.0, 0.5), rot=-24, alpha=min(1.0, dmu * 1.4), cien=None)
+        for i in range(9):  # kurz z pustego miejsca
+            q = A.okno(t, dm + 0.03 * i, dm + 0.5 + 0.03 * i)
+            if 0 < q < 1:
+                klad(st, f"pyłek {i}", _pylek(), SX + 90 - 170 * q - 14 * i, cy - 34 + 9 * i - 60 * q * (i % 3 - 0.6), P_LALKI + 0.0025, w=13 + 7 * (i % 3), anchor=(0.5, 0.5), alpha=0.9 * (1 - q), cien=None)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.02 - 0.08 * (1 - sw), 0.98, 0.98 + 0.12 * (1 - sw)), dim=1.06 - 0.16 * (1 - sw))
+
+
+@KL.klocek
+def _pylek(d_=24):
+    im = Image.new("RGBA", (d_, d_), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse([2, 3, d_ - 3, d_ - 5], fill=(196, 180, 150, 235))
+    return im
+
+
+# ------------------------------------------------------------------------------------------------ cała ulica zza okna baru (premiera_kolejka)
+UL_Y = 486  # chodnik: stopy kolejki
+KL_X0, KL_X1 = 330, 950  # rogi kina
+
+
+@KL.klocek
+def _niebo_k(w=2300, h=1000, seed=1711):
+    """Upalny wieczór: pasy granatu i pomarańczu, sąsiednie domy w głębi bocznych ulic."""
+    r = np.random.default_rng(seed)
+    par = []
+    for x0 in (470, 652, 1466, 1648, 1830):
+        hh = int(r.uniform(300, 420))
+        k = [(96, 74, 92), (112, 86, 84), (80, 72, 104)][x0 % 3]
+        par.append((KL.R(x0, 786 - hh, x0 + 190, 1000), k, GL2))
+        par += [(KL.R(x0 + 24 + 52 * i, 812 - hh + 62 * j, x0 + 52 + 52 * i, 848 - hh + 62 * j), (250, 206, 122) if r.random() < 0.6 else KL.sh(k, 0.7), GL) for i in range(3) for j in range(int(hh / 62) - 1)]
+    im = KL.niebo(w, h, "zmierzch", gwiazdy=False).copy()
+    im.alpha_composite(KL.sklej(w, h, par, seed))
+    return im
+
+
+@KL.klocek
+def _kino_f(w=640, h=440, seed=1713):
+    """Fasada kina od rogu do rogu: turkus, żebra, gabloty z pustymi plakatami, wejście pod daszkiem."""
+    par = [(KL.R(4, 34, w - 4, h), TURKUS, dict(edge=3)), (KL.R(0, 14, w, 42), POMAR, GL2)] + [(KL.R(x, 44, x + 12, h - 130), KL.sh(TURKUS, 1.22 if (x // 46) % 2 else 0.82), GL) for x in range(22, w - 20, 46)]
+    par += [(KL.R(4, h - 134, w - 4, h), KL.sh(TURKUS, 0.72), GL2)]
+    for x in (40, 128, w - 206, w - 118):
+        par += [(KL.R(x, h - 112, x + 74, h - 20), (240, 206, 120), GL2), (KL.R(x + 7, h - 105, x + 67, h - 27), [(150, 70, 74), (72, 96, 130), (196, 140, 66), (92, 120, 88)][x % 4], GL)]
+    for x in (w / 2 - 104, w / 2 - 50, w / 2 + 4, w / 2 + 58):
+        par += [(KL.R(x, h - 118, x + 46, h - 2), (250, 214, 134), GL2), (KL.R(x + 6, h - 110, x + 40, h - 10), (255, 236, 180), GL)]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _bar(w=2300, h=1000, seed=1715):
+    """Bar od środka: boazeria, wielkie okno wycięte, parapet, neonowa rurka dookoła szyby."""
+    k = (150, 62, 54)
+    x0, y0, x1, y1 = BO
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), k, TLO), (KL.R(0, y1 + 300 + 40, w, h), KL.sh((104, 66, 46), 1.0), dict(TLO, edge=2))] + [(KL.R(x, y1 + 300 + 56, x + 92, h), KL.sh((104, 66, 46), 1.18), GL) for x in range(10, w, 110)]
+                  + [(KL.R(x0 + 510 - 24, y0 + 300 - 24, x1 + 510 + 24, y1 + 300 + 24), (232, 214, 176), GL2), (KL.R(x0 + 510 - 40, y1 + 300 + 14, x1 + 510 + 40, y1 + 300 + 40), (206, 178, 130), GL2)], seed)
+    return KL.wytnij(im, [(x0 + 510, y0 + 300, x1 + 510, y1 + 300)])
+
+
+BO = (140, 96, 1090, 540)  # okno baru
+
+
+@KL.klocek
+def _szyba(w=950, h=444):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for x, sz in ((90, 60), (190, 22), (620, 80)):
+        d.polygon([(x + 150, 0), (x + 150 + sz, 0), (x + sz - 40, h), (x - 40, h)], fill=(255, 255, 255, 26))
+    return im
+
+
+@KL.klocek
+def _stolik(w=300, h=190, seed=1717):
+    """Stolik barowy: chromowany brzeg, noga, na blacie nic (rzeczy osobno)."""
+    m = (196, 200, 204)
+    return KL.sklej(w, h, [(KL.R(w / 2 - 12, 26, w / 2 + 12, h - 14), KL.sh(m, 0.8), GL2), (KL.E(w / 2, h - 11, 74, 9), KL.sh(m, 0.7), GL2), (KL.R(3, 3, w - 3, 24), (236, 226, 204), dict(edge=2)), (KL.R(3, 18, w - 3, 30), m, GL)], seed)
+
+
+@KL.klocek
+def _burger(kes=0, w=92, h=72, seed=1719):
+    b = (214, 150, 74)
+    im = KL.sklej(w, h, [(KL.M(KL.E(w / 2, 32, w / 2 - 4, 27), KL.R(0, 32, w, 34)), b, dict(edge=2, shade=0.2)), (KL.R(4, 33, w - 4, 42), (96, 156, 70), GL), (KL.R(7, 40, w - 7, 53), (96, 52, 38), GL), (KL.R(6, 51, w - 6, 66), KL.sh(b, 0.94), GL2)], seed)
+    d = ImageDraw.Draw(im)
+    for x, y in ((30, 16), (46, 12), (60, 18), (40, 24)):
+        d.ellipse([x, y, x + 6, y + 4], fill=(252, 236, 196, 255))
+    for i in range(kes):
+        for y in (14, 32, 50):
+            d.ellipse([w - 20 - 16 * i, y - 12, w + 12 - 16 * i, y + 13], fill=(0, 0, 0, 0))
+    return im
+
+
+@KL.klocek
+def _butelki(w=120, h=80, seed=1721):
+    """Ketchup, musztarda i serwetnik."""
+    return KL.sklej(w, h, [(KL.P([(14, 26), (34, 26), (38, h - 3), (10, h - 3)]), (190, 44, 40), GL2), (KL.P([(20, 6), (28, 6), (32, 27), (16, 27)]), (236, 230, 214), GL), (KL.P([(46, 32), (64, 32), (68, h - 3), (42, h - 3)]), (232, 176, 48), GL2), (KL.P([(52, 14), (58, 14), (62, 33), (48, 33)]), (236, 230, 214), GL), (KL.R(76, 40, 116, h - 3), (176, 182, 188), GL2), (KL.R(82, 28, 110, 44), (250, 248, 240), GL)], seed)
+
+
+KOLEJKA = ("widz1", "widz2", "widz3", "widz4", "widz5")
+
+
+def cz_premiera_kolejka():
+    bl, fo = sl("premiera_kolejka", "block"), sl("premiera_kolejka", "forgotten")
+    kk = koniec_kw("premiera_kolejka")
+    return dict(wychodzi=bl - 0.05, odjazd=fo - 0.62, bar=fo - 0.02, wchodzi=kk - 1.25, bierze=kk - 0.22, oglada=kk + 0.12)
+
+
+def s_premiera_kolejka(st, w, t, T):
+    """Kolejka znika za jednym rogiem kina i wychodzi zza drugiego; odjazd: patrzymy z baru, gdzie Lucas je hamburgera tyłem do okna."""
+    cz = cz_premiera_kolejka()
+    wy, od, br, og = cz["wychodzi"], cz["odjazd"], cz["bierze"], cz["oglada"]
+    o = A.ruch(A.okno(t, od, od + 0.75), 0.0, 0.02)
+    lewo = A.gladko(A.okno(t, wy - 0.25, wy + 0.35))
+    cx, cy, m = 720 - 150 * lewo, 340 + 26 * lewo, 1.84 - 0.24 * lewo
+    kadr(st, t, T, "PO", na=(cx + (640 - cx) * o, cy + (400 - cy) * o), ruch_="stoi", pf=P_LALKI, seed=38, drift=0.4, mnoznik=m + (1.13 - m) * o, wejscie=(0, -40, 0.35))
+    u = uk(st, t)
+    tlo(st, _niebo_k(), y0=-300, p=0.60)
+    with u.obiekt("ulica", "dekoracja", p=0.62):
+        st.put(KL.spr("ulica", _ulica_k(), rim=0, crop=False, pad=0), CX, UL_Y - 30, 0.62, w=2300, anchor=(0.5, 0.0), shadow=None)
+    PF = 0.660
+    # kolejka: za rogiem idzie za fasadą, więc ludzie za rogami są na planie dalszym niż kino
+    kr = 52.0
+    glowa = 706.0
+    ludzie = []
+    for i in range(6):  # stoją od drzwi w prawo, do rogu
+        ludzie.append((glowa + kr * i, "stoi", i))
+    for i in range(3):  # spóźnieni biegną na koniec i znikają za rogiem
+        x = 470 + 150 * i + 330 * t - 60 * i
+        if x < KL_X1 + 150:
+            ludzie.append((x, "biegnie", 6 + i))
+    for i in range(5):  # koniec kolejki wychodzi zza lewego rogu i staje za jej początkiem
+        x = min(KL_X0 - 60 - kr * i + 300 * max(0, t - wy + 0.18), 642 - kr * i)
+        if t > wy - 0.2:
+            ludzie.append((x, "biegnie" if x < 642 - kr * i - 1 else "stoi", 10 + i))
+    klad(st, "kino", _kino_f(), (KL_X0 + KL_X1) / 2, UL_Y - 6, PF, w=KL_X1 - KL_X0, rodzaj="dekoracja", cien=(10, 8, 14, 0.4))
+    szyld_kina(st, t, 640, 146, PF + 0.004, 330, co=2)
+    swieci(st, 640, 210, 620, PF + 0.005, alpha=0.24 + 0.03 * math.sin(t * 21), barwa=(1.0, 0.86, 0.56), sy=0.7)
+    if od - 1.4 < t < od:
+        u.napis("szyld kina", (0.10, 0.17, 0.90, 0.47), "STAR WARS")
+    for x, stan, i in sorted(ludzie, key=lambda q: q[2]):
+        za_rogiem = x > KL_X1 + 8 or x < KL_X0 - 8
+        bieg = stan == "biegnie"
+        hh = 122 + (i * 37) % 13
+        u.lalka(f"widz {i + 1}", KOLEJKA[(i * 2 + i // 5) % 5], x, hh, y=UL_Y + 8 + (i * 5) % 7 if not za_rogiem else UL_Y - 2, flip=1.0 if not (stan == "stoi" and i < 6) else -1.0, hop=(5 if bieg else 1.2 * (1 + math.sin(t * 5 + i))), lean=9 * bieg, rzad="podloga" if za_rogiem else "przy_scianie", przod=12 + 26 * bieg * math.sin(t * 16 + i), tyl=10 - 26 * bieg * math.sin(t * 16 + i),
+                mina=[(0, "radosc" if i % 3 else "neutral"), (wy + 0.4, "zdziwienie" if i < 2 else "radosc")], wejscie=False, kiwa=5 * math.sin(t * 2.3 + i * 1.7), twarz_zakryta=True)
+    # wnętrze baru: okno, stolik, Lucas plecami do ulicy
+    PW = P_LALKI - 0.022
+    with u.obiekt("ściana baru", "dekoracja", p=PW):
+        st.put(KL.spr("ściana baru", _bar(), rim=0, crop=False, pad=0), CX, -300, PW, w=2300, anchor=(0.5, 0.0), shadow=None, blur=0)
+        st.put(KL.spr("szyba", _szyba(), rim=0, crop=False, pad=0), (BO[0] + BO[2]) / 2, BO[1], PW - 0.0005, w=BO[2] - BO[0], anchor=(0.5, 0.0), shadow=None, blur=0)
+    lampa(st, t, 960, KL.lampa("klosz", (196, 70, 52)), h=110, seed=5, w_swiatla=420, alpha=0.22) if t > od else None
+    DY = 340 * (1 - o)  # wnętrze baru wjeżdża od dołu razem z odjazdem kamery
+    LX, H_ = 912, 372
+    SIED = 616 + DY
+    kz = A.ruch(A.okno(t, br, br + 0.42), 0.04, 0.0)
+    KRX = LX - 20 - 330 * kz
+    if t > od - 0.05:
+        klad(st, "krzesło", krzeslo_giete(h=204), KRX, 712 + DY - 40 * A.puls(t, br, 0.14, 0.2, 0.4), P_LALKI - 0.0016, h=204, rodzaj="mebel", rot=-12 * A.okno(t, br, br + 0.15))
+    # gość, który bierze krzesło (usiądzie na nim w kolejce)
+    wch = cz["wchodzi"]
+    if t > wch - 0.05:
+        g = A.chod(t, (wch, -10), (br - 0.12, LX - 156), (br + 0.10, LX - 156), (br + 1.0, 150))
+        s = u.lalka("gość z baru", "barman", g["x"], 380, y=STOPY + 2, flip=1.0 if t < br + 0.10 else -1.0, hop=g["hop"], lean=g["lean"] + 6 * A.puls(t, br - 0.12, 0.12, 0.06, 0.2), przod=blisko((KRX - 40, 570)) if t < br + 0.10 else 14, tyl=14 if t < br + 0.10 else blisko((KRX - 38, 570), "tyl"), mina=[(0, "radosc")], wejscie=False, kiwa=4)
+    bez = A.okno(t, br + 0.1, br + 0.3)
+    dr = 2.2 * math.sin(t * 34) * bez
+    kes = [cz["bar"] + 0.55, cz["bar"] + 1.45]
+    zje = max(A.puls(t, q, 0.26, 0.12, 0.26) for q in kes)
+    nk = sum(t > q + 0.3 for q in kes)
+    obr = A.gladko(A.okno(t, og, og + 0.16))
+    fl = 1.0 if t < og + 0.06 else -1.0
+    STX = 1072
+    BL = 582 + DY
+    if t > od - 0.05:
+        klad(st, "stolik", _stolik(), STX, 712 + DY, P_LALKI + 0.0002, w=230, sy=0.9, rodzaj="mebel", rzad="lalki")
+        klad(st, "butelki", _butelki(), STX + 58, BL - 5, P_LALKI + 0.0004, w=88)
+
+        def przod(s):
+            a = (LX + 84, BL - 26)
+            b = s["punkt"](204, 172)
+            b = (b[0] + 16, b[1] + 14)
+            return a[0] + (b[0] - a[0]) * zje, a[1] + (b[1] - a[1]) * zje
+        L = u.lalka("Lucas", "lucas77", LX + dr, H_, y=y_siedzi("lucas77", H_, SIED) + 6 * bez, flip=fl, siedzi=True, nogi=STOPY + DY, lean=(3 + 6 * zje) * (1 - obr) - 4 * obr, przod=blisko(przod) if fl > 0 else blisko(lambda s: s["punkt"](214, 300)), tyl=blisko((LX + 74, BL - 10), "tyl") if fl > 0 else 20, rece=RECE + 0.0006, mina=[(0, "radosc"), (br + 0.06, "zdziwienie"), (og, "strach")], wejscie=False, kiwa=7 * zje + 4 * math.sin(t * 11) * (zje < 0.2) * (t > kes[0]) * (t < br))
+        kapelusz_na(st, t, L, stempel_=True)
+        hx, hy = L["przod"]["dlon"]
+        klad(st, "hamburger", _burger(nk), hx + 8 * fl, hy + 4, L["p"] + 0.0030, w=60, anchor=(0.5, 0.5), sx=-fl, rot=-10 * zje, z=0.08, cien=(3, 5, 5, 0.4))
+    kreski(st, t, br + 0.04, LX - 40, 640, P_LALKI + 0.006, r=70, ile=8, trwa=0.18)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.05, 0.99, 0.96), dim=1.06)
+    zaslona(st, t, T, 4)
+
+
+@KL.klocek
+def _ulica_k(w=2300, h=420, seed=1723):
+    return KL.ulica(w, h, chodnik=0.34, asfalt=(74, 66, 84), plyty=(206, 178, 152), kraweznik=(226, 204, 176), linie="pasy")

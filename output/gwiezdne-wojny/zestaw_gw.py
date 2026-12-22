@@ -59,6 +59,7 @@ LALKI = {
     # przyjaciele i współpracownicy
     "coppola": dict(_BIURO, fryzura="bujne", broda=True, okulary=True, wlosy=(26, 22, 24), gora=(120, 74, 44), spod=(238, 226, 200), krawat=None, dol=(70, 50, 42), szer=1.24, ziarno="cop"),
     "kurtz": dict(_BIURO, fryzura="krotkie", broda="bez_wasow", okulary=True, wlosy=(112, 70, 42), gora=(132, 104, 66), spod=(206, 214, 212), krawat=None, dol=(84, 74, 62), oprawki=(70, 50, 36), ziarno="kur"),
+    "kurtz_bez": dict(_BIURO, fryzura="krotkie", broda="bez_wasow", wlosy=(112, 70, 42), gora=(132, 104, 66), spod=(206, 214, 212), krawat=None, dol=(84, 74, 62), oprawki=(70, 50, 36), ziarno="kur"),
     "kurtz_p": dict(_PIZAMA, fryzura="krotkie", broda="bez_wasow", okulary=True, wlosy=(112, 70, 42), oprawki=(70, 50, 36), ziarno="kur"),
     "ladd": dict(_BIURO, fryzura="gladkie", wlosy=(96, 72, 50), gora=(128, 132, 140), spod=(244, 242, 236), krawat=(124, 34, 48), dol=(104, 108, 118), ziarno="lad"),
     "christian": dict(stroj="kurtka", krawat=None, fryzura="do_ramion", wlosy=(92, 62, 40), gora=(84, 104, 66), spod=(222, 208, 180), dol=(70, 82, 106), buty=(60, 46, 36), ziarno="chr"),

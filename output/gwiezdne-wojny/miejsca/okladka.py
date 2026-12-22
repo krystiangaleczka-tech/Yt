@@ -513,3 +513,120 @@ def s_d_trzy(st, w, t, T):
 @KL.klocek
 def _opilek(i=0, seed=253):
     return KL.sklej(14, 14, [(KL.P([(2, 5 + i), (11, 2), (12, 9), (4, 12)]), (138, 34, 62), dict(kind="gladki", cien=0))], seed + i)
+
+
+# =====================================================================================================================
+# WARIANT D — OKŁADKA NA STOLE, PATRZYMY Z BRZEGU STOŁU, 1977 (kurtz_srodek)
+# =====================================================================================================================
+D_X, D_Y0, D_Y1 = 640, 322, 566  # okładka w skrócie: środek, dalszy i bliższy brzeg
+
+
+@KL.klocek
+def _tlo_d(w=2300, h=1000, seed=261):
+    """Ciemna montażownia w tle, nieostra: oliwka i smugi taśm."""
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), (66, 66, 38), TLO)] + [(KL.R(x, 0, x + 26, 300 + (x * 37) % 180), (150, 98, 40), GL) for x in range(60, w, 176)], seed)
+    return im
+
+
+@KL.klocek
+def _stol_d(w=1500, h=420, seed=263):
+    """Blat stołu montażowego w skrócie: dalszy brzeg węższy, z przodu gruba krawędź."""
+    k = (150, 106, 66)
+    im = KL.sklej(w, h, [(KL.P([(170, 4), (w - 170, 4), (w - 6, h - 60), (6, h - 60)]), k, dict(edge=2, contrast=0.8)), (KL.P([(6, h - 62), (w - 6, h - 62), (w - 6, h - 4), (6, h - 4)]), KL.sh(k, 0.74), dict(edge=2))], seed)
+    return KL.warstwa(im, lambda d: [d.line([(w / 2 + (x - w / 2) * 0.78, 8), (x, h - 66)], fill=KL.sh(k, 0.80) + (170,), width=3) for x in range(40, w, 118)])
+
+
+@KL.klocek
+def _okladka_d(w=620, h=300, seed=265):
+    """Czerwona okładka w skrócie: naklejka EPISODE u góry, puste miejsce z resztką kleju pod nią."""
+    im = KL.sklej(w, h, [(KL.P([(66, 8), (w - 66, 8), (w - 3, h - 6), (3, h - 6)]), CZERWIEN_CIEN, GL2), (KL.P([(70, 3), (w - 70, 3), (w - 8, h - 16), (8, h - 16)]), CZERWIEN, dict(edge=3)), (KL.P([(w * 0.33, 30), (w * 0.67, 30), (w * 0.685, 82), (w * 0.315, 82)]), BIEL, GL2)], seed)
+
+    def rys(d):
+        d.line([(92, 16), (w - 92, 16), (w - 38, h - 30), (38, h - 30), (92, 16)], fill=ZLOTO + (255,), width=4)
+        pisz(d, (w / 2, 57), "EPISODE", 42, INKAUST)
+        for x, y in ((0.40, 0.46), (0.60, 0.47), (0.41, 0.74), (0.59, 0.73)):
+            d.ellipse([w * x - 9, h * y - 4, w * x + 9, h * y + 4], fill=(196, 92, 88, 200))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _cyfra_d(txt="III", w=190, h=130, seed=267):
+    """Wycięta z papieru rzymska cyfra na kremowym kartoniku."""
+    im = KL.sklej(w, h, [(KL.P([(8, 6), (w - 10, 3), (w - 4, h - 7), (4, h - 4)]), BIEL, GL2)], seed)
+    pisz(ImageDraw.Draw(im), (w / 2, h * 0.53), txt, 92, (150, 34, 40))
+    return im
+
+
+def cz_kurtz_srodek():
+    th, fo, fi = sl("kurtz_srodek", "three"), sl("kurtz_srodek", "four"), sl("kurtz_srodek", "five")
+    return dict(zjazd=[th + 0.05, fi - 0.22, koniec_kw("kurtz_srodek") + 0.12], klade=[-0.4, fo + 0.10, fi + 0.12])
+
+
+def s_kurtz_srodek(st, w, t, T):
+    """Lucas przyciska do okładki III, Kurtz podaje IV i V; każda po kolei odkleja się i zjeżdża na brzeg stołu."""
+    cz = cz_kurtz_srodek()
+    zj, kl = cz["zjazd"], cz["klade"]
+    klep = max(A.puls(t, q, 0.16, 0.02, 0.12) for q in (0.04, 0.46, 0.88, kl[1] + 0.25, kl[2] + 0.45, kl[2] + 1.1))  # dociska cyfrę dłonią
+    st_ = sum(A.puls(t, q + 0.05, 0.12, 0.10, 0.30) for q in zj)
+    kadr(st, t, T, "PO", na=(640 + 6 * math.sin(t), 422 + 14 * st_), ruch_="stoi", pf=P_LALKI, seed=34, drift=0.4, mnoznik=1.30 + 0.05 * A.gladko(A.okno(t, 0, T - 1)), wejscie=(36, 0, 0.35), wstrzas=[(q + 0.42, 3) for q in zj])
+    u = uk(st, t)
+    tlo(st, _tlo_d(), p=P_SC)
+    lampa(st, t, 640, KL.lampa("klosz", (150, 120, 60)), h=120, seed=11, w_swiatla=700, alpha=0.32)
+    klad(st, "stół", _stol_d(), CX, 726, P_BLAT, w=1360, sy=1.075, rodzaj="mebel", rzad="lalki")
+    klad(st, "okładka", _okladka_d(), D_X, D_Y1, P_BLAT + 0.0003, w=500, cien=(6, 8, 9, 0.45))
+    cx_, cy_ = D_X, 480  # miejsce na cyfrę
+    laduje = ((452, 614), (646, 622), (838, 614))
+    poz = {}
+    for i, txt in enumerate(("III", "IV", "V")):
+        a, b = zj[i], zj[i] + 0.55
+        if t < kl[i] - 0.30 and i > 0:
+            continue
+        if t < kl[i]:  # Kurtz niesie ją nad okładkę
+            q = A.gladko(A.okno(t, kl[i] - 0.30, kl[i]))
+            x, y, r_, p_ = 820 + (cx_ - 820) * q, 408 + (cy_ - 408) * q - 26 * math.sin(math.pi * q), 14 * (1 - q), P_BLAT + 0.0026
+        elif t < a:
+            dr = A.okno(t, a - 0.16, a)
+            x, y, r_, p_ = cx_, cy_ + 5 * dr, (-2, 2, -1)[i] + 3 * dr * math.sin(t * 40), P_BLAT + 0.0007
+        else:
+            q = A.okno(t, a, b) ** 1.7
+            od = 6 * math.exp(-7 * max(0, t - b)) * math.sin(max(0, t - b) * 24) if t > b else 0
+            x, y, r_, p_ = cx_ + (laduje[i][0] - cx_) * q, cy_ + (laduje[i][1] - cy_) * q, (-2, 2, -1)[i] + (-11, 5, 12)[i] * q + od, P_BLAT + 0.0009 + 0.0002 * i
+        poz[i] = (x, y)
+        klad(st, f"cyfra {txt}", _cyfra_d(txt), x, y, p_, w=138 + 12 * A.okno(t, a, b), sy=0.80 + 0.12 * A.okno(t, a, b), anchor=(0.5, 0.5), rot=r_, cien=(4, 6, 6, 0.42))
+        if kl[i] + 0.05 < t < a - 0.1:
+            u.napis(f"cyfra {txt}", (0.10, 0.12, 0.90, 0.88), txt)
+        for j in range(3):  # klej puszcza
+            q = A.okno(t, a - 0.02, a + 0.24)
+            if 0 < q < 1:
+                st.line([(cx_ - 40 + 40 * j, cy_ + 20), (x - 40 + 40 * j, y - 30)], P_BLAT + 0.0008, width=2.0, color=(226, 206, 150), alpha=0.8 * (1 - q))
+    # Lucas z lewej przyciska, Kurtz z prawej podaje
+    wol = lambda i: (t < zj[i])
+    akt = 0 if t < zj[0] + 0.2 else 1 if t < zj[1] + 0.2 else 2
+
+    def lucas(s):
+        g = (cx_ - 122, cy_ - 38)
+        c = (cx_ - 58, cy_ - 30 - 34 * klep)
+        k = max(A.gladko(A.okno(t, kl[i] - 0.05, kl[i] + 0.15)) * (1 - A.gladko(A.okno(t, zj[i] - 0.05, zj[i] + 0.2))) for i in range(3))
+        if t > zj[2]:  # goni ostatnią, za późno
+            k2 = A.puls(t, zj[2] + 0.05, 0.25, 0.25, 0.4)
+            return g[0] + (cx_ - 84 - g[0]) * k2, g[1] + (cy_ + 6 - g[1]) * k2
+        return g[0] + (c[0] - g[0]) * k, g[1] + (c[1] - g[1]) * k
+
+    def kurtz(s):
+        g = (820, 414)
+        for i in (1, 2):
+            if kl[i] - 0.32 < t < kl[i] + 0.35 and i in poz:
+                k = 1 - A.gladko(A.okno(t, kl[i] + 0.02, kl[i] + 0.35))
+                c = (poz[i][0] + 62, poz[i][1] - 14)
+                return g[0] + (c[0] - g[0]) * k, g[1] + (c[1] - g[1]) * k
+        return g[0] + 5 * math.sin(t * 5), g[1] + 4 * math.cos(t * 4)
+    # zapas cyfr w drugiej ręce Kurtza
+    L = u.lalka("Lucas", "lucas77", 398, 410, y=584, flip=1.0, rzad="za_meblem", lean=15 + 3 * st_ - 3 * klep, przod=blisko(lucas), tyl=blisko((484, 420), "tyl"), rece=0.0172, mina=[(0, "radosc"), (zj[0] + 0.1, "zdziwienie"), (zj[1] + 0.1, "zlosc"), (zj[2] + 0.1, "zmeczenie")], wejscie=False, kiwa=4 + 5 * st_ + 5 * klep)
+    kapelusz_na(st, t, L, stempel_=True)
+    K = u.lalka("Gary Kurtz", "kurtz", 868, 410, y=598, flip=-1.0, rzad="za_meblem", lean=13 + 3 * st_, przod=blisko(kurtz), tyl=blisko((806, 424), "tyl"), rece=0.0172, mina=[(0, "neutral"), (kl[1] - 0.2, "radosc"), (zj[1] + 0.1, "zdziwienie"), (zj[2] + 0.1, "zdziwienie")], wejscie=False, kiwa=8 + 5 * st_)
+    for i, txt in ((1, "IV"), (2, "V")):
+        if t < kl[i] - 0.30:
+            klad(st, f"zapas {txt}", _cyfra_d(txt), 826 + 6 * i + 7 * math.sin(t * 7 + 2 * i), 406 + 5 * i, P_BLAT + 0.0024 - 0.0002 * i, w=104, sy=0.8, anchor=(0.5, 0.5), rot=14 - 9 * i + 2 * math.sin(t * 4), cien=(3, 4, 4, 0.4))
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.06, 1.0, 0.90), dim=1.12)
+

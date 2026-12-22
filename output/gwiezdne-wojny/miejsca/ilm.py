@@ -206,3 +206,233 @@ def _drganie(i=0, w=200, h=40):
     for j in range(3):
         d.line([(x, 8 + 11 * j + 4 * math.sin(x * 0.10 + j + i * 2)) for x in range(8 + 14 * j, w - 8 - 18 * j, 4)], fill=(255, 246, 214, 190), width=3)
     return im
+
+
+# =====================================================================================================================
+# WARIANT B — W ŚRODKU: STOŁY W GŁĄB, PUSTE SKRZYNIE, 1976 (ilm_garstka)
+# =====================================================================================================================
+SKLEJKA, CZERN, POMAR, KARTON_B = (196, 154, 99), (38, 38, 43), (224, 111, 44), (236, 232, 223)
+BLAT_B = 520  # wysokość blatu na kozłach
+BRB = (-160, 214, 96, 600)  # jasna brama z lewej
+
+
+@KL.klocek
+def _sciana_b(w=2300, h=1000, seed=931):
+    """Surowa blacha od środka, słupy, regały z wzornikami, zwinięte kable; brama z lewej wycięta."""
+    k = (150, 146, 136)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), k, TLO)], seed)
+    im = KL.warstwa(im, lambda d: [(d.line([(x, 0), (x, h)], fill=KL.sh(k, 0.84) + (190,), width=5), d.line([(x + 7, 0), (x + 7, h)], fill=KL.sh(k, 1.14) + (150,), width=3)) for x in range(10, w, 34)])
+    par = [(KL.R(0, 300, w, 322), KL.sh(RDZA, 0.8), GL2)] + [(KL.R(x, 0, x + 34, h), KL.sh(RDZA, 0.72), GL2) for x in (640, 1240, 1840)]
+    r = np.random.default_rng(seed)
+    for x0 in (760, 1370):
+        for y in (520, 640, 760):
+            par += [(KL.R(x0, y, x0 + 420, y + 12), SKLEJKA, GL2)]
+            x = x0 + 10
+            while x < x0 + 380:
+                b, hh = int(r.uniform(26, 70)), int(r.uniform(30, 88))
+                if r.random() < 0.72:
+                    par.append((KL.R(x, y - hh, x + b, y), [KARTON_B, (170, 130, 86), (92, 112, 128), (206, 150, 84), CZERN][int(r.integers(0, 5))], GL))
+                x += b + int(r.uniform(6, 26))
+    KL._przyklej(im, KL.sklej(w, h, par, seed + 1), 0, 0)
+    x0, y0, x1, y1 = BRB
+    KL._przyklej(im, KL.sklej(w, h, [(KL.R(x0 + 510 - 22, y0 + 300 - 24, x1 + 510 + 22, h), KL.sh(RDZA, 0.62), GL2)], seed + 2), 0, 0)
+    return KL.wytnij(im, [(x0 + 510, y0 + 300, x1 + 510, h)])
+
+
+@KL.klocek
+def _parking_b(w=420, h=460, seed=933):
+    """Biały upał za bramą."""
+    return KL.sklej(w, h, [(KL.R(0, 0, w, h), (250, 236, 200), TLO), (KL.P([(0, 210), (170, 176), (w, 204), (w, 260), (0, 260)]), (222, 200, 156), GL), (KL.R(0, 256, w, h), (178, 164, 146), GL)], seed)
+
+
+@KL.klocek
+def _koziol(w=620, h=200, seed=935):
+    """Blat ze sklejki na dwóch kozłach."""
+    par = []
+    for x in (90, w - 90):
+        par += [(KL.L([(x - 6, 24), (x - 44, h - 3)], 13), KL.sh(SKLEJKA, 0.8), GL), (KL.L([(x + 6, 24), (x + 44, h - 3)], 13), KL.sh(SKLEJKA, 0.92), GL), (KL.R(x - 34, h * 0.62, x + 34, h * 0.62 + 10), KL.sh(SKLEJKA, 0.76), GL)]
+    im = KL.sklej(w, h, par + [(KL.R(2, 2, w - 2, 28), SKLEJKA, dict(edge=2))], seed)
+    return KL.warstwa(im, lambda d: [d.line([(6, 10 + 6 * i), (w - 6, 9 + 6 * i)], fill=KL.sh(SKLEJKA, 0.82) + (190,), width=2) for i in range(3)])
+
+
+@KL.klocek
+def _liczarka(w=130, h=100, seed=937, wcisk=0):
+    """Biurowa maszyna licząca: klawisze, korba, wyjście taśmy z lewej."""
+    k = (96, 118, 108)
+    y0 = 6 * wcisk
+    par = [(KL.L([(w - 14, 40), (w - 4, 14 + 26 * wcisk)], 7), (60, 58, 62), GL), (KL.E(w - 5, 14 + 26 * wcisk, 7, 7), POMAR, GL), (KL.P([(8, 40), (34, 14), (w - 20, 14), (w - 14, h - 4), (6, h - 4)]), k, dict(edge=2, shade=0.2)), (KL.R(2, 20, 34, 40), KL.sh(k, 0.7), GL2)]
+    par += [(KL.R(44 + 17 * i, 36 + 17 * j + (y0 if (i + j) % 2 else 0), 56 + 17 * i, 47 + 17 * j + (y0 if (i + j) % 2 else 0)), KARTON_B if i < 3 else POMAR, GL) for i in range(4) for j in range(3)]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _cyfra_r(ch="0", w=56, h=54, seed=939):
+    """Jedno pole rachunku z cyfrą (ogniwo wstęgi)."""
+    im = Image.new("RGBA", (w, h), (248, 243, 228, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w, 3], fill=(206, 196, 172, 255))
+    d.rectangle([0, h - 4, w, h], fill=(206, 196, 172, 255))
+    pisz(d, (w / 2, h * 0.52), ch, 40, (60, 44, 48))
+    return im
+
+
+@KL.klocek
+def _rolka(d_=74, seed=941):
+    im = KL.sklej(d_, d_, [(KL.E(d_ / 2, d_ / 2, d_ / 2 - 2, d_ / 2 - 2), (246, 240, 224), dict(edge=2))], seed)
+    return KL.warstwa(im, lambda d: [d.arc([d_ / 2 - r, d_ / 2 - r, d_ / 2 + r, d_ / 2 + r], 20 * r, 20 * r + 300, fill=(170, 158, 132, 255), width=2) for r in range(8, d_ // 2 - 4, 6)])
+
+
+@KL.klocek
+def _wentylator(h=250, seed=943):
+    """Wentylator na stojaku: podstawa, drążek, tylna siatka."""
+    w = int(h * 0.62)
+    c = w / 2
+    par = [(KL.R(c - 6, h * 0.5, c + 6, h - 14), (92, 96, 104), GL), (KL.E(c, h - 10, w * 0.32, 9), (70, 72, 80), GL2), (KL.E(c, c, c - 4, c - 4), (120, 126, 132), GL), (KL.E(c, c, c - 11, c - 11), (70, 76, 84), GL)]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _smiglo(d_=130, seed=945):
+    c = d_ / 2
+    par = [(KL.P([(c, c), (c + c * 0.88 * math.cos(a - 0.36), c + c * 0.88 * math.sin(a - 0.36)), (c + c * 0.96 * math.cos(a), c + c * 0.96 * math.sin(a)), (c + c * 0.80 * math.cos(a + 0.30), c + c * 0.80 * math.sin(a + 0.30))]), (206, 212, 214), GL) for a in (0, 2.09, 4.19)]
+    return KL.sklej(d_, d_, par + [(KL.E(c, c, 13, 13), POMAR, GL)], seed)
+
+
+@KL.klocek
+def _siatka(d_=150):
+    im = Image.new("RGBA", (d_, d_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = d_ / 2
+    for r in range(16, int(c), 14):
+        d.ellipse([c - r, c - r, c + r, c + r], outline=(58, 60, 68, 230), width=2)
+    for a in np.linspace(0, math.pi, 6, endpoint=False):
+        d.line([(c - c * 0.94 * math.cos(a), c - c * 0.94 * math.sin(a)), (c + c * 0.94 * math.cos(a), c + c * 0.94 * math.sin(a))], fill=(58, 60, 68, 230), width=2)
+    return im
+
+
+def wentylator(st, t, nazwa, x, y, h, p, faza=0.0):
+    klad(st, nazwa, _wentylator(), x, y, p, h=h, rodzaj="mebel", rzad="lalki")
+    d_ = h * 0.62
+    cy = y - h + d_ / 2
+    with uk(st, t).obiekt(f"{nazwa}: śmigło", "dekoracja", p=p + 0.0002):
+        st.put(KL.spr("śmigło", _smiglo(), rim=0), x, cy, p + 0.0002, w=d_ * 0.84, anchor=(0.5, 0.5), rot=(t * 1130 + faza) % 360, shadow=None, blur=0)
+        st.put(KL.spr("siatka", _siatka(), rim=0, crop=False, pad=0), x, cy, p + 0.0003, w=d_ * 0.94, anchor=(0.5, 0.5), shadow=None, blur=0)
+
+
+@KL.klocek
+def _klosz(w=150, h=130):
+    """Szklany klosz: przezroczysty, z gałką i refleksem."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 22, w - 7, h + 60], radius=62, fill=(206, 228, 232, 84), outline=(236, 246, 248, 240), width=4)
+    d.arc([18, 34, w - 40, h + 40], 180, 262, fill=(255, 255, 255, 235), width=6)
+    d.ellipse([w / 2 - 9, 4, w / 2 + 9, 22], fill=(236, 246, 248, 255), outline=(150, 176, 186, 255), width=2)
+    d.rectangle([0, h - 1, w, h + 80], fill=(0, 0, 0, 0))
+    d.line([(4, h - 4), (w - 4, h - 4)], fill=(236, 246, 248, 255), width=6)
+    return im
+
+
+@KL.klocek
+def _podstawa(w=170, h=22, seed=947):
+    return KL.sklej(w, h, [(KL.R(2, 5, w - 2, h - 2), (92, 60, 42), GL2), (KL.R(8, 1, w - 8, 8), (122, 82, 56), GL)], seed)
+
+
+@KL.klocek
+def _pusta_skrzynia(w=170, h=120, seed=949):
+    k = (176, 134, 84)
+    return KL.sklej(w, h, [(KL.R(8, 4, w - 8, 40), KL.sh(k, 0.45), GL), (KL.R(3, 30, w - 3, h - 2), k, dict(edge=2)), (KL.R(3, 30, w - 3, 48), KL.sh(k, 1.16), GL), (KL.R(3, h - 24, w - 3, h - 6), KL.sh(k, 1.16), GL), (KL.L([(16, 52), (w - 16, h - 28)], 13), KL.sh(k, 0.86), GL)], seed)
+
+
+def scena_b(st, t):
+    x0, y0, x1, y1 = BRB
+    u = uk(st, t)
+    with u.obiekt("parking za bramą", "dekoracja", rzad="korytarz", p=0.47):
+        st.put(KL.spr("parking za bramą", _parking_b(), rim=0, crop=False, pad=0), (x0 + x1) / 2 + 20, 640, 0.47, w=460, anchor=(0.5, 1.0), shadow=None)
+    tlo(st, _sciana_b())
+    podloga(st, KL.podloga(2300, 200, "wykladzina", (142, 134, 122)), y=598)
+    for i, (x, y, w_) in enumerate(((212, 640, 118), (318, 632, 96), (250, 560, 92))):
+        klad(st, f"pusta skrzynia {i}", _pusta_skrzynia(seed=949 + i), x, y, P_SC + 0.07 + 0.001 * i, w=w_, rodzaj="mebel", rzad="przy_scianie", blur=0, rot=(-2, 3, -5)[i])
+    swieci(st, 60, 600, 900, P_SC + 0.09, alpha=0.30, barwa=(1.0, 0.92, 0.72), sy=0.5)
+    lampa(st, t, 1010, KL.lampa("klosz", (96, 92, 88)), h=170, seed=7, w_swiatla=600)
+
+
+def cz_ilm_garstka():
+    ha, hd = sl("ilm_garstka", "half"), sl("ilm_garstka", "handful")
+    return dict(toczy=0.0, staje=ha - 0.02, idzie=ha - 0.1, podnosi=hd + 0.04)
+
+
+def s_ilm_garstka(st, w, t, T):
+    """Z maszyny liczącej wypada rachunek z ciągiem zer i toczy się do bramy; Lucas idzie pod prąd do stołu i pod kloszem znajduje parę klatek filmu."""
+    cz = cz_ilm_garstka()
+    stp, idz_, pod = cz["staje"], cz["idzie"], cz["podnosi"]
+    e = A.gladko(A.okno(t, 0.05, stp))
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 760), (stp, 560), (idz_ + 0.3, 560), (pod - 0.35, 800)), 432), ruch_="stoi", pf=P_LALKI, seed=29, drift=0.5, mnoznik=1.62 - 0.40 * e + 0.14 * A.gladko(A.okno(t, idz_ + 0.3, pod - 0.3)), wejscie=(20, 0, 0.3))
+    najazd(st, t, pod + 0.02, (986, 440), P_LALKI, m=1.92, dl=0.3)
+    u = uk(st, t)
+    scena_b(st, t)
+    BX = 1010
+    KX, LX = 1050, 838  # klosz i maszyna licząca
+    # troje z warsztatu za stołem patrzy w sufit
+    pat = A.gladko(A.okno(t, pod + 0.1, pod + 0.4))
+    for i, (nz, key, x, h_) in enumerate((("brodacz", "brodacz", 1238, 356), ("studentka", "studentka", 1166, 340))):
+        u.lalka(nz, key, x + 3 * math.sin(t * 2 + i), h_, y=STOPY - 34, flip=-1.0, rzad="za_meblem", przod=blisko(lambda s: s["punkt"](214, 330)), tyl=12, mina=[(0, "neutral"), (idz_ + 0.6, "zdziwienie"), (pod + 0.1, "strach")], wejscie=False, kiwa=-10 * (1 - pat) * A.okno(t, idz_, idz_ + 0.4) + 7 * pat + 3 * math.sin(t * 2.2 + i))
+    wentylator(st, t, "wentylator duży", 936, 690, 330, P_LALKI - 0.012)
+    klad(st, "stół na kozłach", _koziol(), BX, 700, P_LALKI - 0.004, w=520, rodzaj="mebel", rzad="lalki")
+    BY = 700 - 200 * 520 / 620 + 4
+    wentylator(st, t, "wentylator mały", 700, 702, 170, P_LALKI - 0.0065, 90)
+    klik = 1 if t < stp and math.sin(6 * t ** 1.8 * 3) > 0 else 0
+    klad(st, "maszyna licząca", _liczarka(wcisk=klik), LX, BY + 2, P_LALKI - 0.0036, w=112)
+    # rachunek: z maszyny przez krawędź stołu na podłogę i do bramy; cyfry jadą razem z papierem
+    KR = 44
+    amp = 7 + 7 * A.okno(t, 0.3, 1.2)
+    fal = [(x, 662 + amp * math.sin(x / 44.0 - t * 8.5) + 4 * math.sin(x / 21.0 + t * 13)) for x in range(700, -261, -14)]
+    droga = krzywa((LX - 40, BY - 58), (LX - 92, BY - 52), (LX - 116, BY + 30), (LX - 104, BY + 92), (700, fal[0][1]), n=8) + fal
+    calosc = sum(math.hypot(c - a, d - b) for (a, b), (c, d) in zip(droga, droga[1:]))
+    q = A.okno(t, -0.62, stp + 0.02) ** 1.5
+    dlg = calosc * q
+    out, s_ = [droga[0]], 0.0
+    for a, b in zip(droga, droga[1:]):
+        k = math.hypot(b[0] - a[0], b[1] - a[1])
+        if s_ + k > dlg:
+            f = (dlg - s_) / max(k, 1e-6)
+            out.append((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f))
+            break
+        out.append(b)
+        s_ += k
+    ile = int(dlg // KR)
+    wstega(st, t, "rachunek", out, lambda i: _cyfra_r({0: "$", 1: "1"}.get(ile - i, "0") if ile - i >= 0 else "0"), P_LALKI - 0.0030, KR, przes=dlg % KR)
+    if q < 0.995:
+        rx, ry = out[-1]
+        klad(st, "rolka rachunku", _rolka(), rx - 14, ry - 6, P_LALKI - 0.0028, w=60 - 22 * q, anchor=(0.5, 0.5), rot=-dlg * 1.9, cien=(5, 6, 7, 0.4))
+    # Lucas pod prąd, kapelusz trzyma ręką
+    if t > idz_ - 0.6:
+        r = A.chod(t, (idz_ - 0.62, -90), (pod - 0.30, 950))
+        ide = t < pod - 0.30
+        dosz = A.gladko(A.okno(t, pod - 0.42, pod - 0.16))
+        gora = A.ruch(A.okno(t, pod, pod + 0.3), 0.05, 0.08)
+
+        def przod(s):
+            a = s["punkt"](238, 300)
+            b = (KX - 4, BY - 118 - 58 * gora)
+            return a[0] + (b[0] - a[0]) * dosz, a[1] + (b[1] - a[1]) * dosz
+        LL = u.lalka("Lucas", "lucas75", r["x"], 372, y=STOPY + 2, flip=1.0, hop=r["hop"], lean=15 * ide * (1 - dosz) + 3 * dosz, przod=blisko(przod), tyl=blisko(lambda s: (s["punkt"](150, 20)[0], s["punkt"](150, 20)[1]) if ide else s["punkt"](126, 330), "tyl"), mina=[(0, "zlosc"), (pod + 0.05, "zdziwienie"), (pod + 0.75, "zmeczenie")], wejscie=False, kiwa=3 * math.sin(t * 9) * ide + 11 * A.gladko(A.okno(t, pod + 0.2, pod + 0.5)))
+        kapelusz_na(st, t, LL, stempel_=True)
+        for i in range(5):  # wiatr: drobne ścinki lecą mu w twarz
+            f = (t * 1.5 + i * 0.21) % 1.0
+            if ide:
+                klad(st, f"ścinek {i}", _cyfra_r("0"), r["x"] + 210 - 420 * f, 420 + 46 * i + 22 * math.sin(f * 9 + i), P_LALKI + 0.004, w=15, anchor=(0.5, 0.5), rot=500 * f, cien=(3, 4, 4, 0.3))
+    else:
+        gora = 0.0
+    # klosz, a pod nim garstka klatek
+    klad(st, "podstawa klosza", _podstawa(), KX, BY + 6, P_LALKI - 0.0034, w=150)
+    for i, (dx, r_) in enumerate(((-44, -16), (-14, 8), (18, -6), (46, 20))):
+        klad(st, f"klatka filmu {i + 1}", ogniwo(i), KX + dx, BY - 8 - 3 * (i % 2), P_LALKI - 0.0033 + 0.00002 * i, w=37, anchor=(0.5, 0.8), rot=r_, cien=(2, 3, 3, 0.4))
+    kx, ky = KX, BY - 6
+    if gora:
+        hx, hy = LL["przod"]["dlon"]
+        gk = min(1.0, gora * 6)
+        kx, ky = KX + (hx + 6 - KX) * gk, BY - 6 + (hy + 112 - BY + 6) * gk
+    klad(st, "klosz", _klosz(), kx, ky, P_LALKI - 0.0031 if gora < 0.02 else P_LALKI + 0.0004, w=136, rot=9 * gora, cien=(4, 6, 6, 0.25))
+    kreski(st, t, pod + 0.04, KX, BY - 60, P_LALKI + 0.006, r=92, ile=10, trwa=0.2)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.06, 1.0, 0.92), dim=1.04)

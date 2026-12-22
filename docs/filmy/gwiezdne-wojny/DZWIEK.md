@@ -361,13 +361,159 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | 6,19 | budzik | budzik dzwoni |
 | 6,78 | kurtyna | kurtyna się domyka, naklejka 3 |
 
+## 27. pustynia_deszcz (150.5 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pustynia | tło przez całe ujęcie |
+| 0,00 | kurtyna | kurtyna się rozsuwa, naklejka 3 |
+| 0,10 | sanie | ekipa ciągnie kamerę |
+| 3,30 | kurz: puf | sanie stają w piasku |
+| 5,22 | deszcz: ulewa | chmura puszcza deszcz |
+| 5,64 | parasol | parasol przechodzi nad kamerę, ludzie mokną |
+
+## 28. hala_smiech (158.4 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: hala zdjęciowa | tło przez całe ujęcie |
+| 0,00 | śmiech: ekipa | ekipa czyta maszynopis |
+| 1,24 | napój: pryska | ktoś parska w filiżankę |
+| 1,97 | papier: strona | kartka 1 na sznurku |
+| 2,31 | papier: strona | kartka 2 na sznurku |
+| 2,65 | papier: strona | kartka 3 na sznurku |
+
+## 29. ilm_garstka (163.0 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | wentylator | tło przez całe ujęcie |
+| 0,00 | maszyna licząca | rachunek wychodzi z maszyny |
+| 0,70 | maszyna licząca | kolejne zera |
+| 1,30 | maszyna licząca | kolejne zera |
+| 2,25 | ruch: kroki | Lucas idzie pod prąd |
+| 4,29 | szkło: klosz | klosz w górę |
+| 4,31 | kamera: świst | szybki najazd na garstkę klatek |
+
+## 30. szpital (169.1 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: szpital w nocy | tło przez całe ujęcie, bez muzyki |
+| 0,00 | zegar: sekundnik | skok co sekundę |
+| 4,49 | banknot | jedyny banknot na szafce |
+
+## 31. montaz_kosz (174.6 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: montażownia | tło przez całe ujęcie |
+| 0,00 | taśma: szelest | kilometr taśmy leci do kosza |
+| 2,75 | kosz: harmonijka | kosz się składa |
+| 3,89 | kamera: świst | kosz odskakuje |
+| 4,27 | worek | ląduje w większym koszu |
+| 4,43 | szpula | wtacza się pusta szpula |
+
+## 32. montaz_troje (180.4 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: montażownia | tło przez całe ujęcie |
+| 0,28 | nożyczki | cięcie w rytmie |
+| 0,84 | nożyczki | cięcie w rytmie |
+| 1,40 | nożyczki | cięcie w rytmie |
+| 1,96 | nożyczki | cięcie w rytmie |
+| 2,52 | nożyczki | cięcie w rytmie |
+| 2,98 | sklejarka | klej: Marcia Lucas |
+| 3,08 | nożyczki | cięcie w rytmie |
+| 3,64 | nożyczki | cięcie w rytmie |
+| 3,74 | sklejarka | klej: Richard Chew |
+| 4,20 | nożyczki | cięcie w rytmie |
+| 4,77 | sklejarka | klej: Paul Hirsch |
+| 4,97 | taśma: szelest | taśma napina się w jedną linię |
+
+## 33. kurtz_pomysl (186.5 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: montażownia | tło przez całe ujęcie |
+| 1,09 | ruch: kroki | montażystka za plecami |
+| 1,99 | łokcie na papier | obaj zakrywają okładkę |
+| 4,24 | ruch: kroki | montażystka odchodzi |
+| 5,02 | kamera: świst | szybki najazd na pół cyfry |
+
+## 34. kurtz_srodek (193.4 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: montażownia | tło przez całe ujęcie |
+| 0,20 | papier: przyklejenie | Lucas dociska III |
+| 0,62 | papier: przyklejenie | Lucas dociska III |
+| 1,04 | papier: przyklejenie | Lucas dociska III |
+| 2,02 | papier: szurnięcie | III zjeżdża |
+| 2,45 | papier: przyklejenie | IV na okładce |
+| 2,89 | papier: szurnięcie | IV zjeżdża |
+| 3,23 | papier: przyklejenie | V na okładce |
+| 5,12 | papier: szurnięcie | V zjeżdża |
+
+## 35. kurtz_serial (199.7 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: poranek w domu | tło przez całe ujęcie |
+| 0,12 | ruch: skok | chłopiec siada |
+| 2,06 | ruch: skok | dosiada się Lucas |
+| 2,24 | ruch: skok | dosiada się Kurtz |
+| 3,04 | łyżka: płatki | chrupnięcie |
+| 3,34 | łyżka: płatki | chrupnięcie |
+| 3,64 | łyżka: płatki | chrupnięcie |
+| 5,19 | telewizor: gaśnie | gaśnie CHAPTER 8 |
+
+## 36. fox_nie (206.3 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: gabinet | tło przez całe ujęcie |
+| 0,00 | papier: sunie po stole | okładka z IV jedzie do prezesa |
+| 1,10 | sznur | pieczątka spada na sznurze |
+| 1,32 | pieczątka: wielka | REJECTED |
+| 1,35 | szklanki: brzęk | szklanki na całym stole |
+| 2,68 | sznur | pieczątka idzie w górę |
+| 3,44 | tkanina: szarpnięcie | prezes podnosi krawat |
+
+## 37. kina32 (210.9 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: ulica wieczorem | tło przez całe ujęcie |
+| 0,00 | żarówki: bieg | żarówki biegną dookoła szyldu |
+| 2,71 | dmuchnięcie | bileter dmucha na puste miejsce |
+| 3,35 | rękaw po szkle | przeciera rękawem |
+| 4,90 | żarówki: gasną | szyld gaśnie |
+| 5,18 | żarówki: zapala się | zostaje samo 32 |
+| 5,19 | kamera: świst | szybki najazd na 32 |
+
+## 38. premiera_kolejka (218.1 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: ulica wieczorem | tło do odjazdu |
+| 0,00 | tłum: kolejka | gwar rośnie do odjazdu, za szybą cichnie |
+| 1,92 | ruch: kroki | koniec kolejki wychodzi zza rogu |
+| 2,87 | kamera: świst | odjazd do baru |
+| 3,47 | tło: bar | tło od odjazdu do końca |
+| 5,16 | krzesło | ktoś zabiera krzesło |
+| 5,98 | kurtyna | kurtyna się domyka, naklejka 4 |
+
 ## Pliki potrzebne
 
 | dźwięk | czego szukać | użyć |
 |---|---|---|
-| banknot | jeden banknot szeleści i zostaje w dłoni (2) | 2 |
+| banknot | jeden banknot szeleści i zostaje w dłoni (2) | 3 |
 | brama: łańcuch | blaszana brama podciągana na łańcuchu, szarpnięciami (1) | 1 |
 | budzik | dzwonek mechanicznego budzika, 1 s (1) | 1 |
+| deszcz: ulewa | nagły ciężki deszcz na płótnie i metalu (1, w pętli) | 1 |
+| dmuchnięcie | krótkie dmuchnięcie w kurz (1) | 1 |
 | drewno: wyrwanie | futryna puszcza ze ściany, trzask i kurz (1) | 1 |
 | drzwi: domknięcie | ciężkie drzwi z litego drewna, głuche domknięcie w marmurowym holu (1) | 2 |
 | drzwi: trzask | ciężkie drzwi zatrzaskują się, długi pogłos holu (1) | 1 |
@@ -375,15 +521,18 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | flesz: ładowanie | cichy, rosnący pisk kondensatora (1) | 1 |
 | guma: klinuje się | napompowana guma piszczy o metal (2) | 1 |
 | guma: siada | opona siada z westchnieniem (1) | 1 |
-| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 12 |
+| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 17 |
 | kapelusz: filc | filc kładziony na wiklinie, stłumione puknięcie (2) | 2 |
+| kosz: harmonijka | płócienny kosz składa się na sprężynie, potem odskakuje (1) | 1 |
 | kosz: wiklina | coś lekkiego wpada do wiklinowego kosza (1) | 1 |
 | koła: po szynie | drewno sunie po szynie (1) | 2 |
-| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 3 |
-| kurz: puf | miękkie sapnięcie kurzu (2) | 6 |
+| krzesło | krzesło wyszarpnięte spod kogoś, nogi po podłodze (1) | 1 |
+| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 5 |
+| kurz: puf | miękkie sapnięcie kurzu (2) | 7 |
 | lód: rozbicie | bryła lodu pęka od uderzenia, odłamki po drewnie (1) | 1 |
 | lód: szron | szron rośnie, drobne trzaski (1) | 2 |
 | lód: zamarza | nagłe zamarznięcie, jeden głęboki trzask (1) | 1 |
+| maszyna licząca | klawisz i korba biurowej maszyny liczącej (3) | 3 |
 | maszyna: kartka z wałka | szybkie wyrwanie kartki z wałka (1) | 1 |
 | maszyna: klawisz | uderzenie czcionki mechanicznej maszyny do pisania, suche, blisko (5) | 24 |
 | maszyna: klawisz mocno | to samo, uderzone z siłą, z dociskiem wałka (3) | 4 |
@@ -393,16 +542,21 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | metal: rura | rura wyciągnięta z blachy i rzucona na stertę złomu (2) | 2 |
 | metal: spinacz | spinacz biurowy zatrzaskuje się na pliku (1) | 1 |
 | metal: sprężynka | mała sprężynka odskakuje i drga (1) | 2 |
+| napój: pryska | ktoś parska w filiżankę (1) | 1 |
+| nożyczki | cięcie taśmy filmowej ciężkimi nożyczkami (4) | 8 |
 | ołówek | szybkie rysowanie grubym ołówkiem (2) | 8 |
 | papier: gruba karta | otwarcie i zamknięcie twardej okładki (2) | 6 |
 | papier: odklejanie | taśma albo naklejka odrywana jednym ruchem (2) | 4 |
-| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 8 |
+| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 13 |
 | papier: spada | lekki szelest kartki na podłodze (2) | 5 |
-| papier: strona | przewrócenie pojedynczej strony, suche (4) | 25 |
+| papier: strona | przewrócenie pojedynczej strony, suche (4) | 28 |
+| papier: sunie po stole | twarda okładka rzucona po długim stole (1) | 1 |
+| papier: szurnięcie | gruby kartonik zjeżdża po papierze na blat (3, każdy o ton niżej) | 3 |
 | papier: zwinięcie | gruby papier odskakuje i się zwija (2) | 4 |
+| parasol | duży parasol otwiera się albo łopoce (2) | 1 |
 | pieczątka | drewniana pieczątka o papier na twardym blacie (4) | 8 |
 | pieczątka: filc | pieczątka trafia w filc zamiast w papier, głucho (1) | 1 |
-| pieczątka: wielka | ciężkie uderzenie drewna, niski dół, krótki pogłos hali (1) | 2 |
+| pieczątka: wielka | ciężkie uderzenie drewna, niski dół, krótki pogłos hali (1) | 3 |
 | pilnik | pilnik po grubej tekturze, trzy krótkie ruchy (2) | 1 |
 | plaster | plaster rozwijany i przyklejany, ciche trzaśnięcie (1) | 1 |
 | porcelana: staje | krótki brzęk łyżeczki o spodek (1) | 2 |
@@ -411,32 +565,56 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | rakieta: spalone | ciche skwierczenie osmalonych włosów (1) | 1 |
 | rakieta: syk | krótki syk zimnego ognia, papierowa rakieta na drucie (2) | 2 |
 | roleta | płócienna roleta okienka opada i stuka listwą (3) | 5 |
-| ruch: kroki | kroki w butach po scenicznych deskach (4) | 15 |
+| ruch: kroki | kroki w butach po scenicznych deskach (4) | 19 |
 | ruch: poślizg | zjazd po trawie i ziemi, zakończony głuchym upadkiem (2) | 1 |
-| ruch: skok | skok na poduszce, sprężyny i miękkie lądowanie (3) | 3 |
+| ruch: skok | skok na poduszce, sprężyny i miękkie lądowanie (3) | 6 |
+| rękaw po szkle | materiał przeciera gładki panel (2) | 1 |
+| sanie | ciężkie sanie ciągnięte po piasku, skrzyp drewna (1, w pętli) | 1 |
+| sklejarka | docisk taśmy klejącej na sklejarce, klapnięcie (3) | 3 |
+| szklanki: brzęk | rząd szklanek podskakuje od uderzenia w stół (1) | 1 |
 | szkło: filtr | metalowy pierścień ze szkłem upada na drewno (3) | 4 |
+| szkło: klosz | szklany klosz podniesiony z drewnianej podstawy, dźwięczny (1) | 1 |
+| sznur | gruby sznur szybko odwija się z bloku (2) | 2 |
+| szpula | metalowa szpula toczy się po blacie i staje (2) | 1 |
 | tablica: kołysze się | karton stuka o drewno, coraz ciszej (1) | 1 |
 | tablica: upadek | duży karton uderza krawędzią, potem pada na płask na marmur (1) | 1 |
 | taczka | metalowa taczka po trawie, brzęk zegarów (1, w pętli) | 1 |
 | talerz | talerz podniesiony z obrusa i odstawiony, brzęk sztućców (2) | 1 |
+| taśma: szelest | taśma filmowa leci przez palce i układa się w kosz (1, w pętli) | 2 |
 | tektura: zderzenie | trzy grube tektury zderzają się krawędziami (1) | 1 |
+| telewizor: gaśnie | obraz lampowego telewizora zwija się do kropki (1) | 1 |
 | telewizor: przełączenie | klik gałki i skok głośności (1) | 1 |
 | telewizor: szum | szum pustego kanału lampowego telewizora (1, w pętli) | 1 |
 | tkanina: owija | wełniany szalik owijany wokół czegoś twardego (3) | 3 |
-| tkanina: szarpnięcie | jedno szarpnięcie obrusa, trzepot (2) | 1 |
-| tło: gabinet | wytłumiony gabinet, zegar stojący (1, w pętli) | 4 |
+| tkanina: szarpnięcie | jedno szarpnięcie obrusa, trzepot (2) | 2 |
+| tło: bar | mały bar, sztućce i lada (1, w pętli) | 1 |
+| tło: gabinet | wytłumiony gabinet, zegar stojący (1, w pętli) | 5 |
 | tło: hala biura | biurowy korytarz, świetlówki (1, w pętli) | 1 |
+| tło: hala zdjęciowa | wielka hala, daleki młotek (1, w pętli) | 1 |
 | tło: marmurowy hol | pusty hol z długim pogłosem (1, w pętli) | 2 |
+| tło: montażownia | nocna montażownia, szum przeglądarki (1, w pętli) | 4 |
 | tło: noc w pokoju | cichy pokój, zegar za ścianą, noc za oknem (1, w pętli) | 2 |
 | tło: parking w upale | upał, cykady, daleka autostrada (1, w pętli) | 1 |
 | tło: pokój zimą | cichy pokój, wiatr za szybą (1, w pętli) | 1 |
-| tło: poranek w domu | dom w sobotni ranek, ptaki za oknem (1, w pętli) | 2 |
+| tło: poranek w domu | dom w sobotni ranek, ptaki za oknem (1, w pętli) | 3 |
 | tło: pusta scena | powietrze pustej sali, bardzo cicho (1, w pętli) | 7 |
+| tło: pustynia | gorący wiatr po piasku (1, w pętli) | 1 |
 | tło: restauracja | gwar, sztućce, daleki fortepian (1, w pętli) | 1 |
 | tło: sklep w Londynie | ciasny sklep, deszcz za szybą, zegar (1, w pętli) | 1 |
+| tło: szpital w nocy | nocny korytarz szpitala, bardzo cicho (1, w pętli) | 1 |
 | tło: ulica studia | upał, cykady, daleki samochód (1, w pętli) | 1 |
+| tło: ulica wieczorem | letni wieczór w mieście, auta i neon (1, w pętli) | 2 |
 | tło: urząd | hala z okienkami, daleki szmer (1, w pętli) | 1 |
 | tło: wiatr w trawie | wiatr w wysokiej trawie, daleki bęben (1, w pętli) | 1 |
 | tło: świt na lotnisku | wiatr w trawie, daleki skowronek (1, w pętli) | 1 |
-| worek | ciągnięty i puszczony płócienny worek, głuche klapnięcie (2) | 2 |
+| tłum: kolejka | gwar długiej kolejki na ulicy, coraz głośniejszy (1, w pętli) | 1 |
+| wentylator | stary wentylator na stojaku, metaliczny klekot (1, w pętli) | 1 |
+| worek | ciągnięty i puszczony płócienny worek, głuche klapnięcie (2) | 3 |
 | włącznik | klik włącznika światła (1) | 1 |
+| zegar: sekundnik | suchy skok sekundnika szpitalnego zegara (1, co sekundę) | 1 |
+| łokcie na papier | dwa rękawy naraz kładą się na papierze (1) | 1 |
+| łyżka: płatki | łyżka w misce płatków i chrupnięcie (3) | 3 |
+| śmiech: ekipa | krótki śmiech trzech osób w dużej hali (2) | 1 |
+| żarówki: bieg | przekaźniki szyldu kina przełączają żarówki (1, w pętli) | 1 |
+| żarówki: gasną | kaskada wyłączników, jeden po drugim (1) | 1 |
+| żarówki: zapala się | jeden przekaźnik i cichy brzęk żarówek (1) | 1 |
