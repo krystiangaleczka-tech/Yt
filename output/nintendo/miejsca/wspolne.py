@@ -354,3 +354,33 @@ def kartka(w=120, h=88, tekst="", kolor=(246, 240, 224), kol_txt=(176, 40, 36), 
             y = 18 + i * (h - 30) / max(1, linie)
             d.line([(12, y), (w - 16 - 18 * (i % 3), y + 3 * (-1) ** i)], fill=(150, 146, 140, 60), width=2)
     return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def oliwiarka(seed=43):
+    """Oliwiarka konserwatora (arkusz 120 × 170, chwyt za puszkę w (52, 126), dziobek w (108, 14)): blaszana puszka
+    z czerwonym pasem, stożek i długi zagięty dziobek. Ta sama w 1965 i 1981 roku."""
+    bl = (176, 170, 156)
+    return KL.sklej(120, 170, [(KL.L([(54, 74), (66, 34), (106, 14)], 8), KL.sh(bl, 0.86), dict(edge=1)), (KL.P([(34, 94), (74, 94), (60, 60), (50, 60)]), bl, dict(edge=1)),
+                               (KL.R(14, 90, 94, 164), bl, dict(edge=2, shade=0.2)), (KL.R(14, 112, 94, 138), (196, 58, 44), dict(edge=1)),
+                               (KL.L([(94, 100), (112, 112), (110, 142), (94, 152)], 7), KL.sh(bl, 0.7), dict(edge=1))], seed)
+
+
+@KL.klocek
+def kropla(w=40, h=14, seed=45):
+    """Plamka oliwy na podłodze: ciemna, z jasnym refleksem."""
+    im = KL.sklej(w, h, [(KL.E(w / 2, h / 2, w / 2 - 2, h / 2 - 1), (46, 34, 26), dict(kind="gladki", cien=0))], seed)
+    return KL.warstwa(im, lambda d: d.ellipse([w * 0.28, h * 0.22, w * 0.46, h * 0.44], fill=(236, 210, 150, 200)))
+
+
+@KL.klocek
+def plik_kartek(w=130, h=100, n=7, seed=47):
+    """Plik szkiców widziany od rewersu: wystające brzegi wielu kartek, bez rysunków."""
+    import random
+    r = random.Random(seed)
+    parts = []
+    for i in range(n):
+        dx, dy, s = r.uniform(-7, 7), r.uniform(-6, 6), r.uniform(-5, 5)
+        parts.append((KL.P([(12 + dx, 10 + dy + s), (w - 12 + dx, 10 + dy - s), (w - 12 + dx, h - 10 + dy - s), (12 + dx, h - 10 + dy + s)]),
+                      KL.mix((250, 246, 234), (222, 212, 188), r.random()), dict(edge=1, kind="gladki", cien=0.35)))
+    return KL.sklej(w, h, parts, seed)

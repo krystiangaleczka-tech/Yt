@@ -299,7 +299,7 @@ def _korpus_img(s, seed_spec=None, twarz=True, skaluj=True):
                   (poly([(112, 142), (110, 98), (128, 72), (154, 64), (180, 72), (194, 98), (192, 142), (180, 160), (166, 154),
                          (152, 164), (138, 154), (124, 160)]), hw, dict(edge=2, shade=0.1))]
         if s["fryzura"] == "przedzialek":
-            parts.append((poly([(140, 70), (146, 46), (154, 62), (164, 50), (166, 72)]), hw, dict(edge=1)))
+            parts.append((poly([(160, 74), (172, 54), (173, 68), (192, 58), (182, 80)]), hw, dict(edge=1)))  # kosmyk odstaje w bok
     else:
         parts += [(ell(118, 132, 9, 13), _shade(sk, 0.95)),
                   (ell(152, 128, 38, 48), sk, dict(kind="gladki", contrast=0.6, edge=2)),
@@ -475,8 +475,10 @@ def _ramie_img(s):
     if s.get("smar"):  # smuga smaru na dłoni (konserwator)
         war = Image.new("RGBA", im.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(war)
-        d.line([(48, 220), (58, 226), (66, 224)], fill=(46, 40, 38, 220), width=5)
-        d.line([(50, 236), (60, 240)], fill=(46, 40, 38, 190), width=4)
+        # jedna ukośna smuga przez dłoń, cieńsza ku końcowi, i plama na mankiecie (dwie kreski wyglądały jak oczy)
+        d.polygon([(43, 234), (47, 226), (58, 222), (70, 216), (69, 221), (59, 230), (49, 238)], fill=(46, 40, 38, 225))
+        d.polygon([(52, 243), (62, 236), (64, 238), (55, 246)], fill=(46, 40, 38, 120))
+        d.polygon([(58, 203), (70, 199), (71, 206), (62, 209)], fill=(46, 40, 38, 170))
         im.alpha_composite(war.filter(ImageFilter.GaussianBlur(0.8)))
     if s["szer"] != 1.0:
         im = im.resize((round(w * s["szer"]), h), Image.LANCZOS)
