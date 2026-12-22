@@ -110,8 +110,8 @@ def drzewo_jesien(seed=8221, h=480):
 
 @KL.klocek
 def wzgorza(seed=8212):
-    """Dwa pasma niskich wzgórz (1500 × 200), blade."""
-    im = KL.sklej(1500, 200, [(KL.M(KL.E(260, 190, 420, 130), KL.E(900, 200, 520, 160), KL.E(1400, 200, 300, 110)), (178, 184, 188), dict(edge=1, kind="gladki")), (KL.M(KL.E(80, 210, 380, 100), KL.E(640, 214, 460, 96), KL.E(1230, 214, 420, 120)), (160, 164, 164), dict(edge=1, kind="gladki"))], seed)
+    """Dwa pasma niskich wzgórz (1500 × 200), blade, bez jasnego rantu: na szarym niebie rant był białym łukiem przez cały kadr."""
+    im = KL.sklej(1500, 200, [(KL.M(KL.E(260, 190, 420, 130), KL.E(900, 200, 520, 160), KL.E(1400, 200, 300, 110)), (178, 184, 188), dict(edge=0, cien=0, kind="gladki")), (KL.M(KL.E(80, 210, 380, 100), KL.E(640, 214, 460, 96), KL.E(1230, 214, 420, 120)), (160, 164, 164), dict(edge=0, cien=0, kind="gladki"))], seed)
     return im
 
 
@@ -139,7 +139,7 @@ def mgla(st, t, x, y, p, w, h, a, nr=0):
 
 def scena(st, w, t):
     W.niebo(st, "szary", seed=8211, tint=(1.14, 1.12, 1.10), chmury=False)
-    st.put(KL.spr("wzgórza we mgle", wzgorza(), rim=0, crop=False, pad=0), 640, Y_H + 24, 0.40, w=1900, anchor=(0.5, 1.0), shadow=None, alpha=0.7)
+    st.put(KL.spr("wzgórza we mgle", wzgorza(), rim=0, crop=False, pad=0), 640, Y_H + 24, 0.40, w=1900, anchor=(0.5, 1.0), shadow=None, alpha=0.5, blur=5)
     # drzewa rzedną w mgle: im dalej, tym bledsze i mniejsze
     for i, (x, h_, p, j) in enumerate(((578, 130, 0.46, 0.30), (712, 140, 0.46, 0.30), (486, 210, 0.50, 0.46), (812, 224, 0.50, 0.46), (346, 330, 0.56, 0.68), (962, 350, 0.56, 0.68), (110, 520, 0.63, 0.95), (1206, 540, 0.63, 0.95))):
         yb = Y_H + 20 + (p - 0.46) * 560

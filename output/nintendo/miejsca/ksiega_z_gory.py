@@ -79,17 +79,72 @@ def kalamarz(lezy=False, seed=6209):
     return KL.sklej(130, 96, [(KL.R(40, 6, 126, 90), (70, 90, 110), dict(edge=2, shade=0.2)), (KL.R(16, 28, 44, 68), (46, 60, 78), dict(edge=1)), (KL.R(4, 22, 20, 74), (96, 116, 134), dict(edge=1)), (KL.R(74, 6, 126, 90), (150, 26, 28), dict(edge=1, cien=0))], seed)
 
 
+ROZ_W, ROZ_H, ROZ_N = 1240, 760, 30  # arkusz rozlewu atramentu i liczba faz
+_ROZ = {}
+
+
+def _pole_rozlewu():
+    """Pole czasu: kiedy atrament dociera do punktu (0..1). Jedna plama z kałamarza (840, 150 na arkuszu): najpierw struga, potem kałuża
+    z zatokami i językami; nagłówek BALANCE omija, bo papier jest tam zatłuszczony od palców."""
+    if "pole" in _ROZ:
+        return _ROZ["pole"]
+    import numpy as np
+    from PIL import Image
+    r = np.random.default_rng(6211)
+    h, w = ROZ_H // 2, ROZ_W // 2
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32) * 2
+
+    def szum(n):  # gładki szum o n komórkach w poprzek
+        m = Image.fromarray((r.random((max(2, n * h // w), n)) * 255).astype("uint8")).resize((w, h), Image.BICUBIC)
+        return np.asarray(m, np.float32) / 255 - 0.5
+    sz = 0.42 * szum(6) + 0.26 * szum(13) + 0.13 * szum(29) + 0.05 * szum(70)
+    pole = np.full((h, w), 9.0, np.float32)
+    baza = np.hypot((x - 846) / 1.25, y - 158) / 900  # od kałamarza na zewnątrz, więc plama jest zawsze jednym kawałkiem
+    pole = baza.copy()
+    for fx, fy, v, e in ((640, 214, 640, 1.35), (700, 392, 620, 1.0), (424, 372, 700, 1.25), (560, 560, 660, 1.4), (900, 520, 600, 0.95), (250, 300, 640, 1.1)):  # kałuże w dołkach papieru
+        t0 = max(0.0, math.hypot((fx - 846) / 1.25, fy - 158) / 900 - 0.07)
+        pole = np.minimum(pole, t0 + np.hypot((x - fx) / e, y - fy) / v)
+    for kx, dl, sz_ in ((352, 150, 9), (520, 210, 12), (742, 168, 10), (964, 226, 13), (1040, 120, 8), (188, 130, 9)):  # języki ściekające w dół
+        y0 = 440 + 60 * math.sin(kx)
+        t0 = math.hypot((kx - 846) / 1.25, y0 - 158) / 900
+        d = np.maximum(np.abs(x - kx - 10 * np.sin(y / 46 + kx)) / sz_ - 0.4, 0) * 0.10 + np.maximum(y - y0, 0) / 1300 + np.maximum(y0 - y, 0) / 700 + np.maximum(y - y0 - dl, 0) / 60
+        pole = np.minimum(pole, t0 + d)
+    pole = pole + 0.34 * sz * np.clip(baza * 5, 0.2, 1)
+    for kx, ky, kr in ((1092, 214, 15), (1128, 262, 8), (1016, 78, 11), (300, 150, 13), (262, 186, 7), (146, 470, 12), (1130, 610, 10), (1090, 652, 6), (420, 704, 9), (720, 60, 9)):  # rozpryski
+        pole = np.minimum(pole, 0.10 + 0.6 * abs(kx - 846) / 700 + 2.2 * np.maximum(np.hypot(x - kx, (y - ky) * 1.1) / kr - 1, 0))
+    # wyspa wokół nagłówka (środek 624, 244 na arkuszu, obrót jak strona)
+    a = math.radians(-4)
+    u, v = (x - 624) * math.cos(a) + (y - 244) * math.sin(a), -(x - 624) * math.sin(a) + (y - 244) * math.cos(a)
+    wys = np.maximum(np.abs(u) / 120, np.abs(v) / 26) ** 1.0 + 0.5 * szum(26)
+    pole = np.where(wys < 1.0, 9.0, np.maximum(pole, (1.16 - wys) * 6.5))
+    _ROZ["pole"] = pole
+    return pole
+
+
 @KL.klocek
-def plama_atramentu(i=0, seed=6211):
-    """Kleks czerwonego atramentu z papieru (420 × 360): zlane koła o nierównym brzegu."""
-    import random
-    r = random.Random(seed + i)
-    k = [KL.E(210, 180, 150, 118)]
-    for j in range(16):
-        a = j * math.tau / 16 + r.uniform(-0.1, 0.1)
-        k.append(KL.E(210 + 142 * math.cos(a), 180 + 112 * math.sin(a), r.uniform(26, 58), r.uniform(22, 50)))
-    im = KL.sklej(420, 360, [(KL.M(*k), CZERW, dict(edge=1, kind="gladki", contrast=0.5, cien=0.1))], seed + i)
-    return KL.warstwa(im, lambda d: [d.arc([80 + 30 * j, 70 + 24 * j, 330 - 26 * j, 270 - 20 * j], 200, 262, fill=(250, 150, 140, 150), width=6) for j in range(2)])
+def rozlew(k=30, seed=6211):
+    """Rozlany czerwony atrament (arkusz 1240 × 760) w fazie k z 30: jedna plama o organicznym brzegu, z ciemniejszym mokrym rantem i połyskiem."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    pole = _pole_rozlewu()
+    pr = 0.02 + 0.68 * k / ROZ_N  # na końcu zostaje jeszcze brzeg z zatokami, widać, że to plama
+    m = np.clip((pr - pole) * 70 + 0.5, 0, 1)
+    a = Image.fromarray((m * 255).astype("uint8")).resize((ROZ_W, ROZ_H), Image.BICUBIC)
+    baza = np.asarray(_papier_atramentu().convert("RGB"), np.float32)
+    gl = np.asarray(a.filter(ImageFilter.GaussianBlur(9)), np.float32) / 255  # od brzegu do środka
+    rant = np.clip(1.0 - (gl - 0.5) * 2.4, 0, 1)[..., None]
+    kol = baza * (1.0 - 0.34 * rant)
+    grz = np.asarray(a.filter(ImageFilter.GaussianBlur(5)), np.float32)
+    pol = np.clip((grz - np.roll(grz, (9, 8), (0, 1))) / 255 * 1.6 - 0.12, 0, 1)[..., None] * (gl[..., None] > 0.62)  # połysk od lewej i z góry
+    kol = kol + (np.array((255, 176, 164), np.float32) - kol) * pol * 0.5
+    im = Image.fromarray(np.clip(kol, 0, 255).astype("uint8")).convert("RGBA")
+    im.putalpha(a)
+    return im
+
+
+@KL.klocek
+def _papier_atramentu(seed=6212):
+    return KL.sklej(ROZ_W, ROZ_H, [(KL.R(-10, -10, ROZ_W + 10, ROZ_H + 10), CZERW, dict(cien=0, kind="gladki", contrast=0.6))], seed)
 
 
 def lezy(st, nazwa, img, x, y, w, p, rot=0.0, cien=5, **kw):
@@ -112,8 +167,8 @@ def tlo(st, t, pek=0.0, spodnia=0.0):
 
 def s_gang_bankrut(st, w, t, T):
     """D: blat z góry. Kartki księgi odklejają się od grzbietu tak samo jak karty: ciągną się nitki kleju; na „unglued” grzbiet puszcza
-    i strony rozsuwają się po blacie; na „going broke” kałamarz przewraca się i czerwony atrament zalewa stronę po stronie — widać tylko
-    nagłówek BALANCE."""
+    i strony rozsuwają się po blacie; na „going broke” kałamarz przewraca się i czerwony atrament rozlewa się jedną plamą, z zatokami i językami,
+    na strony; suchy zostaje tylko nagłówek BALANCE."""
     t_u, t_n, t_b = sl("gang_bankrut", "unglued"), sl("gang_bankrut", "Nintendo"), sl("gang_bankrut", "going")
     A.kadr(st, t, T, "PS", na=A.tor(t, (0.0, (610, 356)), (t_u, (640, 366)), (t_b, (660, 360)), (T, (620, 340))), ruch_="stoi", seed=650, pf=P_RZ, wejscie=(0, -46, 0.7), wstrzas=[(t_u, 8), (t_b - 0.1, 6)])
     W.zbliz(st, A.tor(t, (0.0, 1.3), (t_u - 0.1, 1.34), (t_u + 0.6, 1.02), (t_b, 1.0), (T, 1.12)))
@@ -144,33 +199,12 @@ def s_gang_bankrut(st, w, t, T):
         lezy(st, "kałamarz", kalamarz(), XK + 5 * kol, YK, 90, P_RZ + 0.03, rot=9 * kol, sx=1 - 0.09 * abs(kol))
     else:
         lezy(st, "kałamarz", kalamarz(True), XK - 26 * prz, YK + 4, 124, P_RZ + 0.05, rot=-24 * prz)
-    zal = A.okno(t, t_b - 0.05, T - 0.35)
+    zal = A.okno(t, t_b - 0.05, T - 0.1)
     if zal > 0:
-        KL_ = [(840, 232, 0.0, 0.8), (690, 210, 0.1, 0.9), (800, 400, 0.2, 1.05), (560, 330, 0.3, 1.1), (680, 500, 0.4, 1.0), (430, 240, 0.48, 1.0), (470, 470, 0.56, 1.05), (930, 520, 0.6, 1.0), (300, 380, 0.66, 1.05), (560, 130, 0.72, 0.8)]
-        for i, (x, y, t0, s) in enumerate(KL_):
-            q = A.okno(zal, t0, t0 + 0.34)
-            if q > 0:
-                e = 1 - (1 - q) ** 2.4
-                if i in (1, 9):  # nagłówek BALANCE zostaje odsłonięty: atrament opływa go z dwóch stron
-                    y += 0
-                st.put(KL.spr(f"atrament {i % 4}", plama_atramentu(i % 4), rim=0), x, y, P_RZ + 0.024 + 0.0003 * i, w=440 * s * e + 6, anchor=(0.5, 0.5), rot=i * 47, shadow=(1, 2, 3, 0.3))
-        # nagłówek na wierzchu: pasek papieru z tej samej strony, którego atrament jeszcze nie przykrył
-        lezy(st, "nagłówek BALANCE", naglowek(), CX_ + 16 + 11, CY_ + 10 - 131, 214, P_RZ + 0.03, rot=-4, cien=0)
-        K.uk(st, t).napis("nagłówek BALANCE", (0.12, 0.2, 0.88, 0.8), "BALANCE")
+        # jedna plama, która rośnie od kałamarza; nagłówek na stronie BALANCE zostaje suchą wyspą
+        st.put(KL.spr(f"rozlany atrament {int(round(zal ** 0.75 * ROZ_N))}", rozlew(int(round(zal ** 0.75 * ROZ_N))), rim=0, crop=False, pad=0), CX_ + 14, CY_ + 16, P_RZ + 0.024, w=ROZ_W, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.25))
+        K.uk(st, t).napis("strona 4", (0.14, 0.05, 0.86, 0.16), "BALANCE")
     W.swiatlo(st, w, t, dim=1.0, extra=(1.05, 1.02, 0.96))
-
-
-@KL.klocek
-def naglowek(seed=6215):
-    im = strona(4, "BALANCE")
-    c = im.crop((18, 12, 232, 56))
-    from PIL import Image, ImageDraw, ImageChops
-    m = Image.new("L", c.size, 0)
-    d = ImageDraw.Draw(m)
-    for i in range(12):
-        d.ellipse([-14 + 18 * i, 2 + 3 * (i % 3), 30 + 18 * i, 40 - 3 * (i % 2)], fill=255)
-    c.putalpha(ImageChops.multiply(c.getchannel("A"), m))
-    return c
 
 
 @KL.klocek

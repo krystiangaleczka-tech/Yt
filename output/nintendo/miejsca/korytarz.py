@@ -584,14 +584,15 @@ DYREKTORZY = (("dyrektor_1", 1.42), ("dyrektor_2", 1.86), ("dyrektor_3", 2.32), 
 def s_d_zaufanie(st, w, t, T):
     """PP, jazda, 1980: Yokoi w garniturze idzie w głąb wzdłuż kolejki dyrektorów z teczkami, kamera za nim; na „door stood open” drzwi prezesa
     uchylają się same; na „for Yokoi” dyrektorzy odprowadzają go wzrokiem; na „dark warehouse” smuga światła biegnie po podłodze ku nam
-    i na jej końcu wychodzi z mroku pierwszy rząd martwych automatów."""
+    a korytarz i dyrektorzy gasną; na końcu smugi, przez cały
+    pierwszy plan, stoi zwarty rząd martwych automatów."""
     t_d, t_y, t_w = sl("d_zaufanie", "door"), sl("d_zaufanie", "Yokoi"), sl("d_zaufanie", "dark")
     Z_D = 10 * KROK
     cof = A.gladko(A.okno(t, t_w - 0.35, t_w + 0.75))
     ile = A.tor(t, (-0.3, 0.0), (t_w - 0.35, 1.05), (t_w + 0.75, 0.86), (T, 0.80))
     kamera(st, A.tor(t, (0.0, 1.16), (t_w - 0.4, 1.12), (t_w + 0.75, 0.94), (T, 0.98)), 640 + 26 * (1 - A.okno(t, 0, 0.8)) ** 2, A.tor(t, (0.0, 376), (t_w - 0.3, 372), (t_w + 0.75, 424), (T, 428)))
-    mrok = 1 - 0.45 * cof
-    scena(st, w, t, ile, Z_D, kinkiety=1 - 0.75 * cof, ton=(mrok, mrok, mrok * 1.04))
+    mrok = 1 - 0.80 * cof  # korytarz i dyrektorzy znikają w mroku: zostają drzwi, smuga i automaty
+    scena(st, w, t, ile, Z_D, kinkiety=1 - cof, ton=(mrok, mrok, mrok * 1.04))
     pd = plan(Z_D - ile)
     y0, u = podl(pd), K.uk(st, t)
     otw = A.gladko(A.okno(t, t_d, t_d + 1.0)) * 0.8 + 0.2 * A.gladko(A.okno(t, t_w - 0.4, t_w + 0.2))
@@ -618,7 +619,7 @@ def s_d_zaufanie(st, w, t, T):
         minal = zy_s > zz + 0.1  # Yokoi już go minął: patrzy za nim w głąb
         fl = -1.0
         k = 0.62 + 0.38 * min(1.0, 1.5 / z)
-        ton = tuple(v * k * (1 - 0.5 * cof) for v in (1.0, 1.0, 1.0))
+        ton = tuple(v * k * (1 - 0.97 * cof) for v in (1.0, 1.0, 1.0))
         szk = K.lalka(st, t, r, key, VX + 356 * p, CZL * p * (1.0 - 0.03 * (i % 2)), rzad=r, y=podl(p) + 3 * p, flip=fl, wejscie=False, przod=10, tyl=6, mina=[(0.0, "neutral"), (t_y - 0.25 + 0.12 * i, "zdziwienie" if i % 2 else "zlosc")], kiwa=A.tor(t, (t_y - 0.3 + 0.1 * i, 0), (t_y + 0.1 + 0.1 * i, 12 if minal else -9)), lean=A.tor(t, (t_y - 0.3 + 0.1 * i, 0), (t_y + 0.1 + 0.1 * i, -5)), tint=ton)
         if szk:
             dx, dy = szk["przod"]["dlon"]
@@ -629,13 +630,19 @@ def s_d_zaufanie(st, w, t, T):
         p = plan(zy)
         zar = 1 - 0.35 * cof
         yokoi_tyl(st, t, VX - 46 * p, zy, faza, flip=-1.0, lean=1.4 * math.sin(faza), przod=12 + 12 * math.sin(faza), tyl=-12 - 10 * math.sin(faza), kiwa=A.tor(t, (0, 0), (t_d + 0.2, 0), (t_d + 0.5, -4)), tint=(zar, zar, zar))
-    # na końcu smugi: rząd martwych automatów, tyłem do nas, wychodzi z mroku
-    wyj = A.gladko(A.okno(t, t_w + 0.2, t_w + 1.15))
+    # na końcu smugi: zwarty rząd martwych automatów przez cały pierwszy plan, plecami do nas; światło z drzwi kładzie się na ich górnych brzegach
+    wyj = A.gladko(A.okno(t, t_w + 0.1, t_w + 1.05))
     if wyj > 0.01:
-        for i, x in enumerate((196, -42, 1084, 1322)):
-            q = 0.05 + 0.72 * wyj * (1.0 if 0 < x < 1280 else 0.8)
-            bl = 1 + 0.45 * (1 - wyj)  # kamera cofa się między automatami: wchodzą z boków i maleją
-            st.put(KL.spr(f"martwy automat {i % 3}", W.automat_tyl(i % 3, folia=True)), 640 + (x - 640) * bl, 742 + 60 * (1 - wyj), 0.86 + 0.0004 * i, h=452 * bl, anchor=(0.5, 1.0), tint=(q * 0.9, q * 0.92, q * 1.05), alpha=min(1.0, 2.5 * wyj), shadow=(6, 8, 12, 0.5))
+        ROZ, H_A = 184, 296
+        for i in range(9):
+            x = 640 + ROZ * (i - 4)
+            bl = 1 + 0.5 * (1 - wyj)  # kamera cofa się nad automatami: wchodzą od dołu i maleją
+            q = (0.60 - 0.07 * abs(i - 4)) * (0.3 + 0.7 * wyj)
+            y_a = 748 + 6 * (i % 2) + 230 * (1 - wyj)
+            x_a, h_a, p_a = 640 + (x - 640) * bl, (H_A + 8 * (i % 3)) * bl, 0.86 + 0.0004 * (4 - abs(i - 4))
+            st.put(KL.spr(f"martwy automat {i % 3}", W.automat_tyl(i % 3, folia=True)), x_a, y_a, p_a, h=h_a, anchor=(0.5, 1.0), tint=(q * 0.95, q * 0.95, q * 1.1), shadow=(6, 8, 12, 0.6))
+            if abs(i - 4) < 4:  # ciepły brzeg od drzwi
+                st.line([(x_a - 0.19 * h_a, y_a - 0.975 * h_a), (x_a + 0.13 * h_a, y_a - 0.985 * h_a)], p_a + 0.0002, width=5.0, color=(255, 214, 138), alpha=(1.0 - 0.2 * abs(i - 4)) * wyj)
     W.swiatlo(st, w, t, dim=1.0 - 0.14 * cof, extra=(1.03, 0.98, 0.92))
 
 
@@ -661,6 +668,13 @@ def karton(seed=5691):
                                (KL.P([(2, 36), (148, 36), (142, 46), (8, 46)]), KL.sh(k, 1.15), dict(edge=2)), (KL.R(4, 42, 146, 138), k, dict(edge=2, shade=0.16)), (KL.R(66, 42, 84, 92), (224, 212, 186), dict(edge=1))], seed)
 
 
+@KL.klocek
+def stara_kropka(seed=5695):
+    """Stara kropka oliwy na dywanie (120 × 40): ta sama ciepła, brązowa oliwa co w d_niesie, z wyschniętą obwódką i matowym refleksem."""
+    im = KL.sklej(120, 40, [(KL.E(60, 20, 57, 17), (112, 84, 52), dict(edge=0, cien=0, kind="gladki")), (KL.E(60, 20, 48, 13), (48, 32, 20), dict(edge=0, cien=0, kind="gladki"))], seed)
+    return KL.warstwa(im, lambda e: e.ellipse([34, 11, 58, 18], fill=(244, 220, 164, 230)))
+
+
 def s_yo_odejscie(st, w, t, T):
     """PO, odjazd, scena poważna, 1996: ten sam korytarz w zimnym świetle. Yokoi idzie od drzwi w naszą stronę z jednym kartonem; na „thirty-one
     years” mija stare kropki oliwy na dywanie; na „flop” drzwi za nim domykają się cicho; na „why” nie ogląda się i wychodzi z kadru obok kamery."""
@@ -679,12 +693,12 @@ def s_yo_odejscie(st, w, t, T):
             st.put(KL.spr(f"skrzydło 96 {s_}", skrzydlo_drzwi(s_ < 0, "96"), rim=0), VX + s_ * 150 * pd, y0, pd + 0.0006, h=560 * pd, anchor=(0.0 if s_ < 0 else 1.0, 1.0), sx=1 - szp, shadow=None)
         st.put(W.J.glow(), VX, y0 - 260 * pd, pd + 0.0008, w=1300 * pd, anchor=(0.5, 0.5), mode="add", alpha=1.0 * szp, shadow=None, tint=(0.8, 0.9, 1.0))
         st.put(KL.spr("smuga na podłodze", smuga()), VX, y0, 0.036, h=DOL * 0.5, anchor=(0.5, 0.0), mode="add", alpha=0.8 * szp, shadow=None, tint=(0.72, 0.86, 1.2))
-    # stare kropki oliwy: wyblakłe, dokładnie tam, gdzie kapała w 1981 r.
-    for k in range(9):
-        z = 0.70 + 0.24 * k - ile
+    # stare kropki oliwy: wsiąknięte w dywan, dokładnie tam, gdzie kapała w 1981 r. (klamra z d_niesie)
+    for k in range(13):
+        z = 0.52 + 0.20 * k - ile
         p = plan(z)
         if z < Z_D - ile:
-            st.put(KL.spr("stara kropka oliwy", W.arkusz(40, 18, [(KL.E(20, 9, 18, 7), (44, 44, 58), dict(edge=0, cien=0))], 5695)), 640 + 34 * p + 2 * (-1) ** k, podl(p), 0.037, w=30 * p, anchor=(0.5, 0.5), alpha=0.8, shadow=None)
+            st.put(KL.spr("stara kropka oliwy", stara_kropka()), 640 + 34 * p + 2 * (-1) ** k, podl(p), 0.037 + 0.0001 * (13 - k), w=62 * p, anchor=(0.5, 0.5), alpha=1.0, shadow=None)
     # Yokoi: spokojny, równy krok ku nam, na końcu mija kamerę z lewej
     zy = A.tor(t, (-0.9, 2.3), (0.5, 1.62), (t_w - 0.1, 0.98)) if t < t_w - 0.1 else 0.98 - 0.86 * (t - t_w + 0.1) ** 1.25
     zy = max(0.30, zy)

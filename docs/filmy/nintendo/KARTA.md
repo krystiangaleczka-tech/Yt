@@ -239,8 +239,18 @@ Co rysunek zmienia wobec rozpiski i planu, do oceny reżysera:
 - Sześć cięć w tym samym miejscu (`reka_zaklad`, `plan_zasiew`, `dlug_kredyt`, `d_licznik`, `usa_mario`, `usa_budzi`) jest skokiem
   w czasie, a nie ciągłym ruchem: ludzie stoją tam już inaczej i trudno było udawać, że tylko przeszli.
 - `yo_droga`: pusta jesienna droga w porannej mgle, bez auta, ludzi i śladu wypadku. Ujęcie jest poważne, bez gagów.
-- `mu_koniec`: składane ramię wysuwa się w dół ku widzowi i zostaje jako ostatnie, gdy reszta gaśnie. Na tablicy PLANS zostaje samotna pinezka.
+- `mu_koniec`: składane ramię, takie samo jak w całym filmie, wysuwa się ku widzowi i zostaje jako ostatnie, gdy reszta gaśnie. Na tablicy
+  PLANS zostaje samotna pinezka.
 - W muzeum zwiedzający obsługują ramiona przy ladzie z monetami; tablica MUSEUM zjeżdża na nitkach.
+
+Poprawki po podglądzie całego filmu (22.12.2026, lista reżysera: 7 błędów krytycznych, 17 usterek, 4 drobiazgi). Kwestie, kolejność i czasy
+ujęć zostały bez zmian. Co z tego wynika dla dalszej pracy:
+
+- Lalki odwracają się twardo, bez zwężania do kreski (`uklad_nt.py`, `Uklad.lalka`; Wytyczne 1.42).
+- Regał w gabinecie wisi nad głowami lalek (`gabinet.py`, `REGAL_Y`).
+- Składane ramię jest jedno w całym filmie, także w finale (`muzeum.py`, `ramie_ku_nam`).
+- Szare konsole grający trzymają ekranem do siebie: widać plecy i światło na twarzy. Pady w `kz_krzyz` mają wymyślone kształty i barwy.
+- Yokoi na targach w 1995 r. ma osobną lalkę `yokoi_siwy_czerwien`, żeby siwizna była widoczna w czerwonym świetle.
 
 ## 9. Prognoza w ciemno
 

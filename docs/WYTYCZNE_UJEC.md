@@ -295,8 +295,8 @@ Przy podmianie zsyntezowanego dźwięku na próbkę stara synteza liczy się dal
   (reżyser 15.11 o eunuchu: „kto to jest i czemu on jest taki ogromny?”).
 
 ### 1.16 Lalka patrzy tam, dokąd idzie
-- Zwrot lalki (`flip`) to kierunek ruchu. Kiedy zawraca, najpierw się obraca (odbicie lustrzane, bokiem widać grubość
-  tektury), potem rusza (reżyser 15.11: „jak idzie w lewo, to odbicie lustrzane go w lewo”).
+- Zwrot lalki (`flip`) to kierunek ruchu. Kiedy zawraca, najpierw się obraca (odbicie lustrzane, od razu,
+  bez zwężania po drodze — 1.42), potem rusza (reżyser 15.11: „jak idzie w lewo, to odbicie lustrzane go w lewo”).
 - Gest kierunku pokazuje się obrotem: „wskazuje wschód” = lalka obraca się w lewo, a po chwili w prawo (reżyser 15.11).
 - Chód przesuwa postać po ziemi; podskakiwanie w miejscu albo przesuwanie bez kroku to błąd (pilot 29.10: „potem on
   ciągle skacze w miejscu”).
@@ -819,8 +819,8 @@ nawet po 4–7 s.
   wolno przez drzewko czy postać (żagiel w „koniec2”).
 - **Napis rodzi się w kadrze**: tabliczka-okrzyk pojawia się cała przy tym, kto woła, i dopiero potem leci (nie wlatuje
   zza krawędzi kadru); z boków margines tytułowy 64 px (`_w_kadrze`).
-- **Obrót i przemiana widoczne przy 12 kl./s**: pół obrotu lalki trwa co najmniej 3 klatki szkicu (≥ 0,25 s), inaczej
-  na telefonie widać tylko migotanie dwóch lalek.
+- **Przemiana widoczna przy 12 kl./s**: przemiana jednej lalki w drugą trwa co najmniej 3 klatki szkicu (≥ 0,25 s),
+  inaczej na telefonie widać tylko migotanie dwóch lalek. Zwykły obrót tej samej lalki jest twardy (1.42).
 - **Ogon po kwestii**: gag kończy się do ok. 1,3 s po kwestii; dłużej tylko, gdy prosi o to reżyser (zdjęcie we „foto”,
   BONK w „pończochach”).
 - **Akcja na widoku** (reżyser 4.12, po próbce 2): kto bije albo podaje, stoi obok celu z wolnym miejscem między ciałami
@@ -949,6 +949,64 @@ początkowe 12 ujęć, bo tam też są jakieś dziwne rzeczy, np. postacie za ja
   w którym rzędzie, czy coś z blatu leży komuś na torsie. Na twarz i dłoń postaci, o której jest ujęcie, kontrola układu
   `u.widac(…, 0.95)`.
 
+### 1.42 Lalka odwraca się twardo, między dwiema klatkami
+
+**Reżyser 22.12.2026 (Nintendo, błąd w całym filmie):** „podczas zmiany kierunku postać spłaszcza się do cienkiej
+pionowej kreski… zamień płynne przejście przez scaleX = 0 na twardy flip między klatkami”.
+
+- `flip` na ekranie ma tylko dwie wartości: 1 i −1. Płynne przejście (`A.zwrot`, własny `tor`) wolno liczyć w ujęciu, ale
+  silnik bierze z niego znak; lekki podskok w połowie obrotu (ok. 2 % wzrostu) mówi, że odwraca się postać, a nie montaż
+  (`output/nintendo/uklad_nt.py`, `Uklad.lalka`).
+- Rzecz, którą lalka trzyma albo na której leży (wkrętak, wyciągnięte nogi, deska na kółkach), odwraca się w tej samej
+  klatce i też bez zwężania.
+- Kontrola: klatka po klatce wokół każdego obrotu; szerokość lalki się nie zmienia.
+
+### 1.43 Zdarzenie z opisu trwa, jest w kadrze i ma swój rozmiar
+
+**Reżyser 22.12.2026 (Nintendo):** kilku zdarzeń z rozpiski „brakuje”, choć były w kodzie: trwały po
+0,3–0,9 s, były za małe albo działy się poza kadrem (wielki stempel w `art_popeye` zjeżdżał na nitkach nad górną
+krawędzią, bo plan „detal” ma na starcie powiększenie ok. 2,2×).
+
+- Zdarzenie, na które wskazuje opis, widać **co najmniej 0,8 s**, zaczyna się najpóźniej 1 s przed końcem ujęcia i zajmuje
+  co najmniej 1/8 wysokości kadru. Krótsze albo mniejsze = go nie ma.
+- Zjazd, spadek, wejście i zejście mają widoczny **początek, drogę i koniec**. Kartka, która schodzi z deski, najpierw
+  wstaje, idzie, zeskakuje i ląduje; stempel zjeżdża, zawisa, bierze zamach i bije.
+- Stan sprzed zmiany stoi chwilę sam (cyfra 3 przed starciem ok. 0,3 s), inaczej widz myśli, że tak było od początku.
+- Położenie rzeczy sprawdza się w klatce po kadrowaniu, nie w liczbach sceny.
+- Długi odjazd nie zwalnia postaci z gry: kto zostaje w kadrze 2 s i dłużej, w tym czasie coś robi (1.25, 1.37).
+
+### 1.44 Za głową jest spokój
+
+**Reżyser 22.12.2026 (Nintendo):** czerwone kleszcze w podświetlonej wnęce „wyglądają jak rude włosy albo rogi”, łuk kart
+z maszyny „przechodzi przez głowę”, pokrywka spadła na głowę oblepioną ryżem i zlała się z nią, siwy Yokoi w czerwonym
+świetle miał „ciemnorude włosy”.
+
+- Za głową i tuż nad nią (pół głowy z każdej strony) nie ma czerwonego ani świecącego rekwizytu, lecących rzeczy ani cienia.
+  Regał z eksponatami zaczyna się nad głową najwyższej lalki, która przy nim stoi.
+- Cień postaci i cień jej rzeczy padają na gołą ścianę **obok** niej, nie na tablicę z napisem.
+- Prosta świecąca kreska przez całą ścianę czyta się jak przewód. Strzał światła to krótka kreska z błyskiem u wylotu
+  i rozbłyskiem w celu.
+- W kolorowym świetle sprawdź włosy, siwiznę i skórę; w razie czego wariant stroju z włosami w odcieniu, który znosi barwę
+  światła (`yokoi_siwy_czerwien`).
+
+### 1.45 Kto siedzi, ma pod sobą siedzisko, a z boku widać udo, kolano i goleń
+
+**Reżyser 22.12.2026 (Nintendo, limuzyna):** prezes „nie siedzi na kanapie, lewituje w pionie jak stojąca figurka”.
+
+- Lalka siedząca bokiem ma narysowane nogi: udo na siedzisku, kolano, goleń do podłogi (`wspolne.nogi_bokiem`), a jej biodra
+  są na wysokości siedziska. Tułów wsunięty za kanapę to nie jest siedzenie.
+- Klamka jest na drzwiach, a drzwi mają obrys. Lusterko wisi na szybie przedniej na nóżce, a oczy w nim patrzą tam, gdzie
+  siedzi osoba, o której mowa.
+- Kto podskakuje z siedzenia, odrywa się w pozie siedzącej; dopiero potem ląduje na nogach.
+
+### 1.46 Prawdziwy sprzęt poznaje się po sytuacji, nie po kopii 1:1
+
+**Reżyser 22.12.2026 (Nintendo):** szare konsole ekranem do kamery to „sylwetka DMG-01 1:1”, a pad miał „układ i kolory
+NES 1:1”. Film ma twarde wymaganie: bez logo i postaci z gier w kadrze.
+
+- Urządzenie trzyma się ekranem do grającego: widz widzi plecy (grubość, żebra, klapkę baterii) i światło ekranu na twarzy.
+- Kształt i barwy są wymyślone; guziki w jednym kolorze. Cztery kolorowe guziki na szarej obudowie to już konkretny model.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -984,6 +1042,8 @@ Zanim ujęcie trafi do Studio do oceny:
      głowy i barku w tym kadrze to błąd, także w klatce pełnego najazdu; przy każdym meblu zapisz, kto stoi za nim, a kto
      przed nim — nic z blatu nie leży na torsie, nikt zza stołu nie wychodzi za jego koniec (reżyser 18.12.2026: „co to
      za ręka znikąd”, „postacie za jakimiś rzeczami, a nie przed”).
+   - **Zdarzenia i głowy** (1.43, 1.44): przy każdym zdarzeniu z opisu zapisz pierwszą i ostatnią klatkę, w której je widać
+     (≥ 0,8 s, w kadrze); na klatkach z twarzą sprawdź, co jest za głową i tuż nad nią.
    - **Pary cięć**: dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
      dnia, kto gdzie jest, kto co trzyma, co leży), i czy n+1 to kontynuuje. Gdzie wynikanie się rwie, wolno dodać krótkie
      ujęcie-pomost (reżyser 21.11, „Bonnie and Clyde”: „zobacz każde ujęcie n i sprawdź, czy n+1 i n−1 jest spójne w miarę
@@ -1376,6 +1436,7 @@ i błędy znalezione w kontroli.
 | NVIDIA, ocena czterech próbek na telefon (16.12, reżyser wkleił ocenę Gemini) | „rozsypane czcionki (□□□)” w całym filmie (brak fontu w sparse checkout, cichy zapasowy font); kamera statyczna w puentach, nieczytelny monitor Hintona, gazeta Muska i tabliczka Denny's, zawieszki zasłaniały cel; Jensen bez reakcji na groźbę; szef Segi dwiema różnymi lalkami; Alex i Ilya jak klony; prasa H100 powtarzała gag DGX-1; reżyser: napis „I'LL K*** YOU” i piknięcie w lektorze | brak fontu = błąd (Podręcznik → Dziennik poprawek 14); 1.39 (najazd, mina, nic nie zasłania celu, tekst ekranu ≤ 2 linie); 1.40 (jedna osoba = jedna lalka, różne sylwetki); żaden gag dwa razy; `cenzura.py` |
 | NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
 | NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
+| Nintendo, cały film w podglądzie 480p (22.12, reżyser wkleił listę: 7 błędów krytycznych, 17 usterek, 4 drobiazgi) | postacie spłaszczały się do kreski przy każdym obrocie; kleszcze we wnęce jak rogi na głowie prezesa (auto_dwa, d_trzeci); prezes lewitował w limuzynie, klamka i lusterko wisiały luzem (auto_yokoi, auto_pasazer); brwi z poprzedniego gagu zostały na twarzy (art_guzik); rant arkusza wzgórz jako biały łuk na niebie (yo_droga); kieszeń na środku spodni, bez siadania (kz_kieszen); ramię w finale inne niż w reszcie filmu (mu_koniec); atrament z tych samych klocków (gang_bankrut); napis NEW PLAN ucięty przez 3 s (reka_koniec); neon ściany jak przewód (dlug_laser); odcięte dłonie-rękawice (auto_pomysl); zdarzenia za krótkie albo poza kadrem (art_szkice, art_popeye, d_licznik, d_wybor, d_start, yo_odejscie); klon prezesa i jeden gest w całej kolejce (usa_kolejka); dzieci z ręką jak w salucie (mu_fabryka); ekrany konsol do kamery (gb_sto); licznik bez przecinków (reka_milion) | 1.42–1.46 (nowe); 1.2 (rzecz z poprzedniego gagu znika), 1.7, 1.13, 1.41 |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

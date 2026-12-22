@@ -117,7 +117,7 @@ def olowek(seed=6017):
     return KL.sklej(64, 12, [(KL.R(12, 2, 54, 10), (232, 170, 50), dict(edge=1)), (KL.P([(0, 6), (12, 2), (12, 10)]), (232, 206, 160), dict(edge=1)), (KL.P([(0, 6), (4, 4), (4, 8)]), (40, 36, 36)), (KL.R(54, 2, 62, 10), (206, 92, 84), dict(edge=1))], seed)
 
 
-def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), mieszadlo=True, klej_=0.0, ton=(1.0, 1.0, 1.0), kadz_=True):
+def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), mieszadlo=True, klej_=0.0, ton=(1.0, 1.0, 1.0), kadz_=True, stop=None):
     """Hala: okna fabryczne, wał transmisyjny z pasami, prasy (przed aktorami albo, tyl, za nimi), strumienie kart, kadź z klejem.
     dzw — kąty dźwigni pras, klej_ — 0 grudki, 1 lustro, mieszadlo — czy łopatkę kładzie scena (False: ujęcie)."""
     wid = KL.widok(320, 340, "dachy", "dzien", seed=6021)
@@ -150,7 +150,7 @@ def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), miesza
     if karty > 0:
         for i, x in enumerate(X_M[:2]):
             x1 = (X_M[1] - 60, X_KADZ - 90)[i]
-            strumien(st, t, x + 118, Y_M + 34, x1, Y_M + (4 if i == 0 else 40), 172 - 20 * i, tempo=tempo, p=(W.P_LALKI if not tyl else P_TYL) - 0.012, seed=i, ile=karty)
+            strumien(st, t, x + 118, Y_M + 34, x1, Y_M + (4 if i == 0 else 40), 172 - 20 * i, tempo=tempo, p=(W.P_LALKI if not tyl else P_TYL) - 0.012, seed=i, ile=karty, stop=stop if i else None)
     if kadz_:
         W.mebel(st, t, "kadź", "kadz_kleju", kadz(), X_KADZ, H_KADZ)
         ky = Y_KADZ + 28
@@ -164,12 +164,15 @@ def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), miesza
     W.rampa(st)
 
 
-def strumien(st, t, x0, y0, x1, y1, wys, tempo=1.0, p=0.8, seed=0, n=13, ile=1.0):
-    """Karty lecą łukiem jedna za drugą jak taśma, każda trochę inaczej obrócona (zawsze rewersem do nas)."""
+def strumien(st, t, x0, y0, x1, y1, wys, tempo=1.0, p=0.8, seed=0, n=13, ile=1.0, stop=None):
+    """Karty lecą łukiem jedna za drugą jak taśma, każda trochę inaczej obrócona (zawsze rewersem do nas).
+    stop — od tej chwili prasa nie wyrzuca nowych kart, ostatnie dolatują."""
     for j in range(n):
         if j >= n * ile:
             break
         q = (t * tempo / 1.5 + j / n) % 1.0
+        if stop is not None and t - q * 1.5 / tempo > stop:
+            continue
         x = x0 + (x1 - x0) * q
         y = y0 + (y1 - y0) * q - 4 * wys * q * (1 - q)
         st.put(KL.spr("karta", W.karta()), x, y, p + 0.0002 * j, h=34, anchor=(0.5, 0.5), rot=-60 + 200 * q + 14 * math.sin(j * 2.1 + seed), sx=0.55 + 0.45 * abs(math.cos(q * 7 + j)), shadow=(2, 3, 3, 0.3))
@@ -177,12 +180,13 @@ def strumien(st, t, x0, y0, x1, y1, wys, tempo=1.0, p=0.8, seed=0, n=13, ile=1.0
 
 def s_d_start(st, w, t, T):
     """PP, jazda: Yokoi oliwi zawias dźwigni (ta sama oliwiarka co w 1981), kamera odjeżdża i jedzie wzdłuż pras; na „playing cards”
-    szyld PLAYING CARDS, SINCE 1889; na „Gunpei Yokoi” podpis; na „running” biegnie do drugiej prasy, łapie kartę w locie i ją mierzy."""
-    t_p, t_g, t_r = sl("d_start", "playing"), sl("d_start", "Gunpei"), sl("d_start", "machines") - 0.12
+    szyld PLAYING CARDS, SINCE 1889; na „Gunpei Yokoi” podpis; na „kept the machines” biegnie do drugiej prasy, łapie kartę w locie
+    i na „running” przykłada do niej linijkę."""
+    t_p, t_g, t_r = sl("d_start", "playing"), sl("d_start", "Gunpei"), sl("d_start", "machines") - 0.62
     bl = 1 - A.gladko(A.okno(t, 0.0, 1.5))
     A.kadr(st, t, T, "PP", na=A.tor(t, (0.0, (470, 420)), (1.5, (520, 366)), (t_r, (560, 366)), (t_r + 0.7, (990, 384))), ruch_="stoi", seed=600, wejscie=(-80, 0, 0.7))
-    W.zbliz(st, 1.0 + 0.42 * bl, dy=20 * bl)
-    scena(st, w, t, dzw=(8 + 10 * math.sin(t * 5) * math.exp(-0.8 * t), 6, -8))
+    W.zbliz(st, 1.0 + 0.42 * bl + 0.26 * A.gladko(A.okno(t, t_r + 0.6, t_r + 1.2)), dy=20 * bl)
+    scena(st, w, t, dzw=(8 + 10 * math.sin(t * 5) * math.exp(-0.8 * t), 6, -8), stop=t_r - 1.0)  # druga prasa milknie, zanim stanie pod jej łukiem kart
     zaw = (X_M[0] + 73, Y_M + 36)  # zawias dźwigni pierwszej prasy
     t_od = 1.75  # odstawia oliwiarkę na prasę
     x = A.tor(t, (0.0, 452), (t_r, 452), (t_r + 0.66, 1050))
@@ -198,7 +202,7 @@ def s_d_start(st, w, t, T):
     t_z = t_r + 0.74  # karta w dłoni
     tyl = 12 - (40 * math.sin(t * 17) if bieg else 0)
     if t > t_z:
-        tyl = A.siega(lambda s: s["punkt"](222, 300), t, t_z, t_z + 0.24, kat0=12, reka="tyl")
+        tyl = A.siega(lambda s: (s["punkt"](236, 262)[0] + 36, s["punkt"](236, 262)[1] + 16 + 7 * math.sin((t - t_z) * 9) * math.exp(-2.2 * (t - t_z))), t, t_z, t_z + 0.24, kat0=12, reka="tyl")
     szk = K.lalka(st, t, "yokoi", "yokoi_kombinezon", x, h=312, flip=fl, wejscie=False, hop=9 if bieg else 0, lean=A.tor(t, (0, -5), (t_od, -4), (t_od + 0.6, 0), (t_r, 0), (t_r + 0.15, 9), (t_r + 0.62, 2)),
                   przod=przod, tyl=tyl, mina=[(0.0, "neutral"), (t_g + 0.2, "radosc"), (t_r, "neutral"), (t_z + 0.3, "radosc")],
                   kiwa=A.tor(t, (0, -9), (t_od, -9), (t_od + 0.6, 0), (t_z, -6), (t_z + 0.3, 12)))
@@ -212,9 +216,9 @@ def s_d_start(st, w, t, T):
         W.rzecz(st, t, "oliwiarka", W.oliwiarka(), odst[0], odst[1], 70, W.P_PRZOD - 0.0008, anchor=(0.45, 0.97), sx=-1.0)
     if t > t_z:
         hx, hy = szk["przod"]["dlon"]
-        W.rzecz(st, t, "złapana karta", W.karta(), hx + 4, hy - 16, 46, szk["p"] + 0.002, anchor=(0.5, 0.5), rot=6 + 30 * math.exp(-9 * (t - t_z)), z=0.07)
-        kx, ky = szk["tyl"]["dlon"]
-        W.rzecz(st, t, "linijka", linijka(), kx + 16, ky - 14, 13, szk["p"] + 0.003, anchor=(0.4, 0.5), rot=-84 + 40 * (1 - A.okno(t, t_z, t_z + 0.24)), z=0.09)
+        W.rzecz(st, t, "złapana karta", W.karta(), hx + 4, hy - 26, 70, szk["p"] + 0.002, anchor=(0.5, 0.5), rot=2 + 34 * math.exp(-9 * (t - t_z)), z=0.07)
+        kx, ky = szk["tyl"]["dlon"]  # linijka stoi wzdłuż brzegu karty, dłoń trzyma ją od dołu i dosuwa
+        W.rzecz(st, t, "linijka", linijka(), kx, ky + 2, 20, szk["p"] + 0.003, anchor=(0.14, 0.5), rot=-88 + 50 * (1 - A.okno(t, t_z + 0.1, t_z + 0.36)), z=0.09)
     else:  # ta karta leci mu nad głową do ręki
         q = A.okno(t, t_z - 0.5, t_z)
         if q > 0:
@@ -226,7 +230,7 @@ def s_d_start(st, w, t, T):
         q = A.okno(t, t_p - 0.25, t_p + 0.35) * (1 - A.gladko(A.okno(t, t_r, t_r + 0.35)))
         x_, y_ = W.SW._w_kadrze(st, 760, 70, W.P_DEKO + 0.03, 560 * 62 / 84, wys=62, m=6)
         W.SW.zawies(st, spr, x_, y_, W.P_DEKO + 0.03, q, t, 602, "szyld PLAYING CARDS", drop=300, sway=2.4, h=62, strings=(0.08, 0.92), shadow=(4, 7, 7, 0.4))
-    W.podpis(st, t, "GUNPEI YOKOI · MAINTENANCE", 470, 236, t0=t_g, trwanie=1.6)
+    W.podpis(st, t, "GUNPEI YOKOI · MAINTENANCE", 470, 236, t0=t_g - 0.1, trwanie=1.25)
     W.najazd(st, t, t_z + 0.1, (x + 30, 466), W.P_LALKI, m=1.8, dl=0.3)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.03, 0.98))
 
@@ -242,7 +246,7 @@ def s_d_klej(st, w, t, T):
     t_k = T - 1.15  # sklejona karta w dłoniach
     A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (1128, 486)), (t_d, (1120, 476)), (t_b, (1140, 490)), (t_k, (1118, 474))), ruch_="dojazd", seed=603, drift=0.6, wejscie=(0, -26, 0.8))
     gl = A.gladko(A.okno(t, t_b + 0.28, t_b + 0.75))
-    scena(st, w, t, mieszadlo=False, klej_=gl)
+    scena(st, w, t, mieszadlo=False, klej_=gl, karty=0.0)  # taśma kart szła łukiem za głową i odciągała wzrok od kadzi
     pk = W.P_PRZOD + 0.0016
     xl, yl = X_KADZ + 18, Y_KADZ - 66
     zdj = A.gladko(A.okno(t, t_b - 0.62, t_b - 0.18))  # stara łopatka zjeżdża z trzpienia w górę
@@ -259,7 +263,7 @@ def s_d_klej(st, w, t, T):
         przod = (ks[0] + 15 + 24 * rozk, ks[1] - 4 * rozk)
         tyl = (ks[0] - 15 - 16 * rozk, ks[1] + 6 * rozk)
     elif t < t_b - 0.35:
-        ucho = lambda s: s["punkt"](126, 156)  # noqa: E731
+        ucho = lambda s: s["punkt"](118, 150)  # noqa: E731
         q1, q2 = A.gladko(A.okno(t, t_d - 0.45, t_d - 0.15)), A.gladko(A.okno(t, t_d - 0.12, t_d + 0.12))
         r_ = _slad(A.okno(t, t_d + 0.1, t_d + 0.95))
         kon = (ks[0] + 6 + r_[0] + 10, ks[1] + 10 + r_[1] + 8)
@@ -306,8 +310,8 @@ def s_d_klej(st, w, t, T):
         obr = 1.0 if t < t_b + 0.26 else 0.86 * math.cos((t - t_b - 0.26) * 7) + 0.06
         W.rzecz(st, t, "nowa łopatka", lopatka(False), x_n, y_n, 112, pk + 0.0002, anchor=(0.5, 0.04), sx=obr)
     if t < t_d - 0.14:
-        gx, gy = szk["punkt_g"](112, 124)
-        W.rzecz(st, t, "ołówek", olowek(), gx, gy, 8, ph, anchor=(0.62, 0.5), rot=20, z=0.05)
+        gx, gy = szk["punkt_g"](121, 127)  # za uchem: skośnie wzdłuż włosów, grotem w dół do tyłu; oko i skroń zostają wolne
+        W.rzecz(st, t, "ołówek", olowek(), gx, gy, 7, ph, anchor=(0.5, 0.5), rot=-52 + szk["rot"], z=0.05)
     if t > t_k - 0.36:
         W.rzecz(st, t, "sklejona karta", W.karta(), (fx + bx) / 2 if t > t_k - 0.06 else fx - 14, (fy - 11) if t > t_k - 0.36 else fy, 50, ph, anchor=(0.5, 0.5), rot=4 * szarp, z=0.02)
         for i in range(2):  # krople z karty wyjętej z kadzi

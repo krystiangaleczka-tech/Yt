@@ -13,22 +13,29 @@ from zestaw_nt import LALKI
 
 MIEJSCE = "limuzyna"
 SKORA, CHROM, SUFIT = (168, 44, 42), (212, 216, 222), (226, 206, 172)
-X_YA, X_YO = 372, 792
+X_YA, X_YO = 352, 792
 Y_S = 612  # wysokość siedzisk
-LUS = (956, 268)
+LUS = (1044, 262)  # na szybie przedniej, na nóżce od ramy dachu
+DRZ_X = (318, 520)  # drzwi prezesa: od tylnego słupka do środkowego; klamka i kołek przy przedniej krawędzi
 
 
 @KL.klocek
 def nadwozie(seed=6701):
     """Ściana wozu od środka (1500 × 720): sufit, trzy okna i szyba przednia jako dziury, czerwona tapicerka drzwi, chromowana listwa."""
-    dziury = [KL.P([(150, 420), (210, 214), (430, 214), (430, 420)]), KL.R(466, 214, 742, 420), KL.R(778, 214, 1040, 420), KL.P([(1086, 420), (1076, 214), (1150, 214), (1270, 420)])]
+    dziury = [KL.P([(130, 420), (190, 214), (396, 214), (396, 420)]), KL.R(452, 218, 606, 416), KL.R(702, 218, 1036, 416), KL.P([(1086, 420), (1076, 214), (1150, 214), (1270, 420)])]
+    drzwi_ = []  # drzwi tylne i przednie: ciemna szpara wokół skrzydła, rama okna, podłokietnik
+    for x0, x1 in ((428, 630), (678, 1060)):
+        drzwi_ += [(KL.R(x0, 200, x1, 690), KL.sh(SKORA, 0.26), dict(edge=0)), (KL.R(x0 + 5, 205, x1 - 5, 685), KL.sh(SKORA, 0.78), dict(edge=2, shade=0.08)), (KL.R(x0 + 14, 210, x1 - 14, 426), KL.sh(CHROM, 0.98), dict(edge=1)),
+                   (KL.R(x0 + 16, 560, x1 - 16, 584), KL.sh(SKORA, 0.5), dict(edge=2, shade=0.2)), (KL.R(x0 + 16, 604, x1 - 16, 668), KL.sh(SKORA, 0.66), dict(edge=1))]
     sc = KL.sklej(1500, 720, [(KL.R(0, 0, 1500, 720), KL.sh(SKORA, 0.62), dict(cien=0, shade=0.08)), (KL.R(0, 0, 1500, 190), SUFIT, dict(edge=1)), (KL.R(0, 182, 1500, 196), CHROM, dict(edge=1)),
-                              *[(k, KL.sh(CHROM, 0.98), dict(edge=1)) for k in (KL.P([(138, 432), (200, 202), (442, 202), (442, 432)]), KL.R(454, 202, 754, 432), KL.R(766, 202, 1052, 432), KL.P([(1072, 432), (1062, 202), (1160, 202), (1290, 432)]))],
-                              (KL.R(0, 470, 1500, 482), CHROM, dict(edge=1)), (KL.R(448, 432, 460, 720), KL.sh(SKORA, 0.42), dict(edge=1)), (KL.R(760, 432, 772, 720), KL.sh(SKORA, 0.42), dict(edge=1))], seed)
+                              *[(k, KL.sh(CHROM, 0.98), dict(edge=1)) for k in (KL.P([(118, 432), (180, 202), (408, 202), (408, 432)]), KL.P([(1072, 432), (1062, 202), (1160, 202), (1290, 432)]))],
+                              (KL.R(0, 470, 1500, 482), CHROM, dict(edge=1)), *drzwi_, *[(KL.R(x0 + 8, 452, x1 - 8, 462), CHROM, dict(edge=1)) for x0, x1 in ((428, 630), (678, 1060))]], seed)
 
     def rys(d):
         for x in range(20, 1500, 62):
             for y in range(500, 720, 48):
+                if 420 < x + 31 < 636 or 670 < x + 31 < 1068:  # skrzydła drzwi są gładkie: pikowanie zlewało się z klamką
+                    continue
                 d.line([(x, y), (x + 31, y + 24)], fill=KL.sh(SKORA, 0.44) + (190,), width=2)
                 d.line([(x + 31, y + 24), (x + 62, y)], fill=KL.sh(SKORA, 0.44) + (190,), width=2)
                 d.ellipse([x + 28, y + 21, x + 34, y + 27], fill=(226, 186, 120, 255))
@@ -67,6 +74,20 @@ def oparcie(tyl=True, seed=6713):
 
 
 @KL.klocek
+def kanapa(seed=6714):
+    """Tylna kanapa z boku (arkusz 240 × 330): gruba poduszka oparcia z zagłówkiem i głębokie siedzisko, na którym leżą uda prezesa."""
+    k = KL.sh(SKORA, 1.12)
+    im = KL.sklej(240, 330, [(KL.P([(4, 60), (26, 34), (92, 34), (112, 62), (126, 262), (10, 262)]), k, dict(edge=3, shade=0.14)), (KL.M(KL.R(26, 2, 96, 38), KL.E(28, 20, 16, 18), KL.E(94, 20, 16, 18)), KL.sh(k, 1.1), dict(edge=3, shade=0.12)),
+                             (KL.M(KL.R(16, 238, 214, 286), KL.E(212, 262, 20, 24)), KL.sh(k, 1.08), dict(edge=3, shade=0.14)), (KL.R(20, 284, 216, 326), KL.sh(k, 0.6), dict(edge=1))], seed)
+
+    def rys(d):
+        for y in range(76, 236, 42):
+            for x in (36, 78) if y % 84 < 42 else (56, 100):
+                d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=KL.sh(k, 0.55) + (255,))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
 def kierownica(seed=6715):
     """Kierownica z boku: wąska elipsa na kolumnie (arkusz 110 × 190)."""
     return KL.sklej(110, 190, [(KL.L([(30, 90), (104, 170)], 14), (60, 56, 60), dict(edge=1)), (KL.M(KL.E(34, 90, 26, 82)), (36, 34, 40), dict(edge=2)), (KL.E(34, 90, 16, 68), KL.sh(SKORA, 0.92), dict(cien=0.2)), (KL.L([(34, 24), (34, 156)], 7), CHROM), (KL.E(34, 90, 9, 14), CHROM, dict(edge=1))], seed)
@@ -80,21 +101,26 @@ def deska_rozdz(seed=6717):
 
 @KL.klocek
 def lusterko(oczy=0, seed=6721):
-    """Lusterko (arkusz 320 × 120) z odbitym paskiem twarzy Yokoia: oczy 0 — na drogę, 1 — zerkają do tyłu, 2 — zmrużone w uśmiechu."""
+    """Lusterko (arkusz 320 × 120) z odbitym paskiem twarzy Yokoia: oczy 0 — na drogę (w prawo), 1 — zerkają w lewo, do tyłu, na pasażera
+    (cała twarz obrócona w tę stronę: nos w lewo, źrenice w lewych kącikach), 2 — zmrużone w uśmiechu, też w lewo."""
     sk, wl = LALKI["yokoi_garnitur"]["skora"], (38, 34, 36)
-    im = KL.sklej(320, 120, [(KL.M(KL.R(16, 4, 304, 116), KL.R(4, 16, 316, 104)), CHROM, dict(edge=2)), (KL.R(16, 14, 304, 106), (150, 176, 186), dict(cien=0.4, kind="gladki")), (KL.P([(58, 106), (54, 14), (266, 14), (262, 106)]), sk, dict(edge=1)),
-                             (KL.P([(50, 14), (270, 14), (268, 26), (52, 26)]), (44, 48, 64), dict(edge=1)), (KL.P([(148, 60), (164, 100), (146, 104)]), KL.sh(sk, 0.86), dict(cien=0.2))], seed + oczy)
+    k = 1 if oczy == 0 else -1  # w którą stronę obrócona jest twarz
+    X = lambda x: 160 + k * (x - 160)  # noqa: E731
+    im = KL.sklej(320, 120, [(KL.M(KL.R(16, 4, 304, 116), KL.R(4, 16, 316, 104)), CHROM, dict(edge=2)), (KL.R(16, 14, 304, 106), (150, 176, 186), dict(cien=0.4, kind="gladki")), (KL.P([(X(64), 106), (X(58), 14), (X(272), 14), (X(276), 60), (X(268), 106)]), sk, dict(edge=1)),
+                             (KL.P([(X(52), 14), (X(84), 14), (X(80), 106), (X(56), 106)]), wl, dict(edge=1)), (KL.E(X(88), 74, 12, 17), KL.sh(sk, 0.92), dict(edge=1)), (KL.P([(X(50), 14), (X(278), 14), (X(276), 27), (X(52), 27)]), (44, 48, 64), dict(edge=1)),
+                             (KL.P([(X(206), 58), (X(236), 98), (X(204), 104)]), KL.sh(sk, 0.84), dict(edge=1, cien=0.3))], seed + oczy)
 
     def rys(d):
-        dx = (0, -13, -4)[oczy]
-        for s, x in ((-1, 108), (1, 208)):
-            d.line([(x - 30, 40 + 4 * s * (oczy == 1)), (x + 26, 36 - 2 * s * (oczy == 1))], fill=wl + (255,), width=8)
+        dx = k * (4 if oczy == 0 else 15)
+        for x, b in ((X(150), 26), (X(244), 19)):  # oko dalsze jest węższe (twarz 3/4)
+            d.line([(x - b - 3, 42 + 3 * k), (x + b, 42 - 3 * k)], fill=wl + (255,), width=8)
             if oczy == 2:
-                d.arc([x - 22, 56, x + 22, 92], 200, 340, fill=wl + (255,), width=7)
-            else:
-                d.line([(x - 26, 62), (x + 24, 60)], fill=(96, 62, 52, 255), width=4)
-                d.ellipse([x + dx - 9, 60, x + dx + 9, 82], fill=(34, 30, 34, 255))
-                d.ellipse([x + dx - 5, 64, x + dx, 69], fill=(240, 240, 240, 255))
+                d.arc([x - b + k * 4, 58, x + b - 4 + k * 4, 92], 200, 340, fill=wl + (255,), width=7)
+                continue
+            d.ellipse([x - b, 58, x + b, 84], fill=KL.sh(sk, 1.1) + (255,))
+            d.arc([x - b, 57, x + b, 88], 185, 355, fill=(96, 62, 52, 255), width=5)
+            xx = x + max(-b + 8, min(b - 8, dx))
+            d.ellipse([xx - 9, 61, xx + 9, 82], fill=(34, 30, 34, 255))
         d.polygon([(30, 100), (74, 18), (92, 18), (48, 100)], fill=(255, 255, 255, 46))
     return KL.warstwa(im, rys)
 
@@ -118,12 +144,12 @@ def scena(st, w, t, droga=0.0, oczy=0, lus_w=176, drga=0.0):
     st.put(KL.spr("nadwozie", nadwozie(), rim=0, crop=False, pad=0), 640, -10 + drga, 0.60, w=1500, anchor=(0.5, 0.0), shadow=(0, 0, 10, 0.4))
     st.put(KL.spr("dywanik", W.arkusz(1500, 90, [(KL.R(0, 0, 1500, 90), (84, 40, 44), dict(edge=2))], 6733), rim=0, crop=False, pad=0), 640, 652, 0.62, w=1500, anchor=(0.5, 0.0), shadow=None)
     u = K.uk(st, t)
-    u.put("kanapa", KL.spr("oparcie tylne", oparcie(True)), X_YA - 34, 694 + drga, 0.70, "dekoracja", h=344, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.4))
+    u.put("kanapa", KL.spr("kanapa tylna", kanapa()), X_YA - 2, 694 + drga, 0.70, "dekoracja", h=336, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.4))
     u.put("fotel kierowcy", KL.spr("oparcie przednie", oparcie(False)), X_YO - 34, 694 + drga, 0.70, "dekoracja", h=330, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.4))
     u.put("deska rozdzielcza", KL.spr("deska rozdzielcza", deska_rozdz()), 1090, 700 + drga, 0.735, "dekoracja", h=250, anchor=(0.5, 1.0), shadow=(4, 6, 8, 0.4))
-    st.put(KL.spr("klamka drzwi", klamka()), 470, 520 + drga, 0.70, w=62, anchor=(0.5, 0.5))
+    st.put(KL.spr("klamka drzwi", klamka()), DRZ_X[1] - 42, 500 + drga, 0.604, w=60, anchor=(0.5, 0.5), sx=-1.0)
     lx, ly = LUS
-    st.put(KL.spr("nóżka lusterka", W.arkusz(14, 60, [(KL.R(3, 0, 11, 60), CHROM, dict(edge=1))], 6735)), lx, 176 + drga, 0.752, h=ly - 170, anchor=(0.5, 0.0))
+    st.put(KL.spr("nóżka lusterka", W.arkusz(40, 90, [(KL.R(2, 0, 38, 12), CHROM, dict(edge=1)), (KL.R(15, 8, 25, 90), KL.sh(CHROM, 0.86), dict(edge=1))], 6735)), lx, 176 + drga, 0.752, h=ly - 170, anchor=(0.5, 0.0))
     u.put("lusterko", KL.spr(f"lusterko {oczy}", lusterko(oczy)), lx, ly + drga * 1.6, 0.755, "rzecz", w=lus_w, anchor=(0.5, 0.5), rot=1.2 * math.sin(t * 7) * min(1, abs(drga)), shadow=(3, 5, 6, 0.4))
     W.rampa(st)
 
@@ -142,7 +168,10 @@ def rece_na_kierownicy(x=866, y=560):
 
 def _kierowca(st, t, drga, **kw):
     ys = W.y_siedzi("yokoi_garnitur", 312, Y_S)
-    return K.lalka(st, t, "yokoi", "yokoi_garnitur", X_YO, h=312, flip=1.0, y=ys + drga, siedzi=True, nogi=706, wejscie=False, **kw)
+    kw["lean"] = kw.get("lean", 0.0) - 3
+    szk = K.lalka(st, t, "yokoi", "yokoi_garnitur", X_YO, h=312, flip=1.0, y=ys + drga, siedzi=True, wejscie=False, **kw)
+    W.nogi_bokiem(st, t, "yokoi", szk, "yokoi_garnitur", 706, dl=84)
+    return szk
 
 
 def s_auto_yokoi(st, w, t, T):
@@ -175,9 +204,12 @@ def s_auto_yokoi(st, w, t, T):
 
 
 def _prezes(st, t, drga, szarp, przod=None, **kw):
+    """Prezes siedzi na kanapie: plecy odchylone na oparcie, uda na siedzisku, teczka na kolanach."""
     ys = W.y_siedzi("yamauchi", 326, Y_S)
-    szk = K.lalka(st, t, "yamauchi", "yamauchi", X_YA - 16 * szarp, h=326, flip=1.0, y=ys + drga, siedzi=True, nogi=706, wejscie=False, lean=-9 * szarp, przod=przod or W.dosieg((X_YA + 52 - 10 * szarp, 598)), tyl=W.dosieg((X_YA + 30 - 10 * szarp, 604), "tyl"), **kw)
-    W.rzecz(st, t, "teczka prezesa", W.teczka(kolor=(120, 66, 44)), X_YA + 48 - 14 * szarp, 634 + drga, 62, szk["p"], anchor=(0.5, 1.0), rot=-3 * szarp, z=0.03)
+    kol = (X_YA + 62 - 10 * szarp, 596)
+    szk = K.lalka(st, t, "yamauchi", "yamauchi", X_YA - 8 - 12 * szarp, h=326, flip=1.0, y=ys + drga, siedzi=True, wejscie=False, lean=-6 - 7 * szarp, przod=przod or W.dosieg((kol[0] + 16, kol[1] - 26)), tyl=W.dosieg((kol[0] - 14, kol[1] - 16), "tyl"), **kw)
+    W.nogi_bokiem(st, t, "yamauchi", szk, "yamauchi", 706, dl=100)
+    W.rzecz(st, t, "teczka prezesa", W.teczka(kolor=(120, 66, 44)), kol[0] - 2 - 4 * szarp, 606 + drga, 58, szk["p"], anchor=(0.5, 1.0), rot=-3 - 4 * szarp, z=0.03)
     return szk
 
 
@@ -192,12 +224,12 @@ def s_auto_pasazer(st, w, t, T):
     drga = 2.2 * math.sin((dl + t) * 31)
     scena(st, w, t, droga=d, oczy=1 if t < t_w + 0.5 else 0 if t < t_s - 0.1 else 2, lus_w=A.tor(t, (0.0, 236), (t_w - 0.4, 236), (t_w, 176)), drga=drga)
     kl = A.okno(t, t_w + 0.32, t_w + 0.40)  # kołek zamka
-    W.rzecz(st, t, "kołek zamka", W.arkusz(14, 34, [(KL.R(4, 8, 10, 34), CHROM, dict(edge=1)), (KL.E(7, 7, 6, 6), CHROM, dict(edge=1))], 6741), 494, 436 + drga + 20 * kl, 28, 0.602, anchor=(0.5, 1.0))
+    W.rzecz(st, t, "kołek zamka", W.arkusz(14, 34, [(KL.R(4, 8, 10, 34), CHROM, dict(edge=1)), (KL.E(7, 7, 6, 6), CHROM, dict(edge=1))], 6741), DRZ_X[1] - 26, 428 + drga + 20 * kl, 28, 0.5995, anchor=(0.5, 1.0))
     if t > t_w + 0.36:
-        W.SW.iskry(st, t, t_w + 0.36, 494, 428, p=0.76, seed=685, col=(1.0, 0.95, 0.7))
+        W.SW.iskry(st, t, t_w + 0.36, DRZ_X[1] - 26, 420, p=0.76, seed=685, col=(1.0, 0.95, 0.7))
     pu = A.gladko(A.okno(t, t_s + 0.1, T - 0.4))
     na = A.gladko(A.okno(t, t_w - 0.35, t_w - 0.02)) * (1 - pu)
-    szk = _prezes(st, t, drga, 0.0, przod=W.dosieg(W.mix((X_YA + 52, 598), (452, 522 + drga + 4 * A.puls(t, t_w + 0.1, 0.08, 0.05, 0.12) + 3 * A.puls(t, t_w + 0.6, 0.08, 0.05, 0.12)), na)), mina=[(0.0, "neutral"), (t_w - 0.1, "strach"), (t_w + 0.4, "zdziwienie"), (t_s + 0.5, "neutral")],
+    szk = _prezes(st, t, drga, 0.0, przod=W.dosieg(W.mix((X_YA + 78, 570), (DRZ_X[1] - 60, 506 + drga + 4 * A.puls(t, t_w + 0.1, 0.08, 0.05, 0.12) + 3 * A.puls(t, t_w + 0.6, 0.08, 0.05, 0.12)), na)), mina=[(0.0, "neutral"), (t_w - 0.1, "strach"), (t_w + 0.4, "zdziwienie"), (t_s + 0.5, "neutral")],
                   kiwa=A.tor(t, (0, 0), (t_w - 0.1, 8), (t_w + 0.36, 8), (t_w + 0.5, -6), (t_s, -4), (t_s + 0.5, 0), (T, 5)))
     kr = rece_na_kierownicy()
     gada = t > t_s

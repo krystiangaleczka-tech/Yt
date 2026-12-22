@@ -15,7 +15,6 @@ X_KUCHNIA, H_KUCHNIA = 356, 138  # palnik; blat na y = STOPY - H_KUCHNIA
 X_GARNEK, H_GARNEK = 356, 150
 Y_PALNIK = W.STOPY - H_KUCHNIA - 14  # dno garnka na ruszcie
 X_STOL, H_STOL = 960, 150
-LAD = (X_STOL + 26, 396)  # tu spada pokrywka: czubek melonika
 MISKI = (0.17, 0.5, 0.83)  # położenia misek na blacie (ułamek szerokości)
 KOMISJA = ("komisja_fedora", "komisja_melonik", "komisja_slomkowy")
 
@@ -178,7 +177,7 @@ def scena(st, w, t, ogien=1.0, kontrolki=1.0):
 def s_plan_ryz(st, w, t, T):
     """PP, szarpnięcia: garnek INSTANT RICE podskakuje na palniku od pierwszej klatki, Yamauchi nabiera z niego chochlą; na
     „instant rice” kosztuje przed komisją w kapeluszach; na „nobody” przełyka z trudem, a komisja odsuwa miski; na „seconds”
-    pokrywka wylatuje pod sufit, a ryż oblepia komisję po czubki kapeluszy."""
+    pokrywka wylatuje pod okap i spada krzywo na garnek, a ryż oblepia komisję po czubki kapeluszy."""
     t_i, t_n, t_s = sl("plan_ryz", "instant"), sl("plan_ryz", "nobody"), sl("plan_ryz", "seconds")
     A.kadr(st, t, T, "PP", na=A.tor(t, (0.0, (596, 372)), (t_i, (668, 372)), (t_s + 0.1, (668, 372)), (t_s + 0.8, (730, 372))), ruch_="dojazd", seed=570,
            wstrzas=[(t_s + 0.01, 13), (t_s + 0.73, 7)], wejscie=(0, -34, 0.7))
@@ -202,14 +201,14 @@ def s_plan_ryz(st, w, t, T):
         dy = 7 * abs(math.sin(t * 23)) * (0.3 + nap)
         W.rzecz(st, t, "pokrywka", pokrywka(), X_GARNEK - 40 * uch, rant + 9 - dy - 4 * uch, 48, pg + 0.001, rot=prz + 2.5 * math.sin(t * 27) * (0.4 + nap) - 11 * uch, anchor=(0.5 - 0.42 * uch, 1.0))
     else:
-        dt = t - t_s  # w górę, odbicie od sufitu, spada na melonik i zostaje na nim krzywo
+        dt = t - t_s  # w górę, odbicie od okapu, spada z powrotem na garnek i zostaje na nim krzywo
         if dt < 0.72:
             if dt < 0.34:
                 q = 1 - (1 - dt / 0.34) ** 1.5
                 xp, yp = X_GARNEK + 70 * q, rant - 24 + (34 - rant + 24) * q
             else:
                 q = (dt - 0.34) / 0.38
-                xp, yp = X_GARNEK + 70 + (LAD[0] - X_GARNEK - 70) * q, 34 + (LAD[1] - 34) * q * q - 40 * math.sin(math.pi * q)
+                xp, yp = X_GARNEK + 70 - 58 * q, 34 + (rant - 20 - 34) * q * q
             W.rzecz(st, t, "pokrywka", pokrywka(), xp, yp, 48, W.P_PRZOD + 0.02, rot=1090 * dt * (1 if dt < 0.72 else 0), anchor=(0.5, 0.5))
     # para z garnka: coraz gęstsza; po wybuchu grzyb pary
     W.para(st, t, X_GARNEK + 66, rant + 4, pg - 0.002, n=6, wys=150 + 90 * nap, szer=16 + 16 * nap, okres=1.5 - 0.6 * nap, h=36 + 20 * nap, seed=571)
@@ -269,7 +268,7 @@ def s_plan_ryz(st, w, t, T):
         u_ = K.uk(st, t)
         for j in range(64):
             i = j % 3
-            na_kap = j < 15 and j != 7  # na meloniku ląduje pokrywka, nie druga gruda przy oku
+            na_kap = j < 15
             if na_kap:  # denko i rondo kapelusza, oba barki: przyklejone, więc jadą razem z głową i korpusem
                 u0, v0 = ((128, 58), (176, 58), (106, 88), (110, 240), (198, 240))[j // 3]
                 cx, cy = (glowy[i]["punkt_g"] if j < 9 else glowy[i]["punkt"])(u0, v0)
@@ -288,7 +287,6 @@ def s_plan_ryz(st, w, t, T):
         z = A.ruch(A.okno(dt, 0.34, 0.74), 0.0, 0.1)
         if z > 0.01:
             st.put(KL.spr("zaspa ryżu", zaspa()), X_STOL, ys + 6, W.P_PRZOD + 0.010, h=50 * z, anchor=(0.5, 1.0), sx=2.2, shadow=(2, -3, 5, 0.3))
-        if dt >= 0.72:  # pokrywka siedzi na meloniku
-            gx, gy = glowy[1]["punkt_g"](152, 24)
-            W.rzecz(st, t, "pokrywka", pokrywka(), gx, gy, 48, W.P_PRZOD + 0.02, rot=glowy[1]["glowa"].rot - 5 + 12 * math.exp(-6 * (dt - 0.72)) * math.cos(26 * (dt - 0.72)), anchor=(0.5, 1.0))
+        if dt >= 0.72:  # pokrywka siada krzywo na garnku i jeszcze brzęczy
+            W.rzecz(st, t, "pokrywka", pokrywka(), X_GARNEK + 12, rant + 8, 48, pg + 0.001, rot=9 + 13 * math.exp(-5 * (dt - 0.72)) * math.cos(26 * (dt - 0.72)), anchor=(0.62, 1.0))
     W.swiatlo(st, w, t, dim=1.0, extra=(1.05, 1.06, 1.05))

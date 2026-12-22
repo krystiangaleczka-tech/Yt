@@ -43,4 +43,11 @@ DZIENNIK_PO = [
      "Dlaczego: plan_upadek, yo_odejscie, yo_droga i yo_stol ruszają celowo powoli. Zamiast skoku między sąsiednimi klatkami liczy się u nich "
      "zmiana od pierwszej klatki, z tym samym progiem 2% w 0,5 s.\nWynik kontroli: 0 błędów, 4 uwagi.",
      ["output/nintendo/kontrola_ruchu.py"]),
+    ("Claude", "poprawka", "Lista reżysera po podglądzie 480p: 7 błędów krytycznych, 17 usterek, 4 drobiazgi",
+     "Dlaczego: reżyser obejrzał cały film i wkleił listę błędów z kodami ujęć (22.12.2026).\n"
+     "Co: lalki odwracają się twardo w całym filmie; regał w gabinecie wyżej niż głowy; limuzyna z kanapą, drzwiami i lusterkiem na szybie; "
+     "zdarzenia za krótkie albo poza kadrem dostały czas i miejsce (stempel, kartka na rogach, kreda, linijka, kropki oliwy, stos kartek); "
+     "ramię w finale takie jak w całym filmie. Kwestie, kolejność i czasy ujęć bez zmian. Nowe zasady: Wytyczne 1.42–1.46.\n"
+     "Wynik kontroli: układ, ruch, ciągłość, dziury i scenografia bez błędów, 4 uwagi o ruchu. To znaczy tylko, że rysunek trzyma zasady; poprawki ocenia reżyser.",
+     ["output/nintendo/miejsca", "output/nintendo/uklad_nt.py", "docs/WYTYCZNE_UJEC.md", "docs/filmy/nintendo/ujecia/dane.py"]),
 ]

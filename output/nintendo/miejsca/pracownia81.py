@@ -317,7 +317,8 @@ def powodz(st):
 
 def s_d_wybor(st, w, t, T):
     """PP, najazd: ranek jak w prologu, kartki na podłodze. Miyamoto ze słuchawką w dłoni ogląda się przez lewe ramię, na „chance” przez prawe:
-    nikogo; na „landed” wskazuje na siebie; na „Shigeru Miyamoto” podpis, a stos odrzuconych kartek zsuwa się z deski."""
+    nikogo, a łokieć strąca trzy
+    kartki z wierzchu stosu; na „landed” wskazuje na siebie; tuż przed „Shigeru Miyamoto” z deski sypie się cały stos, na nazwisko podpis."""
     t_c, t_l, t_m = sl("d_wybor", "chance"), sl("d_wybor", "landed"), sl("d_wybor", "Shigeru")
     A.kadr(st, t, T, "PP", na=A.tor(t, (0.0, (740, 420)), (t_l, (770, 432)), (t_m, (776, 440)), (T, (770, 446))), ruch_="stoi", seed=551, wejscie=(70, 0, 0.6))
     W.zbliz(st, A.tor(t, (0.0, 1.26), (t_c, 1.32), (t_l - 0.1, 1.36), (t_l + 0.2, 1.58), (t_m - 0.1, 1.54), (t_m + 0.4, 1.36), (T, 1.42)))
@@ -326,25 +327,35 @@ def s_d_wybor(st, w, t, T):
     u = K.uk(st, t)
     fl = 1.0 if t < 0.02 else A.zwrot(t, 0.02, 1.0, -1.0, dl=0.2) if t < t_c + 0.42 else A.zwrot(t, t_c + 0.45, -1.0, 1.0, dl=0.2) if t < t_l - 0.35 else A.zwrot(t, t_l - 0.35, 1.0, -1.0, dl=0.18)
     pal = A.gladko(A.okno(t, t_l - 0.12, t_l + 0.1))
-    tr = A.puls(t, t_m + 0.02, 0.08, 0.1, 0.3)  # łokciem trąca stos
+    tr = max(0.6 * A.puls(t, t_c + 0.34, 0.08, 0.08, 0.3), A.puls(t, t_m - 0.46, 0.08, 0.1, 0.3))  # łokciem trąca stos
     szk = K.lalka(st, t, "miyamoto", "miyamoto", X_GRAFIK, h=318, flip=fl, wejscie=False, przod=W.dosieg(lambda s: s["punkt"](222, 284)), tyl=W.dosieg(lambda s: W.mix(W.mix(s["punkt"](110, 400), s["punkt"](168, 292 + 5 * math.sin(t * 16) * (t < t_l + 0.7)), pal), (s["punkt"](60, 380)), 0.9 * tr), "tyl"),
                   lean=A.tor(t, (0, -7), (0.2, -7), (t_c + 0.1, -6), (t_c + 0.5, 0), (t_c + 0.8, -7), (t_l - 0.3, -4), (t_l, 4), (T, 1)), kiwa=A.tor(t, (0, -8), (t_c, -6), (t_c + 0.6, -8), (t_l - 0.3, -6), (t_l + 0.1, 10), (t_l + 0.6, 4), (t_m + 0.3, 14), (T, 12)),
                   mina=[(0.0, "neutral"), (t_c + 0.55, "zdziwienie"), (t_l + 0.45, "strach"), (t_m + 0.35, "zdziwienie")])
     hx, hy = szk["przod"]["dlon"]
     gl = 2.5 * math.sin(t * 40) * (math.sin(t * 6) > 0.1)
     W.rzecz(st, t, "słuchawka z Ameryki", KL.sluchawka(150, 44, (176, 52, 44)), hx, hy - 6, 24, szk["p"] + 0.005, anchor=(0.5, 0.45), rot=-52 * szk["flip"] + gl, z=0.1)
-    pts = [(-420 + (hx + 420) * q, 300 + (hy + 18 - 300) * q + 150 * math.sin(math.pi * q) + 5 * math.sin(t * 4 + q * 9)) for q in [i / 40 for i in range(41)]]
-    W.kabel(st, pts, szk["p"] - 0.004, width=3.4, color=(122, 34, 30), z=0.0)
-    # stos odrzuconych kartek na lewym brzegu deski: chwieje się, na nazwisko zjeżdża na podłogę
-    t_z = t_m + 0.06
+    # kabel ze zwojami: zwisa ze słuchawki, przewiesza się przez deskę i leży luźno na podłodze; przy każdym obrocie jeszcze się kołysze
+    koly = sum(26 * math.exp(-2.6 * (t - tz)) * math.sin(8.5 * (t - tz)) for tz in (0.0, t_c + 0.42, t_l - 0.35) if t > tz)
+    A0, A1, A2, A3 = (hx - 6, hy + 26), (hx - 30 + 1.4 * koly, hy + 190), (hx - 120 + 0.7 * koly, W.STOPY + 34), (hx - 330, W.STOPY - 26)
+    osie = [tuple((1 - q) ** 3 * A0[c] + 3 * q * (1 - q) ** 2 * A1[c] + 3 * q * q * (1 - q) * A2[c] + q ** 3 * A3[c] for c in (0, 1)) for q in [i / 260 for i in range(261)]]
+    osie += [(A3[0] - 720 * q, A3[1] + 22 * math.sin(q * 11) + 8 * q) for q in [i / 90 for i in range(1, 91)]]
+    pts = []
+    for n_, (x, y) in enumerate(osie):
+        a_ = n_ * 0.62
+        r_ = 6.5 * min(1.0, n_ / 16) * (1.0 if n_ < 200 else max(0.0, 1 - (n_ - 200) / 80))
+        pts.append((x + r_ * math.cos(a_), y + 0.7 * r_ * math.sin(a_)))
+    W.kabel(st, pts, W.P_PRZOD + 0.0045, width=3.0, color=(150, 40, 34), z=0.0)
+    # stos odrzuconych kartek na lewym brzegu deski: przy pierwszym obrocie zjeżdżają trzy z wierzchu, na nazwisko sypie się cały stos
     for i in range(12):
-        q = t - t_z - 0.035 * (11 - i)
-        x, y, rot = X_DESKA - 96 + 3 * math.sin(i * 2.3), Y_KR + 2 - 6 * i, 3 * math.sin(i * 1.7) + 1.2 * math.sin(t * 6) * i / 11
+        t_z = t_c + 0.40 + 0.16 * (11 - i) if i > 8 else t_m - 0.42 + 0.055 * (8 - i)
+        q = t - t_z
+        chw = math.sin(t * 7) * (1.2 + 2.6 * A.okno(t, t_m - 1.1, t_m - 0.45)) * i / 11
+        x, y, rot = X_DESKA - 96 + 3 * math.sin(i * 2.3) - 1.6 * chw, Y_KR + 2 - 6 * i, 3 * math.sin(i * 1.7) + chw
         sy = 0.28
         if q > 0:
-            qk = min(1.0, q / 0.62)
-            x -= (90 + 21 * i) * qk ** 1.2
-            y = y + (W.STOPY - 66 + 5 * (i % 5) - y) * qk ** 2 - 46 * math.sin(math.pi * qk)
+            qk = min(1.0, q / 0.8)
+            x -= (96 + 23 * i) * qk ** 1.1 + 14 * math.sin(qk * 8 + i) * (1 - qk)
+            y = y + (W.STOPY - 66 + 5 * (i % 5) - y) * qk ** 2 - 40 * math.sin(math.pi * qk)
             rot += (-1) ** i * 150 * qk * (1 - qk) + (i * 37 % 40 - 20) * qk
             sy = 0.28 + 0.6 * math.sin(math.pi * min(1.0, qk * 1.05)) * (qk < 1) + 0.24 * qk
         st.put(KL.spr(f"kartka {i % 5}", W.kartka(112, 84, tasma=False, linie=5, seed=5551 + i % 5)), x, y, W.P_PRZOD + 0.0022 + 0.0001 * i if q <= 0 else W.P_PRZOD + 0.03 + 0.0002 * i, h=70, anchor=(0.5, 0.5), rot=rot, sy=sy, shadow=(1, 3, 4, 0.35))
@@ -364,17 +375,18 @@ def kartka_idzie(faza=0, seed=5565):
 
 def s_art_szkice(st, w, t, T):
     """D, najazd, wieczór: Miyamoto (głowa i bark nad deską) kończy kartkę ołówkiem; na „idea after idea” odkłada jedną, zaraz następną, stosik
-    rośnie; na „walk upstairs” jedna kartka schodzi z deski i drepcze na zagiętych rogach do schodów; na „themselves” potyka się na pierwszym
-    stopniu i pada."""
+    rośnie; na „drawings can't” wierzchnia kartka staje na zagiętych rogach, idzie brzegiem deski, zeskakuje i na „walk upstairs” drepcze przez
+    podłogę do schodów; na „themselves” zahacza o pierwszy stopień i pada."""
     t_i, t_a, t_w, t_t = sl("art_szkice", "idea"), sl("art_szkice", "after"), sl("art_szkice", "walk"), sl("art_szkice", "themselves")
-    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (812, 450)), (t_i, (830, 456)), (t_w - 0.35, (860, 460)), (t_w + 0.3, (960, 500)), (t_t - 0.1, (1036, 536)), (T, (1040, 540))), ruch_="stoi", seed=552, wejscie=(40, 10, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_i, 0.94), (t_w - 0.35, 0.90), (t_w + 0.3, 0.78), (t_t - 0.1, 0.94), (T, 1.06)))
+    t_o = sl("art_szkice", "drawings") + 0.02  # kartka wstaje
+    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (812, 450)), (t_i, (830, 456)), (t_o - 0.1, (900, 492)), (t_w, (946, 502)), (t_t - 0.2, (976, 512)), (t_t + 0.3, (1050, 540)), (T, (1056, 542))), ruch_="stoi", seed=552, wejscie=(40, 10, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_i, 0.94), (t_o - 0.1, 0.84), (t_w, 0.78), (t_t - 0.2, 0.80), (t_t + 0.3, 1.0), (T, 1.06)))
     scena(st, w, t, "wieczor", "caly", pulpit=False)
     # kartki: rysuje → podnosi rewersem → kładzie na stosik z prawej; okres coraz krótszy
-    KON = [t_i - 0.05, t_a + 0.30, t_a + 1.0]  # kiedy odkłada
+    KON = [t_i - 0.05, t_a + 0.22, t_a + 0.80]  # kiedy odkłada
     ost = sum(1 for x in KON if t >= x + 0.26)
     XS, YS = X_DESKA + 66, Y_KR + 3
-    odj = 1 if t > t_w - 0.42 else 0
+    odj = 1 if t > t_o else 0
     n = 2 + ost - odj
     W.rzecz(st, t, "stosik kartek", stosik(max(1, n)), XS, YS + 3, 9 + 5 * n, W.P_PRZOD + 0.0012)
     cel, nies = None, None
@@ -393,23 +405,34 @@ def s_art_szkice(st, w, t, T):
     # kartka wędrowniczka
     X_ST = 1126  # pierwszy stopień
     if odj:
-        s = t - t_w + 0.42
-        zej = A.gladko(A.okno(t, t_w - 0.05, t_w + 0.18))
-        x = A.tor(t, (t_w - 0.42, XS), (t_w - 0.10, X_DESKA + 150), (t_w + 0.18, 990), (t_t - 0.02, X_ST - 40), przestrzal=0.0) if t < t_t else X_ST - 40
-        y = YS + (650 - YS) * zej ** 1.6 - 34 * math.sin(math.pi * zej)
-        kr_ = int(s * 11) % 2
-        rot, sy = 9 * math.sin(s * 34), 1.0
-        img = kartka_idzie(1 + kr_)
-        if t > t_t - 0.05:  # zahacza rogiem o stopień: leci na twarz i ląduje płasko
-            q = min(1.0, (t - t_t + 0.05) / 0.34)
-            rot = 96 * q ** 1.7
-            x, y = X_ST - 40 + 78 * q, 650 - 30 * math.sin(math.pi * q) - 6 * q
-            img, sy = kartka_idzie(0), 1.0
+        # wstaje z rewersu → brzegiem deski → zeskok jak na spadochronie → podłogą do schodów → potknięcie
+        H_K, POD = 92, 654
+        t_sk, t_la = t_w - 0.24, t_w + 0.12  # zeskok i lądowanie
+        s = t - t_o
+        wst = A.gladko(A.okno(t, t_o, t_o + 0.24))
+        x = A.tor(t, (t_o, XS), (t_o + 0.2, XS + 2), (t_sk, X_DESKA + 134), (t_la, X_DESKA + 196), (t_la + 0.06, X_DESKA + 200), (t_t, X_ST - 38), przestrzal=0.0)
+        lec = A.okno(t, t_sk, t_la)
+        y = YS + 2 if t < t_sk else YS + 2 + (POD - YS - 2) * lec ** 1.5 - 30 * math.sin(math.pi * lec) if t < t_la else POD
+        idz = (t_o + 0.24 < t < t_sk) or (t_la + 0.06 < t < t_t)
+        fz = s * 2 * math.pi * 3.1
+        img = kartka_idzie(1 + int(s * 6.2) % 2) if idz else kartka_idzie(0)
+        rot = 11 * math.sin(fz) if idz else -10 * math.sin(math.pi * lec)
+        y -= 5 * abs(math.sin(fz)) if idz else 0
+        lad = math.exp(-11 * (t - t_la)) if t > t_la else 0.0  # ugina się po skoku
+        sy, sx, kot = (0.16 + 0.84 * wst) * (1 - 0.32 * lad), 0.92 * (1 + 0.16 * lad), (0.5, 1.0)
+        if t > t_t:  # zahacza rogiem o stopień: leci na twarz i ląduje płasko na stopniu
+            q = min(1.0, (t - t_t) / 0.36)
+            rot = 92 * q ** 1.8
+            x, y = X_ST - 38 + 82 * q, POD - 34 * math.sin(math.pi * q) - 40 * q
+            sy, sx = 1.0, 0.92
             if q >= 1:
-                od = t - t_t - 0.29
-                st.put(KL.spr("obłoczek 3", W.obloczek(seed=54)), x + 20, 648, W.P_PRZOD + 0.02, h=26 + 60 * od, anchor=(0.5, 0.5), alpha=max(0.0, 0.7 - 1.1 * od), shadow=None)
-                rot = 90 + 5 * math.exp(-6 * od) * math.sin(od * 30)
-        W.rzecz(st, t, "wędrująca kartka", img, x, y, 74, W.P_PRZOD + 0.012, anchor=(0.5, 1.0) if t < t_t - 0.05 else (0.5, 0.9), rot=rot, sx=0.92)
+                od = t - t_t - 0.36
+                st.put(KL.spr("obłoczek 3", W.obloczek(seed=54)), x + 36, POD - 44, W.P_PRZOD + 0.02, h=30 + 70 * od, anchor=(0.5, 0.5), alpha=max(0.0, 0.8 - 1.1 * od), shadow=None)
+                rot = 90 + 6 * math.exp(-6 * od) * math.sin(od * 30)
+        if 0 < t - t_la < 0.5:
+            for s_ in (-1, 1):
+                st.put(KL.spr("obłoczek 1", W.obloczek(seed=52)), X_DESKA + 198 + s_ * (24 + 90 * (t - t_la)), POD - 6, W.P_PRZOD + 0.011, h=18 + 30 * (t - t_la), anchor=(0.5, 0.5), alpha=0.8 - 1.6 * (t - t_la), shadow=None)
+        st.put(KL.spr("wędrująca kartka", img), x, y, W.P_PRZOD + 0.012, h=H_K, anchor=kot, rot=rot, sx=sx, sy=sy, shadow=(3, 5, 6, 0.4))
     # pierwszy stopień wystaje przed ścianę
     W.deko(st, "pierwszy stopień", W.arkusz(260, 60, [(KL.R(2, 2, 258, 18), KL.sh(DREWNO, 1.15), dict(edge=2)), (KL.R(8, 16, 252, 58), KL.sh(DREWNO, 0.9), dict(edge=1))], 5567), X_ST + 100, 652, h=48, p=W.P_PRZOD + 0.006, anchor=(0.5, 1.0), napisy=False)
     W.swiatlo(st, w, t, dim=0.98, extra=WIECZOR)
@@ -524,7 +547,7 @@ def pulpit_b(swieci=False, wc=False, seed=5577):
 
 
 def s_art_guzik(st, w, t, T):
-    """D, najazd: ta sama pracownia, obok deski stolik z pulpitem: drążek i jeden guzik; Miyamoto (brwi z poprzedniego ujęcia) krąży nad nim palcem;
+    """D, najazd: ta sama pracownia, obok deski stolik z pulpitem: drążek i jeden guzik; Miyamoto (już bez dorysowanych brwi, ołówek za uchem) krąży nad nim palcem;
     na „one spare button” guzik zapala się na czerwono; na „turned” wciska go; na „jump” podskakuje sam, a za nim ołówek, kubek i cały stół."""
     t_o, t_t, t_j = sl("art_guzik", "one"), sl("art_guzik", "turned"), sl("art_guzik", "jump")
     A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (900, 470)), (t_o - 0.1, (930, 480)), (t_o + 0.25, (950, 500)), (t_t, (950, 500)), (t_t + 0.5, (930, 470)), (t_j, (930, 440)), (T, (930, 432))), ruch_="stoi", seed=554, wejscie=(-50, 0, 0.6), wstrzas=[(t_t + 0.02, 3), (t_j + 0.52, 7)])
@@ -558,6 +581,5 @@ def s_art_guzik(st, w, t, T):
     fl = A.zwrot(t, 0.0, -1.0, 1.0, dl=0.2)
     szk = K.lalka(st, t, "miyamoto", "miyamoto", X_M, h=318, flip=fl, wejscie=False, przod=przod, tyl=A.tor(t, (0, 16), (t_j - 0.12, 20), (t_j + 0.1, 150), (t_j + 0.5, 120), (T, 140)), lift=s_m, sink=0.12 * A.puls(t, t_j - 0.16, 0.1, 0.02, 0.06), lean=A.tor(t, (0, 6), (t_o, 9), (t_t, 11), (t_t + 0.5, 0), (T, 0)), kiwa=A.tor(t, (0, 12), (t_o + 0.1, 16), (t_t, 18), (t_t + 0.5, 0), (t_j, -10), (T, -8)),
                   mina=[(0.0, "neutral"), (t_o, "zdziwienie"), (t_t + 0.1, "radosc")], mrugaj=t < t_j)
-    brwi(st, szk)
     olowek_za_uchem(st, t, szk)
     W.swiatlo(st, w, t, dim=1.0, extra=RANO)

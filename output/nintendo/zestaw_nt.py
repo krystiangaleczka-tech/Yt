@@ -39,6 +39,9 @@ LALKI.update({
                                  buty=(60, 46, 36), tylem=True),
     "yokoi_siwy": dict(_yokoi, wlosy=(150, 146, 144), siwe=True, stroj="garnitur", gora=(122, 92, 62), dol=(104, 78, 54),
                        krawat=(74, 104, 128)),
+    # ta sama siwizna co wyżej, rozjaśniona pod czerwone światło targów 1995 (ciemna szarość wyglądała na rude włosy; chłodny odcień znosi czerwień)
+    "yokoi_siwy_czerwien": dict(_yokoi, wlosy=(170, 212, 222), siwe=True, stroj="garnitur", gora=(122, 92, 62), dol=(104, 78, 54),
+                                krawat=(74, 104, 128)),
     # Hiroshi Yamauchi: prezes w granacie; po 1973 r. starszy, dwurzędowy garnitur, przydymione okulary
     "yamauchi_mlody": dict(_yamauchi, stroj="garnitur", gora=(36, 44, 74), dol=(32, 38, 64), krawat=(150, 44, 44), szer=1.02),
     "yamauchi": dict(_yamauchi, wlosy=SZPAK, stroj="dwurzedowy", gora=(44, 46, 62), dol=(40, 42, 56), krawat=(150, 44, 44),

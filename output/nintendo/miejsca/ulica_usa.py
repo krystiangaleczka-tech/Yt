@@ -321,9 +321,23 @@ def bilet_1(seed=5447):
 KOLEJKA = ("gracz_1", "chlopak", "dziewczyna", "gracz_3", "przechodzien", "gracz_2", "mama", "gracz_4", "gosc", "babcia", "ekipa_2", "tata", "dziewczyna", "ekipa_1", "gracz_1", "chlopak")
 
 
+def _reka_w_kolejce(i, t):
+    """Co kto robi z rękami, czekając: (przód, tył) — każdy co innego, żeby tłum nie miał jednego sztywnego gestu."""
+    f = math.sin(t * 4.2 + 1.9 * i)
+    pt = lambda u, v, du=0.0, dv=0.0: W.dosieg(lambda s: s["punkt"](u + du, v + dv))  # noqa: E731
+    return ((pt(196, 300), pt(176, 326, 0, 4 * f)),  # założone ręce
+            (4 + 3 * f, 7 - 3 * f),  # wzdłuż ciała
+            (pt(208, 246, 0, 4 * f), 8),  # poprawia kołnierz
+            (pt(200, 262, 0, 3 * f), 9),  # zerka na zegarek
+            (pt(190, 384), pt(120, 384)),  # ręce w kieszeniach
+            (pt(214, 300, 6 * f, 12 * f), pt(196, 330)),  # liczy drobne na dłoni
+            (152 + 14 * math.sin(t * 9 + i), 10),  # macha do kogoś
+            (10, pt(132, 372, 0, 3 * f)))[(i * 5 + 1) % 8]  # ręka na biodrze
+
+
 def s_usa_kolejka(st, w, t, T):
-    """PO, jazda: nocna ulica; ciężarówka z automatami odjeżdża w prawo, kamera rusza wzdłuż kolejki od drzwi ARCADE w lewo; na „tens of
-    thousands” kolejka skręca za róg, potem za następny; na „American branch” krzywy szyld z prologu prostuje się na gwoździach; na „safe”
+    """PO, jazda: nocna ulica; ciężarówka z automatami odjeżdża spod salonu, kamera rusza wzdłuż kolejki od drzwi ARCADE w lewo; na „tens of
+    thousands” kolejka skręca za róg, a na „machines” wyprzedza nas druga pełna ciężarówka; na „American branch” krzywy szyld z prologu prostuje się na gwoździach; na „safe”
     z drugiej strony wchodzi początek kolejki (tabliczka 1st): zamknęła się w koło."""
     t_t, t_a, t_s = sl("usa_kolejka", "tens"), sl("usa_kolejka", "American"), sl("usa_kolejka", "safe")
     X0 = A.tor(t, (0.0, 2160), (0.5, 2120), (t_t, 1700), (3.3, 1240), (t_a - 0.1, 800), (t_a + 0.5, 700), (T, 660), przestrzal=0.0)
@@ -364,11 +378,11 @@ def s_usa_kolejka(st, w, t, T):
         krok = (t * 0.55 + i * 0.37) % 1.0
         x_ = x + 26 * A.gladko(min(1.0, krok * 2.2)) + 26 * int(t * 0.55 + i * 0.37)
         skacze = max(0.0, math.sin(t * 9 + i * 2)) * 10 * (i % 4 == 1)
-        K.lalka(st, t, f"kolejka {i}", KOLEJKA[i], x_, y=Y_STOP, h=300 + (i * 7) % 24, flip=1.0, wejscie=False, hop=4 * (krok < 0.45) + skacze, przod=(18, 40, 14, 28)[i % 4] + 8 * math.sin(t * 5 + i), tyl=12 + 5 * math.sin(t * 3 + i), lean=2 * math.sin(t * 2.1 + i), kiwa=(4, -6, 2, 7)[i % 4] + 3 * math.sin(t * 2.6 + i * 1.7), mina=("radosc", "neutral", "zdziwienie", "radosc")[(i + int(t * 0.7)) % 4], tint=NOCNY, glebia=0.0006 * i)
+        K.lalka(st, t, f"kolejka {i}", KOLEJKA[i], x_, y=Y_STOP, h=300 + (i * 7) % 24, flip=1.0, wejscie=False, hop=4 * (krok < 0.45) + skacze, przod=_reka_w_kolejce(i, t)[0], tyl=_reka_w_kolejce(i, t)[1], lean=2 * math.sin(t * 2.1 + i), kiwa=(4, -6, 2, 7)[i % 4] + 3 * math.sin(t * 2.6 + i * 1.7), mina=("radosc", "neutral", "zdziwienie", "radosc")[(i + int(t * 0.7)) % 4], tint=NOCNY, glebia=0.0006 * i)
     # pierwszy w kolejce: przy drzwiach salonu, a na „safe” wchodzi z lewej, za plecami ostatniego
     xp = 2262 if t < 3.0 else A.tor(t, (t_s - 0.55, 40), (t_s + 0.32, 372), (T, 392))
     if t < 3.0 or t > t_s - 0.6:
-        szk = K.lalka(st, t, "pierwszy w kolejce", "dziecko_1", xp, y=Y_STOP, h=236, flip=1.0, wejscie=False, hop=7 if t_s - 0.6 < t < t_s + 0.3 else 5 * max(0, math.sin(t * 8)), przod=138 + 8 * math.sin(t * 6), tyl=18, mina="radosc", kiwa=-4 + 4 * math.sin(t * 3), tint=NOCNY, glebia=0.012, twarz_zakryta=t < 1.2)  # na początku mija go ciężarówka
+        szk = K.lalka(st, t, "pierwszy w kolejce", "dziecko_1", xp, y=Y_STOP, h=236, flip=1.0, wejscie=False, hop=7 if t_s - 0.6 < t < t_s + 0.3 else 5 * max(0, math.sin(t * 8)), przod=138 + 8 * math.sin(t * 6), tyl=18, mina="radosc", kiwa=-4 + 4 * math.sin(t * 3), tint=NOCNY, glebia=0.012, twarz_zakryta=t < 1.6)  # na początku mija go ciężarówka
         if szk:
             hx, hy = szk["przod"]["dlon"]
             W.rzecz(st, t, "tabliczka 1st", bilet_1(), hx, hy + 8, 92, szk["p"] + 0.004, anchor=(0.5, 0.95), rot=5 * math.sin(t * 6))
@@ -376,14 +390,16 @@ def s_usa_kolejka(st, w, t, T):
                 K.uk(st, t).napis("tabliczka 1st", (0.1, 0.08, 0.9, 0.58), "1st", oprocz=())
     # ostatni w kolejce: ogląda się, bo za nim staje pierwszy
     og = t > t_s + 0.05
-    K.lalka(st, t, "ostatni w kolejce", "starszy_pan", 552, y=Y_STOP, h=312, flip=1.0 if not og else A.zwrot(t, t_s + 0.05, 1.0, -1.0, dl=0.2), wejscie=False, przod=16, tyl=14, kiwa=A.tor(t, (0, 2), (t_s + 0.1, 0), (t_s + 0.4, 12), (T, 12)), mina=[(0.0, "neutral"), (t_s + 0.2, "zdziwienie")], tint=NOCNY) if t > 3.2 else None
-    # ciężarówka
-    xc = 2170 + 90 * t + 520 * t * t
-    if xc < 3300:
-        tr = 2.0 * math.sin(t * 38)
-        W.rzecz(st, t, "ciężarówka", ciezarowka(), xc, 716 + 0.5 * tr, 262, P.rampa - 0.006, rot=-0.8 + 0.2 * tr)
-        W.para(st, t, xc - 372, 690, P.rampa - 0.005, n=6, wys=60, szer=70, okres=0.7, h=60, alpha=0.7, seed=9, tint=(0.62, 0.6, 0.66))
-        st.put(W.J.glow(), xc + 390, 640, P.rampa - 0.004, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.4, shadow=None, tint=(1.0, 0.92, 0.66))
+    K.lalka(st, t, "ostatni w kolejce", "gracz_4", 552, y=Y_STOP, h=312, flip=1.0 if not og else A.zwrot(t, t_s + 0.05, 1.0, -1.0, dl=0.2), wejscie=False, przod=16, tyl=14, kiwa=A.tor(t, (0, 2), (t_s + 0.1, 0), (t_s + 0.4, 12), (T, 12)), mina=[(0.0, "neutral"), (t_s + 0.2, "zdziwienie")], tint=NOCNY) if t > 3.2 else None
+    # ciężarówki: pierwsza rusza spod salonu w prawo; druga, na „thousands of machines”, wyprzedza kamerę wzdłuż kolejki w lewo
+    for nr, xc, s_ in ((0, 2120 + 60 * t + 300 * t * t, 1.0), (1, A.tor(t, (2.35, 2420), (3.35, 1250), (4.35, -160), (4.9, -900), przestrzal=0.0), -1.0)):
+        if abs(xc - X0) > 1180 or (nr == 1 and not 2.35 < t < 4.9):
+            continue
+        tr = 2.0 * math.sin(t * 38 + nr)
+        pc = P.rampa - 0.006 + 0.0002 * nr
+        W.rzecz(st, t, f"ciężarówka {nr}", ciezarowka(), xc, 716 + 0.5 * tr, 262, pc, rot=-0.8 * s_ + 0.2 * tr, sx=s_)
+        W.para(st, t, xc - 372 * s_, 690, pc + 0.001, n=6, wys=60, szer=70, okres=0.7, h=60, alpha=0.7, seed=9, tint=(0.62, 0.6, 0.66))
+        st.put(W.J.glow(), xc + 390 * s_, 640, pc + 0.002, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.4, shadow=None, tint=(1.0, 0.92, 0.66))
     W.swiatlo(st, w, t, dim=1.04, extra=(1.02, 0.98, 1.02))
 
 

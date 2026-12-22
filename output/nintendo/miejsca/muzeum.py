@@ -96,7 +96,7 @@ def scena(st, w, t, lampki=(1.0,) * 7, pilki=True):
 def starszy(st, t, x, fl, cel, chwyt, **kw):
     """Elegancki starszy pan z własnym ramieniem, na podłodze za końcem lady."""
     uch = (x + 46 * fl, 540)
-    r = W.ramie(st, t, "ramię starszego pana", uch[0], uch[1], cel, W.P_PRZOD + 0.008, n=8, dl=32, chwyt=chwyt, wariant="plastik", szcz=52)
+    r = W.ramie(st, t, "ramię starszego pana", uch[0], uch[1], cel, W.P_PRZOD + 0.008, n=8, dl=32, chwyt=chwyt, szcz=52)
     return K.lalka(st, t, "starszy pan", "starszy_pan", x, h=316, flip=fl, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), **kw)
 
 
@@ -122,7 +122,7 @@ def s_mu_monety(st, w, t, T):
         L = 34 + (58 if kid else 18 if i == 0 else 42) * wy + 4 * math.sin(t * 6 + i) * (t < ta)
         ux = x + 46 * f
         cel = (ux + L * f, uy + 12 * wy - (30 if kid else 4) * pod)  # dorosły trzyma piłkę nisko, żeby nie zasłonić sąsiada
-        r = W.ramie(st, t, f"ramię {i}", ux, uy, cel, P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=(0.25 + 0.75 * wy_) * (1 - 0.8 * zl), wariant="plastik", szcz=44)
+        r = W.ramie(st, t, f"ramię {i}", ux, uy, cel, P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=(0.25 + 0.75 * wy_) * (1 - 0.8 * zl), szcz=44)
         # żeton: z dłoni do szczeliny
         wrz = A.okno(t, tz - 0.3, tz)
         if t < tz + 0.02:
@@ -148,32 +148,44 @@ def s_mu_monety(st, w, t, T):
     fl = 1.0 if t < t_f - 0.02 else A.zwrot(t, t_f - 0.02, 1.0, -1.0, dl=0.14)
     f = 1.0 if fl > 0 else -1.0
     cel = (xp + 46 * f + f * (52 + 56 * abs(math.sin(t * 8))) * (1 if t > t0 else 0.6), 560 + 26 * math.sin(t * 8))
-    starszy(st, t, xp, f if abs(fl) > 0.2 else 0.2 * f, cel, 0.5 + 0.5 * math.sin(t * 16), hop=11 * abs(math.sin(t * 12)) * (t > t0 - 0.2), lean=A.tor(t, (0, 0), (t0, 8), (t_f, 4), (t_f + 0.3, 9), (T, 6)), kiwa=6 + 5 * math.sin(t * 10), mina=[(0.0, "neutral"), (t0, "radosc"), (t_f, "zdziwienie"), (t_f + 0.45, "radosc")])
+    starszy(st, t, xp, f, cel, 0.5 + 0.5 * math.sin(t * 16), hop=11 * abs(math.sin(t * 12)) * (t > t0 - 0.2), lean=A.tor(t, (0, 0), (t0, 8), (t_f, 4), (t_f + 0.3, 9), (T, 6)), kiwa=6 + 5 * math.sin(t * 10), mina=[(0.0, "neutral"), (t0, "radosc"), (t_f, "zdziwienie"), (t_f + 0.45, "radosc")])
     W.swiatlo(st, w, t, dim=1.02, extra=(1.03, 1.0, 0.96))
 
 
 @KL.klocek
 def ramie_ku_nam(k=24, otw=10, seed=8421):
-    """Składane ramię w skrócie, prosto na widza (800 × 620): nożyce rosną od dłoni dziewczynki (400, 60) w dół, do chwytaka przy
-    obiektywie. k = 0..24 — wysunięcie, otw = 0..10 — rozwarcie szczęk (na boki, przyssawkami do nas)."""
-    a, b, guma = W.RAMIE_BARWY["plastik"]
+    """Składane ramię w skrócie, prosto na widza (800 × 620): te same drewniane listewki i czerwone szczęki co w całym filmie (W.ramie),
+    rosną od dłoni dziewczynki (400, 60) w dół, do chwytaka przy obiektywie. k = 0..24 — wysunięcie, otw = 0..10 — rozwarcie szczęk."""
+    a, b, guma = W.RAMIE_BARWY["drewno"]
     k_, o_ = k / 24, otw / 10
     N = 6
-    sk = lambda i: 0.22 + (0.10 + 0.80 * k_) * (i / N) ** 1.4  # noqa: E731
+    sk = lambda i: 0.22 + (0.10 + 0.62 * k_) * (i / N) ** 1.4  # noqa: E731
     pol = lambda i: (150 - 66 * k_) * sk(i)  # noqa: E731
-    c = [(400 + 40 * k_ * (i / N) ** 1.5, 60 + (46 + 160 * k_) * (0.35 * (i / N) + 0.65 * (i / N) ** 1.7)) for i in range(N + 1)]
+    c = [(400 + 30 * k_ * (i / N) ** 1.5, 60 + (46 + 150 * k_) * (0.35 * (i / N) + 0.65 * (i / N) ** 1.7)) for i in range(N + 1)]
     l_, p_ = [(x - pol(i), y) for i, (x, y) in enumerate(c)], [(x + pol(i), y) for i, (x, y) in enumerate(c)]
     parts = []
     for i in range(N):
         gr = 30 * (sk(i) + sk(i + 1)) / 2
-        parts += [(KL.L([p_[i], l_[i + 1]], gr), b, dict(edge=2, shade=0.1)), (KL.L([l_[i], p_[i + 1]], gr), a, dict(edge=2, shade=0.1))]
+        parts += [(KL.L([p_[i], l_[i + 1]], gr), KL.sh(b, 0.94), dict(edge=2, shade=0.1)), (KL.L([l_[i], p_[i + 1]], gr), a, dict(edge=2, shade=0.1))]
         mx, my = (c[i][0] + c[i + 1][0]) / 2, (c[i][1] + c[i + 1][1]) / 2
-        parts.append((KL.E(mx, my, gr * 0.26, gr * 0.26), (90, 70, 60), dict(edge=0)))
-    s = sk(N)
+        parts.append((KL.E(mx, my, gr * 0.2, gr * 0.2), (92, 84, 80), dict(edge=0)))
+    # szczęki: kształt z W._szczeka (wygięta listewka, na końcu czerwona guma), powiększony, zawias na końcu nożyc
+    S_ = 3.5 * sk(N)
     for zn, (px, py) in ((-1, l_[N]), (1, p_[N])):
-        kx, ky = px + zn * (26 + 74 * o_) * s, py + (92 - 40 * o_) * s
-        tx, ty = px + zn * (-40 + 206 * o_) * s, py + (128 - 112 * o_) * s
-        parts += [(KL.L([(px, py), (kx, ky), (tx, ty)], 38 * s), a if zn > 0 else b, dict(edge=2, shade=0.12)), (KL.E(tx, ty, 66 * s, 66 * s), guma, dict(edge=3, shade=0.18)), (KL.E(tx, ty, 46 * s, 46 * s), KL.sh(guma, 0.76), dict(edge=1)), (KL.E(tx, ty, 18 * s, 18 * s), KL.sh(guma, 1.2), dict(edge=0))]
+        ka = math.radians(6 + 30 * o_)
+        zaw = (px + (c[N][0] - px) * 0.45, py)
+
+        def P_(pts):  # noqa: B023
+            out = []
+            for u_, v_ in pts:
+                wz, bk = u_ - 6, 33 - v_  # wzdłuż ramienia, w bok
+                wz, bk = wz * math.cos(ka) - bk * math.sin(ka) * 0.35, bk * math.cos(ka) + wz * math.sin(ka)
+                out.append((zaw[0] + zn * bk * S_ * 1.12, zaw[1] + wz * S_ * 0.86))  # noqa: B023
+            return KL.P(out)
+        parts += [(P_([(2, 27), (12, 17), (24, 9), (38, 5), (52, 5), (61, 11), (54, 18), (40, 18), (28, 22), (18, 30), (10, 39), (3, 37)]), KL.sh(b, 1.04), dict(edge=3, shade=0.12)),
+                  (P_([(50, 1), (62, 2), (71, 8), (74, 17), (72, 26), (62, 30), (52, 24), (46, 13)]), guma, dict(edge=3, shade=0.18)), (P_([(56, 7), (65, 9), (67, 18), (61, 23), (54, 16)]), KL.sh(guma, 1.22), dict(edge=0, cien=0))]
+        nx, ny = zaw
+        parts.append((KL.E(nx, ny, 13 * sk(N), 13 * sk(N)), (92, 84, 80), dict(edge=1)))
     return KL.sklej(800, 620, parts, seed)
 
 
@@ -184,13 +196,13 @@ def ciemnosc():
 
 
 def s_mu_koniec(st, w, t, T):
-    """Z, odjazd (ciąg): dziewczynka za ladą wysuwa ramię ku kamerze; na „long gone” za nią zjeżdża na nitkach pusta tablica PLANS z jedną
-    pinezką i odjeżdża w górę; na „nobody asked for” chwyt otwiera się tuż przed nami; na „still reaching” lampki rampy gasną jedna po
+    """Z, odjazd (ciąg): dziewczynka za ladą wysuwa ramię ku kamerze; na „plans” za nią zjeżdża na nitkach pusta tablica PLANS z jedną
+    pinezką, zasłania gabloty, wisi przez całe „long gone” i dopiero na „the toy” odjeżdża w górę; na „nobody asked for” chwyt otwiera się tuż przed nami; na „still reaching” lampki rampy gasną jedna po
     drugiej; ostatnie gaśnie ramię, wciąż otwarte."""
     from gabinet import pinezka, tablica_plans
     t_p, t_l, t_b, t_n, t_s = sl("mu_koniec", "plans"), sl("mu_koniec", "long"), sl("mu_koniec", "but"), sl("mu_koniec", "nobody"), sl("mu_koniec", "still")
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 512)), (t_l, (690, 440)), (t_b + 0.3, (676, 450)), (t_n, (680, 546)), (t_n + 0.4, (684, 556)), (t_s, (682, 552)), (T, (680, 546))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 1.10), (t_l, 0.79), (t_b + 0.3, 0.86), (t_n, 1.10), (t_n + 0.4, 1.04), (t_s, 0.98), (T, 0.88)))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 470)), (t_p, (640, 412)), (t_b, (640, 410)), (t_n - 0.15, (672, 556)), (t_n + 0.05, (680, 566)), (t_n + 0.4, (684, 572)), (t_s, (682, 566)), (T, (680, 558))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_p, 0.80), (t_b, 0.84), (t_n, 0.98), (t_n + 0.4, 0.97), (t_s, 0.94), (T, 0.86)))
     gas = [t_s - 0.05 + 0.15 * i for i in (0, 6, 1, 5, 2, 4, 3)]
     kol = sorted(range(7), key=lambda j: (0, 6, 1, 5, 2, 4, 3).index(j))
     moc = [1.0] * 7
@@ -200,15 +212,15 @@ def s_mu_koniec(st, w, t, T):
     jas = sum(moc) / 7
     scena(st, w, t, moc)
     # tablica PLANS: na nitkach zza górnej krawędzi i z powrotem
-    zj = A.ruch(A.okno(t, t_l - 0.30, t_l + 0.12), 0.0, 0.06) * (1 - A.gladko(A.okno(t, t_l + 0.95, t_l + 1.5)) ** 2)
+    zj = A.ruch(A.okno(t, t_p - 0.40, t_p + 0.02), 0.0, 0.06) * (1 - A.gladko(A.okno(t, t_b + 0.12, t_b + 0.62)) ** 2)
     if zj > 0.001:
-        XT, YT = 640, -260 + 470 * zj
-        rot = 2.4 * math.sin(t * 5) * math.exp(-0.8 * max(0.0, t - t_l))
-        for s_ in (-90, 90):
+        XT, YT = 640, -330 + 498 * zj
+        rot = 2.4 * math.sin(t * 5) * math.exp(-0.8 * max(0.0, t - t_p))
+        for s_ in (-110, 110):
             st.line([(XT + s_, -460), (XT + s_, YT + 6)], W.P_LALKI - 0.022, width=2, color=(120, 108, 92), alpha=0.9)
-        W.deko(st, "tablica PLANS", tablica_plans(), XT, YT, h=184, p=W.P_LALKI - 0.021, rot=rot, napisy=t_l + 0.15 < t < t_l + 0.9, oprocz=("dziewczynka",))
+        W.deko(st, "tablica PLANS", tablica_plans(), XT, YT, h=236, p=W.P_LALKI - 0.021, rot=rot, napisy=t_p + 0.1 < t < t_b + 0.1, oprocz=("dziewczynka",))
         a_ = math.radians(rot)
-        W.rzecz(st, t, "pinezka", pinezka(), XT + 62 - math.sin(a_) * 84, YT + 84 + math.sin(a_) * 62, 15, W.P_LALKI - 0.020, anchor=(0.5, 0.5))
+        W.rzecz(st, t, "pinezka", pinezka(), XT + 84 - math.sin(a_) * 112, YT + 112 + math.sin(a_) * 84, 22, W.P_LALKI - 0.020, anchor=(0.5, 0.5))
     # goście w tle: zostali na swoich miejscach, patrzą na dziewczynkę
     wys = A.tor(t, (0.0, 0.16), (0.5, 0.46), (t_l, 0.52), (t_b + 0.35, 0.60), (t_n - 0.28, 0.60), (t_n - 0.02, 1.0), (T, 1.0), przestrzal=0.0)
     otw = A.tor(t, (0.0, 0.25), (t_n - 0.1, 0.15), (t_n + 0.14, 1.0), (T, 1.0), przestrzal=0.05)
@@ -219,7 +231,7 @@ def s_mu_koniec(st, w, t, T):
         dl_ = {"tata": 16, "dziecko 4": 8}.get(n, 22)
         uy = Y_BL - (22 if h < 290 else 34)
         ku = 1.0 if x < 640 else -1.0
-        r = W.ramie(st, t, f"ramię {i}", x + 46 * f, uy, (x + (46 + 34 + dl_) * f, uy + 4 - pn), P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=0.2, wariant="plastik", szcz=44)
+        r = W.ramie(st, t, f"ramię {i}", x + 46 * f, uy, (x + (46 + 34 + dl_) * f, uy + 4 - pn), P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=0.2, szcz=44)
         W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), x + (46 + 34 + dl_ + 24) * f, uy + 4 - pn, 26, P_LADA + 0.0065, anchor=(0.5, 0.5))
         K.lalka(st, t, n, key, x, h=h, flip=ku if ku == f else f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), lean=1.5 * math.sin(t * 1.4 + i), kiwa=5 * math.sin(t * 1.7 + i), mina="radosc", mrugaj=True, twarz_zakryta=n == "mama")  # mama stoi dalej przy ladzie, za lewą krawędzią kadru
     starszy(st, t, X_SP, -1.0, (X_SP - 46 - 52, 560), 0.4, lean=2, kiwa=4 + 2 * math.sin(t * 2), mina="radosc", hop=0)

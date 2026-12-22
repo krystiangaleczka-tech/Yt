@@ -15,8 +15,8 @@ OKNO, DRZWI = (24, 96, 196, 410), (1112, 226, 1272, W.POD_Y + 6)
 KAL = (253, 296)  # kalendarz: środek górnej krawędzi
 TAB = (446, 236, 276, 226)  # tablica PLANS: środek góry x, y, szerokość, wysokość
 KARTKI = {"TAXIS": (384, 330), "RICE": (510, 404)}  # pinezki
-REGAL_X, REGAL_Y, REGAL_W = 800, 316, 312
-NISZE = ((705, 452), (800, 452), (895, 452))  # środek podstawy każdego wgłębienia
+REGAL_X, REGAL_Y, REGAL_W = 800, 242, 312  # wgłębienia kończą się nad głową stojącego prezesa (386): szczęki ramienia nie wyrastają mu z włosów
+NISZE = ((705, 378), (800, 378), (895, 378))  # środek podstawy każdego wgłębienia
 X_B, H_B = 900, 150
 Y_BLAT = W.STOPY - H_B
 SIEDZISKO = 612
@@ -73,12 +73,12 @@ def kalendarz(tekst="", b=(150, 44, 40), seed=6109):
 
 @KL.klocek
 def regal(b=(122, 60, 42), seed=6111):
-    """Regał na trzy ratunki (arkusz 312 × 290): zwieńczenie z trzema kinkiecikami, trzy wgłębienia, niżej zamknięte drzwiczki."""
-    w, h, y0 = REGAL_W, 290, REGAL_Y
+    """Regał na trzy ratunki (arkusz 312 × 364): zwieńczenie z trzema kinkiecikami, trzy wgłębienia, niżej zamknięte drzwiczki."""
+    w, h, y0 = REGAL_W, 364, REGAL_Y
     parts = [(KL.R(0, 14, w, h), b, dict(edge=2, shade=0.1)), (KL.R(-4, 6, w + 4, 20), KL.sh(b, 1.15), dict(edge=1)), (KL.R(4, NISZE[0][1] - y0, w - 4, NISZE[0][1] - y0 + 12), KL.sh(b, 1.2), dict(edge=1))]
     for x, y in NISZE:
         u = x - (REGAL_X - w / 2)
-        parts += [(KL.R(u - 43, 46, u + 43, y - y0), KL.sh(b, 0.42), dict(cien=0.8)), (KL.R(u - 43, 46, u + 43, 58), KL.sh(b, 0.3)), (KL.R(u - 40, 162, u + 40, h - 12), KL.sh(b, 0.9), dict(edge=1)), (KL.E(u + 28, 224, 4, 4), (214, 178, 96), dict(edge=1))]
+        parts += [(KL.R(u - 43, 46, u + 43, y - y0), KL.sh(b, 0.42), dict(cien=0.8)), (KL.R(u - 43, 46, u + 43, 58), KL.sh(b, 0.3)), (KL.R(u - 40, 162, u + 40, h - 12), KL.sh(b, 0.9), dict(edge=1)), (KL.E(u + 28, 258, 4, 4), (214, 178, 96), dict(edge=1))]
     return KL.sklej(w, h, parts, seed)
 
 
@@ -280,16 +280,17 @@ def kosz(seed=6137):
 
 def s_reka_zaklad(st, w, t, T):
     """D: wieczór, tablica z bliska. Yamauchi (głowa i barki w kadrze) wrzuca kartkę RICE do kosza; na „betting” wiesza na pustej pinezce
-    złożone ramię; obok kalendarz DECEMBER, za oknem sypie śnieg; na „repairman's toy” cień ramienia rośnie na ścianie wyżej niż cień prezesa."""
+    złożone ramię; obok kalendarz DECEMBER, za oknem sypie śnieg; na „repairman's toy” obok cienia prezesa rośnie cień ramienia,
+    wyższy od niego; prezes ogląda się i unosi brwi."""
     t_b, t_c, t_r = sl("reka_zaklad", "betting"), sl("reka_zaklad", "Christmas"), sl("reka_zaklad", "repairman's")
     X_YA, KOSZ = 626, (722, W.STOPY)
-    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (650, 500)), (0.9, (636, 500)), (t_b - 0.2, (540, 440)), (t_c + 0.1, (420, 408)), (t_r - 0.2, (420, 404)), (T - 0.4, (452, 366))), ruch_="stoi", seed=624, wejscie=(24, -20, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 1.0), (t_b, 0.98), (t_c + 0.2, 0.82), (t_r, 0.82), (T - 0.3, 0.7)))
+    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (650, 500)), (0.9, (636, 500)), (t_b - 0.2, (540, 440)), (t_c + 0.1, (420, 408)), (t_r - 0.25, (440, 404)), (t_r + 0.45, (612, 350)), (T, (618, 344))), ruch_="stoi", seed=624, wejscie=(24, -20, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.0), (t_b, 0.98), (t_c + 0.2, 0.82), (t_r - 0.2, 0.80), (t_r + 0.45, 0.66), (T, 0.68)))
     scena(st, w, t, "noc", plany=("TAXIS",), kal="DECEMBER", snieg=True, biurko=None, nisze=(0, 0, 0), czytaj=t > t_c)
     t_rz = 0.62  # puszcza kartkę
     PIN = KARTKI["RICE"]
     wis = t_b + 0.12  # ramię na pinezce
-    fl = A.zwrot(t, t_rz + 0.55, 1.0, -1.0)
+    fl = A.zwrot(t, t_rz + 0.55, 1.0, -1.0) if t < t_r + 0.2 else A.zwrot(t, t_r + 0.3, -1.0, 1.0)  # na koniec ogląda się na cień
     niesie = lambda s: s["punkt"](212, 300)  # noqa: E731
     if t < t_rz + 0.5:
         przod = A.tor(t, (0.0, (X_YA + 74, 492)), (t_rz, (X_YA + 76, 520)), (t_rz + 0.5, (X_YA + 50, 556)))
@@ -319,9 +320,10 @@ def s_reka_zaklad(st, w, t, T):
         W.ramie(st, t, "ramię", zx, zy, (zx + 66 * math.cos(a), zy + 66 * math.sin(a)), pl, n=7, dl=42, chwyt=1.0)
     # cienie na ścianie: światło lampy z dołu; cień zabawki przerasta cień prezesa
     rosnie = A.ruch(A.okno(t, t_r - 0.25, t_r + 0.75), 0.0, 0.05)
-    cien_lalki(st, t, "cień prezesa", "yamauchi_mlody", 748, 720, 372, -1.0, 0.42, przod=18, tyl=8)
+    cien_lalki(st, t, "cień prezesa", "yamauchi_mlody", 760, 720, 372, 1.0 if fl > 0 else -1.0, 0.5, przod=18, tyl=8)
     if rosnie > 0.01:
-        W.ramie(st, t, "cień ramienia", 420, 660 - 40 * rosnie, (420 + 10 * rosnie, 620 - 440 * rosnie), W.P_DEKO + 0.016, n=7, dl=60 + 44 * rosnie, chwyt=1.0, tint=(0.15, 0.11, 0.13), alpha=0.5)
+        # pada obok cienia prezesa, na regał i gołą ścianę nad nim: szczęki otwierają się wyżej niż jego głowa
+        W.ramie(st, t, "cień ramienia", 890, 690, (890, 660 - 470 * rosnie), W.P_DEKO + 0.021, n=7, dl=64 + 30 * rosnie, chwyt=1.0, tint=(0.15, 0.11, 0.13), alpha=0.5, szcz=62 + 34 * rosnie)
     st.put(W.J.glow(), 600, 560, W.P_SC + 0.009, w=1000, anchor=(0.5, 0.5), mode="add", alpha=0.42, shadow=None, tint=(1.0, 0.76, 0.42))
     W.swiatlo(st, w, t, dim=0.86, extra=(0.98, 0.92, 0.96))
 
@@ -377,8 +379,8 @@ def s_reka_koniec(st, w, t, T):
     t_d, t_h, t_p = sl("reka_koniec", "dangerous"), sl("reka_koniec", "had"), sl("reka_koniec", "plan")
     X = 640
     NX, NY, NW, NH = 330, 218, 500, 442
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (640, 440)), (0.9, (500, 440)), (t_d, (560, 436)), (t_h + 0.2, (580, 440)), (t_p, (470, 400)), (t_p + 0.3, (470, 400)), (T - 0.2, (470, 392))), ruch_="stoi", seed=628, wejscie=(60, 0, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 1.0), (0.9, 0.9), (t_d + 0.2, 1.24), (t_h + 0.5, 1.3), (t_p + 0.1, 0.86), (t_p + 0.3, 0.86), (T - 0.2, 1.14)))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (640, 440)), (0.7, (486, 430)), (t_d, (456, 420)), (t_h + 0.2, (456, 416)), (t_p, (456, 402)), (t_p + 0.3, (456, 400)), (T - 0.2, (470, 392))), ruch_="stoi", seed=628, wejscie=(60, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.0), (0.7, 0.86), (t_d + 0.2, 0.92), (t_h + 0.5, 0.93), (t_p + 0.1, 0.86), (t_p + 0.3, 0.86), (T - 0.2, 1.06)))
     scena(st, w, t, "dzien", plany=("TAXIS",), nisze=(1, 0, 0), lampki=(1.0, 0.0, 0.0), czytaj=t < 2.6, ramie_cel=(NISZE[0][0] - 18 + 85 * 1.86 * (1 - A.gladko(A.okno(t, 0.0, 0.35))) + 0.1, NISZE[0][1] - 38))
     roz = A.gladko(A.okno(t, 0.28, 1.35))
     if t > 0.2:
@@ -493,9 +495,9 @@ def dzial_sprzedazy(st, t, t_z=None, T=9.0):
         fl, x = -1.0, x0 + dx + 4 * math.sin(t * (3.1 + i) + i)
         if t_z is not None and t > t_z + 0.05 * i:
             q = t - t_z - 0.05 * i
-            fl = -1.0 + 2.0 * A.gladko(min(1, q / 0.16))
+            fl = 1.0 if q > 0.08 else -1.0  # twardy obrót (Wytyczne 1.42)
             x += 260 * max(0.0, q - 0.2) ** 1.2
-        st.put(KL.spr(f"sprzedawca {i}", KL.sylwetka(260, k, "teczka", seed=6151 + i)), x, W.POD_Y + 12 + 3 * abs(math.sin(t * 9 + i)) * (t_z is not None and t > t_z), W.P_KOR + 0.01 + 0.002 * i, h=h, anchor=(0.5, 1.0), sx=fl if abs(fl) > 0.05 else 0.05, shadow=None)
+        st.put(KL.spr(f"sprzedawca {i}", KL.sylwetka(260, k, "teczka", seed=6151 + i)), x, W.POD_Y + 12 + 3 * abs(math.sin(t * 9 + i)) * (t_z is not None and t > t_z), W.P_KOR + 0.01 + 0.002 * i, h=h, anchor=(0.5, 1.0), sx=fl, shadow=None)
 
 
 @KL.klocek
@@ -546,16 +548,16 @@ def s_auto_dwa(st, w, t, T):
     l2 = A.gladko(A.okno(t, t_2 + 0.05, t_2 + 0.18)) * (1 - 0.6 * A.puls(t, t_2 + 0.24, 0.04, 0.03, 0.06))
     scena(st, w, t, "81", plany=(), nisze=(1, t > t_s, 0), lampki=(1.0, l2, 0.0))
     st.put(KL.spr("pusta nisza", KL.plama(200, 200, (20, 10, 14))), NISZE[2][0], NISZE[2][1] - 46, W.P_DEKO + 0.0095, w=110, anchor=(0.5, 0.5), alpha=0.5 * A.okno(t, t_p - 0.2, t_p + 0.2), shadow=None)
-    na = (NISZE[1][0] - 22, NISZE[1][1] - 20)
+    na = (NISZE[1][0] - 34, NISZE[1][1] - 4)
     if t < t_s:
         przod = lambda s: W.mix(s["punkt"](236, 280), na, A.gladko(A.okno(t, 0.0, t_s)))  # noqa: E731
     else:
         przod = A.siega(na, t, -1, -0.9, t_s + 0.12, t_s + 0.5, kat0=12)
-    szk = K.lalka(st, t, "yamauchi", "yamauchi", A.tor(t, (t_n + 0.1, 716), (t_n + 0.9, 634)), h=H_PREZES, flip=1.0, wejscie=False, hop=5 * (t_n + 0.1 < t < t_n + 0.9), przod=przod, tyl=10, lean=A.tor(t, (0, 2), (t_s, 6), (t_s + 0.5, 0), (t_p, 0), (t_p + 0.3, 5)),
+    szk = K.lalka(st, t, "yamauchi", "yamauchi", A.tor(t, (0.0, 720), (t_s + 0.14, 720), (t_n + 0.1, 674), (t_n + 0.9, 610)), h=H_PREZES, flip=1.0, wejscie=False, hop=5 * (t_n + 0.1 < t < t_n + 0.9), przod=przod, tyl=10, lean=A.tor(t, (0, 6), (t_s, 10), (t_s + 0.12, 10), (t_s + 0.6, 0), (t_p, 0), (t_p + 0.3, 5)),
                   mina=[(0.0, "radosc"), (t_p + 0.05, "neutral"), (t_p + 0.35, "strach")], kiwa=A.tor(t, (0, 0), (t_2 + 0.2, -7), (t_p - 0.2, -4), (t_p + 0.2, 7)))
     if t <= t_s:
         hx, hy = szk["przod"]["dlon"]
-        W.rzecz(st, t, "gra", W.gra(1980), hx + 6, hy + 10, 46, szk["p"] + 0.004, z=0.06)
+        W.rzecz(st, t, "gra", W.gra(1980), hx + 18, hy - 6, 46, szk["p"] + 0.004, z=0.06)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.03, 1.02, 0.97))
 
 
@@ -591,13 +593,14 @@ def s_art_rym(st, w, t, T):
 
 def s_art_popeye(st, w, t, T):
     """D: Yamauchi (głowa i barki w kadrze) zamachuje się stemplem nad odwróconą kartką z ołówkowym dopiskiem POPEYE; na „approved” uderza:
-    APPROVED; na „the end” z góry na nitkach zjeżdża drugi, większy stempel; na „couldn't use” CAN'T USE ląduje na pierwszym i zostaje."""
+    APPROVED; na „but in the end” z góry na nitkach wolno zjeżdża drugi, większy stempel i zawisa; na „couldn't use” CAN'T USE ląduje na pierwszym i zostaje."""
     t_a, t_e, t_c = sl("art_popeye", "approved"), sl("art_popeye", "the", 1), sl("art_popeye", "couldn't")
-    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (872, 500)), (t_a + 0.4, (866, 516)), (t_e, (866, 494)), (t_c, (866, 512))), ruch_="stoi", seed=638, wstrzas=[(t_a, 10), (t_c, 16)], wejscie=(-60, 0, 0.5))
-    W.zbliz(st, A.tor(t, (0.0, 0.92), (t_a + 0.3, 1.04), (t_e, 0.96), (t_c, 1.04), (T, 1.1)))
+    t_z = sl("art_popeye", "but") - 0.1  # drugi stempel rusza z góry: cały zjazd ma być w kadrze
+    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (872, 500)), (t_a + 0.4, (866, 516)), (t_z, (860, 510)), (t_z + 0.7, (860, 484)), (t_c - 0.2, (860, 484)), (t_c + 0.05, (858, 508)), (T, (864, 512))), ruch_="stoi", seed=638, wstrzas=[(t_a, 10), (t_c, 16)], wejscie=(-60, 0, 0.5))
+    W.zbliz(st, A.tor(t, (0.0, 0.92), (t_a + 0.3, 1.04), (t_z, 0.96), (t_z + 0.7, 0.84), (t_c - 0.2, 0.84), (t_c + 0.05, 0.96), (T, 1.08)))
     scena(st, w, t, "81", plany=(), nisze=(1, 1, 0), lampki=(1.0, 1.0, 0.0))
     K.lalka(st, t, "yokoi", "yokoi_garnitur", 624, h=312, flip=1.0, wejscie=False, przod=6, tyl=6, mina=[(0.0, "neutral"), (t_a, "radosc"), (t_c, "zdziwienie")], kiwa=A.tor(t, (0, 4), (t_c, 4), (t_c + 0.2, 12)))
-    XP, YP = 862, Y_BLAT + 62
+    XP, YP = 862, Y_BLAT + 74
     ug = 5 * A.puls(t, t_a, 0.03, 0.02, 0.15) + 9 * A.puls(t, t_c, 0.03, 0.03, 0.2)
     W.rzecz(st, t, "kartka POPEYE", kartka_popeye(), XP, YP, 108 - ug, W.P_PRZOD + 0.004)
     K.uk(st, t).napis("kartka POPEYE", (0.28, 0.06, 0.72, 0.26), "POPEYE", oprocz=("stempel", "yamauchi", "wielki stempel"))
@@ -605,25 +608,26 @@ def s_art_popeye(st, w, t, T):
         _odbitka(st, t, "APPROVED", (40, 118, 74), XP - 6, YP - 60 if t > t_c else YP - 56, 38, -6, alpha=1.0 if t < t_c else 0.7)
     gora = (X_B - 104, 448)
     dol = (XP - 16, YP - 106)
-    p_ = A.tor(t, (0.0, (gora[0], gora[1] + 20)), (t_a - 0.18, gora), (t_a, dol), (t_a + 0.3, dol), (t_a + 0.55, (XP + 40, Y_BLAT - 2)), (t_a + 0.85, (XP + 92, Y_BLAT - 14)), (t_c - 0.2, (XP + 92, Y_BLAT - 14)), (t_c + 0.05, (XP + 104, Y_BLAT - 40)))
-    szk = prezes(st, t, przod=W.dosieg(p_), tyl=lambda s: s["punkt"](180, 384), lean=A.tor(t, (0, 4), (t_a - 0.15, 6), (t_a, -7), (t_a + 0.7, 0), (t_c - 0.55, 0), (t_c - 0.25, -5), (t_c + 0.35, -5), (t_c + 0.75, 6), (T, 5)),
+    p_ = A.tor(t, (0.0, (gora[0], gora[1] + 20)), (t_a - 0.18, gora), (t_a, dol), (t_a + 0.3, dol), (t_a + 0.55, (XP + 40, Y_BLAT - 2)), (t_a + 0.85, (XP + 122, Y_BLAT - 10)), (t_c - 0.2, (XP + 122, Y_BLAT - 10)), (t_c + 0.05, (XP + 126, Y_BLAT - 30)))
+    szk = prezes(st, t, przod=W.dosieg(p_), tyl=lambda s: s["punkt"](180, 384), lean=A.tor(t, (0, 4), (t_a - 0.15, 6), (t_a, -7), (t_a + 0.7, 0), (t_c - 0.55, 0), (t_c - 0.2, 7), (t_c + 0.45, 7), (t_c + 0.9, 5), (T, 5)),
                  mina=[(0.0, "neutral"), (t_a + 0.3, "radosc"), (t_e + 0.3, "neutral"), (t_c - 0.1, "zdziwienie")], kiwa=A.tor(t, (0, -4), (t_a, 10), (t_a + 0.7, 0), (t_e + 0.2, 0), (t_e + 0.6, -14), (t_c - 0.2, -16), (t_c + 0.3, -14), (t_c + 0.75, 8)))
     hx, hy = szk["przod"]["dlon"]
     if t < t_a + 0.95:
         W.rzecz(st, t, "stempel", W.stempel(), hx - 18, hy + 7, 58, W.P_PRZOD + 0.008, anchor=(0.5, 0.2), rot=A.tor(t, (0, 14), (t_a - 0.15, 20), (t_a, 0)))
     else:
-        W.rzecz(st, t, "stempel", W.stempel(), XP + 92, Y_BLAT + 8, 62, W.P_PRZOD + 0.005)
-    if t > t_e - 0.1:  # drugi, większy stempel na nitkach
-        yk = YP - 34
-        y = A.tor(t, (t_e - 0.1, 200), (t_e + 0.6, 330), (t_c - 0.26, 330), (t_c - 0.12, yk - 40), (t_c, yk), (t_c + 0.34, yk), (t_c + 0.52, yk - 26), (t_c + 0.98, 236))
+        W.rzecz(st, t, "stempel", W.stempel(), XP + 138, Y_BLAT + 14, 54, W.P_PRZOD + 0.005)
+    if t > t_z:  # drugi, większy stempel na nitkach: zjeżdża wolno obok głowy prezesa, zawisa, bierze zamach i bije
+        yk, H_W = YP - 34, 98
+        y = A.tor(t, (t_z, 236), (t_e + 0.05, 424), (t_c - 0.34, 430), (t_c - 0.14, 396), (t_c, yk), (t_c + 0.40, yk), (t_c + 0.66, yk - 40), (t_c + 1.3, 230), przestrzal=0.0)
         img = W.stempel(150, 120, (86, 50, 40), seed=74)
-        sw = 2.5 * math.sin(t * 5) * (t < t_c - 0.2)
-        sw -= 124 * (1 - A.gladko(A.okno(t, t_c - 0.12, t_c - 0.01))) + 124 * A.gladko(A.okno(t, t_c + 0.34, t_c + 0.56))  # nadlatuje z lewej, obok głowy prezesa
-        for dx in (-26, 26):
-            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 58)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
+        wis = t < t_c - 0.14
+        kol = 6 * math.sin((t - t_z) * 4.6) * (1 if wis else 0)
+        sw = kol - 120 * (1 - A.gladko(A.okno(t, t_c - 0.16, t_c - 0.01))) - 120 * A.gladko(A.okno(t, t_c + 0.42, t_c + 0.70))  # nadlatuje z lewej, obok głowy prezesa
+        for dx in (-34, 34):
+            st.line([(XP - 120 + dx * 0.7, -200), (XP + dx * 0.6 + sw, y - 0.84 * H_W)], W.P_PRZOD + 0.02, width=2.6, color=(70, 56, 44), alpha=0.95)
         if t > t_c:
             _odbitka(st, t, "CAN'T USE", (196, 40, 36), XP + 6, YP - 36, 56, 5, p=W.P_PRZOD + 0.0048)
-        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 68, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
+        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, H_W, W.P_PRZOD + 0.02, rot=0.5 * kol)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.03, 1.02, 0.97))
 
 
@@ -645,7 +649,7 @@ def s_d_trzeci(st, w, t, T):
     ls = [max(1.0 - 0.7 * A.puls(t, t_r - 0.12, 0.05, 0.05, 0.1), ls[0]), max(1.0 - 0.7 * A.puls(t, t_r - 0.12, 0.05, 0.05, 0.1), ls[1]), ls[2]]
     scena(st, w, t, "81", plany=(), nisze=(1, 1, t > t_s), lampki=ls, tablica_=t < t_z, slad=1.0 if t >= t_z else 0.0, biurko="tyl")
     t_o = t_z + 0.95  # odstawia
-    x = A.tor(t, (t_n - 0.25, 812), (t_z - 0.12, 590), (t_z + 0.2, 596), (t_o, 700))
+    x = A.tor(t, (t_n - 0.25, 782), (t_z - 0.12, 590), (t_z + 0.2, 596), (t_o, 640))
     fl = 1.0 - 2.0 * A.gladko(A.okno(t, t_n - 0.3, t_n - 0.08)) + 2.0 * A.gladko(A.okno(t, t_z + 0.25, t_z + 0.45))
     na = (NISZE[2][0] - 26, NISZE[2][1] - 18)
     ch = (TAB[0] + 96, TAB[1] + TAB[3] - 30)  # chwyt tablicy
@@ -682,7 +686,7 @@ def s_d_trzeci(st, w, t, T):
         else:
             q = A.okno(t, t_o, t_o + 0.18)
             by = szk["punkt"](150, 300)[1] + (W.STOPY - TAB[3] * 0.86 - szk["punkt"](150, 300)[1]) * q * q
-            bx = 734
+            bx = 676
         W.rzecz(st, t, "zdjęta tablica PLANS", img, bx, by, TAB[3] * (1 - 0.14 * trz), szk["p"] + (0.005 if t > t_z + 0.34 else -0.002), anchor=(0.5, 0.0), rot=A.tor(t, (t_z, 0), (t_z + 0.3, -5), (t_o, -3), (t_o + 0.2, 0)), z=0.0)
         for i in range(3):
             q = t - t_z - 0.05 * i

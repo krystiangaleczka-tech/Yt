@@ -224,11 +224,26 @@ def pasazer(st, t, i, key, x, sk, t_opad, y_s=Y_SIEDZ, gra="gra", mina_po="rados
         if gra == "gra":
             img, gh = tyl_gry(), 50
         else:
-            img, gh = W.szary_klocek(tyl=False), 92
+            img, gh = klocek_plecami(), 90  # plecami do nas: ekran świeci na twarz
         W.rzecz(st, t, f"gra {i}", img, cx, cy + 2 + 0.5 * pst, gh * sk, p + 0.004, anchor=(0.5, 0.5), rot=3 * math.sin(t * 5 + i))
     if gaz and op < 1.0 or gaz:
         W.rzecz(st, t, f"gazeta {i}", gazeta(i % 3), x + 2 * math.sin(t * 2 + i), cy - 58 * trz + 98 * op + drz, 142 * sk * (1 - 0.0 * op), p + (0.006 if op < 0.98 else 0.003), anchor=(0.5, 0.5), rot=2.5 * math.sin(t * 1.9 + i) * trz + (-1) ** i * 4 * op, sy=1 - 0.52 * op)
     return szk
+
+
+@KL.klocek
+def klocek_plecami(seed=7449):
+    """Szary klocek od tyłu, gdy gra ktoś naprzeciw nas (96 × 150): gruby korpus, wystający kartridż, żebra uchwytu, klapka baterii, śruby;
+    po brzegach zielonkawa poświata ekranu, którego nie widać."""
+    k = (138, 140, 150)
+    parts = [(KL.R(22, 0, 74, 40), (84, 86, 98), dict(edge=2)), (KL.R(30, 5, 66, 12), (112, 114, 126), dict(cien=0)),
+             (KL.M(KL.R(3, 14, 93, 140), KL.R(9, 10, 87, 148)), (206, 232, 150), dict(edge=0, cien=0, kind="gladki")),
+             (KL.M(KL.R(6, 18, 90, 138), KL.R(12, 14, 84, 145)), k, dict(edge=2, shade=0.26, kind="gladki")),
+             (KL.R(24, 14, 72, 44), KL.sh(k, 0.72), dict(edge=1)), (KL.R(30, 14, 66, 36), (84, 86, 98), dict(cien=0)),
+             *[(KL.R(16, 54 + 8 * i, 80, 58 + 8 * i), KL.sh(k, 0.62), dict(cien=0)) for i in range(3)],
+             (KL.R(18, 84, 78, 134), KL.sh(k, 0.80), dict(edge=1, kind="gladki")), (KL.P([(40, 90), (56, 90), (48, 99)]), KL.sh(k, 0.5), dict(cien=0)),
+             *[(KL.E(x, y, 3.4, 3.4), (46, 46, 54), dict(cien=0)) for x in (13, 83) for y in (26, 128)]]
+    return KL.sklej(96, 150, parts, seed)
 
 
 @KL.klocek
@@ -313,10 +328,10 @@ def drzwi_wagonu(seed=7453):
 
 def s_gb_sto(st, w, t, T):
     """PO, panorama w prawo: ten sam wagon, srebrne światło; dzieci, babcia i mnich grają na szarych klockach; na „grey one won” tęczowy rywal gaśnie;
-    na „the family” jego właściciel przysiada się do sąsiada; na „hundred million” licznik nad drzwiami przeskakuje na 100,000,000."""
+    na „the family” jego właściciel odkłada go na ławkę i przysiada się do sąsiada; na „hundred million” licznik nad drzwiami przeskakuje na 100,000,000."""
     t_w, t_f, t_h = sl("gb_sto", "grey"), sl("gb_sto", "family"), sl("gb_sto", "hundred")
-    A.kadr(st, t, T, "PO", na=A.tor(t, (-0.3, (470, 440)), (t_w + 0.5, (590, 440)), (t_f, (660, 436)), (t_h - 0.35, (760, 420)), (t_h + 0.15, (880, 352)), (T, (896, 346))), ruch_="stoi", seed=713, wstrzas=[(t_h + 0.12, 5)])
-    W.zbliz(st, A.tor(t, (0.0, 1.24), (t_w + 0.5, 1.28), (t_f, 1.24), (t_h - 0.35, 1.20), (t_h + 0.15, 1.30), (T, 1.38)))
+    A.kadr(st, t, T, "PO", na=A.tor(t, (-0.3, (470, 440)), (t_w + 0.5, (590, 440)), (t_f, (660, 436)), (t_h - 0.35, (770, 416)), (t_h + 0.15, (840, 396)), (T, (850, 392))), ruch_="stoi", seed=713, wstrzas=[(t_h + 0.12, 5)])
+    W.zbliz(st, A.tor(t, (0.0, 1.24), (t_w + 0.5, 1.28), (t_f, 1.24), (t_h - 0.35, 1.16), (t_h + 0.15, 1.14), (T, 1.20)))
     scena(st, w, t, x0=-520, pal="89", pred=340, bez=(820, 1420))
     # drzwi na końcu wagonu z licznikiem
     X_D = 1216
@@ -332,7 +347,7 @@ def s_gb_sto(st, w, t, T):
     for i, (key, x, sk) in enumerate(LUD):
         pasazer(st, t, i, key, x, sk, -9.0, gra="klocek", gaz=False, mina_po="radosc" if i != 3 else "zdziwienie", pal="89")
         bx = x
-        st.put(W.J.glow(), bx, Y_SIEDZ - 116 * sk, W.P_LALKI + 0.004, w=190, anchor=(0.5, 0.5), mode="add", alpha=0.34, shadow=None, tint=(0.8, 0.95, 0.66))
+        st.put(W.J.glow(), bx, Y_SIEDZ - 150 * sk, W.P_LALKI + 0.004, w=230, anchor=(0.5, 0.5), mode="add", alpha=0.42 + 0.05 * math.sin(t * 9 + i * 2), shadow=None, tint=(0.8, 0.95, 0.66))
     # właściciel tęczowego rywala: ekran gaśnie, zagląda, wstaje i przysiada się do sąsiada
     X_A, X_B = 850, 704
     ga = t >= t_w + 0.12
@@ -351,7 +366,10 @@ def s_gb_sto(st, w, t, T):
                   lean=A.tor(t, (0, 0), (t_f - 0.1, -3), (t_f + 0.7, -9), (T, -10)), kiwa=A.tor(t, (0, 14), (t_w + 0.2, 16), (t_f - 0.3, 10), (t_f, -4), (t_f + 0.8, 14), (T, 12)))
     if szk:
         cx, cy = szk["punkt"](150, 300)
-        W.rzecz(st, t, "tęczowy rywal", W.tecza_klocek(swieci=not mig), cx - 2, cy + 6 + potrz + 46 * A.gladko(A.okno(t, t_f + 0.5, t_f + 0.8)), 58, szk["p"] + 0.004, anchor=(0.5, 0.5), rot=2 * math.sin(t * 4) + potrz)
+        # zgaszony rywal zostaje na jego miejscu, cały w kadrze: odkłada go na ławkę, zanim się przysiądzie
+        odl = A.gladko(A.okno(t, t_f - 0.42, t_f - 0.08))
+        rx, ry = W.mix((cx - 2, cy + 6 + potrz), (X_A + 64, Y_SIEDZ - 27), odl)
+        W.rzecz(st, t, "tęczowy rywal", W.tecza_klocek(swieci=not mig), rx, ry - 20 * math.sin(math.pi * odl), 58, szk["p"] + 0.004 - 0.0045 * (odl > 0.6), anchor=(0.5, 0.5), rot=(2 * math.sin(t * 4) + potrz) * (1 - odl) - 4 * odl)
         if not mig:
             st.put(W.J.glow(), cx, cy - 50, szk["p"] + 0.005, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.4, shadow=None, tint=(1.0, 0.7, 0.9))
         elif t < t_w + 0.9:

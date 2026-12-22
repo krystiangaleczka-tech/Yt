@@ -77,6 +77,12 @@ def scena(st, w, t, mus=0.0, br=0.0, buja=0.0):
 DZIECI = (("dziecko_1", 246, 0.0), ("dziewczynka", 238, 0.16), ("dziecko_3", 252, 0.30), ("dziecko_2", 232, 0.47), ("dziecko_4", 256, 0.62))
 
 
+def _biegnie(i, t):
+    """Ręce biegnącego dziecka (przód, tył), stopnie: na zmianę w przód i w tył, każde trochę inaczej; jedno trzyma dłoń na piersi, jedno macha."""
+    f = math.sin(t * 13 + i * 1.3)
+    return ((34 + 46 * f, 30 - 46 * f), (20 + 58 * f, 26 - 40 * f), (W.dosieg(lambda s: s["punkt"](190, 300)), 34 - 48 * f), (28 + 40 * f, 62 - 22 * f), (44 + 38 * f, 24 - 52 * f))[i % 5]
+
+
 def s_mu_fabryka(st, w, t, T):
     """PO, najazd: jasny poranek, zawieszka UJI, KYOTO, 2024; strażnik już rozsuwa bramę dawnej fabryki; na „card factories” najazd na wyblakły
     napis PLAYING CARDS; na „turned into” zjeżdża pod nim tablica MUSEUM; na „museum” dzieci wbiegają w prawo, a strażnik w ostatniej chwili
@@ -125,7 +131,7 @@ def s_mu_fabryka(st, w, t, T):
         x = -90 + 1150 * (t - t0)
         if t < t0 or x > 1520:
             continue
-        K.lalka(st, t, f"dziecko {i}", key, x, h=h, y=W.STOPY + 8, flip=1.0, wejscie=False, hop=17 * abs(math.sin(t * 13 + i * 1.3)), lean=-9 + 3 * math.sin(t * 13 + i), przod=A.tor(t, (t0, 150), (T, 130)) + 26 * math.sin(t * 14 + i * 2), tyl=60 + 40 * math.sin(t * 14 + i), kiwa=-6 + 5 * math.sin(t * 12 + i), mina="radosc", glebia=0.010 + 0.0008 * i, twarz_zakryta=True)
+        K.lalka(st, t, f"dziecko {i}", key, x, h=h, y=W.STOPY + 8, flip=1.0, wejscie=False, hop=17 * abs(math.sin(t * 13 + i * 1.3)), lean=-9 + 3 * math.sin(t * 13 + i), przod=_biegnie(i, t)[0], tyl=_biegnie(i, t)[1], kiwa=-6 + 5 * math.sin(t * 12 + i), mina="radosc", glebia=0.010 + 0.0008 * i, twarz_zakryta=True)
         st.put(KL.spr(f"obłoczek {i % 4}", W.obloczek(seed=51 + i % 4)), x - 70, W.STOPY - 40, W.P_PRZOD + 0.012, h=30 + 8 * math.sin(t * 20 + i), anchor=(0.5, 0.5), alpha=0.5, shadow=None)
     W.zawieszka_czas(st, t, "UJI, KYOTO, 2024", t0=-0.3, trwanie=1.55, x=330, y=92)
     W.swiatlo(st, w, t, dim=1.04, extra=(1.02, 1.02, 1.0))

@@ -124,7 +124,8 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - 0,0 s: Gunpei Yokoi w kombinezonie zakręca tą samą oliwiarką nad dźwignią maszyny (od pierwszej klatki widać go od pasa w górę), zawieszka KYOTO, 1965
 - 1,6 s „playing cards”: nad halą kołysze się szyld PLAYING CARDS, SINCE 1889 (krój własny), karty lecą z maszyn jak taśma
 - 2,7 s „Gunpei Yokoi”: podpis GUNPEI YOKOI · MAINTENANCE
-- 4,6 s „running”: biegnie do następnej maszyny, łapie kartę w locie i mierzy ją linijką
+- 4,2 s „machines”: biegnie do następnej maszyny i łapie kartę w locie
+- 4,6 s „running”: przykłada do niej linijkę
 - *Przejście:* ta sama dłoń i ta sama oliwiarka szesnaście lat wcześniej, zawieszka KYOTO, 1965. *Wejście:* Yokoi z oliwiarką przy maszynie. *Wyjście:* Yokoi mierzy kartę linijką.
 
 **12 · 0:44 · 6,1 s · Detal kadzi z klejem, nad brzegiem pochylony Yokoi**
@@ -180,7 +181,7 @@ Magazyn w Ameryce pełen martwych automatów, zięć prezesa błaga o nową grę
 - 0,0 s: biała fabryka: garnek z napisem INSTANT RICE podskakuje na palniku, Yamauchi nabiera łyżkę
 - 1,2 s „instant rice”: kosztuje przed komisją w kapeluszach
 - 2,7 s „nobody”: przełyka z trudem, komisja odsuwa miski
-- 3,5 s „seconds”: pokrywka wylatuje pod sufit i ryż oblepia komisję po czubki kapeluszy
+- 3,5 s „seconds”: pokrywka wylatuje pod okap i spada krzywo na garnek, a ryż oblepia komisję po czubki kapeluszy
 - *Przejście:* opuszczona ręka prezesa → ręka z łyżką, następny pomysł. *Wejście:* garnek podskakuje, Yamauchi z łyżką. *Wyjście:* komisja cała w ryżu.
 
 ### Noc w fabryce
@@ -346,7 +347,7 @@ Zabawka zrobiona po godzinach trafia do gabinetu, z którego Yokoi spodziewa si�
 
 - 0,0 s: pracownia, 1969, bez kalkulatorów: para (głowy i barki w kadrze) trzyma się za ręce i ściska dwie kulki miernika, wskazówka LOVE już drży
 - 1,6 s „meter”: wskazówka stoi w połowie
-- 2,4 s „measured love”: Yokoi za ich plecami dyskretnie dmucha w druty
+- 2,4 s „measured love”: Yokoi za ich plecami schyla się, przykłada dłoń do ust i trzy razy dmucha w druty na mierniku
 - 3,5 s „their hands”: wskazówka wali w koniec skali i para czerwieni się równo
 - *Przejście:* oliwiarka odjechała w prawo → stoi już na półce nowej pracowni Yokoia. *Wejście:* para nad miernikiem LOVE. *Wyjście:* wskazówka na końcu skali.
 
@@ -386,7 +387,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 0,0 s: zawieszka 1973, kręgielnia: kula toczy się z lewej po torze, Yamauchi w płaszczu stoi z boku ze zwojem NEW PLAN
 - 1,8 s „bowling alleys”: kręgle zjeżdżają pod podłogę, zanim kula do nich dojedzie
 - 3,0 s „laser”: z sufitu na nitkach opuszczają się gliniane rzutki
-- 3,7 s „ranges”: czerwone smugi przecinają halę i pierwsza rzutka pęka w konfetti
+- 3,7 s „ranges”: dwie strzelby na światło wysuwają się od dołu i strzelają: trzy rzutki pękają w konfetti, jedna po drugiej
 - *Przejście:* pinezka w tablicy NEW PLAN → plan w budowie, zawieszka 1973. *Wejście:* kula na torze, Yamauchi ze zwojem. *Wyjście:* rzutki na nitkach, czerwone smugi.
 
 **34 · 2:45 · 5,8 s · Ta sama hala: Yokoi podaje przez ladę świetlną strzelbę gościowi w…**
@@ -558,7 +559,7 @@ Laserowe strzelnice kończą się długiem na siedem miliardów jenów. Ratuje p
 - 0,0 s: ten sam korytarz, 1980: Yokoi w garniturze idzie w głąb wzdłuż kolejki dyrektorów z teczkami, kamera jedzie za nim
 - 0,8 s „door stood open”: drzwi prezesa uchylają się same, zanim zapuka
 - 2,0 s „for Yokoi”: dyrektorzy odprowadzają go wzrokiem
-- 3,5 s „dark warehouse”: smuga światła zza drzwi biegnie po podłodze ku nam i na jej końcu wychodzi z mroku pierwszy rząd martwych automatów
+- 3,5 s „dark warehouse”: smuga światła zza drzwi biegnie po podłodze ku nam, ściany i dyrektorzy gasną, a na jej końcu przez cały pierwszy plan stoi rząd martwych automatów
 - *Przejście:* tłum wyniósł kartonik w prawo → Yokoi wchodzi z lewej w korytarz prezesa. *Wejście:* Yokoi mija kolejkę dyrektorów. *Wyjście:* smuga światła na martwych automatach.
 
 ### Dwa ratunki
@@ -655,9 +656,9 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 > By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto.
 
 - 0,0 s: pracownia w Kioto: Shigeru Miyamoto ze słuchawką w dłoni ogląda się przez lewe ramię
-- 0,5 s „chance”: przez prawe, za nim nikogo nie ma
+- 0,5 s „chance”: przez prawe, za nim nikogo nie ma, a łokieć strąca trzy kartki z wierzchu stosu
 - 2,0 s „landed”: wskazuje palcem na siebie
-- 3,9 s „Shigeru Miyamoto”: podpis SHIGERU MIYAMOTO, a stos odrzuconych kartek (rewersem do nas) zsuwa się z deski
+- 3,9 s „Shigeru Miyamoto”: podpis SHIGERU MIYAMOTO, a cały stos odrzuconych kartek (rewersem do nas) sypie się z deski na podłogę
 - *Przejście:* powrót do rozmowy z prologu, tym razem z imieniem; ciemny magazyn → jasna pracownia. *Wejście:* Miyamoto ze słuchawką. *Wyjście:* Miyamoto wskazuje na siebie, kartki na podłodze.
 
 **57 · 4:57 · 6,1 s · Salon gier, zawieszka KYOTO, papierowe lampiony i zielone światło:…**
@@ -678,7 +679,8 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 
 - 0,0 s: deska Miyamoto: kończy kartkę ołówkiem (głowa i bark w kadrze, kartki widać tylko od spodu)
 - 0,8 s „idea after idea”: odkłada jedną, zaraz następną, stosik rośnie
-- 3,1 s „walk upstairs”: jedna kartka schodzi z deski na zagiętych rogach w stronę schodów
+- 2,4 s „drawings”: jedna kartka staje na zagiętych rogach i idzie brzegiem deski
+- 3,1 s „walk upstairs”: zeskakuje i drepcze przez podłogę do schodów
 - 4,2 s „themselves”: potyka się na pierwszym stopniu i spada
 - *Przejście:* po lekcji z monetą Miyamoto rysuje do późna. *Wejście:* ołówek w ruchu, kartki rewersem. *Wyjście:* kartka leży pod schodami.
 
@@ -766,14 +768,15 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 - 3,5 s „president's own daughter”: z drugiej strony wyjeżdża Yoko (podpis YOKO ARAKAWA · THE PRESIDENT'S DAUGHTER), mijają się i podaje mu śrubkę
 - *Przejście:* pudełko z dziobu stoi już otwarte w magazynie w Ameryce. *Wejście:* Arakawa na desce na kółkach. *Wyjście:* stos śrubek, Yoko i Arakawa obok siebie.
 
-**66 · 5:51 · 6,4 s · Arakawa ściera rękawem trójkę z tablicy DONE 3**
+**66 · 5:51 · 6,4 s · Tablica DONE 3, Arakawa ściera trójkę rękawem**
 `d_licznik` · plan ogólny, kamera: odjazd · Ameryka, 1981: ciemny magazyn, rzędy automatów po horyzont
 
 > But they had nearly two thousand to do, and no proof that anyone would play.
 
-- 0,0 s: Arakawa ściera rękawem trójkę z tablicy DONE 3
-- 0,8 s „nearly two thousand”: z dumą pisze 4, pod spodem stoi TO DO: NEARLY 2,000
+- 0,0 s: tablica DONE 3, Arakawa ściera trójkę rękawem
+- 1,2 s „two thousand”: z dumą pisze 4, pod spodem stoi TO DO: NEARLY 2,000
 - 3,1 s „no proof”: kamera odjeżdża i odsłania za nim rzędy czekających automatów po horyzont
+- 4,2 s „anyone”: Arakawa ogląda się na nie i wraca do tablicy
 - 5,0 s „play”: kreda łamie mu się w palcach
 - *Przejście:* śrubka z dłoni Yoko → kreda w palcach Arakawy przy tablicy. *Wejście:* ten sam magazyn, Arakawa przy tablicy. *Wyjście:* DONE 4, rzędy po horyzont, złamana kreda.
 
@@ -808,6 +811,7 @@ Trzy tysiące automatów płyną za długo i nikt ich nie chce. Grafik rysuje no
 
 - 0,0 s: nocna ulica: ciężarówka z automatami odjeżdża w prawo, kamera jedzie wzdłuż kolejki do salonu ARCADE
 - 2,0 s „tens of thousands”: kolejka skręca za róg, potem za następny
+- 3,1 s „of machines”: wyprzedza nas druga ciężarówka pełna automatów
 - 4,6 s „American branch”: krzywy szyld AMERICAN BRANCH z prologu prostuje się na gwoździach
 - 5,8 s „safe”: początek kolejki wchodzi do kadru z drugiej strony
 - *Przejście:* automaty wyjeżdżają z magazynu na ulicę. *Wejście:* ciężarówka rusza w prawo, kolejka. *Wyjście:* prosty szyld, kolejka zamknięta w koło.
@@ -851,15 +855,15 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - 4,1 s „world”: kamera odjeżdża: na skraju dywanu Yokoi trzyma mu płaszcz i też się uśmiecha
 - *Przejście:* zwinięte kartki na regale → ich autor w fleszach. *Wejście:* Miyamoto w błysku fleszy. *Wyjście:* Yokoi z płaszczem na skraju kadru.
 
-**73 · 6:30 · 5,8 s · Pracownia, 1982: Yokoi wpycha do kieszeni spodni płytkę z wielkim…**
+**73 · 6:30 · 5,8 s · Pracownia, 1982: Yokoi stoi obok stołu i wpycha do kieszeni na…**
 `kz_kieszen` · plan pełny, kamera: najazd · pracownia konstruktora: 1969, 1979, 1982, 1989
 
 > But the repairman had a smaller problem: a joystick doesn't fit into a pocket.
 
-- 0,0 s: pracownia, 1982: Yokoi wpycha do kieszeni spodni płytkę z wielkim drążkiem
+- 0,0 s: pracownia, 1982: Yokoi stoi obok stołu i wpycha do kieszeni na biodrze płytkę z wielkim drążkiem
 - 1,6 s „smaller problem”: poklepuje kieszeń, drążek odstaje jak klamka
-- 2,7 s „joystick”: siada
-- 4,6 s „pocket”: podskakuje i wyjmuje ją z pretensją w oczach
+- 3,5 s „fit”: siada na taborecie
+- 4,6 s „pocket”: podskakuje na siedząco i wyjmuje ją z pretensją w oczach
 - *Przejście:* Yokoi odwiesił płaszcz sławnego kolegi i wrócił do warsztatu. *Wejście:* Yokoi mocuje się z kieszenią. *Wyjście:* płytka z drążkiem przed nosem Yokoia.
 
 **74 · 6:36 · 6,1 s · Yokoi**
@@ -870,7 +874,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 - 0,0 s: Yokoi (głowa i bark w kadrze) opuszcza młotek na drążek
 - 0,5 s „flattened”: drążek chowa się w płytce
 - 2,0 s „little cross”: zostaje płaski krzyżak
-- 3,1 s „most controllers”: dokoła zjeżdżają na nitkach coraz nowsze pady (bez znaków firm)
+- 3,1 s „most controllers”: dokoła zjeżdżają na nitkach pady o wymyślonych kształtach i barwach (bez znaków firm)
 - 3,9 s „still have one”: na każdym zapala się taki sam krzyżak
 - *Przejście:* ta sama dekoracja, bez skoku. *Wejście:* ta sama płytka z drążkiem na stole. *Wyjście:* krzyżak i wianek padów na nitkach.
 
@@ -915,7 +919,7 @@ Yokoi zostawia krzyżak, Game Boya i jedną klapę, odchodzi i ginie w wypadku. 
 
 - 0,0 s: ten sam wagon co w 1980 r., teraz pod gazetami grają dzieci, babcia i mnich, kamera jedzie w prawo
 - 0,5 s „grey one won”: tęczowy rywal na końcu wagonu gaśnie, bo skończyły mu się baterie
-- 2,0 s „the family”: pasażer z tęczą przysiada się do sąsiada z szarym
+- 2,0 s „the family”: pasażer odkłada go na ławkę i przysiada się do sąsiada z szarym
 - 4,2 s „hundred million”: nad drzwiami wagonu licznik przeskakuje na 100,000,000
 - *Przejście:* gapie z targów wsiedli do wagonu. *Wejście:* wagon pełen szarych ekraników. *Wyjście:* licznik 100,000,000 nad drzwiami.
 

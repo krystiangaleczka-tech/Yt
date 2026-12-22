@@ -437,6 +437,30 @@ def siedzi_na(key, y, h=312, nogi=True):
     return dict(y=y_siedzi(key, h, y), siedzi=True, nogi=STOPY if nogi else None)
 
 
+@KL.klocek
+def _nogi_bokiem(kol, but=(52, 42, 38), dl=88, hh=96, seed=7401):
+    """Nogi siedzącego widziane z boku (arkusz (dl + 70) × (hh + 34)): udo leży na siedzisku, goleń schodzi do podłogi, but."""
+    parts = []
+    for dx, dy, s in ((12, -5, 0.8), (0, 0, 1.0)):  # noga dalsza, potem bliższa
+        k = KL.sh(kol, s)
+        x1, y0 = 22 + dl + dx, 20 + dy
+        parts += [(KL.P([(x1 - 14, hh + 10), (x1 + 14, hh + 8), (x1 + 34, hh + 22), (x1 + 34, hh + 31), (x1 - 15, hh + 31)]), KL.sh(but, s), dict(edge=2)),
+                  (KL.P([(x1 - 17, y0 + 4), (x1 + 15, y0 + 2), (x1 + 13, hh + 14), (x1 - 13, hh + 14)]), k, dict(edge=2, shade=0.14)),
+                  (KL.M(KL.P([(8 + dx, y0 - 17), (x1 - 2, y0 - 14), (x1 + 2, y0 + 17), (8 + dx, y0 + 20)]), KL.E(x1, y0 + 1, 16, 16), KL.E(12 + dx, y0 + 1, 11, 18)), k, dict(edge=2, shade=0.12))]
+    return KL.sklej(dl + 74, hh + 36, parts, seed)
+
+
+def nogi_bokiem(st, t, nazwa, szk, key, y_pod=708, dl=88, kier=1.0, z=0.02):
+    """Siedząca lalka dostaje nogi z boku: udo na siedzisku, kolano przed nią, goleń do podłogi (y_pod). Bez nich lalka z samym
+    tułowiem wyglądała na fotelu jak stojąca figurka. Lalkę kładź z siedzi=True i nogi=None."""
+    kol = J.figura(key).s["dol"]
+    bx, by = szk["punkt"](150, J.BIODRO)
+    hh = max(40, int(round((y_pod - by) / 4) * 4))
+    img = _nogi_bokiem(tuple(kol), dl=dl, hh=hh)
+    rzecz(st, t, f"nogi ({nazwa})", img, bx - 8 * kier, by - 8, img.size[1], szk["p"], anchor=(12 / img.size[0], 12 / img.size[1]) if kier > 0 else (1 - 12 / img.size[0], 12 / img.size[1]), sx=kier, z=z)
+    return bx + kier * dl, by
+
+
 def dosieg(cel, reka="przod"):
     """Cel dłoni przycięty do zasięgu ręki: gest bez dotykania rzeczy (zamach, rzut, wycofanie). Rzecz w dłoni kładź w szk[reka]["dlon"]."""
     def f(szk):

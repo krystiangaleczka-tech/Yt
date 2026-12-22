@@ -1,7 +1,7 @@
 """Miejsce: kręgielnia zamieniana w strzelnicę laserową, 1973 (PLAN_MIEJSC: strzelnica).
 
 Znak rozpoznawczy: gliniane rzutki na nitkach. Paleta: czerń i laserowa czerwień, tor z jasnego drewna.
-Ujęcia: dlug_laser (PO: kula, kręgle pod podłogą, rzutki, czerwone smugi), dlug_kredyt (PP: lada strzelnicy, kartki ORDER, stempel LOAN).
+Ujęcia: dlug_laser (PO: kula, kręgle pod podłogą, rzutki, strzały światła), dlug_kredyt (PP: lada strzelnicy, kartki ORDER, stempel LOAN).
 """
 import math
 
@@ -17,7 +17,7 @@ GWIAZDY = ((90, 120), (250, 60), (420, 150), (640, 70), (860, 130), (1040, 60), 
 
 @KL.klocek
 def sciana_hali(seed=7001):
-    """Ściana hali (2000 × 700): czarne panele w pionie, papierowe gwiazdy z dawnej kręgielni, czerwona rura neonu, pas wykładziny u dołu."""
+    """Ściana hali (2000 × 700): czarne panele w pionie, papierowe gwiazdy z dawnej kręgielni, mosiężna listwa, pas wykładziny u dołu."""
     parts = [(KL.R(0, 0, 2000, 700), CZERN, dict(cien=0))]
     for i in range(16):
         parts.append((KL.R(6 + 125 * i, 0, 122 + 125 * i, 560), KL.sh(CZERN, 1.12 if i % 2 else 0.94), dict(edge=1, shade=0.12)))
@@ -25,7 +25,7 @@ def sciana_hali(seed=7001):
         r = 20 + 9 * (i % 3)
         pts = [(x + (r if j % 2 == 0 else r * 0.42) * math.sin(j * math.pi / 5), y + 90 - (r if j % 2 == 0 else r * 0.42) * math.cos(j * math.pi / 5)) for j in range(10)]
         parts.append((KL.P(pts), KL.mix((214, 170, 96), CZERN, 0.35 + 0.1 * (i % 3)), dict(edge=1)))
-    parts += [(KL.R(0, 296, 2000, 306), (120, 30, 40), dict(edge=1)), (KL.R(0, 299, 2000, 302), (255, 120, 104), dict(cien=0)), (KL.R(0, 560, 2000, 700), (66, 30, 44), dict(edge=2)), (KL.R(0, 556, 2000, 566), (150, 116, 78), dict(edge=1))]
+    parts += [(KL.R(0, 296, 2000, 304), (96, 74, 62), dict(edge=1)), (KL.R(0, 560, 2000, 700), (66, 30, 44), dict(edge=2)), (KL.R(0, 556, 2000, 566), (150, 116, 78), dict(edge=1))]
     return KL.sklej(2000, 700, parts, seed)
 
 
@@ -135,15 +135,22 @@ def rzutki(st, t, t0, lista, p=0.74, bez=()):
         st.put(KL.spr("rzutka", rzutka()), xx, yy, p + 0.0002 * i, h=h, anchor=(0.5, 0.5), sx=0.62 + 0.38 * abs(math.cos(t * 1.3 + i)), rot=6 * math.sin(t + i), shadow=(3, 5, 6, 0.4))
 
 
-def promien(st, t, t0, a, b, p, dl=0.42):
-    """Czerwona smuga światła: przebiega z a do b i zostaje, gasnąc."""
-    q = A.okno(t, t0, t0 + 0.09)
-    al = 1.0 - A.okno(t, t0 + 0.12, t0 + dl)
-    if q <= 0 or al <= 0:
-        return
-    e = W.mix(a, b, q)
-    for wd, k, c in ((16, 0.22, (255, 40, 40)), (7, 0.6, (255, 70, 60)), (2.6, 1.0, (255, 214, 200))):
-        st.line([a, e], p, width=wd, color=c, alpha=k * al)
+def strzal(st, t, t0, a, b, p, dl=0.14):
+    """Jeden strzał światła: błysk u wylotu lufy, krótka czerwona kreska leci z a do b, w celu rozbłysk. Nie zostaje linia przez kadr
+    (stała wiązka wyglądała jak przewód na ścianie)."""
+    q = (t - t0) / dl
+    if -0.2 < q < 0.6:
+        st.put(W.J.glow(), a[0], a[1], p + 0.001, w=150, anchor=(0.5, 0.5), mode="add", alpha=0.9 * (1 - abs(q - 0.2) / 0.4), shadow=None, tint=(1.0, 0.3, 0.24))
+    if 0 <= q <= 1.25:
+        g, o = W.mix(a, b, min(1.0, q)), W.mix(a, b, max(0.0, min(1.0, q) - 0.34 * (1.25 - q)))
+        for wd, k, c in ((24, 0.28, (255, 40, 40)), (11, 0.8, (255, 70, 60)), (4.2, 1.0, (255, 224, 212))):
+            st.line([o, g], p, width=wd, color=c, alpha=k)
+    z = (t - t0 - dl) / 0.26
+    if 0 <= z < 1:
+        st.put(W.J.glow(), b[0], b[1], p + 0.001, w=120 + 190 * z, anchor=(0.5, 0.5), mode="add", alpha=1.0 * (1 - z), shadow=None, tint=(1.0, 0.44, 0.3))
+        for i in range(8):
+            an = math.tau * i / 8 + 0.2
+            st.line([(b[0] + (16 + 46 * z) * math.cos(an), b[1] + (16 + 46 * z) * math.sin(an)), (b[0] + (34 + 62 * z) * math.cos(an), b[1] + (34 + 62 * z) * math.sin(an))], p + 0.0012, width=4, color=(255, 214, 150), alpha=1 - z)
 
 
 def konfetti(st, t, t0, x, y, p, n=26, seed=7031, kol=(GLINA, (250, 226, 170), CZERWIEN, (255, 180, 90))):
@@ -162,7 +169,8 @@ def konfetti(st, t, t0, x, y, p, n=26, seed=7031, kol=(GLINA, (250, 226, 170), C
 
 def s_dlug_laser(st, w, t, T):
     """PO, najazd, zawieszka 1973: kula toczy się z lewej po torze, Yamauchi stoi z boku ze zwojem NEW PLAN; na „bowling alleys” kręgle zjeżdżają
-    pod podłogę, zanim kula dojedzie; na „laser” z sufitu opuszczają się rzutki; na „ranges” czerwone smugi przecinają halę i pierwsza rzutka pęka."""
+    pod podłogę, zanim kula dojedzie; na „laser” z sufitu opuszczają się rzutki; na „ranges” dwie strzelby
+    na światło wysuwają się od dołu i strzelają: krótkie czerwone kreski trafiają w rzutki, trzy pękają jedna po drugiej."""
     t_b, t_l, t_r = sl("dlug_laser", "bowling"), sl("dlug_laser", "laser"), sl("dlug_laser", "ranges")
     A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (560, 420)), (t_b, (700, 430)), (t_l, (680, 396)), (T, (660, 384))), ruch_="stoi", seed=701, wejscie=(-70, 0, 0.8), wstrzas=[(t_r + 0.08, 5)])
     W.zbliz(st, A.tor(t, (0.0, 1.16), (t_b, 1.12), (t_l, 1.02), (T, 1.09)))
@@ -188,17 +196,30 @@ def s_dlug_laser(st, w, t, T):
         cx, cy = szk["punkt"](150, 330)
         W.rzecz(st, t, "zwój NEW PLAN", zwoj(), cx + 12, cy + 2, 84, szk["p"] + 0.004, anchor=(0.5, 0.5), rot=A.tor(t, (0, -3), (t_l, 2), (T, -2)))
         K.uk(st, t).napis("zwój NEW PLAN", (0.12, 0.14, 0.88, 0.56), "NEW PLAN", oprocz=("yamauchi",))
-    # rzutki i smugi
-    LISTA = ((560, 250, 92), (770, 150, 84), (930, 268, 96), (1120, 140, 80), (240, 150, 76), (60, 236, 84), (1260, 250, 88))
-    pek = t_r + 0.07
-    rzutki(st, t, t_l - 0.1, LISTA, bez=(0,) if t >= pek else ())
-    for i, (a, b) in enumerate((((-160, 560), (560, 250)), ((1440, 520), (770, 150)), ((-160, 300), (930, 268)), ((1440, 380), (240, 150)))):
-        promien(st, t, t_r + (0.0, 0.18, 0.32, 0.5)[i], a, b, 0.76)
-    konfetti(st, t, pek, 560, 250, 0.765)
-    if t > t_r + 0.2:  # smugi biegają dalej po hali
-        for i in range(3):
-            q = 0.5 + 0.5 * math.sin(t * (2.1 + 0.4 * i) + i * 2)
-            st.line([(-200 + 700 * i, 740), (120 + 900 * q + 90 * i, -60)], 0.735, width=7, color=(255, 60, 52), alpha=0.72 * A.okno(t, t_r + 0.2, t_r + 0.5))
+    # rzutki i strzały: dwie strzelby na światło wysuwają się od dołu, każda celuje w swoją rzutkę; trafiona rzutka pęka
+    LISTA = ((560, 250, 92), (770, 176, 88), (930, 268, 96), (1120, 150, 80), (240, 170, 80), (60, 236, 84), (1260, 250, 88))
+    STRZ = ((t_r + 0.0, 0, 0), (t_r + 0.28, 1, 1), (t_r + 0.56, 1, 3))  # chwila, strzelba, rzutka
+    LUFY = ((610, 640), (880, 636))
+    rzutki(st, t, t_l - 0.1, LISTA, bez=tuple(n for t0, _, n in STRZ if t >= t0 + 0.14))
+    for i, (gx, gy) in enumerate(LUFY):
+        wj = A.gladko(A.okno(t, t_r - 0.62 + 0.1 * i, t_r - 0.24 + 0.1 * i))
+        if wj <= 0.01:
+            continue
+        moje = [(t0, LISTA[n][:2]) for t0, s_, n in STRZ if s_ == i]
+        kat = lambda c, gx=gx, gy=gy: math.degrees(math.atan2(c[1] - gy - 60, c[0] - gx))  # noqa: E731
+        k_ = kat(moje[0][1])
+        for (ta, _), (tb, cb) in zip(moje, moje[1:]):
+            k_ += (kat(cb) - k_) * A.gladko(A.okno(t, ta + 0.2, tb - 0.06))
+        od = sum(A.puls(t, t0, 0.03, 0.02, 0.16) for t0, _ in moje)
+        ra = math.radians(k_)
+        px, py = gx - 12 * od * math.cos(ra), gy + 60 + 170 * (1 - wj) - 12 * od * math.sin(ra)
+        lustro = abs(k_) > 90  # celuje w lewo: strzelba odbita, żeby kolba była u dołu
+        W.rzecz(st, t, f"strzelba {i}", strzelba(), px, py, 84, 0.845 + 0.001 * i, anchor=(0.36, 0.4), rot=k_ + (180 if lustro else 0), sx=-1.0 if lustro else 1.0)
+        for t0, c in moje:
+            kc = math.radians(kat(c))
+            strzal(st, t, t0, (gx + 160 * math.cos(kc), gy + 60 + 160 * math.sin(kc)), c, 0.80)
+    for t0, _, n in STRZ:
+        konfetti(st, t, t0 + 0.14, LISTA[n][0], LISTA[n][1], 0.765, seed=7031 + 40 * n)
     W.zawieszka_czas(st, t, "1973", 0.12, T - 0.5, x=1010, y=96)
     W.swiatlo(st, w, t, dim=A.tor(t, (0, 1.0), (t_l, 1.0), (t_l + 0.4, 0.90)), extra=(1.06, 0.95, 0.97))
 
@@ -240,7 +261,7 @@ def s_dlug_kredyt(st, w, t, T):
         gx, gy = go["przod"]["dlon"]
         W.rzecz(st, t, "strzelba na światło", strzelba(), gx, gy, 62, W.P_LALKI + 0.022, anchor=(0.42, 0.6), rot=A.tor(t, (prz, -4), (prz + 0.35, -22), (T, -20)))
         if t < t_o + 0.6:
-            promien(st, t, prz + 0.42, (gx + 116, gy - 54), (640, 190), 0.80, dl=0.6)
+            strzal(st, t, prz + 0.42, (gx + 116, gy - 54), (640, 190), 0.80)
     # kartki ORDER sypią się z góry
     r = W.SW._rnd
     for i in range(34):

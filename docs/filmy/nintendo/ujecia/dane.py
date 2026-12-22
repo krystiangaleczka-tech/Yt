@@ -196,10 +196,10 @@ AKTY = [
         ("Fabryka kart, 1965", [
             ("Yokoi i klej", [
                 ("d_start", "PP", "jaz", None,
-                 "[0] Gunpei Yokoi w kombinezonie zakręca tą samą oliwiarką nad dźwignią maszyny (od pierwszej klatki widać go "
-                 "od pasa w górę), zawieszka KYOTO, 1965; [playing cards] nad halą kołysze się szyld PLAYING CARDS, SINCE 1889 "
-                 "(krój własny), karty lecą z maszyn jak taśma; [Gunpei Yokoi] podpis GUNPEI YOKOI · MAINTENANCE; [running] "
-                 "biegnie do następnej maszyny, łapie kartę w locie i mierzy ją linijką.",
+                 "[0] Gunpei Yokoi w kombinezonie zakręca tą samą oliwiarką nad dźwignią maszyny (od pierwszej klatki widać go od "
+                 "pasa w górę), zawieszka KYOTO, 1965; [playing cards] nad halą kołysze się szyld PLAYING CARDS, SINCE 1889 (krój "
+                 "własny), karty lecą z maszyn jak taśma; [Gunpei Yokoi] podpis GUNPEI YOKOI · MAINTENANCE; [machines] biegnie do "
+                 "następnej maszyny i łapie kartę w locie; [running] przykłada do niej linijkę.",
                  'Lektor EN: "Sixteen years earlier, Nintendo made playing cards, and Gunpei Yokoi kept the machines running."'),
                 ("d_klej", "D", "naj", None,
                  "[0] detal kadzi z klejem, nad brzegiem pochylony Yokoi (głowa i bark w kadrze), krzywa łopatka mieli grudki; "
@@ -232,9 +232,9 @@ AKTY = [
                  "maskach z tabliczkami UNION; Yamauchi dalej stoi z podniesioną ręką.",
                  'Lektor EN: "So he tried taxis, and ended up fighting the drivers\' union."'),
                 ("plan_ryz", "PP", "szarp", None,
-                 "[0] biała fabryka: garnek z napisem INSTANT RICE podskakuje na palniku, Yamauchi nabiera łyżkę; [instant "
-                 "rice] kosztuje przed komisją w kapeluszach; [nobody] przełyka z trudem, komisja odsuwa miski; [seconds] "
-                 "pokrywka wylatuje pod sufit i ryż oblepia komisję po czubki kapeluszy.",
+                 "[0] biała fabryka: garnek z napisem INSTANT RICE podskakuje na palniku, Yamauchi nabiera łyżkę; [instant rice] "
+                 "kosztuje przed komisją w kapeluszach; [nobody] przełyka z trudem, komisja odsuwa miski; [seconds] pokrywka "
+                 "wylatuje pod okap i spada krzywo na garnek, a ryż oblepia komisję po czubki kapeluszy.",
                  'Lektor EN: "Next he cooked up instant rice, and almost nobody wanted seconds."'),
             ]),
         ]),
@@ -337,8 +337,9 @@ AKTY = [
                  'Lektor EN: "So Yokoi never went back to the machines, because his new job was inventing."'),
                 ("reka_milosc", "D", "naj", None,
                  "[0] pracownia, 1969, bez kalkulatorów: para (głowy i barki w kadrze) trzyma się za ręce i ściska dwie kulki "
-                 "miernika, wskazówka LOVE już drży; [meter] wskazówka stoi w połowie; [measured love] Yokoi za ich plecami "
-                 "dyskretnie dmucha w druty; [their hands] wskazówka wali w koniec skali i para czerwieni się równo.",
+                 "miernika, wskazówka LOVE już drży; [meter] wskazówka stoi w połowie; [measured love] Yokoi za ich plecami schyla"
+                 " się, przykłada dłoń do ust i trzy razy dmucha w druty na mierniku; [their hands] wskazówka wali w koniec skali "
+                 "i para czerwieni się równo.",
                  'Lektor EN: "He even sold couples a meter that measured love through their hands."'),
             ]),
             ("Regał na trzy ratunki", [
@@ -361,10 +362,10 @@ AKTY = [
         ("Strzelnice, 1973", [
             ("Nowy plan", [
                 ("dlug_laser", "PO", "naj", None,
-                 "[0] zawieszka 1973, kręgielnia: kula toczy się z lewej po torze, Yamauchi w płaszczu stoi z boku ze zwojem "
-                 "NEW PLAN; [bowling alleys] kręgle zjeżdżają pod podłogę, zanim kula do nich dojedzie; [laser] z sufitu na "
-                 "nitkach opuszczają się gliniane rzutki; [ranges] czerwone smugi przecinają halę i pierwsza rzutka pęka w "
-                 "konfetti.",
+                 "[0] zawieszka 1973, kręgielnia: kula toczy się z lewej po torze, Yamauchi w płaszczu stoi z boku ze zwojem NEW "
+                 "PLAN; [bowling alleys] kręgle zjeżdżają pod podłogę, zanim kula do nich dojedzie; [laser] z sufitu na nitkach "
+                 "opuszczają się gliniane rzutki; [ranges] dwie strzelby na światło wysuwają się od dołu i strzelają: trzy rzutki "
+                 "pękają w konfetti, jedna po drugiej.",
                  'Lektor EN: "He would turn old bowling alleys into laser shooting ranges."'),
                 ("dlug_kredyt", "PP", "pan", None,
                  "[0] ta sama hala: Yokoi podaje przez ladę świetlną strzelbę gościowi w garniturze; [orders] z góry sypią się "
@@ -464,10 +465,10 @@ AKTY = [
             ]),
             ("Otwarte drzwi", [
                 ("d_zaufanie", "PP", "jaz", None,
-                 "[0] ten sam korytarz, 1980: Yokoi w garniturze idzie w głąb wzdłuż kolejki dyrektorów z teczkami, kamera "
-                 "jedzie za nim; [door stood open] drzwi prezesa uchylają się same, zanim zapuka; [for Yokoi] dyrektorzy "
-                 "odprowadzają go wzrokiem; [dark warehouse] smuga światła zza drzwi biegnie po podłodze ku nam i na jej końcu "
-                 "wychodzi z mroku pierwszy rząd martwych automatów.",
+                 "[0] ten sam korytarz, 1980: Yokoi w garniturze idzie w głąb wzdłuż kolejki dyrektorów z teczkami, kamera jedzie "
+                 "za nim; [door stood open] drzwi prezesa uchylają się same, zanim zapuka; [for Yokoi] dyrektorzy odprowadzają go "
+                 "wzrokiem; [dark warehouse] smuga światła zza drzwi biegnie po podłodze ku nam, ściany i dyrektorzy gasną, a na "
+                 "jej końcu przez cały pierwszy plan stoi rząd martwych automatów.",
                  'Lektor EN: "So the president\'s door stood open for Yokoi, and that dark warehouse would soon depend on it."'),
             ]),
         ]),
@@ -527,9 +528,10 @@ AKTY = [
         ("Grafik i konserwator", [
             ("Przypadek", [
                 ("d_wybor", "PP", "naj", None,
-                 "[0] pracownia w Kioto: Shigeru Miyamoto ze słuchawką w dłoni ogląda się przez lewe ramię; [chance] przez "
-                 "prawe, za nim nikogo nie ma; [landed] wskazuje palcem na siebie; [Shigeru Miyamoto] podpis SHIGERU MIYAMOTO, "
-                 "a stos odrzuconych kartek (rewersem do nas) zsuwa się z deski.",
+                 "[0] pracownia w Kioto: Shigeru Miyamoto ze słuchawką w dłoni ogląda się przez lewe ramię; [chance] przez prawe, "
+                 "za nim nikogo nie ma, a łokieć strąca trzy kartki z wierzchu stosu; [landed] wskazuje palcem na siebie; [Shigeru"
+                 " Miyamoto] podpis SHIGERU MIYAMOTO, a cały stos odrzuconych kartek (rewersem do nas) sypie się z deski na "
+                 "podłogę.",
                  'Lektor EN: "By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto."'),
                 ("d_moneta", "Z", "naj", None,
                  "[0] salon gier, zawieszka KYOTO, papierowe lampiony i zielone światło: Miyamoto szarpie drążkiem automatu stojącego tyłem do nas; "
@@ -540,8 +542,9 @@ AKTY = [
             ("Kartki same nie pójdą", [
                 ("art_szkice", "D", "naj", None,
                  "[0] deska Miyamoto: kończy kartkę ołówkiem (głowa i bark w kadrze, kartki widać tylko od spodu); [idea after "
-                 "idea] odkłada jedną, zaraz następną, stosik rośnie; [walk upstairs] jedna kartka schodzi z deski na "
-                 "zagiętych rogach w stronę schodów; [themselves] potyka się na pierwszym stopniu i spada.",
+                 "idea] odkłada jedną, zaraz następną, stosik rośnie; [drawings] jedna kartka staje na zagiętych rogach i idzie "
+                 "brzegiem deski; [walk upstairs] zeskakuje i drepcze przez podłogę do schodów; [themselves] potyka się na "
+                 "pierwszym stopniu i spada.",
                  'Lektor EN: "The artist drew idea after idea, but drawings can\'t walk upstairs by themselves."'),
                 ("d_drzwi", "PO", "jaz", None,
                  "[0] Yokoi w garniturze, teraz przodem do nas, podnosi kartki spod schodów i rusza korytarzem, w tylnej "
@@ -596,9 +599,9 @@ AKTY = [
                  "podaje mu śrubkę.",
                  'Lektor EN: "There, a tiny crew opened the machines by hand, the president\'s own daughter included."'),
                 ("d_licznik", "PO", "odj", None,
-                 "[0] Arakawa ściera rękawem trójkę z tablicy DONE 3; [nearly two thousand] z dumą pisze 4, pod spodem stoi TO "
-                 "DO: NEARLY 2,000; [no proof] kamera odjeżdża i odsłania za nim rzędy czekających automatów po horyzont; "
-                 "[play] kreda łamie mu się w palcach.",
+                 "[0] tablica DONE 3, Arakawa ściera trójkę rękawem; [two thousand] z dumą pisze 4, pod spodem stoi TO DO: NEARLY "
+                 "2,000; [no proof] kamera odjeżdża i odsłania za nim rzędy czekających automatów po horyzont; [anyone] Arakawa "
+                 "ogląda się na nie i wraca do tablicy; [play] kreda łamie mu się w palcach.",
                  'Lektor EN: "But they had nearly two thousand to do, and no proof that anyone would play."'),
             ]),
             ("Pobudka", [
@@ -617,9 +620,10 @@ AKTY = [
         ("Pusty magazyn", [
             ("Kolejka", [
                 ("usa_kolejka", "PO", "jaz", None,
-                 "[0] nocna ulica: ciężarówka z automatami odjeżdża w prawo, kamera jedzie wzdłuż kolejki do salonu ARCADE; "
-                 "[tens of thousands] kolejka skręca za róg, potem za następny; [American branch] krzywy szyld AMERICAN BRANCH "
-                 "z prologu prostuje się na gwoździach; [safe] początek kolejki wchodzi do kadru z drugiej strony.",
+                 "[0] nocna ulica: ciężarówka z automatami odjeżdża w prawo, kamera jedzie wzdłuż kolejki do salonu ARCADE; [tens "
+                 "of thousands] kolejka skręca za róg, potem za następny; [of machines] wyprzedza nas druga ciężarówka pełna "
+                 "automatów; [American branch] krzywy szyld AMERICAN BRANCH z prologu prostuje się na gwoździach; [safe] początek "
+                 "kolejki wchodzi do kadru z drugiej strony.",
                  'Lektor EN: "The game went on to sell tens of thousands of machines, and the American branch was safe."'),
                 ("usa_bilans", "Z", "odj", None,
                  "[0] Arakawa jeszcze raz pociąga dźwignię światła, jak w prologu; [filled] zapala się jedna lampa nad gołą "
@@ -649,13 +653,14 @@ AKTY = [
             ]),
             ("Drążek w kieszeni", [
                 ("kz_kieszen", "PP", "naj", None,
-                 "[0] pracownia, 1982: Yokoi wpycha do kieszeni spodni płytkę z wielkim drążkiem; [smaller problem] poklepuje "
-                 "kieszeń, drążek odstaje jak klamka; [joystick] siada; [pocket] podskakuje i wyjmuje ją z pretensją w oczach.",
+                 "[0] pracownia, 1982: Yokoi stoi obok stołu i wpycha do kieszeni na biodrze płytkę z wielkim drążkiem; [smaller "
+                 "problem] poklepuje kieszeń, drążek odstaje jak klamka; [fit] siada na taborecie; [pocket] podskakuje na siedząco"
+                 " i wyjmuje ją z pretensją w oczach.",
                  'Lektor EN: "But the repairman had a smaller problem: a joystick doesn\'t fit into a pocket."'),
                 ("kz_krzyz", "D", "naj", None,
                  "[0] Yokoi (głowa i bark w kadrze) opuszcza młotek na drążek; [flattened] drążek chowa się w płytce; [little "
-                 "cross] zostaje płaski krzyżak; [most controllers] dokoła zjeżdżają na nitkach coraz nowsze pady (bez znaków "
-                 "firm); [still have one] na każdym zapala się taki sam krzyżak.",
+                 "cross] zostaje płaski krzyżak; [most controllers] dokoła zjeżdżają na nitkach pady o wymyślonych kształtach i "
+                 "barwach (bez znaków firm); [still have one] na każdym zapala się taki sam krzyżak.",
                  'Lektor EN: "So Yokoi flattened it into a little cross, and most controllers still have one."'),
             ]),
         ]),
@@ -678,9 +683,9 @@ AKTY = [
                  "odwracają się do tęczy, a przy szarym zostaje sam Yokoi.",
                  'Lektor EN: "So his team\'s Game Boy came out grey, while a rival glowed in colour."'),
                 ("gb_sto", "PO", "pan", None,
-                 "[0] ten sam wagon co w 1980 r., teraz pod gazetami grają dzieci, babcia i mnich, kamera jedzie w prawo; "
-                 "[grey one won] tęczowy rywal na końcu wagonu gaśnie, bo skończyły mu się baterie; [the family] pasażer z "
-                 "tęczą przysiada się do sąsiada z szarym; [hundred million] nad drzwiami wagonu licznik przeskakuje na "
+                 "[0] ten sam wagon co w 1980 r., teraz pod gazetami grają dzieci, babcia i mnich, kamera jedzie w prawo; [grey "
+                 "one won] tęczowy rywal na końcu wagonu gaśnie, bo skończyły mu się baterie; [the family] pasażer odkłada go na "
+                 "ławkę i przysiada się do sąsiada z szarym; [hundred million] nad drzwiami wagonu licznik przeskakuje na "
                  "100,000,000.",
                  'Lektor EN: "But the grey one won, and the family sold more than a hundred million."'),
             ]),
@@ -911,7 +916,7 @@ PRZEMIANY = {  # zmiana stroju albo wieku tej samej lalki, pokazana w kadrze
 }
 STROJE = {  # wariant lalki od ujęcia do odwołania; między wariantami jest skok w czasie albo wpis w PRZEMIANY
     "yokoi": [("zap_5", "yokoi_garnitur"), ("d_start", "yokoi_kombinezon"), ("reka_awans", "yokoi_koszula"), ("d_zebranie", "yokoi_garnitur"),
-              ("kz_kieszen", "yokoi_koszula"), ("vb_klapa", "yokoi_siwy")],
+              ("kz_kieszen", "yokoi_koszula"), ("vb_klapa", "yokoi_siwy_czerwien"), ("yo_odejscie", "yokoi_siwy")],
     "yamauchi": [("d_mala", "yamauchi_mlody"), ("dlug_laser", "yamauchi")],
     "miyamoto": [("art_malarz", "miyamoto")],
     "arakawa": [("b_magazyn", "arakawa")],

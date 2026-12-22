@@ -66,6 +66,12 @@ def cyfra(z, seed=6511):
     return KL.warstwa(im, lambda d: KL.napis(d, (24, 29), z, 48, (196, 44, 38), waga=900))
 
 
+@KL.klocek
+def przecinek(seed=6512):
+    im = KL.sklej(20, 30, [(KL.M(KL.E(10, 10, 8, 8), KL.P([(18, 10), (15, 22), (5, 29), (3, 26), (9, 18)])), (196, 44, 38), dict(edge=0, cien=0.0))], seed)
+    return im
+
+
 def licznik(st, t, n, x, y, w=300, p=None, pedzi=False, nazwa="licznik"):
     """Licznik z siedmioma okienkami: liczba n wyrównana do prawej; pędzący trzęsie cyframi."""
     p = p or P_F + 0.03
@@ -73,6 +79,9 @@ def licznik(st, t, n, x, y, w=300, p=None, pedzi=False, nazwa="licznik"):
     k = w / 400
     u.put(nazwa, KL.spr("licznik", licznik_ram(), rim=1), x, y, p, "dekoracja", w=w, anchor=(0.5, 0.5), shadow=(3, 5, 6, 0.4))
     s = str(int(n)).rjust(7)
+    for i in (0, 3):  # przecinki tysięcy, jak na każdym liczniku w filmie
+        if s[i] != " ":
+            u.put(nazwa, KL.spr("przecinek", przecinek(), rim=0, crop=False, pad=0), x - w / 2 + (34 + 55 * i + 27.5) * k, y + 23 * k, p + 0.0012, "dekoracja", w=21 * k, anchor=(0.5, 0.5), shadow=None)
     for i, z in enumerate(s):
         if z != " ":
             u.put(nazwa, KL.spr(f"cyfra {z}", cyfra(z), rim=0, crop=False, pad=0), x - w / 2 + (34 + 55 * i) * k, y + (3 * math.sin(t * 70 + i * 2) if pedzi else 0), p + 0.001, "dekoracja", w=46 * k, anchor=(0.5, 0.5), shadow=None)

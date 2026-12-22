@@ -73,13 +73,13 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| yokoi: dłoń (przednia) sięga celu | 0 / 84 | 0 |  |
+| yokoi: dłoń (przednia) sięga celu | 0 / 96 | 0 |  |
 | yokoi: twarz odsłonięta | 0 / 139 | 0 |  |
 | oliwiarka: w dłoni | 0 / 50 | 0 |  |
 | zawieszka „KYOTO, 1965”: tekst w strefie | 0 / 40 | 0 |  |
-| szyld PLAYING CARDS: tekst w strefie | 0 / 53 | 0 |  |
-| zawieszka „GUNPEI YOKOI · MAINTENANCE”: tekst w strefie | 0 / 26 | 0 |  |
-| yokoi: dłoń (tylna) sięga celu | 0 / 22 | 0 |  |
+| szyld PLAYING CARDS: tekst w strefie | 0 / 41 | 0 |  |
+| zawieszka „GUNPEI YOKOI · MAINTENANCE”: tekst w strefie | 0 / 17 | 0 |  |
+| yokoi: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
 
 # d01_02 d_klej — 146 klatek (co 1.) — błędów: 0
 
@@ -93,7 +93,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| nagłówek BALANCE: napis „BALANCE” cały i odsłonięty | 0 / 38 | 0 |  |
+| strona 4: napis „BALANCE” cały i odsłonięty | 0 / 38 | 0 |  |
 
 # d01_04 d_mala — 156 klatek (co 1.) — błędów: 0
 
@@ -277,6 +277,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
+| yokoi: dłoń (przednia) sięga celu | 0 / 120 | 0 |  |
 | chłopak: dłoń (tylna) sięga celu | 0 / 120 | 0 |  |
 | chłopak: dłoń (przednia) sięga celu | 0 / 120 | 0 |  |
 | dziewczyna: dłoń (tylna) sięga celu | 0 / 120 | 0 |  |
@@ -298,10 +299,10 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 43 | 20 — zasłonięty chwilowo (krócej niż 1.0 s) (3); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (17) |  |
+| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 60 | 3 — zasłonięty chwilowo (krócej niż 1.0 s) (3) |  |
 | yamauchi: twarz odsłonięta | 0 / 141 | 0 |  |
 | yamauchi: dłoń (przednia) sięga celu | 0 / 77 | 0 |  |
-| nowa tablica: napis „NEW PLAN” cały i odsłonięty | 0 / 34 | 5 — napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (5) |  |
+| nowa tablica: napis „NEW PLAN” cały i odsłonięty | 0 / 39 | 0 |  |
 
 # d03_01 dlug_laser — 115 klatek (co 1.) — błędów: 0
 
@@ -383,7 +384,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | yokoi: dłoń (przednia) sięga celu | 0 / 100 | 0 |  |
 | yamauchi: dłoń (tylna) sięga celu | 0 / 100 | 0 |  |
 | yamauchi: dłoń (przednia) sięga celu | 0 / 100 | 0 |  |
-| yamauchi: twarz odsłonięta | 0 / 59 | 41 — głowa poza kadrem (41) |  |
+| yamauchi: twarz odsłonięta | 0 / 55 | 45 — głowa poza kadrem (45) |  |
 | yokoi: twarz odsłonięta | 0 / 61 | 0 |  |
 
 # d03_08 auto_pasazer — 110 klatek (co 1.) — błędów: 0
@@ -394,8 +395,8 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | yamauchi: dłoń (przednia) sięga celu | 0 / 110 | 0 |  |
 | yokoi: dłoń (tylna) sięga celu | 0 / 110 | 0 |  |
 | yokoi: dłoń (przednia) sięga celu | 0 / 110 | 0 |  |
-| yamauchi: twarz odsłonięta | 0 / 110 | 0 |  |
 | yokoi: twarz odsłonięta | 0 / 110 | 0 |  |
+| yamauchi: twarz odsłonięta | 0 / 81 | 29 — głowa poza kadrem (29) |  |
 
 # d03_09 auto_pociag — 139 klatek (co 1.) — błędów: 0
 
@@ -685,7 +686,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | arakawa: dłoń (przednia) sięga celu | 0 / 153 | 0 |  |
-| tablica DONE: napis „NEARLY 2,000” cały i odsłonięty | 0 / 148 | 5 — zasłonięty chwilowo (krócej niż 1.0 s) (5) |  |
+| tablica DONE: napis „NEARLY 2,000” cały i odsłonięty | 0 / 152 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | arakawa: twarz odsłonięta | 0 / 153 | 0 |  |
 
 # d04_16 usa_mario — 129 klatek (co 1.) — błędów: 0
@@ -723,17 +724,29 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
+| kolejka 2: dłoń (przednia) sięga celu | 0 / 85 | 0 |  |
+| kolejka 6: dłoń (tylna) sięga celu | 0 / 107 | 0 |  |
+| kolejka 7: dłoń (tylna) sięga celu | 0 / 121 | 0 |  |
+| kolejka 7: dłoń (przednia) sięga celu | 0 / 121 | 0 |  |
 | kolejka 0: twarz odsłonięta | 0 / 58 | 9 — głowa poza kadrem (9) |  |
 | kolejka 1: twarz odsłonięta | 0 / 63 | 10 — głowa poza kadrem (10) |  |
 | kolejka 2: twarz odsłonięta | 0 / 66 | 19 — głowa poza kadrem (19) |  |
 | kolejka 6: twarz odsłonięta | 0 / 92 | 15 — głowa poza kadrem (15) |  |
 | szyld AMERICAN BRANCH: napis „AMERICAN BRANCH” cały i odsłonięty | 0 / 89 | 76 — napisu nie ma w kadrze (43); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (24); zasłonięty chwilowo (krócej niż 1.0 s) (9) |  |
 | kolejka 7: twarz odsłonięta | 0 / 89 | 32 — głowa poza kadrem (32) |  |
-| pierwszy w kolejce: twarz odsłonięta | 0 / 58 | 26 — głowa poza kadrem (26) |  |
+| kolejka 11: dłoń (tylna) sięga celu | 0 / 131 | 0 |  |
+| kolejka 11: dłoń (przednia) sięga celu | 0 / 131 | 0 |  |
 | kolejka 11: twarz odsłonięta | 0 / 83 | 48 — głowa poza kadrem (48) |  |
+| pierwszy w kolejce: twarz odsłonięta | 0 / 48 | 26 — głowa poza kadrem (26) |  |
+| kolejka 12: dłoń (tylna) sięga celu | 0 / 124 | 0 |  |
+| kolejka 12: dłoń (przednia) sięga celu | 0 / 124 | 0 |  |
 | kolejka 12: twarz odsłonięta | 0 / 124 | 0 |  |
+| kolejka 13: dłoń (przednia) sięga celu | 0 / 110 | 0 |  |
 | kolejka 13: twarz odsłonięta | 0 / 110 | 0 |  |
+| kolejka 14: dłoń (tylna) sięga celu | 0 / 105 | 0 |  |
 | kolejka 14: twarz odsłonięta | 0 / 105 | 0 |  |
+| kolejka 15: dłoń (tylna) sięga celu | 0 / 100 | 0 |  |
+| kolejka 15: dłoń (przednia) sięga celu | 0 / 100 | 0 |  |
 | kolejka 15: twarz odsłonięta | 0 / 100 | 0 |  |
 | ostatni w kolejce: twarz odsłonięta | 0 / 78 | 10 — głowa poza kadrem (10) |  |
 | tabliczka 1st: napis „1st” cały i odsłonięty | 0 / 24 | 0 |  |
@@ -832,8 +845,8 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | chłopak z tęczą: dłoń (tylna) sięga celu | 0 / 146 | 0 |  |
 | chłopak z tęczą: dłoń (przednia) sięga celu | 0 / 146 | 0 |  |
 | pasażer 0: twarz odsłonięta | 0 / 26 | 120 — głowa poza kadrem (120) |  |
-| pasażer 1: twarz odsłonięta | 0 / 84 | 62 — głowa poza kadrem (62) |  |
-| pasażer 2: twarz odsłonięta | 0 / 102 | 44 — głowa poza kadrem (44) |  |
+| pasażer 1: twarz odsłonięta | 0 / 87 | 59 — głowa poza kadrem (59) |  |
+| pasażer 2: twarz odsłonięta | 0 / 146 | 0 |  |
 | pasażer 3: twarz odsłonięta | 0 / 146 | 0 |  |
 | pasażer 4: twarz odsłonięta | 0 / 146 | 0 |  |
 | chłopak z tęczą: twarz odsłonięta | 0 / 146 | 0 |  |
@@ -869,6 +882,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | strażnik: twarz odsłonięta | 0 / 120 | 0 |  |
 | zawieszka „UJI, KYOTO, 2024”: tekst w strefie | 0 / 25 | 0 |  |
 | tablica MUSEUM: napis „MUSEUM” cały i odsłonięty | 0 / 46 | 0 |  |
+| dziecko 2: dłoń (przednia) sięga celu | 0 / 30 | 0 |  |
 
 # d05_13 mu_monety — 112 klatek (co 1.) — błędów: 0
 
@@ -911,7 +925,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | dziewczynka: dłoń (przednia) sięga celu | 0 / 158 | 0 |  |
 | tata: twarz odsłonięta | 0 / 158 | 0 |  |
 | dziecko 4: twarz odsłonięta | 0 / 158 | 0 |  |
+| starszy pan: twarz odsłonięta | 0 / 60 | 98 — głowa poza kadrem (98) |  |
 | dziewczynka: twarz odsłonięta | 0 / 158 | 0 |  |
-| dziecko 0: twarz odsłonięta | 0 / 65 | 93 — głowa poza kadrem (93) |  |
-| starszy pan: twarz odsłonięta | 0 / 45 | 113 — głowa poza kadrem (113) |  |
-| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 18 | 0 |  |
+| dziecko 0: twarz odsłonięta | 0 / 91 | 67 — głowa poza kadrem (67) |  |
+| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 36 | 0 |  |
