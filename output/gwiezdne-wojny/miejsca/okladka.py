@@ -1,0 +1,413 @@
+"""Okładka na całą scenę (`okladka`): czerwony scenariusz z 1975 r. większy niż człowiek.
+
+Warianty w jednym pliku: A — okładka leży na pulpicie, patrzymy z góry pod kątem, boczne światło lampy (`d_jeden`,
+`d_dwa`); B — stoi pionowo jak kurtyna na deskach proscenium, reflektor z lewej (`d_pytanie`). Warianty C–G (trzy
+okładki, brzeg stołu, 1978, światło od środka, cegła) dochodzą z kolejnymi aktami w tym pliku.
+"""
+from wspolne import *  # noqa: F401,F403
+from wspolne import A, BIEL, CX, CZERWIEN, KL, P, P_LALKI, ZLOTO, Image, clamp, math, np
+
+DAB = (134, 92, 56)
+P_KURT, P_DESKI, P_PULPIT, P_STR = 0.52, 0.66, 0.74, P.lalki
+# wariant A: scenariusz na pulpicie (grzbiet z lewej, strony w prawo)
+GX, SY0, ST_W, ST_H = 322, 84, 640, 800  # grzbiet (oś obrotu kart), góra strony, wymiary strony
+TX, TY, TW = 648, 432, 78  # środek napisu EPISODE na stronie, odstęp wierszy
+
+
+# ---------- wycinki ----------
+
+@KL.klocek
+def _pulpit(w=1000, h=900, seed=201):
+    """Pochyły pulpit z dębu widziany z góry: blat zwęża się ku górze, u dołu listwa, na której opiera się scenariusz."""
+    parts = [(KL.P([(w * 0.10, 6), (w * 0.90, 6), (w * 0.995, h - 60), (w * 0.005, h - 60)]), DAB, dict(kind="gladki", contrast=1.2, edge=3, shade=0.12)),
+             (KL.P([(w * 0.125, 30), (w * 0.875, 30), (w * 0.955, h - 92), (w * 0.045, h - 92)]), KL.sh(DAB, 0.82), dict(kind="gladki", contrast=1.2, edge=1)),
+             (KL.R(0, h - 84, w, h - 30), KL.sh(DAB, 1.2), dict(kind="gladki", edge=3, contrast=1.1))]
+    im = KL.sklej(w, h, parts, seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for _ in range(46):
+            x = r.uniform(0.08, 0.92) * w
+            y0, dl = r.uniform(40, h - 260), r.uniform(60, 240)
+            k = (x / w - 0.5) * 0.22
+            d.line([(x + k * y0, y0), (x + k * (y0 + dl), y0 + dl)], fill=KL.sh(DAB, 0.55) + (90,), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _okladka_nr(numer="ONE", rot=2.0, w=640, h=820, seed=31):
+    """Okładka z naklejką numeru (jeden arkusz, żeby numer obracał się razem z okładką)."""
+    im = okladka(w, h, seed=seed).copy()
+    n = naklejka(numer, 300, 128, seed=21 + len(numer)).rotate(rot, resample=Image.BICUBIC, expand=True)
+    cien = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    x, y = int(w * 0.56 - n.size[0] / 2), int(h * 0.5 - n.size[1] / 2)
+    cien.paste((40, 8, 12, 120), (x + 5, y + 7), n)
+    im.alpha_composite(cien)
+    im.alpha_composite(n, (x, y))
+    return im
+
+
+@KL.klocek
+def _wnetrze(w=640, h=820, seed=203):
+    """Wewnętrzna strona okładki: kremowa wyklejka, czerwone brzegi zawinięte do środka, kieszonka. Grzbiet z lewej."""
+    im = KL.sklej(w, h, [(KL.P([(4, 6), (w - 6, 3), (w - 3, h - 8), (6, h - 3)]), CZERWIEN, dict(kind="gladki", edge=3)),
+                         (KL.R(30, 34, w - 40, h - 34), (222, 206, 172), dict(kind="gladki", edge=2)),
+                         (KL.P([(w * 0.42, h * 0.62), (w - 60, h * 0.62), (w - 60, h - 54), (w * 0.34, h - 54)]), (204, 186, 150), dict(kind="gladki", edge=2))], seed)
+    return pogniec(im, seed, 0.5)
+
+
+@KL.klocek
+def _strona(w=640, h=800, ton=0, linie="", numer="", seed=205):
+    """Strona scenariusza. linie: "" — pusta, "tytul" — strona tytułowa z zatartymi wierszami, "tekst" — zatarty maszynopis."""
+    kol = KL.sh(BIEL, 1.0 - 0.025 * ton)
+    im = KL.sklej(w, h, [(KL.P([(2, 4), (w - 5, 2), (w - 2, h - 5), (3, h - 2)]), kol, dict(kind="gladki", edge=2, contrast=0.8))], seed + ton)
+    r = np.random.default_rng(seed + ton * 7)
+    a = np.asarray(im, np.float32).copy()  # przy grzbiecie kartka schodzi w cień
+    a[..., :3] *= (1 - 0.34 * np.exp(-np.arange(w, dtype=np.float32) / 42.0))[None, :, None]
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    sm = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = KL.ImageDraw.Draw(sm)
+
+    def wiersz(x, y, dl, gr, al):  # zatarty wiersz: przypadkowe litery maszyny, roztarte tak, że nie da się ich przeczytać
+        f, xx = czcionka(gr * 1.9), x
+        while xx < x + dl:
+            sl_ = "".join(r.choice(list("AEHILMNORSTUWDCG" if gr > 12 else "aeghilmnorstuwdcbk")) for _ in range(int(r.integers(2, 9))))
+            d.text((xx, y), sl_, font=f, fill=(52, 46, 52, int(al * 1.5 * r.uniform(0.75, 1.0))))
+            xx += f.getlength(sl_ + " ")
+    if linie == "tytul":
+        for y, dl, gr in ((96, 300, 13), (130, 220, 10), (196, 380, 16), (232, 330, 16), (590, 240, 11), (616, 300, 11), (642, 190, 11), (716, 160, 9)):
+            wiersz(w * 0.51 - dl / 2, y, dl, gr, 120)
+    elif linie == "tekst":
+        for i, y in enumerate(range(70, h - 60, 25)):
+            if r.uniform() < 0.16:
+                continue
+            wciecie = r.choice([84, 84, 190, 250])
+            wiersz(wciecie, y, (w - wciecie - 70) * r.uniform(0.6, 1.0) * (0.62 if wciecie > 84 else 1), 9, 150)
+    im.alpha_composite(sm.filter(KL.ImageFilter.GaussianBlur(3.8 if linie == "tytul" else 2.6)))
+    if numer:  # litery wtopione w stronę: obracają się razem z nią
+        for w_, (sl_, mocno) in enumerate((("EPISODE", False), (numer, True))):
+            for i, ch in enumerate(sl_):
+                li = litera(ch, 96, mocno, seed=i + 9 * w_).rotate(-0.8 * math.sin(i * 2.3 + w_), resample=Image.BICUBIC)
+                im.alpha_composite(li, (int(TX - GX + (i - (len(sl_) - 1) / 2) * 60 - li.size[0] / 2), int(TY - SY0 + w_ * 88 + 30 - 0.78 * li.size[1])))
+    return im
+
+
+@KL.klocek
+def _stos(w=640, h=800, n=9, seed=207):
+    """Grubość scenariusza: brzegi kartek wystające spod wierzchniej strony (prawy i dolny brzeg)."""
+    im = Image.new("RGBA", (w + 34, h + 34), (0, 0, 0, 0))
+    for i in range(n, 0, -1):
+        KL._przyklej(im, KL.sklej(w, h, [(KL.P([(2, 4), (w - 5, 2), (w - 2, h - 5), (3, h - 2)]), KL.sh(BIEL, 0.96 - 0.05 * (i % 3)), dict(kind="gladki", edge=1, contrast=0.4))], seed + i),
+                     int(i * 3.2), int(i * 3.0))
+    return im
+
+
+@KL.klocek
+def _kalendarz(mies="JANUARY", rok="1975", ile=4, w=236, h=226, seed=209):
+    """Kartka z kalendarza: czerwony pasek z miesiącem, duży rok (tylko `ile` pierwszych cyfr), rząd dni."""
+    im = KL.sklej(w, h, [(KL.P([(3, 3), (w - 3, 4), (w - 5, h - 4), (4, h - 6)]), (250, 244, 228), dict(kind="gladki", edge=2, contrast=0.6)),
+                         (KL.R(5, 6, w - 6, 62), (190, 52, 44), dict(kind="gladki", edge=1))], seed)
+
+    def rys(d):
+        KL.napis(d, (w / 2, 34), mies, 36, (255, 246, 224), waga=800)
+        f = KL.font(84, 900)
+        if ile:
+            KL.napis(d, (w / 2 - f.getlength(rok) / 2, 118), rok[:ile], 84, (44, 34, 40), waga=900, anchor="lm")
+        for i in range(14):
+            x, y = 26 + (i % 7) * 31, 172 + (i // 7) * 22
+            d.rectangle([x, y, x + 20, y + 13], fill=(206, 196, 176, 255))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _spinacz(w=150, h=120, seed=211):
+    """Mosiężny spinacz sprężynowy: listwa u góry, dwa pałąki, szczęka u dołu."""
+    return KL.sklej(w, h, [(KL.L([(34, 62), (40, 18), (62, 12), (70, 60)], 8), KL.sh(ZLOTO, 0.8), dict(kind="gladki", edge=1)),
+                           (KL.L([(80, 60), (88, 12), (110, 18), (116, 62)], 8), KL.sh(ZLOTO, 0.8), dict(kind="gladki", edge=1)),
+                           (KL.P([(20, 52), (w - 20, 52), (w - 4, 108), (4, 108)]), ZLOTO, dict(edge=2, shade=0.2)),
+                           (KL.R(4, 100, w - 4, 114), KL.sh(ZLOTO, 1.25), dict(kind="gladki", edge=1))], seed)
+
+
+@KL.klocek
+def _sprezyna(w=84, h=260, n=9, seed=213):
+    """Papierowa sprężynka: dwa paski złożone w harmonijkę (jak w kartkach, które się otwierają)."""
+    parts = []
+    k = h / n
+    for i in range(n):
+        x0, x1 = (8, w - 8) if i % 2 else (w - 8, 8)
+        parts.append((KL.L([(x0, i * k + 2), (x1, (i + 1) * k)], 24), (KL.sh(CZERWIEN, 1.15) if i % 2 else KL.sh(CZERWIEN, 0.8)), dict(kind="gladki", edge=2)))
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def _karta_dwa(w=430, h=236, seed=215):
+    """Tabliczka na sprężynce: EPISODE TWO, ta sama czcionka co na stronie tytułowej."""
+    im = KL.sklej(w, h, [(KL.P([(5, 8), (w - 6, 3), (w - 3, h - 9), (8, h - 4)]), (252, 246, 230), dict(kind="gladki", edge=3, contrast=0.8)),
+                         (KL.R(16, 18, w - 16, 25), CZERWIEN, dict(kind="gladki", cien=0)), (KL.R(16, h - 25, w - 16, h - 18), CZERWIEN, dict(kind="gladki", cien=0))], seed)
+    lit = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = KL.ImageDraw.Draw(lit)
+    pisz(d, (w / 2, h * 0.34), "EPISODE", 74, (40, 34, 38))
+    pisz(d, (w / 2, h * 0.68), "TWO", 98, (24, 18, 22))
+    im.alpha_composite(tusz(lit, 0.25, seed))
+    return im
+
+
+# ---------- wariant A: okładka leży na pulpicie ----------
+
+def scena_a(st, t):
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=P_KURT):
+        st.put(KL.spr("kurtyna", kurtyna(), rim=0, crop=False, pad=0), CX, 300, P_KURT, w=2300, anchor=(0.5, 0.5), shadow=None)
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=P_DESKI):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 560, P_DESKI, w=2400, anchor=(0.5, 0.0), sy=2.4, shadow=None)
+    with u.obiekt("pulpit", "mebel", rzad="przod", p=P_PULPIT):
+        st.put(KL.spr("pulpit", _pulpit(), crop=False, pad=0), CX, 8, P_PULPIT, w=960, anchor=(0.5, 0.0), shadow=(16, 22, 20, 0.5), blur=0)
+
+
+def _karta(st, u, nazwa, im, k, p, z, w=ST_W, h=ST_H, y=SY0, tyl=None):
+    """Karta obracana wokół grzbietu: k = 0 leży z prawej, 1 — z lewej. Wolny brzeg idzie w górę, ku widzowi."""
+    th = math.pi * clamp(k)
+    c, s = math.cos(th), math.sin(th)
+    if abs(c) < 0.03:
+        c = math.copysign(0.03, c)
+    img = im if c > 0 or tyl is None else tyl
+    ciem = 1.0 - 0.30 * s if c > 0 else 0.92 - 0.22 * s
+    with u.obiekt(nazwa, "rzecz", p=p):
+        st.put(KL.spr(nazwa, img, crop=False, pad=0), GX, y - 34 * s, p, w=w, anchor=(0.0, 0.0), sx=c, sy=1 + 0.10 * s, rot=-9.0 * s * (1 if c > 0 else -1), z=z,
+               shadow=(6 + 16 * s, 8 + 18 * s, 8 + 14 * s, 0.42), blur=0, tint=(ciem, ciem, ciem))
+
+
+def _napis_strony(st, u, alfa, numer="ONE", x=TX, y=TY, p=None, z=0.2):
+    """EPISODE / ONE na stronie tytułowej: te same litery i układ co na kartce w maszynie (ujęcie 1)."""
+    p = P_STR if p is None else p
+    with u.obiekt("napis EPISODE " + numer, "znak", p=p):
+        for w_, (sl_, mocno) in enumerate((("EPISODE", False), (numer, True))):
+            for i, ch in enumerate(sl_):
+                st.put(KL.spr("litera " + ch, litera(ch, 96, mocno, seed=i + 9 * w_), rim=0, crop=False, pad=0), x + (i - (len(sl_) - 1) / 2) * 60, y + w_ * 88 + 30, p,
+                       w=96 * 0.9, anchor=(0.5, 0.78), rot=0.8 * math.sin(i * 2.3 + w_), z=z, shadow=None, blur=0, alpha=alfa)
+
+
+def cz_d_jeden():
+    jan, ep = sl("d_jeden", "January"), sl("d_jeden", "Episode")
+    return dict(okladka=0.92, kartka=(1.18, 1.72), january=jan, spinacz=jan + 0.42, rok=[jan + 0.62 + 0.13 * i for i in range(4)], najazd1=jan - 0.12, najazd2=ep - 0.1, episode=ep)
+
+
+def s_d_jeden(st, w, t, T):
+    cz = cz_d_jeden()
+    jan, ep = cz["january"], cz["episode"]
+    # kamera: szeroko → szybko na kalendarz → zjeżdża po stronie za światłem → szybko na EPISODE ONE
+    kl_ = [(0.0, (648, 392, 1.20)), (cz["najazd1"], (652, 384, 1.27)), (cz["najazd1"] + 0.34, (738, 266, 1.60)), (jan + 1.35, (730, 272, 1.68)), (ep - 0.16, (652, 420, 1.44))]
+    x, y, m = A.tor(t, *kl_)
+    kadr(st, t, T, "PO", na=(x, y), ruch_="stoi", pf=P_STR, seed=2, drift=0.6, mnoznik=m, wstrzas=[(0.92, 7), (jan + 0.42, 3)] + [(q, 2) for q in cz["rok"]], wejscie=(0, 46, 0.7))
+    najazd(st, t, cz["najazd2"], (640, TY + 58), P_STR, m=1.86, dl=0.32)
+    scena_a(st, t)
+    u = uk(st, t)
+    ok = 0.10 + 0.90 * A.okno(t, 0.0, 0.92) ** 1.35  # okładka już jest w ruchu, opada ciężko
+    fl = A.gladko(A.okno(t, 1.18, 1.72))  # czysta kartka ochronna
+    with u.obiekt("scenariusz", "rzecz", p=P_STR - 0.004):
+        st.put(KL.spr("spód okładki", okladka(660, 832, napis="", seed=33), crop=False, pad=0), GX - 6, SY0 - 14, P_STR - 0.004, w=674, anchor=(0.0, 0.0), z=-0.3, shadow=(14, 18, 16, 0.5), blur=0)
+        st.put(KL.spr("stos kartek", _stos(), crop=False, pad=0), GX, SY0, P_STR - 0.002, w=ST_W * 674 / 640, anchor=(0.0, 0.0), z=-0.2, blur=0)
+    with u.obiekt("strona tytułowa", "rzecz", p=P_STR):
+        st.put(KL.spr("strona tytułowa", _strona(linie="tytul"), crop=False, pad=0), GX, SY0, P_STR, w=ST_W, anchor=(0.0, 0.0), z=0.0, shadow=(3, 4, 5, 0.3), blur=0)
+    jasno = A.gladko(A.okno(t, ep - 0.45, ep + 0.1))
+    if fl > 0.2:
+        _napis_strony(st, u, 0.42 + 0.58 * jasno)
+    # kartka z kalendarza wsuwa się pod spinacz
+    kl = A.ruch(A.okno(t, jan - 0.02, jan + 0.36), 0.0, 0.05)
+    szcz = A.puls(t, jan - 0.22, 0.16, 0.36, 0.07)  # szczęka otwarta, potem cyknięcie
+    if kl > 0:
+        with u.obiekt("kalendarz", "rzecz", p=P_STR + 0.002):
+            ile = sum(t >= q for q in cz["rok"])
+            st.put(KL.spr("kalendarz", _kalendarz(ile=ile), crop=False, pad=0), 806 + 150 * (1 - kl), 142 - 300 * (1 - kl), P_STR + 0.002, w=214, anchor=(0.5, 0.0), z=0.3,
+                   rot=4 + 20 * (1 - kl) + 2.2 * math.sin((t - jan) * 9) * math.exp(-3 * max(0, t - jan - 0.3)) + sum(1.6 * math.exp(-14 * (t - q)) for q in cz["rok"] if t >= q), shadow=(6, 8, 7, 0.45), blur=0)
+        if jan + 1.05 < t < jan + 1.7:
+            u.w_kadrze("kalendarz")
+            u.napis("kalendarz", (0.06, 0.28, 0.94, 0.74), "1975", oprocz=("spinacz",))
+    if fl >= 0.5:
+        with u.obiekt("spinacz", "rzecz", p=P_STR + 0.003):
+            st.put(KL.spr("spinacz", _spinacz(), crop=False, pad=0), 806, 158 - 8 * szcz, P_STR + 0.003, w=126, anchor=(0.5, 0.95), z=0.4, rot=4, sy=1 - 0.24 * szcz, shadow=(4, 6, 5, 0.45), blur=0)
+        kreski(st, t, jan + 0.42, 806, 150, P_STR + 0.004, r=84, ile=9, trwa=0.2, od=180, do=360)
+    if fl < 1:
+        _karta(st, u, "kartka ochronna", _strona(ton=1), fl, P_STR + 0.004, 0.5)
+    else:
+        _karta(st, u, "kartka ochronna", _strona(ton=1), 0.985, P_STR + 0.001, 0.05)
+    _karta(st, u, "okładka", _okladka_nr(), min(ok, 0.99), P_STR + (0.006 if ok < 1 else -0.003), 0.6 if ok < 1 else -0.25, w=660, h=832, y=SY0 - 12, tyl=_wnetrze())
+    # światło lampy: szeroko → na kalendarz → zsuwa się po stronie na napis
+    x = A.tor(t, (0.0, 560), (1.7, 660), (jan, 740), (jan + 0.5, 800), (ep - 1.05, 800), (ep + 0.05, 648))
+    y = A.tor(t, (0.0, 330), (1.7, 380), (jan, 250), (jan + 0.5, 210), (ep - 1.05, 220), (ep + 0.05, TY + 40))
+    r_ = A.tor(t, (0.0, 760), (1.7, 720), (jan + 0.4, 470), (ep - 1.05, 480), (ep + 0.1, 440))
+    swieci(st, x, y, r_ * 1.7, P_STR + 0.03, alpha=0.17, barwa=(1.0, 0.86, 0.55))
+    swiatlo(st, w, t, barwa=(1.04, 0.98, 0.88), dim=1.04, reflektor=(x, y, P_STR, r_, 0.62))
+
+
+def cz_d_dwa():
+    ep = sl("d_dwa", "Episode")
+    N, koniec = 11, ep - 0.12
+    # strony przyspieszają jak od przeciągu i urywają się na ostatniej
+    return dict(strony=[-0.10 + koniec * (i / N) ** 0.72 for i in range(N)], koniec=koniec, najazd=koniec - 0.22, sprezynka=ep)
+
+
+def s_d_dwa(st, w, t, T):
+    cz = cz_d_dwa()
+    ep, koniec, pocz = cz["sprezynka"], cz["koniec"], cz["strony"]
+    N = len(pocz)
+    kadr(st, t, T, "PO", na=(524, 540), ruch_="stoi", pf=P_STR, seed=3, drift=0.5, mnoznik=1.7, wstrzas=[(ep + 0.02, 8)])
+    najazd(st, t, koniec - 0.22, (676, 408), P_STR, m=1.42, dl=0.3)  # szarpnięcie w prawo za ostatnią stroną
+    scena_a(st, t)
+    u = uk(st, t)
+    with u.obiekt("scenariusz", "rzecz", p=P_STR - 0.004):
+        st.put(KL.spr("spód okładki", okladka(660, 832, napis="", seed=33), crop=False, pad=0), GX - 6, SY0 - 14, P_STR - 0.004, w=674, anchor=(0.0, 0.0), z=-0.3, shadow=(14, 18, 16, 0.5), blur=0)
+    _karta(st, u, "okładka", _okladka_nr(), 0.99, P_STR - 0.003, -0.25, w=660, h=832, y=SY0 - 12, tyl=_wnetrze())
+    with u.obiekt("ostatnia strona", "rzecz", p=P_STR):
+        st.put(KL.spr("ostatnia strona", _strona(ton=2), crop=False, pad=0), GX, SY0, P_STR, w=ST_W, anchor=(0.0, 0.0), z=0.0, shadow=(3, 4, 5, 0.3), blur=0)
+    for i in range(N):
+        dl = 0.34 - 0.014 * i
+        k = A.gladko(A.okno(t, pocz[i], pocz[i] + dl))
+        im = _strona(linie="tytul", numer="ONE") if i == 0 else _strona(ton=i % 5, linie="tekst")
+        lezy = k >= 1
+        _karta(st, u, f"strona {i}", im, min(k, 0.985), P_STR + (0.001 if lezy else 0.002), 0.05 + 0.004 * i if (lezy or k > 0.5) else 0.05 + 0.004 * (N - i), tyl=_strona(ton=i % 5))
+    # EPISODE TWO na papierowej sprężynce
+    dt = t - (ep - 0.03)
+    if dt > 0:
+        k = 1.0 - math.exp(-9.0 * dt) * math.cos(dt * 21) if dt < 1.1 else 1.0
+        bx, by = 668, 560
+        dl = 210 * max(0.05, k)
+        rot = 5.0 * math.sin(dt * 13) * math.exp(-3.4 * dt) - 2.5
+        gx, gy = bx + math.sin(math.radians(rot)) * dl, by - math.cos(math.radians(rot)) * dl
+        cien_na(st, bx, by, 300, P_STR + 0.003, 0.5, sy=0.3, z=0.6)
+        with u.obiekt("sprężynka", "rzecz", p=P_STR + 0.01):
+            st.put(KL.spr("sprężynka", _sprezyna(), crop=False), bx, by + 6, P_STR + 0.01, w=78, anchor=(0.5, 1.0), sy=max(0.06, dl / 241 * 1.0), rot=rot, z=0.7, blur=0)
+        with u.obiekt("tabliczka EPISODE TWO", "tekst" if dt > 0.35 else "znak", p=P_STR + 0.012):
+            st.put(KL.spr("tabliczka", _karta_dwa(), crop=False, pad=0), gx, gy, P_STR + 0.012, w=430 * (0.35 + 0.65 * min(1.0, dt / 0.09)), anchor=(0.5, 0.62), rot=rot * 0.7, z=0.8,
+                   shadow=(12, 26, 14, 0.42), blur=0)
+        kreski(st, t, ep, bx, by - 150, P_STR + 0.011, r=250, ile=14, trwa=0.24)
+    swieci(st, 660, 400, 1000, P_STR + 0.03, alpha=0.15, barwa=(1.0, 0.86, 0.55))
+    swiatlo(st, w, t, barwa=(1.04, 0.98, 0.88), dim=1.04, reflektor=(650, 410, P_STR, 640, 0.6))
+
+
+# ---------- wariant B: okładka stoi pionowo jak kurtyna ----------
+BX, BY = 660, 632  # środek i dół okładki na deskach
+FX, FY, FW, FH = 662, 136, 284, 122  # naklejka FOUR
+OW, OH = 356, 148  # naklejka ONE pod spodem (większa: dlatego wystają rogi)
+
+
+@KL.klocek
+def _rog(strona=-1, seed=217):
+    """Dolny róg naklejki ONE odcięty po przekątnej; przekątna leży poziomo u góry arkusza (oś, wokół której róg odskakuje)."""
+    im = naklejka("ONE", OW, OH, seed=24, rozmiar=94)
+    m = Image.new("L", im.size, 0)
+    a = (0, OH * 0.10), (OW * 0.40, OH), (0, OH)
+    pts = a if strona < 0 else tuple((OW - x, y) for x, y in a)
+    KL.ImageDraw.Draw(m).polygon(pts, fill=255)
+    im = im.copy()
+    im.putalpha(KL.ImageChops.multiply(im.getchannel("A"), m))
+    kat = math.degrees(math.atan2(OH * 0.90, OW * 0.40)) * (1 if strona < 0 else -1)
+    ob = im.rotate(kat, resample=Image.BICUBIC, expand=True)
+    return ob.crop(ob.getbbox())
+
+
+ROG_KAT = math.degrees(math.atan2(OH * 0.90, OW * 0.40))
+
+
+def _naklejki(st, u, t, lewy, prawy, zsuw):
+    """FOUR na wierzchu, pod nią ONE. lewy, prawy — o ile rogi ONE wystają (0 schowany, 1 cały); zsuw — FOUR się przekrzywia."""
+    p = P_LALKI_TLO
+    with u.obiekt("naklejka ONE", "rzecz", p=p):
+        st.put(KL.spr("naklejka ONE", naklejka("ONE", OW, OH, seed=24, rozmiar=94), crop=False, pad=0), FX, FY + 34 * zsuw, p, w=OW * (0.78 + 0.22 * zsuw), anchor=(0.5, 0.5), rot=3, z=0.10, shadow=(4, 5, 4, 0.4), blur=0)
+        for s_, k in ((-1, lewy), (1, prawy)):
+            if k <= 0.02:
+                continue
+            ox, oy = FX + s_ * (OW * 0.30), FY + OH * 0.05
+            st.put(KL.spr(f"róg {s_}", _rog(s_), crop=False, pad=0), ox, oy, p, w=math.hypot(OW * 0.40, OH * 0.90), anchor=(0.5, 0.02), rot=-s_ * ROG_KAT + 3, sy=k, z=0.12, shadow=(3, 5 + 6 * k, 5, 0.45), blur=0)
+    with u.obiekt("naklejka FOUR", "rzecz", p=p):
+        st.put(KL.spr("naklejka FOUR", naklejka("FOUR", 300, 130, seed=25), crop=False, pad=0), FX - 14 * zsuw, FY - 70 * zsuw, p, w=FW, anchor=(0.5, 0.5), rot=-5 + 0.5 * zsuw, z=0.2, shadow=(5, 7 + 5 * zsuw, 6, 0.45), blur=0)
+
+
+P_LALKI_TLO = P_LALKI - 0.03  # okładka stoi tuż za Lucasem
+
+
+def scena_b(st, t):
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=P_KURT):
+        st.put(KL.spr("kurtyna", kurtyna(), rim=0, crop=False, pad=0), CX, 250, P_KURT, w=2300, anchor=(0.5, 0.5), shadow=None)
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=P_DESKI):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 566, P_DESKI, w=2400, anchor=(0.5, 0.0), sy=1.4, shadow=None)
+    cien_na(st, BX + 30, BY + 4, 1240, P_LALKI_TLO - 0.004, 0.8, sy=0.10)
+    with u.obiekt("okładka", "mebel", rzad="przy_scianie", p=P_LALKI_TLO):
+        st.put(KL.spr("okładka stoi", okladka(980, 1160, napis="", seed=35), crop=False, pad=0), BX, BY, P_LALKI_TLO, w=980, anchor=(0.5, 1.0), shadow=(46, 10, 22, 0.5), blur=0)
+
+
+def _sprezynuje(t, t0, dl=0.6, f=26, tlum=6.0):
+    """Róg odskakuje: 0 → 1 z drganiem papieru."""
+    if t < t0:
+        return 0.0
+    dt = t - t0
+    return 1.0 - math.exp(-tlum * dt) * math.cos(dt * f)
+
+
+def cz_d_pytanie():
+    four, plan_, kon = sl("d_pytanie", "Four"), sl("d_pytanie", "plan"), koniec_kw("d_pytanie")
+    # lewy2 — lewy róg odskakuje drugi raz; v — dłonie na obu końcach; oba — oba rogi naraz
+    return dict(four=four, plan=plan_, docisk=plan_ + 0.80, lewy2=kon + 0.02, v=kon + 0.42, oba=kon + 0.70)
+
+
+def s_d_pytanie(st, w, t, T):
+    cz = cz_d_pytanie()
+    four, plan_, t_l2, t_v, t_oba = cz["four"], cz["plan"], cz["lewy2"], cz["v"], cz["oba"]
+    H_ = 446
+    od = 1.12 - 0.17 * A.gladko(A.okno(t, 0.0, T - 0.5))  # powolny odjazd do ciszy
+    kadr(st, t, T, "PO", na=(662, 346 - 40 * A.gladko(A.okno(t, 0.0, T - 0.4))), ruch_="stoi", pf=P_LALKI, seed=4, drift=0.6, mnoznik=od)
+    scena_b(st, t)
+    u = uk(st, t)
+    # rogi naklejki ONE
+    docisk1, docisk2 = A.gladko(A.okno(t, four + 0.0, four + 0.22)), A.gladko(A.okno(t, plan_ + 0.80, plan_ + 0.98))
+    lewy = (1.0 + 0.10 * math.sin(t * 17) * math.exp(-1.6 * t)) * (1 - docisk1)
+    prawy = _sprezynuje(t, plan_) * (1 - docisk2)
+    if t >= t_l2:
+        lewy = _sprezynuje(t, t_l2) * (1 - A.gladko(A.okno(t, t_v - 0.05, t_v + 0.08)))
+    if t >= t_oba:
+        lewy = 1.12 * _sprezynuje(t, t_oba, f=30, tlum=5)
+        prawy = 1.12 * _sprezynuje(t, t_oba, f=30, tlum=5)
+    zsuw = A.ruch(A.okno(t, t_oba + 0.02, t_oba + 0.34), 0.0, 0.12)
+    plasko = 1 - 0.95 * zsuw  # FOUR zsunięte: ONE rozprostowuje się i widać całe słowo
+    _naklejki(st, u, t, max(0.0, lewy) * plasko, max(0.0, prawy) * plasko, zsuw)
+    if t > t_oba + 0.6:
+        u.napis("naklejka ONE", (0.24, 0.24, 0.76, 0.76), "ONE")
+    kreski(st, t, plan_ + 0.02, FX + 130, FY + 86, P_LALKI - 0.02, r=70, ile=7, trwa=0.22, od=-20, do=120)
+    for s_ in (-1, 1):
+        kreski(st, t, t_oba + 0.02, FX + s_ * 130, FY + 86, P_LALKI - 0.02, r=74, ile=7, trwa=0.24, od=60 if s_ < 0 else -40, do=220 if s_ < 0 else 120)
+    u.napis("naklejka FOUR", (0.08, 0.14, 0.92, 0.86), "FOUR")
+    # Lucas: wchodzi w ruchu z lewej, przygładza, przebiega na drugą stronę, wraca na środek
+    X1, X2, X3 = FX - 206, FX + 192, FX - 4
+    x = A.tor(t, (-0.25, X1 - 130), (0.72, X1))
+    flip, hop, lean = 1.0, 9.0 * (t < 0.72), 0.0
+    if t > plan_ + 0.14:
+        k = A.gladko(A.okno(t, plan_ + 0.14, plan_ + 0.72))
+        x, hop, lean = X1 + (X2 - X1) * k, 13.0 * (k < 1), 9.0 * math.sin(math.pi * k)
+        flip = A.zwrot(t, plan_ + 0.62, 1.0, -1.0, 0.16)
+    if t > t_l2 + 0.06:
+        k = A.gladko(A.okno(t, t_l2 + 0.06, t_v))
+        x, hop, lean = X2 + (X3 - X2) * k, 10.0 * (k < 1), -7.0 * math.sin(math.pi * k)
+        flip = -1.0
+    lt, pt = (FX - 128, FY + 88), (FX + 126, FY + 76)
+    suw = 16 * math.sin((t - four) * 9.5) * A.puls(t, four + 0.1, 0.1, 0.5, 0.2)  # przygładza: dłoń jeździ po rogu
+    if t < plan_ + 0.1:
+        przod, tyl = A.siega((lt[0] - 4 + suw, lt[1] - 2), t, four - 0.32, four + 0.02, four + 0.92, four + 1.2, 10), 8
+        if t > four + 1.14:  # duma: ręce na biodrach
+            przod = A.siega((x + 30, 656 - 0.40 * H_), t, four + 1.16, four + 1.44, kat0=10)
+            tyl = A.siega((x - 34, 656 - 0.40 * H_), t, four + 1.2, four + 1.48, kat0=8, reka="tyl")
+    elif t < t_l2 + 0.02:
+        przod, tyl = A.siega((pt[0] - 8, pt[1] - 2), t, plan_ + 0.6, plan_ + 0.86, None, None, 24), 14
+    else:
+        # flip = -1: ręka przednia sięga w lewo, tylna w prawo
+        kk = A.okno(t, t_l2 + 0.1, t_v)
+        przod = A.siega((lt[0] + 22, lt[1] + 4), t, t_l2 + 0.08, t_v, None, None, 60)
+        tyl = A.siega((pt[0] - 26, pt[1] + 10), t, t_l2 + 0.02, t_v, None, None, 60, reka="tyl") if kk > 0 else 60
+    mina = [(0.0, "neutral"), (0.55, "zdziwienie"), (four - 0.2, "neutral"), (four + 0.62, "radosc"), (plan_ + 0.06, "strach"), (plan_ + 0.98, "neutral"), (t_l2 + 0.08, "strach"),
+            (t_v + 0.06, "neutral"), (t_oba + 0.06, "strach"), (t_oba + 0.55, "zmeczenie")]
+    u.lalka("Lucas", "lucas75", x, H_, y=656, flip=flip, hop=hop, lean=lean, przod=przod, tyl=tyl, lokiec=("przod", "tyl") if four + 1.14 < t < plan_ + 0.1 else ("dol", "dol"), mina=mina, wejscie=False,
+            kiwa=-7 + 9 * A.gladko(A.okno(t, four + 1.1, four + 1.35)) + 7 * A.puls(t, four + 1.55, 0.12, 0.02, 0.2) if t < plan_ else (-5 if t < t_oba + 0.5 else 4), shadow=(70, -6, 12, 0.36))
+    cien_na(st, x, 657, 190, P_LALKI - 0.002, 0.7, sy=0.16)
+    # reflektor z lewej
+    swieci(st, 250, 40, 1500, P_LALKI + 0.03, alpha=0.20, barwa=(1.0, 0.90, 0.66), sy=0.8)
+    swiatlo(st, w, t, barwa=(1.03, 0.98, 0.92), dim=1.05, reflektor=(640, 300, P_LALKI, 780, 0.8))

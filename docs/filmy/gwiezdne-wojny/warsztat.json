@@ -51,6 +51,22 @@
    "role": "dekoracje i ujęcia, plik na miejsce"
   },
   {
+   "path": "output/gwiezdne-wojny/zestaw_gw.py",
+   "role": "lalki filmu (Lucas z 1975 r.)"
+  },
+  {
+   "path": "output/gwiezdne-wojny/efekty.py",
+   "role": "zdarzenia dźwiękowe z chwil obrazu → DZWIEK.md; bez syntezy"
+  },
+  {
+   "path": "output/gwiezdne-wojny/kontrola_ukladu.py",
+   "role": "kontrola układu ujęć; przed oddaniem z --krok 1 (każda klatka)"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/DZWIEK.md",
+   "role": "co i kiedy brzmi, lista potrzebnych plików"
+  },
+  {
    "path": "output/gwiezdne-wojny/proba_tempa.py",
    "role": "próba tempa lektora: mierzy pięć kwestii i podaje długość filmu"
   }
