@@ -336,3 +336,21 @@ def kabel(st, pts, p, width=4.0, color=(30, 28, 30), z=0.05, zwis=0.0, n=18):
         (x0, y0), (x1, y1) = pts
         pts = [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + 4 * zwis * (i / n) * (1 - i / n)) for i in range(n + 1)]
     st.line(pts, p, width=width, color=color, alpha=0.96, z=z)
+
+
+@KL.klocek
+def kartka(w=120, h=88, tekst="", kolor=(246, 240, 224), kol_txt=(176, 40, 36), tasma=True, linie=0, seed=41):
+    """Kartka papieru: z napisem odręcznym (tekst), z liniami szkicu na odwrocie (linie) albo czysta; tasma — przylepiec."""
+    parts = [(KL.R(3, 8, w - 3, h - 2), kolor, dict(edge=1, kind="gladki", contrast=0.8))]
+    if tasma:
+        parts.append((KL.P([(w * 0.36, 0), (w * 0.66, 3), (w * 0.64, 18), (w * 0.35, 15)]), (222, 208, 160), dict(cien=0.25)))
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        if tekst:
+            sz = min(h * 0.56, (w - 16) * 1.5 / max(1, len(tekst)))
+            KL.napis(d, (w / 2, h * 0.56), tekst, sz, kol_txt, waga=900)
+        for i in range(linie):  # prześwit ołówka z drugiej strony: rysunku nie widać, tylko cień kresek
+            y = 18 + i * (h - 30) / max(1, linie)
+            d.line([(12, y), (w - 16 - 18 * (i % 3), y + 3 * (-1) ** i)], fill=(150, 146, 140, 60), width=2)
+    return KL.warstwa(im, rys)
