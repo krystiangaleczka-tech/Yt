@@ -213,15 +213,15 @@ def s_mu_koniec(st, w, t, T):
     wys = A.tor(t, (0.0, 0.16), (0.5, 0.46), (t_l, 0.52), (t_b + 0.35, 0.60), (t_n - 0.28, 0.60), (t_n - 0.02, 1.0), (T, 1.0), przestrzal=0.0)
     otw = A.tor(t, (0.0, 0.25), (t_n - 0.1, 0.15), (t_n + 0.14, 1.0), (T, 1.0), przestrzal=0.05)
     for i, (n, key, x, h, f) in enumerate(GOSCIE):
-        if n in ("dziewczynka", "mama"):  # mama stoi już poza kadrem
+        if n == "dziewczynka":
             continue
-        pn = {"tata": 4, "dziecko 4": 12}.get(n, 30)
+        pn = {"mama": 4, "tata": 4, "dziecko 4": 12}.get(n, 30)
         dl_ = {"tata": 16, "dziecko 4": 8}.get(n, 22)
         uy = Y_BL - (22 if h < 290 else 34)
         ku = 1.0 if x < 640 else -1.0
         r = W.ramie(st, t, f"ramię {i}", x + 46 * f, uy, (x + (46 + 34 + dl_) * f, uy + 4 - pn), P_LADA + 0.006 + 0.0006 * i, n=7, dl=27, chwyt=0.2, wariant="plastik", szcz=44)
         W.rzecz(st, t, f"złapana piłka {i}", W.pilka(16, (ZOLTA, CZERW)[i % 2], seed=66 + (i + 1) % 2), x + (46 + 34 + dl_ + 24) * f, uy + 4 - pn, 26, P_LADA + 0.0065, anchor=(0.5, 0.5))
-        K.lalka(st, t, n, key, x, h=h, flip=ku if ku == f else f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), lean=1.5 * math.sin(t * 1.4 + i), kiwa=5 * math.sin(t * 1.7 + i), mina="radosc", mrugaj=True)
+        K.lalka(st, t, n, key, x, h=h, flip=ku if ku == f else f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), lean=1.5 * math.sin(t * 1.4 + i), kiwa=5 * math.sin(t * 1.7 + i), mina="radosc", mrugaj=True, twarz_zakryta=n == "mama")  # mama stoi dalej przy ladzie, za lewą krawędzią kadru
     starszy(st, t, X_SP, -1.0, (X_SP - 46 - 52, 560), 0.4, lean=2, kiwa=4 + 2 * math.sin(t * 2), mina="radosc", hop=0)
     # dziewczynka: obie dłonie na rączkach, z wysiłkiem wysuwa ramię ku nam
     XR, YR = 688, Y_BL - 30

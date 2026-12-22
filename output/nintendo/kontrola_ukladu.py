@@ -1,8 +1,11 @@
 """Kontrola układu sceny (uklad.py) w klatkach ujęć filmu Nintendo (Wytyczne 1.32 i 3.3).
 
   python3 -I kontrola_ukladu.py [klucz,klucz,…] [--krok N]
+
+Z listą ujęć podmienia w raporcie tylko ich części; reszta zostaje z poprzedniego przebiegu.
 """
 import os
+import re
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -39,16 +42,21 @@ def _ujecie(arg):
 def kontroluj(klucze=None, krok=2, raport=RAPORT):
     lista = [(i, krok) for i, k in enumerate(render.KOL)
              if render.FNS[i] is not None and k not in render.WYCINEK and (not klucze or k in klucze)]
-    wyniki, czesci = {}, []
+    wyniki, czesci = {}, {}
+    if klucze and raport.exists():
+        for cz in re.split(r"\n(?=# d\d\d_\d\d )", raport.read_text(encoding="utf-8"))[1:]:
+            czesci[cz.split()[2]] = cz.strip("\n")
     with Pool(int(os.environ.get("PROCESY", "3"))) as pool:  # ujęcia nie zależą od siebie: każde w osobnym procesie
         for klucz, wiersz, tekst, bledy in pool.imap(_ujecie, lista, chunksize=1):
             print(wiersz, flush=True)
             wyniki[klucz] = bledy
+            czesci.pop(klucz, None)
             if tekst:
-                czesci.append(tekst)
+                czesci[klucz] = tekst.strip("\n")
     razem = sum(wyniki.values())
-    raport.write_text("# Kontrola układu sceny (uklad.py) — film o firmie Nintendo\n\n" + f"Ujęć: {len(wyniki)}, błędów razem: {razem}.\n\n"
-                      + "\n\n".join(czesci) + "\n", encoding="utf-8")
+    wszystkie = sum(int(m) for cz in czesci.values() for m in re.findall(r"\A# .*błędów: (\d+)", cz))
+    raport.write_text("# Kontrola układu sceny (uklad.py) — film o firmie Nintendo\n\n" + f"Ujęć z kontrolami: {len(czesci)}, błędów razem: {wszystkie}.\n\n"
+                      + "\n\n".join(czesci[k] for k in render.KOL if k in czesci) + "\n", encoding="utf-8")
     return razem, wyniki
 
 
