@@ -27,6 +27,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parents[1] / "docs/filmy/nintendo/ujecia"
 sys.path.insert(0, str(HERE))
@@ -75,6 +77,8 @@ def _plik_wycinka(spr, lvl):
         if not out.exists():  # alfa wymnożona zostaje w pliku: przeglądarka wczytuje go bez przeliczania
             WYCINKI.mkdir(parents=True, exist_ok=True)
             buf = io.BytesIO()
+            if mip.mode == "RGBa":  # miękka mgła (droga.miekki): ten sam zapis bajtów, PNG zna tylko nazwę RGBA
+                mip = Image.frombytes("RGBA", mip.size, mip.tobytes())
             mip.save(buf, "PNG", compress_level=1)
             tmp = out.with_suffix(f".{os.getpid()}.tmp")
             tmp.write_bytes(buf.getvalue())

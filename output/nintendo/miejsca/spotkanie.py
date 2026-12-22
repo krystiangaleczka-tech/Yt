@@ -148,7 +148,7 @@ def s_auto_sharp(st, w, t, T):
         return K.lalka(st, t, nazwa, key, x + strona * 620 * (1 - q), h=330, flip=fl, wejscie=False, glebia=-0.004, y=W.STOPY + (ys - W.STOPY) * siada, siedzi=siada > 0.5, hop=(5 if q < 1 else 0), **kw)
     wyj = A.gladko(A.okno(t, t_c - 0.55, t_c - 0.25))
     pol = A.gladko(A.okno(t, t_c - 0.12, t_c + 0.14))
-    cel = lambda sz: W.mix(W.mix((sz["punkt"](176, 300)), (KAL[0] - 110, KAL[1] - 74), wyj), (KAL[0] - 26, KAL[1] - 24), pol)  # noqa: E731
+    cel = lambda sz: W.mix(W.mix((sz["punkt"](176, 300)), (KAL[0] - 104, KAL[1] - 52), wyj), (KAL[0] - 26, KAL[1] - 24), pol)  # noqa: E731
     pusci = t > t_c + 0.32
     ya = prezes("yamauchi", "yamauchi", X_N, t_p, 1.0, -1, przod=W.dosieg(cel) if t > t_c - 0.6 and not pusci else A.tor(t, (0, 12), (t_c + 0.32, 48), (t_c + 0.7, 26)), tyl=10, mina=[(0.0, "neutral"), (t_c + 0.2, "radosc")],
                 kiwa=A.tor(t, (0, 0), (t_s - 0.2, 0), (t_s + 0.1, -4), (t_c - 0.5, 12), (t_c, 8), (T, 2)), lean=A.tor(t, (0, 0), (t_c - 0.1, 2), (t_c + 0.12, 11), (t_c + 0.5, 6)))
@@ -201,12 +201,12 @@ def s_d_zebranie(st, w, t, T):
     YO_X = 1236
     DL = (YO_X - 58, 606)
     if sp <= 0:
-        bx, by, rot = x, YB + 8, 2.5 * math.sin(t * 9) + (6 * A.okno(t, t_x - 0.5, t_x - 0.1))
+        bx, by, rot = x, YB + 12, 2.5 * math.sin(t * 9) + (6 * A.okno(t, t_x - 0.5, t_x - 0.1))
     else:
         q = min(1.0, sp / 0.26)
-        bx, by, rot = KON - 18 + (DL[0] - KON + 18) * q, YB + 8 + (DL[1] - YB - 8) * q * q, 6 + 60 * q * (1 - q)
+        bx, by, rot = KON - 18 + (DL[0] - KON + 18) * q, YB + 12 + (DL[1] - YB - 12) * q * q, 6 + 60 * q * (1 - q)
     if sp < 0.0:
-        st.line([(bx, -80), (bx, by - 62)], W.P_PRZOD + 0.003, width=1.6, color=(120, 124, 130), alpha=0.75)
+        st.line([(bx, -80), (bx, by - 52)], W.P_PRZOD + 0.003, width=1.6, color=(120, 124, 130), alpha=0.75)
     # handlowcy za stołem
     for i, (key, xn, sk) in enumerate(NARADA):
         W.deko(st, f"krzesło narady {i}", krzeslo_oparcie((74, 84, 100), seed=7535), xn, W.STOPY - 6, h=262, p=W.P_LALKI - 0.03, anchor=(0.5, 1.0), napisy=False)
@@ -216,7 +216,7 @@ def s_d_zebranie(st, w, t, T):
         fl = 1.0
         pch = A.puls(t, tp - 0.16, 0.14, 0.14, 0.2)
         cel = (min(xn + 74, bx - 46), YB - 18)
-        szk = K.lalka(st, t, f"handlowiec {i}", key, xn, h=300, flip=fl, wejscie=False, glebia=-0.012, **W.siedzi_na(key, 616, h=300, nogi=False), przod=W.dosieg(lambda s, c=cel, k=pch: W.mix((s["punkt"](190, 400)), c, k)) if pch > 0.02 else 16,
+        szk = K.lalka(st, t, f"handlowiec {i}", key, xn, h=300, flip=fl, wejscie=False, glebia=-0.012, **W.siedzi_na(key, 598, h=300, nogi=False), przod=W.dosieg(lambda s, c=cel, k=pch: W.mix((s["punkt"](190, 400)), c, k)) if pch > 0.02 else 16,
                       tyl=(lambda s: 16) if un <= 0 else 16 + 146 * un, mina=[(0.0, "neutral"), (tp - 0.1, "zlosc"), (tp + 0.6, "neutral"), (t_n - 0.1, "zlosc" if i in GLOSY else "zdziwienie")],
                       kiwa=A.tor(t, (tp - 0.5, -4), (tp - 0.1, 12), (tp + 0.4, 6), (tp + 0.8, -6)) + (5 * math.sin(t * 14 + i) * (t_n < t < t_x + 0.3 and i in GLOSY)), lean=A.tor(t, (tp - 0.2, 0), (tp, 6), (tp + 0.4, -3)))
         if un > 0.02 and szk:
@@ -224,7 +224,7 @@ def s_d_zebranie(st, w, t, T):
             W.rzecz(st, t, f"kartka NO {i}", kartka_no(), hx, hy + 10, 118, szk["p"] - 0.004, anchor=(0.5, 0.94), rot=(-1) ** i * 4 + 3 * math.sin(t * 8 + i), alpha=1.0)
     # tabliczki działów na przedzie stołu
     for nz, xt, wd in (("SALES", 214, 150), ("MARKETING", 806, 230)):
-        W.deko(st, f"tabliczka {nz}", winietka(nz, "", wd, 62, seed=7537), xt, YB + 74, h=62, p=W.P_PRZOD + 0.003, anchor=(0.5, 0.5), rot=0, oprocz=("pudełeczko",))
+        W.deko(st, f"tabliczka {nz}", winietka(nz, "", wd, 62, seed=7537), xt, YB + 74, h=62, p=W.P_PRZOD + 0.003, anchor=(0.5, 0.5), rot=0, napisy=nz != "SALES" or t < 3.7, oprocz=("pudełeczko",))
     # Yokoi za końcem stołu łapie pudełeczko
     lap = A.gladko(A.okno(t, t_x - 0.35, t_x + 0.05))
     zl = A.okno(t, t_x + 0.12, t_x + 0.4)
@@ -233,5 +233,5 @@ def s_d_zebranie(st, w, t, T):
     if sp > 0.26 and yo:
         a, b = yo["przod"]["dlon"], yo["tyl"]["dlon"]
         bx, by, rot = (a[0] + b[0]) / 2 + 2, max(a[1], b[1]) + 2, 2 * math.sin(t * 3)
-    W.rzecz(st, t, "pudełeczko", pudeleczko(), bx, by, 62, W.P_PRZOD + 0.005, rot=rot)
+    W.rzecz(st, t, "pudełeczko", pudeleczko(), bx, by, 52, W.P_PRZOD + 0.005, rot=rot)
     W.swiatlo(st, w, t, dim=1.0, extra=(0.95, 1.0, 1.06))

@@ -864,11 +864,11 @@ CIAGLOSC_UJEC = {
         "pokład bez skrzyń, światło na dziobie", "pudełko na dziobie, statek płynie w prawo"),
     "usa_srubki": ("skok: pudełko z dziobu stoi już otwarte w magazynie w Ameryce",
         "Arakawa na desce na kółkach", "stos śrubek, Yoko i Arakawa obok siebie"),
-    "d_licznik": ("ciąg",
+    "d_licznik": ("skok: śrubka z dłoni Yoko → kreda w palcach Arakawy przy tablicy",
         "ten sam magazyn, Arakawa przy tablicy", "DONE 4, rzędy po horyzont, złamana kreda"),
-    "usa_mario": ("ciąg",
+    "usa_mario": ("skok: złamana kreda przy DONE → śrubokręt w tabliczce na drzwiach",
         "ten sam magazyn, Yoko przy drzwiach", "tabliczka w ramce HERO"),
-    "usa_budzi": ("ciąg",
+    "usa_budzi": ("skok: tabliczka w ramce HERO → dłoń Arakawy na dźwigni światła",
         "ten sam magazyn, Arakawa przy dźwigni", "wszystkie rzędy świecą"),
     "usa_kolejka": ("skok: automaty wyjeżdżają z magazynu na ulicę",
         "ciężarówka rusza w prawo, kolejka", "prosty szyld, kolejka zamknięta w koło"),
@@ -920,7 +920,7 @@ STROJE = {  # wariant lalki od ujęcia do odwołania; między wariantami jest sk
 WEJSCIA_W_UJECIU = {  # kto wchodzi do kadru w trakcie ujęcia
     "b_rodzina": ["przechodzien"], "art_malarz": ["miyamoto"], "reka_dyplom": ["urzednik"], "reka_chwyt": ["brygadzista"],
     "reka_wezwanie": ["yamauchi_mlody"], "auto_sharp": ["yamauchi", "prezes_sharp"], "usa_srubki": ["yoko"], "sl_slawa": ["yokoi_garnitur"],
-    "mu_fabryka": ["dzieci"], "plan_taxi": ["kierowca 0", "kierowca 1", "kierowca 2", "kierowca 3"], "reka_milion": ["dziecko 0", "dziecko 1", "dziecko 2", "dziecko 3"],
+    "mu_fabryka": ["dziecko 0", "dziecko 1", "dziecko 2", "dziecko 3", "dziecko 4"], "plan_taxi": ["kierowca 0", "kierowca 1", "kierowca 2", "kierowca 3"], "reka_milion": ["dziecko 0", "dziecko 1", "dziecko 2", "dziecko 3"],
 }
 WEJSCIA_NA_CIECIU = {  # kto jest w kadrze od pierwszej klatki, choć poprzednie ujęcie tej samej sceny go nie pokazało
     "gang_bankrut": [], "auto_pasazer": ["yamauchi"], "usa_mario": ["yoko"], "mu_koniec": ["dziewczynka"],

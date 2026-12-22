@@ -260,10 +260,10 @@ def s_dlug_kredyt(st, w, t, T):
     ud = [t_b + 0.02, t_k + 0.02, t_k + 0.27, t_k + 0.52] + [t_k + 0.77 + 0.24 * j for j in range(3)]
     f = max((max(0.0, 1 - abs(t - x) / 0.12) for x in ud), default=0.0)
     PAP = (X_KA - 78, YB - 2)
-    sx, sy = PAP[0], PAP[1] - 62 + 56 * A.gladko(f)
+    sx, sy = PAP[0], PAP[1] - 50 + 44 * A.gladko(f)
     if t < t_b - 0.35:
-        sy = PAP[1] - 52 + 4 * math.sin(t * 5)
-    ka = K.lalka(st, t, "kasjer", "kasjer", X_KA, h=308, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((sx + 4, sy - 34)), tyl=W.dosieg((X_KA + 26, YB - 2), "tyl"), mina=[(0.0, "neutral"), (t_b - 0.1, "zdziwienie"), (t_k, "zlosc")], lean=3 * A.gladko(f), kiwa=A.tor(t, (0, 4), (t_o + 0.3, -10), (t_b - 0.4, 6), (T, 10)) + 4 * f)
+        sy = PAP[1] - 46 + 4 * math.sin(t * 5)
+    ka = K.lalka(st, t, "kasjer", "kasjer", X_KA, h=308, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((sx + 4, sy - 34)), tyl=W.dosieg((X_KA + 26, YB - 2), "tyl"), mina=[(0.0, "neutral"), (t_b - 0.1, "zdziwienie"), (t_k, "zlosc")], lean=3 * A.gladko(f), kiwa=A.tor(t, (0, 4), (t_o + 0.3, -10), (t_b - 0.4, 4), (T, 5)) + 2 * f)
     n_l = sum(1 for x in ud if t >= x)
     for i in range(n_l + 1):
         W.rzecz(st, t, f"pożyczka {i}", zamowienie("LOAN" if i < n_l else "", (190, 44, 38)), PAP[0] - ((142 + 10 * i) * A.gladko((t - ud[i] - 0.05) / 0.14) if i < n_l else 0), PAP[1] - 2 - (7 * i + 10) * (i < n_l), 88, W.P_PRZOD + 0.004 + 0.0003 * i, anchor=(0.5, 0.5), rot=(-1) ** i * 4 * (i < n_l), sy=0.8)

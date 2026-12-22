@@ -688,7 +688,7 @@ _ALFY = {}
 def _alfa_mip(mip):
     k = id(mip)
     if k not in _ALFY:
-        _ALFY[k] = (mip, mip.getchannel("A"))  # mip w parze trzyma obiekt przy życiu, więc id się nie powtórzy
+        _ALFY[k] = (mip, mip.getchannel(3))  # 3 = alfa (RGBA i RGBa); mip w parze trzyma obiekt przy życiu, więc id się nie powtórzy
     return _ALFY[k][1]
 
 

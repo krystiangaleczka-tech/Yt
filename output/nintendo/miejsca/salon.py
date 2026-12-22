@@ -107,15 +107,15 @@ def s_usa_test(st, w, t, T):
         blask(st, t + i, x + 30, 330, 0.719, w=360, kol=((1.0, 0.5, 0.8), (0.6, 1.0, 0.7), (1.0, 0.8, 0.4))[i], k=0.6)
     # testowany automat stoi przodem do graczy, tyłem do nas; gracze za nim, twarze w blasku
     X_A = 330
-    GR = (("gracz_1", X_A - 116, 330, 1.0), ("gracz_2", X_A + 4, 352, 1.0), ("gracz_3", X_A + 132, 322, -1.0))
+    GR = (("gracz_1", X_A - 160, 344, 1.0), ("gracz_2", X_A + 2, 378, 1.0), ("gracz_3", X_A + 136, 326, -1.0))
     traf = 0.5 + 0.5 * math.sin(t * 2.6)
-    for i, (key, x, h, fl) in enumerate(GR):
+    for i, (key, x, h, fl) in enumerate(GR if t < t_s + 0.3 else ()):  # dalej są już poza kadrem
         nap = 6 * math.sin(t * 5.2 + i * 2.1)
         K.lalka(st, t, f"gracz {i}", key, x + 0.4 * nap, h=h, flip=fl, wejscie=False, glebia=-0.03 + 0.004 * i, przod=70 + 8 * math.sin(t * 8 + i), tyl=(20, 130 + 14 * math.sin(t * 7), 24)[i], lean=(6, 0, 6)[i] + 0.5 * nap, hop=0,
                 mina=[(0.0, ("radosc", "zlosc", "zdziwienie")[i]), (1.2 + 0.3 * i, ("zdziwienie", "radosc", "radosc")[i]), (3.0 + 0.2 * i, ("radosc", "zlosc", "zdziwienie")[i])], kiwa=12 + 4 * math.sin(t * 4.4 + i * 1.6))
     blask(st, t, X_A + 10, 430, W.P_LALKI - 0.012, w=560, kol=(0.55, 0.98, 1.0), k=1.1)
     st.put(KL.spr("snop ekranu", KL.snop(300, 520, (170, 250, 255))), X_A + 6, 470, W.P_LALKI - 0.024, h=330, anchor=(0.5, 1.0), mode="add", alpha=0.30 + 0.1 * traf, rot=180, shadow=None)
-    W.deko(st, "automat na próbie", W.automat_tyl(3, folia=False), X_A, W.STOPY - 8, h=276, p=W.P_LALKI + 0.004, anchor=(0.5, 1.0), rot=0.7 * math.sin(t * 11) * (math.sin(t * 2.3) > 0.2), napisy=False)
+    W.deko(st, "automat na próbie", W.automat_tyl(3, folia=False), X_A, W.STOPY - 8, h=262, p=W.P_LALKI + 0.004, anchor=(0.5, 1.0), rot=0.7 * math.sin(t * 11) * (math.sin(t * 2.3) > 0.2), napisy=False)
     W.zawieszka_czas(st, t, "RADAR SCOPE · TEST", t_r - 0.05, 2.0, x=430, y=172)
     # pudełko i monety: lecą łukiem jedna za drugą
     n = 0
@@ -131,7 +131,7 @@ def s_usa_test(st, w, t, T):
     for i in range(min(n, 14) + 3):
         st.put(KL.spr("moneta", moneta()), X_P - 74 + 25 * (i % 7) + 8 * (i // 7), YB - 74 - 9 * (i // 7) - 5 * (i % 2), W.P_PRZOD + 0.0062 - 0.0002 * (i // 7), h=38, anchor=(0.5, 0.5), shadow=(1, 2, 3, 0.35))
     W.rzecz(st, t, "pudełko na monety", pudelko_monet(), X_P, YB + 2, 78, W.P_PRZOD + 0.0075, rot=1.6 * math.sin(t * 40) * (0 < n < 16 and t < t_s + 0.4))
-    W.rzecz(st, t, "skarbonka AMERICAN BRANCH", skarbonka(), X_SK, YB - 2, 138, W.P_PRZOD + 0.0045)
+    W.rzecz(st, t, "skarbonka AMERICAN BRANCH", skarbonka(), X_SK, YB - 2, 122, W.P_PRZOD + 0.0045)
     # Arakawa za ladą, liczy
     X_AR = 1010
     bra = (t * 1.5) % 1.0
@@ -187,7 +187,7 @@ def s_usa_zaklad(st, w, t, T):
     scena(st, w, t)
     X_AR = 1010
     # formularz stoi oparty o pudełko, pochylony ku nam: napisy czytelne
-    XF, YF = 862, YB + 4
+    XF, YF = 852, YB + 4
     zera = 0 if t < t_3 - 0.05 else 1 if t < t_3 + 0.12 else 2 if t < t_3 + 0.29 else 3
     pod = min(4, int(A.okno(t, 0.2, 1.15) * 4.99))
     zj = 1 - A.ruch(A.okno(t, -0.10, 0.36), 0.0, 0.05)  # formularz zjeżdża na nitkach na ladę
@@ -205,7 +205,7 @@ def s_usa_zaklad(st, w, t, T):
     if t > t_3 + 0.3:
         K.uk(st, t).napis(f"formularz ORDER {zera}", (0.2, 0.32, 0.8, 0.64), "3,000", oprocz=("arakawa",))
         W.SW.iskry(st, t, t_3 + 0.3, XF, YF - 80, p=W.P_PRZOD + 0.009, seed=13)
-    W.rzecz(st, t, "skarbonka AMERICAN BRANCH", skarbonka(), XS, YB - 2, 138, W.P_PRZOD + 0.0045, rot=A.tor(t, (t_b - 0.05, 0), (t_b + 0.1, 5), (t_b + 0.7, 2), (t_b + 0.85, -3), (t_b + 1.0, 0)))
+    W.rzecz(st, t, "skarbonka AMERICAN BRANCH", skarbonka(), XS, YB - 2, 122, W.P_PRZOD + 0.0045, rot=A.tor(t, (t_b - 0.05, 0), (t_b + 0.1, 5), (t_b + 0.7, 2), (t_b + 0.85, -3), (t_b + 1.0, 0)))
     if t > t_b + 0.9 or t < t_b:
         K.uk(st, t).napis("skarbonka AMERICAN BRANCH", (0.12, 0.42, 0.88, 0.84), "AMERICAN BRANCH", oprocz=("arakawa", "formularz ORDER 0", "formularz ORDER 1", "formularz ORDER 2", "formularz ORDER 3"))
     for i in range(int(4)):  # monety z testu przeskakują do szczeliny, zanim skarbonka ruszy
@@ -226,7 +226,7 @@ def s_usa_zaklad(st, w, t, T):
         przod, tyl = W.dosieg(A.tor(t, (t_b + 0.95, (X_AR - 84, YB - 60)), (t_b + 1.35, (X_AR - 40, YB - 6)), (T, (X_AR - 40, YB - 6)))), W.dosieg((X_AR + 44, YB - 8), "tyl")
     drg = (t > t_m + 0.05) * math.sin(t * 34)
     szk = K.lalka(st, t, "arakawa", "arakawa", X_AR - 12 * A.gladko(A.okno(t, t_b - 0.1, t_b + 0.7)) + 12 * A.gladko(A.okno(t, t_b + 1.0, t_b + 1.5)), h=326, flip=-1.0, wejscie=False, glebia=-0.02, przod=przod, tyl=tyl, mina=[(0.0, "radosc"), (t_3 + 0.3, "neutral"), (t_m - 0.1, "radosc")], mrugaj=t < t_m,
-                  kiwa=A.tor(t, (0, 14), (t_b - 0.4, 12), (t_b, 6), (t_b + 1.0, -4), (t_3 - 0.1, 8), (t_3 + 0.4, 15), (t_m, -2), (T, 0)) + 0.8 * drg, lean=A.tor(t, (0, 5), (t_b - 0.1, -4), (t_b + 0.3, 11), (t_b + 1.1, 0), (t_3 + 0.3, 5), (t_m, 0)))
+                  kiwa=A.tor(t, (0, 14), (t_b - 0.4, 8), (t_b, -8), (t_b + 0.6, -8), (t_b + 1.0, -4), (t_3 - 0.1, 8), (t_3 + 0.4, 15), (t_m, -2), (T, 0)) + 0.8 * drg, lean=A.tor(t, (0, 5), (t_b - 0.1, -4), (t_b + 0.3, -5), (t_b + 0.75, 2), (t_b + 1.1, 0), (t_3 + 0.3, 5), (t_m, 0)))
     if t < t_b - 0.42 and szk:
         W.rzecz(st, t, "pióro", pioro(), pis[0] - 6, pis[1] + 6, 15, W.P_PRZOD + 0.009, anchor=(0.03, 0.6), rot=-38)
     if t > t_m - 0.1 and szk:  # brew: osobny pasek nad okiem, drga

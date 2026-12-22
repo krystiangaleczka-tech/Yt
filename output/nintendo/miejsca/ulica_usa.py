@@ -149,7 +149,19 @@ def odbicie(st, x, barwa, w=120, h=120, alpha=0.3, y=None, p=0.70):
     st.put(W.J.glow(), x, (y if y is not None else 640), p, w=w, anchor=(0.5, 0.5), sy=h / w, mode="add", alpha=alpha, shadow=None, tint=barwa)
 
 
-def scena(st, w, t, szyld_kat=0.0, dziura=0.0, drzwi_otw=True, szyld=True):
+@KL.klocek
+def dom_obok(seed=5439):
+    """Sąsiedni dom (900 × 600) z niebieskawej cegły: trzy rzędy okien, dwa świecą; zamyka ulicę z prawej."""
+    k = (74, 78, 112)
+    parts = [(KL.R(0, 24, 900, 600), k, dict(edge=2, kind="cegla", shade=0.08)), (KL.R(-4, 4, 904, 34), KL.sh(k, 1.3), dict(edge=2)), (KL.R(0, 330, 900, 352), KL.sh(k, 1.25), dict(edge=1))]
+    for j in range(3):
+        for i in range(5):
+            x, y = 60 + 168 * i, 66 + 134 * j if j < 2 else 396
+            parts += [(KL.R(x - 8, y - 8, x + 98, y + 108), KL.sh(k, 1.3), dict(edge=1)), (KL.R(x, y, x + 90, y + 100), (246, 200, 118) if (i, j) in ((1, 0), (3, 1)) else (38, 44, 74), dict(edge=1)), (KL.R(x + 42, y, x + 48, y + 100), KL.sh(k, 0.8))]
+    return KL.sklej(900, 600, parts, seed)
+
+
+def scena(st, w, t, szyld_kat=0.0, dziura=0.0, drzwi_otw=True, szyld=True, ppoz=True, daleko=False):
     """Ulica: niebo i miasto w prześwicie z lewej, ceglana pierzeja z drzwiami magazynu, schody przeciwpożarowe, latarnia,
     hydrant, mokry chodnik. szyld_kat — szyld obrócony na lewym gwoździu (0 — prosto); dziura — ugięcie płyty 0..1."""
     W.niebo(st, "noc", seed=5421)
@@ -170,7 +182,12 @@ def scena(st, w, t, szyld_kat=0.0, dziura=0.0, drzwi_otw=True, szyld=True):
     for s in (0, 1):  # skrzydła drzwi otwarte na boki
         st.put(KL.spr("skrzydło drzwi", KL.drzwi(96, 278, kr, "metal", seed=5425)), x0 - 2 if s == 0 else x1 + 2, y1, P_FAS + 0.006, w=78, anchor=(1.0 if s == 0 else 0.0, 1.0),
                sx=1 if s == 0 else -1, shadow=(3, 3, 5, 0.4), tint=(0.8, 0.8, 0.95))
-    W.deko(st, "schody przeciwpożarowe", schody_ppoz(), 1140, 30, h=470, p=P_FAS + 0.012, napisy=False)
+    if daleko:  # dalszy ciąg ulicy w prawo: druga pierzeja, ulica i rampa
+        W.deko(st, "dom obok", dom_obok(), FX0 + FW - 8, Y_ZIEMI + 4, h=600, p=P_FAS - 0.002, anchor=(0.0, 1.0), napisy=False, tint=(0.74, 0.7, 0.82))
+        st.put(KL.spr("mokra ulica", KL.ulica(2400, 240, 0.42, (44, 44, 58), (118, 108, 110), (146, 138, 134), None, mokra=True, seed=5427), rim=0, crop=False, pad=0), 640 + 2396, Y_ZIEMI, 0.6799, w=2400, anchor=(0.5, 0.0), sx=-1, shadow=None, tint=(0.82, 0.78, 0.9))
+        st.put(W.J.stage_floor(), 640 + 2190, W.RAMPA, P.rampa - 0.0002, w=2200, anchor=(0.5, 0.0), sx=-1, shadow=(0, -7, 9, 0.45))
+    if ppoz:
+        W.deko(st, "schody przeciwpożarowe", schody_ppoz(), 1140, 30, h=470, p=P_FAS + 0.012, napisy=False)
     if szyld:
         sx, sy, sw, sh = SZYLD
         gx, gy = sx - sw / 2 + 22 / 504 * sw, sy + 21 / 96 * sh
@@ -253,3 +270,217 @@ def s_b_rodzina(st, w, t, T):
     u = K.uk(st, t)
     u.widac("automat", 0.6)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.02, 0.98, 1.02))
+
+
+# ---------- akt 5: kolejka do salonu ----------
+NOCNY = (1.0, 0.94, 0.92)
+
+
+def y_ch(p):
+    """Linia chodnika na planie p: od styku z pierzeją (0,60) do krawężnika przy lalkach (0,81)."""
+    return Y_ZIEMI + (Y_STOP - Y_ZIEMI) * (p - 0.60) / 0.21
+
+
+@KL.klocek
+def salon_arcade(seed=5441):
+    """Front salonu gier (520 × 420): czarny gzyms z neonem ARCADE, dwie jasne witryny i otwarte drzwi z blaskiem; bez cudzych nazw."""
+    parts = [(KL.R(4, 90, 516, 420), (54, 40, 78), dict(edge=2, shade=0.1)), (KL.R(0, 0, 520, 104), (36, 28, 52), dict(edge=2)), (KL.R(12, 12, 508, 92), (255, 96, 158), dict(cien=0)), (KL.R(20, 20, 500, 84), (30, 22, 44), dict(cien=0))]
+    for x0, x1, k in ((22, 176, (120, 226, 232)), (344, 498, (255, 206, 120))):
+        parts += [(KL.R(x0, 130, x1, 344), (28, 24, 40), dict(edge=2)), (KL.R(x0 + 10, 140, x1 - 10, 334), k, dict(cien=0, shade=0.1)), *[(KL.R(x0 + 18 + 44 * i, 214 + 10 * (i % 2), x0 + 52 + 44 * i, 334), (44, 40, 66), dict(edge=1)) for i in range(3)]]
+    parts += [(KL.R(196, 124, 324, 420), (28, 24, 40), dict(edge=2)), (KL.R(208, 136, 312, 420), (255, 226, 170), dict(cien=0)), (KL.P([(208, 136), (234, 150), (234, 420), (208, 420)]), (170, 60, 90), dict(edge=1)), (KL.P([(312, 136), (286, 150), (286, 420), (312, 420)]), (170, 60, 90), dict(edge=1))]
+    im = KL.sklej(520, 420, parts, seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (260, 53), "ARCADE", 58, (255, 214, 232), waga=900))
+
+
+@KL.klocek
+def zaulek(seed=5443):
+    """Zaułek w pierzei (230 × 560): ciemny prześwit, ściany zbiegają się, w głębi latarnia i róż neonu."""
+    return KL.sklej(230, 560, [(KL.R(0, 0, 230, 560), (26, 30, 52), dict(cien=0, kind="gladki")), (KL.E(120, 392, 44, 70), (150, 92, 104), dict(cien=0, edge=0)), (KL.E(120, 396, 22, 36), (255, 206, 140), dict(cien=0, edge=0)), (KL.P([(66, 470), (164, 470), (230, 560), (0, 560)]), (86, 80, 96), dict(edge=0)),
+                               (KL.P([(0, 0), (66, 120), (66, 470), (0, 560)]), KL.sh(CEGLA, 0.72), dict(edge=2, shade=0.16)), (KL.P([(230, 0), (164, 120), (164, 470), (230, 560)]), KL.sh(CEGLA, 0.62), dict(edge=2, shade=0.16)), *[(KL.R(20, 150 + 90 * i, 44, 196 + 90 * i), (250, 204, 120) if i == 1 else (44, 48, 70), dict(edge=1)) for i in range(3)]], seed)
+
+
+@KL.klocek
+def ciezarowka(seed=5445):
+    """Ciężarówka skrzyniowa z automatami (900 × 330), przodem w prawo: na pace rząd automatów tyłem, spiętych pasem."""
+    k = (196, 74, 52)
+    im = KL.sklej(900, 330, [(KL.R(6, 226, 640, 262), (90, 66, 54), dict(edge=2)), (KL.R(0, 256, 880, 280), (52, 52, 62), dict(edge=1)), (KL.P([(650, 250), (650, 84), (668, 66), (770, 66), (806, 150), (880, 166), (890, 180), (890, 262), (650, 262)]), k, dict(edge=3, shade=0.14)), (KL.P([(690, 90), (760, 90), (788, 150), (690, 150)]), (150, 190, 210), dict(edge=1)), (KL.R(866, 184, 890, 206), (255, 240, 180), dict(edge=1)),
+                             *[(KL.E(x, 282, 42, 42), (34, 34, 42), dict(edge=2)) for x in (110, 210, 560, 800)], *[(KL.E(x, 282, 18, 18), (170, 172, 180), dict(edge=1)) for x in (110, 210, 560, 800)]], seed)
+    for i in range(5):
+        a = W.automat_tyl(i % 5, False).resize((int(222 * W.AUT_W / W.AUT_H), 222), Image.LANCZOS)
+        im.alpha_composite(a, (20 + 122 * i, 8))
+    KL.warstwa(im, lambda d: (d.line([(8, 120), (640, 112)], fill=(226, 190, 80, 255), width=9), d.line([(8, 120), (8, 228)], fill=(226, 190, 80, 255), width=9), d.line([(640, 112), (640, 228)], fill=(226, 190, 80, 255), width=9)))
+    return im
+
+
+@KL.klocek
+def bilet_1(seed=5447):
+    im = KL.sklej(110, 130, [(KL.R(50, 70, 60, 130), (180, 140, 90), dict(edge=1)), (KL.R(3, 3, 107, 80), (255, 236, 150), dict(edge=2, kind="gladki"))], seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (55, 42), "1st", 50, (180, 40, 60), waga=900))
+
+
+KOLEJKA = ("gracz_1", "chlopak", "dziewczyna", "gracz_3", "przechodzien", "gracz_2", "mama", "gracz_4", "gosc", "babcia", "ekipa_2", "tata", "dziewczyna", "ekipa_1", "gracz_1", "chlopak")
+
+
+def s_usa_kolejka(st, w, t, T):
+    """PO, jazda: nocna ulica; ciężarówka z automatami odjeżdża w prawo, kamera rusza wzdłuż kolejki od drzwi ARCADE w lewo; na „tens of
+    thousands” kolejka skręca za róg, potem za następny; na „American branch” krzywy szyld z prologu prostuje się na gwoździach; na „safe”
+    z drugiej strony wchodzi początek kolejki (tabliczka 1st): zamknęła się w koło."""
+    t_t, t_a, t_s = sl("usa_kolejka", "tens"), sl("usa_kolejka", "American"), sl("usa_kolejka", "safe")
+    X0 = A.tor(t, (0.0, 2160), (0.5, 2120), (t_t, 1700), (3.3, 1240), (t_a - 0.1, 800), (t_a + 0.5, 700), (T, 660), przestrzal=0.0)
+    A.kadr(st, t, T, "PO", na=(X0, 392), ruch_="stoi", seed=547)
+    W.zbliz(st, A.tor(t, (0.0, 1.18), (t_t, 1.10), (t_a - 0.2, 1.08), (t_a + 0.35, 1.30), (t_s - 0.1, 1.22), (T, 1.12)))
+    # szyld wisi krzywo jak w prologu; na „American branch” prostuje się
+    if t < t_a - 0.02:
+        kat = 13.0 + 0.8 * math.sin(t * 2.4)
+    else:
+        dt = t - t_a + 0.02
+        kat = 13.0 * math.exp(-6.5 * dt) * math.cos(15 * dt)
+    scena(st, w, t, szyld_kat=kat, ppoz=False, daleko=True)
+    fx = lambda X: 640 + (X - 640) * 0.60 / 0.81  # noqa: E731  punkt lalek → punkt pierzei
+    XA = 2270
+    W.deko(st, "salon ARCADE", salon_arcade(), fx(XA), Y_ZIEMI + 2, h=392, p=P_FAS + 0.013, anchor=(0.5, 1.0), napisy=False)
+    pul = 0.92 + 0.08 * math.sin(t * 13) * math.sin(t * 3.1)
+    st.put(W.J.glow(), fx(XA), 250, P_FAS + 0.02, w=760, anchor=(0.5, 0.5), mode="add", alpha=0.5 * pul, shadow=None, tint=(1.0, 0.42, 0.64))
+    st.put(W.J.glow(), fx(XA), 480, P_FAS + 0.02, w=560, anchor=(0.5, 0.5), mode="add", alpha=0.45, shadow=None, tint=(1.0, 0.86, 0.6))
+    odbicie(st, fx(XA) + 60, (1.0, 0.45, 0.66), 420, 150, 0.42)
+    ZAU = (1760, 1300)
+    u = K.uk(st, t)
+    for j, xz in enumerate(ZAU):
+        W.deko(st, f"zaułek {j}", zaulek(), fx(xz), Y_ZIEMI + 4, h=540, p=P_FAS + 0.012, anchor=(0.5, 1.0), napisy=False)
+        st.put(W.J.glow(), fx(xz) + 4, 470, P_FAS + 0.0125, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.35, shadow=None, tint=(1.0, 0.74, 0.5))
+        for i, (dx, p, h) in enumerate(((-16, 0.618, 150), (12, 0.640, 184), (-40, 0.675, 222), (46, 0.70, 246), (-84, 0.745, 276), (92, 0.755, 282))):  # za róg i z powrotem
+            rz = f"zaułek {j} {i}"
+            u.rzedy[rz] = p
+            K.lalka(st, t, rz, KOLEJKA[(5 + i * 3 + j * 4) % 16], 640 + (xz - 640) * p / 0.81 + dx * p / 0.81, h=h, rzad=rz, y=y_ch(p) - (10 if i < 2 else 0), flip=1.0 if dx > 0 else -1.0, wejscie=False, hop=3 * abs(math.sin(t * 5 + i)), przod=10 + 6 * math.sin(t * 2 + i), tyl=14, kiwa=3 * math.sin(t * 2.3 + i * 1.3), tint=tuple(c * (0.62 + 0.38 * (i / 5)) for c in NOCNY), twarz_zakryta=True)
+    # kolejka na chodniku: każdy drepcze po swojemu
+    xs = [2156 - 98 * i for i in range(16)]
+    k = 0
+    for i, x in enumerate(xs):
+        if any(abs(x - xz) < 150 for xz in ZAU):
+            continue
+        k += 1
+        if abs(x - X0) > 760:
+            continue
+        krok = (t * 0.55 + i * 0.37) % 1.0
+        x_ = x + 26 * A.gladko(min(1.0, krok * 2.2)) + 26 * int(t * 0.55 + i * 0.37)
+        skacze = max(0.0, math.sin(t * 9 + i * 2)) * 10 * (i % 4 == 1)
+        K.lalka(st, t, f"kolejka {i}", KOLEJKA[i], x_, y=Y_STOP, h=300 + (i * 7) % 24, flip=1.0, wejscie=False, hop=4 * (krok < 0.45) + skacze, przod=(18, 40, 14, 28)[i % 4] + 8 * math.sin(t * 5 + i), tyl=12 + 5 * math.sin(t * 3 + i), lean=2 * math.sin(t * 2.1 + i), kiwa=(4, -6, 2, 7)[i % 4] + 3 * math.sin(t * 2.6 + i * 1.7), mina=("radosc", "neutral", "zdziwienie", "radosc")[(i + int(t * 0.7)) % 4], tint=NOCNY, glebia=0.0006 * i)
+    # pierwszy w kolejce: przy drzwiach salonu, a na „safe” wchodzi z lewej, za plecami ostatniego
+    xp = 2262 if t < 3.0 else A.tor(t, (t_s - 0.55, 40), (t_s + 0.32, 372), (T, 392))
+    if t < 3.0 or t > t_s - 0.6:
+        szk = K.lalka(st, t, "pierwszy w kolejce", "dziecko_1", xp, y=Y_STOP, h=236, flip=1.0, wejscie=False, hop=7 if t_s - 0.6 < t < t_s + 0.3 else 5 * max(0, math.sin(t * 8)), przod=138 + 8 * math.sin(t * 6), tyl=18, mina="radosc", kiwa=-4 + 4 * math.sin(t * 3), tint=NOCNY, glebia=0.012)
+        if szk:
+            hx, hy = szk["przod"]["dlon"]
+            W.rzecz(st, t, "tabliczka 1st", bilet_1(), hx, hy + 8, 92, szk["p"] + 0.004, anchor=(0.5, 0.95), rot=5 * math.sin(t * 6))
+            if t > t_s + 0.1:
+                K.uk(st, t).napis("tabliczka 1st", (0.1, 0.08, 0.9, 0.58), "1st", oprocz=())
+    # ostatni w kolejce: ogląda się, bo za nim staje pierwszy
+    og = t > t_s + 0.05
+    K.lalka(st, t, "ostatni w kolejce", "starszy_pan", 552, y=Y_STOP, h=312, flip=1.0 if not og else A.zwrot(t, t_s + 0.05, 1.0, -1.0, dl=0.2), wejscie=False, przod=16, tyl=14, kiwa=A.tor(t, (0, 2), (t_s + 0.1, 0), (t_s + 0.4, 12), (T, 12)), mina=[(0.0, "neutral"), (t_s + 0.2, "zdziwienie")], tint=NOCNY) if t > 3.2 else None
+    # ciężarówka
+    xc = 2170 + 90 * t + 520 * t * t
+    if xc < 3300:
+        tr = 2.0 * math.sin(t * 38)
+        W.rzecz(st, t, "ciężarówka", ciezarowka(), xc, 716 + 0.5 * tr, 262, P.rampa - 0.006, rot=-0.8 + 0.2 * tr)
+        W.para(st, t, xc - 372, 690, P.rampa - 0.005, n=6, wys=60, szer=70, okres=0.7, h=60, alpha=0.7, seed=9, tint=(0.62, 0.6, 0.66))
+        st.put(W.J.glow(), xc + 390, 640, P.rampa - 0.004, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.4, shadow=None, tint=(1.0, 0.92, 0.66))
+    W.swiatlo(st, w, t, dim=1.04, extra=(1.02, 0.98, 1.02))
+
+
+# ---------- akt 6: sława ----------
+
+@KL.klocek
+def kino(seed=5451):
+    """Front kina (900 × 620): złoty daszek z żarówkami, kolumny, cztery pary drzwi; na daszku czyste pole i zasłony — bez napisów."""
+    b, z = (124, 32, 46), (216, 170, 80)
+    parts = [(KL.R(20, 60, 880, 620), b, dict(edge=2, shade=0.12)), *[(KL.R(x, 90, x + 46, 620), KL.sh(z, 0.92), dict(edge=2, shade=0.18)) for x in (40, 236, 618, 814)]]
+    for x in (300, 456):
+        parts += [(KL.R(x, 330, x + 144, 620), (70, 26, 34), dict(edge=2)), (KL.R(x + 10, 342, x + 68, 620), (255, 220, 150), dict(edge=1)), (KL.R(x + 76, 342, x + 134, 620), (255, 220, 150), dict(edge=1)), (KL.R(x + 60, 470, x + 66, 510), z), (KL.R(x + 78, 470, x + 84, 510), z)]
+    for x in (98, 676):
+        parts += [(KL.R(x, 340, x + 126, 560), z, dict(edge=2)), (KL.R(x + 10, 350, x + 116, 550), (52, 74, 116), dict(edge=1)), (KL.E(x + 63, 430, 32, 32), (240, 214, 120), dict(edge=1))]
+    parts += [(KL.P([(0, 170), (900, 170), (860, 262), (40, 262)]), z, dict(edge=3, shade=0.14)), (KL.P([(24, 184), (876, 184), (846, 246), (54, 246)]), (252, 244, 222), dict(edge=1)), (KL.R(330, 0, 570, 172), b, dict(edge=2)), (KL.R(346, 12, 554, 160), z, dict(edge=1)), (KL.R(358, 24, 542, 148), KL.sh(b, 1.2), dict(edge=1))]
+    parts += [(KL.E(30 + 44 * i, 176, 8, 8), (255, 244, 190), dict(edge=0)) for i in range(20)] + [(KL.E(48 + 42.5 * i, 256, 8, 8), (255, 244, 190), dict(edge=0)) for i in range(20)]
+    return KL.sklej(900, 620, parts, seed)
+
+
+@KL.klocek
+def tablica_gwiazdy(seed=5453):
+    """Tablica z gwiazdą i napisem GAME MAKER (380 × 250)."""
+    gw = [(190 + (74 if i % 2 == 0 else 31) * math.sin(math.pi * i / 5), 82 - (74 if i % 2 == 0 else 31) * math.cos(math.pi * i / 5)) for i in range(10)]
+    im = KL.sklej(380, 250, [(KL.R(4, 118, 376, 246), (46, 62, 104), dict(edge=2, shade=0.1)), (KL.R(14, 128, 366, 236), (252, 244, 220), dict(edge=1)), (KL.P(gw), (246, 196, 72), dict(edge=3, shade=0.12))], seed)
+    return KL.warstwa(im, lambda d: KL.napis(d, (190, 183), "GAME MAKER", 44, (170, 40, 60), waga=900))
+
+
+@KL.klocek
+def plaszcz(seed=5455):
+    k = (112, 116, 132)
+    return KL.sklej(110, 170, [(KL.P([(24, 8), (86, 8), (104, 150), (80, 166), (54, 158), (28, 166), (6, 150)]), k, dict(edge=2, shade=0.2)), (KL.P([(40, 8), (56, 60), (70, 8)]), KL.sh(k, 0.7), dict(edge=1)), (KL.L([(56, 60), (54, 156)], 4), KL.sh(k, 0.6))], seed)
+
+
+@KL.klocek
+def aparat(seed=5457):
+    return KL.sklej(80, 90, [(KL.E(24, 24, 22, 22), (224, 228, 236), dict(edge=1)), (KL.R(20, 44, 28, 60), (90, 92, 100)), (KL.R(8, 40, 74, 86), (44, 46, 56), dict(edge=2)), (KL.E(46, 63, 16, 16), (110, 130, 150), dict(edge=1)), (KL.E(46, 63, 8, 8), (30, 34, 46))], seed)
+
+
+def s_sl_slawa(st, w, t, T):
+    """Z, odjazd: flesze przed kinem, Miyamoto z ołówkiem za uchem mruży oczy na czerwonym dywanie; na „most famous” na nitkach zjeżdża tablica
+    z gwiazdą i napisem GAME MAKER; na „world” kamera odjeżdża: na skraju dywanu Yokoi trzyma mu płaszcz i też się uśmiecha."""
+    from pracownia81 import olowek_za_uchem
+    t_m, t_w = sl("sl_slawa", "most"), sl("sl_slawa", "world")
+    t_od = t_w - 0.45
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (640, 420)), (t_m - 0.1, (640, 414)), (t_m + 0.5, (640, 396)), (t_od, (640, 396)), (t_od + 0.55, (590, 380)), (T, (586, 380))), ruch_="stoi", seed=561, wejscie=(-50, 0, 0.5))
+    W.zbliz(st, A.tor(t, (0.0, 1.06), (t_m - 0.1, 1.0), (t_m + 0.5, 0.82), (t_od, 0.84), (t_od + 0.55, 0.60), (T, 0.61)))
+    scena(st, w, t, szyld=False, ppoz=False)
+    W.deko(st, "kino", kino(), 640, Y_ZIEMI + 4, h=620, p=P_FAS + 0.02, anchor=(0.5, 1.0), napisy=False)
+    for i in range(20):  # biegnące żarówki
+        if (i + int(t * 9)) % 3 == 0:
+            st.put(W.J.glow(), 640 - 450 + 30 + 44 * i, Y_ZIEMI + 4 - 620 + 176, P_FAS + 0.021, w=64, anchor=(0.5, 0.5), mode="add", alpha=0.8, shadow=None, tint=(1.0, 0.86, 0.5))
+    st.put(W.J.glow(), 640, 470, P_FAS + 0.022, w=900, anchor=(0.5, 0.5), mode="add", alpha=0.36, shadow=None, tint=(1.0, 0.84, 0.54))
+    # dywan i słupki z liną
+    st.put(KL.spr("czerwony dywan", W.arkusz(900, 130, [(KL.P([(250, 2), (650, 2), (880, 128), (20, 128)]), (186, 36, 44), dict(edge=2, shade=0.08)), (KL.P([(268, 2), (282, 2), (66, 128), (44, 128)]), (226, 178, 84), dict(cien=0)), (KL.P([(618, 2), (632, 2), (856, 128), (834, 128)]), (226, 178, 84), dict(cien=0))], 5459), rim=0), 640, Y_ZIEMI + 4, 0.70, w=1000, anchor=(0.5, 0.0), shadow=None)
+    for s_ in (-1, 1):
+        a, b = (640 + s_ * 250, 640), (640 + s_ * 420, 668)
+        for x, y in (a, b):
+            st.put(KL.spr("słupek", W.arkusz(40, 150, [(KL.E(20, 142, 18, 7), (206, 164, 84), dict(edge=1)), (KL.R(16, 20, 24, 142), (206, 164, 84), dict(edge=1)), (KL.E(20, 14, 10, 10), (236, 196, 110), dict(edge=1))], 5461)), x, y, 0.80, h=136, anchor=(0.5, 1.0), shadow=(2, 4, 5, 0.4))
+        W.kabel(st, [a[:1] + (a[1] - 116,), b[:1] + (b[1] - 116,)], 0.801, width=9, color=(150, 30, 44), zwis=26)
+    # flesze: krótkie białe błyski za plecami fotografów, od pierwszej klatki
+    r = W.SW._rnd
+    fl = 0.0
+    for i in range(24):
+        t0 = -0.02 + i * 0.235 + 0.12 * r(900 + i)
+        k = A.puls(t, t0, 0.02, 0.03, 0.12)
+        if k > 0:
+            x = (170 + 260 * r(910 + i)) if i % 2 else (860 + 260 * r(920 + i))
+            y = 560 + 70 * r(930 + i)
+            fl = max(fl, k)
+            st.put(W.J.glow(), x, y, 0.872, w=520, anchor=(0.5, 0.5), mode="add", alpha=1.0 * k, shadow=None, tint=(0.95, 0.98, 1.1))
+            st.put(W.J.glow(), x, y, 0.873, w=130, anchor=(0.5, 0.5), mode="add", alpha=1.0 * k, shadow=None)
+    # Miyamoto: mruży oczy, zasłania się dłonią, macha
+    zas = A.gladko(A.okno(t, 0.35, 0.6)) * (1 - A.gladko(A.okno(t, 1.35, 1.7)))
+    mach = A.okno(t, t_m + 0.7, t_m + 1.0)
+    mr = "zamkniete" if fl > 0.35 or t < 0.3 else None
+    kw = dict(oczy=mr) if mr else {}
+    szk = K.lalka(st, t, "miyamoto", "miyamoto", 640, y=Y_STOP + 14, h=316, flip=1.0, wejscie=False, przod=W.dosieg(lambda s: W.mix(W.mix(s["punkt"](206, 430), (s["punkt"](226, 110)), zas), (s["punkt"](236 + 14 * math.sin(t * 9), 150)), mach)), tyl=14 + 3 * math.sin(t * 2), kiwa=A.tor(t, (0, -4), (0.5, 10), (1.4, 6), (t_m + 0.2, -10), (t_m + 0.8, -4), (t_od + 0.5, 4), (T, 2)), lean=A.tor(t, (0, -4), (0.5, -3), (1.6, 0)), mina=[(0.0, "zdziwienie"), (t_m + 0.4, "radosc")], tint=(1.03, 0.98, 0.95), **kw)
+    olowek_za_uchem(st, t, szk)
+    # tablica na nitkach
+    zj = A.ruch(A.okno(t, t_m - 0.12, t_m + 0.42), 0.0, 0.08)
+    if zj > 0:
+        XT, YT = 640, -190 + 340 * zj
+        rot = 3.0 * math.exp(-1.4 * max(0, t - t_m - 0.4)) * math.sin(t * 7)
+        for s_ in (-90, 90):
+            st.line([(XT + s_ * 1.02, -400), (XT + s_, YT + 84)], W.P_LALKI - 0.012, width=2, color=(226, 216, 190), alpha=0.85)
+        W.deko(st, "tablica GAME MAKER", tablica_gwiazdy(), XT, YT, h=192, p=W.P_LALKI - 0.011, anchor=(0.5, 0.0), rot=rot, napisy=t > t_m + 0.5, oprocz=("miyamoto",))
+        st.put(W.J.glow(), XT, YT + 62, W.P_LALKI - 0.0105, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.4 + 0.1 * math.sin(t * 8), shadow=None, tint=(1.0, 0.86, 0.46))
+    # Yokoi z płaszczem na skraju dywanu
+    yo = K.lalka(st, t, "yokoi", "yokoi_garnitur", 262, y=Y_STOP + 14, h=318, flip=1.0, wejscie=False, przod=W.dosieg(lambda s: s["punkt"](214, 330)), tyl=12, kiwa=A.tor(t, (0, 0), (t_od, -2), (t_w + 0.2, -8), (T, -6)), lean=1.2 * math.sin(t * 1.5), mina="radosc", tint=(0.98, 0.95, 0.95))
+    if yo:
+        hx, hy = yo["przod"]["dlon"]
+        W.rzecz(st, t, "płaszcz", plaszcz(), hx, hy - 8, 150, yo["p"] + 0.005, anchor=(0.5, 0.06), rot=2.5 * math.sin(t * 1.9))
+    # fotografowie: plecy w dole kadru, aparaty w górze
+    for i, (x, h, key) in enumerate(((120, 250, "gosc"), (930, 256, "gracz_4"), (1056, 244, "przechodzien"), (1186, 252, "gosc"))):
+        K.uk(st, t).rzedy["fotografowie"] = 0.866
+        f = K.lalka(st, t, f"fotograf {i}", key, x, y=812, h=h + 60, rzad="fotografowie", flip=1.0 if x < 640 else -1.0, wejscie=False, przod=W.dosieg(lambda s: s["punkt"](214, 150)), tyl=W.dosieg(lambda s: s["punkt"](200, 170), "tyl"), kiwa=-6 + 3 * math.sin(t * 3 + i), hop=3 * abs(math.sin(t * 4 + i)), tint=(0.42, 0.42, 0.54), twarz_zakryta=True, shadow=None)
+        if f:
+            hx, hy = f["przod"]["dlon"]
+            st.put(KL.spr("aparat", aparat()), hx, hy, f["p"] + 0.003, h=60, anchor=(0.5, 0.7), sx=f["flip"], shadow=None, tint=(0.6, 0.6, 0.72))
+    W.swiatlo(st, w, t, dim=1.0 + 0.10 * fl, extra=(1.03, 0.99, 1.0))

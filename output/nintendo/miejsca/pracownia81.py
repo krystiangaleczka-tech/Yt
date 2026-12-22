@@ -140,7 +140,7 @@ def polka(w=300, seed=5517):
     return KL.sklej(w, 134, parts, seed)
 
 
-def scena(st, w, t, pora="rano", kosz_="caly", pulpit=True, kolysz=0.0):
+def scena(st, w, t, pora="rano", kosz_="caly", pulpit=True, kolysz=0.0, kubek=True):
     """Pracownia: okno na dachy Kioto, półka z rulonami, schody w głębi, rośliny, deska kreślarska tyłem do nas, kosz
     (kosz_: caly | None), stolik z pulpitem automatu. kolysz — wychylenie lampy, gdy coś obok przeleci."""
     x0, y0, x1, y1 = SCHODY
@@ -158,13 +158,17 @@ def scena(st, w, t, pora="rano", kosz_="caly", pulpit=True, kolysz=0.0):
     if pora == "rano":
         for x, b in ((330, 520), (470, 420)):  # snopy porannego światła z okna na podłogę
             st.put(KL.spr("snop poranny", KL.snop(420, 620, (255, 232, 186), gora=0.5)), x, 180, W.P_LALKI - 0.05, w=b, anchor=(0.32, 0.0), rot=-24, mode="add", alpha=0.17, shadow=None)
+    if pora != "rano":  # wieczór: pali się lampa
+        st.put(KL.spr("snop lampy", KL.snop(420, 520, (255, 226, 160))), Lx, 116, W.P_SC + 0.042, w=760, anchor=(0.5, 0.0), mode="add", alpha=0.26, shadow=None)
+        st.put(W.J.glow(), Lx + 60, 420, W.P_LALKI - 0.04, w=1100, anchor=(0.5, 0.5), mode="add", alpha=0.24, shadow=None, tint=(1.0, 0.82, 0.5))
     if pulpit:
         W.mebel(st, t, "stolik", "stolik_pulpit", KL.stol(300, 150, (196, 150, 98), KL.sh(DREWNO, 0.8), styl="proste", seed=5529), 1130, 158)
         W.na_meblu(st, t, "pulpit automatu", pulpit_automatu(), "stolik", 0.5, 74)
     u = K.uk(st, t)
     W.rzecz(st, t, "deska kreślarska", deska(), X_DESKA, W.STOPY + 4, H_DESKA, W.P_PRZOD, sx=1.24)
     yk = W.STOPY + 4 - H_DESKA + 6
-    W.rzecz(st, t, "kubek z ołówkami", kubek_olowkow(), X_DESKA + 112, yk + 2, 74, W.P_PRZOD + 0.001)
+    if kubek:
+        W.rzecz(st, t, "kubek z ołówkami", kubek_olowkow(), X_DESKA + 112, yk + 2, 74, W.P_PRZOD + 0.001)
     if kosz_ == "caly":
         W.rzecz(st, t, "kosz", kosz(), X_KOSZ, W.STOPY, 128, W.P_PRZOD + 0.004)
     W.rampa(st)
@@ -278,4 +282,282 @@ def s_art_malarz(st, w, t, T):
         W.SW.iskry(st, t, t_t, X_KOSZ, W.STOPY - 90, p=W.P_PRZOD + 0.02, seed=551, col=(0.98, 0.95, 0.86))
     W.podpis(st, t, "STAFF ARTIST", 806, 268, t0=t_s + 0.05, trwanie=1.9)
     u.widac("miyamoto", 0.3) if t > t_s + 0.1 else None
+    W.swiatlo(st, w, t, dim=1.0, extra=RANO)
+
+
+# ---------- akt 4: Miyamoto dostaje imię ----------
+WIECZOR = (1.06, 0.97, 0.88)
+Y_KR = W.STOPY + 4 - H_DESKA + 6  # górna krawędź deski
+
+
+@KL.klocek
+def stosik(n=3, seed=5561):
+    """Stosik kartek rewersem do nas (150 × 40): n = 1..8 arkuszy, każdy trochę inaczej."""
+    r = random.Random(seed)
+    return KL.sklej(150, 44, [(KL.P([(8 + r.uniform(-6, 6), 38 - 4 * i), (142 + r.uniform(-6, 6), 38 - 4 * i), (138 + r.uniform(-6, 6), 33 - 4 * i), (14 + r.uniform(-6, 6), 33 - 4 * i)]), KL.sh((250, 244, 228), 0.92 + 0.02 * (i % 4)), dict(edge=1, kind="gladki")) for i in range(n)], seed + n)
+
+
+@KL.klocek
+def olowek(seed=5563):
+    """Ołówek (120 × 16), czubek z lewej."""
+    return KL.sklej(120, 16, [(KL.P([(1, 8), (18, 2), (18, 14)]), (236, 206, 160), dict(edge=0)), (KL.P([(1, 8), (7, 6), (7, 10)]), (40, 38, 42), dict(cien=0)), (KL.R(17, 2, 108, 14), CZERWIEN, dict(edge=1)), (KL.R(106, 1, 119, 15), (240, 190, 170), dict(edge=1))], seed)
+
+
+def olowek_za_uchem(st, t, szk):
+    """Ołówek za uchem: na głowie, przechylony, zawsze ten sam."""
+    pt = szk.get("punkt_g") or szk["punkt"]
+    x, y = pt(126, 128)
+    W.rzecz(st, t, "ołówek za uchem", olowek(), x, y, 6.4, szk["p"] + 0.0036, anchor=(0.5, 0.5), rot=-34 * szk["flip"], sx=-szk["flip"], z=0.09)
+
+
+def powodz(st):
+    """Ten sam bałagan, który został po prologu: kartki na podłodze i połówki kosza."""
+    kartki_w_powodzi(st, 9.0, 0.0, 1.0)
+
+
+def s_d_wybor(st, w, t, T):
+    """PP, najazd: ranek jak w prologu, kartki na podłodze. Miyamoto ze słuchawką w dłoni ogląda się przez lewe ramię, na „chance” przez prawe:
+    nikogo; na „landed” wskazuje na siebie; na „Shigeru Miyamoto” podpis, a stos odrzuconych kartek zsuwa się z deski."""
+    t_c, t_l, t_m = sl("d_wybor", "chance"), sl("d_wybor", "landed"), sl("d_wybor", "Shigeru")
+    A.kadr(st, t, T, "PP", na=A.tor(t, (0.0, (740, 420)), (t_l, (770, 432)), (t_m, (776, 440)), (T, (770, 446))), ruch_="stoi", seed=551, wejscie=(70, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.26), (t_c, 1.32), (t_l - 0.1, 1.36), (t_l + 0.2, 1.58), (t_m - 0.1, 1.54), (t_m + 0.4, 1.36), (T, 1.42)))
+    scena(st, w, t, "rano", None)
+    powodz(st)
+    u = K.uk(st, t)
+    fl = 1.0 if t < 0.02 else A.zwrot(t, 0.02, 1.0, -1.0, dl=0.2) if t < t_c + 0.42 else A.zwrot(t, t_c + 0.45, -1.0, 1.0, dl=0.2) if t < t_l - 0.35 else A.zwrot(t, t_l - 0.35, 1.0, -1.0, dl=0.18)
+    pal = A.gladko(A.okno(t, t_l - 0.12, t_l + 0.1))
+    tr = A.puls(t, t_m + 0.02, 0.08, 0.1, 0.3)  # łokciem trąca stos
+    szk = K.lalka(st, t, "miyamoto", "miyamoto", X_GRAFIK, h=318, flip=fl, wejscie=False, przod=W.dosieg(lambda s: s["punkt"](222, 284)), tyl=W.dosieg(lambda s: W.mix(W.mix(s["punkt"](110, 400), s["punkt"](168, 292 + 5 * math.sin(t * 16) * (t < t_l + 0.7)), pal), (s["punkt"](60, 380)), 0.9 * tr), "tyl"),
+                  lean=A.tor(t, (0, -7), (0.2, -7), (t_c + 0.1, -6), (t_c + 0.5, 0), (t_c + 0.8, -7), (t_l - 0.3, -4), (t_l, 4), (T, 1)), kiwa=A.tor(t, (0, -8), (t_c, -6), (t_c + 0.6, -8), (t_l - 0.3, -6), (t_l + 0.1, 10), (t_l + 0.6, 4), (t_m + 0.3, 14), (T, 12)),
+                  mina=[(0.0, "neutral"), (t_c + 0.55, "zdziwienie"), (t_l + 0.45, "strach"), (t_m + 0.35, "zdziwienie")])
+    hx, hy = szk["przod"]["dlon"]
+    gl = 2.5 * math.sin(t * 40) * (math.sin(t * 6) > 0.1)
+    W.rzecz(st, t, "słuchawka z Ameryki", KL.sluchawka(150, 44, (176, 52, 44)), hx, hy - 6, 24, szk["p"] + 0.005, anchor=(0.5, 0.45), rot=-52 * szk["flip"] + gl, z=0.1)
+    pts = [(-420 + (hx + 420) * q, 300 + (hy + 18 - 300) * q + 150 * math.sin(math.pi * q) + 5 * math.sin(t * 4 + q * 9)) for q in [i / 40 for i in range(41)]]
+    W.kabel(st, pts, szk["p"] - 0.004, width=3.4, color=(122, 34, 30), z=0.0)
+    # stos odrzuconych kartek na lewym brzegu deski: chwieje się, na nazwisko zjeżdża na podłogę
+    t_z = t_m + 0.06
+    for i in range(12):
+        q = t - t_z - 0.035 * (11 - i)
+        x, y, rot = X_DESKA - 96 + 3 * math.sin(i * 2.3), Y_KR + 2 - 6 * i, 3 * math.sin(i * 1.7) + 1.2 * math.sin(t * 6) * i / 11
+        sy = 0.28
+        if q > 0:
+            qk = min(1.0, q / 0.62)
+            x -= (90 + 21 * i) * qk ** 1.2
+            y = y + (W.STOPY - 66 + 5 * (i % 5) - y) * qk ** 2 - 46 * math.sin(math.pi * qk)
+            rot += (-1) ** i * 150 * qk * (1 - qk) + (i * 37 % 40 - 20) * qk
+            sy = 0.28 + 0.6 * math.sin(math.pi * min(1.0, qk * 1.05)) * (qk < 1) + 0.24 * qk
+        st.put(KL.spr(f"kartka {i % 5}", W.kartka(112, 84, tasma=False, linie=5, seed=5551 + i % 5)), x, y, W.P_PRZOD + 0.0022 + 0.0001 * i if q <= 0 else W.P_PRZOD + 0.03 + 0.0002 * i, h=70, anchor=(0.5, 0.5), rot=rot, sy=sy, shadow=(1, 3, 4, 0.35))
+    W.podpis(st, t, "SHIGERU MIYAMOTO", 806, 262, t0=t_m - 0.12, trwanie=T - t_m - 0.25)
+    u.widac("miyamoto", 0.3)
+    W.swiatlo(st, w, t, dim=1.0, extra=RANO)
+
+
+@KL.klocek
+def kartka_idzie(faza=0, seed=5565):
+    """Kartka, która chodzi na zagiętych dolnych rogach (120 × 130), rewers z liniami prześwitu; faza 0..2 — układ „nóg”."""
+    a, b = ((0, 0), (10, -8), (-8, 10))[faza]
+    im = KL.sklej(120, 130, [(KL.P([(8, 6), (108, 2), (112, 92), (100, 100), (22, 100), (10, 92)]), (252, 247, 232), dict(edge=2, kind="gladki", shade=0.08)),
+                             (KL.P([(10, 90), (40, 100), (30, 112 - a), (34 + a, 126 - abs(a)), (8 + a, 126 - abs(a))]), KL.sh((252, 247, 232), 0.84), dict(edge=1)), (KL.P([(82, 100), (112, 90), (106, 112 - b), (112 + b * 0.4, 126 - abs(b)), (84 + b * 0.4, 126 - abs(b))]), KL.sh((252, 247, 232), 0.84), dict(edge=1))], seed + faza)
+    return KL.warstwa(im, lambda d: [d.line([(26, 26 + 15 * i), (94 - 12 * (i % 2), 25 + 15 * i)], fill=(206, 198, 180, 170), width=3) for i in range(5)])
+
+
+def s_art_szkice(st, w, t, T):
+    """D, najazd, wieczór: Miyamoto (głowa i bark nad deską) kończy kartkę ołówkiem; na „idea after idea” odkłada jedną, zaraz następną, stosik
+    rośnie; na „walk upstairs” jedna kartka schodzi z deski i drepcze na zagiętych rogach do schodów; na „themselves” potyka się na pierwszym
+    stopniu i pada."""
+    t_i, t_a, t_w, t_t = sl("art_szkice", "idea"), sl("art_szkice", "after"), sl("art_szkice", "walk"), sl("art_szkice", "themselves")
+    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (812, 450)), (t_i, (830, 456)), (t_w - 0.35, (860, 460)), (t_w + 0.3, (960, 500)), (t_t - 0.1, (1036, 536)), (T, (1040, 540))), ruch_="stoi", seed=552, wejscie=(40, 10, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_i, 0.94), (t_w - 0.35, 0.90), (t_w + 0.3, 0.78), (t_t - 0.1, 0.94), (T, 1.06)))
+    scena(st, w, t, "wieczor", "caly", pulpit=False)
+    # kartki: rysuje → podnosi rewersem → kładzie na stosik z prawej; okres coraz krótszy
+    KON = [t_i - 0.05, t_a + 0.30, t_a + 1.0]  # kiedy odkłada
+    ost = sum(1 for x in KON if t >= x + 0.26)
+    XS, YS = X_DESKA + 66, Y_KR + 3
+    odj = 1 if t > t_w - 0.42 else 0
+    n = 2 + ost - odj
+    W.rzecz(st, t, "stosik kartek", stosik(max(1, n)), XS, YS + 3, 9 + 5 * n, W.P_PRZOD + 0.0012)
+    cel, nies = None, None
+    for x in KON:
+        if x - 0.24 <= t < x + 0.40:
+            q = A.gladko(A.okno(t, x - 0.18, x + 0.24))
+            nies = (X_GRAFIK - 34 + (XS - X_GRAFIK + 34) * q, YS - 34 - 62 * math.sin(math.pi * q) + 26 * q, q)
+    kr = (X_GRAFIK - 44 + 16 * math.sin(t * 15), Y_KR - 3 + 4 * math.sin(t * 21))
+    cel = (nies[0], nies[1] - 6) if nies and t < next((x for x in KON if x - 0.24 <= t < x + 0.4), 9) + 0.26 else kr
+    szk = K.lalka(st, t, "miyamoto", "miyamoto", X_GRAFIK, h=318, flip=-1.0, wejscie=False, przod=W.dosieg(kr), tyl=W.dosieg((X_GRAFIK + 46, Y_KR - 2) if not nies else (min(cel[0], X_GRAFIK + 70), cel[1]), "tyl"), lean=5 + 0.8 * math.sin(t * 15) * (not nies), kiwa=A.tor(t, (0, 14), (t_i - 0.1, 14), (t_i + 0.2, 4), (t_a, 13), (t_w - 0.2, 14), (t_w + 0.4, 12), (t_t + 0.1, 12), (t_t + 0.35, -10), (T, -8)),
+                  mina=[(0.0, "neutral"), (t_i, "radosc"), (t_a, "neutral"), (t_t + 0.15, "zdziwienie")])
+    hx, hy = szk["przod"]["dlon"]
+    W.rzecz(st, t, "ołówek", olowek(), hx - 8, hy + 10, 9, W.P_PRZOD + 0.0014, anchor=(0.06, 0.5), rot=-44 + 6 * math.sin(t * 15))
+    if nies and nies[2] < 1:
+        st.put(KL.spr("kartka 1", W.kartka(112, 84, tasma=False, linie=5, seed=5552)), nies[0], nies[1], W.P_PRZOD + 0.0016, h=66, anchor=(0.5, 0.5), rot=-14 + 20 * nies[2], sy=1 - 0.68 * nies[2] ** 2, shadow=(2, 4, 5, 0.35))
+    # kartka wędrowniczka
+    X_ST = 1126  # pierwszy stopień
+    if odj:
+        s = t - t_w + 0.42
+        zej = A.gladko(A.okno(t, t_w - 0.05, t_w + 0.18))
+        x = A.tor(t, (t_w - 0.42, XS), (t_w - 0.10, X_DESKA + 150), (t_w + 0.18, 990), (t_t - 0.02, X_ST - 40), przestrzal=0.0) if t < t_t else X_ST - 40
+        y = YS + (650 - YS) * zej ** 1.6 - 34 * math.sin(math.pi * zej)
+        kr_ = int(s * 11) % 2
+        rot, sy = 9 * math.sin(s * 34), 1.0
+        img = kartka_idzie(1 + kr_)
+        if t > t_t - 0.05:  # zahacza rogiem o stopień: leci na twarz i ląduje płasko
+            q = min(1.0, (t - t_t + 0.05) / 0.34)
+            rot = 96 * q ** 1.7
+            x, y = X_ST - 40 + 78 * q, 650 - 30 * math.sin(math.pi * q) - 6 * q
+            img, sy = kartka_idzie(0), 1.0
+            if q >= 1:
+                od = t - t_t - 0.29
+                st.put(KL.spr("obłoczek 3", W.obloczek(seed=54)), x + 20, 648, W.P_PRZOD + 0.02, h=26 + 60 * od, anchor=(0.5, 0.5), alpha=max(0.0, 0.7 - 1.1 * od), shadow=None)
+                rot = 90 + 5 * math.exp(-6 * od) * math.sin(od * 30)
+        W.rzecz(st, t, "wędrująca kartka", img, x, y, 74, W.P_PRZOD + 0.012, anchor=(0.5, 1.0) if t < t_t - 0.05 else (0.5, 0.9), rot=rot, sx=0.92)
+    # pierwszy stopień wystaje przed ścianę
+    W.deko(st, "pierwszy stopień", W.arkusz(260, 60, [(KL.R(2, 2, 258, 18), KL.sh(DREWNO, 1.15), dict(edge=2)), (KL.R(8, 16, 252, 58), KL.sh(DREWNO, 0.9), dict(edge=1))], 5567), X_ST + 100, 652, h=48, p=W.P_PRZOD + 0.006, anchor=(0.5, 1.0), napisy=False)
+    W.swiatlo(st, w, t, dim=0.98, extra=WIECZOR)
+
+
+@KL.klocek
+def lusterko(seed=5569):
+    """Lusterko na nóżce od tyłu (90 × 130): okrągła rama, drewniany tył, nóżka."""
+    return KL.sklej(90, 130, [(KL.R(40, 78, 50, 122), (150, 120, 70), dict(edge=1)), (KL.E(45, 122, 26, 7), (150, 120, 70), dict(edge=1)), (KL.E(45, 44, 40, 40), (206, 166, 86), dict(edge=2)), (KL.E(45, 44, 32, 32), (150, 104, 66), dict(edge=1)), (KL.R(43, 18, 47, 70), (120, 80, 50))], seed)
+
+
+@KL.klocek
+def mlotek(seed=5571):
+    return KL.sklej(70, 130, [(KL.R(29, 26, 41, 128), (190, 138, 82), dict(edge=1)), (KL.R(8, 8, 62, 34), (120, 126, 138), dict(edge=2)), (KL.P([(62, 10), (69, 6), (69, 36), (62, 32)]), (120, 126, 138), dict(edge=1))], seed)
+
+
+@KL.klocek
+def brew_gruba(seed=5573):
+    return KL.sklej(44, 18, [(KL.P([(1, 15), (6, 4), (22, 1), (40, 3), (43, 10), (30, 11), (12, 17)]), (24, 20, 22), dict(edge=0, cien=0.3))], seed)
+
+
+def brwi(st, szk, k=1.0, nad=0.0):
+    """Narysowane ołówkiem grube brwi: jedna od strony twarzy, druga dalej; k — ile już narysowane."""
+    pt = szk.get("punkt_g") or szk["punkt"]
+    for j, (u_, v_) in enumerate(((178, 122), (150, 121))):
+        q = min(1.0, max(0.0, 2 * k - j))
+        if q > 0:
+            x, y = pt(u_, v_ - nad)
+            st.put(KL.spr("gruba brew", brew_gruba()), x, y, szk["p"] + 0.0034, w=17 * q, anchor=(0.5, 0.5), rot=(10 if j == 0 else 4) * szk["flip"], sx=szk["flip"], shadow=None)
+
+
+def s_art_goryl(st, w, t, T):
+    """PŚ, najazd: Miyamoto za deską skreśla coś na kartce (deska tyłem do nas) i zerka w lusterko; na „carpenter” wsuwa ołówek za ucho i robi
+    dzielną minę z młotkiem; na „bully” nadyma policzki; na „gorilla” dorysowuje sobie grube brwi i bije się w pierś, aż spada lusterko."""
+    t_s, t_c, t_b, t_g = sl("art_goryl", "swapped"), sl("art_goryl", "carpenter"), sl("art_goryl", "bully"), sl("art_goryl", "gorilla")
+    A.kadr(st, t, T, "PS", na=A.tor(t, (0.0, (700, 440)), (t_c - 0.1, (740, 440)), (t_c + 0.3, (770, 430)), (t_g, (770, 430)), (T, (764, 440))), ruch_="stoi", seed=553, wejscie=(-60, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.10), (t_s, 1.16), (t_c - 0.1, 1.22), (t_c + 0.3, 1.5), (t_b - 0.05, 1.5), (t_b + 0.25, 1.68), (t_g - 0.1, 1.66), (t_g + 0.35, 1.44), (T, 1.40)))
+    scena(st, w, t, "rano", "caly", pulpit=False)
+    kr = (X_GRAFIK - 40 + 24 * math.sin(t * 19), Y_KR - 2 + 6 * math.sin(t * 13))
+    ucho = lambda s: (s.get("punkt_g") or s["punkt"])(150, 118)  # noqa: E731
+    brew_ = lambda s: (s.get("punkt_g") or s["punkt"])(188, 122)  # noqa: E731
+    t_u = t_c - 0.18  # ołówek za uchem
+    t_br0, t_br1 = t_g - 0.42, t_g + 0.02
+    bije = t > t_g + 0.12
+    fb = (t - t_g - 0.12) * 4.6
+    up1, up2 = abs(math.sin(math.pi * fb)), abs(math.cos(math.pi * fb))
+    if t < t_u - 0.3:
+        przod = W.dosieg(kr)
+    elif t < t_u + 0.1:
+        q = A.gladko(A.okno(t, t_u - 0.3, t_u))
+        przod = W.dosieg(lambda s: W.mix(kr, (ucho(s)[0] - 14, ucho(s)[1] + 8), q))
+    elif t < t_br0 - 0.2:
+        q = A.gladko(A.okno(t, t_u + 0.1, t_u + 0.34))
+        przod = W.dosieg(lambda s: W.mix((ucho(s)[0] - 14, ucho(s)[1] + 8), s["punkt"](206, 300), q))
+    elif t < t_g + 0.12:
+        q = A.gladko(A.okno(t, t_br0 - 0.2, t_br0))
+        przod = W.dosieg(lambda s: W.mix(s["punkt"](206, 300), (brew_(s)[0] - 12 * s["flip"] * -1 + 3 * math.sin(t * 40), brew_(s)[1] + 12), q))
+    else:
+        przod = W.dosieg(lambda s: (s["punkt"](178, 296)[0] - 34 * up1, s["punkt"](178, 296)[1] - 10 * up1))
+    ml = A.gladko(A.okno(t, t_c - 0.12, t_c + 0.12)) * (1 - A.gladko(A.okno(t, t_g - 0.5, t_g - 0.25)))
+    if bije:
+        tyl = W.dosieg(lambda s: (s["punkt"](150, 300)[0] - 34 * up2, s["punkt"](150, 300)[1] - 10 * up2), "tyl")
+    elif ml > 0:
+        tyl = W.dosieg(lambda s: W.mix(s["punkt"](96, 400), (s["punkt"](60, 250)), ml), "tyl")
+    else:
+        tyl = 16
+    zer = A.puls(t, 0.55, 0.12, 0.35, 0.15) + A.puls(t, 1.55, 0.12, 0.4, 0.15)
+    szk = K.lalka(st, t, "miyamoto", "miyamoto", X_GRAFIK, h=318, flip=-1.0, wejscie=False, przod=przod, tyl=tyl, hop=5 if bije else 0, lean=A.tor(t, (0, 6), (t_c - 0.2, 4), (t_c + 0.1, -5), (t_b, -3), (t_b + 0.2, 4), (t_g - 0.3, 6), (t_g + 0.15, -4)) + (2.5 * math.sin(fb * 6.28) if bije else 0),
+                  kiwa=A.tor(t, (0, 13), (t_c - 0.25, 10), (t_c + 0.1, -7), (t_b, -4), (t_b + 0.2, 3), (t_g + 0.2, -6)) - 9 * zer, mina=[(0.0, "neutral"), (t_c - 0.1, "zlosc"), (t_b, "neutral"), (t_g + 0.12, "zlosc")], mowi=[(t_g + 0.15, T - 0.2)], mrugaj=t < t_c)
+    if t < t_u or t_br0 - 0.12 < t < t_g + 0.10:
+        hx, hy = szk["przod"]["dlon"]
+        W.rzecz(st, t, "ołówek", olowek(), hx - 6, hy + 8 if t < t_u else hy - 6, 9, W.P_PRZOD + 0.0014 if t < t_u - 0.24 else szk["p"] - 0.002 if t < t_u else szk["p"] + 0.0035, anchor=(0.06, 0.5), rot=-44 + 6 * math.sin(t * 19) if t < t_u else 150)
+    elif t < t_br0 - 0.12 or t > t_g + 0.10:
+        olowek_za_uchem(st, t, szk)
+    if ml > 0.4:
+        hx, hy = szk["tyl"]["dlon"]
+        W.rzecz(st, t, "młotek", mlotek(), hx, hy + 10, 92, szk["p"] - 0.003, anchor=(0.5, 0.86), rot=14 + 8 * math.sin((t - t_c) * 5))
+    pol = A.gladko(A.okno(t, t_b - 0.05, t_b + 0.18)) * (1 - A.gladko(A.okno(t, t_g + 0.05, t_g + 0.2)))
+    if pol > 0.02:
+        pt = szk.get("punkt_g") or szk["punkt"]
+        for u_, r_ in ((176, 30), (128, 26)):
+            x, y = pt(u_, 160)
+            st.put(KL.spr("nadęty policzek", W.arkusz(60, 60, [(KL.E(30, 30, 28, 27), (240, 200, 166), dict(edge=2, shade=0.1)), (KL.E(32, 34, 13, 10), (236, 150, 130), dict(cien=0, edge=0))], 5575)), x, y, szk["p"] + 0.0031, h=r_ * pol * (1 + 0.05 * math.sin(t * 22)), anchor=(0.5, 0.5), shadow=(1, 1, 2, 0.25))
+    if t > t_br0:
+        brwi(st, szk, A.okno(t, t_br0, t_br1), nad=2 * up1 * bije)
+    if bije:
+        for up, x in ((up1, 178), (up2, 150)):
+            if up < 0.35:
+                a = szk["punkt"](x, 296)
+                st.put(KL.spr("obłoczek 1", W.obloczek(seed=52)), a[0] - 20, a[1], szk["p"] + 0.02, h=22, anchor=(0.5, 0.5), alpha=0.6, shadow=None)
+    # lusterko na lewym brzegu deski: drży od bicia w pierś i spada
+    t_l = t_g + 0.62
+    XL, YL = X_DESKA - 116, Y_KR + 4
+    q = t - t_l
+    if q < 0:
+        W.rzecz(st, t, "lusterko", lusterko(), XL + (3 * math.sin(t * 50) - 14 * A.okno(t, t_l - 0.3, t_l) if bije else 0), YL, 92, W.P_PRZOD + 0.002, rot=(3 * math.sin(t * 44) - 16 * A.okno(t, t_l - 0.25, t_l) if bije else 0) + 6 * zer)
+    else:
+        y = min(YL - 40 + 900 * q * q, 668)
+        lez = y >= 668
+        W.rzecz(st, t, "lusterko", lusterko(), XL - 20 - 90 * min(q, 0.42), y, 92, W.P_PRZOD + 0.02, anchor=(0.5, 0.5), rot=-16 - (74 if lez else 74 * q / 0.42), sx=0.94)
+        if lez:
+            W.SW.iskry(st, t, t_l + 0.41, XL - 58, 660, p=W.P_PRZOD + 0.022, seed=19)
+    W.swiatlo(st, w, t, dim=1.0, extra=RANO)
+
+
+@KL.klocek
+def pulpit_b(swieci=False, wc=False, seed=5577):
+    """Pulpit automatu z bliska (260 × 130): pochyła skrzynka, drążek z czerwoną kulą, jeden guzik (świeci | wciśnięty); bez napisów."""
+    im = KL.sklej(260, 130, [(KL.P([(16, 62), (244, 62), (258, 126), (2, 126)]), (46, 56, 86), dict(edge=2, shade=0.15)), (KL.P([(24, 68), (236, 68), (244, 112), (16, 112)]), (62, 76, 114), dict(edge=1)), (KL.E(186, 88, 20, 11), (24, 26, 38), dict(cien=0)), (KL.R(182, 24, 190, 88), (196, 196, 200), dict(edge=1)), (KL.E(186, 20, 16, 16), CZERWIEN, dict(edge=2)),
+                             (KL.E(76, 90, 26, 14), (24, 26, 38), dict(cien=0)), (KL.M(KL.E(76, 80 if not wc else 87, 21, 11), KL.R(55, 80 if not wc else 87, 97, 88)), (255, 74, 54) if swieci else (196, 188, 170), dict(edge=2))], seed)
+    return im
+
+
+def s_art_guzik(st, w, t, T):
+    """D, najazd: ta sama pracownia, obok deski stolik z pulpitem: drążek i jeden guzik; Miyamoto (brwi z poprzedniego ujęcia) krąży nad nim palcem;
+    na „one spare button” guzik zapala się na czerwono; na „turned” wciska go; na „jump” podskakuje sam, a za nim ołówek, kubek i cały stół."""
+    t_o, t_t, t_j = sl("art_guzik", "one"), sl("art_guzik", "turned"), sl("art_guzik", "jump")
+    A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (900, 470)), (t_o - 0.1, (930, 480)), (t_o + 0.25, (950, 500)), (t_t, (950, 500)), (t_t + 0.5, (930, 470)), (t_j, (930, 440)), (T, (930, 432))), ruch_="stoi", seed=554, wejscie=(-50, 0, 0.6), wstrzas=[(t_t + 0.02, 3), (t_j + 0.52, 7)])
+    W.zbliz(st, A.tor(t, (0.0, 0.86), (t_o - 0.1, 0.90), (t_o + 0.25, 1.18), (t_t + 0.1, 1.24), (t_t + 0.6, 0.92), (t_j, 0.80), (T, 0.76)))
+    scena(st, w, t, "rano", "caly", pulpit=False, kubek=False)
+    skok = lambda op, H, dl: H * max(0.0, math.sin(math.pi * A.okno(t, t_j + op, t_j + op + dl)))  # noqa: E731
+    s_m, s_o, s_k, s_s = skok(0.0, 86, 0.5) + skok(0.62, 40, 0.36), skok(0.06, 150, 0.6), skok(0.09, 96, 0.52), skok(0.12, 52, 0.44) + skok(0.66, 20, 0.3)
+    X_M = A.tor(t, (0.0, 862), (0.4, 876), (T, 876))
+    XS, HS = 1052, 150
+    YS = W.STOPY + 2
+    W.rzecz(st, t, "stolik", KL.stol(300, 150, (196, 150, 98), KL.sh(DREWNO, 0.8), styl="proste", seed=5529)[0] if isinstance(KL.stol(300, 150, (196, 150, 98), KL.sh(DREWNO, 0.8), styl="proste", seed=5529), tuple) else KL.stol(300, 150, (196, 150, 98), KL.sh(DREWNO, 0.8), styl="proste", seed=5529), XS, YS - s_s, HS, W.P_PRZOD + 0.004, rot=2.5 * math.sin(math.pi * A.okno(t, t_j + 0.12, t_j + 0.56)))
+    YB = YS - HS + 6 - s_s
+    XP = 1010
+    wc = t_t - 0.02 <= t < t_t + 0.32
+    sw = t > t_o - 0.03 and (math.sin(t * 16) > -0.4 or t > t_t)
+    W.rzecz(st, t, "pulpit z guzikiem", pulpit_b(sw, wc), XP, YB + 4 - 0.6 * s_s, 96, W.P_PRZOD + 0.006, rot=-3 * math.sin(math.pi * A.okno(t, t_j + 0.12, t_j + 0.56)))
+    BX, BY = XP - 192 / 2 + 76 * 96 / 130, YB + 4 - 96 + 80 * 96 / 130 - 1.6 * s_s
+    if sw:
+        st.put(W.J.glow(), BX, BY, W.P_PRZOD + 0.007, w=230, anchor=(0.5, 0.5), mode="add", alpha=0.62, shadow=None, tint=(1.0, 0.24, 0.16))
+        st.put(W.J.glow(), X_M + 24, 440, W.P_LALKI + 0.012, w=300, anchor=(0.5, 0.5), mode="add", alpha=0.24, shadow=None, tint=(1.0, 0.34, 0.24))
+    # kubek z ołówkami na desce i ołówek na stoliku
+    W.rzecz(st, t, "kubek z ołówkami", kubek_olowkow(), X_DESKA + 30, Y_KR + 2 - s_k, 74, W.P_PRZOD + 0.001, rot=-9 * math.sin(math.pi * A.okno(t, t_j + 0.09, t_j + 0.6)))
+    W.rzecz(st, t, "ołówek", olowek(), 1140, YB - 1 - s_o, 10, W.P_PRZOD + 0.0065, anchor=(0.5, 1.0) if s_o <= 0 else (0.5, 0.5), rot=2 + 360 * A.okno(t, t_j + 0.06, t_j + 0.66))
+    kraz = (BX + 26 * math.cos(t * 7), BY - 40 + 12 * math.sin(t * 7))
+    wdol = A.ruch(A.okno(t, t_t - 0.16, t_t), 0.0, 0.02) * (1 - A.gladko(A.okno(t, t_t + 0.32, t_t + 0.5)))
+    if t < t_t + 0.5:
+        cel = W.mix(kraz if t < t_t - 0.16 else (BX, BY - 40), (BX - 4, BY - 6 + 5 * wc), wdol)
+        przod = W.dosieg((cel[0] - 8, cel[1] - 6))
+    else:
+        przod = A.tor(t, (t_t + 0.5, 60), (t_j - 0.12, 36), (t_j + 0.1, 156), (t_j + 0.5, 140), (T, 150))
+    fl = A.zwrot(t, 0.0, -1.0, 1.0, dl=0.2)
+    szk = K.lalka(st, t, "miyamoto", "miyamoto", X_M, h=318, flip=fl, wejscie=False, przod=przod, tyl=A.tor(t, (0, 16), (t_j - 0.12, 20), (t_j + 0.1, 150), (t_j + 0.5, 120), (T, 140)), lift=s_m, sink=0.12 * A.puls(t, t_j - 0.16, 0.1, 0.02, 0.06), lean=A.tor(t, (0, 6), (t_o, 9), (t_t, 11), (t_t + 0.5, 0), (T, 0)), kiwa=A.tor(t, (0, 12), (t_o + 0.1, 16), (t_t, 18), (t_t + 0.5, 0), (t_j, -10), (T, -8)),
+                  mina=[(0.0, "neutral"), (t_o, "zdziwienie"), (t_t + 0.1, "radosc")], mrugaj=t < t_j)
+    brwi(st, szk)
+    olowek_za_uchem(st, t, szk)
     W.swiatlo(st, w, t, dim=1.0, extra=RANO)

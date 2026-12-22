@@ -397,7 +397,7 @@ def s_d_magazyn(st, w, t, T):
     W.deko(st, "skrzynia Arakawy", W.skrzynia(250, 130, (150, 116, 76), seed=5379), XA - 6, W.STOPY + 2, h=122, p=W.P_LALKI - 0.006, anchor=(0.5, 1.0), napisy=False, tint=ton)
     wed = A.tor(t, (0.0, (560, 470)), (0.7, (820, 420)), (1.4, (930, 470)), (t_n, (690, 400)), (t_n + 0.9, (980, 380)), (t_a - 0.25, (900, 420)), (t_a + 0.1, (XD - 20, 520)), (T, (XD - 16, 530)))
     kat = math.degrees(math.atan2(wed[1] - 486, wed[0] - XA - 90))
-    dlon = (XA + 78, 498 + 0.4 * kat)
+    dlon = (XA + 98, 516 + 0.4 * kat)
     szk = K.lalka(st, t, "arakawa", "arakawa", XA, h=316, flip=1.0, wejscie=False, **W.siedzi_na("arakawa", W.STOPY - 116, h=316), przod=W.dosieg(dlon), tyl=W.dosieg((XA + 34, 560), "tyl") if t < t_b else A.tor(t, (t_b, 20), (t_b + 0.5, 8)), tint=ton,
                   mina=[(0.0, "neutral"), (t_n + 0.3, "zdziwienie"), (t_a, "strach"), (zg + 0.1, "placz")], kiwa=A.tor(t, (0, 0), (0.8, -4), (1.4, 3), (t_n + 0.8, -6), (t_a + 0.2, 0), (zg, 2), (zg + 0.4, 16), (T, 18)), lean=A.tor(t, (0, 3), (t_a, 7), (zg, 5), (zg + 0.5, 10)))
     if szk:
@@ -529,7 +529,7 @@ def s_usa_srubki(st, w, t, T):
     ar = _lezy(st, t, "arakawa", "arakawa", xa, W.STOPY - 40, 1.0, przod=W.dosieg(lambda s: W.mix((s["punkt"](212, 380)[0], s["punkt"](212, 380)[1] + 4 * math.sin(t * 8)), (MID[0] - 16, MID[1]), bierze)), tyl=W.dosieg((xa - 62, W.STOPY - 78), "tyl"), kiwa=A.tor(t, (0, 4), (t_h, 8), (t_y - 0.2, 6), (t_y + 0.2, -6), (T, 2)), lean=A.tor(t, (0, -15), (0.5, -13), (1.3, -8), (t_y + 0.6, -3), (T, 3)), mina=[(0.0, "neutral"), (t_y + 0.1, "zdziwienie"), (t_y + 0.7, "radosc")])
     if ar and t < t_y + 0.45:  # wkrętak w zębach
         mx, my = ar["punkt"](186, 176)
-        W.rzecz(st, t, "wkrętak w zębach", wkretak(), mx - 4, my, 12, ar["p"] + 0.0045, anchor=(0.45, 0.5), rot=6 + 3 * math.sin(t * 7), z=0.1)
+        W.rzecz(st, t, "wkrętak w zębach", wkretak(), mx - 4, my, 12, ar["p"] + 0.0035, anchor=(0.45, 0.5), rot=6 + 3 * math.sin(t * 7), z=0.1)
     yo = None
     if t > t_y - 0.45:
         yo = _lezy(st, t, "yoko", "yoko", XY, W.STOPY - 40, -1.0, przod=W.dosieg(lambda s: W.mix(s["punkt"](200, 384), (MID[0] + 20, MID[1] - 4), podaje)), tyl=W.dosieg((XY + 62, W.STOPY - 78), "tyl"), kiwa=A.tor(t, (t_y - 0.4, 8), (t_y + 0.5, 0), (T, 5)), lean=A.tor(t, (t_y - 0.4, -14), (t_y + 0.4, -4), (T, 3)), mina=[(0.0, "neutral"), (t_y + 0.4, "radosc")])
@@ -662,7 +662,7 @@ def s_usa_mario(st, w, t, T):
     # ekipa: patrzy na ramkę
     u = K.uk(st, t)
     u.rzedy["ekipa"] = 0.772
-    for i, (key, nz, x, fl) in enumerate((("ekipa_1", "ekipa 0", 1010, 1.0), ("ekipa_2", "ekipa 1", 1112, 1.0), ("arakawa", "arakawa", 1212, -1.0), ("chlopak", "ekipa 2", 1310, -1.0))):
+    for i, (key, nz, x, fl) in enumerate((("ekipa_1", "ekipa 0", 1078, -1.0), ("ekipa_2", "ekipa 1", 1172, -1.0), ("arakawa", "arakawa", 1266, -1.0), ("chlopak", "ekipa 2", 1358, -1.0))):
         kiw = 11 * max(0.0, math.sin((t - t_m - 0.05 * i) * 11)) * A.okno(t, t_m + 0.02 * i, t_m + 0.1)
         K.lalka(st, t, nz, key, x, h=304 - 5 * (i % 2), rzad="ekipa", y=y_pod(0.772), flip=fl if t > t_o - 0.4 else fl, wejscie=False, przod=10, tyl=12, kiwa=-8 + kiw + 2 * math.sin(t * 2 + i), lean=1.5 * math.sin(t * 1.6 + i), mina=[(0.0, "neutral"), (t_m + 0.1, "radosc")], tint=CIEPLO)
     # skrzynia z kandydatami
@@ -685,7 +685,7 @@ def s_usa_mario(st, w, t, T):
     DRZ = (XD + 6, 432)
     odk = A.okno(t, 0.75, 0.95)
     GN = (XR, YR + 25)
-    TAB = A.tor(t, (0.75, DRZ), (0.98, (DRZ[0] + 50, 470)), (t_l - 0.25, (X + 66, 470)), (t_l, (566, YB - 46)), (t_l + 0.38, (566, YB - 46)), (t_h - 0.2, (X + 62, 440)), (t_h, (706, YB - 74)), (t_h + 0.4, (706, YB - 74)), (t_o - 0.35, (X + 70, 420)), (t_m - 0.02, GN), (T, GN))
+    TAB = A.tor(t, (0.75, DRZ), (0.98, (DRZ[0] + 50, 566)), (t_l - 0.25, (X + 96, 548)), (t_l, (566, YB - 46)), (t_l + 0.38, (566, YB - 46)), (t_h - 0.2, (X + 96, 532)), (t_h, (706, YB - 74)), (t_h + 0.4, (706, YB - 74)), (t_o - 0.35, (X + 100, 552)), (t_m - 0.24, (978, 452)), (t_m - 0.02, GN), (T, GN))
     fl = A.zwrot(t, 0.92, -1.0, 1.0, dl=0.2)
     trz = t < t_m + 0.35
     kr = 7 * math.sin(t * 13) * (t < 0.8)

@@ -581,7 +581,7 @@ def _szczeka(kolor=(178, 130, 76), guma=(206, 60, 46), seed=63):
     return KL.sklej(74, 40, [(KL.P([(2, 28), (24, 10), (52, 6), (60, 12), (52, 17), (28, 21), (10, 38)]), kolor, dict(edge=1, shade=0.1)), (KL.P([(50, 2), (70, 8), (72, 24), (60, 26), (48, 18)]), guma, dict(edge=1, shade=0.15))], seed)
 
 
-def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno", tint=None, alpha=1.0):
+def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno", tint=None, alpha=1.0, szcz=62.0):
     """Składane ramię z listewek na krzyż (nożyce): od uchwytów w (x, y) do punktu `cel`, chwyt 1 — szczęki otwarte,
     0 — zaciśnięte na piłce. Listewki mają stałą długość, więc im dalej sięga, tym jest niższe, a uchwyty bliżej siebie
     (naprawdę wysuwa się od ściśnięcia rączek). Zwraca {"gora","dol"}: uchwyty dla dłoni, {"czubek"}, {"kat"}."""
@@ -602,9 +602,9 @@ def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno"
     tx, ty = pkt(n * c, 0)
     for s in (-1, 1):
         ax, ay = pkt(n * c - 2, s * min(h / 2, 13))
-        u.put(nazwa, KL.spr(f"szczęka {wariant}", _szczeka(b, guma)), ax, ay, p + 0.0012, "rzecz", w=62, anchor=(6 / 74, 33 / 40), sy=1.0 if s < 0 else -1.0,
+        u.put(nazwa, KL.spr(f"szczęka {wariant}", _szczeka(b, guma)), ax, ay, p + 0.0012, "rzecz", w=szcz, anchor=(6 / 74, 33 / 40), sy=1.0 if s < 0 else -1.0,
               rot=math.degrees(kat) + s * (4 + 24 * chwyt), shadow=(2, 4, 4, 0.3) if alpha >= 1 else None, tint=tint, alpha=alpha)
-    return {"gora": pkt(0, -h / 2), "dol": pkt(0, h / 2), "czubek": pkt(n * c + 36, 0), "kat": math.degrees(kat)}
+    return {"gora": pkt(0, -h / 2), "dol": pkt(0, h / 2), "czubek": pkt(n * c + 36 * szcz / 62, 0), "kat": math.degrees(kat)}
 
 
 @KL.klocek
