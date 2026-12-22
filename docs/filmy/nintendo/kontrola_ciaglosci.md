@@ -4,20 +4,8 @@ Zapis ciągłości: `docs/filmy/nintendo/ujecia/dane.py` → `CIAGLOSC_UJEC`; ko
 
 Błędów: 0.
 
-## 8. art_malarz — skok: kierunek przez cięcie — kabel wyszedł w prawo → słuchawka wlatuje z lewej do pracowni w Kioto
+## 59. d_drzwi — skok: kartka spod schodów → Yokoi ją podnosi; ten sam korytarz i te same kropki oliwy co w prologu, tylko widać twarz
 
-- wejście: słuchawka na kablu, pracownia w porannym świetle
-- wyjście: grafik ze słuchawką, kartki po kostki
-- OK
-
-## 9. d_niesie — skok: kartki z podłogi pracowni są już pod pachą mężczyzny na korytarzu
-
-- wejście: plecy mężczyzny, kartki pod pachą
-- wyjście: ślad kropek na dywanie, drzwi PRESIDENT w głębi
-- OK
-
-## 10. d_pytanie — ciąg
-
-- wejście: ten sam mężczyzna doszedł do drzwi
-- wyjście: dłoń zawieszona przed klamką, tytuł na drzwiach
+- wejście: Yokoi podnosi kartki
+- wyjście: uchylone drzwi, światło na twarzy Yokoia
 - OK

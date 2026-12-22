@@ -133,6 +133,7 @@ def uloz(t, void=None):
         T_src = SCENES[si][1] - SCENES[si][0]
         st = Stage(od + dt, seed=si)
         st.T = T_src
+        st.skrot = klucz  # ujęcie może w zapowiedzi czegoś jeszcze nie zdradzać (pudełko ULTRA HAND)
         uklad_nt.uk(st, od + dt)
         st.void = void
         if FNS[si] is None:

@@ -384,3 +384,84 @@ def plik_kartek(w=130, h=100, n=7, seed=47):
         parts.append((KL.P([(12 + dx, 10 + dy + s), (w - 12 + dx, 10 + dy - s), (w - 12 + dx, h - 10 + dy - s), (12 + dx, h - 10 + dy + s)]),
                       KL.mix((250, 246, 234), (222, 212, 188), r.random()), dict(edge=1, kind="gladki", cien=0.35)))
     return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def obloczek(w=90, h=60, seed=51, kolor=(250, 250, 248)):
+    """Obłoczek pary wycięty z bibuły: kilka zlanych kół z miękką krawędzią (zamiast przezroczystych krążków)."""
+    import random
+    r = random.Random(seed)
+    k = [KL.E(w * (0.24 + 0.52 * i / 4), h * r.uniform(0.44, 0.6), w * r.uniform(0.15, 0.22), h * r.uniform(0.26, 0.38)) for i in range(5)]
+    return KL.sklej(w, h, [(KL.M(*k), kolor, dict(edge=2, kind="gladki", contrast=0.4, shade=0.1))], seed)
+
+
+def para(st, t, x, y, p, n=6, wys=150, szer=26, okres=1.8, h=34, alpha=0.8, seed=1, tint=None):
+    """Para z papierowych obłoczków: wychodzą małe, rosną i rozchodzą się na boki, u góry znikają."""
+    for j in range(n):
+        q = (t / okres + j / n + 0.13 * math.sin(seed + j * 2.3)) % 1.0
+        s = math.sin(j * 1.7 + seed)
+        xx = x + s * szer * (0.3 + 1.1 * q) + 6 * math.sin(q * 7 + j)
+        st.put(KL.spr(f"obłoczek {j % 4}", obloczek(seed=51 + j % 4)), xx, y - wys * q, p + 0.0001 * j, h=h * (0.45 + 0.95 * q), anchor=(0.5, 0.5),
+               rot=14 * s + 20 * q, alpha=alpha * min(1.0, 7 * q) * (1 - q) ** 0.7, shadow=(2, 3, 4, 0.16), z=0.04 + 0.001 * j, tint=tint)
+
+
+# ---------- składane ramię (Ultra Hand): bohater filmu od 1965 do muzeum ----------
+
+RAMIE_BARWY = {"drewno": ((206, 160, 100), (178, 130, 76), (206, 60, 46)), "plastik": ((236, 150, 48), (54, 108, 160), (206, 60, 46))}
+
+
+@KL.klocek
+def _listewka(dl=80, kolor=(206, 160, 100), seed=61):
+    """Jedna listewka ramienia (arkusz (dl + 14) × 16) z trzema nitami: na końcach i w środku."""
+    w = dl + 14
+    im = KL.sklej(w, 16, [(KL.R(1, 2, w - 1, 14), kolor, dict(edge=1, shade=0.1))], seed)
+
+    def rys(d):
+        for x in (7, w / 2, w - 7):
+            d.ellipse([x - 3, 5, x + 3, 11], fill=(92, 84, 80, 255))
+            d.ellipse([x - 1.6, 5.6, x + 0.4, 7.6], fill=(236, 230, 214, 200))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _szczeka(kolor=(178, 130, 76), guma=(206, 60, 46), seed=63):
+    """Górna szczęka chwytaka (arkusz 74 × 40, zawias w (6, 33)): wygięta listewka z gumową przyssawką na końcu."""
+    return KL.sklej(74, 40, [(KL.P([(2, 28), (24, 10), (52, 6), (60, 12), (52, 17), (28, 21), (10, 38)]), kolor, dict(edge=1, shade=0.1)), (KL.P([(50, 2), (70, 8), (72, 24), (60, 26), (48, 18)]), guma, dict(edge=1, shade=0.15))], seed)
+
+
+def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno", tint=None):
+    """Składane ramię z listewek na krzyż (nożyce): od uchwytów w (x, y) do punktu `cel`, chwyt 1 — szczęki otwarte,
+    0 — zaciśnięte na piłce. Listewki mają stałą długość, więc im dalej sięga, tym jest niższe, a uchwyty bliżej siebie
+    (naprawdę wysuwa się od ściśnięcia rączek). Zwraca {"gora","dol"}: uchwyty dla dłoni, {"czubek"}, {"kat"}."""
+    a, b, guma = RAMIE_BARWY[wariant]
+    D = math.hypot(cel[0] - x, cel[1] - y)
+    kat = math.atan2(cel[1] - y, cel[0] - x)
+    c = min(D / n, dl * 0.985)
+    h = math.sqrt(max(dl * dl - c * c, 36.0))
+    ux, uy = math.cos(kat), math.sin(kat)
+    pkt = lambda s, v: (x + ux * s - uy * v, y + uy * s + ux * v)  # noqa: E731
+    u = K.uk(st, t)
+    al = math.degrees(math.atan2(h, c))
+    for i in range(n):
+        for s, kol, dz in ((1, KL.sh(b, 0.94), 0.0), (-1, a, 0.0006)):
+            mx, my = pkt((i + 0.5) * c, 0)
+            u.put(nazwa, KL.spr(f"listewka {wariant} {s}", _listewka(int(dl), kol)), mx, my, p + dz, "rzecz", w=dl + 14, anchor=(0.5, 0.5),
+                  rot=math.degrees(kat) + s * al, shadow=(2, 4, 4, 0.3) if s < 0 else None, tint=tint)
+    tx, ty = pkt(n * c, 0)
+    for s in (-1, 1):
+        ax, ay = pkt(n * c - 2, s * min(h / 2, 13))
+        u.put(nazwa, KL.spr(f"szczęka {wariant}", _szczeka(b, guma)), ax, ay, p + 0.0012, "rzecz", w=62, anchor=(6 / 74, 33 / 40), sy=1.0 if s < 0 else -1.0,
+              rot=math.degrees(kat) + s * (4 + 24 * chwyt), shadow=(2, 4, 4, 0.3), tint=tint)
+    return {"gora": pkt(0, -h / 2), "dol": pkt(0, h / 2), "czubek": pkt(n * c + 36, 0), "kat": math.degrees(kat)}
+
+
+@KL.klocek
+def pilka(r=22, kolor=(214, 52, 44), seed=65):
+    """Gumowa piłka z jasnym paskiem i refleksem."""
+    d_ = 2 * r + 4
+    im = KL.sklej(d_, d_, [(KL.E(d_ / 2, d_ / 2, r, r), kolor, dict(edge=2, shade=0.2))], seed)
+
+    def rys(d):
+        d.arc([d_ * 0.1, -d_ * 0.12, d_ * 0.9, d_ * 0.62], 20, 160, fill=KL.mix(kolor, (255, 250, 236), 0.7) + (230,), width=max(3, r // 5))
+        d.ellipse([d_ * 0.26, d_ * 0.16, d_ * 0.42, d_ * 0.28], fill=(255, 255, 250, 150))
+    return KL.warstwa(im, rys)

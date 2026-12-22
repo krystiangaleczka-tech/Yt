@@ -59,6 +59,14 @@ LALKI.update({
     # epizody prologu
     "przechodzien": dict(wlosy=(120, 84, 52), fryzura="krecone", broda=True, stroj="kurtka", gora=(92, 60, 52), dol=(70, 86, 122),
                          koszula=(214, 180, 90), kapelusz=("robocza", (52, 84, 74)), szer=1.06, ziarno="przech"),
+    # komisja kosztująca ryż (1961): trzy różne kapelusze, trzy różne zarosty
+    "komisja_fedora": dict(skora=AZ, wlosy=(60, 54, 54), stroj="garnitur", gora=(104, 108, 116), dol=(84, 88, 96), krawat=(60, 96, 84),
+                           wasy=True, kapelusz=("fedora", (84, 88, 96), (44, 46, 54)), szer=1.08, ziarno="kom1"),
+    "komisja_melonik": dict(skora=AZ, wlosy=SIWE, siwe=True, stroj="kamizelka", gora=(120, 60, 58), dol=(70, 60, 62), koszula=(236, 230, 214),
+                            krawat=(210, 160, 60), okulary=True, okulary_kolor=(60, 50, 44), kapelusz=("melonik", (52, 48, 52), (120, 60, 58)),
+                            szer=1.14, ziarno="kom2"),
+    "komisja_slomkowy": dict(skora=AZ, wlosy=(44, 38, 38), fryzura="krotkie", stroj="garnitur", gora=(214, 196, 158), dol=(190, 172, 136),
+                             krawat=(64, 92, 136), kapelusz=("slomkowy", (226, 200, 140), (64, 92, 136)), szer=0.92, ziarno="kom3"),
 })
 
 
