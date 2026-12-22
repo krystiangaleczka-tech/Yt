@@ -277,6 +277,9 @@ Reżyser po konspekcie szkicu D: „Widzisz, zapisz w wytycznych, że musisz szu
 | Co zauważył reżyser | Co to zmieniło w filmie | Zasada na przyszłość (gdzie zapisana) |
 |---|---|---|
 | Najciekawsze są pytania „dlaczego 4, 5, 6 przed 1, 2, 3” i „dlaczego powstały 7, 8, 9, skoro Lucas ich nie chciał”. O to drugie, o sprzedaż Disneyowi i o seriale reżyser zapytał sam, bo w szkicach A–C ich nie było | Szkic D ma osobny akt o 7-8-9, Disneyu i serialach | Przed szkicami lista faktów niecodziennych, każdy sprawdzony u źródła (Oryginalność 3; Metoda 1; karta 2) |
+| Limity zasady przeczyły jej bezpiecznikom: „1 fakt na minutę” robi z filmu listę ciekawostek, a „min. 10 kandydatów” zmusza do dokładania zapchajdziur | Szkic D bez wątku seriali; miejsce dostał finał o sprzedaży i konspektach | 3–4 zwroty na cały film, ok. 1 na akt; 5–7 kandydatów przed szkicami (Oryginalność 3) |
+| Ciekawy fakt mówiony samym tekstem to za mało | Każdy zwrot szkicu D ma rekwizyt: naklejka, kartka z kapelusza, trzy koperty, nitka | Trzeci bezpiecznik „Rekwizyt” (Oryginalność 3; kolumna w karcie 2) |
+| Pełny zapis zasady w kilku plikach szybko się rozjedzie | — | Pełny opis tylko w Oryginalności 3; w CLAUDE.md i Metodzie jedna linijka z odsyłaczem |
 
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 

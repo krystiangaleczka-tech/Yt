@@ -95,13 +95,16 @@ kontrast.
     | Co prawie to zabiło? | studio zamroziło projekt |
     | Kto opowiada to inaczej? | Lucas kontra jego producent |
 
-  - **Ile i gdzie** [propozycja]: przed szkicami co najmniej dziesięciu kandydatów w karcie (sekcja 2). Najmocniejszy idzie do
-    haka i tytułu, następne do zwrotów i puenty; mniej więcej jeden na każdą minutę filmu.
+  - **Ile i gdzie** (reżyser 22.12.2026): przed szkicami 5–7 kandydatów w karcie (sekcja 2), bez dokładania słabych dla
+    wyrobienia normy. Do długiego filmu wchodzą 3–4 zwroty na cały film, mniej więcej jeden na akt. Najmocniejszy idzie do
+    haka i tytułu, następne do zwrotów i puenty.
   - **Najpierw źródło, potem zachwyt.** Znana ciekawostka bywa półprawdą. „Lucas nie chciał 7-8-9” zgadza się tylko do czasu:
     potem zmienił zdanie, i ta zmiana jest ciekawsza niż sama plotka. Czego nie da się potwierdzić, wypada albo lektor mówi,
     kto tak twierdzi.
   - **Nie lista ciekawostek.** Fakt wchodzi do filmu, gdy popycha oś i idzie za nim ALE albo DLATEGO (Sekwencja → „Jedna oś”,
     Retencja). Świetny fakt spoza osi czeka na Shortsa.
+  - **Rekwizyt** (reżyser 22.12.2026). Fakt wchodzi do głównego filmu tylko wtedy, gdy da się go pokazać fizycznym
+    przedmiotem albo ruchem w kadrze, a nie samym tekstem. Wzór: numer na okładce to naklejka, którą ktoś zrywa.
 - **Hak, zwroty i puenta na faktach spoza Wikipedii** [rada, bierzemy]. W karcie zaznacz, których faktów z haka, zwrotów
   i puenty nie ma w artykule Wikipedii o temacie — co najmniej jeden w haku i jeden w puencie. To one odróżniają film
   od streszczenia, które każdy dostanie jednym promptem.
