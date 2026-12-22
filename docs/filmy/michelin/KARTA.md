@@ -10,7 +10,8 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2. Szkice ujęć — decyzja reżysera (22.12.2026): „bierzemy Szkic A i robimy z niego wersję finalną pod próg mid-rolli na YouTube
   (~8:15 z pauzami/SFX)”, potwierdzone po poprawkach: „obowiązuje struktura 8:15 (zostajemy przy Szkicu A)”, i ostatecznie: „Zatwierdzam Szkic A
   jako ostateczny z jedną drobną podmianą w ujęciu 63”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej)
+- [ ] 3–4. Pierwsze 3 minuty i plan scenografii: gotowe 22.12.2026, **czekają na zatwierdzenie planu miejsc przez reżysera**.
+  [Pierwsze 3 minuty](PIERWSZE_3_MINUTY.md) · [plan miejsc](PLAN_MIEJSC.md)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
@@ -153,6 +154,10 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | „A service for the end user, not for the industry” | **Inquirer/NYT**, 2026 (Poullennec) | pewne |
 | W wydaniu 2026 (10.03.2026) Le Suquet spadło z dwóch gwiazdek do jednej | **[Radio Totem](https://www.radiototem.net/le-restaurant-bras-perd-une-etoile-au-guide-michelin)**, **[Yahoo](https://fr.news.yahoo.com/s%C3%A9bastien-bras-perd-%C3%A9toile-michelin-190617699.html)**, **[Relais & Châteaux](https://www.relaischateaux.com/fr/restaurant/bras/)**, **[Gilles Pudlowski](https://www.gillespudlowski.com/421381/actualites/michelin-2026-les-suppressions-detoiles)** | pewne, ale **do sprawdzenia tuż przed nagraniem**: wydanie 2027 może to zmienić |
 
+- **Fakty do obrazu:** benzynę ok. 1900 r. kupowało się w blaszankach [u kupca](https://www.caradisiac.com/Le-temps-ou-on-faisait-le-plein-a-l-epicerie-51006.htm)
+  albo [w aptece](https://www.lequotidiendupharmacien.fr/le-mag/histoire-de-la-pharmacie/quand-les-automobilistes-faisaient-leur-plein-la-pharmacie), więc w 14
+  nie ma dystrybutora. Le Suquet działa [od kwietnia do listopada](https://www.tourisme-occitanie.com/fr/fiche/restauration/restaurant-le-suquet-maison-sebastien-bras-laguiole_TFO12119-RES-20101011171540546/),
+  więc styczniowe sceny są bez gości. Znam to z wyszukiwarki.
 - **Sporne daty, których lektor nie podaje:** zniknięcie reklam (1908 albo 1920), pierwsi inspektorzy (lata 20. albo 1933).
 - **Rodzaje źródeł:** wypowiedzi Brasa i Poullenneca, prasa, historia firmy na jej stronie, blog krytyka. Brakuje książki.
 - **Poza Wikipedią:** w haku 500 talerzy dziennie, w payoffie słowa Poullenneca i jego początki przy oponach z „Le Temps” (angielskie hasło przejrzane tylko częściowo).
@@ -214,18 +219,27 @@ Brzmienie zatwierdzone 22.12.2026, wspólne dla trzech szkiców. Czasy policzone
 | 0:30 | So why can't a chef say no to a company that sells tires? | zamyka drzwi na klucz, a gwiazda wsuwa się szparą pod nimi |
 
 - Pierwszy konflikt: 0:05 · pytanie makro: 0:30–0:37 · do 3:00 bez Brasa najwyżej 45 s.
+- Ujęcia 01–32 z akcją na konkretnych słowach, cięciami i dźwiękiem: [PIERWSZE_3_MINUTY.md](PIERWSZE_3_MINUTY.md). Akcja jest w 23 z 32 ujęć,
+  najdłużej bez akcji 20 s, 8 miejsc w pierwszej minucie i 15 w trzech minutach. Kontrola pilnuje, żeby ostatnie zdarzenie wypadało co najmniej
+  0,7 s przed cięciem.
 - Powrót w 0:18 zdradza już tytuł, więc nie jest grany jako niespodzianka. Nowe dla widza są 500 talerzy (0:09) i zamykanie restauracji
   (0:24).
 - Bras dostaje imię dopiero w 0:37.
 
-## 5. Scenografia (wstępnie)
+## 5. Scenografia
+
+Pełny plan: [PLAN_MIEJSC.md](PLAN_MIEJSC.md), 29 miejsc w 71 odsłonach (to samo miejsce w innym świetle, układzie albo porze roku). Plenery to 31 %
+ujęć, a w każdych 2 minutach gra co najmniej 10 różnych miejsc. Skrót najczęstszych scenerii:
 
 | Sceneria | Podejście 1 | Podejście 2 | Podejście 3 |
 |---|---|---|---|
-| Kuchnia Brasa | pełny serwis, hak | cisza po wypisaniu, 2018 | noc przed wydaniem 2019 |
-| Płaskowyż Aubrac | mgła o świcie, list | zachód w ochrze | noc i światła auta, klamra |
-| Droga | kredowy trakt, 1900 | drogowskazy z definicjami gwiazdek | serpentyna pod restaurację |
-| Sala jadalna | wszyscy za kartami dań | jeden gość przy jednym stoliku | pusta sala z oponą w świetle |
+| Kuchnia Brasa | pełny serwis, stal i miedź (01, 75) | styczeń 2019, chłodny błękit, garnki do góry dnem (05, 48) | lato 2018, otwarte okno (45) |
+| Płaskowyż Aubrac | świt we mgle (04) | zachód w ochrze (08) | styczeń 2018, sama biel (44) |
+| Droga | kredowy trakt, 1900 (09, 10, 14, 15) | rozstaje z drogowskazami (29–31, 80) | serpentyna w światłach auta (83) |
+| Sala jadalna | wszyscy za kartami dań (03) | jeden stolik w stożku światła (26) | styczeń, krzesła na stolikach (51) |
+
+Plan robi `python3 docs/filmy/michelin/plan.py`: bierze kwestie i czasy ze szkicu A i nie przepuszcza podobnych barw na cięciu, powtórzonej odsłony
+ani słowa, którego nie ma w kwestii.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
