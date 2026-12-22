@@ -256,43 +256,59 @@ def twarz(szk):
     return (x, y), szk["p"]
 
 
+@KL.klocek
+def arkusz(w, h, parts, seed=0):
+    """Mały arkusz sklejany w miejscu użycia (płomyk, kontrolka, futryna). Samo KL.sklej w środku ujęcia dawało nowy obraz
+    w każdej klatce, a podgląd na żywo — setki kopii tego samego wycinka."""
+    return KL.sklej(w, h, parts, seed)
+
+
 # ---------- rekwizyty-bohaterowie filmu ----------
 
 AUTOMATY = ((52, 66, 104), (86, 96, 108), (110, 48, 56), (40, 92, 98), (122, 88, 52))  # laminat tylnych ścian (bez napisów)
-AUT_W, AUT_H = 200, 420  # arkusz automatu (człowiek 312 px przy lalkach → automat ok. 335 px)
+AUT_W, AUT_H = 240, 420  # arkusz automatu (człowiek 312 px przy lalkach → automat ok. 335 px)
+AUT_TYL = 87  # środek tylnej ściany na arkuszu (na niej wisi kartka FREE); od x = 164 w prawo widać bok
 
 
 @KL.klocek
 def automat_tyl(wariant=0, folia=True, sk=1.0, kabel=True, klapa="zamknieta", seed=31):
-    """Automat do gier widziany od tyłu (arkusz 200 × 420, sk — skala): skrzynia z laminatu, tylna klapa z żaluzją
-    i zamkiem, listwa podświetlenia u góry, zwinięty kabel z wtyczką, kółka; folia — nowy, jeszcze w folii. Bez napisów
-    i bez grafik: gry nie widać (rozpiska, „bez logo i postaci z gier”). klapa: zamknieta | otwarta (widać elektronikę)."""
+    """Automat do gier widziany od tyłu, lekko z boku (arkusz 240 × 420, sk — skala). Po bocznej ścianie poznaje się automat
+    (sama tylna klapa wyglądała jak szafka szatniowa): wysunięty daszek, cofnięta wnęka ekranu, pulpit z czerwoną kulką
+    drążka i przyciskami, ukośne pasy. Tył: klapa z żaluzją i zamkiem, zwinięty kabel z wtyczką, kółka; folia — nowy, jeszcze
+    w folii. Ekranu, napisów i grafik nie widać (rozpiska, „bez logo i postaci z gier”). klapa: zamknieta | otwarta."""
     k = AUTOMATY[wariant % len(AUTOMATY)]
-    q = lambda *v: [x * sk for x in v]  # noqa: E731
-    R = lambda *v: KL.R(*q(*v))  # noqa: E731
+    bx = lambda x: (10 + (x - 12) * 0.875) * sk  # noqa: E731  tylna ściana ścieśniona: 10..164
+    R = lambda x0, y0, x1, y1: KL.R(bx(x0), y0 * sk, bx(x1), y1 * sk)  # noqa: E731
+    E = lambda x, y, rx, ry: KL.E(bx(x), y * sk, rx * sk, ry * sk)  # noqa: E731
+    Pb = lambda pts: KL.P([(bx(x), y * sk) for x, y in pts])  # noqa: E731
     Pw = lambda pts: KL.P([(x * sk, y * sk) for x, y in pts])  # noqa: E731
-    jasny = KL.mix(k, (236, 226, 200), 0.45)
+    jasny, bok = KL.mix(k, (236, 226, 200), 0.45), KL.sh(k, 1.3)
+    pas1, pas2 = ((232, 176, 58), (206, 66, 48)) if wariant % 5 not in (2, 4) else ((236, 226, 200), (232, 176, 58))
+    profil = [(160, 14), (224, 20), (230, 62), (196, 80), (188, 160), (232, 196), (232, 214), (206, 232), (204, 404), (160, 404)]
     parts = [
-        (KL.E(*q(40, 408, 12, 10)), (34, 32, 34)), (KL.E(*q(160, 408, 12, 10)), (34, 32, 34)),
-        (Pw([(16, 62), (184, 62), (188, 404), (12, 404)]), k, dict(edge=2, shade=0.18)),
-        (Pw([(6, 14), (194, 14), (190, 66), (10, 66)]), KL.sh(k, 0.78), dict(edge=2)),
+        (E(40, 408, 12, 10), (34, 32, 34)), (KL.E(196 * sk, 408 * sk, 11 * sk, 10 * sk), (34, 32, 34)),
+        (KL.L([(212 * sk, 184 * sk), (217 * sk, 154 * sk)], 5 * sk), (58, 58, 62)), (KL.E(218 * sk, 148 * sk, 10 * sk, 10 * sk), (214, 48, 40) if wariant % 5 != 3 else (236, 188, 62), dict(edge=1)),  # drążek
+        (KL.E(227 * sk, 190 * sk, 5 * sk, 5 * sk), (240, 200, 70), dict(cien=0.2)), (KL.E(200 * sk, 168 * sk, 5 * sk, 5 * sk), (240, 236, 220), dict(cien=0.2)),  # przyciski
+        (Pw(profil), bok, dict(edge=2, shade=0.16)),
+        (Pw([(164, 262), (205, 236), (205, 262), (164, 290)]), pas1, dict(kind="gladki", cien=0.15)), (Pw([(164, 298), (205, 270), (204, 296), (164, 326)]), pas2, dict(kind="gladki", cien=0.15)),
+        (Pw([(222, 24), (228, 58), (222, 60), (214, 23)]), (248, 236, 196), dict(kind="gladki", cien=0.1)),  # krawędź podświetlanego daszka
+        (Pb([(16, 62), (184, 62), (188, 404), (12, 404)]), k, dict(edge=2, shade=0.18)),
+        (Pb([(6, 14), (188, 14), (188, 66), (10, 66)]), KL.sh(k, 0.78), dict(edge=2)),
         (R(20, 26, 180, 40), KL.sh(k, 0.5), dict(cien=0.2)),
         (R(12, 66, 20, 402), jasny, dict(kind="gladki")), (R(180, 66, 188, 402), jasny, dict(kind="gladki")),
         (R(34, 92, 166, 330), KL.sh(k, 0.62) if klapa == "otwarta" else KL.sh(k, 1.16), dict(edge=1, shade=0.1)),
     ]
     if klapa == "otwarta":  # wnętrze: płytka, kineskop od tyłu, wiązka kabli
-        parts += [(KL.P([(x * sk, y * sk) for x, y in ((62, 112), (138, 112), (154, 176), (46, 176))]), (62, 66, 74), dict(edge=1)),
-                  (R(84, 98, 116, 116), (44, 46, 52)), (R(48, 206, 152, 292), (48, 110, 74), dict(edge=1))]
+        parts += [(Pb([(62, 112), (138, 112), (154, 176), (46, 176)]), (62, 66, 74), dict(edge=1)), (R(84, 98, 116, 116), (44, 46, 52)), (R(48, 206, 152, 292), (48, 110, 74), dict(edge=1))]
         for i, (x, y) in enumerate(((58, 216), (86, 216), (116, 214), (60, 250), (96, 252), (126, 256))):
             parts.append((R(x, y, x + 20, y + 24), ((34, 36, 40), (176, 150, 70), (50, 54, 60))[i % 3]))
     else:
         for y in range(108, 172, 12):
             parts.append((R(54, y, 146, y + 6), KL.sh(k, 0.42), dict(cien=0.15)))
-        parts += [(KL.E(*q(150, 214, 6, 6)), (206, 184, 110), dict(edge=1)), (R(60, 196, 118, 226), (222, 216, 198), dict(kind="gladki", contrast=0.4))]
+        parts += [(E(150, 214, 6, 6), (206, 184, 110), dict(edge=1)), (R(60, 196, 118, 226), (222, 216, 198), dict(kind="gladki", contrast=0.4))]
     if kabel:
-        parts += [(KL.E(*q(98, 288, 24, 22)), (26, 26, 28), dict(cien=0.3)), (KL.E(*q(98, 288, 15, 13)), KL.sh(k, 1.05), dict(cien=0)),
-                  (KL.L([(x * sk, y * sk) for x, y in ((116, 296), (134, 320), (128, 352))], 5 * sk), (26, 26, 28)),
-                  (R(120, 350, 138, 370), (232, 226, 210), dict(edge=1))]
+        parts += [(E(98, 288, 22, 22), (26, 26, 28), dict(cien=0.3)), (E(98, 288, 14, 13), KL.sh(k, 1.05), dict(cien=0)),
+                  (KL.L([(bx(x), y * sk) for x, y in ((116, 296), (134, 320), (128, 352))], 5 * sk), (26, 26, 28)), (R(120, 350, 138, 370), (232, 226, 210), dict(edge=1))]
     im = KL.sklej(AUT_W * sk, AUT_H * sk, parts, seed + wariant * 3)
     if not folia:
         return im
@@ -305,9 +321,9 @@ def automat_tyl(wariant=0, folia=True, sk=1.0, kabel=True, klapa="zamknieta", se
             dl, ob = r.uniform(30, 90), r.uniform(-16, 16)
             d.polygon([(x * sk, y * sk), ((x + 5) * sk, (y + 2) * sk), ((x + ob + 3) * sk, (y + dl) * sk), ((x + ob) * sk, (y + dl) * sk)],
                       fill=(226, 238, 246, r.randint(50, 105)))
-        d.rectangle([12 * sk, 16 * sk, 188 * sk, 402 * sk], fill=(200, 220, 234, 26))
+        d.rectangle([10 * sk, 16 * sk, 204 * sk, 402 * sk], fill=(200, 220, 234, 26))
         for y in (74, 246, 384):
-            d.line([(12 * sk, y * sk), (188 * sk, (y + 5) * sk)], fill=(232, 240, 246, 90), width=max(1, int(3 * sk)))
+            d.line([(10 * sk, y * sk), (204 * sk, (y + 5) * sk)], fill=(232, 240, 246, 90), width=max(1, int(3 * sk)))
     return KL.warstwa(im, rys)
 
 

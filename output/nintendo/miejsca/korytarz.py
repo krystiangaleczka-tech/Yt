@@ -152,7 +152,7 @@ def scena(st, w, t, ile, z_drzwi, ton=(1.0, 1.0, 1.0), kinkiety=1.0, koniec=None
     (wielokrotność KROK, inaczej za ostatnią kulisą zostaje czarna szpara). koniec — inny
     arkusz ściany końcowej (schody); skala — drzwi PRESIDENT jako osobny wycinek o zmiennej wielkości (1 — zwykłe):
     za duże chowają się pod sufitem najbliższej kulisy."""
-    st.put(KL.spr("ciemność korytarza", KL.sklej(200, 120, [(KL.R(0, 0, 200, 120), (30, 18, 14), dict(cien=0))], 5630), rim=0, crop=False, pad=0), 640, 360, 0.02,
+    st.put(KL.spr("ciemność korytarza", W.arkusz(200, 120, [(KL.R(0, 0, 200, 120), (30, 18, 14), dict(cien=0))], 5630), rim=0, crop=False, pad=0), 640, 360, 0.02,
            w=2600, anchor=(0.5, 0.5), shadow=None, blur=0)
     st.put(KL.spr("podłoga korytarza", podloga_zbiezna(), rim=0, crop=False, pad=0), VX, VY, 0.03, w=1700, anchor=(0.5, 0.0), shadow=None, blur=0, tint=ton)
     zd = z_drzwi - ile
@@ -213,7 +213,7 @@ def oliwiarka_w_kieszeni(st, t, szk, s, kolys):
     """Oliwiarka wystaje z tylnej kieszeni; zwraca (x, y) kieszeni."""
     kx, ky = szk["punkt"](118, 470)
     W.rzecz(st, t, "oliwiarka w kieszeni", W.oliwiarka(), kx, ky, 56 * s, szk["p"], anchor=(0.45, 0.72), rot=-14 + szk["rot"] + 3 * kolys, z=0.03)
-    W.rzecz(st, t, "tylna kieszeń", KL.sklej(60, 56, [(KL.P([(4, 4), (56, 4), (52, 50), (30, 55), (8, 50)]), (92, 68, 46), dict(edge=2))], 5643), kx, ky, 24 * s, szk["p"], anchor=(0.5, 0.12), rot=szk["rot"], z=0.04)
+    W.rzecz(st, t, "tylna kieszeń", W.arkusz(60, 56, [(KL.P([(4, 4), (56, 4), (52, 50), (30, 55), (8, 50)]), (92, 68, 46), dict(edge=2))], 5643), kx, ky, 24 * s, szk["p"], anchor=(0.5, 0.12), rot=szk["rot"], z=0.04)
     return kx, ky
 
 
@@ -333,13 +333,13 @@ def scena_drzwi(st, w, t, szpara=0.0, framuga=0.0, uchyl=0.0):
     """Zbliżenie drzwi prezesa: ściana, futryna, dwa skrzydła i światło zza nich. szpara — jasność kreski między
     skrzydłami (0..1), framuga — jasność szpary wzdłuż futryny, uchyl — o ile px rozchylone są skrzydła."""
     p = W.P_SC
-    st.put(KL.spr("światło gabinetu", KL.sklej(200, 160, [(KL.R(0, 0, 200, 160), (255, 226, 160), dict(kind="gladki", cien=0))], 5659), rim=0, crop=False, pad=0), SPOINA_X, 440, p - 0.06,
+    st.put(KL.spr("światło gabinetu", W.arkusz(200, 160, [(KL.R(0, 0, 200, 160), (255, 226, 160), dict(kind="gladki", cien=0))], 5659), rim=0, crop=False, pad=0), SPOINA_X, 440, p - 0.06,
            w=900, anchor=(0.5, 0.5), shadow=None, tint=(1.1, 1.05, 0.95), alpha=0.25 + 0.75 * max(szpara, framuga))
     img = KL.wytnij(_sciana_blisko(), [(950 - DRZ_POL, 100 + DRZ_G, 950 + DRZ_POL, 900)])
     st.put(KL.spr("ściana przy drzwiach", img, rim=0, crop=False, pad=0), SPOINA_X - 950, -100, p, w=1900, anchor=(0.0, 0.0), shadow=None, tint=(0.86, 0.84, 0.84))
     L = DRZ_POL
     for x0, y0, x1, y1 in ((-L - 44, DRZ_G - 44, -L, 800), (L, DRZ_G - 44, L + 44, 800), (-L - 44, DRZ_G - 44, L + 44, DRZ_G)):  # futryna
-        st.put(KL.spr("futryna", KL.sklej(int(x1 - x0), int(y1 - y0), [(KL.R(0, 0, x1 - x0, y1 - y0), KL.sh(ORZECH, 1.35), dict(edge=2, shade=0.1))], 5661), rim=1, crop=False, pad=0), SPOINA_X + x0, y0,
+        st.put(KL.spr("futryna", W.arkusz(int(x1 - x0), int(y1 - y0), [(KL.R(0, 0, x1 - x0, y1 - y0), KL.sh(ORZECH, 1.35), dict(edge=2, shade=0.1))], 5661), rim=1, crop=False, pad=0), SPOINA_X + x0, y0,
                p + 0.004, w=x1 - x0, anchor=(0.0, 0.0), shadow=(3, 4, 6, 0.4))
     fr = 1.2 + 4.2 * framuga  # skrzydła są o włos mniejsze od otworu: przez tę szparę przechodzi światło
     sr = 0.8 + 2.2 * szpara + uchyl

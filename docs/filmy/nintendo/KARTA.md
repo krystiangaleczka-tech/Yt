@@ -8,13 +8,14 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera: „Odpal docos i robimy film o Nintendo” (21.12.2026)
 - [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
-- [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”); lektor nadal
-  wstrzymany („Nie puszczaj tego jeszcze do lektora”)
+- [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”)
 - [x] 3–4. Pierwsze 3 minuty i plan miejsc: **zatwierdzone przez reżysera 21.12.2026** po pięciu korektach ([ROZPISKA.md](ROZPISKA.md),
   [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
 - [ ] 5. Rozpiska i księga świata **zatwierdzone 21.12.2026** („Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do
-  lektora/rysowania”); trwa rysunek
-- [ ] 6. Lektor i dźwięk
+  lektora/rysowania”); trwa rysunek: **zapowiedź i prolog gotowe do oceny stylu 22.12.2026** (13 z 85 ujęć, w tym 4 skróty zapowiedzi;
+  6 z 26 teł), reszta czeka na zdanie reżysera
+- [ ] 6. Lektor i dźwięk — zestaw nagrania gotowy (`output/nintendo/pc/1_nagraj_lektora.bat`, na komputerze reżysera, jeszcze niesprawdzony
+  na Windows); do czasu nagrania ujęcia chodzą na czasach szacowanych ze słów
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
 - [ ] 9. Prognoza w ciemno
@@ -194,7 +195,23 @@ Korekty reżysera z 21.12.2026, wszystkie wprowadzone:
   z 1965 r. i pracownia konstruktora. Połączone: salon w Kioto z salonem w Seattle, dwa detale stołów z ich pokojami;
 - `reka_dzieci` to ciasny kadr z kołdrą i fotelem, bez ścian.
 
-Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`). Nic nie jest narysowane ani nagrane.
+Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`).
+
+### Stan rysunku (22.12.2026)
+
+| Tło (`output/nintendo/miejsca/`) | Narysowane ujęcia |
+|---|---|
+| `magazyn.py` | zap_3, b_magazyn, usa_telefon |
+| `ulica_usa.py` | b_rodzina |
+| `pracownia81.py` | art_malarz |
+| `korytarz.py` | d_niesie, d_pytanie, d_drzwi (skrót: zap_5) |
+| `ryz.py` | plan_ryz (skrót: zap_1) |
+| `warsztat.py` | reka_nazwa (skrót: zap_2) |
+
+- Automaty stoją tyłem, ale widać ich bok: daszek, wnękę i pulpit z drążkiem. Z samą tylną klapą wyglądały jak szafki szatniowe,
+  a lektor mówi w tej chwili o automatach do gier.
+- W zapowiedzi pudełko ULTRA HAND jeszcze nie zjeżdża, żeby nie zdradzić nazwy przed ujęciem reka_nazwa.
+- `kontrola_scenografii.py` liczy cały film, więc zaliczy się dopiero po narysowaniu reszty miejsc. Nic nie jest jeszcze nagrane.
 
 ## 9. Prognoza w ciemno
 

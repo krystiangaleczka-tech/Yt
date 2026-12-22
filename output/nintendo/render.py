@@ -103,12 +103,17 @@ def opis_na_osi(klucz, opis):
     return opis
 
 
+_BRAK = {}
+
+
 def nienarysowane(st, idx):
     """Plansza zamiast ujęcia, którego jeszcze nie narysowano: papierowa kartka z numerem i nazwą (tylko robocza)."""
-    import klocki as KL
-    im = KL.sklej(900, 200, [(KL.R(4, 4, 896, 196), (232, 224, 204), dict(edge=2))], 77)
-    KL.warstwa(im, lambda d: KL.napis(d, (450, 100), f"{ODN[idx]} {KOL[idx]} — jeszcze bez rysunku", 34, (70, 60, 54)))
-    st.put(papier.Sprite(im, f"brak-{KOL[idx]}", rim=0, clean=False), 640, 360, 0.8, w=900, anchor=(0.5, 0.5))
+    if idx not in _BRAK:  # jedna plansza na ujęcie, nie nowa w każdej klatce
+        import klocki as KL
+        im = KL.sklej(900, 200, [(KL.R(4, 4, 896, 196), (232, 224, 204), dict(edge=2))], 77)
+        KL.warstwa(im, lambda d: KL.napis(d, (450, 100), f"{ODN[idx]} {KOL[idx]} — jeszcze bez rysunku", 34, (70, 60, 54)))
+        _BRAK[idx] = papier.Sprite(im, f"brak-{KOL[idx]}", rim=0, clean=False)
+    st.put(_BRAK[idx], 640, 360, 0.8, w=900, anchor=(0.5, 0.5))
 
 
 def uloz(t, void=None):

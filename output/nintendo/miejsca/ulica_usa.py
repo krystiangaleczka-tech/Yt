@@ -193,7 +193,8 @@ def automat_free(st, t, nazwa, x, y, rot=0.0, wariant=1, fala=0.0, ton=(1.0, 0.9
     h = 336
     W.rzecz(st, t, nazwa, W.automat_tyl(wariant, False, sk=1.5), x, y, h, W.P_LALKI - 0.004, rot=rot, tint=ton)
     a = math.radians(rot)
-    kx, ky = x + math.sin(a) * 236 * 1.0, y - math.cos(a) * 236
+    dx = (W.AUT_TYL - W.AUT_W / 2) * h / W.AUT_H  # kartka wisi na tylnej ścianie, nie na boku
+    kx, ky = x + math.sin(a) * 236 + math.cos(a) * dx, y - math.cos(a) * 236 + math.sin(a) * dx
     n = f"FREE ({nazwa})"
     W.rzecz(st, t, n, W.kartka(130, 92, "FREE"), kx, ky, 72, W.P_LALKI - 0.003, anchor=(0.5, 0.06), rot=rot + fala, tint=ton)
     K.uk(st, t).napis(n, (0.12, 0.25, 0.88, 0.9), "FREE", oprocz=("arakawa", "przechodzien"))
@@ -220,8 +221,8 @@ def s_b_rodzina(st, w, t, T):
     for s in (0, 1):
         st.put(KL.spr(f"płyta {s}", plyta(s)), xs - 186 if s == 0 else xs + 186, Y_STOP - 6, p - 0.012, w=190, anchor=(0.0, 0.2) if s == 0 else (1.0, 0.2),
                rot=(7.5 if s == 0 else -7.5) * ugie, shadow=None, tint=(0.86, 0.82, 0.92))
-    x1 = A.tor(t, (-0.9, 830), (0.95, 656))
-    x2 = A.tor(t, (t_t - 0.5, -190), (t_t + 0.95, 478), przestrzal=0.02)
+    x1 = A.tor(t, (-0.9, 830), (0.95, 668))
+    x2 = A.tor(t, (t_t - 0.5, -190), (t_t + 0.95, 464), przestrzal=0.02)
     drz = 1.2 * math.sin(t * 38) * (1 - A.okno(t, 0.8, 1.0))
     osiad = 20 * ugie
     automat_free(st, t, "automat", x1, Y_STOP + osiad, -5.0 * ugie + drz * 0.4, fala=9 * math.sin(t * 6.5) * math.exp(-0.5 * t))
@@ -230,22 +231,22 @@ def s_b_rodzina(st, w, t, T):
         automat_free(st, t, "drugi automat", x2, Y_STOP + osiad, 5.0 * ugie + d2 * 0.4, fala=9 * math.sin(t * 7) * math.exp(-0.9 * max(0, t - t_t - 0.6)))
     ton = (1.0, 0.94, 0.9)
     # Arakawa pcha z prawej, odskakuje, gdy płyta pęka, potem patrzy w górę na szyld
-    xa = A.tor(t, (-0.9, 830 + 152), (0.95, 656 + 152), (1.3, 656 + 136), (t_s, 656 + 136), (t_s + 0.3, 656 + 168))
-    bok = lambda szk: (x1 + 66, szk["bark_przod"][1] + 14)  # noqa: E731
-    bok2 = lambda szk: (x1 + 70, szk["bark_tyl"][1] + 44)  # noqa: E731
+    xa = A.tor(t, (-0.9, 830 + 152), (0.95, 668 + 152), (1.3, 668 + 142), (t_s, 668 + 142), (t_s + 0.3, 668 + 168))
+    bok = lambda szk: (x1 + 72, szk["bark_przod"][1] + 18)  # noqa: E731
+    bok2 = lambda szk: (x1 + 84, szk["bark_tyl"][1] + 46)  # noqa: E731
     pcha = t < 1.15
     K.lalka(st, t, "arakawa", "arakawa", xa, y=Y_STOP, h=304, flip=-1.0, hop=6 if t < 0.95 else 0,
             lean=A.tor(t, (0.0, -9), (0.85, -7), (1.1, 1), (t_s, 0), (t_s + 0.2, 8), (t_s + 0.6, 2), (t_a, 2), (t_a + 0.4, 6)),
             przod=bok if pcha else A.siega((x1 + 66, 470), t, -2, -1.5, 1.15, 1.45, kat0=14), tyl=bok2 if pcha else A.tor(t, (t_s, 16), (t_s + 0.2, 70), (t_s + 0.8, 30), (t_a + 0.3, 30), (t_a + 0.6, 96)),
             mina=[(0.0, "neutral"), (t_t + 0.5, "zdziwienie"), (t_s, "strach")], kiwa=A.tor(t, (t_a, 0), (t_a + 0.35, 16)), tint=ton)
     if t > t_t - 0.5:
-        xp = x2 - 158 - 18 * A.gladko(A.okno(t, t_s, t_s + 0.3))
+        xp = x2 - 172 - 18 * A.gladko(A.okno(t, t_s, t_s + 0.3))
         pch2 = t < t_t + 1.0
         otrz = 60 + 26 * math.sin(t * 17)  # otrzepuje dłonie: robota zrobiona
         K.lalka(st, t, "przechodzien", "przechodzien", xp, y=Y_STOP, h=322, flip=1.0, hop=7 if t < t_t + 0.95 else 0,
                 lean=A.tor(t, (t_t, 9), (t_t + 0.95, 6), (t_t + 1.2, -2), (t_s, 0), (t_s + 0.2, -8), (t_s + 0.7, -2)),
-                przod=(lambda szk: (x2 - 66, szk["bark_przod"][1] + 10)) if pch2 else (otrz if t < t_s else A.tor(t, (t_s, 60), (t_s + 0.25, 88), (t_s + 0.8, 20))),
-                tyl=(lambda szk: (x2 - 70, szk["bark_tyl"][1] + 44)) if pch2 else (otrz + 8 * math.sin(t * 17 + 2) if t < t_s else A.tor(t, (t_s, 60), (t_s + 0.25, 80), (t_s + 0.8, 14))),
+                przod=(lambda szk: (x2 - 82, szk["bark_przod"][1] + 10)) if pch2 else (otrz if t < t_s else A.tor(t, (t_s, 60), (t_s + 0.25, 88), (t_s + 0.8, 20))),
+                tyl=(lambda szk: (x2 - 84, szk["bark_tyl"][1] + 44)) if pch2 else (otrz + 8 * math.sin(t * 17 + 2) if t < t_s else A.tor(t, (t_s, 60), (t_s + 0.25, 80), (t_s + 0.8, 14))),
                 mina=[(0.0, "radosc"), (t_s, "zdziwienie")], tint=ton)
     if ugie > 0:
         W.SW.dym(st, t, xs, Y_STOP + 10, p=p + 0.006, skala=0.5, seed=541, ile=3) if t < t_s + 0.7 else None

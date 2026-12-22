@@ -78,6 +78,7 @@ def wgraj_plan(pid, slowa=""):
         s.update(title=f"{r['scena']} · {r['ref']} · {r['tytul']}", narration=kwestia(r["snd"]), description=r["opis"], director_notes="\n".join([auto] + jego)[:3000],
                  start=start, duration=klatki, search_query=r["tytul"], fact_ids=fakty_ujecia(r["klucz"]),
                  legacy={**(s.get("legacy") or {}), "klucz": r["klucz"], "flow_act_id": f"act_{max(1, r['akt']):02d}", "flow_section_id": f"seq_d{r['akt']:02d}",
+                         "teatr": {"film": "nintendo", "jezyk": "en", "odn": r["ref"]},  # obraz na żywo z kodu
                          "flow_outline_id": r["oid"], "flow_director_shot_id": r["sid"], "flow_director_beat_id": r["bid"], "flow_director_kind": plan.TYPE[r["kadr"]]})
         sceny.append(s)
         start += klatki

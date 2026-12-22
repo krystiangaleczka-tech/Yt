@@ -38,8 +38,10 @@ def _mix3(a, b, k):
 
 
 @KL.klocek
-def rzad(i, folia=True, w=2200, seed=5301):
-    """Rząd automatów tyłem (arkusz w × wysokość): kopie pięciu wariantów z drobnymi różnicami i alejką po środku."""
+def rzad(i, folia=True, w=2200, seed=5327):
+    """Rząd automatów tyłem (arkusz w × wysokość): kopie pięciu wariantów z drobnymi różnicami i alejką po środku.
+    Z obu stron alejki widać bok od jej strony (perspektywa), więc prawa połowa jest lustrzana. Arkusz jest pamiętany pod
+    kodem tej funkcji: po zmianie W.automat_tyl trzeba podnieść `seed`, inaczej zostają stare automaty."""
     p = RZEDY[i]
     sk = 1.5 if i == 0 else 1.25
     h = int(413 * p * sk)
@@ -47,13 +49,14 @@ def rzad(i, folia=True, w=2200, seed=5301):
     im = Image.new("RGBA", (int(w * sk), h + 8), (0, 0, 0, 0))
     r = random.Random(seed + i)
     kopie = [W.automat_tyl(v, folia).resize((b, h), Image.LANCZOS) for v in range(5)]
+    lustro = [k.transpose(Image.FLIP_LEFT_RIGHT) for k in kopie]
     srodek = (w / 2 + ALEJKA * p) * sk
     pol = ALEJKA_SZ * p * sk / 2
     x = srodek + pol
     ost = -1
     while x < im.size[0]:
         v = r.choice([n for n in range(5) if n != ost])
-        im.alpha_composite(kopie[v], (int(x), 8 - r.randint(0, 6)))
+        im.alpha_composite(lustro[v], (int(x), 8 - r.randint(0, 6)))
         ost, x = v, x + b * r.uniform(1.03, 1.1)
     x = srodek - pol - b
     while x > -b:
@@ -181,7 +184,7 @@ def koniec_raczki(kat):
 def scena(st, w, t, sw=(0.0,) * 7, przod_sw=0.0, dzw=-24.0, rzedy=True, folia=True, wob=0.0, slup_=True, rampa=True):
     """Magazyn: tylna ściana, rzędy automatów z lampami (sw — światło nad rzędem 0..1, od najbliższego), betonowa podłoga,
     słup z dźwignią (dzw — kąt rączki). przod_sw — światło na podłodze przy lalkach; wob — kołysanie rzędów na nitkach."""
-    st.put(KL.spr("ciemność hali", KL.sklej(200, 120, [(KL.R(0, 0, 200, 120), (22, 28, 44), dict(kind="gladki", contrast=0.2, cien=0))], 5350), rim=0,
+    st.put(KL.spr("ciemność hali", W.arkusz(200, 120, [(KL.R(0, 0, 200, 120), (22, 28, 44), dict(kind="gladki", contrast=0.2, cien=0))], 5350), rim=0,
                   crop=False, pad=0), 640, 340, 0.10, w=2600, anchor=(0.5, 0.5), shadow=None)
     gl = max(sw[-1], 0.0)
     st.put(KL.spr("tył hali", tyl_hali(), rim=0, crop=False, pad=0), 640, y_pod(P_TYL) + 2, P_TYL, w=1700, anchor=(0.5, 1.0), shadow=None,
@@ -263,7 +266,7 @@ def s_b_magazyn(st, w, t, T):
     ton = _ton_lalki(przod)
     u = K.uk(st, t)
     # ostatni automat: tuż za słupem, przy nosie Arakawy
-    W.rzecz(st, t, "automat przy słupie", W.automat_tyl(1, True, sk=1.5), 548, 714, 338, W.P_LALKI - 0.02, tint=ton)
+    W.rzecz(st, t, "automat przy słupie", W.automat_tyl(1, True, sk=1.5), 562, 714, 338, W.P_LALKI - 0.02, tint=ton)
     puszcza = t_d - 0.12
     cel = koniec_raczki(kat)
     reka = (lambda szk: cel) if t < puszcza else A.siega(koniec_raczki(-156), t - puszcza, -1.0, -0.5, 0.0, 0.3)

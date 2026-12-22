@@ -158,18 +158,18 @@ def scena(st, w, t, ogien=1.0, kontrolki=1.0):
     W.sciana(st, _sciana())
     W.podloga(st, KL.podloga(2400, 170, "szachownica", (212, 218, 216), (150, 172, 176), seed=5721))
     W.deko(st, "rury i okap", rury(), 326, 60, w=560, napisy=False)
-    W.deko(st, "tablica kontrolek", KL.sklej(170, 62, [(KL.R(0, 0, 170, 62), KL.sh(STAL, 0.86), dict(edge=2, shade=0.1)), (KL.R(8, 8, 162, 54), (222, 226, 222), dict(edge=1))], 5729), 690, 206, h=62, napisy=False)
+    W.deko(st, "tablica kontrolek", W.arkusz(170, 62, [(KL.R(0, 0, 170, 62), KL.sh(STAL, 0.86), dict(edge=2, shade=0.1)), (KL.R(8, 8, 162, 54), (222, 226, 222), dict(edge=1))], 5729), 690, 206, h=62, napisy=False)
     for i in range(3):
         a = kontrolki * (0.45 + 0.55 * (math.sin(t * 9 + i * 2.1) > 0))
         st.put(W.J.glow(), 648 + 42 * i, 237, W.P_DEKO + 0.004, w=52, anchor=(0.5, 0.5), mode="add", alpha=0.7 * a, shadow=None, tint=(1.0, 0.25, 0.2))
-        st.put(KL.spr("kontrolka", KL.sklej(24, 24, [(KL.E(12, 12, 10, 10), (226, 60, 48), dict(edge=1))], 5723)), 648 + 42 * i, 237, W.P_DEKO + 0.003, h=20, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.4))
+        st.put(KL.spr("kontrolka", W.arkusz(24, 24, [(KL.E(12, 12, 10, 10), (226, 60, 48), dict(edge=1))], 5723)), 648 + 42 * i, 237, W.P_DEKO + 0.003, h=20, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.4))
     W.mebel(st, t, "palnik", "palnik_ryz", kuchnia(), X_KUCHNIA, H_KUCHNIA)
     # płomienie pod garnkiem
     if ogien > 0:
         for i in range(7):
             x = X_GARNEK - 72 + 24 * i
             hh = (20 + 7 * math.sin(t * 17 + i * 1.9) + 4 * math.sin(t * 29 + i)) * ogien
-            st.put(KL.spr("płomyk", KL.sklej(26, 40, [(KL.P([(13, 0), (24, 24), (18, 39), (8, 39), (2, 24)]), (70, 130, 226), dict(edge=1, cien=0)), (KL.P([(13, 14), (19, 28), (13, 38), (7, 28)]), (250, 214, 110), dict(cien=0))], 5725)),
+            st.put(KL.spr("płomyk", W.arkusz(26, 40, [(KL.P([(13, 0), (24, 24), (18, 39), (8, 39), (2, 24)]), (70, 130, 226), dict(edge=1, cien=0)), (KL.P([(13, 14), (19, 28), (13, 38), (7, 28)]), (250, 214, 110), dict(cien=0))], 5725)),
                    x, W.STOPY - H_KUCHNIA + 4, W.P_PRZOD + 0.001, h=max(6, hh), anchor=(0.5, 1.0), shadow=None)
         st.put(W.J.glow(), X_GARNEK, W.STOPY - H_KUCHNIA - 8, W.P_PRZOD + 0.0012, w=300, sy=0.3, anchor=(0.5, 0.5), mode="add", alpha=0.4 * ogien, shadow=None, tint=(0.55, 0.75, 1.0))
     W.rampa(st)
