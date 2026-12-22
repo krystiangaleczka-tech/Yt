@@ -384,3 +384,87 @@ def s_szkice_krew(st, w, t, T):
     rampa(st)
     odslona(st, t, 2)
     swiatlo(st, w, t, barwa=(1.06, 0.99, 0.90), dim=0.98)
+
+
+# ---------- wariant C: noc, deszcz, porządne biurko (lucas_sam) ----------
+
+@KL.klocek
+def _biurko_c(w=620, h=210, seed=751):
+    """Porządne biurko z ciemnego drewna: blat, dwie szuflady, toczone nogi."""
+    k = (108, 74, 51)
+    return KL.sklej(w, h, [(KL.R(20, 26, w - 20, 82), KL.sh(k, 0.86), GL2), (KL.R(34, 78, 58, h - 3), KL.sh(k, 0.92), GL2), (KL.R(w - 58, 78, w - 34, h - 3), KL.sh(k, 0.92), GL2)] + [(KL.R(x, 38, x + 180, 72), KL.sh(k, 1.08), GL2) for x in (w / 2 - 200, w / 2 + 20)]
+                    + [(KL.E(x, 55, 6, 6), (226, 184, 90), GL) for x in (w / 2 - 110, w / 2 + 110)] + [(KL.R(3, 3, w - 3, 32), KL.sh(k, 1.22), dict(edge=2))], seed)
+
+
+@KL.klocek
+def _kartka_c(w=236, h=84, seed=753):
+    """Czysta kartka na blacie, w skrócie."""
+    return KL.sklej(w, h, [(KL.P([(26, 3), (w - 16, 3), (w - 3, h - 3), (3, h - 3)]), (250, 245, 228), dict(kind="gladki", edge=2, contrast=0.4))], seed)
+
+
+@KL.klocek
+def _lampka_c(w=130, h=200, seed=755):
+    """Lampka biurkowa z żółtym kloszem."""
+    return KL.sklej(w, h, [(KL.E(w / 2, h - 12, 40, 10), (70, 58, 52), GL2), (KL.R(w / 2 - 4, 70, w / 2 + 4, h - 14), (150, 116, 62), GL), (KL.P([(38, 6), (w - 38, 6), (w - 4, 82), (4, 82)]), (240, 192, 92), dict(edge=2, shade=-0.1))], seed)
+
+
+def cz_lucas_sam():
+    return dict(odsuwa=0.0, siada=0.62, patrzy=sl("lucas_sam", "write"), pisze=sl("lucas_sam", "hand") + 0.02)
+
+
+def _pismo_c(q):
+    """Droga ołówka przez pierwsze słowo: pętelki pisma (ułamek 0–1)."""
+    return 92 * q + 5 * math.sin(q * 34), 9 * math.cos(q * 34) - 9 - 16 * math.exp(-((q - 0.16) / 0.06) ** 2) - 13 * math.exp(-((q - 0.66) / 0.05) ** 2)
+
+
+def s_lucas_sam(st, w, t, T):
+    """Noc i deszcz: Lucas dosuwa się do porządnego biurka, długo patrzy na pustą kartkę i dopiero wtedy zaczyna pisać ręką."""
+    cz = cz_lucas_sam()
+    si, pa, pi = cz["siada"], cz["patrzy"], cz["pisze"]
+    k = A.gladko(A.okno(t, 0.2, T - 0.5))
+    kadr(st, t, T, "PO", na=(630 + 84 * k, 420 + 40 * k), ruch_="stoi", pf=P_LALKI, seed=44, drift=0.2, mnoznik=1.24 + 0.50 * k)
+    scena_p(st, t, pora="noc", biurko=None)
+    u = uk(st, t)
+    x0, y0, x1, y1 = OKNO
+    r = np.random.default_rng(44)
+    for i in range(44):  # krople spływają po szybie
+        x, v, f, dl = r.uniform(x0 + 8, x1 - 8), r.uniform(120, 420), r.uniform(0, 1), r.uniform(10, 34)
+        y = y0 + ((f * 300 + v * t) % (y1 - y0 - 8)) + 4
+        st.line([(x, max(y0, y - dl)), (x + 1.5 * math.sin(y * 0.05), y)], P_SC + 0.0012, width=2.2 if i % 3 else 3.4, color=(170, 196, 220), alpha=0.55)
+    BL = 566
+    klad(st, "biurko", _biurko_c(), 828, 716, P_BLAT, w=600, rodzaj="mebel", rzad="lalki", cien=(10, 12, 16, 0.45))
+    klad(st, "lampka", _lampka_c(), 1040, BL - 38 + 8, P_BLAT + 0.0020, w=118)
+    KX_, KY_ = 762, BL - 18
+    klad(st, "pusta kartka", _kartka_c(), KX_, KY_ + 14, P_BLAT + 0.0022, w=214, cien=(3, 4, 4, 0.35))
+    H_ = 400
+    sd = A.gladko(A.okno(t, 0.34, 0.34 + 0.46))
+    LX = 536 - 74 * (1 - A.gladko(A.okno(t, -0.12, 0.36))) + 22 * A.gladko(A.okno(t, 0.7, 1.1))
+    kx = 548 - 34 * A.gladko(A.okno(t, 0.0, 0.32)) + 22 * A.gladko(A.okno(t, 0.7, 1.1))
+    klad(st, "krzesło", _krzeslo_a(), kx - 14, 716, P_LALKI - 0.004, h=292, rodzaj="mebel", rzad="lalki")
+    SIED = 584
+    ys = y_siedzi("lucas78", H_, SIED)
+    # ołówek: grot (ox, oy) — wisi nad kartką, potem pisze pętelkami
+    op = A.gladko(A.okno(t, pi - 0.24, pi))
+    q = A.okno(t, pi, T - 0.25)
+    px, py = _pismo_c(q)
+    ox = KX_ - 52 + 26 * (1 - op) + px * (q > 0) + 3 * math.sin(t * 2.2) * (1 - op)
+    oy = KY_ - 6 - 40 * (1 - op) + py * 0.6 * (q > 0) + 4 * math.sin(t * 3.1) * (1 - op)
+    bierze = A.gladko(A.okno(t, 0.75, 1.15))
+
+    def przod(s):
+        a = (kx + 30, 520) if t < 0.36 else s["punkt"](226, 330)
+        return a[0] + (ox - 40 - a[0]) * bierze, a[1] + (oy - 38 - a[1]) * bierze
+    sch = 9 * A.okno(t, pa, pa + 1.0) + 5 * op
+    L = u.lalka("Lucas", "lucas78", LX - 20 * (1 - sd), H_, y=STOPY + (ys - STOPY) * sd, flip=1.0, hop=9 * abs(math.sin(math.pi * A.okno(t, -0.12, 0.36) * 2)) * (t < 0.36), siedzi=sd > 0.5, nogi=STOPY if sd > 0.5 else None, lean=2 + 5 * (1 - A.okno(t, 0.1, 0.4)) + 7 * bierze + 4 * op, przod=blisko(przod), tyl=blisko((KX_ - 104, KY_ + 4), "tyl") if t > 0.9 else 12, mina=[(0, "neutral"), (pa + 0.2, "zmeczenie"), (pi, "neutral")], wejscie=False, kiwa=sch + 1.5 * math.sin(t * 1.7))
+    if bierze > 0.35:
+        hx, hy = L["przod"]["dlon"]
+        kat = math.degrees(math.atan2(oy - hy, ox - hx))
+        klad(st, "ołówek", olowek_(plastry=0), hx + (ox - hx) * 1.0, hy + (oy - hy) * 1.0, L["p"] + 0.0030, w=104, anchor=(0.985, 0.5), rot=kat, cien=(3, 5, 5, 0.4))
+    if q > 0:
+        n = max(2, int(90 * q))
+        pts = [(KX_ - 52 + _pismo_c(i / 90)[0], KY_ - 6 + _pismo_c(i / 90)[1] * 0.6) for i in range(n + 1)]
+        st.line(pts, P_BLAT + 0.0024, width=2.6, color=(52, 50, 60), alpha=0.95)
+    swieci(st, 980, 470, 900, P_BLAT + 0.012, alpha=0.24, barwa=(1.0, 0.80, 0.45), sy=0.8)
+    swieci(st, 1040, 420, 260, P_BLAT + 0.012, alpha=0.30, barwa=(1.0, 0.86, 0.55))
+    rampa(st)
+    swiatlo(st, w, t, barwa=(0.98, 0.97, 1.02), dim=0.84)

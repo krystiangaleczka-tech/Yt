@@ -630,3 +630,305 @@ def s_kurtz_srodek(st, w, t, T):
     rampa(st)
     swiatlo(st, w, t, barwa=(1.06, 1.0, 0.90), dim=1.12)
 
+
+# =====================================================================================================================
+# WARIANT E — DWIE STRONY TYTUŁOWE, ZA NIMI PÓŁKA Z CYFRAMI, KWIECIEŃ 1978 (d_skok, liczenie)
+# =====================================================================================================================
+E1, E2, EY_, EW = 404, 758, 648, 326  # środki stron, dół, szerokość
+E_NR = 0.50  # wysokość numeru na stronie (ułamek)
+
+
+@KL.klocek
+def _strona_e(w=640, h=820, seed=281):
+    """Strona tytułowa: EPISODE z maszyny, niżej zatarte wiersze; miejsce na numer zostaje puste."""
+    im = _strona(w, h, linie="", seed=seed).copy()
+    for i, ch in enumerate("EPISODE"):
+        im.alpha_composite(litera(ch, 96, False, seed=i), (int(w / 2 + (i - 3) * 66 - litera(ch, 96, False, seed=i).size[0] / 2), int(h * 0.24)))
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for y, dl in ((528, 300), (560, 220)):
+            x = w / 2 - dl / 2
+            while x < w / 2 + dl / 2:
+                q = r.uniform(24, 70)
+                d.rounded_rectangle([x, y, min(x + q, w / 2 + dl / 2), y + 12], 4, fill=(120, 112, 108, 90))
+                x += q + 14
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _numer_e(txt="TWO"):
+    im = Image.new("RGBA", (96 * len(txt), 150), (0, 0, 0, 0))
+    for i, ch in enumerate(txt):
+        li = litera(ch, 128, True, seed=20 + i)
+        im.alpha_composite(li, (int(96 * (i + 0.5) - li.size[0] / 2), int(75 - li.size[1] / 2)))
+    return im
+
+
+@KL.klocek
+def _cyfra_e(txt="III", w=120, h=120, seed=283):
+    """Cyfra z grubego kartonu: stoi na półce."""
+    im = KL.sklej(w, h, [(KL.R(4, 8, w - 4, h - 3), (240, 228, 200), dict(edge=3, shade=0.12))], seed)
+    KL.napis(ImageDraw.Draw(im), (w / 2, h / 2 + 3), txt, h * 0.62, (150, 34, 40), waga=900)
+    return im
+
+
+@KL.klocek
+def _polka_e(w=360, h=40, seed=285):
+    return KL.sklej(w, h, [(KL.R(3, 3, w - 3, 22), (140, 96, 58), dict(edge=2)), (KL.P([(50, 20), (74, 20), (50, h - 2)]), (110, 74, 46), GL), (KL.P([(w - 50, 20), (w - 74, 20), (w - 50, h - 2)]), (110, 74, 46), GL)], seed)
+
+
+def scena_e(st, t):
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=P_KURT):
+        st.put(KL.spr("kurtyna", kurtyna(), rim=0, crop=False, pad=0), CX, 250, P_KURT, w=2300, anchor=(0.5, 0.5), shadow=None)
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=P_DESKI):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 580, P_DESKI, w=2400, anchor=(0.5, 0.0), sy=1.4, shadow=None)
+
+
+def cz_d_skok():
+    ap, tw, fi = sl("d_skok", "april"), sl("d_skok", "two", 2), sl("d_skok", "five")
+    return dict(daty=(0.34, ap + 0.02), two=tw, five=fi + 0.02, spada=fi + 0.16)
+
+
+def s_d_skok(st, w, t, T):
+    """Datownik stempluje obie strony tą samą datą; na lewej zapala się TWO, na prawą Lucas wbija pięścią FIVE, a z półki lecą III i IV."""
+    cz = cz_d_skok()
+    da, tw, fi, sp = cz["daty"], cz["two"], cz["five"], cz["spada"]
+    P5 = P_LALKI - 0.02
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 452), (0.8, 470), (da[1] - 0.05, 620), (tw, 604), (T, 606)), 394), ruch_="stoi", pf=P5, seed=46, drift=0.4, mnoznik=A.tor(t, (0, 1.42), (0.8, 1.40), (da[1] - 0.05, 1.24), (tw, 1.27), (T, 1.25)), wejscie=(0, -40, 0.3), wstrzas=[(da[0], 6), (da[1], 6), (fi, 11)])
+    najazd(st, t, sp - 0.02, (586, 348), P5, m=1.38, dl=0.26, t1=sp + 0.62, dl1=0.4)
+    scena_e(st, t)
+    u = uk(st, t)
+    ud = math.exp(-6 * (t - fi)) * math.sin((t - fi) * 34) if t > fi else 0.0
+    # półka z cyframi między stronami; od uderzenia pęka zawias
+    PX, PY = 581, 214
+    klad(st, "półka", _polka_e(), PX, PY, P_KURT + 0.05, w=310, rodzaj="mebel", rzad="podloga", anchor=(0.5, 0.0), rot=3.5 * ud, blur=0, cien=(8, 10, 10, 0.4))
+    for i, (txt, dx, t0, xk, rk) in enumerate((("III", -62, sp, -150, -62), ("IV", 62, sp + 0.14, 146, 48))):
+        y, tu = spada(t, t0, PY + 4, 664, g=2700.0, odbicie=0.10)
+        q = A.okno(t, t0, tu)
+        klad(st, f"cyfra {txt}", _cyfra_e(txt), PX + dx * (1 - q * 0.35), y - (3 * abs(ud) if q == 0 else 0), P_KURT + 0.052 if q == 0 else P_LALKI - 0.004 + 0.001 * i, w=88, rot=rk * q * (0.9 + 0.1 * math.cos(9 * max(0, t - tu)) * math.exp(-5 * max(0, t - tu))), rodzaj="rzecz", blur=0, cien=(5, 7, 7, 0.45), **(dict(rzad="podloga") if q == 0 else {}))
+        kurz(st, t, tu, PX + dx * 0.65, 672, P_LALKI, sila=0.7, ile=6, seed=20 + i)
+    for i, (x, d0) in enumerate(((E1, da[0]), (E2, da[1]))):
+        odb = 1.6 * math.exp(-9 * (t - d0)) * math.sin((t - d0) * 40) if t > d0 else 0
+        klad(st, f"strona {i + 1}", _strona_e(seed=281 + i), x, EY_, P5, w=EW, rodzaj="mebel", rzad="przy_scianie", rot=(-1.2, 1.4)[i] + odb + (0.9 * ud if i else 0.3 * ud), blur=0, cien=(12, 12, 14, 0.45))
+        if stempluje(st, t, d0, "datownik", x + (-26, 26)[i], EY_ - 76, P5 + 0.006, w=150, skad=520, nitka=True):
+            klad(st, f"data {i + 1}", _data_e(), x + (-26, 26)[i], EY_ - 88, P5 + 0.0004, w=214, anchor=(0.5, 0.5), rot=-3 + 5 * i, cien=None)
+            if t > d0 + 0.5:
+                u.napis(f"data {i + 1}", (0.06, 0.1, 0.94, 0.9), "APRIL 1978", oprocz=("Lucas",))
+        kreski(st, t, d0, x, EY_ - 88, P5 + 0.007, r=120, ile=10, trwa=0.18)
+    NY = EY_ - EW * 820 / 640 * (1 - E_NR)
+    # TWO zapala się na lewej
+    if t > tw - 0.02:
+        q = A.ruch(A.okno(t, tw - 0.02, tw + 0.14), 0.0, 0.25)
+        klad(st, "numer TWO", _numer_e("TWO"), E1, NY, P5 + 0.0006, w=196 * (0.8 + 0.2 * q), anchor=(0.5, 0.5), rodzaj="znak", cien=None, alpha=min(1, 2 * q))
+        swieci(st, E1, NY, 420, P5 + 0.004, alpha=0.14 + 0.22 * A.puls(t, tw, 0.05, 0.05, 0.5), barwa=(1.0, 0.84, 0.46), sy=0.7)
+        kreski(st, t, tw, E1, NY, P5 + 0.007, r=130, ile=12, trwa=0.22)
+        u.napis("numer TWO", (0.03, 0.1, 0.97, 0.9), "TWO")
+    # Lucas niesie naklejkę FIVE i wbija ją pięścią
+    wch = A.chod(t, (-0.4, 1290), (1.3, 972), (2.4, 972))
+    zam = A.gladko(A.okno(t, tw + 0.1, fi - 0.14)) - A.okno(t, fi - 0.10, fi) ** 1.5 * 1.0
+    przy = t >= fi
+    NX2 = E2 + 4
+
+    def przod(s):
+        g = s["punkt"](238, 318)
+        g = (g[0] + 6 * math.sin(t * 5), g[1] + 5 * math.sin(t * 6.3))
+        gora = s["punkt"](214, 96)
+        k = A.gladko(A.okno(t, tw + 0.1, fi - 0.2))
+        a = (g[0] + (gora[0] - g[0]) * k, g[1] + (gora[1] - g[1]) * k)
+        u_ = A.okno(t, fi - 0.12, fi) ** 1.6
+        od = A.gladko(A.okno(t, fi + 0.5, fi + 0.85))
+        c = (NX2 + 58, NY + 4)
+        c = (c[0] + (g[0] - c[0]) * od, c[1] + (g[1] - c[1]) * od)
+        return a[0] + (c[0] - a[0]) * u_, a[1] + (c[1] - a[1]) * u_
+    L = u.lalka("Lucas", "lucas78", wch["x"] - 40 * A.gladko(A.okno(t, fi - 0.16, fi)), 392, y=STOPY - 14, flip=-1.0, hop=wch["hop"], lean=2 - 7 * max(0, zam) + 13 * A.okno(t, fi - 0.12, fi) * (1 - A.gladko(A.okno(t, fi + 0.4, fi + 0.9))), przod=blisko(przod), tyl=14, mina=[(0, "neutral"), (tw, "zdziwienie"), (tw + 0.4, "zlosc"), (sp + 0.1, "strach")], wejscie=False, kiwa=-6 * A.okno(t, sp, sp + 0.2) + 3 * math.sin(t * 2.5), nogi=None)
+    if przy:
+        klad(st, "naklejka FIVE", naklejka("FIVE", 300, 130), NX2, NY, P5 + 0.0008, w=204, anchor=(0.5, 0.5), rot=-3 + 1.5 * ud, cien=(4, 5, 5, 0.4))
+        u.napis("naklejka FIVE", (0.08, 0.12, 0.8, 0.88), "FIVE", oprocz=("Lucas",))
+    else:
+        hx, hy = L["przod"]["dlon"]
+        ob = A.okno(t, fi - 0.62, fi - 0.36)  # do tej chwili widać tylko odwrót naklejki
+        klad(st, "naklejka FIVE", naklejka("FIVE" if ob > 0.5 else "", 300, 130), hx - 54, hy - 4, L["p"] + 0.0010, w=204 * 0.80, sx=max(0.08, abs(math.cos(math.pi * ob))), anchor=(0.5, 0.5), rot=-6 + 4 * math.sin(t * 4), cien=(4, 5, 5, 0.4))
+    kreski(st, t, fi, NX2, NY, P_LALKI + 0.004, r=150, ile=13, trwa=0.22)
+    kurz(st, t, fi, E2, EY_ - 10, P5 + 0.004, sila=1.2, ile=10, seed=46)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.03, 1.0, 0.93), dim=1.05)
+
+
+@KL.klocek
+def _data_e(w=300, h=74):
+    """Odcisk datownika: APRIL 1978 w ramce."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 4, w - 5, h - 5], 8, outline=STEMPEL + (255,), width=5)
+    pisz(d, (w / 2, h / 2 + 2), "APRIL 1978", 42, STEMPEL)
+    return tusz(im, 0.35, 47)
+
+
+# --------------------------------------------------------------------------------------------------- liczenie
+def cz_liczenie():
+    ol, fo = sl("liczenie", "old"), sl("liczenie", "four")
+    return dict(staja=0.95, klania=ol + 0.05, leci=fo - 0.98, siada=fo + 0.04)
+
+
+def s_liczenie(st, w, t, T):
+    """Dwie okładki na nitkach dojeżdżają do siebie: prawa ma FIVE, lewa kłania się i czeka, aż z góry sfrunie karteczka FOUR."""
+    cz = cz_liczenie()
+    s0, kl, le, si = cz["staja"], cz["klania"], cz["leci"], cz["siada"]
+    P5 = P_LALKI - 0.01
+    kadr(st, t, T, "PO", na=(640 - 74 * A.gladko(A.okno(t, 1.2, si)), 408), ruch_="stoi", pf=P5, seed=48, drift=0.4, mnoznik=1.24 + 0.22 * A.gladko(A.okno(t, 1.0, si)), wejscie=(0, 0, 0.3), wstrzas=[(s0, 4), (si, 3)])
+    scena_e(st, t)
+    u = uk(st, t)
+    dj = A.okno(t, -0.25, s0) ** 1.3
+    odb = math.exp(-6 * (t - s0)) * math.sin((t - s0) * 24) if t > s0 else 0
+    X1, X2 = 210 + (462 - 210) * dj - 7 * odb, 1070 + (818 - 1070) * dj + 7 * odb
+    uk_ = A.ruch(A.okno(t, kl, kl + 0.42), 0.08, 0.05) * (1 - A.gladko(A.okno(t, kl + 0.95, kl + 1.4)))
+    rot1 = 5 * (1 - dj) + 2.4 * odb + 13 * uk_ + 1.2 * math.sin(t * 2.6)
+    rot2 = -5 * (1 - dj) - 2.4 * odb + 1.0 * math.sin(t * 2.2 + 1)
+    W_, H_ = 320, 420
+    YD = 640
+    for nz, x, rot, sq in (("okładka czwarta", X1, rot1, uk_), ("okładka piąta", X2, rot2, 0)):
+        for dx in (-90, 90):
+            r_ = math.radians(rot)
+            xx, yy = x + dx * math.cos(r_) + (H_ - 6) * math.sin(r_), YD + dx * math.sin(r_) - (H_ - 6) * math.cos(r_) * (1 - 0.05 * sq)
+            st.line([(x + dx * 0.9, -120), (xx, yy)], P5 - 0.0004, width=2.4, color=(224, 206, 168), alpha=0.9)
+        klad(st, nz, okladka(640, 840, seed=31 if nz.endswith("ta") and "piąta" in nz else 37), x, YD, P5, w=W_, rot=rot, sy=1 - 0.05 * sq, rodzaj="mebel", rzad="przy_scianie", blur=0, cien=(12, 12, 14, 0.45))
+
+    def na(x, rot, u_, v, sq=0.0):
+        r_ = math.radians(rot)
+        dx, dy = W_ * (u_ - 0.5), -H_ * (1 - v) * (1 - 0.05 * sq)
+        return x + dx * math.cos(r_) - dy * math.sin(r_), YD + dx * math.sin(r_) + dy * math.cos(r_)
+    V = 0.62
+    nx, ny = na(X2, rot2, 0.545, V)
+    klad(st, "naklejka FIVE", naklejka("FIVE", 300, 130), nx, ny, P5 + 0.0006, w=196, anchor=(0.5, 0.5), rot=rot2 - 2, cien=(3, 4, 4, 0.4))
+    if t > 0.3:
+        u.napis("naklejka FIVE", (0.08, 0.12, 0.92, 0.88), "FIVE")
+    mx, my = na(X1, rot1, 0.545, V, uk_)
+    klad(st, "puste miejsce", _puste_e(), mx, my, P5 + 0.0004, w=196, anchor=(0.5, 0.5), rot=rot1, rodzaj="dekoracja", cien=None)
+    # nitka z kalendarza spina obie okładki
+    a, b = na(X1, rot1, 0.98, 0.20, uk_), na(X2, rot2, 0.02, 0.20)
+    zw = 70 * (1 - dj) * 0 + 26 * (1 - abs(odb)) * dj + 6
+    st.line([(a[0] + (b[0] - a[0]) * i / 14, a[1] + (b[1] - a[1]) * i / 14 + zw * math.sin(math.pi * i / 14)) for i in range(15)], P5 + 0.0010, width=3.4, color=(206, 60, 52), alpha=1.0)
+    for x, y in (a, b):
+        klad(st, f"szpilka {int(x > 640)}", _szpilka_e(), x, y, P5 + 0.0012, w=20, anchor=(0.5, 0.5), cien=(2, 3, 3, 0.4))
+    # karteczka FOUR sfruwa wahadłem
+    if t > le:
+        q = A.okno(t, le, si)
+        f = 1 - q
+        x = mx + 120 * math.sin(q * 3.1 * math.pi) * f ** 0.8 + 24 * f
+        y = 60 + (my - 60) * (q ** 1.15)
+        kr = A.ruch(A.okno(t, si + 0.22, si + 0.5), 0.0, 0.3)  # w oddechu przekrzywia się i zostaje
+        klad(st, "karteczka FOUR", naklejka("FOUR", 300, 130, seed=27), x + 3 * kr, y + 5 * kr, P5 + 0.0030 if q < 1 else P5 + 0.0008, w=196, anchor=(0.5, 0.5), rot=34 * math.cos(q * 3.1 * math.pi) * f + rot1 * q - 9 * kr, sy=1 - 0.35 * f * abs(math.sin(q * 9)), cien=(4 + 14 * f, 5 + 22 * f, 5 + 8 * f, 0.4))
+        if t > si + 0.05:
+            u.napis("karteczka FOUR", (0.08, 0.12, 0.92, 0.88), "FOUR")
+        kreski(st, t, si, mx, my, P_LALKI + 0.004, r=130, ile=10, trwa=0.2)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.03, 1.0, 0.93), dim=1.05)
+
+
+@KL.klocek
+def _puste_e(w=300, h=130, seed=291):
+    """Puste miejsce po numerze: ślad kleju z rogami."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 4, w - 5, h - 5], 6, fill=(90, 16, 24, 110))
+    for i in range(0, w - 20, 26):
+        for y in (4, h - 8):
+            d.line([(8 + i, y), (22 + i, y)], fill=(236, 200, 160, 235), width=4)
+    for i in range(0, h - 20, 26):
+        for x in (4, w - 8):
+            d.line([(x, 10 + i), (x, 24 + i)], fill=(236, 200, 160, 235), width=4)
+    return im
+
+
+@KL.klocek
+def _szpilka_e(d_=40, kol=(206, 60, 52)):
+    im = Image.new("RGBA", (d_, d_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([3, 3, d_ - 4, d_ - 4], fill=kol + (255,), outline=KL.sh(kol, 0.6) + (255,), width=3)
+    d.ellipse([10, 8, 20, 17], fill=(255, 226, 214, 230))
+    return im
+
+
+# =====================================================================================================================
+# WARIANT F — UCHYLONA OKŁADKA EPISODE ONE, W ŚRODKU BIAŁE STRONY (d_notatki)
+# =====================================================================================================================
+@KL.klocek
+def _teczka_f(w=300, h=216, seed=295):
+    """Cienka teczka NOTES (ta sama, co na sznurku w magazynie)."""
+    k = (222, 184, 122)
+    im = KL.sklej(w, h, [(KL.P([(4, 36), (24, 4), (124, 4), (141, 34), (w - 4, 34), (w - 4, h - 3), (4, h - 3)]), KL.sh(k, 0.86), dict(edge=2)), (KL.R(4, 48, w - 4, h - 3), k, dict(edge=2, shade=0.08))], seed)
+    KL.napis(ImageDraw.Draw(im), (w / 2, h * 0.60), "NOTES", 68, (66, 38, 26), waga=900)
+    return im
+
+
+@KL.klocek
+def _wnetrze_f():
+    """Wewnętrzna strona okładki z teczką w kieszeni; arkusz jest rysowany lustrzanie, żeby po obrocie karty napis był prosty."""
+    im = _wnetrze().copy()
+    te = _teczka_f().transpose(Image.FLIP_LEFT_RIGHT)
+    im.alpha_composite(te, (170, 330))
+    return im
+
+
+def cz_d_notatki():
+    sc, inv = sl("d_notatki", "scripts"), sl("d_notatki", "invented")
+    return dict(wsuwa=0.86, uchyla=sc - 0.04, otwarta=sc + 0.98, strona2=inv - 0.08, strona3=inv + 0.52)
+
+
+def s_d_notatki(st, w, t, T):
+    """Cienka teczka wsuwa się pod okładkę EPISODE ONE; Lucas otwiera ją jak drzwi, a w środku same białe strony, które świecą."""
+    cz = cz_d_notatki()
+    ws, uc, ow, s2, s3 = cz["wsuwa"], cz["uchyla"], cz["otwarta"], cz["strona2"], cz["strona3"]
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 744), (uc, 700), (ow, 660), (s2, 668)), 424), ruch_="stoi", pf=P_STR, seed=55, drift=0.4, mnoznik=A.tor(t, (0, 1.16), (uc, 1.20), (ow, 1.14), (T, 1.34)), wejscie=(40, 0, 0.35))
+    scena_a(st, t)
+    u = uk(st, t)
+    # okładka uchyla się o włos, żeby wpuścić teczkę, potem otwiera się jak drzwi
+    szp = 0.075 * A.puls(t, 0.02, 0.30, 0.34, 0.24)
+    ot = A.gladko(A.okno(t, uc, ow))
+    ok = szp + 0.94 * ot
+    with u.obiekt("scenariusz", "rzecz", p=P_STR - 0.004):
+        st.put(KL.spr("spód okładki", okladka(660, 832, napis="", seed=33), crop=False, pad=0), GX - 6, SY0 - 14, P_STR - 0.004, w=674, anchor=(0.0, 0.0), z=-0.3, shadow=(14, 18, 16, 0.5), blur=0)
+        st.put(KL.spr("stos kartek", _stos(), crop=False, pad=0), GX, SY0, P_STR - 0.002, w=ST_W * 674 / 640, anchor=(0.0, 0.0), z=-0.2, blur=0)
+    klad(st, "biała strona 3", _strona(ton=0), GX, SY0, P_STR, w=ST_W, anchor=(0.0, 0.0), cien=(3, 4, 5, 0.3))
+    # dwie następne kartki, obie białe
+    for nz, t0, z, pp in (("biała strona 2", s3, 0.04, 0.0006), ("biała strona 1", s2, 0.08, 0.0012)):
+        k = A.gladko(A.okno(t, t0, t0 + 0.52))
+        if k < 0.985:
+            _karta(st, u, nz, _strona(ton=1), k, P_STR + pp + (0.0030 if k > 0 else 0), z + (0.4 if k > 0 else 0))
+        else:
+            _karta(st, u, nz, _strona(ton=1), 0.972, P_STR + 0.0034 - pp, 0.3)
+    # teczka wjeżdża z prawej, popycha ją Lucas
+    tx = 1066 + (742 - 1066) * A.ruch(A.okno(t, -0.25, ws), 0.0, 0.02)
+    if ot < 0.02:  # dalej trzyma się wewnętrznej strony okładki
+        klad(st, "teczka NOTES", _teczka_f(), tx, 470, P_STR + 0.0020, w=300, anchor=(0.5, 0.5), rot=2 * math.sin(t * 9) * (t < ws), cien=(5, 7, 7, 0.4))
+    _karta(st, u, "okładka", _okladka_nr(), min(ok, 0.985), P_STR + (0.0060 if ot < 0.995 else 0.0016), 0.6, w=660, h=832, y=SY0 - 12, tyl=_wnetrze_f())
+    if szp < 0.01 and ot < 0.02 and t > 0.2 or t < 0.02:
+        u.napis("okładka", (0.2, 0.36, 0.9, 0.7), "EPISODE ONE", oprocz=("Lucas",))
+    # białe światło ze środka
+    b = A.gladko(A.okno(t, uc + 0.15, ow)) * (0.75 + 0.25 * A.okno(t, s2, s3 + 0.5)) + 0.16 * (A.puls(t, s2 + 0.2, 0.2, 0.1, 0.4) + A.puls(t, s3 + 0.2, 0.2, 0.1, 0.4))
+    if b > 0:
+        swieci(st, GX + 330, 420, 1300, P_STR + 0.012, alpha=0.30 * b, barwa=(1.0, 0.99, 0.94))
+    # Lucas z prawej: popycha teczkę, chwyta brzeg okładki, potem przerzuca kartki
+    LX = 1064
+    th = math.pi * min(1, ok)
+    brz = (GX + 660 * math.cos(th) - 10, 452 - 34 * math.sin(th))
+
+    def przod(s):
+        a = (max(tx + 142, 938), 486)
+        g = s["punkt"](238, 316)
+        x, y = a
+        k = A.gladko(A.okno(t, ws, ws + 0.22))
+        c = (max(brz[0], 912), brz[1])
+        x, y = x + (c[0] - x) * k, y + (c[1] - y) * k
+        k = A.gladko(A.okno(t, uc + 0.28, uc + 0.6))
+        x, y = x + (g[0] - x) * k, y + (g[1] - y) * k
+        for t0 in (s2, s3):
+            k = A.gladko(A.okno(t, t0 - 0.22, t0 - 0.02)) * (1 - A.gladko(A.okno(t, t0 + 0.2, t0 + 0.44)))
+            x, y = x + (930 - 40 * A.okno(t, t0, t0 + 0.2) - x) * k, y + (440 - y) * k
+        return x, y
+    si = sum(A.puls(t, t0 - 0.12, 0.12, 0.1, 0.24) for t0 in (s2, s3))
+    u.lalka("Lucas", "lucas78", LX, 470, y=STOPY + 60, flip=-1.0, lean=5 + 5 * (1 - A.okno(t, ws, ws + 0.3)) + 7 * A.puls(t, uc - 0.05, 0.15, 0.2, 0.3) + 6 * si, przod=blisko(przod), tyl=blisko((LX - 30, 560), "tyl"), rece=0.0090, mina=[(0, "neutral"), (uc, "radosc"), (ow - 0.1, "zdziwienie"), (s2 + 0.3, "zdziwienie"), (s3 + 0.3, "zmeczenie")], wejscie=False, kiwa=4 + 4 * si + 3 * math.sin(t * 2.4))
+    swiatlo(st, w, t, barwa=(1.03, 1.0, 0.95), dim=1.02 + 0.10 * b, reflektor=(660, 420, P_STR, 760, 0.45))
+    zaslona(st, t, T, 5)

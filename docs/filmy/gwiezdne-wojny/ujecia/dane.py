@@ -244,6 +244,9 @@ WEJSCIA_NA_CIECIU = {     # klucz → postacie, które mimo „ciągu” pojawia
     "montaz_troje": ("Lucas", "Marcia Lucas", "Richard Chew", "Paul Hirsch"),  # inny dzień przy tym samym stole: nowa trójka montażystów
     "kurtz_pomysl": ("Marcia Lucas", "Richard Chew", "Paul Hirsch", "Lucas", "Gary Kurtz"),  # inny dzień przy tym samym stole
     "premiera_kolejka": ("bileter",) + tuple(f"widz {i}" for i in range(1, 16)),  # ta sama fasada, dzień premiery: kolejka już stoi
+    "brackett_duch": ("Leigh Brackett",),                # ta sama maszyna z bliska: kadr mieści tylko kartkę w wałku
+    "d_szostka": ("Gary Kurtz",),                        # ten sam regał, półka wyżej niż głowa Kurtza
+    "uczciwie": ("Lucas",),                              # kamera zjeżdża z najwyższej półki, Lucas czeka na dole
 }
 
 

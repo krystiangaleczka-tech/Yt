@@ -376,3 +376,132 @@ def s_szkic_dziewczyna(st, w, t, T):
             klad(st, f"arkusz {naz} {i}", _miesiac(naz), -10 + 1330 * q, 360 + 50 * i - 90 * math.sin(math.pi * q), P_LALKI - 0.002 + 0.0005 * i, w=310, anchor=(0.5, 0.5), rot=-24 + 50 * q, sy=1 - 0.2 * abs(math.sin(q * 8)), cien=(20, 26, 22, 0.35), z=0.5, blur=0)
     rampa(st)
     swiatlo(st, w, t, barwa=(1.02, 1.0, 0.96), dim=1.04)
+
+
+# ---------- wariant B: kartka leży na biurku i składa się na pół, noc 1978 (lucas_ojciec) ----------
+ZX, ZW = 520, 640  # kartka: środek i szerokość
+ZG, ZS1, ZS2, ZD = 116, 372, 512, 768  # góra, dwa zgięcia, dół
+ZF, ZV = 312, 572  # wiersze FATHER i VILLAIN
+
+
+@KL.klocek
+def _blat_b(w=2300, h=1000, seed=861):
+    """Biurko z góry: ciemne deski."""
+    r = np.random.default_rng(seed)
+    return KL.sklej(w, h, [(KL.R(0, 0, w, h), (84, 58, 46), TLO)] + [(KL.R(0, y, w, y + 118), KL.sh((96, 66, 50), r.uniform(0.86, 1.1)), dict(TLO, edge=1)) for y in range(0, h, 124)], seed)
+
+
+@KL.klocek
+def _pismo(txt="FATHER", sz=84, seed=863, kol=(44, 44, 54)):
+    """Słowo wypisane ręką, litera po literze w równych odstępach: dwa wiersze nachodzą na siebie co do litery."""
+    sk = sz * 0.82
+    im = Image.new("RGBA", (int(sk * len(txt) + 30), int(sz * 1.4)), (0, 0, 0, 0))
+    r = np.random.default_rng(seed)
+    for i, c in enumerate(txt):
+        li = Image.new("RGBA", (int(sz * 1.5), int(sz * 1.5)), (0, 0, 0, 0))
+        KL.napis(ImageDraw.Draw(li), (sz * 0.75, sz * 0.75), c, sz * r.uniform(0.94, 1.06), kol + (250,), waga=700)
+        li = li.rotate(r.uniform(-5, 5), resample=Image.BICUBIC)
+        im.alpha_composite(li, (max(0, int(15 + sk * (i + 0.5) - sz * 0.75)), max(0, int(sz * 0.7 - sz * 0.75 + 4 + r.uniform(0, 5)))))
+    return tusz(im, 0.4, seed)
+
+
+@KL.klocek
+def _czesc(nr=0, w=ZW, h=256, seed=865):
+    """Jedna część złożonej kartki: górna, środkowa albo dolna; oprócz dwóch ról tylko nieczytelne pętelki pisma."""
+    im = KL.sklej(w, h, [(KL.R(2 if nr else 4, 2 if nr == 0 else -8, w - 3, h + (8 if nr < 2 else -3)), (244, 236, 210), dict(kind="gladki", edge=2 if nr != 1 else 0, contrast=0.6))], seed + nr)
+    r = np.random.default_rng(seed + nr)
+
+    def rys(d):
+        for y in range(26, h, 43):
+            d.line([(8, y + 14), (w - 8, y + 14)], fill=(140, 168, 190, 110), width=2)
+        d.line([(66, 0), (66, h)], fill=(206, 110, 100, 130), width=2)
+        for y in {0: (52, 95), 1: (26, 69, 112), 2: (142, 185)}[nr]:
+            x, kon = 92 + r.uniform(0, 20), w - r.uniform(70, 250)
+            pk = []
+            f = r.uniform(0.30, 0.44)
+            while x < kon:
+                pk.append((x + 6 * math.sin(x * f), y + 9 * math.cos(x * f * 1.08)))
+                x += 1.6
+            d.line(pk, fill=(70, 72, 90, 150), width=3)
+    return KL.warstwa(im, rys)
+
+
+def cz_lucas_ojciec():
+    vi, he, fa = sl("lucas_ojciec", "villain"), sl("lucas_ojciec", "hero's"), sl("lucas_ojciec", "father")
+    return dict(dochodzi=vi + 0.02, zaciska=vi + 0.30, sklada=he - 0.02, rowna=[fa + 0.10, fa + 0.34])
+
+
+def s_lucas_ojciec(st, w, t, T):
+    """Ołówek ciągnie łuk od VILLAIN do FATHER, łuk napina się jak sznurek, a kartka składa się i zestawia oba słowa razem."""
+    cz = cz_lucas_ojciec()
+    do, za, sk, ro = cz["dochodzi"], cz["zaciska"], cz["sklada"], cz["rowna"]
+    kadr(st, t, T, "PO", na=(606, 436), ruch_="stoi", pf=P_LALKI, seed=45, drift=0.4, mnoznik=1.30 + 0.08 * A.gladko(A.okno(t, 0, sk)), wejscie=(26, 0, 0.35), wstrzas=[(sk + 0.26, 6)])
+    najazd(st, t, sk - 0.02, (588, 440), P_KARTA, m=1.70, dl=0.32)
+    u = uk(st, t)
+    tlo(st, _blat_b())
+    q = A.ruch(A.okno(t, sk, sk + 0.28), 0.0, 0.05)  # 0 — rozłożona, 1 — złożona
+    PM = ZS2 - ZS1
+    a, b = PM * 0.5 * q, -PM * 0.5 * q  # góra zjeżdża, dół podjeżdża
+    drg = 2.5 * math.sin((t - za) * 60) * math.exp(-7 * (t - za)) if t > za else 0
+    klad(st, "kartka dół", _czesc(2), ZX, ZS2 + b, P_KARTA, w=ZW, anchor=(0.5, 0.0), cien=(8, 10, 12, 0.45))
+    if q < 0.97:
+        polowa = PM / 2 * max(0.02, 1 - q)
+        im = _czesc(1, h=PM)
+        s_ = 1.0 - 0.22 * math.sin(math.pi * min(1, q)) - 0.25 * q
+        klad(st, "kartka środek 1", _polowa(0), ZX, ZS1 + a, P_KARTA + 0.0004, w=ZW, anchor=(0.5, 0.0), sy=max(0.02, 1 - q), cien=None, tint=(s_, s_, s_))
+        klad(st, "kartka środek 2", _polowa(1), ZX, ZS1 + a + polowa, P_KARTA + 0.0004, w=ZW, anchor=(0.5, 0.0), sy=max(0.02, 1 - q), cien=None, tint=(s_ * 0.94,) * 3)
+    klad(st, "kartka góra", _czesc(0), ZX, ZS1 + a, P_KARTA + 0.0008, w=ZW, anchor=(0.5, 1.0), cien=(3, 4 + 6 * q, 5 + 5 * q, 0.25 + 0.2 * q))
+    for txt, y, zz in (("FATHER", ZF + a, 0.0010), ("VILLAIN", ZV + b, 0.0002)):
+        im = _pismo(txt)
+        klad(st, f"słowo {txt}", im, ZX - 34, y + (drg if txt == "FATHER" else -drg), P_KARTA + zz, w=im.size[0], anchor=(0.5, 0.5), cien=None)
+        u.napis(f"słowo {txt}", (0.05, 0.1, 0.95, 0.85), txt)
+    # łuk: od VILLAIN (dół) do FATHER (góra), potem napięty sznurek
+    P0, P1 = (ZX + 226, ZV + b), (ZX + 194, ZF + a)
+    WYP = 128 * (1 - 0.90 * A.ruch(A.okno(t, za - 0.06, za + 0.14), 0.0, 0.12)) + 6 * math.sin((t - za) * 50) * math.exp(-5 * max(0, t - za)) * (t > za)
+    s = (0.30 + 0.70 * A.okno(t, 0.0, do) ** 1.15)
+
+    def luk(v):
+        return (1 - v) ** 2 * P0[0] + 2 * v * (1 - v) * (max(P0[0], P1[0]) + WYP) + v * v * P1[0], (1 - v) ** 2 * P0[1] + 2 * v * (1 - v) * (P0[1] + P1[1]) / 2 + v * v * P1[1]
+    pts = [luk(s * i / 40) for i in range(41)]
+    if q < 0.95:
+        st.line([(x + 3, y + 5) for x, y in pts], P_KARTA + 0.0012, width=6.0, color=(40, 26, 24), alpha=0.25 * (1 - q))
+        st.line(pts, P_KARTA + 0.0014, width=6.0, color=(58, 58, 68), alpha=1.0)
+    if t > do:  # pętelka przy FATHER: łuk łapie słowo
+        kreski(st, t, za + 0.02, P1[0], P1[1], P_LALKI + 0.004, r=60, ile=8, trwa=0.18)
+    # znak równości dopisany tym samym ołówkiem
+    EX, EY = ZX + 236, (ZF + ZV) / 2
+    ek = [A.okno(t, r0, r0 + 0.15) for r0 in ro]
+    for i, e in enumerate(ek):
+        if e > 0:
+            y = EY - 13 + 26 * i
+            st.line([(EX - 34, y), (EX - 34 + 68 * e, y - 2 * e)], P_KARTA + 0.0016, width=9.0, color=(58, 58, 68), alpha=1.0)
+    # Lucas z prawej: grot ołówka idzie po łuku
+    if t < do + 0.12:
+        gx, gy = pts[-1]
+    else:
+        z1 = A.gladko(A.okno(t, do + 0.12, do + 0.5)) * (1 - A.gladko(A.okno(t, ro[0] - 0.34, ro[0])))
+        cel = (EX - 34, EY - 13) if t < ro[0] else (EX - 34 + 68 * ek[0], EY - 13) if t < ro[0] + 0.16 else (EX - 34 + 68 * (ek[1] if t >= ro[1] else 1 - A.okno(t, ro[0] + 0.16, ro[1])), EY + 13)
+        ba = P1 if t < sk else cel
+        if t > sk - 0.1:
+            ba = cel
+        gx, gy = ba[0] + (836 - ba[0]) * z1, ba[1] + (520 - ba[1]) * z1
+        od = A.gladko(A.okno(t, ro[1] + 0.2, ro[1] + 0.5))
+        gx, gy = gx + (842 - gx) * od, gy + (520 - gy) * od
+    L = u.lalka("Lucas", "lucas78", 908, 420, y=STOPY + 26, flip=-1.0, lean=11 + 3 * math.sin(t * 2.0) - 5 * A.puls(t, sk + 0.1, 0.1, 0.2, 0.3), przod=blisko((gx + 34, gy + 26)), tyl=blisko((930, 640), "tyl"), rece=0.004, mina=[(0, "neutral"), (za + 0.1, "zdziwienie"), (sk + 0.2, "zdziwienie"), (ro[0], "neutral")], wejscie=False, kiwa=9 + 2 * math.sin(t * 3))
+    hx, hy = L["przod"]["dlon"]
+    klad(st, "ołówek", olowek_(plastry=0), hx - 40, hy - 26 if abs(gx + 34 - hx) > 12 else gy, L["p"] + 0.0052, w=128, anchor=(0.985, 0.5), rot=180 + 33, cien=(3, 5, 5, 0.4))
+    # cień deszczu płynie po papierze
+    r = np.random.default_rng(45)
+    for i in range(22):
+        x, v, f = r.uniform(180, 1000), r.uniform(70, 150), r.uniform(0, 1)
+        y = 110 + ((f * 640 + v * t) % 640)
+        st.line([(x + 3 * math.sin((y - j * 16) * 0.05 + i), y - j * 16) for j in range(5)], P_KARTA + 0.0020, width=5.0, color=(46, 58, 84), alpha=0.13)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.0, 0.98, 0.98), dim=0.98, reflektor=(560, 430, P_LALKI, 620, 0.5))
+
+
+@KL.klocek
+def _polowa(nr=0):
+    im = _czesc(1, h=ZS2 - ZS1)
+    p2 = im.size[1] // 2
+    return im.crop((0, p2 * nr, im.size[0], p2 * (nr + 1)))

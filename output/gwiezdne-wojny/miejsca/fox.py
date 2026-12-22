@@ -842,3 +842,92 @@ def s_fox_nie(st, w, t, T):
     rampa(st)
     swiatlo(st, w, t, barwa=(0.99, 1.0, 1.03), dim=1.10)
 
+
+# =====================================================================================================================
+# WARIANT E — NAROŻNIK STOŁU, RÓŻOWY WIECZÓR, KONFETTI, LATO 1977 (fox_drugi)
+# =====================================================================================================================
+@KL.klocek
+def _pusta_kartka(w=150, h=196, seed=1091, lezy=False):
+    """Pusta kartka: stoi albo leży na blacie w skrócie."""
+    if lezy:
+        return KL.sklej(w, 74, [(KL.P([(16, 3), (w - 12, 3), (w - 3, 70), (3, 70)]), (252, 249, 240), dict(kind="gladki", edge=2, contrast=0.4))], seed)
+    return KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), (252, 249, 240), dict(kind="gladki", edge=2, contrast=0.4))], seed)
+
+
+@KL.klocek
+def _konfetti(i=0, w=22, seed=1093):
+    k = [(226, 84, 96), (244, 190, 84), (110, 184, 178), (246, 238, 214), (150, 110, 178), (236, 140, 90)][i % 6]
+    return KL.sklej(w, w, [(KL.R(3, 6, w - 3, w - 6), k, dict(kind="gladki", edge=1)) if i % 2 else (KL.E(w / 2, w / 2, w / 2 - 4, w / 2 - 4), k, dict(kind="gladki", edge=1))], seed + i)
+
+
+def cz_fox_drugi():
+    an, ne = sl("fox_drugi", "another"), sl("fox_drugi", "needed")
+    return dict(klaszcza=0.0, kartka=an - 0.10, staje=an + 0.62, nos=ne + 0.02)
+
+
+def s_fox_drugi(st, w, t, T):
+    """Zarząd klaszcze nad Lucasem w konfetti, po blacie wsuwa pustą kartkę; kartka wstaje i opiera mu się na nosie."""
+    cz = cz_fox_drugi()
+    ka, sta, no = cz["kartka"], cz["staje"], cz["nos"]
+    kadr(st, t, T, "PO", na=(642, 424), ruch_="stoi", pf=P_LALKI, seed=39, drift=0.4, mnoznik=1.44 + 0.08 * A.gladko(A.okno(t, 0.4, no)), wejscie=(0, -30, 0.4))
+    najazd(st, t, no + 0.02, (694, 436), P_LALKI, m=2.12, dl=0.3)
+    u = uk(st, t)
+    scena_a(st, t, zaslony=(150, 1130))
+    swieci(st, 640, 260, 1100, P_SC + 0.035, alpha=0.26, barwa=(1.0, 0.70, 0.74), sy=0.7)
+    kl = (1 - A.gladko(A.okno(t, sta - 0.25, sta)))  # oklaski cichną, kiedy kartka staje
+    bije = abs(math.sin(t * 13)) * kl
+    LX = 606
+    # trzej panowie pochylają się nad Lucasem jak nad tortem
+    for i, (nz, key, x, y, h_, fl) in enumerate((("zarząd 1", "zarzad1", 414, STOPY - 14, 408, 1.0), ("zarząd 2", "zarzad2", 712, STOPY - 74, 404, -1.0), ("prezes", "prezes", 872, STOPY - 12, 412, -1.0))):
+        zagl = A.gladko(A.okno(t, no + 0.05, no + 0.4))
+        cx_ = x + 78 * fl
+
+        def rece(s, dy, fl=fl, i=i):
+            b = s["punkt"](238, 292)
+            return b[0] - fl * 0 , b[1] + dy * (34 * bije + 5)
+        pcha = i == 0 and ka - 0.4 < t < sta + 0.3
+
+        def przod(s, i=i, fl=fl):
+            a = rece(s, -1)
+            if i == 0:
+                k = A.gladko(A.okno(t, ka - 0.35, ka)) * (1 - A.gladko(A.okno(t, sta + 0.05, sta + 0.4)))
+                b = (max(350, min(556, KA_X - 66)), 546)
+                return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+            return a
+        KA_X = 330 + (742 - 330) * A.ruch(A.okno(t, ka, sta), 0.0, 0.02)
+        u.lalka(nz, key, x, h_, y=y, flip=fl, rzad="za_meblem" if i == 1 else "lalki", glebia=-0.35 if i != 1 else 0, lean=(13 if i != 1 else 5) + 3 * math.sin(t * 6.5 + i) * kl + (5 if i == 2 else -3) * zagl * (i != 1), przod=blisko(przod), tyl=blisko(lambda s: rece(s, 1), "tyl"), mina=[(0, "radosc"), (no + 0.05, "neutral"), (no + 0.5, "radosc")], wejscie=False, kiwa=12 + 5 * bije + 5 * zagl)
+    # kartka jedzie po blacie i staje na nosie
+    wst = A.ruch(A.okno(t, no, no + 0.22), 0.0, 0.12)
+    cof = A.gladko(A.okno(t, no + 0.05, no + 0.3))
+    dr = 1.3 * math.sin(t * 30) * cof
+    L = u.lalka("Lucas", "lucas77", LX - 12 * cof, 392, y=y_siedzi("lucas77", 392, 618), flip=1.0, siedzi=True, rece=RECE, lean=3 - 8 * cof, przod=blisko((LX + 96, 560)), tyl=blisko((LX + 44, 566), "tyl"), mina=[(0, "radosc"), (sta, "neutral"), (no, "zdziwienie")], wejscie=False, kiwa=6 * A.okno(t, ka, sta) * (1 - cof) - 5 * cof + dr)
+    kapelusz_na(st, t, L, stempel_=True)
+    if t > ka - 0.05 and wst <= 0.02:
+        klad(st, "pusta kartka", _pusta_kartka(lezy=True), KA_X, 582, P_BLAT + 0.0010, w=150, cien=(4, 5, 5, 0.4))
+    elif t > ka:
+        nx, ny = L["punkt_g"](207, 132)
+        k = min(1.0, wst)
+        klad(st, "pusta kartka", _pusta_kartka(), 742 + (nx + 9 - 742) * k, 582 + (ny + 168 - 582) * k, L["p"] + 0.0034, w=138, sy=0.36 + 0.64 * k, anchor=(0.5 - 0.5 * k, 1.0), rot=4 * dr, cien=(6, 8, 8, 0.42))
+        kreski(st, t, no + 0.2, nx + 6, ny, P_LALKI + 0.007, r=60, ile=9, trwa=0.2)
+        if t > no + 0.4:
+            u.widac("pusta kartka", 0.8, oprocz=("Lucas",)) if hasattr(u, "widac") else None
+    # konfetti: sypie się, dopóki kartka nie stanie; potem ostatnie płatki opadają
+    r = np.random.default_rng(39)
+    for i in range(54):
+        x, faza, v = r.uniform(170, 1110), r.uniform(0, 1), r.uniform(0.42, 0.7)
+        n = math.floor(t * v + faza)
+        q = (t * v + faza) % 1.0
+        start = (n - faza) / v  # kiedy ten płatek wyleciał
+        if start > sta - 0.1:
+            continue
+        y = 150 + 440 * q
+        if y > 574:
+            continue
+        p_ = P_LALKI + 0.0075 if i % 3 == 0 and not 340 < x < 1000 else P_LALKI - 0.02
+        klad(st, f"konfetti {i}", _konfetti(i), x + 26 * math.sin(q * 7 + i), y, p_, w=13 + 5 * (i % 3), anchor=(0.5, 0.5), rot=500 * q + 40 * i, sx=max(0.25, abs(math.cos(t * 6 + i))), cien=(2, 3, 3, 0.3))
+    for i in range(20):  # to, co już leży na blacie
+        klad(st, f"konfetti na stole {i}", _konfetti(i + 1), 250 + 780 * ((i * 0.618) % 1.0), 540 + 36 * ((i * 0.37) % 1.0), P_BLAT + 0.0003, w=14, sy=0.5, anchor=(0.5, 0.5), rot=60 * i, cien=(1, 2, 2, 0.3))
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.08, 0.94, 0.96), dim=1.08)
+    odslona(st, t, 4)
+

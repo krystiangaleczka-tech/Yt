@@ -116,6 +116,43 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "rękaw po szkle": "materiał przeciera gładki panel (2)",
     "krzesło": "krzesło wyszarpnięte spod kogoś, nogi po podłodze (1)",
     "tłum: kolejka": "gwar długiej kolejki na ulicy, coraz głośniejszy (1, w pętli)",
+    "oklaski": "oklaski trzech osób w małym gabinecie, urywają się (1)",
+    "tektura: na marmur": "lekki kartonowy dom stawiany na blacie (2)",
+    "waga": "skrzypnięcie sprężyny wagi, prawie nic (1)",
+    "sejf: koło": "ciężkie stalowe koło sejfu, obrót i rygiel (1)",
+    "łańcuszek": "metalowa smycz sunie po marmurze i się napina (1)",
+    "koń: kopyta": "drewniane łupinki udające kopyta, szybko (1)",
+    "szkło: nuta": "pojedyncza nuta potartego kieliszka (1)",
+    "płótno: osiada": "lekki płócienny pokrowiec osiada na metalu, bardzo cicho (1)",
+    "deszcz: szyba": "spokojny deszcz po szybie, noc (1, w pętli)",
+    "ołówek: słowo": "powolne pisanie ołówkiem po papierze, z bliska (1)",
+    "papier: złożenie": "duży arkusz składa się na pół, jak zamykane drzwi (1)",
+    "datownik": "metalowy datownik stempluje papier na drewnie (2)",
+    "dzwonek: ton": "krótki ton dzwonka, dwa razy o różnej wysokości (2)",
+    "pięść w papier": "pięść dociska papier do deski (1)",
+    "tektura: spada na deski": "gruba kartonowa cyfra spada z półki na scenę (2)",
+    "nitka: struna": "napięta nitka brzęczy jak struna (2)",
+    "szpilka": "szpilka wbita w korek (1)",
+    "teczka: otwarcie": "tekturowa teczka otwiera się w ciszy (1)",
+    "mól": "cichutki trzepot papierowych skrzydeł (2)",
+    "liczydło": "kliknięcie paciorka na liczydle (3)",
+    "roleta: rozwija się": "duża papierowa roleta rozwija się i stuka wałkiem, trzy tony w górę (3)",
+    "projektor: terkot": "projektor 35 mm, terkot; druga wersja jaśniejsza (2, w pętli)",
+    "projektor: staje": "projektor zwalnia i staje (1)",
+    "gilotynka": "ostrze sklejarki przecina taśmę (1)",
+    "piła": "jedno pociągnięcie ręcznej piły przez gruby papier (2)",
+    "sterta: na chodnik": "ciężka sterta papieru stuka o kamień (2)",
+    "pudło: ciężkie": "wielkie pudło postawione na metalowym wózku, stęknięcie (1)",
+    "pudło: pokrywa": "tekturowa pokrywa zdjęta i odstawiona, pusty dźwięk (1)",
+    "blok: rozwija się": "gruby blok papieru rozwija się w dół, szelest (1)",
+    "datownik: muśnięcie": "guma ledwo dotyka papieru (3)",
+    "bloczek": "sznurek na małym drewnianym bloczku (1)",
+    "papier: wachlarz": "piętnaście kartek przelatuje pod kciukiem (1)",
+    "tło: sala banku": "wysoka hala banku, pogłos i kroki z daleka (1, w pętli)",
+    "tło: dom pisarki": "ciepłe popołudnie, świerszcze za oknem (1, w pętli)",
+    "tło: cichy pokój": "pusty pokój rano, prawie cisza (1, w pętli)",
+    "tło: kabina": "mała blaszana kabina, wentylator projektora (1, w pętli)",
+    "tło: magazyn": "długi magazyn z papierem, głucha cisza (1, w pętli)",
     "tło: pustynia": "gorący wiatr po piasku (1, w pętli)",
     "tło: hala zdjęciowa": "wielka hala, daleki młotek (1, w pętli)",
     "tło: szpital w nocy": "nocny korytarz szpitala, bardzo cicho (1, w pętli)",
@@ -337,6 +374,82 @@ def z_kina32(c, T):
 def z_premiera_kolejka(c, T):
     return [(0.0, "tło: ulica wieczorem", "tło do odjazdu"), (0.0, "tłum: kolejka", "gwar rośnie do odjazdu, za szybą cichnie"), (c["wychodzi"], "ruch: kroki", "koniec kolejki wychodzi zza rogu"), (c["odjazd"], "kamera: świst", "odjazd do baru"),
             (c["bar"], "tło: bar", "tło od odjazdu do końca"), (c["bierze"], "krzesło", "ktoś zabiera krzesło"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 4")]
+
+
+def z_fox_drugi(c, T):
+    return [(0.0, "kurtyna", "kurtyna się rozsuwa, naklejka 4"), (0.0, "oklaski", "zarząd klaszcze, dopóki nie stanie kartka"), (c["kartka"], "papier: szurnięcie", "pusta kartka jedzie po blacie i ucina oklaski"), (c["nos"], "papier: przyklejenie", "kartka staje na nosie Lucasa"),
+            (c["nos"] + 0.02, "kamera: świst", "szybki najazd na twarz")]
+
+
+def z_finansuje(c, T):
+    return [(0.0, "tło: sala banku", "tło przez całe ujęcie"), (c["dom"], "tektura: na marmur", "papierowy dom na wadze"), (c["warsztat"], "tektura: na marmur", "warsztat obok"), (c["kapelusz"], "kapelusz: filc", "kapelusz na dachu"), (c["kapelusz"] + 0.04, "waga", "waga ledwo drgnie"),
+            (c["sejf"] - 0.1, "kamera: świst", "szybki odjazd do sejfu"), (c["sejf"] - 0.05, "sejf: koło", "koło sejfu i drzwi"), (c["walizka"], "łańcuszek", "walizka sunie po ladzie na smyczy"), (c["walizka"] + 0.68, "łańcuszek", "bankier szarpie smycz")]
+
+
+def z_brackett_wejscie(c, T):
+    return [(0.0, "tło: dom pisarki", "tło przez całe ujęcie")] + [(q, "maszyna: klawisz", f"litera {i + 1} podpisu") for i, q in enumerate(c["litery"])] + [(1.08, "maszyna: powrót wózka", "wózek wraca"), (c["kon"], "koń: kopyta", "papierowy koń w rytmie czcionek"),
+            (c["rakieta"], "rakieta: syk", "papierowa rakieta startuje"), (c["przesuwa"], "papier: szurnięcie", "Brackett odsuwa konia o krok")]
+
+
+def z_brackett_duch(c, T):
+    return [(0.0, "tło: dom pisarki", "tło przez całe ujęcie")] + [(q, "maszyna: klawisz", "litera") for q in c["luke"] + c["father"]] + [(q, "maszyna: klawisz mocno", "litera słowa VILLAIN") for q in c["villain"]] + [
+        (q, "maszyna: powrót wózka", "kartka przesuwa się o wiersz") for q in c["wiersz"][:2]] + [(c["duch"], "szkło: nuta", "FATHER unosi się nad kartkę")]
+
+
+def z_brackett_smierc(c, T):
+    return [(0.0, "tło: cichy pokój", "sama cisza pokoju; muzyka milknie na cięciu"), (0.30, "płótno: osiada", "pokrowiec opada na maszynę")]
+
+
+def z_lucas_sam(c, T):
+    return [(0.0, "deszcz: szyba", "tło przez całe ujęcie"), (c["odsuwa"], "krzesło", "jedno skrzypnięcie krzesła"), (c["pisze"], "ołówek: słowo", "pierwsze słowo")]
+
+
+def z_lucas_ojciec(c, T):
+    return [(0.0, "deszcz: szyba", "tło przez całe ujęcie"), (0.0, "ołówek", "łuk od VILLAIN w górę, coraz szybciej"), (c["zaciska"], "nitka: struna", "łuk napina się jak sznurek"), (c["sklada"], "papier: złożenie", "kartka składa się"), (c["sklada"] + 0.01, "kamera: świst", "najazd na oba słowa")] + [
+        (q, "ołówek", "kreska znaku równości") for q in c["rowna"]]
+
+
+def z_d_skok(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(q, "datownik", "APRIL 1978") for q in c["daty"]] + [(c["two"], "dzwonek: ton", "zapala się TWO"), (c["five"], "pięść w papier", "Lucas dociska FIVE"), (c["five"] + 0.02, "dzwonek: ton", "wyższy ton pod FIVE"), (c["spada"], "kamera: świst", "szarpnięcie do półki"),
+            (c["spada"] + 0.58, "tektura: spada na deski", "III na deskach"), (c["spada"] + 0.72, "tektura: spada na deski", "IV na deskach")]
+
+
+def z_d_wniosek(c, T):
+    return [(0.0, "tło: cichy pokój", "tło przez całe ujęcie"), (c["napiety"], "nitka: struna", "nitka napina się od FATHER do FIVE"), (c["szpilka"], "szpilka", "szpilka w połowie nitki"), (c["zjezdza"], "sznur", "teczka QUOTES zjeżdża z góry"), (c["otwiera"], "teczka: otwarcie", "teczka otwiera się sama"),
+            (c["otwiera"] + 0.20, "kamera: świst", "szybki najazd do teczki"), (c["skrzydla"], "mól", "mól trzepocze i siada")]
+
+
+def z_liczenie(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "sznur", "dwie okładki jadą na nitkach"), (c["staja"], "liczydło", "okładki stają obok siebie"), (c["klania"], "liczydło", "lewa się kłania"), (c["leci"], "papier: spada", "karteczka FOUR sfruwa"), (c["siada"], "liczydło", "FOUR trafia w puste miejsce")]
+
+
+def z_trzy_puste(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(q, "roleta: rozwija się", f"okładka {i + 1}") for i, q in enumerate(c["rolety"])] + [(0.3, "ruch: kroki", "Lucas idzie pod okładki"), (c["schyla"], "tkanina: szarpnięcie", "Lucas się kuli")]
+
+
+def z_dopis(c, T):
+    return [(0.0, "tło: kabina", "tło przez całe ujęcie"), (0.0, "projektor: terkot", "stara taśma jedzie"), (c["stop"], "projektor: staje", "operator zatrzymuje taśmę"), (c["stop"] + 0.08, "sznur", "zawieszka APRIL 1981"), (c["tnie"], "gilotynka", "cięcie"), (c["bierze"], "papier: strona", "świeży pasek"),
+            (c["wkleja"], "sklejarka", "pasek EPISODE IV w szczelinie"), (c["kciuk"], "papier: przyklejenie", "kciuk dociska"), (c["rusza"], "projektor: terkot", "projektor rusza jaśniejszym tonem")]
+
+
+def z_lucas_wersja(c, T):
+    return [(0.0, "tło: ulica studia", "tło przez całe ujęcie"), (0.0, "taczka", "skrzypi pod ciężarem")] + [(q, "piła", f"cięcie {i + 1}") for i, q in enumerate(c["ciecie"])] + [(c["spada"] + 0.2, "sterta: na chodnik", "dwa plastry stają na chodniku"), (c["rusza"], "taczka", "lżejsza turkocze szybciej")]
+
+
+def z_kurtz_nieprawda(c, T):
+    return [(0.0, "tło: magazyn", "tło przez całe ujęcie"), (c["kladzie"], "pudło: ciężkie", "pudło na wózku"), (c["dmucha"], "dmuchnięcie", "Kurtz zdmuchuje kurz"), (c["pokrywa"], "pudło: pokrywa", "pokrywa schodzi"), (c["zaglada"] + 0.34, "kamera: świst", "szarpnięcie do pudła"), (c["wyjmuje"], "papier: strona", "jedna mała kartka"), (c["mol"], "mól", "mól wylatuje")]
+
+
+def z_d_szostka(c, T):
+    return [(0.0, "tło: magazyn", "tło przez całe ujęcie"), (0.0, "papier: szurnięcie", "żółty blok zsuwa się z półki"), (c["rozwija"], "blok: rozwija się", "od EPISODE ONE do EPISODE SIX")] + [(q, "datownik: muśnięcie", "datownik szuka daty") for q in c["pac"]] + [(c["six"], "ołówek", "kółko wokół EPISODE SIX"), (c["stempel"], "datownik", "znak zapytania zamiast daty")]
+
+
+def z_uczciwie(c, T):
+    return [(0.0, "tło: magazyn", "tło przez całe ujęcie"), (0.0, "bloczek", "teczka NOTES zjeżdża na sznurku"), (c["lapie"], "papier: przyklejenie", "Lucas łapie teczkę oburącz"), (c["wachlarz"], "papier: wachlarz", "piętnaście kartek"), (c["metka"], "papier: spada", "metka 15 PAGES")]
+
+
+def z_d_notatki(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "papier: szurnięcie", "teczka wsuwa się pod okładkę"), (c["uchyla"], "papier: gruba karta", "okładka otwiera się jak drzwi"), (c["strona2"], "papier: strona", "następna strona, biała"), (c["strona3"], "papier: strona", "jeszcze jedna, też biała"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 5")]
 
 
 def zdarzenia(klucz):
