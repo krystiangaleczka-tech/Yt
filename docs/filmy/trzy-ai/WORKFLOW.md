@@ -1,46 +1,33 @@
-# Workflow: trzy AI, jeden papierowy teatr
+# Workflow: Opus 5.6, Astra 6.3 i Gemini Neon w tych samych ośmiu testach
 
-Film w stylu [„Opus 5.6 or GPT-6.3 Astra? I Tested Both So You Don't Have To”](https://youtu.be/0YfjxgmfTKA) (Stefan 3D AI, 18:20),
-z trójką **Claude Opus 5.6, GPT-6.3 Astra i Gemini 4 Neon**. Dane i ceny sprawdzone 22.12.2026.
+Film prawie 1:1 jak [„Opus 5.6 or GPT-6.3 Astra? I Tested Both So You Don't Have To”](https://youtu.be/0YfjxgmfTKA) (Stefan 3D AI, 18:20):
+te same polecenia dla każdego modelu, grasz na żywo, reagujesz i mówisz, co lepsze. Bez papierowego teatru. Zamiast Fable 5.2 trzecim
+zawodnikiem jest **Gemini 4 Neon**. Dane sprawdzone 22.12.2026.
 
-## 1. Pomysł w jednym akapicie
+**Co jest Twoje:** testy (ten sam rodzaj co u Stefana, inny pomysł), Twoje reakcje i Twój werdykt. Jego poleceń, obrazków i żartów nie bierzemy.
 
-Trzy modele dostają te same krótkie polecenia i budują gry oraz animację w stylu papierowego teatru. Grasz w ciemno: na ekranie są
-A, B i C, a nazwy odkrywasz po ocenie. W finale cała trójka robi **jedną grę razem**, a zwycięzca rund robi tę samą grę sam, w tym
-samym łącznym czasie. Pytanie filmu: **czy trzy AI razem pobiją jedno najlepsze?**
+## 1. Układ filmu
 
-Dlaczego nie zwykłe „kto wygra”: Opus 5.6 wyszedł 21.12, a dobę później wyszukiwarka YouTube pokazuje co najmniej 11 filmów
-z całą tą trójką w tytule. Prawie wszystkie wyświetlenia zebrało kilka z nich.
+| Wzór | U Stefana | U nas | Czas |
+|---|---|---|---|
+| 0:00 | 15 s najmocniejszych reakcji | tak samo, trzy albo cztery urywki | 0:00–0:15 |
+| 0:15 | co wyszło, kto walczy | pierwsze zdanie to Twoja teza, potem trójka i zasady | 0:15–1:00 |
+| 1:00 | łódź rybacka w sztormie | **1. Ratownik**: łódź ratunkowa nocą na wielkich falach | 1:00–3:00 |
+| 3:09 | Unreal 5.9, wyścig buggy przy oceanie | **2. Lawina**: skuter śnieżny ucieka przed lawiną, Unreal 5.9 | 3:00–6:10 |
+| 6:20 | postać i wielka fala | **3. Wingsuit**: lot przez kanion | 6:10–7:30 |
+| 7:33 | ośmiornica wychodzi spod lodu, Blender | **4. Wąż**: wychodzi z piasku i oplata kolumnę, Blender | 7:30–10:00 |
+| 10:00 | rzeźba konia, Blender | **5. Lew**: głowa z otwartą paszczą, Blender | 10:00–10:50 |
+| 10:50 | auto i drift | **6. Nocna taksówka**: drift po mokrym mieście | 10:50–12:05 |
+| 12:05 | derby zniszczenia | **7. Derby autobusów** | 12:05–14:45 |
+| 14:47 | platformówka z kartonu | **8. Robot w zegarze**: platformówka z zagadkami | 14:45–17:45 |
+| 17:50 | werdykt | kto do czego, czas i koszt, zdanie na koniec | 17:45–18:20 |
 
-| Film | Wyświetlenia | Wiek |
-|---|---|---|
-| Peter Yang: I Tested Opus 5.6 (Full Breakdown vs Astra-6.3 & Gemini 4 Neon) | 152 590 | 17 h |
-| Coding Crash Courses: …Who Actually Wins? | 10 024 | 16 h |
-| Dots and Arrows: …Who Wins? | 1 042 | 5 h |
-| DecodedDaily: …Worth Switching? | 2 | 3 h |
-| **Turing Games: I Forced 5 AIs to Work Together…(it was bad)** | **3 839 177** | 7 mies. |
-| Turing Games: I Forced 100 AIs to Work Together…(it was crazy) | 390 414 | 6 mies. |
-| tef: 3 AIs WORK TOGETHER to make a “Friendslop” Game | 54 334 | 4 mies. |
+Reklamy z 2:24–3:09 nie ma. Krótsza wersja, ok. 12 minut: testy 1, 2, 4, 7 i 8.
 
-O to samo prosi komentarz pod filmem wzorcowym („make those two work together”), a jego autor kończy wnioskiem, że najlepszy byłby Opus
-od logiki z Astrą od obrazu, ale tego nie sprawdza. Ty sprawdzasz.
+**Cztery rzeczy robimy lepiej**, bo widzowie narzekali na nie w komentarzach: nazwa modelu jest zawsze na ekranie, najlepszy moment gry leci
+10–15 s bez cięcia, polecenia są w opisie, a na końcu jest koszt.
 
-## 2. Co bierzemy ze wzoru, a co robimy lepiej
-
-| We wzorze | U nas |
-|---|---|
-| 15 s najmocniejszych urywków na start | tak samo, ale pierwsze zdanie to idea filmu (zasada pracowni) |
-| krótkie polecenie i obrazek wzorcowy | tak samo; polecenie w całości na ekranie i w opisie (prośba z komentarzy) |
-| prawdziwa pierwsza reakcja przy graniu | tak samo: **pierwsze uruchomienie zawsze nagrywasz** |
-| nie zawsze widać, który to model (skarga w komentarzach) | podpis stale w rogu: litera przed odkryciem, nazwa po |
-| urwane fragmenty (skarga w komentarzach) | najlepszy moment każdej gry leci 10–15 s bez cięcia |
-| ocena „na oko”, autor wie, czyja to gra | ocena w ciemno i karta punktów |
-| brak kosztu (pytanie w komentarzach) | czas i koszt każdej próby na planszy |
-| 9 testów, luźna kolejność | 3 rundy i finał, każda odpowiada na inne pytanie |
-
-## 3. Przygotowanie
-
-**Dostęp i ustawienia**
+## 2. Ustawienia
 
 | Model | Gdzie | Jak włączyć | Cena API za 1 mln tokenów: wejście / z pamięci / wyjście |
 |---|---|---|---|
@@ -48,208 +35,173 @@ od logiki z Astrą od obrazu, ale tego nie sprawdza. Ty sprawdzasz.
 | GPT-6.3 Astra | Codex | `codex -m gpt-6.3-astra`, potem `/model` i poziom high | $8 / $0,40 / $40 |
 | Gemini 4 Neon | Antigravity, płatny plan AI Pro lub Ultra | na liście modeli **Gemini Neon**, poziom High | $3 / $0,15 / $15 |
 
-- **Ten sam poziom u wszystkich: high.** Domyślne są różne (Opus medium, Neon high), więc ustaw je ręcznie. Jeśli Twój plan nie daje Astrze
-  high (aplikacja ChatGPT na planie Plus ma tylko Light i Medium), daj wszystkim medium i powiedz to w filmie.
-- **W Antigravity nie wybieraj „Orchestrator”**: tam część pracy robi inny, tańszy model i test przestaje być testem Neona.
-- W Codexie nie włączaj Persistent ani Ultra. Bez dodatkowych wtyczek i generatorów 3D u kogokolwiek.
-- Do rundy 3 zainstaluj Blendera; ta sama wersja dla wszystkich.
+- **Wszyscy na high.** Domyślnie Opus ma medium, a Neon high. Jeśli Twój plan nie daje Astrze high, ustaw wszystkim medium i powiedz to.
+- **W Antigravity nie wybieraj „Orchestrator”**, bo część pracy robi tam inny model.
+- **Bez generatorów 3D i gotowych modeli.** Pod wzorem widz pytał, czy łódź zrobił model, czy generator. U Ciebie odpowiedź jest jasna.
+- **Unreal 5.9** ma wbudowany serwer dla agentów (wtyczka Unreal MCP, eksperymentalna; włącz też All Toolsets). W Editor Preferences →
+  Agentic Workflows → Model Context Protocol wygeneruj ustawienia dla Claude Code i Codexa. Antigravity nie ma na tej liście: dodaj
+  ręcznie adres `http://127.0.0.1:8000/mcp` i sprawdź przed nagraniem. Modele puszczaj tu po kolei, każdy na kopii tego samego projektu.
+- **Port 8000 zajmuje Unreal**, więc gry w przeglądarce uruchamiaj na 8080: `python -m http.server 8080`.
+- **Blender**: ta sama wersja dla wszystkich, praca przez skrypt w Pythonie, bez dodatkowych wtyczek.
 
-**Foldery**
+Foldery: `test/1-ratownik/opus`, `…/astra`, `…/neon` i tak dalej. W każdym teście leży ten sam `wzor.png`.
 
-```
-test/
-  wzor.png            obrazek wzorcowy, ten sam dla wszystkich
-  zakryj.py           z tego katalogu; miesza nazwy na A, B i C
-  r1/opus  r1/astra  r1/neon
-  r2/…  r3/…
-  final/razem  final/solo
-```
+**Zasady:** nowa rozmowa, to samo polecenie, ten sam obrazek, do 60 minut, potem jedna poprawka.
 
-`wzor.png` to kadr z Twojego papierowego teatru (scena, kurtyna, lalka na nitkach). Dzięki niemu film wygląda jak Twój kanał, a nie jak
-kolejne porównanie.
+## 3. Polecenia
 
-**Zasady równej walki** (jedna plansza w filmie): to samo polecenie, nowa rozmowa, 60 minut na próbę, potem **jedna** poprawka. Co nie
-działa po poprawce, zostaje w filmie takie, jakie jest.
+Do każdego testu zrób najpierw jeden obrazek wzorcowy. Stefan radzi w filmie to samo: krótkie polecenie, ale dobry obrazek.
 
-## 4. Polecenia do wklejenia
-
-Wklejaj bez zmian do każdego modelu, z `wzor.png`.
-
-**Runda 1. Lalka na scenie** (kto rozumie styl i sterowanie)
+Do testów **1, 3, 6, 7 i 8** doklej na końcu:
 
 ```text
-Build a small browser game that looks like the attached picture: a paper theatre with a red curtain, layered painted
-backdrops and a knight puppet hanging on two threads.
-
-I control the knight with the arrow keys and Space. He walks, jumps and swings on his threads like a real puppet.
-One run has three short scenes: a village, a forest and a dragon's cave. Scenery changes in front of the player, the way
-real stage sets slide in and drop down. The run ends with the dragon and a curtain call.
-
-Make everything in code with Three.js, with no downloaded models, images or sounds. It must run from this folder with
-`python3 -m http.server`. Play it yourself and fix what is broken before you finish. Don't put your model name anywhere.
+Use Three.js and make everything in code: no downloaded models, images or sounds. It must run in Chrome from a simple local
+web server in this folder. Play it yourself and fix what is broken before you finish.
 ```
 
-**Runda 2. Oblężenie** (kto umie fizykę)
+**1. Ratownik**
 
 ```text
-Build a browser game that looks like the attached picture: a siege inside a cardboard diorama. I aim a catapult with the
-mouse and knock down a castle made of at least 150 separate cardboard pieces.
-
-Pieces fall, hit each other and stay where they land. The castle collapses differently depending on where I hit it.
-After each shot, show the best moment again in slow motion. R rebuilds the castle.
-
-Make everything in code with Three.js; a physics library is fine. No downloaded models, images or sounds. It must run from
-this folder with `python3 -m http.server`. Play it yourself and fix what is broken before you finish. Don't put your model
-name anywhere.
+Build a game from the attached picture. A rescue boat in a storm at night. I drive the boat over huge waves, aim the
+searchlight with the mouse, find people in the water and pull them on board before they go under. The sea is the star: big
+waves, foam, spray on the camera, and the boat really rides them.
 ```
 
-**Runda 3. Smok z kartki** (kto umie animację w Blenderze)
+**2. Lawina**
 
 ```text
-Write one Python script for Blender that makes a 10-second animation in the style of the attached picture. A flat sheet of
-red paper folds itself into a dragon. The dragon stands up, opens its wings and breathes a ribbon of orange paper.
-
-The dragon is one connected mesh with an armature. No floating parts, and nothing passes through anything else. Cardboard
-stage, warm footlights, one slow camera move.
-
-Run the script without the Blender window, look at rendered frames and fix what is wrong. Leave dragon.blend and dragon.mp4
-(1920x1080, 24 fps) in this folder. Don't put your model name anywhere.
+Build this in the open Unreal Engine 5.9 project, from the attached picture. I ride a snowmobile down a mountain while an
+avalanche chases me. Jumps, trees, a frozen lake that cracks behind me and a nitro button. The avalanche is a moving mass of
+snow that swallows trees and huts. I must be able to press Play and ride. Test it yourself before you finish.
 ```
 
-**Poprawka** (jedna na próbę, w tej samej rozmowie)
+**3. Wingsuit**
+
+```text
+Build a game from the attached picture. I jump off a cliff in a wingsuit and fly through a canyon. The character has a full
+body and moves like a real flyer: dives, turns, opens a parachute with Space and lands. Flying close to the rocks gives
+speed and points. Hitting a wall sends the character tumbling.
+```
+
+**4. Wąż**
+
+```text
+Write a Python script for Blender that makes a 10-second animation from the attached picture. A giant snake bursts out of
+the desert sand, coils around a broken temple column and opens its mouth at the camera. The snake is one connected mesh with
+one armature, and it never passes through the column or itself. Sand flies and slides off its body. Render frames, look at
+them and fix what is wrong. Leave snake.blend and snake.mp4 (1920x1080, 24 fps).
+```
+
+**5. Lew**
+
+```text
+Sculpt the lion's head from the attached picture in Blender with a Python script. Open mouth with separate teeth, gums and
+tongue, a full mane and whiskers. Compare your renders with the picture from the front and the side and correct the shape.
+Leave lion.blend and one render after every main stage, so I can show the work as a time-lapse.
+```
+
+**6. Nocna taksówka**
+
+```text
+Build a game from the attached picture. I drive a taxi through a city at night in the rain. The car is heavy but drifts
+well, tyres leave marks, and neon signs reflect in the wet road. I pick up passengers and drop them off against the clock.
+Traffic reacts to me, and I can get out of the car and walk.
+```
+
+**7. Derby autobusów**
+
+```text
+Build a game from the attached picture. A crash derby with eight city buses in a stadium. Metal bends where it is hit.
+Windows, doors and wheels come off and stay on the ground. The other drivers attack me and each other. The last bus that
+still drives wins. Add a slow-motion replay of the biggest crash.
+```
+
+**8. Robot w zegarze**
+
+```text
+Build a platformer from the attached picture. A small tin robot is inside a giant clock. Gears are moving platforms, the
+pendulum swings across the level, and dark rooms light up when the robot carries a lamp into them. One full level with three
+puzzles, two hidden rooms and an ending at the top, where the clock strikes twelve.
+```
+
+**Poprawka**
 
 ```text
 I tried it. The worst problem is: [one sentence]. Fix that and check that everything else still works.
 ```
 
-**Finał.** Zapisz jako `BRIEF.md` w `final/razem` i `final/solo`:
+## 4. Nagranie
 
-```text
-The Dragon's Last Show: a browser game in a paper theatre, in the style of wzor.png. A knight puppet on threads defends a
-cardboard castle from a paper dragon. The dragon breaks the castle piece by piece, with real physics. The knight climbs
-the ruins, jumps between falling pieces and can load a catapult. Three phases, scenery changing in front of the player,
-a win, a loss and a curtain call. Three.js, everything made in code, runs with `python3 -m http.server`.
-```
+1. Uruchom modele i nagraj, jak pracują (przyspieszysz to w montażu).
+2. Gdy skończą, zapisz czas i tokeny. **Nie graj, dopóki nie nagrywasz**: pierwsza reakcja jest tylko jedna.
+3. OBS: 1920×1080, 60 kl./s, mikrofon i dźwięk gry na osobnych ścieżkach, kamerka jako osobne źródło. W kadrze jak we wzorze: na zmianę Ty na
+   cały ekran i gra z Tobą w kółku.
+4. Kolejność grania zmieniaj co test, najlepszy wynik zostaw na koniec.
+5. Przy każdej grze powiedz trzy rzeczy: co widać, jak się steruje, co się zepsuło. Potem zepsuj coś celowo.
+6. Po trzech grach od razu powiedz, kto wygrał i dlaczego, jednym zdaniem.
+7. Daj poprawkę, nagraj drugie granie.
+8. Nazwy plików od razu porządnie: `1_opus_gra1.mp4`, `1_opus_gra2.mp4`.
 
-Role rozdają wyniki rund, nie przeczucie: najwięcej punktów za działanie bierze **logikę**, najwięcej za wygląd bierze **obraz**, trzeci
-**szuka błędów i ustawia trudność**. Pracują po kolei w jednym folderze, po 30 minut:
+Notatka po każdym teście:
 
-```text
-You are developer [1/2/3] of three on this game. Read BRIEF.md and HANDOFF.md if it exists. Your job is only this:
-[game logic and physics / visuals, light and scenery / finding bugs, difficulty and feel]. Don't redo the others' work.
-Before you finish, play the game, then write HANDOFF.md: what works, what is unfinished, what must not be broken.
-```
+| Test | Zwycięzca | Najlepszy moment (plik, czas) | Największa wpadka | Czas O / A / N | Koszt O / A / N |
+|---|---|---|---|---|---|
+| 1. Ratownik | | | | | |
 
-Zwycięzca rund robi `final/solo` sam, z tym samym `BRIEF.md` i **90 minutami**, czyli tyle, ile trójka ma razem. Bez tego porównanie byłoby
-nieuczciwe. Zanim nagrasz finał, zrób krótką próbę przekazania pracy na czymś małym.
+Koszt to tokeny razy ceny z tabeli wyżej. Przy abonamencie podpisz „tyle kosztowałoby przez API”.
 
-## 5. Nagranie
+## 5. Montaż
 
-1. Odpal trzy modele naraz i nagraj ekran z trzema oknami (przyda się jako przyspieszony film z zegarem).
-2. Gdy skończą, zapisz czas i tokeny, ale **nie otwieraj gier**.
-3. `python3 zakryj.py r1` kopiuje je do `r1/ocena/A`, `B` i `C`. Klucz leży w `r1/klucz.json`; otwierasz go na nagraniu, po ocenie.
-4. Włącz OBS: 1920×1080, 60 kl./s, mikrofon i dźwięk gry na **osobnych ścieżkach**, kamerka jako osobne źródło.
-5. Pierwsze uruchomienie A, B i C z nagrywaniem, po 3–5 minut. Mów, co widzisz i co próbujesz zrobić.
-6. Wypełnij kartę na głos, otwórz klucz, nagraj reakcję.
-7. Wpisz poprawkę, po niej nagraj drugie granie, już z nazwami.
-8. Nazwy plików: `r1_A_gra1.mp4`, `r1_opus_gra2.mp4`. Bez tego montaż się rozsypie.
-
-**Karta punktów** (na próbę najwyżej 11)
-
-| Co | Punkty |
-|---|---|
-| Uruchamia się bez błędu | 0 / 1 |
-| Jest wszystko z polecenia | 0 / 1 |
-| Sterowanie robi to, co mówi polecenie (runda 3: smok to jedna siatka z kośćmi) | 0 / 1 |
-| Brak widocznego błędu przez 3 minuty (runda 3: nic przez nic nie przechodzi) | 0 / 1 |
-| Da się dojść do końca (runda 3: pełne 10 s) | 0 / 1 |
-| Wygląd, miejsca od najlepszego | 3 / 2 / 1 |
-| Frajda z grania (runda 3: ruch) | 3 / 2 / 1 |
-
-Obok, bez punktów: czas i koszt. Koszt = wejście, pamięć i wyjście razy ceny z tabeli wyżej. Przykład na zmyślonych liczbach
-(200 tys. nowego wejścia, 3 mln z pamięci, 80 tys. wyjścia): Opus $3,00, Astra $6,00, Neon $2,25, bez dopłat za zapis do pamięci. Przy abonamencie podpisz „tyle
-kosztowałoby przez API”.
-
-## 6. Układ filmu, około 10 minut
-
-| Czas | Co | Po co widz zostaje |
-|---|---|---|
-| 0:00–0:08 | cztery najmocniejsze urywki, na nich idea | teza |
-| 0:08–0:40 | coś się psuje na oczach widza; pytanie: trzy AI razem czy jedno najlepsze? Zasady w jednym zdaniu | pytanie filmu |
-| 0:40–2:40 | runda 1: A, B, C, ocena, odkrycie nazw | które to które? |
-| 2:40–4:40 | runda 2: oblężenie | czy lider się utrzyma? |
-| 4:40–5:00 | tabela i zwrot: „wygrywa X, ale najładniejsze robi Y. A gdyby pracowali razem?” | obietnica finału |
-| 5:00–6:40 | runda 3: smok | kto dostanie jaką rolę? |
-| 6:40–9:00 | finał: trójka kontra zwycięzca solo | odpowiedź na pytanie filmu |
-| 9:00–9:40 | czas, koszt, który model do czego | coś do zabrania |
-| 9:40–10:00 | powrót do urywka z początku, ostatnie zdanie | klamra |
-
-**Ideę wybierasz po testach**, bo ma być prawdą:
-
-- wygrywa trójka: *“The best AI isn't one model. It's three that each do only what they're good at.”*
-- wygrywa solo: *“Three AIs don't beat one good one. They just give you three times more to fix.”*
-
-Zasady rytmu: pierwsza porażka przed 0:30, coś idzie źle co najmniej raz na 40 s, każda następna scena łączy się z poprzednią przez „ale” albo
-„dlatego” (Podręcznik, rozdział „Retencja”).
-
-## 7. Montaż
-
-1. Transkrypcja nagrań, zaznacz najlepsze reakcje i najlepszy moment każdej gry.
-2. Ułóż rundy według tabeli; najlepszy moment leci 10–15 s bez cięcia.
-3. Trzy gry obok siebie, wyrównane na ten sam ruch (`-ss` to początek każdego klipu w sekundach):
+1. Transkrypcja całości; zaznacz reakcje, wpadki i werdykty.
+2. Najpierw wybierz cztery urywki na pierwsze 15 s.
+3. Każdy test: obrazek i polecenie (3–4 s) → trzy gry → porównanie obok siebie → werdykt.
+4. Trzy gry obok siebie (`-ss` to początek każdego klipu w sekundach):
 
    ```bash
    ffmpeg -ss 0.5 -i a.mp4 -ss 1.0 -i b.mp4 -ss 0.2 -i c.mp4 -filter_complex "[0:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[a];[1:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[b];[2:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[c];[a][b][c]hstack=3:shortest=1[v]" -map "[v]" -an -c:v libx264 -crf 18 -pix_fmt yuv420p razem.mp4
    ```
 
-   Bierze środkową jedną trzecią kadru, więc najpierw pokaż każdą grę na pełnym ekranie.
-4. Podpis w rogu przez cały czas: A, B, C, a po odkryciu OPUS 5.6, ASTRA 6.3, NEON, każdy w swoim kolorze.
-5. Polecenie na ekranie 3–4 s, całe w opisie.
-6. Głos na wierzchu, gra ciszej, muzyka zmienia się z rundą; całość −16 LUFS jak w innych filmach.
-7. Obejrzyj raz bez dźwięku: czy zawsze wiadomo, czyja to gra?
+   Widać środkową jedną trzecią każdego kadru, więc wcześniej pokaż każdą grę w całości.
+5. Podpis modelu w rogu przez cały czas, każdy w swoim kolorze: OPUS 5.6, ASTRA 6.3, NEON.
+6. Wytnij czekanie, szukanie klawiszy i powtórzenia. Wpadki i śmiech zostają.
+7. Głos na wierzchu, gra ciszej, całość −16 LUFS.
+8. Obejrzyj raz bez dźwięku: czy zawsze wiadomo, czyja to gra?
 
-## 8. Publikacja
+## 6. Publikacja
 
-- **Tytuły do testu** (22.12 nie znalazłem na YouTube takich samych):
-  1. I Made Opus, Astra and Gemini Build One Game Together
-  2. 3 AIs vs 1 AI: Same Game, Same 90 Minutes
-  3. Opus 5.6, Astra 6.3 and Gemini Neon Had to Share One Game
-- **Miniatura**: trzy papierowe lalki na nitkach nad jedną sceną, z której połowa się wali. Tylko prawdziwe kadry z gier, najwyżej trzy słowa,
-  bez logo firm.
-- **Opis**: polecenia w całości, tabela punktów, czas i koszt, ustawienia modeli, rozdziały.
-- **Przypięty komentarz**: link do zagrania w grę finałową i pytanie, która runda wypadła niesprawiedliwie.
-- **Shortsy**: trzy po 20–30 s: najgorsza wpadka, zawalenie zamku w trzech wersjach, składanie smoka.
-- **Termin**: im szybciej, tym lepiej, bo Opus 5.6 jest nowością teraz. Kąt „razem” nie zależy jednak od samej premiery, więc kilka dni
-  poślizgu boli mniej niż przy „kto wygra”.
+- **Tytuły do testu:**
+  1. Opus 5.6, Astra 6.3 or Gemini Neon? I Gave All 3 the Same 8 Tests
+  2. I Played Everything Opus 5.6, Astra 6.3 and Gemini Neon Built
+  3. Same Prompt, 3 AIs: Opus 5.6 vs Astra 6.3 vs Gemini Neon
+- **Miniatura** jak we wzorze: ta sama scena w trzech wersjach, skośne cięcia, nazwy modeli, ✓ przy zwycięzcy i ✗ przy przegranym. Prawdziwe
+  kadry z gier. Najlepszy kandydat: ratownik na fali.
+- **Opis**: polecenia, ustawienia, czas i koszt, rozdziały. **Przypięty komentarz**: z którym werdyktem się nie zgadzacie?
+- **Shortsy** po 20–30 s: derby autobusów, wąż, najgorsza wpadka.
+- **Termin**: jak najszybciej. Opus 5.6 wyszedł 21.12, a dobę później na YouTube jest co najmniej 11 filmów z całą tą trójką w tytule.
 
-## 9. Plan pracy
+## 7. Kto co robi
 
 | Etap | Ty | Claude |
 |---|---|---|
-| 1. Start | plany, OBS, Blender | `wzor.png`, plansze zasad i punktów |
-| 2. Rundy 1–3 | uruchamiasz modele, grasz, nagrywasz | liczy czas i koszt, prowadzi tabelę |
-| 3. Finał | trójka i solo, nagranie | rozdaje role z punktów |
-| 4. Scenariusz | wybierasz reakcje | transkrypcja, układ, kwestie łączące |
-| 5. Montaż | akceptujesz | sklejki, podpisy, tabele |
-| 6. Publikacja | wrzucasz | tytuły, miniatury, opis, Shortsy |
+| Przygotowanie | plany, OBS, Unreal, Blender | opisy ośmiu obrazków wzorcowych, foldery, tabela |
+| Testy | uruchamiasz modele, grasz, nagrywasz | liczy czas i koszt |
+| Montaż | wybierasz reakcje, akceptujesz | transkrypcja, lista cięć, porównania, podpisy |
+| Publikacja | wrzucasz | tytuły, miniatura, opis, Shortsy |
 
-Claude **nie ocenia gier**, bo Opus 5.6 jest jednym z zawodników. Próby Opusa uruchamiaj w nowej rozmowie, w pustym folderze `test/`, poza
-tym repozytorium: tu leżą polecenia i zasady, których Astra i Neon nie widzą.
+Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby Opusa uruchamiaj w nowej rozmowie, poza tym repozytorium.
 
-## 10. Co jest pewne, a co nie
+## 8. Co jest pewne, a co nie
 
-- **Sprawdzone u źródła**: istnienie i nazwy modeli, ceny, poziomy wysiłku, dostęp do Neona tylko w płatnych planach, liczby z YouTube
-  (22.12, ok. 13:15 UTC). Komenda do trzech obrazów i `zakryj.py` uruchomione na próbnych plikach.
-- **Moja ocena, nie fakt**: że kąt „razem” zadziała u Ciebie. Nie sprawdzałem wielkości kanałów z tabeli, a podobne filmy miewały też po
-  kilkanaście tysięcy wyświetleń (3 AIs WORK TOGETHER To Make CS2: 15 778 w pół roku).
-- **Niesprawdzone w praktyce**: poleceń z punktu 4 nie uruchamiałem na żadnym z trzech modeli. Zacznij od rundy 1; jeśli któreś okaże się
-  za łatwe albo za trudne dla wszystkich, zmień je przed nagraniem, tak samo dla całej trójki.
-- **Nie wiem**: kto wygra, ile naprawdę zajmą próby i czy widzowie papierowego teatru chcą filmu o AI. Dlatego wszystkie testy są
-  w stylu teatru.
-- **Cena Neona może wzrosnąć**: cennik Google pokazuje $3 / $15, a 9to5Google pisze o $4 / $20 po promocji. Sprawdź w dniu nagrania.
+- **Sprawdzone u źródła**: modele, ceny, poziomy, plany dla Neona, ustawienia Unreala 5.9. Komenda do trzech obrazów działa na próbnych plikach.
+- **Niesprawdzone**: poleceń nie uruchamiałem na żadnym modelu, a Neona z Antigravity nie łączyłem z Unrealem. Zrób próbę testów 1 i 2
+  przed nagraniem.
+- **Ryzyko**: film prawie 1:1 wchodzi w temat pełen podobnych filmów. Sam wzór ma wynik zwykły dla swojego kanału (ok. 1,1 normy po 2,5 h),
+  więc o wyniku zdecydują szybkość, reakcje i miniatura.
+- **Cena Neona**: cennik Google pokazuje $3 / $15, 9to5Google pisze o $4 / $20 po promocji. Sprawdź w dniu nagrania.
 
 Źródła: [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview),
 [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [modele w Codexie](https://learn.chatgpt.com/docs/models),
 [Gemini 4 Neon](https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon), [cennik Gemini](https://ai.google.dev/gemini-api/docs/pricing),
 [modele w Antigravity](https://antigravity.google/docs/models), [Claude Code: modele](https://code.claude.com/docs/en/model-config),
+[Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor),
 [9to5Google o Neonie](https://9to5google.com/2026/11/18/gemini-4-neon/).
