@@ -47,7 +47,10 @@ DZIENNIK_PO = [
      "Dlaczego: reżyser obejrzał cały film i wkleił listę błędów z kodami ujęć (22.12.2026).\n"
      "Co: lalki odwracają się twardo w całym filmie; regał w gabinecie wyżej niż głowy; limuzyna z kanapą, drzwiami i lusterkiem na szybie; "
      "zdarzenia za krótkie albo poza kadrem dostały czas i miejsce (stempel, kartka na rogach, kreda, linijka, kropki oliwy, stos kartek); "
-     "ramię w finale takie jak w całym filmie. Kwestie, kolejność i czasy ujęć bez zmian. Nowe zasady: Wytyczne 1.42–1.46.\n"
+     "ramię w finale takie jak w całym filmie.\n"
+     "Spoza listy, znalezione przy przeglądzie: łuk kart w hali leci nad głowami, a pasy maszyn są za lalkami (d_start, reka_dyplom, reka_chwyt, "
+     "reka_wezwanie, reka_awans); Yokoi nie zasłania kartki RICE (reka_rozkaz); stempel nie zasłania litery w DO IT NOW (d_natychmiast); "
+     "krzyżaki na padach trafiają w narysowane miejsca (kz_krzyz).\nKwestie, kolejność i czasy ujęć bez zmian. Nowe zasady: Wytyczne 1.42–1.46.\n"
      "Wynik kontroli: układ, ruch, ciągłość, dziury i scenografia bez błędów, 4 uwagi o ruchu. To znaczy tylko, że rysunek trzyma zasady; poprawki ocenia reżyser.",
      ["output/nintendo/miejsca", "output/nintendo/uklad_nt.py", "docs/WYTYCZNE_UJEC.md", "docs/filmy/nintendo/ujecia/dane.py"]),
 ]

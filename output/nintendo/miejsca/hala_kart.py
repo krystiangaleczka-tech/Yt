@@ -117,9 +117,10 @@ def olowek(seed=6017):
     return KL.sklej(64, 12, [(KL.R(12, 2, 54, 10), (232, 170, 50), dict(edge=1)), (KL.P([(0, 6), (12, 2), (12, 10)]), (232, 206, 160), dict(edge=1)), (KL.P([(0, 6), (4, 4), (4, 8)]), (40, 36, 36)), (KL.R(54, 2, 62, 10), (206, 92, 84), dict(edge=1))], seed)
 
 
-def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), mieszadlo=True, klej_=0.0, ton=(1.0, 1.0, 1.0), kadz_=True, stop=None):
+def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), mieszadlo=True, klej_=0.0, ton=(1.0, 1.0, 1.0), kadz_=True, stop=None, lej=True):
     """Hala: okna fabryczne, wał transmisyjny z pasami, prasy (przed aktorami albo, tyl, za nimi), strumienie kart, kadź z klejem.
-    dzw — kąty dźwigni pras, klej_ — 0 grudki, 1 lustro, mieszadlo — czy łopatkę kładzie scena (False: ujęcie)."""
+    dzw — kąty dźwigni pras, klej_ — 0 grudki, 1 lustro, mieszadlo — czy łopatkę kładzie scena (False: ujęcie), lej — karty z pierwszej
+    prasy skaczą z leja (False: z wylotu, gdy ktoś stoi za prasą)."""
     wid = KL.widok(320, 340, "dachy", "dzien", seed=6021)
     for i, o in enumerate(OKNA):
         W.okno(st, o, KL.okno(220, 290, KL.sh(STAL, 0.9), szpr=(4, 5), seed=6023 + i % 2), wid)
@@ -131,12 +132,13 @@ def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), miesza
     W.deko(st, "wał transmisyjny", W.arkusz(2000, 22, [(KL.R(0, 5, 2000, 17), (96, 98, 96), dict(edge=1)), *[(KL.R(140 + 330 * i, 0, 170 + 330 * i, 22), (60, 62, 62), dict(edge=1)) for i in range(6)]], 6027), 640, 18, h=20, p=pw, napisy=False)
     pm = P_TYL if tyl else W.P_PRZOD
     f = t * tempo
+    pas = pm - 0.004 if tyl else W.P_LALKI - 0.016  # pasy za lalkami: nie przecinają twarzy tego, kto stoi za prasą
     for i, x in enumerate(X_M):
         for s in (-7, 7):  # pas transmisyjny z łatami, które jadą
-            st.line([(x + s * 1.4 - 30, 30), (x + s - 6, Y_M + 60)], pm - 0.004, width=5, color=(86, 60, 42), alpha=0.95)
+            st.line([(x + s * 1.4 - 30, 30), (x + s - 6, Y_M + 60)], pas, width=5, color=(86, 60, 42), alpha=0.95)
         for j in range(3):
             q = (f * 0.7 + j / 3) % 1.0
-            st.put(KL.spr("łata pasa", W.arkusz(12, 26, [(KL.R(1, 1, 11, 25), (196, 160, 110), dict(edge=1))], 6029)), x - 40 + 27 * q, 30 + (Y_M + 20) * q, pm - 0.0035, h=20, anchor=(0.5, 0.5), rot=-3, shadow=None)
+            st.put(KL.spr("łata pasa", W.arkusz(12, 26, [(KL.R(1, 1, 11, 25), (196, 160, 110), dict(edge=1))], 6029)), x - 40 + 27 * q, 30 + (Y_M + 20) * q, pas + 0.0005, h=20, anchor=(0.5, 0.5), rot=-3, shadow=None)
         drg = 1.1 * math.sin(f * 27 + i * 2) if tempo > 0 else 0.0
         img, pows = prasa()
         if tyl:
@@ -150,7 +152,8 @@ def scena(st, w, t, tyl=False, tempo=1.0, karty=1.0, dzw=(0.0, 0.0, 0.0), miesza
     if karty > 0:
         for i, x in enumerate(X_M[:2]):
             x1 = (X_M[1] - 60, X_KADZ - 90)[i]
-            strumien(st, t, x + 118, Y_M + 34, x1, Y_M + (4 if i == 0 else 40), 172 - 20 * i, tempo=tempo, p=(W.P_LALKI if not tyl else P_TYL) - 0.012, seed=i, ile=karty, stop=stop if i else None)
+            # wysoki łuk nad głowami tych, którzy stoją między prasami (Wytyczne 1.44)
+            strumien(st, t, x + ((-58 if lej else 118) if i == 0 else 40), Y_M + ((-2 if lej else 34) if i == 0 else 6), x1, Y_M + (4 if i == 0 else 40), 218, tempo=tempo, p=(W.P_LALKI if not tyl else P_TYL) - 0.012, seed=i, ile=karty, stop=stop if i else None)
     if kadz_:
         W.mebel(st, t, "kadź", "kadz_kleju", kadz(), X_KADZ, H_KADZ)
         ky = Y_KADZ + 28
@@ -228,9 +231,9 @@ def s_d_start(st, w, t, T):
         sz = KL.szyld(560, 84, "PLAYING CARDS, SINCE 1889", (150, 40, 36), (250, 236, 200), ramka=(206, 164, 84), seed=6035)
         spr = KL.spr("szyld PLAYING CARDS", sz)
         q = A.okno(t, t_p - 0.25, t_p + 0.35) * (1 - A.gladko(A.okno(t, t_r, t_r + 0.35)))
-        x_, y_ = W.SW._w_kadrze(st, 760, 70, W.P_DEKO + 0.03, 560 * 62 / 84, wys=62, m=6)
-        W.SW.zawies(st, spr, x_, y_, W.P_DEKO + 0.03, q, t, 602, "szyld PLAYING CARDS", drop=300, sway=2.4, h=62, strings=(0.08, 0.92), shadow=(4, 7, 7, 0.4))
-    W.podpis(st, t, "GUNPEI YOKOI · MAINTENANCE", 470, 236, t0=t_g - 0.1, trwanie=1.25)
+        x_, y_ = W.SW._w_kadrze(st, 760, 70, W.P_PRZOD + 0.02, 560 * 62 / 84, wys=62, m=6)
+        W.SW.zawies(st, spr, x_, y_, W.P_PRZOD + 0.02, q, t, 602, "szyld PLAYING CARDS", drop=300, sway=2.4, h=62, strings=(0.08, 0.92), shadow=(4, 7, 7, 0.4))
+    W.podpis(st, t, "GUNPEI YOKOI · MAINTENANCE", 470, 160, t0=t_g - 0.1, trwanie=1.25)
     W.najazd(st, t, t_z + 0.1, (x + 30, 466), W.P_LALKI, m=1.8, dl=0.3)
     W.swiatlo(st, w, t, dim=1.0, extra=(1.04, 1.03, 0.98))
 
@@ -479,7 +482,7 @@ def s_reka_chwyt(st, w, t, T):
     t_s, t_a, t_r = sl("reka_chwyt", "snatched"), sl("reka_chwyt", "across") - 0.25, sl("reka_chwyt", "room")
     A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (560, 366)), (t_s, (650, 366)), (t_a, (650, 366)), (t_r, (610, 366))), ruch_="stoi", seed=612, wejscie=(-60, 0, 0.6))
     W.zbliz(st, A.tor(t, (0.0, 1.16), (t_s, 1.0), (t_a, 1.0), (t_r + 0.4, 1.06)))
-    scena(st, w, t, kadz_=True)
+    scena(st, w, t, kadz_=True, lej=False)
     u = K.uk(st, t)
     # brygadzista: kanapka do ust, oczy zamknięte z rozkoszy; potem gryzie powietrze
     usta = lambda s: (s["punkt"](186, 164)[0] - 26, s["punkt"](186, 164)[1] + 21)  # noqa: E731
@@ -519,7 +522,7 @@ def s_reka_wezwanie(st, w, t, T):
     X_YO, X_YA, t_c = 246, 596, 0.52  # t_c: szczęki łapią krawat
     A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (900, 474)), (0.12, (884, 476)), (t_c, (500, 498)), (t_w + 0.1, (510, 498)), (t_w + 0.8, (556, 432)), (t_b - 0.35, (556, 432)), (t_b + 0.2, (436, 446))), ruch_="stoi", seed=614, wstrzas=[(t_c, 9)])
     W.zbliz(st, A.tor(t, (0.0, 1.22), (t_w, 1.22), (t_w + 0.75, 1.36), (t_b - 0.35, 1.36), (t_b + 0.2, 0.94), (t_o, 0.98), (T, 1.04)))
-    scena(st, w, t, tempo=0.9)
+    scena(st, w, t, tempo=0.9, lej=False)
     K.lalka(st, t, "brygadzista", "brygadzista", X_BR, h=318, flip=-1.0, wejscie=False, przod=20, tyl=12, mina="zlosc")
     t_p = t_o - 0.05  # Yokoi puszcza krawat
     zl = A.gladko(A.okno(t, t_c - 0.1, t_c + 0.02))

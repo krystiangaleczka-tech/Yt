@@ -13,7 +13,7 @@ Błędów: 0. Uwag: 4.
 | 8 | art_malarz | 24 | 51 | 2 | 23 | 0.08 | OK |
 | 9 | d_niesie | 25 | 27 | 25 | 23 | 0.08 | OK |
 | 10 | d_pytanie | 28 | 8 | 2 | 62 | 0.08 | **uwaga:** ostatnia ćwiartka 2.2× pierwszej |
-| 11 | d_start | 62 | 15 | 7 | 17 | 0.08 | OK |
+| 11 | d_start | 60 | 17 | 8 | 15 | 0.08 | OK |
 | 12 | d_klej | 24 | 11 | 20 | 46 | 0.08 | OK |
 | 13 | gang_bankrut | 31 | 33 | 12 | 25 | 0.08 | OK |
 | 14 | d_mala | 34 | 24 | 35 | 7 | 0.08 | OK |
@@ -21,17 +21,17 @@ Błędów: 0. Uwag: 4.
 | 16 | plan_ryz | 37 | 4 | 26 | 34 | 0.08 | OK |
 | 17 | plan_upadek | 23 | 57 | 17 | 2 | 0.08 | OK |
 | 18 | plan_zasiew | 46 | 3 | 44 | 6 | 0.08 | OK |
-| 19 | reka_dyplom | 35 | 20 | 15 | 30 | 0.08 | OK |
+| 19 | reka_dyplom | 31 | 21 | 18 | 30 | 0.08 | OK |
 | 20 | reka_warsztat | 34 | 17 | 36 | 14 | 0.08 | OK |
-| 21 | reka_chwyt | 47 | 15 | 12 | 26 | 0.08 | OK |
-| 22 | reka_wezwanie | 30 | 31 | 20 | 19 | 0.08 | OK |
+| 21 | reka_chwyt | 43 | 15 | 12 | 30 | 0.08 | OK |
+| 22 | reka_wezwanie | 27 | 33 | 20 | 20 | 0.08 | OK |
 | 23 | reka_drzwi | 29 | 47 | 12 | 12 | 0.08 | OK |
-| 24 | reka_rozkaz | 30 | 13 | 29 | 29 | 0.08 | OK |
+| 24 | reka_rozkaz | 30 | 13 | 29 | 28 | 0.08 | OK |
 | 25 | reka_zaklad | 26 | 35 | 25 | 14 | 0.08 | OK |
 | 26 | reka_nazwa | 17 | 10 | 40 | 34 | 0.08 | OK |
 | 27 | reka_milion | 47 | 32 | 12 | 9 | 0.08 | OK |
 | 28 | reka_dzieci | 61 | 20 | 14 | 5 | 0.08 | OK |
-| 29 | reka_awans | 30 | 16 | 38 | 17 | 0.08 | OK |
+| 29 | reka_awans | 29 | 18 | 36 | 17 | 0.08 | OK |
 | 30 | reka_milosc | 49 | 18 | 20 | 14 | 0.08 | OK |
 | 31 | d_regal | 74 | 8 | 5 | 13 | 0.08 | OK |
 | 32 | reka_koniec | 62 | 4 | 20 | 14 | 0.08 | OK |
@@ -47,7 +47,7 @@ Błędów: 0. Uwag: 4.
 | 42 | auto_pomysl | 53 | 37 | 10 | 0 | 0.08 | OK |
 | 43 | auto_sharp | 46 | 20 | 8 | 26 | 0.08 | OK |
 | 44 | d_zebranie | 24 | 37 | 19 | 20 | 0.17 | OK |
-| 45 | d_natychmiast | 35 | 21 | 27 | 17 | 0.08 | OK |
+| 45 | d_natychmiast | 35 | 21 | 26 | 17 | 0.08 | OK |
 | 46 | auto_gra | 27 | 27 | 19 | 26 | 0.08 | OK |
 | 47 | d_miliony | 32 | 3 | 15 | 50 | 0.08 | OK |
 | 48 | d_zaufanie | 44 | 33 | 23 | 0 | 0.08 | OK |

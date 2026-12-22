@@ -238,7 +238,7 @@ def s_reka_rozkaz(st, w, t, T):
     rączki; na „sell it” ramię leci przez cały gabinet nad głową Yokoia i zdejmuje z tablicy PLANS przekreśloną kartkę RICE; obaj patrzą
     na pustą pinezkę."""
     t_a, t_s = sl("reka_rozkaz", "announced"), sl("reka_rozkaz", "sell")
-    X_YO = 618
+    X_YO = 642  # głowa na gołej ścianie, nie na kartce RICE
     A.kadr(st, t, T, "PS", na=A.tor(t, (0.0, (824, 446)), (t_a, (800, 440)), (t_s - 0.1, (720, 424)), (t_s + 0.9, (640, 424))), ruch_="stoi", seed=622, wejscie=(50, 0, 0.7))
     W.zbliz(st, A.tor(t, (0.0, 1.22), (t_a, 1.12), (t_s, 1.0), (T, 1.1)))
     zd = t_s + 0.1  # szczęki na kartce
@@ -252,8 +252,8 @@ def s_reka_rozkaz(st, w, t, T):
     r_ = W.ramie(st, t, "ramię", uch[0], uch[1], cel, W.P_PRZOD + 0.012, n=8, dl=54, chwyt=1 - 0.9 * A.okno(t, zd - 0.06, zd + 0.04) - 0.5 * cis * (t < t_a + 0.6))
     prezes(st, t, "yamauchi_mlody", przod=W.dosieg(r_["gora"]), tyl=W.dosieg(r_["dol"], "tyl"), lean=A.tor(t, (0, -2), (t_a, 2), (t_s - 0.1, 3), (zd, -6), (zd + 0.5, 0)), mina=[(0.0, "neutral"), (zd + 0.4, "zdziwienie")],
            kiwa=A.tor(t, (0, 8), (t_a - 0.3, 10), (t_a, 0), (t_s, -6), (T, -4)) + 0.12 * ob, mowi=[(t_a, t_s + 0.35)])
-    kuca = A.gladko(A.okno(t, t_s - 0.62, t_s - 0.3)) * (1 - A.gladko(A.okno(t, T - 0.62, T - 0.35)) * 0.0)
-    K.lalka(st, t, "yokoi", "yokoi_kombinezon", X_YO, h=312, flip=1.0 - 2.0 * A.gladko(A.okno(t, zd + 0.1, zd + 0.32)), wejscie=False, przod=4, tyl=4, sink=0.44 * kuca, lean=A.tor(t, (0, 0), (t_s - 0.4, 0), (t_s - 0.2, 5), (zd + 0.4, 0)),
+    kuca = A.gladko(A.okno(t, t_s - 0.76, t_s - 0.44)) * (1 - A.gladko(A.okno(t, T - 0.62, T - 0.35)) * 0.0)
+    K.lalka(st, t, "yokoi", "yokoi_kombinezon", X_YO - 26 * kuca, h=312, flip=1.0 - 2.0 * A.gladko(A.okno(t, zd + 0.1, zd + 0.32)), wejscie=False, przod=4, tyl=4, sink=0.47 * kuca, lean=A.tor(t, (0, 0), (t_s - 0.5, 0), (t_s - 0.3, 5), (zd + 0.4, 0)),
             mina=[(0.0, "strach"), (t_s - 0.4, "zdziwienie")], kiwa=A.tor(t, (0, -3), (t_a, 3), (t_s - 0.3, 6), (zd + 0.3, -8)))
     if t >= zd:
         tx, ty = r_["czubek"]
@@ -518,10 +518,12 @@ def s_d_natychmiast(st, w, t, T):
     XP, YP = 862, Y_BLAT + 26
     W.rzecz(st, t, "pismo", pismo(), XP, YP, 66 - 5 * A.puls(t, t_r, 0.03, 0.02, 0.15), W.P_PRZOD + 0.004)
     if t > t_r:
-        W.rzecz(st, t, "odbitka DO IT NOW", W.odbitka("DO IT NOW"), XP, YP - 20, 34, W.P_PRZOD + 0.0044, anchor=(0.5, 0.5), rot=-5, rim=0) if False else _odbitka(st, t, "DO IT NOW", (190, 44, 40), XP, YP - 27, 34, -5)
+        n = _odbitka(st, t, "DO IT NOW", (190, 44, 40), XP, YP - 27, 34, -5)
+        if t > t_r + 0.85:
+            K.uk(st, t).napis(n, (0.0, 0.0, 1.0, 1.0), "DO IT NOW")
     gora = (X_B - 104, 446)
     dol = (XP + 2, YP - 74)
-    p_ = A.tor(t, (0.0, (X_B - 56, 500)), (0.7, gora), (t_r - 0.14, (gora[0], gora[1] - 6)), (t_r, dol), (t_r + 0.35, dol), (t_r + 0.8, (XP + 44, Y_BLAT - 10)))
+    p_ = A.tor(t, (0.0, (X_B - 56, 500)), (0.7, gora), (t_r - 0.14, (gora[0], gora[1] - 6)), (t_r, dol), (t_r + 0.35, dol), (t_r + 0.55, (XP + 62, Y_BLAT - 34)), (t_r + 0.8, (XP + 104, Y_BLAT - 32)))  # odkłada stempel obok pisma: cały napis widoczny
     szk = prezes(st, t, przod=W.dosieg(p_), tyl=lambda s: s["punkt"](190, 372), lean=A.tor(t, (0, 2), (0.7, 5), (t_r - 0.14, 6), (t_r, 1), (t_r + 0.7, 0)), mina=[(0.0, "neutral"), (t_r - 0.1, "zlosc"), (t_r + 0.6, "neutral"), (t_n + 0.05, "neutral")],
                  kiwa=A.tor(t, (0, 0), (0.7, -6), (t_r, 10), (t_r + 0.6, 0), (t_w, 0), (t_w + 0.25, 4)))
     hx, hy = szk["przod"]["dlon"]

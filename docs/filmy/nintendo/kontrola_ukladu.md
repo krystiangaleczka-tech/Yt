@@ -457,6 +457,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | yamauchi: dłoń (przednia) sięga celu | 0 / 139 | 0 |  |
 | yamauchi: twarz odsłonięta | 0 / 139 | 0 |  |
 | tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 0 | 139 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (1); napisu nie ma w kadrze (137) |  |
+| odcisk DO IT NOW: napis „DO IT NOW” cały i odsłonięty | 0 / 62 | 0 |  |
 
 # d03_14 auto_gra — 165 klatek (co 1.) — błędów: 0
 
