@@ -13,6 +13,7 @@ reagujesz i mówisz, co lepsze. Zawodnicy: **Claude Opus 5.6, GPT-6.3 Astra, Gem
 | W czym rzeźba? | **Blender** | jak u Stefana; jeden nieruchomy obiekt |
 | W czym bazyliszek? | **Three.js, jako film na żywo** | w Blenderze każdą klatkę trzeba by liczyć, razy trzy modele |
 | Po polsku czy po angielsku? | **Po polsku, z automatycznym dubbingiem na angielski** | punkt 2 |
+| Jaki kanał? | **Nowy, polski** (decyzja reżysera, 22.12.2026) | inny język i inny widz niż „Paper Theatre”; start: punkt 8 |
 
 ## 2. Język: polski
 
@@ -32,8 +33,6 @@ Porównałem 25 polskich i 23 angielskie filmy o tym samym (testy modeli i gry r
 - **Film stoi na Twojej reakcji.** Szukanie słów po angielsku zabije tempo.
 - **Angielską widownię dokładasz bez nagrywania**: YouTube automatycznie dubbinguje z polskiego na angielski. Włącz to przy wgrywaniu
   i odsłuchaj przed publikacją.
-
-**Do ustalenia: kanał.** „Paper Theatre” to angielskie dokumenty, więc polski film o AI lepiej wrzucić na osobny kanał.
 
 To próba z wyszukiwarki, nie z całego YouTube, a filmy mają różny wiek. Pokazuje, że polski nie jest gorszym wyborem, a nie że zawsze wygra.
 
@@ -222,7 +221,35 @@ Koszt to tokeny razy ceny z tabeli wyżej. Przy abonamencie podpisz „tyle kosz
 5. Wytnij czekanie i powtórzenia. Wpadki i śmiech zostają. Głos na wierzchu, całość −16 LUFS.
 6. Obejrzyj raz bez dźwięku: czy zawsze wiadomo, czyja to gra?
 
-## 8. Publikacja
+## 8. Nowy kanał
+
+**Zrób to przed nagraniem**, bo od weryfikacji zależy, czy film w ogóle da się wrzucić:
+
+1. Załóż kanał na tym samym koncie Google co „Paper Theatre”.
+2. **Potwierdź numer telefonu.** Bez tego limit to 15 minut, a film ma 18, i nie da się dodać własnej miniatury.
+3. **Potwierdź tożsamość** dokumentem albo nagraniem wideo. Na nowym kanale dopiero to odblokowuje test tytułów A/B, rozdziały, przypięty
+   komentarz, klikalne linki w opisie i funkcje wielojęzyczne.
+4. W ustawieniach kanału włącz automatyczny dubbing z publikacją ręczną, żeby odsłuchać go przed widzami.
+
+**Nazwa.** Propozycja: **Trzy Boty** (`@trzyboty`), bo od razu mówi, na czym polega format. W zapasie: Bot kontra Bot (`@botkontrabot`),
+Jeden Prompt (`@jedenprompt`). 22.12 pod tymi adresami nie było kanałów, ale czy YouTube je przyjmie, pokaże dopiero zakładanie.
+
+**Opis kanału:**
+
+```text
+Claude, ChatGPT i Gemini dostają to samo zadanie. Ja gram we wszystko, co zrobią, i mówię, kto wygrał.
+Gry, animacje i rzeźby 3D od zera. Bez gotowych modeli i bez litości.
+```
+
+**Pierwsi widzowie:**
+
+- Nowy kanał nie ma historii, więc nie licz na wynik dużych. Małe polskie kanały z mojej próby miały zwykle od 0 do ok. 600 wyświetleń na film.
+- Zacznij od Shortsów z nagranych testów, po jednym dziennie: bazyliszek, drift, deptanie partnerki. Gdy film wyjdzie, ustaw go w nich jako
+  „Powiązany film”.
+- Papierową platformówkę pokaż też widzom „Paper Theatre”, jednym wpisem. To jedyny test, który łączy oba kanały.
+- Od razu wybierz temat drugiego filmu w tym samym formacie, żeby widz miał po co subskrybować.
+
+## 9. Publikacja filmu
 
 - **Tytuły do testu:**
   1. Claude vs ChatGPT vs Gemini tworzą gry od ZERA (8 testów)
@@ -236,18 +263,18 @@ Koszt to tokeny razy ceny z tabeli wyżej. Przy abonamencie podpisz „tyle kosz
 - **Prawa**: bez muzyki z filmów i gier (najczęstszy powód blokad), bez logo Harry'ego Pottera, „Szybkich i wściekłych” i marek aut
   w miniaturze i tytule. Paul Walker tylko jako inspiracja autem, bez jego twarzy i głosu.
 
-## 9. Kto co robi
+## 10. Kto co robi
 
 | Etap | Ty | Claude |
 |---|---|---|
-| Przygotowanie | plany, OBS, Blender, jeden test próbny | opisy ośmiu obrazków wzorcowych, foldery, tabela |
+| Przygotowanie | kanał z weryfikacją, plany, OBS, Blender, jeden test próbny | opisy ośmiu obrazków wzorcowych, foldery, tabela |
 | Testy | uruchamiasz modele, grasz, nagrywasz | liczy czas i koszt |
 | Montaż | wybierasz reakcje, akceptujesz | transkrypcja, lista cięć, porównania, podpisy |
 | Publikacja | wrzucasz | tytuły, miniatura, opis PL i EN, Shortsy |
 
 Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby Opusa uruchamiaj w nowej rozmowie, poza tym repozytorium.
 
-## 10. Co jest pewne, a co nie
+## 11. Co jest pewne, a co nie
 
 - **Sprawdzone u źródła**: modele, ceny, wymagania Unreala, Godota i Unity, dubbing z polskiego na angielski, liczby z YouTube.
 - **Prawie pewne**: platformówka Stefana jest w Three.js. W opisie [streamu](https://www.youtube.com/watch?v=8m2xg4GdbSQ) pisze
@@ -267,4 +294,5 @@ Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby O
 [Unreal na macOS](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine),
 [Godot](https://docs.godotengine.org/en/stable/about/system_requirements.html),
 [Unity](https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements),
-[dubbing YouTube](https://support.google.com/youtube/answer/15569972), [9to5Google o Neonie](https://9to5google.com/2026/11/18/gemini-4-neon/).
+[dubbing YouTube](https://support.google.com/youtube/answer/15569972),
+[weryfikacja kanału](https://support.google.com/youtube/answer/9890437), [9to5Google o Neonie](https://9to5google.com/2026/11/18/gemini-4-neon/).
