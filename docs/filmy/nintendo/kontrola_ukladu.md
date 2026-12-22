@@ -687,7 +687,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | arakawa: dłoń (przednia) sięga celu | 0 / 153 | 0 |  |
-| tablica DONE: napis „NEARLY 2,000” cały i odsłonięty | 0 / 152 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| tablica DONE: napis „NEARLY 2,000” cały i odsłonięty | 0 / 148 | 5 — zasłonięty chwilowo (krócej niż 1.0 s) (5) |  |
 | arakawa: twarz odsłonięta | 0 / 153 | 0 |  |
 
 # d04_16 usa_mario — 129 klatek (co 1.) — błędów: 0
@@ -926,7 +926,7 @@ Ujęć z kontrolami: 80, błędów razem: 0.
 | dziewczynka: dłoń (przednia) sięga celu | 0 / 158 | 0 |  |
 | tata: twarz odsłonięta | 0 / 158 | 0 |  |
 | dziecko 4: twarz odsłonięta | 0 / 158 | 0 |  |
-| starszy pan: twarz odsłonięta | 0 / 60 | 98 — głowa poza kadrem (98) |  |
+| starszy pan: twarz odsłonięta | 0 / 146 | 12 — głowa poza kadrem (12) |  |
 | dziewczynka: twarz odsłonięta | 0 / 158 | 0 |  |
-| dziecko 0: twarz odsłonięta | 0 / 91 | 67 — głowa poza kadrem (67) |  |
-| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 36 | 0 |  |
+| dziecko 0: twarz odsłonięta | 0 / 148 | 10 — głowa poza kadrem (10) |  |
+| tablica PLANS: napis „PLANS” cały i odsłonięty | 0 / 97 | 0 |  |

@@ -93,7 +93,7 @@ def s_gb_szary(st, w, t, T):
     te = A.ruch(A.okno(t, t_r - 0.02, t_r + 0.3), 0.0, 0.08)
     scena(st, w, t, 1989, (0.7 + 0.5 * sz, 0.7 + 0.5 * te))
     # urządzenia zjeżdżają na nitkach, szare pierwsze
-    for i, (x, img, h, t0) in enumerate(((X_S, W.szary_klocek(150, tyl=True), 96, -0.3), (X_T, rywal_tyl(), 74, 0.1))):
+    for i, (x, img, h, t0) in enumerate(((X_S, W.szary_klocek(150), 96, -0.3), (X_T, rywal_tyl(), 74, 0.1))):
         k = A.ruch(A.okno(t, t0, t0 + 0.75), 0.0, 0.03)
         y = Y_BLAT - 470 * (1 - k)
         for s_ in (-1, 1):

@@ -574,12 +574,12 @@ def kreda(pol=False, seed=5403):
 
 
 def s_d_licznik(st, w, t, T):
-    """PO, odjazd: tablica DONE 3; Arakawa ściera trójkę rękawem i na „two thousand” z dumą pisze 4 (niżej TO DO: NEARLY 2,000); na „no proof”
-    kamera odjeżdża, a on odwraca się, idzie dwa kroki i patrzy na rzędy automatów po horyzont; wraca do tablicy, unosi kredę
-    i na „play” kreda łamie mu się w palcach (najazd)."""
+    """PO, odjazd: tablica DONE 3; Arakawa ściera trójkę rękawem i na „two thousand” pisze 4 (niżej TO DO: NEARLY 2,000); na „to do”, przy
+    ostatniej kresce, kreda łamie mu się w palcach; na „no proof” kamera odjeżdża, a on odwraca się, idzie dwa kroki i patrzy na rzędy
+    automatów po horyzont. Zostaje tam ze złamaną kredą w dłoni; na „play” najazd na niego i na tablicę, a on przysiada z wrażenia."""
     t_n, t_p, t_k = sl("d_licznik", "two") + 0.02, sl("d_licznik", "no"), sl("d_licznik", "play")
-    A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (740, 456)), (t_n, (730, 450)), (t_p - 0.3, (740, 450)), (t_p + 0.6, (650, 384)), (t_k - 0.45, (650, 380)), (t_k - 0.05, (776, 424)), (T, (782, 430))), ruch_="stoi", seed=543, wejscie=(50, 0, 0.5))
-    W.zbliz(st, A.tor(t, (0.0, 1.70), (t_n + 0.4, 1.76), (t_p - 0.3, 1.62), (t_p + 0.6, 1.0), (t_k - 0.45, 1.02), (t_k - 0.05, 1.70), (T, 1.86)))
+    A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (740, 456)), (t_n, (730, 450)), (t_p - 0.3, (740, 450)), (t_p + 0.6, (650, 384)), (t_k - 0.45, (650, 380)), (t_k - 0.05, (824, 424)), (T, (832, 430))), ruch_="stoi", seed=543, wejscie=(50, 0, 0.5))
+    W.zbliz(st, A.tor(t, (0.0, 1.70), (t_n + 0.4, 1.76), (t_p - 0.3, 1.62), (t_p + 0.6, 1.0), (t_k - 0.45, 1.02), (t_k - 0.05, 1.56), (T, 1.68)))
     warsztatownia(st, w, t, sw=tuple(0.5 - 0.055 * i for i in range(7)), lampy=((1130, 0.70), (150, 0.72)))
     XT, YT, HT = 690, 386, 268
     WT = HT * 460 / 400
@@ -595,36 +595,35 @@ def s_d_licznik(st, w, t, T):
     u.napis("tablica DONE", (0.06, 0.68, 0.94, 0.86), "NEARLY 2,000", oprocz=())
     na = lambda px, py: (XT + (px - 230) * HT / 400, YT + (py - 200) * HT / 400)  # noqa: E731
     CYF = na(334, 120)
-    t_og, t_wr = t_p + 0.10, t_k - 1.0  # ogląda się na rzędy; wraca do tablicy
-    X_A = A.tor(t, (t_og + 0.2, 872), (t_og + 0.7, 966), (t_wr, 966), (t_wr + 0.45, 886), przestrzal=0.0)
-    idz = t_og + 0.2 < t < t_og + 0.7 or t_wr < t < t_wr + 0.45
-    fl = -1.0 if t < t_og else A.zwrot(t, t_og, -1.0, 1.0, dl=0.2) if t < t_wr - 0.1 else A.zwrot(t, t_wr - 0.1, 1.0, -1.0, dl=0.2)
-    spad = t_k + 0.02
+    t_og = t_p + 0.10  # ogląda się na rzędy i już tam zostaje
+    X_A = A.tor(t, (t_og + 0.2, 872), (t_og + 0.7, 966), przestrzal=0.0)
+    idz = t_og + 0.2 < t < t_og + 0.7
+    fl = -1.0 if t < t_og else A.zwrot(t, t_og, -1.0, 1.0, dl=0.2)
+    spad = kk[2] + 0.17  # kreda pęka na końcu ostatniej kreski
     if t < t_n - 0.14:  # ściera: rękaw jeździ po cyfrze
         cel = (CYF[0] - 6 + 22 * math.sin(t * 17), CYF[1] + 6 + 16 * math.sin(t * 8.5))
         cel = W.mix(na(424, 196), cel, A.gladko(A.okno(t, 0.12, 0.34)))
         cel = W.mix(cel, na(350, 56), A.gladko(A.okno(t, t_n - 0.26, t_n - 0.14)))
-    elif t < t_n + 0.66:
+    elif t < t_n + 0.80:
         cel = A.tor(t, (kk[0], na(350, 56)), (kk[1] - 0.02, na(282, 148)), (kk[1] + 0.18, na(388, 148)), (kk[2], na(352, 92)), (kk[2] + 0.16, na(352, 184)))
     else:
         cel = None
-        podn = A.gladko(A.okno(t, t_k - 0.5, t_k - 0.12))
-    przod = W.dosieg((cel[0] + 20, cel[1] + 6)) if cel else W.dosieg(lambda s: W.mix(W.mix(s["punkt"](206, 330), s["punkt"](168, 396), A.gladko(A.okno(t, t_og + 0.2, t_og + 0.8))), na(404, 140) if podn > 0 else s["punkt"](206, 330), podn) if t > t_n + 0.66 else s["punkt"](206, 330))
-    szk = K.lalka(st, t, "arakawa", "arakawa", X_A, h=322, flip=fl, wejscie=False, glebia=0.006, hop=6 if idz else 0, przod=przod, tyl=A.tor(t, (0, 12), (t_n + 0.6, 14), (t_n + 0.9, 58), (t_og, 50), (t_og + 0.4, 74), (t_og + 1.0, 8)) + (22 * math.sin(t * 15) if idz else 0), sink=0.03 * A.gladko(A.okno(t, t_og + 0.7, t_og + 1.0)) * (1 - A.okno(t, t_wr, t_wr + 0.3)), lean=A.tor(t, (0, 7), (t_n + 0.6, 8), (t_n + 1.0, -6), (t_og, -5), (t_og + 0.3, -7), (t_og + 0.9, 5), (t_wr, 5), (t_wr + 0.4, 3), (t_k, 3), (t_k + 0.15, -4)) + 1.5 * math.sin(t * 17) * (0.34 < t < t_n - 0.12),
-                  mina=[(0.0, "neutral"), (t_n + 0.55, "radosc"), (t_og + 0.25, "zdziwienie"), (t_wr, "neutral"), (t_k + 0.05, "strach")], kiwa=A.tor(t, (0, -4), (t_n + 0.6, -6), (t_n + 1.0, -10), (t_og, -6), (t_og + 0.4, -14), (t_og + 1.1, 12), (t_wr, 10), (t_wr + 0.4, -4), (t_k, -4), (t_k + 0.3, 14), (T, 15)), tint=CIEPLO)
+    przod = W.dosieg((cel[0] + 20, cel[1] + 6)) if cel else W.dosieg(lambda s: W.mix(W.mix((na(352, 184)[0] + 20, na(352, 184)[1] + 6), s["punkt"](250, 262), A.gladko(A.okno(t, t_n + 0.80, t_n + 1.0))), s["punkt"](236, 352), A.gladko(A.okno(t, t_og + 0.1, t_og + 0.6))))
+    szk = K.lalka(st, t, "arakawa", "arakawa", X_A, h=322, flip=fl, wejscie=False, glebia=0.006, hop=6 if idz else 0, przod=przod, tyl=A.tor(t, (0, 12), (t_n + 0.6, 14), (t_n + 0.9, 58), (t_og, 50), (t_og + 0.4, 74), (t_og + 1.0, 8)) + (22 * math.sin(t * 15) if idz else 0), sink=0.03 * A.gladko(A.okno(t, t_og + 0.7, t_og + 1.0)) + 0.07 * A.gladko(A.okno(t, t_k - 0.05, t_k + 0.3)), lean=A.tor(t, (0, 7), (t_n + 0.78, 8), (t_n + 1.0, -5), (t_og, -5), (t_og + 0.3, -7), (t_og + 0.9, 5), (t_k - 0.1, 6), (t_k + 0.2, -5), (T, -4)) + 1.5 * math.sin(t * 17) * (0.34 < t < t_n - 0.12),
+                  mina=[(0.0, "neutral"), (t_n + 0.3, "radosc"), (spad + 0.05, "zdziwienie"), (t_og + 0.9, "neutral"), (t_k - 0.02, "strach")], kiwa=A.tor(t, (0, -4), (spad, -6), (spad + 0.25, 8), (t_og, 10), (t_og + 0.4, -14), (t_og + 1.0, 6), (t_k - 0.1, 2), (t_k + 0.25, 13), (T, 15)), tint=CIEPLO)
     if szk:
         hx, hy = szk["przod"]["dlon"]
         if t < spad:
             W.rzecz(st, t, "kreda", kreda(), hx + (-14 if fl < 0 else 14), hy - 5, 10, szk["p"] + 0.004, anchor=(0.6, 0.5) if fl < 0 else (0.4, 0.5), rot=14)
         else:
-            q = t - spad
-            W.rzecz(st, t, "kreda", kreda(True), hx - 8, hy - 5, 10, szk["p"] + 0.004, anchor=(0.6, 0.5), rot=14)
+            q, (kx, ky) = t - spad, na(352, 184)
+            W.rzecz(st, t, "kreda", kreda(True), hx + (-8 if fl < 0 else 8), hy - 6, 13, szk["p"] + 0.004, anchor=(0.6, 0.5) if fl < 0 else (0.4, 0.5), rot=14 if fl < 0 else -14)
             for i in range(3):
-                x, y = hx - 22 - (46 + 26 * i) * q, hy - 6 - (90 - 20 * i) * q + 620 * q * q
+                x, y = kx - 4 - (46 + 26 * i) * q, ky - (90 - 20 * i) * q + 620 * q * q
                 if y < W.STOPY - 34:
-                    st.put(KL.spr("kawałek kredy", kreda(True)), x, y, szk["p"] + 0.0045, h=(10, 7, 5)[i], anchor=(0.5, 0.5), rot=600 * q * (-1) ** i, shadow=(1, 2, 3, 0.35))
-            st.put(KL.spr("obłoczek 2", W.obloczek(seed=53)), hx - 22, hy - 8 - 20 * q, szk["p"] + 0.0046, h=30 + 74 * q, anchor=(0.5, 0.5), alpha=max(0.0, 0.95 - 1.3 * q), shadow=None)
-        if cel and t > t_n - 0.1:
+                    st.put(KL.spr("kawałek kredy", kreda(True)), x, y, szk["p"] + 0.0045, h=(12, 9, 6)[i], anchor=(0.5, 0.5), rot=600 * q * (-1) ** i, shadow=(1, 2, 3, 0.35))
+            st.put(KL.spr("obłoczek 2", W.obloczek(seed=53)), kx - 4, ky - 6 - 20 * q, szk["p"] + 0.0046, h=30 + 74 * q, anchor=(0.5, 0.5), alpha=max(0.0, 0.95 - 1.3 * q), shadow=None)
+        if cel and t_n - 0.1 < t < spad:
             st.put(KL.spr("obłoczek 1", W.obloczek(seed=52)), hx - 14, hy + 14, szk["p"] + 0.0046, h=16, anchor=(0.5, 0.5), alpha=0.5, shadow=None)
     W.swiatlo(st, w, t, dim=1.02, extra=(1.02, 1.0, 0.97))
 

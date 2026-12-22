@@ -1006,6 +1006,18 @@ NES 1:1”. Film ma twarde wymaganie: bez logo i postaci z gier w kadrze.
 
 - Urządzenie trzyma się ekranem do grającego: widz widzi plecy (grubość, żebra, klapkę baterii) i światło ekranu na twarzy.
 - Kształt i barwy są wymyślone; guziki w jednym kolorze. Cztery kolorowe guziki na szarej obudowie to już konkretny model.
+- Zasada obejmuje też drobne tło: obrazek w gablocie, plakat, naklejkę. Reżyser (22.12, druga tura): „rozpoznawalny front
+  DMG-01 w ramce niepotrzebnie łamie regułę”.
+
+### 1.47 Co się stało, zostaje do końca ujęcia
+
+**Reżyser 22.12.2026 (Nintendo, druga tura):** „tablica PLANS nagle znika i wraca pod nią ramka z Ultra Hand”; „Arakawa znów
+podnosi kredę do napisanej czwórki”.
+
+- Rzecz, która wjechała na scenę i coś zasłoniła, wisi do cięcia albo do zaciemnienia. Odjazd w połowie ujęcia widz bierze
+  za wyłączoną warstwę. Gdy nie mieści się razem z następnym zdarzeniem, zmienia się kadr, nie rzecz.
+- Czynność skończona jest skończona: napis napisany, śruba wkręcona. Ręka nie wraca do niej drugi raz tym samym gestem.
+- Skutek (złamana kreda, pusty kubek) zostaje w dłoni i widać go w ostatniej klatce.
 
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
@@ -1044,6 +1056,8 @@ Zanim ujęcie trafi do Studio do oceny:
      za ręka znikąd”, „postacie za jakimiś rzeczami, a nie przed”).
    - **Zdarzenia i głowy** (1.43, 1.44): przy każdym zdarzeniu z opisu zapisz pierwszą i ostatnią klatkę, w której je widać
      (≥ 0,8 s, w kadrze); na klatkach z twarzą sprawdź, co jest za głową i tuż nad nią.
+   - **Skutek zostaje** (1.47): porównaj klatkę tuż po zdarzeniu z ostatnią klatką ujęcia. Co przybyło na scenie, nadal tam
+     jest, a skończonej czynności nikt nie powtarza.
    - **Pary cięć**: dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
      dnia, kto gdzie jest, kto co trzyma, co leży), i czy n+1 to kontynuuje. Gdzie wynikanie się rwie, wolno dodać krótkie
      ujęcie-pomost (reżyser 21.11, „Bonnie and Clyde”: „zobacz każde ujęcie n i sprawdź, czy n+1 i n−1 jest spójne w miarę
@@ -1437,6 +1451,7 @@ i błędy znalezione w kontroli.
 | NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
 | NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
 | Nintendo, cały film w podglądzie 480p (22.12, reżyser wkleił listę: 7 błędów krytycznych, 17 usterek, 4 drobiazgi) | postacie spłaszczały się do kreski przy każdym obrocie; kleszcze we wnęce jak rogi na głowie prezesa (auto_dwa, d_trzeci); prezes lewitował w limuzynie, klamka i lusterko wisiały luzem (auto_yokoi, auto_pasazer); brwi z poprzedniego gagu zostały na twarzy (art_guzik); rant arkusza wzgórz jako biały łuk na niebie (yo_droga); kieszeń na środku spodni, bez siadania (kz_kieszen); ramię w finale inne niż w reszcie filmu (mu_koniec); atrament z tych samych klocków (gang_bankrut); napis NEW PLAN ucięty przez 3 s (reka_koniec); neon ściany jak przewód (dlug_laser); odcięte dłonie-rękawice (auto_pomysl); zdarzenia za krótkie albo poza kadrem (art_szkice, art_popeye, d_licznik, d_wybor, d_start, yo_odejscie); klon prezesa i jeden gest w całej kolejce (usa_kolejka); dzieci z ręką jak w salucie (mu_fabryka); ekrany konsol do kamery (gb_sto); licznik bez przecinków (reka_milion) | 1.42–1.46 (nowe); 1.2 (rzecz z poprzedniego gagu znika), 1.7, 1.13, 1.41 |
+| Nintendo, druga tura po podglądzie 480p (22.12) | tablica PLANS odjeżdżała w połowie finału i spod niej wracała gablota z ramieniem (mu_koniec); Arakawa po odjeździe kamery znów podnosił kredę do gotowej czwórki (d_licznik); przód znanej szarej konsoli w gablocie (mu_monety, mu_koniec) | 1.47 (nowa), 1.46 (także drobne tło) |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

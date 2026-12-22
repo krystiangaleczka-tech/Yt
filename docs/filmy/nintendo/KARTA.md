@@ -12,8 +12,8 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 3–4. Pierwsze 3 minuty i plan miejsc: **zatwierdzone przez reżysera 21.12.2026** po pięciu korektach ([ROZPISKA.md](ROZPISKA.md),
   [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
 - [ ] 5. Rozpiska i księga świata **zatwierdzone 21.12.2026** („Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do
-  lektora/rysowania”). Styl prologu przyjęty słowami **„Rysuj cały film”** (22.12.2026); narysowane wszystkie 85 ujęć na 26 tłach,
-  czekają na ocenę gry i rytmu przez reżysera
+  lektora/rysowania”). Styl prologu przyjęty słowami **„Rysuj cały film”** (22.12.2026); narysowane wszystkie 85 ujęć na 26 tłach
+  i poprawione po dwóch turach uwag; reżyser zamyka obraz po trzech ostatnich zmianach (22.12.2026)
 - [ ] 6. Lektor i dźwięk — zestaw nagrania gotowy (`output/nintendo/pc/1_nagraj_lektora.bat`, na komputerze reżysera, jeszcze niesprawdzony
   na Windows); do czasu nagrania ujęcia chodzą na czasach szacowanych ze słów
 - [ ] 7. Kontrole
@@ -199,8 +199,8 @@ Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`).
 
 ### Stan rysunku (22.12.2026)
 
-Reżyser przyjął styl prologu i lalek słowami „Rysuj cały film” (22.12.2026). Narysowane są wszystkie 85 ujęć na 26 tłach. Na ocenę gry
-i rytmu przez reżysera czeka cały film. Nic nie jest jeszcze nagrane: czasy są szacowane ze słów i przeliczą się po nagraniu lektora.
+Reżyser przyjął styl prologu i lalek słowami „Rysuj cały film” (22.12.2026). Narysowane są wszystkie 85 ujęć na 26 tłach. Reżyser obejrzał
+cały film dwa razy; po drugiej turze zostały trzy poprawki i przejście do lektora. Nic nie jest jeszcze nagrane: czasy są szacowane ze słów i przeliczą się po nagraniu lektora.
 
 | Tło (`output/nintendo/miejsca/`) | Narysowane ujęcia |
 |---|---|
@@ -240,16 +240,19 @@ Co rysunek zmienia wobec rozpiski i planu, do oceny reżysera:
   w czasie, a nie ciągłym ruchem: ludzie stoją tam już inaczej i trudno było udawać, że tylko przeszli.
 - `yo_droga`: pusta jesienna droga w porannej mgle, bez auta, ludzi i śladu wypadku. Ujęcie jest poważne, bez gagów.
 - `mu_koniec`: składane ramię, takie samo jak w całym filmie, wysuwa się ku widzowi i zostaje jako ostatnie, gdy reszta gaśnie. Na tablicy
-  PLANS zostaje samotna pinezka.
+  PLANS zostaje samotna pinezka, a sama tablica wisi, cała w kadrze, aż do zaciemnienia.
 - W muzeum zwiedzający obsługują ramiona przy ladzie z monetami; tablica MUSEUM zjeżdża na nitkach.
 
 Poprawki po podglądzie całego filmu (22.12.2026, lista reżysera: 7 błędów krytycznych, 17 usterek, 4 drobiazgi). Kwestie, kolejność i czasy
-ujęć zostały bez zmian. Co z tego wynika dla dalszej pracy:
+ujęć zostały bez zmian. Druga tura (22.12.2026) dotyczyła już tylko `mu_koniec`, `d_licznik` i obrazka w gablocie muzeum; reżyser: „Po tych trzech
+zmianach wgrywaj wpis do Studio i możemy przejść do lektora/dźwięku”. Co z tego wynika dla dalszej pracy:
 
 - Lalki odwracają się twardo, bez zwężania do kreski (`uklad_nt.py`, `Uklad.lalka`; Wytyczne 1.42).
 - Regał w gabinecie wisi nad głowami lalek (`gabinet.py`, `REGAL_Y`).
 - Składane ramię jest jedno w całym filmie, także w finale (`muzeum.py`, `ramie_ku_nam`).
 - Szare konsole grający trzymają ekranem do siebie: widać plecy i światło na twarzy. Pady w `kz_krzyz` mają wymyślone kształty i barwy.
+- Przodu szarej konsoli film nie pokazuje nigdzie. W gablocie muzeum wisi wymyślona szara płytka z suwakiem (`wspolne.py`, `szara_plytka`).
+- `d_licznik`: kreda łamie się przy ostatniej kresce czwórki i Arakawa zostaje z ułamkiem w dłoni do końca ujęcia; nie wraca do tablicy.
 - Yokoi na targach w 1995 r. ma osobną lalkę `yokoi_siwy_czerwien`, żeby siwizna była widoczna w czerwonym świetle.
 
 ## 9. Prognoza w ciemno

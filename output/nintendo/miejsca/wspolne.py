@@ -646,16 +646,21 @@ def pilka(r=22, kolor=(214, 52, 44), seed=65):
 # ---------- kieszonkowe konsole 1989 (własny projekt, bez napisów i logo) ----------
 
 @KL.klocek
-def szary_klocek(h=150, tyl=False, seed=7301):
-    """Szary klocek z małym zielonkawym ekranem (arkusz 0,64 h × h): krzyżak i dwa turkusowe guziki; tyl — same plecy z klapką baterii."""
+def szary_klocek(h=150, seed=7301):
+    """Szary klocek z filmu, zawsze od pleców (arkusz 0,64 h × h): klapka baterii i szpary głośnika. Przodu nie rysujemy: byłby rozpoznawalny."""
     w, k = int(h * 0.64), (178, 178, 172)
-    baza = [(KL.M(KL.R(2, 8, w - 2, h - 2), KL.R(8, 2, w - 8, h)), k, dict(edge=2, shade=0.14))]
-    if tyl:
-        return KL.sklej(w, h, baza + [(KL.R(w * 0.2, h * 0.55, w * 0.8, h * 0.88), KL.sh(k, 0.88), dict(edge=1)), *[(KL.R(w * 0.3, h * (0.14 + 0.06 * i), w * 0.7, h * (0.165 + 0.06 * i)), KL.sh(k, 0.6), dict(cien=0)) for i in range(4)]], seed)
-    return KL.sklej(w, h, baza + [(KL.R(w * 0.12, h * 0.08, w * 0.88, h * 0.5), (92, 94, 104), dict(edge=1)), (KL.R(w * 0.24, h * 0.13, w * 0.76, h * 0.45), (170, 186, 120), dict(edge=1, kind="gladki")),
-                                  (KL.M(KL.R(w * 0.13, h * 0.66, w * 0.43, h * 0.735), KL.R(w * 0.225, h * 0.605, w * 0.335, h * 0.79)), (48, 48, 54), dict(edge=1)),
-                                  (KL.E(w * 0.64, h * 0.735, w * 0.085, w * 0.085), (40, 120, 124), dict(edge=1)), (KL.E(w * 0.84, h * 0.665, w * 0.085, w * 0.085), (40, 120, 124), dict(edge=1)),
-                                  *[(KL.L([(w * (0.62 + 0.08 * i), h * 0.94), (w * (0.67 + 0.08 * i), h * 0.86)], 3), KL.sh(k, 0.6), dict(cien=0)) for i in range(4)]], seed + 1)
+    return KL.sklej(w, h, [(KL.M(KL.R(2, 8, w - 2, h - 2), KL.R(8, 2, w - 8, h)), k, dict(edge=2, shade=0.14)), (KL.R(w * 0.2, h * 0.55, w * 0.8, h * 0.88), KL.sh(k, 0.88), dict(edge=1)),
+                           *[(KL.R(w * 0.3, h * (0.14 + 0.06 * i), w * 0.7, h * (0.165 + 0.06 * i)), KL.sh(k, 0.6), dict(cien=0)) for i in range(4)]], seed)
+
+
+@KL.klocek
+def szara_plytka(h=112, seed=7311):
+    """Wymyślona szara płytka kieszonkowa do gabloty (arkusz 0,72 h × h): jasny ekran w środku, pod nim suwak z żółtą gałką, u góry trzy kropki.
+    Celowo niepodobna do żadnej prawdziwej konsoli."""
+    w, k = int(h * 0.72), (178, 178, 172)
+    return KL.sklej(w, h, [(KL.M(KL.R(2, 12, w - 2, h - 2), KL.R(12, 2, w - 2, h - 2)), k, dict(edge=2, shade=0.14)), *[(KL.E(w * (0.36 + 0.14 * i), h * 0.13, w * 0.04, w * 0.04), KL.sh(k, 0.55), dict(cien=0)) for i in range(3)],
+                           (KL.R(w * 0.14, h * 0.24, w * 0.86, h * 0.64), (84, 88, 100), dict(edge=1)), (KL.R(w * 0.22, h * 0.3, w * 0.78, h * 0.58), (214, 226, 232), dict(edge=1, kind="gladki")),
+                           (KL.R(w * 0.16, h * 0.795, w * 0.84, h * 0.845), (84, 88, 100), dict(edge=1)), (KL.E(w * 0.64, h * 0.82, w * 0.12, w * 0.12), (238, 190, 60), dict(edge=1))], seed)
 
 
 TECZA = ((226, 62, 54), (240, 146, 48), (246, 214, 72), (92, 176, 92), (66, 130, 206), (136, 84, 176))

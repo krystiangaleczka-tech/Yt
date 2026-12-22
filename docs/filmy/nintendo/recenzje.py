@@ -53,4 +53,16 @@ DZIENNIK_PO = [
      "krzyżaki na padach trafiają w narysowane miejsca (kz_krzyz).\nKwestie, kolejność i czasy ujęć bez zmian. Nowe zasady: Wytyczne 1.42–1.46.\n"
      "Wynik kontroli: układ, ruch, ciągłość, dziury i scenografia bez błędów, 4 uwagi o ruchu. To znaczy tylko, że rysunek trzyma zasady; poprawki ocenia reżyser.",
      ["output/nintendo/miejsca", "output/nintendo/uklad_nt.py", "docs/WYTYCZNE_UJEC.md", "docs/filmy/nintendo/ujecia/dane.py"]),
+    ("Claude", "poprawka", "Druga tura reżysera: finał, złamana kreda i obrazek w muzeum",
+     "Dlaczego: reżyser obejrzał poprawiony film i zostawił trzy rzeczy (22.12.2026).\n"
+     "Co: mu_koniec — pusta tablica PLANS wisi cała w kadrze aż do zaciemnienia, kamera odjeżdża szerzej, żeby zmieścić ją razem z całym ramieniem; "
+     "d_licznik — kreda łamie się przy ostatniej kresce czwórki, Arakawa odwraca się do automatów i zostaje ze złamaną kredą, nie wraca do tablicy; "
+     "mu_monety i mu_koniec — w gablocie wisi wymyślona szara płytka, przodu znanej konsoli nie ma już w żadnym ujęciu.\n"
+     "Kwestie, kolejność i czasy ujęć bez zmian. Nowa zasada: Wytyczne 1.47.\n"
+     "Wynik kontroli: układ, ruch, ciągłość i dziury bez błędów. To znaczy tylko, że rysunek trzyma zasady; poprawki ocenia reżyser.",
+     ["output/nintendo/miejsca/muzeum.py", "output/nintendo/miejsca/magazyn.py", "output/nintendo/miejsca/wspolne.py", "docs/WYTYCZNE_UJEC.md"]),
+    ("reżyser (z czatu, zapisał Claude)", "decyzja", "Po trzech poprawkach: przejście do lektora i dźwięku",
+     "Słowa reżysera (22.12.2026): „Po tych trzech zmianach wgrywaj wpis do Studio i możemy przejść do lektora/dźwięku.” "
+     "Licznik w reka_milion zostaje bez przecinków („jako mechaniczne klapki wygląda naturalnie — zostaw”).",
+     ["docs/filmy/nintendo/KARTA.md"]),
 ]

@@ -27,8 +27,8 @@ def sciana(seed=8401):
 
 
 @KL.klocek
-def gablota(co="karty", seed=8403):
-    """Gablota na ścianie (190 × 170): drewniana rama, ciemne tło, w środku karty z kwiatem | złożone ramię | szary klocek."""
+def gablota(co="karty", seed=8425):
+    """Gablota na ścianie (190 × 170): drewniana rama, ciemne tło, w środku karty z kwiatem | złożone ramię | wymyślona szara płytka."""
     parts = [(KL.R(2, 2, 188, 168), KL.sh(DREWNO, 0.8), dict(edge=2, shade=0.12)), (KL.R(16, 16, 174, 154), (62, 66, 84), dict(edge=1, kind="gladki"))]
     if co == "karty":
         for i, (x, k) in enumerate(((42, CZERW), (76, (70, 110, 90)), (110, ZOLTA))):
@@ -40,7 +40,7 @@ def gablota(co="karty", seed=8403):
         parts += [(KL.L([(138, 70), (160, 58)], 9), CZERW, dict(edge=1)), (KL.L([(138, 100), (160, 112)], 9), CZERW, dict(edge=1))]
     im = KL.sklej(190, 170, parts, seed)
     if co == "klocek":
-        a = W.szary_klocek(112)
+        a = W.szara_plytka(112)
         im.alpha_composite(a, (95 - a.size[0] // 2, 29))
     return im
 
@@ -197,12 +197,12 @@ def ciemnosc():
 
 def s_mu_koniec(st, w, t, T):
     """Z, odjazd (ciąg): dziewczynka za ladą wysuwa ramię ku kamerze; na „plans” za nią zjeżdża na nitkach pusta tablica PLANS z jedną
-    pinezką, zasłania gabloty, wisi przez całe „long gone” i dopiero na „the toy” odjeżdża w górę; na „nobody asked for” chwyt otwiera się tuż przed nami; na „still reaching” lampki rampy gasną jedna po
-    drugiej; ostatnie gaśnie ramię, wciąż otwarte."""
+    pinezką, zasłania środkową gablotę i wisi tam, cała w kadrze, aż do zaciemnienia; na „nobody asked for” chwyt otwiera się tuż przed nami; na „still reaching” lampki rampy gasną jedna po
+    drugiej, tablica znika w ciemności; ostatnie gaśnie ramię, wciąż otwarte."""
     from gabinet import pinezka, tablica_plans
     t_p, t_l, t_b, t_n, t_s = sl("mu_koniec", "plans"), sl("mu_koniec", "long"), sl("mu_koniec", "but"), sl("mu_koniec", "nobody"), sl("mu_koniec", "still")
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 470)), (t_p, (640, 412)), (t_b, (640, 410)), (t_n - 0.15, (672, 556)), (t_n + 0.05, (680, 566)), (t_n + 0.4, (684, 572)), (t_s, (682, 566)), (T, (680, 558))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_p, 0.80), (t_b, 0.84), (t_n, 0.98), (t_n + 0.4, 0.97), (t_s, 0.94), (T, 0.86)))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (662, 470)), (t_p, (640, 462)), (t_b, (642, 466)), (t_n - 0.1, (664, 500)), (t_s + 0.5, (666, 502)), (T, (682, 566))), ruch_="stoi", seed=599, wejscie=(70, 0, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 0.98), (t_p, 0.80), (t_b, 0.79), (t_n, 0.69), (t_s + 0.5, 0.70), (T, 0.94)))
     gas = [t_s - 0.05 + 0.15 * i for i in (0, 6, 1, 5, 2, 4, 3)]
     kol = sorted(range(7), key=lambda j: (0, 6, 1, 5, 2, 4, 3).index(j))
     moc = [1.0] * 7
@@ -211,16 +211,16 @@ def s_mu_koniec(st, w, t, T):
     del gas
     jas = sum(moc) / 7
     scena(st, w, t, moc)
-    # tablica PLANS: na nitkach zza górnej krawędzi i z powrotem
-    zj = A.ruch(A.okno(t, t_p - 0.40, t_p + 0.02), 0.0, 0.06) * (1 - A.gladko(A.okno(t, t_b + 0.12, t_b + 0.62)) ** 2)
+    # tablica PLANS: na nitkach zza górnej krawędzi; zostaje do zaciemnienia
+    zj = A.ruch(A.okno(t, t_p - 0.40, t_p + 0.02), 0.0, 0.06)
     if zj > 0.001:
-        XT, YT = 640, -330 + 498 * zj
+        XT, YT = 614, -300 + 512 * zj
         rot = 2.4 * math.sin(t * 5) * math.exp(-0.8 * max(0.0, t - t_p))
-        for s_ in (-110, 110):
+        for s_ in (-88, 88):
             st.line([(XT + s_, -460), (XT + s_, YT + 6)], W.P_LALKI - 0.022, width=2, color=(120, 108, 92), alpha=0.9)
-        W.deko(st, "tablica PLANS", tablica_plans(), XT, YT, h=236, p=W.P_LALKI - 0.021, rot=rot, napisy=t_p + 0.1 < t < t_b + 0.1, oprocz=("dziewczynka",))
+        W.deko(st, "tablica PLANS", tablica_plans(), XT, YT, h=200, p=W.P_LALKI - 0.021, rot=rot, napisy=t_p + 0.1 < t < t_s, oprocz=("dziewczynka",))
         a_ = math.radians(rot)
-        W.rzecz(st, t, "pinezka", pinezka(), XT + 84 - math.sin(a_) * 112, YT + 112 + math.sin(a_) * 84, 22, W.P_LALKI - 0.020, anchor=(0.5, 0.5))
+        W.rzecz(st, t, "pinezka", pinezka(), XT + 71 - math.sin(a_) * 95, YT + 95 + math.sin(a_) * 71, 19, W.P_LALKI - 0.020, anchor=(0.5, 0.5))
     # goście w tle: zostali na swoich miejscach, patrzą na dziewczynkę
     wys = A.tor(t, (0.0, 0.16), (0.5, 0.46), (t_l, 0.52), (t_b + 0.35, 0.60), (t_n - 0.28, 0.60), (t_n - 0.02, 1.0), (T, 1.0), przestrzal=0.0)
     otw = A.tor(t, (0.0, 0.25), (t_n - 0.1, 0.15), (t_n + 0.14, 1.0), (T, 1.0), przestrzal=0.05)
@@ -236,7 +236,7 @@ def s_mu_koniec(st, w, t, T):
         K.lalka(st, t, n, key, x, h=h, flip=ku if ku == f else f, wejscie=False, przod=W.dosieg(r["gora"]), tyl=W.dosieg(r["dol"], "tyl"), lean=1.5 * math.sin(t * 1.4 + i), kiwa=5 * math.sin(t * 1.7 + i), mina="radosc", mrugaj=True, twarz_zakryta=n == "mama")  # mama stoi dalej przy ladzie, za lewą krawędzią kadru
     starszy(st, t, X_SP, -1.0, (X_SP - 46 - 52, 560), 0.4, lean=2, kiwa=4 + 2 * math.sin(t * 2), mina="radosc", hop=0)
     # dziewczynka: obie dłonie na rączkach, z wysiłkiem wysuwa ramię ku nam
-    XR, YR = 688, Y_BL - 30
+    XR, YR = 688, Y_BL - 22
     pcha = A.puls(t, 0.1, 0.2, 0.2, 0.2) + A.puls(t, t_n - 0.28, 0.2, 0.3, 0.4)
     K.lalka(st, t, "dziewczynka", "dziewczynka", 640, h=262, flip=1.0, wejscie=False, przod=W.dosieg((XR + 2, YR - 18 + 6 * pcha)), tyl=W.dosieg((XR + 2, YR + 16 - 6 * pcha), "tyl"), lean=A.tor(t, (0, 2), (0.4, 7), (t_l, 3), (t_n - 0.3, 2), (t_n, 9), (t_n + 0.6, 5)), kiwa=A.tor(t, (0, 6), (0.5, 0), (t_b, -2), (t_n, 2), (t_n + 0.5, -6), (T, -6)),
             mina=[(0.0, "neutral"), (t_l + 0.2, "neutral"), (t_n + 0.05, "radosc")])

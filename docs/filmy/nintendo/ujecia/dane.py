@@ -599,9 +599,9 @@ AKTY = [
                  "podaje mu śrubkę.",
                  'Lektor EN: "There, a tiny crew opened the machines by hand, the president\'s own daughter included."'),
                 ("d_licznik", "PO", "odj", None,
-                 "[0] tablica DONE 3, Arakawa ściera trójkę rękawem; [two thousand] z dumą pisze 4, pod spodem stoi TO DO: NEARLY "
-                 "2,000; [no proof] kamera odjeżdża i odsłania za nim rzędy czekających automatów po horyzont; [anyone] Arakawa "
-                 "ogląda się na nie i wraca do tablicy; [play] kreda łamie mu się w palcach.",
+                 "[0] tablica DONE 3, Arakawa ściera trójkę rękawem; [two thousand] pisze 4, pod spodem stoi TO DO: NEARLY "
+                 "2,000; [to do] przy ostatniej kresce kreda łamie mu się w palcach; [no proof] kamera odjeżdża i odsłania za nim rzędy czekających "
+                 "automatów po horyzont, a Arakawa odwraca się ku nim; [play] stoi ze złamaną kredą w dłoni i przysiada z wrażenia.",
                  'Lektor EN: "But they had nearly two thousand to do, and no proof that anyone would play."'),
             ]),
             ("Pobudka", [
@@ -729,8 +729,8 @@ AKTY = [
                  'Lektor EN: "Visitors there spend coins to grab rolling balls with a folding arm."'),
                 ("mu_koniec", "Z", "odj", None,
                  "[0] zbliżenie: dziewczynka za ladą (głowa i ramiona w kadrze) wysuwa ramię ku kamerze; [long gone] za nią "
-                 "zjeżdża na nitkach pusta tablica PLANS z jedną pinezką i zaraz odjeżdża w górę, poza kadr; [nobody asked for] chwyt otwiera się tuż przed nami; "
-                 "[still reaching] światła rampy gasną jedno po drugim; [+0,2] ostatnie gaśnie ramię, wciąż otwarte.",
+                 "zjeżdża na nitkach pusta tablica PLANS z jedną pinezką i wisi do końca, cała w kadrze; [nobody asked for] chwyt otwiera się tuż przed nami; "
+                 "[still reaching] światła rampy gasną jedno po drugim, tablica znika w ciemności; [+0,2] ostatnie gaśnie ramię, wciąż otwarte.",
                  'Lektor EN: "The president\'s plans are long gone, but the toy nobody asked for is still reaching."'),
             ]),
         ]),

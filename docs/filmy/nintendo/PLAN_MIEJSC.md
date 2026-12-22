@@ -73,4 +73,4 @@ Plik tworzy `ujecia/buduj.py`, poprawki wpisuj w `ujecia/miejsca.py`.
 | targi | ta sama hala, 1995 | czerń i czerwony blask gogli | czerwone gogle na tych samych stojakach | czerwone gogle | `vb_klapa` | 5 s |
 | droga | pusta jesienna droga we mgle, bez ludzi i aut | mgła, rdza jednego liścia | — | liść | `yo_droga` | 6 s |
 | muzeum_fasada | Uji, 2024: dawna fabryka kart jako muzeum, z zewnątrz, poranek | jasny błękit, biel, zieleń żywopłotu | — | rozsuwana brama, nowa tablica MUSEUM | `mu_fabryka` | 5 s |
-| muzeum | sala z długą ladą i piłkami na torach, 2024 | ciepła biel, czerwień i żółć piłek | w mu_koniec na nitkach mija nas pusta tablica PLANS | ramię w rękach gości | `mu_monety`, `mu_koniec` | 11 s |
+| muzeum | sala z długą ladą i piłkami na torach, 2024 | ciepła biel, czerwień i żółć piłek | w mu_koniec na nitkach zjeżdża pusta tablica PLANS i wisi do zaciemnienia | ramię w rękach gości | `mu_monety`, `mu_koniec` | 11 s |

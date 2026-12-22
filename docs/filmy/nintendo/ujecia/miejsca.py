@@ -89,7 +89,7 @@ MIEJSCA = {
     "targi95": ("targi", "ta sama hala, 1995", False, "czerń i czerwony blask gogli", "czerwone gogle na tych samych stojakach", "czerwone gogle", ["vb_klapa"]),
     "droga97": ("droga", "pusta jesienna droga we mgle, bez ludzi i aut", True, "mgła, rdza jednego liścia", "—", "liść", ["yo_droga"]),
     "muzeum_zewn": ("muzeum_fasada", "Uji, 2024: dawna fabryka kart jako muzeum, z zewnątrz, poranek", True, "jasny błękit, biel, zieleń żywopłotu", "—", "rozsuwana brama, nowa tablica MUSEUM", ["mu_fabryka"]),
-    "muzeum": ("muzeum", "sala z długą ladą i piłkami na torach, 2024", False, "ciepła biel, czerwień i żółć piłek", "w mu_koniec na nitkach mija nas pusta tablica PLANS", "ramię w rękach gości",
+    "muzeum": ("muzeum", "sala z długą ladą i piłkami na torach, 2024", False, "ciepła biel, czerwień i żółć piłek", "w mu_koniec na nitkach zjeżdża pusta tablica PLANS i wisi do zaciemnienia", "ramię w rękach gości",
                ["mu_monety", "mu_koniec"]),
 }
 GDZIE = {k: m for m, x in MIEJSCA.items() for k in x[6]}
