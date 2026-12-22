@@ -50,7 +50,7 @@ ekran i do opisu.
 | 3:15–5:30 | **2. Nocny drift w japońskich górach** | drift i garaż |
 | 5:30–6:45 | **3. Sfinks** (Blender) | rzeźba konia |
 | 6:45–8:45 | **4. Taniec na balu** | (nowe) |
-| 8:45–10:45 | **5. Wingsuit w Alpach** | postać i wielka fala |
+| 8:45–10:45 | **5. Wingsuit w Dolomitach** | postać i wielka fala |
 | 10:45–12:30 | **6. Zlot klasyków** | wyścig w Unrealu |
 | 12:30–14:45 | **7. Bazyliszek** | ośmiornica spod lodu |
 | 14:45–17:45 | **8. Papierowa platformówka** | kartonowa platformówka |
@@ -134,13 +134,15 @@ Muzyka powstaje w kodzie i przyspiesza. Im lepiej tańczę, tym bogatsza choreog
 potykam się i depczę partnerce po stopach. Ruchy całego ciała są płynne, a suknia i płaszcz reagują na obroty. Na końcu ocena wieczoru.
 ```
 
-**5. Wingsuit w Alpach**
+**5. Wingsuit w Dolomitach** (Cortina d'Ampezzo, igrzyska 2026)
 
 ```text
-Zrób grę według załączonego obrazka: lot w wingsuicie przez dolinę Lauterbrunnen w Szwajcarii. Skaczę z pionowej ściany, lecę wzdłuż
-skał, obok wodospadu, nad drewnianymi domami, kościołem i łąkami. W tle ośnieżone szczyty.
+Zrób grę według załączonego obrazka: zimowy lot w wingsuicie w Dolomitach, nad Cortiną d'Ampezzo.
+Skaczę z pionowej ściany Tofana di Rozes, lecę wzdłuż skał, przeciskam się przez wąską szczelinę, mijam wieże Cinque Torri i trasę
+zjazdową Olimpia delle Tofane z bramkami i kibicami. W dole Cortina: drewniane domy, dachy w śniegu, kościół z wysoką dzwonnicą.
+Zachód słońca barwi skały na różowo. Bez kółek olimpijskich i logo.
 
-Postać ma całe ciało i lata jak prawdziwy skoczek: nurkuje, skręca, wyrównuje, otwiera spadochron spacją i ląduje na łące. Lot blisko
+Postać ma całe ciało i lata jak prawdziwy skoczek: nurkuje, skręca, wyrównuje, otwiera spadochron spacją i ląduje w śniegu pod miasteczkiem. Lot blisko
 skały daje prędkość i punkty. Czuć pęd: wiatr, drżenie kamery, trzepot kombinezonu. Widok zza pleców i z kasku.
 ```
 
@@ -250,8 +252,10 @@ Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby O
 - **Sprawdzone u źródła**: modele, ceny, wymagania Unreala, Godota i Unity, dubbing z polskiego na angielski, liczby z YouTube.
 - **Prawie pewne**: platformówka Stefana jest w Three.js. W opisie [streamu](https://www.youtube.com/watch?v=8m2xg4GdbSQ) pisze
   „short films in Blender and games in Three.js”, a w filmie Unreala wymienia tylko przy wyścigu.
-- **Domysł**: „Lampone” zrozumiałem jako **Lauterbrunnen**, najsłynniejszą dolinę takich skoków. Jeśli chodziło o inne miejsce, zmień nazwę
-  w poleceniu 5.
+- **Miejsce wingsuitu**: Cortina d'Ampezzo, po Twojej wskazówce o igrzyskach. Z Tofana di Rozes
+  [naprawdę skakano](https://planetmountain.com/en/news/events/steph-davis-base-jump-off-tofana-di-rozes.html), a na Olimpia delle Tofane
+  [jeździły alpejki](https://www.olympics.com/ioc/news/milano-cortina-2026-italy-s-world-class-venues-welcome-the-olympic-winter-games).
+  Trasa lotu jest skrócona na potrzeby gry.
 - **Niesprawdzone**: poleceń nie uruchamiałem na żadnym modelu i nie wiem, jak ciężkie gry wyjdą na Macu z 8 GB. Wymagań Blendera nie
   udało się odczytać. Zacznij od próby testu 1 i 3.
 - **Cena Neona**: cennik Google pokazuje $3 / $15, 9to5Google pisze o $4 / $20 po promocji. Sprawdź w dniu nagrania.
