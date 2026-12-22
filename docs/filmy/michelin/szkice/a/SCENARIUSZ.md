@@ -288,7 +288,7 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:12. Czasy przy ujęci
 
 **63 · 5:52** · zbliżenie · Płaskowyż Aubrac — Noc na płaskowyżu: stara książka w futrze i cylindrze pozuje na sankach pod jedynym świecącym oknem, a długi rachunek ciągnie się za nią po śniegu; z ciemności wysuwa się obca rękawiczka i podnosi jego koniec. W oknie Bras zasłania firankę. *Opona: sanki, na których pozuje książka.*
 
-> It was buying prestige. And soon, Michelin found someone else to pick up the tab.
+> It was brand marketing. Years later, Michelin found someone else to pick up the tab.
 
 **64 · 5:59** · plan ogólny · Miasto — Plac przed ratuszem, orkiestra: burmistrz wręcza czek wielki jak drzwi, na tacy; orkiestra gra, zanim ktokolwiek zdąży coś zjeść. *Opona: bęben orkiestry.*
 

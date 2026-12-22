@@ -155,7 +155,7 @@ A = dict(
             w("kasa_strata"),
             w("kasa_relikt"),
             w("kasa_zostaje", pu=0),
-            w("kasa_po_co", kw="It was buying prestige. And soon, Michelin found someone else to pick up the tab.", m="plat_zima", p="u", br=1,
+            w("kasa_po_co", kw="It was brand marketing. Years later, Michelin found someone else to pick up the tab.", m="plat_zima", p="u", br=1,
               op="sanki, na których pozuje książka",
               opis="Noc na płaskowyżu: stara książka w futrze i cylindrze pozuje na sankach pod jedynym świecącym oknem, a długi rachunek ciągnie się "
                    "za nią po śniegu; z ciemności wysuwa się obca rękawiczka i podnosi jego koniec. W oknie Bras zasłania firankę."),

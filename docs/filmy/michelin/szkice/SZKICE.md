@@ -32,7 +32,7 @@ Jedna oś: kucharz prosi, żeby go wypisać. Najpierw widzimy, jak z darmowej ks
 
 ### Czy film na pewno przekroczy 8:00
 
-Szkic liczy 2,64 słowa/s. Nagrania poprzednich filmów miały inne tempo: NVIDIA z przyspieszeniem 8 %, „Pierwszy cesarz” z głosu autora. Dlatego tego lektora nie przyspieszamy, a długość sprawdzamy zaraz po nagraniu, przed rysowaniem ujęć.
+Szkic liczy 2,64 słowa/s: tyle czyta klon lektora bez przyspieszania („Imam / Diuna”). NVIDIA była przyspieszona o 8 %, a „Pierwszy cesarz” to głos autora. Dlatego tego lektora nie przyspieszamy, a długość sprawdzamy zaraz po nagraniu, przed rysowaniem ujęć. Co robić, gdy film ma mniej niż 8:02: karta filmu, sekcja 6–8.
 
 | Tempo lektora | Sam tekst | Film | Zapas do 8:00 |
 |---|---|---|---|

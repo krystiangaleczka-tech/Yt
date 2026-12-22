@@ -33,7 +33,7 @@ PROG_REKLAM = 480  # reklamy w środku filmu: od 8:00
 DLUGOSC = (410, 465)  # sam tekst; reżyser 22.12.2026 podniósł limit z 7:30 do 7:35–7:45, żeby film z pauzami miał 8:10–8:20
 STRUKTURA_TOLERANCJA = 8  # o tyle sekund część może się zacząć wcześniej albo później niż w strukturze reżysera
 ZDANIA_REZYSERA = {"b_pozwolenie": "He had waited four months for permission to leave. The permission lasted one year.",
-                   "kasa_po_co": "It was buying prestige. And soon, Michelin found someone else to pick up the tab.",
+                   "kasa_po_co": "It was brand marketing. Years later, Michelin found someone else to pick up the tab.",
                    "pay_swiatla": "There's been a tire hiding in plain sight in every single scene.",
                    "pay_reklama": "The star is the best tire ad ever made, and it never mentions a tire."}
 HISTORIA_MAX, BEZ_BRASA_MAX = 90.0, 45.0  # reżyser 22.12.2026: „maks. 90 s albo przeplataj”; w A przeplot, więc własny limit historia_max
@@ -315,8 +315,9 @@ def opis_finalny(kod):
             "| Część | W strukturze reżysera | W szkicu |", "|---|---|---|", "| Hak | 0:00 | 0:00 |",
             *[f"| {nazwa} | {mmss(plan)} | {mmss(poczatki[nazwa])} |" for nazwa, plan in W["struktura"].items()], "",
             f"### Czy film na pewno przekroczy {mmss(PROG_REKLAM)}", "",
-            "Szkic liczy 2,64 słowa/s. Nagrania poprzednich filmów miały inne tempo: NVIDIA z przyspieszeniem 8 %, „Pierwszy cesarz” "
-            "z głosu autora. Dlatego tego lektora nie przyspieszamy, a długość sprawdzamy zaraz po nagraniu, przed rysowaniem ujęć.", "",
+            "Szkic liczy 2,64 słowa/s: tyle czyta klon lektora bez przyspieszania („Imam / Diuna”). NVIDIA była przyspieszona o 8 %, a „Pierwszy "
+            "cesarz” to głos autora. Dlatego tego lektora nie przyspieszamy, a długość sprawdzamy zaraz po nagraniu, przed rysowaniem ujęć. "
+            "Co robić, gdy film ma mniej niż 8:02: karta filmu, sekcja 6–8.", "",
             "| Tempo lektora | Sam tekst | Film | Zapas do 8:00 |", "|---|---|---|---|",
             *[f"| {nazwa}: {tempo:.2f} słowa/s".replace(".", ",") + f" | {mmss(os_czasu(kod, False, tempo)[1])} | "
               f"{mmss(os_czasu(kod, True, tempo)[1])} | {os_czasu(kod, True, tempo)[1] - PROG_REKLAM:+.0f} s |"

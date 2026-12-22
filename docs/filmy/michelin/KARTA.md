@@ -8,7 +8,8 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera (22.12.2026): „Zakładaj kartę filmu, ale najpierw każ przerobić hak
   (bez 0:00–0:07 i fałszywego twistu w 0:34), ścisnąć lata 1900–1926 i wyciąć lub domknąć segment 6:30”
 - [x] 2. Szkice ujęć — decyzja reżysera (22.12.2026): „bierzemy Szkic A i robimy z niego wersję finalną pod próg mid-rolli na YouTube
-  (~8:15 z pauzami/SFX)”, potwierdzone po poprawkach: „obowiązuje struktura 8:15 (zostajemy przy Szkicu A)”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
+  (~8:15 z pauzami/SFX)”, potwierdzone po poprawkach: „obowiązuje struktura 8:15 (zostajemy przy Szkicu A)”, i ostatecznie: „Zatwierdzam Szkic A
+  jako ostateczny z jedną drobną podmianą w ujęciu 63”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
@@ -62,6 +63,13 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 | 69: „bęben orkiestry” skopiowany z 67 | Podstawa słupka kolejkowego. |
 | 81: „nobody said a word” kłóci się z tekstem | „There's been a tire hiding in plain sight in every single scene.” |
 | 83 do ok. 6 s, bez napisu THANKS FOR WATCHING, 84 jako czyste tło 8–10 s | 83 ma 6 s, 84 ma 10 s kłaniających się opon bez napisów. To wyjątek tego filmu od podziękowania na końcu (Publikacja). |
+
+**Zatwierdzenie szkicu A, 22.12.2026:**
+
+| Decyzja | Co z niej wynika |
+|---|---|
+| 63: „It was brand marketing. Years later, Michelin found someone else to pick up the tab.” | Wstawione słowo w słowo. „Brand marketing” to dosłownie rola, którą szefowie firmy przypisywali przewodnikowi (sekcja 2), a „Years later” nie skraca odstępu między 2011 a 2019 r. |
+| Długość sprawdzamy po nagraniu; poniżej 8:02 najpierw środkowe pauzy (49, 52, 80), na końcu 83 | Kolejność i limity są w sekcji 6–8. |
 
 ## 1. Pomysł i badanie
 
@@ -140,7 +148,7 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | Popisowa sałatka rodziny (gargouillou) ma 50–60 składników i codziennie jest inna | **NPR** | pewne |
 | 1926 r.: pierwsze gwiazdki dla 46 restauracji | **National Geographic** | pewne |
 | Były inspektor: „Our neighbors never knew what I did” | **[Inquirer za „New York Timesem”](https://www.inquirer.com/food/restaurants/how-michelin-rates-restaurants-few-inspectors-20261219.html)**, grudzień 2026 | pewne |
-| W 2011 r. przewodnik tracił ponad 15 mln euro rocznie, a szefowie firmy widzieli w nim narzędzie marketingu marki („It was buying prestige”) | **[Tyrepress za „Financial Timesem”](https://tyrepress.com/2011/07/guides-costing-michelin-15-million-euros-a-year)** | z drugiej ręki; tylko czas przeszły |
+| W 2011 r. przewodnik tracił ponad 15 mln euro rocznie, a szefowie firmy widzieli w nim narzędzie marketingu marki („It was brand marketing”) | **[Tyrepress za „Financial Timesem”](https://tyrepress.com/2011/07/guides-costing-michelin-15-million-euros-a-year)** | z drugiej ręki; tylko czas przeszły |
 | Wszystkie 13 przewodników uruchomionych w Ameryce Północnej od 2019 r. opłaciły m.in. organizacje turystyczne | **Inquirer/NYT** | pewne; Michelin mówi, że wydaje przewodnik tylko tam, gdzie warto |
 | „A service for the end user, not for the industry” | **Inquirer/NYT**, 2026 (Poullennec) | pewne |
 | W wydaniu 2026 (10.03.2026) Le Suquet spadło z dwóch gwiazdek do jednej | **[Radio Totem](https://www.radiototem.net/le-restaurant-bras-perd-une-etoile-au-guide-michelin)**, **[Yahoo](https://fr.news.yahoo.com/s%C3%A9bastien-bras-perd-%C3%A9toile-michelin-190617699.html)**, **[Relais & Châteaux](https://www.relaischateaux.com/fr/restaurant/bras/)**, **[Gilles Pudlowski](https://www.gillespudlowski.com/421381/actualites/michelin-2026-les-suppressions-detoiles)** | pewne, ale **do sprawdzenia tuż przed nagraniem**: wydanie 2027 może to zmienić |
@@ -224,9 +232,14 @@ Brzmienie zatwierdzone 22.12.2026, wspólne dla trzech szkiców. Czasy policzone
 - Szkic A: `python3 docs/filmy/michelin/szkice/buduj_szkice.py` (tempo, decyzje reżysera, powtórzenia z innych filmów) i
   `python3 scripts/kontrola_retencji.py docs/filmy/michelin/szkice/a`.
 - **Próg 8:00.** Reklamy w środku filmu są dostępne od 8 minut i tylko w filmach zarabiających ([opis zasady](https://vidiq.com/blog/post/youtube-8-minute-mid-roll-ads/)).
-  Przy tempie ze szkicu film ma 8:12, przy tempie NVIDII 7:57, przy tempie „Pierwszego cesarza” 7:38. Granica to 2,71 słowa/s: szybszy lektor
-  zabiera reklamy ze środka. Lektora nie przyspieszać; długość sprawdzić
-  zaraz po nagraniu, przed rysowaniem ujęć.
+  Przy tempie ze szkicu (2,64 słowa/s) film ma 8:12, przy tempie NVIDII 7:57, przy tempie „Pierwszego cesarza” 7:38.
+- **Gdy po nagraniu film ma mniej niż 8:02** (reżyser 22.12.2026), czyli od ok. 2,70 słowa/s:
+  1. Nagranie bez przyspieszania (`TEATR_TEMPO=0.97 PAUZY_SKALA=1.0`). Klon czytał tak 2,64 słowa/s, dokładnie tyle, ile zakłada szkic
+     (Podręcznik → Lektor, zasada 8, „Imam / Diuna”); NVIDIA wyszła szybsza, bo była przyspieszona o 8 %.
+  2. Środkowe pauzy: 49 i 80 mają po dwa zdania, więc cisza rośnie **między nimi**. Pauzy po 49, 52 i 80 mają już 2,5 s, czyli limit celowej
+     ciszy (Retencja), a wszystkie pięć celowych cisz jest zajęte.
+  3. Dopiero na końcu dłuższe 83, najwyżej do 9,5 s.
+- Długość sprawdzić zaraz po nagraniu, przed rysowaniem ujęć.
 - Cel 4:00 wymaga przy 8:12 średnio 49 % obejrzenia.
 
 ## 9. Prognoza w ciemno
