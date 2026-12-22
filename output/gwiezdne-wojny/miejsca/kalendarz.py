@@ -229,3 +229,162 @@ def s_trzy_puste(st, w, t, T):
         swieci(st, 720, 690, 700, P_LALKI + 0.01, alpha=0.20 * podn, barwa=(1.0, 0.86, 0.56))
     rampa(st)
     swiatlo(st, w, t, barwa=(1.03, 1.02, 0.97), dim=1.08)
+
+
+# ------------------------------------------------------------------------------------------------ C: kartki lecą wstecz
+@KL.klocek
+def _kartka_c(rok="1999", srodek="", w=620, h=560, seed=2041):
+    """Kartka roczna: czerwony nagłówek z rokiem; środek — siatka miesięcy albo miejsce na liczby Lucasa („liczby”)."""
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), KART, dict(kind="gladki", edge=3, contrast=0.5)), (KL.R(3, 3, w - 3, 128), CYFRY, dict(kind="gladki", edge=2, contrast=0.7))], seed)
+    d = ImageDraw.Draw(im)
+    KL.napis(d, (w / 2, 66), rok, 88, KART, waga=900)
+    for x in (120, w - 120):
+        d.ellipse([x - 11, 14, x + 11, 36], fill=(60, 40, 40, 255))
+    if not srodek:
+        r = np.random.default_rng(int(rok))
+        for i in range(12):
+            x0, y0 = 34 + 142 * (i % 4), 152 + 132 * (i // 4)
+            d.rectangle([x0, y0, x0 + 124, y0 + 18], fill=(214, 176, 164, 255))
+            for j in range(28):
+                x, y = x0 + 8 + 17 * (j % 7), y0 + 30 + 20 * (j // 7)
+                d.rectangle([x, y, x + 9, y + 8], fill=(170, 166, 154, 255) if r.random() < 0.9 else CYFRY + (255,))
+    else:
+        for i in range(5):
+            d.line([(40, 210 + 76 * i), (w - 40, 210 + 76 * i)], fill=(198, 192, 176, 150), width=2)
+    return im
+
+
+@KL.klocek
+def _liczba_c(txt="12", w=300, h=260):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((w / 2, h / 2), txt, font=KL.font(230, 800), fill=(48, 46, 54, 255), anchor="mm")
+    return im
+
+
+@KL.klocek
+def _olowek_c(w=300, seed=2045):
+    """Ołówek z całkiem zdartą gumką: zostały wgnieciona skuwka i okruch różu."""
+    h = 44
+    return KL.sklej(w, h, [(KL.P([(0, 22), (46, 6), (46, 38)]), (232, 200, 150), GL2), (KL.P([(0, 22), (16, 16), (16, 28)]), (44, 42, 48), GL), (KL.R(44, 5, w - 40, 39), (240, 190, 70), dict(edge=2, shade=0.25)), (KL.R(44, 16, w - 40, 27), (252, 214, 110), GL), (KL.P([(w - 42, 4), (w - 12, 8), (w - 14, 36), (w - 42, 40)]), (170, 172, 178), GL2), (KL.P([(w - 14, 12), (w - 4, 18), (w - 6, 28), (w - 14, 32)]), (226, 132, 130), GL2)], seed)
+
+
+LATA_C = ("2005", "2002", "1999", "1994", "1989", "1985", "1983", "1981", "1978")
+
+
+def cz_d_dwanascie():
+    tw, os_, cu = sl("d_dwanascie", "twelve"), sl("d_dwanascie", "1980"), sl("d_dwanascie", "cut")
+    ni = sl("d_dwanascie", "nine", 2)
+    return dict(staje=tw - 0.02, kartka=os_ - 0.14, kreska=[cu - 0.02, cu + 0.24], dziewiec=ni - 0.04)
+
+
+def s_d_dwanascie(st, w, t, T):
+    """Kartki kalendarza lecą wstecz i zatrzymują się na dwunastce z 1978 roku; na kartce 1980 ołówek na nitce skreśla 12 i pisze 9."""
+    cz = cz_d_dwanascie()
+    sta, ka, kr, dz = cz["staje"], cz["kartka"], cz["kreska"], cz["dziewiec"]
+    P5 = P_LALKI - 0.02
+    KX, KY, KW, KH = 640, 74, 620, 560
+    kadr(st, t, T, "PO", na=(640, 368), ruch_="stoi", pf=P5, seed=62, drift=0.4, mnoznik=A.tor(t, (0, 1.10), (sta, 1.16), (T, 1.19)), wejscie=(40, 0, 0.35), wstrzas=[(sta, 4), (kr[0], 3), (kr[1], 3)])
+    u = uk(st, t)
+    tlo(st, _sciana_k())
+    klad(st, "deska kalendarza", _deska_c(), KX, KY + KH + 34, P5 - 0.004, w=KW + 66, rodzaj="dekoracja", cien=(10, 14, 16, 0.45), blur=0)
+    n = len(LATA_C)
+    # kartki wracają: każda opada z góry na stos, coraz wolniej
+    czasy = [-0.12 + (sta + 0.12) * ((i / (n - 1)) ** 1.35) for i in range(n)]
+    lezy = max([i for i, q in enumerate(czasy) if t >= q] or [0])
+
+    def kartka(nazwa, rok, sy, p, srodek="", rot=0.0):
+        with u.obiekt(nazwa, "dekoracja", rzad="przy_scianie", p=p):
+            st.put(KL.spr(f"kartka {rok}", _kartka_c(rok, srodek), rim=0, crop=False, pad=0), KX, KY, p, w=KW, anchor=(0.5, 0.0), sy=sy, rot=rot, shadow=(6, 10 * abs(sy), 12, 0.4), blur=0, tint=None if sy > 0.98 else (0.90 + 0.1 * sy,) * 3)
+    po = t >= ka
+    if not po:
+        kartka("kartka na wierzchu", LATA_C[lezy], 1.0, P5, "liczby" if lezy == n - 1 else "", 0.6 * math.exp(-7 * (t - czasy[lezy])) * math.sin(30 * (t - czasy[lezy])))
+    if lezy < n - 1:
+        dl = min(0.26, 0.9 * (czasy[lezy + 1] - czasy[lezy]) + 0.06)
+        f = A.okno(t, czasy[lezy + 1] - dl, czasy[lezy + 1])
+        if f > 0:
+            kartka("kartka w locie", LATA_C[lezy + 1], max(0.03, f ** 1.4), P5 + 0.002, "liczby" if lezy + 1 == n - 1 else "", -3 * (1 - f))
+    P_L = P5 + 0.0012
+    if lezy == n - 1 and not po:
+        klad(st, "liczba 12", _liczba_c("12"), KX, KY + 344, P_L, w=330, anchor=(0.5, 0.5), rodzaj="znak", cien=None)
+        if t > sta + 0.1:
+            u.napis("liczba 12", (0.08, 0.12, 0.92, 0.88), "12")
+    if po:  # następna kartka: 1978 odrywa się w górę, pod nią 1980
+        kartka("kartka 1980", "1980", 1.0, P5 - 0.001, "liczby")
+        klad(st, "liczba 12", _liczba_c("12"), KX - 126, KY + 344, P5 - 0.0004, w=290, anchor=(0.5, 0.5), rodzaj="znak", cien=None)
+        g = A.okno(t, ka, ka + 0.30)
+        if g < 1:
+            with u.obiekt("kartka 1978 odlatuje", "dekoracja", rzad="przy_scianie", p=P5 + 0.002):
+                st.put(KL.spr("kartka 1978", _kartka_c("1978", "liczby"), rim=0, crop=False, pad=0), KX - 40 * g, KY - 20 * g, P5 + 0.002, w=KW, anchor=(0.5, 0.0), sy=max(0.03, 1 - g ** 1.3), rot=-5 * g, shadow=(6, 12, 14, 0.4), blur=0)
+        if t > ka + 0.35:
+            u.napis("kartka 1980", (0.30, 0.03, 0.70, 0.21), "1980")
+    # dwa skreślenia i dziewiątka
+    linie = (((KX - 262, KY + 446), (KX + 6, KY + 236)), ((KX - 258, KY + 244), (KX + 8, KY + 440)))
+    kon = (KX + 300, KY + 300)
+    for i, (a, b) in enumerate(linie):
+        f = A.okno(t, kr[i], kr[i] + 0.15)
+        if f > 0:
+            e_ = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+            with u.obiekt(f"skreślenie {i + 1}", "znak", p=P5 + 0.0006):
+                st.line([a, e_], P5 + 0.0006, 15, CYFRY, alpha=1.0)
+    f9 = A.okno(t, dz, dz + 0.42)
+    tor9 = [(KX + 176 + 56 * math.cos(a), KY + 296 + 56 * math.sin(a)) for a in np.linspace(-0.25, -0.25 - 2 * math.pi, 22)] + [(KX + 232, KY + 330), (KX + 226, KY + 392), (KX + 200, KY + 442)]
+    if f9 > 0:
+        m = max(2, int(round(f9 * len(tor9))))
+        with u.obiekt("liczba 9", "znak", p=P5 + 0.0006):
+            st.line(tor9[:m], P5 + 0.0006, 24, (48, 46, 54), alpha=1.0)
+        if f9 >= 1:
+            u.widac("liczba 9", 0.9, "dziewiątka cała w kadrze", oprocz=("ołówek na nitce",))
+    # ołówek wisi na nitce: huśta się, potem pracuje
+    baza = (KX + 392, KY + 470)
+    if t < kr[0] - 0.30:
+        cel, rot = (baza[0] + 14 * math.sin(t * 2.6), baza[1] + 3 * math.sin(t * 5.2)), -82 + 5 * math.sin(t * 2.6)
+    else:
+        if t < kr[0]:
+            f = A.gladko(A.okno(t, kr[0] - 0.30, kr[0]))
+            cel = (baza[0] + (linie[0][0][0] - baza[0]) * f, baza[1] + (linie[0][0][1] - baza[1]) * f - 70 * math.sin(math.pi * f))
+        elif t < kr[1] + 0.15:
+            i = 0 if t < kr[1] - 0.09 else 1
+            if i == 0:
+                f = A.okno(t, kr[0], kr[0] + 0.15)
+            else:
+                f = A.okno(t, kr[1], kr[1] + 0.15)
+            a, b = linie[i]
+            cel = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        elif t < dz:
+            f = A.gladko(A.okno(t, kr[1] + 0.15, dz))
+            a, b = linie[1][1], tor9[0]
+            cel = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f - 40 * math.sin(math.pi * f))
+        elif f9 < 1:
+            cel = tor9[min(len(tor9) - 1, max(0, int(round(f9 * len(tor9))) - 1))]
+        else:
+            f = A.gladko(A.okno(t, dz + 0.46, dz + 0.86))
+            a = tor9[-1]
+            cel = (a[0] + (baza[0] + 10 - a[0]) * f, a[1] + (baza[1] - 20 - a[1]) * f - 30 * math.sin(math.pi * f))
+        rot = -46 + 6 * math.sin(t * 22) * (f9 < 1 and t > dz) - 34 * A.gladko(A.okno(t, dz + 0.46, dz + 0.9))
+    if t >= kr[0] - 0.30 and t < kr[0]:
+        rot = -82 + 36 * A.gladko(A.okno(t, kr[0] - 0.30, kr[0]))
+    klad(st, "ołówek na nitce", _olowek_c(), cel[0], cel[1], P5 + 0.0070, w=190, anchor=(0.0, 0.5), rot=rot, cien=(6, 9, 8, 0.4))
+    a_ = math.radians(rot)
+    ek = (cel[0] + 168 * math.cos(a_), cel[1] + 168 * math.sin(a_))
+    with u.obiekt("nitka ołówka", "dekoracja", p=P5 + 0.0068):
+        st.line([ek, (KX + 330, KY - 220)], P5 + 0.0068, 3, (236, 224, 190), alpha=1.0)
+    r = np.random.default_rng(9)
+    for i in range(12):  # wiatr z prawej: kartki odlatują w lewo tylko na początku
+        a0 = -0.3 + 0.13 * i
+        f = (t - a0) / 0.9
+        yy, ob = r.uniform(120, 620), r.uniform(200, 700)
+        if 0 < f < 1 and a0 < sta - 0.2:
+            klad(st, f"kartka na wietrze {i}", _dzien_c(i % 3), 1230 - 1300 * f, yy + 60 * math.sin(f * 6 + i), P5 + 0.012, w=70, anchor=(0.5, 0.5), rot=ob * f, sy=0.4 + 0.6 * abs(math.cos(f * 9 + i)), cien=(6, 9, 9, 0.35))
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.02, 1.01, 0.98), dim=1.08)
+
+
+@KL.klocek
+def _deska_c(w=686, h=640, seed=2047):
+    return KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), (134, 92, 60), dict(edge=3)), (KL.R(20, h - 34, w - 20, h - 16), (112, 74, 48), GL2)], seed)
+
+
+@KL.klocek
+def _dzien_c(i=0, w=90, h=70, seed=2049):
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), KART, dict(kind="gladki", edge=2)), (KL.R(3, 3, w - 3, 18), CYFRY, GL)], seed + i)
+    return im

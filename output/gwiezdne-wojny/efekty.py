@@ -134,6 +134,37 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "tło: wzgórza": "świerszcze i ciepły wiatr (1, w pętli)",
     "tło: magazyn wieczorem": "wielka hala wieczorem, reflektory buczą (1, w pętli)",
     "tło: pokój z monitorami": "wentylatory komputerów, ciemny pokój (1, w pętli)",
+    "świetlówka": "zapłon jarzeniówki, dwa mrugnięcia i brzęczenie (1)",
+    "poduszka z tuszem": "guma na mokrej poduszce (2)",
+    "roleta: sznurek": "pociągnięcie sznurka rolety (3)",
+    "roleta: zacina się": "roleta klinuje się w prowadnicy (1)",
+    "omlet: plask": "miękkie plaśnięcie jedzenia na papier (1)",
+    "widelec": "widelec o talerz, gryz (2)",
+    "skrzynka na listy": "blaszana klapa skrzynki (1)",
+    "słuchawka": "podniesienie słuchawki, krótki sygnał (1)",
+    "sznur: chlaśnięcie": "gruby kabel owija się o linę (3)",
+    "sznur: szelest w trawie": "kabel ciągnięty po trawie (1)",
+    "tektura: szarpanina": "gruba okładka szarpana po szkle (2)",
+    "tektura: klepnięcie": "dłoń o tekturę pod swetrem (2)",
+    "tektura: na szkle": "gruba okładka sunie albo spada na szkło (2)",
+    "upadek na podłogę": "dwa miękkie upadki na kamień (2)",
+    "koło sterowe": "drewniane koło kręci się i terkocze (3)",
+    "skrobanie": "paznokieć zdrapuje naklejkę (3)",
+    "drewno na szkle": "drewniane koło kładzione na szkło (1)",
+    "klucze na szkle": "pęk kluczy na szkle (1)",
+    "szkło: pęka": "krótkie, suche pęknięcie grubej szyby (1)",
+    "szkło: rysa biegnie": "pęknięcie wędruje po szkle, trzaski coraz dalej (1)",
+    "szkło: okruchy": "kilka okruchów na kamień (1)",
+    "okno: uchyla się": "ciężkie skrzydło okna i wiatr (1)",
+    "olbrzym: garnitur": "wielka tkanina, niski szelest (1)",
+    "głos: do słuchawki": "mruczenie bez słów do telefonu (1)",
+    "cisza": "tło schodzi do zera na pół sekundy (1)",
+    "atrament": "gęsta kropla rozlewa się po papierze (1)",
+    "kłódka": "mosiężna kłódka brzęka (1)",
+    "szuflada": "ciężka szuflada na rolkach, trzask (1)",
+    "tło: pusta restauracja o świcie": "duża pusta sala, daleka kuchnia (1, w pętli)",
+    "tło: biuro nad miastem": "wysoko za szybą, miasto z daleka (1, w pętli)",
+    "tło: biuro w nocy": "nocny urząd, lampka brzęczy (1, w pętli)",
     "tło: noc pod kinem": "nocna ulica, szelest namiotów (1, w pętli)",
     "oklaski": "oklaski trzech osób w małym gabinecie, urywają się (1)",
     "tektura: na marmur": "lekki kartonowy dom stawiany na blacie (2)",
@@ -492,6 +523,67 @@ def z_dinozaury(c, T):
 def z_jeden_1999(c, T):
     return [(0.0, "tło: noc pod kinem", "tło przez całe ujęcie"), (c["lina"], "bloczek", "bloczki na dachu ruszają"), (c["rusza"], "bloczek", "okładka zjeżdża i odwraca się na EPISODE ONE"), (c["otwarte"] - 0.05, "tłum: wdech", "wszystkie latarki na napisie"), (c["chodnik"], "tektura: spada na deski", "okładka staje na chodniku")] + [
         (q, "latarka: klik", "gaśnie latarka") for q in c["gasna"]] + [(T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 6")]
+
+
+def z_d_nie2008(c, T):
+    return [(0.0, "kurtyna", "kurtyna się otwiera"), (0.0, "tło: urząd", "tło przez całe ujęcie, brzęczy świetlówka"), (0.14, "świetlówka", "jarzeniówka mruga i się zapala"), (0.18, "poduszka z tuszem", "pieczątka moczy się w tuszu"), (c["rok"], "sznur", "zawieszka 2008")] + [
+        (q, "pieczątka", f"REJECTED na {n}") for q, n in zip(c["stemple"], ("VII", "VIII", "IX"))] + [(c["sznurek"], "roleta: sznurek", "Lucas sięga po kółko"), (c["spada"], "roleta", "roleta rusza"), (c["spada"] + 0.13, "roleta: zacina się", "staje w połowie")] + [
+        (q, "roleta: sznurek", "szarpnięcie") for q in c["rwie"]] + [(c["zamkniete"], "roleta", "CLOSED opada do końca")]
+
+
+def z_d_dwanascie(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "papier: furkot", "kartki kalendarza lecą wstecz"), (0.0, "wiatr: zmiana", "wiatr z prawej"), (c["staje"], "papier: gruba karta", "1978 staje na wierzchu, liczba 12"), (c["kartka"], "papier: strona", "pod nią 1980"),
+            (c["kreska"][0], "ołówek", "pierwsza kreska przez 12"), (c["kreska"][1], "ołówek", "druga kreska"), (c["dziewiec"], "ołówek: słowo", "dziewiątka")]
+
+
+def z_d_sniadanie(c, T):
+    return [(0.0, "tło: pusta restauracja o świcie", "tło przez całe ujęcie"), (c["stawia"], "talerz", "omlet ląduje na stole"), (c["rok"], "sznur", "zawieszka MAY 2011"), (c["stawia"] + 0.55, "ruch: kroki", "kelner odchodzi"), (c["iger"], "sznur", "podpis BOB IGER"),
+            (c["wysuwa"][0], "papier: sunie po stole", "róg umowy spod serwetki"), (c["zakrywa"][1], "omlet: plask", "omlet na umowie"), (c["je"], "widelec", "Lucas je dalej")]
+
+
+def z_d_telefon(c, T):
+    return [(0.0, "tło: wzgórza", "tło przez całe ujęcie, zima")] + [(max(0.0, q), "papier: wachlarz", f"kartka {i + 1} z siedmiu odlatuje") for i, q in enumerate(c["kartki"]) if q >= 0 or i == 0] + [(c["otwiera"] + 0.16, "skrzynka na listy", "klapa się otwiera"), (c["wyciaga"], "słuchawka", "Lucas podnosi słuchawkę"),
+            (c["wyciaga"] + 0.14, "sznur: chlaśnięcie", "sznur leci po trawie")] + [(c["owija"] + 0.05 + 0.15 * i, "sznur: chlaśnięcie", f"zwój {i + 1} na huśtawce") for i in range(3)]
+
+
+def z_d_sterowanie(c, T):
+    w = [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie"), (0.0, "tektura: szarpanina", "okładka jeździ po szkle, skrzypi koło")]
+    for i, q in enumerate(c["puszcza"]):
+        w += [(q, "tkanina: szarpnięcie", f"okładka puszcza ({i + 1})"), (q + 0.24, "upadek na podłogę", "dwa ciała naraz"), (q + 0.1, "koło sterowe", "koło kręci się samo")]
+    return w + [(c["lapie"], "tektura: szarpanina", "łapią jeszcze raz")]
+
+
+def z_d_zmiana(c, T):
+    return [(0.0, "tło: biuro w nocy", "tło przez całe ujęcie"), (0.0, "roleta", "Lucas podnosi własną roletę, po cichu")] + [(q, "skrobanie", f"zdrapuje REJECTED z {n}") for q, n in zip(c["drapie"], ("VII", "VIII", "IX"))] + [
+        (c["zbiera"], "tektura: zderzenie", "trzy okładki w stosik"), (c["chowa"], "tkanina: szarpnięcie", "pod sweter"), (c["klepie"], "tektura: klepnięcie", "klepie się po kwadratowym brzuchu"), (c["klepie"] + 0.24, "tektura: klepnięcie", "i jeszcze raz")]
+
+
+def z_d_corka(c, T):
+    return [(0.0, "tło: wzgórza", "tło przez całe ujęcie, wiosna"), (0.0, "ruch: kroki", "pod górę, z ciężarem"), (c["wiesza"], "papier: przyklejenie", "RESERVED na huśtawce"), (c["wiesza"] + 0.4, "huśtawka", "sznury skrzypią"), (c["wysuwa"], "papier: szurnięcie", "rulon wysuwa się spod pachy"),
+            (c["toczy"], "papier: spada", "rulon na trawie"), (c["toczy"] + 0.1, "papier: furkot", "toczy się i rozwija lata"), (c["toczy"] + 0.70, "kamera: świst", "najazd na RESERVED")]
+
+
+def z_d_sprzedaz(c, T):
+    return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie"), (0.0, "koło sterowe", "Lucas wykręca koło"), (c["rok"], "sznur", "zawieszka OCTOBER 2012"), (c["odkreca"], "metal: sprężynka", "koło schodzi z gwintu"), (c["odklada"], "drewno na szkle", "koło na blacie"), (c["klucze"], "klucze na szkle", "pęk kluczy"),
+            (c["okladka"][0], "tektura: na szkle", "okładka sunie po blacie"), (c["wozek"][0], "koła: po szynie", "wózek z umową wjeżdża"), (c["staje"], "sterta: na chodnik", "umowa staje")]
+
+
+def z_d_prawa(c, T):
+    return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie"), (0.0, "kapelusz: filc", "zdejmuje kapelusz"), (c["trzepie"], "kapelusz: filc", "potrząsa nim"), (c["wypada"], "papier: spada", "kartka SEQUEL RIGHTS opada jak piórko"), (c["kapelusz"][1], "kapelusz: filc", "kapelusz na szkle"),
+            (c["dotyka"], "szkło: pęka", "kartka dotyka blatu"), (c["dotyka"] + 0.12, "szkło: rysa biegnie", "pęknięcie do krawędzi stołu"), (c["krawedz"], "szkło: okruchy", "kilka okruchów na podłogę")]
+
+
+def z_d_ochrona(c, T):
+    return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie, wpada wiatr"), (0.05, "okno: uchyla się", "skrzydło szklanej ściany"), (0.10, "olbrzym: garnitur", "ogromna tkanina się pochyla"), (c["nakrywa"], "parasol", "mały parasol nad okładką")]
+
+
+def z_d_doradca(c, T):
+    return [(0.0, "tło: wzgórza", "tło przez całe ujęcie, jesień"), (0.0, "huśtawka", "Lucas się kołysze"), (0.1, "głos: do słuchawki", "Lucas doradza, same samogłoski"), (c["olbrzym"], "koło sterowe", "olbrzym za wzgórzem kręci kołem"), (c["jedzie"], "sznur: szelest w trawie", "jazda za sznurem"), (c["wtyczka"], "cisza", "wtyczka obok pustego gniazdka: głos z tła milknie")]
+
+
+def z_d_siodemka(c, T):
+    return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie, zmierzch"), (0.0, "atrament", "mokry podpis się rozlewa"), (c["kladzie"], "kłódka", "kłódka brzęka w szufladzie"), (c["zasuwa"], "szuflada", "szuflada się zatrzaskuje"), (c["odskakuje"], "metal: sprężynka", "odskakuje"), (c["laduje"], "tektura: na szkle", "okładka ląduje na blacie"),
+            (c["naklejka"], "papier: przyklejenie", "SEVEN na okładce"), (c["dociska"], "papier: gruba karta", "okładka dociska się do atramentu"), (c["odbija"], "papier: odklejanie", "odrywa się z odbitym podpisem"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 7")]
 
 
 def zdarzenia(klucz):

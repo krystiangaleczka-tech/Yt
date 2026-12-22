@@ -247,6 +247,8 @@ WEJSCIA_NA_CIECIU = {     # klucz → postacie, które mimo „ciągu” pojawia
     "brackett_duch": ("Leigh Brackett",),                # ta sama maszyna z bliska: kadr mieści tylko kartkę w wałku
     "d_szostka": ("Gary Kurtz",),                        # ten sam regał, półka wyżej niż głowa Kurtza
     "uczciwie": ("Lucas",),                              # kamera zjeżdża z najwyższej półki, Lucas czeka na dole
+    "d_prawa": ("Iger",),                                # zbliżenie na stół: Iger stoi dalej, poza prawym brzegiem kadru
+    "d_ochrona": ("olbrzym", "Iger"),                    # kadr się otwiera: Iger stoi, gdzie stał, a olbrzym pochyla się z góry
 }
 
 

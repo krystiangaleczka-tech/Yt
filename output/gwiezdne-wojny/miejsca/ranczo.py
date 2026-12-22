@@ -1,6 +1,7 @@
 """Ranczo na wzgórzu (`ranczo`): dąb z huśtawką, skrzynka na listy, wzgórza jak tablice na szynach.
 
-Warianty: A — lata 80., cztery pory roku przesuwają się za dębem (`czekanie`, `czekanie_dzieci`); B–E dochodzą w aktach 6 i 7.
+Warianty: A — lata 80., cztery pory roku przesuwają się za dębem (`czekanie`, `czekanie_dzieci`); B — zima 2011, skrzynka z telefonem
+(`d_telefon`); C — wiosna 2012, huśtawka i zbocze (`d_corka`); D — jesień 2012, sznur przez trawę (`d_doradca`); E dochodzi w akcie 7.
 """
 from wspolne import *  # noqa: F401,F403
 from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
@@ -275,6 +276,7 @@ def s_czekanie(st, w, t, T):
             r.random()
     rampa(st)
     swiatlo(st, w, t, barwa=(1.04, 1.01, 0.95), dim=1.08)
+    odslona(st, t, 5)
 
 
 @KL.klocek
@@ -351,3 +353,441 @@ def s_czekanie_dzieci(st, w, t, T):
                 klad(st, f"liść na wietrze {i}", _lisc(i % 3), 20 + 760 * f, 500 + 34 * (i % 4) + 30 * math.sin(f * 11 + i), P_LALKI + 0.004, w=22, anchor=(0.5, 0.5), rot=600 * f + 40 * i, cien=(3, 5, 5, 0.3))
     rampa(st)
     swiatlo(st, w, t, barwa=(1.05, 1.02, 0.94), dim=1.09)
+
+
+# =====================================================================================================================
+# WARIANTY B, C, D — TE SAME WZGÓRZA OD DRUGIEJ STRONY, 2011–2012
+# =====================================================================================================================
+#        niebo              słońce             dalekie            środkowe           trawa              korona
+PORY12 = {"zima": ((217, 201, 162), (252, 240, 204), (150, 152, 158), (142, 152, 128), (125, 145, 96), "zima"),
+          "wiosna": ((206, 224, 218), (255, 246, 214), (158, 182, 172), (150, 184, 122), (136, 172, 90), "wiosna"),
+          "jesien": ((172, 178, 184), None, (128, 132, 146), (146, 134, 104), (152, 142, 92), "jesien")}
+CIEN12 = (91, 95, 120)
+
+
+@KL.klocek
+def _wzgorza12(pora="zima", w=2300, h=1120, seed=3101):
+    """Niebo i dwa pasma wzgórz; dom z gankiem tym razem po prawej (patrzymy z drugiej strony)."""
+    nb, sl_, w1, w2, _t, _k = PORY12[pora]
+    par = [(KL.R(0, 0, w, h), nb, dict(TLO, contrast=0.5))]
+    if sl_:
+        sx, sy = (720, 560) if pora == "zima" else (1560, 420)
+        par += [(KL.E(sx, sy, 84, 84), KL.mix(nb, sl_, 0.5), GL), (KL.E(sx, sy, 58, 58), sl_, GL)]
+    for cx, cy, q in ((760, 440, 1.1), (1230, 372, 0.9), (1640, 470, 1.0), (460, 520, 0.8)):
+        k = KL.mix(nb, (255, 255, 255), 0.45) if pora != "jesien" else KL.sh(nb, 0.92)
+        par.append((KL.M(KL.E(cx, cy, 104 * q, 22 * q), KL.E(cx - 44 * q, cy - 16 * q, 48 * q, 26 * q), KL.E(cx + 38 * q, cy - 18 * q, 56 * q, 30 * q)), k, GL2))
+    par += [(KL.P([(0, 760), (380, 676), (720, 730), (1080, 650), (1420, 722), (1800, 664), (w, 730), (w, h), (0, h)]), w1, GL2)]
+    dx, dy = 1486, 770
+    par += [(KL.R(dx, dy - 62, dx + 128, dy + 20), DOM_R, GL2), (KL.P([(dx - 12, dy - 58), (dx + 30, dy - 96), (dx + 98, dy - 96), (dx + 140, dy - 58)]), (134, 92, 72), GL2), (KL.R(dx + 20, dy - 112, dx + 34, dy - 80), (150, 104, 84), GL)]
+    par += [(KL.R(dx + x, dy - 42, dx + x + 20, dy - 20), (250, 214, 132), GL) for x in (18, 56, 92)]
+    par += [(KL.P([(0, 800), (300, 770), (700, 806), (1080, 762), (1500, 772), (1900, 752), (w, 780), (w, h), (0, h)]), w2, GL2)]
+    im = KL.sklej(w, h, par, seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for i in range(12):
+            x = 1180 + 26 * i
+            d.line([(x, 790 - i), (x, 766 - i)], fill=(250, 246, 234, 255), width=5)
+        d.line([(1176, 774), (1470, 762)], fill=(250, 246, 234, 255), width=4)
+        for _ in range(150):
+            x, y = r.uniform(10, w - 10), r.uniform(830, h - 20)
+            d.line([(x, y), (x + r.uniform(-4, 4), y - r.uniform(8, 18))], fill=KL.sh(w2, r.uniform(0.8, 1.16)) + (255,), width=2)
+    return KL.warstwa(im, rys)
+
+
+def _y12(x, zbocze):
+    """Linia trawy: płasko albo plateau i zbocze w dół w prawo."""
+    return 600.0 if not zbocze or x < 700 else 600 + 0.22 * (x - 700) * min(1.0, (x - 700) / 120)
+
+
+@KL.klocek
+def _trawa12(pora="zima", zbocze=False, w=2300, h=420, seed=3111):
+    """Bliska trawa (x = 0 arkusza to −510, y = 0 to 560 sceny) z długim cieniem dębu."""
+    k = PORY12[pora][4]
+    gora = [(x, _y12(x - 510, zbocze) - 560 + 5 * math.sin(x * 0.021)) for x in range(0, w + 60, 60)]
+    im = KL.sklej(w, h, [(KL.P([(0, h)] + gora + [(w, h)]), k, dict(TLO, edge=3))], seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        if pora != "jesien":  # niskie słońce: długie cienie w prawo
+            x0 = 640 if zbocze else 1470
+            g = _y12(x0 - 510, zbocze) - 560
+            d.polygon([(x0, g + 16), (x0 + 60, g + 16), (x0 + 760, g + 150), (x0 + 620, g + 160)], fill=CIEN12 + (70,))
+        for _ in range(620):
+            x = r.uniform(6, w - 6)
+            y = r.uniform(_y12(x - 510, zbocze) - 560 + 12, h - 4)
+            d.line([(x, y), (x + r.uniform(-5, 5), y - r.uniform(8, 20))], fill=KL.sh(k, r.uniform(0.78, 1.2)) + (255,), width=3)
+        if pora != "zima":
+            for _ in range(80):
+                x = r.uniform(6, w - 6)
+                y = r.uniform(_y12(x - 510, zbocze) - 560 + 18, h - 10)
+                d.ellipse([x - 4, y - 3, x + 4, y + 3], fill=((250, 240, 214) if pora == "wiosna" else (186, 84, 40)) + (255,))
+    return KL.warstwa(im, rys)
+
+
+def scena_12(st, t, pora, zbocze=False):
+    u = uk(st, t)
+    tlo(st, _wzgorza12(pora))
+    with u.obiekt("trawa", "dekoracja", rzad="podloga", p=P_LALKI - 0.020):
+        st.put(KL.spr("trawa", _trawa12(pora, zbocze), rim=0, crop=False, pad=0), -510, 560, P_LALKI - 0.020, w=2300, anchor=(0.0, 0.0), shadow=None)
+
+
+def dab12(st, t, cx, baza, k, pora, p):
+    """Dąb od drugiej strony (pień z lewej, gałąź w prawo). Zwraca (x, y) gałęzi z huśtawką."""
+    u = uk(st, t)
+    with u.obiekt("dąb", "mebel", rzad="lalki", p=p):
+        st.put(KL.spr("dąb", _dab(), rim=1, crop=False, pad=0), cx, baza, p, w=960 * k, anchor=(0.5, 1.0), sx=-1, shadow=(6, 8, 10, 0.35), blur=0)
+    klad(st, "korona", _korona(PORY12[pora][5]), cx, baza, p + 0.0006, w=960 * k, rodzaj="dekoracja", sx=-1, rot=0.35 * math.sin(t * 1.7) + 0.2 * math.sin(t * 3.1), cien=(8, 10, 12, 0.35))
+    return cx + 135 * k, baza - 454 * k
+
+
+def hustawka12(st, t, kat, ox, oy, k, p, dl=290):
+    a = math.radians(kat)
+    x, y = ox + dl * k * math.sin(a), oy + dl * k * math.cos(a)
+    with uk(st, t).obiekt("sznury huśtawki", "dekoracja", p=p):
+        for q in (-1, 1):
+            st.line([(ox + 58 * k * q, oy - 4), (x + 62 * k * q * math.cos(a), y - 62 * k * q * math.sin(a))], p, 6 * k, (206, 178, 126), alpha=1.0)
+    klad(st, "siedzisko huśtawki", _siedzisko(), x, y, p + 0.0003, w=152 * k, anchor=(0.5, 0.5), rot=-kat, cien=(4, 7, 7, 0.35))
+    return x, y
+
+
+@KL.klocek
+def _sluchawka12(w=112, seed=3121):
+    """Słuchawka: dwa kubki i uchwyt, czerwono-czarna, z boku."""
+    h = 46
+    k = (52, 48, 56)
+    return KL.sklej(w, h, [(KL.P([(12, 6), (w - 12, 6), (w - 6, 22), (w - 30, 20), (30, 20), (6, 22)]), k, dict(edge=2, shade=0.2)), (KL.P([(3, 16), (31, 16), (35, h - 6), (1, h - 6)]), k, dict(edge=2)), (KL.P([(w - 31, 16), (w - 3, 16), (w - 1, h - 6), (w - 35, h - 6)]), k, dict(edge=2)),
+                           (KL.R(3, h - 12, 33, h - 7), (156, 150, 146), GL), (KL.R(w - 33, h - 12, w - 3, h - 7), (156, 150, 146), GL)], seed)
+
+
+@KL.klocek
+def _miesiac12(m="JUN", w=112, h=96, seed=3123):
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), (250, 244, 226), dict(kind="gladki", edge=2)), (KL.R(3, 3, w - 3, 28), (200, 52, 44), GL2)], seed + len(m))
+    d = ImageDraw.Draw(im)
+    KL.napis(d, (w / 2, 61), m, 40, (48, 44, 50), waga=900)
+    return im
+
+
+def sznur12(st, t, pts, p, nazwa="sznur telefonu", gr=6):
+    """Sznur telefonu: gruba ciemna linia i jasny skręt na wierzchu."""
+    with uk(st, t).obiekt(nazwa, "dekoracja", p=p):
+        st.line(pts, p, gr + 3, (34, 32, 40), alpha=0.35, z=-0.05)
+        st.line(pts, p + 0.00004, gr, (58, 54, 64), alpha=1.0)
+        st.line([(x - 1, y - 2) for x, y in pts], p + 0.00006, 1.8, (150, 144, 150), alpha=0.8)
+
+
+MIES = ("JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
+def cz_d_telefon():
+    lu, pi, ph = (sl("d_telefon", x) for x in ("Lucas", "picked", "phone"))
+    return dict(kartki=[-0.52 + 0.24 * i for i in range(7)], otwiera=lu + 0.05, wyciaga=pi - 0.05, owija=pi + 0.42, halo=ph + 0.12)
+
+
+def s_d_telefon(st, w, t, T):
+    """Z dębu odlatuje siedem miesięcy, jeden za drugim; Lucas otwiera skrzynkę i wyciąga słuchawkę, a sznur owija huśtawkę."""
+    cz = cz_d_telefon()
+    ka, ot, wy, ow, ha = cz["kartki"], cz["otwiera"], cz["wyciaga"], cz["owija"], cz["halo"]
+    e = A.gladko(A.okno(t, 0.25, ot - 0.1))       # za kartkami do Lucasa
+    b = A.gladko(A.okno(t, wy + 0.25, ow + 0.62))  # za sznurem z powrotem, szerzej
+    kadr(st, t, T, "PO", na=(820 - 390 * e + 232 * b, 372 + 22 * e - 14 * b), ruch_="stoi", pf=P_LALKI, seed=64, drift=0.4, mnoznik=1.30 + 0.08 * e - 0.22 * b, wejscie=(-30, 0, 0.3))
+    u = uk(st, t)
+    scena_12(st, t, "zima")
+    K = 0.80
+    ox, oy = dab12(st, t, 880, 662, K, "zima", P_LALKI - 0.0120)
+    klad(st, "kapelusz na dębie", kapelusz(True), 1048, 256, P_LALKI - 0.0112, w=88, anchor=(0.5, 0.22), rot=6 * math.sin(t * 2.2) - 5, cien=(4, 6, 7, 0.35))
+    szarp = math.exp(-2.4 * (t - ow - 0.15)) * math.sin((t - ow - 0.15) * 9) * 11 if t > ow + 0.15 else 0.0
+    hx, hy = hustawka12(st, t, 5 * math.sin(2.6 * t) * (1 - A.okno(t, ow, ow + 0.2)) + szarp, ox, oy, K, P_LALKI - 0.0080)
+    # skrzynka na listy z telefonem w środku
+    SX, SY = 540, 712
+    otw = t >= ot + 0.16
+    klad(st, "skrzynka na listy", skrzynka_l(otw), SX, SY, P_LALKI - 0.0030, w=196, rodzaj="mebel", rzad="lalki", rot=2.4 * math.exp(-8 * (t - ot - 0.16)) * math.sin(28 * (t - ot)) if otw else 0.0)
+    WX, WY = SX, SY - 200  # otwór skrzynki
+    # Lucas dochodzi, otwiera, wyciąga słuchawkę
+    ch = A.chod(t, (-0.4, 120), (ot - 0.34, 352))
+    sieg = A.gladko(A.okno(t, ot - 0.22, ot + 0.02))
+    sluch = A.gladko(A.okno(t, wy, wy + 0.34))
+    uch = A.gladko(A.okno(t, wy + 0.34, wy + 0.66))
+
+    def przod(s):
+        a = s["punkt"](214, 330)
+        kl_ = (SX - 74, SY - 186 + 40 * A.puls(t, ot + 0.10, 0.10, 0.05, 0.2))
+        b_ = (a[0] + (kl_[0] - a[0]) * sieg, a[1] + (kl_[1] - a[1]) * sieg)
+        g = (s["bark_przod"][0] + 36, s["bark_przod"][1] - 62)
+        w1 = (SX - 40 - 60 * sluch, WY - 30 * math.sin(math.pi * min(1, sluch)))
+        w1 = (w1[0] + (g[0] - w1[0]) * uch, w1[1] + (g[1] - w1[1]) * uch)
+        f = A.gladko(A.okno(t, ot + 0.35, wy))
+        c = (b_[0] + (SX - 40 - b_[0]) * f, b_[1] + (WY - b_[1]) * f)
+        return w1 if t >= wy else c
+    L = u.lalka("Lucas", "lucas12", ch["x"], 392, y=STOPY, flip=1.0, hop=ch["hop"], lean=ch["lean"] + 6 * sieg * (1 - sluch) - 4 * sluch * (1 - uch), przod=blisko(przod), tyl=-16 * math.sin(t * 9) * (ch["hop"] > 0.5) if t < ot - 0.3 else blisko(lambda s: s["punkt"](120, 372), "tyl"), mina=[(0, "neutral"), (ot + 0.2, "zdziwienie"), (wy + 0.3, "radosc")], mowi=[(ha, ha + 0.75)], wejscie=False, kiwa=4 * uch * math.sin(t * 6))
+    if t >= wy - 0.02:
+        dx, dy = L["przod"]["dlon"]
+        rs = -10 + (-72) * uch
+        klad(st, "słuchawka", _sluchawka12(), dx + 4 - 14 * uch, dy - 4 - 8 * uch, L["p"] + (0.0030 if uch < 0.5 else -0.0006), w=92, anchor=(0.5, 0.35), rot=rs, z=0.06 if uch < 0.5 else -0.02, cien=(4, 6, 6, 0.4))
+        # sznur: ze słuchawki do skrzynki, a od skrzynki po trawie do huśtawki
+        a_ = math.radians(rs)
+        kx, ky = dx + 4 - 40 * math.cos(a_), dy - 4 - 40 * math.sin(a_) + 12
+        zw = 46 * (1 - 0.7 * A.okno(t, wy, wy + 0.2)) + 26
+        sznur12(st, t, krzywa((kx, ky), ((kx + WX) / 2 - 10, max(ky, WY) + zw), (WX - 6, WY + 10)), L["p"] + 0.0028, "sznur przy słuchawce", 5)
+    bieg = A.okno(t, wy + 0.12, ow + 0.02)
+    if bieg > 0:
+        lin = krzywa((WX + 34, WY + 22), (WX + 92, 640), (WX + 190, 668), (WX + 300, 640), (hx - 96, hy + 56), (hx - 40, hy + 6), n=9)
+        lin = [(x, y + 9 * math.sin(i * 1.1 - t * 14) * (1 - A.okno(t, ow, ow + 0.4))) for i, (x, y) in enumerate(lin)]
+        m = max(2, int(len(lin) * bieg))
+        sznur12(st, t, lin[:m], P_LALKI - 0.0026)
+        # trzy zwoje wokół sznurów huśtawki, jeden za drugim
+        for i in range(3):
+            q = A.okno(t, ow + 0.02 + 0.15 * i, ow + 0.17 + 0.15 * i)
+            if q > 0:
+                yy = hy - 14 - 34 * i
+                pe = [(hx + 60 * K * 1.12 * math.cos(math.pi * (1 - v)), yy + 13 * math.sin(math.pi * v) - 12 * v) for v in np.linspace(0, q, 14)]
+                sznur12(st, t, pe, P_LALKI - 0.0024, f"zwój {i + 1}", 5)
+        if t > ow + 0.47:
+            kon = krzywa((hx + 60 * K * 1.12, hy - 94), (hx + 108, hy - 40 + 10 * math.sin(t * 8)), (hx + 92, hy + 26 + 8 * math.sin(t * 7)), n=8)
+            sznur12(st, t, kon, P_LALKI - 0.0024, "koniec sznura", 5)
+    kreski(st, t, ot + 0.16, SX, SY - 210, P_LALKI + 0.004, r=96, ile=8, trwa=0.18)
+    # siedem kartek kalendarza odlatuje z dębu w lewo, nad głową Lucasa
+    for i, m in enumerate(MIES):
+        f = (t - ka[i]) / 1.45
+        if 0 <= f < 1:
+            q = f ** 1.08
+            x = 1010 - 1150 * q
+            y = 316 - 104 * math.sin(math.pi * min(0.72, q * 1.0)) - 12 * (i % 3) + 16 * math.sin(f * 7 + i)
+            klad(st, f"kartka {m}", _miesiac12(m), x, y, P_LALKI + 0.0060 + 0.0002 * i, w=86, anchor=(0.5, 0.5), rot=9 * math.sin(f * 8 + i), sy=0.72 + 0.28 * abs(math.cos(f * 6 + i)), cien=(6, 9, 9, 0.35))
+    swiatlo(st, w, t, barwa=(1.06, 1.0, 0.90), dim=1.06)
+
+
+# ---------------------------------------------------------------------------------------------------- C: wiosna 2012
+@KL.klocek
+def _rezerwa(w=190, h=92, seed=3131):
+    """Kartka RESERVED z dwiema dziurkami na sznurek."""
+    im = KL.sklej(w, h, [(KL.P([(4, 6), (w - 5, 3), (w - 3, h - 5), (6, h - 3)]), (250, 244, 226), dict(kind="gladki", edge=2))], seed)
+    d = ImageDraw.Draw(im)
+    pisz(d, (w / 2, h * 0.58), "RESERVED", 33, (176, 40, 44))
+    for x in (22, w - 22):
+        d.ellipse([x - 5, 12, x + 5, 22], fill=(90, 70, 60, 255))
+    return im
+
+
+@KL.klocek
+def _rulon(w=150, seed=3133):
+    """Gruby rulon z boku: zwoje papieru i czerwony brzeg ostatniej kartki."""
+    im = KL.sklej(w, w, [(KL.E(w / 2, w / 2, w / 2 - 4, w / 2 - 4), (246, 238, 218), dict(kind="gladki", edge=3))], seed)
+
+    def rys(d):
+        pt = []
+        for i in range(260):
+            a = i * 0.19
+            q = 6 + (w / 2 - 14) * i / 260
+            pt.append((w / 2 + q * math.cos(a), w / 2 + q * math.sin(a)))
+        d.line(pt, fill=(168, 152, 126, 255), width=3)
+        d.arc([7, 7, w - 8, w - 8], 200, 250, fill=(200, 52, 44, 255), width=8)
+        d.ellipse([w / 2 - 8, w / 2 - 8, w / 2 + 8, w / 2 + 8], fill=(96, 78, 64, 255))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _rok12(rok="2013", w=96, h=62, seed=3135):
+    im = KL.sklej(w, h, [(KL.R(0, 2, w, h - 2), (248, 242, 224), dict(kind="gladki", edge=1)), (KL.R(0, 2, w, 15), (200, 52, 44), GL)], seed + int(rok) % 7)
+    d = ImageDraw.Draw(im)
+    KL.napis(d, (w / 2, 39), rok, 30, (48, 44, 50), waga=800)
+    return im
+
+
+def cz_d_corka():
+    ye, da, fa = sl("d_corka", "years"), sl("d_corka", "daughter"), sl("d_corka", "father")
+    return dict(dochodzi=da - 0.45, wiesza=da + 0.05, patrzy=sl("d_corka", "chose") - 0.1, wysuwa=fa - 0.42, toczy=fa - 0.05, lata=ye)
+
+
+def s_d_corka(st, w, t, T):
+    """Lucas wnosi pod górę rulon dziesięciu lat kalendarza, wiesza na huśtawce RESERVED, a rulon wysuwa się spod pachy i toczy w dół."""
+    cz = cz_d_corka()
+    do, wi, pa, wys, to = cz["dochodzi"], cz["wiesza"], cz["patrzy"], cz["wysuwa"], cz["toczy"]
+    e = A.gladko(A.okno(t, 0.2, wi))
+    n = A.gladko(A.okno(t, to + 0.70, to + 0.98))
+    kadr(st, t, T, "PO", na=(742 - 124 * e - 46 * n, 400 + 10 * e + 24 * n), ruch_="stoi", pf=P_LALKI, seed=67, drift=0.4, mnoznik=1.22 + 0.06 * e + 0.66 * n, wejscie=(40, 10, 0.35))
+    u = uk(st, t)
+    scena_12(st, t, "wiosna", zbocze=True)
+    K = 0.86
+    ox, oy = dab12(st, t, 420, 640, K, "wiosna", P_LALKI - 0.0120)
+    klad(st, "kapelusz na dębie", kapelusz(True), 612, 212, P_LALKI - 0.0112, w=90, anchor=(0.5, 0.22), rot=5 * math.sin(t * 2.0) - 4, cien=(4, 6, 7, 0.35))
+    dot = math.exp(-2.6 * (t - wi)) * math.sin((t - wi) * 7) * 6 if t > wi else 0.0
+    kat = 3.2 * math.sin(2.2 * t) * (1 - A.okno(t, do - 0.2, do + 0.1)) + dot + 2.2 * math.sin(2.2 * (t - pa)) * A.okno(t, pa, pa + 0.6)
+    hx, hy = hustawka12(st, t, kat, ox, oy, K, P_LALKI - 0.0080)
+    # Lucas: pod górę od prawej, z rulonem pod pachą
+    ch = A.chod(t, (-0.4, 1010), (do, 716))
+    X = ch["x"]
+    KEY, H = "lucas12", 372
+    gy = _y12(X, True) + 34
+    # kiedy rulon jest pod pachą, tylna ręka go obejmuje; przednia wiesza kartkę
+    si = A.gladko(A.okno(t, wi - 0.42, wi))
+    od_ = A.gladko(A.okno(t, wi + 0.30, wi + 0.62))
+    zl = A.gladko(A.okno(t, to + 0.10, to + 0.40))
+    RW = 142
+    ob = A.gladko(A.okno(t, wys, to))
+    cel_k = (hx + 6, hy - 10)
+
+    def przod(s):
+        a = s["punkt"](214, 322)
+        q = si * (1 - od_)
+        x, y = a[0] + (cel_k[0] + 40 - a[0]) * q, a[1] + (cel_k[1] - 16 - a[1]) * q
+        g = (hx + 44, hy - 88)  # potem trzyma sznur huśtawki
+        return x + (g[0] - x) * od_, y + (g[1] - y) * od_
+    r_x, r_y = X + 72, gy - 192
+    L = u.lalka("Lucas", KEY, X, H, y=gy, flip=-1.0, hop=ch["hop"], lean=ch["lean"] - 4 * (1 - e) - 5 * si * (1 - od_), przod=blisko(przod), tyl=blisko(lambda s: (r_x + 4, r_y + 62 - 6 * ob), "tyl"), rece=0.0060, mina=[(0, "zmeczenie"), (do + 0.1, "neutral"), (wi, "radosc"), (to + 0.05, "zdziwienie"), (to + 0.42, "radosc")], wejscie=False, kiwa=6 * od_ * math.sin(t * 2.4) - 8 * A.puls(t, to, 0.12, 0.10, 0.2))
+    # rulon: pod pachą, wysuwa się, toczy ze wzgórza i zostawia lata
+    if t < wys:
+        rx, ry, rr = r_x, r_y + 2.5 * math.sin(t * 9) * (ch["hop"] > 0.5), 2 * math.sin(t * 9)
+    elif t < to:
+        rx, ry, rr = r_x + 26 * ob, r_y + (_y12(r_x + 26, True) + 40 - RW / 2 - r_y) * ob ** 1.8, 40 * ob
+    else:
+        v = t - to
+        rx = r_x + 26 + 230 * v + 380 * v * v
+        ry = _y12(rx, True) + 40 - RW / 2 - 16 * abs(math.sin(v * 9)) * math.exp(-1.5 * v)
+        rr = 40 + math.degrees((rx - r_x - 26) / (RW / 2))
+    if t > to:  # wstęga lat na trawie
+        x0 = r_x + 40
+        m = int((rx - x0) / 74)
+        for i in range(max(0, min(10, m))):
+            xx = x0 + 40 + 74 * i
+            yy = _y12(xx, True) + 26
+            klad(st, f"rok {2013 + i}", _rok12(str(2013 + i)), xx, yy, P_LALKI - 0.0040, w=76, anchor=(0.5, 0.5), rot=math.degrees(math.atan2(_y12(xx + 30, True) - _y12(xx - 30, True), 60)) + 2 * math.sin(i * 2), sy=0.8, cien=(3, 4, 4, 0.35))
+    klad(st, "rulon dziesięciu lat", _rulon(), rx, ry, L["p"] - 0.0010 if t < to else L["p"] + 0.0030, w=RW, anchor=(0.5, 0.5), rot=rr, z=0.04, cien=(8, 11, 11, 0.42))
+    if t < to:
+        klad(st, "etykieta rulonu", _dziesiec(), rx + 14, ry - 16, L["p"] - 0.0008, w=92, anchor=(0.5, 0.5), rot=-6, z=0.05, cien=(3, 4, 4, 0.4))
+        if 0.3 < t < wys:
+            u.napis("etykieta rulonu", (0.06, 0.1, 0.94, 0.9), "10 YEARS", oprocz=("Lucas",))
+    # kartka RESERVED
+    if t >= wi - 0.42:
+        if t < wi:
+            dx, dy = L["przod"]["dlon"]
+            klad(st, "kartka RESERVED", _rezerwa(), dx - 40 * si, dy + 6, L["p"] + 0.0082, w=128, anchor=(0.5, 0.2), rot=-8 * (1 - si), cien=(5, 7, 7, 0.4))
+        else:
+            klad(st, "kartka RESERVED", _rezerwa(), hx, hy + 8, P_LALKI - 0.0070, w=140, anchor=(0.5, 0.12), rot=-kat + 5 * math.exp(-3 * (t - wi)) * math.sin((t - wi) * 14), cien=(5, 7, 7, 0.4))
+            if t > wi + 0.7:
+                u.napis("kartka RESERVED", (0.04, 0.25, 0.96, 0.95), "RESERVED")
+    kreski(st, t, to, r_x + 26, _y12(r_x, True) + 30, P_LALKI + 0.006, r=96, ile=8, trwa=0.18)
+    swiatlo(st, w, t, barwa=(1.03, 1.03, 0.97), dim=1.10)
+
+
+@KL.klocek
+def _dziesiec(w=150, h=74, seed=3137):
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), (200, 52, 44), dict(kind="gladki", edge=2))], seed)
+    d = ImageDraw.Draw(im)
+    KL.napis(d, (w / 2, 26), "10", 38, (252, 244, 224), waga=900)
+    KL.napis(d, (w / 2, 55), "YEARS", 25, (252, 244, 224), waga=900)
+    return im
+
+
+# ---------------------------------------------------------------------------------------------------- D: jesień 2012
+@KL.klocek
+def _kolo12(w=150, seed=3141):
+    """Koło sterowe: drewniany pierścień, osiem szprych z uchwytami, mosiężna piasta."""
+    c, R = w / 2, w * 0.33
+    k = (150, 96, 56)
+    par = []
+    for i in range(4):
+        a = math.pi * i / 4
+        par.append((KL.L([(c - (w / 2 - 5) * math.cos(a), c - (w / 2 - 5) * math.sin(a)), (c + (w / 2 - 5) * math.cos(a), c + (w / 2 - 5) * math.sin(a))], w * 0.055), KL.sh(k, 0.9), GL2))
+    im = KL.sklej(w, w, par, seed)
+    pie = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pie)
+    d.ellipse([c - R - 7, c - R - 7, c + R + 7, c + R + 7], outline=KL.sh(k, 0.66) + (255,), width=20)
+    d.ellipse([c - R - 5, c - R - 5, c + R + 5, c + R + 5], outline=KL.sh(k, 1.12) + (255,), width=14)
+    d.ellipse([c - 17, c - 17, c + 17, c + 17], fill=(112, 82, 40, 255))
+    d.ellipse([c - 14, c - 14, c + 14, c + 14], fill=(206, 160, 84, 255))
+    im.alpha_composite(pie)
+    return im
+
+
+@KL.klocek
+def _gniazdko(w=96, h=210, seed=3143):
+    """Puste gniazdko na słupku: dwie szparki i uziemienie."""
+    im = KL.sklej(w, h, [(KL.R(38, 70, 58, h - 2), (150, 112, 76), dict(edge=2)), (KL.R(8, 6, w - 8, 92), (240, 236, 224), dict(kind="gladki", edge=3))], seed)
+
+    def rys(d):
+        d.rounded_rectangle([20, 18, w - 20, 80], 12, fill=(222, 216, 200, 255), outline=(160, 152, 138, 255), width=3)
+        for x in (36, 56):
+            d.rectangle([x, 32, x + 6, 50], fill=(36, 32, 36, 255))
+        d.ellipse([w / 2 - 6, 58, w / 2 + 6, 70], fill=(36, 32, 36, 255))
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _wtyczka(w=92, h=48, seed=3145):
+    return KL.sklej(w, h, [(KL.R(62, 11, w - 3, 18), (206, 200, 186), GL), (KL.R(62, 30, w - 3, 37), (206, 200, 186), GL), (KL.P([(4, 18), (24, 6), (64, 4), (64, h - 4), (24, h - 6), (4, 30)]), (58, 54, 64), dict(edge=2, shade=0.2))], seed)
+
+
+def cz_d_doradca():
+    ta, ad, no = sl("d_doradca", "took"), sl("d_doradca", "advise"), sl("d_doradca", "nobody")
+    return dict(rysuje=(0.1, 2.6), olbrzym=ta, jedzie=ad - 0.25, wtyczka=no + 0.04, najazd=sl("d_doradca", "listen") - 0.1)
+
+
+def s_d_doradca(st, w, t, T):
+    """Lucas na huśtawce doradza do słuchawki; olbrzym za wzgórzem kręci kołem; sznur biegnie przez trawę do wtyczki obok pustego gniazdka."""
+    cz = cz_d_doradca()
+    je, wt, nj = cz["jedzie"], cz["wtyczka"], cz["najazd"]
+    e = A.okno(t, je, wt)
+    e = e * e * (3 - 2 * e)
+    kadr(st, t, T, "PO", na=(500 + 484 * e, 392 + 138 * e), ruch_="stoi", pf=P_LALKI, seed=71, drift=0.4, mnoznik=1.22 + 0.06 * A.okno(t, 0, je) + 0.52 * e + 0.05 * A.okno(t, wt, T), wejscie=(-30, 0, 0.35))
+    u = uk(st, t)
+    tlo(st, _wzgorza12("jesien"))
+    # olbrzym za wzgórzem, plecami, kręci kołem
+    kr = 40 * math.sin(1.9 * (t - cz["olbrzym"])) * A.okno(t, cz["olbrzym"] - 0.2, cz["olbrzym"] + 0.3)
+    og = u.lalka("olbrzym", "olbrzym", 900, 660, y=1010, flip=1.0, rzad="sciana", glebia=0.02, przod=lambda s: (1030 + 40 * math.sin(math.radians(kr)), 440 + 22 * math.cos(math.radians(kr))), tyl=lambda s: (1024 - 30 * math.sin(math.radians(kr)), 500), wejscie=False, lean=3 * math.sin(1.9 * t), mina="neutral", twarz_zakryta=True)
+    klad(st, "koło sterowe olbrzyma", _kolo12(), 1046, 466, og["p"] + 0.004, w=150, anchor=(0.5, 0.5), rot=2.2 * kr, rodzaj="rzecz", cien=(4, 6, 7, 0.35))
+    with u.obiekt("bliskie wzgórze", "dekoracja", rzad="podloga", p=0.62):
+        st.put(KL.spr("bliskie wzgórze", _garb12(), rim=0, crop=False, pad=0), -510, 470, 0.62, w=2300, anchor=(0.0, 0.0), shadow=(0, -5, 10, 0.3))
+    with u.obiekt("trawa", "dekoracja", rzad="podloga", p=P_LALKI - 0.020):
+        st.put(KL.spr("trawa", _trawa12("jesien"), rim=0, crop=False, pad=0), -510, 560, P_LALKI - 0.020, w=2300, anchor=(0.0, 0.0), shadow=(0, -4, 8, 0.25))
+    K = 0.84
+    ox, oy = dab12(st, t, 232, 652, K, "jesien", P_LALKI - 0.0120)
+    kat = 5.5 * math.sin(2.0 * t + 0.4)
+    hx, hy = hustawka12(st, t, kat, ox, oy, K, P_LALKI - 0.0080)
+    H = 352
+    ry0, ry1 = cz["rysuje"]
+    rys_ = A.okno(t, ry0, ry0 + 0.25) * (1 - A.gladko(A.okno(t, je + 0.1, je + 0.5)))
+    fa = 5.2 * t
+
+    def tyl(s):  # rysuje palcem w powietrzu ósemki
+        a = s["punkt"](196, 330)
+        b = (hx + 122 + 34 * math.sin(fa), hy - 142 + 34 * math.sin(2 * fa))
+        return a[0] + (b[0] - a[0]) * rys_, a[1] + (b[1] - a[1]) * rys_
+    L = u.lalka("Lucas", "lucas12", hx, H, y=y_siedzi("lucas12", H, hy - 6), siedzi=True, nogi=hy + 92, flip=1.0, lean=2 - 0.8 * kat, przod=blisko(tyl), tyl=blisko(lambda s: (s["bark_przod"][0] + 30, s["bark_przod"][1] - 54), "tyl"), rece=0.0030, mina=[(0, "neutral"), (0.5, "radosc"), (3.0, "neutral")], mowi=[(0.1, 2.9)], wejscie=False, kiwa=4 * math.sin(t * 5))
+    klad(st, "deska huśtawki", _siedzisko(), hx, hy - 2, L["p"] + 0.0006, w=152 * K, anchor=(0.5, 0.5), rot=-kat, cien=(3, 5, 5, 0.35))  # siedzi NA desce: deska przed udami
+    dx, dy = L["tyl"]["dlon"]
+    klad(st, "słuchawka", _sluchawka12(), dx - 8, dy - 10, L["p"] - 0.0006, w=80, anchor=(0.5, 0.35), rot=-82 + 4 * math.sin(t * 5), z=-0.02, cien=(4, 6, 6, 0.4))
+    # ślad palca: kreska w powietrzu, znika za ruchem
+    if rys_ > 0.5:
+        sl_ = [(hx + 122 + 34 * math.sin(5.2 * (t - 0.04 * i)) + 14, hy - 154 + 34 * math.sin(10.4 * (t - 0.04 * i))) for i in range(26) if t - 0.05 * i > ry0]
+        if len(sl_) > 2:
+            with u.obiekt("kreska w powietrzu", "dekoracja", p=P_LALKI + 0.006):
+                st.line(sl_, P_LALKI + 0.006, 6, (252, 248, 234), alpha=0.95)
+    # sznur przez całą trawę; fala od mówienia biegnie do końca i odbija się od wtyczki
+    WX, WY = 1000, 668
+    pt = krzywa((dx - 6, dy + 34), (hx + 26, 560), (hx + 60, 660), (620, 684), (760, 662), (880, 690), (WX - 36, WY + 2), n=10)
+    pt = [(x, y + (7 * math.sin(i * 0.55 - t * 9) * math.exp(-0.5 * abs(x - 620) / 400) if y > 640 else 0)) for i, (x, y) in enumerate(pt)]
+    sznur12(st, t, pt, P_LALKI - 0.0030, gr=6)
+    drg = 3 * math.sin(t * 9) * (1 - A.okno(t, nj - 0.6, nj))
+    klad(st, "wtyczka", _wtyczka(), WX - 40, WY + 0.4 * drg, P_LALKI - 0.0024, w=74, anchor=(0.0, 0.5), rot=drg, cien=(5, 6, 6, 0.45))
+    klad(st, "puste gniazdko", _gniazdko(), 1112, 706, P_LALKI - 0.0050, w=96, rodzaj="mebel", rzad="lalki")
+    if t > wt + 0.1:
+        u.w_kadrze("puste gniazdko", "puste gniazdko w kadrze")
+        u.w_kadrze("wtyczka", "wtyczka w kadrze")
+    r = np.random.default_rng(81)
+    for i in range(16):  # liście niesione wiatrem
+        a = -1.0 + 0.45 * i
+        f = (t - a) / 2.2
+        y0 = 480 + 170 * r.random()
+        if 0 < f < 1:
+            klad(st, f"liść {i}", _lisc(i % 3), 120 + 1180 * f, y0 + 34 * math.sin(f * 9 + i), P_LALKI + 0.004, w=22, anchor=(0.5, 0.5), rot=560 * f + 50 * i, cien=(3, 5, 5, 0.3))
+    swiatlo(st, w, t, barwa=(0.98, 1.0, 1.02), dim=1.04)
+
+
+@KL.klocek
+def _garb12(w=2300, h=420, seed=3147):
+    """Wzgórze, zza którego wystaje olbrzym."""
+    k = (138, 128, 92)
+    im = KL.sklej(w, h, [(KL.P([(0, 90), (380, 60), (800, 84), (1240, 30), (1560, 20), (1900, 62), (w, 50), (w, h), (0, h)]), k, dict(TLO, edge=3))], seed)
+    r = np.random.default_rng(seed)
+    return KL.warstwa(im, lambda d: [d.line([(x, y), (x + r.uniform(-4, 4), y - r.uniform(8, 18))], fill=KL.sh(k, r.uniform(0.8, 1.16)) + (255,), width=2) for x, y in zip(r.uniform(10, w - 10, 260), r.uniform(110, h - 10, 260))])
