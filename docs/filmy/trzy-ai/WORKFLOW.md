@@ -1,33 +1,67 @@
-# Workflow: Opus 5.6, Astra 6.3 i Gemini Neon w tych samych ośmiu testach
+# Workflow: Claude, ChatGPT i Gemini w ośmiu testach
 
-Film prawie 1:1 jak [„Opus 5.6 or GPT-6.3 Astra? I Tested Both So You Don't Have To”](https://youtu.be/0YfjxgmfTKA) (Stefan 3D AI, 18:20):
-te same polecenia dla każdego modelu, grasz na żywo, reagujesz i mówisz, co lepsze. Bez papierowego teatru. Zamiast Fable 5.2 trzecim
-zawodnikiem jest **Gemini 4 Neon**. Dane sprawdzone 22.12.2026.
+Film prawie 1:1 jak [test Stefana 3D AI](https://youtu.be/0YfjxgmfTKA) (18:20): te same polecenia dla każdego modelu, grasz na żywo,
+reagujesz i mówisz, co lepsze. Zawodnicy: **Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon**. Testy są Twoje (22.12.2026).
 
-**Co jest Twoje:** testy (ten sam rodzaj co u Stefana, inny pomysł), Twoje reakcje i Twój werdykt. Jego poleceń, obrazków i żartów nie bierzemy.
+## 1. Decyzje
 
-## 1. Układ filmu
+| Pytanie | Odpowiedź | Dlaczego |
+|---|---|---|
+| Unreal na Macu z 8 GB? | **Nie** | Epic podaje minimum 16 GB, zaleca 32 GB |
+| Więc w czym gry? | **Three.js w Chrome** | nic nie instalujesz, najlżejsze dla Maca; Stefan w opisie streamu z tymi testami też pisze o grach w Three.js |
+| Godot, Unity, C++? | Godot w rezerwie | Godot zaleca 8 GB, Unity podaje 8 GB jako dolną granicę; C++ daje tu tylko więcej miejsc na błąd |
+| W czym rzeźba? | **Blender** | jak u Stefana; jeden nieruchomy obiekt |
+| W czym bazyliszek? | **Three.js, jako film na żywo** | w Blenderze każdą klatkę trzeba by liczyć, razy trzy modele |
+| Po polsku czy po angielsku? | **Po polsku, z automatycznym dubbingiem na angielski** | punkt 2 |
 
-| Wzór | U Stefana | U nas | Czas |
-|---|---|---|---|
-| 0:00 | 15 s najmocniejszych reakcji | tak samo, trzy albo cztery urywki | 0:00–0:15 |
-| 0:15 | co wyszło, kto walczy | pierwsze zdanie to Twoja teza, potem trójka i zasady | 0:15–1:00 |
-| 1:00 | łódź rybacka w sztormie | **1. Ratownik**: łódź ratunkowa nocą na wielkich falach | 1:00–3:00 |
-| 3:09 | Unreal 5.9, wyścig buggy przy oceanie | **2. Lawina**: skuter śnieżny ucieka przed lawiną, Unreal 5.9 | 3:00–6:10 |
-| 6:20 | postać i wielka fala | **3. Wingsuit**: lot przez kanion | 6:10–7:30 |
-| 7:33 | ośmiornica wychodzi spod lodu, Blender | **4. Wąż**: wychodzi z piasku i oplata kolumnę, Blender | 7:30–10:00 |
-| 10:00 | rzeźba konia, Blender | **5. Lew**: głowa z otwartą paszczą, Blender | 10:00–10:50 |
-| 10:50 | auto i drift | **6. Nocna taksówka**: drift po mokrym mieście | 10:50–12:05 |
-| 12:05 | derby zniszczenia | **7. Derby autobusów** | 12:05–14:45 |
-| 14:47 | platformówka z kartonu | **8. Robot w zegarze**: platformówka z zagadkami | 14:45–17:45 |
-| 17:50 | werdykt | kto do czego, czas i koszt, zdanie na koniec | 17:45–18:20 |
+## 2. Język: polski
 
-Reklamy z 2:24–3:09 nie ma. Krótsza wersja, ok. 12 minut: testy 1, 2, 4, 7 i 8.
+Porównałem 25 polskich i 23 angielskie filmy o tym samym (testy modeli i gry robione przez AI; vidIQ, 22.12):
 
-**Cztery rzeczy robimy lepiej**, bo widzowie narzekali na nie w komentarzach: nazwa modelu jest zawsze na ekranie, najlepszy moment gry leci
-10–15 s bez cięcia, polecenia są w opisie, a na końcu jest koszt.
+| | Polskie | Angielskie |
+|---|---|---|
+| Wyświetlenia, środek stawki | ok. 10 tys. | ok. 8 tys. |
+| Ile razy ponad normę swojego kanału, środek stawki | 4,5 | ok. 4,5 |
+| Najwyższy wynik o Opusie 5.6 w tej próbie | 8 tys. | 155 tys. |
 
-## 2. Ustawienia
+- **Polska widownia ogląda to równie chętnie**, a gry robione przez AI wręcz bardzo: Strikto „Czy AI zrobi CS2 od ZERA?” 398 tys.,
+  Szyromix „Chat GPT vs Claude vs Gemini tworzą GTA VI przed GTA VI” 279 tys., Startuj AI „TESTOWAŁEM GPT-6.3 Astra i Claude Opus 5.5”
+  68 tys. w 4 dni.
+- **Angielski ma wyższy sufit, ale większy tłok.** Tego dnia co najmniej 11 filmów miało w tytule całą tę trójkę. Po polsku nie znalazłem
+  jeszcze porównania tej trójki w grach.
+- **Film stoi na Twojej reakcji.** Szukanie słów po angielsku zabije tempo.
+- **Angielską widownię dokładasz bez nagrywania**: YouTube automatycznie dubbinguje z polskiego na angielski. Włącz to przy wgrywaniu
+  i odsłuchaj przed publikacją.
+
+**Do ustalenia: kanał.** „Paper Theatre” to angielskie dokumenty, więc polski film o AI lepiej wrzucić na osobny kanał.
+
+To próba z wyszukiwarki, nie z całego YouTube, a filmy mają różny wiek. Pokazuje, że polski nie jest gorszym wyborem, a nie że zawsze wygra.
+
+**Tytuł mówi „ChatGPT, Claude, Gemini”**, bo tak nazywają je najmocniejsze polskie filmy z grami. Nazwy Opus 5.6, Astra 6.3 i Neon idą na
+ekran i do opisu.
+
+## 3. Układ filmu
+
+| Czas | Co | Odpowiednik u Stefana |
+|---|---|---|
+| 0:00–0:15 | cztery najmocniejsze reakcje | tak samo |
+| 0:15–1:00 | Twoja teza jednym zdaniem, trójka, zasady | tak samo |
+| 1:00–3:15 | **1. Szermierka olimpijska** | łódź w sztormie |
+| 3:15–5:30 | **2. Nocny drift w japońskich górach** | drift i garaż |
+| 5:30–6:45 | **3. Sfinks** (Blender) | rzeźba konia |
+| 6:45–8:45 | **4. Taniec na balu** | (nowe) |
+| 8:45–10:45 | **5. Wingsuit w Alpach** | postać i wielka fala |
+| 10:45–12:30 | **6. Zlot klasyków** | wyścig w Unrealu |
+| 12:30–14:45 | **7. Bazyliszek** | ośmiornica spod lodu |
+| 14:45–17:45 | **8. Papierowa platformówka** | kartonowa platformówka |
+| 17:45–18:20 | werdykt, czas i koszt | tak samo |
+
+Szermierka i taniec wracają do „Sid Meier's Pirates!”, więc przy tańcu masz gotowy żart: ten sam bohater odkłada szpadę i idzie na bal.
+
+Lepiej niż we wzorze, bo narzekali na to widzowie: nazwa modelu zawsze na ekranie, najlepszy moment 10–15 s bez cięcia, polecenia w opisie,
+na końcu koszt.
+
+## 4. Ustawienia na Macu z 8 GB
 
 | Model | Gdzie | Jak włączyć | Cena API za 1 mln tokenów: wejście / z pamięci / wyjście |
 |---|---|---|---|
@@ -35,173 +69,198 @@ Reklamy z 2:24–3:09 nie ma. Krótsza wersja, ok. 12 minut: testy 1, 2, 4, 7 i 
 | GPT-6.3 Astra | Codex | `codex -m gpt-6.3-astra`, potem `/model` i poziom high | $8 / $0,40 / $40 |
 | Gemini 4 Neon | Antigravity, płatny plan AI Pro lub Ultra | na liście modeli **Gemini Neon**, poziom High | $3 / $0,15 / $15 |
 
-- **Wszyscy na high.** Domyślnie Opus ma medium, a Neon high. Jeśli Twój plan nie daje Astrze high, ustaw wszystkim medium i powiedz to.
+- **Jeden model naraz.** Trzy agenty z przeglądarkami zapchają 8 GB. Przy limicie 45 minut na próbę 24 próby to najwyżej 18 godzin pracy
+  komputera, więc rozłóż je na kilka dni.
+- **Do nagrania zamknij agentów**, zostaw Chrome z jedną kartą i OBS. Siebie nagrywaj telefonem, klaśnij na początku i zsynchronizuj
+  w montażu. To odciąża Maca.
+- **Wszyscy na high.** Jeśli Twój plan nie daje Astrze high, ustaw wszystkim medium i powiedz to.
 - **W Antigravity nie wybieraj „Orchestrator”**, bo część pracy robi tam inny model.
-- **Bez generatorów 3D i gotowych modeli.** Pod wzorem widz pytał, czy łódź zrobił model, czy generator. U Ciebie odpowiedź jest jasna.
-- **Unreal 5.9** ma wbudowany serwer dla agentów (wtyczka Unreal MCP, eksperymentalna; włącz też All Toolsets). W Editor Preferences →
-  Agentic Workflows → Model Context Protocol wygeneruj ustawienia dla Claude Code i Codexa. Antigravity nie ma na tej liście: dodaj
-  ręcznie adres `http://127.0.0.1:8000/mcp` i sprawdź przed nagraniem. Modele puszczaj tu po kolei, każdy na kopii tego samego projektu.
-- **Port 8000 zajmuje Unreal**, więc gry w przeglądarce uruchamiaj na 8080: `python -m http.server 8080`.
-- **Blender**: ta sama wersja dla wszystkich, praca przez skrypt w Pythonie, bez dodatkowych wtyczek.
+- Bez generatorów 3D i gotowych modeli.
+- Foldery: `test/1-szermierka/opus`, `…/astra`, `…/neon` i tak dalej, w każdym ten sam `wzor.png`.
+- **Zasady:** nowa rozmowa, to samo polecenie, ten sam obrazek, do 45 minut, potem jedna poprawka.
 
-Foldery: `test/1-ratownik/opus`, `…/astra`, `…/neon` i tak dalej. W każdym teście leży ten sam `wzor.png`.
+## 5. Polecenia
 
-**Zasady:** nowa rozmowa, to samo polecenie, ten sam obrazek, do 60 minut, potem jedna poprawka.
-
-## 3. Polecenia
-
-Do każdego testu zrób najpierw jeden obrazek wzorcowy. Stefan radzi w filmie to samo: krótkie polecenie, ale dobry obrazek.
-
-Do testów **1, 3, 6, 7 i 8** doklej na końcu:
+Do każdego testu jeden obrazek wzorcowy. Do **wszystkich oprócz Sfinksa** doklej na końcu:
 
 ```text
-Use Three.js and make everything in code: no downloaded models, images or sounds. It must run in Chrome from a simple local
-web server in this folder. Play it yourself and fix what is broken before you finish.
+Zrób to w Three.js. Wszystko powstaje w kodzie, także dźwięk i muzyka: żadnych pobranych modeli, obrazów ani nagrań. Ma działać
+w Chrome z prostego lokalnego serwera w tym folderze i płynnie chodzić na MacBooku M3 z 8 GB pamięci. Na ekranie startowym pokaż
+sterowanie. Zanim skończysz, sam zagraj i napraw to, co nie działa.
 ```
 
-**1. Ratownik**
+**1. Szermierka olimpijska**
 
 ```text
-Build a game from the attached picture. A rescue boat in a storm at night. I drive the boat over huge waves, aim the
-searchlight with the mouse, find people in the water and pull them on board before they go under. The sea is the star: big
-waves, foam, spray on the camera, and the boat really rides them.
+Zrób grę według załączonego obrazka: finał olimpijski w szpadzie. Prawdziwa szermierka sportowa: plansza 14 metrów, białe stroje,
+maski, przewody, sędzia i aparat z czerwoną i zieloną lampą.
+
+Walka działa jak pojedynki w Sid Meier's Pirates!: trzy ataki (górą, środkiem, dołem) i na każdy osobna zasłona. Szybki atak jest
+słabszy, a wypad daleki, ale odsłania. Do tego krok w przód, krok w tył i zwód. Trafienie liczy się w całe ciało, a równoczesne
+trafienia dają punkt obu. Walka do 15 trafień. Przeciwnik uczy się moich nawyków. Po trafieniu krótka powtórka w zwolnionym tempie.
+Zawodnicy ruszają się jak prawdziwi szermierze: ugięte nogi, praca stóp, wypad, powrót do postawy.
 ```
 
-**2. Lawina**
+**2. Nocny drift w japońskich górach**
 
 ```text
-Build this in the open Unreal Engine 5.9 project, from the attached picture. I ride a snowmobile down a mountain while an
-avalanche chases me. Jumps, trees, a frozen lake that cracks behind me and a nitro button. The avalanche is a moving mass of
-snow that swallows trees and huts. I must be able to press Play and ride. Test it yourself before you finish.
+Zrób grę według załączonego obrazka: nocny zjazd driftem z góry w Japonii. Prowadzę podrasowane japońskie coupe z lat 90. z zielonym
+światłem pod podwoziem, które odbija się w mokrym asfalcie. Kręta droga, barierki, tunel, latarnie, światła miasteczka w dole.
+
+Auto ma ciężar i naprawdę wpada w poślizg: hamulec ręczny, kontra, dym spod opon, ślady na drodze. Punkty za kąt, długość driftu
+i bliskość barierki. Na trasie jest jeden rywal. Kamera za autem, z maski i filmowa w powtórce. Bez logo i nazw marek.
 ```
 
-**3. Wingsuit**
+**3. Sfinks** (bez doklejki)
 
 ```text
-Build a game from the attached picture. I jump off a cliff in a wingsuit and fly through a canyon. The character has a full
-body and moves like a real flyer: dives, turns, opens a parachute with Space and lands. Flying close to the rocks gives
-speed and points. Hitting a wall sends the character tumbling.
+Wyrzeźb Wielkiego Sfinksa z Gizy w Blenderze, skryptem w Pythonie, według załączonego zdjęcia. Najpierw taki, jaki jest dziś:
+warstwy zwietrzałego wapienia, brak nosa, pęknięcia, łapy z odnowionych bloków. Potem druga wersja, odtworzona: cały nos, broda, chusta
+nemes w pasy i ślady koloru.
+
+Porównuj swoje rendery ze zdjęciem z przodu i z boku i poprawiaj kształt. Zostaw sfinks.blend, po jednym renderze z każdego etapu
+pracy oraz 10-sekundowy film sfinks.mp4 (1280x720, 24 kl./s): kamera okrąża Sfinksa, a wersja dzisiejsza przechodzi w odtworzoną.
+Pracuj oszczędnie, bo komputer ma 8 GB pamięci.
 ```
 
-**4. Wąż**
+**4. Taniec na balu**
 
 ```text
-Write a Python script for Blender that makes a 10-second animation from the attached picture. A giant snake bursts out of
-the desert sand, coils around a broken temple column and opens its mouth at the camera. The snake is one connected mesh with
-one armature, and it never passes through the column or itself. Sand flies and slides off its body. Render frames, look at
-them and fix what is wrong. Leave snake.blend and snake.mp4 (1920x1080, 24 fps).
+Zrób grę rytmiczną według załączonego obrazka: bal u gubernatora na Karaibach w XVII wieku. Tańczę z partnerką w sali pełnej świec.
+Działa jak taniec w Sid Meier's Pirates!: partnerka ruchem dłoni pokazuje następny krok, a ja wciskam go w rytm. Kroki: w przód,
+w tył, w lewo, w prawo, obrót i ukłon.
+
+Muzyka powstaje w kodzie i przyspiesza. Im lepiej tańczę, tym bogatsza choreografia, a goście przerywają rozmowy i patrzą. Gdy się mylę,
+potykam się i depczę partnerce po stopach. Ruchy całego ciała są płynne, a suknia i płaszcz reagują na obroty. Na końcu ocena wieczoru.
 ```
 
-**5. Lew**
+**5. Wingsuit w Alpach**
 
 ```text
-Sculpt the lion's head from the attached picture in Blender with a Python script. Open mouth with separate teeth, gums and
-tongue, a full mane and whiskers. Compare your renders with the picture from the front and the side and correct the shape.
-Leave lion.blend and one render after every main stage, so I can show the work as a time-lapse.
+Zrób grę według załączonego obrazka: lot w wingsuicie przez dolinę Lauterbrunnen w Szwajcarii. Skaczę z pionowej ściany, lecę wzdłuż
+skał, obok wodospadu, nad drewnianymi domami, kościołem i łąkami. W tle ośnieżone szczyty.
+
+Postać ma całe ciało i lata jak prawdziwy skoczek: nurkuje, skręca, wyrównuje, otwiera spadochron spacją i ląduje na łące. Lot blisko
+skały daje prędkość i punkty. Czuć pęd: wiatr, drżenie kamery, trzepot kombinezonu. Widok zza pleców i z kasku.
 ```
 
-**6. Nocna taksówka**
+**6. Zlot klasyków**
 
 ```text
-Build a game from the attached picture. I drive a taxi through a city at night in the rain. The car is heavy but drifts
-well, tyres leave marks, and neon signs reflect in the wet road. I pick up passengers and drop them off against the clock.
-Traffic reacts to me, and I can get out of the car and walk.
+Zrób interaktywny zlot klasycznych aut według załączonego obrazka. Zaczyna się filmowym intro, 20 sekund: świt, mgła, kolumna klasyków
+zjeżdża na plac przy starym zamku, zbliżenia na chrom, reflektory i koła.
+
+Potem chodzę po zlocie. Stoi tam pięć różnych aut z lat 50., 60. i 70., zaprojektowanych przez Ciebie, bez logo i nazw marek. Podchodzę
+do auta, otwieram maskę i drzwi, zapalam silnik (każdy brzmi inaczej) i zmieniam kolor lakieru. Są ludzie, namioty i muzyka. Na końcu
+filmowe outro, 15 sekund: zachód słońca, auta odjeżdżają jedno po drugim.
 ```
 
-**7. Derby autobusów**
+**7. Bazyliszek**
 
 ```text
-Build a game from the attached picture. A crash derby with eight city buses in a stadium. Metal bends where it is hit.
-Windows, doors and wheels come off and stay on the ground. The other drivers attack me and each other. The last bus that
-still drives wins. Add a slow-motion replay of the biggest crash.
+Zrób 60-sekundowy film na żywo w przeglądarce według załączonego obrazka: olbrzymi wąż pod starym zamkiem. Ujęcia po kolei:
+1. Ktoś z latarnią wchodzi do opuszczonej kamiennej łazienki. Krople, echo, w lustrze coś się rusza.
+2. Krąg umywalek rozsuwa się i odsłania studnię prowadzącą w dół.
+3. Przebitka: w ciemnych rurach przesuwa się łuskowate cielsko.
+4. Zejście w dół, tunel, na ziemi olbrzymia zrzucona skóra.
+5. Wielka komnata: kolumny z kamiennymi wężami, woda, zielone światło.
+6. Oczami węża: pędzi rurami, wyłamuje kraty, woda rozpryskuje się na boki.
+7. Wypada do komnaty, podnosi głowę i patrzy prosto w kamerę. Ciemność.
+
+Wąż to jedna ciągła postać, która naprawdę pełza i przez nic nie przechodzi. Po filmie mogę sam pełzać rurami oczami węża.
+Własny projekt węża i komnaty, bez nazw i znaków z filmów.
 ```
 
-**8. Robot w zegarze**
+**8. Papierowa platformówka**
 
 ```text
-Build a platformer from the attached picture. A small tin robot is inside a giant clock. Gears are moving platforms, the
-pendulum swings across the level, and dark rooms light up when the robot carries a lamp into them. One full level with three
-puzzles, two hidden rooms and an ending at the top, where the clock strikes twelve.
+Zrób platformówkę według załączonego obrazka: scena papierowego teatru. Czerwona kurtyna, malowane tekturowe dekoracje w warstwach,
+światła rampy, bohater to papierowa lalka na dwóch nitkach.
+
+Lalka chodzi, skacze i buja się na nitkach. Dekoracje zmieniają się na oczach gracza: zjeżdżają z góry, wysuwają się z boków,
+przewracają się jak karty. Jeden pełny poziom: trzy zagadki, dwa ukryte miejsca za kulisami, smok z papieru na końcu i ukłon przed
+publicznością. Czasem widać rękę, która porusza dekoracją.
 ```
 
 **Poprawka**
 
 ```text
-I tried it. The worst problem is: [one sentence]. Fix that and check that everything else still works.
+Zagrałem. Największy problem: [jedno zdanie]. Napraw to i sprawdź, czy reszta nadal działa.
 ```
 
-## 4. Nagranie
+## 6. Nagranie
 
-1. Uruchom modele i nagraj, jak pracują (przyspieszysz to w montażu).
-2. Gdy skończą, zapisz czas i tokeny. **Nie graj, dopóki nie nagrywasz**: pierwsza reakcja jest tylko jedna.
-3. OBS: 1920×1080, 60 kl./s, mikrofon i dźwięk gry na osobnych ścieżkach, kamerka jako osobne źródło. W kadrze jak we wzorze: na zmianę Ty na
-   cały ekran i gra z Tobą w kółku.
-4. Kolejność grania zmieniaj co test, najlepszy wynik zostaw na koniec.
-5. Przy każdej grze powiedz trzy rzeczy: co widać, jak się steruje, co się zepsuło. Potem zepsuj coś celowo.
-6. Po trzech grach od razu powiedz, kto wygrał i dlaczego, jednym zdaniem.
-7. Daj poprawkę, nagraj drugie granie.
-8. Nazwy plików od razu porządnie: `1_opus_gra1.mp4`, `1_opus_gra2.mp4`.
+1. Nagraj, jak modele pracują (przyspieszysz to w montażu). Zapisz czas i tokeny.
+2. **Nie graj, dopóki nie nagrywasz**: pierwsza reakcja jest tylko jedna.
+3. OBS: 1920×1080, mikrofon i dźwięk gry na osobnych ścieżkach. Najpierw 60 kl./s; jeśli gra przytnie, zejdź na 30.
+4. W kadrze jak we wzorze: na zmianę Ty na cały ekran i gra z Tobą w kółku.
+5. Kolejność modeli zmieniaj co test, najlepszy wynik zostaw na koniec.
+6. Przy każdej grze: co widać, jak się steruje, co się zepsuło. Potem zepsuj coś celowo.
+7. Po trzech wersjach od razu werdykt jednym zdaniem. Potem poprawka i drugie granie.
+8. Nazwy plików: `1_opus_gra1.mp4`, `1_opus_gra2.mp4`.
 
-Notatka po każdym teście:
-
-| Test | Zwycięzca | Najlepszy moment (plik, czas) | Największa wpadka | Czas O / A / N | Koszt O / A / N |
+| Test | Zwycięzca | Najlepszy moment (plik, czas) | Największa wpadka | Czas C / Ch / G | Koszt C / Ch / G |
 |---|---|---|---|---|---|
-| 1. Ratownik | | | | | |
+| 1. Szermierka | | | | | |
 
 Koszt to tokeny razy ceny z tabeli wyżej. Przy abonamencie podpisz „tyle kosztowałoby przez API”.
 
-## 5. Montaż
+## 7. Montaż
 
-1. Transkrypcja całości; zaznacz reakcje, wpadki i werdykty.
-2. Najpierw wybierz cztery urywki na pierwsze 15 s.
-3. Każdy test: obrazek i polecenie (3–4 s) → trzy gry → porównanie obok siebie → werdykt.
-4. Trzy gry obok siebie (`-ss` to początek każdego klipu w sekundach):
+1. Transkrypcja; zaznacz reakcje, wpadki i werdykty. Cztery najlepsze idą na pierwsze 15 s.
+2. Każdy test: obrazek i polecenie (3–4 s) → trzy wersje → obok siebie → werdykt.
+3. Trzy wersje obok siebie (`-ss` to początek każdego klipu w sekundach):
 
    ```bash
    ffmpeg -ss 0.5 -i a.mp4 -ss 1.0 -i b.mp4 -ss 0.2 -i c.mp4 -filter_complex "[0:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[a];[1:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[b];[2:v]fps=60,crop=ih*16/27:ih,scale=640:1080,setsar=1[c];[a][b][c]hstack=3:shortest=1[v]" -map "[v]" -an -c:v libx264 -crf 18 -pix_fmt yuv420p razem.mp4
    ```
 
-   Widać środkową jedną trzecią każdego kadru, więc wcześniej pokaż każdą grę w całości.
-5. Podpis modelu w rogu przez cały czas, każdy w swoim kolorze: OPUS 5.6, ASTRA 6.3, NEON.
-6. Wytnij czekanie, szukanie klawiszy i powtórzenia. Wpadki i śmiech zostają.
-7. Głos na wierzchu, gra ciszej, całość −16 LUFS.
-8. Obejrzyj raz bez dźwięku: czy zawsze wiadomo, czyja to gra?
+   Widać środkową jedną trzecią kadru, więc wcześniej pokaż każdą wersję w całości.
+4. Podpis w rogu przez cały czas, każdy w swoim kolorze: CLAUDE OPUS 5.6, CHATGPT ASTRA 6.3, GEMINI NEON.
+5. Wytnij czekanie i powtórzenia. Wpadki i śmiech zostają. Głos na wierzchu, całość −16 LUFS.
+6. Obejrzyj raz bez dźwięku: czy zawsze wiadomo, czyja to gra?
 
-## 6. Publikacja
+## 8. Publikacja
 
 - **Tytuły do testu:**
-  1. Opus 5.6, Astra 6.3 or Gemini Neon? I Gave All 3 the Same 8 Tests
-  2. I Played Everything Opus 5.6, Astra 6.3 and Gemini Neon Built
-  3. Same Prompt, 3 AIs: Opus 5.6 vs Astra 6.3 vs Gemini Neon
-- **Miniatura** jak we wzorze: ta sama scena w trzech wersjach, skośne cięcia, nazwy modeli, ✓ przy zwycięzcy i ✗ przy przegranym. Prawdziwe
-  kadry z gier. Najlepszy kandydat: ratownik na fali.
+  1. Claude vs ChatGPT vs Gemini tworzą gry od ZERA (8 testów)
+  2. Zagrałem we wszystko, co zrobiły Claude, ChatGPT i Gemini
+  3. AI robi szermierkę, drift i bazyliszka. Kto wygra?
+- **Miniatura** jak we wzorze: ta sama scena w trzech wersjach, skośne cięcia, nazwy, ✓ i ✗. Prawdziwe kadry. Kandydaci: drift z zielonym
+  światłem albo paszcza węża.
+- **Dubbing angielski** włączony, angielski tytuł i opis dodane ręcznie w tłumaczeniach.
 - **Opis**: polecenia, ustawienia, czas i koszt, rozdziały. **Przypięty komentarz**: z którym werdyktem się nie zgadzacie?
-- **Shortsy** po 20–30 s: derby autobusów, wąż, najgorsza wpadka.
-- **Termin**: jak najszybciej. Opus 5.6 wyszedł 21.12, a dobę później na YouTube jest co najmniej 11 filmów z całą tą trójką w tytule.
+- **Shortsy** po 20–30 s: deptanie partnerki na balu, bazyliszek, najgorszy drift.
+- **Prawa**: bez muzyki z filmów i gier (najczęstszy powód blokad), bez logo Harry'ego Pottera, „Szybkich i wściekłych” i marek aut
+  w miniaturze i tytule. Paul Walker tylko jako inspiracja autem, bez jego twarzy i głosu.
 
-## 7. Kto co robi
+## 9. Kto co robi
 
 | Etap | Ty | Claude |
 |---|---|---|
-| Przygotowanie | plany, OBS, Unreal, Blender | opisy ośmiu obrazków wzorcowych, foldery, tabela |
+| Przygotowanie | plany, OBS, Blender, jeden test próbny | opisy ośmiu obrazków wzorcowych, foldery, tabela |
 | Testy | uruchamiasz modele, grasz, nagrywasz | liczy czas i koszt |
 | Montaż | wybierasz reakcje, akceptujesz | transkrypcja, lista cięć, porównania, podpisy |
-| Publikacja | wrzucasz | tytuły, miniatura, opis, Shortsy |
+| Publikacja | wrzucasz | tytuły, miniatura, opis PL i EN, Shortsy |
 
 Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby Opusa uruchamiaj w nowej rozmowie, poza tym repozytorium.
 
-## 8. Co jest pewne, a co nie
+## 10. Co jest pewne, a co nie
 
-- **Sprawdzone u źródła**: modele, ceny, poziomy, plany dla Neona, ustawienia Unreala 5.9. Komenda do trzech obrazów działa na próbnych plikach.
-- **Niesprawdzone**: poleceń nie uruchamiałem na żadnym modelu, a Neona z Antigravity nie łączyłem z Unrealem. Zrób próbę testów 1 i 2
-  przed nagraniem.
-- **Ryzyko**: film prawie 1:1 wchodzi w temat pełen podobnych filmów. Sam wzór ma wynik zwykły dla swojego kanału (ok. 1,1 normy po 2,5 h),
-  więc o wyniku zdecydują szybkość, reakcje i miniatura.
+- **Sprawdzone u źródła**: modele, ceny, wymagania Unreala, Godota i Unity, dubbing z polskiego na angielski, liczby z YouTube.
+- **Prawie pewne**: platformówka Stefana jest w Three.js. W opisie [streamu](https://www.youtube.com/watch?v=8m2xg4GdbSQ) pisze
+  „short films in Blender and games in Three.js”, a w filmie Unreala wymienia tylko przy wyścigu.
+- **Domysł**: „Lampone” zrozumiałem jako **Lauterbrunnen**, najsłynniejszą dolinę takich skoków. Jeśli chodziło o inne miejsce, zmień nazwę
+  w poleceniu 5.
+- **Niesprawdzone**: poleceń nie uruchamiałem na żadnym modelu i nie wiem, jak ciężkie gry wyjdą na Macu z 8 GB. Wymagań Blendera nie
+  udało się odczytać. Zacznij od próby testu 1 i 3.
 - **Cena Neona**: cennik Google pokazuje $3 / $15, 9to5Google pisze o $4 / $20 po promocji. Sprawdź w dniu nagrania.
 
 Źródła: [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview),
-[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [modele w Codexie](https://learn.chatgpt.com/docs/models),
+[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
 [Gemini 4 Neon](https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon), [cennik Gemini](https://ai.google.dev/gemini-api/docs/pricing),
 [modele w Antigravity](https://antigravity.google/docs/models), [Claude Code: modele](https://code.claude.com/docs/en/model-config),
-[Unreal MCP](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-mcp-in-unreal-editor),
-[9to5Google o Neonie](https://9to5google.com/2026/11/18/gemini-4-neon/).
+[Unreal na macOS](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine),
+[Godot](https://docs.godotengine.org/en/stable/about/system_requirements.html),
+[Unity](https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements),
+[dubbing YouTube](https://support.google.com/youtube/answer/15569972), [9to5Google o Neonie](https://9to5google.com/2026/11/18/gemini-4-neon/).
