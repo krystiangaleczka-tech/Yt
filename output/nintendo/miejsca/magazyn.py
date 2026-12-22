@@ -397,7 +397,7 @@ def s_d_magazyn(st, w, t, T):
     W.deko(st, "skrzynia Arakawy", W.skrzynia(250, 130, (150, 116, 76), seed=5379), XA - 6, W.STOPY + 2, h=122, p=W.P_LALKI - 0.006, anchor=(0.5, 1.0), napisy=False, tint=ton)
     wed = A.tor(t, (0.0, (560, 470)), (0.7, (820, 420)), (1.4, (930, 470)), (t_n, (690, 400)), (t_n + 0.9, (980, 380)), (t_a - 0.25, (900, 420)), (t_a + 0.1, (XD - 20, 520)), (T, (XD - 16, 530)))
     kat = math.degrees(math.atan2(wed[1] - 486, wed[0] - XA - 90))
-    dlon = (XA + 98, 516 + 0.4 * kat)
+    dlon = (XA + 98, 516 + 0.4 * kat + 34 * A.okno(t, zg, zg + 0.4))
     szk = K.lalka(st, t, "arakawa", "arakawa", XA, h=316, flip=1.0, wejscie=False, **W.siedzi_na("arakawa", W.STOPY - 116, h=316), przod=W.dosieg(dlon), tyl=W.dosieg((XA + 34, 560), "tyl") if t < t_b else A.tor(t, (t_b, 20), (t_b + 0.5, 8)), tint=ton,
                   mina=[(0.0, "neutral"), (t_n + 0.3, "zdziwienie"), (t_a, "strach"), (zg + 0.1, "placz")], kiwa=A.tor(t, (0, 0), (0.8, -4), (1.4, 3), (t_n + 0.8, -6), (t_a + 0.2, 0), (zg, 2), (zg + 0.4, 16), (T, 18)), lean=A.tor(t, (0, 3), (t_a, 7), (zg, 5), (zg + 0.5, 10)))
     if szk:
@@ -539,7 +539,7 @@ def s_usa_srubki(st, w, t, T):
             if bierze > 0.9:
                 W.SW.iskry(st, t, t_y + 0.95, MID[0], MID[1] - 6, p=yo["p"] + 0.007, seed=3)
     W.podpis(st, t, "YOKO ARAKAWA", 984, 268, t_y + 0.30, 1.7)
-    W.podpis(st, t, "THE PRESIDENT'S DAUGHTER", 984, 322, t_y + 0.42, 1.6)
+    W.podpis(st, t, "THE PRESIDENT'S DAUGHTER", 984, 308, t_y + 0.42, 1.6)
     W.swiatlo(st, w, t, dim=1.02, extra=(1.05, 1.0, 0.93))
 
 
@@ -670,7 +670,7 @@ def s_usa_mario(st, w, t, T):
     W.deko(st, "skrzynia z kandydatami", W.skrzynia(330, 124, (150, 116, 76), seed=5419), 636, W.STOPY - 20, h=122, p=W.P_LALKI + 0.004, anchor=(0.5, 1.0), napisy=False)
     drg = lambda t0: 5 * math.sin((t - t0) * 24) * math.exp(-5 * max(0, t - t0)) * (t > t0)  # noqa: E731
     W.deko(st, "kubek", kubek(), 566, YB, h=66, p=W.P_LALKI + 0.0075, anchor=(0.5, 1.0), rot=drg(t_l), napisy=False)
-    W.deko(st, "wkrętak na klocku", wkretak_stojak(), 706, YB, h=124, p=W.P_LALKI + 0.0075, anchor=(0.5, 1.0), rot=drg(t_h), napisy=False)
+    W.deko(st, "wkrętak na klocku", wkretak_stojak(), 706, YB, h=104, p=W.P_LALKI + 0.0075, anchor=(0.5, 1.0), rot=drg(t_h), napisy=False)
     # ramka HERO wisi na nitkach
     XR, YR = 900, 346
     kol = 2.2 * math.sin(t * 2.1) * (t < t_m) + drg(t_m) * 0.5
@@ -680,7 +680,7 @@ def s_usa_mario(st, w, t, T):
     if t_o - 0.1 < t:
         u.napis("ramka HERO", (0.2, 0.1, 0.8, 0.38), "HERO:", oprocz=("tabliczka LANDLORD",))
     # Yoko i tabliczka
-    X = A.tor(t, (0.0, 396), (0.95, 398), (t_l - 0.02, 486), (t_l + 0.42, 492), (t_h - 0.02, 598), (t_h + 0.45, 602), (t_o - 0.05, 806), (T, 806))
+    X = A.tor(t, (0.0, 396), (0.95, 398), (t_l - 0.02, 486), (t_l + 0.42, 492), (t_h - 0.02, 574), (t_h + 0.45, 578), (t_o - 0.05, 748), (T, 748))
     szed = abs(math.sin(t * 9)) * 6 * (0.95 < t < t_l or t_l + 0.42 < t < t_h or t_h + 0.45 < t < t_o)
     DRZ = (XD + 6, 432)
     odk = A.okno(t, 0.75, 0.95)
@@ -690,7 +690,7 @@ def s_usa_mario(st, w, t, T):
     trz = t < t_m + 0.35
     kr = 7 * math.sin(t * 13) * (t < 0.8)
     cel = (DRZ[0] + 60, DRZ[1] + 14 + 0.5 * kr) if t < 0.78 else (TAB[0] - 58, TAB[1] + 22)
-    szk = K.lalka(st, t, "yoko", "yoko", X, h=300, flip=fl, wejscie=False, glebia=0.012, hop=szed, przod=W.dosieg(cel) if trz else A.tor(t, (t_m + 0.35, 80), (t_m + 0.75, 22)), tyl=12 if t > 0.9 else W.dosieg((DRZ[0] + 72, DRZ[1] + 40), "tyl"), kiwa=A.tor(t, (0, -4), (0.9, 0), (t_l, 8), (t_l + 0.3, -8), (t_h, 8), (t_h + 0.35, -8), (t_o, -6), (T, -8)) + (6 * math.sin((t - t_l - 0.12) * 26) * (t_l + 0.12 < t < t_l + 0.4 or t_h + 0.12 < t < t_h + 0.42)), lean=A.tor(t, (0, 5), (0.9, 2), (t_l, 5), (t_l + 0.4, 0), (t_h, 5), (t_o, 0), (t_m, 7), (t_m + 0.4, 0)),
+    szk = K.lalka(st, t, "yoko", "yoko", X, h=300, flip=fl, wejscie=False, glebia=0.012, twarz_zakryta=t_h + 0.45 < t < t_o - 0.1, hop=szed, przod=W.dosieg(cel) if trz else A.tor(t, (t_m + 0.35, 80), (t_m + 0.75, 22)), tyl=12 if t > 0.9 else W.dosieg((DRZ[0] + 72, DRZ[1] + 40), "tyl"), kiwa=A.tor(t, (0, -4), (0.9, 0), (t_l, 8), (t_l + 0.3, -8), (t_h, 8), (t_h + 0.35, -8), (t_o, -6), (T, -8)) + (6 * math.sin((t - t_l - 0.12) * 26) * (t_l + 0.12 < t < t_l + 0.4 or t_h + 0.12 < t < t_h + 0.42)), lean=A.tor(t, (0, 5), (0.9, 2), (t_l, 5), (t_l + 0.4, 0), (t_h, 5), (t_o, 0), (t_m, 7), (t_m + 0.4, 0)),
                   mina=[(0.0, "neutral"), (t_l + 0.1, "zlosc"), (t_h - 0.3, "neutral"), (t_h + 0.1, "zlosc"), (t_o - 0.2, "zdziwienie"), (t_m + 0.02, "radosc")], tint=CIEPLO)
     W.deko(st, "tabliczka LANDLORD", tabliczka_landlord(), TAB[0], TAB[1], h=68, p=W.P_LALKI + (0.0178 if t > 0.75 else 0.0002), anchor=(0.5, 0.5), rot=(9 * math.sin(t * 3) * (0.8 < t < t_m - 0.2)) + kol * (t >= t_m) + 0.4 * kr * odk, napisy=t < 0.6 or t > t_m + 0.05, oprocz=("yoko",))
     if t < 0.78 and szk:

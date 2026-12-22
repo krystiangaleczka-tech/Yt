@@ -596,7 +596,7 @@ def s_art_popeye(st, w, t, T):
     A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (872, 500)), (t_a + 0.4, (866, 516)), (t_e, (866, 494)), (t_c, (866, 512))), ruch_="stoi", seed=638, wstrzas=[(t_a, 10), (t_c, 16)], wejscie=(-60, 0, 0.5))
     W.zbliz(st, A.tor(t, (0.0, 0.92), (t_a + 0.3, 1.04), (t_e, 0.96), (t_c, 1.04), (T, 1.1)))
     scena(st, w, t, "81", plany=(), nisze=(1, 1, 0), lampki=(1.0, 1.0, 0.0))
-    K.lalka(st, t, "yokoi", "yokoi_garnitur", 662, h=312, flip=1.0, wejscie=False, przod=6, tyl=6, mina=[(0.0, "neutral"), (t_a, "radosc"), (t_c, "zdziwienie")], kiwa=A.tor(t, (0, 4), (t_c, 4), (t_c + 0.2, 12)))
+    K.lalka(st, t, "yokoi", "yokoi_garnitur", 624, h=312, flip=1.0, wejscie=False, przod=6, tyl=6, mina=[(0.0, "neutral"), (t_a, "radosc"), (t_c, "zdziwienie")], kiwa=A.tor(t, (0, 4), (t_c, 4), (t_c + 0.2, 12)))
     XP, YP = 862, Y_BLAT + 62
     ug = 5 * A.puls(t, t_a, 0.03, 0.02, 0.15) + 9 * A.puls(t, t_c, 0.03, 0.03, 0.2)
     W.rzecz(st, t, "kartka POPEYE", kartka_popeye(), XP, YP, 108 - ug, W.P_PRZOD + 0.004)
@@ -618,12 +618,12 @@ def s_art_popeye(st, w, t, T):
         y = A.tor(t, (t_e - 0.1, 200), (t_e + 0.6, 330), (t_c - 0.26, 330), (t_c - 0.09, yk - 70), (t_c, yk), (t_c + 0.34, yk), (t_c + 0.52, yk - 26), (t_c + 0.98, 236))
         img = W.stempel(150, 120, (86, 50, 40), seed=74)
         sw = 2.5 * math.sin(t * 5) * (t < t_c - 0.2)
-        sw -= 132 * (1 - A.gladko(A.okno(t, t_c - 0.12, t_c - 0.01))) + 132 * A.gladko(A.okno(t, t_c + 0.34, t_c + 0.56))  # nadlatuje z lewej, obok głowy prezesa
+        sw -= 124 * (1 - A.gladko(A.okno(t, t_c - 0.12, t_c - 0.01))) + 124 * A.gladko(A.okno(t, t_c + 0.34, t_c + 0.56))  # nadlatuje z lewej, obok głowy prezesa
         for dx in (-26, 26):
-            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 84)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
+            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 65)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
         if t > t_c:
             _odbitka(st, t, "CAN'T USE", (196, 40, 36), XP + 6, YP - 36, 56, 5, p=W.P_PRZOD + 0.0048)
-        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 98, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
+        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 76, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
     W.swiatlo(st, w, t, dim=1.0, extra=(1.03, 1.02, 0.97))
 
 

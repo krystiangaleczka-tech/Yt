@@ -107,7 +107,7 @@ def s_usa_test(st, w, t, T):
         blask(st, t + i, x + 30, 330, 0.719, w=360, kol=((1.0, 0.5, 0.8), (0.6, 1.0, 0.7), (1.0, 0.8, 0.4))[i], k=0.6)
     # testowany automat stoi przodem do graczy, tyłem do nas; gracze za nim, twarze w blasku
     X_A = 330
-    GR = (("gracz_1", X_A - 160, 344, 1.0), ("gracz_2", X_A + 2, 378, 1.0), ("gracz_3", X_A + 136, 326, -1.0))
+    GR = (("gracz_1", X_A - 176, 350, 1.0), ("gracz_2", X_A + 2, 378, 1.0), ("gracz_3", X_A + 136, 326, -1.0))
     traf = 0.5 + 0.5 * math.sin(t * 2.6)
     for i, (key, x, h, fl) in enumerate(GR if t < t_s + 0.3 else ()):  # dalej są już poza kadrem
         nap = 6 * math.sin(t * 5.2 + i * 2.1)
@@ -225,7 +225,7 @@ def s_usa_zaklad(st, w, t, T):
     else:
         przod, tyl = W.dosieg(A.tor(t, (t_b + 0.95, (X_AR - 84, YB - 60)), (t_b + 1.35, (X_AR - 40, YB - 6)), (T, (X_AR - 40, YB - 6)))), W.dosieg((X_AR + 44, YB - 8), "tyl")
     drg = (t > t_m + 0.05) * math.sin(t * 34)
-    szk = K.lalka(st, t, "arakawa", "arakawa", X_AR - 12 * A.gladko(A.okno(t, t_b - 0.1, t_b + 0.7)) + 12 * A.gladko(A.okno(t, t_b + 1.0, t_b + 1.5)), h=326, flip=-1.0, wejscie=False, glebia=-0.02, przod=przod, tyl=tyl, mina=[(0.0, "radosc"), (t_3 + 0.3, "neutral"), (t_m - 0.1, "radosc")], mrugaj=t < t_m,
+    szk = K.lalka(st, t, "arakawa", "arakawa", X_AR - 12 * A.gladko(A.okno(t, t_b - 0.1, t_b + 0.7)) + 12 * A.gladko(A.okno(t, t_b + 1.0, t_b + 1.5)), h=326, flip=-1.0, wejscie=False, glebia=-0.02, lift=46 * A.gladko(A.okno(t, t_b - 0.05, t_b + 0.1)) * (1 - A.gladko(A.okno(t, t_b + 0.55, t_b + 0.8))), przod=przod, tyl=tyl, mina=[(0.0, "radosc"), (t_3 + 0.3, "neutral"), (t_m - 0.1, "radosc")], mrugaj=t < t_m,
                   kiwa=A.tor(t, (0, 14), (t_b - 0.4, 8), (t_b, -8), (t_b + 0.6, -8), (t_b + 1.0, -4), (t_3 - 0.1, 8), (t_3 + 0.4, 15), (t_m, -2), (T, 0)) + 0.8 * drg, lean=A.tor(t, (0, 5), (t_b - 0.1, -4), (t_b + 0.3, -5), (t_b + 0.75, 2), (t_b + 1.1, 0), (t_3 + 0.3, 5), (t_m, 0)))
     if t < t_b - 0.42 and szk:
         W.rzecz(st, t, "pióro", pioro(), pis[0] - 6, pis[1] + 6, 15, W.P_PRZOD + 0.009, anchor=(0.03, 0.6), rot=-38)

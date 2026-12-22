@@ -266,7 +266,7 @@ def s_dlug_kredyt(st, w, t, T):
     ka = K.lalka(st, t, "kasjer", "kasjer", X_KA, h=308, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((sx + 4, sy - 34)), tyl=W.dosieg((X_KA + 26, YB - 2), "tyl"), mina=[(0.0, "neutral"), (t_b - 0.1, "zdziwienie"), (t_k, "zlosc")], lean=3 * A.gladko(f), kiwa=A.tor(t, (0, 4), (t_o + 0.3, -10), (t_b - 0.4, 4), (T, 5)) + 2 * f)
     n_l = sum(1 for x in ud if t >= x)
     for i in range(n_l + 1):
-        W.rzecz(st, t, f"pożyczka {i}", zamowienie("LOAN" if i < n_l else "", (190, 44, 38)), PAP[0] - ((142 + 10 * i) * A.gladko((t - ud[i] - 0.05) / 0.14) if i < n_l else 0), PAP[1] - 2 - (7 * i + 10) * (i < n_l), 88, W.P_PRZOD + 0.004 + 0.0003 * i, anchor=(0.5, 0.5), rot=(-1) ** i * 4 * (i < n_l), sy=0.8)
+        W.rzecz(st, t, f"pożyczka {i}", zamowienie("LOAN" if i < n_l else "", (190, 44, 38)), PAP[0] - ((142 + 10 * i) * A.gladko((t - ud[i] - 0.05) / 0.14) if i < n_l else 0), PAP[1] - 2 - (3 * i + 9) * (i < n_l), 88, W.P_PRZOD + 0.004 + 0.0003 * i, anchor=(0.5, 0.5), rot=(-1) ** i * 4 * (i < n_l), sy=0.8)
     if ka:
         hx, hy = ka["przod"]["dlon"]
         W.rzecz(st, t, "stempel LOAN", W.stempel(kolor=(60, 60, 70)), hx - 2, hy + 34, 66, W.P_PRZOD + 0.0085, anchor=(0.5, 1.0))

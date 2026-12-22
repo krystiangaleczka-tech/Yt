@@ -368,7 +368,7 @@ def s_usa_kolejka(st, w, t, T):
     # pierwszy w kolejce: przy drzwiach salonu, a na „safe” wchodzi z lewej, za plecami ostatniego
     xp = 2262 if t < 3.0 else A.tor(t, (t_s - 0.55, 40), (t_s + 0.32, 372), (T, 392))
     if t < 3.0 or t > t_s - 0.6:
-        szk = K.lalka(st, t, "pierwszy w kolejce", "dziecko_1", xp, y=Y_STOP, h=236, flip=1.0, wejscie=False, hop=7 if t_s - 0.6 < t < t_s + 0.3 else 5 * max(0, math.sin(t * 8)), przod=138 + 8 * math.sin(t * 6), tyl=18, mina="radosc", kiwa=-4 + 4 * math.sin(t * 3), tint=NOCNY, glebia=0.012)
+        szk = K.lalka(st, t, "pierwszy w kolejce", "dziecko_1", xp, y=Y_STOP, h=236, flip=1.0, wejscie=False, hop=7 if t_s - 0.6 < t < t_s + 0.3 else 5 * max(0, math.sin(t * 8)), przod=138 + 8 * math.sin(t * 6), tyl=18, mina="radosc", kiwa=-4 + 4 * math.sin(t * 3), tint=NOCNY, glebia=0.012, twarz_zakryta=t < 1.2)  # na początku mija go ciężarówka
         if szk:
             hx, hy = szk["przod"]["dlon"]
             W.rzecz(st, t, "tabliczka 1st", bilet_1(), hx, hy + 8, 92, szk["p"] + 0.004, anchor=(0.5, 0.95), rot=5 * math.sin(t * 6))

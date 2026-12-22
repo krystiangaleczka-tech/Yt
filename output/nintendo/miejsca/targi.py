@@ -115,7 +115,7 @@ def s_gb_szary(st, w, t, T):
         fl = f0 if t < ta - 0.12 else 1.0 if idzie else (A.zwrot(t, ta - 0.12, f0, 1.0, dl=0.16) if f0 < 0 and t < ta + 0.05 else f1 if t > ta + 0.72 or f1 > 0 else 1.0)
         ku_t = t > ta
         K.lalka(st, t, key, key, x, h=h, flip=fl, wejscie=False, hop=hop, lean=lean + (3 * (not ku_t)), glebia=-0.004 - 0.001 * i, przod=A.tor(t, (0, 12), (ta, 12), (ta + 0.5, 60 if i % 2 else 24), (T, 40)) + 5 * math.sin(t * 4 + i), tyl=12 + 4 * math.sin(t * 3 + i),
-                kiwa=A.tor(t, (0, -10), (0.7, 6), (t_s, 9), (ta, 5), (ta + 0.4, 0)) + 2 * math.sin(t * 2.4 + i), mina=[(0.0, "zdziwienie"), (t_g + 0.3, "neutral"), (ta + 0.05, "radosc")], tint=szary if not ku_t else (1.04, 0.98, 0.98))
+                kiwa=A.tor(t, (0, -10), (0.7, 6), (t_s, 9), (ta, 5), (ta + 0.4, 0)) + 2 * math.sin(t * 2.4 + i), mina=[(0.0, "zdziwienie"), (t_g + 0.3, "neutral"), (ta + 0.05, "radosc")], tint=szary if not ku_t else (1.04, 0.98, 0.98), twarz_zakryta=idzie)
     K.lalka(st, t, "yokoi", "yokoi_garnitur", 326, h=318, flip=1.0, wejscie=False, przod=A.tor(t, (0, 20), (t_g, 58), (t_s, 52), (t_c + 0.2, 40), (t_c + 0.7, 12), (T, 10)), tyl=12, kiwa=A.tor(t, (0, -12), (0.7, 4), (t_s, 8), (t_r + 0.2, -3), (t_c + 0.5, -4), (t_c + 0.85, 12), (T, 12)), lean=A.tor(t, (0, 0), (t_s, 3), (t_c + 0.5, -2), (T, 0)),
             mina=[(0.0, "radosc"), (t_r + 0.15, "zdziwienie"), (t_c + 0.45, "neutral")], tint=szary)
     W.zawieszka_czas(st, t, "GAME BOY, 1989", t0=t_g - 0.12, trwanie=2.0, x=430, y=150)
@@ -135,7 +135,7 @@ def s_vb_klapa(st, w, t, T):
         W.rzecz(st, t, f"gogle {i}", gogle(), x, Y_BLAT, 112, P_ST + 0.004, rot=2.0 * math.exp(-3 * max(0, t - t_r - 0.1)) * math.sin(t * 14) * (t > t_r))
         st.put(W.J.glow(), x, Y_BLAT - 80, P_ST + 0.005, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.6 * mig * (1 - 0.85 * ga * i), shadow=None, tint=(1.0, 0.16, 0.14))
     # goście: dwoje przy goglach, dwoje czeka; wychodzą w prawo jeden po drugim
-    G = (("gracz_1", 958, 306, -1.0, 0.06, True), ("ekipa_2", 1070, 318, -1.0, -0.12, False), ("gracz_3", 560, 312, -1.0, 0.26, True), ("dziewczyna", 690, 298, -1.0, 0.44, False))
+    G = (("gracz_1", 972, 306, -1.0, 0.06, True), ("ekipa_2", 1070, 318, -1.0, -0.12, False), ("gracz_3", 560, 312, -1.0, 0.46, True), ("dziewczyna", 690, 298, -1.0, 0.24, False))
     for i, (key, x0, h, f0, op, przy) in enumerate(G):
         ta = t_r + op
         c = A.chod(t, (ta + 0.22, x0), (ta + 0.22 + (1500 - x0) / 620, 1500))

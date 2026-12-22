@@ -225,7 +225,7 @@ def s_reka_nazwa(st, w, t, T):
         x_, y_ = W.SW._w_kadrze(st, 640, 84, ph, spr.w * hp / spr.h, wys=hp, m=8)
         W.SW.zawies(st, spr, x_, y_, ph, q, t, 98, "ULTRA HAND", drop=430, sway=1.0, h=hp, shadow=(6, 9, 10, 0.45), blur=0)
     u.widac("ramię", 0.35)
-    W.swiatlo(st, w, t, dim=0.99, extra=(1.05, 0.98, 0.9))
+    W.swiatlo(st, w, t, dim=1.03, extra=(1.0, 1.01, 0.99))  # jaśniej i chłodniej niż gabinet tuż przed cięciem
 
 
 # ---------- akt 1: przez strop do warsztatu ----------
