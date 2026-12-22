@@ -2,7 +2,7 @@
 
 Jedna oś: kucharz prosi, żeby go wypisać. Najpierw widzimy, jak z darmowej książeczki dla kierowców zrobił się sędzia, któremu trudno się sprzeciwić. Potem Bras od niego ucieka, wraca wbrew sobie i okazuje się, że w tym interesie nigdy nie był klientem.
 
-Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęciach to czasy filmu.
+Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:12. Czasy przy ujęciach to czasy filmu.
 
 ## Hak (0:00)
 
@@ -286,15 +286,15 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 > Closing it would have been the easy choice. But the company kept on printing.
 
-**63 · 5:52** · zbliżenie · Płaskowyż Aubrac — Noc na płaskowyżu: stara książka na palcach idzie przez śnieg pod jedyne świecące okno; w oknie Bras zasłania firankę. *Opona: sanki, na których zjeżdża książka.*
+**63 · 5:52** · zbliżenie · Płaskowyż Aubrac — Noc na płaskowyżu: stara książka w futrze i cylindrze pozuje na sankach pod jedynym świecącym oknem, a długi rachunek ciągnie się za nią po śniegu; z ciemności wysuwa się obca rękawiczka i podnosi jego koniec. W oknie Bras zasłania firankę. *Opona: sanki, na których pozuje książka.*
 
-> That only makes sense if the book was doing some other job.
+> It was buying prestige. And soon, Michelin found someone else to pick up the tab.
 
-**64 · 5:57** · plan ogólny · Miasto — Plac przed ratuszem, orkiestra: burmistrz wręcza czek wielki jak drzwi, na tacy; orkiestra gra, zanim ktokolwiek zdąży coś zjeść. *Opona: bęben orkiestry.*
+**64 · 5:59** · plan ogólny · Miasto — Plac przed ratuszem, orkiestra: burmistrz wręcza czek wielki jak drzwi, na tacy; orkiestra gra, zanim ktokolwiek zdąży coś zjeść. *Opona: bęben orkiestry.*
 
-> But these days, tourism boards often pay to bring the guide to town.
+> These days, tourism boards often pay to bring the guide to town.
 
-**65 · 6:03** · plan ogólny · Góra i mapa — Wielki stół z mapą Ameryki: trzynaście rąk wbija chorągiewki i każda podaje obok kopertę; ostatnia spóźnialska wbija swoją w kanapkę. *Opona: podkładka pod kawę na rogu mapy.*
+**65 · 6:04** · plan ogólny · Góra i mapa — Wielki stół z mapą Ameryki: trzynaście rąk wbija chorągiewki i każda podaje obok kopertę; ostatnia spóźnialska wbija swoją w kanapkę. *Opona: podkładka pod kawę na rogu mapy.*
 
 > All thirteen guides started in North America since 2019 came with a deal like that.
 
@@ -302,7 +302,7 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 > For the one in Texas, five cities paid two hundred and seventy thousand dollars each.
 
-**67 · 6:16** · zbliżenie · Miasto — Zbliżenie: burmistrz zagląda do pudełka z prezentem: gwiazdy brak, jest kapelusz i płaszcz; za kapeluszem ustawia się wycieczka. *Opona: bęben orkiestry.*
+**67 · 6:17** · zbliżenie · Miasto — Zbliżenie: burmistrz zagląda do pudełka z prezentem: gwiazdy brak, jest kapelusz i płaszcz; za kapeluszem ustawia się wycieczka. *Opona: bęben orkiestry.*
 
 > That doesn't buy stars. It buys inspectors, and the hope that tourists will follow.
 
@@ -310,11 +310,11 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 > It's 1900 all over again: somebody pays so that you'll get up and go somewhere.
 
-**69 · 6:29** · plan średni · Miasto — Bras staje w kolejce do okienka CUSTOMERS; strażnik grzecznie przestawia go do kolejki MENU i podaje chochlę. *Opona: bęben orkiestry.*
+**69 · 6:29** · plan średni · Miasto — Bras staje w kolejce do okienka CUSTOMERS; strażnik grzecznie przestawia go do kolejki MENU i podaje chochlę. *Opona: podstawa słupka kolejkowego.*
 
 > But the guide says it's still a service for the end user, not for the industry.
 
-**70 · 6:35** · zbliżenie · Góra i mapa — Zbliżenie: kartograf przypina Brasa pinezką za fartuch do mapy, z metką na nitce; Bras w powietrzu dalej miesza w rondlu. *Opona: pieczątka kartografa.*
+**70 · 6:36** · zbliżenie · Góra i mapa — Zbliżenie: kartograf przypina Brasa pinezką za fartuch do mapy, z metką na nitce; Bras w powietrzu dalej miesza w rondlu. *Opona: pieczątka kartografa.*
 
 > So the chef was never the customer. He's the merchandise, pinned to a map.
 
@@ -326,9 +326,9 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 *Oddech +0,5 s: kurtyna, chochla spada obok urny.*
 
-## Akt 5 · Człowiek od opon (6:47)
+## Akt 5 · Człowiek od opon (6:48)
 
-**72 · 6:47** · plan średni · Biuro przewodnika — Podpis GWENDAL POULLENNEC: dyrektor uprzejmie oddaje Brasowi kopertę z początku filmu; róg gwiazdy dalej wystaje. *Opona: wycieraczka przed drzwiami, teraz oświetlona.*
+**72 · 6:48** · plan średni · Biuro przewodnika — Podpis GWENDAL POULLENNEC: dyrektor uprzejmie oddaje Brasowi kopertę z początku filmu; róg gwiazdy dalej wystaje. *Opona: wycieraczka przed drzwiami, teraz oświetlona.*
 
 > The guide's director says a chef can't give his stars back, because they don't belong to him.
 
@@ -338,29 +338,29 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 *Oddech +0,5 s: ramka zdjęcia stuka o ścianę.*
 
-**74 · 7:01** · plan średni · Płaskowyż Aubrac — Przed domem na nitkach zmieniają się tabliczki: 3, 0, 2, 1; Bras zamiata pod nimi śnieg i nie podnosi głowy. *Opona: sanki oparte o płot, nikt ich już nie chowa.*
+**74 · 7:02** · plan średni · Płaskowyż Aubrac — Przed domem na nitkach zmieniają się tabliczki: 3, 0, 2, 1; Bras zamiata pod nimi śnieg i nie podnosi głowy. *Opona: sanki oparte o płot, nikt ich już nie chowa.*
 
 > Bras had three stars, asked for none, got two, and today he's down to one.
 
-**75 · 7:07** · plan pełny · Kuchnia Brasa — Kuchnia w parze, jak w pierwszym ujęciu, tylko bez nitek: Bras miesza obiema rękami i podaje talerz prosto do nas. *Opona: stoi obok kuchenki, on już na niej nie siada.*
+**75 · 7:08** · plan pełny · Kuchnia Brasa — Kuchnia w parze, jak w pierwszym ujęciu, tylko bez nitek: Bras miesza obiema rękami i podaje talerz prosto do nas. *Opona: stoi obok kuchenki, on już na niej nie siada.*
 
 > But he's still up there, cooking for whoever walks through the door.
 
-**76 · 7:12** · detal · Kuchnia Brasa — Detal: pęseta kładzie na sałatce ostatni kwiatek; tym razem nikt nie kicha. Jeden listek ma kształt gwiazdy i ląduje w koszu. *Opona: odbija się w srebrnej pokrywie.*
+**76 · 7:13** · detal · Kuchnia Brasa — Detal: pęseta kładzie na sałatce ostatni kwiatek; tym razem nikt nie kicha. Jeden listek ma kształt gwiazdy i ląduje w koszu. *Opona: odbija się w srebrnej pokrywie.*
 
 > He's said he no longer worries about the stars, or the guide's strategies.
 
-**77 · 7:18** · plan ogólny · Góra i mapa — Z wielkiej mapy wystaje góra z domem na szczycie; góra podaje kartografowi wypowiedzenie, on przybija je pinezką do jej zbocza. *Opona: pieczątka kartografa.*
+**77 · 7:19** · plan ogólny · Góra i mapa — Z wielkiej mapy wystaje góra z domem na szczycie; góra podaje kartografowi wypowiedzenie, on przybija je pinezką do jej zbocza. *Opona: pieczątka kartografa.*
 
 > But he can't resign from the guide, any more than a mountain can resign from a map.
 
 *Oddech +0,5 s: pinezka, echo po dolinie.*
 
-**78 · 7:25** · plan pełny · Płaskowyż Aubrac — Turysta wysiada przed domem Brasa z miną, że to przypadek; za nim ciągnie się 600 km śladu opon. Krowa nie wierzy. *Opona: huśtawka na jedynym drzewie, teraz w słońcu.*
+**78 · 7:26** · plan pełny · Płaskowyż Aubrac — Turysta wysiada przed domem Brasa z miną, że to przypadek; za nim ciągnie się 600 km śladu opon. Krowa nie wierzy. *Opona: huśtawka na jedynym drzewie, teraz w słońcu.*
 
 > And nobody ends up on a lonely plateau in southern France by accident.
 
-**79 · 7:31** · plan średni · Archiwum — Archiwum: latarka trafia na starą stronę z trzema krótkimi linijkami; litery odklejają się z papieru i wyjeżdżają z kadru na małych kołach. *Opona: koło drabiny przy regale.*
+**79 · 7:32** · plan średni · Archiwum — Archiwum: latarka trafia na starą stronę z trzema krótkimi linijkami; litery odklejają się z papieru i wyjeżdżają z kadru na małych kołach. *Opona: koło drabiny przy regale.*
 
 > So look again at what those three stars say: stop, detour, special journey.
 
@@ -372,20 +372,20 @@ Sam tekst 7:44, film z pauzami i końcówką bez lektora 8:16. Czasy przy ujęci
 
 *Oddech +1,4 s: drogowskaz skrzypi i staje.*
 
-**81 · 7:43** · plan ogólny · Cała scena teatru — Kamera odjeżdża na cały teatr: reflektory zapalają się po kolei i wyłuskują opony: taboret, rama lustra, huśtawka, fotel, koło prasy. *Opona: wszystkie naraz, każda na swoim miejscu.*
+**81 · 7:44** · plan ogólny · Cała scena teatru — Kamera odjeżdża na cały teatr: reflektory zapalają się po kolei i wyłuskują opony: taboret, rama lustra, huśtawka, fotel, koło prasy. *Opona: wszystkie naraz, każda na swoim miejscu.*
 
-> There's been a tire in every scene so far, and nobody said a word.
+> There's been a tire hiding in plain sight in every single scene.
 
 *Oddech +0,3 s: reflektory zapalają się po kolei.*
 
-**82 · 7:50** · plan pełny · Cała scena teatru — Na środek pustej sceny zjeżdża jedna papierowa gwiazda; reflektor za nią rzuca na kurtynę cień, i jest to cień opony. *Opona: jako cień gwiazdy.*
+**82 · 7:49** · plan pełny · Cała scena teatru — Na środek pustej sceny zjeżdża jedna papierowa gwiazda; reflektor za nią rzuca na kurtynę cień, i jest to cień opony. *Opona: jako cień gwiazdy.*
 
 > The star is the best tire ad ever made, and it never mentions a tire.
 
-**83 · 7:56** · plan ogólny · Droga — Noc: dwa światła wspinają się serpentyną do jedynego okna na płaskowyżu; w środku widać tylko kapelusz. Auto staje, na żwirze zostaje ślad bieżnika pod same drzwi, a w oknie Bras sięga po talerz. *Opona: jej ślad na żwirze, w środku kadru.*
+**83 · 7:56** · plan ogólny · Droga — Noc: auto z samym kapeluszem za kierownicą bierze ostatni zakręt i staje pod jedynym oknem na płaskowyżu; na żwirze zostaje ślad bieżnika pod same drzwi, a w oknie Bras sięga po talerz. *Opona: jej ślad na żwirze, w środku kadru.*
 
-*Bez lektora 9,5 s: silnik pod górę, żwir, drzwi auta, dzwonek przy wejściu.*
+*Bez lektora 6,0 s: silnik, żwir, dzwonek przy wejściu.*
 
-**84 · 8:05** · plan pełny · Cała scena teatru — Na nitkach zjeżdża tabliczka THANKS FOR WATCHING, a opony ze wszystkich scen wtaczają się i kłaniają. Miejsce na ekran końcowy, tak żeby nie zasłaniał lalek. *Opona: wszystkie, w ukłonie.*
+**84 · 8:02** · plan ogólny · Cała scena teatru — Opony ze wszystkich scen wtaczają się na pustą scenę i kłaniają się w rzędzie przy dolnej krawędzi. Żadnych napisów: reszta kadru to spokojne, czyste tło pod ekran końcowy YouTube. *Opona: wszystkie, w ukłonie.*
 
-*Bez lektora 11,0 s: motyw końcowy.*
+*Bez lektora 10,0 s: motyw końcowy.*

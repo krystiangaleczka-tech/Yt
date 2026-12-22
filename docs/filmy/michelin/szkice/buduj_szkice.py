@@ -33,6 +33,8 @@ PROG_REKLAM = 480  # reklamy w środku filmu: od 8:00
 DLUGOSC = (410, 465)  # sam tekst; reżyser 22.12.2026 podniósł limit z 7:30 do 7:35–7:45, żeby film z pauzami miał 8:10–8:20
 STRUKTURA_TOLERANCJA = 8  # o tyle sekund część może się zacząć wcześniej albo później niż w strukturze reżysera
 ZDANIA_REZYSERA = {"b_pozwolenie": "He had waited four months for permission to leave. The permission lasted one year.",
+                   "kasa_po_co": "It was buying prestige. And soon, Michelin found someone else to pick up the tab.",
+                   "pay_swiatla": "There's been a tire hiding in plain sight in every single scene.",
                    "pay_reklama": "The star is the best tire ad ever made, and it never mentions a tire."}
 HISTORIA_MAX, BEZ_BRASA_MAX = 90.0, 45.0  # reżyser 22.12.2026: „maks. 90 s albo przeplataj”; w A przeplot, więc własny limit historia_max
 KADR = {"PO": "plan ogólny", "PP": "plan pełny", "PŚ": "plan średni", "Z": "zbliżenie", "D": "detal"}
@@ -301,6 +303,7 @@ def opis_finalny(kod):
     """Rozdział SZKICE.md o wersji finalnej: długości, oś reżysera, pauzy i zapas do progu reklam."""
     W, lista, poczatki = WARIANTY[kod], plaska(kod), czesci(kod)
     tekst, film = os_czasu(kod, pauzy=False)[1], os_czasu(kod)[1]
+    granica = next(v / 100 for v in range(264, 400) if os_czasu(kod, True, v / 100)[1] < PROG_REKLAM)
     t, pauzy = 0.0, []
     for _a, _sc, x, sec, _o in lista:
         t += sec
@@ -318,6 +321,7 @@ def opis_finalny(kod):
             *[f"| {nazwa}: {tempo:.2f} słowa/s".replace(".", ",") + f" | {mmss(os_czasu(kod, False, tempo)[1])} | "
               f"{mmss(os_czasu(kod, True, tempo)[1])} | {os_czasu(kod, True, tempo)[1] - PROG_REKLAM:+.0f} s |"
               for nazwa, tempo in TEMPA_NAGRAN.items()], "",
+            f"**Granica: od {granica:.2f} słowa/s film spada poniżej {mmss(PROG_REKLAM)}.**".replace(".", ",", 1), "",
             f"### Pauzy i efekty ({film - tekst:.0f} s ponad tekst)", "", "| Od | Ile | Co słychać |", "|---|---|---|", *pauzy, ""]
 
 

@@ -6,7 +6,7 @@ Idea (pada dopiero na końcu): **Nie ta reklama działa najlepiej, która zachwa
 
 | Szkic | Sam tekst | Film | Ujęć | Śr. ujęcie | Lata 1900–1936 | Najdłużej bez Brasa | Punkt obietnicy | Odpowiedź od | Gagi | Błędy |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [A · Let Me Out (wersja finalna)](a/SCENARIUSZ.md) | 7:44 | 8:16 | 84 | 5.9 s | 116 s | 44 s | 4:09 (50%) | 6:47 (82%) | 59 | 0 |
+| [A · Let Me Out (wersja finalna)](a/SCENARIUSZ.md) | 7:44 | 8:12 | 84 | 5.9 s | 116 s | 44 s | 4:09 (51%) | 6:48 (83%) | 59 | 0 |
 | [B · Four Months](b/SCENARIUSZ.md) | 7:04 | 7:04 | 77 | 5.5 s | 72 s | 45 s | 3:52 (55%) | 5:10 (73%) | 54 | 0 |
 | [C · Table for One](c/SCENARIUSZ.md) | 7:10 | 7:10 | 78 | 5.5 s | 84 s | 44 s | 3:49 (53%) | 5:10 (72%) | 55 | 0 |
 
@@ -14,7 +14,7 @@ Idea (pada dopiero na końcu): **Nie ta reklama działa najlepiej, która zachwa
 
 Jedna oś: kucharz prosi, żeby go wypisać. Najpierw widzimy, jak z darmowej książeczki dla kierowców zrobił się sędzia, któremu trudno się sprzeciwić. Potem Bras od niego ucieka, wraca wbrew sobie i okazuje się, że w tym interesie nigdy nie był klientem.
 
-**Sam tekst 7:44, z pauzami i końcówką bez lektora 8:16.** [Pełny scenariusz](a/SCENARIUSZ.md).
+**Sam tekst 7:44, z pauzami i końcówką bez lektora 8:12.** [Pełny scenariusz](a/SCENARIUSZ.md).
 
 - Mocne: każda część odpowiada na pytanie poprzedniej: skąd władza, jak z niej uciec, kto cofnął zgodę, kto płaci, do kogo należą gwiazdki; przerwa na reklamę wypada po zdaniu, które zapowiada kłopoty.
 - Słabe: skala gwiazdek pada już w trzeciej minucie, więc uważny widz może wyprzedzić puentę; na końcu zostaje mu odsłonięcie opon.
@@ -27,7 +27,7 @@ Jedna oś: kucharz prosi, żeby go wypisać. Najpierw widzimy, jak z darmowej ks
 | Pułapka doskonałości | 2:55 | 2:59 |
 | The permission lasted one year | 4:15 | 4:15 |
 | Miasta jako nowi klienci | 5:30 | 5:29 |
-| Człowiek od opon | 6:50 | 6:47 |
+| Człowiek od opon | 6:50 | 6:48 |
 | Payoff | 7:45 | 7:37 |
 
 ### Czy film na pewno przekroczy 8:00
@@ -36,11 +36,13 @@ Szkic liczy 2,64 słowa/s. Nagrania poprzednich filmów miały inne tempo: NVIDI
 
 | Tempo lektora | Sam tekst | Film | Zapas do 8:00 |
 |---|---|---|---|
-| plan: 2,64 słowa/s | 7:44 | 8:16 | +17 s |
-| NVIDIA: 2,73 słowa/s | 7:30 | 8:02 | +2 s |
-| Pierwszy cesarz: 2,86 słowa/s | 7:10 | 7:42 | -17 s |
+| plan: 2,64 słowa/s | 7:44 | 8:12 | +12 s |
+| NVIDIA: 2,73 słowa/s | 7:30 | 7:57 | -2 s |
+| Pierwszy cesarz: 2,86 słowa/s | 7:11 | 7:38 | -21 s |
 
-### Pauzy i efekty (32 s ponad tekst)
+**Granica: od 2,72 słowa/s film spada poniżej 8:00.**
+
+### Pauzy i efekty (28 s ponad tekst)
 
 | Od | Ile | Co słychać |
 |---|---|---|
@@ -55,14 +57,14 @@ Szkic liczy 2,64 słowa/s. Nagrania poprzednich filmów miały inne tempo: NVIDI
 | 4:34 | 1,4 s | jedna kartka spada w ciszy |
 | 4:53 | 1,4 s | zawór szybkowaru drży, bez muzyki |
 | 5:29 | 0,5 s | kurtyna, dzwonek kasy |
-| 6:41 | 0,5 s | pinezka wbija się w mapę |
+| 6:42 | 0,5 s | pinezka wbija się w mapę |
 | 6:47 | 0,5 s | kurtyna, chochla spada obok urny |
 | 7:01 | 0,5 s | ramka zdjęcia stuka o ścianę |
-| 7:25 | 0,5 s | pinezka, echo po dolinie |
-| 7:42 | 1,4 s | drogowskaz skrzypi i staje |
+| 7:26 | 0,5 s | pinezka, echo po dolinie |
+| 7:43 | 1,4 s | drogowskaz skrzypi i staje |
 | 7:49 | 0,3 s | reflektory zapalają się po kolei |
-| 7:56 | 9,5 s | silnik pod górę, żwir, drzwi auta, dzwonek przy wejściu |
-| 8:05 | 11,0 s | motyw końcowy |
+| 7:56 | 6,0 s | silnik, żwir, dzwonek przy wejściu |
+| 8:02 | 10,0 s | motyw końcowy |
 
 ## Niewybrany: B · Four Months
 

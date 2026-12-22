@@ -8,7 +8,7 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera (22.12.2026): „Zakładaj kartę filmu, ale najpierw każ przerobić hak
   (bez 0:00–0:07 i fałszywego twistu w 0:34), ścisnąć lata 1900–1926 i wyciąć lub domknąć segment 6:30”
 - [x] 2. Szkice ujęć — decyzja reżysera (22.12.2026): „bierzemy Szkic A i robimy z niego wersję finalną pod próg mid-rolli na YouTube
-  (~8:15 z pauzami/SFX)”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
+  (~8:15 z pauzami/SFX)”, potwierdzone po poprawkach: „obowiązuje struktura 8:15 (zostajemy przy Szkicu A)”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
@@ -45,7 +45,7 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 | Uwaga | Zmiana |
 |---|---|
-| „Podnieś górny limit z 7:30… ~7:35–7:45 samego tekstu (docelowo 8:10–8:20)” | Kontrola liczy osobno sam tekst (7:44) i film z pauzami (8:16) i sprawdza początek każdej części z tolerancją 8 s. |
+| „Podnieś górny limit z 7:30… ~7:35–7:45 samego tekstu (docelowo 8:10–8:20)” | Kontrola liczy osobno sam tekst (7:44) i film z pauzami (8:16, po ostatnich poprawkach 8:12) i sprawdza początek każdej części z tolerancją 8 s. |
 | „So they let him go” na „So they let him out” | Zmienione w haku wszystkich szkiców. |
 | „The permission lasted one year” wstaw dokładnie | Wstawione w 4:28, po nim 2,5 s ciszy. Zaraz potem „What one director had allowed, the next could simply undo.” |
 | +15 s: niezależność i autorytet sędziego | „That left one customer to please…”, inspektorzy płacący za każdy posiłek, „It's harder to argue with a judge who paid for dinner.” |
@@ -53,6 +53,15 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 | „Czysty oddech/SFX ok. 4:15” | Cisza 2,5 s w 4:13–4:15, po zdaniu „There was just one problem: the guide comes out every year.” |
 | Struktura: 0:35–2:55 historia ciągiem | Czasy zostały, ale w bloku są trzy wejścia Brasa (1:27, 1:33, 2:23), bo sam ciąg łamałby pierwszy werdykt („maks. 90 s albo przeplataj”). Najdłużej bez niego jest 44 s. |
 | Struktura: „Michelin bez pytania przywraca go” | Źródła mówią, że Bras był zaskoczony, nie że go nie spytano. Lektor mówi „nobody was more surprised”. |
+
+**Czwarty werdykt, 22.12.2026 (ostatnie poprawki szkicu A):**
+
+| Uwaga | Zmiana |
+|---|---|
+| 63–64: „domknij przeskok” między 2011 a umowami po 2019 | 63: „It was buying prestige. And soon, Michelin found someone else to pick up the tab.” 64 zaczyna się teraz od „These days”, bo „But” znów otwierało lukę. Obraz 63 dopasowany do nowych słów. |
+| 69: „bęben orkiestry” skopiowany z 67 | Podstawa słupka kolejkowego. |
+| 81: „nobody said a word” kłóci się z tekstem | „There's been a tire hiding in plain sight in every single scene.” |
+| 83 do ok. 6 s, bez napisu THANKS FOR WATCHING, 84 jako czyste tło 8–10 s | 83 ma 6 s, 84 ma 10 s kłaniających się opon bez napisów. To wyjątek tego filmu od podziękowania na końcu (Publikacja). |
 
 ## 1. Pomysł i badanie
 
@@ -73,7 +82,7 @@ Pomysł reżysera (22.12.2026): film o tym, dlaczego producent opon przyznaje gw
 - **Da się z nią nie zgodzić:** wielu powie, że przewodnik urósł, bo był rzetelny, a nie dlatego, że był sprytną reklamą.
 - **Próby idei:** 1) bracia wyrzucają z przewodnika płatne reklamy, choć z nich żył; 2) przewodnik przynosi straty, można go zamknąć;
   3) pojawiają się inni płacący. **Dowód:** scena z oponami, a klamra pokazuje go drugi raz.
-- **Pytanie makro:** „So why can't a chef say no to a company that sells tires?” (0:30) → odpowiedź w 6:47 (82 % filmu).
+- **Pytanie makro:** „So why can't a chef say no to a company that sells tires?” (0:30) → odpowiedź w 6:48 (83 % filmu).
 - **Wyjątek od zasady 0.6** (Retencja: idea jako pierwsze zdanie prologu, 15.12.2026): reżyser wyciął tezę z otwarcia 22.12.2026. W rozpisce
   zamiast `otwarcie` idzie `"bez_otwarcia": "reżyser 22.12.2026: teza zostaje na payoff"`, tak jak w NVIDII. Zasada w Podręczniku bez zmian.
   Razem z tezą wypada zapowiedź z sześciu skrótów (Wytyczne 1.26).
@@ -131,7 +140,7 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | Popisowa sałatka rodziny (gargouillou) ma 50–60 składników i codziennie jest inna | **NPR** | pewne |
 | 1926 r.: pierwsze gwiazdki dla 46 restauracji | **National Geographic** | pewne |
 | Były inspektor: „Our neighbors never knew what I did” | **[Inquirer za „New York Timesem”](https://www.inquirer.com/food/restaurants/how-michelin-rates-restaurants-few-inspectors-20261219.html)**, grudzień 2026 | pewne |
-| W 2011 r. przewodnik tracił ponad 15 mln euro rocznie | **[Tyrepress za „Financial Timesem”](https://tyrepress.com/2011/07/guides-costing-michelin-15-million-euros-a-year)** | z drugiej ręki; tylko czas przeszły |
+| W 2011 r. przewodnik tracił ponad 15 mln euro rocznie, a szefowie firmy widzieli w nim narzędzie marketingu marki („It was buying prestige”) | **[Tyrepress za „Financial Timesem”](https://tyrepress.com/2011/07/guides-costing-michelin-15-million-euros-a-year)** | z drugiej ręki; tylko czas przeszły |
 | Wszystkie 13 przewodników uruchomionych w Ameryce Północnej od 2019 r. opłaciły m.in. organizacje turystyczne | **Inquirer/NYT** | pewne; Michelin mówi, że wydaje przewodnik tylko tam, gdzie warto |
 | „A service for the end user, not for the industry” | **Inquirer/NYT**, 2026 (Poullennec) | pewne |
 | W wydaniu 2026 (10.03.2026) Le Suquet spadło z dwóch gwiazdek do jednej | **[Radio Totem](https://www.radiototem.net/le-restaurant-bras-perd-une-etoile-au-guide-michelin)**, **[Yahoo](https://fr.news.yahoo.com/s%C3%A9bastien-bras-perd-%C3%A9toile-michelin-190617699.html)**, **[Relais & Châteaux](https://www.relaischateaux.com/fr/restaurant/bras/)**, **[Gilles Pudlowski](https://www.gillespudlowski.com/421381/actualites/michelin-2026-les-suppressions-detoiles)** | pewne, ale **do sprawdzenia tuż przed nagraniem**: wydanie 2027 może to zmienić |
@@ -154,11 +163,11 @@ Struktura 8:15 reżysera z 22.12.2026. Kwestie i ujęcia: [scenariusz szkicu A](
 | 2:59–4:15 | Pułapka doskonałości | Bras, presja, prośba z września 2017, cztery miesiące ciszy, wolność. | ale |
 | **4:09** | **Punkt obietnicy i mid-roll** | „There was just one problem: the guide comes out every year.” Potem 2,5 s ciszy. | ale |
 | 4:15–5:29 | The permission lasted one year | Powrót z dwiema gwiazdkami; nie ma się z kim spierać. Pytanie-most: kto płacił za te wszystkie obiady? | ale |
-| 5:29–6:47 | Miasta jako nowi klienci | Straty z 2011 r. (*próba 2*), potem płacą miasta (*próba 3*). Kucharz jest towarem na mapie. | dlatego |
-| 6:47–7:37 | Człowiek od opon | Gwiazdki nie należą do kucharza; mówi to były sprzedawca opon. 3 → 0 → 2 → 1, góra i mapa. | dlatego |
-| 7:37–8:16 | Payoff | Gwiazdki to wskazówki dojazdu, światło wyłuskuje opony, teza. Potem auto pod górę i podziękowanie, bez lektora. | dlatego |
+| 5:29–6:48 | Miasta jako nowi klienci | Straty z 2011 r. (*próba 2*), potem płacą miasta (*próba 3*). Kucharz jest towarem na mapie. | dlatego |
+| 6:48–7:37 | Człowiek od opon | Gwiazdki nie należą do kucharza; mówi to były sprzedawca opon. 3 → 0 → 2 → 1, góra i mapa. | dlatego |
+| 7:37–8:12 | Payoff | Gwiazdki to wskazówki dojazdu, światło wyłuskuje opony, teza. Potem auto pod górę i kłaniające się opony, bez lektora. | dlatego |
 
-- **Teza** (7:50): „The star is the best tire ad ever made, and it never mentions a tire.” „The star”, nie „it”, bo sam przewodnik z 1900 r. uczył
+- **Teza** (7:49): „The star is the best tire ad ever made, and it never mentions a tire.” „The star”, nie „it”, bo sam przewodnik z 1900 r. uczył
   zmieniać opony i film o tym mówi.
 - **Ryzyko:** skala mierzona jazdą pada już w 2:36–2:59, więc puenta „driving directions” jest częściowo zapowiedziana. Na koniec zostaje
   odsłonięcie opon.
@@ -215,9 +224,10 @@ Brzmienie zatwierdzone 22.12.2026, wspólne dla trzech szkiców. Czasy policzone
 - Szkic A: `python3 docs/filmy/michelin/szkice/buduj_szkice.py` (tempo, decyzje reżysera, powtórzenia z innych filmów) i
   `python3 scripts/kontrola_retencji.py docs/filmy/michelin/szkice/a`.
 - **Próg 8:00.** Reklamy w środku filmu są dostępne od 8 minut i tylko w filmach zarabiających ([opis zasady](https://vidiq.com/blog/post/youtube-8-minute-mid-roll-ads/)).
-  Przy tempie ze szkicu film ma 8:16, przy tempie NVIDII 8:02, przy tempie „Pierwszego cesarza” 7:42. Lektora nie przyspieszać; długość sprawdzić
+  Przy tempie ze szkicu film ma 8:12, przy tempie NVIDII 7:57, przy tempie „Pierwszego cesarza” 7:38. Granica to 2,71 słowa/s: szybszy lektor
+  zabiera reklamy ze środka. Lektora nie przyspieszać; długość sprawdzić
   zaraz po nagraniu, przed rysowaniem ujęć.
-- Cel 4:00 wymaga przy 8:16 średnio 48 % obejrzenia.
+- Cel 4:00 wymaga przy 8:12 średnio 49 % obejrzenia.
 
 ## 9. Prognoza w ciemno
 
