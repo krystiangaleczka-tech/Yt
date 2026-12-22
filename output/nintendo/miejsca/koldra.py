@@ -97,7 +97,7 @@ def s_reka_dzieci(st, w, t, T):
     # ojciec: chrapie, bez okularów, gazety i kapcia po kolei
     mac = A.okno(t, t_c, t_c + 0.2)
     ys = W.y_siedzi("ojciec", 330, Y_FOT)
-    szk = K.lalka(st, t, "ojciec", "ojciec", X_OJ, h=330, flip=-1.0, y=ys, siedzi=True, nogi=704 - 12 * abs(math.sin((t - t_c) * 9)) * mac, wejscie=False, przod=W.dosieg((X_OJ - 66, 590 - 3 * chrap)), tyl=W.dosieg((X_OJ - 30, 598 - 3 * chrap), "tyl"), oczy="zamkniete",
+    szk = K.lalka(st, t, "ojciec", "ojciec", X_OJ, h=330, flip=-1.0, y=ys, siedzi=True, nogi=704 - 12 * abs(math.sin((t - t_c) * 9)) * mac, wejscie=False, przod=W.dosieg((X_OJ - 66, 590 - 3 * chrap)), tyl=W.dosieg((X_OJ - 30, 598 - 3 * chrap), "tyl"), oczy="zamkniete", twarz_zakryta=t < 0.5,
                   mina=[(0.0, "neutral"), (t_c + 0.1, "zdziwienie")], lean=-3 + 1.0 * chrap, kiwa=10 + 3 * chrap)
     u.put("poręcz fotela", KL.spr("poręcz fotela", porecz()), X_OJ + 38, 704, W.P_LALKI + 0.003, "dekoracja", h=124, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.3))
     pt = szk.get("punkt_g") or szk["punkt"]

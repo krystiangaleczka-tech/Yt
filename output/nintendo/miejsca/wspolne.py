@@ -103,12 +103,12 @@ def lampa(st, t, x, img, h=150, y=-30, seed=760, swiatlo_=(1.0, 0.86, 0.56), alp
 
 
 def deko(st, nazwa, img, x, y, h=None, w=None, p=P_DEKO, anchor=(0.5, 0.0), rot=0.0, rim=2, cien=(2, 4, 5, 0.42),
-         napisy=True, oprocz=()):
+         napisy=True, oprocz=(), **o):
     """Rzecz na ścianie albo przy niej (obraz, tablica, plakat, zegar, regał): wpis w układzie jako dekoracja.
     napisy — każdy napis narysowany w klocku (KL.napis) dostaje kontrolę „cały i odsłonięty” (Wytyczne 1.36);
     False — dekoracja bez napisów do czytania (tło, wzór); oprocz — obiekty, które zasłaniają napis celowo."""
     u = K.uk(st, st.t)
-    kw = dict(h=h) if h else dict(w=w or img.size[0])
+    kw = dict(h=h, **o) if h else dict(w=w or img.size[0], **o)
     spr = KL.spr(nazwa, img, rim=rim)
     u.put(nazwa, spr, x, y, p, "dekoracja", anchor=anchor, rot=rot, shadow=cien, **kw)
     if napisy:
@@ -445,7 +445,10 @@ def dosieg(cel, reka="przod"):
             return c
         b = szk["bark_" + reka]
         dx, dy = c[0] - b[0], c[1] - b[1]
-        d, dl = math.hypot(dx, dy), sum(szk["L"]) - 5.0
+        d, dl, mn = math.hypot(dx, dy), sum(szk["L"]) - 5.0, abs(szk["L"][0] - szk["L"][1]) + 2.0
+        if d < mn:  # za blisko barku: ręka nie złoży się bardziej, dłoń zostaje tuż pod barkiem
+            k = mn / d if d > 1.0 else 0.0
+            return (b[0] + dx * k, b[1] + dy * k) if k else (b[0], b[1] + mn)
         return c if d <= dl else (b[0] + dx * dl / d, b[1] + dy * dl / d)
     return f
 

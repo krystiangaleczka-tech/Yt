@@ -104,7 +104,7 @@ def skrzydlo_drzwi(lato=False, seed=6515):
     return KL.sklej(130, 234, [(KL.M(KL.R(0, 0, 130, 234), wytnij=KL.R(18, 18, 112, 130)) if False else KL.R(0, 0, 130, 234), b, dict(edge=2)), (KL.R(18, 18, 112, 130), (252, 216, 140) if not lato else (214, 232, 232), dict(edge=1, kind="gladki")), (KL.R(18, 146, 112, 220), KL.sh(b, 0.8), dict(edge=1)), (KL.E(116, 138, 5, 5), (226, 186, 90))], seed)
 
 
-def scena(st, w, t, lato=False, otw=1.0, snieg_daszek=True, tlum_tla=True):
+def scena(st, w, t, lato=False, otw=1.0, snieg_daszek=True, czytaj=True):
     W.niebo(st, "dzien" if lato else "zmierzch", seed=6521, chmury=lato, tint=(0.92, 1.0, 1.06) if lato else (0.78, 0.84, 1.0))
     # domy obok sklepu
     for i, (x, b, h_, k) in enumerate(((-420, 360, 440, (116, 104, 116)), (-60, 330, 480, (138, 92, 74)), (1240, 400, 470, (104, 112, 120)), (1660, 400, 520, (132, 96, 80)))):
@@ -117,7 +117,7 @@ def scena(st, w, t, lato=False, otw=1.0, snieg_daszek=True, tlum_tla=True):
     st.put(KL.spr("wnętrze sklepu", W.arkusz(180, 250, [(KL.R(0, 0, 180, 250), (252, 206, 120) if not lato else (120, 96, 80), dict(cien=0, kind="gladki")), (KL.R(20, 60, 160, 70), (150, 98, 60)), (KL.R(20, 130, 160, 140), (150, 98, 60))], 6529), rim=0, crop=False, pad=0), (x0 + x1) / 2, y1, P_F - 0.012, w=x1 - x0 + 10, anchor=(0.5, 1.0), shadow=None)
     W.deko(st, "fasada sklepu", _fasada(lato), FX0, Y_CH, w=FW, p=P_F, anchor=(0.0, 1.0), rim=1, napisy=False)
     st.put(KL.spr("drzwi sklepu", skrzydlo_drzwi(lato)), x1 + 2, y1, P_F + 0.004, h=y1 - y0, anchor=(1.0, 1.0), sx=1.0 - 0.72 * otw)
-    W.deko(st, "szyld TOYS", szyld_toys(), 480, 118, w=290, p=P_F + 0.006, oprocz=("dziecko 1", "dziecko 2", "ramię 1", "ramię 2"))
+    W.deko(st, "szyld TOYS", szyld_toys(), 480, 118, w=290, p=P_F + 0.006, napisy=czytaj, oprocz=("dziecko 1", "dziecko 2", "ramię 1", "ramię 2"))
     W.deko(st, "daszek", daszek(lato), 612, Y_DASZ, w=640, p=P_F + 0.02, napisy=False)
     if snieg_daszek and not lato:
         st.put(KL.spr("śnieg na daszku", zaspa()), 612, Y_DASZ + 14, P_F + 0.022, w=600, anchor=(0.5, 1.0), shadow=(0, 3, 4, 0.3))
@@ -156,7 +156,7 @@ def snieg(st, t, n=90, seed=7, p=None):
 
 
 KOLEJKA = (("tata", 306, 606), ("dziecko_1", 176, 516), ("mama", 296, 416), ("dziecko_4", 182, 330), ("dyrektor_3", 304, 232), ("dziecko_2", 170, 150), ("przechodzien", 300, 50), ("mama", 296, -60))
-STRZALY = ((0.0, (1104, 486), "dziecko_3"), (1.2, (936, 186), "dziecko_2"), (2.2, (1086, 250), "dziecko_1"), (3.2, (1210, 352), "dziecko_4"))
+STRZALY = ((0.0, (1112, 530), "dziecko_3"), (1.2, (936, 186), "dziecko_2"), (2.2, (1086, 250), "dziecko_1"), (3.2, (1236, 316), "dziecko_4"))
 
 
 def s_reka_milion(st, w, t, T):
@@ -166,7 +166,7 @@ def s_reka_milion(st, w, t, T):
     A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (800, 430)), (1.0, (740, 400)), (t_f, (700, 376)), (T, (690, 372))), ruch_="stoi", seed=670, wejscie=(-50, 0, 0.5), wstrzas=[(s[0] + 0.02, 6) for s in STRZALY] + [(t_s + 0.32, 8)])
     W.zbliz(st, A.tor(t, (0.0, 1.32), (1.1, 1.18), (t_f, 1.06), (T, 1.0)))
     spada = t_s + 0.05
-    scena(st, w, t, snieg_daszek=t < spada)
+    scena(st, w, t, snieg_daszek=t < spada, czytaj=t > 1.1)
     q = A.okno(t, 0.0, t_f)
     n = 31 + 11 * int(t * 2.2) if t < t_f else 1000000 * A.gladko(A.okno(t, t_f, t_s)) ** 1.6
     licznik(st, t, n, 700, Y_DASZ - 38, w=270, pedzi=t_f < t < t_s)
@@ -235,7 +235,7 @@ def s_d_miliony(st, w, t, T):
     A.kadr(st, t, T, "PO", na=A.tor(t, (0.0, (560, 500)), (t_t - 0.2, (590, 500)), (t_m + 0.3, (680, 372)), (T, (730, 372))), ruch_="stoi", seed=672, wejscie=(-60, 0, 0.7))
     W.zbliz(st, 1.5 - 0.46 * odj + 0.05 * A.gladko(A.okno(t, 0, t_t)) * (1 - odj))
     scena(st, w, t, lato=True, otw=0.0)
-    XK = 640
+    XK = 654
     kn = A.tor(t, (0.0, -7), (0.5, -7), (t_h, -7), (t_h + 0.25, 3), (t_h + 0.55, -1.5), (t_h + 0.75, 0))
     st_ = A.gladko(A.okno(t, -0.1, 0.42))  # stawia
     un = A.ruch(A.okno(t, t_m - 0.05, t_m + 0.4), 0.05, 0.08)
@@ -255,7 +255,7 @@ def s_d_miliony(st, w, t, T):
     else:
         kr = math.sin(t * 13)
         przod, tyl = (150 + 10 * kr, 120 - 10 * kr) if bieg > 0 else (A.tor(t, (t_h + 0.95, 30), (t_t, 14), (t_t + 0.3, 40)), 10)
-    K.lalka(st, t, "yokoi", "yokoi_garnitur", x, h=312, flip=1.0, wejscie=False, sink=0.2 * kuca, hop=14 if bieg > 0 else 0, przod=przod, tyl=tyl, lean=A.tor(t, (0, 8), (0.6, 4), (t_h, 10), (t_h + 0.8, 2), (t_t, 0), (t_t + 0.2, -5), (t_m + 0.4, 9)),
+    K.lalka(st, t, "yokoi", "yokoi_garnitur", x, h=312, flip=1.0, wejscie=False, sink=0.2 * kuca, hop=14 if bieg > 0 else 0, przod=przod, tyl=tyl, lean=A.tor(t, (0, 8), (0.6, 4), (t_h, 10), (t_h + 0.8, 2), (t_t, 0), (t_t + 0.2, -5), (t_m, -8), (t_m + 0.4, 9)),
             mina=[(0.0, "radosc"), (t_t + 0.05, "zdziwienie"), (t_m + 0.2, "strach")], kiwa=A.tor(t, (0, 14), (0.9, 6), (t_h, 16), (t_h + 0.8, 4), (t_t, -6), (t_m, -12), (T, -8)))
     u = K.uk(st, t)
     W.rzecz(st, t, "kartonik 100,000", kartonik(), x_k, y_k, 104, W.P_PRZOD + (0.002 if un < 0.05 else 0.010), rot=kn + 5 * math.sin(t * 8) * (un > 0.9))

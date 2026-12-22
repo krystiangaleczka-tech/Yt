@@ -800,7 +800,7 @@ CIAGLOSC_UJEC = {
         "ten sam gabinet, Yamauchi odwraca się od regału", "pierwsza pinezka w tablicy NEW PLAN"),
     "dlug_laser": ("skok: pinezka w tablicy NEW PLAN → plan w budowie, zawieszka 1973",
         "kula na torze, Yamauchi ze zwojem", "rzutki na nitkach, czerwone smugi"),
-    "dlug_kredyt": ("ciąg",
+    "dlug_kredyt": ("skok: czerwona smuga przez halę → strzelba na światło nad ladą tej samej hali",
         "lada strzelnicy, Yokoi ze strzelbą na światło", "kasjer z dymiącym stemplem LOAN"),
     "dlug_ropa": ("skok: dym ze stempla → mgła świtu nad stacją benzynową",
         "pracownik wiesza NO GAS", "auta oklejone telegramami CANCELLED"),
@@ -920,7 +920,7 @@ STROJE = {  # wariant lalki od ujęcia do odwołania; między wariantami jest sk
 WEJSCIA_W_UJECIU = {  # kto wchodzi do kadru w trakcie ujęcia
     "b_rodzina": ["przechodzien"], "art_malarz": ["miyamoto"], "reka_dyplom": ["urzednik"], "reka_chwyt": ["brygadzista"],
     "reka_wezwanie": ["yamauchi_mlody"], "auto_sharp": ["yamauchi", "prezes_sharp"], "usa_srubki": ["yoko"], "sl_slawa": ["yokoi_garnitur"],
-    "mu_fabryka": ["dzieci"],
+    "mu_fabryka": ["dzieci"], "plan_taxi": ["taxi_1", "taxi_2", "taxi_3", "taxi_4"], "reka_milion": ["dziecko_1", "dziecko_2", "dziecko_4"],
 }
 WEJSCIA_NA_CIECIU = {  # kto jest w kadrze od pierwszej klatki, choć poprzednie ujęcie tej samej sceny go nie pokazało
     "gang_bankrut": [], "auto_pasazer": ["yamauchi"], "usa_mario": ["yoko"], "mu_koniec": ["dziewczynka"],

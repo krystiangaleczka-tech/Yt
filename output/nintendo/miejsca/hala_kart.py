@@ -513,7 +513,7 @@ def s_reka_wezwanie(st, w, t, T):
     a krawat zostaje pomięty w harmonijkę."""
     t_w, t_b, t_o = sl("reka_wezwanie", "saw"), sl("reka_wezwanie", "bring"), sl("reka_wezwanie", "office")
     X_YO, X_YA, t_c = 246, 596, 0.52  # t_c: szczęki łapią krawat
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (900, 474)), (t_c, (500, 498)), (t_w + 0.1, (510, 498)), (t_w + 0.8, (556, 432)), (t_b - 0.35, (556, 432)), (t_b + 0.2, (436, 446))), ruch_="stoi", seed=614, wstrzas=[(t_c, 9)], wejscie=(70, -40, 0.5))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (900, 474)), (0.12, (884, 476)), (t_c, (500, 498)), (t_w + 0.1, (510, 498)), (t_w + 0.8, (556, 432)), (t_b - 0.35, (556, 432)), (t_b + 0.2, (436, 446))), ruch_="stoi", seed=614, wstrzas=[(t_c, 9)])
     W.zbliz(st, A.tor(t, (0.0, 1.22), (t_w, 1.22), (t_w + 0.75, 1.36), (t_b - 0.35, 1.36), (t_b + 0.2, 0.94), (t_o, 0.98), (T, 1.04)))
     scena(st, w, t, tempo=0.9)
     K.lalka(st, t, "brygadzista", "brygadzista", X_BR, h=318, flip=-1.0, wejscie=False, przod=20, tyl=12, mina="zlosc")

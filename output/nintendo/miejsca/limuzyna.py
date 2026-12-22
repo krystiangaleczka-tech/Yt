@@ -187,7 +187,7 @@ def s_auto_pasazer(st, w, t, T):
     t_w, t_s = sl("auto_pasazer", "walk"), sl("auto_pasazer", "started")
     dl = 4.2
     d = droga_auta(dl + t)
-    A.kadr(st, t, T, "PS", na=A.tor(t, (0.0, (770, 366)), (t_w - 0.5, (752, 372)), (t_w - 0.05, (510, 440)), (t_s - 0.4, (506, 446)), (t_s + 0.05, (630, 420)), (T, (624, 424))), ruch_="stoi", seed=684, wejscie=(60, 20, 0.5), wstrzas=[(t_w + 0.36, 5)])
+    A.kadr(st, t, T, "PS", na=A.tor(t, (0.0, (770, 366)), (t_w - 0.5, (752, 372)), (t_w - 0.05, (510, 440)), (t_s - 0.4, (506, 446)), (t_s + 0.05, (630, 420)), (T, (624, 424))), ruch_="stoi", seed=684, wejscie=(8, 6, 0.6), wstrzas=[(t_w + 0.36, 5)])
     W.zbliz(st, A.tor(t, (0.0, 1.32), (t_w - 0.5, 1.4), (t_w - 0.05, 1.62), (t_s - 0.4, 1.7), (t_s + 0.05, 1.24), (T, 1.34)))
     drga = 2.2 * math.sin((dl + t) * 31)
     scena(st, w, t, droga=d, oczy=1 if t < t_w + 0.5 else 0 if t < t_s - 0.1 else 2, lus_w=A.tor(t, (0.0, 236), (t_w - 0.4, 236), (t_w, 176)), drga=drga)

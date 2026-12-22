@@ -3,7 +3,8 @@
 Znak rozpoznawczy: drzwi PRESIDENT na końcu bardzo długiego korytarza, które zmieniają wielkość. Paleta 1981: ciemny orzech
 i bursztyn kinkietów, czerwony dywan. Perspektywa jest dokładna: punkt zbiegu w środku kadru (640, 360), a ściany to kulisy
 stojące w świecie co KROK; `ile` przesuwa kamerę w głąb i kulisy mijają ją jedna po drugiej, więc korytarz może nie mieć końca.
-Ujęcia: d_niesie (PP: plecy mężczyzny, kartki pod pachą, oliwiarka w kieszeni kapie), d_pytanie (Z: dłoń ze smarem przed
+Ujęcia: reka_drzwi (PO, 1965: drzwi rosną z krokami i otwierają się jak szczęka), d_zaufanie (PP, 1980: kolejka dyrektorów, smuga światła na
+martwych automatach), yo_odejscie (PO, 1996, poważne: Yokoi z kartonem idzie ku nam), d_niesie (PP: plecy mężczyzny, kartki pod pachą, oliwiarka w kieszeni kapie), d_pytanie (Z: dłoń ze smarem przed
 klamką, szpara światła, tytuł filmu).
 """
 import math
@@ -18,6 +19,10 @@ MIEJSCE = "korytarz"
 ORZECH, BURSZTYN, DYWAN, ZLOTO = (92, 58, 40), (176, 124, 70), (142, 40, 40), (208, 166, 88)
 VX, VY = 640.0, 360.0  # punkt zbiegu
 POL, GORA, DOL = 520.0, 370.0, 429.6  # połowa szerokości, sufit i podłoga (jednostki świata: px na planie p = 1)
+# barwy korytarza w trzech epokach: boazeria, tapeta, dywan, złocenia, sufit, deski, szpary desek, drzwi, płyciny, tabliczka
+PAL = {"81": (ORZECH, BURSZTYN, DYWAN, ZLOTO, (150, 118, 84), (104, 68, 46), (66, 42, 30), (112, 62, 42), (92, 50, 36), (52, 34, 28)),
+       "65": ((206, 178, 136), (238, 226, 196), (188, 92, 66), (224, 188, 108), (248, 242, 224), (190, 152, 108), (150, 116, 80), (128, 74, 48), (104, 58, 40), (62, 40, 32)),
+       "96": ((94, 102, 116), (140, 148, 160), (84, 88, 104), (160, 164, 172), (150, 156, 166), (98, 100, 108), (70, 72, 80), (76, 76, 86), (62, 62, 72), (44, 46, 54))}
 KROK, F = 0.42, 0.81  # odstęp kulis w głąb; plan rzeczy w odległości z od kamery: p = F / z
 CZL = 385.0  # wysokość człowieka w tych jednostkach
 SW, SH, OX, OY = 1880, 1450, 940, 670  # arkusz kulisy i położenie punktu zbiegu na nim
@@ -37,27 +42,28 @@ def _q(r, x, y):  # punkt ściany w perspektywie: r — ile razy bliżej kamery 
 
 
 @KL.klocek
-def kulisa(wariant=0, seed=5601):
+def kulisa(wariant=0, pal="81", seed=5601):
     """Odcinek korytarza w perspektywie: obie ściany (tapeta, listwa, boazeria, kinkiet, obraz albo krzesło) i sufit."""
+    orz, bur, dyw, zlo, suf, des, szp, drz, ply, tab = PAL[pal]
     R1 = 1.81
     parts, det = [], []
-    parts.append((KL.P([_q(1, -POL, -GORA), _q(1, POL, -GORA), _q(R1, POL, -GORA), _q(R1, -POL, -GORA)]), (150, 118, 84), dict(kind="gladki", contrast=0.5, cien=0)))
+    parts.append((KL.P([_q(1, -POL, -GORA), _q(1, POL, -GORA), _q(R1, POL, -GORA), _q(R1, -POL, -GORA)]), suf, dict(kind="gladki", contrast=0.5, cien=0)))
     for r0, r1 in ((1.0, 1.03), (1.3, 1.34)):
-        parts.append((KL.P([_q(r0, -POL, -GORA), _q(r0, POL, -GORA), _q(r1, POL, -GORA), _q(r1, -POL, -GORA)]), KL.sh(ORZECH, 0.9), dict(edge=1)))
+        parts.append((KL.P([_q(r0, -POL, -GORA), _q(r0, POL, -GORA), _q(r1, POL, -GORA), _q(r1, -POL, -GORA)]), KL.sh(orz, 0.9), dict(edge=1)))
     for s in (-1, 1):
         X = s * POL
         pas = lambda y0, y1, r0=1.0, r1=R1: KL.P([_q(r0, X, y0), _q(r1, X, y0), _q(r1, X, y1), _q(r0, X, y1)])  # noqa: E731,B023
         ton = 1.0 if s < 0 else 0.92
-        parts += [(pas(-GORA, 130), KL.sh(BURSZTYN, ton), dict(kind="gnieciony", contrast=0.6, cien=0)), (pas(-GORA, -GORA + 26), KL.sh(ORZECH, 1.1), dict(edge=1)),
-                  (pas(128, DOL), KL.sh(ORZECH, ton), dict(edge=1, shade=0.05)), (pas(116, 140), KL.sh(ORZECH, 1.35), dict(edge=1)), (pas(DOL - 34, DOL), KL.sh(ORZECH, 0.7), dict(edge=1))]
+        parts += [(pas(-GORA, 130), KL.sh(bur, ton), dict(kind="gnieciony", contrast=0.6, cien=0)), (pas(-GORA, -GORA + 26), KL.sh(orz, 1.1), dict(edge=1)),
+                  (pas(128, DOL), KL.sh(orz, ton), dict(edge=1, shade=0.05)), (pas(116, 140), KL.sh(orz, 1.35), dict(edge=1)), (pas(DOL - 34, DOL), KL.sh(orz, 0.7), dict(edge=1))]
         for r0, r1 in ((1.07, 1.24), (1.30, 1.52), (1.58, 1.78)):  # płyciny boazerii
-            parts.append((pas(172, DOL - 62, r0, r1), KL.sh(ORZECH, 1.16 * ton), dict(edge=1, cien=0.35)))
+            parts.append((pas(172, DOL - 62, r0, r1), KL.sh(orz, 1.16 * ton), dict(edge=1, cien=0.35)))
         if (wariant + (s > 0)) % 2 == 0:  # obraz w złotej ramie (samo tło: portrety prezesów to ciemne plamy)
-            parts += [(pas(-186, 44, 1.40, 1.66), ZLOTO, dict(edge=1)), (pas(-166, 24, 1.424, 1.636), (70, 62, 54), dict(cien=0.2)), (pas(-60, 24, 1.47, 1.59), (44, 40, 44), dict(cien=0))]
+            parts += [(pas(-186, 44, 1.40, 1.66), zlo, dict(edge=1)), (pas(-166, 24, 1.424, 1.636), (70, 62, 54), dict(cien=0.2)), (pas(-60, 24, 1.47, 1.59), (44, 40, 44), dict(cien=0))]
         det.append(s)
-        parts += [(pas(-GORA, DOL, 1.0, 1.045), KL.sh(ORZECH, 1.24 * ton), dict(edge=2, shade=0.1))]  # pilaster na krawędzi
+        parts += [(pas(-GORA, DOL, 1.0, 1.045), KL.sh(orz, 1.24 * ton), dict(edge=2, shade=0.1))]  # pilaster na krawędzi
         kx, ky = _q(1.2, X, -96)
-        parts += [(KL.R(kx - 9, ky + 22, kx + 9, ky + 74), ZLOTO, dict(edge=1)), (KL.P([(kx - 30, ky + 26), (kx + 30, ky + 26), (kx + 19, ky - 34), (kx - 19, ky - 34)]), (255, 226, 164), dict(edge=2, kind="gladki"))]
+        parts += [(KL.R(kx - 9, ky + 22, kx + 9, ky + 74), zlo, dict(edge=1)), (KL.P([(kx - 30, ky + 26), (kx + 30, ky + 26), (kx + 19, ky - 34), (kx - 19, ky - 34)]), (255, 226, 164), dict(edge=2, kind="gladki"))]
     im = KL.sklej(SW, SH, parts, seed + wariant)
 
     def rys(d):
@@ -65,7 +71,7 @@ def kulisa(wariant=0, seed=5601):
             for i in range(1, 15):  # pasy tapety, coraz szersze ku kamerze
                 r = 1.045 * (R1 / 1.045) ** (i / 15)
                 (xa, ya), (xb, yb) = _q(r, s * POL, -GORA + 28), _q(r, s * POL, 114)
-                d.line([(xa, ya), (xb, yb)], fill=KL.sh(BURSZTYN, 0.82) + (120,), width=3)
+                d.line([(xa, ya), (xb, yb)], fill=KL.sh(bur, 0.82) + (120,), width=3)
     im = KL.warstwa(im, rys)
     x0, y0 = _q(1, -POL, -GORA)
     x1, _ = _q(1, POL, 0)
@@ -73,64 +79,67 @@ def kulisa(wariant=0, seed=5601):
 
 
 @KL.klocek
-def podloga_zbiezna(seed=5611):
+def podloga_zbiezna(pal="81", seed=5611):
     """Podłoga korytarza (arkusz 1700 × 620, wierzchołek w punkcie zbiegu): deski i czerwony dywan ze złotą lamówką."""
+    orz, bur, dyw, zlo, suf, des, szp, drz, ply, tab = PAL[pal]
     w, h = 1700, 620
     cx = w / 2
     tr = lambda X0, X1, kol, **o: (KL.P([(cx, 0), (cx + X0 / DOL * h, h), (cx + X1 / DOL * h, h)]), kol, dict(cien=0, **o))  # noqa: E731
-    parts = [tr(-560, 560, (104, 68, 46), kind="gladki", contrast=0.5), tr(-214, 214, ZLOTO), tr(-200, 200, DYWAN, contrast=0.8), tr(-176, -168, ZLOTO), tr(168, 176, ZLOTO)]
+    parts = [tr(-560, 560, des, kind="gladki", contrast=0.5), tr(-214, 214, zlo), tr(-200, 200, dyw, contrast=0.8), tr(-176, -168, zlo), tr(168, 176, zlo)]
     im = KL.sklej(w, h, parts, seed)
 
     def rys(d):
         for X in range(-560, 561, 56):
             if abs(X) > 214:
-                d.line([(cx, 0), (cx + X / DOL * h, h)], fill=(66, 42, 30, 170), width=2)
+                d.line([(cx, 0), (cx + X / DOL * h, h)], fill=szp + (170,), width=2)
     return KL.warstwa(im, rys)
 
 
 @KL.klocek
-def sciana_z_drzwiami(drzwi_w=300, drzwi_h=560, tabliczka="PRESIDENT", seed=5621):
+def sciana_z_drzwiami(drzwi_w=300, drzwi_h=560, tabliczka="PRESIDENT", pal="81", seed=5621):
     """Koniec korytarza (arkusz 1040 × 800): dwuskrzydłowe drzwi prezesa z tabliczką nad nimi."""
+    orz, bur, dyw, zlo, suf, des, szp, drz, ply, tab = PAL[pal]
     w, h = 1040, 800
     cx, dol = w / 2, 800
     a, b = cx - drzwi_w / 2, cx + drzwi_w / 2
     g = dol - drzwi_h
-    parts = [(KL.R(0, 0, w, h), BURSZTYN, dict(contrast=0.5, cien=0)), (KL.R(0, 0, w, 30), KL.sh(ORZECH, 1.1), dict(edge=1)), (KL.R(0, 498, w, h), ORZECH, dict(edge=1)),
-             (KL.R(0, 486, w, 510), KL.sh(ORZECH, 1.35), dict(edge=1)), (KL.R(a - 34, g - 34, b + 34, dol), KL.sh(ORZECH, 1.3), dict(edge=2)),
+    parts = [(KL.R(0, 0, w, h), bur, dict(contrast=0.5, cien=0)), (KL.R(0, 0, w, 30), KL.sh(orz, 1.1), dict(edge=1)), (KL.R(0, 498, w, h), orz, dict(edge=1)),
+             (KL.R(0, 486, w, 510), KL.sh(orz, 1.35), dict(edge=1)), (KL.R(a - 34, g - 34, b + 34, dol), KL.sh(orz, 1.3), dict(edge=2)),
              (KL.R(a, g, b, dol), (70, 40, 30), dict(edge=1))]
     for x0, x1 in ((a + 6, cx - 3), (cx + 3, b - 6)):
-        parts.append((KL.R(x0, g + 6, x1, dol), (112, 62, 42), dict(edge=2, shade=0.12)))
+        parts.append((KL.R(x0, g + 6, x1, dol), drz, dict(edge=2, shade=0.12)))
         bb = x1 - x0
         for y0, y1 in ((0.05, 0.42), (0.5, 0.92)):
-            parts.append((KL.R(x0 + bb * 0.16, g + drzwi_h * y0, x1 - bb * 0.16, g + drzwi_h * y1), (92, 50, 36), dict(edge=1)))
+            parts.append((KL.R(x0 + bb * 0.16, g + drzwi_h * y0, x1 - bb * 0.16, g + drzwi_h * y1), ply, dict(edge=1)))
     for s in (-1, 1):
-        parts.append((KL.E(cx + s * drzwi_w * 0.07, g + drzwi_h * 0.52, 11, 11), ZLOTO, dict(edge=1)))
+        parts.append((KL.E(cx + s * drzwi_w * 0.07, g + drzwi_h * 0.52, 11, 11), zlo, dict(edge=1)))
     if tabliczka:
-        parts += [(KL.R(cx - 258, g - 174, cx + 258, g - 52), ZLOTO, dict(edge=2, shade=0.1)), (KL.R(cx - 244, g - 160, cx + 244, g - 66), (52, 34, 28), dict(edge=1))]
+        parts += [(KL.R(cx - 258, g - 174, cx + 258, g - 52), zlo, dict(edge=2, shade=0.1)), (KL.R(cx - 244, g - 160, cx + 244, g - 66), tab, dict(edge=1))]
     im = KL.sklej(w, h, parts, seed)
     return KL.warstwa(im, lambda d: KL.napis(d, (cx, g - 112), tabliczka, 74, (246, 220, 156), waga=900)) if tabliczka else im
 
 
 @KL.klocek
-def sciana_pusta(schody=False, seed=5623):
+def sciana_pusta(schody=False, pal="81", seed=5623):
     """Koniec korytarza bez drzwi (arkusz 1040 × 800); schody — otwór z klatką schodową i poręczą."""
+    orz, bur, dyw, zlo, suf, des, szp, drz, ply, tab = PAL[pal]
     w, h = 1040, 800
-    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), BURSZTYN, dict(contrast=0.5, cien=0)), (KL.R(0, 0, w, 30), KL.sh(ORZECH, 1.1), dict(edge=1)), (KL.R(0, 498, w, h), ORZECH, dict(edge=1)),
-                         (KL.R(0, 486, w, 510), KL.sh(ORZECH, 1.35), dict(edge=1))], seed)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), bur, dict(contrast=0.5, cien=0)), (KL.R(0, 0, w, 30), KL.sh(orz, 1.1), dict(edge=1)), (KL.R(0, 498, w, h), orz, dict(edge=1)),
+                         (KL.R(0, 486, w, 510), KL.sh(orz, 1.35), dict(edge=1))], seed)
     if not schody:
         return im
     import pracownia81
     kl = pracownia81.klatka_schodowa(420, 640)
-    rama = KL.sklej(w, h, [(KL.R(270, 110, 770, h), KL.sh(ORZECH, 1.3), dict(edge=2))], seed + 1)
+    rama = KL.sklej(w, h, [(KL.R(270, 110, 770, h), KL.sh(orz, 1.3), dict(edge=2))], seed + 1)
     im.alpha_composite(rama)
     im.alpha_composite(kl, (310, 160))
     return im
 
 
 @KL.klocek
-def drzwi_prezesa(seed=5625):
+def drzwi_prezesa(pal="81", seed=5625):
     """Same drzwi prezesa z futryną i tabliczką (arkusz 620 × 760), do zmiany wielkości; te same co w sciana_z_drzwiami."""
-    im = sciana_z_drzwiami()
+    im = sciana_z_drzwiami(pal=pal)
     c = im.crop((210, 40, 830, 800))
     parts = KL.M(KL.R(52, 26, 568, 148), KL.R(126, 166, 494, 760))
     from PIL import Image, ImageChops
@@ -147,24 +156,24 @@ def kamera(st, m=1.0, x=VX, y=VY):
     st.focus = F
 
 
-def scena(st, w, t, ile, z_drzwi, ton=(1.0, 1.0, 1.0), kinkiety=1.0, koniec=None, skala=None):
+def scena(st, w, t, ile, z_drzwi, ton=(1.0, 1.0, 1.0), kinkiety=1.0, koniec=None, skala=None, pal="81", dywan_wzor=True):
     """Korytarz widziany w głąb: kamera przejechała `ile`, ściana z drzwiami stoi w świecie na z_drzwi
     (wielokrotność KROK, inaczej za ostatnią kulisą zostaje czarna szpara). koniec — inny
     arkusz ściany końcowej (schody); skala — drzwi PRESIDENT jako osobny wycinek o zmiennej wielkości (1 — zwykłe):
     za duże chowają się pod sufitem najbliższej kulisy."""
-    st.put(KL.spr("ciemność korytarza", W.arkusz(200, 120, [(KL.R(0, 0, 200, 120), (30, 18, 14), dict(cien=0))], 5630), rim=0, crop=False, pad=0), 640, 360, 0.02,
+    st.put(KL.spr("ciemność korytarza", W.arkusz(200, 120, [(KL.R(0, 0, 200, 120), (30, 18, 14) if pal != "65" else (90, 72, 54), dict(cien=0))], 5630), rim=0, crop=False, pad=0), 640, 360, 0.02,
            w=2600, anchor=(0.5, 0.5), shadow=None, blur=0)
-    st.put(KL.spr("podłoga korytarza", podloga_zbiezna(), rim=0, crop=False, pad=0), VX, VY, 0.03, w=1700, anchor=(0.5, 0.0), shadow=None, blur=0, tint=ton)
+    st.put(KL.spr(f"podłoga korytarza {pal}", podloga_zbiezna(pal), rim=0, crop=False, pad=0), VX, VY, 0.03, w=1700, anchor=(0.5, 0.0), shadow=None, blur=0, tint=ton)
     zd = z_drzwi - ile
     pd = plan(zd)
-    img = koniec or (sciana_z_drzwiami() if skala is None else sciana_pusta())
+    img = koniec or (sciana_z_drzwiami(pal=pal) if skala is None else sciana_pusta(pal=pal))
     c = 0.62 + 0.38 * min(1.0, 2.2 / max(0.4, zd))
     td = tuple(v * c for v in ton)
     u = K.uk(st, t)
     nz = "koniec korytarza" if (koniec or skala is not None) else "drzwi PRESIDENT"
-    u.put(nz, KL.spr("ściana z drzwiami", img, rim=0, crop=False, pad=0), VX, podl(pd), pd, "dekoracja", w=1040 * pd, anchor=(0.5, 1.0), shadow=None, tint=td)
+    u.put(nz, KL.spr(f"ściana z drzwiami {pal}", img, rim=0, crop=False, pad=0), VX, podl(pd), pd, "dekoracja", w=1040 * pd, anchor=(0.5, 1.0), shadow=None, tint=td)
     if skala is not None:
-        u.put("drzwi PRESIDENT", KL.spr("drzwi prezesa", drzwi_prezesa(), rim=0, crop=False, pad=0), VX, podl(pd), pd + 0.0004, "dekoracja", w=620 * pd * skala, anchor=(0.5, 1.0), shadow=(2, 0, 6, 0.4), tint=td)
+        u.put("drzwi PRESIDENT", KL.spr(f"drzwi prezesa {pal}", drzwi_prezesa(pal), rim=0, crop=False, pad=0), VX, podl(pd), pd + 0.0004, "dekoracja", w=620 * pd * skala, anchor=(0.5, 1.0), shadow=(2, 0, 6, 0.4), tint=td)
         if skala < 1.06:
             u.napis("drzwi PRESIDENT", (0.08, 0.02, 0.92, 0.16), "PRESIDENT", oprocz=("yokoi",))
     elif koniec is None:
@@ -177,7 +186,7 @@ def scena(st, w, t, ile, z_drzwi, ton=(1.0, 1.0, 1.0), kinkiety=1.0, koniec=None
         p = plan(z)
         c = 0.60 + 0.40 * min(1.0, 1.5 / z)
         mig = kinkiety * (0.97 + 0.03 * math.sin(t * 8 + n))
-        st.put(KL.spr(f"kulisa {n % 2}", kulisa(n % 2), rim=0, crop=False, pad=0), VX, VY, p, w=SW * p, anchor=(OX / SW, OY / SH), shadow=None,
+        st.put(KL.spr(f"kulisa {n % 2} {pal}", kulisa(n % 2, pal), rim=0, crop=False, pad=0), VX, VY, p, w=SW * p, anchor=(OX / SW, OY / SH), shadow=None,
                tint=tuple(v * c for v in ton), blur=None if z > 0.8 else 2.5)
         if kinkiety > 0.02:
             for s in (-1, 1):
@@ -189,7 +198,7 @@ def scena(st, w, t, ile, z_drzwi, ton=(1.0, 1.0, 1.0), kinkiety=1.0, koniec=None
         if z < 0.6 or z > zd:
             continue
         p = plan(z)
-        st.line([(VX - 150 * p, podl(p)), (VX, podl(p) - 9 * p), (VX + 150 * p, podl(p))], 0.035, width=max(0.8, 5 * p), color=(206, 150, 80), alpha=0.42)
+        st.line([(VX - 150 * p, podl(p)), (VX, podl(p) - 9 * p), (VX + 150 * p, podl(p))], 0.035, width=max(0.8, 5 * p), color=tuple(int(v) for v in KL.sh(PAL[pal][3], 0.98)), alpha=0.42)
     W.rampa(st)
 
 
@@ -500,3 +509,196 @@ def _przed_klamka(st, w, t, T, t_c, t_k, t_n):
     if otw > 0:
         st.put(zar, SPOINA_X, 420, szk["p"] + 0.005, w=900, anchor=(0.5, 0.5), mode="add", alpha=0.42 * otw, shadow=None, tint=(1.0, 0.84, 0.55))
     u.widac("yokoi", 0.35)
+
+
+# ---------- 1965: drzwi rosną i otwierają się jak szczęka ----------
+
+@KL.klocek
+def skrzydlo_drzwi(lewe=True, pal="65"):
+    """Jedno skrzydło drzwi prezesa (150 × 560), wycięte z tych samych drzwi co w korytarzu."""
+    im = sciana_z_drzwiami(pal=pal)
+    return im.crop((370, 240, 520, 800)) if lewe else im.crop((520, 240, 670, 800))
+
+
+@KL.klocek
+def paszcza(seed=5671):
+    """Wnętrze za drzwiami (300 × 560): czerwonoczarna gardziel, u góry i u dołu zęby z rewersów kart, dywan jak język."""
+    parts = [(KL.R(0, 0, 300, 560), (58, 16, 20), dict(cien=0)), (KL.E(150, 300, 120, 210), (30, 8, 14), dict(edge=1)), (KL.P([(84, 560), (120, 380), (180, 380), (216, 560)]), (206, 74, 66), dict(edge=2)), (KL.L([(150, 400), (150, 560)], 5), (150, 40, 44))]
+    for i in range(5):
+        x = 6 + 58 * i
+        parts += [(KL.P([(x, 0), (x + 54, 0), (x + 48, 70 - 12 * abs(i - 2)), (x + 27, 88 - 12 * abs(i - 2)), (x + 6, 70 - 12 * abs(i - 2))]), (248, 242, 224), dict(edge=2)),
+                  (KL.P([(x, 560), (x + 54, 560), (x + 46, 506 + 9 * abs(i - 2)), (x + 27, 490 + 9 * abs(i - 2)), (x + 8, 506 + 9 * abs(i - 2))]), (248, 242, 224), dict(edge=2))]
+    return KL.sklej(300, 560, parts, seed)
+
+
+def s_reka_drzwi(st, w, t, T):
+    """PO, najazd, 1965: jasny korytarz w porannym świetle. Yokoi w kombinezonie idzie w głąb ze złożonym ramieniem pod pachą, drzwi PRESIDENT
+    są zwykłej wielkości; od „fully” rosną z każdym jego krokiem; na „chewed out” klamka jest nad jego głową, a skrzydła rozchylają się jak szczęka."""
+    t_f, t_c = sl("reka_drzwi", "fully"), sl("reka_drzwi", "chewed")
+    ile = 0.34 * A.okno(t, 0, T)
+    zy = A.tor(t, (-0.3, 0.86), (t_c - 0.1, 2.06), (T, 2.10)) - ile
+    zy = max(zy, 0.7)
+    kamera(st, A.tor(t, (0.0, 1.10), (t_c, 1.04), (T, 1.06)), 640 + 34 * (1 - A.okno(t, 0, 0.7)) ** 2, A.tor(t, (0.0, 366), (t_f, 360), (t_f + 1.2, 318), (T, 304)))
+    scena(st, w, t, ile, 7 * KROK, pal="65", koniec=sciana_pusta(pal="65"), kinkiety=0.12)
+    # drzwi jako osobna dekoracja przed kulisami: rosną skokami, w rytm kroków
+    kroki = [t_f + 0.30 * i for i in range(6)]
+    sk = 1.0 + sum(0.40 * A.ruch(A.okno(t, k, k + 0.2), 0.0, 0.14) for k in kroki)
+    pd = plan(7 * KROK - ile)
+    y0 = podl(pd) + 1
+    jd = min(pd * sk, 0.655)  # drzwi z tabliczką mieszczą się w kadrze: rosną, aż klamka jest wysoko nad głową
+    u = K.uk(st, t)
+    pz = 0.795
+    roz = A.ruch(A.okno(t, t_c - 0.02, t_c + 0.42), 0.0, 0.10)
+    klap = 0.05 * math.sin((t - t_c) * 13) * (t > t_c + 0.4)
+    u.put("drzwi PRESIDENT", KL.spr("drzwi prezesa rosną", drzwi_prezesa("65"), rim=0, crop=False, pad=0), VX, y0, pz, "dekoracja", w=620 * jd, anchor=(0.5, 1.0), shadow=(3, 0, 8, 0.4))
+    if roz > 0.01:
+        st.put(KL.spr("paszcza", paszcza(), rim=0, crop=False, pad=0), VX, y0, pz + 0.0004, h=560 * jd, anchor=(0.5, 1.0), shadow=None)
+        for s_ in (-1, 1):
+            st.put(KL.spr(f"skrzydło {s_}", skrzydlo_drzwi(s_ < 0), rim=1), VX + s_ * 150 * jd, y0, pz + 0.0008, h=560 * jd * (1 + 0.05 * roz), anchor=(0.0 if s_ < 0 else 1.0, 1.0), sx=max(0.12, 1 - 0.78 * roz + klap), shadow=(3, 3, 8, 0.45))
+    u.napis("drzwi PRESIDENT", (0.08, 0.02, 0.92, 0.16), "PRESIDENT", oprocz=("yokoi",))
+    # poranne słońce z okien po lewej: skośne plamy na dywanie
+    for i in range(3):
+        z = 0.95 + 0.62 * i - ile
+        if z > 0.6:
+            pp = plan(z)
+            st.put(KL.spr("plama słońca", W.arkusz(300, 90, [(KL.P([(60, 0), (300, 0), (240, 90), (0, 90)]), (255, 240, 200), dict(cien=0, kind="gladki"))], 5673), rim=0), VX - 60 * pp, podl(pp), 0.035, w=420 * pp, anchor=(0.5, 0.5), mode="add", alpha=0.30, shadow=None)
+    # Yokoi zza pleców, ramię pod pachą
+    p = plan(zy)
+    s = p / F
+    faza = 2 * math.pi * 1.65 * t
+    idz = t < t_c - 0.05
+    u.rzedy["na korytarzu"] = 0.80
+    dr = 1.6 * math.sin(t * 34) * (t > t_c)
+    szk = K.lalka(st, t, "yokoi", "yokoi_kombinezon_tyl", 640 + 3 * s * math.sin(faza) * idz + dr, CZL * p, rzad="na korytarzu", y=podl(p) + 3 * p, flip=-1.0, twarz_zakryta=True, wejscie=False, lift=11 * p * abs(math.sin(faza)) * idz,
+                  przod=lambda q: q["punkt"](186, 380), tyl=-15 - 12 * math.sin(faza) * idz, lean=1.5 * math.sin(faza) * idz + A.tor(t, (t_c, 0), (t_c + 0.2, 5), (T, 4)), kiwa=A.tor(t, (0, 0), (t_f, 0), (t_c, -9), (T, -12)), lokiec=("przod", "dol"))
+    px, py = szk["punkt"](206, 318)
+    W.ramie(st, t, "ramię", px - 22 * s, py + 8 * s, (px + 46 * s, py - 4 * s), 0.8016, n=6, dl=46 * s, chwyt=0.7)
+    W.swiatlo(st, w, t, dim=1.04, extra=(1.05, 1.02, 0.95))
+
+
+# ---------- 1980: kolejka dyrektorów i smuga światła ----------
+
+DYREKTORZY = (("dyrektor_1", 1.42), ("dyrektor_2", 1.86), ("dyrektor_3", 2.32), ("dyrektor_4", 2.80), ("dyrektor_5", 3.30))
+
+
+def s_d_zaufanie(st, w, t, T):
+    """PP, jazda, 1980: Yokoi w garniturze idzie w głąb wzdłuż kolejki dyrektorów z teczkami, kamera za nim; na „door stood open” drzwi prezesa
+    uchylają się same; na „for Yokoi” dyrektorzy odprowadzają go wzrokiem; na „dark warehouse” smuga światła biegnie po podłodze ku nam
+    i na jej końcu wychodzi z mroku pierwszy rząd martwych automatów."""
+    t_d, t_y, t_w = sl("d_zaufanie", "door"), sl("d_zaufanie", "Yokoi"), sl("d_zaufanie", "dark")
+    Z_D = 10 * KROK
+    cof = A.gladko(A.okno(t, t_w - 0.35, t_w + 0.75))
+    ile = A.tor(t, (-0.3, 0.0), (t_w - 0.35, 1.05), (t_w + 0.75, 0.86), (T, 0.80))
+    kamera(st, A.tor(t, (0.0, 1.16), (t_w - 0.4, 1.12), (t_w + 0.75, 0.94), (T, 0.98)), 640 + 26 * (1 - A.okno(t, 0, 0.8)) ** 2, A.tor(t, (0.0, 376), (t_w - 0.3, 372), (t_w + 0.75, 424), (T, 428)))
+    mrok = 1 - 0.45 * cof
+    scena(st, w, t, ile, Z_D, kinkiety=1 - 0.75 * cof, ton=(mrok, mrok, mrok * 1.04))
+    pd = plan(Z_D - ile)
+    y0, u = podl(pd), K.uk(st, t)
+    otw = A.gladko(A.okno(t, t_d, t_d + 1.0)) * 0.8 + 0.2 * A.gladko(A.okno(t, t_w - 0.4, t_w + 0.2))
+    if otw > 0.01:  # światło za drzwiami i skrzydła do środka
+        st.put(KL.spr("światło gabinetu", W.arkusz(300, 560, [(KL.R(0, 0, 300, 560), (255, 226, 150), dict(cien=0, kind="gladki"))], 5681), rim=0, crop=False, pad=0), VX, y0, pd + 0.0004, h=560 * pd, w=None, anchor=(0.5, 1.0), shadow=None)
+        for s_ in (-1, 1):
+            st.put(KL.spr(f"skrzydło 81 {s_}", skrzydlo_drzwi(s_ < 0, "81"), rim=0), VX + s_ * 150 * pd, y0, pd + 0.0006, h=560 * pd, anchor=(0.0 if s_ < 0 else 1.0, 1.0), sx=1 - 0.86 * otw, shadow=None)
+        st.put(W.J.glow(), VX, y0 - 260 * pd, pd + 0.0008, w=1500 * pd, anchor=(0.5, 0.5), mode="add", alpha=0.6 * otw, shadow=None, tint=(1.0, 0.84, 0.5))
+    # smuga światła biegnie po podłodze ku nam
+    bieg = A.okno(t, t_w - 0.15, t_w + 0.85) ** 1.2
+    if otw > 0.02:
+        p1 = pd + (1.02 - pd) * max(bieg, 0.10 * otw)
+        st.put(KL.spr("smuga na podłodze", smuga()), VX, y0, 0.036, h=max(2.0, DOL * (p1 - pd)), anchor=(0.5, 0.0), mode="add", alpha=0.62 * otw, shadow=None, sx=1.0)
+    # kolejka dyrektorów po prawej, twarzą do dywanu
+    zy = A.tor(t, (-0.4, 0.98), (t_w - 0.3, 3.0), (t_w + 1.0, Z_D - 0.25)) - ile
+    zy_s = zy + ile
+    for i, (key, zz) in enumerate(DYREKTORZY):
+        z = zz - ile
+        if z < 0.42 or (i == 0 and t > t_w - 0.4):  # pierwszy został już za kamerą
+            continue
+        p = plan(z)
+        r = f"dyrektor {i}"
+        u.rzedy[r] = p
+        minal = zy_s > zz + 0.1  # Yokoi już go minął: patrzy za nim w głąb
+        fl = -1.0
+        k = 0.62 + 0.38 * min(1.0, 1.5 / z)
+        ton = tuple(v * k * (1 - 0.5 * cof) for v in (1.0, 1.0, 1.0))
+        szk = K.lalka(st, t, r, key, VX + 356 * p, CZL * p * (1.0 - 0.03 * (i % 2)), rzad=r, y=podl(p) + 3 * p, flip=fl, wejscie=False, przod=10, tyl=6, mina=[(0.0, "neutral"), (t_y - 0.25 + 0.12 * i, "zdziwienie" if i % 2 else "zlosc")], kiwa=A.tor(t, (t_y - 0.3 + 0.1 * i, 0), (t_y + 0.1 + 0.1 * i, 12 if minal else -9)), lean=A.tor(t, (t_y - 0.3 + 0.1 * i, 0), (t_y + 0.1 + 0.1 * i, -5)), tint=ton)
+        if szk:
+            dx, dy = szk["przod"]["dlon"]
+            W.rzecz(st, t, f"teczka {i}", W.teczka(kolor=((120, 74, 48), (60, 62, 70), (150, 96, 58), (92, 60, 74), (70, 84, 78))[i]), dx, dy - 4 * p, 74 * p, szk["p"], anchor=(0.5, 0.06), z=0.05, tint=ton)
+    # Yokoi zza pleców
+    if zy > 0.45:
+        faza = 2 * math.pi * 1.05 * t
+        p = plan(zy)
+        zar = 1 - 0.35 * cof
+        yokoi_tyl(st, t, VX - 46 * p, zy, faza, flip=-1.0, lean=1.4 * math.sin(faza), przod=12 + 12 * math.sin(faza), tyl=-12 - 10 * math.sin(faza), kiwa=A.tor(t, (0, 0), (t_d + 0.2, 0), (t_d + 0.5, -4)), tint=(zar, zar, zar))
+    # na końcu smugi: rząd martwych automatów, tyłem do nas, wychodzi z mroku
+    wyj = A.gladko(A.okno(t, t_w + 0.2, t_w + 1.15))
+    if wyj > 0.01:
+        for i, x in enumerate((196, -42, 1084, 1322)):
+            q = 0.05 + 0.72 * wyj * (1.0 if 0 < x < 1280 else 0.8)
+            bl = 1 + 0.45 * (1 - wyj)  # kamera cofa się między automatami: wchodzą z boków i maleją
+            st.put(KL.spr(f"martwy automat {i % 3}", W.automat_tyl(i % 3, folia=True)), 640 + (x - 640) * bl, 742 + 60 * (1 - wyj), 0.86 + 0.0004 * i, h=452 * bl, anchor=(0.5, 1.0), tint=(q * 0.9, q * 0.92, q * 1.05), alpha=min(1.0, 2.5 * wyj), shadow=(6, 8, 12, 0.5))
+    W.swiatlo(st, w, t, dim=1.0 - 0.14 * cof, extra=(1.03, 0.98, 0.92))
+
+
+@KL.klocek
+def smuga(seed=5683):
+    """Smuga światła na podłodze: wąska przy drzwiach, szeroka przy nas (600 × 400), miękki koniec."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.new("L", (600, 400), 0)
+    ImageDraw.Draw(im).polygon([(232, 0), (368, 0), (560, 380), (40, 380)], fill=210)
+    im = im.filter(ImageFilter.GaussianBlur(9))
+    out = Image.new("RGBA", (600, 400), (255, 222, 140, 0))
+    out.putalpha(im)
+    return out
+
+
+# ---------- 1996: odejście ----------
+
+@KL.klocek
+def karton(seed=5691):
+    """Karton z rzeczami z biurka (150 × 120), bez napisów: z góry wystaje złożone ramię i ramka."""
+    k = (176, 146, 108)
+    return KL.sklej(150, 140, [(KL.P([(34, 40), (30, 6), (44, 4), (50, 40)]), (178, 130, 76), dict(edge=1)), (KL.P([(48, 40), (56, 8), (68, 10), (64, 40)]), (206, 160, 100), dict(edge=1)), (KL.R(92, 14, 124, 44), (90, 74, 58), dict(edge=1)), (KL.R(97, 19, 119, 40), (214, 210, 196), dict(cien=0)),
+                               (KL.P([(2, 36), (148, 36), (142, 46), (8, 46)]), KL.sh(k, 1.15), dict(edge=2)), (KL.R(4, 42, 146, 138), k, dict(edge=2, shade=0.16)), (KL.R(66, 42, 84, 92), (224, 212, 186), dict(edge=1))], seed)
+
+
+def s_yo_odejscie(st, w, t, T):
+    """PO, odjazd, scena poważna, 1996: ten sam korytarz w zimnym świetle. Yokoi idzie od drzwi w naszą stronę z jednym kartonem; na „thirty-one
+    years” mija stare kropki oliwy na dywanie; na „flop” drzwi za nim domykają się cicho; na „why” nie ogląda się i wychodzi z kadru obok kamery."""
+    t_l, t_f, t_w = sl("yo_odejscie", "thirty"), sl("yo_odejscie", "flop"), sl("yo_odejscie", "why")
+    Z_D = 7 * KROK
+    ile = -0.10 * A.okno(t, 0, T)
+    kamera(st, A.tor(t, (0.0, 1.20), (T, 1.0)), 640 - 22 * (1 - A.okno(t, 0, 0.9)) ** 2, 372)
+    scena(st, w, t, ile, Z_D, pal="96", kinkiety=0.0)
+    pd = plan(Z_D - ile)
+    y0 = podl(pd)
+    zam = A.gladko(A.okno(t, t_f - 0.25, t_f + 0.55))
+    szp = 0.62 * (1 - zam)
+    if szp > 0.005:
+        st.put(KL.spr("zimne światło gabinetu", W.arkusz(300, 560, [(KL.R(0, 0, 300, 560), (214, 226, 240), dict(cien=0, kind="gladki"))], 5693), rim=0, crop=False, pad=0), VX, y0, pd + 0.0004, h=560 * pd, anchor=(0.5, 1.0), shadow=None)
+        for s_ in (-1, 1):
+            st.put(KL.spr(f"skrzydło 96 {s_}", skrzydlo_drzwi(s_ < 0, "96"), rim=0), VX + s_ * 150 * pd, y0, pd + 0.0006, h=560 * pd, anchor=(0.0 if s_ < 0 else 1.0, 1.0), sx=1 - szp, shadow=None)
+        st.put(W.J.glow(), VX, y0 - 260 * pd, pd + 0.0008, w=1300 * pd, anchor=(0.5, 0.5), mode="add", alpha=0.55 * szp, shadow=None, tint=(0.8, 0.9, 1.0))
+        st.put(KL.spr("smuga na podłodze", smuga()), VX, y0, 0.036, h=DOL * 0.5, anchor=(0.5, 0.0), mode="add", alpha=0.42 * szp, shadow=None, tint=(0.72, 0.86, 1.2))
+    # stare kropki oliwy: wyblakłe, dokładnie tam, gdzie kapała w 1981 r.
+    for k in range(9):
+        z = 0.70 + 0.24 * k - ile
+        p = plan(z)
+        if z < Z_D - ile:
+            st.put(KL.spr("stara kropka oliwy", W.arkusz(40, 18, [(KL.E(20, 9, 18, 7), (44, 44, 58), dict(edge=0, cien=0))], 5695)), 640 + 34 * p + 2 * (-1) ** k, podl(p), 0.037, w=30 * p, anchor=(0.5, 0.5), alpha=0.8, shadow=None)
+    # Yokoi: spokojny, równy krok ku nam, na końcu mija kamerę z lewej
+    zy = A.tor(t, (-0.6, 2.42), (t_w - 0.1, 0.98)) if t < t_w - 0.1 else 0.98 - 0.86 * (t - t_w + 0.1) ** 1.25
+    zy = max(0.30, zy)
+    p = plan(zy)
+    s = p / F
+    bok = A.gladko(A.okno(t, t_w - 0.5, T - 0.35))
+    faza = 2 * math.pi * 0.82 * t
+    x = 640 - 26 * s - 560 * bok * s
+    u = K.uk(st, t)
+    u.rzedy["na korytarzu"] = p
+    if x > -260 * s:
+        chw = lambda dx, dy: (lambda q: (q["punkt"](150, 330)[0] + dx * s, q["punkt"](150, 330)[1] + dy * s))  # noqa: E731
+        szk = K.lalka(st, t, "yokoi", "yokoi_siwy", x, CZL * p, rzad="na korytarzu", y=podl(p) + 3 * p, flip=-1.0, wejscie=False, lift=7 * p * abs(math.sin(faza)), lean=1.2 * math.sin(faza), przod=W.dosieg(chw(-34, 10)), tyl=W.dosieg(chw(34, 12), "tyl"), mina="neutral", kiwa=A.tor(t, (0, 5), (t_l, 9), (t_f, 6), (T, 2)))
+        if szk:
+            bx, by = szk["punkt"](150, 330)
+            W.rzecz(st, t, "karton", karton(), bx, by + 26 * s, 112 * s, szk["p"], anchor=(0.5, 0.62), rot=1.0 * math.sin(faza), z=0.03)
+    W.swiatlo(st, w, t, dim=0.92, extra=(0.90, 0.97, 1.10))

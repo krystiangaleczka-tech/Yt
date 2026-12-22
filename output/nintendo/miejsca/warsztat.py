@@ -312,11 +312,11 @@ def s_plan_zasiew(st, w, t, T):
     u = K.uk(st, t)
     if t_p < t < t_k:
         u.napis("lista PAYROLL", (0.14, 0.82, 0.62, 0.96), "YOKOI", oprocz=("yokoi",))
-    C = (X_YO + 14, 512)  # środek listewek nad blatem
+    C = (X_YO + 14, 520)  # środek listewek nad blatem
     LA = 128
     f = 0.5 - 0.5 * math.cos(math.pi * 2 * (t - t_k - 0.95) / 0.95) if t > t_k + 0.95 else 0.0
     szl = t < t_p - 0.15  # szlifuje
-    ka = 6 if szl else A.tor(t, (t_p - 0.15, 6), (t_k, 24), (t_k + 0.95, 24), (t_k + 1.0, 24)) + 34 * f
+    ka = 6 if szl else A.tor(t, (t_p - 0.15, 6), (t_k, 24), (t_k + 0.95, 24), (t_k + 1.0, 24)) + 27 * f
     ps = W.P_PRZOD + 0.012
     ra = math.radians(ka)
     kon = lambda s, k: (C[0] + s * LA / 2 * math.cos(k * ra), C[1] + s * LA / 2 * math.sin(k * ra))  # noqa: E731
@@ -444,7 +444,7 @@ def s_yo_stol(st, w, t, T):
     zg = A.gladko(A.okno(t, t_l + 0.75, T - 0.1))
     X_OL, X_RA = 452, 664
     xs = A.tor(t, (0.0, 372), (t_f + 0.1, X_OL), (t_f + 0.7, X_OL + 16), (t_l, X_RA), (T, X_RA))  # dokąd świeci
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (470, 500)), (t_f, (490, 508)), (t_l + 0.1, (612, 512)), (T, (636, 514))), ruch_="stoi", seed=592, wejscie=(-46, -24, 1.0))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (470, 500)), (t_f, (490, 508)), (t_l + 0.1, (612, 512)), (T, (636, 514))), ruch_="stoi", seed=592, wejscie=(-150, -50, 1.0))
     W.zbliz(st, A.tor(t, (0.0, 0.94), (t_f, 1.02), (t_l, 1.2), (T, 1.36)))
     zimno = (0.80, 0.86, 1.0)
     jas = 1 - 0.72 * zg

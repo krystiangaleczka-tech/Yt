@@ -154,8 +154,8 @@ def s_reka_milosc(st, w, t, T):
     w połowie; na „measured love” Yokoi za ich plecami dyskretnie dmucha w druty; na „their hands” wskazówka wali w koniec skali, a para
     czerwieni się równo."""
     t_m, t_l, t_h = sl("reka_milosc", "meter"), sl("reka_milosc", "measured"), sl("reka_milosc", "their")
-    A.kadr(st, t, T, "PB", na=A.tor(t, (0.0, (640, 520)), (t_m, (640, 500)), (t_l, (640, 478)), (t_h + 0.1, (640, 500)), (T, (640, 500))), ruch_="stoi", seed=700, wejscie=(0, 40, 0.8), wstrzas=[(t_h + 0.1, 6)])
-    W.zbliz(st, A.tor(t, (0.0, 1.22), (t_m, 1.32), (t_l, 1.24), (t_h, 1.34), (T, 1.44)))
+    A.kadr(st, t, T, "PB", na=A.tor(t, (0.0, (640, 510)), (t_m, (640, 496)), (t_l, (640, 478)), (t_h + 0.1, (640, 490)), (T, (640, 486))), ruch_="stoi", seed=700, wejscie=(0, 40, 0.8), wstrzas=[(t_h + 0.1, 6)])
+    W.zbliz(st, A.tor(t, (0.0, 1.42), (t_m, 1.56), (t_l, 1.42), (t_h, 1.54), (T, 1.66)))
     scena(st, w, t, 1969)
     XL, XR, M = 536, 744, (640, Y_BLAT + 6)
     PK = W.P_PRZOD + 0.006
@@ -232,12 +232,12 @@ def s_auto_pomysl(st, w, t, T):
     zostają dwa; na „hide” zamyka płytkę w dłoniach; na „his hands” spomiędzy palców bije światło."""
     t_g, t_h, t_r = sl("auto_pomysl", "a", 1) + 0.02, sl("auto_pomysl", "hide"), sl("auto_pomysl", "his")
     A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (640, 512)), (t_g, (638, 500)), (t_h, (632, 496)), (T, (628, 488))), ruch_="stoi", seed=702, wejscie=(-30, 30, 0.7), wstrzas=[(t_g, 8)])
-    W.zbliz(st, A.tor(t, (0.0, 0.9), (t_g - 0.1, 1.0), (t_g + 0.15, 0.82), (t_h, 0.9), (T, 1.04)))
+    W.zbliz(st, A.tor(t, (0.0, 1.2), (t_g - 0.1, 1.3), (t_g + 0.15, 1.08), (t_h, 1.2), (T, 1.36)))
     scena(st, w, t, 1979)
     zam = A.gladko(A.okno(t, t_h - 0.1, t_h + 0.32))
     sw = A.gladko(A.okno(t, t_r - 0.05, t_r + 0.25)) * (0.88 + 0.12 * math.sin(t * 11))
-    C = (654, 520 - 6 * zam)
-    H = 142 * (1 - 0.46 * zam)
+    C = (656, 534 - 14 * zam)
+    H = 122 * (1 - 0.46 * zam)
     k = H / 280
     PK = W.P_PRZOD + 0.012
     rot = A.tor(t, (0.0, -4), (t_g, -4), (t_g + 0.1, 3), (t_g + 0.4, 0)) + 1.2 * math.sin(t * 17) * (t < t_g) - 90 * zam
@@ -277,7 +277,7 @@ def s_auto_pomysl(st, w, t, T):
     if zam > 0.4:  # stulone dłonie przed płytką
         for s, rk in ((1, "przod"), (-1, "tyl")):
             dx, dy = szk[rk]["dlon"]
-            st.put(KL.spr("stulona dłoń", dlon(), rim=1), dx - 2 * s, dy, PK + 0.006 + 0.0002 * s, h=44 * A.gladko(A.okno(zam, 0.4, 0.8)), anchor=(0.5, 0.5), sx=float(s), rot=8 * s, shadow=(1, 2, 3, 0.35))
+            st.put(KL.spr("stulona dłoń", dlon(), rim=1), dx - 2 * s, dy, PK + 0.006 + 0.0002 * s, h=56 * A.gladko(A.okno(zam, 0.4, 0.8)), anchor=(0.5, 0.5), sx=float(s), rot=8 * s, shadow=(1, 2, 3, 0.35))
     if sw > 0.01:
         for i in range(7):
             a = -150 + 50 * i + 5 * math.sin(t * 2 + i)
@@ -332,7 +332,7 @@ def s_kz_kieszen(st, w, t, T):
     kw = dict(y=W.STOPY + (ys - W.STOPY) * siada, siedzi=siada > 0.5, nogi=W.STOPY if siada > 0.5 else None)
     wyj = A.gladko(A.okno(t, t_p + 0.06, t_p + 0.42))
     pch = abs(math.sin(t * 7.0)) * (t < 1.25)  # wpycha
-    U, V = 196, 322  # kieszeń
+    U, V = 192, 354  # kieszeń
     kies = lambda s: s["punkt"](U, V)  # noqa: E731
     klep = A.puls(t, t_s, 0.08, 0.02, 0.12) + A.puls(t, t_s + 0.32, 0.08, 0.02, 0.12) + A.puls(t, t_s + 0.62, 0.08, 0.02, 0.12)
     przed = lambda s: (s["x"] + 74, s["punkt"](180, 190)[1])  # noqa: E731
@@ -350,7 +350,7 @@ def s_kz_kieszen(st, w, t, T):
     kk = 0.52
     W.rzecz(st, t, "płytka z drążkiem", plytka(1, 120, 84), px, py, 84 * kk + 8, szk["p"], anchor=(0.5, 0.5), rot=r, z=z)
     ra = math.radians(r)
-    W.rzecz(st, t, "drążek", drazek(1.0), px + 18 * math.sin(-ra), py - 14, 74, szk["p"], anchor=(0.5, 0.95), rot=r + 10 * klep * math.sin(t * 30) - 14 * (siada > 0.5), z=z + 0.002)
+    W.rzecz(st, t, "drążek", drazek(1.0), px + 18 * math.sin(-ra), py - 14, 64, szk["p"], anchor=(0.5, 0.95), rot=r + 10 * klep * math.sin(t * 30) - 14 * (siada > 0.5), z=z + 0.002)
     if wyj < 0.02:  # brzeg kieszeni zasłania dół płytki
         W.rzecz(st, t, "kieszeń", W.arkusz(80, 64, [(KL.P([(4, 6), (76, 2), (72, 52), (56, 62), (16, 62), (6, 50)]), (82, 74, 66), dict(edge=2, shade=0.1))], 6955), kx, ky + 2, 38, szk["p"], anchor=(0.5, 0.2), rot=szk["rot"], z=z + 0.004)
     if t > t_p + 0.02:
@@ -395,7 +395,7 @@ def s_kz_krzyz(st, w, t, T):
     taki sam krzyżak."""
     t_f, t_c, t_m, t_s = sl("kz_krzyz", "flattened"), sl("kz_krzyz", "little"), sl("kz_krzyz", "most"), sl("kz_krzyz", "still")
     A.kadr(st, t, T, "PB", na=A.tor(t, (0.0, (640, 480)), (t_f, (650, 500)), (t_c, (652, 520)), (t_m - 0.2, (652, 520)), (t_m + 0.4, (652, 416)), (T, (652, 412))), ruch_="stoi", seed=706, wejscie=(-40, -20, 0.5), wstrzas=[(t_f, 14)])
-    W.zbliz(st, A.tor(t, (0.0, 1.08), (t_f, 1.14), (t_c - 0.1, 1.42), (t_m - 0.2, 1.5), (t_m + 0.4, 0.96), (T, 1.0)))
+    W.zbliz(st, A.tor(t, (0.0, 1.3), (t_f, 1.38), (t_c - 0.1, 1.7), (t_m - 0.2, 1.8), (t_m + 0.4, 1.0), (T, 1.0)))
     scena(st, w, t, 1982)
     XP = 684
     PK = W.P_PRZOD + 0.006
@@ -494,7 +494,7 @@ def s_gb_czesci(st, w, t, T):
     zakurzony; na „overlooked people” przeciera go rękawem, a w metalu odbija się jego własna twarz."""
     t_c, t_o = sl("gb_czesci", "cheap"), sl("gb_czesci", "overlooked")
     A.kadr(st, t, T, "D", na=A.tor(t, (0.0, (660, 520)), (t_c + 0.4, (668, 530)), (t_o - 0.5, (654, 496)), (T, (668, 498))), ruch_="stoi", seed=710, wejscie=(0, 40, 0.5), wstrzas=[(0.34, 5)])
-    W.zbliz(st, A.tor(t, (0.0, 0.84), (t_c, 0.9), (t_o - 0.5, 1.0), (t_o + 0.5, 1.34), (T, 1.5)))
+    W.zbliz(st, A.tor(t, (0.0, 1.0), (t_c, 1.08), (t_o - 0.5, 1.24), (t_o + 0.5, 1.6), (T, 1.76)))
     scena(st, w, t, 1989)
     PK = W.P_PRZOD + 0.006
     q = A.gladko(A.okno(t, -0.1, 0.34))
@@ -559,8 +559,8 @@ def s_gb_motto(st, w, t, T):
     """Z, najazd, ciąg: Yokoi z namaszczeniem podlewa konewką zwiędłą płytkę drukowaną w doniczce; na „lateral thinking” przekrzywia głowę;
     na „withered” płytka prostuje się i wyrasta z niej mały szary ekran."""
     t_l, t_w = sl("gb_motto", "lateral"), sl("gb_motto", "withered")
-    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (680, 488)), (t_w, (690, 470)), (T, (690, 456))), ruch_="stoi", seed=712, wejscie=(-40, 30, 0.6))
-    W.zbliz(st, A.tor(t, (0.0, 1.08), (t_w, 1.18), (T, 1.24)))
+    A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (690, 494)), (t_w, (696, 476)), (T, (696, 458))), ruch_="stoi", seed=712, wejscie=(-40, 30, 0.6))
+    W.zbliz(st, A.tor(t, (0.0, 1.34), (t_w, 1.4), (T, 1.32)))
     scena(st, w, t, 1989)
     PK = W.P_PRZOD + 0.006
     XD = 776
@@ -576,10 +576,10 @@ def s_gb_motto(st, w, t, T):
         a = math.radians((1 - pr) * 172 * ((i + 1) / n) ** 1.4 + 3 * math.sin(t * 3 + i * 0.4) * (i / n))
         x, y = x + L / n * math.sin(a), y - L / n * math.cos(a)
         pts.append((x, y))
-    st.line(pts, PK - 0.001, width=6, color=(70, 140, 96), alpha=1.0)
+    st.line(pts, PK - 0.001, width=11, color=(132, 190, 96), alpha=1.0)
     for i, (j, s) in enumerate(((4, -1), (7, 1))):  # listki z płytek
         lx, ly = pts[j]
-        st.put(KL.spr(f"listek z płytki {i}", plytka(i, 90, 50, seed=6987)), lx, ly, PK - 0.0005 + 0.002 * (s > 0), h=26, anchor=(0.0 if s > 0 else 1.0, 0.5), rot=s * (-54 * (1 - pr) + 18 * pr) + 3 * math.sin(t * 3 + i), shadow=(1, 2, 3, 0.35))
+        st.put(KL.spr(f"listek z płytki {i}", plytka(i, 90, 50, seed=6987)), lx, ly, PK - 0.0005 + 0.002 * (s > 0), h=26, anchor=(0.0 if s > 0 else 1.0, 0.5), rot=s * (54 * (1 - pr) - 18 * pr) + 3 * math.sin(t * 3 + i), shadow=(1, 2, 3, 0.35))
     ex, ey = pts[-1]
     kon = math.degrees(a)
     W.rzecz(st, t, "płytka na łodydze", plytka(2, 110, 70), ex, ey, 44 * (1 - 0.3 * ek), PK + 0.003, anchor=(0.5, 0.75), rot=-kon * 0.9 if False else kon * 0.9)
