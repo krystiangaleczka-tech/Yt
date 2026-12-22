@@ -53,6 +53,18 @@ MIEJSCA = {
     "ulica_pies": ("Złom", "4 · kalifornijska ulica, kabriolet, szyby w słońcu", True),
     "maszt": ("Dźwięki", "1 · wzgórze z masztem radiowym, wiatr, wieczorna zorza", True),
     "studio_dzwieku": ("Dźwięki", "2 · pokój dźwiękowca, taśmy, mikrofon na szczotce", False),
+    # szkic D: okładki, pieczątki, kalendarze i maszynopisy zamiast postaci z filmu
+    "maszyna75": ("Maszynopis", "1 · biurko w styczniu 1975, maszyna do pisania, zielona lampa, ciemny mahoń", False),
+    "okladka": ("Maszynopis", "2 · okładka scenariusza na całą scenę, z aktu na akt grubsza od naklejek", False),
+    "obsada": ("Maszynopis", "3 · spis ról na całą scenę, ołówek większy od człowieka", False),
+    "polka": ("Maszynopis", "4 · magazyn scenariuszy, półki po sufit, kurz w smudze światła", False),
+    "okienko": ("Odmowy", "rząd okienek podawczych, pieczątki REJECTED, ostre górne światło", False),
+    "kalendarz": ("Kalendarz", "kalendarz ścienny wielki jak kurtyna, kartki spadają na proscenium", False),
+    "ranczo12": ("Kalifornia", "2 · to samo wzgórze jesienią 2012, skrzynka na listy, długi cień dębu", True),
+    "umowa12": ("Kontrakt", "szklany stół wysoko nad miastem, październik 2012, granat i chrom", False),
+    "sciana": ("Warsztat efektów", "4 · półkolista ściana ekranów w ciemnej hali, na niej świt nad wydmami", False),
+    "dachy": ("Miasto", "dachy i anteny o zmierzchu, w każdym oknie ten sam niebieski blask", True),
+    "salon": ("Dom rodzinny", "2 · ten sam pokój dzisiaj, kanapa, zimny blask telewizora", False),
     "pokaz99": ("Pokaz dla twórcy", "sala projekcyjna 1999, rząd foteli, cisza, stal i błękit", False),
 }
 

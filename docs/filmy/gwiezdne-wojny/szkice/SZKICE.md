@@ -1,22 +1,25 @@
-# Szkice ujęć — jak powstała idea „Gwiezdnych wojen” (A, B, C)
+# Szkice ujęć — jak powstała idea „Gwiezdnych wojen” (D i trzy wcześniejsze: A, B, C)
 
-Pomysł reżysera (22.12.2026): „jak powstała idea gwiezdnych wojen (…) dlaczego wyszły 4-5-6, a potem 1-2-3”. Każdy szkic ma inny kąt, własną ideę i własną odpowiedź na to pytanie. Szkic B polecam, wybiera reżyser. Nic nie jest jeszcze narysowane ani nagrane.
+Pomysł reżysera (22.12.2026): „jak powstała idea gwiezdnych wojen (…) dlaczego wyszły 4-5-6, a potem 1-2-3”. Każdy szkic ma inny kąt, własną ideę i własną odpowiedź na to pytanie.
+
+Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej archiwistki)”, z nowym wątkiem o częściach 7-8-9, sprzedaży Disneyowi i serialach. To jest **szkic D: czeka na zatwierdzenie**. A, B i C zostają tylko do porównania. Nic nie jest jeszcze narysowane ani nagrane.
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [B · Star Wars Was Episode One. Then It Wasn't.](b/SCENARIUSZ.md) | 7:57 | 88 | 5.7 s | 39% | 17% | co najmniej 11 | 63 | 0 |
+| [D · Star Wars Was Never Planned](d/SCENARIUSZ.md) | 7:42 | 78 | 5.9 s | 32% | 20% | co najmniej 11 | 59 | 0 |
 | [A · Everyone Said No to Star Wars](a/SCENARIUSZ.md) | 7:37 | 83 | 5.8 s | 29% | 28% | co najmniej 9 | 58 | 0 |
+| [B · Star Wars Was Episode One. Then It Wasn't.](b/SCENARIUSZ.md) | 7:57 | 88 | 5.7 s | 39% | 17% | co najmniej 11 | 63 | 0 |
 | [C · Star Wars Is Made of Junk](c/SCENARIUSZ.md) | 7:46 | 85 | 5.7 s | 35% | 17% | co najmniej 12 | 59 | 0 |
 
-## B · Star Wars Was Episode One. Then It Wasn't.
+## D · Star Wars Was Never Planned
 
-Śledztwo w sprawie numeru. Ten sam film był w scenariuszu z 1975 r. „Episode One”, w kinie w 1977 r. nie miał numeru, a w 1981 r. wrócił jako „Episode Four”. Archiwistka z lupą ma trzech podejrzanych: za długi scenariusz, dziecięcy zwyczaj z seriali i ojca. Papierowa cyfra ucieka jej przez cały film. Winny znajduje się dopiero przy pisaniu dalszego ciągu.
+Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka puchnie, a na końcu odmowę dostaje sam autor. Nowy ostatni akt odpowiada, skąd wzięły się części 7-8-9, sprzedaż i seriale.
 
-- Mocne: wprost odpowiada na pytanie reżysera i trzyma je od 0:10 do ostatniego zdania; papiery przeczą znanej opowieści; najwięcej faktów, których widz nie zna.
-- Słabe: mniej kibicowania bohaterowi, więcej myślenia; o numerach są już filmy na YouTube, więc wygrywamy tylko dowodami i formą.
-- Idea: **Początek wielkiej historii to ostatnia rzecz, jaką znajduje jej autor.**
-- Pierwsze zdanie filmu: „The beginning of a great story is the last thing its author finds.”
-- Pytanie, które trzyma film: „How does one movie go from One, to nothing, to Four?”
+- Mocne: jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek (serial, którego nie mógł kupić, wraca jako serial).
+- Słabe: bardzo gęsty: 45 lat w ośmiu minutach; ostatni akt ma dużo nowych nazw i dat, więc muszą go nieść okładka i pieczątka.
+- Idea: **Wielkich sag nikt nie planuje, tylko się je improwizuje, a ta ma na to dowód w swoich numerach.**
+- Pierwsze zdanie filmu: „Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.”
+- Pytanie, które trzyma film: „How does One become Four, and was there ever a plan at all?”
 
 ## A · Everyone Said No to Star Wars
 
@@ -27,6 +30,16 @@ Drabina odmów. Każde „nie” to papierowe drzwi, które zatrzaskują się Lu
 - Idea: **Nowego świata nie rodzi natchnienie, tylko odmowa.**
 - Pierwsze zdanie filmu: „New worlds don't come from inspiration. They come from somebody telling you no.”
 - Pytanie, które trzyma film: „How does the film everyone refused become the film everyone lined up for?”
+
+## B · Star Wars Was Episode One. Then It Wasn't.
+
+Śledztwo w sprawie numeru. Ten sam film był w scenariuszu z 1975 r. „Episode One”, w kinie w 1977 r. nie miał numeru, a w 1981 r. wrócił jako „Episode Four”. Archiwistka z lupą ma trzech podejrzanych: za długi scenariusz, dziecięcy zwyczaj z seriali i ojca. Papierowa cyfra ucieka jej przez cały film. Winny znajduje się dopiero przy pisaniu dalszego ciągu.
+
+- Mocne: wprost odpowiada na pytanie reżysera i trzyma je od 0:10 do ostatniego zdania; papiery przeczą znanej opowieści; najwięcej faktów, których widz nie zna.
+- Słabe: mniej kibicowania bohaterowi, więcej myślenia; o numerach są już filmy na YouTube, więc wygrywamy tylko dowodami i formą.
+- Idea: **Początek wielkiej historii to ostatnia rzecz, jaką znajduje jej autor.**
+- Pierwsze zdanie filmu: „The beginning of a great story is the last thing its author finds.”
+- Pytanie, które trzyma film: „How does one movie go from One, to nothing, to Four?”
 
 ## C · Star Wars Is Made of Junk
 

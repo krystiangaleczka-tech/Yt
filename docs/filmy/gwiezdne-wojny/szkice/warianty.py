@@ -1,8 +1,9 @@
-"""Szkice ujęć filmu o początkach „Gwiezdnych wojen”: trzy różne kąty tej samej prawdziwej historii (pula ujęć: pula.py).
+"""Szkice ujęć filmu o początkach „Gwiezdnych wojen”: trzy różne kąty tej samej prawdziwej historii i hybryda D (pula ujęć: pula.py).
 
 A · Everyone Said No to Star Wars        — drabina odmów; 4-5-6 powstały pod naciskiem „nie”, 1-2-3, gdy nikt już nie odmawiał
 B · Star Wars Was Episode One. Then It Wasn't. — śledztwo w sprawie numeru; trzech podejrzanych i cyfra, która ucieka
 C · Star Wars Is Made of Junk             — proces o kradzież; dowody to cudze skrawki, a z resztek powstaje początek
+D · Star Wars Was Never Planned           — hybryda reżysera: odmowy z A, numery z B, złom z C i nowy akt o 7-8-9, Disneyu i serialach
 
 Każdy szkic ma własną ideę (pole idea_en: pierwsze zdanie filmu) i każdy odpowiada na pytanie reżysera: dlaczego 4-5-6 przed 1-2-3.
 """
@@ -356,4 +357,209 @@ C = dict(
     obietnica="kurtz_pomysl", proby=["whills_agent", "c_stawka", "szkic_dziewczyna", "uczciwie"], dowod="c_ale",
 )
 
-WARIANTY = {"b": B, "a": A, "c": C}
+# ───────────────────────────── D · Star Wars Was Never Planned (hybryda reżysera, 22.12.2026) ─────────────────────────────
+# Baza A (odmowy), numeracja z B bez archiwistki, dwa dowody ze złomu z C, nowy akt: 7-8-9, sprzedaż i seriale.
+# W kadrze okładki, pieczątki REJECTED, kalendarze i maszynopisy; żadnych postaci, statków ani logo z filmu.
+D_EN = "Great sagas aren't planned. They're improvised, and this one has the numbers to prove it."
+D = dict(
+    kod="d", tytul="D · Star Wars Was Never Planned", znaczniki=True, maks=480,
+    idea_en=D_EN, idea_pl="Wielkich sag nikt nie planuje, tylko się je improwizuje, a ta ma na to dowód w swoich numerach.",
+    podejscie="Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z napisem „Episode One”, a potem idziemy drabiną odmów: "
+              "każda pieczątka REJECTED zmienia film i każda zmiana planu zostawia ślad na tej samej okładce. Numer się przekleja, okładka "
+              "puchnie, a na końcu odmowę dostaje sam autor. Nowy ostatni akt odpowiada, skąd wzięły się części 7-8-9, sprzedaż i seriale.",
+    mocne="jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek "
+          "(serial, którego nie mógł kupić, wraca jako serial)",
+    slabe="bardzo gęsty: 45 lat w ośmiu minutach; ostatni akt ma dużo nowych nazw i dat, więc muszą go nieść okładka i pieczątka",
+    akty=[
+        (0, "Maszynopis", [
+            n("d_maszyna", "maszyna75", "D", "naj", D_EN,
+              "Od pierwszej klatki: czcionki maszyny wbijają w papier wielkie litery EPISODE ONE; przy każdym uderzeniu zielona lampa "
+              "podskakuje, a filiżanka jedzie bliżej krawędzi biurka.", ak=1, gag=1),
+            n("d_jeden", "okladka", "Z", "naj", "This is the Star Wars script from January 1975, and it says Episode One.",
+              "Zbliżenie: strona tytułowa w teczce ze złotym tłoczeniem, w rogu kartka z kalendarza JANUARY 1975; reszta liter zatarta, czytelne "
+              "tylko EPISODE ONE.", "dlatego"),
+            n("d_dwa", "okladka", "D", "szarp", "Its last page even promises Episode Two.",
+              "Detal: strony kartkują się same do końca; na ostatniej wyskakuje EPISODE TWO, a kartka pod nią jest pusta.", "dlatego", ak=1),
+            n("d_cztery", "okienko", "PO", "szarp", "But today that same movie is Episode Four, and it almost never got made.",
+              "Dłoń zrywa z okładki ONE i krzywo przykleja FOUR; z góry lecą pieczątki REJECTED, jedna po drugiej, aż okładka ugina się jak "
+              "naleśnik.", "ale", st=1, ak=1, gag=1),
+            n("d_pytanie", "okladka", "PP", "odj", "So how does One become Four, and was there ever a plan at all?",
+              "Okładka na całą scenę: spod FOUR wystaje róg ONE; dłoń przygładza go, róg odskakuje z drugiej strony.", "dlatego", ci=1, gag=1),
+            n("d_tytul", "prawa", "TYT", "stat", "It starts with a refusal that had nothing to do with Star Wars.",
+              "Karta tytułowa własnym krojem na skrzydle ogromnych drzwi; pieczątka REJECTED trafia obok tytułu i tytuł spada na podłogę.",
+              "dlatego", ak=1),
+        ]),
+        (1, "Cudzy bohater", [
+            w("flash_chce", kw="George Lucas had loved Flash Gordon serials as a boy, and he wanted to remake them."),
+            w("serial_srodek", kw="But those came in weekly chapters, so you often walked in halfway through.",
+              opis="Zbliżenie: chłopiec zrywa z kalendarza kartkę SATURDAY i biegnie z miską płatków; na ekranie tabliczka CHAPTER 8 i ktoś już "
+                   "wisi nad przepaścią; chłopiec wychodzi i sprawdza, czy to na pewno te drzwi."),
+            w("flash_odmowa"), w("flash_wlasny"),
+            n("d_agent", "pokoj73", "PP", "pan", "But his first attempt was two handwritten pages that his own agent couldn't follow.",
+              "Agent czyta kartkę normalnie, bokiem, do góry nogami, w końcu przez lupę od tyłu; oddaje ją dwoma palcami.", "ale", st=1, gag=1),
+            w("forteca"),
+            w("studia_nie", opis="Aleja wytwórni w ostrym słońcu: z każdej bramy wysuwa się ramię z pieczątką REJECTED; pierwsze dwa stemplują "
+                                 "maszynopis, trzecie z rozpędu stempluje Lucasowi kapelusz."),
+            w("ladd_tak"), w("prawa_zabawki"),
+        ]),
+        (2, "Trzy historie i kupa złomu", [
+            w("szkice_krew"),
+            w("szkic_general", m="obsada", opis="Spis ról na całą scenę: przy bohaterze maszyna wybija GENERAL, AGE 60; Lucas dokleja kartce siwą "
+                                                "brodę i kartka od razu się garbi."),
+            w("szkic_syn", m="obsada", opis="Gruba kreska przekreśla GENERAL, broda spada, wyżej wskakuje ARTIST; kartka dostaje beret i oddaje "
+                                            "ołówek, jakby to był miecz."),
+            w("szkic_dziewczyna", m="obsada", opis="Zbliżenie: ARTIST przekreślony, HE poprawione na SHE; przekreśleń jest już tyle, że ołówek "
+                                                   "szuka wolnego miejsca na odwrocie."),
+            n("d_trzy", "okladka", "PO", "odj", "Those aren't slices of one master plan; they're three different stories.",
+              "Trzy okładki próbują złożyć się jak puzzle; żaden brzeg nie pasuje, Lucas ukradkiem podpiłowuje jedną pilnikiem do paznokci.",
+              "ale", st=1, ak=1, gag=1),
+            w("fox_efekty"), w("ilm_magazyn"), w("fox_stop"),
+            n("d_budzet", "fox", "D", "naj", "When the board finally gave in, he got eight and a half million dollars.",
+              "Detal: pieczątka YES rozbija bryłę lodu, z odłamków zostaje jeden mały banknot; Lucas ogląda, czy z drugiej strony nie ma "
+              "drugiego.", "ale", st=1, ak=1, gag=1),
+            n("d_lampa", "sklep_foto", "Z", "naj", "So in London, set decorator Roger Christian turned an old camera flash handle into a legendary weapon.",
+              "Zakurzony sklep fotograficzny: z wielkiego pudła wynurza się Christian (podpis) z samym uchwytem lampy; uchwyt błyska, cały sklep "
+              "mruży oczy, a metka z ceną dalej wisi.", "dlatego", ak=1, gag=1),
+            n("d_kokpit", "zlomowisko", "PO", "jaz", "And the ship's cockpit was filled with jet engine parts, because scrap was all they could afford.",
+              "Brzask, cmentarzysko samolotów: Christian pcha taczkę zegarów i rur; spod skrzydła wygląda stróż i dokłada mu własny budzik.",
+              "dlatego", st=1, ak=1, gag=1, pu=1),
+        ]),
+        (3, "Strach Foxa", [
+            w("pustynia_deszcz"),
+            w("hala_smiech", opis="Hala pod Londynem: technicy z filiżankami czytają scenariusz na głos, po jednej linijce; herbata tryska im "
+                                  "nosem, a kartki schną na sznurku."),
+            w("ilm_garstka", opis="Magazyn w upale: same otwarte skrzynie i wentylatory; na stole kilka gotowych klatek pod szklanym kloszem, a "
+                                  "rachunek rozwija się aż za drzwi."),
+            w("szpital"), w("montaz_kosz"), w("montaz_troje"),
+            w("kurtz_pomysl", kw="But Lucas and his producer, Gary Kurtz, still had one mischievous idea for the title page.",
+              opis="Montażownia: Kurtz (podpis) i Lucas chichoczą nad okładką i zasłaniają ją łokciami, gdy ktoś przechodzi; spod łokcia "
+                   "wystaje kawałek cyfry."),
+            w("kurtz_srodek", m="okladka", opis="Detal okładki: palce przymierzają wycięte z papieru III, IV i V; każda po kolei odkleja się "
+                                                "i zjeżdża na brzeg stołu."),
+            w("kurtz_serial", kw="It would feel like those Saturday chapters: you walk in, and you've already missed the start."),
+            w("fox_nie", opis="Gabinet: okładka z IV jedzie po długim stole; na jej końcu spada pieczątka REJECTED wielka jak fortepian "
+                              "i stempluje cyfrę, stół i krawat prezesa."),
+            w("kina32", kw="So in 1977, it opened with no number at all, in just thirty-two theaters."),
+            w("premiera_kolejka", kw="But the line went around the block, and Lucas had forgotten it was opening day.", lacz="ale",
+              opis="Ulica: kolejka skręca za róg i ustawia się sama za sobą; w barze naprzeciwko Lucas z hamburgerem ogląda się dopiero, gdy "
+                   "ktoś zabiera mu krzesło."),
+        ]),
+        (4, "Z dwójki na piątkę", [
+            w("fox_drugi"),
+            w("finansuje", kw="But the sequel was his, so he paid for it himself, and a flop could ruin him.", lacz="ale"),
+            w("brackett_wejscie"),
+            w("brackett_duch", opis="Zbliżenie: z wałka maszyny wysuwa się spis ról; linijka FATHER jest półprzezroczysta i unosi się nad "
+                                    "kartką, a VILLAIN stoi kilka wierszy niżej i udaje, że się nie znają."),
+            w("brackett_smierc"), w("lucas_sam"),
+            w("lucas_ojciec", m="obsada", opis="Detal: ołówek łączy łukiem dwie linijki spisu ról, VILLAIN i FATHER; kartka sama składa się na "
+                                               "pół i linijki nachodzą na siebie co do litery."),
+            n("d_skok", "okladka", "PP", "szarp", "Early copies still said Episode Two, but within months the title page said Episode Five.",
+              "Okładka dalszego ciągu: dłoń zrywa TWO, przykleja FIVE i dociska pięścią; od uderzenia III i IV spadają z półki w tle.", "ale",
+              st=1, ak=1, gag=1, pu=1),
+            n("d_wniosek", "kalendarz", "Z", "naj", "The dates suggest the father did that, though we found no quote from Lucas saying so.",
+              "Kalendarz 1978: nitka łączy kartkę FATHER z kartką FIVE; dłoń otwiera teczkę QUOTES, a w środku siedzi tylko mól i wzrusza "
+              "skrzydłami.", "ale", gag=1),
+            w("liczenie", m="okladka", opis="Dwie okładki obok siebie: na jednej FIVE, na drugiej puste miejsce po numerze; karteczka FOUR sama "
+                                            "sfruwa z góry i przykleja się krzywo."),
+            w("trzy_puste", m="kalendarz", opis="Szeroko: na ścianie obok kalendarza wiszą trzy puste okładki, tak wielkie, że Lucas musi się "
+                                                "schylić, żeby pod nimi przejść."),
+            w("dopis", kw="So in April 1981, the first movie finally had a Four pasted onto it.",
+              opis="Detal: kabina projekcyjna; dłoń operatora wkleja w starą taśmę świeży pasek z napisem EPISODE IV, a z projektora wylatuje "
+                   "obłoczek kurzu z 1977 r."),
+            w("lucas_wersja"),
+            w("kurtz_nieprawda", m="polka", opis="Zbliżenie: Kurtz otwiera wielkie pudło po maszynopisie; w środku jedna mała kartka i mól ze "
+                                                 "sceny z kalendarzem."),
+            n("d_szostka", "polka", "PP", "naj", "And one undated outline even calls this same movie Episode Six.",
+              "Magazyn scenariuszy: z półki zsuwa się pożółkły konspekt EPISODE SIX; datownik szuka na nim daty i w końcu stempluje znak "
+              "zapytania.", "dlatego", st=1, gag=1),
+            w("uczciwie", m="polka", opis="Z najwyższej półki zjeżdża na sznurku jedyna cienka teczka; kurz na niej jest grubszy od teczki."),
+            n("d_notatki", "okladka", "D", "naj", "But notes aren't finished scripts, so the past still had to be invented.",
+              "Detal: cienka teczka wsunięta pod okładkę EPISODE ONE; dłoń otwiera okładkę i strony w środku są białe, jedna po drugiej.", "ale",
+              st=1, pu=1),
+        ]),
+        (5, "Szesnaście lat", [
+            w("czekanie", opis="Kalifornia: huśtawka na dębie, pory roku przesuwają się na szynach; trzy puste okładki stoją przy skrzynce na "
+                               "listy i żółkną."),
+            w("czekanie_dzieci", opis="Lucas buja huśtawkę, dziecko w kartonowym pudełku robi „ziuum”; wiatr przerzuca strony pustych okładek "
+                                      "przy skrzynce."),
+            w("wielkie"), w("dinozaury"),
+            w("jeden_1999", opis="Majowa noc: namioty na chodniku, latarki; z dachu kina zjeżdża na linie pierwsza z trzech okładek, już z "
+                                 "napisem EPISODE ONE, i wszyscy podnoszą głowy."),
+        ]),
+        (6, "Odmowa dla autora", [
+            n("d_nie2008", "okienko", "PP", "szarp", "With six films done, he ruled out Seven, Eight and Nine: there isn't any story, he said.",
+              "Zawieszka „2008”: rząd okienek podawczych, ale teraz za szybą siedzi sam Lucas; stempluje REJECTED na VII, VIII i IX i opuszcza roletę CLOSED.",
+              "dlatego", st=1, ak=1, gag=1),
+            n("d_dwanascie", "kalendarz", "D", "naj", "But he'd once talked about nine films, and the press had even counted twelve.",
+              "Detal: kartki kalendarza lecą wstecz; na kolejnych przekreślone liczby 12, 9 i 6, a ołówek nie ma już gumki.", "ale", gag=1),
+            n("d_zmiana", "ranczo12", "PO", "jaz", "But he changed his mind, began preparing all three, and even talked to the actors.",
+              "Jesień 2012: Lucas z rancza skrada się do własnego okienka, zdrapuje REJECTED z trzech okładek i chowa je pod sweter; sweter robi "
+              "się kwadratowy.", "ale", st=1, ak=1, gag=1),
+            n("d_corka", "ranczo12", "PŚ", "naj", "But a trilogy takes ten years, and with a daughter coming, he chose to be a father.",
+              "Ta sama huśtawka: Lucas wiesza na niej kartkę RESERVED; kalendarz na dziesięć lat zwija się w rulon i toczy ze wzgórza.", "ale",
+              st=1, gag=1, pu=1),
+            n("d_sprzedaz", "umowa12", "PO", "odj", "So in 2012 he sold all of Lucasfilm to Disney, for about four billion dollars.",
+              "Zawieszka „OCTOBER 2012”: szklany stół nad miastem; Lucas kładzie na nim klucze, sejf i okładkę grubą od naklejek, a z drugiej "
+              "strony wjeżdża umowa na wózku widłowym.", "dlatego", st=1, ak=1, gag=1),
+            n("d_ochrona", "umowa12", "Z", "naj", "He wanted a giant to protect it.",
+              "Zbliżenie: ogromna dłoń w mankiecie bardzo delikatnie nakrywa okładkę parasolem.", "dlatego"),
+            n("d_siodemka", "umowa12", "D", "szarp", "But giants don't buy things to lock them away: Episode Seven was announced that very same day.",
+              "Detal: atrament na umowie jeszcze mokry, a na okładce już ląduje SEVEN i odbija podpis w lustrze.", "ale", ak=1, gag=1),
+            n("d_konspekty", "umowa12", "PŚ", "pan", "Disney's boss writes in his memoir that they bought Lucas's outlines, then told a different story.",
+              "Bob Iger (podpis) uprzejmie przyjmuje od Lucasa trzy konspekty, wkłada je do pięknej ramki i odwraca ramkę do ściany.", "ale",
+              st=1, gag=1),
+            n("d_zdrada", "okienko", "Z", "stat", "The same memoir says Lucas felt betrayed: the last rejection in this story hit its author.",
+              "Zbliżenie: puste okienko podawcze; Lucas stoi po tej stronie szyby co w 1973 r. Pieczątka opada powoli i bez dźwięku.",
+              "dlatego", st=1, pu=1, pow_=1),
+            n("d_scenariusze", "polka", "PP", "jaz", "As for all those series, Lucas wanted one first, and had at least fifty scripts written.",
+              "Magazyn scenariuszy: Lucas podaje kolejne tomy, pracownik układa je w wieżę i musi przebić się głową przez sufit.", "ale", ak=1,
+              gag=1),
+            n("d_polka", "polka", "D", "naj", "But every episode would have cost as much as a movie, so they went on a shelf.",
+              "Detal: metka z ceną zjeżdża z pierwszego scenariusza i rozwija się aż na podłogę; półka jęczy i wygina się w uśmiech.", "ale",
+              st=1, gag=1),
+            n("d_sciana", "sciana", "PO", "szarp", "But his old effects company later built a wall of screens that could become any planet.",
+              "Ciemna hala: na półkolistej ścianie wydmy, pstryk, lodowiec, pstryk, dżungla; technik w sandałach za każdym razem zmienia "
+              "czapkę.", "ale", ak=1, gag=1),
+            n("d_siedem", "dachy", "PO", "jaz", "And Disney had a new streaming service to fill, so one live-action series became seven.",
+              "Zmierzch nad dachami: w jednym oknie zapala się niebieski blask, potem w siedmiu; na antenach przysiadają tomy scenariuszy jak "
+              "gołębie.", "dlatego", st=1, ak=1, gag=1),
+            n("d_rozdzialy", "salon", "Z", "naj", "The first one even came out in weekly numbered chapters, just like Flash Gordon.",
+              "Ten sam pokój co w latach 50.: na ekranie tabliczka CHAPTER 1; siwy chłopiec w tej samej piżamie zdąża z płatkami na sam "
+              "początek.", "dlatego", gag=1, pu=1),
+            n("d_serial", "kino99", "PP", "odj", "So a movie born from a serial he couldn't buy had turned into a serial.",
+              "Ulica przed kinem nocą: kolejka z krzesłami i kocami przechodzi przez drzwi zwykłego domu i siada na jednej kanapie.",
+              "dlatego", ak=1, gag=1),
+            n("d_zalew", "umowa12", "Z", "naj", "Even Disney's boss later admitted they'd lost a little focus by making too much.",
+              "Zbliżenie: Iger za szklanym stołem, woda z pudełek z serialami sięga mu do krawata; uprzejmie zamawia mniejszą szklankę.",
+              "ale", st=1, gag=1),
+            n("d_plan", "okladka", "PO", "odj", "So was there ever a plan? There were several, and every single one got crossed out.",
+              "Okładka z 1975 r., gruba jak cegła: naklejki odrywają się jedna po drugiej, FOUR, FIVE, TWELVE, NINE, aż zostaje pierwsze ONE.",
+              "dlatego", st=1, ak=1, pu=1),
+            n("d_koniec", "maszyna75", "D", "naj", "You get told no, cross out the number, and type the next page.",
+              "To samo biurko co w pierwszej klatce: dłonie wkręcają czystą kartkę, czcionka wybija EPISODE i staje; kursor światła czeka na "
+              "numer, lampa gaśnie.", "dlatego", pu=1, p="a"),
+        ]),
+    ],
+    makro=("d_pytanie", "d_plan", "How does One become Four, and was there ever a plan at all?"),
+    petle=[
+        ("d_cztery", "dopis", "Who turned One into Four?"),
+        ("serial_srodek", "d_rozdzialy", "Why do those weekly chapters matter?"),
+        ("flash_odmowa", "flash_wlasny", "What does he do without Flash Gordon?"),
+        ("d_agent", "ladd_tak", "Will anyone say yes to something nobody understands?"),
+        ("prawa_zabawki", "finansuje", "What will those worthless rights be good for?"),
+        ("szkice_krew", "fox_stop", "Will he ever finish the script?"),
+        ("fox_efekty", "d_kokpit", "Can he make it without an effects department?"),
+        ("pustynia_deszcz", "premiera_kolejka", "Will the movie survive its own shoot?"),
+        ("ilm_garstka", "montaz_troje", "Can anyone save the footage?"),
+        ("kurtz_srodek", "fox_nie", "Will the number make it onto the screen?"),
+        ("finansuje", "d_sprzedaz", "Will owning everything pay off?"),
+        ("brackett_duch", "lucas_ojciec", "If he isn't the father, who is the villain?"),
+        ("trzy_puste", "jeden_1999", "Will the three empty places ever be filled?"),
+        ("d_nie2008", "d_siodemka", "Then where did Episode Seven come from?"),
+        ("d_konspekty", "d_zdrada", "What happened to his own ending?"),
+        ("d_scenariusze", "d_siedem", "Why are there suddenly so many series?"),
+    ],
+    obietnica="kurtz_srodek", proby=["fox_stop", "szpital", "lucas_wersja", "uczciwie"], dowod="d_plan",
+)
+
+WARIANTY = {"d": D, "a": A, "b": B, "c": C}

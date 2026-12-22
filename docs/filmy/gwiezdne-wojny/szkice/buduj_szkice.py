@@ -1,6 +1,6 @@
-"""Buduje i sprawdza szkice ujęć A, B, C filmu o początkach „Gwiezdnych wojen”.
+"""Buduje i sprawdza szkice ujęć D (hybryda reżysera) oraz A, B, C filmu o początkach „Gwiezdnych wojen”.
 
-  python3 docs/filmy/gwiezdne-wojny/szkice/buduj_szkice.py                 — a|b|c/szkic.json, SZKICE.md, kontrola tempa i powtórzeń
+  python3 docs/filmy/gwiezdne-wojny/szkice/buduj_szkice.py                 — a|b|c|d/szkic.json, SZKICE.md, kontrola tempa i powtórzeń
   python3 scripts/kontrola_retencji.py docs/filmy/gwiezdne-wojny/szkice/b  — łańcuch napięcia (b/dane.py czyta stąd modul("b"))
 
 Kod wyjścia 1, gdy którakolwiek kontrola ma błąd. Zero błędów znaczy tylko, że szkic trzyma zasady (długość, rytm, pętle,
@@ -111,8 +111,9 @@ def kontrola_tempa(kod):
     sr = sum(r[3] for r in bez_zap) / len(bez_zap)
     zd = sum(r[2]["kadr"] in ("Z", "D") for r in bez_zap) / len(bez_zap)
     plener = sum(r[3] for r in lista if MIEJSCA[r[2]["m"]][2]) / T
-    if not 450 <= T <= 510:
-        bledy.append(f"długość {T:.0f} s poza 7:30–8:30")
+    maks = WARIANTY[kod].get("maks", 510)
+    if not 450 <= T <= maks:
+        bledy.append(f"długość {T:.0f} s poza 7:30–{mmss(maks)}")
     if not 5.0 <= sr <= 6.5:
         bledy.append(f"średnie ujęcie {sr:.2f} s poza 5,0–6,5 s")
     if zd < 0.25:
@@ -200,6 +201,11 @@ def mmss(t):
 
 def zapisz(kod):
     W, t, uj = WARIANTY[kod], 0.0, []
+    znaki = {}
+    if W.get("znaczniki"):  # rzeczy do sprawdzenia przed nagraniem lektora (../fakty.py) widać w scenariuszu i w Studio
+        sys.path.insert(0, str(HERE.parent))
+        from fakty import PRZED_LEKTOREM
+        znaki = PRZED_LEKTOREM
     md = [f"# {W['tytul']}", "", W["podejscie"], ""]
     prev = None
     for i, (akt, sc, x, sec, _o) in enumerate(plaska(kod), 1):
@@ -209,7 +215,10 @@ def zapisz(kod):
         md += [f"**{i:02d} · {mmss(t)}** · {KADR[x['kadr']]} · {MIEJSCA[x['m']][0]} — {x['opis']}", ""]
         if x["kw"]:
             md += [f"> {x['kw']}", ""]
-        uj.append({"nr": i, "klucz": x["k"], "sekundy": sec, "opis": x["opis"], "kwestia": x["kw"], "kadr": KADR[x["kadr"]],
+        if x["k"] in znaki:
+            md += [f"⚠ **Przed lektorem:** {znaki[x['k']]}", ""]
+        uj.append({"nr": i, "klucz": x["k"], "sekundy": sec,
+                   "opis": x["opis"] + (f" ⚠ PRZED LEKTOREM: {znaki[x['k']]}" if x["k"] in znaki else ""), "kwestia": x["kw"], "kadr": KADR[x["kadr"]],
                    "znacznik": f"AKT {akt} · {sc}" if akt else sc.upper(), "start": round(t, 2)})
         t += sec
     dane = {"film": FILM, "wariant": kod.upper(), "tytul": W["tytul"], "scenariusz": "\n".join(md), "ujecia": uj}
@@ -219,9 +228,12 @@ def zapisz(kod):
 
 
 def main():
-    md = ["# Szkice ujęć — jak powstała idea „Gwiezdnych wojen” (A, B, C)", "",
+    md = ["# Szkice ujęć — jak powstała idea „Gwiezdnych wojen” (D i trzy wcześniejsze: A, B, C)", "",
           "Pomysł reżysera (22.12.2026): „jak powstała idea gwiezdnych wojen (…) dlaczego wyszły 4-5-6, a potem 1-2-3”. Każdy szkic ma inny kąt, "
-          "własną ideę i własną odpowiedź na to pytanie. Szkic B polecam, wybiera reżyser. Nic nie jest jeszcze narysowane ani nagrane.", "",
+          "własną ideę i własną odpowiedź na to pytanie.", "",
+          "Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B (bez wymyślonej "
+          "archiwistki)”, z nowym wątkiem o częściach 7-8-9, sprzedaży Disneyowi i serialach. To jest **szkic D: czeka na zatwierdzenie**. A, B i C "
+          "zostają tylko do porównania. Nic nie jest jeszcze narysowane ani nagrane.", "",
           "| Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |",
           "|---|---|---|---|---|---|---|---|---|"]
     opisy, zle = [], False
