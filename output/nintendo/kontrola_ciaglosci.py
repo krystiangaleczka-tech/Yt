@@ -25,6 +25,8 @@ def lalki(t, z_kamera=False):
     if u is None:
         return (out, st.cam) if z_kamera else out
     for n, o in u.obiekty.items():
+        if n.startswith("cień"):  # cień na ścianie to nie osoba
+            continue
         if o.get("rodzaj") != "lalka" or o.get("k", 0) <= 0.02 or o.get("sink", 0) >= 1 or "key" not in o:
             continue
         sx, sy = st.cam.screen(o["x"], o["y"] - 0.5 * o["h"], o["p"])

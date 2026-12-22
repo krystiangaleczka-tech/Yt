@@ -177,10 +177,10 @@ def w_dloni(st, t, nazwa, img, szk, chwyt, h, rot=0.0, reka="przod", z=0.08, nap
     return hx, hy
 
 
-def niebo(st, pora="noc", seed=1, w=2800, y=-60, **kw):
+def niebo(st, pora="noc", seed=1, w=2800, y=-60, tint=None, **kw):
     """Niebo pleneru na planie najdalszym (KL.niebo: gradient pory dnia, chmury, gwiazdy, księżyc)."""
     st.put(KL.spr(f"niebo {pora} {seed}", KL.niebo(w, 780, pora, seed=seed, **kw)), CX, y, P_WIDOK - 0.1, w=w,
-           anchor=(0.5, 0.0), shadow=None)
+           anchor=(0.5, 0.0), shadow=None, tint=tint)
 
 
 def latarnia(st, x, y=150, h=560, p=None, swieci=1.0, barwa=(1.0, 0.86, 0.6), styl="wysiegnik", plama_y=700, seed=233):
@@ -421,6 +421,139 @@ def para(st, t, x, y, p, n=6, wys=150, szer=26, okres=1.8, h=34, alpha=0.8, seed
                rot=14 * s + 20 * q, alpha=alpha * min(1.0, 7 * q) * (1 - q) ** 0.7, shadow=(2, 3, 4, 0.16), z=0.04 + 0.001 * j, tint=tint)
 
 
+def zbliz(st, f, dx=0.0, dy=0.0):
+    """Mnoży powiększenie kamery z A.kadr (płynny odjazd albo dojazd w ujęciu) i przesuwa jej środek."""
+    c = st.cam
+    st.cam = Cam(x=c.x + dx, y=c.y + dy, m=c.m * f, pf=c.pf, truck=c.truck, dx=c.dx, dy=c.dy)
+
+
+def przed_soba(u, v):
+    """Cel dłoni na własnym ciele lalki: punkt (u, v) arkusza korpusu (dłoń trzyma coś przy piersi)."""
+    return lambda szk: szk["punkt"](u, v)
+
+
+def siedzi_na(key, y, h=312, nogi=True):
+    """Lalka siedząca na siedzisku o wysokości y: **siedzi_na(...) do K.lalka; nogi — zwieszone do podłogi."""
+    return dict(y=y_siedzi(key, h, y), siedzi=True, nogi=STOPY if nogi else None)
+
+
+def dosieg(cel, reka="przod"):
+    """Cel dłoni przycięty do zasięgu ręki: gest bez dotykania rzeczy (zamach, rzut, wycofanie). Rzecz w dłoni kładź w szk[reka]["dlon"]."""
+    def f(szk):
+        c = cel(szk) if callable(cel) else cel
+        if not isinstance(c, tuple):
+            return c
+        b = szk["bark_" + reka]
+        dx, dy = c[0] - b[0], c[1] - b[1]
+        d, dl = math.hypot(dx, dy), sum(szk["L"]) - 5.0
+        return c if d <= dl else (b[0] + dx * dl / d, b[1] + dy * dl / d)
+    return f
+
+
+def mix(a, b, k):
+    return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+
+
+@KL.klocek
+def grajacy(h=200, kolor=(200, 90, 70), wlosy=(46, 38, 36), seed=69):
+    """Przechodzień z nosem w kieszonkowej grze (tłum, ulica 1980): głowa pochylona, obie dłonie na jasnym ekraniku. Patrzy w prawo."""
+    k = h / 200
+    s = lambda *p: [(x * k, y * k) for x, y in p]  # noqa: E731
+    parts = [(KL.R(38 * k, 128 * k, 56 * k, h), KL.sh(kolor, 0.55), dict(edge=1)), (KL.R(60 * k, 128 * k, 78 * k, h), KL.sh(kolor, 0.6), dict(edge=1)),
+             (KL.P(s((30, 140), (34, 66), (48, 54), (74, 54), (84, 68), (86, 140))), kolor, dict(edge=2, shade=0.15)),
+             (KL.E(70 * k, 34 * k, 21 * k, 23 * k), (228, 186, 152), dict(edge=2)), (KL.P(s((90, 34), (99, 42), (88, 46))), (228, 186, 152), dict(edge=1)),
+             (KL.P(s((47, 42), (46, 20), (60, 7), (82, 8), (92, 20), (76, 22), (64, 28), (58, 44))), wlosy, dict(edge=1)),
+             (KL.L(s((46, 72), (60, 100), (98, 84)), 13 * k), KL.sh(kolor, 0.85), dict(edge=1)), (KL.R(94 * k, 66 * k, 122 * k, 84 * k), (238, 236, 226), dict(edge=2)), (KL.R(100 * k, 69 * k, 116 * k, 80 * k), (168, 196, 160), dict(edge=1)),
+             (KL.E(98 * k, 82 * k, 6 * k, 6 * k), (228, 186, 152), dict(edge=1))]
+    return KL.sklej(126 * k, h, parts, seed)
+
+
+@KL.klocek
+def teczka(napis="", w=110, h=78, kolor=(196, 158, 96), seed=71):
+    """Papierowa teczka z zakładką i (opcjonalnie) napisem na etykiecie."""
+    parts = [(KL.P([(8, 10), (44, 10), (50, 2), (84, 2), (90, 10), (w - 4, 10), (w - 4, h - 4), (4, h - 4)]), KL.sh(kolor, 0.86), dict(edge=1)), (KL.R(4, 16, w - 4, h - 2), kolor, dict(edge=2, shade=0.1))]
+    if napis:
+        parts.append((KL.R(12, 26, w - 12, h - 14), (246, 240, 224), dict(edge=1, kind="gladki")))
+    im = KL.sklej(w, h, parts, seed)
+    if not napis:
+        return im
+    wiersze = napis.split("\n")
+    sz = min((h - 46) / len(wiersze) * 0.92, (w - 30) * 1.42 / max(len(x) for x in wiersze))
+    return KL.warstwa(im, lambda d: [KL.napis(d, (w / 2, 6 + h / 2 + (i - (len(wiersze) - 1) / 2) * sz * 1.05), x, sz, (150, 40, 36), waga=900) for i, x in enumerate(wiersze)])
+
+
+@KL.klocek
+def stempel(w=80, h=96, kolor=(120, 72, 44), seed=73):
+    """Stempel prezesa: drewniana gałka, trzonek, szeroka podstawa z czerwoną gumą (spód u dołu arkusza)."""
+    return KL.sklej(w, h, [(KL.E(w / 2, h * 0.19, w * 0.22, h * 0.17), kolor, dict(edge=1, shade=0.2)), (KL.P([(w * 0.4, h * 0.3), (w * 0.6, h * 0.3), (w * 0.66, h * 0.68), (w * 0.34, h * 0.68)]), KL.sh(kolor, 0.9), dict(edge=1)),
+                           (KL.R(3, h * 0.66, w - 3, h * 0.9), KL.sh(kolor, 0.72), dict(edge=2)), (KL.R(5, h * 0.88, w - 5, h - 2), (190, 48, 42))], seed)
+
+
+@KL.klocek
+def odbitka(tekst, w=200, h=70, kolor=(190, 44, 40), seed=75):
+    """Odcisk stempla: ramka i napis tuszem na przezroczystym arkuszu (kładzie się na papierze)."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([3, 3, w - 4, h - 4], outline=kolor + (240,), width=5)
+    KL.napis(d, (w / 2, h / 2), tekst, min(h * 0.62, (w - 26) * 1.42 / len(tekst)), kolor, waga=900)
+    return im
+
+
+GRA_KOL = {1980: ((214, 210, 196), (170, 60, 52), (196, 166, 96)), 1982: ((232, 120, 52), (90, 88, 96), (220, 214, 198))}
+
+
+@KL.klocek
+def gra(rok=1980, w=150, h=92, seed=77):
+    """Kieszonkowa gra z jednym ekranikiem (bez logo i postaci): blaszana ramka, szary ekran LCD, po guziku z każdej strony;
+    rok 1982 — zamiast lewego guzika krzyżak."""
+    k, g, m = GRA_KOL[rok]
+    parts = [(KL.M(KL.R(8, 2, w - 8, h - 2), KL.R(2, 8, w - 2, h - 8)), k, dict(edge=2, shade=0.12)), (KL.R(w * 0.23, h * 0.11, w * 0.77, h * 0.89), m, dict(edge=1)),
+             (KL.R(w * 0.28, h * 0.2, w * 0.72, h * 0.8), (166, 178, 152), dict(edge=1, kind="gladki")), (KL.E(w * 0.885, h * 0.62, w * 0.062, w * 0.062), g, dict(edge=1))]
+    if rok >= 1982:
+        parts += [(KL.M(KL.R(w * 0.035, h * 0.55, w * 0.195, h * 0.69), KL.R(w * 0.0725, h * 0.49, w * 0.1575, h * 0.75)), (44, 42, 46), dict(edge=1))]
+    else:
+        parts += [(KL.E(w * 0.115, h * 0.62, w * 0.062, w * 0.062), g, dict(edge=1))]
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):  # segmenty na ekranie: kulki żonglera i cyfry wyniku, bez postaci
+        for i in range(5):
+            x, y = w * (0.34 + 0.08 * i), h * (0.56 - 0.16 * math.sin(math.pi * (i + 0.5) / 5))
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(60, 66, 58, 230 if i == 2 else 110))
+        d.line([(w * 0.42, h * 0.7), (w * 0.58, h * 0.7)], fill=(60, 66, 58, 230), width=3)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def automacik(h=120, seed=79):
+    """Sylwetka automatu z boku (0,72 × h): daszek, ekran, pulpit — ten sam kształt co skrzynie w magazynie."""
+    w = int(h * 0.72)
+    return KL.sklej(w, h, [(KL.P([(w * 0.12, 2), (w * 0.86, 2), (w * 0.94, h * 0.2), (w * 0.7, h * 0.24), (w * 0.62, h * 0.5), (w * 0.95, h * 0.58), (w * 0.92, h * 0.66), (w * 0.78, h * 0.7), (w * 0.8, h - 2), (w * 0.08, h - 2)]), (70, 62, 70), dict(edge=2, shade=0.1))], seed)
+
+
+# ---------- karty hanafuda widziane zawsze od rewersu ----------
+
+@KL.klocek
+def karta(w=40, h=58, przod=False, kolor=(188, 48, 40), seed=67):
+    """Karta: czerwony rewers w jasną kratkę z kremową obwódką; przod — sam kremowy papier (strona bez rysunku)."""
+    im = KL.sklej(w, h, [(KL.R(1, 1, w - 1, h - 1), (244, 236, 214), dict(edge=1, kind="gladki"))] + ([] if przod else [(KL.R(5, 5, w - 5, h - 5), kolor, dict(cien=0.1))]), seed)
+    if przod:
+        return im
+
+    def rys(d):
+        for i in range(-h, w, 9):
+            d.line([(max(6, i), 6 + max(0, 6 - i)), (min(w - 7, i + h - 12), min(h - 7, 6 + (w - 7 - i)))], fill=(244, 214, 170, 120), width=1)
+            d.line([(max(6, i), h - 7 - max(0, 6 - i)), (min(w - 7, i + h - 12), max(6, h - 7 - (w - 7 - i)))], fill=(244, 214, 170, 120), width=1)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def talia(w=70, h=40, kolor=(188, 48, 40), seed=69):
+    """Pudełko talii z boku-z góry: czerwony wierzch rewersem, kremowe krawędzie kart, banderola bez napisu."""
+    return KL.sklej(w, h, [(KL.P([(2, 12), (w - 10, 12), (w - 2, 4), (10, 4)]), KL.sh(kolor, 1.12), dict(edge=1)), (KL.R(2, 12, w - 10, h - 2), kolor, dict(edge=1, shade=0.1)),
+                           (KL.P([(w - 10, 12), (w - 2, 4), (w - 2, h - 10), (w - 10, h - 2)]), (236, 226, 200), dict(edge=1)), (KL.R(w * 0.34, 12, w * 0.52, h - 2), (240, 226, 190), dict(cien=0.1))], seed)
+
+
 # ---------- składane ramię (Ultra Hand): bohater filmu od 1965 do muzeum ----------
 
 RAMIE_BARWY = {"drewno": ((206, 160, 100), (178, 130, 76), (206, 60, 46)), "plastik": ((236, 150, 48), (54, 108, 160), (206, 60, 46))}
@@ -445,7 +578,7 @@ def _szczeka(kolor=(178, 130, 76), guma=(206, 60, 46), seed=63):
     return KL.sklej(74, 40, [(KL.P([(2, 28), (24, 10), (52, 6), (60, 12), (52, 17), (28, 21), (10, 38)]), kolor, dict(edge=1, shade=0.1)), (KL.P([(50, 2), (70, 8), (72, 24), (60, 26), (48, 18)]), guma, dict(edge=1, shade=0.15))], seed)
 
 
-def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno", tint=None):
+def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno", tint=None, alpha=1.0):
     """Składane ramię z listewek na krzyż (nożyce): od uchwytów w (x, y) do punktu `cel`, chwyt 1 — szczęki otwarte,
     0 — zaciśnięte na piłce. Listewki mają stałą długość, więc im dalej sięga, tym jest niższe, a uchwyty bliżej siebie
     (naprawdę wysuwa się od ściśnięcia rączek). Zwraca {"gora","dol"}: uchwyty dla dłoni, {"czubek"}, {"kat"}."""
@@ -462,12 +595,12 @@ def ramie(st, t, nazwa, x, y, cel, p, n=12, dl=80.0, chwyt=1.0, wariant="drewno"
         for s, kol, dz in ((1, KL.sh(b, 0.94), 0.0), (-1, a, 0.0006)):
             mx, my = pkt((i + 0.5) * c, 0)
             u.put(nazwa, KL.spr(f"listewka {wariant} {s}", _listewka(int(dl), kol)), mx, my, p + dz, "rzecz", w=dl + 14, anchor=(0.5, 0.5),
-                  rot=math.degrees(kat) + s * al, shadow=(2, 4, 4, 0.3) if s < 0 else None, tint=tint)
+                  rot=math.degrees(kat) + s * al, shadow=(2, 4, 4, 0.3) if s < 0 and alpha >= 1 else None, tint=tint, alpha=alpha)
     tx, ty = pkt(n * c, 0)
     for s in (-1, 1):
         ax, ay = pkt(n * c - 2, s * min(h / 2, 13))
         u.put(nazwa, KL.spr(f"szczęka {wariant}", _szczeka(b, guma)), ax, ay, p + 0.0012, "rzecz", w=62, anchor=(6 / 74, 33 / 40), sy=1.0 if s < 0 else -1.0,
-              rot=math.degrees(kat) + s * (4 + 24 * chwyt), shadow=(2, 4, 4, 0.3), tint=tint)
+              rot=math.degrees(kat) + s * (4 + 24 * chwyt), shadow=(2, 4, 4, 0.3) if alpha >= 1 else None, tint=tint, alpha=alpha)
     return {"gora": pkt(0, -h / 2), "dol": pkt(0, h / 2), "czubek": pkt(n * c + 36, 0), "kat": math.degrees(kat)}
 
 
