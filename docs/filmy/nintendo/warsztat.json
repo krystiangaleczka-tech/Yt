@@ -11,6 +11,7 @@
     {"path": "docs/filmy/nintendo/ujecia/kontrola_rozpiski.py", "role": "Rytm, plany, miejsca, stroje, fakty i ciągłość jednym poleceniem"},
     {"path": "docs/filmy/nintendo/ujecia/buduj.py", "role": "Tworzy ROZPISKA.md i PLAN_MIEJSC.md"},
     {"path": "docs/filmy/nintendo/studio_projekt.py", "role": "Wgrywa projekt, szkice, plan i wpisy dziennika do Studio"},
+    {"path": "docs/filmy/nintendo/recenzje.py", "role": "Dziennik i robocze recenzje aktów (`studio_projekt.py recenzje`)"},
     {"path": "docs/filmy/nintendo/szkice/", "role": "Szkice A–D (archiwum; zatwierdzony D)"},
     {"path": "output/nintendo/miejsca/", "role": "Dekoracje i ujęcia: jeden plik na tło, `wspolne.py` z rekwizytami filmu"},
     {"path": "output/nintendo/zestaw_nt.py", "role": "Lalki filmu"},

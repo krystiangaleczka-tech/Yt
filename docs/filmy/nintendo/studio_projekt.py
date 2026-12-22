@@ -2,6 +2,7 @@
 
   python3 docs/filmy/nintendo/studio_projekt.py                        — projekt, źródła, fakty, import szkiców
   python3 docs/filmy/nintendo/studio_projekt.py log "co" "dlaczego" "wynik kontroli"   — wpis w dzienniku pracy
+  python3 docs/filmy/nintendo/studio_projekt.py recenzje               — wpisy dziennika i robocze recenzje aktów z recenzje.py (drugi raz niczego nie dubluje)
   python3 docs/filmy/nintendo/studio_projekt.py zatwierdz d "słowa reżysera"           — zapisuje zatwierdzenie szkicu, wydane przez reżysera
   python3 docs/filmy/nintendo/studio_projekt.py plan                   — wgrywa rozpiskę i księgę świata, układa ujęcia na osi, kontrola ciągłości
   python3 docs/filmy/nintendo/studio_projekt.py plan "słowa reżysera"  — jak wyżej i zapisuje zatwierdzenie etapów planu, wydane przez reżysera
@@ -93,8 +94,33 @@ def wgraj_plan(pid, slowa=""):
     print(f"plan wgrany: {len(sceny)} ujęć, {plan.tc(start / fps)} | kontrola ciągłości, waga 3 / 2 / 1: {t['3']} / {t['2']} / {t['1']}")
 
 
+def wgraj_recenzje(pid):
+    """Dziennik i robocze recenzje po rysunku. Wpis o tym samym tytule i recenzja, która już jest (np. reżysera), zostają bez zmian."""
+    import recenzje as r
+    plan_ = call("GET", f"/projects/{pid}")["legacy"]["production_flow"]
+    sa, maja = {w["summary"] for w in plan_.get("log", [])}, plan_.get("unitReviews", {})
+
+    def wpis(kto, rodzaj, co, szczegoly, pliki, akt=0):
+        if co not in sa:
+            call("POST", f"/projects/{pid}/flow/log", {"entry": {"who": kto, "kind": rodzaj, "unit": akt, "summary": co, "details": szczegoly, "files": pliki}})
+
+    for w in r.DZIENNIK_PRZED:
+        wpis(*w)
+    for n, (co, tla, uwagi) in r.AKTY.items():
+        wpis("Claude", "tworzenie", f"Narysowany: {co}", f"Dlaczego: zlecenie „Rysuj cały film”.\nWynik kontroli: układ, ruch, ciągłość i dziury w tle bez błędów.\n{uwagi}",
+             [f"output/nintendo/miejsca/{t}.py" for t in tla], n)
+        if f"act_{n:02d}" not in maja:
+            call("POST", f"/projects/{pid}/flow/review/act_{n:02d}", {"expected_revision": call("GET", f"/projects/{pid}")["revision"], "status": "robocza",
+                                                                     "reviewer": "Claude", "notes": f"{uwagi} {r.WYNIK}", "checks": r.PUNKTY})
+    for w in r.DZIENNIK_PO:
+        wpis(*w)
+    print("dziennik i recenzje wgrane")
+
+
 def main():
     pid = projekt()
+    if len(sys.argv) > 1 and sys.argv[1] == "recenzje":
+        return wgraj_recenzje(pid)
     if len(sys.argv) > 1 and sys.argv[1] == "plan":
         return wgraj_plan(pid, sys.argv[2] if len(sys.argv) > 2 else "")
     if len(sys.argv) > 1 and sys.argv[1] == "log":
