@@ -199,3 +199,117 @@ def s_d_tytul(st, w, t, T):
     kreski(st, t, ud, ox, oy, p + 0.007, r=190, ile=16, trwa=0.24, gr=5)
     swieci(st, 640, 250, 1300, p + 0.03, alpha=0.18, barwa=(1.0, 0.88, 0.62), sy=0.8)
     swiatlo(st, w, t, barwa=(1.02, 0.98, 0.94), dim=1.06, reflektor=(680, 330, P_TYT, 760, 0.78))
+
+
+# ---------- wariant B: hol w głąb (flash_odmowa, 1971) ----------
+DRZ2_X, DRZ2_Y, DRZ2_W, DRZ2_H = 640, 560, 236, 440  # środek progu, próg i wymiary jednego skrzydła
+
+
+@KL.klocek
+def _hol_tyl(w=2300, h=900, seed=421):
+    """Tylna ściana holu: marmurowe bloki, gzyms, wycięty portal drzwi, za nim ciemny gabinet."""
+    parts = [(KL.R(0, 0, w, h), KL.sh(MARMUR, 0.8), dict(TLO, contrast=0.9)), (KL.R(0, 150, w, 186), KL.sh(MARMUR, 1.05), GL2), (KL.R(0, 196, w, 206), KL.sh(MARMUR, 0.7), GL)]
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        for j, y in enumerate(range(206, h, 92)):
+            d.line([(0, y), (w, y)], fill=(140, 132, 124, 170), width=3)
+            for x in range((j % 2) * 90, w, 180):
+                d.line([(x, y), (x, y + 92)], fill=(140, 132, 124, 150), width=3)
+    KL.warstwa(im, rys)
+    cx = w / 2
+    KL._przyklej(im, KL.sklej(w, h, [(KL.R(cx - DRZ2_W - 46, h - DRZ2_H - 60, cx + DRZ2_W + 46, h), KL.sh(MARMUR, 1.08), GL2), (KL.P([(cx - DRZ2_W - 70, h - DRZ2_H - 56), (cx, h - DRZ2_H - 150), (cx + DRZ2_W + 70, h - DRZ2_H - 56)]), KL.sh(MARMUR, 1.0), GL2)], seed + 2), 0, 0)
+    return KL.wytnij(im, [(cx - DRZ2_W, h - DRZ2_H - 8, cx + DRZ2_W, h)])
+
+
+@KL.klocek
+def _gabinet(w=700, h=560, seed=423):
+    """Ciemny gabinet za drzwiami: regał z teczkami i zielona lampa."""
+    r = np.random.default_rng(seed)
+    parts = [(KL.R(0, 0, w, h), (58, 40, 34), TLO)]
+    for y in (110, 230, 350):
+        parts.append((KL.R(40, y, w - 40, y + 12), (96, 64, 44), GL))
+        x = 52
+        while x < w - 70:
+            b = r.uniform(16, 30)
+            parts.append((KL.R(x, y - r.uniform(56, 92), x + b, y), ((120, 52, 44), (76, 84, 74), (146, 112, 66), (84, 66, 84))[int(r.integers(0, 4))], GL))
+            x += b + 3
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def _skrzydlo_b(w=236, h=440, seed=425):
+    o = ORZECH
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), o, dict(kind="gladki", edge=2)), (KL.R(26, 30, w - 26, h * 0.46), KL.sh(o, 1.3), GL2), (KL.R(26, h * 0.54, w - 26, h - 40), KL.sh(o, 1.3), GL2), (KL.R(0, h - 20, w, h - 4), MOSIADZ, GL)], seed)
+    return KL.warstwa(im, lambda d: (d.ellipse([w - 30, h * 0.47, w - 8, h * 0.52], fill=(226, 184, 98, 255), outline=(110, 78, 34, 255), width=2),))
+
+
+@KL.klocek
+def _kolumna(w=190, h=1040, seed=427):
+    return _oscieze(420, 1200).resize((w * 420 // 262, h)).crop((int(w * 420 / 262 * 0.155), 0, int(w * 420 / 262 * 0.895), h))
+
+
+def cz_flash_odmowa():
+    aw = sl("flash_odmowa", "away")
+    return dict(trzask=aw + 0.03, laduje=aw + 0.34, but=aw + 1.52)
+
+
+def s_flash_odmowa(st, w, t, T):
+    """Dorosły Lucas idzie w głąb holu z rakietą; drzwi zatrzaskują się i odcinają jej dziób, dziób toczy się do buta."""
+    cz = cz_flash_odmowa()
+    tr, lad, but = cz["trzask"], cz["laduje"], cz["but"]
+    kadr(st, t, T, "PO", na=(640, 396), ruch_="stoi", pf=P_LALKI, seed=4, drift=0.5, mnoznik=1.10 + 0.05 * A.okno(t, 0, tr), wejscie=(-60, 0, 0.5), wstrzas=[(tr, 15)])
+    najazd(st, t, tr + 0.03, (640, 512), P_LALKI, m=1.62, dl=0.28)
+    u = uk(st, t)
+    # hol: gabinet, ściana z portalem, posadzka, kolumny malejące w głąb, pasy słońca
+    with u.obiekt("gabinet", "dekoracja", rzad="korytarz", p=0.47):
+        st.put(KL.spr("gabinet", _gabinet(), rim=0, crop=False, pad=0), 640, 590, 0.47, w=760, anchor=(0.5, 1.0), shadow=None)
+    with u.obiekt("ściana holu", "dekoracja", rzad="sciana", p=0.52):
+        st.put(KL.spr("ściana holu", _hol_tyl(), rim=0, crop=False, pad=0), 640, DRZ2_Y + 6, 0.52, w=2300, anchor=(0.5, 1.0), shadow=None)
+    with u.obiekt("posadzka", "dekoracja", rzad="podloga", p=0.60):
+        st.put(KL.spr("posadzka", _posadzka(), rim=0, crop=False, pad=0), CX, DRZ2_Y - 4, 0.60, w=2500, anchor=(0.5, 0.0), shadow=None)
+    for i in range(5):  # pasy słońca na posadzce
+        klad(st, f"pas słońca {i}", KL.plama(420, 90), 210 + 230 * i + 6 * math.sin(t * 0.7 + i), 604 + 9 * (i % 2), 0.605, w=210, rodzaj="dekoracja", anchor=(0.5, 0.5), rot=-14, cien=None, mode="add", alpha=0.5)
+    # skrzydła: uchylone, zatrzaskują się w 0,12 s
+    zam = A.tor(t, (0.0, 0.30), (tr - 0.62, 0.36), (tr - 0.13, 0.30))
+    if t > tr - 0.13:
+        zam = 0.30 + 0.70 * A.okno(t, tr - 0.13, tr) ** 1.6 - 0.05 * math.sin(math.pi * A.okno(t, tr, tr + 0.16))
+    for str_ in (-1, 1):
+        klad(st, f"skrzydło {'lewe' if str_ < 0 else 'prawe'}", _skrzydlo_b(), DRZ2_X + str_ * DRZ2_W, DRZ2_Y + 4, 0.525, w=DRZ2_W + 2, rodzaj="mebel", anchor=(0.0, 1.0), sx=-str_ * zam, cien=(str_ * -5, 6, 8, 0.45), blur=None, rzad="drzwi")
+    for i, (xx, pp, ww) in enumerate(((318, 0.62, 120), (962, 0.62, 120), (96, 0.72, 170), (1184, 0.72, 170))):
+        klad(st, f"kolumna {i}", _kolumna(), xx, 640 if pp < 0.7 else 672, pp, w=ww, rodzaj="dekoracja", cien=(9, 8, 14, 0.4), blur=None)
+    # Lucas idzie do drzwi, rakieta pod pachą wystaje przodem; po trzasku staje jak wryty
+    x = A.tor(t, (-1.2, 40), (tr - 0.16, 470))
+    v = t < tr - 0.16
+    X0 = x - 7 * A.puls(t, tr, 0.04, 0.06, 0.3)
+    mina = [(0, "radosc"), (tr - 0.05, "strach"), (tr + 0.42, "zdziwienie"), (but + 0.05, "zmeczenie")]
+    H_ = 380
+    rk = lambda szk: szk["korpus"](212, 388)  # noqa: E731
+    szk = u.lalka("Lucas", "lucas71", X0, H_, y=STOPY - 6, flip=1.0, hop=7 if v else 0, lean=2.5 * v - 6 * A.puls(t, tr, 0.05, 0.1, 0.35), przod=rk, tyl=16, mina=mina, wejscie=False, kiwa=16 * A.gladko(A.okno(t, tr + 0.5, tr + 0.85)))
+    rx, ry = szk["przod"]["dlon"]
+    ob = t >= tr
+    drga = 5 * math.sin((t - tr) * 40) * math.exp(-6 * (t - tr)) if ob else 1.6 * math.sin(t * 9)
+    klad(st, "rakieta", rakieta(not ob), rx + 10, ry - 10, P_LALKI + 0.001, w=300, anchor=(0.46, 0.5), rot=-7 + drga, z=0.02)
+    # dziób odpada przy trzasku, spada na marmur i toczy się do buta
+    if ob:
+        tipx, tipy = rx + 158, ry - 34
+        bx = szk["korpus"](222, 676)[0] + 26
+        if t < lad:
+            q = A.okno(t, tr, lad)
+            a, b, r_ = tipx + 46 * q, tipy + (648 - tipy) * q ** 2 - 40 * math.sin(math.pi * q), 210 * q
+        else:
+            q = A.okno(t, lad, but)
+            e = 1 - (1 - q) ** 1.7
+            a, b = tipx + 46 + 60 * math.sin(math.pi * min(1, q * 1.7)) * (q < 0.59) + (bx - tipx - 46) * e, 650 - 16 * abs(math.sin(q * 9)) * (1 - q) ** 2
+            r_ = 210 - 620 * e + 9 * math.sin((t - but) * 20) * math.exp(-7 * (t - but)) * (t > but)
+        cien_na(st, a, 664, 90, P_LALKI + 0.003, 0.5 * A.okno(t, lad - 0.2, lad), sy=0.16)
+        klad(st, "dziób", dziob(), a, b, P_LALKI + 0.004, w=62, anchor=(0.42, 0.5), rot=r_, z=0.05)
+        if t > tr + 0.6:
+            u.w_kadrze("dziób", "odcięty dziób w kadrze")
+    kreski(st, t, tr, 640, 470, P_LALKI + 0.006, r=130, ile=14, trwa=0.24, gr=5)
+    kurz(st, t, tr, 640, 560, 0.53, sila=1.4, ile=9, seed=4)
+    podpis(st, t, "1971", 300, 236, t0=-0.3, trwanie=2.4)
+    rampa(st)
+    for i in range(3):
+        klad(st, f"snop {i}", KL.snop(300, 620), 200 + 330 * i, 90, 0.7, w=330, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=17, cien=None, mode="add", alpha=0.16)
+    swiatlo(st, w, t, barwa=(1.04, 1.0, 0.93), dim=1.03)

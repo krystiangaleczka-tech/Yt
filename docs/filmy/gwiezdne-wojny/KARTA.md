@@ -13,8 +13,8 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2a. Szkic D — zatwierdzony (22.12.2026): „zatwierdzaj szkic D v2 i puszczaj agenta w plan pierwszych 3 minut oraz scenografię” ([KONSPEKT.md](KONSPEKT.md))
 - [x] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — zatwierdzone (22.12.2026): „Zatwierdzam plan pierwszych 3 minut i scenografię.
   Przechodź do rozpiski całego filmu, księgi świata z kontrolą ciągłości i rysowania prologu”, z pięcioma korektami (niżej)
-- [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek: **prolog (ujęcia 1–6) narysowany, czeka na ocenę reżysera**, potem akt po akcie
-- [ ] 6. Lektor i dźwięk — zdarzenia prologu rozpisane ([DZWIEK.md](DZWIEK.md)); dźwięki będą plikami z paczki (decyzja z 10.12.2026), jej źródło wybiera reżyser
+- [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek całego filmu na polecenie reżysera („Rysuj cały film”, 22.12.2026): **narysowane ujęcia 1–15 (prolog i akt 1)**, dalej akt po akcie
+- [ ] 6. Lektor i dźwięk — zdarzenia narysowanych ujęć rozpisane ([DZWIEK.md](DZWIEK.md)); dźwięki będą plikami z paczki (decyzja z 10.12.2026), jej źródło wybiera reżyser
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
 - [ ] 9. Prognoza w ciemno

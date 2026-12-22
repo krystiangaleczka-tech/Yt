@@ -473,7 +473,7 @@ class Uklad:
     def lalka(self, nazwa, key, x, h=300, rzad="lalki", y=SW.STOPY, flip=1.0, lean=0.0, sink=0.0, lift=0.0, hop=0.0, k=1.0,
               wejscie=True, przod=0.0, tyl=0.0, lokiec=("dol", "dol"), glebia=0.0, kapelusz=None, siedzi=False, nogi=None, tint=None,
               alpha=1.0, shadow=True, blur=None, mina="neutral", mowi=None, zywa=True, mrugaj=True, oczy=None, kiwa=0.0,
-              twarz_zakryta=False):
+              twarz_zakryta=False, rece=0.0):
         """Lalka na patyczku (te same liczby co scena.lalka: wejście zza rampy, chwianie, obrót), ale:
         - rig 1.37: korpus oddycha, przenosi ciężar, głowa (osobny wycinek) kiwa się, oczy same mrugają (zywa=False
           wyłącza bezruch); mina — "neutral" | "radosc" | "zdziwienie" | "zlosc" albo [(od, mina), ...] (przejście
@@ -481,6 +481,7 @@ class Uklad:
           oczy="zamkniete" — zamknięte na stałe; kiwa — dodatkowy obrót głowy (stopnie: skinienie, zwieszona głowa);
         - ręce z łokciem: przod / tyl to kąt w stopniach (0 — opuszczona, 90 — przed siebie) albo cel dłoni (x, y)
           w kadrze, albo funkcja szkieletu zwracająca cel (cel liczony z położenia korpusu w tej klatce);
+        - rece — o ile ręce leżą bliżej widza niż korpus (0.0012: blat na planie p + 0.0006 zasłania korpus, dłonie leżą na nim);
         - kapelusz osobno: None — lalka jak w zestawie; {"gdzie": "glowa"} albo {"gdzie": "dlon", "chwyt": (u, v),
           "przechyl": stopnie} — kapelusz w dłoni przedniej ręki, trzymany za punkt chwytu (u, v) arkusza korpusu 300 × 690.
         Zwraca szkielet: barki, łokcie, dłonie, `punkt(u, v)` korpusu, plan p, flip; None, gdy lalki nie ma na scenie."""
@@ -532,9 +533,9 @@ class Uklad:
                     self.wiezy.append((f"{nazwa}: dłoń ({'przednia' if name == 'przod' else 'tylna'}) sięga celu",
                                        ok and blad < 2.0, blad))
                 z = -0.05 if name == "tyl" else 0.05
-                st.put(gora, S_[0], S_[1], p, h=f.ah * sc, anchor=(f.zawias[0] / f.aw, f.zawias[1] / f.ah), rot=r1, sx=flip,
+                st.put(gora, S_[0], S_[1], p + rece, h=f.ah * sc, anchor=(f.zawias[0] / f.aw, f.zawias[1] / f.ah), rot=r1, sx=flip,
                        z=z, **kw)
-                st.put(dol_, E[0], E[1], p, h=f.ah * sc, anchor=(f.zawias[0] / f.aw, LOKIEC_V / f.ah), rot=r2, sx=flip,
+                st.put(dol_, E[0], E[1], p + rece, h=f.ah * sc, anchor=(f.zawias[0] / f.aw, LOKIEC_V / f.ah), rot=r2, sx=flip,
                        z=z + 0.001, **kw)
                 szk[name] = dict(bark=S_, lokiec=E, dlon=Hd, r1=r1, r2=r2)
             self.dlonie[nazwa] = (*szk["przod"]["dlon"], p)

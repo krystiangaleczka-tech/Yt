@@ -433,3 +433,295 @@ def _cien(d=256):
 def swieci(st, x, y, w, p, alpha=0.3, barwa=(1.0, 0.86, 0.56), sy=1.0, z=0.0, rot=0.0):
     """Poświata dodawana światłem."""
     st.put(J.glow(), x, y, p, w=w, sy=sy, anchor=(0.5, 0.5), mode="add", alpha=alpha, shadow=None, tint=barwa, z=z, rot=rot)
+
+
+# =====================================================================================================================
+# SKRÓTY MIEJSC (akty 1–7)
+# =====================================================================================================================
+GL = dict(kind="gladki", edge=1)
+GL2 = dict(kind="gladki", edge=2)
+TLO = dict(kind="gladki", contrast=0.6, rough=0, cien=0)
+
+
+def klad(st, nazwa, img, x, y, p, w=None, h=None, rodzaj="rzecz", anchor=(0.5, 1.0), cien=(5, 8, 8, 0.42), napis=None, obszar=(0.05, 0.08, 0.95, 0.92),
+         oprocz=(), rzad=None, blur=0, rim=2, **kw):
+    """Rzecz z klocka pod własną nazwą w układzie: jeden wiersz zamiast obiekt + put + napis. anchor — ułamek arkusza."""
+    u = uk(st, st.t)
+    with u.obiekt(nazwa, rodzaj, p=p, **(dict(rzad=rzad) if rzad else {})):
+        st.put(KL.spr(f"{nazwa} {id(img)}", img, rim=rim, crop=False, pad=0), x, y, p, anchor=anchor, shadow=cien, blur=blur, **(dict(w=w) if w else dict(h=h or img.size[1])), **kw)
+    if napis:
+        u.napis(nazwa, obszar, napis, oprocz)
+
+
+def tlo(st, img, x0=-510, y0=-300, p=None, w=None):
+    """Tło sceny (ściana, niebo) jednym arkuszem: lewy górny róg w (x0, y0)."""
+    p = P_SC if p is None else p
+    with uk(st, st.t).obiekt(f"tło {p:.3f} {x0}", "dekoracja", rzad="sciana", p=p):
+        st.put(KL.spr(f"tło {id(img)}", img, rim=0, crop=False, pad=0), x0, y0, p, w=w or img.size[0], anchor=(0.0, 0.0), shadow=None)
+
+
+def spada(t, t0, y0, y1, g=2600.0, odbicie=0.16):
+    """Wysokość rzeczy, która spada od t0 z y0 na y1 i raz się odbija. Zwraca (y, chwila uderzenia)."""
+    d = math.sqrt(2 * abs(y1 - y0) / g)
+    if t <= t0:
+        return y0, t0 + d
+    if t < t0 + d:
+        return y0 + (y1 - y0) * ((t - t0) / d) ** 2, t0 + d
+    q = A.okno(t, t0 + d, t0 + d + 0.28)
+    return y1 - (y1 - y0) * odbicie * math.sin(math.pi * q), t0 + d
+
+
+def lisc(t, t0, x0, y0, x1, y1, dl=0.9, seed=0):
+    """Kartka opada jak liść: (x, y, obrót, ściśnięcie w pionie)."""
+    q = A.okno(t, t0, t0 + dl)
+    e = q * q * (3 - 2 * q)
+    zan = (1 - q) * math.sin(q * 13 + seed)
+    return x0 + (x1 - x0) * e + 34 * zan, y0 + (y1 - y0) * q ** 1.6, 26 * zan, 1.0 - 0.45 * abs(math.sin(q * 11 + seed)) * (1 - q)
+
+
+def idz(t, *klucze, krok=7.0, pochyl=2.5):
+    """Marsz lalki z klatek kluczowych: x, hop, lean oraz flip w stronę ruchu (staje twarzą tam, dokąd szła)."""
+    r = A.chod(t, *klucze, krok=krok, pochyl=pochyl)
+    fl = 1.0
+    for (a, xa), (b, xb) in zip(klucze, klucze[1:]):
+        if t >= a and xa != xb:
+            fl = 1.0 if xb > xa else -1.0
+    return dict(r, flip=fl)
+
+
+P_BLAT, RECE = P_LALKI + 0.0006, 0.0012  # blat przed korpusem siedzącej lalki, a pod jej dłońmi (lalka(..., rece=RECE))
+
+
+def blisko(cel, reka="przod"):
+    """Cel dłoni przycięty do długości ręki: gest sięga w stronę rzeczy, a kończy się tam, gdzie kończy się ręka.
+    Tylko do gestów i rzeczy, które kładzie się w dłoni (rysowanych od szk[...]["dlon"]), nie do chwytania stałych rzeczy."""
+    def g(szk):
+        x, y = cel(szk) if callable(cel) else cel
+        b = szk["bark_" + reka]
+        d, L = math.hypot(x - b[0], y - b[1]), sum(szk["L"]) - 1.5
+        k = min(1.0, L / max(d, 1e-6))
+        return b[0] + (x - b[0]) * k, b[1] + (y - b[1]) * k
+    return g
+
+
+# ---------- kurtyna aktu: domyka się w 0,3 s, jedna krzywa naklejka z cyfrą, rozsuwa się w 0,35 s ----------
+P_KURT = P.rampa + 0.05
+KURT_DL, KURT_OTW = 0.3, 0.35
+
+
+def odslona(st, t, akt):
+    """Początek aktu: kurtyna już rusza w pierwszej klatce i znika w 0,35 s. Wołać na końcu ujęcia."""
+    if t < KURT_OTW:
+        _kurtyna_na_wierzch(st, 1.0 - A.okno(t, -0.04, KURT_OTW) ** 1.5, akt)
+
+
+def zaslona(st, t, T, akt):
+    """Koniec aktu: kurtyna domyka się w 0,3 s i trzyma do cięcia. akt — numer następnego aktu. Wołać na końcu ujęcia."""
+    t0 = T - 0.62
+    if t > t0:
+        _kurtyna_na_wierzch(st, A.gladko(A.okno(t, t0, t0 + KURT_DL)), akt)
+
+
+def _kurtyna_na_wierzch(st, k, akt):
+    """Kurtyna wisi przed sceną i nie jedzie z kamerą: przelicza swój kadr na kadr bieżącej kamery."""
+    if k <= 0:
+        return
+    c, u, p = st.cam, uk(st, st.t), P_KURT
+    u.kontrole = [q for q in u.kontrole if q[0] not in ("twarz", "napis", "widac", "punkt", "dotyka")]  # kurtyna zasłania scenę celowo
+    ox, oy = c.screen(0, 0, p)
+    kx = c.screen(1, 0, p)[0] - ox
+    m = 1.0 / kx
+    q = lambda x, y: ((x - ox) * m, (y - oy) * m)  # noqa: E731  punkt ekranu → punkt sceny na planie p
+    s = 700 * (1 - k)
+    im = kurtyna(1100, 1000, (142, 30, 38), 62, True, 47)
+    with u.obiekt("kurtyna", "dekoracja", p=p):
+        for str_, sx in ((1, 1.0), (-1, -1.0)):  # lewa połowa kończy się w środku; prawa to jej lustro
+            x, y = q(CX - str_ * (s - 16), 748)
+            st.put(KL.spr("kurtyna aktu", im, rim=0, crop=False, pad=0), x, y, p, w=760 * m, sy=1.15, anchor=(1.0, 1.0), sx=sx, shadow=(str_ * 12, 6, 16, 0.6), blur=0, z=2.0 - 0.01 * str_)
+    x, y = q(CX - s - 6, 330)
+    with u.obiekt("naklejka aktu", "znak", p=p):
+        st.put(KL.spr(f"naklejka aktu {akt}", naklejka(str(akt), 210, 210, seed=60 + akt, rozmiar=176), crop=False, pad=0), x, y, p, w=212 * m, anchor=(0.5, 0.5), rot=(-9, 7, -6)[akt % 3], z=2.2, shadow=(6, 9, 8, 0.5), blur=0)
+
+
+# ---------- rekwizyty, które wędrują przez film ----------
+
+@KL.klocek
+def kapelusz(stempel_=False, w=250, seed=71, kol=(150, 116, 78)):
+    """Filcowy kapelusz Lucasa; od alei wytwórni ma na główce odcisk REJECTED. Dno arkusza = rondo."""
+    h = int(w * 0.52)
+    im = KL.sklej(w, h, [(KL.P([(w * 0.2, h * 0.78), (w * 0.24, h * 0.2), (w * 0.36, h * 0.05), (w * 0.5, h * 0.13), (w * 0.64, h * 0.04), (w * 0.77, h * 0.2), (w * 0.8, h * 0.78)]), kol, dict(edge=2, shade=0.14)),
+                         (KL.P([(w * 0.2, h * 0.62), (w * 0.8, h * 0.62), (w * 0.81, h * 0.8), (w * 0.19, h * 0.8)]), (74, 46, 38), GL),
+                         (KL.P([(3, h * 0.82), (w * 0.2, h * 0.74), (w * 0.8, h * 0.74), (w - 3, h * 0.8), (w * 0.86, h * 0.95), (w * 0.14, h * 0.97)]), KL.sh(kol, 0.9), dict(edge=2, rough=1.6))], seed)
+    if stempel_:
+        o = odcisk(w=int(w * 0.56), seed=7, tlo=True).rotate(6, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(o, (int(w * 0.5 - o.size[0] / 2), int(h * 0.36 - o.size[1] / 2)))
+    return im
+
+
+def kapelusz_na(st, t, szk, stempel_=False, nazwa="kapelusz", dy=0.0, w=None):
+    """Kapelusz na głowie lalki: jedzie z głową, napis nigdy nie jest w lustrze."""
+    if szk is None:
+        return
+    gl = szk["glowa"]
+    x, y = szk["punkt_g"](152, 92)
+    rot = getattr(gl, "rot", szk["rot"])
+    klad(st, nazwa, kapelusz(stempel_), x, y - dy, szk["p"] + 0.0005, w=w or 176 * szk["sc"], rot=rot - 3 * (1 if szk["flip"] > 0 else -1), z=0.06, cien=(2, 4, 4, 0.4))
+
+
+@KL.klocek
+def rakieta(cala=True, w=420, seed=73):
+    """Papierowa rakieta z sobotniego serialu: srebrny kadłub, czerwone płetwy, okienka; bez dzioba po zatrzaśnięciu drzwi."""
+    h = int(w * 0.36)
+    s, c, z_ = (196, 202, 206), (196, 58, 48), (232, 176, 66)
+    kad = KL.P([(w * 0.12, h * 0.34), (w * 0.3, h * 0.24), (w * 0.62, h * 0.24), (w * 0.72, h * 0.3), (w * 0.72, h * 0.7), (w * 0.62, h * 0.76), (w * 0.3, h * 0.76), (w * 0.12, h * 0.66)])
+    parts = [(KL.P([(w * 0.1, h * 0.36), (w * 0.02, h * 0.02), (w * 0.12, h * 0.03), (w * 0.32, h * 0.3)]), c, GL2), (KL.P([(w * 0.1, h * 0.64), (w * 0.02, h * 0.98), (w * 0.12, h * 0.97), (w * 0.32, h * 0.7)]), KL.sh(c, 0.85), GL2),
+             (KL.P([(w * 0.06, h * 0.38), (w * 0.14, h * 0.34), (w * 0.14, h * 0.66), (w * 0.06, h * 0.62)]), (92, 82, 80), GL), (kad, s, dict(kind="gladki", edge=2, shade=0.25)),
+             (KL.R(w * 0.36, h * 0.24, w * 0.4, h * 0.76), z_, GL)]
+    if cala:
+        parts.append((KL.P([(w * 0.71, h * 0.29), (w * 0.86, h * 0.36), (w * 0.985, h * 0.5), (w * 0.86, h * 0.64), (w * 0.71, h * 0.71)]), c, GL2))
+    else:
+        parts.append((KL.P([(w * 0.705, h * 0.3), (w * 0.73, h * 0.4), (w * 0.712, h * 0.5), (w * 0.735, h * 0.6), (w * 0.705, h * 0.7)]), (120, 104, 92), dict(kind="gladki", rough=2.2)))
+    for i in range(3):
+        x = w * (0.46 + 0.085 * i)
+        parts += [(KL.E(x, h * 0.45, w * 0.032, w * 0.032), z_, GL), (KL.E(x, h * 0.45, w * 0.021, w * 0.021), (60, 100, 120), dict(kind="gladki"))]
+    im = KL.sklej(w, h, parts, seed)
+    return KL.warstwa(im, lambda d: [d.line([(w * x, h * 0.27), (w * x, h * 0.73)], fill=(120, 124, 130, 150), width=2) for x in (0.22, 0.32, 0.43)])
+
+
+@KL.klocek
+def dziob(w=130, seed=74):
+    """Odcięty dziób rakiety."""
+    h = int(w * 1.1)
+    return KL.sklej(w, h, [(KL.P([(4, h * 0.14), (w * 0.5, h * 0.22), (w - 4, h * 0.5), (w * 0.5, h * 0.78), (4, h * 0.86), (12, h * 0.6), (3, h * 0.45)]), (196, 58, 48), dict(kind="gladki", edge=2, shade=0.2))], seed)
+
+
+@KL.klocek
+def banknot(w=150, seed=75, tyl=False):
+    """Jeden mały banknot bez portretu i nominału: zielony papier, ramka, owal."""
+    h = int(w * 0.46)
+    im = KL.sklej(w, h, [(KL.P([(2, 4), (w - 3, 2), (w - 2, h - 4), (4, h - 2)]), (156, 184, 142), dict(kind="gladki", edge=2))], seed)
+
+    def rys(d):
+        z_ = (58, 98, 68)
+        d.rectangle([8, 8, w - 9, h - 9], outline=z_ + (220,), width=2)
+        if tyl:
+            d.line([(20, h / 2), (w - 20, h / 2)], fill=z_ + (150,), width=2)
+            d.line([(30, h / 2 - 12), (w - 30, h / 2 - 12)], fill=z_ + (110,), width=2)
+        else:
+            d.ellipse([w / 2 - 17, h / 2 - 19, w / 2 + 17, h / 2 + 19], outline=z_ + (230,), width=3, fill=(188, 208, 170, 255))
+        for x in (20, w - 21):
+            d.ellipse([x - 7, h / 2 - 7, x + 7, h / 2 + 7], outline=z_ + (210,), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def kartka_praw(w=300, seed=76):
+    """Cieniutka kartka SEQUEL RIGHTS."""
+    h = int(w * 0.46)
+    im = KL.sklej(w, h, [(KL.P([(3, 5), (w * 0.5, 2), (w - 4, 4), (w - 2, h - 5), (w * 0.6, h - 2), (4, h - 4)]), (248, 242, 222), dict(kind="gladki", edge=1, contrast=0.6))], seed)
+    lit = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lit)
+    pisz(d, (w / 2, h * 0.36), "SEQUEL", w * 0.18, (40, 34, 40))
+    pisz(d, (w / 2, h * 0.70), "RIGHTS", w * 0.18, (40, 34, 40))
+    im.alpha_composite(tusz(lit, 0.2, seed))
+    return im
+
+
+@KL.klocek
+def mol(skrzydla=1.0, walizka=False, w=90, seed=77):
+    """Mól z teczki: dwa beżowe skrzydła, tułów, czułki; w akcie 7 ma już walizkę."""
+    h = int(w * 0.8)
+    s = max(0.2, skrzydla)
+    parts = [(KL.P([(w * 0.5, h * 0.3), (w * (0.5 - 0.44 * s), h * 0.12), (w * (0.5 - 0.48 * s), h * 0.52), (w * 0.48, h * 0.66)]), (206, 186, 148), dict(edge=1)),
+             (KL.P([(w * 0.5, h * 0.3), (w * (0.5 + 0.44 * s), h * 0.12), (w * (0.5 + 0.48 * s), h * 0.52), (w * 0.52, h * 0.66)]), (190, 168, 130), dict(edge=1)),
+             (KL.E(w * 0.5, h * 0.48, w * 0.06, h * 0.24), (112, 88, 66), GL)]
+    if walizka:
+        parts += [(KL.R(w * 0.36, h * 0.76, w * 0.64, h * 0.97), (134, 74, 44), GL)]
+    im = KL.sklej(w, h, parts, seed)
+
+    def rys(d):
+        d.arc([w * 0.36, h * 0.02, w * 0.5, h * 0.3], 270, 20, fill=(90, 68, 50, 255), width=2)
+        d.arc([w * 0.5, h * 0.02, w * 0.64, h * 0.3], 160, 270, fill=(90, 68, 50, 255), width=2)
+        for a in (-1, 1):
+            d.ellipse([w * (0.5 + a * 0.27 * s) - 5, h * 0.36 - 5, w * (0.5 + a * 0.27 * s) + 5, h * 0.36 + 5], fill=(120, 92, 64, 200))
+        if walizka:
+            d.arc([w * 0.44, h * 0.68, w * 0.56, h * 0.82], 180, 360, fill=(84, 46, 28, 255), width=3)
+    return KL.warstwa(im, rys)
+
+
+def mol_leci(st, t, t0, x0, y0, p, dx=160, dy=-190, dl=1.2, walizka=False, w=70, nazwa="mól"):
+    """Mól wylatuje falą i trzepocze (nitki nie ma: skrzydła go niosą)."""
+    if not t0 <= t:
+        return
+    q = A.okno(t, t0, t0 + dl)
+    klad(st, nazwa, mol((0.35, 0.7, 1.0, 0.7)[int(t * 16) % 4], walizka), x0 + dx * q + 16 * math.sin(q * 9), y0 + dy * A.gladko(q) + 12 * math.sin(t * 15), p, w=w, anchor=(0.5, 0.5), rot=8 * math.sin(t * 9), cien=(3, 5, 4, 0.3))
+
+
+@KL.klocek
+def parasol(w=300, seed=78, kol=(196, 60, 52), kol2=(240, 226, 196)):
+    """Otwarty parasol na długim drążku, kliny na przemian; dno arkusza = koniec rączki."""
+    h = int(w * 1.05)
+    parts = [(KL.R(w / 2 - 3, h * 0.05, w / 2 + 3, h - 14), (96, 66, 44), GL), (KL.L([(w / 2, h - 16), (w / 2 + 4, h - 5), (w / 2 + 15, h - 8)], 7), (96, 66, 44), GL)]
+    for i in range(6):
+        x0, x1 = w * (0.02 + i * 0.16), w * (0.02 + (i + 1) * 0.16)
+        parts.append((KL.P([(w / 2, 4), (x0, h * 0.34), ((x0 + x1) / 2, h * 0.31), (x1, h * 0.34)]), kol if i % 2 == 0 else kol2, GL2))
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def maszynopis(w=230, h=290, tytul="", stron=5, seed=79, kol=(244, 238, 222)):
+    """Plik maszynopisu od przodu: kilka kartek z linijkami pisma (bez czytelnej treści), opcjonalny tytuł."""
+    parts = [(KL.P([(6 + i * 2, 4 + i), (w - 12 + i * 2, 3 + i), (w - 10 + i * 2, h - 12 + i), (8 + i * 2, h - 10 + i)]), KL.sh(kol, 0.86 + 0.03 * i), dict(kind="gladki", edge=1, contrast=0.5)) for i in range(stron)]
+    im = KL.sklej(w, h, parts, seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        y = h * (0.42 if tytul else 0.12)
+        while y < h - 34:
+            x = w * 0.14 + (24 if r.random() < 0.2 else 0)
+            while x < w * 0.84:
+                q = r.uniform(12, 36)
+                d.rectangle([x, y, min(x + q, w * 0.88), y + 4], fill=(70, 64, 70, 170))
+                x += q + 7
+            y += 13
+    KL.warstwa(im, rys)
+    if tytul:
+        lit = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sz = w * 0.16
+        while czcionka(sz).getlength(tytul) > w * 0.78:
+            sz -= 1
+        pisz(ImageDraw.Draw(lit), (w / 2, h * 0.22), tytul, sz)
+        im.alpha_composite(tusz(lit, 0.2, seed))
+    return im
+
+
+@KL.klocek
+def tabliczka(txt, w=300, h=90, kol=(246, 238, 216), tekst=(44, 34, 36), sz=None, seed=80, waga=800, maszyna=False, ramka=None):
+    """Kartonik z napisem (kalendarz, karton, tabliczka na drzwiach)."""
+    im = KL.sklej(w, h, [(KL.P([(3, 4), (w - 4, 2), (w - 2, h - 5), (4, h - 2)]), kol, dict(kind="gladki", edge=2, contrast=0.7))], seed)
+    lit = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lit)
+    s = sz or h * 0.6
+    dl = (lambda q: czcionka(q).getlength(txt)) if maszyna else (lambda q: KL.font(q, waga).getlength(txt))
+    while dl(s) > w * 0.86:
+        s -= 1
+    if ramka:
+        d.rounded_rectangle([9, 9, w - 10, h - 10], radius=6, outline=tuple(ramka) + (235,), width=3)
+    (pisz(d, (w / 2, h * 0.53), txt, s, tekst) if maszyna else KL.napis(d, (w / 2, h / 2), txt, s, tekst, waga=waga))
+    im.alpha_composite(lit)
+    return im
+
+
+@KL.klocek
+def drazek(w=2200, seed=81):
+    return KL.sklej(w, 20, [(KL.R(0, 4, w, 16), (110, 76, 48), GL)], seed)
+
+
+@KL.klocek
+def krzeslo_giete(h=300, kol=(110, 66, 40), siedz=(150, 52, 50), seed=82):
+    """Krzesło z giętego drewna od boku-przodu (oparcie z lewej): do stolików i pokojów."""
+    w = int(h * 0.62)
+    g = h * 0.045
+    return KL.sklej(w, h, [(KL.L([(w * 0.2, h), (w * 0.17, h * 0.5), (w * 0.12, h * 0.08)], g), kol, GL), (KL.L([(w * 0.12, h * 0.06), (w * 0.4, h * 0.02), (w * 0.5, h * 0.2), (w * 0.44, h * 0.52)], g), KL.sh(kol, 0.85), GL),
+                           (KL.L([(w * 0.82, h), (w * 0.78, h * 0.54)], g), kol, GL), (KL.L([(w * 0.56, h * 0.96), (w * 0.54, h * 0.56)], g * 0.8), KL.sh(kol, 0.7), GL),
+                           (KL.P([(w * 0.12, h * 0.5), (w * 0.9, h * 0.5), (w * 0.94, h * 0.57), (w * 0.1, h * 0.57)]), siedz, GL2)], seed)

@@ -1,0 +1,243 @@
+"""Pokój do pisania Lucasa (`pokoj`): okno z gołym drzewem, kartki przypięte do ściany, biurko z drzwi na kozłach, kulki papieru.
+
+Warianty w jednym pliku: A — krzesło agenta z przodu, zima 1973 (`d_agent`), B — samo biurko i kulki po kolana, szary zmierzch
+(`szkice_krew`), C — to samo okno w nocy, deszcz i jedna lampa, 1978 (`lucas_sam`, akt 4).
+"""
+from wspolne import *  # noqa: F401,F403
+from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
+
+POPIEL, LINIE, DZINS, PLASTER = (141, 144, 150), (236, 230, 201), (93, 118, 145), (224, 169, 130)
+OKNO = (486, 118, 724, 398)
+
+
+@KL.klocek
+def _sciana_p(w=2300, h=1000, seed=701, noc=False):
+    """Szara ściana z boazerią i cokołem, wycięte okno, przypięte kartki w linie. x = 0 arkusza to x = −510 sceny."""
+    k = (62, 74, 98) if noc else (166, 168, 170)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), k, TLO), (KL.R(0, 760, w, h), KL.sh(k, 0.8), dict(TLO, edge=1)), (KL.R(-4, 748, w + 4, 768), KL.sh(k, 1.16), GL2), (KL.R(-4, 872, w + 4, 902), KL.sh(k, 0.62), GL2)], seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for x, y, a, b in ((590, 470, 92, 118), (706, 430, 86, 108), (820, 500, 96, 120), (640, 610, 90, 112), (762, 640, 84, 96), (1290, 440, 96, 122), (1410, 480, 88, 108), (1330, 590, 92, 112), (1520, 430, 90, 116), (1640, 520, 92, 112), (440, 520, 88, 104), (1762, 440, 90, 112)):
+            q = LINIE if not noc else KL.sh(LINIE, 0.62)
+            d.rectangle([x + 3, y + 4, x + a + 3, y + b + 4], fill=(40, 40, 46, 90))
+            d.rectangle([x, y, x + a, y + b], fill=q + (255,), outline=KL.sh(q, 0.8) + (255,))
+            for yy in range(y + 20, y + b - 8, 11):
+                d.line([(x + 9, yy), (x + a - 9 - r.integers(0, 40), yy)], fill=(74, 84, 116, 170), width=2)
+            d.ellipse([x + a / 2 - 4, y + 3, x + a / 2 + 4, y + 11], fill=(190, 70, 54, 255))
+    KL.warstwa(im, rys)
+    x0, y0, x1, y1 = OKNO
+    KL._przyklej(im, KL.sklej(w, h, [(KL.R(x0 + 510 - 18, y0 + 300 - 18, x1 + 510 + 18, y1 + 300 + 22), KL.sh((214, 210, 200), 0.5 if noc else 1.0), GL2)], seed + 3), 0, 0)
+    return KL.wytnij(im, [(x0 + 510, y0 + 300, x1 + 510, y1 + 300)])
+
+
+@KL.klocek
+def _za_oknem(pora="zima", w=300, h=320, seed=703):
+    kol = {"zima": (206, 210, 214), "zmierzch": (132, 140, 158), "noc": (30, 42, 62)}[pora]
+    pien = {"zima": (92, 84, 82), "zmierzch": (58, 56, 64), "noc": (18, 24, 36)}[pora]
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), kol, dict(TLO, shade=0.12)), (KL.P([(0, 262), (90, 240), (190, 252), (w, 236), (w, h), (0, h)]), KL.sh(kol, 0.86), GL)], seed)
+
+    def galaz(d, x, y, a, L, wd):
+        if L < 9:
+            return
+        x1, y1 = x + L * math.cos(a), y + L * math.sin(a)
+        d.line([(x, y), (x1, y1)], fill=pien + (255,), width=max(1, int(wd)))
+        galaz(d, x1, y1, a - 0.45, L * 0.72, wd * 0.66)
+        galaz(d, x1, y1, a + 0.38, L * 0.68, wd * 0.62)
+    return KL.warstwa(im, lambda d: galaz(d, 176, 300, -1.62, 74, 13))
+
+
+@KL.klocek
+def _szprosy(w=250, h=292, seed=705, noc=False):
+    k = KL.sh((224, 220, 208), 0.5 if noc else 1.0)
+    return KL.sklej(w, h, [(KL.R(w / 2 - 5, 0, w / 2 + 5, h), k, GL), (KL.R(0, h * 0.34, w, h * 0.34 + 9), k, GL), (KL.R(0, h * 0.68, w, h * 0.68 + 9), k, GL)], seed)
+
+
+@KL.klocek
+def _biurko_k(w=640, h=250, seed=707):
+    """Biurko z drzwi położonych na dwóch kozłach: widać klamkę i płyciny na krawędzi blatu."""
+    d = (150, 116, 84)
+    parts = []
+    for x in (110, w - 110):
+        parts += [(KL.L([(x - 6, 40), (x - 54, h)], 13), KL.sh(d, 0.62), GL), (KL.L([(x + 6, 40), (x + 54, h)], 13), KL.sh(d, 0.7), GL), (KL.R(x - 40, 148, x + 40, 160), KL.sh(d, 0.6), GL)]
+    parts += [(KL.P([(26, 4), (w - 26, 4), (w - 3, 42), (3, 42)]), KL.sh(d, 1.12), GL2), (KL.R(3, 40, w - 3, 60), KL.sh(d, 0.86), GL2), (KL.E(w * 0.86, 24, 11, 6), (206, 168, 92), GL)]
+    return KL.sklej(w, h, parts, seed)
+
+
+@KL.klocek
+def kulka(w=58, seed=711, kol=(238, 232, 210)):
+    """Kulka zmiętego papieru z kreskami atramentu."""
+    r = np.random.default_rng(seed)
+    pk = [(w / 2 + (w / 2 - 3) * r.uniform(0.84, 1.0) * math.cos(a), w / 2 + (w / 2 - 3) * r.uniform(0.84, 1.0) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+    im = KL.sklej(w, w, [(KL.P(pk), kol, dict(kind="gladki", edge=1, shade=0.22))], seed)
+    c = r.uniform(w * 0.3, w * 0.7, (3, 2))
+
+    def rys(d):
+        for q in c:
+            for i in range(3):
+                x, y = pk[int(r.integers(0, 12))]
+                d.line([(q[0], q[1]), ((x + q[0]) / 2, (y + q[1]) / 2)], fill=(150, 142, 124, 200), width=2)
+        for i in range(3):
+            y = w * (0.32 + 0.16 * i)
+            d.line([(w * 0.24, y), (w * (0.5 + 0.1 * i), y + 3)], fill=(74, 84, 116, 150), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def reczna(w=150, h=196, seed=713, tyl=False, kol=(246, 240, 216)):
+    """Odręczna kartka: pętle i zawijasy, strzałki, skreślenia — nic do przeczytania; tyl — kreski prześwitują od spodu."""
+    im = KL.sklej(w, h, [(KL.P([(3, 4), (w - 5, 2), (w - 2, h - 6), (5, h - 3)]), kol if not tyl else KL.sh(kol, 0.95), dict(kind="gladki", edge=1, contrast=0.6))], seed)
+    r = np.random.default_rng(seed)
+    a = 215 if not tyl else 62
+    ink = (46, 58, 100, a)
+
+    def rys(d):
+        for y in range(24, h - 8, 15):
+            d.line([(8, y), (w - 8, y)], fill=(140, 170, 196, 90 if not tyl else 40), width=1)
+        y = 22
+        n = 0
+        while y < h - 18:
+            x = 14 + (n % 3) * 5
+            kon = w - 14 - r.integers(0, 44)
+            pk = []
+            f, amp = r.uniform(0.5, 0.95), r.uniform(4.5, 8.0)
+            while x < kon:
+                pk.append((x + 5 * math.sin(x * f), y + amp * math.cos(x * f * 1.1) - 0.04 * x))
+                x += 1.6
+            if len(pk) > 2:
+                d.line(pk, fill=ink, width=2)
+            if n in (2, 6):
+                d.line([(16, y + 2), (kon - 6, y - 4)], fill=(190, 56, 48, a), width=3)
+            y += 19
+            n += 1
+        d.arc([w * 0.55, h * 0.36, w * 0.94, h * 0.62], 200, 520, fill=(190, 56, 48, a), width=3)
+        d.line([(w * 0.6, h * 0.62), (w * 0.3, h * 0.78), (w * 0.4, h * 0.79)], fill=(190, 56, 48, a), width=3)
+    KL.warstwa(im, rys)
+    return im if not tyl else im.transpose(Image.FLIP_LEFT_RIGHT)
+
+
+@KL.klocek
+def lupa(w=74, seed=717):
+    h = int(w * 1.75)
+    im = KL.sklej(w, h, [(KL.R(w * 0.42, w * 0.9, w * 0.58, h - 4), (92, 58, 40), GL2), (KL.E(w / 2, w / 2, w * 0.47, w * 0.47), (186, 146, 70), GL2)], seed)
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).ellipse([w * 0.13, w * 0.13, w * 0.87, w * 0.87], fill=255)
+    a = np.asarray(im).copy()
+    q = np.asarray(m) > 128
+    a[q] = (214, 232, 236, 120)
+    im = Image.fromarray(a, "RGBA")
+    return KL.warstwa(im, lambda d: d.arc([w * 0.22, w * 0.22, w * 0.78, w * 0.78], 200, 265, fill=(255, 255, 255, 220), width=4))
+
+
+@KL.klocek
+def _krzeslo_a(h=300, seed=719):
+    return krzeslo_giete(h, (96, 62, 44), (84, 104, 88), seed)
+
+
+def scena_p(st, t, pora="zima", biurko=(1010, 0.70, 560), kulki=14):
+    u = uk(st, t)
+    noc = pora == "noc"
+    x0, y0, x1, y1 = OKNO
+    with u.obiekt("widok za oknem", "dekoracja", rzad="korytarz", p=0.47):
+        st.put(KL.spr("za oknem " + pora, _za_oknem(pora), rim=0, crop=False, pad=0), (x0 + x1) / 2, (y0 + y1) / 2, 0.47, w=320, anchor=(0.5, 0.5), shadow=None)
+    tlo(st, _sciana_p(noc=noc))
+    klad(st, "szprosy", _szprosy(noc=noc), (x0 + x1) / 2, (y0 + y1) / 2, P_SC + 0.002, w=x1 - x0 + 8, rodzaj="dekoracja", anchor=(0.5, 0.5), blur=None)
+    podloga(st, KL.podloga(2300, 200, "deski", (120, 96, 78) if not noc else (72, 60, 62)), y=POD_Y)
+    if biurko:
+        bx, bp, bw = biurko
+        klad(st, "biurko z drzwi", _biurko_k(), bx, 664, bp, w=bw, rodzaj="mebel", rzad="przy_scianie", blur=None)
+        r = np.random.default_rng(5)
+        for i in range(kulki):
+            klad(st, f"kulka tła {i}", kulka(58, 711 + i % 5), bx - bw * 0.42 + bw * 0.84 * r.random(), 664 - bw * 250 / 640 + 26 - 26 * (i % 3) * (r.random() > 0.3), bp + 0.001 + 0.0001 * i, w=34 + 12 * r.random(), rodzaj="dekoracja", blur=None, cien=(2, 3, 3, 0.35))
+        for i in range(8):
+            klad(st, f"kulka podłogi {i}", kulka(58, 711 + i % 5), 760 + 560 * r.random(), 660 + 14 * r.random(), 0.72 + 0.01 * i, w=36 + 14 * r.random(), rodzaj="dekoracja", blur=None, cien=(3, 4, 4, 0.4))
+
+
+def cz_d_agent():
+    ha, ag = sl("d_agent", "handwritten"), sl("d_agent", "agent")
+    return dict(laduja=0.30, bok=ha, do_gory=ha + 1.0, lupa=ag - 0.55, tyl=ag + 0.02, oddaje=ag + 0.72)
+
+
+def s_d_agent(st, w, t, T):
+    """Agent czyta odręczne kartki normalnie, bokiem, do góry nogami, wreszcie od tyłu przez lupę i oddaje je dwoma palcami."""
+    cz = cz_d_agent()
+    lad, bok, dog, lu, ty, od = cz["laduja"], cz["bok"], cz["do_gory"], cz["lupa"], cz["tyl"], cz["oddaje"]
+    kadr(st, t, T, "PO", na=(560 + 74 * A.gladko(A.okno(t, 0.2, od)), 424), ruch_="stoi", pf=P_LALKI, seed=11, drift=0.5, mnoznik=1.36 + 0.06 * A.okno(t, 0, od), wejscie=(-90, 0, 0.45))
+    scena_p(st, t)
+    u = uk(st, t)
+    AX, H_, SIEDZ = 404, 386, 590
+    ys = y_siedzi("agent", H_, SIEDZ)
+    klad(st, "krzesło agenta", _krzeslo_a(), AX - 26, 712, P_LALKI - 0.004, h=300, rodzaj="mebel", rzad="lalki")
+    # kartka w dłoniach: środek, obrót, strona
+    kx, ky = 566, 452
+    obr = 90 * A.gladko(A.okno(t, bok - 0.04, bok + 0.26)) + 90 * A.gladko(A.okno(t, dog, dog + 0.3)) + 2.5 * math.sin(t * 5)
+    odw = A.okno(t, ty - 0.16, ty + 0.16)  # przewraca kartkę na drugą stronę
+    sx = abs(math.cos(math.pi * odw))
+    q = A.gladko(A.okno(t, od, od + 0.42))
+    prz = A.gladko(A.okno(t, od + 0.5, od + 0.9))  # u Lucasa
+    LX = 838
+    if t < lad:  # wlatują z lewej
+        e = A.okno(t, -0.16, lad)
+        kx, ky = 236 + (kx - 236) * e, 210 + (ky - 210) * e - 200 * math.sin(math.pi * e)
+        obr = -46 * (1 - e)
+    else:
+        kx, ky = kx + 48 * q + 104 * prz, ky - 14 * math.sin(math.pi * q) + 34 * q + 6 * prz + 5 * math.exp(-8 * (t - lad)) * math.sin((t - lad) * 30)
+        obr = obr - 180 * q
+    # agent
+    trzyma = t >= lad - 0.05
+    lup = A.ruch(A.okno(t, lu, lu + 0.42), 0.05, 0.04) * (1 - A.gladko(A.okno(t, od - 0.05, od + 0.25)))
+
+    def lewa(szk):  # dolny lewy róg kartki
+        return kx - 60 * max(0.25, sx) * (1 - q) - 62 * q, ky + 38 - 74 * q
+
+    def prawa(szk):
+        a = (kx + 6, ky + 84 * (1 - 0.35 * abs(math.sin(math.radians(obr)))))
+        kie = szk["korpus"](176, 330)
+        cel = (kx + 4, ky + 60)
+        if lup > 0 or t > lu:
+            z1 = A.gladko(A.okno(t, lu - 0.3, lu))
+            b = (a[0] + (kie[0] - a[0]) * z1, a[1] + (kie[1] - a[1]) * z1)
+            return b[0] + (cel[0] - b[0]) * lup, b[1] + (cel[1] - b[1]) * lup
+        if t > lu - 0.3:
+            z1 = A.gladko(A.okno(t, lu - 0.3, lu))
+            return a[0] + (kie[0] - a[0]) * z1, a[1] + (kie[1] - a[1]) * z1
+        return a
+    mina = [(0, "neutral"), (bok + 0.05, "zdziwienie"), (dog + 0.1, "zlosc"), (ty + 0.1, "zdziwienie"), (od + 0.1, "zmeczenie")]
+    przech = 13 * A.gladko(A.okno(t, bok, bok + 0.3)) * (1 - A.okno(t, dog - 0.1, dog + 0.1)) - 15 * A.gladko(A.okno(t, dog, dog + 0.3)) * (1 - A.okno(t, lu, lu + 0.3))
+    puszcza = A.gladko(A.okno(t, od + 0.72, od + 1.05))
+
+    def przod(szk):
+        return lewa(szk) if trzyma else (470 + 40 * A.okno(t, 0, lad), 474)
+    if puszcza > 0:  # dłoń agenta nie jedzie za kartką do Lucasa
+        gx, gy = 566 + 48 - 62, 452 + 34 + 38 - 74
+
+        def przod(szk):
+            r = A.dlon_z_kata(szk, 40)
+            return gx + (r[0] - gx) * puszcza, gy + (r[1] - gy) * puszcza
+    elif prz > 0:
+        def przod(szk):
+            return 566 + 48 - 62 + 14 * prz, 450
+    szk = u.lalka("agent", "agent", AX, H_, y=ys, flip=1.0, siedzi=True, nogi=STOPY, lean=3 + 5 * lup - 4 * q, przod=blisko(przod), tyl=blisko(prawa, "tyl") if trzyma else (470, 500), lokiec=("dol", "dol"), mina=mina, wejscie=False, kiwa=przech + 9 * lup)
+    # druga kartka leży na kolanach
+    e = A.okno(t, -0.1, lad + 0.12)
+    k2 = A.tor(t, (-0.1, (300, 96)), (0.14, (536, 196)), (lad + 0.12, (AX + 40, 582)))
+    klad(st, "druga kartka", reczna(seed=714), k2[0], k2[1], P_LALKI + 0.0006, w=112, anchor=(0.5, 0.5), rot=40 - 24 * e, sy=0.62 if e >= 1 else 1.0, z=0.06)
+    klad(st, "kartka", reczna(tyl=odw > 0.5), kx, ky, P_LALKI + (0.0008 if prz < 0.5 else 0.0010), w=152, anchor=(0.5, 0.5), rot=obr, sx=max(0.05, sx), z=0.04, cien=(6, 9, 9, 0.42))
+    if lup > 0.02 or (t > lu and t < od + 0.2):
+        hx, hy = szk["tyl"]["dlon"]
+        klad(st, "lupa", lupa(), hx, hy + 8, P_LALKI + 0.0014, h=104, anchor=(0.5, 0.86), rot=14 - 30 * lup, z=0.1, alpha=1.0)
+    # Lucas czeka po prawej: przestępuje z nogi na nogę, wyciąga rękę, bierze kartkę
+    bierze = A.ruch(A.okno(t, od + 0.05, od + 0.5), 0.06, 0.04)
+
+    def l_przod(szk):
+        a = A.dlon_z_kata(szk, 22 + 6 * math.sin(t * 6))
+        c = (kx + 66, ky + 30)
+        return a[0] + (c[0] - a[0]) * bierze, a[1] + (c[1] - a[1]) * bierze
+    u.lalka("Lucas", "lucas71", LX + 5 * math.sin(t * 2.4) - 34 * bierze, 390, y=STOPY, flip=-1.0, przod=blisko(l_przod), tyl=A.siega(lambda s: s["punkt"](168, 196), t, bok + 0.1, bok + 0.5, dog + 0.9, dog + 1.2, kat0=14, reka="tyl"),
+            mina=[(0, "radosc"), (bok + 0.2, "zdziwienie"), (dog + 0.25, "strach"), (od + 0.7, "zmeczenie")], wejscie=False, kiwa=5 * math.sin(t * 3))
+    podpis(st, t, "HIS AGENT, 1973", 404, 236, t0=0.2, trwanie=2.0)
+    for x0_ in (bok, dog, ty):
+        kreski(st, t, x0_ + 0.05, kx, ky, P_LALKI + 0.004, r=112, ile=9, trwa=0.18)
+    rampa(st)
+    klad(st, "światło z okna", KL.snop(300, 620), 610, 130, 0.72, w=520, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=-10, cien=None, mode="add", alpha=0.20)
+    swiatlo(st, w, t, barwa=(0.98, 1.0, 1.04), dim=1.06)

@@ -230,8 +230,13 @@ for _k in KOLEJNOSC:
                          O.ODDECHY[_k][1] if _k in O.ODDECHY else _u["zd"][-1][1].rstrip("."))
 
 PRZEMIANY = {}            # klucz → [(wycinek przed, wycinek po)] — dopisywane razem z rysunkiem ujęć
-WEJSCIA_W_UJECIU = {}     # klucz → postacie, które wchodzą w trakcie ujęcia
-WEJSCIA_NA_CIECIU = {}    # klucz → postacie obecne od cięcia mimo „ciągu”
+WEJSCIA_W_UJECIU = {      # klucz → postacie, które wchodzą albo wychodzą w trakcie ujęcia i jak
+    "forteca": ("pierwszy chłop", "drugi chłop"),        # zjeżdżają ze zbocza za wysoką trawę
+    "studia_nie": ("urzędnik 1", "urzędnik 2", "urzędnik 3"),  # wstają zza parapetu okienka i siadają z powrotem
+}
+WEJSCIA_NA_CIECIU = {     # klucz → postacie obecne od cięcia mimo „ciągu”
+    "prawa_zabawki": ("urzędnik Foxa",),                 # Ladd wychodzi w prawo, jego miejsce zajmuje urzędnik
+}
 
 
 def ujecia(akt=None):

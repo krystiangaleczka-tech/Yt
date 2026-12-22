@@ -45,6 +45,28 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "tło: noc w pokoju": "cichy pokój, zegar za ścianą, noc za oknem (1, w pętli)",
     "tło: pusta scena": "powietrze pustej sali, bardzo cicho (1, w pętli)",
     "tło: urząd": "hala z okienkami, daleki szmer (1, w pętli)",
+    "ruch: skok": "skok na poduszce, sprężyny i miękkie lądowanie (3)",
+    "ruch: poślizg": "zjazd po trawie i ziemi, zakończony głuchym upadkiem (2)",
+    "rakieta: syk": "krótki syk zimnego ognia, papierowa rakieta na drucie (2)",
+    "rakieta: spalone": "ciche skwierczenie osmalonych włosów (1)",
+    "metal: dźwięk na marmurze": "mała blaszka uderza o marmur i się toczy (1)",
+    "drzwi: trzask": "ciężkie drzwi zatrzaskują się, długi pogłos holu (1)",
+    "talerz": "talerz podniesiony z obrusa i odstawiony, brzęk sztućców (2)",
+    "tkanina: szarpnięcie": "jedno szarpnięcie obrusa, trzepot (2)",
+    "ołówek": "szybkie rysowanie grubym ołówkiem (2)",
+    "worek": "ciągnięty i puszczony płócienny worek, głuche klapnięcie (2)",
+    "kosz: wiklina": "coś lekkiego wpada do wiklinowego kosza (1)",
+    "kapelusz: filc": "filc kładziony na wiklinie, stłumione puknięcie (2)",
+    "pieczątka: filc": "pieczątka trafia w filc zamiast w papier, głucho (1)",
+    "kurtyna": "ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2)",
+    "telewizor: szum": "szum pustego kanału lampowego telewizora (1, w pętli)",
+    "telewizor: przełączenie": "klik gałki i skok głośności (1)",
+    "tło: poranek w domu": "dom w sobotni ranek, ptaki za oknem (1, w pętli)",
+    "tło: restauracja": "gwar, sztućce, daleki fortepian (1, w pętli)",
+    "tło: pokój zimą": "cichy pokój, wiatr za szybą (1, w pętli)",
+    "tło: wiatr w trawie": "wiatr w wysokiej trawie, daleki bęben (1, w pętli)",
+    "tło: ulica studia": "upał, cykady, daleki samochód (1, w pętli)",
+    "tło: gabinet": "wytłumiony gabinet, zegar stojący (1, w pętli)",
     "tło: marmurowy hol": "pusty hol z długim pogłosem (1, w pętli)",
 }
 
@@ -94,6 +116,54 @@ def z_d_tytul(c, T):
     return [(0.0, "tło: marmurowy hol", "tło przez całe ujęcie"), (c["zatrz"], "drzwi: domknięcie", "skrzydło się domyka"), (c["zatrz"] + 0.05, "tablica: kołysze się", "tytuł kołysze się na gwoździach"),
             (c["ud"], "pieczątka: wielka", "REJECTED uderza w drzwi obok tytułu"), (c["ud"] + 0.02, "metal: gwóźdź", "pierwszy gwóźdź wyskakuje"),
             (c["zryw"], "metal: gwóźdź", "tytuł zrywa się z drugiego"), (c["ladu"], "tablica: upadek", "krawędź uderza o marmur, tytuł pada na płask"), (c["klap"] + 0.12, "kurz: puf", "kurz spod tablicy")]
+
+
+# ---------- akt 1 ----------
+
+def z_flash_chce(c, T):
+    return [(0.0, "tło: poranek w domu", "tło przez całe ujęcie"), (0.0, "telewizor: szum", "ekran śnieży")] + [(q, "ruch: skok", "chłopiec skacze na poduszce") for q in c["skoki"]] + [
+        (c["start"], "rakieta: syk", "rakieta wylatuje z ekranu"), (c["nad"], "rakieta: spalone", "osmala grzywkę"), (c["nad"] + 1.6, "rakieta: syk", "wraca nad oknem"), (c["lapie"], "papier: przyklejenie", "chłopiec łapie rakietę w ramiona")]
+
+
+def z_serial_srodek(c, T):
+    return [(0.0, "tło: poranek w domu", "tło przez całe ujęcie"), (0.0, "ruch: kroki", "bieg z miską"), (c["zrywa"], "papier: odklejanie", "zrywa kartkę SATURDAY"), (c["zrywa"] + 1.1, "papier: spada", "kartka ląduje na dywanie"),
+            (c["tabl"] - 0.22, "kamera: świst", "szybki najazd na ekran"), (c["tabl"], "telewizor: przełączenie", "CHAPTER 8 już trwa"), (c["wraca"], "ruch: kroki", "cofa się za drzwi"), (c["zaglada"], "ruch: kroki", "zagląda jeszcze raz")]
+
+
+def z_flash_odmowa(c, T):
+    return [(0.0, "tło: marmurowy hol", "tło przez całe ujęcie"), (0.0, "ruch: kroki", "Lucas idzie z rakietą"), (c["trzask"], "drzwi: trzask", "drzwi odcinają dziób"), (c["trzask"] + 0.03, "kamera: świst", "szybki najazd na ucięty kadłub"),
+            (c["laduje"], "metal: dźwięk na marmurze", "dziób spada i się toczy"), (c["but"], "papier: przyklejenie", "dziób zatrzymuje się na bucie")]
+
+
+def z_flash_wlasny(c, T):
+    return [(0.0, "tło: restauracja", "tło przez całe ujęcie"), (0.0, "ołówek", "Lucas rysuje na obrusie"), (c["talerz"], "talerz", "Coppola unosi talerz"), (c["szarp"], "tkanina: szarpnięcie", "kelner ściąga obrus"),
+            (c["szarp"] + 0.05, "porcelana: staje", "kieliszki brzęczą i stoją"), (c["reka"], "ołówek", "ołówek stuka o goły blat")]
+
+
+def z_d_agent(c, T):
+    return [(0.0, "tło: pokój zimą", "tło przez całe ujęcie"), (0.0, "papier: strona", "kartki wlatują"), (c["bok"], "papier: strona", "obrót na bok"), (c["do_gory"], "papier: strona", "obrót do góry nogami"),
+            (c["tyl"], "papier: strona", "czyta od tyłu"), (c["oddaje"], "papier: strona", "oddaje kartkę dwoma palcami")]
+
+
+def z_forteca(c, T):
+    return [(0.0, "tło: wiatr w trawie", "tło przez całe ujęcie"), (0.0, "ruch: kroki", "marsz orszaku"), (c["chlopi"] - 0.3, "ruch: kroki", "wpadają chłopi"), (c["chlopi"], "worek", "szarpią worek"),
+            (c["puszcza"], "worek", "worek puszcza"), (c["puszcza"] + 0.15, "ruch: poślizg", "obaj zjeżdżają ze zbocza"), (c["dol"], "kurz: puf", "kurz z trawy")]
+
+
+def z_studia_nie(c, T):
+    a, b = c["stemple"]
+    return [(0.0, "tło: ulica studia", "tło przez całe ujęcie"), (0.0, "ruch: kroki", "Lucas idzie wzdłuż bram"), (a, "pieczątka", "United Artists: REJECTED"), (a + 0.25, "ruch: kroki", "idzie dalej"),
+            (b, "pieczątka", "Universal: REJECTED"), (b + 0.25, "ruch: kroki", "idzie dalej"), (c["kapelusz"], "pieczątka: filc", "trzeci stempel trafia w kapelusz")]
+
+
+def z_ladd_tak(c, T):
+    return [(0.0, "tło: gabinet", "tło przez całe ujęcie")] + [(q, "papier: strona", f"Ladd przerzuca kartkę {i + 1}") for i, q in enumerate(c["kartki"])] + [
+        (c["zamyka"], "papier: gruba karta", "zamyka maszynopis"), (c["patrzy"], "kamera: świst", "szybki najazd na twarze"), (c["tak"], "pieczątka", "YES")]
+
+
+def z_prawa_zabawki(c, T):
+    return [(0.0, "tło: gabinet", "tło przez całe ujęcie")] + [(q, "papier: strona", "umowy jadą do teczki") for q in c["zgarnia"]] + [(c["chwieje"], "kamera: świst", "szybki najazd na SEQUEL RIGHTS"), (c["zmiata"], "papier: spada", "kartka zmieciona ze stołu"),
+            (c["wpada"], "kosz: wiklina", "kartka wpada do kosza"), (c["kapelusz"], "kapelusz: filc", "kapelusz nakrywa kosz"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 2")]
 
 
 def zdarzenia(klucz):
