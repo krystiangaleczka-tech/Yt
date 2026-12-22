@@ -22,6 +22,9 @@
 - Zasady wspólne dla wszystkich filmów są w **Podręczniku pracowni** (`docs/podrecznik/`, w aplikacji: Podręcznik
   pracowni). Przed pracą nad sekwencją, dniem albo ujęciami przeczytaj rozdziały „Jak pracujemy”, „Sekwencja, świat
   i ciągłość” i „Rytm”. Narzędzia i pliki konkretnego filmu są w jego warsztacie (Continuity Editor → Warsztat).
+- W badaniu każdego tematu szukaj **faktów niecodziennych** (reżyser 22.12.2026): czego twórca nie chciał, co jest dziwne w rzeczy,
+  którą wszyscy znają (dlaczego „Gwiezdne wojny” idą 4-5-6, 1-2-3, 7-8-9), kto zmienił zdanie. Każdy sprawdź u źródła, bo
+  ciekawostki bywają półprawdą. Pytania i tabela: Podręcznik → „Oryginalność”, sekcja 3 (`docs/podrecznik/14_ORYGINALNOSC.md`).
 - Przed napisaniem albo zmianą scenariusza (szkic, kwestie lektora w rozpisce) przeczytaj rozdział „Retencja” Podręcznika
   (`docs/podrecznik/16_RETENCJA.md`): każdy film ma jedną ideę (zdanie, którego dowodzi historia; lektor mówi je jako pierwsze zdanie prologu), łańcuch ALE/DLATEGO zamiast kroniki, pętle, stawka co ~40 s, krótkie przerwy
   głosu z J-cut. Po zmianie uruchom `python3 scripts/kontrola_retencji.py docs/filmy/<film>/ujecia` — zero błędów,

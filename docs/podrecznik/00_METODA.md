@@ -73,7 +73,9 @@ Kolejne odczyty dopisuj do tej tabeli.
 3. **Tytuł**: przed propozycją sprawdź na YouTube, czy taki już jest; tytuł obiecuje to, co pokazuje pierwsza minuta.
 4. **Fakty puenty i zwrotów** ze źródłami: co powie lektor, skąd to wiemy, jak to pokażemy; legenda zostaje legendą
    w kwestii, inscenizacja (gest, gag) jest zapisana osobno od faktów. Od filmu po Buffecie źródła z kilku rodzajów —
-   książki, prasa, relacje ludzi, dokumenty — a hak i puenta stoją na faktach spoza Wikipedii (Oryginalność 3).
+   książki, prasa, relacje ludzi, dokumenty — a hak i puenta stoją na faktach spoza Wikipedii (Oryginalność 3). Od
+   22.12.2026 szukamy przede wszystkim **faktów niecodziennych**: czego twórca nie chciał, co jest dziwne w rzeczy, którą
+   wszyscy znają (pytania do każdego tematu: Oryginalność 3).
 5. **Decyzja reżysera**: idziemy albo nie. Do tego czasu nic nie jest rysowane. Po „idziemy” — karta filmu z szablonu
    w `docs/filmy/<film>/KARTA.md`, wypełniana etap po etapie i dopisana do plików warsztatu (`warsztat.json`).
 

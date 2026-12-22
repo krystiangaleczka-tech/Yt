@@ -270,6 +270,14 @@ ujęcie): poza 40, 41 i 48 bez usterek; 25 (Irimajiri odchodzi wzdłuż okna za 
 w fotelu, przez chwilę ramię za oparciem) obejrzane z bliska i zostawione. Ujęcie 8 (dennys_trojka) zaczyna się od czarnej klatki
 (rozjaśnienie po ciemnym końcu 7) — zostawione jako przejście, do decyzji reżysera.
 
+## 22.12.2026 — „Gwiezdne wojny”: jakich faktów szukać
+
+Reżyser po konspekcie szkicu D: „Widzisz, zapisz w wytycznych, że musisz szukać właśnie takich faktów niecodziennych”.
+
+| Co zauważył reżyser | Co to zmieniło w filmie | Zasada na przyszłość (gdzie zapisana) |
+|---|---|---|
+| Najciekawsze są pytania „dlaczego 4, 5, 6 przed 1, 2, 3” i „dlaczego powstały 7, 8, 9, skoro Lucas ich nie chciał”. O to drugie, o sprzedaż Disneyowi i o seriale reżyser zapytał sam, bo w szkicach A–C ich nie było | Szkic D ma osobny akt o 7-8-9, Disneyu i serialach | Przed szkicami lista faktów niecodziennych, każdy sprawdzony u źródła (Oryginalność 3; Metoda 1; karta 2) |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie

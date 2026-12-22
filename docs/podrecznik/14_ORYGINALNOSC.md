@@ -78,6 +78,30 @@ kontrast.
   nigdy jako jedyne źródło zdania lektora. W karcie (sekcja 2) każde twierdzenie ma rodzaj źródła. [propozycja: co
   najmniej trzy rodzaje na film, w tym relacja człowieka.] Research z AI pomaga szukać, ale zdanie stoi na źródle
   (Dziennik poprawek, Joulupukki: „Scenariusz od innego AI to kąt i rytm, nie fakty”).
+- **Fakty niecodzienne** (reżyser 22.12.2026, po szkicu D „Gwiezdnych wojen”; długie filmy i Shortsy). „Musisz szukać właśnie
+  takich faktów niecodziennych”: że twórca „nie chciał np. filmu”, „dlaczego była numeracja części na odwrót 4, 5, 6, 1, 2, 3,
+  7, 8, 9, a nie od 1–9”, „i inne takiego typu ciekawostki i fakty”. Szukamy faktu, po którym widz myśli „zaraz, a dlaczego?”:
+  dziwnej rzeczy, którą wszyscy widzieli i nikt o nią nie zapytał, albo czegoś odwrotnego, niż każdy by zgadł. Data, liczba
+  i kolejność zdarzeń to tło, nie fakt niecodzienny.
+  - **Pytania do każdego tematu** [propozycja]; w nawiasie, co dały w „Gwiezdnych wojnach”:
+
+    | Pytanie | Przykład |
+    |---|---|
+    | Co jest dziwne w rzeczy, którą wszyscy znają? | części 4-5-6 wyszły przed 1-2-3 |
+    | Kto tego nie chciał, odmówił albo próbował to zatrzymać? Może sam twórca? | w 2008 r. Lucas wykluczył części 7-8-9 |
+    | Kto zmienił zdanie i co go do tego zmusiło? | w 2012 r. sam zaczął nową trylogię, a potem sprzedał firmę |
+    | Jak wyglądała pierwsza wersja? | scenariusz z 1975 r. nazywał się „Episode One” |
+    | Z czego banalnego to powstało? | słynna broń z uchwytu lampy błyskowej |
+    | Co prawie to zabiło? | studio zamroziło projekt |
+    | Kto opowiada to inaczej? | Lucas kontra jego producent |
+
+  - **Ile i gdzie** [propozycja]: przed szkicami co najmniej dziesięciu kandydatów w karcie (sekcja 2). Najmocniejszy idzie do
+    haka i tytułu, następne do zwrotów i puenty; mniej więcej jeden na każdą minutę filmu.
+  - **Najpierw źródło, potem zachwyt.** Znana ciekawostka bywa półprawdą. „Lucas nie chciał 7-8-9” zgadza się tylko do czasu:
+    potem zmienił zdanie, i ta zmiana jest ciekawsza niż sama plotka. Czego nie da się potwierdzić, wypada albo lektor mówi,
+    kto tak twierdzi.
+  - **Nie lista ciekawostek.** Fakt wchodzi do filmu, gdy popycha oś i idzie za nim ALE albo DLATEGO (Sekwencja → „Jedna oś”,
+    Retencja). Świetny fakt spoza osi czeka na Shortsa.
 - **Hak, zwroty i puenta na faktach spoza Wikipedii** [rada, bierzemy]. W karcie zaznacz, których faktów z haka, zwrotów
   i puenty nie ma w artykule Wikipedii o temacie — co najmniej jeden w haku i jeden w puencie. To one odróżniają film
   od streszczenia, które każdy dostanie jednym promptem.
@@ -206,7 +230,8 @@ i zarobek stoją na godzinach długich filmów — 8 000 h w roku to ok. 22 h og
 
 1. Kąt jednym zdaniem; test pięciu filmów zaliczony (tabela w karcie).
 2. Punkt widzenia i stanowisko lektora jednym zdaniem.
-3. Źródła z kilku rodzajów, w tym relacja człowieka; fakty spoza Wikipedii w haku i w puencie zaznaczone.
+3. Źródła z kilku rodzajów, w tym relacja człowieka; fakty spoza Wikipedii w haku i w puencie zaznaczone; tabela faktów
+   niecodziennych wypełniona (od 22.12.2026).
 4. Jedna oś: pytanie z haka, gdzie wraca w środku, jak je zamyka klamra.
 5. Szkielet opowieści inny niż w poprzednim filmie.
 6. Wiodący silnik humoru i środek dramaturgii inne niż w poprzednim filmie; granica tonu.

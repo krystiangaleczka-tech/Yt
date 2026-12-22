@@ -64,6 +64,12 @@ silnik `[gałąź wzoru, uklad.py]` · eksperyment z planu `[nr]`
 | Zwroty […] | […] | […] | […] | […] |
 | Zakończenie […] | […] | […] | […] | […] |
 
+**Fakty niecodzienne** (Podręcznik → Oryginalność 3; co najmniej dziesięciu kandydatów przed szkicami):
+
+| „Zaraz, a dlaczego?” — fakt jednym zdaniem | Źródło | Potwierdzony / półprawda / sporny | Gdzie w filmie (hak, zwrot, puenta, Shorts, wypada) |
+|---|---|---|---|
+| […] | […] | […] | […] |
+
 - Rodzaje źródeł w filmie: […] (książki, gazety i magazyny, relacje ludzi, dokumenty — od filmu po Buffecie kilka
   rodzajów; Wikipedia najwyżej jako mapa do źródeł) · fakty spoza Wikipedii w haku: […] · w puencie: […]
 - Sporne albo legendarne → jak to powie lektor: […]
