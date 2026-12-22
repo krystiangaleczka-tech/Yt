@@ -10,8 +10,7 @@ reagujesz i mówisz, co lepsze. Zawodnicy: **Claude Opus 5.6, GPT-6.3 Astra, Gem
 | Unreal na Macu z 8 GB? | **Nie** | Epic podaje minimum 16 GB, zaleca 32 GB |
 | Więc w czym gry? | **Three.js w Chrome** | nic nie instalujesz, najlżejsze dla Maca; Stefan w opisie streamu z tymi testami też pisze o grach w Three.js |
 | Godot, Unity, C++? | Godot w rezerwie | Godot zaleca 8 GB, Unity podaje 8 GB jako dolną granicę; C++ daje tu tylko więcej miejsc na błąd |
-| W czym rzeźba? | **Blender** | jak u Stefana; jeden nieruchomy obiekt |
-| W czym bazyliszek? | **Three.js, jako film na żywo** | w Blenderze każdą klatkę trzeba by liczyć, razy trzy modele |
+| W czym Sfinks i bazyliszek? | **też w Three.js** | Stefan robił takie rzeczy w Blenderze, ale tu wszystko chodzi na żywo, bez liczenia klatek i bez drugiego programu na 8 GB |
 | Po polsku czy po angielsku? | **Po polsku, z automatycznym dubbingiem na angielski** | punkt 2 |
 | Jaki kanał? | **Nowy, polski** (decyzja reżysera, 22.12.2026) | inny język i inny widz niż „Paper Theatre”; start: punkt 8 |
 
@@ -47,7 +46,7 @@ ekran i do opisu.
 | 0:15–1:00 | Twoja teza jednym zdaniem, trójka, zasady | tak samo |
 | 1:00–3:15 | **1. Szermierka olimpijska** | łódź w sztormie |
 | 3:15–5:30 | **2. Nocny drift w japońskich górach** | drift i garaż |
-| 5:30–6:45 | **3. Sfinks** (Blender) | rzeźba konia |
+| 5:30–6:45 | **3. Sfinks** | rzeźba konia |
 | 6:45–8:45 | **4. Taniec na balu** | (nowe) |
 | 8:45–10:45 | **5. Wingsuit w Dolomitach** | postać i wielka fala |
 | 10:45–12:30 | **6. Zlot klasyków** | wyścig w Unrealu |
@@ -75,119 +74,13 @@ na końcu koszt.
 - **Wszyscy na high.** Jeśli Twój plan nie daje Astrze high, ustaw wszystkim medium i powiedz to.
 - **W Antigravity nie wybieraj „Orchestrator”**, bo część pracy robi tam inny model.
 - Bez generatorów 3D i gotowych modeli.
-- Foldery: `test/1-szermierka/opus`, `…/astra`, `…/neon` i tak dalej, w każdym ten sam `wzor.png`.
-- **Zasady:** nowa rozmowa, to samo polecenie, ten sam obrazek, do 45 minut, potem jedna poprawka.
+- Foldery: `test/1-szermierka/opus`, `…/astra`, `…/neon` i tak dalej.
+- **Zasady:** nowa rozmowa, ten sam prompt, do 45 minut, potem jedna poprawka.
 
-## 5. Polecenia
+## 5. Prompty
 
-Do każdego testu jeden obrazek wzorcowy. Do **wszystkich oprócz Sfinksa** doklej na końcu:
-
-```text
-Zrób to w Three.js. Wszystko powstaje w kodzie, także dźwięk i muzyka: żadnych pobranych modeli, obrazów ani nagrań. Ma działać
-w Chrome z prostego lokalnego serwera w tym folderze i płynnie chodzić na MacBooku M3 z 8 GB pamięci. Na ekranie startowym pokaż
-sterowanie. Zanim skończysz, sam zagraj i napraw to, co nie działa.
-```
-
-**1. Szermierka olimpijska**
-
-```text
-Zrób grę według załączonego obrazka: finał olimpijski w szpadzie. Prawdziwa szermierka sportowa: plansza 14 metrów, białe stroje,
-maski, przewody, sędzia i aparat z czerwoną i zieloną lampą.
-
-Walka działa jak pojedynki w Sid Meier's Pirates!: trzy ataki (górą, środkiem, dołem) i na każdy osobna zasłona. Szybki atak jest
-słabszy, a wypad daleki, ale odsłania. Do tego krok w przód, krok w tył i zwód. Trafienie liczy się w całe ciało, a równoczesne
-trafienia dają punkt obu. Walka do 15 trafień. Przeciwnik uczy się moich nawyków. Po trafieniu krótka powtórka w zwolnionym tempie.
-Zawodnicy ruszają się jak prawdziwi szermierze: ugięte nogi, praca stóp, wypad, powrót do postawy.
-```
-
-**2. Nocny drift w japońskich górach**
-
-```text
-Zrób grę według załączonego obrazka: nocny zjazd driftem z góry w Japonii. Prowadzę podrasowane japońskie coupe z lat 90. z zielonym
-światłem pod podwoziem, które odbija się w mokrym asfalcie. Kręta droga, barierki, tunel, latarnie, światła miasteczka w dole.
-
-Auto ma ciężar i naprawdę wpada w poślizg: hamulec ręczny, kontra, dym spod opon, ślady na drodze. Punkty za kąt, długość driftu
-i bliskość barierki. Na trasie jest jeden rywal. Kamera za autem, z maski i filmowa w powtórce. Bez logo i nazw marek.
-```
-
-**3. Sfinks** (bez doklejki)
-
-```text
-Wyrzeźb Wielkiego Sfinksa z Gizy w Blenderze, skryptem w Pythonie, według załączonego zdjęcia. Najpierw taki, jaki jest dziś:
-warstwy zwietrzałego wapienia, brak nosa, pęknięcia, łapy z odnowionych bloków. Potem druga wersja, odtworzona: cały nos, broda, chusta
-nemes w pasy i ślady koloru.
-
-Porównuj swoje rendery ze zdjęciem z przodu i z boku i poprawiaj kształt. Zostaw sfinks.blend, po jednym renderze z każdego etapu
-pracy oraz 10-sekundowy film sfinks.mp4 (1280x720, 24 kl./s): kamera okrąża Sfinksa, a wersja dzisiejsza przechodzi w odtworzoną.
-Pracuj oszczędnie, bo komputer ma 8 GB pamięci.
-```
-
-**4. Taniec na balu**
-
-```text
-Zrób grę rytmiczną według załączonego obrazka: bal u gubernatora na Karaibach w XVII wieku. Tańczę z partnerką w sali pełnej świec.
-Działa jak taniec w Sid Meier's Pirates!: partnerka ruchem dłoni pokazuje następny krok, a ja wciskam go w rytm. Kroki: w przód,
-w tył, w lewo, w prawo, obrót i ukłon.
-
-Muzyka powstaje w kodzie i przyspiesza. Im lepiej tańczę, tym bogatsza choreografia, a goście przerywają rozmowy i patrzą. Gdy się mylę,
-potykam się i depczę partnerce po stopach. Ruchy całego ciała są płynne, a suknia i płaszcz reagują na obroty. Na końcu ocena wieczoru.
-```
-
-**5. Wingsuit w Dolomitach** (Cortina d'Ampezzo, igrzyska 2026)
-
-```text
-Zrób grę według załączonego obrazka: zimowy lot w wingsuicie w Dolomitach, nad Cortiną d'Ampezzo.
-Skaczę z pionowej ściany Tofana di Rozes, lecę wzdłuż skał, przeciskam się przez wąską szczelinę, mijam wieże Cinque Torri i trasę
-zjazdową Olimpia delle Tofane z bramkami i kibicami. W dole Cortina: drewniane domy, dachy w śniegu, kościół z wysoką dzwonnicą.
-Zachód słońca barwi skały na różowo. Bez kółek olimpijskich i logo.
-
-Postać ma całe ciało i lata jak prawdziwy skoczek: nurkuje, skręca, wyrównuje, otwiera spadochron spacją i ląduje w śniegu pod miasteczkiem. Lot blisko
-skały daje prędkość i punkty. Czuć pęd: wiatr, drżenie kamery, trzepot kombinezonu. Widok zza pleców i z kasku.
-```
-
-**6. Zlot klasyków**
-
-```text
-Zrób interaktywny zlot klasycznych aut według załączonego obrazka. Zaczyna się filmowym intro, 20 sekund: świt, mgła, kolumna klasyków
-zjeżdża na plac przy starym zamku, zbliżenia na chrom, reflektory i koła.
-
-Potem chodzę po zlocie. Stoi tam pięć różnych aut z lat 50., 60. i 70., zaprojektowanych przez Ciebie, bez logo i nazw marek. Podchodzę
-do auta, otwieram maskę i drzwi, zapalam silnik (każdy brzmi inaczej) i zmieniam kolor lakieru. Są ludzie, namioty i muzyka. Na końcu
-filmowe outro, 15 sekund: zachód słońca, auta odjeżdżają jedno po drugim.
-```
-
-**7. Bazyliszek**
-
-```text
-Zrób 60-sekundowy film na żywo w przeglądarce według załączonego obrazka: olbrzymi wąż pod starym zamkiem. Ujęcia po kolei:
-1. Ktoś z latarnią wchodzi do opuszczonej kamiennej łazienki. Krople, echo, w lustrze coś się rusza.
-2. Krąg umywalek rozsuwa się i odsłania studnię prowadzącą w dół.
-3. Przebitka: w ciemnych rurach przesuwa się łuskowate cielsko.
-4. Zejście w dół, tunel, na ziemi olbrzymia zrzucona skóra.
-5. Wielka komnata: kolumny z kamiennymi wężami, woda, zielone światło.
-6. Oczami węża: pędzi rurami, wyłamuje kraty, woda rozpryskuje się na boki.
-7. Wypada do komnaty, podnosi głowę i patrzy prosto w kamerę. Ciemność.
-
-Wąż to jedna ciągła postać, która naprawdę pełza i przez nic nie przechodzi. Po filmie mogę sam pełzać rurami oczami węża.
-Własny projekt węża i komnaty, bez nazw i znaków z filmów.
-```
-
-**8. Papierowa platformówka**
-
-```text
-Zrób platformówkę według załączonego obrazka: scena papierowego teatru. Czerwona kurtyna, malowane tekturowe dekoracje w warstwach,
-światła rampy, bohater to papierowa lalka na dwóch nitkach.
-
-Lalka chodzi, skacze i buja się na nitkach. Dekoracje zmieniają się na oczach gracza: zjeżdżają z góry, wysuwają się z boków,
-przewracają się jak karty. Jeden pełny poziom: trzy zagadki, dwa ukryte miejsca za kulisami, smok z papieru na końcu i ukłon przed
-publicznością. Czasem widać rękę, która porusza dekoracją.
-```
-
-**Poprawka**
-
-```text
-Zagrałem. Największy problem: [jedno zdanie]. Napraw to i sprawdź, czy reszta nadal działa.
-```
+Osiem kompletnych promptów, poprawka i wersja na silnik Godot są w [PROMPTY.md](PROMPTY.md). Każdy wklejasz w całości, bez obrazków i bez
+zmian, ten sam do wszystkich trzech modeli.
 
 ## 6. Nagranie
 
@@ -209,7 +102,7 @@ Koszt to tokeny razy ceny z tabeli wyżej. Przy abonamencie podpisz „tyle kosz
 ## 7. Montaż
 
 1. Transkrypcja; zaznacz reakcje, wpadki i werdykty. Cztery najlepsze idą na pierwsze 15 s.
-2. Każdy test: obrazek i polecenie (3–4 s) → trzy wersje → obok siebie → werdykt.
+2. Każdy test: prompt na ekranie (3–4 s) → trzy wersje → obok siebie → werdykt.
 3. Trzy wersje obok siebie (`-ss` to początek każdego klipu w sekundach):
 
    ```bash
@@ -267,7 +160,7 @@ Gry, animacje i rzeźby 3D od zera. Bez gotowych modeli i bez litości.
 
 | Etap | Ty | Claude |
 |---|---|---|
-| Przygotowanie | kanał z weryfikacją, plany, OBS, Blender, jeden test próbny | opisy ośmiu obrazków wzorcowych, foldery, tabela |
+| Przygotowanie | kanał z weryfikacją, plany, OBS, jeden test próbny | prompty, foldery, tabela |
 | Testy | uruchamiasz modele, grasz, nagrywasz | liczy czas i koszt |
 | Montaż | wybierasz reakcje, akceptujesz | transkrypcja, lista cięć, porównania, podpisy |
 | Publikacja | wrzucasz | tytuły, miniatura, opis PL i EN, Shortsy |
@@ -283,8 +176,8 @@ Werdykty są Twoje: Opus 5.6 jest zawodnikiem, więc Claude nie ocenia. Próby O
   [naprawdę skakano](https://planetmountain.com/en/news/events/steph-davis-base-jump-off-tofana-di-rozes.html), a na Olimpia delle Tofane
   [jeździły alpejki](https://www.olympics.com/ioc/news/milano-cortina-2026-italy-s-world-class-venues-welcome-the-olympic-winter-games).
   Trasa lotu jest skrócona na potrzeby gry.
-- **Niesprawdzone**: poleceń nie uruchamiałem na żadnym modelu i nie wiem, jak ciężkie gry wyjdą na Macu z 8 GB. Wymagań Blendera nie
-  udało się odczytać. Zacznij od próby testu 1 i 3.
+- **Niesprawdzone**: promptów nie uruchamiałem na żadnym modelu i nie wiem, jak ciężkie gry wyjdą na Macu z 8 GB. Zacznij od próby testu 1.
+  Jeśli wszystkie trzy modele utkną na tym samym, skróć prompt, tak samo dla całej trójki.
 - **Cena Neona**: cennik Google pokazuje $3 / $15, 9to5Google pisze o $4 / $20 po promocji. Sprawdź w dniu nagrania.
 
 Źródła: [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview),
