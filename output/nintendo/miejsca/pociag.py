@@ -337,8 +337,9 @@ def s_gb_sto(st, w, t, T):
     X_D = 1216
     W.deko(st, "drzwi wagonu", drzwi_wagonu(), X_D, W.POD_Y + 40, h=430, p=W.P_SC + 0.034, anchor=(0.5, 1.0), napisy=False)
     prz = A.okno(t, t_h - 0.05, t_h + 0.22)
-    stan = "99,999,999" if prz < 0.5 else "100,000,000"
-    W.deko(st, "licznik nad drzwiami", licznik(stan), 1080, 168, w=420, p=W.P_SC + 0.036, anchor=(0.5, 0.5), sy=max(0.12, abs(1 - 2 * prz)) if 0 < prz < 1 else 1.0, napisy=False)
+    wl = A.okno(t, t_h - 1.0, t_h - 0.8)  # klapki puste, dopóki licznik nie jest cały w kadrze (inaczej widać urwane 99,99)
+    stan = ("" if wl < 0.5 else "99,999,999") if prz < 0.5 else "100,000,000"
+    W.deko(st, "licznik nad drzwiami", licznik(stan), 1080, 168, w=420, p=W.P_SC + 0.036, anchor=(0.5, 0.5), sy=max(0.12, abs(1 - 2 * prz)) if 0 < prz < 1 else max(0.12, abs(1 - 2 * wl)) if 0 < wl < 1 else 1.0, napisy=False)
     if t > t_h + 0.1:
         K.uk(st, t).napis("licznik nad drzwiami", (0.03, 0.12, 0.97, 0.88), "100,000,000")
         W.SW.iskry(st, t, t_h + 0.12, 940, 160, p=W.P_SC + 0.04, seed=3)

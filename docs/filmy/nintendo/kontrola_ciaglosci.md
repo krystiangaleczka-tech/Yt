@@ -4,8 +4,8 @@ Zapis ciągłości: `docs/filmy/nintendo/ujecia/dane.py` → `CIAGLOSC_UJEC`; ko
 
 Błędów: 0.
 
-## 45. d_natychmiast — skok: sprzedawcy z narady idą ze skargą do prezesa
+## 78. gb_sto — skok: gapie z targów wsiedli do wagonu
 
-- wejście: Yamauchi ze stemplem, tłum za szybą
-- wyjście: plecy działu sprzedaży za szybą
+- wejście: wagon pełen szarych ekraników
+- wyjście: licznik 100,000,000 nad drzwiami
 - OK
