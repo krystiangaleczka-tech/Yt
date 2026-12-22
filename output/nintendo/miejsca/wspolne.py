@@ -617,3 +617,30 @@ def pilka(r=22, kolor=(214, 52, 44), seed=65):
         d.arc([d_ * 0.1, -d_ * 0.12, d_ * 0.9, d_ * 0.62], 20, 160, fill=KL.mix(kolor, (255, 250, 236), 0.7) + (230,), width=max(3, r // 5))
         d.ellipse([d_ * 0.26, d_ * 0.16, d_ * 0.42, d_ * 0.28], fill=(255, 255, 250, 150))
     return KL.warstwa(im, rys)
+
+
+# ---------- kieszonkowe konsole 1989 (własny projekt, bez napisów i logo) ----------
+
+@KL.klocek
+def szary_klocek(h=150, tyl=False, seed=7301):
+    """Szary klocek z małym zielonkawym ekranem (arkusz 0,64 h × h): krzyżak i dwa turkusowe guziki; tyl — same plecy z klapką baterii."""
+    w, k = int(h * 0.64), (178, 178, 172)
+    baza = [(KL.M(KL.R(2, 8, w - 2, h - 2), KL.R(8, 2, w - 8, h)), k, dict(edge=2, shade=0.14))]
+    if tyl:
+        return KL.sklej(w, h, baza + [(KL.R(w * 0.2, h * 0.55, w * 0.8, h * 0.88), KL.sh(k, 0.88), dict(edge=1)), *[(KL.R(w * 0.3, h * (0.14 + 0.06 * i), w * 0.7, h * (0.165 + 0.06 * i)), KL.sh(k, 0.6), dict(cien=0)) for i in range(4)]], seed)
+    return KL.sklej(w, h, baza + [(KL.R(w * 0.12, h * 0.08, w * 0.88, h * 0.5), (92, 94, 104), dict(edge=1)), (KL.R(w * 0.24, h * 0.13, w * 0.76, h * 0.45), (170, 186, 120), dict(edge=1, kind="gladki")),
+                                  (KL.M(KL.R(w * 0.13, h * 0.66, w * 0.43, h * 0.735), KL.R(w * 0.225, h * 0.605, w * 0.335, h * 0.79)), (48, 48, 54), dict(edge=1)),
+                                  (KL.E(w * 0.64, h * 0.735, w * 0.085, w * 0.085), (40, 120, 124), dict(edge=1)), (KL.E(w * 0.84, h * 0.665, w * 0.085, w * 0.085), (40, 120, 124), dict(edge=1)),
+                                  *[(KL.L([(w * (0.62 + 0.08 * i), h * 0.94), (w * (0.67 + 0.08 * i), h * 0.86)], 3), KL.sh(k, 0.6), dict(cien=0)) for i in range(4)]], seed + 1)
+
+
+TECZA = ((226, 62, 54), (240, 146, 48), (246, 214, 72), (92, 176, 92), (66, 130, 206), (136, 84, 176))
+
+
+@KL.klocek
+def tecza_klocek(h=110, swieci=True, seed=7305):
+    """Rywal: szeroka czarna konsola (arkusz 1,9 h × h) z ekranem w tęczowe pasy; swieci False — ekran zgaszony."""
+    w = int(h * 1.9)
+    ek = [(KL.P([(w * (0.27 + 0.0767 * i), h * 0.2), (w * (0.27 + 0.0767 * (i + 1)), h * 0.2), (w * (0.27 + 0.0767 * (i + 1)), h * 0.8), (w * (0.27 + 0.0767 * i), h * 0.8)]), TECZA[i] if swieci else (44, 46, 54), dict(cien=0, kind="gladki")) for i in range(6)]
+    return KL.sklej(w, h, [(KL.M(KL.R(12, 2, w - 12, h - 2), KL.E(20, h / 2, 18, h * 0.46), KL.E(w - 20, h / 2, 18, h * 0.46)), (50, 50, 60), dict(edge=2, shade=0.15)), (KL.R(w * 0.25, h * 0.14, w * 0.75, h * 0.86), (22, 22, 28), dict(edge=1)), *ek,
+                           (KL.E(w * 0.13, h * 0.46, h * 0.16, h * 0.16), (92, 92, 104), dict(edge=1)), (KL.E(w * 0.84, h * 0.36, h * 0.075, h * 0.075), (226, 62, 54), dict(edge=1)), (KL.E(w * 0.91, h * 0.56, h * 0.075, h * 0.075), (246, 214, 72), dict(edge=1))], seed + swieci)

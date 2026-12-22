@@ -245,7 +245,7 @@ def s_reka_rozkaz(st, w, t, T):
     scena(st, w, t, "dzien", plany=("TAXIS", "RICE") if t < zd else ("TAXIS",))
     PIN = KARTKI["RICE"]
     ob = 26 * math.sin(t * 2.6) * (1 - A.okno(t, t_a - 0.3, t_a))  # ogląda ramię z każdej strony
-    uch = (X_B - 62, 527 - 62 * A.gladko(A.okno(t, t_s - 0.52, t_s - 0.28)) * (1 - 0.7 * A.gladko(A.okno(t, t_s + 0.3, t_s + 0.6))))
+    uch = (X_B - 70, 527 - 62 * A.gladko(A.okno(t, t_s - 0.52, t_s - 0.28)) * (1 - 0.7 * A.gladko(A.okno(t, t_s + 0.3, t_s + 0.6))))
     cel0 = (uch[0] - 74, 527 + ob)
     cis = A.puls(t, t_a, 0.12, 0.3, 0.2)
     cel = A.tor(t, (t_a, cel0), (t_a + 0.12, (cel0[0] - 34, 524)), (t_a + 0.6, (cel0[0] - 6, 516)), (t_s - 0.27, (cel0[0] - 6, uch[1] - 8)), (zd, (PIN[0] + 36, PIN[1] + 26)), (zd + 0.18, (PIN[0] + 36, PIN[1] + 26)), (T - 0.5, (PIN[0] + 74, PIN[1] - 34)))
@@ -253,7 +253,7 @@ def s_reka_rozkaz(st, w, t, T):
     prezes(st, t, "yamauchi_mlody", przod=W.dosieg(r_["gora"]), tyl=W.dosieg(r_["dol"], "tyl"), lean=A.tor(t, (0, -2), (t_a, 2), (t_s - 0.1, 3), (zd, -6), (zd + 0.5, 0)), mina=[(0.0, "neutral"), (zd + 0.4, "zdziwienie")],
            kiwa=A.tor(t, (0, 8), (t_a - 0.3, 10), (t_a, 0), (t_s, -6), (T, -4)) + 0.12 * ob, mowi=[(t_a, t_s + 0.35)])
     kuca = A.gladko(A.okno(t, t_s - 0.62, t_s - 0.3)) * (1 - A.gladko(A.okno(t, T - 0.62, T - 0.35)) * 0.0)
-    K.lalka(st, t, "yokoi", "yokoi_kombinezon", X_YO, h=312, flip=1.0 - 2.0 * A.gladko(A.okno(t, zd + 0.1, zd + 0.32)), wejscie=False, przod=4, tyl=4, sink=0.29 * kuca, lean=A.tor(t, (0, 0), (t_s - 0.4, 0), (t_s - 0.2, 5), (zd + 0.4, 0)),
+    K.lalka(st, t, "yokoi", "yokoi_kombinezon", X_YO, h=312, flip=1.0 - 2.0 * A.gladko(A.okno(t, zd + 0.1, zd + 0.32)), wejscie=False, przod=4, tyl=4, sink=0.44 * kuca, lean=A.tor(t, (0, 0), (t_s - 0.4, 0), (t_s - 0.2, 5), (zd + 0.4, 0)),
             mina=[(0.0, "strach"), (t_s - 0.4, "zdziwienie")], kiwa=A.tor(t, (0, -3), (t_a, 3), (t_s - 0.3, 6), (zd + 0.3, -8)))
     if t >= zd:
         tx, ty = r_["czubek"]
@@ -379,7 +379,7 @@ def s_reka_koniec(st, w, t, T):
     NX, NY, NW, NH = 330, 218, 500, 442
     A.kadr(st, t, T, "Z", na=A.tor(t, (0.0, (640, 440)), (0.9, (500, 440)), (t_d, (560, 436)), (t_h + 0.2, (580, 440)), (t_p, (470, 400)), (t_p + 0.3, (470, 400)), (T - 0.2, (470, 392))), ruch_="stoi", seed=628, wejscie=(60, 0, 0.6))
     W.zbliz(st, A.tor(t, (0.0, 1.0), (0.9, 0.9), (t_d + 0.2, 1.24), (t_h + 0.5, 1.3), (t_p + 0.1, 0.86), (t_p + 0.3, 0.86), (T - 0.2, 1.14)))
-    scena(st, w, t, "dzien", plany=("TAXIS",), nisze=(1, 0, 0), lampki=(1.0, 0.0, 0.0), ramie_cel=(NISZE[0][0] - 18 + 85 * 1.86 * (1 - A.gladko(A.okno(t, 0.0, 0.35))) + 0.1, NISZE[0][1] - 38))
+    scena(st, w, t, "dzien", plany=("TAXIS",), nisze=(1, 0, 0), lampki=(1.0, 0.0, 0.0), czytaj=t < 2.6, ramie_cel=(NISZE[0][0] - 18 + 85 * 1.86 * (1 - A.gladko(A.okno(t, 0.0, 0.35))) + 0.1, NISZE[0][1] - 38))
     roz = A.gladko(A.okno(t, 0.28, 1.35))
     if t > 0.2:
         img = nowa_tablica()
@@ -453,7 +453,7 @@ def s_dlug_lata(st, w, t, T):
     n = sum(t >= x for x in lata)
     st1 = A.tor(t, (t_o - 0.3, 0.0), (t_o + 0.05, 1.9), (t_o + 0.2, 1.7), (t_o + 0.36, 1.94), (t_o + 0.52, 1.72), (t_o + 0.68, 1.94), (T, 1.9))
     scena(st, w, t, "noc", plany=("TAXIS",), nisze=(1, 0, 0), lampki=(0.8, 0.0, 0.6 * A.puls(t, t_o + 0.05, 0.05, 0.9, 0.2)), biurko="tyl", kal=str(1974 + n) if n < 7 else "1980",
-          czytaj=t < t_o - 0.1, ramie_cel=None if st1 <= 0 else (NISZE[0][0] - 18 + 85 * st1, NISZE[0][1] - 38))
+          czytaj=t < t_o - 0.16, ramie_cel=None if st1 <= 0 else (NISZE[0][0] - 18 + 85 * st1, NISZE[0][1] - 38))
     pul = A.puls(t, t_o + 0.02, 0.1, 1.0, 0.3)
     if pul > 0.01:
         _duch(st, "automacik", W.automacik(), NISZE[2][0], NISZE[2][1] + 1, 76, W.P_DEKO + 0.009, tint=(0.5, 0.52, 0.7), alpha=pul)
@@ -606,11 +606,11 @@ def s_art_popeye(st, w, t, T):
     gora = (X_B - 104, 448)
     dol = (XP - 16, YP - 106)
     p_ = A.tor(t, (0.0, (gora[0], gora[1] + 20)), (t_a - 0.18, gora), (t_a, dol), (t_a + 0.3, dol), (t_a + 0.55, (XP + 40, Y_BLAT - 2)), (t_a + 0.85, (XP + 92, Y_BLAT - 14)), (t_c - 0.2, (XP + 92, Y_BLAT - 14)), (t_c + 0.05, (XP + 104, Y_BLAT - 40)))
-    szk = prezes(st, t, przod=W.dosieg(p_), tyl=lambda s: s["punkt"](180, 384), lean=A.tor(t, (0, 4), (t_a - 0.15, 6), (t_a, -7), (t_a + 0.7, 0), (t_c - 0.05, 0), (t_c + 0.12, 9), (T, 5)),
-                 mina=[(0.0, "neutral"), (t_a + 0.3, "radosc"), (t_e + 0.3, "neutral"), (t_c - 0.1, "zdziwienie")], kiwa=A.tor(t, (0, -4), (t_a, 10), (t_a + 0.7, 0), (t_e + 0.2, 0), (t_e + 0.6, -14), (t_c, 8)))
+    szk = prezes(st, t, przod=W.dosieg(p_), tyl=lambda s: s["punkt"](180, 384), lean=A.tor(t, (0, 4), (t_a - 0.15, 6), (t_a, -7), (t_a + 0.7, 0), (t_c - 0.55, 0), (t_c - 0.25, -5), (t_c + 0.35, -5), (t_c + 0.75, 6), (T, 5)),
+                 mina=[(0.0, "neutral"), (t_a + 0.3, "radosc"), (t_e + 0.3, "neutral"), (t_c - 0.1, "zdziwienie")], kiwa=A.tor(t, (0, -4), (t_a, 10), (t_a + 0.7, 0), (t_e + 0.2, 0), (t_e + 0.6, -14), (t_c - 0.2, -16), (t_c + 0.3, -14), (t_c + 0.75, 8)))
     hx, hy = szk["przod"]["dlon"]
     if t < t_a + 0.95:
-        W.rzecz(st, t, "stempel", W.stempel(), hx - 17, hy, 60, W.P_PRZOD + 0.008, anchor=(0.5, 0.2), rot=A.tor(t, (0, 14), (t_a - 0.15, 20), (t_a, 0)))
+        W.rzecz(st, t, "stempel", W.stempel(), hx - 18, hy + 7, 58, W.P_PRZOD + 0.008, anchor=(0.5, 0.2), rot=A.tor(t, (0, 14), (t_a - 0.15, 20), (t_a, 0)))
     else:
         W.rzecz(st, t, "stempel", W.stempel(), XP + 92, Y_BLAT + 8, 62, W.P_PRZOD + 0.005)
     if t > t_e - 0.1:  # drugi, większy stempel na nitkach
@@ -618,11 +618,12 @@ def s_art_popeye(st, w, t, T):
         y = A.tor(t, (t_e - 0.1, 200), (t_e + 0.6, 330), (t_c - 0.24, 318), (t_c, yk), (t_c + 0.34, yk), (t_c + 0.95, 236))
         img = W.stempel(150, 120, (86, 50, 40), seed=74)
         sw = 2.5 * math.sin(t * 5) * (t < t_c - 0.2)
+        sw -= 118 * (1 - A.gladko(A.okno(t, t_c - 0.24, t_c - 0.02))) + 118 * A.gladko(A.okno(t, t_c + 0.34, t_c + 0.8))  # nadlatuje z lewej, obok głowy prezesa
         for dx in (-26, 26):
-            st.line([(XP + dx * 0.6, -200), (XP + dx * 0.6 + sw, y - 116)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
+            st.line([(XP + dx * 0.6 + sw * 0.8, -200), (XP + dx * 0.6 + sw, y - 116)], W.P_PRZOD + 0.02, width=1.6, color=(70, 56, 44), alpha=0.9)
         if t > t_c:
             _odbitka(st, t, "CAN'T USE", (196, 40, 36), XP + 6, YP - 36, 56, 5, p=W.P_PRZOD + 0.0048)
-        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 132, W.P_PRZOD + 0.02, rot=0.6 * sw)
+        W.rzecz(st, t, "wielki stempel", img, XP + sw, y, 132, W.P_PRZOD + 0.02, rot=0.6 * 2.5 * math.sin(t * 5) * (t < t_c - 0.2))
     W.swiatlo(st, w, t, dim=1.0, extra=(1.03, 1.02, 0.97))
 
 

@@ -535,7 +535,7 @@ def s_reka_drzwi(st, w, t, T):
     """PO, najazd, 1965: jasny korytarz w porannym świetle. Yokoi w kombinezonie idzie w głąb ze złożonym ramieniem pod pachą, drzwi PRESIDENT
     są zwykłej wielkości; od „fully” rosną z każdym jego krokiem; na „chewed out” klamka jest nad jego głową, a skrzydła rozchylają się jak szczęka."""
     t_f, t_c = sl("reka_drzwi", "fully"), sl("reka_drzwi", "chewed")
-    ile = 0.34 * A.okno(t, 0, T)
+    ile = 0.29 * A.okno(t, 0, T)
     zy = A.tor(t, (-0.3, 0.86), (t_c - 0.1, 2.06), (T, 2.10)) - ile
     zy = max(zy, 0.7)
     kamera(st, A.tor(t, (0.0, 1.10), (t_c, 1.04), (T, 1.06)), 640 + 34 * (1 - A.okno(t, 0, 0.7)) ** 2, A.tor(t, (0.0, 366), (t_f, 360), (t_f + 1.2, 318), (T, 304)))
@@ -667,18 +667,18 @@ def s_yo_odejscie(st, w, t, T):
     t_l, t_f, t_w = sl("yo_odejscie", "thirty"), sl("yo_odejscie", "flop"), sl("yo_odejscie", "why")
     Z_D = 7 * KROK
     ile = -0.10 * A.okno(t, 0, T)
-    kamera(st, A.tor(t, (0.0, 1.20), (T, 1.0)), 640 - 22 * (1 - A.okno(t, 0, 0.9)) ** 2, 372)
+    kamera(st, 1.0 + 0.16 * (1 - A.okno(t, 0, T)) + 0.20 * (1 - A.okno(t, 0, 1.4)) ** 2, 640 - 30 * (1 - A.okno(t, 0, 1.2)) ** 2, 372)
     scena(st, w, t, ile, Z_D, pal="96", kinkiety=0.0)
     pd = plan(Z_D - ile)
     y0 = podl(pd)
     zam = A.gladko(A.okno(t, t_f - 0.25, t_f + 0.55))
-    szp = 0.62 * (1 - zam)
+    szp = (0.04 + 0.58 * A.gladko(A.okno(t, 0.04, 0.20))) * (1 - zam)
     if szp > 0.005:
         st.put(KL.spr("zimne światło gabinetu", W.arkusz(300, 560, [(KL.R(0, 0, 300, 560), (214, 226, 240), dict(cien=0, kind="gladki"))], 5693), rim=0, crop=False, pad=0), VX, y0, pd + 0.0004, h=560 * pd, anchor=(0.5, 1.0), shadow=None)
         for s_ in (-1, 1):
             st.put(KL.spr(f"skrzydło 96 {s_}", skrzydlo_drzwi(s_ < 0, "96"), rim=0), VX + s_ * 150 * pd, y0, pd + 0.0006, h=560 * pd, anchor=(0.0 if s_ < 0 else 1.0, 1.0), sx=1 - szp, shadow=None)
-        st.put(W.J.glow(), VX, y0 - 260 * pd, pd + 0.0008, w=1300 * pd, anchor=(0.5, 0.5), mode="add", alpha=0.55 * szp, shadow=None, tint=(0.8, 0.9, 1.0))
-        st.put(KL.spr("smuga na podłodze", smuga()), VX, y0, 0.036, h=DOL * 0.5, anchor=(0.5, 0.0), mode="add", alpha=0.42 * szp, shadow=None, tint=(0.72, 0.86, 1.2))
+        st.put(W.J.glow(), VX, y0 - 260 * pd, pd + 0.0008, w=1300 * pd, anchor=(0.5, 0.5), mode="add", alpha=1.0 * szp, shadow=None, tint=(0.8, 0.9, 1.0))
+        st.put(KL.spr("smuga na podłodze", smuga()), VX, y0, 0.036, h=DOL * 0.5, anchor=(0.5, 0.0), mode="add", alpha=0.8 * szp, shadow=None, tint=(0.72, 0.86, 1.2))
     # stare kropki oliwy: wyblakłe, dokładnie tam, gdzie kapała w 1981 r.
     for k in range(9):
         z = 0.70 + 0.24 * k - ile
@@ -686,7 +686,7 @@ def s_yo_odejscie(st, w, t, T):
         if z < Z_D - ile:
             st.put(KL.spr("stara kropka oliwy", W.arkusz(40, 18, [(KL.E(20, 9, 18, 7), (44, 44, 58), dict(edge=0, cien=0))], 5695)), 640 + 34 * p + 2 * (-1) ** k, podl(p), 0.037, w=30 * p, anchor=(0.5, 0.5), alpha=0.8, shadow=None)
     # Yokoi: spokojny, równy krok ku nam, na końcu mija kamerę z lewej
-    zy = A.tor(t, (-0.6, 2.42), (t_w - 0.1, 0.98)) if t < t_w - 0.1 else 0.98 - 0.86 * (t - t_w + 0.1) ** 1.25
+    zy = A.tor(t, (-0.9, 2.3), (0.5, 1.62), (t_w - 0.1, 0.98)) if t < t_w - 0.1 else 0.98 - 0.86 * (t - t_w + 0.1) ** 1.25
     zy = max(0.30, zy)
     p = plan(zy)
     s = p / F
@@ -701,4 +701,4 @@ def s_yo_odejscie(st, w, t, T):
         if szk:
             bx, by = szk["punkt"](150, 330)
             W.rzecz(st, t, "karton", karton(), bx, by + 26 * s, 112 * s, szk["p"], anchor=(0.5, 0.62), rot=1.0 * math.sin(faza), z=0.03)
-    W.swiatlo(st, w, t, dim=0.92, extra=(0.90, 0.97, 1.10))
+    W.swiatlo(st, w, t, dim=A.tor(t, (0.0, 0.40), (t_f - 0.4, 0.62)) + A.tor(t, (0.0, 0.62), (t_f - 0.4, 0.38)) * min(1.0, szp / 0.5), extra=(0.90, 0.97, 1.10))  # z otwartych drzwi pada światło; gdy się domykają, korytarz gaśnie

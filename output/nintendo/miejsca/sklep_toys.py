@@ -174,7 +174,7 @@ def s_reka_milion(st, w, t, T):
         K.uk(st, t).napis("licznik", (0.02, 0.1, 0.98, 0.9), "1,000,000", oprocz=("ramię 1", "ramię 2", "dziecko 2"))
         W.SW.iskry(st, t, t_s, 700, Y_DASZ - 38, p=P_F + 0.04, seed=671, col=(1.0, 0.86, 0.4))
     # kolejka przesuwa się z każdym strzałem
-    for i, (key, h, x) in enumerate(KOLEJKA):
+    for i, (key, h, x) in enumerate(KOLEJKA[:7]):
         kr = sum(A.gladko(A.okno(t, s[0] + 0.25 + 0.07 * i, s[0] + 0.55 + 0.07 * i)) for s in STRZALY[1:]) * 22
         idz = any(s[0] + 0.25 + 0.07 * i < t < s[0] + 0.55 + 0.07 * i for s in STRZALY[1:])
         K.lalka(st, t, f"kolejka {i}", key, x + kr - 66, h=h, flip=1.0, wejscie=False, glebia=-0.004 * (i % 2), hop=5 if idz else 0, przod=20 + 60 * A.puls(t, 0.15 + 0.13 * i, 0.15, 0.25, 0.3) * (h < 200), tyl=6,

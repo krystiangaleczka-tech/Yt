@@ -229,18 +229,18 @@ def s_dlug_kredyt(st, w, t, T):
     X_YO, X_G, X_KA = 560, 236, 930
     pod = A.tor(t, (0.0, 0.0), (0.55, 1.0))
     prz = 0.72  # gość przejął
-    CH = (X_YO - 84 - 60 * A.gladko(pod), 494 - 16 * math.sin(math.pi * A.okno(t, 0, 0.55)))
+    CH = (X_YO - 84 - 60 * A.gladko(pod), 514 - 10 * math.sin(math.pi * A.okno(t, 0, 0.55)))
     yo = K.lalka(st, t, "yokoi", "yokoi_garnitur", X_YO, h=312, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((CH[0] + 60, CH[1] + 4)) if t < prz else W.dosieg(A.tor(t, (prz, (CH[0] + 60, CH[1] + 4)), (prz + 0.3, (X_YO - 40, 560)), (t_o, (X_YO - 40, 560)), (t_o + 0.35, (X_YO - 60, 402)), (T, (X_YO - 60, 408)))),
-                 tyl=A.tor(t, (0, 10), (t_o, 12), (t_o + 0.4, 120), (T, 126)), mina=[(0.0, "radosc"), (t_o + 0.35, "zdziwienie")], lean=A.tor(t, (0, 3), (0.5, 8), (1.0, 0), (t_o + 0.3, -4)), kiwa=A.tor(t, (0, 4), (t_o, 0), (t_o + 0.25, -14), (T, -8)))
-    cel_g = A.tor(t, (0.0, (X_G + 70, 520)), (0.5, (CH[0] - 34, CH[1] + 10)), (prz, (CH[0] - 34, CH[1] + 10)), (prz + 0.35, (X_G + 74, 452)), (T, (X_G + 74, 450)))
+                 tyl=A.tor(t, (0, 10), (t_o, 12), (t_o + 0.4, 120), (T, 126)), mina=[(0.0, "radosc"), (t_o + 0.35, "zdziwienie")], lean=A.tor(t, (0, 0), (0.5, 3), (1.0, 0), (t_o + 0.3, -4)), kiwa=A.tor(t, (0, 4), (t_o, 0), (t_o + 0.25, -14), (T, -8)))
+    cel_g = A.tor(t, (0.0, (X_G + 70, 520)), (0.5, (CH[0] - 34, CH[1] + 10)), (prz, (CH[0] - 34, CH[1] + 10)), (prz + 0.35, (X_G + 80, 476)), (T, (X_G + 80, 474)))
     go = K.lalka(st, t, "gosc", "gosc", X_G, h=316, flip=1.0, wejscie=False, przod=W.dosieg(cel_g), tyl=A.tor(t, (0, 12), (prz, 12), (prz + 0.3, 40)), mina=[(0.0, "neutral"), (prz, "radosc"), (t_o + 0.4, "zdziwienie")], lean=A.tor(t, (0, 2), (0.5, 7), (1.1, -3)), kiwa=A.tor(t, (0, 0), (t_o + 0.2, 0), (t_o + 0.5, -10)))
     if t < prz:
         W.rzecz(st, t, "strzelba na światło", strzelba(), CH[0], CH[1] - 2, 62, W.P_LALKI + 0.022, anchor=(0.5, 0.42), rot=-4 * pod, sx=1.0)
     else:
         gx, gy = go["przod"]["dlon"]
-        W.rzecz(st, t, "strzelba na światło", strzelba(), gx, gy, 62, W.P_LALKI + 0.022, anchor=(0.42, 0.6), rot=A.tor(t, (prz, -4), (prz + 0.35, -26), (T, -24)))
+        W.rzecz(st, t, "strzelba na światło", strzelba(), gx, gy, 62, W.P_LALKI + 0.022, anchor=(0.42, 0.6), rot=A.tor(t, (prz, -4), (prz + 0.35, -22), (T, -20)))
         if t < t_o + 0.6:
-            promien(st, t, prz + 0.42, (gx + 112, gy - 62), (640, 190), 0.80, dl=0.6)
+            promien(st, t, prz + 0.42, (gx + 116, gy - 54), (640, 190), 0.80, dl=0.6)
     # kartki ORDER sypią się z góry
     r = W.SW._rnd
     for i in range(34):
@@ -259,11 +259,11 @@ def s_dlug_kredyt(st, w, t, T):
     # kasjer: najpierw wydaje bilety, potem stempluje pożyczki
     ud = [t_b + 0.02, t_k + 0.02, t_k + 0.27, t_k + 0.52] + [t_k + 0.77 + 0.24 * j for j in range(3)]
     f = max((max(0.0, 1 - abs(t - x) / 0.12) for x in ud), default=0.0)
-    PAP = (X_KA - 40, YB - 2)
+    PAP = (X_KA - 78, YB - 2)
     sx, sy = PAP[0], PAP[1] - 62 + 56 * A.gladko(f)
     if t < t_b - 0.35:
         sy = PAP[1] - 52 + 4 * math.sin(t * 5)
-    ka = K.lalka(st, t, "kasjer", "kasjer", X_KA, h=308, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((sx + 4, sy - 34)), tyl=W.dosieg((X_KA + 26, YB - 2), "tyl"), mina=[(0.0, "neutral"), (t_b - 0.1, "zdziwienie"), (t_k, "zlosc")], lean=5 * A.gladko(f) + 2, kiwa=A.tor(t, (0, 4), (t_o + 0.3, -10), (t_b - 0.4, 6), (T, 10)) + 4 * f)
+    ka = K.lalka(st, t, "kasjer", "kasjer", X_KA, h=308, flip=-1.0, wejscie=False, glebia=-0.03, przod=W.dosieg((sx + 4, sy - 34)), tyl=W.dosieg((X_KA + 26, YB - 2), "tyl"), mina=[(0.0, "neutral"), (t_b - 0.1, "zdziwienie"), (t_k, "zlosc")], lean=3 * A.gladko(f), kiwa=A.tor(t, (0, 4), (t_o + 0.3, -10), (t_b - 0.4, 6), (T, 10)) + 4 * f)
     n_l = sum(1 for x in ud if t >= x)
     for i in range(n_l + 1):
         W.rzecz(st, t, f"pożyczka {i}", zamowienie("LOAN" if i < n_l else "", (190, 44, 38)), PAP[0] - ((142 + 10 * i) * A.gladko((t - ud[i] - 0.05) / 0.14) if i < n_l else 0), PAP[1] - 2 - (7 * i + 10) * (i < n_l), 88, W.P_PRZOD + 0.004 + 0.0003 * i, anchor=(0.5, 0.5), rot=(-1) ** i * 4 * (i < n_l), sy=0.8)

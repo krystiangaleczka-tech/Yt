@@ -920,7 +920,7 @@ STROJE = {  # wariant lalki od ujęcia do odwołania; między wariantami jest sk
 WEJSCIA_W_UJECIU = {  # kto wchodzi do kadru w trakcie ujęcia
     "b_rodzina": ["przechodzien"], "art_malarz": ["miyamoto"], "reka_dyplom": ["urzednik"], "reka_chwyt": ["brygadzista"],
     "reka_wezwanie": ["yamauchi_mlody"], "auto_sharp": ["yamauchi", "prezes_sharp"], "usa_srubki": ["yoko"], "sl_slawa": ["yokoi_garnitur"],
-    "mu_fabryka": ["dzieci"], "plan_taxi": ["taxi_1", "taxi_2", "taxi_3", "taxi_4"], "reka_milion": ["dziecko_1", "dziecko_2", "dziecko_4"],
+    "mu_fabryka": ["dzieci"], "plan_taxi": ["kierowca 0", "kierowca 1", "kierowca 2", "kierowca 3"], "reka_milion": ["dziecko 0", "dziecko 1", "dziecko 2", "dziecko 3"],
 }
 WEJSCIA_NA_CIECIU = {  # kto jest w kadrze od pierwszej klatki, choć poprzednie ujęcie tej samej sceny go nie pokazało
     "gang_bankrut": [], "auto_pasazer": ["yamauchi"], "usa_mario": ["yoko"], "mu_koniec": ["dziewczynka"],

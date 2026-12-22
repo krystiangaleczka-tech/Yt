@@ -236,7 +236,7 @@ def s_auto_pomysl(st, w, t, T):
     scena(st, w, t, 1979)
     zam = A.gladko(A.okno(t, t_h - 0.1, t_h + 0.32))
     sw = A.gladko(A.okno(t, t_r - 0.05, t_r + 0.25)) * (0.88 + 0.12 * math.sin(t * 11))
-    C = (656, 534 - 14 * zam)
+    C = (656, 543 - 14 * zam)
     H = 122 * (1 - 0.46 * zam)
     k = H / 280
     PK = W.P_PRZOD + 0.012
@@ -257,7 +257,8 @@ def s_auto_pomysl(st, w, t, T):
                 st.put(KL.spr(f"klawisz {z}", img, rim=0), gx, gy - podw, PK + 0.001, h=38 * k * (1 + 0.25 * A.puls(t, t_g + 0.35, 0.1, 0.1, 0.25) * zost), anchor=(0.5, 0.5), rot=rot + (12 if podw else 0), shadow=(1, 2, 3, 0.4))
         else:
             s = t - t_g - 0.015 * i
-            vx, vy = -210 + 420 * ((i * 5) % 12) / 11, -330 - 70 * (i % 4)
+            vx = -210 + 420 * ((i * 5) % 12) / 11
+            vy = -330 - 70 * (i % 4) if abs(vx) > 130 else -150  # nad kalkulatorem jest twarz: środkowe lecą nisko
             x, y = gx + vx * s, gy + vy * s + 620 * s * s
             if y < 760:
                 u.put(f"klawisz {i}", KL.spr(f"klawisz {z}", img, rim=0), x, y, PK + 0.012, "rzecz", h=38 * k * (1 + 0.5 * s), anchor=(0.5, 0.5), rot=460 * s * (1 if i % 2 else -1), shadow=(2, 3, 4, 0.3))
