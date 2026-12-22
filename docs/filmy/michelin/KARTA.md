@@ -7,7 +7,8 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera (22.12.2026): „Zakładaj kartę filmu, ale najpierw każ przerobić hak
   (bez 0:00–0:07 i fałszywego twistu w 0:34), ścisnąć lata 1900–1926 i wyciąć lub domknąć segment 6:30”
-- [ ] 2. Szkice ujęć (trzy, z mapą tempa, scenografią, gagami i opakowaniem)
+- [ ] 2. Szkice ujęć — trzy gotowe ([porównanie](szkice/SZKICE.md)), czekają na wybór reżysera. Zlecone 22.12.2026: „Zatwierdzaj i puszczaj
+  trzy szkice. Poprawki haka i osi działają”
 - [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej)
 - [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
 - [ ] 6. Lektor i dźwięk
@@ -20,7 +21,7 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 | Uwaga | Zmiana |
 |---|---|
-| „Wytnij 0:00–0:07. Zaczynasz od aforyzmu jak z LinkedIna” | Film zaczyna się od kucharza, bez zapowiedzi i bez tezy. Teza pada dopiero w payoffie, już nie jako aforyzm: „It's the best tire ad ever made, and it never mentions a tire.” |
+| „Wytnij 0:00–0:07. Zaczynasz od aforyzmu jak z LinkedIna” | Film zaczyna się od kucharza, bez zapowiedzi i bez tezy. Teza pada dopiero w payoffie, już nie jako aforyzm: „The star is the best tire ad ever made, and it never mentions a tire.” |
 | „Spalony twist w 0:34… graj eskalacją absurdu” | „Tire company” pada w drugim zdaniu jako rzecz oczywista, a opona stoi w kuchni od pierwszej klatki. W 0:26 zamiast odkrycia jest eskalacja: jedyne sprawdzone wyjście to zamknąć restaurację. |
 | „3-minutowy zjazd do podręcznika (0:45–3:50)… maks. 90 s albo przeplataj” | Zrobione jedno i drugie: lata 1900–1926 mają 90 s w dwóch blokach po 45 s, a między nimi Bras czeka na odpowiedź. Najdłużej bez niego jest 45 s. |
 | „Segment 6:30–7:20 to obce ciało. Wytnij albo zepnij z tezą” | Spięty i skrócony z 50 do 20 s. Bez pytania „czy zaufanie przetrwa”: płacą miasta, a kucharz nadal nie jest klientem. |
@@ -29,6 +30,17 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 | Miniatura: „żeby na telefonie ręka, czapka i napis nie zlały się w tłok” | Trzy osobne strefy i próg do sprawdzenia w 320 × 180 (sekcja 3). |
 | „Tytuł: Bierz #1” | He Quit the Michelin Guide. It Put Him Back. |
 
+**Drugi werdykt, 22.12.2026 (wdrożony od razu w szkicach, „bez osobnej rundy na kartę”):**
+
+| Uwaga | Zmiana |
+|---|---|
+| „Five hundred meals → five hundred plates” | Zmienione. Sam Bras mówił o talerzach („chaque assiette qui sort”), „meals” jest z angielskiego tłumaczenia AFP. |
+| „podwójne them → lepiej asking a tire company to take them back” | Zmienione. |
+| „Ostatnie zdanie: wytnij three-star” | Zmienione. |
+| „1920 r. (szkoły)… jeśli nie potwierdzi, do wycięcia” | Wycięte razem z całym niesprzedanym nakładem: pięć stron powtarza dawne hasło francuskiej Wikipedii, z którego ta historia już zniknęła. Próba 1 stoi teraz na wyrzuceniu płatnych reklam z przewodnika. |
+| „Zakaz wydłużania na siłę do 7:30” | Szkice mają 7:04–7:15 i kontrola nie przepuści dłuższego niż 7:30. |
+| 2018 r. „to nie dziura, tylko paliwo” | Zdanie „What one director had allowed, the next could simply undo.” zamyka powrót Brasa we wszystkich szkicach. |
+
 ## 1. Pomysł i badanie
 
 Pomysł reżysera (22.12.2026): film o tym, dlaczego producent opon przyznaje gwiazdki Michelin.
@@ -36,7 +48,7 @@ Pomysł reżysera (22.12.2026): film o tym, dlaczego producent opon przyznaje gw
 - **Popyt i luka:** na YouTube jest co najmniej kilkanaście filmów i Shortsów o tym, że przewodnik miał sprzedawać opony (wyszukiwarka
   22.12.2026, sądząc po tytułach i opisach). O Brasie są krótkie materiały prasowe, głównie po francusku. O kucharzu, który oddał gwiazdki,
   jest sporo, ale o Marco Pierre White. Połączenia Brasa z oponami nie znalazłem.
-- **Świeże wejście:** w 2026 r. mija sto lat od pierwszych gwiazdek, a 20.12.2026 „New York Times” opisał braki inspektorów.
+- **Świeże wejście:** w 2026 r. mija sto lat od pierwszych gwiazdek, a w grudniu 2026 r. „New York Times” opisał braki inspektorów (przedruk w „Inquirerze” z 19.12).
 - **Niesprawdzone:** wyświetlenia tych filmów wobec subskrypcji (vidIQ bez kredytów do 23.12.2026).
 
 | Kąt | Jedno zdanie | Bohater | Zwrot | Co widz wie na końcu | Scena akcji na start |
@@ -46,9 +58,9 @@ Pomysł reżysera (22.12.2026): film o tym, dlaczego producent opon przyznaje gw
 
 - **Idea filmu:** *Nie ta reklama działa najlepiej, która zachwala towar, tylko ta, która o nim milczy.*
 - **Da się z nią nie zgodzić:** wielu powie, że przewodnik urósł, bo był rzetelny, a nie dlatego, że był sprytną reklamą.
-- **Próby idei:** 1) 2:10 płatny przewodnik się nie sprzedaje, można wrócić do reklam; 2) 4:15 przewodnik przynosi straty, można go zamknąć;
-  3) 6:15 pojawiają się inni płacący. **Dowód:** 5:45, a klamra pokazuje go drugi raz.
-- **Pytanie makro:** „So why can't a three-star chef say no to a company that sells tires?” (0:33) → odpowiedź od 5:20 (73 % filmu).
+- **Próby idei:** 1) bracia wyrzucają z przewodnika płatne reklamy, choć z nich żył; 2) przewodnik przynosi straty, można go zamknąć;
+  3) pojawiają się inni płacący. **Dowód:** scena z oponami, a klamra pokazuje go drugi raz.
+- **Pytanie makro:** „So why can't a chef say no to a company that sells tires?” (0:33) → odpowiedź od ok. 5:20 (74 % filmu).
 - **Wyjątek od zasady 0.6** (Retencja: idea jako pierwsze zdanie prologu, 15.12.2026): reżyser wyciął tezę z otwarcia 22.12.2026. W rozpisce
   zamiast `otwarcie` idzie `"bez_otwarcia": "reżyser 22.12.2026: teza zostaje na payoff"`, tak jak w NVIDII. Zasada w Podręczniku bez zmian.
   Razem z tezą wypada zapowiedź z sześciu skrótów (Wytyczne 1.26).
@@ -85,7 +97,7 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | Co mówi film | Źródło | Status |
 |---|---|---|
 | We wrześniu 2017 r. Bras poprosił o pominięcie Le Suquet w wydaniu 2018. Trzy gwiazdki restauracja miała od 1999 r., zdobył je jego ojciec Michel. | **[NPR](https://www.npr.org/sections/thetwo-way/2017/09/21/552691774/three-star-chef-asks-michelin-guide-to-leave-him-out-i-will-be-able-to-feel-free)**, **[Taipei Times/AFP](https://www.taipeitimes.com/News/feat/archives/2019/01/26/2003708645)** | pewne |
-| „Every day one of the 500 meals that leaves the kitchen could be judged”; kontrole 2–3 razy w roku, bez zapowiedzi | **Taipei Times/AFP** (słowa Brasa) | pewne |
+| Każdego dnia oceniony może być jeden z 500 talerzy; kontrole 2–3 razy w roku, bez zapowiedzi | **Taipei Times/AFP** („one of the 500 meals”), **[Paris Match Belgique](https://www.parismatch.be/lifestyle/food/2017/09/22/quand-les-etoiles-michelin-laissent-un-gout-amer-aux-chefs-Z4MIN7NQMBEMJECGQC4FM4ZTYQ/)** („chaque assiette qui sort”) | pewne; liczby 500 po francusku nie znalazłem |
 | Inni trzygwiazdkowi kucharze wychodzili przez zamknięcie albo gruntowną zmianę restauracji | **NPR** | pewne; lektor mówi tylko o zamknięciu |
 | Styczeń 2018: Michelin się zgadza, bo „trudno mieć w przewodniku restaurację, która nie chce w nim być” | **[Euronews](https://www.euronews.com/2018/01/30/michelin-accepts-french-chef-giving-up-stars-for-first-time)** | pewne |
 | Styczeń 2019: restauracja wraca z dwiema gwiazdkami; Bras: „This contradictory decision has left us with doubts” | **Taipei Times/AFP**, **[Restaurant Online](https://restaurantonline.co.uk/Article/2019/01/22/Michelin-Guide-France-restaurants-Sebastien-Bras)** | pewne |
@@ -95,7 +107,13 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | 1900 r.: 2897 zgłoszonych aut i 35 000 darmowych przewodników, czyli 12 na auto (nasz rachunek) | **[L'Argus](https://www.largus.fr/actualite-automobile/la-saga-du-guide-michelin-3690383.html)**, **[Michelin](https://guide.michelin.com/fr/fr/article/features/le-guide-michelin-une-longue-histoire)** (nakład) | pewne |
 | Przewodniki podpierały stół w warsztacie | **Michelin**: „l'histoire raconte” | legenda; lektor: „the story goes” |
 | Od 1920 r. przewodnik kosztuje 7 franków | **Michelin**, **L'Argus** | pewne |
-| Wydanie z 1920 r. zalegało i trafiło do uczniów | **L'Argus**, **[Le Tribunal du Net](https://www.letribunaldunet.fr/insolite/guide-michelin-gratuit-etabli-bancal-histoire.html)** | słabe: drugie źródło to portal z ciekawostkami i może powtarzać pierwsze |
+| Pierwsze wydania żyły częściowo z reklam; płatny przewodnik ukazał się już bez nich | **Michelin** (obie strony), **[Le Blog Auto](https://leblogauto.com/2020/07/record-mondial-guide-michelin-de-1900.html)**, **Moniteur Automobile** | pewne; Herodote.net podaje 1908 r., więc lektor nie mówi, kiedy to było |
+| Niesprzedane wydanie z 1920 r. rozdane uczniom | L'Argus, Le Blog Auto, Le Tribunal du Net, tchac.co i [dawna kopia francuskiej Wikipedii](https://fr-academic.com/dic.nsf/frwiki/740692) | **wycięte**: niemal te same słowa, więc to jedno źródło, nie pięć |
+| Szef przewodnika zaczynał w firmie od sprzedaży opon dealerom | **Le Temps** | pewne, jedno źródło po rozmowie z nim |
+| Inspektor je średnio 300 razy w roku; dawniej zostawiał czasem wizytówkę, „we're not ghosts”; była inspektorka: trzy tygodnie w miesiącu w trasie | **Inquirer/NYT** | pewne; relacje inspektorów pracujących w USA |
+| Tego samego dnia Auberge de l'Ill w Alzacji straciła trzecią gwiazdkę po 51 latach | **Taipei Times/AFP**, **Restaurant Online** | pewne |
+| Bras odebrał powrót jako przekaz, że „restauracja nie ma wyboru, musi żyć pod presją” | **Restaurant Online** za Centre Presse Aveyron | pewne; to jego odczytanie, nie słowa przewodnika |
+| Popisowa sałatka rodziny (gargouillou) ma 50–60 składników i codziennie jest inna | **NPR** | pewne |
 | 1926 r.: pierwsze gwiazdki dla 46 restauracji | **National Geographic** | pewne |
 | Były inspektor: „Our neighbors never knew what I did” | **[Inquirer za „New York Timesem”](https://www.inquirer.com/food/restaurants/how-michelin-rates-restaurants-few-inspectors-20261219.html)**, grudzień 2026 | pewne |
 | W 2011 r. przewodnik tracił ponad 15 mln euro rocznie | **[Tyrepress za „Financial Timesem”](https://tyrepress.com/2011/07/guides-costing-michelin-15-million-euros-a-year)** | z drugiej ręki; tylko czas przeszły |
@@ -105,11 +123,13 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 
 - **Sporne daty, których lektor nie podaje:** zniknięcie reklam (1908 albo 1920), pierwsi inspektorzy (lata 20. albo 1933).
 - **Rodzaje źródeł:** wypowiedzi Brasa i Poullenneca, prasa, historia firmy na jej stronie, blog krytyka. Brakuje książki.
-- **Poza Wikipedią:** w haku 500 posiłków dziennie, w payoffie słowa Poullenneca z „Le Temps” (angielskie hasło przejrzane tylko częściowo).
+- **Poza Wikipedią:** w haku 500 talerzy dziennie, w payoffie słowa Poullenneca i jego początki przy oponach z „Le Temps” (angielskie hasło przejrzane tylko częściowo).
 - **Inscenizacja wymyślona przez nas:** odcinanie gwiazdek z nitek, opony w każdej scenie, goście zasłonięci kartami dań. Bras i Poullennec
   mówią tylko to, co jest w źródłach.
 
 ## 3. Oś i opakowanie
+
+Oś z zatwierdzonej karty. Dokładne czasy i kwestie są w szkicach; najbliżej tej osi jest szkic A.
 
 | Czas | Kto | Co się dzieje | Łącznik |
 |---|---|---|---|
@@ -117,7 +137,7 @@ Sprawdzone 22.12.2026. **Pogrubione** źródła przeczytałem na stronie wydawcy
 | 0:38–1:05 | Bras | List z 2017 r.: woli być mniej sławny niż oceniany. Firma sama nie wie, co odpowiedzieć. | dlatego |
 | 1:05–1:50 | **historia, 45 s** | 1900: dwanaście darmowych przewodników na każde auto. Podobno jeden podpiera stół w warsztacie. | ale |
 | 1:50–2:10 | Bras | Cztery miesiące czekania i 500 talerzy dziennie. Każdy gość może być inspektorem. | ale |
-| 2:10–2:55 | **historia, 45 s** | Przewodnik kosztuje 7 franków i zalega (*próba 1*). Kierowcy chcą adresów restauracji, więc w 1926 r. pojawia się gwiazdka. | dlatego |
+| 2:10–2:55 | **historia, 45 s** | Przewodnik kosztuje 7 franków, a bracia wyrzucają z niego płatne reklamy (*próba 1*). Kierowcy chcą adresów restauracji, więc w 1926 r. pojawia się gwiazdka. | dlatego |
 | 2:55–3:20 | Bras | Styczeń 2018: wypuszczają go. Pierwszy spokojny serwis. | dlatego |
 | **3:20** | | **Punkt obietnicy (45 %):** powód, dla którego wróci, od dawna stoi w tej książce, w trzech krótkich linijkach. | ale |
 | 3:20–4:15 | sale jadalne | Strach: inspektor, o którym nie wiedzą nawet sąsiedzi; cała kuchnia zgaduje, który to stolik. | dlatego |
@@ -131,14 +151,15 @@ Kwestie, na których stoi druga połowa:
 
 - 5:20 „One star: a very good restaurant in its category. Two: worth a detour. Three: worth a special journey.”
 - 5:30 „That isn't a grade for the chef. Those are driving directions.”
-- 5:45 „It's the best tire ad ever made, and it never mentions a tire.” (idea)
+- 5:45 „The star is the best tire ad ever made, and it never mentions a tire.” (idea; „the star”, nie „it”, bo sam przewodnik z 1900 r. uczył
+  zmieniać opony i film o tym mówi)
 - 6:00 „So he can't hand the stars back. They don't belong to him, the guide's director said.”
 - 6:15 „These days, cities and states often pay to bring the guide to town. But it's still a service for the end user, not for the industry.”
 - 6:27 „So a restaurant can't resign from it, any more than a mountain can resign from a map.”
 - koniec: „He asked for zero stars. He's down to one. And to find out if it's worth it, you still have to drive.”
 
-**Uczciwa dziura:** w 2018 r. Michelin naprawdę go wypuścił, więc „nie może odejść” nie jest prawdą przez cały film. Dlatego 2:55 pokazuje to
-wprost, a 4:45 mówi, co się zmieniło. Bez tego widzowie wytkną to w komentarzach.
+**Rok 2018 to paliwo** (reżyser 22.12.2026): Michelin naprawdę go wypuścił, a po zmianie dyrektora cofnął zgodę, więc kucharz jest zdany na łaskę
+firmy. Film mówi to wprost. Że to nowy dyrektor zdecydował o powrocie, pozostaje domysłem: lektor podaje tylko kolejność zdarzeń.
 
 | Para | Tytuł EN | Miniatura | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
@@ -158,20 +179,20 @@ wprost, a 4:45 mówi, co się zmieniło. Bez tego widzowie wytkną to w komentar
 
 ## 4. Hak i pierwsze 3 minuty
 
-Czasy liczone dla 2,6 słowa/s i przerw 0,75 s; 87 słów. Prawdziwą długość da dopiero nagranie.
+Brzmienie zatwierdzone 22.12.2026, wspólne dla trzech szkiców. Czasy policzone z tempa lektora; prawdziwe da dopiero nagranie.
 
 | Czas | Kwestia EN | Obraz |
 |---|---|---|
 | 0:00 | This chef has three stars, the highest honor a restaurant can get. | kucharz dźwiga trzy wielkie gwiazdy na nitkach; siedzi na oponie jak na taborecie |
-| 0:05 | But he's asking the tire company that gave them to take them back. | odcina nitki nożem i pakuje gwiazdy do koperty (**pierwszy konflikt**) |
-| 0:11 | Because any of today's five hundred meals could be the one its inspectors judge. | sala pełna gości, wszyscy naraz zasłaniają twarze kartami dań |
+| 0:05 | But he's asking a tire company to take them back. | odcina nitki nożem i pakuje gwiazdy do koperty (**pierwszy konflikt**) |
+| 0:11 | Because any of today's five hundred plates could be the one its inspectors judge. | sala pełna gości, wszyscy naraz zasłaniają twarze kartami dań |
 | 0:17 | So they let him go. | cisza; pierwszy spokojny oddech |
 | 0:20 | But a year later he's back in the book, with two stars he didn't want. | dwie gwiazdy spadają na blat, trzecia nitka zwisa pusta |
 | 0:26 | Other chefs got out by closing their restaurants. He just wanted to keep cooking. | obok zatrzaskują się żaluzje kolejnych restauracji; on dalej miesza w garnku |
-| 0:33 | So why can't a three-star chef say no to a company that sells tires? | zamyka drzwi na klucz, a gwiazda wsuwa się szparą pod nimi |
+| 0:33 | So why can't a chef say no to a company that sells tires? | zamyka drzwi na klucz, a gwiazda wsuwa się szparą pod nimi |
 
 - Pierwszy konflikt: 0:05 · pytanie makro: 0:33–0:38 · do 3:00 bez Brasa najwyżej 45 s.
-- Powrót w 0:20 zdradza już tytuł, więc nie jest grany jako niespodzianka. Nowe dla widza są 500 posiłków (0:11) i zamykanie restauracji
+- Powrót w 0:20 zdradza już tytuł, więc nie jest grany jako niespodzianka. Nowe dla widza są 500 talerzy (0:11) i zamykanie restauracji
   (0:26).
 - Bras dostaje imię dopiero w 0:38.
 
@@ -186,9 +207,10 @@ Czasy liczone dla 2,6 słowa/s i przerw 0,75 s; 87 słów. Prawdziwą długość
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- `kontrola_retencji.py` wymaga rozpiski `dane.py`, więc ruszy przy szkicach. Na razie policzone ręcznie: historia 90 s, obietnica 45 %,
-  odpowiedź od 73 %, żadna z zapisanych tu kwestii nie zaczyna się datą.
-- 7:20 jest krótsze niż zalecane 7:30–8:30 (Retencja). Cel 4:00 wymaga wtedy średnio 55 % obejrzenia. Brakujących sekund nie dokładamy wodą.
+- Szkice: `python3 docs/filmy/michelin/szkice/buduj_szkice.py` (tempo, decyzje reżysera, powtórzenia z innych filmów) i
+  `python3 scripts/kontrola_retencji.py docs/filmy/michelin/szkice/a` (tak samo b i c).
+- Film jest krótszy niż zalecane 7:30–8:30 (Retencja) i cel 4:00 wymaga średnio ok. 55 % obejrzenia. Reżyser 22.12.2026: „Zakaz wydłużania
+  na siłę do 7:30. Pauzy oddechowe i SFX same dobiją te 10–15 sekund bez waty”.
 
 ## 9. Prognoza w ciemno
 
