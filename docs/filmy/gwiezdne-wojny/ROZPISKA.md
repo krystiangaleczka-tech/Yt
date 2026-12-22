@@ -534,7 +534,7 @@ Plik składa się sam z zatwierdzonego szkicu, planu pierwszych 3 minut i `ujeci
 - 0,0 s: Lucas już popycha huśtawkę; dziecko w kartonowym pudełku leci i woła „ziuum”.
 - 1,6 s „kids”: Łapie pudełko na wysokości oczu i robi „ziuum” razem z nim.
 - 4,2 s „problem”: Wiatr przerzuca za nimi strony pustych okładek.
-- *Ciąg: ta sama huśtawka, bliżej. Plan średni huśtawki, najazd na okładki przy ostatnich słowach. Dwa „ziuum”, potem furkot pustych stron. Muzyka: ranczo.*
+- *Skok: pusta huśtawka → ta sama huśtawka, kilka lat później. Plan średni huśtawki, najazd na okładki przy ostatnich słowach. Dwa „ziuum”, potem furkot pustych stron. Muzyka: ranczo.*
 
 **58 · 5:38,4 · 5,6 s · plan ogólny** · Magazyn efektów C (`wielkie`, d05_03)  
 > But the beginning needed enormous cities, and nobody could build models that big.

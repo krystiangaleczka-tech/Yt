@@ -116,6 +116,25 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "rękaw po szkle": "materiał przeciera gładki panel (2)",
     "krzesło": "krzesło wyszarpnięte spod kogoś, nogi po podłodze (1)",
     "tłum: kolejka": "gwar długiej kolejki na ulicy, coraz głośniejszy (1, w pętli)",
+    "huśtawka": "sznur skrzypi o gałąź, wolno i równo (1, w pętli)",
+    "tablice: szyna": "duża tekturowa tablica sunie po drewnianej szynie (4, od wolnej do szybkiej)",
+    "wiatr: zmiana": "jeden powiew, inny ton na każdą porę roku (4)",
+    "głos: ziuum": "dziecko udaje samolot, potem dorosły razem z nim (2)",
+    "papier: furkot": "kilkanaście pustych kartek przerzuca wiatr (1)",
+    "młotki": "małe młotki w różnym rytmie (1, w pętli)",
+    "dach: trzask": "dach pęka i odłamki spadają na beton (1)",
+    "papier: wydech": "wielka papierowa harmonijka opada z długim wydechem (1)",
+    "klawiatura": "szybkie pisanie na klawiaturze z lat 90. (1, w pętli)",
+    "klawiatura: enter": "jeden mocny klawisz (1)",
+    "ekran: buczenie": "buczenie kineskopu, rośnie (1)",
+    "papier: rozdarcie": "gruby papier rozrywa się od środka (1)",
+    "chrupnięcie": "jedno delikatne chrupnięcie sałaty (1)",
+    "tłum: wdech": "wspólny wdech sześciu osób (1)",
+    "latarka: klik": "wyłącznik latarki (6, każdy trochę inny)",
+    "tło: wzgórza": "świerszcze i ciepły wiatr (1, w pętli)",
+    "tło: magazyn wieczorem": "wielka hala wieczorem, reflektory buczą (1, w pętli)",
+    "tło: pokój z monitorami": "wentylatory komputerów, ciemny pokój (1, w pętli)",
+    "tło: noc pod kinem": "nocna ulica, szelest namiotów (1, w pętli)",
     "oklaski": "oklaski trzech osób w małym gabinecie, urywają się (1)",
     "tektura: na marmur": "lekki kartonowy dom stawiany na blacie (2)",
     "waga": "skrzypnięcie sprężyny wagi, prawie nic (1)",
@@ -450,6 +469,29 @@ def z_uczciwie(c, T):
 
 def z_d_notatki(c, T):
     return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "papier: szurnięcie", "teczka wsuwa się pod okładkę"), (c["uchyla"], "papier: gruba karta", "okładka otwiera się jak drzwi"), (c["strona2"], "papier: strona", "następna strona, biała"), (c["strona3"], "papier: strona", "jeszcze jedna, też biała"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 5")]
+
+
+def z_czekanie(c, T):
+    return [(0.0, "tło: wzgórza", "tło przez całe ujęcie"), (0.0, "huśtawka", "pusta huśtawka się buja")] + [(max(0.0, c[k][0]), "tablice: szyna", f"wjeżdża {n}") for k, n in (("lato", "lato"), ("jesien", "jesień"), ("zima", "zima"))] + [(max(0.0, c[k][0]) + 0.1, "wiatr: zmiana", "inny ton wiatru") for k in ("lato", "jesien", "zima")] + [
+        (q, "papier: przyklejenie", f"okładka {i + 1} przy skrzynce") for i, q in enumerate(c["okladki"])] + [(c["siada"] + 0.2, "huśtawka", "Lucas siada, sznury skrzypią")]
+
+
+def z_czekanie_dzieci(c, T):
+    return [(0.0, "tło: wzgórza", "tło przez całe ujęcie"), (0.0, "huśtawka", "pudło leci w prawo i wraca"), (0.1, "głos: ziuum", "dziecko samo"), (c["lapie"], "papier: przyklejenie", "dłonie łapią karton"), (c["lapie"] + 0.12, "głos: ziuum", "razem"), (c["wiatr"], "wiatr: zmiana", "powiew znad skrzynki"), (c["wiatr"] + 0.05, "papier: furkot", "puste kartki")]
+
+
+def z_wielkie(c, T):
+    return [(0.0, "tło: magazyn wieczorem", "tło przez całe ujęcie"), (0.0, "młotki", "coraz głośniej do chwili trzasku"), (c["wybija"] - 0.10, "kamera: świst", "szarpnięcie w górę"), (c["wybija"], "dach: trzask", "wieża wybija dach"), (c["przechyla"], "papier: szurnięcie", "miasto się przechyla"), (c["sklada"], "papier: wydech", "wszystko składa się jak harmonijka"), (c["lezy"], "kurz: puf", "kurz po podłodze")]
+
+
+def z_dinozaury(c, T):
+    return [(0.0, "tło: pokój z monitorami", "tło przez całe ujęcie"), (0.0, "klawiatura", "pisze do klawisza Enter"), (c["rok"], "sznur", "zawieszka 1993"), (c["enter"], "klawiatura: enter", "Enter"), (c["enter"] + 0.05, "ekran: buczenie", "papier ekranu się wybrzusza"), (c["wychodzi"], "papier: rozdarcie", "pysk wychodzi z ekranu"),
+            (c["wychodzi"] + 0.02, "kamera: świst", "szarpnięcie w tył"), (c["gryzie"], "chrupnięcie", "jeden kęs kanapki")]
+
+
+def z_jeden_1999(c, T):
+    return [(0.0, "tło: noc pod kinem", "tło przez całe ujęcie"), (c["lina"], "bloczek", "bloczki na dachu ruszają"), (c["rusza"], "bloczek", "okładka zjeżdża i odwraca się na EPISODE ONE"), (c["otwarte"] - 0.05, "tłum: wdech", "wszystkie latarki na napisie"), (c["chodnik"], "tektura: spada na deski", "okładka staje na chodniku")] + [
+        (q, "latarka: klik", "gaśnie latarka") for q in c["gasna"]] + [(T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 6")]
 
 
 def zdarzenia(klucz):

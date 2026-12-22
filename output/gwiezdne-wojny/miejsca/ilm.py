@@ -436,3 +436,182 @@ def s_ilm_garstka(st, w, t, T):
     kreski(st, t, pod + 0.04, KX, BY - 60, P_LALKI + 0.006, r=92, ile=10, trwa=0.2)
     rampa(st)
     swiatlo(st, w, t, barwa=(1.06, 1.0, 0.92), dim=1.04)
+
+
+# =====================================================================================================================
+# WARIANT C — MIASTO Z KARTONU POD SAM DACH, LATA 80. (wielkie)
+# =====================================================================================================================
+DACH_Y = -150  # spód dachu
+
+
+@KL.klocek
+def _sciana_c(w=2300, h=1300, seed=951):
+    """Wysoka hala od dołu: blacha, słupy, krata okien pod dachem, wieczór."""
+    k = (92, 98, 116)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), k, TLO)], seed)
+    im = KL.warstwa(im, lambda d: [(d.line([(x, 0), (x, h)], fill=KL.sh(k, 0.82) + (190,), width=5), d.line([(x + 7, 0), (x + 7, h)], fill=KL.sh(k, 1.16) + (140,), width=3)) for x in range(10, w, 38)])
+    par = [(KL.R(x, 0, x + 40, h), KL.sh(RDZA, 0.62), GL2) for x in (560, 1130, 1700)] + [(KL.R(0, y, w, y + 22), KL.sh(RDZA, 0.7), GL2) for y in (420, 900)]
+    for x0 in (640, 1210):
+        for i in range(5):
+            for j in range(2):
+                par.append((KL.R(x0 + 92 * i, 500 + 92 * j, x0 + 80 + 92 * i, 580 + 92 * j), (46, 62, 104) if (i + j) % 3 else (250, 206, 122), GL))
+    KL._przyklej(im, KL.sklej(w, h, par, seed + 1), 0, 0)
+    return im
+
+
+@KL.klocek
+def _dach_c(czesc="caly", w=2300, h=190, seed=953):
+    """Dach hali widziany od spodu: belki i blacha; po uderzeniu w środku dziura z odgiętymi brzegami."""
+    k = (120, 82, 66)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h - 26), KL.sh(k, 0.8), TLO), (KL.R(0, h - 40, w, h - 6), k, dict(edge=3, shade=0.2))] + [(KL.P([(x, h - 40), (x + 60, 8), (x + 76, 8), (x + 16, h - 40)]), KL.sh(k, 1.15), GL2) for x in range(-30, w, 120)], seed)
+    if czesc == "dziura":
+        r = np.random.default_rng(seed)
+        c = w / 2 + 6
+        pts = [(c - 120, h + 4)] + [(c - 118 + 26 * i + r.uniform(-8, 8), 14 + (22 if i % 2 else 0)) for i in range(10)] + [(c + 122, h + 4)]
+        m = Image.new("L", (w, h), 255)
+        ImageDraw.Draw(m).polygon(pts, fill=0)
+        im.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel("A")), np.asarray(m))))
+    return im
+
+
+@KL.klocek
+def _odlamek(i=0, seed=955):
+    k = (120, 82, 66)
+    f = [[(4, 8), (70, 2), (62, 30), (20, 36)], [(2, 4), (50, 10), (40, 40), (8, 30)], [(6, 2), (90, 12), (84, 30), (2, 22)]][i]
+    return KL.sklej(96, 44, [(KL.P(f), KL.sh(k, [1.0, 1.2, 0.86][i]), dict(edge=3))], seed + i)
+
+
+@KL.klocek
+def _pietro(nr=0, w=150, h=74, kol=0, seed=961):
+    """Jedno piętro papierowego wieżowca: biały albo szary karton, rząd okien, gzyms."""
+    k = [(236, 232, 223), (214, 206, 190), (196, 202, 208), (226, 214, 186)][kol]
+    r = np.random.default_rng(seed + nr * 7 + kol)
+    par = [(KL.R(2, 0, w - 2, h), k, dict(kind="gladki", edge=2, contrast=0.8)), (KL.R(0, h - 8, w, h), KL.sh(k, 0.84), GL)]
+    n = max(2, int((w - 16) / 27))
+    b = (w - 16) / n
+    for i in range(n):
+        for j in range(2):
+            par.append((KL.R(10 + b * i, 9 + 29 * j, 10 + b * i + b * 0.62, 28 + 29 * j), (250, 210, 120) if r.random() < 0.42 else (92, 104, 128), GL))
+    return KL.sklej(w, h, par, seed + nr)
+
+
+@KL.klocek
+def _czubek(kol=0, w=150, h=84, seed=971):
+    k = [(236, 232, 223), (214, 206, 190), (196, 202, 208), (226, 214, 186)][kol]
+    return KL.sklej(w, h, [(KL.L([(w / 2, 4), (w / 2, 40)], 7), (150, 152, 160), GL), (KL.R(w * 0.24, 34, w * 0.76, h * 0.72), k, GL2), (KL.R(2, h * 0.68, w - 2, h), KL.sh(k, 0.92), GL2), (KL.E(w / 2, 8, 6, 6), (206, 70, 56), GL)], seed)
+
+
+@KL.klocek
+def _drabina_c(h=600, w=130, seed=973):
+    k = (206, 160, 96)
+    return KL.sklej(w, h, [(KL.R(20, y, w - 20, y + 12), KL.sh(k, 0.9), GL) for y in range(26, h - 14, 56)] + [(KL.P([(24, 2), (40, 2), (20, h - 2), (2, h - 2)]), k, GL2), (KL.P([(w - 40, 2), (w - 24, 2), (w - 2, h - 2), (w - 20, h - 2)]), k, GL2)], seed)
+
+
+def wieza(st, t, nazwa, x, y, p, w, n, kol, zloz=0.0, prz=0.0, gotowe=None, czubek=True, faza=0.0):
+    """Wieżowiec z pięter. zloz 0..1 — składanie w harmonijkę, prz — pochylenie, gotowe — ile pięter już stoi (ułamek: spada z góry)."""
+    hp = 74 * w / 150
+    gotowe = n if gotowe is None else gotowe
+    kat = 82 * zloz
+    hh = hp * math.cos(math.radians(kat)) + 2.2
+    cx, cy = x, y
+    u = uk(st, t)
+    with u.obiekt(nazwa, "mebel", rzad="za_meblem", p=p):
+        for i in range(int(math.ceil(gotowe))):
+            f = min(1.0, gotowe - i)
+            f = A.gladko(f) if f < 1 else 1.0
+            nad = 60 * (1 - f)
+            r = prz * (0.4 + 0.6 * i / max(1, n))
+            zig = (1 if i % 2 else -1) * 9 * math.sin(math.radians(kat)) * (0.5 if zloz > 0.98 else 1)
+            c = 1.0 + (0.16 if i % 2 else -0.22) * min(1.0, 1.4 * zloz)
+            st.put(KL.spr(f"piętro {i % 5} {kol}", _pietro(i % 5, kol=kol), rim=0, crop=False, pad=0), cx + zig, cy - nad, p + 0.00004 * i, w=w, sy=hh / hp, anchor=(0.5, 1.0), rot=r + zig * 0.35, shadow=(5, 6, 9, 0.35) if i % 3 == 0 else None, blur=0, tint=(c, c, c) if zloz > 0.02 else None, alpha=min(1.0, f * 3))
+            cx += hh * math.sin(math.radians(r)) * f
+            cy -= hh * math.cos(math.radians(r)) * f
+        if czubek and gotowe >= n:
+            st.put(KL.spr(f"czubek {kol}", _czubek(kol), rim=0, crop=False, pad=0), cx, cy + 2, p + 0.00004 * (n + 1), w=w, anchor=(0.5, 1.0), rot=prz + 34 * zloz * (1 if kol % 2 else -1), shadow=(4, 5, 7, 0.35), blur=0)
+    return cx, cy
+
+
+def cz_wielkie():
+    en, nb = sl("wielkie", "enormous"), sl("wielkie", "nobody")
+    return dict(pietro=0.42, wybija=en + 0.02, przechyla=nb - 0.10, sklada=nb + 0.42, lezy=nb + 1.25)
+
+
+def s_wielkie(st, w, t, T):
+    """Modelarze na drabinach dostawiają piętra papierowego miasta; najwyższa wieża wybija dach, a potem wszystko składa się jak harmonijka."""
+    cz = cz_wielkie()
+    pi, wy, prz, skl, lez = cz["pietro"], cz["wybija"], cz["przechyla"], cz["sklada"], cz["lezy"]
+    gora = A.gladko(A.okno(t, wy - 0.16, wy + 0.18)) * (1 - A.gladko(A.okno(t, skl - 0.05, skl + 0.62)))
+    kadr(st, t, T, "PO", na=(640, 404 - 306 * gora), ruch_="stoi", pf=P_LALKI, seed=58, drift=0.4, mnoznik=1.12 - 0.06 * gora - 0.08 * A.gladko(A.okno(t, skl, lez + 0.6)), wejscie=(0, -24, 0.35), wstrzas=[(wy + 0.02, 9), (lez, 6)])
+    u = uk(st, t)
+    tlo(st, _sciana_c(), y0=-560, p=P_SC)
+    podloga(st, KL.podloga(2300, 200, "beton", (120, 116, 120)), y=596)
+    peka = t > wy + 0.02
+    if peka:  # niebo nad halą w dziurze
+        klad(st, "niebo w dziurze", KL.niebo(420, 300, "zmierzch", gwiazdy=True), 646, DACH_Y + 30, P_SC + 0.002, w=420, rodzaj="dekoracja", cien=None)
+    with u.obiekt("dach hali", "dekoracja", p=P_SC + 0.02):
+        st.put(KL.spr("dach hali", _dach_c("dziura" if peka else "caly"), rim=0, crop=False, pad=0), 640, DACH_Y + 34, P_SC + 0.02, w=2300, anchor=(0.5, 1.0), shadow=(0, 12, 16, 0.45), blur=0)
+        klad(st, "ciemność nad dachem", _czern_c(), 640, DACH_Y - 140, P_SC + 0.0205, w=2300, rodzaj="dekoracja", cien=None)
+    swieci(st, 330, 660, 900, P_SC + 0.03, alpha=0.26, barwa=(1.0, 0.84, 0.56), sy=0.8)
+    swieci(st, 960, 660, 900, P_SC + 0.03, alpha=0.26, barwa=(1.0, 0.84, 0.56), sy=0.8)
+    # miasto: dwa rzędy; środkowa wieża rośnie w górę i przebija dach
+    zl = A.okno(t, skl, lez) ** 1.3
+    zl = min(1.0, zl)
+    kl = 9 * A.gladko(A.okno(t, prz, skl)) - 5 * A.puls(t, prz - 0.02, 0.1, 0.02, 0.12)
+    kiw = 1.1 * math.sin(t * 5)
+    BZ = 664
+    for i, (x, w_, n, kol) in enumerate(((236, 104, 4, 2), (392, 118, 6, 1), (900, 122, 6, 3), (1052, 108, 4, 2))):
+        rosnie = n if i not in (1, 2) else n - 1 + A.okno(t, pi - 0.55 + 0.42 * (i - 1), pi - 0.22 + 0.42 * (i - 1))
+        zi = min(1.0, A.okno(t, skl + 0.05 * i, lez + 0.03 * i) ** 1.3)
+        wieza(st, t, f"wieżowiec {i + 1}", x, BZ - 14, P_LALKI - 0.055 + 0.001 * i, w_, n, kol, zloz=zi, prz=(0.4 * kiw + kl * (0.5 if i % 2 else -0.4)) * (1 - zi) + 3 * zi * (1 if i % 2 else -1), gotowe=rosnie)
+    n = 10
+    rosn = 6 + 4 * A.okno(t, 0.12, wy) ** 1.15
+    pod = A.gladko(A.okno(t, wy - 0.12, wy + 0.10))
+    w_ = 184
+    tx, ty = wieza(st, t, "najwyższa wieża", 646, BZ + 4, P_LALKI - 0.040, w_, n, 0, zloz=zl, prz=(0.3 * kiw + kl) * (1 - zl) + 2 * zl, gotowe=rosn if t < wy else n, czubek=t > wy - 0.02)
+    if peka:
+        r = np.random.default_rng(5)
+        for i in range(9):  # kawałki dachu lecą w dół
+            vx, vy, rr = r.uniform(-300, 300), r.uniform(-520, -160), r.uniform(-500, 500)
+            dt = t - wy - 0.02
+            y = DACH_Y + 10 + vy * dt + 1100 * dt * dt
+            if y < 790:
+                klad(st, f"kawałek dachu {i}", _odlamek(i % 3), 646 + (30 * (i - 4)) + vx * dt, y, P_LALKI - 0.034 + 0.0002 * i, w=50 + 9 * (i % 4), anchor=(0.5, 0.5), rot=rr * dt, cien=(5, 8, 8, 0.4))
+        for i in range(3):
+            kurz(st, t, wy + 0.03 * i, 560 + 86 * i, DACH_Y + 44, P_LALKI - 0.036, sila=1.5, ile=8, seed=41 + i, trwa=0.8)
+        kreski(st, t, wy + 0.02, 646, DACH_Y + 20, P_LALKI - 0.03, r=150, ile=12, trwa=0.22)
+    for i in range(5):
+        kurz(st, t, lez - 0.05 + 0.05 * i, 240 + 200 * i, BZ + 6, P_LALKI - 0.02, sila=1.3, ile=7, seed=51 + i, trwa=0.9)
+    # troje modelarzy na drabinach
+    zosta = A.gladko(A.okno(t, lez - 0.1, lez + 0.35))
+    for i, (key, nz, dx, dyo, fl, h_) in enumerate((("modelarz1", "modelarz 1", 168, 252, 1.0, 318), ("modelarz2", "modelarz 2", 508, 240, 1.0, 306), ("modelarz3", "modelarz 3", 1112, 248, -1.0, 316))):
+        wz = 712 - dyo  # stopa na szczeblu
+        dr = 3.0 * math.sin(t * 22) * A.puls(t, wy, 0.05, 0.2, 0.4) + 2.2 * math.sin(t * 13 + i) * A.puls(t, skl, 0.2, 0.5, 0.5)
+        klad(st, f"drabina {i + 1}", _drabina_c(), dx + dr * 0.4, 716, P_LALKI - 0.006 + 0.0001 * i, w=118, h=None, rodzaj="mebel", rzad="lalki", rot=0.4 * dr, sy=(dyo + 214) / 600 * 130 / 118, cien=(7, 8, 9, 0.4))
+        stuk = A.puls((t + 0.13 * i) % 0.42, 0.10, 0.08, 0.02, 0.10) if t < prz else 0.0
+
+        def przod(s, i=i, fl=fl):
+            a = s["punkt"](236, 236 - 30 * stuk)
+            b = s["punkt"](206, 330)
+            q = A.gladko(A.okno(t, prz + 0.1, prz + 0.4)) * (1 - zosta)
+            c = s["punkt"](226, 150)
+            k1 = (a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q)
+            return k1[0] + (b[0] - k1[0]) * zosta, k1[1] + (b[1] - k1[1]) * zosta
+        s = u.lalka(nz, key, dx + dr, h_, y=wz, flip=fl, lean=2 * fl * stuk, przod=blisko(przod), tyl=blisko(lambda s: s["punkt"](196, 262), "tyl"), mina=[(0, "radosc"), (wy + 0.05, "zdziwienie"), (prz + 0.05, "strach"), (lez + 0.45, "zmeczenie" if i != 1 else "zdziwienie")], wejscie=False, kiwa=-13 * gora + 15 * zosta + 2 * math.sin(t * 2 + i), rzad="lalki")
+        if t < prz:  # młotek albo gotowe piętro w dłoni
+            hx, hy = s["przod"]["dlon"]
+            klad(st, f"młotek {i + 1}", _mlotek_c(), hx + 6 * fl, hy + 6, s["p"] + 0.0022, w=58, anchor=(0.24, 0.72), sx=fl, rot=(-34 + 44 * stuk) * fl, z=0.06, cien=(3, 5, 5, 0.4))
+        elif i == 1:  # środkowemu został w dłoni sam czubek wieży
+            hx, hy = s["przod"]["dlon"]
+            klad(st, "czubek w dłoni", _czubek(0), hx + 8, hy + 14, s["p"] + 0.0022, w=74, z=0.06, rot=-8, cien=(3, 5, 5, 0.4)) if t > skl + 0.1 else None
+    rampa(st)
+    swiatlo(st, w, t, barwa=(1.04, 1.0, 0.96), dim=1.08)
+
+
+@KL.klocek
+def _czern_c(w=2300, h=500, seed=975):
+    return KL.sklej(w, h, [(KL.R(0, 0, w, h), (40, 36, 48), TLO)], seed)
+
+
+@KL.klocek
+def _mlotek_c(w=84, h=54, seed=977):
+    return KL.sklej(w, h, [(KL.L([(10, h - 8), (62, 18)], 9), (170, 120, 76), GL2), (KL.P([(48, 6), (74, 2), (82, 26), (58, 32)]), (96, 100, 110), GL2)], seed)

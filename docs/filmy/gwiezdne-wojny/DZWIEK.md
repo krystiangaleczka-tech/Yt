@@ -725,15 +725,88 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | 4,77 | papier: strona | jeszcze jedna, też biała |
 | 5,68 | kurtyna | kurtyna się domyka, naklejka 5 |
 
+## 56. czekanie (327.2 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: wzgórza | tło przez całe ujęcie |
+| 0,00 | huśtawka | pusta huśtawka się buja |
+| 0,00 | tablice: szyna | wjeżdża lato |
+| 0,10 | wiatr: zmiana | inny ton wiatru |
+| 0,62 | papier: przyklejenie | okładka 1 przy skrzynce |
+| 1,40 | papier: przyklejenie | okładka 2 przy skrzynce |
+| 2,21 | papier: przyklejenie | okładka 3 przy skrzynce |
+| 3,17 | huśtawka | Lucas siada, sznury skrzypią |
+| 3,66 | tablice: szyna | wjeżdża jesień |
+| 3,76 | wiatr: zmiana | inny ton wiatru |
+| 4,45 | tablice: szyna | wjeżdża zima |
+| 4,55 | wiatr: zmiana | inny ton wiatru |
+
+## 57. czekanie_dzieci (333.1 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: wzgórza | tło przez całe ujęcie |
+| 0,00 | huśtawka | pudło leci w prawo i wraca |
+| 0,10 | głos: ziuum | dziecko samo |
+| 1,63 | papier: przyklejenie | dłonie łapią karton |
+| 1,75 | głos: ziuum | razem |
+| 4,15 | wiatr: zmiana | powiew znad skrzynki |
+| 4,20 | papier: furkot | puste kartki |
+
+## 58. wielkie (338.4 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: magazyn wieczorem | tło przez całe ujęcie |
+| 0,00 | młotki | coraz głośniej do chwili trzasku |
+| 1,14 | kamera: świst | szarpnięcie w górę |
+| 1,24 | dach: trzask | wieża wybija dach |
+| 2,25 | papier: szurnięcie | miasto się przechyla |
+| 2,77 | papier: wydech | wszystko składa się jak harmonijka |
+| 3,60 | kurz: puf | kurz po podłodze |
+
+## 59. dinozaury (344.0 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: pokój z monitorami | tło przez całe ujęcie |
+| 0,00 | klawiatura | pisze do klawisza Enter |
+| 0,10 | sznur | zawieszka 1993 |
+| 2,33 | klawiatura: enter | Enter |
+| 2,38 | ekran: buczenie | papier ekranu się wybrzusza |
+| 3,47 | papier: rozdarcie | pysk wychodzi z ekranu |
+| 3,49 | kamera: świst | szarpnięcie w tył |
+| 4,56 | chrupnięcie | jeden kęs kanapki |
+
+## 60. jeden_1999 (350.2 s filmu)
+
+| s | dźwięk | co się dzieje |
+|---|---|---|
+| 0,00 | tło: noc pod kinem | tło przez całe ujęcie |
+| 0,05 | bloczek | bloczki na dachu ruszają |
+| 3,01 | bloczek | okładka zjeżdża i odwraca się na EPISODE ONE |
+| 4,20 | tłum: wdech | wszystkie latarki na napisie |
+| 4,84 | tektura: spada na deski | okładka staje na chodniku |
+| 4,92 | latarka: klik | gaśnie latarka |
+| 5,01 | latarka: klik | gaśnie latarka |
+| 5,10 | latarka: klik | gaśnie latarka |
+| 5,18 | kurtyna | kurtyna się domyka, naklejka 6 |
+| 5,19 | latarka: klik | gaśnie latarka |
+| 5,28 | latarka: klik | gaśnie latarka |
+| 5,37 | latarka: klik | gaśnie latarka |
+
 ## Pliki potrzebne
 
 | dźwięk | czego szukać | użyć |
 |---|---|---|
 | banknot | jeden banknot szeleści i zostaje w dłoni (2) | 3 |
-| bloczek | sznurek na małym drewnianym bloczku (1) | 1 |
+| bloczek | sznurek na małym drewnianym bloczku (1) | 3 |
 | blok: rozwija się | gruby blok papieru rozwija się w dół, szelest (1) | 1 |
 | brama: łańcuch | blaszana brama podciągana na łańcuchu, szarpnięciami (1) | 1 |
 | budzik | dzwonek mechanicznego budzika, 1 s (1) | 1 |
+| chrupnięcie | jedno delikatne chrupnięcie sałaty (1) | 1 |
+| dach: trzask | dach pęka i odłamki spadają na beton (1) | 1 |
 | datownik | metalowy datownik stempluje papier na drewnie (2) | 3 |
 | datownik: muśnięcie | guma ledwo dotyka papieru (3) | 3 |
 | deszcz: szyba | spokojny deszcz po szybie, noc (1, w pętli) | 2 |
@@ -743,20 +816,26 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | drzwi: domknięcie | ciężkie drzwi z litego drewna, głuche domknięcie w marmurowym holu (1) | 2 |
 | drzwi: trzask | ciężkie drzwi zatrzaskują się, długi pogłos holu (1) | 1 |
 | dzwonek: ton | krótki ton dzwonka, dwa razy o różnej wysokości (2) | 2 |
+| ekran: buczenie | buczenie kineskopu, rośnie (1) | 1 |
 | flesz | flesz starej lampy: krótki trzask żarówki (1) | 1 |
 | flesz: ładowanie | cichy, rosnący pisk kondensatora (1) | 1 |
 | gilotynka | ostrze sklejarki przecina taśmę (1) | 1 |
 | guma: klinuje się | napompowana guma piszczy o metal (2) | 1 |
 | guma: siada | opona siada z westchnieniem (1) | 1 |
-| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 23 |
+| głos: ziuum | dziecko udaje samolot, potem dorosły razem z nim (2) | 2 |
+| huśtawka | sznur skrzypi o gałąź, wolno i równo (1, w pętli) | 3 |
+| kamera: świst | krótki świst szybkiego najazdu, 0,3 s (3) | 25 |
 | kapelusz: filc | filc kładziony na wiklinie, stłumione puknięcie (2) | 3 |
+| klawiatura | szybkie pisanie na klawiaturze z lat 90. (1, w pętli) | 1 |
+| klawiatura: enter | jeden mocny klawisz (1) | 1 |
 | kosz: harmonijka | płócienny kosz składa się na sprężynie, potem odskakuje (1) | 1 |
 | kosz: wiklina | coś lekkiego wpada do wiklinowego kosza (1) | 1 |
 | koła: po szynie | drewno sunie po szynie (1) | 2 |
 | koń: kopyta | drewniane łupinki udające kopyta, szybko (1) | 1 |
 | krzesło | krzesło wyszarpnięte spod kogoś, nogi po podłodze (1) | 2 |
-| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 7 |
-| kurz: puf | miękkie sapnięcie kurzu (2) | 7 |
+| kurtyna | ciężka kurtyna domyka się albo rozsuwa jednym szurnięciem (2) | 8 |
+| kurz: puf | miękkie sapnięcie kurzu (2) | 8 |
+| latarka: klik | wyłącznik latarki (6, każdy trochę inny) | 6 |
 | liczydło | kliknięcie paciorka na liczydle (3) | 3 |
 | lód: rozbicie | bryła lodu pęka od uderzenia, odłamki po drewnie (1) | 1 |
 | lód: szron | szron rośnie, drobne trzaski (1) | 2 |
@@ -772,20 +851,24 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | metal: spinacz | spinacz biurowy zatrzaskuje się na pliku (1) | 1 |
 | metal: sprężynka | mała sprężynka odskakuje i drga (1) | 2 |
 | mól | cichutki trzepot papierowych skrzydeł (2) | 2 |
+| młotki | małe młotki w różnym rytmie (1, w pętli) | 1 |
 | napój: pryska | ktoś parska w filiżankę (1) | 1 |
 | nitka: struna | napięta nitka brzęczy jak struna (2) | 2 |
 | nożyczki | cięcie taśmy filmowej ciężkimi nożyczkami (4) | 8 |
 | oklaski | oklaski trzech osób w małym gabinecie, urywają się (1) | 1 |
 | ołówek | szybkie rysowanie grubym ołówkiem (2) | 12 |
 | ołówek: słowo | powolne pisanie ołówkiem po papierze, z bliska (1) | 1 |
+| papier: furkot | kilkanaście pustych kartek przerzuca wiatr (1) | 1 |
 | papier: gruba karta | otwarcie i zamknięcie twardej okładki (2) | 7 |
 | papier: odklejanie | taśma albo naklejka odrywana jednym ruchem (2) | 4 |
-| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 16 |
+| papier: przyklejenie | płaskie klepnięcie dłonią w papier (2) | 20 |
+| papier: rozdarcie | gruby papier rozrywa się od środka (1) | 1 |
 | papier: spada | lekki szelest kartki na podłodze (2) | 7 |
 | papier: strona | przewrócenie pojedynczej strony, suche (4) | 32 |
 | papier: sunie po stole | twarda okładka rzucona po długim stole (1) | 1 |
-| papier: szurnięcie | gruby kartonik zjeżdża po papierze na blat (3, każdy o ton niżej) | 7 |
+| papier: szurnięcie | gruby kartonik zjeżdża po papierze na blat (3, każdy o ton niżej) | 8 |
 | papier: wachlarz | piętnaście kartek przelatuje pod kciukiem (1) | 1 |
+| papier: wydech | wielka papierowa harmonijka opada z długim wydechem (1) | 1 |
 | papier: zwinięcie | gruby papier odskakuje i się zwija (2) | 4 |
 | papier: złożenie | duży arkusz składa się na pół, jak zamykane drzwi (1) | 1 |
 | parasol | duży parasol otwiera się albo łopoce (2) | 1 |
@@ -820,17 +903,18 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | szkło: filtr | metalowy pierścień ze szkłem upada na drewno (3) | 4 |
 | szkło: klosz | szklany klosz podniesiony z drewnianej podstawy, dźwięczny (1) | 1 |
 | szkło: nuta | pojedyncza nuta potartego kieliszka (1) | 1 |
-| sznur | gruby sznur szybko odwija się z bloku (2) | 5 |
+| sznur | gruby sznur szybko odwija się z bloku (2) | 6 |
 | szpilka | szpilka wbita w korek (1) | 1 |
 | szpula | metalowa szpula toczy się po blacie i staje (2) | 1 |
 | tablica: kołysze się | karton stuka o drewno, coraz ciszej (1) | 1 |
 | tablica: upadek | duży karton uderza krawędzią, potem pada na płask na marmur (1) | 1 |
+| tablice: szyna | duża tekturowa tablica sunie po drewnianej szynie (4, od wolnej do szybkiej) | 3 |
 | taczka | metalowa taczka po trawie, brzęk zegarów (1, w pętli) | 3 |
 | talerz | talerz podniesiony z obrusa i odstawiony, brzęk sztućców (2) | 1 |
 | taśma: szelest | taśma filmowa leci przez palce i układa się w kosz (1, w pętli) | 2 |
 | teczka: otwarcie | tekturowa teczka otwiera się w ciszy (1) | 1 |
 | tektura: na marmur | lekki kartonowy dom stawiany na blacie (2) | 2 |
-| tektura: spada na deski | gruba kartonowa cyfra spada z półki na scenę (2) | 2 |
+| tektura: spada na deski | gruba kartonowa cyfra spada z półki na scenę (2) | 3 |
 | tektura: zderzenie | trzy grube tektury zderzają się krawędziami (1) | 1 |
 | telewizor: gaśnie | obraz lampowego telewizora zwija się do kropki (1) | 1 |
 | telewizor: przełączenie | klik gałki i skok głośności (1) | 1 |
@@ -845,10 +929,13 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | tło: hala zdjęciowa | wielka hala, daleki młotek (1, w pętli) | 1 |
 | tło: kabina | mała blaszana kabina, wentylator projektora (1, w pętli) | 1 |
 | tło: magazyn | długi magazyn z papierem, głucha cisza (1, w pętli) | 3 |
+| tło: magazyn wieczorem | wielka hala wieczorem, reflektory buczą (1, w pętli) | 1 |
 | tło: marmurowy hol | pusty hol z długim pogłosem (1, w pętli) | 2 |
 | tło: montażownia | nocna montażownia, szum przeglądarki (1, w pętli) | 4 |
+| tło: noc pod kinem | nocna ulica, szelest namiotów (1, w pętli) | 1 |
 | tło: noc w pokoju | cichy pokój, zegar za ścianą, noc za oknem (1, w pętli) | 2 |
 | tło: parking w upale | upał, cykady, daleka autostrada (1, w pętli) | 1 |
+| tło: pokój z monitorami | wentylatory komputerów, ciemny pokój (1, w pętli) | 1 |
 | tło: pokój zimą | cichy pokój, wiatr za szybą (1, w pętli) | 1 |
 | tło: poranek w domu | dom w sobotni ranek, ptaki za oknem (1, w pętli) | 3 |
 | tło: pusta scena | powietrze pustej sali, bardzo cicho (1, w pętli) | 11 |
@@ -861,10 +948,13 @@ Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra o
 | tło: ulica wieczorem | letni wieczór w mieście, auta i neon (1, w pętli) | 2 |
 | tło: urząd | hala z okienkami, daleki szmer (1, w pętli) | 1 |
 | tło: wiatr w trawie | wiatr w wysokiej trawie, daleki bęben (1, w pętli) | 1 |
+| tło: wzgórza | świerszcze i ciepły wiatr (1, w pętli) | 2 |
 | tło: świt na lotnisku | wiatr w trawie, daleki skowronek (1, w pętli) | 1 |
 | tłum: kolejka | gwar długiej kolejki na ulicy, coraz głośniejszy (1, w pętli) | 1 |
+| tłum: wdech | wspólny wdech sześciu osób (1) | 1 |
 | waga | skrzypnięcie sprężyny wagi, prawie nic (1) | 1 |
 | wentylator | stary wentylator na stojaku, metaliczny klekot (1, w pętli) | 1 |
+| wiatr: zmiana | jeden powiew, inny ton na każdą porę roku (4) | 4 |
 | worek | ciągnięty i puszczony płócienny worek, głuche klapnięcie (2) | 3 |
 | włącznik | klik włącznika światła (1) | 1 |
 | zegar: sekundnik | suchy skok sekundnika szpitalnego zegara (1, co sekundę) | 1 |

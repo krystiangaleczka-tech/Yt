@@ -197,7 +197,7 @@ UJECIA = {
             ("kids", "Łapie pudełko na wysokości oczu i robi „ziuum” razem z nim."),
             ("problem", "Wiatr przerzuca za nimi strony pustych okładek.")],
         napis="—", dzw="Dwa „ziuum”, potem furkot pustych stron.",
-        lacz=("ciąg", "ta sama huśtawka, bliżej"),
+        lacz=("skok", "pusta huśtawka → ta sama huśtawka, kilka lat później"),
         kto="Lucas i dziecko, cali w kadrze."),
     "wielkie": dict(
         war="C", kam="Plan ogólny od dołu, szarpnięcie w górę do dachu.",

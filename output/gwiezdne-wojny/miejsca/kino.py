@@ -1,4 +1,6 @@
 """Ulica przed kinem (`kino`): szyld z żarówek w zbliżeniu (`kina32`) i cała ulica zza okna baru (`premiera_kolejka`); wariant B — 1999."""
+from okladka import _okladka_nr
+from ranczo import pusta_w
 from wspolne import *  # noqa: F401,F403
 from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
 
@@ -342,3 +344,159 @@ def s_premiera_kolejka(st, w, t, T):
 @KL.klocek
 def _ulica_k(w=2300, h=420, seed=1723):
     return KL.ulica(w, h, chodnik=0.34, asfalt=(74, 66, 84), plyty=(206, 178, 152), kraweznik=(226, 204, 176), linie="pasy")
+
+
+# =====================================================================================================================
+# WARIANT B — MAJ 1999, NOC: NAMIOTY, LATARKI, LINA Z DACHU (jeden_1999)
+# =====================================================================================================================
+NOC9, MALACH, FUKS, LATAR = (22, 32, 63), (47, 143, 122), (193, 74, 125), (255, 224, 138)
+
+
+@KL.klocek
+def _kino_b(w=960, h=520, seed=1731):
+    """Ta sama fasada po przebudowie, nocą i z dołu: szeroki gzyms dachu, żebra, gabloty."""
+    k = KL.mix(TURKUS, NOC9, 0.42)
+    par = [(KL.R(10, 40, w - 10, h), k, dict(edge=3)), (KL.R(0, 14, w, 48), KL.sh(POMAR, 0.72), dict(edge=2)), (KL.R(20, 2, w - 20, 18), KL.sh(POMAR, 0.55), GL2)] + [(KL.R(x, 50, x + 16, h - 190), KL.sh(k, 1.25 if (x // 60) % 2 else 0.8), GL) for x in range(34, w - 30, 60)]
+    par += [(KL.R(10, h - 196, w - 10, h), KL.sh(k, 0.7), GL2)]
+    for x in (40, 170, w - 270, w - 140):
+        par += [(KL.R(x, h - 170, x + 100, h - 36), (216, 180, 104), GL2), (KL.R(x + 9, h - 161, x + 91, h - 45), [(110, 58, 74), (62, 84, 124), (150, 110, 66), (72, 98, 84)][(x // 10) % 4], GL)]
+    for x in (w / 2 - 128, w / 2 - 62, w / 2 + 4, w / 2 + 70):
+        par += [(KL.R(x, h - 178, x + 58, h - 2), (190, 152, 92), GL2), (KL.R(x + 7, h - 168, x + 51, h - 12), (96, 88, 104), GL)]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _szyld_b(w=520, h=128, seed=1733):
+    """Podświetlony panel nad wejściem: MAY 1999."""
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), KL.sh(POMAR, 0.8), dict(edge=3)), (KL.R(24, 22, w - 24, h - 22), (252, 238, 204), dict(kind="gladki", contrast=0.5, edge=1))], seed)
+
+    def rys(d):
+        for y in (32, h - 32):
+            d.line([(28, y), (w - 28, y)], fill=(178, 160, 126, 255), width=3)
+        d.text((w / 2, h / 2), "MAY 1999", font=KL.font(66, 900), fill=(34, 32, 40, 255), anchor="mm")
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _namiot(kol=0, w=290, h=190, seed=1735):
+    k = [MALACH, FUKS, (226, 150, 62), (92, 112, 178)][kol]
+    return KL.sklej(w, h, [(KL.P([(6, h - 4), (w * 0.42, 6), (w - 6, h - 4)]), k, dict(edge=3, shade=0.15)), (KL.P([(w * 0.42, 6), (w * 0.58, 20), (w - 6, h - 4), (w * 0.72, h - 4)]), KL.sh(k, 0.78), GL2), (KL.P([(w * 0.22, h - 4), (w * 0.42, h * 0.26), (w * 0.60, h - 4)]), KL.sh(k, 0.42), GL2), (KL.P([(w * 0.42, h * 0.26), (w * 0.60, h - 4), (w * 0.68, h - 4), (w * 0.47, h * 0.24)]), KL.sh(k, 1.2), GL2)], seed + kol)
+
+
+@KL.klocek
+def _latarka(w=62, h=26, seed=1737):
+    return KL.sklej(w, h, [(KL.R(3, 8, 42, 19), (62, 64, 74), GL2), (KL.P([(40, 7), (56, 2), (56, 24), (40, 19)]), (92, 96, 108), GL2), (KL.R(54, 3, 60, 23), (255, 240, 186), GL)], seed)
+
+
+@KL.klocek
+def _snop_l(w=520, h=150):
+    """Snop latarki: wąski początek z lewej, miękkie brzegi, gaśnie ku końcowi."""
+    x = np.linspace(0, 1, w)[None, :]
+    y = np.abs(np.linspace(-1, 1, h))[:, None]
+    pol = 0.10 + 0.86 * x
+    a = np.clip((pol - y) / (0.30 * pol + 0.02), 0, 1) * (1 - 0.55 * x) * np.clip(x / 0.02, 0, 1) * np.clip((1 - x) / 0.10, 0, 1)
+    im = np.zeros((h, w, 4), np.uint8)
+    im[..., :3] = LATAR
+    im[..., 3] = (a * 150).astype(np.uint8)
+    return Image.fromarray(im, "RGBA")
+
+
+def cz_jeden_1999():
+    ep, op = sl("jeden_1999", "Episode"), sl("jeden_1999", "opens")
+    kk = koniec_kw("jeden_1999")
+    return dict(lina=0.05, rusza=ep - 0.10, staje=ep + 0.82, otwarte=op, chodnik=kk + 0.22, gasna=[kk + 0.30 + 0.09 * i for i in range(6)])
+
+
+FANI = (("widz3", 214, 262, 1.0), ("widz1", 356, 250, 1.0), ("widz4", 474, 244, 1.0), ("widz2", 818, 246, -1.0), ("widz5", 934, 262, -1.0), ("studentka", 1070, 254, -1.0))
+
+
+def s_jeden_1999(st, w, t, T):
+    """Noc przed kinem: latarki błądzą po namiotach, z dachu zjeżdża na linie okładka EPISODE ONE, wszystkie snopy spotykają się na napisie."""
+    cz = cz_jeden_1999()
+    ru, sta, otw, cho, ga = cz["rusza"], cz["staje"], cz["otwarte"], cz["chodnik"], cz["gasna"]
+    e = A.gladko(A.okno(t, 0.2, sta + 0.3))
+    kadr(st, t, T, "PO", na=(640, A.tor(t, (0, 398), (otw, 372), (cho - 0.2, 372), (cho + 0.12, 402))), ruch_="stoi", pf=P_LALKI, seed=60, drift=0.4, mnoznik=1.03 + 0.17 * e, wejscie=(0, 26, 0.35), wstrzas=[(cho, 4)])
+    u = uk(st, t)
+    tlo(st, KL.niebo(2300, 1000, "noc", gwiazdy=True), y0=-300, p=0.40)
+    GX, GDACH = 640, 176
+    klad(st, "kino nocą", _kino_b(), GX, GDACH + 492, P_SC + 0.02, w=960, rodzaj="dekoracja", cien=(10, 8, 16, 0.5), blur=0)
+    with u.obiekt("ulica nocą", "dekoracja", p=P.droga):
+        st.put(KL.spr("ulica nocą", KL.ulica(2300, 260, chodnik=0.62, asfalt=(38, 42, 66), plyty=(104, 104, 128), kraweznik=(140, 136, 150), linie="pasy", seed=1739), rim=0, crop=False, pad=0), CX, 588, P.droga, w=2300, anchor=(0.5, 0.0), shadow=None)
+    # trzy okładki na dachu: pierwsza zjedzie, dwie puste zostają
+    for i, x in enumerate((476, 804)):
+        klad(st, f"pusta okładka na dachu {i + 1}", pusta_w("okladka", 1, seed=3062 + i), x, GDACH + 14, P_SC + 0.018, w=126, rodzaj="mebel", rot=(-5, 6)[i] + 0.8 * math.sin(t * 1.4 + i), blur=0)
+    klad(st, "szyld MAY 1999", _szyld_b(), GX, 508, P_SC + 0.034, w=404, rodzaj="mebel", rzad="przy_scianie", blur=0, cien=(6, 9, 12, 0.5))
+    swieci(st, GX, 460, 620, P_SC + 0.036, alpha=0.22 + 0.02 * math.sin(t * 19), barwa=(1.0, 0.84, 0.54), sy=0.55)
+    if 0.35 < t < sta - 0.5:
+        u.napis("szyld MAY 1999", (0.10, 0.22, 0.90, 0.78), "MAY 1999")
+    # okładka na linie: szarpnięcie, zjazd przed szyld, na końcu na chodnik
+    q = A.ruch(A.okno(t, ru, sta), 0.03, 0.05)
+    q2 = A.okno(t, cho - 0.24, cho) ** 1.7
+    CW, CH = 172, 172 * 820 / 640
+    GORA9, SRODEK, DOL = GDACH + 26, 400, 714
+    y = GORA9 + (SRODEK - GORA9) * q + (DOL - SRODEK) * q2
+    if t < ru:
+        y += 3 * abs(math.sin(t * 6)) * A.okno(t, 0.5, ru)
+    if t > cho:
+        y -= 10 * math.exp(-8 * (t - cho)) * abs(math.sin((t - cho) * 20))
+    przed = A.okno(t, ru - 0.02, ru + 0.05)
+    PO = P_SC + 0.018 if przed < 0.5 else P_LALKI - 0.045
+    rt = 4.0 * math.sin((t - ru) * 5.2) * math.exp(-1.1 * max(0, t - ru)) * (t > ru) * (1 - q2)
+    LINA = GDACH - 74
+    with u.obiekt("lina z dachu", "dekoracja", p=PO):
+        for s_ in (-1, 1):
+            xg = GX + 52 * s_
+            st.line([(xg, LINA), (GX + 52 * s_ + (y - CH - LINA) * -0.012 * rt, y - CH + 10)], PO, 5, (214, 190, 146), alpha=1.0)
+    for i in range(2):  # luźna lina ucieka z dachu od pierwszej klatki
+        klad(st, f"bloczek {i + 1}", _bloczek_9(), GX + 52 * (2 * i - 1), GDACH - 74, P_SC + 0.0172, w=44, anchor=(0.5, 0.5), rot=t * 260 * (1 if t < 1.2 or ru < t < sta or cho - 0.24 < t < cho else 0.0) + 40 * i, blur=0, cien=(3, 4, 5, 0.4))
+    ob = A.okno(t, ru - 0.02, ru + 0.30)  # na dachu wygląda jak dwie pozostałe; w locie odwraca się i ma numer
+    sx = max(0.04, abs(math.cos(math.pi * ob)))
+    if ob < 0.5:
+        klad(st, "pierwsza okładka na dachu", pusta_w("okladka", 1, seed=3061), GX, y - 6, PO + 0.0004, w=126 + 40 * ob, rodzaj="mebel", rzad="sciana", blur=0, sx=sx, cien=(6, 8, 10, 0.4))
+    else:
+        klad(st, "okładka EPISODE ONE", _okladka_nr("ONE", rot=2.0), GX, y, PO + 0.0004, w=CW, sx=sx, rodzaj="mebel", rzad="za_meblem" if przed >= 0.5 else "sciana", rot=rt, blur=0, cien=(9, 12, 16, 0.5))
+    if t > sta - 0.1 and t < T - 0.7:
+        u.napis("okładka EPISODE ONE", (0.18, 0.18, 0.92, 0.66), "EPISODE ONE")
+    if t > otw - 0.4:
+        jas = A.gladko(A.okno(t, otw - 0.25, otw + 0.1)) * (1 - 0.75 * A.okno(t, ga[0], ga[-1] + 0.1))
+        swieci(st, GX, y - CH * 0.55, 560, PO - 0.0004, alpha=0.62 * jas, barwa=(1.0, 0.90, 0.62), sy=0.95)
+    kurz(st, t, cho, GX, DOL + 4, P_LALKI - 0.04, sila=1.2, ile=8, seed=61, trwa=0.8)
+    # namioty i ludzie z latarkami
+    for i, (x, kol, w_) in enumerate(((150, 0, 262), (420, 1, 236), (866, 2, 236), (1130, 3, 262))):
+        klad(st, f"namiot {i + 1}", _namiot(kol), x, 676 + 4 * (i % 2), P_LALKI - 0.030 + 0.0004 * i, w=w_, rodzaj="mebel", rzad="za_meblem", blur=0, sx=1 if i % 2 else -1, rot=0.7 * math.sin(t * 2.6 + i))
+    cel = (GX, y - CH * 0.55)
+    for i, (key, x, h_, fl) in enumerate(FANI):
+        z = A.gladko(A.okno(t, otw - 0.42 + 0.05 * i, otw - 0.04 + 0.02 * i))
+        wst = A.gladko(A.okno(t, ru + 0.15 + 0.06 * i, ru + 0.55 + 0.06 * i))  # wstają, kiedy lina rusza
+        gora_ = max(z, 0.5 * A.okno(t, ru, ru + 0.3))
+        # błądzący cel: ściana, namioty, sąsiad
+        bx = x + fl * (230 + 120 * math.sin(t * 2.1 + 1.7 * i))
+        by = 566 + 56 * math.sin(t * 2.7 + 2.3 * i)
+        tx, ty = bx + (cel[0] - bx) * z, by + (cel[1] - by) * z
+        L = u.lalka(f"czekający {i + 1}", key, x, h_, y=712 + 46 * (1 - wst) - 9 * A.puls(t, otw, 0.12, 0.05, 0.2), flip=fl, lean=-5 * gora_, przod=blisko(lambda s, tx=tx, ty=ty, sieg=78 - 34 * (i in (2, 3)) * A.okno(t, cho - 0.3, cho - 0.05): _ku(s, tx, ty, sieg)), tyl=12, mina=[(0, "neutral"), (ru + 0.1, "zdziwienie"), (otw - 0.05, "radosc")], wejscie=False, kiwa=-15 * gora_ + 4 * math.sin(t * 2 + i))
+        hx, hy = L["przod"]["dlon"]
+        kat = math.degrees(math.atan2(ty - hy, tx - hx))
+        klad(st, f"latarka {i + 1}", _latarka(), hx, hy, L["p"] + 0.0026, w=40, anchor=(0.35, 0.5), rot=kat if abs(kat) < 90 else kat, z=0.05, cien=(3, 4, 5, 0.4))
+        if t < ga[i]:
+            mig = 1.0 if t < ga[i] - 0.10 or int(t * 40) % 2 else 0.4
+            d_ = math.hypot(tx - hx, ty - hy)
+            a = math.radians(kat)
+            with u.obiekt(f"snop {i + 1}", "dekoracja", p=P_LALKI - 0.002):
+                st.put(KL.spr("snop latarki", _snop_l(), rim=0, crop=False, pad=0), hx + 24 * math.cos(a), hy + 24 * math.sin(a), P_LALKI - 0.002, w=max(220, d_ * (1.12 - 0.20 * z)), anchor=(0.0, 0.5), rot=kat, mode="add", alpha=(0.46 - 0.22 * z) * mig, shadow=None, blur=0)
+            swieci(st, tx, ty, 190, P_LALKI - 0.0195, alpha=(0.20 - 0.17 * z) * mig, barwa=(1.0, 0.88, 0.58), sy=0.8)
+    rampa(st)
+    swiatlo(st, w, t, barwa=(0.96, 0.98, 1.10), dim=1.0)
+    zaslona(st, t, T, 6)
+
+
+def _ku(s, tx, ty, sieg=78):
+    """Dłoń z latarką wyciągnięta w stronę celu, `sieg` px od barku."""
+    bx, by = s["bark_przod"]
+    d = max(1.0, math.hypot(tx - bx, ty - by))
+    return bx + sieg * (tx - bx) / d, by + sieg * (ty - by) / d
+
+
+@KL.klocek
+def _bloczek_9(d_=60, seed=1741):
+    c = d_ / 2
+    return KL.sklej(d_, d_, [(KL.E(c, c, c - 3, c - 3), (120, 96, 72), GL2), (KL.E(c, c, c - 15, c - 15), (86, 70, 58), GL2), (KL.R(c - 3, 8, c + 3, d_ - 8), (196, 170, 120), GL)], seed)
