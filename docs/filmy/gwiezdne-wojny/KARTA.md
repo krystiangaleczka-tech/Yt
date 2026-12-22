@@ -11,8 +11,9 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2. Szkice A/B/C — wybór reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go na hybrydę z faktami o numeracji ze szkicu B
   (bez wymyślonej archiwistki)” → szkic D
 - [x] 2a. Szkic D — zatwierdzony (22.12.2026): „zatwierdzaj szkic D v2 i puszczaj agenta w plan pierwszych 3 minut oraz scenografię” ([KONSPEKT.md](KONSPEKT.md))
-- [ ] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — gotowe, **czekają na decyzję reżysera**
-- [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
+- [x] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — zatwierdzone (22.12.2026): „Zatwierdzam plan pierwszych 3 minut i scenografię.
+  Przechodź do rozpiski całego filmu, księgi świata z kontrolą ciągłości i rysowania prologu”, z pięcioma korektami (niżej)
+- [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek: prolog, potem akt po akcie
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
@@ -44,6 +45,15 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 - „W planie ujęć wymuś wyraźne pauzy „oddechowe” (1–2 s na zrywanie naklejek i rekwizyty), żeby docelowe audio dobiło bezpiecznie do 8:20–8:30”.
 - „Finalną koncepcję miniatury i tytułu A/B klepnij dopiero jutro (23.12), jak odnowią się kredyty.”
+
+**Przy planie 3 minut i scenografii (22.12.2026):**
+
+1. Kurtyny z samą naklejką, bez pytania. Trzy podejścia tylko dla scenerii z co najmniej trzema wizytami.
+2. „Nie przyspieszamy lektora w obróbce (zostawiamy 1.00) i robimy test 5 próbnych kwestii przed nagraniem całości. Zablokuj ratowanie czasu „zaworami” do średniej
+   1,1 s ciszy — wolę skorygować tempo głosu niż rozwlec film pauzami”.
+3. Ujęcie 6: tytuł jest placeholderem do 23.12.2026 (po vidIQ o 13:40), sekunda oddechu wycięta, „żeby uniknąć podwójnej ciszy zaraz po ujęciu 5 na progu 0:30”.
+4. „Powtarzalne lokacje (np. dom pisarki + pusty, 3 wersje rancza) łącz jako warianty w jednym pliku zamiast osobnych dekoracji”.
+5. „Przy ujęciach 21 (gołąb w cylindrze) i 27 (chmura z walizką) lekko uziemij gag, żeby nie odstawały kreskówkowością od reszty filmu”.
 
 ## 1. Pomysł i badanie
 
@@ -168,21 +178,24 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
 Pełny plan ujęć 1–32, z chwilami akcji na słowach lektora, kamerą, dźwiękiem i oddechami: **[PLAN_3_MINUTY.md](PLAN_3_MINUTY.md)**. Dane: `plan/pierwsze3.py` i `plan/oddechy.py`,
 składa i sprawdza je `python3 docs/filmy/gwiezdne-wojny/plan/buduj.py`.
 
-- Cały film z oddechami 8:24, ujęcia 1–32 kończą się w 3:07. Średnia przerwa głosu 0,75 s, 0 błędów i 0 uwag kontroli retencji.
+- Cały film z oddechami 8:23, ujęcia 1–32 kończą się w 3:07. Średnia przerwa głosu 0,74 s, 0 błędów i 0 uwag kontroli retencji.
 - Pierwszy konflikt 0:15, 24 ujęcia z akcją przed 3:07, 19 miejsc.
 
 ## 5. Scenografia
 
 Miejsca, palety, warianty i kolejność rysowania: **[PLAN_MIEJSC.md](PLAN_MIEJSC.md)**, paski kolorów: [PALETY.png](PALETY.png). Dane: `plan/miejsca.py`.
 
-- 36 miejsc w 30 plikach, 10 plenerów (18 % czasu), co najmniej 9 miejsc na każde 2 minuty.
+- 30 miejsc w 30 plikach, 7 plenerów (18 % czasu), co najmniej 8 miejsc na każde 2 minuty. Powtarzalne lokacje są wariantami w jednym pliku.
 - Każda sceneria, do której film wraca trzy razy albo częściej, ma co najmniej trzy podejścia.
 - Ujęcia, w których szkic mówi o samej dłoni, mają zapisanego właściciela dłoni w kadrze (Wytyczne 1.41).
 
 ## 6–8. Produkcja, kontrole, publikacja
 
 - Długość: przed nagraniem całości zmierzyć pięć próbnych kwestii. Szkic liczy 2,64 słowa/s, a przy tempie nagrań „NVIDII” i „Pierwszego cesarza” wyszłoby 2,86 i sam szkic miałby 7:37.
-  Najpierw obróbka bez przyspieszenia (`TEATR_TEMPO=1.00`), potem zawory (`plan/oddechy.py <katalog lektora>`), które dociągają film do 8:20.
+  Film ma 8:20, gdy lektor czyta najwyżej 11,2 litery na sekundę, a powyżej 11,7 spada pod 8:00.
+- **Próba tempa** na PC reżysera: `output/gwiezdne-wojny/pc/0_proba_tempa.bat`, obróbka 1.00. Czytanie A ma ustawienia „NVIDII”, B jest spokojniejsze
+  (niższa ekspresja zwalnia głos bez rozciągania nagrania). Skrypt podaje długość filmu przy każdym.
+- Zawory są zablokowane na średniej przerwie 0,75 s. Za krótki film ratuje tempo głosu, a obróbka nie schodzi poniżej 0,97, bo mocniej rozciągnięta mowa brzmi jak autotune.
 - Montaż nie skraca oddechów z listy w [PLAN_3_MINUTY.md](PLAN_3_MINUTY.md).
 
 ## 9. Prognoza w ciemno

@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 FILM = HERE.parent
 sys.path.insert(0, str(HERE))
 import oddechy as O  # noqa: E402
-from miejsca import DLONIE, MIEJSCA  # noqa: E402
+from miejsca import DLONIE, MIEJSCA, WARIANT, paleta  # noqa: E402
 from pierwsze3 import UJECIA, WRACA  # noqa: E402
 
 B = O.B
@@ -74,6 +74,8 @@ def kontrola():
     s = B.kontrola_tempa("d")
     bledy += s["bledy"]
     bledy += [f"{b[2]['k']}: prawie ta sama długość co poprzednie ujęcie" for a, b in zip(OS, OS[1:]) if abs(a[3] - b[3]) < 0.245]
+    bledy += [f"{c[2]['k']}: trzy ujęcia z rzędu w przedziale 0,6 s" for a, b, c in zip(OS, OS[1:], OS[2:])
+              if max(a[3], b[3], c[3]) - min(a[3], b[3], c[3]) < 0.595]
     # 2. Oddechy: od ok. 1 s, w limitach kontroli retencji
     kurt = O.kurtyny()
     for (_a, _s, x, _sec, _st), g in zip(OS, PRZERWY):
@@ -105,27 +107,33 @@ def kontrola():
             bledy.append(f"{k}: dłoń bez właściciela (Wytyczne 1.41)")
         if 6 <= t < 30 and "(podpis)" in tekst:
             bledy.append(f"{k}: podpis postaci przed 0:30")
-        if k not in MIEJSCA[x["m"]][6].get(u["war"], ("", "", []))[2]:
-            bledy.append(f"{k}: wariant {u['war']} miejsca {x['m']} nie ma tego ujęcia")
+        if WARIANT[k][1] != u["war"]:
+            bledy.append(f"{k}: wariant {u['war']}, a miejsca.py mówi {WARIANT[k]}")
         t += sec
     for rzecz, skad, dokad, _uw in WRACA:
         for k in [skad] + dokad:
             if k not in ks:
                 bledy.append(f"{rzecz}: nie ma ujęcia {k}")
     # 4. Scenografia
-    if set(MIEJSCA) != {r[2]["m"] for r in OS}:
-        bledy.append(f"miejsca inne niż w szkicu: {set(MIEJSCA) ^ {r[2]['m'] for r in OS}}")
-    war = {k: (m, w) for m, d in MIEJSCA.items() for w, v in d[6].items() for k in v[2]}
-    for _a, _s, x, _sec, _st in OS:
-        if war.get(x["k"], ("",))[0] != x["m"]:
-            bledy.append(f"{x['k']}: brak wariantu miejsca {x['m']}")
+    if set(WARIANT) != set(ks):
+        bledy.append(f"ujęcia bez miejsca albo spoza szkicu: {set(WARIANT) ^ set(ks)}")
+    if len({d[2] for d in MIEJSCA.values()}) != len(MIEJSCA):
+        bledy.append("dwa miejsca w jednym pliku: powtarzalna lokacja ma być wariantem (reżyser 22.12.2026)")
     wizyty = {}
     for i, r in enumerate(OS):
-        m = r[2]["m"]
-        if i == 0 or OS[i - 1][2]["m"] != m:
-            wizyty.setdefault(m, []).append((war[r[2]["k"]][1], str(r[1])))
-            if i and rozne(MIEJSCA[OS[i - 1][2]["m"]][3][0][1], MIEJSCA[m][3][0][1]) < 14:
-                bledy.append(f"{OS[i - 1][2]['m']} → {m}: tła zbyt podobne")
+        m, w = WARIANT[r[2]["k"]]
+        pm, pw = WARIANT[OS[i - 1][2]["k"]] if i else ("", "")
+        if pm != m:
+            wizyty.setdefault(m, []).append((w, str(r[1])))
+        if i and paleta(pm, pw) is not paleta(m, w) and rozne(paleta(pm, pw)[0][1], paleta(m, w)[0][1]) < 14:
+            bledy.append(f"{pm} {pw} → {m} {w}: tła zbyt podobne")
+    osi, t = [], 0.0
+    for r in OS:
+        osi.append((t, t + r[3], WARIANT[r[2]["k"]][0]))
+        t += r[3]
+    s["dek"] = min(len({m for a, b, m in osi if b > s0 and a < s0 + 120}) for s0 in range(0, int(t) - 119, 10))
+    if s["dek"] < 4:
+        bledy.append(f"tylko {s['dek']} miejsca w 2 minutach")
     sceneria = {}
     for m, d in MIEJSCA.items():
         sceneria.setdefault(d[1], []).extend((m, w) for w in d[6])
@@ -139,9 +147,10 @@ def kontrola():
         if len(v) < min(3, powroty[g]):
             bledy.append(f"sceneria {g}: {powroty[g]} wizyt, {len(v)} podejść")
     for m, d in MIEJSCA.items():
-        l = [lab(h)[0] for _n, h in d[3]]
-        if max(l) - min(l) < 40:
-            bledy.append(f"{m}: za mały kontrast palety")
+        for w in d[6]:
+            l = [lab(h)[0] for _n, h in paleta(m, w)]
+            if max(l) - min(l) < 40:
+                bledy.append(f"{m} {w}: za mały kontrast palety")
     for r in OS[MIN3:]:
         if re.search(r"\b(dłoń|dłonie|palce)\b", r[2]["opis"]) and r[2]["k"] not in DLONIE:
             bledy.append(f"{r[2]['k']}: dłoń bez właściciela")
@@ -154,24 +163,24 @@ def plan3(s):
     T = sum(r[3] for r in OS)
     m0 = O.mowa_szkicu()
     out += ["# Pierwsze 3 minuty: plan ujęć 1–32", "",
-            f"Szkic D zatwierdzony przez reżysera 22.12.2026. Ten plan nie zmienia w nim ani jednej kwestii. Dodaje kamerę, chwile akcji, dźwięk i oddechy. "
+            f"Zatwierdzony przez reżysera 22.12.2026, z pięcioma korektami (na końcu). Kwestie są ze szkicu D bez zmian. Dodaje kamerę, chwile akcji, dźwięk i oddechy. "
             f"Cały film z oddechami: **{B.mmss(T + 0.5)}** (szkic: 8:11), ujęcia 1–32 kończą się w {czas(kon)}. Kontrola: 0 błędów.", "",
             "Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na słowie lektora. Po nagraniu przesuną się same na prawdziwe słowa. "
             "„Oddech” to przerwa po ostatnim słowie, w której gra rekwizyt.", "",
             "## Długość filmu i lektor", "",
-            "| Lektor | Tempo | Sam szkic | Z oddechami | Z otwartymi zaworami |", "|---|---|---|---|---|"]
+            "| Lektor | Tempo | Sam szkic | Z oddechami | Co z tempem głosu |", "|---|---|---|---|---|"]
     for w in O.tabela():
-        out.append(f"| {w[0]} | {pl(w[1], 2)} słowa/s | {B.mmss(w[3] + .5)} | {B.mmss(w[4] + .5)} | **{B.mmss(w[5] + .5)}** (średnia przerwa {pl(w[6], 2)} s) |")
+        out.append(f"| {w[0]} | {pl(w[1], 2)} słowa/s | {B.mmss(w[3] + .5)} | **{B.mmss(w[4] + .5)}** | {w[7].replace('.', ',')} |")
     n1 = sum(g >= 0.945 for g in PRZERWY)
     out += ["",
             f"- **Oddechy:** {n1} przerw od ok. 1 s wzwyż w całym filmie, {sum(k in O.ODDECHY for k in UJECIA)} w tym planie. Średnia przerwa {pl(O.srednia(PRZERWY), 2)} s, "
-            "czyli dokładnie na granicy z rozdziału „Retencja”.",
+            "w granicy z rozdziału „Retencja” (0,75 s).",
             "- **Uwaga na tempo.** Szkic liczył 2,64 słowa/s. Zmierzyłem nagrania dwóch filmów: oba idą po 12 liter na sekundę, a słowa w tym szkicu są krótsze, więc wychodzi 2,86 słowa/s. "
             "Przy takim lektorze sam szkic spadłby poniżej 8:00 i same oddechy by go nie uratowały.",
-            "- **Zawory.** Po nagraniu `python3 docs/filmy/gwiezdne-wojny/plan/oddechy.py <katalog lektora>` mierzy prawdziwe kwestie i wydłuża przerwy do 8:20: najpierw oddechy, potem resztę, "
-            "nigdy ponad limity. Cena: średnia przerwa 1,1 s zamiast 0,75 s, więc film byłby bezpieczny dla mid-rolli, ale wolniejszy, niż zaleca rozdział „Retencja”.",
-            "- **Dlatego najpierw tempo, potem zawory.** „NVIDIA” była przyspieszona w obróbce (`TEATR_TEMPO=1.08`). Ten sam głos z 1.00 dałby ok. 8:23 przy prawie zamkniętych zaworach, bez rozciągania mowy. "
-            "To wyliczenie, nie pomiar: „Pierwszy cesarz” szedł z 0.97 i wyszedł tak samo szybki. Przed całym nagraniem trzeba więc zmierzyć pięć próbnych kwestii.",
+            "- **Zawory są zablokowane.** Decyzja reżysera: „wolę skorygować tempo głosu niż rozwlec film pauzami”. Średnia przerwa nie wejdzie ponad 0,75 s, obojętnie jak szybki wyjdzie lektor.",
+            f"- **Długość pilnuje tempo głosu.** Film ma 8:20, gdy lektor czyta najwyżej {pl(O.progi()[0])} litery na sekundę, a spada pod 8:00 powyżej {pl(O.progi()[1])}. "
+            "Obróbka może zwolnić mowę najwyżej do 0,97: mocniej rozciągnięta brzmiała jak autotune (Twoja uwaga z 16.11.2026). Dalej pomaga tylko nowe nagranie wolniejszym głosem.",
+            "- **Test pięciu kwestii przed nagraniem całości:** `output/gwiezdne-wojny/pc/0_proba_tempa.bat`, obróbka z tempem 1.00. Skrypt mierzy tempo i podaje długość filmu.",
             "- **Montaż nie tnie oddechów.** Każdy ma ruch rekwizytu i własny dźwięk. Skracać wolno tylko przerwy, których nie ma na liście niżej.", "",
             "## Mapa tempa", "",
             "| Zasada | Wynik |", "|---|---|",
@@ -189,8 +198,8 @@ def plan3(s):
             akt0 = a
             out += [f"### {'Prolog' if a == 0 else f'Akt {a}'} · {nazwy[a]}", ""]
             if a >= 2:
-                out += [f"*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą {a}, rozsuwa się w 0,35 s. Propozycja: bez pytania na planszy, bo na przeczytanie nie ma czasu; pyta lektor.*", ""]
-        d = MIEJSCA[x["m"]]
+                out += [f"*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą {a}, rozsuwa się w 0,35 s. Bez pytania na planszy (decyzja reżysera 22.12.2026).*", ""]
+        d = MIEJSCA[WARIANT[x["k"]][0]]
         out.append(f"**{i} · {czas(t)} · {pl(sec)} s · {KADR.get(x['kadr'], x['kadr'])}** · {d[0]}, wariant {u['war']} (`{x['k']}`)  ")
         out.append(f"> {x['kw']}")
         out.append("")
@@ -220,6 +229,12 @@ def plan3(s):
     for (_a, _s, x, _sec, _st), g in zip(OS, PRZERWY):
         if x["k"] in O.ODDECHY:
             out.append(f"| {mm(x['k'])} | `{x['k']}` | {pl(g)} s | {pl(O.limit(x, kurt))} s | {O.ODDECHY[x['k']][1]} |")
+    out += ["", "## Korekty reżysera przy zatwierdzeniu (22.12.2026)", "",
+            "1. Kurtyny aktów z samą naklejką, bez pytania. Trzy podejścia tylko dla scenerii, do których film wraca co najmniej trzy razy.",
+            "2. Lektor bez przyspieszania (1.00), test pięciu kwestii przed całością, zawory zablokowane na średniej przerwie 0,75 s.",
+            "3. Ujęcie 6: tytuł jest placeholderem do 23.12.2026, oddech po kwestii wycięty. Tytuł spada jeszcze pod ostatnimi słowami, zostaje zwykły odstęp 0,4 s między zdaniami.",
+            "4. Powtarzalne lokacje są wariantami w jednym pliku: 30 miejsc zamiast 36.",
+            "5. Ujęcia 21 i 27 bliżej ziemi: bez gołębia w cylindrze i bez chmury z walizką. Żart niosą ludzie: specjalista gasi za sobą światło, a ekipa osłania parasolem kamerę zamiast siebie."]
     (FILM / "PLAN_3_MINUTY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
@@ -227,17 +242,17 @@ def plan_miejsc(s, sceneria, powroty):
     ks = [r[2]["k"] for r in OS]
     nr = {k: i for i, k in enumerate(ks, 1)}
     pierw = {m: min(nr[k] for v in d[6].values() for k in v[2]) for m, d in MIEJSCA.items()}
-    plener = [m for m in MIEJSCA if B.MIEJSCA[m][2]]
+    plener = [m for m in MIEJSCA if any(B.MIEJSCA[r[2]["m"]][2] for r in OS if WARIANT[r[2]["k"]][0] == m)]
     out = ["# Plan miejsc: scenografia całego filmu", "",
-           f"{len(MIEJSCA)} miejsc w {len({d[2] for d in MIEJSCA.values()})} plikach, w tym {len(plener)} plenerów ({procent(s['plener'])} czasu filmu). "
+           f"{len(MIEJSCA)} miejsc w {len(MIEJSCA)} plikach i {sum(len(d[6]) for d in MIEJSCA.values())} wariantach, w tym {len(plener)} plenerów ({procent(s['plener'])} czasu filmu). "
            f"Najdłużej jedno miejsce: {pl(s['ciag'])} s pod rząd (wolno 30 s). W każdym oknie 2 minut co najmniej {s['dek']} miejsc (minimum: 4). Sprawdza to `plan/buduj.py`: 0 błędów.", "",
            "- Wszystkie dekoracje rysujemy tylko do tego filmu. Z poprzednich bierzemy silnik i klocki, nie wycinki.",
            "- W kadrze nie ma postaci, statków, logo ani kroju tytułowego z „Gwiezdnych wojen”. Nazwy firm są zwykłymi literami, bez znaków firmowych.",
            "- Żadne dwa miejsca stojące obok siebie w filmie nie mają podobnego tła. Paski kolorów: [PALETY.png](PALETY.png).",
-           "- Wariant to to samo miejsce ustawione inaczej: inny kadr, inna pora, inne światło. Siedzi w tym samym pliku dekoracji.", "",
+           "- Wariant to to samo miejsce ustawione inaczej: inny kadr, inna pora, rok albo światło. Siedzi w tym samym pliku dekoracji. Dom pisarki, trzy wersje rancza, pokój do pisania, magazyn i kino to po jednym pliku (decyzja reżysera 22.12.2026).", "",
            "## Podejścia do scenerii", "",
-           "Każda sceneria, do której film wraca trzy razy albo częściej, ma co najmniej trzy podejścia. Wytyczne 1.33 mówią o „każdym rodzaju scenerii”. Sceneriom pokazanym raz albo dwa razy "
-           "nie dorabiam trzeciej wizyty, bo wymagałaby nowej kwestii. To moje odczytanie zasady, do Twojej decyzji.", "",
+           "Każda sceneria, do której film wraca trzy razy albo częściej, ma co najmniej trzy podejścia. Sceneriom pokazanym raz albo dwa razy "
+           "nie dorabiam trzeciej wizyty (decyzja reżysera 22.12.2026).", "",
            "| Sceneria | Wizyt w filmie | Podejść | Miejsca i warianty |", "|---|---|---|---|"]
     for g, v in sorted(sceneria.items(), key=lambda z: -powroty[z[0]]):
         ms = {}
@@ -248,13 +263,13 @@ def plan_miejsc(s, sceneria, powroty):
     kol = sorted(MIEJSCA, key=pierw.get)
     for i, m in enumerate(kol, 1):
         n, g, _plik, pal, wn, rek, war = MIEJSCA[m]
-        out.append(f"| {i} | **{n}**{' (plener)' if m in plener else ''}<br>`{m}` | {', '.join(a for a, _h in pal)} | {wn} | {rek} | "
+        out.append(f"| {i} | **{n}**{' (plener)' if m in plener else ''}<br>`miejsca/{_plik}.py` | {', '.join(a for a, _h in pal)} | {wn} | {rek} | "
                    f"{', '.join(str(nr[k]) for v in war.values() for k in v[2])} |")
-    out += ["", "## Warianty miejsc, do których wracamy", "", "| Miejsce | Wariant | Ustawienie | Światło i pora | Ujęcia |", "|---|---|---|---|---|"]
+    out += ["", "## Warianty miejsc", "", "| Miejsce | Wariant | Ustawienie | Światło i pora | Własna paleta | Ujęcia |", "|---|---|---|---|---|---|"]
     for m in kol:
         war = MIEJSCA[m][6]
         if len(war) > 1:
-            out += [f"| {MIEJSCA[m][0]} | {w} | {u} | {sw} | {', '.join(f'{nr[k]} `{k}`' for k in kk)} |" for w, (u, sw, kk) in war.items()]
+            out += [f"| {MIEJSCA[m][0]} | {w} | {v[0]} | {v[1]} | {', '.join(a for a, _h in v[3]) if len(v) > 3 else '—'} | {', '.join(f'{nr[k]} `{k}`' for k in v[2])} |" for w, v in war.items()]
     out += ["", "## Czyja dłoń: ujęcia po 3:07", "",
             "Szkic w tych ujęciach mówi o samej dłoni. Po Twojej uwadze z „NVIDII” („co to za ręka znikąd”) każda dostaje właściciela w kadrze:", "",
             "| Ujęcie | Kogo widać |", "|---|---|"]
@@ -278,13 +293,18 @@ def palety(kol):
     for q, w in ((duzy, 700), (maly, 500)):
         q.set_variation_by_axes([w])
     kolumny, w, h = 3, 640, 150
-    wiersze = -(-len(kol) // kolumny)
+    wpisy = []  # paleta miejsca i każda inna paleta jego wariantu
+    for i, m in enumerate(kol, 1):
+        for l in MIEJSCA[m][6]:
+            if all(p is not paleta(m, l) for _n, p in wpisy):
+                rok = "" if paleta(m, l) is MIEJSCA[m][3] and all(len(v) < 4 for v in MIEJSCA[m][6].values()) else f" · {l}"
+                wpisy.append((f"{i}. {MIEJSCA[m][0]}{rok}", paleta(m, l)))
+    wiersze = -(-len(wpisy) // kolumny)
     im = Image.new("RGB", (kolumny * w + 40, wiersze * h + 40), "#faf7f0")
     d = ImageDraw.Draw(im)
-    for i, m in enumerate(kol):
+    for i, (n, pal) in enumerate(wpisy):
         x, y = 30 + (i % kolumny) * w, 30 + (i // kolumny) * h
-        n, _g, _p, pal, *_r = MIEJSCA[m]
-        d.text((x, y), f"{i + 1}. {n}", font=duzy, fill="#26221e")
+        d.text((x, y), n, font=duzy, fill="#26221e")
         xx = x
         for (_nn, hx), szer in zip(pal, (270, 150, 90, 70)):
             d.rectangle((xx, y + 38, xx + szer, y + 88), fill=hx)

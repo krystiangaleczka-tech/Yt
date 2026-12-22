@@ -4,8 +4,11 @@
   python3 docs/filmy/gwiezdne-wojny/plan/oddechy.py <katalog lektora>    — po nagraniu: prawdziwa długość i nowe przerwy
 
 Zatwierdzony szkic D zostaje bez zmian. Ta warstwa zmienia tylko przerwy głosu po wybranych ujęciach. „Przerwa” to czas od ostatniego słowa
-kwestii do pierwszego słowa następnej. Po nagraniu lektora przerwy liczą się od nowa z prawdziwych długości kwestii: gdy film wychodzi krótszy
-niż 8:20, `zawory` wydłużają najpierw oddechy, potem pozostałe przerwy, nigdy ponad limity z scripts/kontrola_retencji.py.
+kwestii do pierwszego słowa następnej. Po nagraniu lektora przerwy liczą się od nowa z prawdziwych długości kwestii.
+
+Reżyser 22.12.2026: „zablokuj ratowanie czasu zaworami do średniej 1,1 s ciszy — wolę skorygować tempo głosu niż rozwlec film pauzami”.
+Dlatego `zawory` nie podniosą średniej przerwy ponad 0,75 s (rozdział „Retencja”), a gdy film i tak wychodzi za krótki, skrypt podaje, o ile
+wolniej ma mówić głos (`tempo_glosu`). Obróbka nie zwalnia mowy poniżej 0,97: mocniej rozciągnięta brzmiała jak autotune (reżyser 16.11.2026).
 """
 import json
 import sys
@@ -19,13 +22,14 @@ import kontrola_retencji as R  # noqa: E402
 CEL = (500.0, 510.0)          # 8:20–8:30
 PROG = 480.0                  # 8:00, próg mid-rolli
 SZKIC = B.plaska("d")        # zatwierdzony szkic; dane.py i buduj.py podmieniają potem B.plaska na oś planu
+SREDNIA_MAX = R.PRZERWA_SREDNIA   # 0,75 s: wyżej zawory nie wchodzą
+TEMPO_MIN = 0.97              # najwolniejsza obróbka głosu (docos/lektor_studio.py)
 OGON_MAX = 4.0                # ostatnie ujęcie: ile obrazu po ostatnim słowie filmu
 
 # klucz ujęcia: (przerwa głosu w sekundach, co w niej gra). Rekwizyt rusza zaraz po ostatnim słowie i kończy najpóźniej 0,7 s przed cięciem.
 ODDECHY = {
     "d_cztery": (1.2, "ostatnia, największa pieczątka spada na okładkę i okładka zwija się jak naleśnik na przedramionach Lucasa"),
     "d_pytanie": (1.5, "oba rogi naklejki ONE odskakują naraz; Lucas zastyga z dłońmi na dwóch końcach okładki, muzyka milczy"),
-    "d_tytul": (1.0, "tytuł zrywa się z drugiego gwoździa i spada na marmur"),
     "flash_odmowa": (1.0, "odcięty dziób rakiety toczy się po marmurze do buta Lucasa"),
     "studia_nie": (1.0, "trzeci urzędnik z rozpędu stempluje Lucasowi kapelusz"),
     "prawa_zabawki": (1.8, "Lucas nakrywa kosz kapeluszem i bardzo wolno wychodzi; kurtyna"),
@@ -47,9 +51,10 @@ ODDECHY = {
 }
 PUENTA = {"d_cztery", "d_budzet", "d_nie2008", "d_prawa"}   # plan oznacza je jako puenty (limit 1,2 s)
 CISZA = {"d_plan"}                                        # piąta i ostatnia dozwolona cisza (limit 2,5 s)
-# korekta długości o ±0,1–0,2 s, żeby sąsiednie ujęcia nie były równe (Rytm)
-KOREKTA = {"serial_srodek": 0.4, "pustynia_deszcz": 0.3, "szpital": -0.3, "kurtz_pomysl": 0.1, "kurtz_serial": 0.1, "kina32": 0.3, "d_notatki": 0.1,
-           "czekanie": 0.1, "dinozaury": 0.2, "d_konspekty": 0.3}
+# korekta długości o ±0,1–0,4 s: sąsiednie ujęcia różnią się o co najmniej 0,25 s, a trzy z rzędu nie mieszczą się w 0,6 s (Wytyczne 1.9)
+KOREKTA = {"serial_srodek": 0.4, "flash_wlasny": 0.3, "d_agent": -0.3, "pustynia_deszcz": 0.3, "szpital": -0.3, "kurtz_pomysl": 0.4, "kurtz_serial": 0.1,
+           "kina32": 0.3, "lucas_wersja": 0.1, "kurtz_nieprawda": -0.1, "uczciwie": -0.1, "d_notatki": 0.2, "czekanie": 0.1, "czekanie_dzieci": -0.1,
+           "wielkie": -0.1, "dinozaury": 0.2, "d_corka": 0.2, "d_sprzedaz": -0.1, "d_konspekty": 0.3, "d_obietnica": -0.1, "d_spotkanie": 0.1}
 
 
 def szkic():
@@ -84,10 +89,10 @@ def przerwy_planu():
 
 
 def zawory(mowa, przerwy=None, cel=CEL[0]):
-    """Przerwy po otwarciu zaworów: dolicza brakujący czas najpierw oddechom, potem reszcie, każdej do jej limitu."""
+    """Przerwy po otwarciu zaworów: dolicza brakujący czas najpierw oddechom, potem reszcie, każdej do jej limitu, a średniej do 0,75 s."""
     uj, _ = szkic()
     kurt, p = kurtyny(), list(przerwy or przerwy_planu())
-    brak = cel - dlugosc(mowa, p)
+    brak = min(cel - dlugosc(mowa, p), max(0.0, SREDNIA_MAX * (len(p) - 1) - sum(p[:-1])))
     for grupa in ([i for i, u in enumerate(uj) if u[2]["k"] in ODDECHY], [i for i, u in enumerate(uj) if u[2]["k"] not in ODDECHY]):
         zapas = {i: max(0.0, limit(uj[i][2], kurt) - p[i]) for i in grupa}
         suma = sum(zapas.values())
@@ -98,6 +103,22 @@ def zawory(mowa, przerwy=None, cel=CEL[0]):
             p[i] += z * k
         brak -= suma * k
     return p
+
+
+def tempo_glosu(mowa, cel=CEL[0]):
+    """Ile razy wolniej ma brzmieć ta sama mowa, żeby film z przerwami planu miał `cel` (1.0 = bez zmian)."""
+    p = zawory(mowa, cel=cel)
+    return min(1.0, sum(mowa) / (cel - dlugosc([0.0] * len(p), p)))
+
+
+def rada(mowa):
+    """Co zrobić z tempem głosu przy tej długości kwestii."""
+    t = tempo_glosu(mowa)
+    if t >= 0.995:
+        return "nic: 1.00 wystarcza"
+    if t >= TEMPO_MIN - 0.002:
+        return f"obróbka TEATR_TEMPO={t:.2f}"
+    return f"nowe nagranie wolniejszym głosem: potrzebne {t:.2f}, a obróbka schodzi najniżej do {TEMPO_MIN}"
 
 
 def dlugosc(mowa, przerwy):
@@ -114,6 +135,16 @@ def mowa_liter(litery_na_s):
     """Długość kwestii z liczby liter: słowa szkicu D są krótsze niż w innych filmach, litery porównują się uczciwiej."""
     uj, _ = szkic()
     return [sum(c.isalpha() for c in x["kw"]) / litery_na_s for _a, _s, x, _o in uj]
+
+
+LITERY = sum(sum(c.isalpha() for c in x["kw"]) for _a, _s, x, _o in szkic()[0])
+
+
+def progi():
+    """(litery/s, przy których film ma 8:20; litery/s, przy których spada pod 8:00) dla przerw planu."""
+    p = przerwy_planu()
+    stale = dlugosc([0.0] * len(p), p)
+    return LITERY / (CEL[0] - stale), LITERY / (PROG - stale)
 
 
 def os_planu(mowa=None, przerwy=None):
@@ -147,15 +178,15 @@ def srednia(p):
 
 
 def tabela():
-    """Wiersze: (opis lektora, litery/s, mowa, szkic bez oddechów, plan, plan z zaworami, średnia przerwa z zaworami)."""
+    """Wiersze: (opis lektora, słowa/s, mowa, szkic bez oddechów, plan, średnia przerwa, litery/s, co z tempem głosu)."""
     _uj, stare = szkic()
     out = []
     for opis, v in (("założenie szkicu", None), ("„NVIDIA” bez przyspieszenia, wyliczone", 11.1),
                     ("tak nagrane są „NVIDIA” i „Pierwszy cesarz”", 12.0), ("jeszcze o 4 % szybciej", 12.5)):
         m = mowa_liter(v) if v else mowa_szkicu()
         z = zawory(m)
-        out.append((opis, sum(B.liczba_slow(x["kw"]) for _a, _s, x, _o in _uj) / sum(m), sum(m), dlugosc(m, stare), dlugosc(m, przerwy_planu()),
-                    dlugosc(m, z), srednia(z)))
+        out.append((opis, sum(B.liczba_slow(x["kw"]) for _a, _s, x, _o in _uj) / sum(m), sum(m), dlugosc(m, stare), dlugosc(m, z), srednia(z),
+                    LITERY / sum(m), rada(m)))
     return out
 
 
@@ -163,18 +194,18 @@ def main():
     if len(sys.argv) > 1:
         m = nagrania(sys.argv[1])
         p0, p = przerwy_planu(), zawory(m)
-        print(f"nagranie: mowa {sum(m):.1f} s | plan bez zaworów {B.mmss(dlugosc(m, p0))} | z zaworami {B.mmss(dlugosc(m, p))} "
-              f"| średnia przerwa {srednia(p):.2f} s")
+        print(f"nagranie: mowa {sum(m):.1f} s | film {B.mmss(dlugosc(m, p))} | średnia przerwa {srednia(p):.2f} s | tempo głosu: {rada(m)}")
         for (_a, _s, x, _o), a, b in zip(szkic()[0], p0, p):
             if b - a > 0.02:
                 print(f"  {x['k']}: przerwa {a:.2f} → {b:.2f} s")
         if dlugosc(m, p) < CEL[0] - 0.5:
-            raise SystemExit("ZA KRÓTKO mimo otwartych zaworów: obróbka lektora z TEATR_TEMPO=1.00 (bez nowego nagrania) albo dodatkowa kwestia")
+            raise SystemExit("ZA KRÓTKO: najpierw tempo głosu, przerw nie wydłużamy (reżyser 22.12.2026)")
         return
     m, p = mowa_szkicu(), przerwy_planu()
     print(f"plan: {B.mmss(dlugosc(m, p))} | średnia przerwa {srednia(p):.2f} s | przerw od 1 s: {sum(x >= 0.995 for x in p)}")
     for w in tabela():
-        print(f"  {w[0]}: {w[1]:.2f} sł/s, mowa {w[2]:.0f} s | szkic {B.mmss(w[3])} | plan {B.mmss(w[4])} | zawory {B.mmss(w[5])} (śr. {w[6]:.2f} s)")
+        print(f"  {w[0]}: {w[1]:.2f} sł/s ({w[6]:.1f} lit./s), mowa {w[2]:.0f} s | szkic {B.mmss(w[3])} | film {B.mmss(w[4])} (śr. {w[5]:.2f} s) | {w[7]}")
+    print("progi: 8:20 do {:.1f} lit./s, 8:00 do {:.1f} lit./s".format(*progi()))
 
 
 if __name__ == "__main__":

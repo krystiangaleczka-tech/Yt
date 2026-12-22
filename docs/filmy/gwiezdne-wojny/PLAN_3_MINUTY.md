@@ -1,22 +1,23 @@
 # Pierwsze 3 minuty: plan ujęć 1–32
 
-Szkic D zatwierdzony przez reżysera 22.12.2026. Ten plan nie zmienia w nim ani jednej kwestii. Dodaje kamerę, chwile akcji, dźwięk i oddechy. Cały film z oddechami: **8:24** (szkic: 8:11), ujęcia 1–32 kończą się w 3:07,1. Kontrola: 0 błędów.
+Zatwierdzony przez reżysera 22.12.2026, z pięcioma korektami (na końcu). Kwestie są ze szkicu D bez zmian. Dodaje kamerę, chwile akcji, dźwięk i oddechy. Cały film z oddechami: **8:24** (szkic: 8:11), ujęcia 1–32 kończą się w 3:06,5. Kontrola: 0 błędów.
 
 Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na słowie lektora. Po nagraniu przesuną się same na prawdziwe słowa. „Oddech” to przerwa po ostatnim słowie, w której gra rekwizyt.
 
 ## Długość filmu i lektor
 
-| Lektor | Tempo | Sam szkic | Z oddechami | Z otwartymi zaworami |
+| Lektor | Tempo | Sam szkic | Z oddechami | Co z tempem głosu |
 |---|---|---|---|---|
-| założenie szkicu | 2,64 słowa/s | 8:11 | 8:24 | **8:24** (średnia przerwa 0,75 s) |
-| „NVIDIA” bez przyspieszenia, wyliczone | 2,65 słowa/s | 8:10 | 8:23 | **8:23** (średnia przerwa 0,75 s) |
-| tak nagrane są „NVIDIA” i „Pierwszy cesarz” | 2,86 słowa/s | 7:37 | 7:50 | **8:20** (średnia przerwa 1,11 s) |
-| jeszcze o 4 % szybciej | 2,98 słowa/s | 7:21 | 7:34 | **8:11** (średnia przerwa 1,19 s) |
+| założenie szkicu | 2,64 słowa/s | 8:11 | **8:24** | nic: 1,00 wystarcza |
+| „NVIDIA” bez przyspieszenia, wyliczone | 2,65 słowa/s | 8:10 | **8:22** | nic: 1,00 wystarcza |
+| tak nagrane są „NVIDIA” i „Pierwszy cesarz” | 2,86 słowa/s | 7:37 | **7:50** | nowe nagranie wolniejszym głosem: potrzebne 0,93, a obróbka schodzi najniżej do 0,97 |
+| jeszcze o 4 % szybciej | 2,98 słowa/s | 7:21 | **7:34** | nowe nagranie wolniejszym głosem: potrzebne 0,89, a obróbka schodzi najniżej do 0,97 |
 
-- **Oddechy:** 23 przerw od ok. 1 s wzwyż w całym filmie, 9 w tym planie. Średnia przerwa 0,75 s, czyli dokładnie na granicy z rozdziału „Retencja”.
+- **Oddechy:** 23 przerw od ok. 1 s wzwyż w całym filmie, 8 w tym planie. Średnia przerwa 0,74 s, w granicy z rozdziału „Retencja” (0,75 s).
 - **Uwaga na tempo.** Szkic liczył 2,64 słowa/s. Zmierzyłem nagrania dwóch filmów: oba idą po 12 liter na sekundę, a słowa w tym szkicu są krótsze, więc wychodzi 2,86 słowa/s. Przy takim lektorze sam szkic spadłby poniżej 8:00 i same oddechy by go nie uratowały.
-- **Zawory.** Po nagraniu `python3 docs/filmy/gwiezdne-wojny/plan/oddechy.py <katalog lektora>` mierzy prawdziwe kwestie i wydłuża przerwy do 8:20: najpierw oddechy, potem resztę, nigdy ponad limity. Cena: średnia przerwa 1,1 s zamiast 0,75 s, więc film byłby bezpieczny dla mid-rolli, ale wolniejszy, niż zaleca rozdział „Retencja”.
-- **Dlatego najpierw tempo, potem zawory.** „NVIDIA” była przyspieszona w obróbce (`TEATR_TEMPO=1.08`). Ten sam głos z 1.00 dałby ok. 8:23 przy prawie zamkniętych zaworach, bez rozciągania mowy. To wyliczenie, nie pomiar: „Pierwszy cesarz” szedł z 0.97 i wyszedł tak samo szybki. Przed całym nagraniem trzeba więc zmierzyć pięć próbnych kwestii.
+- **Zawory są zablokowane.** Decyzja reżysera: „wolę skorygować tempo głosu niż rozwlec film pauzami”. Średnia przerwa nie wejdzie ponad 0,75 s, obojętnie jak szybki wyjdzie lektor.
+- **Długość pilnuje tempo głosu.** Film ma 8:20, gdy lektor czyta najwyżej 11,2 litery na sekundę, a spada pod 8:00 powyżej 11,7. Obróbka może zwolnić mowę najwyżej do 0,97: mocniej rozciągnięta brzmiała jak autotune (Twoja uwaga z 16.11.2026). Dalej pomaga tylko nowe nagranie wolniejszym głosem.
+- **Test pięciu kwestii przed nagraniem całości:** `output/gwiezdne-wojny/pc/0_proba_tempa.bat`, obróbka z tempem 1.00. Skrypt mierzy tempo i podaje długość filmu.
 - **Montaż nie tnie oddechów.** Każdy ma ruch rekwizytu i własny dźwięk. Skracać wolno tylko przerwy, których nie ma na liście niżej.
 
 ## Mapa tempa
@@ -25,7 +26,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 |---|---|
 | pierwszy konflikt najpóźniej ok. 0:20 | 0:15,7: „But today that same movie is Episode Four…” |
 | co najmniej 3 akcje przed 3:00 | 24 |
-| zmiany miejsca | 24 w 3:07,1; 19 różnych miejsc |
+| zmiany miejsca | 24 w 3:06,5; 19 różnych miejsc |
 | w 0:06–0:30 bez podpisów i tła historycznego | pierwszy podpis: 0:35 (GEORGE LUCAS) |
 | zbliżenia i detale co najmniej 20–25 % | 28 % |
 
@@ -87,19 +88,19 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, widoczny od pasa w górę przy krawędzi okładki.
 - Skok: ta sama naklejka, powiększona na całą scenę.
 
-**6 · 0:29,0 · 6,0 s · karta tytułowa** · Biuro właściciela praw, wariant A (`d_tytul`)  
+**6 · 0:29,0 · 5,4 s · karta tytułowa** · Biuro właściciela praw, wariant A (`d_tytul`)  
 > It starts with a refusal that had nothing to do with Star Wars.
 
 - **0,0 s**: Skrzydło ogromnych drzwi domyka się, a tytuł wisi na nim na dwóch gwoździach i jeszcze się kołysze.
 - **1,3 s** „refusal”: Pieczątka REJECTED na sznurku uderza obok tytułu; puszcza pierwszy gwóźdź i tytuł przekrzywia się.
-- **4,7 s, oddech 1,0 s:** tytuł zrywa się z drugiego gwoździa i spada na marmur.
+- **3,2 s** „do”: Tytuł zrywa się z drugiego gwoździa i spada na marmur jeszcze pod ostatnimi słowami, bez pauzy po kwestii.
 - Kamera: Karta tytułowa, kamera stoi; drżenie tylko od uderzenia. Dźwięk: Głuche uderzenie w dębowe drzwi, długi pogłos marmuru.
-- Do przeczytania: Tytuł filmu własnym krojem · REJECTED.
+- Do przeczytania: TYTUŁ ROBOCZY (placeholder do 23.12.2026) · REJECTED.
 - Skok: pstryknięcie rogu naklejki staje się stuknięciem drzwi.
 
 ### Akt 1 · Cudzy bohater
 
-**7 · 0:35,0 · 6,5 s · plan pełny** · Pokój z lat 50., wariant A (`flash_chce`)  
+**7 · 0:34,4 · 6,5 s · plan pełny** · Pokój z lat 50., wariant A (`flash_chce`)  
 > George Lucas had loved Flash Gordon serials as a boy, and he wanted to remake them.
 
 - **0,0 s**: Chłopiec już podskakuje na poduszce przed śnieżącym telewizorem; podpis przy jego kapciach.
@@ -109,7 +110,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Do przeczytania: GEORGE LUCAS.
 - Skok: łoskot tytułu na marmurze = start rakiety z ekranu.
 
-**8 · 0:41,5 · 5,8 s · zbliżenie** · Pokój z lat 50., wariant B (`serial_srodek`)  
+**8 · 0:40,9 · 5,8 s · zbliżenie** · Pokój z lat 50., wariant B (`serial_srodek`)  
 > But those came in weekly chapters, so you often walked in halfway through.
 
 - **0,0 s**: Chłopiec już biegnie z miską płatków, rakieta pod pachą; mijając kalendarz, zrywa SATURDAY.
@@ -120,7 +121,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Chłopiec, w kadrze od kolan w górę.
 - Ciąg: ten sam chłopiec, ta sama rakieta; bliżej drzwi.
 
-**9 · 0:47,3 · 5,5 s · plan ogólny** · Biuro właściciela praw, wariant B (`flash_odmowa`)  
+**9 · 0:46,7 · 5,5 s · plan ogólny** · Biuro właściciela praw, wariant B (`flash_odmowa`)  
 > But the people who owned the rights sent him away with nothing.
 
 - **0,0 s**: Zawieszka z rokiem; dorosły Lucas już idzie po marmurze z tą samą rakietą pod pachą, większą niż w dzieciństwie.
@@ -130,7 +131,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Do przeczytania: 1971.
 - Skok: chłopiec wychodzi za drzwi z rakietą, dorosły wchodzi z nią do holu.
 
-**10 · 0:52,8 · 5,8 s · plan średni** · Restauracja w Nowym Jorku, wariant A (`flash_wlasny`)  
+**10 · 0:52,2 · 6,1 s · plan średni** · Restauracja w Nowym Jorku, wariant A (`flash_wlasny`)  
 > So, as Francis Ford Coppola remembers it, Lucas said he'd simply invent his own.
 
 - **0,0 s**: Pod ścianą pełną cudzych rysunków Lucas już rysuje na obrusie własne planety; ucięta rakieta stoi oparta o krzesło.
@@ -141,7 +142,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas i Coppola, obaj w kadrze od pasa w górę.
 - Skok: rakieta bez dzioba trafia z marmuru pod krzesło.
 
-**11 · 0:58,6 · 6,1 s · plan pełny** · Pokój do pisania, zima, wariant A (`d_agent`)  
+**11 · 0:58,3 · 5,8 s · plan pełny** · Pokój do pisania, wariant A (`d_agent`)  
 > But his first attempt was two handwritten pages that his own agent couldn't follow.
 
 - **0,0 s**: Dwie odręczne kartki już wlatują agentowi do rąk; czyta pierwszą normalnie.
@@ -152,7 +153,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Agent, cała lalka na krześle; Lucas stoi obok.
 - Skok: obrus z rysunkami wylatuje w prawo, kartki wlatują z lewej.
 
-**12 · 1:04,7 · 5,4 s · plan ogólny** · Papierowe góry Kurosawy, wariant A (`forteca`)  
+**12 · 1:04,1 · 5,4 s · plan ogólny** · Papierowe góry Kurosawy, wariant A (`forteca`)  
 > So he borrowed from Kurosawa: a general, a princess and two squabbling peasants.
 
 - **0,0 s**: Trawa faluje, generał i księżniczka już idą dostojnie grzbietem.
@@ -161,7 +162,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Kamera: Plan ogólny, jazda równolegle do marszu. Dźwięk: Wiatr, bęben w rytmie marszu, bęben gubi rytm razem z chłopami.
 - Skok: kartka oddana przez agenta zwija się w grzbiet góry.
 
-**13 · 1:10,1 · 4,4 s · plan ogólny** · Aleja wytwórni, wariant A (`studia_nie`)  
+**13 · 1:09,5 · 4,4 s · plan ogólny** · Aleja wytwórni, wariant A (`studia_nie`)  
 > United Artists turned that down, and so did Universal.
 
 - **0,0 s**: Lucas już idzie wzdłuż bram z maszynopisem pod pachą.
@@ -173,7 +174,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: każdy urzędnik wychyla się z okienka z głową i ramionami; zamiast samego ramienia ze szkicu.
 - Skok: ten sam kierunek marszu: z grzbietu góry na aleję.
 
-**14 · 1:14,5 · 6,1 s · plan średni** · Gabinet wytwórni, wariant A (`ladd_tak`)  
+**14 · 1:13,9 · 6,1 s · plan średni** · Gabinet wytwórni, wariant A (`ladd_tak`)  
 > At Fox, Alan Ladd Junior didn't quite get it either, but he believed in Lucas.
 
 - **0,0 s**: Ladd już przerzuca kartki; Lucas siedzi naprzeciwko z pieczątką REJECTED na kapeluszu.
@@ -184,7 +185,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Ladd, za stołem od pasa w górę.
 - Skok: podstemplowany kapelusz wchodzi do gabinetu.
 
-**15 · 1:20,6 · 5,7 s · detal** · Gabinet wytwórni, wariant A (`prawa_zabawki`)  
+**15 · 1:20,0 · 5,7 s · detal** · Gabinet wytwórni, wariant A (`prawa_zabawki`)  
 > But Fox let him keep the sequel rights, because they seemed worthless.
 
 - **0,0 s**: Urzędnik już zgarnia papiery z blatu przedramieniem.
@@ -198,9 +199,9 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 
 ### Akt 2 · Trzy historie i kupa złomu
 
-*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą 2, rozsuwa się w 0,35 s. Propozycja: bez pytania na planszy, bo na przeczytanie nie ma czasu; pyta lektor.*
+*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą 2, rozsuwa się w 0,35 s. Bez pytania na planszy (decyzja reżysera 22.12.2026).*
 
-**16 · 1:26,3 · 7,1 s · zbliżenie** · Pokój do pisania, zima, wariant B (`szkice_krew`)  
+**16 · 1:25,7 · 7,1 s · zbliżenie** · Pokój do pisania, wariant B (`szkice_krew`)  
 > But he hated writing; he said that whenever he sat down, he bled on the page.
 
 - **0,0 s**: Kurtyna się rozsuwa, a Lucas już skreśla jedyne słowo na stronie.
@@ -211,7 +212,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, twarz i dłonie w jednym kadrze.
 - Skok: kurtyna z krzywo naklejoną dwójką; za nią pokój do pisania.
 
-**17 · 1:33,4 · 4,6 s · plan pełny** · Spis ról wielki jak ściana, wariant A (`szkic_general`)  
+**17 · 1:32,8 · 4,6 s · plan pełny** · Spis ról wielki jak ściana, wariant A (`szkic_general`)  
 > In one early script, Luke Skywalker is a gruff old general.
 
 - **0,0 s**: Na wielkim spisie ról czcionki już wybijają HERO: GENERAL, AGE 60.
@@ -222,7 +223,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas na drabince, cała lalka.
 - Skok: ta sama kartka spod plastra, wielka jak ściana.
 
-**18 · 1:38,0 · 5,4 s · plan średni** · Spis ról wielki jak ściana, wariant A (`szkic_syn`)  
+**18 · 1:37,4 · 5,4 s · plan średni** · Spis ról wielki jak ściana, wariant A (`szkic_syn`)  
 > In the next he's a sensitive young artist who insists he's no warrior.
 
 - **0,0 s**: Gruba czerwona kreska już przekreśla GENERAL, broda spada.
@@ -233,7 +234,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, w kadrze od pasa w górę.
 - Ciąg: ta sama kartka i ten sam Lucas na drabince.
 
-**19 · 1:43,4 · 5,8 s · zbliżenie** · Spis ról wielki jak ściana, wariant A (`szkic_dziewczyna`)  
+**19 · 1:42,8 · 5,8 s · zbliżenie** · Spis ról wielki jak ściana, wariant A (`szkic_dziewczyna`)  
 > For two months in 1975, the hero is even a young woman.
 
 - **0,0 s**: ARTIST jest już przekreślony, ołówek większy od Lucasa szuka wolnego miejsca.
@@ -244,7 +245,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas obejmuje ołówek oburącz, w kadrze głowa i ramiona.
 - Ciąg: ta sama linijka, bliżej.
 
-**20 · 1:49,2 · 4,6 s · plan ogólny** · Okładka na całą scenę, wariant C (`d_trzy`)  
+**20 · 1:48,6 · 4,6 s · plan ogólny** · Okładka na całą scenę, wariant C (`d_trzy`)  
 > Those aren't slices of one master plan; they're three different stories.
 
 - **0,0 s**: Trzy okładki już suną ku sobie jak kawałki układanki.
@@ -254,17 +255,17 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, cała lalka między okładkami.
 - Skok: trzy skreślone role = trzy osobne okładki.
 
-**21 · 1:53,8 · 6,5 s · plan pełny** · Gabinet wytwórni, wariant B (`fox_efekty`)  
+**21 · 1:53,2 · 6,5 s · plan pełny** · Gabinet wytwórni, wariant B (`fox_efekty`)  
 > By then Fox had shut down its whole effects department, so nobody could make his spaceships.
 
-- **0,0 s**: Karton EFFECTS już jedzie po długim stole; siedzi w nim zdziwiony specjalista z gołębiem w cylindrze.
-- **2,4 s** „whole”: Karton zjeżdża z końca stołu prosto za drzwi.
-- **3,9 s** „nobody”: Pstryk: gaśnie światło, w smudze z korytarza opada jedno pióro.
-- Kamera: Plan pełny, panorama za kartonem wzdłuż stołu do drzwi. Dźwięk: Turkot kartonu, gruchnięcie gołębia, pstryk wyłącznika na słowie.
+- **0,0 s**: Urzędnik już pcha po długim stole karton EFFECTS; specjalista od efektów idzie obok i próbuje jeszcze włożyć do niego swoją lampkę.
+- **2,4 s** „whole”: Karton zjeżdża z końca stołu za drzwi, specjalista wychodzi za nim z lampką pod pachą.
+- **3,9 s** „nobody”: W progu z przyzwyczajenia gasi światło; w ciemnym gabinecie zostaje smuga z korytarza i pusty stół.
+- Kamera: Plan pełny, panorama za kartonem wzdłuż stołu do drzwi. Dźwięk: Szuranie kartonu po blacie, kroki, pstryk wyłącznika na słowie.
 - Do przeczytania: EFFECTS.
 - Skok: podpiłowana okładka zostaje na stole, po którym jedzie karton.
 
-**22 · 2:00,3 · 5,8 s · plan ogólny** · Parking przed magazynem, wariant A (`ilm_magazyn`)  
+**22 · 1:59,7 · 5,8 s · plan ogólny** · Magazyn efektów, wariant A (`ilm_magazyn`)  
 > So he rented a hot warehouse and filled it with students, artists and tinkerers.
 
 - **0,0 s**: Brama magazynu już się podnosi, asfalt faluje od gorąca; zawieszka z miejscem i rokiem.
@@ -274,7 +275,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Do przeczytania: VAN NUYS, 1975.
 - Skok: gaśnie światło w gabinecie, podnosi się brama w pełnym słońcu.
 
-**23 · 2:06,1 · 4,2 s · plan ogólny** · Gabinet wytwórni, wariant C (`fox_stop`)  
+**23 · 2:05,5 · 4,2 s · plan ogólny** · Gabinet wytwórni, wariant C (`fox_stop`)  
 > Fox got so nervous that it froze the entire project.
 
 - **0,0 s**: Szron już biegnie po stole od maszynopisu do zarządu; zawieszka z datą.
@@ -285,7 +286,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Sekretarka, cała lalka przy stole.
 - Skok: największy upał filmu i zaraz największy mróz.
 
-**24 · 2:10,3 · 6,5 s · detal** · Gabinet wytwórni, wariant C (`d_budzet`)  
+**24 · 2:09,7 · 6,5 s · detal** · Gabinet wytwórni, wariant C (`d_budzet`)  
 > When the board finally gave in, he got eight and a half million dollars.
 
 - **0,0 s**: Ladd już bierze zamach pieczątką YES.
@@ -297,7 +298,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Ladd z pieczątką i Lucas z banknotem; obie głowy w kadrze.
 - Ciąg: ta sama bryła, z bliska.
 
-**25 · 2:16,8 · 6,9 s · zbliżenie** · Sklep fotograficzny, wariant A (`d_lampa`)  
+**25 · 2:16,2 · 6,9 s · zbliżenie** · Sklep fotograficzny, wariant A (`d_lampa`)  
 > So in London, set decorator Roger Christian turned an old camera flash handle into a legendary weapon.
 
 - **0,0 s**: Wielkie pudło na zakurzonej półce już się trzęsie, lecą z niego stare filtry.
@@ -308,7 +309,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Christian, od pasa w górę nad pudłem.
 - Skok: jeden banknot → sklep, w którym za tyle da się coś kupić.
 
-**26 · 2:23,7 · 7,4 s · plan ogólny** · Cmentarzysko samolotów, wariant A (`d_kokpit`)  
+**26 · 2:23,1 · 7,4 s · plan ogólny** · Cmentarzysko samolotów, wariant A (`d_kokpit`)  
 > And the ship's cockpit was filled with jet engine parts, because scrap was all they could afford.
 
 - **0,0 s**: Taczka z zegarami i rurami już jedzie, Christian pcha ją przez brzask.
@@ -320,19 +321,19 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 
 ### Akt 3 · Strach Foxa
 
-*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą 3, rozsuwa się w 0,35 s. Propozycja: bez pytania na planszy, bo na przeczytanie nie ma czasu; pyta lektor.*
+*Przed aktem kurtyna: domyka się w 0,3 s, na niej jedna krzywa naklejka z cyfrą 3, rozsuwa się w 0,35 s. Bez pytania na planszy (decyzja reżysera 22.12.2026).*
 
-**27 · 2:31,1 · 7,9 s · plan ogólny** · Pustynia w Tunezji, wariant A (`pustynia_deszcz`)  
+**27 · 2:30,5 · 7,9 s · plan ogólny** · Pustynia w Tunezji, wariant A (`pustynia_deszcz`)  
 > Lucas took his movie to the Tunisian desert, and got the first winter rain in fifty years.
 
 - **0,0 s**: Kurtyna odsłania upał: ekipa w kapeluszach już idzie pod górę z kamerą; zawieszka z miejscem i rokiem.
-- **3,0 s** „desert”: Z prawej wchodzi jedna mała chmura z walizką.
-- **5,2 s** „rain”: Staje dokładnie nad kamerą i leje tylko na nią.
-- Kamera: Plan ogólny wydm, szarpnięcie w prawo do chmury. Dźwięk: Budzik milknie, świerszcze, potem deszcz tylko z jednego miejsca.
+- **3,0 s** „desert”: Z prawej nasuwa się na nitkach jedna szara chmura, jej cień wchodzi na wydmę.
+- **5,2 s** „rain”: Leje na wszystkich; ekipa nakrywa jedynym parasolem kamerę, a sama moknie.
+- Kamera: Plan ogólny wydm, szarpnięcie w prawo do chmury. Dźwięk: Budzik milknie, świerszcze, potem pierwsze krople na płótnie parasola i ulewa.
 - Do przeczytania: TUNISIA, 1976.
 - Skok: dzwonek budzika z poprzedniego aktu budzi ekipę na wydmie.
 
-**28 · 2:39,0 · 4,6 s · plan pełny** · Hala pod Londynem, wariant A (`hala_smiech`)  
+**28 · 2:38,4 · 4,6 s · plan pełny** · Hala pod Londynem, wariant A (`hala_smiech`)  
 > In England, the crew treated the whole thing as a joke.
 
 - **0,0 s**: Technik już czyta scenariusz na głos, reszta trzęsie się nad filiżankami.
@@ -341,7 +342,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Kamera: Plan pełny, panorama po twarzach techników. Dźwięk: Krople deszczu przechodzą w krople z mokrych kartek; stłumiony śmiech.
 - Skok: deszcz na wydmie → mokre kartki w hali.
 
-**29 · 2:43,6 · 6,1 s · plan ogólny** · Magazyn w środku, wariant A (`ilm_garstka`)  
+**29 · 2:43,0 · 6,1 s · plan ogólny** · Magazyn efektów, wariant B (`ilm_garstka`)  
 > Back home, his effects team had burned half its money on a handful of shots.
 
 - **0,0 s**: Rachunek już toczy się ze stołu w stronę drzwi, wentylatory szarpią go na boki.
@@ -352,7 +353,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, cała lalka przy stole.
 - Skok: sznur z kartkami → wstęga rachunku.
 
-**30 · 2:49,7 · 5,5 s · plan średni** · Sala szpitalna, wariant A (`szpital`)  
+**30 · 2:49,1 · 5,5 s · plan średni** · Sala szpitalna, wariant A (`szpital`)  
 > The next day, Lucas was in the hospital with chest pains.
 
 - **0,0 s**: Lucas już siedzi na brzegu łóżka, w płaszczu na piżamie; firanka porusza się od oddechu nocy.
@@ -362,7 +363,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Czyja dłoń: Lucas, cała lalka w kadrze.
 - Skok: maszyna licząca staje, zostaje tykanie zegara.
 
-**31 · 2:55,2 · 5,8 s · plan ogólny** · Montażownia, wariant A (`montaz_kosz`)  
+**31 · 2:54,6 · 5,8 s · plan ogólny** · Montażownia, wariant A (`montaz_kosz`)  
 > The first edit was so bad that they threw it out and started over.
 
 - **0,0 s**: Kilometr taśmy już wjeżdża do kosza.
@@ -371,7 +372,7 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 - Kamera: Plan ogólny montażowni, szarpnięcie w dół z koszem. Dźwięk: Zegar ze szpitala przechodzi w stukot projektora; dwa dna kosza, dwa tony.
 - Skok: tykanie zegara = stukot taśmy.
 
-**32 · 3:01,0 · 6,1 s · plan średni** · Montażownia, wariant A (`montaz_troje`)  
+**32 · 3:00,4 · 6,1 s · plan średni** · Montażownia, wariant A (`montaz_troje`)  
 > So three editors rebuilt it scene by scene: Marcia Lucas, Richard Chew and Paul Hirsch.
 
 - **0,0 s**: Nożyczki już tną, pasek taśmy idzie z rąk do rąk.
@@ -386,13 +387,13 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 
 | Rzecz | Pierwszy raz | Wraca | Pilnować |
 |---|---|---|---|
-| Naklejka ONE pod krzywym FOUR | 0:15 | 4:40, 4:53, 8:08 | ten sam krój, to samo przekrzywienie; ONE nigdy nie znika, tylko jest zakryte |
-| Jedyny mały banknot | 2:10 | 2:49 | w szpitalu leży na szafce; żadnego żartu |
-| Kartka SEQUEL RIGHTS | 1:20 | 6:50 | ta sama cieniutka kartka wypada z podszewki tego samego kapelusza |
-| Kapelusz ze stemplem REJECTED | 1:10 | 1:14, 1:20, 6:50 | stempel zostaje na kapeluszu do końca filmu |
-| Pieczątka REJECTED | 0:15 | 3:26, 5:56, 7:42 | jeden projekt: najpierw stemplują Lucasa, potem on, na końcu znowu jego |
-| Kalendarz SATURDAY i miska płatków | 0:41 | 3:20 | ten sam pokój, dochodzą dwie dorosłe piżamy |
-| Okienko podawcze | 0:15 | 5:56, 6:29, 7:42 | za każdym razem inna strona szyby i inne światło |
+| Naklejka ONE pod krzywym FOUR | 0:15 | 4:40, 4:52, 8:07 | ten sam krój, to samo przekrzywienie; ONE nigdy nie znika, tylko jest zakryte |
+| Jedyny mały banknot | 2:09 | 2:49 | w szpitalu leży na szafce; żadnego żartu |
+| Kartka SEQUEL RIGHTS | 1:20 | 6:49 | ta sama cieniutka kartka wypada z podszewki tego samego kapelusza |
+| Kapelusz ze stemplem REJECTED | 1:09 | 1:13, 1:20, 6:49 | stempel zostaje na kapeluszu do końca filmu |
+| Pieczątka REJECTED | 0:15 | 3:26, 5:56, 7:41 | jeden projekt: najpierw stemplują Lucasa, potem on, na końcu znowu jego |
+| Kalendarz SATURDAY i miska płatków | 0:40 | 3:19 | ten sam pokój, dochodzą dwie dorosłe piżamy |
+| Okienko podawcze | 0:15 | 5:56, 6:28, 7:41 | za każdym razem inna strona szyby i inne światło |
 | Maszyna, zielona lampa i filiżanka | 0:00 | 8:15 | ostatnie ujęcie to ten sam kadr; filiżanka stoi już dalej od krawędzi, a przy maszynie widać Lucasa |
 
 ## Oddechy w całym filmie
@@ -401,11 +402,10 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 |---|---|---|---|---|
 | 0:15 | `d_cztery` | 1,2 s | 1,2 s | ostatnia, największa pieczątka spada na okładkę i okładka zwija się jak naleśnik na przedramionach Lucasa |
 | 0:22 | `d_pytanie` | 1,5 s | 2,5 s | oba rogi naklejki ONE odskakują naraz; Lucas zastyga z dłońmi na dwóch końcach okładki, muzyka milczy |
-| 0:29 | `d_tytul` | 1,0 s | 1,0 s | tytuł zrywa się z drugiego gwoździa i spada na marmur |
-| 0:47 | `flash_odmowa` | 1,0 s | 1,0 s | odcięty dziób rakiety toczy się po marmurze do buta Lucasa |
-| 1:10 | `studia_nie` | 1,0 s | 1,0 s | trzeci urzędnik z rozpędu stempluje Lucasowi kapelusz |
+| 0:46 | `flash_odmowa` | 1,0 s | 1,0 s | odcięty dziób rakiety toczy się po marmurze do buta Lucasa |
+| 1:09 | `studia_nie` | 1,0 s | 1,0 s | trzeci urzędnik z rozpędu stempluje Lucasowi kapelusz |
 | 1:20 | `prawa_zabawki` | 1,8 s | 2,0 s | Lucas nakrywa kosz kapeluszem i bardzo wolno wychodzi; kurtyna |
-| 2:10 | `d_budzet` | 1,2 s | 1,2 s | Lucas odwraca jedyny banknot i sprawdza, czy z drugiej strony nie ma drugiego |
+| 2:09 | `d_budzet` | 1,2 s | 1,2 s | Lucas odwraca jedyny banknot i sprawdza, czy z drugiej strony nie ma drugiego |
 | 2:23 | `d_kokpit` | 1,6 s | 2,0 s | stróż dokłada na taczkę własny budzik, budzik dzwoni; kurtyna |
 | 2:49 | `szpital` | 1,3 s | 2,5 s | Lucas wyjmuje z kieszeni jedyny banknot i kładzie go na szafce; słychać tylko zegar |
 | 3:13 | `kurtz_srodek` | 1,0 s | 1,0 s | cyfra V odkleja się jako ostatnia i zjeżdża na brzeg stołu |
@@ -414,9 +414,17 @@ Jak czytać: sekundy przy akcji liczą się od początku ujęcia i stoją na sł
 | 4:40 | `liczenie` | 1,0 s | 1,0 s | karteczka FOUR sfruwa w puste miejsce, przekrzywia się i zostaje |
 | 5:50 | `jeden_1999` | 1,5 s | 2,0 s | okładka EPISODE ONE dobija liną do chodnika, latarki gasną jedna po drugiej; kurtyna |
 | 5:56 | `d_nie2008` | 1,2 s | 1,2 s | roleta CLOSED spada, zacina się w połowie i opada do końca |
-| 6:50 | `d_prawa` | 1,2 s | 1,2 s | pęknięcie w szkle biegnie od cienkiej kartki aż do krawędzi stołu |
+| 6:49 | `d_prawa` | 1,2 s | 1,2 s | pęknięcie w szkle biegnie od cienkiej kartki aż do krawędzi stołu |
 | 7:05 | `d_siodemka` | 1,5 s | 2,0 s | SEVEN dociska się do mokrego atramentu i odbija podpis w lustrze; kurtyna |
-| 7:13 | `d_koperty` | 1,0 s | 1,0 s | Lucas poprawia trzecią kopertę o milimetr |
-| 7:42 | `d_zdrada` | 1,8 s | 2,5 s | nitka zsuwa się z palca, pieczątka opada bez dźwięku |
-| 8:08 | `d_plan` | 1,5 s | 2,5 s | naklejki odrywają się jedna po drugiej, aż zostaje pierwsze ONE |
+| 7:12 | `d_koperty` | 1,0 s | 1,0 s | Lucas poprawia trzecią kopertę o milimetr |
+| 7:41 | `d_zdrada` | 1,8 s | 2,5 s | nitka zsuwa się z palca, pieczątka opada bez dźwięku |
+| 8:07 | `d_plan` | 1,5 s | 2,5 s | naklejki odrywają się jedna po drugiej, aż zostaje pierwsze ONE |
 | 8:15 | `d_koniec` | 3,3 s | 4,0 s | wałek wraca z dzwonkiem, miejsce po numerze zostaje puste, lampa gaśnie |
+
+## Korekty reżysera przy zatwierdzeniu (22.12.2026)
+
+1. Kurtyny aktów z samą naklejką, bez pytania. Trzy podejścia tylko dla scenerii, do których film wraca co najmniej trzy razy.
+2. Lektor bez przyspieszania (1.00), test pięciu kwestii przed całością, zawory zablokowane na średniej przerwie 0,75 s.
+3. Ujęcie 6: tytuł jest placeholderem do 23.12.2026, oddech po kwestii wycięty. Tytuł spada jeszcze pod ostatnimi słowami, zostaje zwykły odstęp 0,4 s między zdaniami.
+4. Powtarzalne lokacje są wariantami w jednym pliku: 30 miejsc zamiast 36.
+5. Ujęcia 21 i 27 bliżej ziemi: bez gołębia w cylindrze i bez chmury z walizką. Żart niosą ludzie: specjalista gasi za sobą światło, a ekipa osłania parasolem kamerę zamiast siebie.

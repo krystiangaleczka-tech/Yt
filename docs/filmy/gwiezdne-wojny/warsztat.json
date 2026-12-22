@@ -1,0 +1,58 @@
+{
+ "pipeline": "## Technika\n\nTeatr papierowy rysowany kodem w Pythonie, 16:9, na silniku z filmu o NVIDII (`uklad.py`, `papier.py`, klocki i aktor z `output/pracownia`). Dekoracje, lalki i rekwizyty są tylko tego filmu.\n\n- **30 miejsc w 30 plikach** (`output/gwiezdne-wojny/miejsca/`): powtarzalna lokacja to wariant w tym samym pliku.\n- **Podgląd na żywo** w Studio (`na_zywo.py`, `legacy.teatr`): klipów mp4 nie rysujemy, Studio samo odświeża ujęcie po zapisie.\n- **Lektor EN** z tempem 1.00. Przed całością próba pięciu kwestii: `pc/0_proba_tempa.bat`.\n- W kadrze nie ma postaci, statków, logo ani kroju tytułowego z „Gwiezdnych wojen”.",
+ "method": "## Kolejność pracy\n\n1. `szkice/` (zatwierdzony szkic D) i `plan/` (miejsca, oddechy, pierwsze 3 minuty).\n2. `ujecia/dalsze.py` (akcja ujęć 33–83), potem `ujecia/buduj.py` → ROZPISKA.md, `ujecia/kontrola_ksiegi.py` i `scripts/kontrola_retencji.py`: 0 błędów, zanim cokolwiek zostanie narysowane.\n3. `studio_projekt.py plan` wgrywa rozpiskę i księgę do Studio.\n4. Rysunek miejscami: jedno miejsce = jeden plik, jeden arkusz klatek, jeden commit. Po każdym miejscu kontrola układu, ruchu i ciągłości.\n5. Recenzja jednostki i wpis w dzienniku. Zatwierdza reżyser, render końcowy też robi reżyser.",
+ "files": [
+  {
+   "path": "docs/filmy/gwiezdne-wojny/KARTA.md",
+   "role": "karta filmu: etapy, decyzje reżysera, fakty, opakowanie"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/FAKTY.md",
+   "role": "wszystkie twierdzenia lektora ze źródłami (z fakty.py)"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/ROZPISKA.md",
+   "role": "cały film ujęcie po ujęciu: kwestia, akcja na słowach, oddech, kamera, dźwięk"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/PLAN_3_MINUTY.md",
+   "role": "zatwierdzony plan ujęć 1–32"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/PLAN_MIEJSC.md",
+   "role": "zatwierdzona scenografia: 30 miejsc, palety, warianty"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/szkice/warianty.py",
+   "role": "zatwierdzone kwestie i kolejność (szkic D)"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/plan/oddechy.py",
+   "role": "przerwy głosu, długość filmu, tempo głosu"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/plan/miejsca.py",
+   "role": "miejsca, palety i warianty"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/ujecia/dane.py",
+   "role": "rozpiska dla silnika, dźwięku i kontroli (składa się sama)"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/ujecia/dalsze.py",
+   "role": "akcja, kamera i dźwięk ujęć 33–83"
+  },
+  {
+   "path": "docs/filmy/gwiezdne-wojny/ujecia/ksiega.py",
+   "role": "Story Bible i księga świata"
+  },
+  {
+   "path": "output/gwiezdne-wojny/miejsca/",
+   "role": "dekoracje i ujęcia, plik na miejsce"
+  },
+  {
+   "path": "output/gwiezdne-wojny/proba_tempa.py",
+   "role": "próba tempa lektora: mierzy pięć kwestii i podaje długość filmu"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+build/
+klipy*/
+dzwiek_en/
+lektor_en/*.wav
+lektor_en/podejscia/
+lektor_proba*/
+studio.json
+*.log
+arkusz*.png
+klatka*.png

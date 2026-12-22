@@ -1,9 +1,14 @@
-"""Scenografia całego filmu: 36 miejsc szkicu D. Z tych danych `buduj.py` składa PLAN_MIEJSC.md i PALETY.png.
+"""Scenografia całego filmu: 30 miejsc w 30 plikach. Z tych danych `buduj.py` składa PLAN_MIEJSC.md i PALETY.png.
+
+Reżyser 22.12.2026: „powtarzalne lokacje (np. dom pisarki + pusty, 3 wersje rancza) łącz jako warianty w jednym pliku zamiast osobnych dekoracji”.
+Jedna lokacja = jeden wpis = jeden plik. Inna pora, rok albo strona tego samego miejsca to wariant, w razie potrzeby z własną paletą.
 
 MIEJSCA[klucz] = (nazwa, sceneria, plik, paleta [(nazwa, hex) ×4: tło, drugi plan, akcent, światło], ściana · podłoga · meble, rekwizyt-bohater,
-                  {wariant: (ustawienie, światło i pora, [ujęcia])})
+                  {wariant: (ustawienie, światło i pora, [ujęcia][, paleta wariantu, gdy inna niż miejsca])})
 Każde ujęcie filmu stoi w dokładnie jednym wariancie. Powrót do miejsca w innej scenie dostaje inny wariant.
 """
+
+RANCZO12 = [("blade słońce", "#d9c9a2"), ("zimowa zieleń", "#7d9160"), ("czerwona skrzynka", "#b8392f"), ("długi cień", "#5b5f78")]
 
 MIEJSCA = {
     "maszyna75": ("Biurko z maszyną", "Maszynopis", "biurko75",
@@ -70,28 +75,10 @@ MIEJSCA = {
         [("perłowy świt", "#c9ccd6"), ("ciemna szałwia", "#4f6653"), ("biel serwety", "#f7f5ef"), ("sok pomarańczowy", "#f0913a")],
         "wielkie okna, krzesła na stołach · jasny parkiet · jeden nakryty stolik pośrodku", "jogurt i omlet większy od talerza",
         {"A": ("pusta sala, stolik mały na środku", "maj 2011, świt", ["d_sniadanie"])}),
-    "pokoj73": ("Pokój do pisania, zima", "Pokój do pisania", "pokoj",
-        [("popiel zimy", "#8d9096"), ("papier w linie", "#ece6c9"), ("sprany dżins", "#5d7691"), ("plaster", "#e0a982")],
-        "okno z gołym drzewem, kartki przypięte do ściany · deski · biurko z drzwi na kozłach, sterty kulek papieru", "ołówek w plastrach",
-        {"A": ("krzesło agenta z lewej, biurko w tle", "szare przedpołudnie", ["d_agent"]),
-         "B": ("samo biurko z przodu, kulki po kolana", "szary zmierzch, zapalona żarówka", ["szkice_krew"])}),
-    "pokoj78": ("Pokój do pisania, deszcz", "Pokój do pisania", "pokoj",
-        [("granat deszczu", "#233247"), ("ciemne drewno", "#6c4a33"), ("czysta kartka", "#f3ecd8"), ("żółta lampa", "#eab84f")],
-        "to samo okno z drugiej strony pokoju, krople na szybie · deski · porządne biurko, jedna lampa", "pusta kartka",
-        {"A": ("plecy Lucasa, okno przed nim", "marzec 1978, noc", ["lucas_sam"])}),
     "forteca": ("Papierowe góry Kurosawy", "Japonia", "forteca",
         [("mgła", "#dcd6c6"), ("tusz", "#23262b"), ("trawa", "#8c9a55"), ("ochra", "#c08a3e")],
         "trzy grzbiety malowane tuszem, mgła między nimi · wysoka trawa na szynach · sosna", "worek, o który biją się chłopi",
         {"A": ("grzbiet w poprzek sceny, marsz w prawo", "wietrzne przedpołudnie", ["forteca"])}),
-    "ilm_zewn": ("Parking przed magazynem", "Warsztat efektów", "ilm",
-        [("biały upał", "#f3dfb3"), ("asfalt", "#6a625c"), ("rdzawa brama", "#b2522f"), ("błękit", "#8cc3d6")],
-        "blaszana hala z bramą na łańcuchu · falujący asfalt · palma, pick-up, kontener", "brama, w której klinuje się basen",
-        {"A": ("hala na wprost", "lato 1975, południe", ["ilm_magazyn"])}),
-    "ilm": ("Magazyn w środku", "Warsztat efektów", "ilm",
-        [("sklejka", "#c49a63"), ("czerń stołu", "#26262b"), ("pomarańczowy kabel", "#e06f2c"), ("biały karton", "#ece8df")],
-        "surowa blacha i regały · beton z taśmą · stoły na kozłach, wentylatory, skrzynie", "rachunek jak wstęga; papierowe miasto",
-        {"A": ("stoły w głąb, skrzynie puste", "1976, upał, pył w świetle z bramy", ["ilm_garstka"]),
-         "B": ("miasto z kartonu od dołu, pod sam dach", "lata 80., wieczór, reflektory robocze", ["wielkie"])}),
     "ilm93": ("Pokój z monitorami", "Warsztat efektów", "ilm93",
         [("czerń pokoju", "#10161a"), ("beż obudów", "#cfc6ac"), ("stal biurka", "#4d5a60"), ("zieleń monitorów", "#54c98a")],
         "wygłuszona ściana, wiązki kabli · wykładzina · rząd monitorów, fotel na kółkach", "monitor, z którego wychodzi pysk",
@@ -106,8 +93,8 @@ MIEJSCA = {
         {"A": ("jazda wzdłuż kadłubów", "brzask", ["d_kokpit"])}),
     "pustynia76": ("Pustynia w Tunezji", "Pustynia", "pustynia76",
         [("ochra", "#dfae5b"), ("niebo", "#7cc0de"), ("ołowiana chmura", "#59626e"), ("białe koszule", "#f5eddb")],
-        "wydmy na trzech planach · piasek · kamera na statywie, parasole, skrzynie", "mała chmura z walizką",
-        {"A": ("wydma po przekątnej, ekipa wchodzi pod górę", "1976, południe, potem cień jednej chmury", ["pustynia_deszcz"])}),
+        "wydmy na trzech planach · piasek · kamera na statywie, parasole, skrzynie", "jedyny parasol, pod którym stoi kamera",
+        {"A": ("wydma po przekątnej, ekipa wchodzi pod górę", "1976, południe, potem cień jednej chmury i ulewa", ["pustynia_deszcz"])}),
     "hala_uk": ("Hala pod Londynem", "Plan zdjęciowy", "hala_uk",
         [("zimny błękit", "#4f6b82"), ("beton", "#9aa0a3"), ("herbata", "#b06a35"), ("żarówka", "#f4dfa8")],
         "ceglana ściana hali, drabiny · beton · wózek z herbatą, skrzynki, sznur na pranie", "wózek z herbatą i mokre kartki na sznurku",
@@ -120,14 +107,6 @@ MIEJSCA = {
         [("ciemna oliwka", "#4b4a24"), ("bursztyn taśmy", "#c98331"), ("czerwony ołówek", "#c43a3a"), ("ekranik", "#ecebdc")],
         "girlandy taśmy na haczykach · deski · stół montażowy, kosze, szpule", "kosz ze ścinkami",
         {"A": ("stół w poprzek, girlandy nad głowami", "1976–1977, noc, świeci ekranik", ["montaz_kosz", "montaz_troje", "kurtz_pomysl"])}),
-    "kino77": ("Ulica przed kinem", "Kino", "kino_ulica",
-        [("turkus wieczoru", "#1f8f93"), ("pomarańcz", "#ef8a34"), ("granat", "#232a4d"), ("żarówki szyldu", "#ffd98a")],
-        "fasada kina z żarówkami, bar naprzeciwko · chodnik i jezdnia · barierki, budka z biletami", "pusty prostokąt po cyfrze na szyldzie",
-        {"A": ("szyld z bliska, potem kolejka za róg", "25 maja 1977, upalny wieczór", ["kina32", "premiera_kolejka"])}),
-    "kino99": ("Namioty przed kinem", "Kino", "kino_ulica",
-        [("granat nocy", "#16203f"), ("malachit namiotu", "#2f8f7a"), ("fuksja namiotu", "#c14a7d"), ("latarki", "#ffe08a")],
-        "nowe szklane kino, dach z liną · chodnik · namioty, krzesła turystyczne", "pierwsza z trzech pustych okładek zjeżdża na linie",
-        {"A": ("fasada z dołu, dach w kadrze", "maj 1999, noc", ["jeden_1999"])}),
     "kabina": ("Kabina projekcyjna", "Kino", "kabina",
         [("czerń kabiny", "#17151a"), ("stal", "#6f7680"), ("czerwony lakier", "#a83232"), ("żółta żarówka", "#f1b73b")],
         "metalowe drzwiczki, półka ze szpulami · blacha · projektor, sklejarka", "świeży pasek EPISODE IV w starej taśmie",
@@ -140,14 +119,6 @@ MIEJSCA = {
         [("zielony marmur", "#35574a"), ("mosiądz", "#b58a3a"), ("stal sejfu", "#7f8a93"), ("krem", "#efe6cf")],
         "kolumny i mosiężna krata · marmur · lada, sejf wielki jak kamienica", "walizka na długiej smyczy",
         {"A": ("lada w poprzek, sejf w głębi", "dzień, światło z kopuły", ["finansuje"])}),
-    "dom_brackett": ("Dom pisarki", "Dom pisarki", "dom_brackett",
-        [("terakota", "#b9603c"), ("popołudnie", "#f3dca9"), ("turkusowa maszyna", "#3e8c8a"), ("brąz", "#6b432c")],
-        "plakaty westernów bez napisów, regał · gliniane płytki · biurko pod oknem, fotel", "turkusowa maszyna do pisania",
-        {"A": ("biurko na wprost, potem kartka w wałku", "złote popołudnie", ["brackett_wejscie", "brackett_duch"])}),
-    "dom_pusty": ("Ten sam pokój, pusty", "Dom pisarki", "dom_brackett",
-        [("zgaszona glina", "#6f5a50"), ("pokrowiec", "#b8b0a2"), ("wyblakły turkus", "#4b6463"), ("smuga dnia", "#d8d2c4")],
-        "te same plakaty w cieniu · te same płytki · maszyna pod pokrowcem, kubek, okulary", "maszyna pod pokrowcem",
-        {"A": ("ten sam kadr co wcześniej, bez nikogo", "blady ranek, kurz", ["brackett_smierc"])}),
     "kalendarz": ("Kalendarz ścienny", "Kalendarz", "kalendarz",
         [("morska ściana", "#2d6a73"), ("biel kartek", "#f5f0e2"), ("czerwień cyfr", "#c9302c"), ("grafit", "#3b4046")],
         "kalendarz większy od człowieka · deski proscenium · drabina, szpilki, nitka", "kartki z przekreślonymi liczbami",
@@ -155,20 +126,6 @@ MIEJSCA = {
          "B": ("cała ściana, obok trzy puste okładki wyższe od Lucasa", "jasny dzień", ["trzy_puste"]),
          "C": ("detal: kartki lecą wstecz, wiatr z prawej", "pomarańczowy zachód, cienie kartek", ["d_dwanascie"]),
          "D": ("kalendarz klapie jak tablica odlotów, na całą szerokość", "ciemna scena, punktowe światło", ["d_bilans"])}),
-    "ranczo": ("Ranczo, lata 80.", "Kalifornia", "ranczo",
-        [("złote wzgórza", "#d8a94a"), ("dąb", "#4f6a3a"), ("biały dom", "#f2ead9"), ("niebo", "#a8cfe0")],
-        "wzgórza na szynach, dom z gankiem · sucha trawa · dąb z huśtawką, skrzynka na listy", "huśtawka na dębie",
-        {"A": ("wzgórze szeroko, potem huśtawka z bliska", "cztery pory roku przesuwają się za dębem", ["czekanie", "czekanie_dzieci"])}),
-    "ranczo12": ("To samo wzgórze, 2011–2012", "Kalifornia", "ranczo",
-        [("blade słońce", "#d9c9a2"), ("zimowa zieleń", "#7d9160"), ("czerwona skrzynka", "#b8392f"), ("długi cień", "#5b5f78")],
-        "te same wzgórza od drugiej strony, dom daleko · niska trawa · dąb, huśtawka, skrzynka z telefonem", "słuchawka w skrzynce na listy",
-        {"A": ("skrzynka z przodu, dąb w tle", "zima, niskie światło", ["d_telefon"]),
-         "B": ("huśtawka na środku, zbocze w dół", "wiosna, jasny ranek", ["d_corka"]),
-         "C": ("huśtawka z tyłu, sznur telefonu przez całą trawę", "jesień, szare niebo", ["d_doradca"])}),
-    "ranczo26": ("To samo wzgórze dzisiaj", "Kalifornia", "ranczo",
-        [("niskie złoto", "#f0b04a"), ("siwa trawa", "#cbbf9d"), ("siny fiolet", "#6f6480"), ("ciemny dąb", "#3c3a2e")],
-        "sama linia wzgórza pod wielkim niebem · siwa trawa · dąb, pusta huśtawka", "trzy puste okładki na wietrze",
-        {"A": ("sylwetka pod słońce, dużo nieba", "2026, ostatnie światło dnia", ["d_trzy2026"])}),
     "umowa12": ("Szklany stół nad miastem", "Kontrakt", "umowa12",
         [("stalowy błękit szkła", "#3a5f8a"), ("chrom", "#b9c3cc"), ("biel umowy", "#f4f2ea"), ("złoto miasta", "#e7b765")],
         "szklana ściana, za nią miasto · lustrzany kamień · szklany stół, dwa fotele", "umowa na wózku widłowym; koło sterowe",
@@ -182,6 +139,41 @@ MIEJSCA = {
         "drewniane belki, okno na noc · deski · długi stół, ławy, jedna lampa nad środkiem", "trzy koperty z lakiem",
         {"A": ("stół w poprzek, Lucas sam w kręgu lampy", "wieczór", ["d_koperty"]),
          "B": ("stół w głąb, okładka SEVEN jak obrus, ludzie po obu stronach", "dzień, lampa zgaszona, okno prześwietlone", ["d_spotkanie"])}),
+    "pokoj": ("Pokój do pisania", "Pokój do pisania", "pokoj",
+        [("popiel zimy", "#8d9096"), ("papier w linie", "#ece6c9"), ("sprany dżins", "#5d7691"), ("plaster", "#e0a982")],
+        "okno z gołym drzewem, kartki przypięte do ściany · deski · biurko z drzwi na kozłach, sterty kulek papieru", "ołówek w plastrach; w 1978 r. pusta kartka",
+        {"A": ("krzesło agenta z lewej, biurko w tle", "zima 1973, szare przedpołudnie", ["d_agent"]),
+         "B": ("samo biurko z przodu, kulki po kolana", "szary zmierzch, zapalona żarówka", ["szkice_krew"]),
+         "C": ("to samo okno z drugiej strony pokoju, plecy Lucasa, porządne biurko", "marzec 1978, noc, deszcz na szybie, jedna lampa", ["lucas_sam"],
+               [("granat deszczu", "#233247"), ("ciemne drewno", "#6c4a33"), ("czysta kartka", "#f3ecd8"), ("żółta lampa", "#eab84f")])}),
+    "ilm": ("Magazyn efektów", "Warsztat efektów", "ilm",
+        [("sklejka", "#c49a63"), ("czerń stołu", "#26262b"), ("pomarańczowy kabel", "#e06f2c"), ("biały karton", "#ece8df")],
+        "surowa blacha i regały · beton z taśmą · stoły na kozłach, wentylatory, skrzynie", "brama, w której klinuje się basen; rachunek jak wstęga; papierowe miasto",
+        {"A": ("z zewnątrz: parking i blaszana hala na wprost, brama na łańcuchu", "lato 1975, południe", ["ilm_magazyn"],
+               [("biały upał", "#f3dfb3"), ("asfalt", "#6a625c"), ("rdzawa brama", "#b2522f"), ("błękit", "#8cc3d6")]),
+         "B": ("w środku: stoły w głąb, skrzynie puste", "1976, upał, pył w świetle z bramy", ["ilm_garstka"]),
+         "C": ("miasto z kartonu od dołu, pod sam dach", "lata 80., wieczór, reflektory robocze", ["wielkie"])}),
+    "kino": ("Ulica przed kinem", "Kino", "kino",
+        [("turkus wieczoru", "#1f8f93"), ("pomarańcz", "#ef8a34"), ("granat", "#232a4d"), ("żarówki szyldu", "#ffd98a")],
+        "fasada kina z żarówkami, bar naprzeciwko · chodnik i jezdnia · barierki, budka z biletami", "pusty prostokąt po cyfrze na szyldzie; w 1999 r. okładka na linie",
+        {"A": ("szyld z bliska, potem kolejka za róg", "25 maja 1977, upalny wieczór", ["kina32", "premiera_kolejka"]),
+         "B": ("ta sama fasada po przebudowie, z dołu, dach z liną w kadrze, namioty na chodniku", "maj 1999, noc, latarki", ["jeden_1999"],
+               [("granat nocy", "#16203f"), ("malachit namiotu", "#2f8f7a"), ("fuksja namiotu", "#c14a7d"), ("latarki", "#ffe08a")])}),
+    "dom_brackett": ("Dom pisarki", "Dom pisarki", "dom_brackett",
+        [("terakota", "#b9603c"), ("popołudnie", "#f3dca9"), ("turkusowa maszyna", "#3e8c8a"), ("brąz", "#6b432c")],
+        "plakaty westernów bez napisów, regał · gliniane płytki · biurko pod oknem, fotel", "turkusowa maszyna do pisania, potem pod pokrowcem",
+        {"A": ("biurko na wprost, potem kartka w wałku", "złote popołudnie", ["brackett_wejscie", "brackett_duch"]),
+         "B": ("ten sam kadr, bez nikogo: maszyna pod pokrowcem, kubek, okulary", "blady ranek, kurz", ["brackett_smierc"],
+               [("zgaszona glina", "#6f5a50"), ("pokrowiec", "#b8b0a2"), ("wyblakły turkus", "#4b6463"), ("smuga dnia", "#d8d2c4")])}),
+    "ranczo": ("Ranczo na wzgórzu", "Kalifornia", "ranczo",
+        [("złote wzgórza", "#d8a94a"), ("dąb", "#4f6a3a"), ("biały dom", "#f2ead9"), ("niebo", "#a8cfe0")],
+        "wzgórza na szynach, dom z gankiem · sucha trawa · dąb z huśtawką, skrzynka na listy", "huśtawka na dębie; słuchawka w skrzynce na listy; trzy puste okładki",
+        {"A": ("wzgórze szeroko, potem huśtawka z bliska", "lata 80., cztery pory roku przesuwają się za dębem", ["czekanie", "czekanie_dzieci"]),
+         "B": ("te same wzgórza od drugiej strony, skrzynka z przodu, dąb w tle", "zima 2011, niskie światło", ["d_telefon"], RANCZO12),
+         "C": ("huśtawka na środku, zbocze w dół", "wiosna 2012, jasny ranek", ["d_corka"], RANCZO12),
+         "D": ("huśtawka z tyłu, sznur telefonu przez całą trawę", "jesień 2012, szare niebo", ["d_doradca"], RANCZO12),
+         "E": ("sama linia wzgórza, sylwetka pod słońce, dużo nieba", "2026, ostatnie światło dnia", ["d_trzy2026"],
+               [("niskie złoto", "#f0b04a"), ("siwa trawa", "#cbbf9d"), ("siny fiolet", "#6f6480"), ("ciemny dąb", "#3c3a2e")])}),
 }
 
 # Ujęcia po 3:07, w których szkic mówi o samej dłoni: kogo widać w kadrze (Wytyczne 1.41)
@@ -195,3 +187,11 @@ DLONIE = {
     "d_bilans": "Lucas na drabinie, klej w jednej ręce, nożyczki w drugiej",
     "d_koniec": "Lucas przy maszynie, twarz i barki w świetle lampy; w pierwszym ujęciu filmu nie było widać, kto pisze",
 }
+
+
+WARIANT = {k: (m, w) for m, d in MIEJSCA.items() for w, v in d[6].items() for k in v[2]}   # ujęcie → (miejsce, wariant)
+
+
+def paleta(m, w):
+    v = MIEJSCA[m][6][w]
+    return v[3] if len(v) > 3 else MIEJSCA[m][3]

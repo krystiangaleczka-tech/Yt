@@ -52,8 +52,9 @@ UJECIA = {
     "d_tytul": dict(
         war="A", kam="Karta tytułowa, kamera stoi; drżenie tylko od uderzenia.",
         zd=[(0, "Skrzydło ogromnych drzwi domyka się, a tytuł wisi na nim na dwóch gwoździach i jeszcze się kołysze."),
-            ("refusal", "Pieczątka REJECTED na sznurku uderza obok tytułu; puszcza pierwszy gwóźdź i tytuł przekrzywia się.")],
-        napis="Tytuł filmu własnym krojem · REJECTED", dzw="Głuche uderzenie w dębowe drzwi, długi pogłos marmuru.",
+            ("refusal", "Pieczątka REJECTED na sznurku uderza obok tytułu; puszcza pierwszy gwóźdź i tytuł przekrzywia się."),
+            ("do", "Tytuł zrywa się z drugiego gwoździa i spada na marmur jeszcze pod ostatnimi słowami, bez pauzy po kwestii.")],
+        napis="TYTUŁ ROBOCZY (placeholder do 23.12.2026) · REJECTED", dzw="Głuche uderzenie w dębowe drzwi, długi pogłos marmuru.",
         lacz=("skok", "pstryknięcie rogu naklejki staje się stuknięciem drzwi")),
     "flash_chce": dict(
         war="A", kam="Plan pełny pokoju, najazd na twarz chłopca przy „remake”.",
@@ -165,10 +166,10 @@ UJECIA = {
         kto="Lucas, cała lalka między okładkami."),
     "fox_efekty": dict(
         war="B", kam="Plan pełny, panorama za kartonem wzdłuż stołu do drzwi.",
-        zd=[(0, "Karton EFFECTS już jedzie po długim stole; siedzi w nim zdziwiony specjalista z gołębiem w cylindrze."),
-            ("whole", "Karton zjeżdża z końca stołu prosto za drzwi."),
-            ("nobody", "Pstryk: gaśnie światło, w smudze z korytarza opada jedno pióro.")],
-        napis="EFFECTS", dzw="Turkot kartonu, gruchnięcie gołębia, pstryk wyłącznika na słowie.",
+        zd=[(0, "Urzędnik już pcha po długim stole karton EFFECTS; specjalista od efektów idzie obok i próbuje jeszcze włożyć do niego swoją lampkę."),
+            ("whole", "Karton zjeżdża z końca stołu za drzwi, specjalista wychodzi za nim z lampką pod pachą."),
+            ("nobody", "W progu z przyzwyczajenia gasi światło; w ciemnym gabinecie zostaje smuga z korytarza i pusty stół.")],
+        napis="EFFECTS", dzw="Szuranie kartonu po blacie, kroki, pstryk wyłącznika na słowie.",
         lacz=("skok", "podpiłowana okładka zostaje na stole, po którym jedzie karton")),
     "ilm_magazyn": dict(
         war="A", kam="Plan ogólny parkingu, powolny dojazd do bramy.",
@@ -211,9 +212,9 @@ UJECIA = {
     "pustynia_deszcz": dict(
         war="A", kam="Plan ogólny wydm, szarpnięcie w prawo do chmury.",
         zd=[(0, "Kurtyna odsłania upał: ekipa w kapeluszach już idzie pod górę z kamerą; zawieszka z miejscem i rokiem."),
-            ("desert", "Z prawej wchodzi jedna mała chmura z walizką."),
-            ("rain", "Staje dokładnie nad kamerą i leje tylko na nią.")],
-        napis="TUNISIA, 1976", dzw="Budzik milknie, świerszcze, potem deszcz tylko z jednego miejsca.",
+            ("desert", "Z prawej nasuwa się na nitkach jedna szara chmura, jej cień wchodzi na wydmę."),
+            ("rain", "Leje na wszystkich; ekipa nakrywa jedynym parasolem kamerę, a sama moknie.")],
+        napis="TUNISIA, 1976", dzw="Budzik milknie, świerszcze, potem pierwsze krople na płótnie parasola i ulewa.",
         lacz=("skok", "dzwonek budzika z poprzedniego aktu budzi ekipę na wydmie")),
     "hala_smiech": dict(
         war="A", kam="Plan pełny, panorama po twarzach techników.",
@@ -223,7 +224,7 @@ UJECIA = {
         napis="—", dzw="Krople deszczu przechodzą w krople z mokrych kartek; stłumiony śmiech.",
         lacz=("skok", "deszcz na wydmie → mokre kartki w hali")),
     "ilm_garstka": dict(
-        war="A", kam="Plan ogólny magazynu, odjazd za rozwijającym się rachunkiem.",
+        war="B", kam="Plan ogólny magazynu, odjazd za rozwijającym się rachunkiem.",
         zd=[(0, "Rachunek już toczy się ze stołu w stronę drzwi, wentylatory szarpią go na boki."),
             ("half", "Lucas idzie wzdłuż niego pod prąd, do stołu."),
             ("handful", "Podnosi szklany klosz: pod nim leży kilka klatek filmu.")],
