@@ -76,6 +76,17 @@ Kontrola układu złapała przed oglądaniem m.in.: telefon i kołyszący się o
 za krótką do wózka, ręce analityków poza zasięgiem kartki, tabliczkę obracającą się przez twarz. Kontrola ciągłości:
 wejścia na cięciu (maklerzy, dorosłe dzieci) i przemiany stroju (okulary, podwinięty rękaw, usta „O”).
 
+### Drugi film: Nintendo (od 21.12.2026)
+
+- Układ sceny i lalka są już wspólne: `output/pracownia/uklad.py` i `lalka.py`. Film dopisuje tylko cienkie nakładki
+  (`uklad_nt.py`, `zestaw_nt.py`), nie kopiuje silnika.
+- Klocek jest pamiętany pod **własnym** kodem. Gdy rysuje go inny klocek (rząd automatów złożony z automatów), zmiana środka
+  nie odświeża całości: trzeba podnieść `seed` klocka zewnętrznego.
+- `KL.sklej` wołane w środku ujęcia robi nowy obraz w każdej klatce: podgląd na żywo dostał 1245 wycinków zamiast 61. Każdy
+  arkusz, także płomyk czy kontrolka, idzie przez `@KL.klocek` (w filmie o Nintendo: `W.arkusz`).
+- Rzecz, o której mówi lektor, ma być rozpoznawalna po samej sylwetce, na małym arkuszu i bez napisu. Automat od samego tyłu
+  wyglądał jak szafka szatniowa, a wystarczyło pokazać jego bok z drążkiem.
+
 ### Pułapki znalezione w pilocie (sprawdzić, zanim się rysuje)
 
 - Ręka tylna liczy się przed przednią: cel tylnej dłoni na ciele przedniej ręki trzeba policzyć z kąta (jak w `uklad.py`),

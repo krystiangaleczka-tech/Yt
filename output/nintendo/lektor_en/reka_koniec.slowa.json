@@ -1,0 +1,72 @@
+{
+ "text": "But success gave the president a dangerous feeling: he had a plan again.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "success",
+   "a": 0.22,
+   "b": 0.58
+  },
+  {
+   "w": "gave",
+   "a": 0.58,
+   "b": 0.92
+  },
+  {
+   "w": "the",
+   "a": 0.92,
+   "b": 1.08
+  },
+  {
+   "w": "president",
+   "a": 1.08,
+   "b": 1.34
+  },
+  {
+   "w": "a",
+   "a": 1.34,
+   "b": 1.56
+  },
+  {
+   "w": "dangerous",
+   "a": 1.56,
+   "b": 1.82
+  },
+  {
+   "w": "feeling.",
+   "a": 1.82,
+   "b": 2.24
+  },
+  {
+   "w": "He",
+   "a": 2.78,
+   "b": 2.96
+  },
+  {
+   "w": "had",
+   "a": 2.96,
+   "b": 3.1
+  },
+  {
+   "w": "a",
+   "a": 3.1,
+   "b": 3.2
+  },
+  {
+   "w": "plan",
+   "a": 3.2,
+   "b": 3.44
+  },
+  {
+   "w": "again.",
+   "a": 3.44,
+   "b": 3.72
+  }
+ ],
+ "whisper": "But success gave the president a dangerous feeling. He had a plan again.",
+ "zgodnosc": 1.0
+}

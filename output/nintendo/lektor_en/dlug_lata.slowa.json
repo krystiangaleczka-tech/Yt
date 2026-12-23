@@ -1,0 +1,72 @@
+{
+ "text": "And for six years it kept on growing, to seven billion or more.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "for",
+   "a": 0.12,
+   "b": 0.24
+  },
+  {
+   "w": "six",
+   "a": 0.24,
+   "b": 0.5
+  },
+  {
+   "w": "years",
+   "a": 0.5,
+   "b": 0.84
+  },
+  {
+   "w": "it",
+   "a": 0.84,
+   "b": 1.12
+  },
+  {
+   "w": "kept",
+   "a": 1.12,
+   "b": 1.32
+  },
+  {
+   "w": "on",
+   "a": 1.32,
+   "b": 1.52
+  },
+  {
+   "w": "growing",
+   "a": 1.52,
+   "b": 1.84
+  },
+  {
+   "w": "to",
+   "a": 1.84,
+   "b": 2.38
+  },
+  {
+   "w": "7",
+   "a": 2.38,
+   "b": 2.76
+  },
+  {
+   "w": "billion",
+   "a": 2.76,
+   "b": 3.12
+  },
+  {
+   "w": "or",
+   "a": 3.12,
+   "b": 3.34
+  },
+  {
+   "w": "more.",
+   "a": 3.34,
+   "b": 3.54
+  }
+ ],
+ "whisper": "and for six years it kept on growing to 7 billion or more.",
+ "zgodnosc": 0.96
+}

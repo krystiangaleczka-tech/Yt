@@ -1,0 +1,77 @@
+{
+ "text": "One boss's plan filled that warehouse, and a painter and a repairman emptied it.",
+ "slowa": [
+  {
+   "w": "One",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "boss's",
+   "a": 0.2,
+   "b": 0.58
+  },
+  {
+   "w": "plan",
+   "a": 0.58,
+   "b": 0.86
+  },
+  {
+   "w": "filled",
+   "a": 0.86,
+   "b": 1.28
+  },
+  {
+   "w": "that",
+   "a": 1.28,
+   "b": 1.5
+  },
+  {
+   "w": "warehouse",
+   "a": 1.5,
+   "b": 1.94
+  },
+  {
+   "w": "and",
+   "a": 1.94,
+   "b": 2.78
+  },
+  {
+   "w": "a",
+   "a": 2.78,
+   "b": 2.88
+  },
+  {
+   "w": "painter",
+   "a": 2.88,
+   "b": 3.2
+  },
+  {
+   "w": "and",
+   "a": 3.2,
+   "b": 3.6
+  },
+  {
+   "w": "a",
+   "a": 3.6,
+   "b": 3.68
+  },
+  {
+   "w": "repairman",
+   "a": 3.68,
+   "b": 4.16
+  },
+  {
+   "w": "emptied",
+   "a": 4.16,
+   "b": 4.64
+  },
+  {
+   "w": "it.",
+   "a": 4.64,
+   "b": 4.74
+  }
+ ],
+ "whisper": "One boss's plan filled that warehouse and a painter and a repairman emptied it.",
+ "zgodnosc": 1.0
+}

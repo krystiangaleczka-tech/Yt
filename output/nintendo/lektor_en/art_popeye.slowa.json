@@ -1,0 +1,77 @@
+{
+ "text": "The president approved a Popeye game, but in the end they couldn't use Popeye.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "president",
+   "a": 0.14,
+   "b": 0.62
+  },
+  {
+   "w": "approved",
+   "a": 0.62,
+   "b": 1.26
+  },
+  {
+   "w": "a",
+   "a": 1.26,
+   "b": 1.5
+  },
+  {
+   "w": "Popeye",
+   "a": 1.5,
+   "b": 1.86
+  },
+  {
+   "w": "game,",
+   "a": 1.86,
+   "b": 2.2
+  },
+  {
+   "w": "but",
+   "a": 2.48,
+   "b": 2.86
+  },
+  {
+   "w": "in",
+   "a": 2.86,
+   "b": 3.02
+  },
+  {
+   "w": "the",
+   "a": 3.02,
+   "b": 3.18
+  },
+  {
+   "w": "end",
+   "a": 3.18,
+   "b": 3.34
+  },
+  {
+   "w": "they",
+   "a": 3.34,
+   "b": 3.52
+  },
+  {
+   "w": "couldn't",
+   "a": 3.52,
+   "b": 3.9
+  },
+  {
+   "w": "use",
+   "a": 3.9,
+   "b": 4.04
+  },
+  {
+   "w": "Popeye.",
+   "a": 4.04,
+   "b": 4.56
+  }
+ ],
+ "whisper": "The president approved a Popeye game, but in the end they couldn't use Popeye.",
+ "zgodnosc": 1.0
+}

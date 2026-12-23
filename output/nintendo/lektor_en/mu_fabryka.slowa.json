@@ -1,0 +1,67 @@
+{
+ "text": "One of the old card factories has been turned into Nintendo's museum.",
+ "slowa": [
+  {
+   "w": "One",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "of",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "the",
+   "a": 0.3,
+   "b": 0.44
+  },
+  {
+   "w": "old",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "card",
+   "a": 0.76,
+   "b": 1.04
+  },
+  {
+   "w": "factories",
+   "a": 1.04,
+   "b": 1.5
+  },
+  {
+   "w": "has",
+   "a": 1.5,
+   "b": 1.96
+  },
+  {
+   "w": "been",
+   "a": 1.96,
+   "b": 2.1
+  },
+  {
+   "w": "turned",
+   "a": 2.1,
+   "b": 2.3
+  },
+  {
+   "w": "into",
+   "a": 2.3,
+   "b": 2.56
+  },
+  {
+   "w": "Nintendo's",
+   "a": 2.56,
+   "b": 3.12
+  },
+  {
+   "w": "museum.",
+   "a": 3.12,
+   "b": 3.44
+  }
+ ],
+ "whisper": "One of the old card factories has been turned into Nintendo's museum.",
+ "zgodnosc": 1.0
+}

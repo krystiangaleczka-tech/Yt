@@ -1,0 +1,52 @@
+{
+ "text": "His motto was lateral thinking with withered technology.",
+ "slowa": [
+  {
+   "w": "his",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "motto",
+   "a": 0.18,
+   "b": 0.44
+  },
+  {
+   "w": "was",
+   "a": 0.44,
+   "b": 0.92
+  },
+  {
+   "w": "lateral",
+   "a": 0.92,
+   "b": 1.52
+  },
+  {
+   "w": "thinking",
+   "a": 1.52,
+   "b": 1.92
+  },
+  {
+   "w": "with",
+   "a": 1.92,
+   "b": 2.44
+  },
+  {
+   "w": "with",
+   "a": 2.44,
+   "b": 2.76
+  },
+  {
+   "w": "the",
+   "a": 2.76,
+   "b": 2.88
+  },
+  {
+   "w": "technology.",
+   "a": 2.88,
+   "b": 3.32
+  }
+ ],
+ "whisper": "his motto was lateral thinking with with the technology.",
+ "zgodnosc": 0.824
+}

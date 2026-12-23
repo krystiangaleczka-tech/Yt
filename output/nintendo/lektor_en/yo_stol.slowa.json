@@ -1,0 +1,72 @@
+{
+ "text": "He was hired to fix machines, so what exactly did he leave behind?",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "was",
+   "a": 0.14,
+   "b": 0.26
+  },
+  {
+   "w": "hired",
+   "a": 0.26,
+   "b": 0.46
+  },
+  {
+   "w": "to",
+   "a": 0.46,
+   "b": 0.66
+  },
+  {
+   "w": "fix",
+   "a": 0.66,
+   "b": 0.82
+  },
+  {
+   "w": "machines,",
+   "a": 0.82,
+   "b": 1.36
+  },
+  {
+   "w": "so",
+   "a": 1.64,
+   "b": 1.9
+  },
+  {
+   "w": "what",
+   "a": 1.9,
+   "b": 2.08
+  },
+  {
+   "w": "exactly",
+   "a": 2.08,
+   "b": 2.34
+  },
+  {
+   "w": "did",
+   "a": 2.34,
+   "b": 2.62
+  },
+  {
+   "w": "he",
+   "a": 2.62,
+   "b": 2.72
+  },
+  {
+   "w": "leave",
+   "a": 2.72,
+   "b": 2.94
+  },
+  {
+   "w": "behind?",
+   "a": 2.94,
+   "b": 3.26
+  }
+ ],
+ "whisper": "He was hired to fix machines, so what exactly did he leave behind?",
+ "zgodnosc": 1.0
+}

@@ -8,11 +8,14 @@ teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
 - [x] 1. Pomysł i badanie, oryginalność (1a) — decyzja reżysera: „Odpal docos i robimy film o Nintendo” (21.12.2026)
 - [x] 2. Szkice A/B/C — wybór reżysera (21.12.2026): „Hybryda B + A” → szkic D
-- [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”); lektor nadal
-  wstrzymany („Nie puszczaj tego jeszcze do lektora”)
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii (wstępnie niżej, dla szkicu D)
-- [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
-- [ ] 6. Lektor i dźwięk
+- [x] 2a. Szkic D — **zatwierdzony przez reżysera 21.12.2026** („wrzuć jedną mikro-łatkę w 2:35–4:15 i zatwierdzaj Szkic D”)
+- [x] 3–4. Pierwsze 3 minuty i plan miejsc: **zatwierdzone przez reżysera 21.12.2026** po pięciu korektach ([ROZPISKA.md](ROZPISKA.md),
+  [PLAN_MIEJSC.md](PLAN_MIEJSC.md))
+- [ ] 5. Rozpiska i księga świata **zatwierdzone 21.12.2026** („Po tych zmianach zatwierdzam rozpiskę i plan miejsc — możesz przejść do
+  lektora/rysowania”). Styl prologu przyjęty słowami **„Rysuj cały film”** (22.12.2026); narysowane wszystkie 85 ujęć na 26 tłach
+  i poprawione po dwóch turach uwag; reżyser zamyka obraz po trzech ostatnich zmianach (22.12.2026)
+- [ ] 6. Lektor i dźwięk — zestaw nagrania gotowy (`output/nintendo/pc/1_nagraj_lektora.bat`, na komputerze reżysera, jeszcze niesprawdzony
+  na Windows); do czasu nagrania ujęcia chodzą na czasach szacowanych ze słów
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
 - [ ] 9. Prognoza w ciemno
@@ -102,7 +105,7 @@ ponad normę swojego kanału, wszystkie z drugiej połowy 2026 r. Wybór z listy
 
 ## 2. Fakty
 
-Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (42 fakty, 36 źródeł, 5 przeczytanych wprost).
+Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (43 fakty, 36 źródeł, 5 przeczytanych wprost).
 
 - Rodzaje źródeł: relacje ludzi (autobiografia i esej Yokoia przez prasę, rozmowy z Miyamoto wydane przez Nintendo), dokumenty spółki
   (relacje inwestorskie, historia firmy), prasa japońska i angielska, archiwa kolekcjonerów, muzeum. Wikipedia tylko jako mapa.
@@ -143,7 +146,7 @@ Wszystkie twierdzenia lektora, źródła i status: [FAKTY.md](FAKTY.md) (42 fakt
 
 | Czas | Co się dzieje na scenie | Konflikt? | Kwestia EN |
 |---|---|---|---|
-| 0:00–0:06 | zapowiedź: 4 skróty; na pierwszej klatce rzędy automatów gasną w ciemnym magazynie, potem klamka prezesa, ramię, ryż | tak (obraz) | idea filmu |
+| 0:00–0:06 | zapowiedź: 4 skróty; na pierwszej klatce rzędy automatów gasną w ciemnym magazynie, potem garnek z ryżem, ramię, a na końcu klamka prezesa i ciemność | tak (obraz) | idea filmu |
 | 0:06–0:16 | **pierwszy konflikt**: te same automaty mrugają i gasną, nikt ich nie chce | tak | In an American warehouse, nearly two thousand brand-new arcade machines are already dead. |
 | 0:16–0:38 | telefon do Kioto, grafik z koszem odrzuconych pomysłów, człowiek z oliwiarką przed drzwiami prezesa; na końcu tytuł na nitkach | tak | So how did Nintendo's fate end up in a repairman's hands? |
 | 0:38–0:55 | 1965: konserwator, mieszadło kleju, czerwony atrament | tak | But the accounts were coming unglued too: Nintendo was going broke. |
@@ -166,11 +169,91 @@ Powtarzające się miejsca i ich podejścia (pełna lista z paletami: `MIEJSCA` 
 | Ameryka | frachtowiec na oceanie | salon gier i ulica pod neonem | ciemny magazyn |
 | Warsztat | kąt narzędziowy, bursztyn | pracownia konstruktorów | pusty stół, 1997 |
 
-- Dekoracji na każde 2 minuty: co najmniej 8 (minimum to 4) · plenery 19 %.
+- Pełny plan z paletami i meblami: [PLAN_MIEJSC.md](PLAN_MIEJSC.md) (26 teł do narysowania, 8 z nich jednorazowych, razem 42 s). Na każde 2 minuty co najmniej
+  7 różnych teł (minimum to 4), plenery to 17 % ujęć.
 
 ## 6–8. Produkcja, kontrole, publikacja
 
-- […] po wyborze szkicu
+Rozpiska (21.12.2026): 85 ujęć, 7:40, kwestie i kolejność ze szkicu D. Wszystkie kontrole naraz:
+`python3 docs/filmy/nintendo/ujecia/kontrola_rozpiski.py`. Zero błędów znaczy tylko, że rozpiska trzyma zasady pracowni; czy jest dobra,
+ocenia reżyser.
+
+Co rozpiska zmienia wobec obrazów ze szkicu D (kwestie bez zmian), do oceny reżysera:
+
+- lekcja z monetą (`d_moneta`) dzieje się w salonie w Kioto, nie w Ameryce, bo tam pracowali Yokoi i Miyamoto;
+- w zbliżeniach dłoni widać też głowę i bark postaci (Wytyczne 1.41), więc tajemnicę prologu trzymają plecy konserwatora;
+- limuzyna ma dwa miejsca: podjazd (plener) i wnętrze;
+- tablica PLANS wisi w gabinecie do `d_trzeci`, a w ostatnim ujęciu pusta zjeżdża na nitkach i odjeżdża w górę: świadomy znak teatru,
+  nie eksponat na ścianie muzeum.
+
+Korekty reżysera z 21.12.2026, wszystkie wprowadzone:
+
+- `art_malarz` (0:21): podpis STAFF ARTIST bez nazwiska; imię pada dopiero w `d_wybor` (4:52);
+- zapowiedź: magazyn, garnek, ramię, klamka. Cięcie w martwy magazyn idzie z klamki, a garnek wybucha na „doesn't save a company”;
+- `d_zebranie` gra w sali spotkań (bez obrusa, zimne światło), `gb_szary` na hali targowej, tej samej co `vb_klapa`;
+- jedno ID to jedno narysowane tło. Rozdzielone: hala kart i fasada muzeum, podjazd i wnętrze limuzyny, postój taksówek i sklep, warsztat
+  z 1965 r. i pracownia konstruktora. Połączone: salon w Kioto z salonem w Seattle, dwa detale stołów z ich pokojami;
+- `reka_dzieci` to ciasny kadr z kołdrą i fotelem, bez ścian.
+
+Decyzje D1–D12 są w księdze świata (`ujecia/ksiega.py`).
+
+### Stan rysunku (22.12.2026)
+
+Reżyser przyjął styl prologu i lalek słowami „Rysuj cały film” (22.12.2026). Narysowane są wszystkie 85 ujęć na 26 tłach. Reżyser obejrzał
+cały film dwa razy; po drugiej turze zostały trzy poprawki i przejście do lektora. Nic nie jest jeszcze nagrane: czasy są szacowane ze słów i przeliczą się po nagraniu lektora.
+
+| Tło (`output/nintendo/miejsca/`) | Narysowane ujęcia |
+|---|---|
+| `magazyn.py` | zap_3, b_magazyn, usa_telefon, d_magazyn, usa_srubki, d_licznik, usa_mario, usa_budzi, usa_bilans |
+| `ulica_usa.py` | b_rodzina, usa_kolejka, sl_slawa |
+| `pracownia81.py` | art_malarz, d_wybor, art_szkice, art_goryl, art_guzik |
+| `korytarz.py` | d_niesie, d_pytanie, reka_drzwi, d_zaufanie, d_drzwi, yo_odejscie (skrót: zap_5) |
+| `hala_kart.py` | d_start, d_klej, reka_dyplom, reka_chwyt, reka_wezwanie, reka_awans |
+| `ksiega_z_gory.py` | gang_bankrut, dlug_suma, auto_splata |
+| `usa56.py` | d_mala |
+| `postoj.py` | plan_taxi |
+| `ryz.py` | plan_ryz (skrót: zap_1) |
+| `gabinet.py` | plan_upadek, reka_rozkaz, reka_zaklad, d_regal, reka_koniec, dlug_lata, d_natychmiast, auto_dwa, art_rym, art_popeye, d_trzeci |
+| `warsztat.py` | plan_zasiew, reka_warsztat, reka_nazwa, yo_stol (skrót: zap_2) |
+| `sklep_toys.py` | reka_milion, d_miliony |
+| `koldra.py` | reka_dzieci |
+| `konstruktor.py` | reka_milosc, auto_pomysl, kz_kieszen, kz_krzyz, gb_czesci, gb_motto |
+| `strzelnica.py` | dlug_laser, dlug_kredyt |
+| `stacja.py` | dlug_ropa |
+| `podjazd.py` | auto_grypa |
+| `limuzyna.py` | auto_yokoi, auto_pasazer |
+| `pociag.py` | auto_pociag, auto_gra, gb_sto |
+| `spotkanie.py` | auto_sharp, d_zebranie |
+| `statek.py` | auto_morze, usa_rejs, art_kod |
+| `salon.py` | usa_test, usa_zaklad, d_moneta |
+| `targi.py` | gb_szary, vb_klapa |
+| `droga.py` | yo_droga |
+| `muzeum_fasada.py` | mu_fabryka |
+| `muzeum.py` | mu_monety, mu_koniec |
+
+Co rysunek zmienia wobec rozpiski i planu, do oceny reżysera:
+
+- Automaty stoją tyłem, ale widać ich bok: daszek, wnękę i pulpit z drążkiem. Z samą tylną klapą wyglądały jak szafki szatniowe,
+  a lektor mówi w tej chwili o automatach do gier.
+- W zapowiedzi pudełko ULTRA HAND jeszcze nie zjeżdża, żeby nie zdradzić nazwy przed ujęciem `reka_nazwa`.
+- Sześć cięć w tym samym miejscu (`reka_zaklad`, `plan_zasiew`, `dlug_kredyt`, `d_licznik`, `usa_mario`, `usa_budzi`) jest skokiem
+  w czasie, a nie ciągłym ruchem: ludzie stoją tam już inaczej i trudno było udawać, że tylko przeszli.
+- `yo_droga`: pusta jesienna droga w porannej mgle, bez auta, ludzi i śladu wypadku. Ujęcie jest poważne, bez gagów.
+- `mu_koniec`: składane ramię, takie samo jak w całym filmie, wysuwa się ku widzowi i zostaje jako ostatnie, gdy reszta gaśnie. Na tablicy
+  PLANS zostaje samotna pinezka, a sama tablica wisi, cała w kadrze, aż do zaciemnienia.
+- W muzeum zwiedzający obsługują ramiona przy ladzie z monetami; tablica MUSEUM zjeżdża na nitkach.
+
+Poprawki po podglądzie całego filmu (22.12.2026, lista reżysera: 7 błędów krytycznych, 17 usterek, 4 drobiazgi). Kwestie, kolejność i czasy
+ujęć zostały bez zmian. Druga tura (22.12.2026) dotyczyła już tylko `mu_koniec`, `d_licznik` i obrazka w gablocie muzeum; reżyser: „Po tych trzech
+zmianach wgrywaj wpis do Studio i możemy przejść do lektora/dźwięku”. Co z tego wynika dla dalszej pracy:
+
+- Lalki odwracają się twardo, bez zwężania do kreski (`uklad_nt.py`, `Uklad.lalka`; Wytyczne 1.42).
+- Regał w gabinecie wisi nad głowami lalek (`gabinet.py`, `REGAL_Y`).
+- Składane ramię jest jedno w całym filmie, także w finale (`muzeum.py`, `ramie_ku_nam`).
+- Szare konsole grający trzymają ekranem do siebie: widać plecy i światło na twarzy. Pady w `kz_krzyz` mają wymyślone kształty i barwy.
+- Przodu szarej konsoli film nie pokazuje nigdzie. W gablocie muzeum wisi wymyślona szara płytka z suwakiem (`wspolne.py`, `szara_plytka`).
+- `d_licznik`: kreda łamie się przy ostatniej kresce czwórki i Arakawa zostaje z ułamkiem w dłoni do końca ujęcia; nie wraca do tablicy.
+- Yokoi na targach w 1995 r. ma osobną lalkę `yokoi_siwy_czerwien`, żeby siwizna była widoczna w czerwonym świetle.
 
 ## 9. Prognoza w ciemno
 

@@ -1,0 +1,77 @@
+{
+ "text": "On a train he had seen a bored businessman playing with a pocket calculator.",
+ "slowa": [
+  {
+   "w": "On",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "the",
+   "a": 0.18,
+   "b": 0.28
+  },
+  {
+   "w": "train",
+   "a": 0.28,
+   "b": 0.56
+  },
+  {
+   "w": "he",
+   "a": 0.56,
+   "b": 0.78
+  },
+  {
+   "w": "had",
+   "a": 0.78,
+   "b": 0.86
+  },
+  {
+   "w": "seen",
+   "a": 0.86,
+   "b": 1.06
+  },
+  {
+   "w": "a",
+   "a": 1.06,
+   "b": 1.2
+  },
+  {
+   "w": "board",
+   "a": 1.2,
+   "b": 1.48
+  },
+  {
+   "w": "businessman",
+   "a": 1.48,
+   "b": 2.02
+  },
+  {
+   "w": "playing",
+   "a": 2.02,
+   "b": 2.46
+  },
+  {
+   "w": "with",
+   "a": 2.46,
+   "b": 2.66
+  },
+  {
+   "w": "a",
+   "a": 2.66,
+   "b": 2.76
+  },
+  {
+   "w": "pocket",
+   "a": 2.76,
+   "b": 3.02
+  },
+  {
+   "w": "calculator.",
+   "a": 3.02,
+   "b": 3.52
+  }
+ ],
+ "whisper": "On the train he had seen a board businessman playing with a pocket calculator.",
+ "zgodnosc": 0.857
+}

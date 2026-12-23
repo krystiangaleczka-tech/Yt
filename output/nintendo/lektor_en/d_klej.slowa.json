@@ -1,0 +1,82 @@
+{
+ "text": "The cards were coming unglued, so he drew the glue mixer a better blade.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "cards",
+   "a": 0.14,
+   "b": 0.4
+  },
+  {
+   "w": "were",
+   "a": 0.4,
+   "b": 0.58
+  },
+  {
+   "w": "coming",
+   "a": 0.58,
+   "b": 0.76
+  },
+  {
+   "w": "on",
+   "a": 0.76,
+   "b": 1.0
+  },
+  {
+   "w": "glued,",
+   "a": 1.0,
+   "b": 1.22
+  },
+  {
+   "w": "so",
+   "a": 1.76,
+   "b": 1.86
+  },
+  {
+   "w": "he",
+   "a": 1.86,
+   "b": 2.0
+  },
+  {
+   "w": "drew",
+   "a": 2.0,
+   "b": 2.14
+  },
+  {
+   "w": "the",
+   "a": 2.14,
+   "b": 2.3
+  },
+  {
+   "w": "glue",
+   "a": 2.3,
+   "b": 2.5
+  },
+  {
+   "w": "mixer",
+   "a": 2.5,
+   "b": 2.84
+  },
+  {
+   "w": "a",
+   "a": 2.84,
+   "b": 3.06
+  },
+  {
+   "w": "better",
+   "a": 3.06,
+   "b": 3.3
+  },
+  {
+   "w": "blade.",
+   "a": 3.3,
+   "b": 3.6
+  }
+ ],
+ "whisper": "The cards were coming on glued, so he drew the glue mixer a better blade.",
+ "zgodnosc": 0.897
+}

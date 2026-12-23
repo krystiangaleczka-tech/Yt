@@ -1,0 +1,57 @@
+{
+ "text": "He would turn old bowling alleys into laser shooting ranges.",
+ "slowa": [
+  {
+   "w": "it",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "would",
+   "a": 0.12,
+   "b": 0.24
+  },
+  {
+   "w": "turn",
+   "a": 0.24,
+   "b": 0.48
+  },
+  {
+   "w": "all",
+   "a": 0.48,
+   "b": 0.76
+  },
+  {
+   "w": "bowling",
+   "a": 0.76,
+   "b": 1.1
+  },
+  {
+   "w": "alleys",
+   "a": 1.1,
+   "b": 1.72
+  },
+  {
+   "w": "into",
+   "a": 1.72,
+   "b": 1.98
+  },
+  {
+   "w": "laser",
+   "a": 1.98,
+   "b": 2.62
+  },
+  {
+   "w": "shooting",
+   "a": 2.62,
+   "b": 2.92
+  },
+  {
+   "w": "ranges.",
+   "a": 2.92,
+   "b": 3.36
+  }
+ ],
+ "whisper": "it would turn all bowling alleys into laser shooting ranges.",
+ "zgodnosc": 0.8
+}

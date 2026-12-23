@@ -1,0 +1,72 @@
+{
+ "text": "So that's one rescue, and the warehouse is going to need the third.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "that's",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "one",
+   "a": 0.42,
+   "b": 0.56
+  },
+  {
+   "w": "rescue",
+   "a": 0.56,
+   "b": 0.96
+  },
+  {
+   "w": "and",
+   "a": 0.96,
+   "b": 1.64
+  },
+  {
+   "w": "the",
+   "a": 1.64,
+   "b": 1.76
+  },
+  {
+   "w": "warehouse",
+   "a": 1.76,
+   "b": 2.02
+  },
+  {
+   "w": "is",
+   "a": 2.02,
+   "b": 2.32
+  },
+  {
+   "w": "going",
+   "a": 2.32,
+   "b": 2.46
+  },
+  {
+   "w": "to",
+   "a": 2.46,
+   "b": 2.62
+  },
+  {
+   "w": "need",
+   "a": 2.62,
+   "b": 2.78
+  },
+  {
+   "w": "the",
+   "a": 2.78,
+   "b": 2.9
+  },
+  {
+   "w": "third.",
+   "a": 2.9,
+   "b": 3.14
+  }
+ ],
+ "whisper": "So that's one rescue and the warehouse is going to need the third.",
+ "zgodnosc": 1.0
+}

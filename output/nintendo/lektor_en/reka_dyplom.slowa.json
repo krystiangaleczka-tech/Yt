@@ -1,0 +1,77 @@
+{
+ "text": "Yokoi suspected he'd been hired only because a new law demanded an electrical engineer.",
+ "slowa": [
+  {
+   "w": "Yokoi",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "suspected",
+   "a": 0.44,
+   "b": 0.84
+  },
+  {
+   "w": "he'd",
+   "a": 0.84,
+   "b": 1.22
+  },
+  {
+   "w": "been",
+   "a": 1.22,
+   "b": 1.32
+  },
+  {
+   "w": "hired",
+   "a": 1.32,
+   "b": 1.64
+  },
+  {
+   "w": "only",
+   "a": 1.64,
+   "b": 2.16
+  },
+  {
+   "w": "because",
+   "a": 2.16,
+   "b": 2.52
+  },
+  {
+   "w": "a",
+   "a": 2.52,
+   "b": 2.72
+  },
+  {
+   "w": "new",
+   "a": 2.72,
+   "b": 2.86
+  },
+  {
+   "w": "law",
+   "a": 2.86,
+   "b": 3.14
+  },
+  {
+   "w": "demanded",
+   "a": 3.14,
+   "b": 3.6
+  },
+  {
+   "w": "an",
+   "a": 3.6,
+   "b": 3.82
+  },
+  {
+   "w": "electrical",
+   "a": 3.82,
+   "b": 4.22
+  },
+  {
+   "w": "engineer.",
+   "a": 4.22,
+   "b": 4.74
+  }
+ ],
+ "whisper": "Yokoi suspected he'd been hired only because a new law demanded an electrical engineer.",
+ "zgodnosc": 1.0
+}

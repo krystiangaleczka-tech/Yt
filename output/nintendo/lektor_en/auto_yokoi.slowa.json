@@ -1,0 +1,57 @@
+{
+ "text": "So Yokoi himself had to drive the boss across town.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "Yokoi",
+   "a": 0.28,
+   "b": 0.78
+  },
+  {
+   "w": "himself",
+   "a": 0.78,
+   "b": 1.14
+  },
+  {
+   "w": "had",
+   "a": 1.14,
+   "b": 1.38
+  },
+  {
+   "w": "to",
+   "a": 1.38,
+   "b": 1.52
+  },
+  {
+   "w": "drive",
+   "a": 1.52,
+   "b": 1.68
+  },
+  {
+   "w": "the",
+   "a": 1.68,
+   "b": 1.84
+  },
+  {
+   "w": "bus",
+   "a": 1.84,
+   "b": 2.02
+  },
+  {
+   "w": "across",
+   "a": 2.02,
+   "b": 2.26
+  },
+  {
+   "w": "town.",
+   "a": 2.26,
+   "b": 2.64
+  }
+ ],
+ "whisper": "So Yokoi himself had to drive the bus across town.",
+ "zgodnosc": 0.9
+}

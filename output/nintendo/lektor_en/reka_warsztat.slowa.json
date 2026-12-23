@@ -1,0 +1,87 @@
+{
+ "text": "With almost nothing to do, he slipped into the machine shop and built himself a toy.",
+ "slowa": [
+  {
+   "w": "With",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "almost",
+   "a": 0.22,
+   "b": 0.5
+  },
+  {
+   "w": "nothing",
+   "a": 0.5,
+   "b": 0.82
+  },
+  {
+   "w": "to",
+   "a": 0.82,
+   "b": 1.04
+  },
+  {
+   "w": "do,",
+   "a": 1.04,
+   "b": 1.26
+  },
+  {
+   "w": "he",
+   "a": 1.62,
+   "b": 1.72
+  },
+  {
+   "w": "slipped",
+   "a": 1.72,
+   "b": 1.94
+  },
+  {
+   "w": "into",
+   "a": 1.94,
+   "b": 2.22
+  },
+  {
+   "w": "the",
+   "a": 2.22,
+   "b": 2.38
+  },
+  {
+   "w": "machine",
+   "a": 2.38,
+   "b": 2.64
+  },
+  {
+   "w": "shop",
+   "a": 2.64,
+   "b": 2.98
+  },
+  {
+   "w": "and",
+   "a": 2.98,
+   "b": 3.5
+  },
+  {
+   "w": "built",
+   "a": 3.5,
+   "b": 3.74
+  },
+  {
+   "w": "himself",
+   "a": 3.74,
+   "b": 4.0
+  },
+  {
+   "w": "a",
+   "a": 4.0,
+   "b": 4.24
+  },
+  {
+   "w": "toy.",
+   "a": 4.24,
+   "b": 4.42
+  }
+ ],
+ "whisper": "With almost nothing to do, he slipped into the machine shop and built himself a toy.",
+ "zgodnosc": 1.0
+}

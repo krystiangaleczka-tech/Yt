@@ -1,0 +1,72 @@
+{
+ "text": "But the grey one won, and the family sold more than a hundred million.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "the",
+   "a": 0.12,
+   "b": 0.26
+  },
+  {
+   "w": "grey",
+   "a": 0.26,
+   "b": 0.44
+  },
+  {
+   "w": "one",
+   "a": 0.44,
+   "b": 0.68
+  },
+  {
+   "w": "won,",
+   "a": 0.68,
+   "b": 0.96
+  },
+  {
+   "w": "and",
+   "a": 1.32,
+   "b": 1.4
+  },
+  {
+   "w": "the",
+   "a": 1.4,
+   "b": 1.48
+  },
+  {
+   "w": "family",
+   "a": 1.48,
+   "b": 1.76
+  },
+  {
+   "w": "sold",
+   "a": 1.76,
+   "b": 2.08
+  },
+  {
+   "w": "more",
+   "a": 2.08,
+   "b": 2.34
+  },
+  {
+   "w": "than",
+   "a": 2.34,
+   "b": 2.48
+  },
+  {
+   "w": "100",
+   "a": 2.48,
+   "b": 2.9
+  },
+  {
+   "w": "million.",
+   "a": 2.9,
+   "b": 3.24
+  }
+ ],
+ "whisper": "But the grey one won, and the family sold more than 100 million.",
+ "zgodnosc": 0.923
+}

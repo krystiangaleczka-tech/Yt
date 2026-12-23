@@ -1,0 +1,82 @@
+{
+ "text": "So Yokoi explained to him why a losing player always reaches for one more coin.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "Yokoi",
+   "a": 0.12,
+   "b": 0.5
+  },
+  {
+   "w": "explained",
+   "a": 0.5,
+   "b": 0.84
+  },
+  {
+   "w": "to",
+   "a": 0.84,
+   "b": 1.08
+  },
+  {
+   "w": "him",
+   "a": 1.08,
+   "b": 1.28
+  },
+  {
+   "w": "why",
+   "a": 1.28,
+   "b": 1.68
+  },
+  {
+   "w": "a",
+   "a": 1.68,
+   "b": 1.76
+  },
+  {
+   "w": "losing",
+   "a": 1.76,
+   "b": 1.98
+  },
+  {
+   "w": "player",
+   "a": 1.98,
+   "b": 2.3
+  },
+  {
+   "w": "always",
+   "a": 2.3,
+   "b": 2.66
+  },
+  {
+   "w": "reaches",
+   "a": 2.66,
+   "b": 3.0
+  },
+  {
+   "w": "for",
+   "a": 3.0,
+   "b": 3.26
+  },
+  {
+   "w": "one",
+   "a": 3.26,
+   "b": 3.44
+  },
+  {
+   "w": "more",
+   "a": 3.44,
+   "b": 3.62
+  },
+  {
+   "w": "coin.",
+   "a": 3.62,
+   "b": 3.9
+  }
+ ],
+ "whisper": "So Yokoi explained to him why a losing player always reaches for one more coin.",
+ "zgodnosc": 1.0
+}

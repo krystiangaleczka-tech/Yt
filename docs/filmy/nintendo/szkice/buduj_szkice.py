@@ -182,6 +182,8 @@ def powtorzenia():
             inne.append((f"{p.parts[-3]}/{p.stem}", ng(m["text"])))
     for f in sorted(glob.glob(str(ROOT / "docs/filmy/*/ujecia/dane.py"))):  # filmy bez nagrań w repo: kwestie z rozpisek
         nazwa = Path(f).parts[-3]
+        if nazwa == FILM:
+            continue
         for i, kw in enumerate(re.findall(r'Lektor EN:\s*"([^"]+)"', Path(f).read_text(encoding="utf-8"))):
             inne.append((f"{nazwa}/dane#{i}", ng(kw)))
     trafy = set()

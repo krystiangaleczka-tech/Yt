@@ -45,8 +45,9 @@ Pliki w `output/pierwszy-cesarz/`, rozpiska i księga w `docs/filmy/pierwszy-ces
   buduje się na oczach widza na początku sceny, a stara schodzi w kadrze.
 - **Kamera** w każdym ujęciu jedzie (bokiem z paralaksą, dojazd do zdarzenia, odjazd na potęgę); przedplan (kulisy)
   i tło żyją.
-- **Lalka** obraca się w stronę ruchu (bokiem widać grubość tektury), pochyla się, podskakuje w jeździe; ręce mają
-  zawiasy w barku i łokciu; znaki i gagi bierze ze słownika (Wytyczne 1.20).
+- **Lalka** obraca się w stronę ruchu (twardo, między dwiema klatkami, bez zwężania do
+  kreski: Wytyczne 1.42), pochyla się, podskakuje w jeździe; ręce mają zawiasy w barku i łokciu; znaki i gagi
+  bierze ze słownika (Wytyczne 1.20).
 - **Potęga** to liczba: rzędy, dziesiątki postaci, kamera odjeżdża (Wytyczne 1.17).
 
 **Nowy film teatru papierowego**: skopiuj `papier.py`, `render.py`, `na_zywo.py` i szkielet `efekty.py`; wytnij nową

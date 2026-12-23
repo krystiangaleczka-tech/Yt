@@ -1,0 +1,62 @@
+{
+ "text": "He left after thirty-one years, and insisted the flop wasn't why.",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "left",
+   "a": 0.14,
+   "b": 0.28
+  },
+  {
+   "w": "after",
+   "a": 0.28,
+   "b": 0.56
+  },
+  {
+   "w": "31",
+   "a": 0.56,
+   "b": 0.98
+  },
+  {
+   "w": "years",
+   "a": 0.98,
+   "b": 1.34
+  },
+  {
+   "w": "and",
+   "a": 1.34,
+   "b": 1.78
+  },
+  {
+   "w": "insisted",
+   "a": 1.78,
+   "b": 2.16
+  },
+  {
+   "w": "the",
+   "a": 2.16,
+   "b": 2.38
+  },
+  {
+   "w": "flop",
+   "a": 2.38,
+   "b": 2.58
+  },
+  {
+   "w": "wasn't",
+   "a": 2.58,
+   "b": 2.96
+  },
+  {
+   "w": "why.",
+   "a": 2.96,
+   "b": 3.18
+  }
+ ],
+ "whisper": "He left after 31 years and insisted the flop wasn't why.",
+ "zgodnosc": 0.909
+}

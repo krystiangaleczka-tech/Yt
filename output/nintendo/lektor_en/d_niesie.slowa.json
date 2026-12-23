@@ -1,0 +1,82 @@
+{
+ "text": "And the man carrying his sketches to the president was hired to look after machines.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "the",
+   "a": 0.16,
+   "b": 0.24
+  },
+  {
+   "w": "man",
+   "a": 0.24,
+   "b": 0.4
+  },
+  {
+   "w": "carrying",
+   "a": 0.4,
+   "b": 0.74
+  },
+  {
+   "w": "his",
+   "a": 0.74,
+   "b": 0.92
+  },
+  {
+   "w": "sketches",
+   "a": 0.92,
+   "b": 1.22
+  },
+  {
+   "w": "to",
+   "a": 1.22,
+   "b": 1.54
+  },
+  {
+   "w": "the",
+   "a": 1.54,
+   "b": 1.64
+  },
+  {
+   "w": "president",
+   "a": 1.64,
+   "b": 2.02
+  },
+  {
+   "w": "was",
+   "a": 2.02,
+   "b": 2.44
+  },
+  {
+   "w": "hired",
+   "a": 2.44,
+   "b": 2.68
+  },
+  {
+   "w": "to",
+   "a": 2.68,
+   "b": 2.88
+  },
+  {
+   "w": "look",
+   "a": 2.88,
+   "b": 3.0
+  },
+  {
+   "w": "after",
+   "a": 3.0,
+   "b": 3.26
+  },
+  {
+   "w": "machines.",
+   "a": 3.26,
+   "b": 3.56
+  }
+ ],
+ "whisper": "and the man carrying his sketches to the president was hired to look after machines.",
+ "zgodnosc": 1.0
+}

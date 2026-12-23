@@ -1,0 +1,52 @@
+{
+ "text": "Yokoi walked in fully expecting to be chewed out.",
+ "slowa": [
+  {
+   "w": "Yokoi",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "walked",
+   "a": 0.38,
+   "b": 0.64
+  },
+  {
+   "w": "in",
+   "a": 0.64,
+   "b": 0.8
+  },
+  {
+   "w": "fully",
+   "a": 0.8,
+   "b": 1.04
+  },
+  {
+   "w": "expecting",
+   "a": 1.04,
+   "b": 1.4
+  },
+  {
+   "w": "to",
+   "a": 1.4,
+   "b": 1.68
+  },
+  {
+   "w": "be",
+   "a": 1.68,
+   "b": 1.78
+  },
+  {
+   "w": "chewed",
+   "a": 1.78,
+   "b": 2.08
+  },
+  {
+   "w": "out.",
+   "a": 2.08,
+   "b": 2.2
+  }
+ ],
+ "whisper": "Yokoi walked in fully expecting to be chewed out.",
+ "zgodnosc": 1.0
+}

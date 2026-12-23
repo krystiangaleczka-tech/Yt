@@ -1,0 +1,77 @@
+{
+ "text": "So Yokoi never went back to the machines, because his new job was inventing.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "Yokoi",
+   "a": 0.3,
+   "b": 0.8
+  },
+  {
+   "w": "never",
+   "a": 0.8,
+   "b": 1.02
+  },
+  {
+   "w": "went",
+   "a": 1.02,
+   "b": 1.24
+  },
+  {
+   "w": "back",
+   "a": 1.24,
+   "b": 1.44
+  },
+  {
+   "w": "to",
+   "a": 1.44,
+   "b": 1.6
+  },
+  {
+   "w": "the",
+   "a": 1.6,
+   "b": 1.68
+  },
+  {
+   "w": "machines",
+   "a": 1.68,
+   "b": 2.12
+  },
+  {
+   "w": "because",
+   "a": 2.12,
+   "b": 2.76
+  },
+  {
+   "w": "his",
+   "a": 2.76,
+   "b": 3.04
+  },
+  {
+   "w": "new",
+   "a": 3.04,
+   "b": 3.24
+  },
+  {
+   "w": "job",
+   "a": 3.24,
+   "b": 3.48
+  },
+  {
+   "w": "was",
+   "a": 3.48,
+   "b": 3.66
+  },
+  {
+   "w": "inventing.",
+   "a": 3.66,
+   "b": 4.2
+  }
+ ],
+ "whisper": "So Yokoi never went back to the machines because his new job was inventing.",
+ "zgodnosc": 1.0
+}

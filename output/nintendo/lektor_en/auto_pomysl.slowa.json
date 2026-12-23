@@ -1,0 +1,72 @@
+{
+ "text": "Why not sell that man a game he could hide in his hands?",
+ "slowa": [
+  {
+   "w": "Why",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "not",
+   "a": 0.3,
+   "b": 0.64
+  },
+  {
+   "w": "sell",
+   "a": 0.64,
+   "b": 1.04
+  },
+  {
+   "w": "that",
+   "a": 1.04,
+   "b": 1.26
+  },
+  {
+   "w": "man",
+   "a": 1.26,
+   "b": 1.54
+  },
+  {
+   "w": "a",
+   "a": 1.54,
+   "b": 1.78
+  },
+  {
+   "w": "game",
+   "a": 1.78,
+   "b": 2.02
+  },
+  {
+   "w": "he",
+   "a": 2.02,
+   "b": 2.16
+  },
+  {
+   "w": "could",
+   "a": 2.16,
+   "b": 2.3
+  },
+  {
+   "w": "hide",
+   "a": 2.3,
+   "b": 2.58
+  },
+  {
+   "w": "in",
+   "a": 2.58,
+   "b": 2.82
+  },
+  {
+   "w": "his",
+   "a": 2.82,
+   "b": 2.96
+  },
+  {
+   "w": "hands?",
+   "a": 2.96,
+   "b": 3.22
+  }
+ ],
+ "whisper": "Why not sell that man a game he could hide in his hands?",
+ "zgodnosc": 1.0
+}

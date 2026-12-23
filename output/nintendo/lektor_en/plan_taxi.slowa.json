@@ -1,0 +1,62 @@
+{
+ "text": "So he tried taxis, and ended up fighting the drivers' union.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "he",
+   "a": 0.18,
+   "b": 0.28
+  },
+  {
+   "w": "tried",
+   "a": 0.28,
+   "b": 0.4
+  },
+  {
+   "w": "taxis",
+   "a": 0.4,
+   "b": 1.0
+  },
+  {
+   "w": "and",
+   "a": 1.0,
+   "b": 1.48
+  },
+  {
+   "w": "ended",
+   "a": 1.48,
+   "b": 1.66
+  },
+  {
+   "w": "up",
+   "a": 1.66,
+   "b": 1.84
+  },
+  {
+   "w": "fighting",
+   "a": 1.84,
+   "b": 2.02
+  },
+  {
+   "w": "the",
+   "a": 2.02,
+   "b": 2.2
+  },
+  {
+   "w": "driver's",
+   "a": 2.2,
+   "b": 2.56
+  },
+  {
+   "w": "union.",
+   "a": 2.56,
+   "b": 2.74
+  }
+ ],
+ "whisper": "So he tried taxis and ended up fighting the driver's union.",
+ "zgodnosc": 0.909
+}

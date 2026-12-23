@@ -1,0 +1,72 @@
+{
+ "text": "An outside firm, Ikegami, wrote the code, and the parts went to America.",
+ "slowa": [
+  {
+   "w": "An",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "outside",
+   "a": 0.18,
+   "b": 0.54
+  },
+  {
+   "w": "firm,",
+   "a": 0.54,
+   "b": 1.08
+  },
+  {
+   "w": "Ikegami,",
+   "a": 1.32,
+   "b": 1.94
+  },
+  {
+   "w": "wrote",
+   "a": 2.36,
+   "b": 2.76
+  },
+  {
+   "w": "the",
+   "a": 2.76,
+   "b": 2.96
+  },
+  {
+   "w": "code",
+   "a": 2.96,
+   "b": 3.26
+  },
+  {
+   "w": "and",
+   "a": 3.26,
+   "b": 3.8
+  },
+  {
+   "w": "the",
+   "a": 3.8,
+   "b": 3.9
+  },
+  {
+   "w": "parts",
+   "a": 3.9,
+   "b": 4.18
+  },
+  {
+   "w": "went",
+   "a": 4.18,
+   "b": 4.48
+  },
+  {
+   "w": "to",
+   "a": 4.48,
+   "b": 4.66
+  },
+  {
+   "w": "America.",
+   "a": 4.66,
+   "b": 4.94
+  }
+ ],
+ "whisper": "An outside firm, Ikegami, wrote the code and the parts went to America.",
+ "zgodnosc": 1.0
+}

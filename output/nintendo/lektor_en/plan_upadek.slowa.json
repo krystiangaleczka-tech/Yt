@@ -1,0 +1,67 @@
+{
+ "text": "When even the cards stopped selling, he quietly braced himself for bankruptcy.",
+ "slowa": [
+  {
+   "w": "When",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "even",
+   "a": 0.14,
+   "b": 0.3
+  },
+  {
+   "w": "the",
+   "a": 0.3,
+   "b": 0.5
+  },
+  {
+   "w": "card",
+   "a": 0.5,
+   "b": 0.78
+  },
+  {
+   "w": "stopped",
+   "a": 0.78,
+   "b": 1.12
+  },
+  {
+   "w": "selling,",
+   "a": 1.12,
+   "b": 1.54
+  },
+  {
+   "w": "he",
+   "a": 2.0,
+   "b": 2.1
+  },
+  {
+   "w": "quietly",
+   "a": 2.1,
+   "b": 2.42
+  },
+  {
+   "w": "braced",
+   "a": 2.42,
+   "b": 2.88
+  },
+  {
+   "w": "himself",
+   "a": 2.88,
+   "b": 3.04
+  },
+  {
+   "w": "for",
+   "a": 3.04,
+   "b": 3.38
+  },
+  {
+   "w": "bankruptcy.",
+   "a": 3.38,
+   "b": 3.64
+  }
+ ],
+ "whisper": "When even the card stopped selling, he quietly braced himself for bankruptcy.",
+ "zgodnosc": 0.917
+}

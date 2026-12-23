@@ -1,0 +1,67 @@
+{
+ "text": "Nobody had planned it, yet it became the company's first million-seller.",
+ "slowa": [
+  {
+   "w": "Nobody",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "had",
+   "a": 0.34,
+   "b": 0.64
+  },
+  {
+   "w": "planned",
+   "a": 0.64,
+   "b": 0.94
+  },
+  {
+   "w": "it,",
+   "a": 0.94,
+   "b": 1.26
+  },
+  {
+   "w": "yet",
+   "a": 1.5,
+   "b": 1.68
+  },
+  {
+   "w": "it",
+   "a": 1.68,
+   "b": 1.78
+  },
+  {
+   "w": "became",
+   "a": 1.78,
+   "b": 2.1
+  },
+  {
+   "w": "the",
+   "a": 2.1,
+   "b": 2.3
+  },
+  {
+   "w": "company's",
+   "a": 2.3,
+   "b": 2.86
+  },
+  {
+   "w": "first",
+   "a": 2.86,
+   "b": 3.06
+  },
+  {
+   "w": "million",
+   "a": 3.06,
+   "b": 3.48
+  },
+  {
+   "w": "-seller.",
+   "a": 3.48,
+   "b": 3.98
+  }
+ ],
+ "whisper": "Nobody had planned it, yet it became the company's first million -seller.",
+ "zgodnosc": 1.0
+}

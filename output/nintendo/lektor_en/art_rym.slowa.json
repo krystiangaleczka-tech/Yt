@@ -1,0 +1,82 @@
+{
+ "text": "Yokoi had once stood in that office with a toy, waiting to be shouted at.",
+ "slowa": [
+  {
+   "w": "Yokoi",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "had",
+   "a": 0.42,
+   "b": 0.6
+  },
+  {
+   "w": "once",
+   "a": 0.6,
+   "b": 0.82
+  },
+  {
+   "w": "stood",
+   "a": 0.82,
+   "b": 1.06
+  },
+  {
+   "w": "in",
+   "a": 1.06,
+   "b": 1.22
+  },
+  {
+   "w": "that",
+   "a": 1.22,
+   "b": 1.34
+  },
+  {
+   "w": "office",
+   "a": 1.34,
+   "b": 1.64
+  },
+  {
+   "w": "with",
+   "a": 1.64,
+   "b": 1.84
+  },
+  {
+   "w": "a",
+   "a": 1.84,
+   "b": 1.94
+  },
+  {
+   "w": "toy,",
+   "a": 1.94,
+   "b": 2.22
+  },
+  {
+   "w": "waiting",
+   "a": 2.76,
+   "b": 3.0
+  },
+  {
+   "w": "to",
+   "a": 3.0,
+   "b": 3.2
+  },
+  {
+   "w": "be",
+   "a": 3.2,
+   "b": 3.32
+  },
+  {
+   "w": "shouted",
+   "a": 3.32,
+   "b": 3.6
+  },
+  {
+   "w": "at.",
+   "a": 3.6,
+   "b": 3.88
+  }
+ ],
+ "whisper": "Yokoi had once stood in that office with a toy, waiting to be shouted at.",
+ "zgodnosc": 1.0
+}

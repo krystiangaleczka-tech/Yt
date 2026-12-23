@@ -1,0 +1,72 @@
+{
+ "text": "The artist drew idea after idea, but drawings can't walk upstairs by themselves.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "artist",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "drew",
+   "a": 0.32,
+   "b": 0.74
+  },
+  {
+   "w": "idea",
+   "a": 0.74,
+   "b": 1.14
+  },
+  {
+   "w": "after",
+   "a": 1.14,
+   "b": 1.54
+  },
+  {
+   "w": "idea,",
+   "a": 1.54,
+   "b": 1.98
+  },
+  {
+   "w": "but",
+   "a": 2.4,
+   "b": 2.6
+  },
+  {
+   "w": "drawings",
+   "a": 2.6,
+   "b": 2.86
+  },
+  {
+   "w": "can't",
+   "a": 2.86,
+   "b": 3.32
+  },
+  {
+   "w": "walk",
+   "a": 3.32,
+   "b": 3.48
+  },
+  {
+   "w": "upstairs",
+   "a": 3.48,
+   "b": 3.82
+  },
+  {
+   "w": "by",
+   "a": 3.82,
+   "b": 4.14
+  },
+  {
+   "w": "themselves.",
+   "a": 4.14,
+   "b": 4.42
+  }
+ ],
+ "whisper": "The artist drew idea after idea, but drawings can't walk upstairs by themselves.",
+ "zgodnosc": 1.0
+}

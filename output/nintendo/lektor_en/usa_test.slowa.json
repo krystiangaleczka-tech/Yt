@@ -1,0 +1,87 @@
+{
+ "text": "The game inside them, Radar Scope, had looked like a hit in test arcades in Seattle.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "game",
+   "a": 0.12,
+   "b": 0.32
+  },
+  {
+   "w": "inside",
+   "a": 0.32,
+   "b": 0.68
+  },
+  {
+   "w": "them",
+   "a": 0.68,
+   "b": 0.96
+  },
+  {
+   "w": "radar",
+   "a": 0.96,
+   "b": 1.28
+  },
+  {
+   "w": "scope",
+   "a": 1.28,
+   "b": 1.72
+  },
+  {
+   "w": "and",
+   "a": 1.72,
+   "b": 2.14
+  },
+  {
+   "w": "looked",
+   "a": 2.14,
+   "b": 2.32
+  },
+  {
+   "w": "like",
+   "a": 2.32,
+   "b": 2.52
+  },
+  {
+   "w": "a",
+   "a": 2.52,
+   "b": 2.62
+  },
+  {
+   "w": "hit",
+   "a": 2.62,
+   "b": 2.78
+  },
+  {
+   "w": "in",
+   "a": 2.78,
+   "b": 2.94
+  },
+  {
+   "w": "test",
+   "a": 2.94,
+   "b": 3.16
+  },
+  {
+   "w": "arcades",
+   "a": 3.16,
+   "b": 3.64
+  },
+  {
+   "w": "in",
+   "a": 3.64,
+   "b": 3.76
+  },
+  {
+   "w": "Seattle.",
+   "a": 3.76,
+   "b": 3.98
+  }
+ ],
+ "whisper": "The game inside them radar scope and looked like a hit in test arcades in Seattle.",
+ "zgodnosc": 0.938
+}

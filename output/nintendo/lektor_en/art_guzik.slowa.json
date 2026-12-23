@@ -1,0 +1,72 @@
+{
+ "text": "The machine had one spare button, so he turned it into a jump.",
+ "slowa": [
+  {
+   "w": "the",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "machine",
+   "a": 0.12,
+   "b": 0.42
+  },
+  {
+   "w": "had",
+   "a": 0.42,
+   "b": 0.66
+  },
+  {
+   "w": "one",
+   "a": 0.66,
+   "b": 0.9
+  },
+  {
+   "w": "spare",
+   "a": 0.9,
+   "b": 1.18
+  },
+  {
+   "w": "button,",
+   "a": 1.18,
+   "b": 1.48
+  },
+  {
+   "w": "so",
+   "a": 1.78,
+   "b": 2.0
+  },
+  {
+   "w": "we",
+   "a": 2.0,
+   "b": 2.1
+  },
+  {
+   "w": "turned",
+   "a": 2.1,
+   "b": 2.32
+  },
+  {
+   "w": "it",
+   "a": 2.32,
+   "b": 2.48
+  },
+  {
+   "w": "into",
+   "a": 2.48,
+   "b": 2.78
+  },
+  {
+   "w": "a",
+   "a": 2.78,
+   "b": 2.94
+  },
+  {
+   "w": "jump.",
+   "a": 2.94,
+   "b": 3.12
+  }
+ ],
+ "whisper": "the machine had one spare button, so we turned it into a jump.",
+ "zgodnosc": 0.923
+}

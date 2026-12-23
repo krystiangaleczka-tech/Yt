@@ -1,0 +1,62 @@
+{
+ "text": "Next he cooked up instant rice, and almost nobody wanted seconds.",
+ "slowa": [
+  {
+   "w": "Next",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "he",
+   "a": 0.26,
+   "b": 0.46
+  },
+  {
+   "w": "cooked",
+   "a": 0.46,
+   "b": 0.68
+  },
+  {
+   "w": "up",
+   "a": 0.68,
+   "b": 0.86
+  },
+  {
+   "w": "instant",
+   "a": 0.86,
+   "b": 1.26
+  },
+  {
+   "w": "rice",
+   "a": 1.26,
+   "b": 1.64
+  },
+  {
+   "w": "and",
+   "a": 1.64,
+   "b": 1.88
+  },
+  {
+   "w": "almost",
+   "a": 1.88,
+   "b": 2.18
+  },
+  {
+   "w": "nobody",
+   "a": 2.18,
+   "b": 2.52
+  },
+  {
+   "w": "wanted",
+   "a": 2.52,
+   "b": 2.8
+  },
+  {
+   "w": "seconds.",
+   "a": 2.8,
+   "b": 3.28
+  }
+ ],
+ "whisper": "Next he cooked up instant rice and almost nobody wanted seconds.",
+ "zgodnosc": 1.0
+}

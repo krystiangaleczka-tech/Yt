@@ -1,0 +1,67 @@
+{
+ "text": "Still, nobody rescues everything: his red headset, the Virtual Boy, flopped.",
+ "slowa": [
+  {
+   "w": "Still,",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "nobody",
+   "a": 0.64,
+   "b": 0.98
+  },
+  {
+   "w": "rescues",
+   "a": 0.98,
+   "b": 1.48
+  },
+  {
+   "w": "everything.",
+   "a": 1.48,
+   "b": 1.84
+  },
+  {
+   "w": "His",
+   "a": 2.62,
+   "b": 2.74
+  },
+  {
+   "w": "red",
+   "a": 2.74,
+   "b": 2.96
+  },
+  {
+   "w": "head",
+   "a": 2.96,
+   "b": 3.1
+  },
+  {
+   "w": "set,",
+   "a": 3.1,
+   "b": 3.38
+  },
+  {
+   "w": "the",
+   "a": 3.56,
+   "b": 3.64
+  },
+  {
+   "w": "virtual",
+   "a": 3.64,
+   "b": 3.9
+  },
+  {
+   "w": "boy",
+   "a": 3.9,
+   "b": 4.22
+  },
+  {
+   "w": "flopped.",
+   "a": 4.22,
+   "b": 4.94
+  }
+ ],
+ "whisper": "Still, nobody rescues everything. His red head set, the virtual boy flopped.",
+ "zgodnosc": 0.87
+}
