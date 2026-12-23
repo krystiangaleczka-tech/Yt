@@ -1,0 +1,77 @@
+{
+ "text": "The voyage from Japan took four months, and by then players had moved on.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "voyage",
+   "a": 0.2,
+   "b": 0.48
+  },
+  {
+   "w": "from",
+   "a": 0.48,
+   "b": 0.76
+  },
+  {
+   "w": "Japan",
+   "a": 0.76,
+   "b": 1.08
+  },
+  {
+   "w": "took",
+   "a": 1.08,
+   "b": 1.38
+  },
+  {
+   "w": "4",
+   "a": 1.38,
+   "b": 1.72
+  },
+  {
+   "w": "months,",
+   "a": 1.72,
+   "b": 1.94
+  },
+  {
+   "w": "and",
+   "a": 2.38,
+   "b": 2.48
+  },
+  {
+   "w": "by",
+   "a": 2.48,
+   "b": 2.64
+  },
+  {
+   "w": "then",
+   "a": 2.64,
+   "b": 2.84
+  },
+  {
+   "w": "players",
+   "a": 2.84,
+   "b": 3.16
+  },
+  {
+   "w": "had",
+   "a": 3.16,
+   "b": 3.44
+  },
+  {
+   "w": "moved",
+   "a": 3.44,
+   "b": 3.64
+  },
+  {
+   "w": "on.",
+   "a": 3.64,
+   "b": 3.9
+  }
+ ],
+ "whisper": "The voyage from Japan took 4 months, and by then players had moved on.",
+ "zgodnosc": 0.963
+}

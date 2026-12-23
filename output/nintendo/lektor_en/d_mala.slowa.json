@@ -1,0 +1,87 @@
+{
+ "text": "Its president, Hiroshi Yamauchi, had toured the world's biggest card company and found it disappointingly small.",
+ "slowa": [
+  {
+   "w": "Its",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "president,",
+   "a": 0.2,
+   "b": 0.68
+  },
+  {
+   "w": "Hiroshi",
+   "a": 1.04,
+   "b": 1.46
+  },
+  {
+   "w": "Yemochi,",
+   "a": 1.46,
+   "b": 2.0
+  },
+  {
+   "w": "had",
+   "a": 2.42,
+   "b": 2.74
+  },
+  {
+   "w": "toured",
+   "a": 2.74,
+   "b": 3.12
+  },
+  {
+   "w": "the",
+   "a": 3.12,
+   "b": 3.22
+  },
+  {
+   "w": "world's",
+   "a": 3.22,
+   "b": 3.54
+  },
+  {
+   "w": "biggest",
+   "a": 3.54,
+   "b": 3.74
+  },
+  {
+   "w": "card",
+   "a": 3.74,
+   "b": 4.06
+  },
+  {
+   "w": "company",
+   "a": 4.06,
+   "b": 4.46
+  },
+  {
+   "w": "and",
+   "a": 4.46,
+   "b": 4.82
+  },
+  {
+   "w": "found",
+   "a": 4.82,
+   "b": 5.08
+  },
+  {
+   "w": "it",
+   "a": 5.08,
+   "b": 5.2
+  },
+  {
+   "w": "disappointingly",
+   "a": 5.2,
+   "b": 5.86
+  },
+  {
+   "w": "small.",
+   "a": 5.86,
+   "b": 6.14
+  }
+ ],
+ "whisper": "Its president, Hiroshi Yemochi, had toured the world's biggest card company and found it disappointingly small.",
+ "zgodnosc": 0.938
+}

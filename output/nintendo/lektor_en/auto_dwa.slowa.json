@@ -1,0 +1,62 @@
+{
+ "text": "That made two rescues, and neither one had been anybody's plan.",
+ "slowa": [
+  {
+   "w": "that",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "made",
+   "a": 0.18,
+   "b": 0.36
+  },
+  {
+   "w": "two",
+   "a": 0.36,
+   "b": 0.6
+  },
+  {
+   "w": "rescues",
+   "a": 0.6,
+   "b": 1.24
+  },
+  {
+   "w": "and",
+   "a": 1.24,
+   "b": 1.84
+  },
+  {
+   "w": "neither",
+   "a": 1.84,
+   "b": 2.04
+  },
+  {
+   "w": "one",
+   "a": 2.04,
+   "b": 2.32
+  },
+  {
+   "w": "had",
+   "a": 2.32,
+   "b": 2.46
+  },
+  {
+   "w": "been",
+   "a": 2.46,
+   "b": 2.58
+  },
+  {
+   "w": "anybody's",
+   "a": 2.58,
+   "b": 3.06
+  },
+  {
+   "w": "plan.",
+   "a": 3.06,
+   "b": 3.32
+  }
+ ],
+ "whisper": "that made two rescues and neither one had been anybody's plan.",
+ "zgodnosc": 1.0
+}

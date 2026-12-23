@@ -1,0 +1,77 @@
+{
+ "text": "But the repairman had a smaller problem: a joystick doesn't fit into a pocket.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "the",
+   "a": 0.18,
+   "b": 0.34
+  },
+  {
+   "w": "repairman",
+   "a": 0.34,
+   "b": 0.8
+  },
+  {
+   "w": "had",
+   "a": 0.8,
+   "b": 0.92
+  },
+  {
+   "w": "a",
+   "a": 0.92,
+   "b": 1.04
+  },
+  {
+   "w": "smaller",
+   "a": 1.04,
+   "b": 1.28
+  },
+  {
+   "w": "problem,",
+   "a": 1.28,
+   "b": 1.64
+  },
+  {
+   "w": "a",
+   "a": 2.18,
+   "b": 2.26
+  },
+  {
+   "w": "joystick",
+   "a": 2.26,
+   "b": 2.66
+  },
+  {
+   "w": "doesn't",
+   "a": 2.66,
+   "b": 3.32
+  },
+  {
+   "w": "fit",
+   "a": 3.32,
+   "b": 3.42
+  },
+  {
+   "w": "into",
+   "a": 3.42,
+   "b": 3.7
+  },
+  {
+   "w": "a",
+   "a": 3.7,
+   "b": 3.82
+  },
+  {
+   "w": "pocket.",
+   "a": 3.82,
+   "b": 4.08
+  }
+ ],
+ "whisper": "But the repairman had a smaller problem, a joystick doesn't fit into a pocket.",
+ "zgodnosc": 1.0
+}

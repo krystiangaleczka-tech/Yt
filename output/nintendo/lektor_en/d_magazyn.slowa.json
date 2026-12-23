@@ -1,0 +1,72 @@
+{
+ "text": "So here's that warehouse again, with nearly two thousand machines and no buyers.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "here's",
+   "a": 0.1,
+   "b": 0.34
+  },
+  {
+   "w": "that",
+   "a": 0.34,
+   "b": 0.48
+  },
+  {
+   "w": "warehouse",
+   "a": 0.48,
+   "b": 1.04
+  },
+  {
+   "w": "again",
+   "a": 1.04,
+   "b": 1.38
+  },
+  {
+   "w": "with",
+   "a": 1.38,
+   "b": 1.94
+  },
+  {
+   "w": "nearly",
+   "a": 1.94,
+   "b": 2.1
+  },
+  {
+   "w": "2",
+   "a": 2.1,
+   "b": 2.34
+  },
+  {
+   "w": ",000",
+   "a": 2.34,
+   "b": 2.62
+  },
+  {
+   "w": "machines",
+   "a": 2.62,
+   "b": 2.98
+  },
+  {
+   "w": "and",
+   "a": 2.98,
+   "b": 3.48
+  },
+  {
+   "w": "no",
+   "a": 3.48,
+   "b": 3.64
+  },
+  {
+   "w": "buyers.",
+   "a": 3.64,
+   "b": 3.88
+  }
+ ],
+ "whisper": "So here's that warehouse again with nearly 2 ,000 machines and no buyers.",
+ "zgodnosc": 0.917
+}

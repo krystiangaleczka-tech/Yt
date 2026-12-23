@@ -1,0 +1,92 @@
+{
+ "text": "The game went on to sell tens of thousands of machines, and the American branch was safe.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "game",
+   "a": 0.14,
+   "b": 0.34
+  },
+  {
+   "w": "went",
+   "a": 0.34,
+   "b": 0.5
+  },
+  {
+   "w": "on",
+   "a": 0.5,
+   "b": 0.66
+  },
+  {
+   "w": "to",
+   "a": 0.66,
+   "b": 0.78
+  },
+  {
+   "w": "sell",
+   "a": 0.78,
+   "b": 1.0
+  },
+  {
+   "w": "tens",
+   "a": 1.0,
+   "b": 1.28
+  },
+  {
+   "w": "of",
+   "a": 1.28,
+   "b": 1.5
+  },
+  {
+   "w": "thousands",
+   "a": 1.5,
+   "b": 1.8
+  },
+  {
+   "w": "of",
+   "a": 1.8,
+   "b": 2.0
+  },
+  {
+   "w": "machines,",
+   "a": 2.0,
+   "b": 2.34
+  },
+  {
+   "w": "and",
+   "a": 2.66,
+   "b": 2.9
+  },
+  {
+   "w": "the",
+   "a": 2.9,
+   "b": 3.0
+  },
+  {
+   "w": "American",
+   "a": 3.0,
+   "b": 3.3
+  },
+  {
+   "w": "branch",
+   "a": 3.3,
+   "b": 3.64
+  },
+  {
+   "w": "was",
+   "a": 3.64,
+   "b": 3.86
+  },
+  {
+   "w": "safe.",
+   "a": 3.86,
+   "b": 4.12
+  }
+ ],
+ "whisper": "The game went on to sell tens of thousands of machines, and the American branch was safe.",
+ "zgodnosc": 1.0
+}

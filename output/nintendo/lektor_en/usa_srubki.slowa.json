@@ -1,0 +1,77 @@
+{
+ "text": "There, a tiny crew opened the machines by hand, the president's own daughter included.",
+ "slowa": [
+  {
+   "w": "There,",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "a",
+   "a": 0.8,
+   "b": 0.96
+  },
+  {
+   "w": "tiny",
+   "a": 0.96,
+   "b": 1.18
+  },
+  {
+   "w": "crew",
+   "a": 1.18,
+   "b": 1.46
+  },
+  {
+   "w": "opened",
+   "a": 1.46,
+   "b": 1.78
+  },
+  {
+   "w": "the",
+   "a": 1.78,
+   "b": 1.94
+  },
+  {
+   "w": "machines",
+   "a": 1.94,
+   "b": 2.24
+  },
+  {
+   "w": "by",
+   "a": 2.24,
+   "b": 2.5
+  },
+  {
+   "w": "hand,",
+   "a": 2.5,
+   "b": 2.8
+  },
+  {
+   "w": "the",
+   "a": 3.08,
+   "b": 3.12
+  },
+  {
+   "w": "president's",
+   "a": 3.12,
+   "b": 3.64
+  },
+  {
+   "w": "own",
+   "a": 3.64,
+   "b": 3.76
+  },
+  {
+   "w": "daughter",
+   "a": 3.76,
+   "b": 4.1
+  },
+  {
+   "w": "included.",
+   "a": 4.1,
+   "b": 4.48
+  }
+ ],
+ "whisper": "There, a tiny crew opened the machines by hand, the president's own daughter included.",
+ "zgodnosc": 1.0
+}

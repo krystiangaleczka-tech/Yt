@@ -1,0 +1,62 @@
+{
+ "text": "The artist became the most famous game maker in the world.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "artist",
+   "a": 0.14,
+   "b": 0.34
+  },
+  {
+   "w": "became",
+   "a": 0.34,
+   "b": 0.68
+  },
+  {
+   "w": "the",
+   "a": 0.68,
+   "b": 0.9
+  },
+  {
+   "w": "most",
+   "a": 0.9,
+   "b": 1.06
+  },
+  {
+   "w": "famous",
+   "a": 1.06,
+   "b": 1.38
+  },
+  {
+   "w": "game",
+   "a": 1.38,
+   "b": 1.64
+  },
+  {
+   "w": "maker",
+   "a": 1.64,
+   "b": 1.9
+  },
+  {
+   "w": "in",
+   "a": 1.9,
+   "b": 2.06
+  },
+  {
+   "w": "the",
+   "a": 2.06,
+   "b": 2.18
+  },
+  {
+   "w": "world.",
+   "a": 2.18,
+   "b": 2.4
+  }
+ ],
+ "whisper": "The artist became the most famous game maker in the world.",
+ "zgodnosc": 1.0
+}

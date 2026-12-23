@@ -1,0 +1,77 @@
+{
+ "text": "So the artist swapped the sailor for a carpenter and the bully for a gorilla.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "the",
+   "a": 0.12,
+   "b": 0.22
+  },
+  {
+   "w": "artist",
+   "a": 0.22,
+   "b": 0.48
+  },
+  {
+   "w": "swapped",
+   "a": 0.48,
+   "b": 0.86
+  },
+  {
+   "w": "the",
+   "a": 0.86,
+   "b": 1.04
+  },
+  {
+   "w": "sailor",
+   "a": 1.04,
+   "b": 1.36
+  },
+  {
+   "w": "for",
+   "a": 1.36,
+   "b": 1.48
+  },
+  {
+   "w": "carpenter",
+   "a": 1.48,
+   "b": 2.04
+  },
+  {
+   "w": "and",
+   "a": 2.04,
+   "b": 2.48
+  },
+  {
+   "w": "the",
+   "a": 2.48,
+   "b": 2.56
+  },
+  {
+   "w": "bully",
+   "a": 2.56,
+   "b": 2.74
+  },
+  {
+   "w": "for",
+   "a": 2.74,
+   "b": 3.04
+  },
+  {
+   "w": "a",
+   "a": 3.04,
+   "b": 3.14
+  },
+  {
+   "w": "gorilla.",
+   "a": 3.14,
+   "b": 3.34
+  }
+ ],
+ "whisper": "So the artist swapped the sailor for carpenter and the bully for a gorilla.",
+ "zgodnosc": 0.966
+}

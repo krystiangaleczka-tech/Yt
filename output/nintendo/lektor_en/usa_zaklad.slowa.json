@@ -1,0 +1,82 @@
+{
+ "text": "So Yamauchi's son-in-law bet most of the American branch's money on three thousand machines.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "Yamahashi's",
+   "a": 0.22,
+   "b": 0.86
+  },
+  {
+   "w": "son",
+   "a": 0.86,
+   "b": 1.02
+  },
+  {
+   "w": "-in",
+   "a": 1.02,
+   "b": 1.1
+  },
+  {
+   "w": "-law",
+   "a": 1.1,
+   "b": 1.3
+  },
+  {
+   "w": "bet",
+   "a": 1.3,
+   "b": 1.56
+  },
+  {
+   "w": "most",
+   "a": 1.56,
+   "b": 2.1
+  },
+  {
+   "w": "of",
+   "a": 2.1,
+   "b": 2.32
+  },
+  {
+   "w": "the",
+   "a": 2.32,
+   "b": 2.44
+  },
+  {
+   "w": "American",
+   "a": 2.44,
+   "b": 2.64
+  },
+  {
+   "w": "branch's",
+   "a": 2.64,
+   "b": 3.16
+  },
+  {
+   "w": "money",
+   "a": 3.16,
+   "b": 3.36
+  },
+  {
+   "w": "on",
+   "a": 3.36,
+   "b": 3.48
+  },
+  {
+   "w": "3000",
+   "a": 3.48,
+   "b": 3.82
+  },
+  {
+   "w": "machines.",
+   "a": 3.82,
+   "b": 4.26
+  }
+ ],
+ "whisper": "So Yamahashi's son -in -law bet most of the American branch's money on 3000 machines.",
+ "zgodnosc": 0.867
+}

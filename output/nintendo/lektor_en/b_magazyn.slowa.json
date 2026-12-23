@@ -1,0 +1,77 @@
+{
+ "text": "In an American warehouse, nearly two thousand brand-new arcade machines are already dead.",
+ "slowa": [
+  {
+   "w": "in",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "an",
+   "a": 0.16,
+   "b": 0.28
+  },
+  {
+   "w": "American",
+   "a": 0.28,
+   "b": 0.66
+  },
+  {
+   "w": "warehouse,",
+   "a": 0.66,
+   "b": 1.46
+  },
+  {
+   "w": "nearly",
+   "a": 1.96,
+   "b": 2.3
+  },
+  {
+   "w": "2",
+   "a": 2.3,
+   "b": 2.62
+  },
+  {
+   "w": ",000",
+   "a": 2.62,
+   "b": 2.96
+  },
+  {
+   "w": "brand",
+   "a": 2.96,
+   "b": 3.22
+  },
+  {
+   "w": "new",
+   "a": 3.22,
+   "b": 3.54
+  },
+  {
+   "w": "arcade",
+   "a": 3.54,
+   "b": 3.94
+  },
+  {
+   "w": "machines",
+   "a": 3.94,
+   "b": 4.42
+  },
+  {
+   "w": "are",
+   "a": 4.42,
+   "b": 4.76
+  },
+  {
+   "w": "already",
+   "a": 4.76,
+   "b": 5.12
+  },
+  {
+   "w": "dead.",
+   "a": 5.12,
+   "b": 5.42
+  }
+ ],
+ "whisper": "in an American warehouse, nearly 2 ,000 brand new arcade machines are already dead.",
+ "zgodnosc": 0.923
+}

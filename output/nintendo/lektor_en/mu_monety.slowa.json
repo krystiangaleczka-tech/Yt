@@ -1,0 +1,67 @@
+{
+ "text": "Visitors there spend coins to grab rolling balls with a folding arm.",
+ "slowa": [
+  {
+   "w": "Visitors",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "there",
+   "a": 0.42,
+   "b": 0.68
+  },
+  {
+   "w": "spend",
+   "a": 0.68,
+   "b": 0.96
+  },
+  {
+   "w": "coins",
+   "a": 0.96,
+   "b": 1.32
+  },
+  {
+   "w": "to",
+   "a": 1.32,
+   "b": 1.54
+  },
+  {
+   "w": "grab",
+   "a": 1.54,
+   "b": 1.76
+  },
+  {
+   "w": "rolling",
+   "a": 1.76,
+   "b": 2.06
+  },
+  {
+   "w": "balls",
+   "a": 2.06,
+   "b": 2.38
+  },
+  {
+   "w": "with",
+   "a": 2.38,
+   "b": 2.58
+  },
+  {
+   "w": "a",
+   "a": 2.58,
+   "b": 2.66
+  },
+  {
+   "w": "folding",
+   "a": 2.66,
+   "b": 2.9
+  },
+  {
+   "w": "arm.",
+   "a": 2.9,
+   "b": 3.16
+  }
+ ],
+ "whisper": "Visitors there spend coins to grab rolling balls with a folding arm.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,72 @@
+{
+ "text": "But the machines from that warehouse were already on their way to America.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "the",
+   "a": 0.2,
+   "b": 0.36
+  },
+  {
+   "w": "machines",
+   "a": 0.36,
+   "b": 0.64
+  },
+  {
+   "w": "from",
+   "a": 0.64,
+   "b": 0.9
+  },
+  {
+   "w": "that",
+   "a": 0.9,
+   "b": 1.08
+  },
+  {
+   "w": "warehouse",
+   "a": 1.08,
+   "b": 1.46
+  },
+  {
+   "w": "were",
+   "a": 1.46,
+   "b": 1.7
+  },
+  {
+   "w": "already",
+   "a": 1.7,
+   "b": 2.04
+  },
+  {
+   "w": "on",
+   "a": 2.04,
+   "b": 2.26
+  },
+  {
+   "w": "their",
+   "a": 2.26,
+   "b": 2.42
+  },
+  {
+   "w": "way",
+   "a": 2.42,
+   "b": 2.6
+  },
+  {
+   "w": "to",
+   "a": 2.6,
+   "b": 2.76
+  },
+  {
+   "w": "America.",
+   "a": 2.76,
+   "b": 3.06
+  }
+ ],
+ "whisper": "But the machines from that warehouse were already on their way to America.",
+ "zgodnosc": 1.0
+}

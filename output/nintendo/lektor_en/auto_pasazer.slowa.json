@@ -1,0 +1,62 @@
+{
+ "text": "For once the boss couldn't walk out, so Yokoi started talking.",
+ "slowa": [
+  {
+   "w": "for",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "once",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "the",
+   "a": 0.32,
+   "b": 0.48
+  },
+  {
+   "w": "boss",
+   "a": 0.48,
+   "b": 0.7
+  },
+  {
+   "w": "couldn't",
+   "a": 0.7,
+   "b": 1.02
+  },
+  {
+   "w": "walk",
+   "a": 1.02,
+   "b": 1.14
+  },
+  {
+   "w": "out,",
+   "a": 1.14,
+   "b": 1.46
+  },
+  {
+   "w": "so",
+   "a": 1.66,
+   "b": 1.88
+  },
+  {
+   "w": "Yokoi",
+   "a": 1.88,
+   "b": 2.28
+  },
+  {
+   "w": "started",
+   "a": 2.28,
+   "b": 2.58
+  },
+  {
+   "w": "talking.",
+   "a": 2.58,
+   "b": 2.96
+  }
+ ],
+ "whisper": "for once the boss couldn't walk out, so Yokoi started talking.",
+ "zgodnosc": 1.0
+}

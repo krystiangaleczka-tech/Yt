@@ -1,0 +1,62 @@
+{
+ "text": "So how did Nintendo's fate end up in a repairman's hands?",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "how",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "did",
+   "a": 0.3,
+   "b": 0.42
+  },
+  {
+   "w": "Nintendo's",
+   "a": 0.42,
+   "b": 1.02
+  },
+  {
+   "w": "fate",
+   "a": 1.02,
+   "b": 1.2
+  },
+  {
+   "w": "end",
+   "a": 1.2,
+   "b": 1.58
+  },
+  {
+   "w": "up",
+   "a": 1.58,
+   "b": 1.74
+  },
+  {
+   "w": "in",
+   "a": 1.74,
+   "b": 1.84
+  },
+  {
+   "w": "the",
+   "a": 1.84,
+   "b": 1.92
+  },
+  {
+   "w": "repairman's",
+   "a": 1.92,
+   "b": 2.5
+  },
+  {
+   "w": "hands?",
+   "a": 2.5,
+   "b": 2.76
+  }
+ ],
+ "whisper": "So how did Nintendo's fate end up in the repairman's hands?",
+ "zgodnosc": 0.909
+}

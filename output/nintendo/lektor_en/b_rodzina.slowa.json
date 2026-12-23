@@ -1,0 +1,62 @@
+{
+ "text": "Nobody wants them, and they could sink Nintendo's whole American branch.",
+ "slowa": [
+  {
+   "w": "Nobody",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "wants",
+   "a": 0.28,
+   "b": 0.6
+  },
+  {
+   "w": "them,",
+   "a": 0.6,
+   "b": 0.86
+  },
+  {
+   "w": "and",
+   "a": 1.14,
+   "b": 1.22
+  },
+  {
+   "w": "they",
+   "a": 1.22,
+   "b": 1.3
+  },
+  {
+   "w": "could",
+   "a": 1.3,
+   "b": 1.42
+  },
+  {
+   "w": "sink",
+   "a": 1.42,
+   "b": 1.64
+  },
+  {
+   "w": "Nintendo's",
+   "a": 1.64,
+   "b": 2.3
+  },
+  {
+   "w": "whole",
+   "a": 2.3,
+   "b": 2.52
+  },
+  {
+   "w": "American",
+   "a": 2.52,
+   "b": 2.92
+  },
+  {
+   "w": "branch.",
+   "a": 2.92,
+   "b": 3.32
+  }
+ ],
+ "whisper": "Nobody wants them, and they could sink Nintendo's whole American branch.",
+ "zgodnosc": 1.0
+}

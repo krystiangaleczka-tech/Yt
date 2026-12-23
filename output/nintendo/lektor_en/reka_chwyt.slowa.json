@@ -1,0 +1,67 @@
+{
+ "text": "It was a folding arm that snatched things from across the room.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "was",
+   "a": 0.14,
+   "b": 0.28
+  },
+  {
+   "w": "a",
+   "a": 0.28,
+   "b": 0.44
+  },
+  {
+   "w": "folding",
+   "a": 0.44,
+   "b": 0.7
+  },
+  {
+   "w": "arm",
+   "a": 0.7,
+   "b": 1.08
+  },
+  {
+   "w": "that",
+   "a": 1.08,
+   "b": 1.3
+  },
+  {
+   "w": "snatched",
+   "a": 1.3,
+   "b": 1.76
+  },
+  {
+   "w": "things",
+   "a": 1.76,
+   "b": 2.0
+  },
+  {
+   "w": "from",
+   "a": 2.0,
+   "b": 2.26
+  },
+  {
+   "w": "across",
+   "a": 2.26,
+   "b": 2.54
+  },
+  {
+   "w": "the",
+   "a": 2.54,
+   "b": 2.76
+  },
+  {
+   "w": "room.",
+   "a": 2.76,
+   "b": 2.96
+  }
+ ],
+ "whisper": "It was a folding arm that snatched things from across the room.",
+ "zgodnosc": 1.0
+}

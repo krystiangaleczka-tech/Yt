@@ -1,0 +1,57 @@
+{
+ "text": "So a quiet playing-card factory was now arming children.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "a",
+   "a": 0.28,
+   "b": 0.76
+  },
+  {
+   "w": "quiet",
+   "a": 0.76,
+   "b": 1.02
+  },
+  {
+   "w": "playing",
+   "a": 1.02,
+   "b": 1.34
+  },
+  {
+   "w": "card",
+   "a": 1.34,
+   "b": 1.62
+  },
+  {
+   "w": "factory",
+   "a": 1.62,
+   "b": 2.02
+  },
+  {
+   "w": "was",
+   "a": 2.02,
+   "b": 2.56
+  },
+  {
+   "w": "now",
+   "a": 2.56,
+   "b": 2.84
+  },
+  {
+   "w": "arming",
+   "a": 2.84,
+   "b": 3.5
+  },
+  {
+   "w": "children.",
+   "a": 3.5,
+   "b": 3.84
+  }
+ ],
+ "whisper": "So a quiet playing card factory was now arming children.",
+ "zgodnosc": 1.0
+}

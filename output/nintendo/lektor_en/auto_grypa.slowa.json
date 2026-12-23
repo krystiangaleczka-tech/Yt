@@ -1,0 +1,67 @@
+{
+ "text": "The way out appeared the day the president's chauffeur called in sick.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "way",
+   "a": 0.12,
+   "b": 0.32
+  },
+  {
+   "w": "out",
+   "a": 0.32,
+   "b": 0.5
+  },
+  {
+   "w": "appeared",
+   "a": 0.5,
+   "b": 0.88
+  },
+  {
+   "w": "the",
+   "a": 0.88,
+   "b": 1.26
+  },
+  {
+   "w": "day",
+   "a": 1.26,
+   "b": 1.48
+  },
+  {
+   "w": "the",
+   "a": 1.48,
+   "b": 1.68
+  },
+  {
+   "w": "president's",
+   "a": 1.68,
+   "b": 2.18
+  },
+  {
+   "w": "chauffeur",
+   "a": 2.18,
+   "b": 2.56
+  },
+  {
+   "w": "called",
+   "a": 2.56,
+   "b": 2.78
+  },
+  {
+   "w": "in",
+   "a": 2.78,
+   "b": 2.94
+  },
+  {
+   "w": "sick.",
+   "a": 2.94,
+   "b": 3.18
+  }
+ ],
+ "whisper": "The way out appeared the day the president's chauffeur called in sick.",
+ "zgodnosc": 1.0
+}

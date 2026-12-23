@@ -1,0 +1,72 @@
+{
+ "text": "By pure chance, its rescue had landed on that staff artist, Shigeru Miyamoto.",
+ "slowa": [
+  {
+   "w": "by",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "pure",
+   "a": 0.16,
+   "b": 0.38
+  },
+  {
+   "w": "chance.",
+   "a": 0.38,
+   "b": 0.8
+  },
+  {
+   "w": "Its",
+   "a": 1.3,
+   "b": 1.42
+  },
+  {
+   "w": "rescue",
+   "a": 1.42,
+   "b": 1.76
+  },
+  {
+   "w": "had",
+   "a": 1.76,
+   "b": 1.96
+  },
+  {
+   "w": "landed",
+   "a": 1.96,
+   "b": 2.18
+  },
+  {
+   "w": "on",
+   "a": 2.18,
+   "b": 2.36
+  },
+  {
+   "w": "that",
+   "a": 2.36,
+   "b": 2.52
+  },
+  {
+   "w": "staff",
+   "a": 2.52,
+   "b": 2.78
+  },
+  {
+   "w": "artist",
+   "a": 2.78,
+   "b": 3.22
+  },
+  {
+   "w": "Shigeru",
+   "a": 3.22,
+   "b": 3.86
+  },
+  {
+   "w": "Miyamoto.",
+   "a": 3.86,
+   "b": 4.24
+  }
+ ],
+ "whisper": "by pure chance. Its rescue had landed on that staff artist Shigeru Miyamoto.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,77 @@
+{
+ "text": "But the job lands on a staff artist whose ideas are usually turned down.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "the",
+   "a": 0.14,
+   "b": 0.24
+  },
+  {
+   "w": "job",
+   "a": 0.24,
+   "b": 0.46
+  },
+  {
+   "w": "lands",
+   "a": 0.46,
+   "b": 0.68
+  },
+  {
+   "w": "on",
+   "a": 0.68,
+   "b": 0.84
+  },
+  {
+   "w": "a",
+   "a": 0.84,
+   "b": 0.94
+  },
+  {
+   "w": "staff",
+   "a": 0.94,
+   "b": 1.14
+  },
+  {
+   "w": "artist",
+   "a": 1.14,
+   "b": 1.76
+  },
+  {
+   "w": "whose",
+   "a": 1.76,
+   "b": 2.26
+  },
+  {
+   "w": "ideas",
+   "a": 2.26,
+   "b": 2.62
+  },
+  {
+   "w": "are",
+   "a": 2.62,
+   "b": 2.84
+  },
+  {
+   "w": "usually",
+   "a": 2.84,
+   "b": 3.1
+  },
+  {
+   "w": "turned",
+   "a": 3.1,
+   "b": 3.42
+  },
+  {
+   "w": "down.",
+   "a": 3.42,
+   "b": 3.7
+  }
+ ],
+ "whisper": "But the job lands on a staff artist whose ideas are usually turned down.",
+ "zgodnosc": 1.0
+}

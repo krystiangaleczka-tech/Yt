@@ -1,0 +1,72 @@
+{
+ "text": "So the repairman picked them up and walked towards a door he knew.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.36
+  },
+  {
+   "w": "repairman",
+   "a": 0.36,
+   "b": 0.8
+  },
+  {
+   "w": "picked",
+   "a": 0.8,
+   "b": 1.0
+  },
+  {
+   "w": "them",
+   "a": 1.0,
+   "b": 1.2
+  },
+  {
+   "w": "up",
+   "a": 1.2,
+   "b": 1.36
+  },
+  {
+   "w": "and",
+   "a": 1.36,
+   "b": 1.52
+  },
+  {
+   "w": "walked",
+   "a": 1.52,
+   "b": 1.78
+  },
+  {
+   "w": "towards",
+   "a": 1.78,
+   "b": 2.04
+  },
+  {
+   "w": "the",
+   "a": 2.04,
+   "b": 2.22
+  },
+  {
+   "w": "door",
+   "a": 2.22,
+   "b": 2.44
+  },
+  {
+   "w": "he",
+   "a": 2.44,
+   "b": 2.6
+  },
+  {
+   "w": "knew.",
+   "a": 2.6,
+   "b": 2.76
+  }
+ ],
+ "whisper": "So the repairman picked them up and walked towards the door he knew.",
+ "zgodnosc": 0.923
+}

@@ -1,0 +1,92 @@
+{
+ "text": "So one sick day became the Game and Watch, and businessmen had something to hide behind newspapers.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "one",
+   "a": 0.12,
+   "b": 0.3
+  },
+  {
+   "w": "sick",
+   "a": 0.3,
+   "b": 0.54
+  },
+  {
+   "w": "day",
+   "a": 0.54,
+   "b": 0.78
+  },
+  {
+   "w": "became",
+   "a": 0.78,
+   "b": 1.1
+  },
+  {
+   "w": "the",
+   "a": 1.1,
+   "b": 1.32
+  },
+  {
+   "w": "game",
+   "a": 1.32,
+   "b": 1.68
+  },
+  {
+   "w": "and",
+   "a": 1.68,
+   "b": 1.94
+  },
+  {
+   "w": "watch,",
+   "a": 1.94,
+   "b": 2.3
+  },
+  {
+   "w": "and",
+   "a": 2.62,
+   "b": 2.9
+  },
+  {
+   "w": "businessmen",
+   "a": 2.9,
+   "b": 3.44
+  },
+  {
+   "w": "had",
+   "a": 3.44,
+   "b": 3.64
+  },
+  {
+   "w": "something",
+   "a": 3.64,
+   "b": 3.96
+  },
+  {
+   "w": "to",
+   "a": 3.96,
+   "b": 4.16
+  },
+  {
+   "w": "hide",
+   "a": 4.16,
+   "b": 4.4
+  },
+  {
+   "w": "behind",
+   "a": 4.4,
+   "b": 4.68
+  },
+  {
+   "w": "newspapers.",
+   "a": 4.68,
+   "b": 5.06
+  }
+ ],
+ "whisper": "So one sick day became the game and watch, and businessmen had something to hide behind newspapers.",
+ "zgodnosc": 1.0
+}

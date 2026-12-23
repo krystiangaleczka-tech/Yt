@@ -1,0 +1,67 @@
+{
+ "text": "He even sold couples a meter that measured love through their hands.",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "even",
+   "a": 0.16,
+   "b": 0.42
+  },
+  {
+   "w": "sold",
+   "a": 0.42,
+   "b": 0.76
+  },
+  {
+   "w": "couples",
+   "a": 0.76,
+   "b": 1.2
+  },
+  {
+   "w": "a",
+   "a": 1.2,
+   "b": 1.58
+  },
+  {
+   "w": "meter",
+   "a": 1.58,
+   "b": 1.82
+  },
+  {
+   "w": "that",
+   "a": 1.82,
+   "b": 2.38
+  },
+  {
+   "w": "measured",
+   "a": 2.38,
+   "b": 2.64
+  },
+  {
+   "w": "love",
+   "a": 2.64,
+   "b": 3.02
+  },
+  {
+   "w": "through",
+   "a": 3.02,
+   "b": 3.38
+  },
+  {
+   "w": "their",
+   "a": 3.38,
+   "b": 3.56
+  },
+  {
+   "w": "hands.",
+   "a": 3.56,
+   "b": 3.92
+  }
+ ],
+ "whisper": "He even sold couples a meter that measured love through their hands.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,72 @@
+{
+ "text": "They even named the game's little hero after the warehouse landlord, Mario Segale.",
+ "slowa": [
+  {
+   "w": "They",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "even",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "named",
+   "a": 0.34,
+   "b": 0.62
+  },
+  {
+   "w": "the",
+   "a": 0.62,
+   "b": 0.78
+  },
+  {
+   "w": "game's",
+   "a": 0.78,
+   "b": 1.12
+  },
+  {
+   "w": "little",
+   "a": 1.12,
+   "b": 1.28
+  },
+  {
+   "w": "hero",
+   "a": 1.28,
+   "b": 1.72
+  },
+  {
+   "w": "after",
+   "a": 1.72,
+   "b": 2.28
+  },
+  {
+   "w": "the",
+   "a": 2.28,
+   "b": 2.48
+  },
+  {
+   "w": "warehouse",
+   "a": 2.48,
+   "b": 2.78
+  },
+  {
+   "w": "landlord,",
+   "a": 2.78,
+   "b": 3.32
+  },
+  {
+   "w": "Mario",
+   "a": 3.66,
+   "b": 4.06
+  },
+  {
+   "w": "Segali.",
+   "a": 4.06,
+   "b": 4.64
+  }
+ ],
+ "whisper": "They even named the game's little hero after the warehouse landlord, Mario Segali.",
+ "zgodnosc": 0.923
+}

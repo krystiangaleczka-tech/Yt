@@ -1,0 +1,82 @@
+{
+ "text": "But the president saw it, and told him to bring that thing to the office.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "the",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "president",
+   "a": 0.3,
+   "b": 0.6
+  },
+  {
+   "w": "saw",
+   "a": 0.6,
+   "b": 1.1
+  },
+  {
+   "w": "it",
+   "a": 1.1,
+   "b": 1.32
+  },
+  {
+   "w": "and",
+   "a": 1.32,
+   "b": 1.72
+  },
+  {
+   "w": "told",
+   "a": 1.72,
+   "b": 1.96
+  },
+  {
+   "w": "him",
+   "a": 1.96,
+   "b": 2.14
+  },
+  {
+   "w": "to",
+   "a": 2.14,
+   "b": 2.28
+  },
+  {
+   "w": "bring",
+   "a": 2.28,
+   "b": 2.52
+  },
+  {
+   "w": "that",
+   "a": 2.52,
+   "b": 2.74
+  },
+  {
+   "w": "thing",
+   "a": 2.74,
+   "b": 2.96
+  },
+  {
+   "w": "to",
+   "a": 2.96,
+   "b": 3.16
+  },
+  {
+   "w": "the",
+   "a": 3.16,
+   "b": 3.32
+  },
+  {
+   "w": "office.",
+   "a": 3.32,
+   "b": 3.54
+  }
+ ],
+ "whisper": "But the president saw it and told him to bring that thing to the office.",
+ "zgodnosc": 1.0
+}

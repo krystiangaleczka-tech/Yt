@@ -1,0 +1,87 @@
+{
+ "text": "But the man who'd carry those sketches was already on the payroll, with time to kill.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "the",
+   "a": 0.14,
+   "b": 0.28
+  },
+  {
+   "w": "man",
+   "a": 0.28,
+   "b": 0.5
+  },
+  {
+   "w": "who'd",
+   "a": 0.5,
+   "b": 0.72
+  },
+  {
+   "w": "carry",
+   "a": 0.72,
+   "b": 0.96
+  },
+  {
+   "w": "those",
+   "a": 0.96,
+   "b": 1.16
+  },
+  {
+   "w": "sketches",
+   "a": 1.16,
+   "b": 1.52
+  },
+  {
+   "w": "was",
+   "a": 1.52,
+   "b": 1.92
+  },
+  {
+   "w": "already",
+   "a": 1.92,
+   "b": 2.38
+  },
+  {
+   "w": "on",
+   "a": 2.38,
+   "b": 2.58
+  },
+  {
+   "w": "the",
+   "a": 2.58,
+   "b": 2.66
+  },
+  {
+   "w": "payroll",
+   "a": 2.66,
+   "b": 3.06
+  },
+  {
+   "w": "with",
+   "a": 3.06,
+   "b": 3.54
+  },
+  {
+   "w": "time",
+   "a": 3.54,
+   "b": 3.84
+  },
+  {
+   "w": "to",
+   "a": 3.84,
+   "b": 4.0
+  },
+  {
+   "w": "kill.",
+   "a": 4.0,
+   "b": 4.24
+  }
+ ],
+ "whisper": "but the man who'd carry those sketches was already on the payroll with time to kill.",
+ "zgodnosc": 1.0
+}

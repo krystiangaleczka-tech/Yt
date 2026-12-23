@@ -1,0 +1,77 @@
+{
+ "text": "Yokoi built the guns, orders poured in, and Nintendo borrowed heavily to keep up.",
+ "slowa": [
+  {
+   "w": "Yokoi",
+   "a": 0.0,
+   "b": 0.52
+  },
+  {
+   "w": "built",
+   "a": 0.52,
+   "b": 0.78
+  },
+  {
+   "w": "the",
+   "a": 0.78,
+   "b": 0.94
+  },
+  {
+   "w": "guns,",
+   "a": 0.94,
+   "b": 1.26
+  },
+  {
+   "w": "orders",
+   "a": 1.72,
+   "b": 1.9
+  },
+  {
+   "w": "poured",
+   "a": 1.9,
+   "b": 2.2
+  },
+  {
+   "w": "in,",
+   "a": 2.2,
+   "b": 2.42
+  },
+  {
+   "w": "and",
+   "a": 2.7,
+   "b": 2.8
+  },
+  {
+   "w": "Nintendo",
+   "a": 2.8,
+   "b": 3.18
+  },
+  {
+   "w": "borrowed",
+   "a": 3.18,
+   "b": 3.64
+  },
+  {
+   "w": "heavily",
+   "a": 3.64,
+   "b": 4.06
+  },
+  {
+   "w": "to",
+   "a": 4.06,
+   "b": 4.32
+  },
+  {
+   "w": "keep",
+   "a": 4.32,
+   "b": 4.5
+  },
+  {
+   "w": "up.",
+   "a": 4.5,
+   "b": 4.72
+  }
+ ],
+ "whisper": "Yokoi built the guns, orders poured in, and Nintendo borrowed heavily to keep up.",
+ "zgodnosc": 1.0
+}

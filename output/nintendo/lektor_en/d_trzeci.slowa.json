@@ -1,0 +1,67 @@
+{
+ "text": "That's three rescues, and none of them came from the president's plans.",
+ "slowa": [
+  {
+   "w": "That's",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "three",
+   "a": 0.3,
+   "b": 0.54
+  },
+  {
+   "w": "rescues,",
+   "a": 0.54,
+   "b": 1.12
+  },
+  {
+   "w": "and",
+   "a": 1.48,
+   "b": 1.56
+  },
+  {
+   "w": "none",
+   "a": 1.56,
+   "b": 1.72
+  },
+  {
+   "w": "of",
+   "a": 1.72,
+   "b": 1.82
+  },
+  {
+   "w": "them",
+   "a": 1.82,
+   "b": 1.94
+  },
+  {
+   "w": "came",
+   "a": 1.94,
+   "b": 2.14
+  },
+  {
+   "w": "from",
+   "a": 2.14,
+   "b": 2.34
+  },
+  {
+   "w": "the",
+   "a": 2.34,
+   "b": 2.46
+  },
+  {
+   "w": "president's",
+   "a": 2.46,
+   "b": 2.9
+  },
+  {
+   "w": "plans.",
+   "a": 2.9,
+   "b": 3.14
+  }
+ ],
+ "whisper": "That's three rescues, and none of them came from the president's plans.",
+ "zgodnosc": 1.0
+}

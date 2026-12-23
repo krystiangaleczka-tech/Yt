@@ -1,0 +1,72 @@
+{
+ "text": "Instead, Yamauchi studied the thing and announced that he wanted to sell it.",
+ "slowa": [
+  {
+   "w": "Instead,",
+   "a": 0.0,
+   "b": 0.42
+  },
+  {
+   "w": "Yamachi",
+   "a": 0.7,
+   "b": 1.22
+  },
+  {
+   "w": "studied",
+   "a": 1.22,
+   "b": 1.78
+  },
+  {
+   "w": "the",
+   "a": 1.78,
+   "b": 2.0
+  },
+  {
+   "w": "thing",
+   "a": 2.0,
+   "b": 2.24
+  },
+  {
+   "w": "and",
+   "a": 2.24,
+   "b": 2.6
+  },
+  {
+   "w": "announced",
+   "a": 2.6,
+   "b": 2.94
+  },
+  {
+   "w": "that",
+   "a": 2.94,
+   "b": 3.18
+  },
+  {
+   "w": "he",
+   "a": 3.18,
+   "b": 3.28
+  },
+  {
+   "w": "wanted",
+   "a": 3.28,
+   "b": 3.5
+  },
+  {
+   "w": "to",
+   "a": 3.5,
+   "b": 3.7
+  },
+  {
+   "w": "sell",
+   "a": 3.7,
+   "b": 3.94
+  },
+  {
+   "w": "it.",
+   "a": 3.94,
+   "b": 4.14
+  }
+ ],
+ "whisper": "Instead, Yamachi studied the thing and announced that he wanted to sell it.",
+ "zgodnosc": 0.923
+}

@@ -1,0 +1,77 @@
+{
+ "text": "So his team's Game Boy came out grey, while a rival glowed in colour.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "his",
+   "a": 0.14,
+   "b": 0.24
+  },
+  {
+   "w": "team's",
+   "a": 0.24,
+   "b": 0.58
+  },
+  {
+   "w": "Game",
+   "a": 0.58,
+   "b": 0.76
+  },
+  {
+   "w": "Boy",
+   "a": 0.76,
+   "b": 1.0
+  },
+  {
+   "w": "came",
+   "a": 1.0,
+   "b": 1.28
+  },
+  {
+   "w": "out",
+   "a": 1.28,
+   "b": 1.46
+  },
+  {
+   "w": "gray,",
+   "a": 1.46,
+   "b": 1.8
+  },
+  {
+   "w": "while",
+   "a": 2.12,
+   "b": 2.4
+  },
+  {
+   "w": "a",
+   "a": 2.4,
+   "b": 2.5
+  },
+  {
+   "w": "rival",
+   "a": 2.5,
+   "b": 2.76
+  },
+  {
+   "w": "glowed",
+   "a": 2.76,
+   "b": 3.18
+  },
+  {
+   "w": "in",
+   "a": 3.18,
+   "b": 3.22
+  },
+  {
+   "w": "color.",
+   "a": 3.22,
+   "b": 3.5
+  }
+ ],
+ "whisper": "So his team's Game Boy came out gray, while a rival glowed in color.",
+ "zgodnosc": 0.857
+}

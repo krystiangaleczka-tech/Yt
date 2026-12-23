@@ -1,0 +1,77 @@
+{
+ "text": "Luckily, Yamauchi had already said do it right away, and nobody argued with Yamauchi.",
+ "slowa": [
+  {
+   "w": "Luckily,",
+   "a": 0.0,
+   "b": 0.48
+  },
+  {
+   "w": "Yamoshi",
+   "a": 0.96,
+   "b": 1.66
+  },
+  {
+   "w": "had",
+   "a": 1.66,
+   "b": 2.02
+  },
+  {
+   "w": "already",
+   "a": 2.02,
+   "b": 2.28
+  },
+  {
+   "w": "said",
+   "a": 2.28,
+   "b": 2.66
+  },
+  {
+   "w": "do",
+   "a": 2.66,
+   "b": 2.9
+  },
+  {
+   "w": "it",
+   "a": 2.9,
+   "b": 3.02
+  },
+  {
+   "w": "right",
+   "a": 3.02,
+   "b": 3.22
+  },
+  {
+   "w": "away,",
+   "a": 3.22,
+   "b": 3.56
+  },
+  {
+   "w": "and",
+   "a": 4.08,
+   "b": 4.28
+  },
+  {
+   "w": "nobody",
+   "a": 4.28,
+   "b": 4.6
+  },
+  {
+   "w": "argued",
+   "a": 4.6,
+   "b": 5.06
+  },
+  {
+   "w": "with",
+   "a": 5.06,
+   "b": 5.4
+  },
+  {
+   "w": "Yamoshi.",
+   "a": 5.4,
+   "b": 5.94
+  }
+ ],
+ "whisper": "Luckily, Yamoshi had already said do it right away, and nobody argued with Yamoshi.",
+ "zgodnosc": 0.857
+}

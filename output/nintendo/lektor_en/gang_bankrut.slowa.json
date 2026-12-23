@@ -1,0 +1,67 @@
+{
+ "text": "But the accounts were coming unglued too: Nintendo was going broke.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "the",
+   "a": 0.14,
+   "b": 0.32
+  },
+  {
+   "w": "accounts",
+   "a": 0.32,
+   "b": 0.6
+  },
+  {
+   "w": "were",
+   "a": 0.6,
+   "b": 0.82
+  },
+  {
+   "w": "coming",
+   "a": 0.82,
+   "b": 1.0
+  },
+  {
+   "w": "on",
+   "a": 1.0,
+   "b": 1.2
+  },
+  {
+   "w": "glue",
+   "a": 1.2,
+   "b": 1.38
+  },
+  {
+   "w": "too,",
+   "a": 1.38,
+   "b": 1.72
+  },
+  {
+   "w": "Nintendo",
+   "a": 2.18,
+   "b": 2.62
+  },
+  {
+   "w": "was",
+   "a": 2.62,
+   "b": 2.9
+  },
+  {
+   "w": "going",
+   "a": 2.9,
+   "b": 3.12
+  },
+  {
+   "w": "broke.",
+   "a": 3.12,
+   "b": 3.46
+  }
+ ],
+ "whisper": "But the accounts were coming on glue too, Nintendo was going broke.",
+ "zgodnosc": 0.87
+}
