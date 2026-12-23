@@ -39,11 +39,11 @@ Błędów: 0. Uwag: 0.
 | 31 | montaz_kosz | 20 | 17 | 30 | 33 | 0.08 | OK |
 | 32 | montaz_troje | 31 | 27 | 27 | 15 | 0.08 | OK |
 | 33 | kurtz_pomysl | 22 | 37 | 33 | 7 | 0.08 | OK |
-| 34 | kurtz_srodek | 14 | 40 | 19 | 27 | 0.08 | OK |
+| 34 | kurtz_srodek | 14 | 41 | 18 | 27 | 0.08 | OK |
 | 35 | kurtz_serial | 55 | 26 | 6 | 13 | 0.08 | OK |
 | 36 | fox_nie | 66 | 18 | 12 | 4 | 0.33 | OK |
 | 37 | kina32 | 54 | 25 | 20 | 1 | 0.33 | OK |
-| 38 | premiera_kolejka | 26 | 29 | 19 | 27 | 0.33 | OK |
+| 38 | premiera_kolejka | 25 | 28 | 21 | 26 | 0.33 | OK |
 | 39 | fox_drugi | 28 | 35 | 8 | 30 | 0.42 | OK |
 | 40 | finansuje | 47 | 12 | 29 | 12 | 0.08 | OK |
 | 41 | brackett_wejscie | 25 | 19 | 28 | 28 | 0.08 | OK |
@@ -52,10 +52,10 @@ Błędów: 0. Uwag: 0.
 | 44 | lucas_sam | 35 | 14 | 23 | 28 | 0.25 | OK |
 | 45 | lucas_ojciec | 37 | 8 | 41 | 14 | 0.08 | OK |
 | 46 | d_skok | 53 | 9 | 4 | 34 | 0.08 | OK |
-| 47 | d_wniosek | 39 | 7 | 48 | 7 | 0.08 | OK |
+| 47 | d_wniosek | 39 | 7 | 47 | 7 | 0.08 | OK |
 | 48 | liczenie | 45 | 23 | 30 | 2 | 0.08 | OK |
 | 49 | trzy_puste | 64 | 25 | 0 | 12 | 0.08 | OK |
-| 50 | dopis | 41 | 16 | 18 | 24 | 0.08 | OK |
+| 50 | dopis | 41 | 16 | 19 | 25 | 0.08 | OK |
 | 51 | lucas_wersja | 22 | 13 | 24 | 41 | 0.08 | OK |
 | 52 | kurtz_nieprawda | 51 | 25 | 20 | 4 | 0.17 | OK |
 | 53 | d_szostka | 38 | 25 | 27 | 10 | 0.25 | OK |
@@ -86,6 +86,6 @@ Błędów: 0. Uwag: 0.
 | 78 | d_zdrada | 17 | 18 | 39 | 27 | 0.08 | OK |
 | 79 | d_nowego | 71 | 13 | 10 | 5 | 0.08 | OK |
 | 80 | d_trzy2026 | 25 | 16 | 50 | 9 | 0.08 | OK |
-| 81 | d_bilans | 41 | 43 | 14 | 2 | 0.17 | OK |
+| 81 | d_bilans | 40 | 43 | 14 | 2 | 0.17 | OK |
 | 82 | d_plan | 15 | 31 | 43 | 11 | 0.08 | OK |
 | 83 | d_koniec | 29 | 31 | 32 | 7 | 0.08 | OK |
