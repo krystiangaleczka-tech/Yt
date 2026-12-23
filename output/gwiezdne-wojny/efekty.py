@@ -21,6 +21,13 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "maszyna: klawisz": "uderzenie czcionki mechanicznej maszyny do pisania, suche, blisko (5)",
     "maszyna: klawisz mocno": "to samo, uderzone z siłą, z dociskiem wałka (3)",
     "maszyna: powrót wózka": "dźwignia, terkot wózka i dzwonek (1)",
+    "maszyna: wkręcanie kartki": "wałek maszyny do pisania obracany pokrętłem, ząbek po ząbku, wolno (1)",
+    "ramka: na gwóźdź": "drewniana ramka siada na gwoździu, lekko stuka o ścianę (2)",
+    "ramka: skrzypnięcie": "ramka przesuwa się po ścianie, prostowana dłonią (3)",
+    "nitka: szelest": "nić przesuwana między palcami, bardzo blisko (2)",
+    "tablica odlotów: klapka": "pojedyncza klapka mechanicznej tablicy odlotów (6)",
+    "tablica odlotów: staje": "ostatnia klapka dobija i tablica milknie (3)",
+    "klej: mlaśnięcie": "lepkie mlaśnięcie kleju między palcami (2)",
     "maszyna: kartka z wałka": "szybkie wyrwanie kartki z wałka (1)",
     "porcelana: sunie": "filiżanka na spodku jedzie po drewnie i brzęka (1)",
     "porcelana: staje": "krótki brzęk łyżeczki o spodek (1)",
@@ -584,6 +591,59 @@ def z_d_doradca(c, T):
 def z_d_siodemka(c, T):
     return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie, zmierzch"), (0.0, "atrament", "mokry podpis się rozlewa"), (c["kladzie"], "kłódka", "kłódka brzęka w szufladzie"), (c["zasuwa"], "szuflada", "szuflada się zatrzaskuje"), (c["odskakuje"], "metal: sprężynka", "odskakuje"), (c["laduje"], "tektura: na szkle", "okładka ląduje na blacie"),
             (c["naklejka"], "papier: przyklejenie", "SEVEN na okładce"), (c["dociska"], "papier: gruba karta", "okładka dociska się do atramentu"), (c["odbija"], "papier: odklejanie", "odrywa się z odbitym podpisem"), (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 7")]
+
+
+def z_d_koperty(c, T):
+    return [(0.0, "kurtyna", "kurtyna się rozsuwa"), (0.0, "tło: cichy pokój", "tło przez całe ujęcie, wieczór")] + [(q, "papier: sunie po stole", f"koperta {n} ląduje w kręgu lampy") for q, n in zip(c["kladzie"], ("pierwsza", "druga", "trzecia"))] + [
+        (q, "tektura: klepnięcie", "palec stuka w kopertę: liczy") for q in c["liczy"]] + [(c["poprawia"], "papier: szurnięcie", "poprawia ostatnią o milimetr")]
+
+
+def z_d_konspekty(c, T):
+    return [(0.0, "tło: biuro nad miastem", "tło przez całe ujęcie"), (c["wsuwa"], "papier: szurnięcie", "konspekt wsuwa się w ramkę")] + [(q, "rękaw po szkle", "przeciera szybkę") for q in c["przeciera"]] + [
+        (c["wiesza"], "ramka: na gwóźdź", "ramka wisi na ścianie")] + [(q, "ramka: skrzypnięcie", "prostuje ramkę") for q in c["prostuje"]] + [(c["odwraca"], "ramka: na gwóźdź", "odwraca konspekt przodem do ściany"), (c["znow"], "ramka: skrzypnięcie", "znowu prostuje, tym razem plecy")]
+
+
+def z_d_akapity(c, T):
+    return [(0.0, "tło: magazyn", "tło przez całe ujęcie, regał z segregatorami"), (c["kladzie"], "sterta: na chodnik", "gruby segregator ląduje na blacie"), (c["otwiera"][0], "teczka: otwarcie", "okładka się otwiera"), (c["otwiera"][1], "tektura: klepnięcie", "okładka kładzie się na blacie"),
+            (c["widac"], "kamera: świst", "najazd na dwa akapity"), (c["mol"], "mól", "wylatuje mól z walizką")]
+
+
+def z_d_obietnica(c, T):
+    return [(0.0, "tło: biuro w nocy", "tło przez całe ujęcie"), (c["wyrywa"], "nitka: struna", "nitka wychodzi z grzbietu umowy")] + [(q, "nitka: szelest", "owija nitkę wokół palca") for q in c["wiaze"]] + [(c["koniec"], "cisza", "wolny koniec nitki kołysze się bez dźwięku")]
+
+
+def z_d_spotkanie(c, T):
+    return [(0.0, "tło: pokój z monitorami", "tło przez całe ujęcie, dzień, bez głosów"), (0.0, "tkanina: owija", "obrus SEVEN spływa na stół"), (c["opada"], "tkanina: szarpnięcie", "obrus osiada"), (c["podnosi"], "tkanina: owija", "Lucas unosi róg"), (c["opuszcza"], "tkanina: szarpnięcie", "róg opada"), (c["gladzi"], "papier: szurnięcie", "wygładza róg dłonią")]
+
+
+def z_d_zdrada(c, T):  # powaga: prawie cisza
+    return [(0.0, "tło: urząd", "tło przez całe ujęcie, bardzo cicho"), (0.0, "papier: sunie po stole", "Lucas podsuwa podanie AUTHOR pod szybę"), (c["gasnie"], "włącznik", "gaśnie światło za szybą"), (c["gasnie"] + 0.08, "świetlówka", "świetlówka brzęczy i milknie"), (c["opada"], "pieczątka: filc", "pieczątka siada powoli, bez uderzenia")]
+
+
+def z_d_nowego(c, T):  # powaga: prawie cisza
+    return [(0.0, "projektor: terkot", "projektor daleko za plecami, jak deszcz"), (0.35, "tkanina: owija", "okładka siada na kolanach"), (c["przesuwa"][0], "papier: szurnięcie", "palec po gładkiej okładce"), (c["rog"], "papier: szurnięcie", "szuka rogu do oderwania"), (c["drugi"], "papier: szurnięcie", "drugi róg, też gładki")]
+
+
+def z_d_trzy2026(c, T):
+    return [(0.0, "tło: wiatr w trawie", "tło przez całe ujęcie, wieczór"), (0.0, "huśtawka", "pusta huśtawka skrzypi"), (c["wiatr"], "wiatr: zmiana", "podmuch")] + [(q, "papier: furkot", f"okładka {i} wyrywa się spod swetra") for i, q in enumerate(c["okladki"], 1)] + [
+        (q, "ruch: skok", "podskakuje, nie sięga") for q in c["siega"]] + [(c["goni"], "ruch: kroki", "biegnie po trawie"), (c["goni"] + 0.05, "taśma: szelest", "taśma klejąca rozwija się za nim")] + [(q, "papier: furkot", f"okładka {i} znika za grzbietem") for i, q in enumerate(c["znika"], 1)]
+
+
+def z_d_bilans(c, T):
+    z = [(0.0, "tło: pusta scena", "tło przez całe ujęcie")]
+    for nazwa in ("A", "B", "C"):
+        z += [(max(0.0, q - 0.02), "tablica odlotów: klapka", f"klapka {zn}") for q, zn in c[nazwa][1]]
+    return z + [(q, "tablica odlotów: staje", "kartka staje, szarpnięcie kadru") for q in c["laduje"]] + [(c["klei"], "klej: mlaśnięcie", "klej skleja dłonie"), (c["trzask"], "klej: mlaśnięcie", "dłonie wracają z trzaskiem")]
+
+
+def z_d_plan(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie; muzyka milknie po pytaniu"), (0.0, "papier: furkot", "naklejki trzepocą od podmuchu, potem już tylko drżą")] + [x for q, n in zip(c["puszcza"], ("FOUR", "FIVE", "TWELVE", "NINE", "SIX")) for x in (
+        (q - 0.34, "ołówek", f"czerwona kreska przez {n}"), (q, "papier: odklejanie", f"puszcza {n}"), (min(T - 0.05, q + c["odpada_dl"]), "papier: spada", f"{n} kładzie się na deskach"))]
+
+
+def z_d_koniec(c, T):
+    return [(0.0, "tło: noc w pokoju", "to samo tło co w pierwszej klatce"), (0.0, "maszyna: wkręcanie kartki", "czysta kartka wchodzi ząbek po ząbku"), (c["pochyla"], "krzesło", "Lucas się pochyla"), (c["odsuwa"][0], "porcelana: sunie", "filiżanka odjeżdża od krawędzi"), (c["odsuwa"][1], "porcelana: staje", "staje bezpiecznie")] + [
+        (q[0], "maszyna: klawisz", f"litera {q[1]}, wolniej niż w prologu") for q in c["uderzenia"]] + [(c["powrot"][0], "maszyna: powrót wózka", "wózek wraca z dzwonkiem, miejsce po numerze puste"), (c["prostuje"], "krzesło", "Lucas się prostuje"), (c["gasnie"], "włącznik", "lampa gaśnie")]
 
 
 def zdarzenia(klucz):

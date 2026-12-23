@@ -1,7 +1,8 @@
 """Szklany stół nad miastem (`umowa12`): szklana ściana, za nią miasto, lustrzany kamień, stół ze szkła.
 
 Warianty: A — stół w poprzek, dzień (`d_sterowanie`); B — stół w głąb, październik 2012, złota godzina (`d_sprzedaz`, `d_prawa`,
-`d_ochrona`); C — sam blat o zmierzchu (`d_siodemka`). D i E dochodzą w akcie 7.
+`d_ochrona`); C — sam blat o zmierzchu (`d_siodemka`); D — druga ściana gabinetu, chłodny ranek (`d_konspekty`);
+E — detal brzegu stołu w nocy (`d_obietnica`).
 """
 from wspolne import *  # noqa: F401,F403
 from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, POD_Y, STOPY, TLO, Image, ImageDraw, math, np
@@ -695,3 +696,243 @@ def s_d_siodemka(st, w, t, T):
     kreski(st, t, bi, OX + 146, OY - 66, P_LALKI + 0.012, r=170, ile=10, trwa=0.18)
     swiatlo(st, w, t, barwa=(0.98, 0.96, 1.06), dim=1.08, reflektor=(600, 480, P_LALKI, 760, 0.35))
     zaslona(st, t, T, 7)
+
+
+# ---------------------------------------------------------------------------------------------------- D: chłodny ranek, druga ściana
+ZLOTO_R = (206, 160, 78)
+RX_D, RW_D, RH_D = 938, 392, 186  # ramka: środek, szerokość, wysokość
+
+
+@KL.klocek
+def _sciana_d(w=2300, h=1000, seed=3301):
+    """Ściana gabinetu: jasne panele, chromowe listwy, dwa puste złote obrazki, z prawej szklane drzwi z chromową klamką."""
+    k = (168, 182, 194)
+    r = np.random.default_rng(seed)
+    par = [(KL.R(0, 0, w, h), k, dict(TLO, contrast=0.4))] + [(KL.R(x + 4, 0, x + 306, h), KL.sh(k, float(r.uniform(0.96, 1.05))), dict(TLO, contrast=0.4, edge=1)) for x in range(0, w, 310)]
+    par += [(KL.R(0, 820, w, 838), KL.sh(CHROM, 0.92), dict(kind="gladki", edge=2))]
+    for x, y, a, b, kol in ((1700, 420, 116, 140, (140, 164, 170)), (1700, 596, 116, 92, (196, 178, 150))):  # małe obrazki: wzgórze i chmura
+        par += [(KL.R(x, y, x + a, y + b), ZLOTO_R, dict(edge=3)), (KL.R(x + 12, y + 12, x + a - 12, y + b - 12), kol, GL2), (KL.P([(x + 12, y + b - 12), (x + a * 0.4, y + b * 0.52), (x + a - 12, y + b - 12)]), KL.sh(kol, 0.72), GL)]
+    dx = 1890  # drzwi
+    par += [(KL.R(dx - 16, 300, dx + 236, h), CHROM, dict(kind="gladki", edge=3)), (KL.R(dx, 316, dx + 220, h), (142, 176, 196), dict(kind="gladki", contrast=0.4)), (KL.P([(dx + 40, 316), (dx + 96, 316), (dx + 10, h), (dx, h), (dx, 520)]), (176, 204, 218), GL), (KL.R(dx + 18, 640, dx + 34, 760), KL.sh(CHROM, 1.2), dict(edge=2))]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _konsola(w=620, h=190, seed=3303):
+    """Szklana konsola pod ścianą: gruby blat i dwie chromowe nogi."""
+    im = KL.sklej(w, h, [(KL.R(44, 14, 60, h - 2), CHROM, dict(kind="gladki", edge=2)), (KL.R(w - 60, 14, w - 44, h - 2), CHROM, dict(kind="gladki", edge=2))], seed)
+    d = ImageDraw.Draw(im)
+    d.rectangle([4, 2, w - 4, 20], fill=(110, 164, 182, 240), outline=(230, 246, 250, 255), width=2)
+    return im
+
+
+@KL.klocek
+def _rama_k(n=3, tyl=False, w=2 * RW_D, h=2 * RH_D, seed=3305):
+    """Złota ramka z trzema konspektami; tyl — plecy ramki: szary karton, listwy i zszywki."""
+    if tyl:
+        im = KL.sklej(w, h, [(KL.R(4, 4, w - 4, h - 4), KL.sh(ZLOTO_R, 0.66), dict(edge=5)), (KL.R(34, 34, w - 34, h - 34), (166, 140, 108), dict(kind="gladki", edge=2, contrast=0.6)), (KL.R(w * 0.30, 30, w * 0.34, h - 30), (120, 92, 66), dict(edge=2)), (KL.R(w * 0.66, 30, w * 0.70, h - 30), (120, 92, 66), dict(edge=2))], seed)
+        d = ImageDraw.Draw(im)
+        for x in range(60, w - 40, 74):
+            for y in (28, h - 34):
+                d.line([(x, y), (x + 16, y + 4)], fill=(214, 216, 214, 255), width=4)
+        return im
+    im = KL.sklej(w, h, [(KL.R(4, 4, w - 4, h - 4), ZLOTO_R, dict(edge=5)), (KL.R(18, 18, w - 18, h - 18), KL.sh(ZLOTO_R, 1.25), dict(edge=3)), (KL.R(40, 40, w - 40, h - 40), (246, 240, 224), dict(kind="gladki", edge=2))], seed)
+    from narada import koperta
+    for i, nr in list(enumerate(("VII", "VIII", "IX")))[3 - n:]:
+        k = koperta(nr)
+        KL._przyklej(im, k, int(w / 2 + (i - 1) * 226 - k.size[0] / 2), int(h / 2 - k.size[1] / 2))
+    return im
+
+
+def cz_d_konspekty():
+    bo, no, du, us = sl("d_konspekty", "bought"), sl("d_konspekty", "no"), sl("d_konspekty", "duty"), sl("d_konspekty", "use")
+    return dict(wsuwa=0.46, przeciera=[0.80, 1.30], unosi=1.72, wiesza=bo + 0.04, prostuje=[bo + 0.52, bo + 0.86], odwraca=du + 0.02, znow=us + 0.10)
+
+
+def s_d_konspekty(st, w, t, T):
+    """Iger oprawia trzy konspekty w złotą ramkę, wiesza ją i prostuje, po czym odwraca obrazem do ściany i znowu prostuje."""
+    cz = cz_d_konspekty()
+    ws, (p0, p1), un, wi, pr, od, zn = cz["wsuwa"], cz["przeciera"], cz["unosi"], cz["wiesza"], cz["prostuje"], cz["odwraca"], cz["znow"]
+    e = A.gladko(A.okno(t, un, wi + 0.05))
+    kadr(st, t, T, "PO", na=(800 + 4 * e, 430 - 84 * e), ruch_="stoi", pf=P_LALKI, seed=74, drift=0.4, mnoznik=1.46 - 0.02 * e + 0.08 * A.gladko(A.okno(t, od - 0.1, od + 0.4)), wejscie=(0, 20, 0.35), wstrzas=[(wi, 3)])
+    u = uk(st, t)
+    tlo(st, _miasto12("ranek"), p=0.50)
+    with u.obiekt("ściana gabinetu", "dekoracja", rzad="sciana", p=0.56):
+        st.put(KL.spr("ściana gabinetu", _sciana_d(), rim=0, crop=False, pad=0), 330, -300, 0.56, w=2300, anchor=(510.0 / 2300, 0.0), shadow=(-8, 6, 12, 0.4), blur=0)
+    podloga(st, _posadzka("ranek"), y=POD_Y - 6)
+    P_SK = 0.700
+    klad(st, "szklana konsola", _konsola(), RX_D, 706, P_SK - 0.004, w=560, rodzaj="mebel", rzad="przy_scianie", cien=(8, 10, 12, 0.35))
+    # ramka: stoi na konsoli, jedzie w górę, wisi
+    Y0, Y1 = 516, 344  # dolna krawędź
+    k = A.gladko(A.okno(t, un, wi - 0.04))
+    yb = Y0 + (Y1 - Y0) * k - 16 * math.sin(math.pi * k) + 4 * A.puls(t, wi, 0.03, 0.02, 0.1)
+    rot = 0.0
+    if t > wi:
+        rot = 5.0 - 7.0 * A.gladko(A.okno(t, pr[0], pr[0] + 0.14)) + 2.0 * A.gladko(A.okno(t, pr[1], pr[1] + 0.14)) + 2.6 * math.sin((t - wi) * 16) * math.exp(-7 * (t - wi))
+    elif t > un:
+        rot = 5.0 * k + 1.5 * math.sin(t * 9) * math.sin(math.pi * k)
+    obr = A.ruch(A.okno(t, od, od + 0.52), 0.0, 0.06)
+    if t > od + 0.3:
+        rot = -6.5 * A.gladko(A.okno(t, od + 0.30, od + 0.55)) * (1 - A.gladko(A.okno(t, zn, zn + 0.18))) + 1.6 * math.sin((t - od) * 13) * math.exp(-4 * (t - od - 0.3))
+    c = math.cos(math.pi * obr)
+    tyl_ = c < 0
+    c = max(0.04, abs(c))
+    n = 3 if t >= ws else 2
+    pr_ = P_SK if t < un else 0.640
+    gwx, gwy = RX_D, 112
+    if t > un - 0.02:
+        a = math.radians(rot)
+        with u.obiekt("sznurek ramki", "dekoracja", p=pr_ - 0.0004):
+            cy = yb - RH_D
+            x0, x1 = RX_D - 120 * c, RX_D + 120 * c
+            sz = (gwx, gwy) if t >= wi else (RX_D, cy - 34)
+            st.line([(x0 + 0, cy + 4 - 120 * math.sin(-a) * -1), sz, (x1, cy + 4 + 120 * math.sin(a))], pr_ - 0.0004, 3.4, (96, 78, 60), alpha=1.0)
+    klad(st, "gwoździk", KL.sklej(18, 18, [(KL.E(9, 9, 7, 7), (92, 96, 104), dict(edge=2))], 3307), gwx, gwy, 0.6405, w=14, anchor=(0.5, 0.5), rodzaj="dekoracja", cien=(2, 3, 3, 0.4))
+    klad(st, "ramka z konspektami", _rama_k(n, tyl_), RX_D, yb - RH_D / 2, pr_, w=RW_D, anchor=(0.5, 0.5), sx=c, rot=rot, rodzaj="mebel", cien=(8, 11, 12, 0.4))
+    if (wi + 0.2 < t < od - 0.05) and t > un:
+        for i, nr in enumerate(("VII", "VIII", "IX")):
+            u.napis("ramka z konspektami", (0.13 + 0.288 * i, 0.38, 0.29 + 0.288 * i, 0.66), nr, oprocz=("Iger",))
+    if t < ws:  # trzeci konspekt wjeżdża z góry
+        from narada import koperta
+        f = A.gladko(A.okno(t, -0.3, ws))
+        klad(st, "trzeci konspekt", koperta("VII"), RX_D - 113, yb - RH_D / 2 - 108 * (1 - f), pr_ + 0.0010, w=105, anchor=(0.5, 0.5), rot=5 * (1 - f), cien=(4, 6, 6, 0.4))
+    for q in (0.5, 0.0):  # błysk szkła po przetarciu
+        f = A.okno(t, p1 - 0.05, p1 + 0.40)
+        if 0 < f < 1:
+            swieci(st, RX_D - 170 + 340 * f + 40 * q, yb - RH_D / 2, 120, pr_ + 0.0012, alpha=0.55 * math.sin(math.pi * f), barwa=(1.0, 0.98, 0.9))
+    # Iger
+    XI = A.tor(t, (0, 690), (un - 0.2, 690), (un + 0.4, 658), (T, 654))
+
+    def przod(s):
+        a = (RX_D - 130, yb - RH_D / 2 - 108 * (1 - A.gladko(A.okno(t, -0.3, ws))) + 34) if t < ws + 0.05 else None
+        g = (RX_D - 110 + 60 * math.sin((t - p0) * 13), yb - 92)  # przeciera
+        d_ = (RX_D - 122, yb - 2)
+        if t < ws + 0.05:
+            return a
+        q = A.gladko(A.okno(t, ws + 0.05, p0))
+        x, y = RX_D - 130 + (g[0] - RX_D + 130) * q, yb - RH_D / 2 + 34 + (g[1] - yb + RH_D / 2 - 34) * q
+        q = A.gladko(A.okno(t, p1, p1 + 0.24))
+        x, y = x + (d_[0] - x) * q, y + (d_[1] - y) * q
+        sp = s["punkt"](214, 318)
+        z = A.gladko(A.okno(t, wi + 0.10, wi + 0.34)) - A.gladko(A.okno(t, pr[0] - 0.14, pr[0])) + A.gladko(A.okno(t, pr[1] + 0.2, pr[1] + 0.44)) - A.gladko(A.okno(t, od - 0.24, od)) + A.gladko(A.okno(t, od + 0.40, od + 0.64)) - A.gladko(A.okno(t, zn - 0.2, zn)) + A.gladko(A.okno(t, zn + 0.24, zn + 0.5))
+        z = max(0.0, min(1.0, z))
+        d2 = (RX_D - RW_D / 2 * max(0.35, c) + 24, yb - 4 - 3 * math.sin(rot))
+        if t > wi:
+            x, y = d2
+        return x + (sp[0] - x) * z, y + (sp[1] - y) * z
+
+    def tyl(s):
+        sp = s["punkt"](186, 356)
+        g = (RX_D - 172, yb - 4)
+        z = A.gladko(A.okno(t, wi + 0.02, wi + 0.3))
+        return g[0] + (sp[0] - g[0]) * z, g[1] + (sp[1] - g[1]) * z
+    u.lalka("Iger", "iger", XI, 404, y=STOPY, flip=1.0, rzad="lalki", lean=3 - 5 * e * (t < wi + 0.2) + 3 * A.puls(t, od, 0.2, 0.2, 0.3), przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=0.0060, kiwa=5 * A.puls(t, pr[1] + 0.3, 0.1, 0.05, 0.15) + 6 * A.puls(t, zn + 0.4, 0.1, 0.05, 0.15),
+            mina=[(0, "radosc"), (un, "neutral"), (pr[1] + 0.1, "radosc"), (od - 0.1, "neutral"), (zn + 0.2, "radosc")], wejscie=False)
+    kreski(st, t, wi, gwx, gwy, P_LALKI + 0.010, r=60, ile=8, trwa=0.16)
+    swiatlo(st, w, t, barwa=(0.97, 1.0, 1.05), dim=1.08)
+
+
+# ---------------------------------------------------------------------------------------------------- E: noc, brzeg stołu
+SX_E, SY_E = 778, 536  # miejsce, w którym nitka wychodzi z grzbietu umowy
+
+
+@KL.klocek
+def _umowa_szyta(w=460, h=170, seed=3311):
+    """Umowa z bliska: gruby plik, wierzch w skrócie z napisem CONTRACT, z lewej zszyty grzbiet."""
+    r = np.random.default_rng(seed)
+    par = [(KL.P([(40, 8), (w - 6, 8), (w - 30, 74), (6, 74)]), UMOWA, dict(kind="gladki", edge=2, contrast=0.4))]
+    par += [(KL.R(6 + r.uniform(0, 4), 70 + 10 * i, w - 30 + r.uniform(-4, 2), 81 + 10 * i), KL.sh(UMOWA, float(r.uniform(0.80, 0.98))), dict(kind="gladki", edge=1, contrast=0.4)) for i in range(9)]
+    par += [(KL.P([(3, 72), (30, 72), (30, h - 4), (3, h - 4)]), STAL, dict(kind="gladki", edge=2))]
+    im = KL.sklej(w, h, par, seed)
+    d = ImageDraw.Draw(im)
+    for i in range(5):
+        y = 82 + 17 * i
+        d.line([(8, y), (25, y + 8)], fill=(244, 238, 224, 255), width=4)
+    KL.napis(d, (w / 2 + 6, 42), "CONTRACT", 40, (46, 60, 84), waga=800)
+    return im
+
+
+@KL.klocek
+def _brzeg_e(w=1500, h=92, seed=3313):
+    """Brzeg szklanego stołu z bliska: przezroczysty blat w skrócie i gruba jasna krawędź."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(90, 2), (w - 90, 2), (w - 2, 72), (2, 72)], fill=(120, 158, 200, 150))
+    for a, b in ((0.16, 0.24), (0.30, 0.32), (0.55, 0.66)):
+        d.polygon([(90 + (w - 180) * a, 4), (90 + (w - 180) * b, 4), (w * (b - 0.02), 70), (w * (a - 0.02), 70)], fill=(206, 226, 246, 120))
+    d.line([(90, 2), (w - 90, 2)], fill=(214, 234, 246, 255), width=3)
+    d.rectangle([2, 72, w - 2, h - 3], fill=(92, 150, 172, 246), outline=(222, 242, 248, 255), width=2)
+    return im
+
+
+def cz_d_obietnica():
+    lu, to, pu, pr = sl("d_obietnica", "Lucas"), sl("d_obietnica", "took"), sl("d_obietnica", "purchase"), sl("d_obietnica", "promise")
+    return dict(siega=lu - 0.1, wyrywa=to + 0.16, wiaze=[pu - 0.16, pu + 0.42], zjezdza=pr - 0.30, koniec=pr + 0.30)
+
+
+def s_d_obietnica(st, w, t, T):
+    """Z grzbietu umowy zwisa luźna nitka; Lucas zawiązuje ją sobie na palcu, a kamera zjeżdża do drugiego końca: nie jest do niczego przywiązany."""
+    cz = cz_d_obietnica()
+    si, wy, (w0, w1), zj, kn = cz["siega"], cz["wyrywa"], cz["wiaze"], cz["zjezdza"], cz["koniec"]
+    z = A.gladko(A.okno(t, zj, kn))
+    kadr(st, t, T, "PO", na=(702 + 4 * z, 430 + 72 * z), ruch_="stoi", pf=P_LALKI, seed=76, drift=0.3, mnoznik=A.tor(t, (0, 1.62), (zj, 1.74), (kn, 1.50), (T, 1.53)), wejscie=(30, 0, 0.35))
+    u = uk(st, t)
+    scena_u(st, t, "noc", podl=False)
+    podloga(st, _posadzka("noc"), y=600)
+    X, H, YL = 566, 520, 806
+    cel_s = (SX_E - 18, SY_E - 6)
+    F0 = (690, 424)  # tu trzyma palec, na którym wiąże
+
+    def tyl(s):  # palec wystawiony przed siebie
+        a = (640, 566)
+        q = A.gladko(A.okno(t, wy - 0.25, wy + 0.30))
+        return a[0] + (F0[0] - a[0]) * q, a[1] + (F0[1] - a[1]) * q
+
+    def przod(s):
+        a = s["punkt"](214, 330)
+        q = A.gladko(A.okno(t, si, wy - 0.06))
+        x, y = a[0] + (cel_s[0] - a[0]) * q, a[1] + (cel_s[1] - a[1]) * q
+        q = A.gladko(A.okno(t, wy + 0.04, w0))
+        x, y = x + (F0[0] + 26 - x) * q, y + (F0[1] - 2 - y) * q
+        if w0 < t < w1:  # owija wokół palca
+            k = (t - w0) / (w1 - w0) * 4 * math.pi
+            x, y = F0[0] + 26 * math.cos(k), F0[1] - 2 + 17 * math.sin(k)
+        q = A.gladko(A.okno(t, w1 + 0.04, w1 + 0.5))
+        sp = (s["bark_przod"][0] + 40, 560)
+        return x + (sp[0] - x) * q, y + (sp[1] - y) * q
+    L = u.lalka("Lucas", "lucas12", X, H, y=YL, flip=1.0, rzad="za_meblem", lean=4 + 4 * A.gladko(A.okno(t, si, wy)) - 5 * A.gladko(A.okno(t, wy, w0)), przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=0.0190, mina=[(0, "neutral"), (wy, "zdziwienie"), (w0, "radosc")], wejscie=False, kiwa=6 * A.puls(t, w1 + 0.3, 0.14, 0.1, 0.2), nogi=False)
+    klad(st, "szkło blatu", _brzeg_e(), 640, 592, P_BLAT, w=1500, rodzaj="mebel", rzad="przod", cien=(0, 10, 16, 0.35))
+    klad(st, "zszyta umowa", _umowa_szyta(), 934, 556, P_BLAT + 0.0010, w=330, cien=(8, 9, 10, 0.42))
+    if t < T - 0.4 and z < 0.2:
+        u.napis("zszyta umowa", (0.18, 0.06, 0.84, 0.42), "CONTRACT")
+    # nitka: grzbiet → brzeg stołu → zwis; potem palec → brzeg stołu → wolny koniec
+    fy = L["tyl"]["dlon"]
+    d_ = L["przod"]["dlon"]
+    ko = 9 * math.sin(t * 2.4) + 15 * math.exp(-1.6 * t) * math.cos(t * 3.0) + 18 * A.puls(t, wy, 0.1, 0.1, 0.5)
+    BR = (724 - 26 * A.gladko(A.okno(t, wy, w0)), 578)
+    dol = 694 - 26 * A.gladko(A.okno(t, wy, w0))
+    if t < wy:
+        gora = [(SX_E, SY_E), (SX_E - 40, 560)]
+    elif t < w0:
+        gora = [(d_[0] + 4, d_[1] - 4), ((d_[0] + BR[0]) / 2 + 8, (d_[1] + BR[1]) / 2 + 24)]
+    else:
+        gora = [(fy[0] + 6, fy[1] + 2), ((fy[0] + BR[0]) / 2 - 6, (fy[1] + BR[1]) / 2 + 10)]
+    tor = krzywa(*gora, BR, n=16)
+    tor += [(BR[0] + ko * (i / 12) ** 1.4 + 3 * math.sin(i * 0.9 + t * 2), BR[1] + (dol - BR[1]) * i / 12) for i in range(1, 13)]
+    with u.obiekt("nitka", "rzecz", p=P_LALKI + 0.0060):
+        st.line([(x + 2, y + 3) for x, y in tor], P_LALKI + 0.0060, 3.6, (20, 22, 40), alpha=0.5)
+        st.line(tor, P_LALKI + 0.0061, 3.6, (250, 244, 228), alpha=1.0)
+        x, y = tor[-1]
+        st.line([(x, y), (x - 4, y + 8)], P_LALKI + 0.0061, 2.4, (250, 244, 228), alpha=1.0)  # postrzępiony koniec
+        st.line([(x, y), (x + 5, y + 8)], P_LALKI + 0.0061, 2.4, (250, 244, 228), alpha=1.0)
+    il = 0 if t < w0 else min(3, 1 + int((t - w0) / (w1 - w0) * 3))
+    if il:
+        with u.obiekt("pętelki na palcu", "rzecz", p=P_LALKI + 0.0070):
+            for i in range(il):
+                st.line([(fy[0] - 7, fy[1] - 5 + 5 * i), (fy[0], fy[1] - 2 + 5 * i), (fy[0] + 9, fy[1] - 6 + 5 * i)], P_LALKI + 0.0070, 3.6, (250, 244, 228), alpha=1.0)
+            if t > w1:
+                st.line([(fy[0] + 8, fy[1] - 2), (fy[0] + 20, fy[1] - 12), (fy[0] + 22, fy[1] + 2), (fy[0] + 8, fy[1] - 2)], P_LALKI + 0.0070, 3.2, (250, 244, 228), alpha=1.0)
+    if z > 0.95:
+        u.w_kadrze("nitka")
+    swieci(st, 700, 470, 560, P_LALKI + 0.0080, alpha=0.20, barwa=(0.80, 0.90, 1.0))
+    swiatlo(st, w, t, barwa=(0.95, 0.97, 1.08), dim=1.14, reflektor=(700, 480, P_LALKI, 760, 0.34))

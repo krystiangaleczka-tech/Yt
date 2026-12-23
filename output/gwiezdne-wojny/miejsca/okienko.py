@@ -1,9 +1,10 @@
 """Rząd okienek podawczych (`okienko`): drewniana ścianka z okienkami i roletami, lada, lastryko, barierki ze sznurem.
 
 Warianty w jednym pliku: A — rząd okienek w poprzek sceny, ostre światło z góry (`d_cztery`). B — jedno okienko na wprost, 2008,
-Lucas po stronie urzędnika (`d_nie2008`). C — to samo okienko nocą (`d_zmiana`). D (odbicie w szybie) dochodzi w akcie 7.
+Lucas po stronie urzędnika (`d_nie2008`). C — to samo okienko nocą (`d_zmiana`). D — ta sama szyba od strony petenta: odbija się w niej twarz Lucasa (`d_zdrada`).
 """
 from wspolne import *  # noqa: F401,F403
+from narada import nitka_na_palcu
 from wspolne import A, CX, CZERWIEN, KL, P_LALKI, POD_Y, STOPY, ZLOTO, Image, ImageDraw, math, np
 
 DREWNO, SZKLO, LASTRYKO, SWIATLO = (112, 78, 52), (93, 107, 95), (185, 180, 166), (246, 239, 207)
@@ -570,3 +571,91 @@ def s_d_zmiana(st, w, t, T):
         klad(st, "okładki pod swetrem", _garb(), gx, gy, L["p"] + 0.0010, w=w_, anchor=(0.5, 0.04), rodzaj="rzecz", rot=1.5, alpha=A.okno(scho, 0.55, 0.8), cien=(6, 8, 8, 0.4))
     kreski(st, t, kl, L["punkt"](152, 330)[0], L["punkt"](152, 330)[1], P_LALKI + 0.013, r=96, ile=8, trwa=0.18)
     swiatlo(st, w, t, barwa=(0.90, 0.93, 1.06), dim=1.10, reflektor=(720, 440, P_LALKI, 700, 0.40))
+
+
+# ---------------------------------------------------------------------------------------------------- D: zmierzch, szyba od strony petenta
+@KL.klocek
+def _szyba_o(w=528, h=328, seed=361):
+    """Szyba w okienku: chłodna, z ukośnymi odblaskami i pasem zachodu odbitym u góry."""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    a = np.zeros((h, w, 4), np.float32)
+    y = np.linspace(0, 1, h)[:, None]
+    a[..., 0], a[..., 1], a[..., 2] = 120 + 90 * (1 - y), 134 + 20 * (1 - y), 176 - 10 * (1 - y)
+    a[..., 3] = 34 + 26 * (1 - y)
+    im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    o = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    for x0, b in ((70, 46), (134, 14), (372, 70)):
+        d.polygon([(x0 + 130, 0), (x0 + 130 + b, 0), (x0 + b - 40, h), (x0 - 40, h)], fill=(236, 240, 252, 44))
+    return Image.alpha_composite(im, o)
+
+
+@KL.klocek
+def _podanie_o(stempel_=False, w=320, h=130, seed=363):
+    """Kartka na ladzie w skrócie: maszynowe AUTHOR; po pieczątce pod spodem REJECTED."""
+    im = KL.sklej(w, h, [(KL.P([(26, 4), (w - 26, 4), (w - 4, h - 4), (4, h - 4)]), (246, 238, 216), dict(kind="gladki", edge=2))], seed)
+    d = ImageDraw.Draw(im)
+    pisz(d, (w / 2, 32), "AUTHOR", 44, (52, 46, 54))
+    if stempel_:
+        o = odcisk(w=214, seed=11, tlo=True)
+        o = o.resize((214, int(o.size[1] * 0.74)), Image.LANCZOS)
+        im.alpha_composite(o, (int(w / 2 - 107), 58))
+    return im
+
+
+def cz_d_zdrada():
+    be, re_ = sl("d_zdrada", "betrayed"), sl("d_zdrada", "rejection")
+    ko = koniec_kw("d_zdrada")
+    return dict(gasnie=be + 0.02, rusza=re_ + 0.02, nitka=ko + 0.14, opada=ko + 0.62, odslania=ko + 0.98)
+
+
+def s_d_zdrada(st, w, t, T):
+    """Lucas po stronie petenta: widać go tylko w szybie. Za szybą gaśnie światło, z góry powoli schodzi pieczątka, nitka zsuwa się z palca."""
+    cz = cz_d_zdrada()
+    ga, ru, ni, op, od = cz["gasnie"], cz["rusza"], cz["nitka"], cz["opada"], cz["odslania"]
+    kadr(st, t, T, "PO", na=(640, 398), ruch_="stoi", pf=P_LALKI, seed=78, drift=0.2, mnoznik=1.50 + 0.05 * A.okno(t, 0, T), wejscie=(0, 26, 0.45))
+    pod = A.gladko(A.okno(t, -0.06, 0.62))  # podchodzi do okienka i podsuwa podanie po ladzie
+    u = uk(st, t)
+    x0, y0, x1, y1 = OB
+    g = A.gladko(A.okno(t, ga, ga + 0.42))
+    for noc, al in ((True, 1.0), (False, 1.0 - g)):
+        if al > 0.01:
+            with u.obiekt("biuro za szybą", "dekoracja", rzad="korytarz", p=0.60 + 0.001 * (not noc)):
+                st.put(KL.spr(f"biuro {noc}", _biuro_o(noc=noc), rim=0, crop=False, pad=0), SR, y1 + 24, 0.60 + 0.001 * (not noc), w=700, anchor=(0.5, 1.0), shadow=None, alpha=al, tint=(1.0, 0.94, 0.80) if not noc else (0.30, 0.32, 0.46))
+    swieci(st, SR, y0 + 130, 700, 0.62, alpha=0.40 * (1 - g), barwa=(1.0, 0.92, 0.66), sy=0.8)
+    # odbicie: twarz, sweter, dłoń z nitką na palcu
+    odd = math.sin(t * 1.5)
+    R = u.lalka("Lucas", "lucas12", 556 - 96 * (1 - pod), 520, y=790 + 1.5 * odd, flip=1.0, rzad="za_meblem", lean=1 + 0.5 * odd, przod=blisko(lambda s: (700 - 96 * (1 - pod), 452 + 2 * odd + 12 * A.gladko(A.okno(t, op, op + 0.6)))), tyl=blisko(lambda s: (516 - 96 * (1 - pod), 560), "tyl"), rece=0.0008, twarz_zakryta="twarz widać tylko w odbiciu, przez szybę", mina=[(0, "neutral"), (ga + 0.1, "zmeczenie")], wejscie=False, tint=(0.78 + 0.10 * g, 0.84 + 0.08 * g, 1.0), kiwa=7 * A.gladko(A.okno(t, op - 0.1, op + 0.6)))
+    dx, dy = R["przod"]["dlon"]
+    zs = A.okno(t, ni, ni + 0.50) ** 1.7
+    if zs < 1:
+        nitka_na_palcu(st, t, dx + 10, dy - 6 + 10 * zs, R["p"] + 0.0012, dl=52, zsuw=1.4 * zs)
+    for noc, al in ((True, 0.34), (False, 0.30 * (1.0 - g))):  # przez odbicie prześwituje biuro
+        if al > 0.01:
+            with u.obiekt("biuro prześwituje przez odbicie", "dekoracja", rzad="za_meblem", p=R["p"] + 0.0016 + 0.0001 * (not noc)):
+                st.put(KL.spr(f"biuro {noc}", _biuro_o(noc=noc), rim=0, crop=False, pad=0), SR, y1 + 24, R["p"] + 0.0016 + 0.0001 * (not noc), w=596, anchor=(0.5, 1.0), shadow=None, alpha=al, tint=(1.0, 0.94, 0.80) if not noc else (0.30, 0.32, 0.46), blur=0)
+    with u.obiekt("szyba okienka", "dekoracja", rzad="za_meblem", p=P_ROL):
+        st.put(KL.spr("szyba okienka", _szyba_o(), rim=0, crop=False, pad=0), SR, y1 + 2, P_ROL, w=x1 - x0 + 4, anchor=(0.5, 1.0), shadow=None, blur=0, alpha=1.0 - 0.25 * g)
+    with u.obiekt("ścianka z okienkiem", "dekoracja", rzad="za_meblem", p=P_SCB):
+        st.put(KL.spr("ścianka z okienkiem", _sciana_o(), rim=0, crop=False, pad=0), -510, -300, P_SCB, w=2300, anchor=(0.0, 0.0), shadow=(0, 6, 10, 0.5), blur=0)
+    with u.obiekt("lada z bliska", "mebel", rzad="za_meblem", p=P_LADB):
+        st.put(KL.spr("lada z bliska", _lada_o(), rim=0, crop=False, pad=0), CX, y1 - 4, P_LADB, w=2300, anchor=(0.5, 0.0), shadow=(0, -6, 10, 0.35), blur=0)
+    # podanie i pieczątka
+    SX, SY = 836, 604
+    ude = t >= op
+    klad(st, "podanie", _podanie_o(ude), SX - 90 * (1 - pod), SY + 150 * (1 - pod), P_LADB + 0.0008, w=236, cien=(4, 6, 6, 0.4))
+    zj = A.okno(t, ru, op)
+    zj = zj * zj * (3 - 2 * zj)
+    wy = A.gladko(A.okno(t, od, od + 0.46))
+    py = -40 + (SY - 8 + 40) * zj - 190 * wy
+    if t > ru - 0.05:
+        px = SX + 6 * math.sin(t * 0.9) * (1 - zj) * 0.5
+        with u.obiekt("nitka pieczątki", "dekoracja", p=P_LALKI + 0.0100):
+            st.line([(px, py - 190), (px, -160)], P_LALKI + 0.0100, 3, (226, 214, 190), alpha=1.0)
+        klad(st, "pieczątka REJECTED", stempel(), px, py, P_LALKI + 0.0110, w=176, cien=(8, 10 + 40 * (1 - zj) + 30 * wy, 14, 0.42))
+    if t > od + 0.42:
+        u.napis("podanie", (0.18, 0.46, 0.82, 0.94), "REJECTED")
+    if 0.62 < t < ru + 1.0:
+        u.napis("podanie", (0.26, 0.08, 0.74, 0.42), "AUTHOR")
+    swiatlo(st, w, t, barwa=(1.02 - 0.12 * g, 0.97 - 0.02 * g, 0.94 + 0.14 * g), dim=1.08 - 0.10 * g, reflektor=(640, 420, P_LALKI, 720, 0.30 + 0.20 * g))
+

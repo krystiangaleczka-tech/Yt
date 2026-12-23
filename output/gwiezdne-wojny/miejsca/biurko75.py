@@ -1,7 +1,7 @@
 """Biurko z maszyną (`biurko75`): detal maszyny do pisania na mahoniowym biurku.
 
 Warianty: A — prolog, noc, tylko zielona lampa, bez człowieka (`d_maszyna`); B — finał, ten sam kadr o przedświcie,
-Lucas za wałkiem (`d_koniec`, dojdzie z aktem 6). Maszyna działa jak prawdziwa: czcionka wylatuje z kosza, taśma unosi
+Lucas siedzi przy maszynie z prawej, w świetle lampy (`d_koniec`). Maszyna działa jak prawdziwa: czcionka wylatuje z kosza, taśma unosi
 się przed kartkę, po uderzeniu wózek z kartką przeskakuje o jedną literę w lewo, a miejsce uderzenia się nie rusza.
 """
 from wspolne import *  # noqa: F401,F403
@@ -157,6 +157,12 @@ def _kartka(seed=127):
 
 
 @KL.klocek
+def _kartka_gora(wys=200):
+    """Górna część kartki, dopiero wkręcanej: reszta jest jeszcze pod wałkiem."""
+    return _kartka().crop((0, 0, KART_W, max(8, wys)))
+
+
+@KL.klocek
 def _tasma(seed=129):
     """Widełki i odcinek taśmy (góra czarna, dół czerwony): przy uderzeniu podjeżdżają przed literę."""
     return KL.sklej(210, 62, [(KL.R(0, 10, 210, 30), (32, 30, 34), dict(kind="gladki", edge=1)), (KL.R(0, 30, 210, 46), (150, 34, 36), dict(kind="gladki")),
@@ -200,7 +206,7 @@ def maszyna(st, t, uderzenia, powrot=None, kart_dy=0.0, walek_rot=0.0):
     if powrot and t > powrot[0]:
         k = A.ruch(A.okno(t, *powrot), 0.0, 0.07)
         po = [q for q in uderzenia if q[0] > powrot[0]]
-        cel = (3 - po[0][2]) * KROK
+        cel = (3 - (po[0][2] if po else 2)) * KROK  # nic już nie pisze: wózek staje tam, gdzie zaczynał się numer
         x_w += (cel - x_w) * k
         wier = A.gladko(A.okno(t, powrot[0], powrot[0] + 0.12))
         for t0, *_ in po:
@@ -215,7 +221,10 @@ def maszyna(st, t, uderzenia, powrot=None, kart_dy=0.0, walek_rot=0.0):
     # kartka z literami (za wałkiem w dół nie wystaje: kosz i obudowa ją zakrywają)
     kx, ky = sx_, UY + 44 + kart_dy
     with u.obiekt("kartka", "rzecz", p=p):
-        st.put(KL.spr("kartka", _kartka(), crop=False, pad=0), kx, ky - (wier - 1) * 0, p, w=KART_W, anchor=(0.5, 1.0), z=0.10, shadow=(5, 8, 9, 0.4), blur=0)
+        if kart_dy > 40:  # wkręcanie: widać tylko to, co już wyszło zza wałka
+            st.put(KL.spr("kartka", _kartka_gora(int(KART_H - kart_dy) // 4 * 4), rim=0, crop=False, pad=0), kx, UY + 44, p, w=KART_W, anchor=(0.5, 1.0), z=0.10, shadow=(5, 8, 9, 0.4), blur=0)
+        else:
+            st.put(KL.spr("kartka", _kartka(), crop=False, pad=0), kx, ky - (wier - 1) * 0, p, w=KART_W, anchor=(0.5, 1.0), z=0.10, shadow=(5, 8, 9, 0.4), blur=0)
         for t0, zn, kol, w, mocne in uderzenia:
             if t < t0 + 0.02:
                 continue
@@ -252,18 +261,34 @@ def maszyna(st, t, uderzenia, powrot=None, kart_dy=0.0, walek_rot=0.0):
     return x_w, miejsce, traf
 
 
-def scena(st, t, wariant="A", skok=0.0, okno_=True):
-    """Dekoracja: boazeria, okno, lampa, biurko. skok — podskok lampy przy uderzeniu (0..1)."""
+@KL.klocek
+def _okno_swit(w=330, h=420, seed=103):
+    """To samo okno przed świtem: niebo od granatu do różu, księżyc blednie, dachy ciemne, okna pogaszone oprócz jednego."""
+    rama = (74, 48, 38)
+    im = KL.sklej(w, h, [(KL.R(0, 0, w, h), rama, dict(edge=2)), (KL.R(20, 20, w - 20, h - 20), (74, 86, 122), dict(kind="gladki", shade=-0.2)),
+                         (KL.P([(20, h * 0.36), (120, h * 0.33), (230, h * 0.37), (w - 20, h * 0.34), (w - 20, h - 20), (20, h - 20)]), (134, 122, 146), dict(kind="gladki", edge=2)),
+                         (KL.P([(20, h * 0.55), (130, h * 0.52), (240, h * 0.56), (w - 20, h * 0.53), (w - 20, h - 20), (20, h - 20)]), (216, 158, 142), dict(kind="gladki", edge=2)),
+                         (KL.P([(20, h * 0.67), (110, h * 0.65), (220, h * 0.68), (w - 20, h * 0.66), (w - 20, h - 20), (20, h - 20)]), (246, 204, 150), dict(kind="gladki", edge=2)),
+                         (KL.E(w * 0.66, 88, 28, 28), (204, 204, 206), dict(kind="gladki", contrast=0.4)),
+                         (KL.P([(20, h * 0.78), (70, h * 0.66), (124, h * 0.78), (168, h * 0.7), (236, h * 0.7), (w - 20, h * 0.8), (w - 20, h - 20), (20, h - 20)]), (52, 48, 70), dict(edge=1)),
+                         (KL.R(190, h * 0.76, 203, h * 0.76 + 17), (246, 202, 116), dict(kind="gladki")),
+                         (KL.R(w / 2 - 6, 14, w / 2 + 6, h - 14), rama, dict(edge=1)), (KL.R(14, h * 0.47, w - 14, h * 0.5), rama, dict(edge=1)),
+                         (KL.R(-2, h - 24, w + 2, h), (92, 60, 46), dict(edge=2))], seed)
+    return im
+
+
+def scena(st, t, wariant="A", skok=0.0, okno_=True, swieci_=1.0):
+    """Dekoracja: boazeria, okno, lampa, biurko. skok — podskok lampy przy uderzeniu (0..1); swieci_ — jak mocno pali się lampa."""
     u = uk(st, t)
     with u.obiekt("ściana", "dekoracja", rzad="sciana", p=P_SCIANA):
         st.put(KL.spr("ściana maszyny", _sciana(), rim=0, crop=False, pad=0), CX, 330, P_SCIANA, w=2300, anchor=(0.5, 0.5), shadow=None)
         if okno_:
-            st.put(KL.spr("okno nocą", _okno_noc()), 1052, 96, P_SCIANA + 0.01, w=300, anchor=(0.5, 0.18), shadow=(5, 7, 8, 0.4))
+            st.put(KL.spr("okno nocą", _okno_noc()) if wariant == "A" else KL.spr("okno o świcie", _okno_swit()), 1052, 96, P_SCIANA + 0.01, w=300, anchor=(0.5, 0.18), shadow=(5, 7, 8, 0.4))
     x, y = 206, BLAT_Y - 15 * skok
-    swieci(st, x, y - 236, 900, P_LAMPA - 0.02, alpha=0.34, barwa=(0.92, 1.0, 0.62))
+    swieci(st, x, y - 236, 900, P_LAMPA - 0.02, alpha=0.34 * swieci_, barwa=(0.92, 1.0, 0.62))
     with u.obiekt("lampa", "mebel", rzad="przy_scianie", p=P_LAMPA):
         st.put(KL.spr("lampa", _lampa(), crop=False, pad=0), x, y, P_LAMPA, h=380, anchor=(0.5, 0.985), rot=2.6 * skok * math.sin(t * 40), shadow=(8, 8, 9, 0.4), blur=0.6)
-    swieci(st, x, y - 214, 420, P_LAMPA + 0.002, alpha=0.75, barwa=(1.0, 0.92, 0.62), sy=0.55)
+    swieci(st, x, y - 214, 420, P_LAMPA + 0.002, alpha=0.75 * swieci_, barwa=(1.0, 0.92, 0.62), sy=0.55)
     with u.obiekt("biurko", "mebel", rzad="przod", p=P_BLAT):
         st.put(KL.spr("blat", _blat(), crop=False, pad=0), BLAT_X1 + 6, BLAT_Y - 4, P_BLAT, w=1700, anchor=(1.0, 0.0), shadow=(14, 14, 16, 0.5), blur=0)
 
@@ -310,3 +335,79 @@ def s_d_maszyna(st, w, t, T):
     swieci(st, 560, 330, 1100, P_M + 0.02, alpha=0.16, barwa=(1.0, 0.9, 0.6))
     swieci(st, BLAT_X1 + 40, 480, 620, P_SCIANA + 0.03, alpha=0.34, barwa=(1.0, 0.72, 0.4))
     swiatlo(st, w, t, barwa=(1.0, 0.97, 0.9), dim=1.06 - 0.1 * skok, reflektor=(720, 360, P_M, 980, 0.66))
+
+
+# ------------------------------------------------------------------------------------------------ B: finał
+def cz_d_koniec():
+    no, cr, nu, ty, kon = sl("d_koniec", "no"), sl("d_koniec", "cross"), sl("d_koniec", "number"), sl("d_koniec", "type"), koniec_kw("d_koniec")
+    ud = [(ty + 0.03 + 0.21 * i, z, i, 0, False) for i, z in enumerate("EPISODE")]
+    return dict(wkreca=(-0.30, 0.95), pochyla=cr - 0.42, odsuwa=(cr + 0.42, nu + 0.10), rece=ty - 0.42, uderzenia=ud, powrot=(kon + 0.34, kon + 0.72), prostuje=kon + 0.85, gasnie=kon + 1.75)
+
+
+def s_d_koniec(st, w, t, T):
+    """Ten sam kadr co na początku, przed świtem: wkręca się czysta kartka, z prawej pochyla się Lucas, odsuwa filiżankę od krawędzi
+    i pisze EPISODE; wózek wraca, miejsce po numerze zostaje puste, lampa gaśnie."""
+    cz = cz_d_koniec()
+    ud, pow_, wk, po, od_, re_, pr, ga = cz["uderzenia"], cz["powrot"], cz["wkreca"], cz["pochyla"], cz["odsuwa"], cz["rece"], cz["prostuje"], cz["gasnie"]
+    e = A.gladko(A.okno(t, po, od_[1]))
+    e2 = A.gladko(A.okno(t, ud[-1][0], T - 0.7))
+    kadr(st, t, T, "PO", na=(706 + 70 * e - 54 * e2, 236 + 60 * e + 24 * e2), ruch_="stoi", pf=P_M, seed=83, drift=0.4, mnoznik=1.33 - 0.17 * e - 0.20 * e2, wstrzas=[(q[0], 2.2) for q in ud] + [(pow_[1], 5)])
+    lam = 1.0 - A.okno(t, ga, ga + 0.05) * (1 - 0.35 * A.puls(t, ga + 0.09, 0.02, 0.02, 0.05))
+    swit = 0.35 + 0.65 * A.gladko(A.okno(t, ga - 0.6, T - 0.3))
+    u = uk(st, t)
+    scena(st, t, "B", 0.0, swieci_=lam)
+    swieci(st, 1052, 190, 900, P_SCIANA + 0.02, alpha=0.30 * swit, barwa=(1.0, 0.80, 0.70))
+    # kartka wkręca się skokami: wałek zapada ząbek po ząbku
+    k = A.okno(t, *wk)
+    zab = 9
+    m = math.floor(k * zab)
+    dy = 452 * (1 - (m + A.gladko(min(1.0, (k * zab - m) * 1.8))) / zab) if k < 1 else 0.0
+    maszyna(st, t, ud, pow_, kart_dy=dy)
+    if pow_[1] < t:
+        u.napis("kartka", (0.13, 0.755, 0.87, 0.865), "EPISODE", oprocz=("Lucas",))
+        pul = 0.5 + 0.5 * math.sin((t - pow_[1]) * 3.2)
+        swieci(st, UX, UY + 2, 300, P_M + 0.0012, alpha=(0.12 + 0.10 * pul) * lam, barwa=(1.0, 0.90, 0.60), sy=0.5)  # puste miejsce po numerze
+    # filiżanka: w prologu stała na krawędzi, teraz odsuwa ją dłoń
+    s_ = A.gladko(A.okno(t, *od_))
+    cx = 1062 - 78 * s_
+    # Lucas siedzi przy maszynie z prawej: najpierw poza kadrem, potem pochyla się w światło lampy
+    H, KEY = 680, "lucas75"
+    wch = A.gladko(A.okno(t, po, po + 0.62))
+    opar = A.gladko(A.okno(t, pr, pr + 0.7))
+    LX = 1590 - 226 * wch - 108 * A.gladko(A.okno(t, od_[0] + 0.25, od_[1] + 0.35)) + 6 * opar  # nachyla się dopiero za odsuniętą filiżanką
+    pis = A.gladko(A.okno(t, re_, re_ + 0.36)) * (1 - opar)
+    gra = [A.puls(t, q[0] - 0.09, 0.07, 0.02, 0.10) for q in ud]
+    kl_p, kl_t = max(gra[0::2]), max(gra[1::2])
+    chw = A.gladko(A.okno(t, od_[0] - 0.36, od_[0])) * (1 - A.gladko(A.okno(t, od_[1] + 0.06, od_[1] + 0.4)))
+    SIED = 612
+
+    def przod(s):
+        b = s["bark_przod"]
+        a = (b[0] - 84, b[1] + 176)
+        f = (cx + 80, BLAT_Y - 36)
+        kk = (934 + 6 * math.sin(t * 9), 566 + 13 * kl_p)
+        a = (a[0] + (f[0] - a[0]) * chw, a[1] + (f[1] - a[1]) * chw)
+        return a[0] + (kk[0] - a[0]) * pis, a[1] + (kk[1] - a[1]) * pis
+
+    def tyl(s):
+        b = s["bark_tyl"]
+        a = (b[0] - 60, b[1] + 186)
+        kk = (884 + 5 * math.sin(t * 8 + 1), 590 + 13 * kl_t)
+        return a[0] + (kk[0] - a[0]) * pis, a[1] + (kk[1] - a[1]) * pis
+    if t > po - 0.05:
+        klad(st, "krzesło", krzeslo_giete(), LX + 34, 930, P_M + 0.0060, h=520, rodzaj="mebel", rzad="przod", sx=-1, blur=0, cien=(10, 10, 14, 0.4))
+        cie = 1 - 0.12 * (1 - lam)
+        L = u.lalka("Lucas", KEY, LX, H, y=y_siedzi(KEY, H, SIED), flip=-1.0, siedzi=True, nogi=960, rzad="przod", lean=-12 * wch + 6 * opar, przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=0.0030, lokiec=("dol", "dol"),
+                    mina=[(0, "neutral"), (od_[0], "neutral"), (ud[-1][0] + 0.2, "zdziwienie"), (pr + 0.15, "neutral"), (ga + 0.35, "radosc")], wejscie=False, kiwa=4 * (kl_p - kl_t) + 5 * pis - 8 * opar, tint=(1.0 * cie, 1.0 * cie, 1.03 * cie))
+    with u.obiekt("filiżanka", "rzecz", p=P_M + 0.004):
+        for i in range(3):
+            q = (t * 0.45 + i / 3.0) % 1.0
+            st.put(KL.spr("para", _para(), rim=0), cx - 8 + 12 * math.sin(i * 2 + t), BLAT_Y - 92 - 74 * q, P_M + 0.003, h=70, anchor=(0.5, 1.0), alpha=0.42 * math.sin(math.pi * q), shadow=None, blur=1.4, rot=6 * math.sin(t * 1.3 + i))
+        st.put(KL.spr("filiżanka", _filizanka(), crop=False, pad=0), cx, BLAT_Y, P_M + 0.004, w=136, anchor=(0.5, 0.985), rot=1.2 * math.sin(t * 40) * (od_[0] < t < od_[1]) * (1 - s_), shadow=(5, 5, 5, 0.45), blur=0)
+    if t > od_[1]:
+        u.w_kadrze("filiżanka")
+    swieci(st, 560, 330, 1100, P_M + 0.02, alpha=0.16 * lam, barwa=(1.0, 0.9, 0.6))
+    swieci(st, 1010, 330, 760, P_M + 0.02, alpha=0.12 * lam * wch, barwa=(1.0, 0.88, 0.58))
+    swieci(st, 1080, 220, 1500, P_M + 0.021, alpha=0.10 * swit * (1 - lam), barwa=(0.86, 0.80, 0.98))
+    dim = 1.06 - 0.20 * (1 - lam)
+    swiatlo(st, w, t, barwa=(1.0 - 0.10 * (1 - lam), 0.97 - 0.02 * (1 - lam), 0.9 + 0.16 * (1 - lam)), dim=dim, reflektor=(760, 350, P_M, 1000 + 300 * (1 - lam), 0.66 + 0.10 * (1 - lam)))

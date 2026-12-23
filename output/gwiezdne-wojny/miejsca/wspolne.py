@@ -4,6 +4,9 @@ z naklejką numeru, maszynopis i pieczątka REJECTED.
 Każde miejsce to jeden plik: `scena(st, t, …)` buduje dekorację (warianty w tym samym pliku), a `s_<klucz>(st, w, t, T)`
 gra w niej ujęcie. Układ wnętrza, meble i najazd są przejęte z filmu o firmie NVIDIA.
 """
+import functools
+import hashlib
+import inspect
 import math
 import re
 import sys
@@ -31,6 +34,51 @@ from papier import CX, CY, H, W, Cam, clamp, noise  # noqa: E402,F401
 from scena import P, RAMPA, STOPY, kreski, kurz, podpis, rampa, swiatlo  # noqa: E402,F401
 
 KL.ustaw(FILM / "build" / "klocki", "gw")
+
+
+# ---------- pamięć klocków widzi też to, z czego klocek jest złożony ----------
+_klocek0 = getattr(KL, "_klocek_zwykly", KL.klocek)
+KL._klocek_zwykly = _klocek0  # przeładowanie modułu w podglądzie nie owija dwa razy
+
+
+def _nazwy(kod):
+    """Nazwy użyte w kodzie funkcji, razem z funkcjami w środku."""
+    return set(kod.co_names).union(*(_nazwy(c) for c in kod.co_consts if hasattr(c, "co_names")))
+
+
+def _zaleznosci(fn, byly):
+    """Źródła funkcji filmu i stałe, z których korzysta fn (przechodnio)."""
+    out = []
+    for n in sorted(_nazwy(fn.__code__)):
+        v = fn.__globals__.get(n)
+        f = inspect.unwrap(v) if callable(v) else None
+        if isinstance(v, (int, float, str, tuple, list, dict)):
+            out.append(f"{n}={v!r}")
+        elif inspect.isfunction(f) and f not in byly and str(FILM) in f.__code__.co_filename:
+            byly.add(f)
+            out += [inspect.getsource(f)] + _zaleznosci(f, byly)
+    return out
+
+
+def _klocek(fn):
+    """KL.klocek z kluczem, który zmienia się także po zmianie klocka albo stałej użytej w środku. Bez tego kartka złożona
+    z innej kartki zostawała w pamięci w starej wersji (ujęcie 81, 23.12.2026)."""
+    skrot = []
+
+    @functools.wraps(fn)
+    def rysuj(*a, _skrot=None, **kw):
+        return fn(*a, **kw)
+    zapamietany = _klocek0(rysuj)
+
+    @functools.wraps(fn)
+    def wrap(*a, **kw):
+        if not skrot:  # dopiero przy rysowaniu: moduł jest już cały wczytany
+            skrot.append(hashlib.sha1("\n".join(_zaleznosci(fn, {fn})).encode()).hexdigest()[:10])
+        return zapamietany(*a, _skrot=skrot[0], **kw)
+    return wrap
+
+
+KL.klocek = _klocek
 
 # ---------- układ wnętrza w kadrze wzorcowym 1280 × 720 ----------
 SC_X0, SC_Y0, SC_W, SC_H = -400, -300, 2080, 1020  # arkusz ściany: x od -400 do 1680, y od -300 do 720

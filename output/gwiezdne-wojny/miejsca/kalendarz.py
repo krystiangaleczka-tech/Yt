@@ -388,3 +388,186 @@ def _deska_c(w=686, h=640, seed=2047):
 def _dzien_c(i=0, w=90, h=70, seed=2049):
     im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), KART, dict(kind="gladki", edge=2)), (KL.R(3, 3, w - 3, 18), CYFRY, GL)], seed + i)
     return im
+
+
+# ------------------------------------------------------------------------------------------------ D: tablica odlotów
+@KL.klocek
+def _kartka_d(txt="ONE", w=440, h=240, seed=2061):
+    """Kartka tablicy: czerwony grzbiet kalendarza z kółkami, kremowe pole i słowo albo liczba na całą szerokość."""
+    im = KL.sklej(w, h, [(KL.R(2, 2, w - 2, h - 2), KART, dict(kind="gladki", edge=3, contrast=0.5)), (KL.R(2, 2, w - 2, 34), CYFRY, dict(kind="gladki", edge=2, contrast=0.7))], seed)
+    d = ImageDraw.Draw(im)
+    for i in range(6):
+        x = w * (i + 0.5) / 6
+        d.ellipse([x - 6, 11, x + 6, 23], fill=(70, 30, 32, 255))
+    if txt:
+        roz = 218 if txt.isdigit() else {3: 146, 4: 122, 5: 104}.get(len(txt), 92)
+        d.text((w / 2, 34 + (h - 34) / 2), txt, font=KL.font(roz, 800), fill=(48, 46, 54, 255), anchor="mm")
+    return im
+
+
+@KL.klocek
+def _pol_d(txt="ONE", czesc="gora", w=440, h=240):
+    """Górna albo dolna połowa kartki: klapka tablicy."""
+    im = _kartka_d(txt, w, h)
+    return im.crop((0, 0, w, h // 2)) if czesc == "gora" else im.crop((0, h // 2, w, h))
+
+
+@KL.klocek
+def _rama_d(w=1160, h=640, seed=2063):
+    """Czarna rama tablicy z trzema oknami i mosiężnymi śrubami."""
+    k = (44, 42, 52)
+    okna = ((60, 44, 540, 304), (620, 44, 1100, 304), (424, 340, 1100, 610))
+    im = KL.sklej(w, h, [(KL.R(3, 3, w - 3, h - 3), k, dict(edge=3, shade=0.12))] + [(KL.R(*o), (20, 18, 26), GL2) for o in okna], seed)
+
+    def rys(d):
+        for x, y in ((26, 26), (w - 26, 26), (26, h - 26), (w - 26, h - 26), (580, 26), (580, 322)):
+            d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(208, 162, 76, 255), outline=(120, 86, 40, 255), width=2)
+            d.line([(x - 5, y - 4), (x + 5, y + 4)], fill=(110, 78, 34, 255), width=2)
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _nozyczki_d(w=120, h=70, seed=2065, otw=0.5):
+    """Nożyczki z boku: dwa ostrza w prawo, czerwone uszy z lewej."""
+    s, c, o = (196, 200, 206), (198, 52, 46), 12 * otw
+    im = KL.sklej(w, h, [(KL.P([(44, 32), (w - 3, 30 - o), (w - 6, 35 - o), (46, 42)]), s, GL2), (KL.P([(44, 38), (w - 3, 40 + o), (w - 6, 35 + o), (46, 28)]), KL.sh(s, 0.86), GL2),
+                         (KL.E(24, 20, 20, 14), c, dict(edge=2)), (KL.E(24, 50, 20, 14), c, dict(edge=2)), (KL.E(50, 35, 6, 6), (120, 116, 118), GL)], seed)
+    dz = Image.new("L", im.size, 255)
+    dd = ImageDraw.Draw(dz)
+    for y in (20, 50):
+        dd.ellipse([24 - 11, y - 7, 24 + 11, y + 7], fill=0)
+    from PIL import ImageChops
+    im = im.copy()
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), dz))
+    return im
+
+
+@KL.klocek
+def _klej_d(w=54, h=104, seed=2067):
+    """Butelka białego kleju z pomarańczowym dzióbkiem (dzióbek u góry)."""
+    im = KL.sklej(w, h, [(KL.P([(w / 2 - 5, 2), (w / 2 + 5, 2), (w / 2 + 12, 28), (w / 2 - 12, 28)]), (236, 128, 44), GL2), (KL.M(KL.R(5, 34, w - 5, h - 3), KL.E(w / 2, 38, w / 2 - 5, 12)), (246, 244, 236), dict(edge=2, shade=0.2)), (KL.R(6, 52, w - 6, 82), (58, 110, 170), GL2)], seed)
+    KL.napis(ImageDraw.Draw(im), (w / 2, 67), "GLUE", 16, (250, 246, 232), waga=900)
+    return im
+
+
+D_A, D_B, D_C = (360, 192), (920, 192), (822, 494)  # środki kartek: górna lewa, górna prawa, dolna
+D_WC = 648.0
+
+
+def cz_d_bilans():
+    fo, fi, tw = sl("d_bilans", "Four"), sl("d_bilans", "Five"), sl("d_bilans", "twelve")
+    n1, si, n2 = sl("d_bilans", "nine"), sl("d_bilans", "six"), sl("d_bilans", "nine", 2)
+
+    def seria(slowa, koniec, krok):
+        m = len(slowa) - 1
+        return [(koniec - krok * (m - 1 - i), z) for i, z in enumerate(slowa[1:])]
+    return dict(A=("ONE", seria(("ONE", "TWO", "THREE", "FOUR"), fo + 0.02, 0.17)), B=("TWO", seria(("TWO", "THREE", "FOUR", "FIVE"), fi + 0.02, 0.17)),
+                C=("", [(tw + 0.02, "12")] + seria(("12", "11", "10", "9"), n1 + 0.02, 0.15) + seria(("9", "8", "7", "6"), si + 0.02, 0.15) + seria(("6", "7", "8", "9"), n2 + 0.02, 0.15)),
+                laduje=[fo + 0.02, fi + 0.02, tw + 0.02, n1 + 0.02, si + 0.02, n2 + 0.02], klei=n2 + 0.10, trzask=n2 + 0.92)
+
+
+def _klapka(st, t, nazwa, start, seria, x, y, w, p, h_=240, w_=440, dl=0.15):
+    """Kartka z klapką: górna połowa opada na dolną przy każdej zmianie. seria — [(chwila lądowania, napis)]."""
+    u = uk(st, t)
+    s = w / w_
+    H2 = h_ * s / 2
+    lezy = start
+    lot = None
+    for t1, z in seria:
+        if t >= t1:
+            lezy = z
+        elif t > t1 - dl:
+            lot = (A.okno(t, t1 - dl, t1), lezy, z)
+            break
+        else:
+            break
+    gora, dol = (lot[2], lot[1]) if lot else (lezy, lezy)
+    with u.obiekt(nazwa, "mebel", rzad="przy_scianie", p=p):
+        st.put(KL.spr(f"góra {gora}", _pol_d(gora, "gora", w_, h_), rim=0, crop=False, pad=0), x, y, p, w=w, anchor=(0.5, 1.0), z=0.0, shadow=(4, 6, 7, 0.4), blur=0)
+        st.put(KL.spr(f"dół {dol}", _pol_d(dol, "dol", w_, h_), rim=0, crop=False, pad=0), x, y, p, w=w, anchor=(0.5, 0.0), z=0.01, shadow=(4, 6, 7, 0.4), blur=0)
+        if lot:
+            f, st0, no = lot
+            if f < 0.5:
+                sy = math.cos(math.pi * f)
+                st.put(KL.spr(f"góra {st0}", _pol_d(st0, "gora", w_, h_), rim=0, crop=False, pad=0), x, y, p, w=w, anchor=(0.5, 1.0), sy=max(0.03, sy), z=0.05, shadow=(3, 9, 8, 0.45), blur=0, tint=(0.80 + 0.2 * sy,) * 3)
+            else:
+                sy = -math.cos(math.pi * f)
+                st.put(KL.spr(f"dół {no}", _pol_d(no, "dol", w_, h_), rim=0, crop=False, pad=0), x, y, p, w=w, anchor=(0.5, 0.0), sy=max(0.03, sy), z=0.05, shadow=(3, 9, 8, 0.45), blur=0, tint=(0.86 + 0.14 * sy,) * 3)
+        st.line([(x - w / 2 + 2, y), (x + w / 2 - 2, y)], p, 3, (52, 44, 48), alpha=0.75, z=0.06)
+    return lezy if not lot else None
+
+
+def s_d_bilans(st, w, t, T):
+    """Kalendarz klapie jak tablica odlotów: ONE na FOUR, TWO na FIVE, 12, 9, 6 i znowu 9; Lucasowi na drabinie klej skleja ręce z nożyczkami."""
+    cz = cz_d_bilans()
+    la, kl, tr = cz["laduje"], cz["klei"], cz["trzask"]
+    P5 = P_LALKI - 0.03
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 590), (la[0], 600), (la[1], 676), (la[2], 646), (T, 632)), A.tor(t, (0, 306), (la[1], 312), (la[2], 372), (T, 376))), ruch_="stoi", pf=P5, seed=81, drift=0.4, mnoznik=A.tor(t, (0, 1.16), (la[1], 1.14), (la[2], 1.07), (T, 1.04)), wejscie=(0, -30, 0.3), wstrzas=[(q, 6) for q in la])
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=0.52):
+        st.put(KL.spr("kurtyna ciemna", kurtyna(kol=(34, 38, 56), seed=48), rim=0, crop=False, pad=0), CX, 250, 0.52, w=2300, anchor=(0.5, 0.5), shadow=None)
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=0.66):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 612, 0.66, w=2400, anchor=(0.5, 0.0), sy=1.4, shadow=None)
+    for x in (180, 1100):
+        with u.obiekt("liny tablicy", "dekoracja", p=P5 - 0.003):
+            st.line([(x, -200), (x, 60)], P5 - 0.003, 7, (176, 150, 108), alpha=1.0)
+    ds = max((math.exp(-9 * (t - q)) * math.sin((t - q) * 42) * (t > q) for q in la), key=abs)
+    klad(st, "rama tablicy", _rama_d(), 640, 658, P5 - 0.002, w=1160, rodzaj="mebel", rzad="przy_scianie", rot=0.25 * ds, blur=0, cien=(16, 18, 20, 0.5))
+    a = _klapka(st, t, "kartka lewa", *cz["A"], D_A[0], D_A[1], 456, P5)
+    b = _klapka(st, t, "kartka prawa", *cz["B"], D_B[0], D_B[1], 456, P5)
+    c = _klapka(st, t, "kartka liczby", *cz["C"], D_C[0], D_C[1], D_WC, P5, h_=240, w_=600)
+    if a == "FOUR" and t > la[0] + 0.1:
+        u.napis("kartka lewa", (0.08, 0.2, 0.92, 0.95), "FOUR", oprocz=("Lucas", "klej", "nożyczki"))
+    if b == "FIVE" and t > la[1] + 0.1:
+        u.napis("kartka prawa", (0.08, 0.2, 0.92, 0.95), "FIVE", oprocz=("Lucas", "klej", "nożyczki"))
+    if c in ("12", "9", "6") and t > la[2] + 0.1:
+        u.napis("kartka liczby", (0.28, 0.2, 0.72, 0.95), c, oprocz=("Lucas", "klej", "nożyczki"))
+    for q, (x, y, r_) in zip(la, ((D_A[0], D_A[1] + 14, 200), (D_B[0], D_B[1] + 14, 200)) + ((D_C[0], D_C[1] + 14, 150),) * 4):
+        kreski(st, t, q, x, y, P5 + 0.006, r=r_, ile=12, trwa=0.16)
+    # Lucas na drabinie: sięga do kartek, ale każda klapnie, zanim zdąży
+    DX = 262
+    klad(st, "drabina", _drabina_k(), DX, 716, P_LALKI - 0.0040, h=330, rodzaj="mebel", rzad="lalki", rot=2.0 * math.sin(t * 3) * 0.3, cien=(8, 10, 12, 0.4))
+    H, SZCZ = 334, 628
+    kto = 0 if t < la[0] + 0.25 else (1 if t < la[1] + 0.2 else 2)
+    si = [A.puls(t, q - 0.30, 0.22, 0.10, 0.22) for q in la]
+    zlep = A.gladko(A.okno(t, kl, kl + 0.22))
+    ciag = A.puls(t, kl + 0.24, 0.34, 0.16, 0.10)  # ciągnie dłonie na boki, klej puszcza nitkę i trzaska z powrotem
+    trz = A.puls(t, tr, 0.03, 0.03, 0.2)
+
+    def srodek(s):
+        g = s["punkt"](190, 268)
+        return g[0] + 66, g[1] - 8
+
+    def przod(s):
+        b0 = s["bark_przod"]
+        a_ = (b0[0] + 92 + 6 * math.sin(t * 6), b0[1] + 44 + 5 * math.sin(t * 7.3))
+        for i, q in enumerate(si):
+            g = (b0[0] + (118, 142, 138, 138, 138, 138)[i], b0[1] + (-86, -60, 16, 4, 22, 8)[i])
+            a_ = (a_[0] + (g[0] - a_[0]) * q, a_[1] + (g[1] - a_[1]) * q)
+        m = srodek(s)
+        c_ = (m[0] + 8 + 58 * ciag, m[1] - 10 * ciag)
+        return a_[0] + (c_[0] - a_[0]) * zlep, a_[1] + (c_[1] - a_[1]) * zlep
+
+    def tyl(s):
+        b0 = s["bark_tyl"]
+        a_ = (b0[0] + 62 + 5 * math.sin(t * 5 + 1), b0[1] + 78 + 6 * math.sin(t * 6.1))
+        q = max(si[0], si[2] * 0.6, si[4] * 0.7)
+        a_ = (a_[0] + 26 * q, a_[1] - 40 * q)
+        m = srodek(s)
+        c_ = (m[0] - 26 - 56 * ciag, m[1] + 10 + 8 * ciag)
+        return a_[0] + (c_[0] - a_[0]) * zlep, a_[1] + (c_[1] - a_[1]) * zlep
+    L = u.lalka("Lucas", "lucas78", DX + 6, H, y=SZCZ - 5 * trz, flip=1.0, lean=2 + 5 * max(si) * (1 - zlep) - 4 * ciag, przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=0.0040, lokiec=("dol", "dol"),
+                mina=[(0, "neutral"), (la[0], "zdziwienie"), (la[1] - 0.3, "zlosc"), (la[1], "zdziwienie"), (la[2], "strach"), (la[4], "zlosc"), (la[5], "strach"), (tr, "zmeczenie")], wejscie=False, kiwa=5 * math.sin(t * 5) * (1 - zlep) - 10 * si[0] - 8 * si[1] + 8 * trz + 5 * zlep)
+    (nx, ny), (gx, gy) = L["przod"]["dlon"], L["tyl"]["dlon"]
+    tnie = abs(math.sin(t * 9)) * (1 - zlep)
+    klad(st, "nożyczki", _nozyczki_d(otw=round(tnie * 3) / 3), nx, ny, L["p"] + 0.0046, w=92, anchor=(0.20, 0.5), rot=-24 * max(si) * (1 - zlep) - 18 * zlep, cien=(4, 6, 6, 0.4))
+    klad(st, "klej", _klej_d(), gx, gy + 14, L["p"] + 0.0022, w=40, anchor=(0.5, 0.6), rot=14 + 10 * math.sin(t * 5) * (1 - zlep) + 34 * zlep, cien=(4, 6, 6, 0.4))
+    if zlep > 0.9:  # nitki kleju między dłońmi
+        for i, (dy, dz) in enumerate(((-8, 5), (2, 10), (11, 16))):
+            pts = [(gx + (nx - gx) * q, gy + (ny - gy) * q + dy * (1 - 0.7 * math.sin(math.pi * q)) + dz * math.sin(math.pi * q)) for q in [k / 8 for k in range(9)]]
+            with u.obiekt("nitki kleju", "dekoracja", p=L["p"] + 0.0044):
+                st.line(pts, L["p"] + 0.0044, 7 - 3.4 * ciag, (252, 250, 240), alpha=0.95)
+    kreski(st, t, tr, (nx + gx) / 2, (ny + gy) / 2, L["p"] + 0.006, r=56, ile=9, trwa=0.18)
+    swieci(st, 640, 330, 1500, P5 + 0.008, alpha=0.12, barwa=(1.0, 0.9, 0.66))
+    swieci(st, DX, 420, 620, P_LALKI + 0.012, alpha=0.14, barwa=(1.0, 0.9, 0.66))
+    swiatlo(st, w, t, barwa=(1.02, 1.0, 0.96), dim=1.02, reflektor=(660, 330, P5, 900, 0.72))

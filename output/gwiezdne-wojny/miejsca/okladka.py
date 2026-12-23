@@ -1,8 +1,8 @@
 """Okładka na całą scenę (`okladka`): czerwony scenariusz z 1975 r. większy niż człowiek.
 
 Warianty w jednym pliku: A — okładka leży na pulpicie, patrzymy z góry pod kątem, boczne światło lampy (`d_jeden`,
-`d_dwa`); B — stoi pionowo jak kurtyna na deskach proscenium, reflektor z lewej (`d_pytanie`). Warianty C–G (trzy
-okładki, brzeg stołu, 1978, światło od środka, cegła) dochodzą z kolejnymi aktami w tym pliku.
+`d_dwa`); B — stoi pionowo jak kurtyna na deskach proscenium, reflektor z lewej (`d_pytanie`). Dalej w tym samym pliku C–F
+(trzy okładki, brzeg stołu, 1978, światło od środka) i G — gruba jak cegła, sama na pustej scenie o świcie (`d_plan`).
 """
 from wspolne import *  # noqa: F401,F403
 from wspolne import A, BIEL, CX, STOPY, CZERWIEN, KL, P, P_LALKI, ZLOTO, Image, clamp, math, np
@@ -932,3 +932,105 @@ def s_d_notatki(st, w, t, T):
     u.lalka("Lucas", "lucas78", LX, 470, y=STOPY + 60, flip=-1.0, lean=5 + 5 * (1 - A.okno(t, ws, ws + 0.3)) + 7 * A.puls(t, uc - 0.05, 0.15, 0.2, 0.3) + 6 * si, przod=blisko(przod), tyl=blisko((LX - 30, 560), "tyl"), rece=0.0090, mina=[(0, "neutral"), (uc, "radosc"), (ow - 0.1, "zdziwienie"), (s2 + 0.3, "zdziwienie"), (s3 + 0.3, "zmeczenie")], wejscie=False, kiwa=4 + 4 * si + 3 * math.sin(t * 2.4))
     swiatlo(st, w, t, barwa=(1.03, 1.0, 0.95), dim=1.02 + 0.10 * b, reflektor=(660, 420, P_STR, 760, 0.45))
     zaslona(st, t, T, 5)
+
+
+# ------------------------------------------------------------------------------------------------ G: gruba jak cegła
+GY, GW, GH = 640, 372, 452  # dół, szerokość i wysokość okładki na pustej scenie
+NAK_G = (("FOUR", -7, 26, -6), ("FIVE", 5, -26, 20), ("TWELVE", -3, 14, 44), ("NINE", 8, -18, -38), ("SIX", -5, 20, 6))  # napis, obrót, przesunięcie
+
+
+@KL.klocek
+def _cegla(w=470, h=560, seed=301):
+    """Scenariusz z 1975 r. po wszystkich zmianach: ta sama okładka, a za nią blok kartek gruby jak cegła (widać prawy bok i górę)."""
+    ow, oh, gr = 372, 462, 92
+    kr = (240, 230, 206)
+    im = KL.sklej(w, h, [(KL.P([(14, h - oh - 66), (14 + gr, h - oh - 96), (ow + gr - 2, h - oh - 96), (ow - 4, h - oh - 60)]), KL.sh(kr, 1.02), dict(kind="gladki", edge=2)),
+                         (KL.P([(ow - 8, h - oh - 62), (ow + gr - 4, h - oh - 96), (ow + gr - 4, h - 40), (ow - 8, h - 6)]), KL.sh(kr, 0.84), dict(kind="gladki", edge=2)),
+                         (KL.P([(ow + gr - 10, h - oh - 98), (ow + gr + 4, h - oh - 102), (ow + gr + 4, h - 38), (ow + gr - 10, h - 34)]), KL.sh(CZERWIEN, 0.72), dict(kind="gladki", edge=2))], seed)
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for i in range(30):  # brzegi kartek na boku i na górze
+            q = (i + 0.5) / 30 + r.uniform(-0.01, 0.01)
+            x = ow - 8 + (gr - 6) * q
+            dy = -34 * q
+            d.line([(x, h - oh - 60 + dy), (x, h - 9 + dy)], fill=KL.sh(kr, r.uniform(0.56, 0.78)) + (210,), width=2)
+            d.line([(14 + gr * q + 4, h - oh - 66 - 30 * q), (ow - 6 + (gr - 4) * q, h - oh - 62 - 34 * q)], fill=KL.sh(kr, r.uniform(0.66, 0.84)) + (200,), width=2)
+        for x, y, z in ((ow + 14, 150, 26), (ow + 40, 296, 20), (ow + 22, 410, 24)):  # wystające zakładki
+            d.polygon([(x, y), (x + z, y - 4), (x + z, y + 12), (x, y + 16)], fill=((214, 64, 52), (240, 190, 70), (88, 140, 150))[x % 3] + (255,))
+    im = KL.warstwa(im, rys)
+    im.alpha_composite(okladka(640, 860, seed=31).resize((ow, oh + 60), Image.LANCZOS), (0, h - oh - 60))
+    return im
+
+
+@KL.klocek
+def _skreslona(txt="FOUR", n=0, w=300, h=130):
+    """Naklejka numeru; n od 0 do 4: jak daleko doszła czerwona kreska."""
+    im = naklejka(txt, w, h, seed=26 + len(txt)).copy()
+    if n:
+        q = n / 4
+        a, b = (w * 0.10, h * 0.70), (w * 0.92, h * 0.30)
+        pts = [(a[0] + (b[0] - a[0]) * q * i / 8, a[1] + (b[1] - a[1]) * q * i / 8 + 4 * math.sin(i * 1.7)) for i in range(9)]
+        KL.warstwa(im, lambda d: d.line(pts, fill=(204, 40, 42, 245), width=11, joint="curve"))
+    return im
+
+
+def cz_d_plan():
+    se, si, cr, kon = sl("d_plan", "several"), sl("d_plan", "single"), sl("d_plan", "crossed"), koniec_kw("d_plan")
+    return dict(puszcza=[se, se + 0.52, si, cr - 0.28, kon - 0.18], odpada_dl=1.05, zostaje=kon + 0.55)
+
+
+def s_d_plan(st, w, t, T):
+    """Okładka gruba jak cegła drży od naklejek; każda dostaje czerwoną kreskę, puszcza i opada jak liść, aż zostaje pierwsze ONE."""
+    cz = cz_d_plan()
+    pu, dl, zo = cz["puszcza"], cz["odpada_dl"], cz["zostaje"]
+    e = A.gladko(A.okno(t, 0.2, T - 0.2))
+    P5 = P_LALKI - 0.01
+    kadr(st, t, T, "PO", na=(640 + 6 * e, 408 - 28 * e), ruch_="stoi", pf=P5, seed=82, drift=0.4, mnoznik=1.52 - 0.50 * e, wejscie=(0, -40, 0.4), wstrzas=[(q, 2) for q in pu])
+    swit = A.gladko(A.okno(t, 1.4, T - 0.4))
+    u = uk(st, t)
+    with u.obiekt("kurtyna", "dekoracja", rzad="sciana", p=P_KURT):
+        st.put(KL.spr("kurtyna", kurtyna(), rim=0, crop=False, pad=0), CX, 250, P_KURT, w=2300, anchor=(0.5, 0.5), shadow=None, tint=(0.62 + 0.62 * swit, 0.62 + 0.42 * swit, 0.74 + 0.22 * swit))
+    swieci(st, 640, 700, 3800, P_KURT + 0.01, alpha=0.05 + 0.62 * swit, barwa=(1.0, 0.72, 0.50), sy=0.5)  # świt pod rąbkiem kurtyny
+    with u.obiekt("deski", "dekoracja", rzad="podloga", p=P_DESKI):
+        st.put(KL.spr("deski", deski(), rim=0, crop=False, pad=0), CX, 566, P_DESKI, w=2400, anchor=(0.5, 0.0), sy=1.4, shadow=None)
+    swieci(st, 640, 640, 1500, P_DESKI + 0.004, alpha=0.05 + 0.22 * swit, barwa=(1.0, 0.76, 0.52), sy=0.16)
+    # drżenie słabnie z każdą naklejką, która puściła
+    n_od = sum(t >= q for q in pu)
+    sila = (5 - n_od) / 5
+    szarp = max((math.exp(-7 * (t - q)) * (t > q) for q in pu), default=0.0)
+    podm = math.exp(-3.2 * t)  # podmuch na wejściu: wszystkie naklejki trzepocą, potem już tylko drżą
+    drz = 0.55 * sila * math.sin(t * 47) * (0.6 + 0.4 * math.sin(t * 5.1)) + 1.5 * szarp * math.sin(t * 38)
+    X = 612
+    cien_na(st, X + 40, GY + 2, 660, P5 - 0.004, 0.75, sy=0.12)
+    klad(st, "okładka jak cegła", _cegla(), X - 372 / 2, GY, P5, w=470, anchor=(0.0, 1.0), rodzaj="mebel", rzad="przy_scianie", rot=drz * 0.35, blur=0, cien=(30, 10, 18, 0.45))
+    NX, NY = X + 22, GY - 246
+    klad(st, "naklejka ONE", naklejka("ONE", OW, OH, seed=24, rozmiar=94), NX, NY, P5 + 0.0006, w=246, anchor=(0.5, 0.5), rot=3 + drz * 0.5, cien=(4, 5, 5, 0.4))
+    LAD = ((330, 660, -10), (930, 668, 8), (474, 692, 6), (800, 696, -9), (1050, 634, 14))  # gdzie lądują
+    for i in range(4, -1, -1):
+        txt, r0, dx, dy = NAK_G[i]
+        t0 = pu[i]
+        x0, y0 = NX + dx, NY + dy
+        n = int(round(4 * A.okno(t, t0 - 0.34, t0 - 0.12)))
+        W_ = 236 if len(txt) < 6 else 270
+        im = _skreslona(txt, n) if len(txt) < 6 else _skreslona(txt, n, 370, 130)
+        if t < t0:
+            na = A.okno(t, t0 - 0.30, t0)  # róg puszcza: naklejka nabrzmiewa i drga mocniej
+            wierzch = i == n_od
+            fala = math.sin(t * 53 + 2 * i)
+            klad(st, f"naklejka {txt}", im, x0, y0 - 3 * na, P5 + 0.0012 + 0.0005 * (4 - i), w=W_, anchor=(0.5, 0.5), rot=r0 + drz * (0.6 + 0.3 * i) + (1.2 + 3 * na) * fala * wierzch + 7 * podm * math.sin(t * 24 + 1.7 * i), cien=(4 + 4 * na, 6 + 8 * na, 6, 0.45))
+            if wierzch and t > (pu[i - 1] + 0.15 if i else 0.1) and t < t0 - 0.36:
+                u.napis(f"naklejka {txt}", (0.08, 0.14, 0.92, 0.86), txt)
+        else:
+            x1, y1, r1 = LAD[i]
+            x, y, rr, sq = lisc(t, t0, x0, y0, x1, y1, dl=dl, seed=i)
+            q = A.okno(t, t0, t0 + dl)
+            pl = A.gladko(A.okno(q, 0.72, 1.0))  # kładzie się na deskach
+            klad(st, f"naklejka {txt}", im, x, y, P5 + 0.0060 + 0.0006 * i, w=W_ * (1 - 0.10 * pl), sy=sq * (1 - 0.56 * pl), anchor=(0.5, 0.5), rot=(r0 + rr) * (1 - pl) + r1 * pl, cien=(5, 12 - 8 * pl, 8 - 3 * pl, 0.42))
+            if q < 0.3:
+                kreski(st, t, t0, x0 + 90, y0 - 30, P5 + 0.010, r=52, ile=6, trwa=0.16, od=-80, do=40)
+    if t > zo:
+        u.napis("naklejka ONE", (0.2, 0.2, 0.8, 0.8), "ONE")
+    kurz(st, t, pu[4] + dl, LAD[4][0], 652, P5 + 0.004, sila=0.4, ile=4, seed=82)
+    swieci(st, 560, 330, 1000, P5 + 0.02, alpha=0.16, barwa=(1.0, 0.92, 0.72))
+    swiatlo(st, w, t, barwa=(1.0 + 0.05 * swit, 0.99, 0.98 - 0.05 * swit), dim=0.98 + 0.06 * swit, reflektor=(630, 420, P5, 700 + 900 * swit, 0.62 + 0.3 * swit))

@@ -4,74 +4,44 @@ Zapis ciągłości: `docs/filmy/gwiezdne-wojny/ujecia/dane.py` → `CIAGLOSC_UJE
 
 Błędów: 0.
 
-## 61. d_nie2008 — skok: latarki gasną, zapala się jarzeniówka nad okienkiem
+## 77. d_spotkanie — skok: nitka na palcu wchodzi do pokoju narad razem z nim
 
-- wejście: Lucas już siedzi za szybą, po stronie urzędnika, i poprawia pieczątkę; zawieszka z rokiem
-- wyjście: roleta CLOSED spada, zacina się w połowie i opada do końca
+- wejście: Dwoje ludzi już rozkłada na stole okładkę SEVEN, wielką jak obrus
+- wyjście: Pod spodem jest sam blat; Lucas opuszcza róg i wygładza go
 - OK
 
-## 62. d_dwanascie — skok: opadająca roleta → opadające kartki
+## 78. d_zdrada — skok: wygładzony obrus → lada okienka, które zna z obu stron
 
-- wejście: Kartki kalendarza już lecą wstecz, wiatr z prawej
-- wyjście: Kolejna kartka: przekreślone 12, obok 9; ołówek na nitce ma zdartą gumkę
+- wejście: Lucas już stoi po stronie petenta; w szybie odbija się jego twarz i nitka na palcu
+- wyjście: nitka zsuwa się z palca, pieczątka opada bez dźwięku
 - OK
 
-## 63. d_sniadanie — skok: kartka z liczbą → kartka spod serwetki
+## 79. d_nowego — skok: szyba okienka → ekran, który odbija światło na jego twarz
 
-- wejście: Kelner już stawia przed Lucasem omlet większy od talerza; zawieszka z datą
-- wyjście: Lucas przykrywa róg umowy omletem i wraca do jedzenia
+- wejście: Snop projektora już migocze nad jedynym zajętym fotelem
+- wyjście: Szuka rogu do oderwania: ani jednej naklejki, ani jednego skreślenia
 - OK
 
-## 64. d_telefon — skok: omlet na umowie → siedem miesięcy odlatuje z drzewa
+## 80. d_trzy2026 — skok: ciemna sala → niskie słońce; te same trzy okładki spod swetra
 
-- wejście: Z dębu już odlatują kartki z kalendarza, siedem jedna za drugą
-- wyjście: Lucas otwiera skrzynkę na listy i wyciąga z niej słuchawkę; sznur owija się wokół huśtawki
+- wejście: Pusta huśtawka już się kołysze na wietrze; siwy Lucas idzie grzbietem z rolką taśmy
+- wyjście: Goni je po wzgórzu, taśma rozwija się za nim
 - OK
 
-## 65. d_sterowanie — skok: sznur telefonu napina się → okładka napina się między nimi
+## 81. d_bilans — skok: okładki uciekły za wzgórze, zostały ich numery
 
-- wejście: Iger już ciągnie okładkę do siebie, Lucas trzyma przykręcone do niej koło sterowe
-- wyjście: Wstają, łapią znowu i lądują drugi raz
+- wejście: Kalendarz już klapie jak tablica odlotów: ONE przeskakuje na FOUR
+- wyjście: 12, 9, 6 i znowu 9: klej i nożyczki sklejają mu się w dłoniach
 - OK
 
-## 66. d_zmiana — skok: podłoga gabinetu → podłoga własnego biura, noc
+## 82. d_plan — skok: kalendarz staje → naklejki puszczają
 
-- wejście: Noc: Lucas już podnosi własną roletę CLOSED, tylko do wysokości oczu
-- wyjście: Wsuwa je pod sweter i zapina marynarkę; plecy ma kwadratowe
+- wejście: Okładka z 1975 r., gruba jak cegła, już drży od naprężonych naklejek
+- wyjście: naklejki odrywają się jedna po drugiej, aż zostaje pierwsze ONE
 - OK
 
-## 67. d_corka — skok: okładki pod swetrem → rulon pod pachą
+## 83. d_koniec — skok: ONE na okładce → ta sama maszyna, na której powstało
 
-- wejście: Lucas już niesie pod górę kalendarz na dziesięć lat, zwinięty w gruby rulon
-- wyjście: Rulon wysuwa mu się spod pachy i toczy ze wzgórza; Lucas patrzy na huśtawkę
-- OK
-
-## 68. d_sprzedaz — skok: rulon stoczył się ze wzgórza, na stole zostaje okładka
-
-- wejście: Lucas już odkręca koło sterowe od okładki grubej od naklejek; zawieszka z datą
-- wyjście: Z drugiej strony wjeżdża na wózku widłowym umowa wyższa od Igera
-- OK
-
-## 69. d_prawa — ciąg
-
-- wejście: ten sam stół, obok umowy ląduje kapelusz; Lucas już zdejmuje kapelusz ze starym stemplem i odkłada go na szkło
-- wyjście: pęknięcie w szkle biegnie od cienkiej kartki aż do krawędzi stołu
-- OK
-
-## 70. d_ochrona — ciąg
-
-- wejście: ten sam stół; pęknięte szkło pod parasolem; Za szklaną ścianą olbrzym w garniturze już się pochyla, okno się uchyla
-- wyjście: Bardzo delikatnie nakrywa okładkę małym parasolem
-- OK
-
-## 71. d_doradca — skok: parasol olbrzyma → szare niebo nad wzgórzem
-
-- wejście: Lucas na huśtawce już mówi do słuchawki i rysuje palcem w powietrzu
-- wyjście: Kończy się wtyczką, która leży obok pustego gniazdka
-- OK
-
-## 72. d_siodemka — skok: wtyczka bez gniazdka → podpis, który już zaschnąć nie zdąży
-
-- wejście: Mokry atrament podpisu już rozlewa się po umowie i błyszczy
-- wyjście: SEVEN dociska się do mokrego atramentu i odbija podpis w lustrze; kurtyna
+- wejście: Czysta kartka już wkręca się w wałek tym samym ruchem co na początku filmu
+- wyjście: wałek wraca z dzwonkiem, miejsce po numerze zostaje puste, lampa gaśnie
 - OK

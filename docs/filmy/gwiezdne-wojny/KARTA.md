@@ -13,7 +13,7 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2a. Szkic D — zatwierdzony (22.12.2026): „zatwierdzaj szkic D v2 i puszczaj agenta w plan pierwszych 3 minut oraz scenografię” ([KONSPEKT.md](KONSPEKT.md))
 - [x] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — zatwierdzone (22.12.2026): „Zatwierdzam plan pierwszych 3 minut i scenografię.
   Przechodź do rozpiski całego filmu, księgi świata z kontrolą ciągłości i rysowania prologu”, z pięcioma korektami (niżej)
-- [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek całego filmu na polecenie reżysera („Rysuj cały film”, 22.12.2026): **narysowane ujęcia 1–72 (prolog, akty 1–6)**, dalej akt po akcie
+- [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek całego filmu na polecenie reżysera („Rysuj cały film”, 22.12.2026): **narysowane wszystkie ujęcia 1–83 (cały film)**, kontrole 0 błędów; czeka na ocenę reżysera
 - [ ] 6. Lektor i dźwięk — zdarzenia narysowanych ujęć rozpisane ([DZWIEK.md](DZWIEK.md)); dźwięki będą plikami z paczki (decyzja z 10.12.2026), jej źródło wybiera reżyser
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
@@ -75,15 +75,21 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 | Lucas nie chciał 7-8-9, a Disney zrobił je wbrew niemu | Do ok. 2008 r. nie chciał. W 2012 r. sam zaczął trylogię, potem wolał wychowywać córkę i sprzedał firmę. Disney kupił konspekty, ale opowiedział inną historię (wersja Igera) | akty 6 i 7 szkicu D |
 | Seriale to pomysł Disneya | Lucas szykował własny serial od 2005 r. (co najmniej 50 scenariuszy), ale był za drogi. Potem przyszła ściana ekranów i nowy serwis do zapełnienia | wycięte z filmu przez reżysera; fakty czekają na Shortsa ([FAKTY.md](FAKTY.md)) |
 
-**Popyt: niesprawdzony liczbami.** vidIQ ma 0 kredytów (odnowienie 23.12.2026), a TubeAlfred wymaga logowania. Wiem tylko tyle:
+**Popyt: zmierzony w vidIQ 23.12.2026** (30 kredytów, zostało 120). Mnożnik = wyświetlenia filmu do normy jego kanału; przy małym kanale łatwo o wysoki.
 
-- O samym numerze są już filmy, np. [Why Did George Lucas Start with Episode 4? (He Didn't)](https://www.youtube.com/watch?v=ZXOXY-TyvEo)
-  i [Why George Lucas Really Began Star Wars With Episode 4](https://www.youtube.com/watch?v=BL_i7OitCow). Ich wyświetleń nie znam. Wniosek:
-  nie bierzemy tytułu „Why Star Wars starts at four”, a wygrywamy dowodami i formą.
+- **Z wyszukiwarki ten film nie pożyje.** „Why star wars started with episode 4” ma poniżej 750 wyszukań miesięcznie. Dla skali: „george lucas” ok. 240 tys.,
+  „star wars lore” ok. 125 tys. Widzów da strona główna i polecane, więc liczą się tytuł i miniatura, a nie słowa kluczowe.
+- **Najmocniejszy jest kąt „nikt w to nie wierzył”** (tytuł 3): [How George Lucas Outsmarted Every Studio In Hollywood](https://www.youtube.com/watch?v=PVPuYeU8a9g)
+  358 tys., 12× · [STAR WARS was expected to fail miserably](https://www.youtube.com/watch?v=pqlu9g7ZzUg) 79 tys., 13× ·
+  [NOBODY in Hollywood wanted to make RAIDERS…](https://www.youtube.com/watch?v=0tswcntwTgc) 94 tys., 4×.
+- **Kąt „plan i numery”** (tytuł 1) ma słabsze przykłady: [George Lucas' Original 12-Part Star Wars Plan](https://www.youtube.com/watch?v=RcyW0YLDxYU) 127 tys., ale tylko 1,3× ·
+  [Episode VII: The George Lucas Version…](https://www.youtube.com/watch?v=Le4SeOGs45M) 60 tys., 3×.
+- Jeden konkretny szczegół też się wybija: [The 30-Second Scene That Saved Star Wars](https://www.youtube.com/watch?v=nqXeLDrVvjE) 438 tys., 10×.
+- O samym numerze są już filmy, np. [Why Did George Lucas Start with Episode 4? (He Didn't)](https://www.youtube.com/watch?v=ZXOXY-TyvEo). Nie bierzemy tytułu
+  „Why Star Wars starts at four”, a wygrywamy dowodami i formą.
 - **Okazja z datą:** 19.02.2027 wraca do kin odnowiona wersja z 1977 r.
   ([StarWars.com](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)), a w maju mija 50 lat od premiery. Film warto wydać
   przed 19 lutego. Szkic D o wznowieniu nie mówi, więc po tej dacie nic nie trzeba w nim zmieniać.
-- Do zrobienia po odnowieniu kredytów: jedno wyszukiwanie filmów, które wybiły się ponad normę kanału.
 
 | Kąt | Jedno zdanie | Bohater | Zwrot | Co widz wie na końcu | Scena akcji na start |
 |---|---|---|---|---|---|
@@ -165,13 +171,19 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
 - Szkice: [porównanie](szkice/SZKICE.md) · **[D](szkice/d/SCENARIUSZ.md)** (8:11) · [B](szkice/b/SCENARIUSZ.md) (7:57) · [A](szkice/a/SCENARIUSZ.md) (7:37) · [C](szkice/c/SCENARIUSZ.md) (7:46)
 - Wybór reżysera (22.12.2026): baza A, przerobiona na hybrydę → szkic D; tytuł 1 (22.12.2026); zatwierdzenie D: 22.12.2026
 - Opakowanie. **Tytuł filmu wybrał reżyser: 1. Do testu A/B (Test & Compare) idzie z nim tytuł 3.** Tytuł 2 zostaje w zapasie.
-- Miniatury niżej to propozycje. Finalną koncepcję i parę A/B zatwierdza reżyser 23.12.2026, po sprawdzeniu w vidIQ.
+- **Propozycja po vidIQ (23.12.2026), czeka na zatwierdzenie reżysera:** tytuł 1 zostaje tytułem filmu, tytuł 3 idzie z nim do testu A/B, każdy ze swoją miniaturą.
+  - Ocena tytułów w vidIQ: tytuł 1 — 91/100, tytuł 3 — 89/100, czyli remis. To przewidywanie modelu, nie zmierzone kliknięcia.
+  - Przykłady popytu przemawiają za kątem tytułu 3, ocena i wybór reżysera za tytułem 1. Dlatego test ma sens: sprawdza dwa różne powody kliknięcia.
+  - Miniatury sąsiadów (9 obejrzanych) to kadry z filmu, zdjęcia Lucasa, hełmy, statki i duże napisy. Czerwonej okładki z numerem nie ma żadna z nich.
+  - Szkice z rekwizytów filmu, bez kredytów: `output/gwiezdne-wojny/miniatura/szkic_para_1.jpg` i `szkic_para_3.jpg` (skrypt `miniatura.py`). Względem pierwszego pomysłu doszedł
+    Lucas z miną, bo plan bez twarzy słabo się klika (Wytyczne 5.6). Wersja 4K powstanie po zatwierdzeniu.
+  - Przy ok. 120 wyświetleniach miniatury na wariant test nie wskaże zwycięzcy; wtedy zostaje para 1.
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
-| **1 — tytuł filmu** | Star Wars Was Never Planned. The Numbers Prove It. | okładka scenariusza, ONE przekreślone, krzywo naklejone FOUR | pierwsza klatka i zrywanie numeru w 0:15 |
+| **1 — tytuł filmu** | Star Wars Was Never Planned. The Numbers Prove It. | okładka scenariusza: EPISODE, ONE przekreślone czerwoną kredką, krzywo naklejone FOUR; obok młody Lucas z otwartymi ustami | pierwsza klatka i zrywanie numeru w 0:15 |
 | 2 (zapas) | Star Wars Crossed Out Its Own Episode One | dłoń zrywa z okładki pasek z napisem ONE | pytanie z 0:21 |
-| **3 — test A/B** | Everyone Said No to Star Wars. Then It Said No to Lucas. | okładka cała w pieczątkach REJECTED, ostatnia przykrywa nazwisko autora | deszcz pieczątek w 0:15 |
+| **3 — test A/B** | Everyone Said No to Star Wars. Then It Said No to Lucas. | okładka z nazwiskiem GEORGE LUCAS, na nim ogromny odcisk REJECTED, pod spodem dwie starsze odmowy; obok siwy Lucas | deszcz pieczątek w 0:15 |
 
 ## 4. Pierwsze 3 minuty
 

@@ -1,7 +1,8 @@
 """Ranczo na wzgórzu (`ranczo`): dąb z huśtawką, skrzynka na listy, wzgórza jak tablice na szynach.
 
 Warianty: A — lata 80., cztery pory roku przesuwają się za dębem (`czekanie`, `czekanie_dzieci`); B — zima 2011, skrzynka z telefonem
-(`d_telefon`); C — wiosna 2012, huśtawka i zbocze (`d_corka`); D — jesień 2012, sznur przez trawę (`d_doradca`); E dochodzi w akcie 7.
+(`d_telefon`); C — wiosna 2012, huśtawka i zbocze (`d_corka`); D — jesień 2012, sznur przez trawę (`d_doradca`); E — 2026,
+sama linia grzbietu pod zachodzące słońce (`d_trzy2026`).
 """
 from wspolne import *  # noqa: F401,F403
 from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
@@ -791,3 +792,159 @@ def _garb12(w=2300, h=420, seed=3147):
     im = KL.sklej(w, h, [(KL.P([(0, 90), (380, 60), (800, 84), (1240, 30), (1560, 20), (1900, 62), (w, 50), (w, h), (0, h)]), k, dict(TLO, edge=3))], seed)
     r = np.random.default_rng(seed)
     return KL.warstwa(im, lambda d: [d.line([(x, y), (x + r.uniform(-4, 4), y - r.uniform(8, 18))], fill=KL.sh(k, r.uniform(0.8, 1.16)) + (255,), width=2) for x, y in zip(r.uniform(10, w - 10, 260), r.uniform(110, h - 10, 260))])
+
+
+# ------------------------------------------------------------------------------------------------ E: 2026, ostatnie światło
+ZL26, SIN26, DAB26, TR26 = (240, 176, 74), (111, 100, 128), (60, 58, 46), (203, 191, 157)
+
+
+@KL.klocek
+def _niebo26(w=2300, h=1120, seed=3201):
+    """Zachód z dartych pasów papieru: od sinego fioletu do niskiego złota, wielkie słońce i dalekie wzgórza w kontrze."""
+    r = np.random.default_rng(seed)
+    kol = [SIN26, (134, 108, 130), (164, 120, 122), (196, 138, 106), (224, 156, 88), ZL26, (250, 202, 112)]
+    par = [(KL.R(0, 0, w, h), kol[0], dict(TLO, contrast=0.6))]
+    for i, y in enumerate((250, 372, 482, 580, 664, 738)):
+        gora = [(x, y + 16 * math.sin(x * 0.0052 + i * 1.7) + r.uniform(-5, 5)) for x in range(-40, w + 80, 80)]
+        par.append((KL.P([(-40, h)] + gora + [(w + 40, h)]), kol[i + 1], dict(kind="gladki", edge=3, contrast=0.6)))
+    sx, sy = 1296, 742
+    par += [(KL.E(sx, sy, 172, 172), KL.mix(kol[6], (255, 238, 176), 0.4), GL2), (KL.E(sx, sy, 122, 122), (255, 240, 186), GL2)]
+    for cx, cy, q in ((560, 330, 1.2), (1720, 420, 1.0), (980, 500, 0.8)):  # chmury jak kreski
+        par.append((KL.M(KL.E(cx, cy, 190 * q, 11 * q), KL.E(cx - 70 * q, cy - 9 * q, 90 * q, 10 * q), KL.E(cx + 84 * q, cy + 9 * q, 110 * q, 9 * q)), KL.mix(kol[4], (255, 226, 170), 0.35), GL2))
+    par += [(KL.P([(0, 852), (360, 800), (760, 842), (1160, 796), (1560, 838), (1960, 790), (w, 826), (w, h), (0, h)]), (150, 118, 116), GL2),
+            (KL.P([(0, 906), (420, 868), (900, 894), (1380, 862), (1860, 890), (w, 868), (w, h), (0, h)]), (122, 100, 104), GL2)]
+    return KL.sklej(w, h, par, seed)
+
+
+def _y26(x):
+    """Grzbiet: łagodny garb, najwyżej przy x = 560, dalej w dół w prawo."""
+    return 588 + 0.000085 * (x - 560) ** 2
+
+
+@KL.klocek
+def _grzbiet26(w=2900, h=420, seed=3211):
+    """Bliski grzbiet z siwą trawą (x = 0 arkusza to −800, y = 0 to 540 sceny); krawędź w złotym świetle, dół w cieniu."""
+    gora = [(x, _y26(x - 800) - 540 + 4 * math.sin(x * 0.023)) for x in range(0, w + 60, 50)]
+    im = KL.sklej(w, h, [(KL.P([(0, h)] + gora + [(w, h)]), TR26, dict(TLO, edge=3))], seed)
+    a = np.asarray(im, np.float32).copy()
+    yy = np.arange(h, dtype=np.float32)[:, None] - np.interp(np.arange(w), [q[0] for q in gora], [q[1] for q in gora])[None, :]
+    k = np.clip(yy / 230.0, 0, 1)[..., None]
+    a[..., :3] = a[..., :3] * (1 - k) + a[..., :3] * k * np.array([0.52, 0.47, 0.56], np.float32)
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA")
+    r = np.random.default_rng(seed)
+
+    def rys(d):
+        for _ in range(900):
+            x = r.uniform(6, w - 6)
+            y0 = _y26(x - 800) - 540
+            g = r.random() ** 1.7
+            y = y0 + 10 + g * (h - y0 - 20)
+            c = KL.mix(KL.mix((250, 220, 150), TR26, min(1, g * 3)), (112, 98, 104), g)
+            d.line([(x, y), (x + r.uniform(4, 15), y - r.uniform(10, 24))], fill=KL.sh(c, r.uniform(0.86, 1.14)) + (255,), width=3)  # kładą się z wiatrem
+    return KL.warstwa(im, rys)
+
+
+@KL.klocek
+def _tasma26(d_=78, seed=3221):
+    """Rolka taśmy klejącej z boku: kremowy krąg, tekturowy środek."""
+    c = d_ / 2
+    im = KL.sklej(d_, d_, [(KL.E(c, c, c - 3, c - 3), (238, 214, 158), GL2), (KL.E(c, c, c * 0.52, c * 0.52), (164, 122, 82), GL2), (KL.E(c, c, c * 0.40, c * 0.40), (88, 66, 58), GL)], seed)
+    return KL.warstwa(im, lambda d: [d.ellipse([c - q, c - q, c + q, c + q], outline=(206, 178, 122, 190), width=2) for q in (c * 0.66, c * 0.82)])
+
+
+def cz_d_trzy2026():
+    to, th = sl("d_trzy2026", "today"), sl("d_trzy2026", "three")
+    return dict(wiatr=to - 0.10, okladki=[to, to + 0.16, to + 0.32], siega=[1.75, 2.45], goni=th - 0.04, znika=[4.30, 4.62, 4.95], staje=5.05)
+
+
+def s_d_trzy2026(st, w, t, T):
+    """Siwy Lucas idzie grzbietem pod słońce; wiatr wyciąga mu spod swetra trzy puste okładki, on goni je, a taśma rozwija się za nim od huśtawki."""
+    cz = cz_d_trzy2026()
+    ok, go, zn, sta = cz["okladki"], cz["goni"], cz["znika"], cz["staje"]
+    kadr(st, t, T, "PO", na=(A.tor(t, (0, 470), (go - 0.3, 520), (sta, 850), (T, 862)), 380), ruch_="stoi", pf=P_LALKI, seed=80, drift=0.4, mnoznik=A.tor(t, (0, 1.20), (go, 1.16), (sta, 1.06), (T, 1.04)), wejscie=(30, 0, 0.35))
+    u = uk(st, t)
+    tlo(st, _niebo26())
+    swieci(st, 790, 440, 1250, P_SC + 0.02, alpha=0.42, barwa=(1.0, 0.86, 0.52))
+    with u.obiekt("trawa", "dekoracja", rzad="podloga", p=P_LALKI - 0.020):
+        st.put(KL.spr("grzbiet 2026", _grzbiet26(), rim=0, crop=False, pad=0), -800, 540, P_LALKI - 0.020, w=2900, anchor=(0.0, 0.0), shadow=None)
+    # dąb i huśtawka: ciemne pod słońce; wiatr dmie coraz mocniej
+    wi = 0.35 + 0.65 * A.okno(t, cz["wiatr"], cz["wiatr"] + 0.4) * (1 - 0.6 * A.okno(t, sta - 0.5, T))
+    K, bx = 0.80, 128
+    with u.obiekt("dąb", "mebel", rzad="lalki", p=P_LALKI - 0.0120):
+        st.put(KL.spr("dąb", _dab(), rim=1, crop=False, pad=0), bx, _y26(bx) + 44, P_LALKI - 0.0120, w=960 * K, anchor=(0.5, 1.0), sx=-1, shadow=None, blur=0, tint=(0.56, 0.60, 0.62))
+    klad(st, "korona", _korona("lato"), bx, _y26(bx) + 44, P_LALKI - 0.0114, w=960 * K, rodzaj="dekoracja", sx=-1, rot=(0.5 * math.sin(t * 2.3) + 0.3 * math.sin(t * 4.1) + 0.5) * wi, cien=None, tint=(0.62, 0.50, 0.58))
+    ox, oy = bx + 135 * K, _y26(bx) + 44 - 454 * K
+    kat = (9 + 5 * wi) * math.sin(2.1 * t + 0.5) + 5 * wi
+    hx, hy = hustawka12(st, t, kat, ox, oy, K, P_LALKI - 0.0080)
+    # Lucas: idzie, staje, wyciąga ręce, biegnie, zostaje na grzbiecie z pustymi rękami
+    H = 330
+    ch = A.chod(t, (-0.4, 330), (ok[0] + 0.10, 484), (go, 500), (sta, 930), (T, 934), krok=9.0)
+    X, bieg = ch["x"], A.okno(t, go, go + 0.25) * (1 - A.gladko(A.okno(t, sta - 0.45, sta)))
+    gy = _y26(X) + 34
+    podsk = 26 * A.puls(t, cz["siega"][0], 0.16, 0.02, 0.16) + 30 * A.puls(t, cz["siega"][1], 0.16, 0.02, 0.16)
+    opad = A.gladko(A.okno(t, sta, sta + 0.45))
+
+    def lot(i, q):
+        """Okładka i w chwili q: (x, y, obrót, sx)."""
+        t0 = ok[i]
+        sx0, sy0 = 520, _y26(500) - 128  # brzeg swetra
+        cx, cy = (688, 752, 672)[i], (330, 246, 176)[i]
+        if q < go + 0.15 * i:
+            e = 1 - (1 - A.okno(q, t0, t0 + 0.62)) ** 2.2
+            wis = A.okno(q, t0 + 0.4, t0 + 0.9)
+            x = sx0 + (cx - sx0) * e + wis * (26 * math.sin(2.3 * q + 2 * i) + 16 * (q - t0 - 0.5))
+            y = sy0 + (cy - sy0) * e - (50, 0, -34)[i] * math.sin(math.pi * e) + wis * 20 * math.sin(3.1 * q + 1.3 * i)
+            return x, y, 200 * e * (1, -1, 1)[i] + 14 * math.sin(3.4 * q + i) * wis - 200 * (1, -1, 1)[i], 1.0 - 0.55 * abs(math.sin(2.7 * q + 1.1 * i)) * wis
+        a = go + 0.15 * i
+        x0, y0, r0, s0 = lot(i, a - 1e-4)
+        v = (q - a) / (zn[i] - a)
+        x = x0 + (1290 + 60 * i - x0) * v ** 1.12
+        ziem = _y26(x) - 52
+        pod = (118 - 30 * i) * abs(math.cos(math.pi * (1.6 + 0.4 * i) * v)) * (1 - 0.35 * v)  # turla się i podskakuje po trawie
+        zej = A.gladko(A.okno(v, 0, 0.26))
+        y = y0 + (ziem - pod - y0) * zej + 230 * A.okno(v, 0.86, 1.0) ** 1.5
+        return x, y, r0 + 760 * v, s0 + (0.86 - s0) * zej
+    for i in range(3):
+        if ok[i] - 0.02 < t < zn[i]:
+            x, y, rot, sx = lot(i, t)
+            v = A.okno(t, go, zn[i])
+            pp = P_LALKI + 0.0066 - (0.0286 + 0.0016 * i) * A.gladko(A.okno(v, 0.55, 0.8)) + 0.0004 * i  # na końcu wpada za grzbiet
+            e = A.okno(t, ok[i], ok[i] + 0.3)
+            klad(st, f"pusta okładka {i + 1}", pusta_w(seed=3061 + i), x, y, pp, w=86 * (0.75 + 0.25 * e), anchor=(0.5, 0.5), rot=rot, sx=max(0.25, sx), cien=(5, 8, 8, 0.35), tint=(0.92, 0.86, 0.86), rzad="lalki" if v < 0.5 else "podloga")
+
+    def przod(s):
+        a = s["punkt"](212, 330)
+        g = max((A.puls(t, q - 0.12, 0.2, 0.06, 0.2) for q in cz["siega"]), default=0)
+        x, y, *_ = lot(0 if t < 2.2 else 1, min(t, go))
+        c = (x - 30, y + 24)
+        q = max(g, 0.75 * bieg)
+        if bieg > 0.05:
+            c = (s["bark_przod"][0] + 130, s["bark_przod"][1] - 26 + 12 * math.sin(t * 13))
+        z = 0.45 * A.puls(t, ok[0] + 0.10, 0.12, 0.35, 0.25)  # łapie się za sweter
+        b = (s["bark_przod"][0] + 34, s["bark_przod"][1] + 92)
+        a = (a[0] + (b[0] - a[0]) * z * 2, a[1] + (b[1] - a[1]) * z * 2)
+        return a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q
+    L = u.lalka("Lucas", "lucas26", X, H, y=gy - podsk, flip=1.0, hop=ch["hop"] * (1 + 0.8 * bieg), lean=ch["lean"] + 11 * bieg - 3 * opad - 5 * A.puls(t, ok[0], 0.1, 0.2, 0.3), przod=blisko(przod), tyl=blisko(lambda s: (s["bark_tyl"][0] - 26 - 44 * bieg, s["bark_tyl"][1] + 104 - 30 * bieg), "tyl"), rece=0.0030,
+                mina=[(0, "neutral"), (ok[0], "zdziwienie"), (go - 0.1, "strach"), (sta - 0.2, "zmeczenie")], wejscie=False, kiwa=-9 * A.okno(t, ok[1], ok[1] + 0.3) * (1 - bieg) + 6 * opad, tint=(0.80, 0.74, 0.76))
+    # taśma: koniec przykleił się do huśtawki i rozwija się za Lucasem
+    dx, dy = L["tyl"]["dlon"]
+    rx, ry = dx - 6, dy + 16
+    n, pts = 22, []
+    for i in range(n + 1):
+        q = i / n
+        zwis = min(120.0, 0.30 * (rx - hx)) * math.sin(math.pi * q) * (1 - 0.55 * bieg)
+        x = hx + 40 + (rx - 30 - hx - 40) * q
+        y = hy + (ry - hy) * q + zwis + (10 * wi) * math.sin(q * 15 - t * 9) * math.sin(math.pi * q)
+        pts.append((x, min(y, _y26(x) + 30)))
+    with u.obiekt("taśma klejąca", "dekoracja", p=L["p"] - 0.0012):
+        st.line(pts, L["p"] - 0.0012, 10, (244, 220, 164), alpha=1.0)
+        st.line([(x, y + 3) for x, y in pts], L["p"] - 0.00115, 2, (190, 156, 104), alpha=0.8)
+    klad(st, "rolka taśmy", _tasma26(), rx, ry, L["p"] - 0.0008, w=54, anchor=(0.5, 0.5), rot=-(X - 330) * 2.4, cien=(4, 6, 6, 0.35))
+    r = np.random.default_rng(80)
+    for i in range(20):  # źdźbła i liście z wiatrem, za lalką, żeby nie zasłaniały twarzy
+        a0, y0, sp = -0.9 + 0.34 * i, r.uniform(210, 640), r.uniform(1.0, 1.5)
+        f = (t - a0) / sp
+        if 0 < f < 1:
+            klad(st, f"liść {i}", _lisc(i % 3), -60 + 1560 * f, y0 + 30 * math.sin(f * 8 + i), P_LALKI - 0.003, w=16, anchor=(0.5, 0.5), rot=600 * f + 40 * i, cien=None, tint=(0.8, 0.66, 0.6))
+    swieci(st, 800, 470, 1500, P_LALKI + 0.012, alpha=0.13, barwa=(1.0, 0.82, 0.48))
+    swiatlo(st, w, t, barwa=(1.06, 0.99, 0.90), dim=1.02)

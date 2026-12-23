@@ -375,3 +375,148 @@ def s_uczciwie(st, w, t, T):
     kurz(st, t, la + 0.03, CEL[0], CEL[1] - 20, P_LALKI + 0.0095, sila=1.5, ile=12, seed=66)
     rampa(st)
     swiatlo(st, w, t, barwa=(1.05, 1.0, 0.90), dim=1.06)
+
+
+# ---------------------------------------------------------------------------------------------------- B: czoło regału, wieczór
+SEG_NR = ("SEVEN", "EIGHT", "NINE")
+KX_B, KY_B = 748, 566  # wózek: środek i wierzch
+
+
+@KL.klocek
+def _regal_b(w=1500, h=760, seed=2241):
+    """Czoło regału: równe grzbiety segregatorów z pustymi etykietami; w środkowym rzędzie szeroka luka po jednym."""
+    r = np.random.default_rng(seed)
+    dr = (92, 70, 78)
+    par = [(KL.R(0, 0, w, h), KL.sh(SLIWKA, 0.70), TLO)]
+    for j, y in enumerate((226, 452, 678)):
+        x = 30
+        while x < w - 60:
+            b = int(r.uniform(44, 74))
+            if j == 0 and 790 < x + b / 2 < 960:  # luka
+                x += b + 4
+                continue
+            k = KL.sh([(122, 92, 104), (150, 118, 84), (98, 104, 118), (134, 82, 80)][int(r.integers(0, 4))], float(r.uniform(0.80, 1.05)))
+            hh = int(r.uniform(150, 184))
+            par += [(KL.R(x, y - hh, x + b, y), k, GL2), (KL.R(x + b * 0.2, y - hh + 26, x + b * 0.8, y - hh + 74), (228, 216, 190), GL), (KL.E(x + b / 2, y - 30, 8, 8), KL.sh(k, 0.5), GL)]
+            x += b + 4
+        par.append((KL.R(0, y, w, y + 20), dr, GL2))
+    for x in (0, w - 26):
+        par.append((KL.R(x, 0, x + 26, h), KL.sh(dr, 1.12), GL2))
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _segr_okl(w=300, h=236, seed=2243):
+    """Gruby segregator zamknięty, leży wierzchem do widza: okładka z trzema numerami, pod nią bok pełen kart."""
+    k = (92, 60, 92)
+    par = [(KL.R(6, h - 62, w - 6, h - 6), (236, 226, 204), GL2)] + [(KL.R(8, h - 58 + 8 * i, w - 8, h - 53 + 8 * i), KL.sh((236, 226, 204), 0.86), GL) for i in range(6)]
+    par += [(KL.R(2, h - 12, w - 2, h - 2), KL.sh(k, 0.8), dict(edge=2)), (KL.P([(16, 4), (w - 16, 4), (w - 3, h - 56), (3, h - 56)]), k, dict(edge=3))]
+    par += [(KL.P([(46, 18), (w - 46, 18), (w - 38, h - 72), (38, h - 72)]), (242, 232, 208), dict(kind="gladki", edge=2))]
+    im = KL.sklej(w, h, par, seed)
+    d = ImageDraw.Draw(im)
+    for i, n in enumerate(SEG_NR):
+        KL.napis(d, (w / 2, 42 + 40 * i), n, 34, (70, 44, 70), waga=900)
+    return im
+
+
+@KL.klocek
+def _segr_spod(w=300, h=190, seed=2245):
+    """Okładka segregatora od środka: szara wyklejka i pusta kieszeń."""
+    k = (92, 60, 92)
+    return KL.sklej(w, h, [(KL.P([(16, 4), (w - 16, 4), (w - 3, h - 10), (3, h - 10)]), k, dict(edge=3)), (KL.P([(30, 14), (w - 30, 14), (w - 20, h - 22), (20, h - 22)]), (176, 164, 168), dict(kind="gladki", edge=2)), (KL.P([(26, h * 0.56), (w - 26, h * 0.56), (w - 20, h - 22), (20, h - 22)]), (158, 146, 152), dict(kind="gladki", edge=2))], seed)
+
+
+@KL.klocek
+def _segr_srodek(w=300, h=236, seed=2247):
+    """Wnętrze: gruba ramka z kart udaje plik, w środku jedna biała kartka, a na niej dwa krótkie akapity."""
+    par = [(KL.R(6, h - 62, w - 6, h - 6), (236, 226, 204), GL2)] + [(KL.R(8, h - 58 + 8 * i, w - 8, h - 53 + 8 * i), KL.sh((236, 226, 204), 0.86), GL) for i in range(6)]
+    par += [(KL.R(2, h - 12, w - 2, h - 2), (74, 48, 74), dict(edge=2)), (KL.P([(16, 4), (w - 16, 4), (w - 3, h - 56), (3, h - 56)]), (252, 248, 236), dict(kind="gladki", edge=3))]
+    im = KL.sklej(w, h, par, seed)
+
+    def rys(d):
+        for x in (22, 19, 15):  # kółka segregatora
+            y = 40 if x == 22 else 92 if x == 19 else 146
+            d.arc([w - x - 20, y - 9, w - x + 14, y + 9], 140, 360, fill=(150, 152, 160, 255), width=5)
+        for y0, ile in ((40, 3), (102, 2)):
+            for j in range(ile):
+                y = y0 + 15 * j
+                d.line([(48 - y * 0.05, y), ((w - 62) if j < ile - 1 else w * 0.58, y)], fill=(70, 60, 76, 255), width=6)
+    return KL.warstwa(im, rys)
+
+
+def cz_d_akapity():
+    lu, re_, co, pa = sl("d_akapity", "Lucasfilm"), sl("d_akapity", "remembers"), sl("d_akapity", "couple"), sl("d_akapity", "paragraphs")
+    return dict(podpis=0.12, kladzie=lu + 0.04, otwiera=[re_ + 0.10, re_ + 0.52], widac=co - 0.02, mol=pa - 0.10)
+
+
+def s_d_akapity(st, w, t, T):
+    """Kathleen Kennedy zdejmuje z półki gruby segregator SEVEN, EIGHT, NINE; w środku są dwa krótkie akapity i ten sam mól, już z walizką."""
+    cz = cz_d_akapity()
+    kl, (o0, o1), co, mo = cz["kladzie"], cz["otwiera"], cz["widac"], cz["mol"]
+    kadr(st, t, T, "PO", na=(640, 420), ruch_="stoi", pf=P_LALKI, seed=75, drift=0.4, mnoznik=1.40 + 0.04 * A.okno(t, 0, co), wejscie=(0, -20, 0.35), wstrzas=[(kl, 4)])
+    najazd(st, t, co - 0.14, (716, 424), P_LALKI, m=1.86, dl=0.32)
+    u = uk(st, t)
+    tlo(st, _glab_p(), x0=-510, y0=-560)
+    klad(st, "regał z segregatorami", _regal_b(), 640, 640, P_REG, w=1500, rodzaj="mebel", rzad="podloga", blur=0, cien=(10, 8, 16, 0.4))
+    klad(st, "posadzka", KL.podloga(2300, 160, "beton", (122, 108, 114)), 640, 800, P_REG + 0.002, w=2300, rodzaj="dekoracja", rzad="podloga", blur=0, cien=None)
+    mig = 1.0 - 0.10 * (math.sin(t * 57) > 0.93)
+    klad(st, "jarzeniówka", KL.lampa("jarzeniowka", (206, 210, 206)), 700, 116, 0.70, w=330, rodzaj="dekoracja", cien=None)
+    swieci(st, 700, 150, 900, 0.701, alpha=0.32 * mig, barwa=(0.94, 0.96, 1.0), sy=0.7)
+    # segregator: z półki (luka w górnym rzędzie) na wózek
+    f = A.gladko(A.okno(t, -0.25, kl - 0.16))
+    s_ = A.okno(t, kl - 0.16, kl) ** 1.8
+    bx = 832 + (KX_B - 832) * f
+    by = 330 + (KY_B - 70 - 330) * f + 70 * s_ + 3 * math.sin(t * 13) * f * (t < kl)
+    SW = 246
+    ot = A.ruch(A.okno(t, o0, o1), 0.0, 0.04)
+    bx -= 58 * A.gladko(A.okno(t, o0 - 0.3, o0 + 0.1))  # robi miejsce na otwartą okładkę
+    c = math.cos(math.pi * ot)
+    P_S = P_LALKI + 0.0060
+    klad(st, "wózek na segregatory", _wozek_p(), KX_B + 26, 730, P_LALKI + 0.0030, w=600, rodzaj="mebel", rzad="lalki", cien=(8, 10, 12, 0.42))
+    L_x, P_y = bx - SW / 2, by
+    klad(st, "segregator", _segr_srodek() if ot > 0 else _segr_okl(), bx, P_y, P_S, w=SW, rot=-3 * (1 - f) + 1.5 * math.sin(t * 9) * (t < kl), cien=(8, 12, 12, 0.45))
+    if ot <= 0 and t > 0.25:
+        for i, n in enumerate(SEG_NR):
+            u.napis("segregator", (0.22, 0.10 + 0.17 * i, 0.78, 0.25 + 0.17 * i), n, oprocz=("Kathleen Kennedy",))
+    HX = bx + SW / 2 - 4
+    if ot > 0:  # okładka obraca się wokół grzbietu z prawej
+        gora = P_y - SW * 236 / 300
+        if c > 0:
+            klad(st, "okładka segregatora", _segr_okl().crop((0, 0, 300, 184)), HX, gora - 26 * math.sin(math.pi * ot), P_S + 0.0010, w=SW, anchor=(1.0, 0.0), sx=max(0.03, c), cien=(8, 12, 12, 0.4))
+        else:
+            klad(st, "okładka segregatora", _segr_spod(), HX - 2, gora - 26 * math.sin(math.pi * ot), P_S + 0.0010, w=SW, anchor=(0.0, 0.0), sx=max(0.03, -c), cien=(8, 12, 12, 0.4))
+    # Kathleen Kennedy za wózkiem
+    X, H = 517, 452
+    gr = P_y - SW * 236 / 300
+
+    def przod(s):
+        a = (bx - 76, P_y - 6) if t < kl else (L_x + 40, gr + 60)
+        if t > kl:
+            q = A.gladko(A.okno(t, kl + 0.05, o0))
+            a = (bx - 76 + (L_x + 8 - bx + 76) * q, P_y - 6 + (gr + 126 - P_y + 6) * q)
+        if t > o0:
+            x = HX - SW * c
+            a = (min(x + 8, L_x + 70), gr + 126 - 50 * math.sin(math.pi * ot))
+            z = A.gladko(A.okno(t, o1, o1 + 0.3))
+            a = (a[0] + (L_x + 16 - a[0]) * z, a[1] + (P_y - 8 - a[1]) * z)
+        return a
+
+    def tyl(s):
+        q = A.gladko(A.okno(t, kl + 0.05, kl + 0.4))
+        a = (L_x + 10, P_y - 60)
+        b = (s["bark_przod"][0] + 14, KY_B - 2)
+        return a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q
+    K = u.lalka("Kathleen Kennedy", "kennedy", X, H, y=STOPY + 12, flip=1.0, rzad="lalki", lean=7 * (1 - f) + 1 * A.gladko(A.okno(t, o0, co)), przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=0.0085, mina=[(0, "neutral"), (kl, "radosc"), (co + 0.05, "zdziwienie")], wejscie=False, kiwa=3 * A.gladko(A.okno(t, o1, co)) - 4 * A.gladko(A.okno(t, mo, mo + 0.3)))
+    # mól: siedzi na kartce, potem odlatuje z walizką
+    if ot > 0.5:
+        mx, my = bx + 44, gr + 126
+        g = A.okno(t, mo, mo + 0.75)
+        sk = (0.35, 0.7, 1.0, 0.7)[int(t * 16) % 4] if t > mo - 0.12 else 0.55 + 0.1 * math.sin(t * 5)
+        klad(st, "mól z walizką", mol(sk, True), mx + 40 * g + 10 * math.sin(g * 11), my - 176 * A.gladko(g) + 6 * math.sin(t * 15) * (g > 0), P_S + 0.0040, w=70, anchor=(0.5, 0.5), rot=8 * math.sin(t * 9) * (g > 0) - 8, cien=(4, 6 + 16 * g, 6, 0.35))
+        if t > co + 0.2:
+            u.w_kadrze("mól z walizką")
+    kurz(st, t, kl, bx, KY_B - 4, P_LALKI + 0.0110, sila=1.0, ile=9, seed=11, trwa=0.55)
+    kurz(st, t, 0.0, 832, 330, P_LALKI + 0.0050, sila=0.8, ile=7, seed=12, trwa=0.5)
+    podpis(st, t, "KATHLEEN KENNEDY", 330, 204, t0=cz["podpis"], trwanie=2.7)
+    swiatlo(st, w, t, barwa=(0.99, 0.97, 1.04), dim=1.08, reflektor=(690, 430, P_LALKI, 760, 0.32))
+
