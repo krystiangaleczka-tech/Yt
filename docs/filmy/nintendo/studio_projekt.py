@@ -6,6 +6,7 @@
   python3 docs/filmy/nintendo/studio_projekt.py zatwierdz d "słowa reżysera"           — zapisuje zatwierdzenie szkicu, wydane przez reżysera
   python3 docs/filmy/nintendo/studio_projekt.py plan                   — wgrywa rozpiskę i księgę świata, układa ujęcia na osi, kontrola ciągłości
   python3 docs/filmy/nintendo/studio_projekt.py plan "słowa reżysera"  — jak wyżej i zapisuje zatwierdzenie etapów planu, wydane przez reżysera
+  python3 docs/filmy/nintendo/studio_projekt.py etap direction "słowa reżysera"        — zapisuje zatwierdzenie jednego etapu, wydane przez reżysera
 
 Studio musi działać (port 8876 albo DOCOS_API_PORT). Sam z siebie skrypt nie zatwierdza szkicu ani etapów planu: robi to reżyser. Uruchomiony drugi raz
 odświeża ten sam projekt (szuka go po tytule), więc można go puścić i w chmurze, i na komputerze reżysera.
@@ -53,6 +54,25 @@ def projekt():
                                       "production_mode": "animation_2d"})["id"]
 
 
+ETAPY = {"master": "Zarys całości", "acts": "Akty", "sequences": "Sekwencje", "outlines": "Zarysy ujęć", "direction": "Plan reżyserski"}
+
+
+def podpisz(flow, etapy=""):
+    """Podpisy planów i (dla podanych etapów) zatwierdzenia, tym samym kodem co Studio."""
+    return json.loads(subprocess.run(["node", "--experimental-strip-types", str(REPO / "output/nvidia/podpisy.mjs"), str(REPO / "apps/studio/src/flowTypes.ts")],
+                                     input=json.dumps(flow), capture_output=True, text=True, check=True, env={**os.environ, "ZATWIERDZ": etapy}).stdout)
+
+
+def zatwierdz_etap(pid, etap, slowa):
+    if etap not in ETAPY or not slowa.strip():
+        raise SystemExit(f'Użycie: studio_projekt.py etap <{"|".join(ETAPY)}> "słowa reżysera"')
+    p = call("GET", f"/projects/{pid}")
+    call("PUT", f"/projects/{pid}/flow", {"expected_revision": p["revision"], "flow": podpisz(p["legacy"]["production_flow"], etap)})
+    call("POST", f"/projects/{pid}/flow/log", {"entry": {"who": "reżyser (z czatu, zapisał Claude)", "kind": "decyzja", "unit": 0, "summary": f"{ETAPY[etap]} zatwierdzony",
+                                                         "details": f"„{slowa.strip()}”", "files": ["docs/filmy/nintendo/ROZPISKA.md"]}})
+    print("zatwierdzony etap:", ETAPY[etap])
+
+
 def fakty_ujecia(klucz):
     """Fakty, które wymieniają to ujęcie (także przez „reka_*”)."""
     spis = [(f"fact_{f[0]}", re.findall(r"[a-z]+_(?:[a-z0-9]+|\*)", f[1])) for f in FAKTY]
@@ -63,10 +83,8 @@ def wgraj_plan(pid, slowa=""):
     """Plan, księga świata i ujęcia na osi. Szkice, dziennik, recenzje i uwagi reżysera przy ujęciach zostają."""
     p = call("GET", f"/projects/{pid}")
     flow = plan.plan(p["legacy"].get("production_flow"))
-    # podpis planów reżyserskich tym samym kodem co Studio; etapy zatwierdza tylko reżyser, więc bez jego słów ZATWIERDZ jest puste
-    podpisany = subprocess.run(["node", "--experimental-strip-types", str(REPO / "output/nvidia/podpisy.mjs"), str(REPO / "apps/studio/src/flowTypes.ts")],
-                               input=json.dumps(flow), capture_output=True, text=True, check=True, env={**os.environ, "ZATWIERDZ": "master,acts,sequences,outlines,direction" if slowa.strip() else ""}).stdout
-    p = call("PUT", f"/projects/{pid}/flow", {"expected_revision": p["revision"], "flow": json.loads(podpisany)})
+    # etapy zatwierdza tylko reżyser, więc bez jego słów lista etapów do zatwierdzenia jest pusta
+    p = call("PUT", f"/projects/{pid}/flow", {"expected_revision": p["revision"], "flow": podpisz(flow, ",".join(ETAPY) if slowa.strip() else "")})
     fps, stare, sceny, start = p["sequence"]["fps_num"] / p["sequence"]["fps_den"], {}, [], 0
     for s in p["scenes"]:
         stare[(s.get("legacy") or {}).get("klucz")] = s
@@ -123,6 +141,8 @@ def main():
         return wgraj_recenzje(pid)
     if len(sys.argv) > 1 and sys.argv[1] == "plan":
         return wgraj_plan(pid, sys.argv[2] if len(sys.argv) > 2 else "")
+    if len(sys.argv) > 1 and sys.argv[1] == "etap":
+        return zatwierdz_etap(pid, *(sys.argv[2:4] + ["", ""])[:2])
     if len(sys.argv) > 1 and sys.argv[1] == "log":
         co, dlaczego, wynik = (sys.argv[2:] + ["", "", ""])[:3]
         r = call("POST", f"/projects/{pid}/flow/log", {"entry": {
