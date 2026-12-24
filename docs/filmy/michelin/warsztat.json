@@ -1,0 +1,54 @@
+{
+  "pipeline": "## Technika\n\nUjęcia rysowane kodem jako teatr papierowy na silniku długich filmów (`uklad.py` + `papier.py`), z własnym zestawem lalek i rekwizytów (`zestaw_mi.py`) i klockami pracowni. Bez arkuszy z innych filmów, bez znaków przewodnika.\n\n- Każde miejsce to plik `output/michelin/miejsca/<miejsce>.py`: `scena(st, t, odsłona)` i ujęcia `s_<klucz>`.\n- Ujęcia widać na żywo w Studio (`output/michelin/na_zywo.py`); klipów mp4 do Studio się nie rysuje.\n- Render końcowy uruchamia reżyser (`output/michelin/pc/`).",
+  "method": "## Kolejność pracy\n\n1. Karta filmu i szkice (`szkice/`), wybrany szkic A.\n2. Plan miejsc i pierwsze 3 minuty (`plan.py` → `PLAN_MIEJSC.md`).\n3. Rozpiska (`ujecia/dane.py`, `buduj.py` → `ROZPISKA.md`), księga świata (`ujecia/ksiega.py`), kontrola księgi i retencji: zero błędów.\n4. Rysunek miejsce po miejscu, arkusz klatek, kontrole układu, ruchu i ciągłości, commit na miejsce.\n5. Lektor, dźwięk, Studio, zestaw publikacji.",
+  "files": [
+    {
+      "path": "docs/filmy/michelin/KARTA.md",
+      "role": "karta filmu: etapy, fakty i źródła, opakowanie, wdrożenie decyzji reżysera"
+    },
+    {
+      "path": "docs/filmy/michelin/szkice/a/SCENARIUSZ.md",
+      "role": "zatwierdzony scenariusz (szkic A)"
+    },
+    {
+      "path": "docs/filmy/michelin/PLAN_MIEJSC.md",
+      "role": "plan miejsc: odsłony, barwy, rekwizyty, które wracają"
+    },
+    {
+      "path": "docs/filmy/michelin/ujecia/dane.py",
+      "role": "jedyne źródło rozpiski: ujęcia, kwestie EN, czasy, ciągłość"
+    },
+    {
+      "path": "docs/filmy/michelin/ujecia/ksiega.py",
+      "role": "Story Bible, księga świata i warsztat"
+    },
+    {
+      "path": "docs/filmy/michelin/ROZPISKA.md",
+      "role": "czytelna rozpiska ujęć"
+    },
+    {
+      "path": "output/michelin/zestaw_mi.py",
+      "role": "lalki i rekwizyty filmu"
+    },
+    {
+      "path": "output/michelin/miejsca/",
+      "role": "jedno miejsce = jeden plik; dekoracja i ujęcia"
+    },
+    {
+      "path": "output/michelin/render.py",
+      "role": "klatki, arkusze i klipy ujęć"
+    },
+    {
+      "path": "output/michelin/kontrola_ukladu.py",
+      "role": "kontrola układu, dłoni i napisów w każdej klatce"
+    },
+    {
+      "path": "output/michelin/kontrola_ciaglosci.py",
+      "role": "kontrola ciągłości na cięciach i w ujęciach"
+    },
+    {
+      "path": "output/michelin/kontrola_ruchu.py",
+      "role": "kontrola pierwszego ruchu w ujęciu"
+    }
+  ]
+}

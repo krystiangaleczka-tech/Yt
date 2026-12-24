@@ -10,9 +10,9 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 2. Szkice ujęć — decyzja reżysera (22.12.2026): „bierzemy Szkic A i robimy z niego wersję finalną pod próg mid-rolli na YouTube
   (~8:15 z pauzami/SFX)”, potwierdzone po poprawkach: „obowiązuje struktura 8:15 (zostajemy przy Szkicu A)”, i ostatecznie: „Zatwierdzam Szkic A
   jako ostateczny z jedną drobną podmianą w ujęciu 63”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
-- [ ] 3–4. Pierwsze 3 minuty i plan scenografii: gotowe 22.12.2026, **czekają na zatwierdzenie planu miejsc przez reżysera**.
+- [x] 3–4. Pierwsze 3 minuty i plan scenografii (z odejściami od opisów szkicu) — decyzja reżysera (24.12.2026): „Rób ten film”.
   [Pierwsze 3 minuty](PIERWSZE_3_MINUTY.md) · [plan miejsc](PLAN_MIEJSC.md)
-- [ ] 5. Rozpiska, księga, ciągłość, rysunek po aktach
+- [ ] 5. Rozpiska, księga i ciągłość: gotowe 24.12.2026 ([rozpiska](ROZPISKA.md), retencja i ciągłość bez błędów). Rysunek po aktach: w toku
 - [ ] 6. Lektor i dźwięk
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
