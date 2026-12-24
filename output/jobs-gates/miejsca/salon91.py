@@ -57,7 +57,7 @@ def s_sal_kanapa(st, w, t, T):
     obr = t >= t_c + 0.5
     X = {"jobs": 580 - 118 * od, "gates": 700 + 118 * od}
     for nz, key, s_ in (("jobs", "jobs90", 1), ("gates", "gates95", -1)):
-        trzyma = t_b - 0.35 < t < t_c
+        trzyma = t_b - 0.2 < t < t_c
         x = X[nz] + (62 * s_ * A.gladko(A.okno(t, t_b - 0.5, t_b)) if t < t_c else 62 * s_ * (1 - A.gladko(A.okno(t, t_c, t_c + 0.35))))
         kon = (640 - s_ * 46 + cg, 566)
         prz = (lambda s, kon=kon: kon) if trzyma else (lambda s: s["punkt"](206, 330) if obr else s["punkt"](200, 392))
@@ -66,7 +66,7 @@ def s_sal_kanapa(st, w, t, T):
         K.lalka(st, t, f"{nz} na kanapie", key, x, y=W.y_siedzi(key, 312, 618), siedzi=True, nogi=704, flip=fl, przod=prz, tyl=ty, mina=[(0, "neutral"), (t_b, "zlosc"), (t_c + 0.05, "zdziwienie"), (t_c + 0.5, "zlosc")], mowi=(t_b, t_c), hop=3 if t < 0.9 else 0,
                 lean=(-7 * (0.5 + 0.5 * math.sin(t * 7 + (0 if s_ > 0 else math.pi)))) * s_ * 0 + (-6 if trzyma else 0))
     if not pek:
-        W.rzecz(st, t, "poduszka", poduszka(150 if t > t_b - 0.3 else 120), 640 + cg, 594 if t > t_b - 0.3 else 614, 66, W.P_LALKI + 0.012, rot=cg * 0.5, sx=1.0 + 0.12 * abs(math.sin(t * 7)) * (t > t_b))
+        W.rzecz(st, t, "poduszka", poduszka(150 if t > t_b - 0.2 else 120), 640 + cg, 594 if t > t_b - 0.2 else 614, 66, W.P_LALKI + 0.012, rot=cg * 0.5, sx=1.0 + 0.12 * abs(math.sin(t * 7)) * (t > t_b))
     else:
         for s_ in (-1, 1):
             st.put(KL.spr("pół poduszki", poduszka(80, seed=2404)), 640 + s_ * (40 + 60 * min(1, (t - t_c) * 4)), min(650, 570 + 90 * (t - t_c)), W.P_LALKI + 0.013, h=56, anchor=(0.5, 0.5), rot=s_ * 30 * min(1, (t - t_c) * 4), shadow=(2, 4, 4, 0.35))

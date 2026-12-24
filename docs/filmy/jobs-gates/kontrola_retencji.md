@@ -1,4 +1,4 @@
-# Kontrola retencji (6:50.6)
+# Kontrola retencji (6:51.1)
 
 Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 
@@ -75,14 +75,14 @@ Błędów: **0**, uwag: **0**. Zasady: Podręcznik → Retencja (rozdział 16).
 | 5:32.1 | `pie_woda` | DLATEGO | ● | ▶ How will Gates answer the insult? | 0.5 s | So Jobs told a conference that giving Windows users his software was like handing ice water to someone in hell. |
 | 5:39.6 | `pie_rep` | ALE | ● |  | 0.5 s | But Gates was due on that same stage. I guess, he said, I'm the representative from hell. |
 | 5:45.5 | `pie_butelka` | ALE |  | ■ How will Gates answer the insult? | 0.4 s | And Jobs just handed him a cold bottle of water. |
-| 5:49.2 | `d5_dwoje` | DLATEGO | ● |  | 0.7 s | So for only the second time ever, they sat down for an interview together, and nobody threw anything. |
-| 5:55.6 | `d5_piosenka` | DLATEGO |  | ▶ How much road is left? | 0.5 s | Asked about their friendship, Jobs quoted an old Beatles song, about two people with more road behind them than ahead. |
-| 6:03.7 | `k_furtka` | DLATEGO | ● | ■ How much road is left? | 1.5 s | Four years later Jobs was dying, and Gates came to see him. |
-| 6:08.5 | `k_drzwi` | ALE |  |  | 0.5 s | But this time there was no lobby. He came through the back gate, and the kitchen door was open. |
-| 6:14.6 | `k_trzy` | DLATEGO |  |  | 0.7 s | So they finally just talked, for more than three hours. |
-| 6:18.6 | `k_gates` | ALE | ● |  | 0.5 s | And Gates admitted it: building the whole machine yourself, Steve's way, really could work. |
-| 6:24.1 | `k_jobs` | ALE | ● | ■ Which of the two was right? | 0.4 s | But Jobs gave it right back: your model, he said, worked too. |
-| 6:28.3 | `k_odp` | DLATEGO | ● | ■ Why was it so hard for these two to simply talk?<br>■ If nobody stole anything, why keep fighting?<br>◆ dowód idei | 0.7 s | That's why it was so hard. Each was the only man alive who could prove the other wrong. |
-| 6:34.7 | `k_ale` | ALE |  |  | 1.1 s | Of course, each of them later quietly added a 'but'. |
-| 6:38.2 | `k_list` | DLATEGO |  |  | 0.7 s | So Gates put the rest in a letter: Jobs should be proud of his work, and of his kids. |
-| 6:43.6 | `k_koniec` | DLATEGO | ● | ■ What was in the letter by his bed? | 0.3 s | Jobs kept it beside his bed. And for once, there's no record that he argued. |
+| 5:49.7 | `d5_dwoje` | DLATEGO | ● |  | 1.2 s | So for only the second time ever, they sat down for an interview together, and nobody threw anything. |
+| 5:56.1 | `d5_piosenka` | DLATEGO |  | ▶ How much road is left? | 0.5 s | Asked about their friendship, Jobs quoted an old Beatles song, about two people with more road behind them than ahead. |
+| 6:04.2 | `k_furtka` | DLATEGO | ● | ■ How much road is left? | 1.5 s | Four years later Jobs was dying, and Gates came to see him. |
+| 6:09.0 | `k_drzwi` | ALE |  |  | 0.5 s | But this time there was no lobby. He came through the back gate, and the kitchen door was open. |
+| 6:15.1 | `k_trzy` | DLATEGO |  |  | 0.7 s | So they finally just talked, for more than three hours. |
+| 6:19.1 | `k_gates` | ALE | ● |  | 0.5 s | And Gates admitted it: building the whole machine yourself, Steve's way, really could work. |
+| 6:24.6 | `k_jobs` | ALE | ● | ■ Which of the two was right? | 0.4 s | But Jobs gave it right back: your model, he said, worked too. |
+| 6:28.8 | `k_odp` | DLATEGO | ● | ■ Why was it so hard for these two to simply talk?<br>■ If nobody stole anything, why keep fighting?<br>◆ dowód idei | 0.7 s | That's why it was so hard. Each was the only man alive who could prove the other wrong. |
+| 6:35.2 | `k_ale` | ALE |  |  | 1.1 s | Of course, each of them later quietly added a 'but'. |
+| 6:38.7 | `k_list` | DLATEGO |  |  | 0.7 s | So Gates put the rest in a letter: Jobs should be proud of his work, and of his kids. |
+| 6:44.1 | `k_koniec` | DLATEGO | ● | ■ What was in the letter by his bed? | 0.3 s | Jobs kept it beside his bed. And for once, there's no record that he argued. |

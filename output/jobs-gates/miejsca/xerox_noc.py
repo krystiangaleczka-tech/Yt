@@ -60,7 +60,7 @@ def s_sas_telewizor(st, w, t, T):
     wsk = A.okno(t, t_sk, t_sk + 0.4)
     if wsk < 1:
         x = 300 + 130 * A.okno(t, -0.3, t_sk) + 190 * wsk
-        g = K.lalka(st, t, "gates81_maska", "gates81_maska", x, flip=1, rzad="lalki" if wsk < 0.6 else "korytarz", y=W.STOPY - 92 * math.sin(math.pi * wsk * 0.62) - 26 * wsk, hop=8, lean=9 + 6 * wsk, przod=70 + 30 * wsk, tyl=40,
+        g = K.lalka(st, t, "gates81_maska", "gates81_maska", x, flip=1, rzad="lalki" if wsk < 0.6 else "korytarz", y=W.STOPY - 78 * math.sin(math.pi * wsk * 0.62) - 12 * wsk if wsk < 0.6 else W.STOPY - 12 - 14 * (1 - wsk) / 0.4, hop=8 if wsk < 0.6 else 0, lean=9 + 6 * wsk, przod=70 + 30 * wsk, tyl=40,
                     mina="neutral", h=300)
         W.w_dloni(st, t, "łom", lom(), g, (0.12, 0.5), 18, rot=-30)
     else:

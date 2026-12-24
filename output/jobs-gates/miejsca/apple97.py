@@ -17,7 +17,7 @@ def scena(st, w, t, biurko=True, lampa=True):
     W.okno(st, OKNO, KL.okno(220, 240, (226, 220, 206), szpr=(2, 2), seed=2901), KL.widok(380, 340, "parking", "zmierzch", seed=2903))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (170, 176, 150), wzor="gladka", cokol=(574, (92, 96, 78)), gzyms=(-20, (206, 206, 186)), otwory=[("okno", OKNO)], opaska=(226, 220, 206), x0=W.SC_X0, y0=W.SC_Y0, seed=2905))
     W.deko(st, "pusty regał", pusty_regal(), 190, 228, h=360, napisy=False)
-    W.deko(st, "tablica z planem", KL.tablica(300, 190, rodzaj="biala", notatki=[("70 PRODUCTS", 0.5, 0.24, 26, (90, 90, 100)), ("4", 0.5, 0.64, 74, (176, 44, 40))], seed=2909), 760, 126, h=190)
+    W.deko(st, "tablica z planem", KL.tablica(300, 190, rodzaj="biala", notatki=[("70 PRODUCTS", 0.5, 0.24, 26, (90, 90, 100)), ("4", 0.5, 0.64, 74, (176, 44, 40))], seed=2909), 760, 206, h=190)
     W.podloga(st, KL.podloga(2400, 170, "wykladzina", (120, 116, 96), seed=2911))
     if biurko:
         W.mebel(st, t, "biurko", "a97_biurko", KL.biurko(420, 220, (140, 96, 64), seed=2913), XB, 148, rzad="przod")

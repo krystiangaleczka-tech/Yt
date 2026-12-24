@@ -24,12 +24,25 @@ def _sciana():
                      cokol=(572, (84, 52, 36)), otwory=[("okno", OKNO), ("drzwi", DRZWI)], opaska=(246, 236, 212), x0=W.SC_X0, y0=W.SC_Y0, seed=601)
 
 
+@KL.klocek
+def szkic_maca(seed=611):
+    """Tablica z rysunkiem Maca i strzałką (bez napisu: dymki i zbliżenia zasłaniałyby słowa — Wytyczne 1.36)."""
+    def rys(d):
+        d.rounded_rectangle([34, 24, 84, 92], 6, outline=(50, 60, 90, 255), width=4)
+        d.rectangle([42, 33, 76, 62], outline=(50, 60, 90, 255), width=3)
+        d.line([(58, 78), (76, 78)], fill=(50, 60, 90, 255), width=3)
+        d.line([(30, 100), (88, 100)], fill=(50, 60, 90, 255), width=4)
+        d.line([(102, 90), (122, 66), (134, 74), (158, 38)], fill=(176, 44, 40, 255), width=5, joint="curve")
+        d.polygon([(148, 38), (164, 28), (164, 48)], fill=(176, 44, 40, 255))
+    return KL.warstwa(KL.tablica(190, 130, rodzaj="biala", notatki=[], seed=seed), rys)
+
+
 def scena(st, w, t, drzwi=0.0, stol=True, cieplo=0.0):
     W.okno(st, OKNO, KL.okno(252, 242, (246, 236, 212), szpr=(2, 2), seed=603), KL.widok(460, 330, "palmy", "dzien", seed=605))
     W.drzwi(st, DRZWI, KL.drzwi(156, 330, CZER, styl="szyba", seed=607), KL.sciana(300, 380, (206, 180, 140), wzor="gladka", boazeria=(230, ORZ, "gladka"), seed=609), drzwi)
     W.sciana(st, _sciana())
     W.deko(st, "piracka flaga", R.flaga_piracka(), 640, 96, h=176, rot=1.2 * math.sin(t * 1.3), napisy=False)
-    W.deko(st, "tablica", KL.tablica(190, 130, rodzaj="biala", notatki=[("SHIP IT", 0.5, 0.3, 26, (176, 44, 40)), ("JAN 1984", 0.5, 0.68, 22, (50, 60, 90))], seed=611), 930, 170, h=130)
+    W.deko(st, "tablica", szkic_maca(), 930, 170, h=130, napisy=False)
     W.deko(st, "zegar", KL.zegar_tarcza(76, obudowa=ORZ, seed=613), 430, 150, h=76)
     W.podloga(st, KL.podloga(2400, 170, "deski", (164, 116, 76), seed=615))
     for i, x in enumerate((470, 830)):
@@ -80,7 +93,7 @@ def s_hak_zdanie(st, w, t, T):
     t_sh, t_c, t_q = sl("hak_zdanie", "shout"), sl("hak_zdanie", "calm"), sl("hak_zdanie", "quote")
     A.kadr(st, t, T, "PS", na=(640, 410), do=(796, 388), typ_do="Z", ruch_="przejazd", od=0.0, przez=2.6, seed=13)
     scena(st, w, t)
-    widzowie(st, t, kul=-1.0)
+    widzowie(st, t, kul=-1.0, kogo=LUDZIE[2:])
     zast = t >= t_q
     K.lalka(st, t, "jobs83", "jobs83", X_JOBS, flip=1, przod=88 - 40 * A.gladko(A.okno(t, 0.2, 1.4)), tyl=48, lean=7 - 5 * A.gladko(A.okno(t, 0.2, 1.4)),
             mina="zdziwienie" if zast else "zlosc", mowi=None if zast else (0, t_sh + 0.4), zywa=not zast)
@@ -207,10 +220,10 @@ def s_sas_zdanie(st, w, t, T):
     t_c, t_n, t_x = sl("sas_zdanie", "calm"), sl("sas_zdanie", "neighbor"), sl("sas_zdanie", "Xerox")
     A.kadr(st, t, T, "PS", na=(620, 420), do=(786, 384), typ_do="Z", ruch_="przejazd", od=t_c, przez=t_n - t_c, seed=19)
     scena(st, w, t)
-    widzowie(st, t, patrz=640)
+    widzowie(st, t, patrz=640, kogo=LUDZIE[1:])
     K.lalka(st, t, "jobs83", "jobs83", 452, flip=1, przod=lambda szk: szk["punkt"](200, 330), tyl=lambda szk: szk["punkt"](96, 330), lean=5,
             mina=[(0, "zlosc"), (t_n + 0.3, "neutral"), (t_x, "zdziwienie")], kiwa=2 * math.sin(t * 5))
-    K.lalka(st, t, "gates81", "gates81", 756, flip=-1, przod=A.siega((690, 566), t, t_c - 0.15, t_c + 0.3), tyl=8, lean=2 * math.sin(t * 2.4),
+    K.lalka(st, t, "gates81", "gates81", 756, flip=-1, przod=A.siega((693, 565), t, t_c - 0.15, t_c + 0.3), tyl=8, lean=2 * math.sin(t * 2.4),
             mina=[(0, "neutral"), (t_x + 0.2, "radosc")], mowi=(t_c + 0.2, T - 0.3))
     a = R.kubek_stoi(st, t, "kubek lewy", 560, 556, W.P_PRZOD + 0.003, rot=84)
     b = R.kubek_stoi(st, t, "kubek prawy", 668 + 60, 556, W.P_PRZOD + 0.003, rot=-84)

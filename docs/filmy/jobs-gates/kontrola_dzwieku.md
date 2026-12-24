@@ -69,17 +69,17 @@ Zdarzeń: 649, użytych nagrań: 249 (źródła i licencje: `output/jobs-gates/d
 | rek_pc | 5:24.2 | -37 | -6 | krzeslo 0.6, gluchy 0.8, westchniecie 2.3, kichniecie 5.3, zoladz 5.7, monety 6.0, stos_papieru 6.6, pudla_spadaja 6.7, szklo 7.2 |
 | pie_woda | 5:32.1 | -35 | -9 | smiech 0.6, reflektor 4.1, ogien 4.2, lod 5.2, skrzyp 6.3, westchnienie 6.4 |
 | pie_rep | 5:39.6 | -38 | -13 | krok_drewno 0.0, reflektor 0.3, bip 0.4, krok_drewno 0.4, krok_drewno 0.8, krok_drewno 1.2, dzyn 3.8, ogien 3.9, bieg 4.0, gluchy 4.5 |
-| pie_butelka | 5:45.5 | -27 | -2 | westchnienie 0.0, lod 0.3, butelka 1.3, gluchy 2.2, lod 2.2, chichot 2.8, chichot 3.0 |
-| d5_dwoje | 5:49.2 | -37 | -13 | krok_drewno 0.0, oklaski 0.1, krok_drewno 0.2, krok_drewno 0.4, szum_linki 0.6, krok_drewno 0.6, krok_drewno 0.8, krok_drewno 1.0, puk 1.1, krok_drewno 1.2, krok_drewno 1.4, skrzyp 2.0, skrzyp 2.2, papier 4.6, trzepot 4.9, smiech 5.1 |
-| d5_piosenka | 5:55.6 | -40 | -13 | skrzyp 0.2, skrzyp 1.4, reflektor 2.8, papier 5.2, swist_wolny 5.8, westchniecie 6.8 |
-| k_furtka | 6:03.7 | -39 | -13 | krok_trawa 0.0, krok_trawa 0.5, krok_trawa 1.0, krok_trawa 1.4, trzepot 1.8, krok_trawa 1.9, krok_trawa 2.4, oddech 3.2 |
-| k_drzwi | 6:08.5 | -38 | -11 | furtka 0.1, krok_trawa 0.7, krok_trawa 1.2, krok_trawa 1.7, krok_trawa 2.1, krok_trawa 2.6, furtka 2.9, krok_trawa 3.1, krok_trawa 3.6, puk 3.6, krok_trawa 4.1, drzwi_otw 4.4 |
-| k_trzy | 6:14.6 | -40 | -13 | kubek 0.1, chichot 1.1, kubek 2.7 |
-| k_gates | 6:18.6 | -41 | -12 | kubek 0.1, karton 1.6, puk 2.8, oddech 4.3 |
-| k_jobs | 6:24.1 | -36 | -9 | szuflada 0.1, zoladz 1.6, dyskietka 2.6, dzyn 2.9, buczenie 3.0 |
-| k_odp | 6:28.3 | -41 | -9 | sznur 0.7, swist_wolny 2.3, pstryk 4.5, pstryk 4.8 |
-| k_ale | 6:34.7 | -33 | -4 | tasma_mag 0.1, tasma_mag 0.2, skrzyp 1.1, szum_linki 1.6, swist 2.0, puk 2.4, dzwonek 2.4 |
-| k_list | 6:38.2 | -37 | -12 | pioro 0.1, zoladz 2.6, kartka 3.8, koperta 4.2, gluchy 4.8 |
-| k_koniec | 6:43.6 | -42 | -19 | swist_wolny 0.6, papier 1.2, westchniecie 4.3 |
+| pie_butelka | 5:45.5 | -28 | -2 | westchnienie 0.0, lod 0.3, butelka 1.3, gluchy 2.2, lod 2.2, chichot 2.8, chichot 3.0 |
+| d5_dwoje | 5:49.7 | -37 | -13 | krok_drewno 0.0, oklaski 0.1, krok_drewno 0.2, krok_drewno 0.4, szum_linki 0.6, krok_drewno 0.6, krok_drewno 0.8, krok_drewno 1.0, puk 1.1, krok_drewno 1.2, krok_drewno 1.4, skrzyp 2.0, skrzyp 2.2, papier 4.6, trzepot 4.9, smiech 5.1 |
+| d5_piosenka | 5:56.1 | -40 | -12 | skrzyp 0.2, skrzyp 1.4, reflektor 2.8, papier 5.2, swist_wolny 5.8, westchniecie 6.8 |
+| k_furtka | 6:04.2 | -39 | -13 | krok_trawa 0.0, krok_trawa 0.5, krok_trawa 1.0, krok_trawa 1.4, trzepot 1.8, krok_trawa 1.9, krok_trawa 2.4, oddech 3.2 |
+| k_drzwi | 6:09.0 | -38 | -11 | furtka 0.1, krok_trawa 0.7, krok_trawa 1.2, krok_trawa 1.7, krok_trawa 2.1, krok_trawa 2.6, furtka 2.9, krok_trawa 3.1, krok_trawa 3.6, puk 3.6, krok_trawa 4.1, drzwi_otw 4.4 |
+| k_trzy | 6:15.1 | -40 | -13 | kubek 0.1, chichot 1.1, kubek 2.7 |
+| k_gates | 6:19.1 | -41 | -12 | kubek 0.1, karton 1.6, puk 2.8, oddech 4.3 |
+| k_jobs | 6:24.6 | -36 | -9 | szuflada 0.1, zoladz 1.6, dyskietka 2.6, dzyn 2.9, buczenie 3.0 |
+| k_odp | 6:28.8 | -41 | -9 | sznur 0.7, swist_wolny 2.3, pstryk 4.5, pstryk 4.8 |
+| k_ale | 6:35.2 | -33 | -4 | tasma_mag 0.1, tasma_mag 0.2, skrzyp 1.1, szum_linki 1.6, swist 2.0, puk 2.4, dzwonek 2.4 |
+| k_list | 6:38.7 | -37 | -12 | pioro 0.1, zoladz 2.6, kartka 3.8, koperta 4.2, gluchy 4.8 |
+| k_koniec | 6:44.1 | -42 | -22 | swist_wolny 0.6, papier 1.2, westchniecie 4.3 |
 
 Ujęcia prawie nieme: brak.

@@ -10,7 +10,7 @@ from wspolne import A, K, KL, sl
 
 MIEJSCE = "biurko_gatesa11"
 OKNO = (140, 120, 380, 380)
-BLAT, XG = 566, 560
+BLAT, XG = 566, 532
 
 
 @KL.klocek
@@ -46,6 +46,7 @@ def list_papier(wiersze, zlozony=False, seed=3603):
 def s_k_list(st, w, t, T):
     """Z, poważnie: pióro idzie po papierze; na „proud” Gates przerywa i patrzy na zdjęcie dwóch chłopaków z 1983; na „kids” składa
     kartkę, wkłada do koperty i dociska dłonią."""
+    import uklad as U
     import zarzad85 as Z
     t_p, t_k = sl("k_list", "proud"), sl("k_list", "kids")
     A.kadr(st, t, T, "PB", na=(640, 430), do=(630, 452), typ_do="Z", ruch_="dojazd", seed=181, wejscie=(-100, 0, 1.1))
@@ -61,34 +62,43 @@ def s_k_list(st, w, t, T):
     for x, y, ww, a in ((870, 480, 560, 0.42), (800, 520, 240, 0.4 * lz)):
         st.put(W.J.glow(), x, y, W.P_PRZOD + 0.012, w=ww, anchor=(0.5, 0.5), mode="add", alpha=a, shadow=None, tint=(1.0, 0.86, 0.58))
     # pisanie: cztery sekundy, siedem linijek; ręka idzie za końcem pisma
-    XL, YL = 640, BLAT + 26
-    wier = 2.0 + 3.0 * min(1.0, t / max(0.1, t_p - 0.1))
+    XL, YL = 628, BLAT + 26
+    wier = 2.0 + 2.98 * min(1.0, t / max(0.1, t_p - 0.1))
     pisze = t < t_p - 0.05
     i, c = int(wier), wier % 1
-    sk = 170 / 240
-    px, py = XL + (40 - 2.2 * i + (160 + 4.2 * i) * c - 120) * sk, YL + (20 + 12.5 * i - 126) * sk
+    sk, HL = 170 / 240, 76
+    px, py = XL + (40 - 2.2 * i + (160 + 4.2 * i) * c - 120) * sk, YL + (20 + 12.5 * i - 126) * HL / 130
     zl = A.okno(t, t_k - 0.35, t_k - 0.05)  # składanie
     wk = A.gladko(A.okno(t, t_k + 0.0, t_k + 0.4))  # do koperty
     doc = A.puls(t, t_k + 0.5, 0.15, 2.0, 0.3)
     if zl < 1:
-        st.put(KL.spr(f"list {round(wier * 2) / 2 if pisze else 5}", list_papier(round(wier * 6) / 6 if pisze else 5.0)), XL, YL, W.P_PRZOD + 0.005, w=170, h=92 * (1 - 0.5 * zl), anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35))
+        st.put(KL.spr(f"list {round(wier * 2) / 2 if pisze else 5}", list_papier(round(wier * 6) / 6 if pisze else 5.0)), XL, YL, W.P_PRZOD + 0.005, w=170, h=HL * (1 - 0.5 * zl), anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35))
     elif wk < 1:
-        st.put(KL.spr("list złożony", list_papier(0, True)), XL + 10 * wk, YL - 30 * math.sin(math.pi * wk) + 4 * wk, W.P_PRZOD + 0.005, w=150, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35))
+        st.put(KL.spr("list złożony", list_papier(0, True)), XL + 38 * wk, YL - 30 * math.sin(math.pi * wk) + 4 * wk, W.P_PRZOD + 0.005, w=150, anchor=(0.5, 1.0), shadow=(2, 3, 3, 0.35))
     kop = A.gladko(A.okno(t, t_k - 0.3, t_k + 0.05))
+    XK = XL + 38  # koperta bardziej w prawo: ręka leży z lewej, imię zostaje odsłonięte
     if kop > 0:
-        st.put(KL.spr("koperta", R.koperta(napis="STEVE")), XL + 10, YL + 6 - 3 * doc, W.P_PRZOD + 0.0056, w=176, h=92 - 6 * doc, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.4), alpha=kop)
+        st.put(KL.spr("koperta", R.koperta(napis="STEVE")), XK, YL + 6 - 3 * doc, W.P_PRZOD + 0.0056, w=176, h=78 - 5 * doc, anchor=(0.5, 1.0), shadow=(2, 3, 4, 0.4), alpha=kop)
     if pisze:
-        prz = lambda s: (px + 6, py - 26)  # noqa: E731
+        prz = lambda s: (min(px + 10, XL + 52), py - 20)  # noqa: E731
     elif t < t_k - 0.4:
-        prz = lambda s: (XL + 34, YL - 52)  # noqa: E731
+        prz = lambda s: (XL + 26, YL - 46)  # noqa: E731
     elif t < t_k + 0.45:
-        prz = lambda s: (XL + 26 - 30 * zl, YL - 56 - 20 * math.sin(math.pi * wk))  # noqa: E731
+        prz = lambda s: (XL + 26 - 30 * zl, YL - 50 - 20 * math.sin(math.pi * wk))  # noqa: E731
     else:
-        prz = lambda s: (XL + 8, YL - 62 + 18 * doc)  # noqa: E731
-    K.lalka(st, t, "gates07", "gates07", XG, y=W.y_siedzi("gates07", 312, 622), siedzi=True, nogi=706, flip=1, przod=prz, tyl=lambda s: (XL - 62, YL - 40), mina="neutral", lean=8 - 4 * lz, kiwa=14 - 15 * A.okno(t, t_p - 0.05, t_p + 0.35) + 11 * A.gladko(A.okno(t, t_k - 0.5, t_k - 0.1)))
-    if doc > 0:  # dłoń dociska kopertę z wierzchu
-        st.put(KL.spr("ręka na kopercie", KL.sklej(114, 74, [(KL.P([(0, 6), (18, 0), (84, 36), (76, 62), (0, 40)]), (74, 104, 106), dict(edge=2)), (KL.P([(76, 62), (84, 36), (92, 40), (84, 66)]), (240, 240, 234), dict(edge=1)),
-               (KL.P([(84, 65), (92, 41), (106, 45), (112, 57), (101, 69)]), (240, 204, 168), dict(edge=1))], 3621)), XL - 88, YL - 100 + 10 * doc, W.P_PRZOD + 0.006, w=114, anchor=(0.0, 0.0), rot=-10 + 10 * doc, shadow=(2, 4, 4, 0.35), alpha=min(1.0, doc * 3))
+        prz = lambda s: (XL - 14, YL - 46 + 12 * doc)  # noqa: E731
+    def blisko(cel):  # cel nie bliżej barku, niż pozwala zgięty łokieć
+        def f(szk):
+            (bx, by), (x, y) = szk["bark_przod"], cel(szk)
+            d, m = math.hypot(x - bx, y - by), abs(szk["L"][0] - szk["L"][1]) + 1.0
+            return (x, y) if d >= m else (bx + (x - bx) * m / max(d, 1), by + (y - by) * m / max(d, 1))
+        return f
+    g = K.lalka(st, t, "gates07", "gates07", XG, y=W.y_siedzi("gates07", 312, 622), siedzi=True, nogi=706, flip=1, przod=blisko(prz), tyl=lambda s: (XL - 50, YL - 40), mina="neutral", lean=8 - 4 * lz, kiwa=14 - 15 * A.okno(t, t_p - 0.05, t_p + 0.35) + 11 * A.gladko(A.okno(t, t_k - 0.5, t_k - 0.1)))
+    # przednia ręka leży na kartce i kopercie, więc drugi raz, nad nimi (lalka stoi za biurkiem)
+    gora, dol = U.ramie("gates07")
+    f = U.J.figura("gates07")
+    for ark, (x, y), r, v, dz in ((gora, g["przod"]["bark"], g["przod"]["r1"], f.zawias[1], 0.0), (dol, g["przod"]["lokiec"], g["przod"]["r2"], U.LOKIEC_V, 0.0002)):
+        st.put(ark, x, y, W.P_PRZOD + 0.0062 + dz, h=f.ah * g["sc"], anchor=(f.zawias[0] / f.aw, v / f.ah), rot=r, sx=g["flip"], shadow=(2, 4, 4, 0.35))
     if t < t_k - 0.4:
         a, b = (px, py) if pisze else (XL + 30, YL - 26)
         st.put(KL.spr("pióro", Z.pioro()), a, b + 2, W.P_PRZOD + 0.0075, h=56, anchor=(0.5, 0.98), rot=24 + (5 * math.sin(t * 22) if pisze else 0), shadow=(2, 3, 3, 0.35))

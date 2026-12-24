@@ -1,7 +1,7 @@
 # Karta filmu: Why Steve Jobs and Bill Gates Couldn't Talk
 
-Paper Theatre · lektor EN · 16:9 · 75 ujęć, ok. 7:30 · gałąź `claude/brave-hawking-gf0i8o` · Studio: projekt o tym samym tytule (zakłada
-go `python3 docs/filmy/jobs-gates/studio_projekt.py`, w chmurze i na komputerze reżysera) · silnik: teatr papierowy z podglądem na żywo
+Paper Theatre · lektor EN · 16:9 · 75 ujęć, 6:51 · gałąź `claude/brave-hawking-gf0i8o` · Studio: projekt o tym samym tytule (zakłada
+go i wypełnia `python3 -I output/jobs-gates/studio_film.py wszystko`, w chmurze i na komputerze reżysera) · silnik: teatr papierowy z podglądem na żywo
 
 ## Etapy
 
@@ -10,8 +10,8 @@ go `python3 docs/filmy/jobs-gates/studio_projekt.py`, w chmurze i na komputerze 
 - [x] 2. Fakty: [FAKTY.md](FAKTY.md)
 - [x] 3. Scenariusz v1 → [krytyka](KRYTYKA.md) → v2: [ROZPISKA.md](ROZPISKA.md). **Czeka na reżysera**: szkic nie jest zatwierdzony
 - [x] 4. Rozpiska, księga świata, ciągłość (0 / 0 / 0)
-- [ ] 5. Ujęcia
-- [ ] 6. Muzyka i efekty
+- [x] 5. Ujęcia: wszystkie 75, z podglądem na żywo; [plan miejsc](PLAN_MIEJSC.md). **Czekają na reżysera**
+- [x] 6. Muzyka i efekty na cały film, z prawdziwych nagrań CC0 ([spis](../../../output/jobs-gates/dzwieki_spis.json)). **Czekają na odsłuch reżysera**
 - [ ] 7. Lektor autora (dziś w podglądzie jest głos zastępczy) i render końcowy: reżyser
 - [ ] 8. Wyniki
 
@@ -60,6 +60,32 @@ biografia przez magazyny, dokumenty spółek, muzeum, nagranie z 1983 r. Stron n
 3. Wulgarna odmowa Gatesa za kurtynką (`next_odmowa`).
 4. Lektor w podglądzie to głos zastępczy z komputera. Próbki głosu autora nie ma w repo, więc nagrania lektora trzeba zrobić u autora; ujęcia same
    dopasują się do nowych czasów słów.
+5. Muzyka i efekty z darmowych nagrań CC0 (efekty: Freesound; muzyka: zbiór Public-Domain-Music; oba pobrane z Hugging Face; licencję CC0 podają same zbiory). Podręcznik mówi, że źródło paczki wybiera
+   reżyser, więc to propozycja. Nagrań nie słyszałem: dobrałem je po opisach i pomiarem podobieństwa brzmienia.
+6. Gotowe ścieżki muzyki, efektów i głosu zastępczego są w repo (24 MB), żeby film dało się odsłuchać w Studio na innym komputerze.
+
+## 4. Dźwięk
+
+| Od | Temat | Utwór |
+|---|---|---|
+| 0:00 | zapowiedz | Komiku, „Action Introduction” |
+| 0:06 | hak | Komiku, „Face to face tension” |
+| 0:41 | zaloty | John Bartmann, „Du Nord Station Bustle” |
+| 1:41 | awantura | John Bartmann, „Secret Agent Rock” |
+| 1:54 | wlamanie | Komiku, „We have to do something” |
+| 2:18 | awantura | John Bartmann, „Secret Agent Rock” |
+| 2:31 | upadek | Komiku, „Tension” |
+| 2:42 | syberia | John Bartmann, „Tender Moment” |
+| 3:01 | umowa | Komiku, „The Evil Plan” |
+| 3:37 | hol | Komiku, „Shopping List” |
+| 4:13 | telefon | John Bartmann, „Earning Happiness” |
+| 4:43 | ratunek | Komiku, „End of the trip” |
+| 5:24 | scena | John Bartmann, „Nova Serenade” |
+| 6:04 | kuchnia | John Bartmann, „Serial Killer” |
+
+Powrót tego samego utworu w `awantura` jest celowy: kłótnia ma swój motyw. Muzyka milknie po pytaniu z haka, na końcu „Siberii” i po odpowiedzi
+filmu, a na 16 puentach gagów cichnie na 0,6 s. Efekty: `output/jobs-gates/zdarzenia.py`, około 650 zdarzeń przypiętych do słów i ruchu.
+Zmiana dźwięku: `python3 -I pobierz_dzwieki.py` (raz, odtwarza paczkę), potem `muzyka.py` i `efekty.py`.
 
 ## 9. Prognoza
 

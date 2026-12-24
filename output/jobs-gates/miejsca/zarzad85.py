@@ -22,8 +22,8 @@ def scena(st, w, t, drzwi=0.0, jesien=False, zarzad=False):
     W.drzwi(st, DRZWI, KL.drzwi(152, 336, ORZ, styl="plyciny", klamka=MOS, seed=1605), KL.sciana(300, 380, (190, 160, 120), wzor="gladka", boazeria=(230, ORZ, "gladka"), seed=1607), drzwi)
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, BURG, wzor="damaszek", wzor_kolor=(116, 38, 48), boazeria=(420, ORZ, "plyciny"), gzyms=(-20, ORZ), cokol=(574, (72, 44, 30)), otwory=[("okno", OKNO), ("drzwi", DRZWI)],
                            opaska=(214, 180, 120), x0=W.SC_X0, y0=W.SC_Y0, seed=1609))
-    W.deko(st, "portret", KL.rama(190, 150, MOS, motyw="pejzaz", tlo=(150, 170, 160), seed=1611), 470, 150, h=150)
-    W.deko(st, "wykres zarządu", KL.tablica(200, 140, rodzaj="biala", notatki=[("SALES", 0.5, 0.24, 24, (50, 60, 90)), ("DOWN", 0.5, 0.62, 40, (176, 44, 40))], seed=1613), 850, 150, h=140)
+    W.deko(st, "portret", KL.rama(190, 150, MOS, motyw="pejzaz", tlo=(150, 170, 160), seed=1611), 470, 196, h=150)
+    W.deko(st, "wykres zarządu", KL.tablica(200, 140, rodzaj="biala", notatki=[("SALES", 0.5, 0.24, 24, (50, 60, 90)), ("DOWN", 0.5, 0.62, 40, (176, 44, 40))], seed=1613), 850, 196, h=140)
     W.podloga(st, KL.podloga(2400, 170, "wykladzina", (110, 48, 52), seed=1615))
     for x in (520, 800):
         W.lampa(st, t, x, KL.lampa("zyrandol", MOS, seed=1617), h=120, y=-40, alpha=0.26, seed=1618)
@@ -63,7 +63,7 @@ def s_syb_winny(st, w, t, T):
         reka = lambda q: (X_SC - 66, 498)  # noqa: E731
         l = dict(ch, lean=11 * pcha + 2 * math.sin(t * 19) * pcha)
         r, gl = "lalki", 0.6
-    K.lalka(st, t, "jobs83", "jobs83", flip=1, rzad=r, glebia=gl, przod=reka, tyl=18 if t < t_t - 0.45 else (lambda q: (X_SC - 70, 536)), mina=[(0, "zlosc"), (t_h - 0.1, "radosc"), (t_h + 0.7, "zlosc")], **l)
+    K.lalka(st, t, "jobs83", "jobs83", flip=1, rzad=r, glebia=gl, przod=reka, tyl=18 if t < t_t - 0.12 else (lambda q: (X_SC - 70, 536)), mina=[(0, "zlosc"), (t_h - 0.1, "radosc"), (t_h + 0.7, "zlosc")], **l)
     W.zawieszka_czas(st, t, "APPLE, 1985", t0=0.1, trwanie=2.0, x=330, y=88)
     if t > t_s - 0.05:
         W.podpis(st, t, "JOHN SCULLEY", 930, 96, t0=t_s, trwanie=2.3)
@@ -76,7 +76,7 @@ def s_syb_glosowanie(st, w, t, T):
     t_c, t_t = sl("syb_glosowanie", "chose"), sl("syb_glosowanie", "took")
     A.kadr(st, t, T, "PB", na=(520, 420), do=(640, 438), typ_do="PS", ruch_="przejazd", od=t_t - 0.4, przez=0.5, seed=65, wstrzas=[(t_c + 0.2, 4.0)])
     scena(st, w, t, drzwi=1.0 - A.okno(t, 0, 0.5))
-    ku = 13 * A.ruch(A.okno(t, t_c + 0.35, t_c + 0.65), 0, 0.12)
+    ku = 10 * A.ruch(A.okno(t, t_c + 0.35, t_c + 0.65), 0, 0.12)
     for i, (key, x, h) in enumerate(CZL):
         t0 = -0.45 + 0.2 * i
         fotel(st, t, f"fotel {key}", x, 236)
@@ -86,7 +86,7 @@ def s_syb_glosowanie(st, w, t, T):
     q = A.gladko(A.okno(t, t_t - 0.05, t_t + 0.75))
     xm = 330 + 430 * q
     K.lalka(st, t, "sculley", "sculley", X_SC, y=W.STOPY - 12, flip=-1, przod=A.siega((800, 520), t, t_t + 0.35, t_t + 0.75, kat0=20), tyl=14, mina=[(0, "neutral"), (t_c + 0.3, "radosc"), (t_t + 0.6, "neutral")])
-    W.rzecz(st, t, "Mac", R.mac("jasny"), xm, BLAT + 1, 88, W.P_PRZOD + 0.004, rot=-4 * math.sin(math.pi * q))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), xm, BLAT + 1, 80, W.P_PRZOD + 0.004, rot=-4 * math.sin(math.pi * q))
     # Jobs przed stołem z lewej strony
     K.lalka(st, t, "jobs83", "jobs83", 226 + 22 * q, flip=1, rzad="lalki", glebia=0.5, lean=3 + 13 * A.gladko(A.okno(t, t_t, t_t + 0.7)), przod=(lambda s: (min(xm - 46, s["x"] + 104), 500)) if t < T - 0.7 else (lambda s: (s["x"] + 100, 508 + 22 * A.gladko(A.okno(t, T - 0.7, T - 0.2)))),
             tyl=20, mina=[(0, "zdziwienie"), (t_c + 0.3, "strach"), (t_t + 0.5, "zdziwienie")])

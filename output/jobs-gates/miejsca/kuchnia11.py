@@ -86,10 +86,10 @@ def s_k_gates(st, w, t, T):
     if t < t_a + 0.45:
         prz = lambda s: (XG - 86, BLAT - 34 - 60 * (1 - A.gladko(A.okno(t, -0.15, t_a + 0.4))))  # noqa: E731
     elif t < t_w + 1.3:
-        prz = A.siega((kx - 4, ky - 34), t, t_w - 0.35, t_w + 0.05, kat0=30) if t < t_w + 0.1 else (lambda s: (max(kx + 20, XG - 104), ky - 34))
+        prz = (lambda s, q=A.gladko(A.okno(t, t_w - 0.35, t_w + 0.05)): (XG - 78 + (kx - 4 - XG + 78) * q, ky - 12)) if t < t_w + 0.1 else (lambda s: (max(kx + 20, XG - 104), ky - 12))
     else:
         prz = lambda s: (XG - 78, BLAT - 6)  # noqa: E731
-    g = K.lalka(st, t, "gates07", "gates07", XG - 26 * u * (1 - A.okno(t, t_w + 1.4, t_w + 1.8)), flip=-1 if not (t_w - 0.4 < t < t_w + 0.35) else A.zwrot(t, t_w - 0.4, -1, 1, 0.2) if t < t_w else A.zwrot(t, t_w + 0.15, 1, -1, 0.2), przod=prz, tyl=lambda s: s["punkt"](170, 376), mina=[(0, "neutral"), (t_w + 1.0, "radosc")],
+    g = K.lalka(st, t, "gates07", "gates07", XG - 26 * u * (1 - A.okno(t, t_w + 1.4, t_w + 1.8)), flip=-1 if not (t_w - 0.4 < t < t_w + 0.35) else A.zwrot(t, t_w - 0.4, -1, 1, 0.2) if t < t_w else A.zwrot(t, t_w + 0.02, 1, -1, 0.14), przod=prz, tyl=lambda s: s["punkt"](170, 376), mina=[(0, "neutral"), (t_w + 1.0, "radosc")],
                 mowi=(t_a, T - 0.6), lean=3 + 1 * math.sin(math.pi * min(1, u)), kiwa=4 * math.sin(t * 3), **siada("gates07"))
     if t < t_a + 0.45:
         hx, hy = g["przod"]["dlon"]
@@ -97,7 +97,7 @@ def s_k_gates(st, w, t, T):
     else:
         kubek_herbaty(st, t, "kubek Gatesa", XG - 92)
     kubek_herbaty(st, t, "kubek Jobsa", XJ + 20 - 60)
-    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=True), kx, ky, 54, W.P_PRZOD + 0.005, rot=3 * math.sin(t * 6) * trz)
+    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=True), kx, ky, 48, W.P_PRZOD + 0.005, rot=3 * math.sin(t * 6) * trz)
     zd = A.gladko(A.okno(t, t_k - 0.05, t_k + 0.2))
     K.lalka(st, t, "jobs11", "jobs11", XJ, flip=1, przod=lambda s: (XJ + 60, BLAT - 6), tyl=lambda s: s["punkt"](170, 372), mina=[(0, "neutral"), (t_k, "zdziwienie")], lean=1 - 5 * zd, kiwa=5 * A.okno(t, t_w + 1.0, t_w + 1.4) * (1 - zd), **siada("jobs11"))
     swiatla(st, w, t, 2.95)

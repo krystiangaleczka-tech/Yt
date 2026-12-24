@@ -99,7 +99,7 @@ def s_pie_woda(st, w, t, T):
                 przed = i % 2 == 0
                 st.put(KL.spr(f"płomień {i % 3}", plomien(i % 3)), x, 716 if przed else 640, W.P_PRZOD + 0.01 if przed else W.P.wzgorza + 0.02, h=h * (0.8 if przed else 1.1), anchor=(0.5, 1.0), rot=6 * math.sin(t * 7 + i), shadow=(2, 5, 5, 0.3))
     pod = A.gladko(A.okno(t, t_w - 0.2, t_w + 0.35))
-    j = siedzi(st, t, "jobs07", "jobs07", XL, flip=1, lean=3 + 13 * pod, przod=(lambda s: s["punkt"](226 + 14 * math.sin(t * 5), 260 + 20 * math.sin(t * 6.1))) if pod <= 0 else (lambda s: (s["x"] + 40 + 62 * pod, 540 + 38 * pod)), tyl=(lambda s: s["punkt"](180, 392)), mina=[(0, "neutral"), (t_l, "radosc")], mowi=(0.0, T - 0.8), kiwa=5 * math.sin(t * 4))
+    j = siedzi(st, t, "jobs07", "jobs07", XL, flip=1, lean=3 + 13 * pod, przod=(lambda s: s["punkt"](230 + 12 * math.sin(t * 5), 268 + 18 * math.sin(t * 6.1))) if pod <= 0 else (lambda s: (s["x"] + 40 + 62 * pod, 540 + 38 * pod)), tyl=(lambda s: s["punkt"](180, 392)), mina=[(0, "neutral"), (t_l, "radosc")], mowi=(0.0, T - 0.8), kiwa=5 * math.sin(t * 4))
     hx, hy = j["przod"]["dlon"]
     W.rzecz(st, t, "szklanka", R.szklanka(), hx + 18, hy + 32, 50, W.P_LALKI + 0.006, rot=4 * math.sin(t * 5))
     # ręce z zapadni

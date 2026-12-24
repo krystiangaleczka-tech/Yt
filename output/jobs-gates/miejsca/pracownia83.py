@@ -50,7 +50,7 @@ def s_pyt_pytania(st, w, t, T):
     A.kadr(st, t, T, "PS", na=(700, 410), do=(742, 428), typ_do="Z", ruch_="przejazd", od=t_n, przez=t_i - t_n, seed=43)
     W.okno(st, OKNO, KL.okno(320, 220, (150, 138, 168), szpr=(3, 1), seed=1105), KL.widok(520, 300, "miasto", "noc", seed=1107))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, FIO, wzor="akustyczne", wzor_kolor=(94, 78, 116), cokol=(572, (56, 46, 72)), otwory=[("okno", OKNO)], opaska=(176, 164, 190), x0=W.SC_X0, y0=W.SC_Y0, seed=1109))
-    W.deko(st, "schemat", KL.tablica(230, 150, rodzaj="biala", notatki=[("KEEP OUT", 0.5, 0.3, 28, (176, 44, 40)), ("of the Mac", 0.5, 0.62, 22, R.TUSZ)], seed=1111), 420, 170, h=150)
+    W.deko(st, "schemat", KL.tablica(230, 150, rodzaj="biala", notatki=[("KEEP OUT", 0.5, 0.3, 28, (176, 44, 40)), ("of the Mac", 0.5, 0.62, 22, R.TUSZ)], seed=1111), 420, 216, h=150)
     W.podloga(st, KL.podloga(2400, 170, "wykladzina", (74, 64, 96), seed=1113))
     W.mebel(st, t, "szafka", "pr_szafka", KL.szafka(150, 300, (92, 84, 112), 4, seed=1115), 1130, 270, rzad="przy_scianie")
     W.mebel(st, t, "stół", "pr_stol", KL.stol(640, 176, blat=(126, 96, 96), nogi=(78, 60, 72), seed=1117), 660, 160, rzad="przod")

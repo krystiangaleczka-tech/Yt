@@ -54,7 +54,7 @@ def s_next_odmowa(st, w, t, T):
     st.put(KL.spr("ciemne wejście", KL.sklej(120, 180, [(KL.R(0, 0, 120, 180), (60, 62, 70), dict(kind="gladki"))], 2315)), XD, FY + FH, W.P_ZA_FASADA, w=108, anchor=(0.5, 1.0), shadow=None)
     st.put(KL.spr("budynek NeXT", KL.fasada(FW, FH, (240, 240, 236), wzor="gladka", okna=OKNA, drzwi=[(260, 200, 360, 370)], dach="plaski", dach_kol=(60, 60, 66), opaska=(60, 60, 66), cokol=(346, (90, 92, 100)), seed=2317), rim=2), FX, FY, W.P_SC, w=FW, anchor=(0.0, 0.0), shadow=(3, 6, 8, 0.35))
     st.put(KL.spr("drzwi NeXT", KL.drzwi(150, 256, (60, 60, 66), styl="szyba", seed=2319)), XD - 50, FY + FH, W.P_SC + 0.003, w=100 * max(0.12, 1 - 0.88 * otw), h=170, anchor=(0.0, 1.0), shadow=None)
-    W.deko(st, "szyld NeXT", KL.szyld(200, 60, "NeXT", tlo=(44, 44, 50), kolor=(250, 250, 246), seed=2321), XD, FY + 108, h=58)
+    W.deko(st, "szyld NeXT", KL.szyld(200, 60, "NeXT", tlo=(44, 44, 50), kolor=(250, 250, 246), seed=2321), XD, FY + 34, h=58)
     st.put(KL.spr("trawnik", KL.sklej(1400, 60, [(KL.R(0, 0, 1400, 60), (110, 160, 82), dict(edge=2))], 2323)), 640, 598, W.P_SC + 0.004, w=2500, anchor=(0.5, 0.0), shadow=None)
     W.podloga(st, KL.podloga(2600, 170, "beton", (222, 208, 180), seed=2325), y=626)
     # Gates

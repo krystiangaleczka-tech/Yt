@@ -60,7 +60,7 @@ def s_w95_kolejka(st, w, t, T):
         st.put(KL.spr(f"balon {i}", balon(i)), pts[-1][0], pts[-1][1] + 6, W.P_SC + 0.013, h=70, anchor=(0.5, 1.0), rot=5 * math.sin(t * 1.4 + i), shadow=(2, 4, 4, 0.3))
     # kolejka podskakuje; po otwarciu ruszają do drzwi
     for i, (key, x, h) in enumerate(KOLEJKA):
-        rusz = A.okno(t, t_m + 0.35 + 0.07 * (8 - i), T + 1.5)
+        rusz = A.okno(t, t_m + 0.35 + 0.07 * (8 - i), T + 1.5) if i < 8 else A.okno(t, t_m + 0.1, t_m + 0.75)  # pierwszy z kolejki wbiega od razu
         x1 = x + 330 * rusz
         if x1 > XD + 150:
             continue

@@ -88,14 +88,14 @@ def s_sea_pokaz(st, w, t, T):
     q = A.gladko(A.okno(t, t_po - 0.25, t_po))
     x = (ch["x"] + 92) * (1 - q) + mx * q
     y = (708 - 140) * (1 - q) + my * q
-    W.rzecz(st, t, "Mac", R.mac("jasny"), x, y, 98, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), x, y, 91, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
     if t < t_c:
         st.put(KL.spr("płachta", plachta()), x, y + 3, W.P_PRZOD + 0.005, h=110, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.4))
     else:
         hx, hy = szk["przod"]["dlon"]
         zrz = A.okno(t, t_w + 0.1, t_w + 0.7)  # rzuca płachtę za siebie
         if zrz > 0:
-            hx, hy, _ = R.lot(t, t_w + 0.1, 0.6, (474 + 40, 420), (250, 800), 90)
+            hx, hy, _ = R.lot(t, t_w + 0.1, 0.6, (474 + 40, 420), (250, 800), 170)
         st.put(KL.spr("płachta", plachta()), hx, hy, W.P_PRZOD + 0.006, h=130, anchor=(0.5, 0.05), rot=-46 + 26 * math.sin(t * 7) * math.exp(-(t - t_c)), shadow=(3, 5, 6, 0.4), sy=0.9)
     gates(st, t, x_g, mina=[(0, "neutral"), (t_c, "zdziwienie"), (t_c + 0.9, "neutral"), (t_w, "strach")], lean=6 * math.sin(t * 2.5) * (t < t_w) + 7 * A.puls(t, t_w, 0.12, 0.8, 0.5), przod=44, kiwa=-6 * A.puls(t, t_w, 0.1, 1, 0.4))
     R.konfetti(st, t, t_c + 0.05, mx, my - 100, W.P_PRZOD + 0.01, n=34, seed=2)

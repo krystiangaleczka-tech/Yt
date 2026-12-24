@@ -212,12 +212,12 @@ def s_app_umowa(st, w, t, T):
     A.kadr(st, t, T, "PP", na=(760, 390), do=(560, 400), typ_do="PP", ruch_="panorama", od=t_m - 0.1, przez=1.0, seed=111, wstrzas=[(t_k + 0.35, 4.0)], wejscie=(120, 0, 1.0))
     scena(st, w, t, dzien=True, biurko=False, komoda_=False)
     a, b = (860, 380), (300, 452)  # nitka: haczyk u Gatesa → haczyk u Jobsa
-    zj1 = A.okno(t, t_m, t_m + 1.05) ** 1.4
-    zj2 = A.okno(t, t_p + 0.1, t_p + 1.0) ** 1.4
+    zj1 = 0.857 * A.okno(t, t_m, t_m + 1.05) ** 1.4  # koniec zjazdu: ręce Jobsa
+    zj2 = 0.83 * A.okno(t, t_p + 0.1, t_p + 1.0) ** 1.4
 
     def na_nitce(u):
         return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + 40 * math.sin(math.pi * u)
-    cie = [(u, 1) for u in (zj1, zj2) if 0 < u < 1]
+    cie = [(u, 1) for u in (zj1, zj2) if 0 < u < 0.83]
     pts = []
     for i in range(41):
         u = i / 40
@@ -227,7 +227,7 @@ def s_app_umowa(st, w, t, T):
     for x, y in (a, b):
         st.put(KL.spr("haczyk", KL.sklej(16, 16, [(KL.E(8, 8, 7, 7), (206, 166, 88), dict(edge=1))], 2747)), x, y, W.P_SC + 0.01, w=13, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.4))
     sied = A.gladko(A.okno(t, t_k + 0.15, t_k + 0.5))
-    zl1, zl2 = zj1 >= 1, zj2 >= 1
+    zl1, zl2 = t >= t_m + 1.05, t >= t_p + 1.0
     XJ = 330
     j = K.lalka(st, t, "jobs97", "jobs97", XJ, flip=1, y=W.STOPY + (W.y_siedzi("jobs97", 312, 690) - W.STOPY) * sied, siedzi=sied > 0.6, nogi=706 if sied > 0.6 else None,
                 przod=A.siega(lambda s: (s["x"] + 74, s["yy"] - 210), t, t_m + 0.4, t_m + 0.95, kat0=20), tyl=A.siega(lambda s: (s["x"] + 40, s["yy"] - 190), t, t_m + 0.4, t_m + 0.95, kat0=14, reka="tyl"), lean=-5 * zl1 - 4 * sied,
@@ -235,7 +235,7 @@ def s_app_umowa(st, w, t, T):
     # wór
     if not zl1:
         x, y = na_nitce(zj1)
-        kol = 14 * math.sin(t * 7) * (0 < zj1 < 1)
+        kol = 14 * math.sin(t * 7) * (0 < zj1 < 1) * (1 - zj1)
         W.rzecz(st, t, "wór", wor(), x, y + 6 + 14 * (0 < zj1 < 1), 128, W.P_LALKI + 0.014, anchor=(0.5, 0.06), rot=kol)
     else:
         W.rzecz(st, t, "wór", wor(), j["x"] + 50, j["yy"] - 128 + 40 * sied, 128, W.P_LALKI + 0.014, rot=-4)

@@ -94,7 +94,7 @@ RETENCJA = {
 }
 PAUZA_UJ = {**{k: PAUZA_PUENTA for k in RETENCJA["puenta"]}, **{k: PAUZA_CISZA for k in RETENCJA["cisza"]}}
 WYDLUZ = {
-    "sas_telewizor": 0.2, "syb_budynek": 0.2, "next_odmowa": 0.2, "app_umowa": 0.2, "k_koniec": 1.0,
+    "sas_telewizor": 0.2, "syb_budynek": 0.2, "next_odmowa": 0.2, "app_umowa": 0.2, "k_koniec": 1.0, "pie_butelka": 0.5,
 }
 
 SLOWNIE = {

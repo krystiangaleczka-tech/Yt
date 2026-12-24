@@ -60,9 +60,9 @@ def s_mac_spadek(st, w, t, T):
     kl = [("klient1", 372, -1, 292), ("klient2", 906, 1, 290), ("klient3", 252, -1, 298), ("kawaler1", 1030, 1, 304)]
     for i, (key, xs, s_, h) in enumerate(kl):
         t_p = t_h + 0.1 + 0.28 * i  # chwila, gdy bierze pudełko
-        ch = A.chod(t, (-0.3, xs - s_ * 30), (t_p, xs), (t_p + 0.15, xs), (max(t_c, t_p + 0.4) + 0.1 * i, xs + s_ * 40), (t_c + 1.5, xs + s_ * 620), krok=9, pochyl=4)
+        ch = A.chod(t, (-0.3, xs - s_ * 30), (t_p, xs), (t_p + 0.15, xs), (max(t_c, t_p + 0.4) + 0.16 * (i < 2), xs + s_ * 40), (t_c + 1.5, xs + s_ * 620), krok=9, pochyl=4)
         ma = t >= t_p
-        l = K.lalka(st, t, key, key, h=h, flip=-s_ if t < t_p + 0.15 else s_, przod=A.siega((xs - s_ * 64, 594), t, t_p - 0.3, t_p, kat0=20) if not ma else (lambda q: (q["x"] + q["flip"] * 54, q["yy"] - 168)),
+        l = K.lalka(st, t, key, key, h=h, flip=-s_ if t < t_p + 0.15 else s_, przod=A.siega((xs - s_ * 57, 582), t, t_p - 0.3, t_p, kat0=20) if not ma else (lambda q: (q["x"] + q["flip"] * 54, q["yy"] - 168)),
                     tyl=16 if not ma else (lambda q: (q["x"] + q["flip"] * 36, q["yy"] - 156)), mina="radosc" if t < t_c else "neutral", rzad="lalki", glebia=0.3 * (i > 1), **ch)
         if ma:
             hx, hy = l["przod"]["dlon"]

@@ -127,10 +127,10 @@ def s_pie_butelka(st, w, t, T):
     przek = A.gladko(A.okno(t, t_c + 0.1, t_w + 0.05))
     if t < t_c - 0.05:
         prz = A.siega((X_W, Y_W), t, t_j - 0.1, t_j + 0.45, kat0=24)
-    elif t < t_w + 0.6:
+    elif t < t_w + 0.5:
         prz = lambda s: (X_W + (MET[0] - X_W) * przek, Y_W - 46 * math.sin(math.pi * min(1, przek)) - 4 * przek)  # noqa: E731
     else:
-        prz = A.siega(MET, t, t_w, t_w, t_w + 0.6, t_w + 1.0, kat0=20)
+        prz = A.siega(MET, t, t_w, t_w, t_w + 0.5, t_w + 0.9, kat0=20)
     sm = t >= t_w + 0.55
     tr = 5 * math.sin(t * 15) * sm
     j = K.lalka(st, t, "jobs07", "jobs07", XJ + 34, flip=1, przod=prz, tyl=14, mina=[(0, "neutral"), (t_w + 0.55, "radosc")], lean=5 - 4 * sm, kiwa=tr)
