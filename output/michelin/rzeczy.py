@@ -755,3 +755,29 @@ def pudlo(w=200, h=150, kolor=(184, 146, 100), napis="", wieko=False, wstazka=No
         parts.append((R(w * 0.45, 2, w * 0.55, h - 2), wstazka, dict(edge=1)))
     im = sklej(w, h, parts, seed)
     return warstwa(im, lambda d: KL.napis(d, (w / 2, h * 0.6), napis, min(h * 0.26, w * 1.3 / max(4, len(napis))), TUSZ, waga=900)) if napis else im
+
+
+@klocek
+def talerz_stoi(d=120, kolor=(244, 240, 228), wzor=(92, 122, 150), seed=161):
+    """Talerz stojący na półce, przodem do nas: rant z malowanym paskiem."""
+    c = d / 2
+    return sklej(d, d, [(E(c, c, c - 2, c - 2), kolor, dict(edge=1, **G)), (E(c, c, c * 0.84, c * 0.84), wzor, dict(cien=0.1, **G)), (E(c, c, c * 0.76, c * 0.76), kolor, dict(cien=0.1, **G)), (E(c, c, c * 0.58, c * 0.58), sh(kolor, 0.94), dict(cien=0.25, **G))], seed)
+
+
+NIEBA_LAK = {"lato": ((150, 196, 214), (238, 240, 214), (150, 176, 96), (118, 150, 82)), "swit": ((196, 206, 206), (246, 230, 190), (170, 184, 150), (143, 160, 138)),
+             "zachod": ((224, 150, 88), (248, 224, 166), (150, 110, 62), (122, 90, 52)), "zima": ((150, 166, 184), (216, 224, 232), (238, 242, 247), (222, 230, 238)),
+             "noc": ((18, 24, 46), (60, 72, 104), (34, 44, 62), (24, 32, 46)), "szary": ((168, 176, 180), (212, 214, 208), (150, 156, 138), (126, 134, 116))}
+
+
+@klocek
+def widok_lak(w=440, h=340, pora="lato", seed=171):
+    """Widok za oknem na płaskowyż: niebo z gradientem, dwa pasma łagodnych wzgórz, łąka."""
+    g, d_, k1, k2 = NIEBA_LAK[pora]
+    t = np.linspace(0, 1, h)[:, None, None]
+    a = np.array(g)[None, None, :] * (1 - t) + np.array(d_)[None, None, :] * t
+    im = Image.fromarray(np.repeat(np.clip(a, 0, 255), w, axis=1).astype(np.uint8)).convert("RGBA")
+    parts = []
+    for j, (y0, amp, kol) in enumerate(((0.52, 0.1, mix(k1, d_, 0.45)), (0.64, 0.08, k1), (0.8, 0.05, k2))):
+        parts.append((P([(w * i / 20, h * (y0 - amp * math.sin(i * 0.42 + j * 2.1 + seed))) for i in range(21)] + [(w, h), (0, h)]), kol, dict(edge=2, kind="lisc", contrast=0.6)))
+    im.alpha_composite(sklej(w, h, parts, seed))
+    return im

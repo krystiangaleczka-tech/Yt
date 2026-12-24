@@ -478,3 +478,61 @@ def _stolik(h, w, obrus, do_ziemi, seed):
             x = w * i / 7
             dr.line([(x, e * 2.2), (x + (x - w / 2) * 0.06, d - 12)], fill=KL.sh(obrus, 0.8) + (130,), width=3)
     return KL.warstwa(im, rys)
+
+
+# ---------- gra: siadanie, mieszanie, pęk gwiazd, krople ----------
+
+def siada(key, t, t0, y_siedziska, h=312, dl=0.35, nogi=True):
+    """Odwrotność wstaje(): od t0 lalka siada na siedzisku y_siedziska. Do lalki: **siada(...)."""
+    k = A.gladko(A.okno(t, t0, t0 + dl))
+    ys = y_siedzi(key, h, y_siedziska)
+    siedzi = k >= 0.5
+    return dict(y=STOPY + (ys - STOPY) * k, siedzi=siedzi, nogi=STOPY if (siedzi and nogi) else None)
+
+
+def krag(t, x, y, rx=16, ry=5, v=5.0, f=0.0):
+    """Punkt krążący po elipsie: dłoń mieszająca w garnku."""
+    return x + rx * math.cos(v * t + f), y + ry * math.sin(v * t + f)
+
+
+def krople(st, t, t0, x, y, n=8, vx=120, vy=-330, g=1100, kolor=(206, 120, 52), p=None, d=(8, 15), dl=0.9, seed=1, y_dol=None, nazwa="krople"):
+    """Papierowe krople (okruszki, wióry) wyrzucone w chwili t0 z punktu (x, y); gasną po dl s albo na linii y_dol."""
+    dt = t - t0
+    if dt < 0 or dt > dl:
+        return
+    p = P.rekwizyty if p is None else p
+    for i in range(n):
+        a = SW._rnd(seed * 7 + i * 3) * 2 - 1
+        b = 0.55 + 0.6 * SW._rnd(seed * 11 + i * 5)
+        px, py = x + vx * a * dt * 1.6, y + vy * b * dt + g * dt * dt / 2
+        if y_dol is not None and py > y_dol:
+            continue
+        s = d[0] + (d[1] - d[0]) * SW._rnd(seed + i)
+        st.put(KL.spr(f"kropla {kolor}", kropla(kolor)), px, py, p, h=s, anchor=(0.5, 0.5), alpha=clamp((dl - dt) / 0.2), shadow=(1, 2, 2, 0.3))
+
+
+@KL.klocek
+def kropla(kolor=(206, 120, 52), seed=171):
+    return KL.sklej(40, 40, [(KL.E(20, 20, 17, 17), kolor, dict(edge=1))], seed)
+
+
+def pek(st, t, nazwa, x, y, d=64, kat=0.0, p=None, z=0.06, dl=(46, 84, 60), rozst=(-26, 4, 34)):
+    """Pęk trzech gwiazd na nitkach z jednego węzła (x, y); kat — wychylenie pęku (stopnie, + w prawo)."""
+    for i in range(3):
+        k = math.radians(kat + 5 * math.sin(t * 2.3 + i))
+        gx = x + rozst[i] * d / 64 + math.sin(k) * dl[i] * d / 64
+        gy = y + (dl[i] * math.cos(k) + 20) * d / 64
+        nitka(st, t, nazwa, [(x, y), (gx, gy - d * 0.36)], p or P_LALKI, z=z + 0.001 * i)
+        gwiazda(st, t, nazwa, gx, gy, d, p=p or P_LALKI, rot=kat * 0.5 + 6 * math.sin(t * 1.9 + i * 2), z=z + 0.002 + 0.001 * i)
+
+
+def plama_swiatla(st, x, y, w, h=None, p=None, kolor=(255, 232, 180), alpha=0.4):
+    """Plama światła na podłodze albo ścianie (dodawana)."""
+    st.put(KL.spr(f"plama {kolor}", KL.plama(420, 90, tuple(kolor))), x, y, P.droga + 0.002 if p is None else p, w=w, anchor=(0.5, 0.5), sy=(h or w * 90 / 420) / (w * 90 / 420),
+           mode="add", alpha=alpha, shadow=None)
+
+
+def snop(st, x, y, h, w=None, p=None, kolor=(255, 236, 196), alpha=0.35, rot=0.0):
+    """Snop światła z punktu (x, y) w dół (dodawany)."""
+    st.put(KL.spr(f"snop {kolor}", KL.snop(300, 520, tuple(kolor))), x, y, P_LALKI + 0.02 if p is None else p, h=h, anchor=(0.5, 0.0), sx=(w or h * 300 / 520) / (h * 300 / 520),
+           rot=rot, mode="add", alpha=alpha, shadow=None)
