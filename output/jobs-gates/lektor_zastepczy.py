@@ -8,6 +8,7 @@ Nagrania autora nadpisują te same pliki, a ujęcia dopasowują się same.
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,6 +37,14 @@ def przytnij(x, sr, prog=0.012):
     return x[max(0, i[0] - int(0.02 * sr)):min(len(x), i[-1] + int(0.12 * sr))]
 
 
+def wyrownaj(p, sr=24000):
+    """Głośność jak w nagraniach autora (docos/lektor_studio.py: −16 LUFS, szczyt −2 dBTP), żeby miks nie zmienił się po podmianie."""
+    tmp = p.with_suffix(".tmp.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-af", "acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80:makeup=1.5,loudnorm=I=-16:TP=-2",
+                    "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", str(tmp)], check=True)
+    tmp.replace(p)
+
+
 def main(modele, only):
     from kokoro_onnx import Kokoro
     k = Kokoro(str(Path(modele) / "kokoro-v1.0.onnx"), str(Path(modele) / "voices-v1.0.bin"))
@@ -51,6 +60,7 @@ def main(modele, only):
         x, sr = k.create(do_czytania(txt), voice=GLOS, speed=TEMPO_POWAGA if klucz in POWAGA else TEMPO, lang="en-us")
         x = przytnij(np.asarray(x, dtype=np.float32), sr)
         sf.write(LEKTOR / f"{klucz}.wav", x, sr)
+        wyrownaj(LEKTOR / f"{klucz}.wav", sr)
         meta.write_text(json.dumps({"text": txt, "duration": round(len(x) / sr, 3), "glos": "zastepczy (Kokoro)"}, ensure_ascii=False) + "\n", encoding="utf-8")
         suma += len(x) / sr
         print(f"{klucz:<16} {len(x) / sr:5.2f} s", flush=True)

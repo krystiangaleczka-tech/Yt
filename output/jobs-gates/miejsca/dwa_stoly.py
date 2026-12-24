@@ -44,8 +44,8 @@ def s_next_dwie(st, w, t, T):
         prz = (lambda s: (XL + 30, BLAT - 134 + 12 * math.sin(t * 14))) if zamk else (lambda s: (XL + 20, BLAT - 150 + 30 * t))
         ty = (lambda s: (XL + 6, BLAT - 110 + 10 * math.sin(t * 14 + 2)))
     else:
-        prz, ty = (lambda s: (XL + 30 + 40 * ob, BLAT - 134 + 40 * ob)), (lambda s: (XL + 4 - 10 * ob, BLAT - 110 + 60 * ob))
-    K.lalka(st, t, "jobs90", "jobs90", XL - 78 + 2 * ob, flip=1, rzad="lalki", glebia=0.0, przod=prz, tyl=ty, lean=4 - 1 * ob, mina=[(0, "neutral"), (t_w, "radosc"), (t_g + 0.4, "neutral"), (t_e, "zlosc")], oczy="zamkniete" if t_w + 0.3 < t < t_g else None)
+        prz, ty = (lambda s: (XL + 30 + 22 * ob, BLAT - 134 + 40 * ob)), (lambda s: (XL + 4 - 10 * ob, BLAT - 110 + 60 * ob))
+    K.lalka(st, t, "jobs90", "jobs90", XL - 74 + 4 * ob, flip=1, rzad="lalki", glebia=0.0, przod=prz, tyl=ty, lean=4 - 1 * ob, mina=[(0, "neutral"), (t_w, "radosc"), (t_g + 0.4, "neutral"), (t_e, "zlosc")], oczy="zamkniete" if t_w + 0.3 < t < t_g else None)
     if ob > 0:  # ręka na wierzchu kostki
         st.put(KL.spr("dłoń na kostce", KL.sklej(40, 24, [(KL.E(20, 12, 18, 10), (238, 196, 158), dict(edge=1))], 2019)), XL + 78, BLAT - 88, W.P_PRZOD + 0.006, w=26 * ob, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.3))
     # Gates, komputery, dyskietki

@@ -44,7 +44,7 @@ def s_next_odmowa(st, w, t, T):
     kurtynka teatralna spada mu na twarz, zza niej lecą gwiazdki i znaki #!%, a reporterom spadają kapelusze."""
     t_a, t_o, t_s = sl("next_odmowa", "asked"), sl("next_odmowa", "answer"), sl("next_odmowa", "show")
     A.kadr(st, t, T, "PP", na=(640, 384), do=(640, 420), typ_do="PB", ruch_="przejazd", od=t_a, przez=t_o - t_a, seed=95, wstrzas=[(t_s + 0.18, 5.0)])
-    W.niebo(st, "dzien", seed=2307)
+    W.niebo(st, "swit", seed=2307)
     st.put(KL.spr("wzgórza", KL.sklej(1400, 160, [(KL.P([(0, 160), (0, 90), (240, 30), (520, 84), (820, 16), (1120, 80), (1400, 40), (1400, 160)]), (196, 176, 104), dict(edge=2))], 2309)), 640, 606, W.P_WIDOK - 0.05, w=2300, anchor=(0.5, 1.0), shadow=None)
     for x, h in ((150, 520), (1130, 560), (1290, 430)):
         st.put(KL.spr("palma", KL.drzewo(560, "palma", seed=2311)), x, 616, W.P_WIDOK + 0.01, h=h, anchor=(0.5, 1.0), rot=1.2 * math.sin(t * 1.2 + x), shadow=None)

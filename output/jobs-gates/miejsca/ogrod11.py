@@ -165,7 +165,7 @@ def s_k_odp(st, w, t, T):
     k = A.gladko(A.okno(t, t_o - 0.1, t_o + 0.6))
     if k > 0:
         gas = 1 - A.okno(t, t_w, t_w + 0.35)
-        for i, (im, x, sk, (u, v), (aw, ah)) in enumerate(((D.dom_jobsa(), 490, 0.34, (510, 412), (720, 660)), (D.dom_gatesa(), 705, 0.36, (250, 282), (760, 560)))):
+        for i, (im, x, sk, (u, v), (aw, ah)) in enumerate(((D.dom_jobsa(), 436, 0.25, (510, 412), (720, 660)), (D.dom_gatesa(), 652, 0.255, (250, 282), (760, 560)))):
             y = 456 + 70 * (1 - k)
             p = W.P_WIDOK + 0.02 + 0.002 * i
             st.put(KL.spr(f"wzgórze {i}", KL.sklej(420, 150, [(KL.P([(0, 150), (40, 60), (140, 14), (280, 12), (380, 58), (420, 150)]), (52, 62, 84), dict(edge=2))], 3435)), x, y + 128, p - 0.001, w=430, anchor=(0.5, 1.0), shadow=None, alpha=0.94 * k)

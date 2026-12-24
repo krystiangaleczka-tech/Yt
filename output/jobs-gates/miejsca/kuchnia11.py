@@ -27,7 +27,7 @@ def scena(st, w, t, pora=0.0):
     if i < 3 and pora > i:
         st.put(KL.spr(f"ogród za oknem {i + 1}", niebo_okna(i + 1), rim=0), cx, cy, W.P_WIDOK + 0.001, w=420, anchor=(0.5, 0.5), shadow=None, alpha=pora - i)
     st.put(KL.spr("rama kuchni", KL.okno(280, 230, (246, 236, 214), szpr=(2, 1), seed=3505)), cx, cy, W.P_SC + 0.002, w=280, anchor=(0.5, 0.5), shadow=None)
-    W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (226, 204, 164), wzor="gladka", boazeria=(440, (170, 118, 74), "listwy"), cokol=(576, (110, 74, 48)), otwory=[("okno", OKNO)], opaska=(246, 236, 214), x0=W.SC_X0, y0=W.SC_Y0, seed=3507))
+    W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (188, 204, 184), wzor="gladka", boazeria=(440, (236, 228, 208), "listwy"), cokol=(576, (150, 132, 108)), otwory=[("okno", OKNO)], opaska=(246, 236, 214), x0=W.SC_X0, y0=W.SC_Y0, seed=3507))
     W.podloga(st, KL.podloga(2400, 170, "deski", (164, 112, 72), seed=3509))
     W.deko(st, "półka kuchni", KL.sklej(210, 100, [(KL.R(0, 74, 210, 88), (150, 102, 64), dict(edge=1))] + [(KL.R(16 + 48 * i, 74 - h, 52 + 48 * i, 74), k, dict(edge=1, shade=0.2)) for i, (h, k) in enumerate(((52, (206, 120, 80)), (40, (240, 230, 206)), (60, (110, 146, 128)), (46, (226, 184, 96))))], 3511), 250, 210, h=100, napisy=False)
     W.deko(st, "talerze", KL.sklej(200, 90, [(KL.E(44, 45, 40, 40), (246, 240, 226), dict(edge=2)), (KL.E(44, 45, 24, 24), (110, 146, 170), dict(edge=1)), (KL.E(146, 45, 40, 40), (246, 240, 226), dict(edge=2)), (KL.E(146, 45, 24, 24), (206, 120, 80), dict(edge=1))], 3513), 1010, 220, h=90, napisy=False)

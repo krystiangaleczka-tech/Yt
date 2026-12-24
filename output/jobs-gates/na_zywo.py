@@ -1,10 +1,10 @@
-"""Teatr papierowy o firmie NVIDIA na żywo: Python liczy ruch ujęcia, przeglądarka rysuje go kartą graficzną — bez klipów mp4.
+"""Teatr papierowy o Jobsie i Gatesie na żywo: Python liczy ruch ujęcia, przeglądarka rysuje go kartą graficzną — bez klipów mp4.
 Wzór: output/pierwszy-cesarz/na_zywo.py (ten sam protokół, który czyta Studio: studio_api/teatr.py, apps/studio/src/teatr.ts).
 
 Ułożenie klatki (kto gdzie stoi, jak duży, jak rozmyty, gdzie kamera i światło) liczy kod ujęć z miejsca/*.py
 przez render.uloz; rysowanie pikseli robi przeglądarka w WebGL. Render końcowy dalej robi render.py (reżyser).
 
-Studio uruchamia ten serwer samo, kiedy ujęcia projektu mają w legacy.teatr {"film": "nvidia", "jezyk": "en",
+Studio uruchamia ten serwer samo, kiedy ujęcia projektu mają w legacy.teatr {"film": "jobs-gates", "jezyk": "en",
 "odn": "d01_01"}. Ręcznie:
   JEZYK=en python3 -I output/jobs-gates/na_zywo.py 6 [--port 8899]   → http://127.0.0.1:8899 (jedno ujęcie)
 Po zapisaniu kodu ujęć, sceny, wycinków albo rozpiski ruch liczy się od nowa, a podgląd sam się odświeża.
@@ -38,7 +38,7 @@ STRONA = HERE.parent / "pierwszy-cesarz" / "na_zywo" / "podglad.html"  # ta sama
 # gdy zmienił się zestaw.py albo papier.py — zmiana samego ujęcia liczy się w ułamek sekundy)
 # miejsca szybkiej pracowni (miejsca/*.py) i jej klocki (output/pracownia) przeładowują się jak ujęcia (10.12.2026)
 MIEJSCA = sorted(p.stem for p in (HERE / "miejsca").glob("*.py") if p.stem != "wspolne")
-MODULY = ["papier", "zestaw", "zestaw_jg", "dane", "scena", "uklad", "uklad_jg", "klocki", "aktor", "wspolne", *MIEJSCA,
+MODULY = ["papier", "zestaw", "zestaw_jg", "dane", "scena", "uklad", "uklad_jg", "klocki", "aktor", "wspolne", "rekwizyty", *MIEJSCA,
           "lektor", "render"]  # uklad: 28.11
 SILNIK = HERE.parent / "pierwszy-cesarz"  # papier.py i zestaw.py — silnik wspólny z „Pierwszym cesarzem”
 PRACOWNIA = HERE.parent / "pracownia"

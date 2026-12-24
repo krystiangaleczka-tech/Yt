@@ -114,7 +114,7 @@ KRYZYS = {"syb_winny", "syb_glosowanie", "pod_grozba", "next_koniec", "app_tonie
 
 
 def temat_muzyki(klucz):
-    """Temat muzyki ujęcia (dzwiek_baza.py): zmiana przy każdym rozdziale, jeden temat najwyżej ok. 90 s."""
+    """Temat muzyki ujęcia (muzyka.py): zmiana przy każdym rozdziale, jeden temat najwyżej ok. 90 s."""
     akt = next((a for a, _t, _o, sc in AKTY for _s, _p, bt in sc for _b, sh in bt for x in sh if x[0] == klucz), 0)
     if klucz.startswith("zap_"):
         return "zapowiedz"
@@ -296,7 +296,7 @@ AKTY = [
         ("Wyrok", "Sąd w San Francisco 1988–1989 → dwa domy", [
             ("179 ze 189", [
                 ("sad_pozew", "PP", "naj", None,
-                 "0,0 s sala sądowa: wysoka ława, dwa stosy okienek i ikon; zawieszka COURT, 1989; od pierwszej klatki sędzia liczy na liczydle; na „counted” okienka przeskakują z lewego stosu na prawy; na „189” licznik staje na 189; na „179” młotek przybija 179 i prawie cały stos zsuwa się na stronę Gatesa.",
+                 "0,0 s sala sądowa: wysoka ława, dwa stosy okienek i ikon; zawieszka COURT, 1989; od pierwszej klatki sędzia liczy na liczydle; na „counted” okienka przeskakują z lewego stosu na prawy; na „189” licznik staje na 189; na „covered” młotek przybija 179 i prawie cały stos zsuwa się na stronę Gatesa.",
                  'Lektor EN: "When Apple finally sued, the judge counted: of 189 disputed pieces, that paper covered 179."'),
                 ("sad_kat", "PŚ", "odj", None,
                  "0,0 s ciąg: Gates zdejmuje maskę włamywacza i oddaje ją sędziemu; na „nothing” maska ląduje na biurku; na „signed” adwokat Apple wyciąga podpisany papier i chowa za nim twarz; na „door” kamera pokazuje w głębi uchylone drzwi i pusty fotel z tabliczką S. JOBS.",

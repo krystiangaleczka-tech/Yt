@@ -45,14 +45,15 @@ def lampka_next(on, seed=3307):
     return KL.warstwa(im, lambda d: KL.napis(d, (130, 36), "NEXT: B. GATES", 27, (120, 40, 40) if on else (70, 60, 66), waga=900))
 
 
-def scena(st, w, t, next_=True):
+def scena(st, w, t, next_=True, lampka=True):
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (88, 72, 92), wzor="cegla", wzor_kolor=(76, 60, 80), cokol=(576, (50, 40, 54)), otwory=[("otwor", LUSTRO)], opaska=(170, 116, 74), x0=W.SC_X0, y0=W.SC_Y0, seed=3309))
     W.podloga(st, KL.podloga(2400, 170, "deski", (104, 82, 78), seed=3311))
     for i, x in enumerate((60, 1236)):
         st.put(KL.spr("kotara kulis", KL.sklej(220, 420, [(KL.R(0, 0, 220, 420), (120, 34, 46), dict(edge=2, shade=0.2))] + [(KL.P([(10 + 42 * k, 0), (26 + 42 * k, 0), (30 + 42 * k, 420), (6 + 42 * k, 420)]), (150, 46, 56), dict(edge=0, cien=0.3)) for k in range(5)], 3313)), x, -110, W.P.wzgorza, w=300, h=770, anchor=(0.5, 0.0), rot=0.6 * math.sin(t * 1.1 + i), shadow=(5, 6, 9, 0.4))
     W.rzecz(st, t, "skrzynia 1", skrzynia(), 236, 640, 100, W.P.wzgorza + 0.005)
     W.rzecz(st, t, "skrzynia 2", skrzynia(130, 90, seed=3304), 250, 541, 76, W.P.wzgorza + 0.005)
-    W.deko(st, "NEXT", lampka_next(next_), 470, 180, h=62)
+    if lampka:  # w zbliżeniu wisi już ponad kadrem
+        W.deko(st, "NEXT", lampka_next(next_), 470, 180, h=62)
     if next_:
         st.put(W.J.glow(), 470, 212, W.P_DEKO + 0.004, w=400, anchor=(0.5, 0.5), mode="add", alpha=0.36, shadow=None, tint=(1.0, 0.8, 0.5))
     W.mebel(st, t, "stolik", "ku_stolik", KL.stol(190, 140, blat=(150, 110, 80), nogi=(90, 64, 54), seed=3315), X_ST, 136, rzad="przod", glebia=-1.0)
@@ -112,7 +113,7 @@ def s_pie_butelka(st, w, t, T):
     Gatesowi w dłoń; Gates patrzy na butelkę, na Jobsa i pierwszy raz obaj się śmieją."""
     t_j, t_c, t_w = sl("pie_butelka", "just"), sl("pie_butelka", "cold"), sl("pie_butelka", "water")
     A.kadr(st, t, T, "PB", na=(650, 420), do=(626, 430), typ_do="Z", ruch_="przejazd", od=t_c - 0.3, przez=0.7, seed=151, wejscie=(-90, 0, 0.9))
-    scena(st, w, t)
+    scena(st, w, t, lampka=False)
 
     def odb():
         return K.lalka(st, t, "odbicie Gatesa", "gates07", XG + 128, h=290, y=664, rzad="korytarz", flip=-1, przod=12, tyl=12, mina=[(0, "neutral"), (t_w + 0.5, "radosc")])

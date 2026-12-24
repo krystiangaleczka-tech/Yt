@@ -89,9 +89,7 @@ def stoly(st, t):
 def s_sad_pozew(st, w, t, T):
     """PP: sędzia liczy na liczydle; na „counted” okienka przeskakują z lewego stosu na prawy; na „189” licznik staje na 189; na „179”
     młotek przybija 179 i prawie cały stos zsuwa się na stronę Gatesa."""
-    t_c, t_1, t_7 = sl("sad_pozew", "counted"), sl("sad_pozew", "189"), sl("sad_pozew", "179")
-    if t_7 <= t_1 + 0.3:
-        t_7 = min(T - 1.3, t_1 + 3.0)
+    t_c, t_1, t_7 = sl("sad_pozew", "counted"), sl("sad_pozew", "189"), sl("sad_pozew", "covered") + 0.35
     A.kadr(st, t, T, "PP", na=(640, 380), do=(700, 384), typ_do="PS", ruch_="dojazd", seed=81, wstrzas=[(t_7 + 0.05, 8.0)], wejscie=(-100, 0, 1.0))
     scena(st, w, t)
     stoly(st, t)

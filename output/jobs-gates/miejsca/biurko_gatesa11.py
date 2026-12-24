@@ -87,7 +87,8 @@ def s_k_list(st, w, t, T):
         prz = lambda s: (XL + 8, YL - 62 + 18 * doc)  # noqa: E731
     K.lalka(st, t, "gates07", "gates07", XG, y=W.y_siedzi("gates07", 312, 622), siedzi=True, nogi=706, flip=1, przod=prz, tyl=lambda s: (XL - 62, YL - 40), mina="neutral", lean=8 - 4 * lz, kiwa=14 - 15 * A.okno(t, t_p - 0.05, t_p + 0.35) + 11 * A.gladko(A.okno(t, t_k - 0.5, t_k - 0.1)))
     if doc > 0:  # dłoń dociska kopertę z wierzchu
-        st.put(KL.spr("dłoń na kopercie", KL.sklej(70, 90, [(KL.P([(14, 0), (56, 0), (54, 44), (16, 44)]), (74, 104, 106), dict(edge=2)), (KL.R(12, 40, 58, 50), (240, 240, 234), dict(edge=1)), (KL.P([(16, 48), (54, 48), (58, 74), (44, 88), (24, 88), (12, 72)]), (240, 204, 168), dict(edge=1))], 3621)), XL + 8, YL - 96 + 16 * doc, W.P_PRZOD + 0.006, h=62, anchor=(0.5, 0.0), rot=-14, shadow=(2, 4, 4, 0.35), alpha=min(1, doc * 3))
+        st.put(KL.spr("ręka na kopercie", KL.sklej(114, 74, [(KL.P([(0, 6), (18, 0), (84, 36), (76, 62), (0, 40)]), (74, 104, 106), dict(edge=2)), (KL.P([(76, 62), (84, 36), (92, 40), (84, 66)]), (240, 240, 234), dict(edge=1)),
+               (KL.P([(84, 65), (92, 41), (106, 45), (112, 57), (101, 69)]), (240, 204, 168), dict(edge=1))], 3621)), XL - 88, YL - 100 + 10 * doc, W.P_PRZOD + 0.006, w=114, anchor=(0.0, 0.0), rot=-10 + 10 * doc, shadow=(2, 4, 4, 0.35), alpha=min(1.0, doc * 3))
     if t < t_k - 0.4:
         a, b = (px, py) if pisze else (XL + 30, YL - 26)
         st.put(KL.spr("pióro", Z.pioro()), a, b + 2, W.P_PRZOD + 0.0075, h=56, anchor=(0.5, 0.98), rot=24 + (5 * math.sin(t * 22) if pisze else 0), shadow=(2, 3, 3, 0.35))
