@@ -1,0 +1,82 @@
+{
+ "text": "And two months before the Mac went on sale, Microsoft unveiled its own version: Windows.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "two",
+   "a": 0.12,
+   "b": 0.32
+  },
+  {
+   "w": "months",
+   "a": 0.32,
+   "b": 0.56
+  },
+  {
+   "w": "before",
+   "a": 0.56,
+   "b": 0.88
+  },
+  {
+   "w": "the",
+   "a": 0.88,
+   "b": 1.0
+  },
+  {
+   "w": "Mac",
+   "a": 1.0,
+   "b": 1.22
+  },
+  {
+   "w": "went",
+   "a": 1.22,
+   "b": 1.42
+  },
+  {
+   "w": "on",
+   "a": 1.42,
+   "b": 1.58
+  },
+  {
+   "w": "sale,",
+   "a": 1.58,
+   "b": 2.02
+  },
+  {
+   "w": "Microsoft",
+   "a": 2.56,
+   "b": 2.94
+  },
+  {
+   "w": "unveiled",
+   "a": 2.94,
+   "b": 3.54
+  },
+  {
+   "w": "its",
+   "a": 3.54,
+   "b": 3.82
+  },
+  {
+   "w": "own",
+   "a": 3.82,
+   "b": 4.06
+  },
+  {
+   "w": "version,",
+   "a": 4.06,
+   "b": 4.5
+  },
+  {
+   "w": "Windows.",
+   "a": 5.02,
+   "b": 5.18
+  }
+ ],
+ "whisper": "and two months before the Mac went on sale, Microsoft unveiled its own version, Windows.",
+ "zgodnosc": 1.0
+}

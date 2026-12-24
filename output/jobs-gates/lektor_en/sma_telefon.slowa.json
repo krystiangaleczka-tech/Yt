@@ -1,0 +1,67 @@
+{
+ "text": "But off camera he did something strange: he called Gates to apologize.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "off",
+   "a": 0.12,
+   "b": 0.3
+  },
+  {
+   "w": "camera",
+   "a": 0.3,
+   "b": 0.66
+  },
+  {
+   "w": "he",
+   "a": 0.66,
+   "b": 0.84
+  },
+  {
+   "w": "did",
+   "a": 0.84,
+   "b": 0.98
+  },
+  {
+   "w": "something",
+   "a": 0.98,
+   "b": 1.28
+  },
+  {
+   "w": "strange.",
+   "a": 1.28,
+   "b": 1.86
+  },
+  {
+   "w": "He",
+   "a": 2.44,
+   "b": 2.56
+  },
+  {
+   "w": "called",
+   "a": 2.56,
+   "b": 2.84
+  },
+  {
+   "w": "Gates",
+   "a": 2.84,
+   "b": 3.16
+  },
+  {
+   "w": "to",
+   "a": 3.16,
+   "b": 3.42
+  },
+  {
+   "w": "apologize.",
+   "a": 3.42,
+   "b": 4.02
+  }
+ ],
+ "whisper": "but off camera he did something strange. He called Gates to apologize.",
+ "zgodnosc": 1.0
+}

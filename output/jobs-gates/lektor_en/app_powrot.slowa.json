@@ -1,0 +1,77 @@
+{
+ "text": "So Apple bought NeXT, and brought home the man it had sent to Siberia.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Apple",
+   "a": 0.16,
+   "b": 0.48
+  },
+  {
+   "w": "bought",
+   "a": 0.48,
+   "b": 0.74
+  },
+  {
+   "w": "next,",
+   "a": 0.74,
+   "b": 1.22
+  },
+  {
+   "w": "and",
+   "a": 1.58,
+   "b": 1.78
+  },
+  {
+   "w": "brought",
+   "a": 1.78,
+   "b": 1.96
+  },
+  {
+   "w": "home",
+   "a": 1.96,
+   "b": 2.26
+  },
+  {
+   "w": "the",
+   "a": 2.26,
+   "b": 2.46
+  },
+  {
+   "w": "man",
+   "a": 2.46,
+   "b": 2.7
+  },
+  {
+   "w": "it",
+   "a": 2.7,
+   "b": 2.84
+  },
+  {
+   "w": "had",
+   "a": 2.84,
+   "b": 2.96
+  },
+  {
+   "w": "sent",
+   "a": 2.96,
+   "b": 3.16
+  },
+  {
+   "w": "to",
+   "a": 3.16,
+   "b": 3.38
+  },
+  {
+   "w": "Siberia.",
+   "a": 3.38,
+   "b": 3.76
+  }
+ ],
+ "whisper": "So Apple bought next, and brought home the man it had sent to Siberia.",
+ "zgodnosc": 1.0
+}

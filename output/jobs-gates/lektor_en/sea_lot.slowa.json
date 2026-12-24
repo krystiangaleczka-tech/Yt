@@ -1,0 +1,92 @@
+{
+ "text": "But now Jobs was building the Macintosh, and a computer without programs is just an expensive lamp.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "now",
+   "a": 0.1,
+   "b": 0.42
+  },
+  {
+   "w": "Jobs",
+   "a": 0.42,
+   "b": 0.82
+  },
+  {
+   "w": "was",
+   "a": 0.82,
+   "b": 1.1
+  },
+  {
+   "w": "building",
+   "a": 1.1,
+   "b": 1.44
+  },
+  {
+   "w": "the",
+   "a": 1.44,
+   "b": 1.62
+  },
+  {
+   "w": "Macintosh,",
+   "a": 1.62,
+   "b": 2.18
+  },
+  {
+   "w": "and",
+   "a": 2.7,
+   "b": 2.94
+  },
+  {
+   "w": "a",
+   "a": 2.94,
+   "b": 3.02
+  },
+  {
+   "w": "computer",
+   "a": 3.02,
+   "b": 3.38
+  },
+  {
+   "w": "without",
+   "a": 3.38,
+   "b": 3.76
+  },
+  {
+   "w": "programs",
+   "a": 3.76,
+   "b": 4.38
+  },
+  {
+   "w": "is",
+   "a": 4.38,
+   "b": 4.72
+  },
+  {
+   "w": "just",
+   "a": 4.72,
+   "b": 5.0
+  },
+  {
+   "w": "an",
+   "a": 5.0,
+   "b": 5.22
+  },
+  {
+   "w": "expensive",
+   "a": 5.22,
+   "b": 5.76
+  },
+  {
+   "w": "lamp.",
+   "a": 5.76,
+   "b": 6.14
+  }
+ ],
+ "whisper": "but now Jobs was building the Macintosh, and a computer without programs is just an expensive lamp.",
+ "zgodnosc": 1.0
+}

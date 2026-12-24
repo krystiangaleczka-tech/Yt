@@ -1,0 +1,77 @@
+{
+ "text": "You'd think they never spoke again. But the truth is stranger: they kept calling.",
+ "slowa": [
+  {
+   "w": "You'd",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "think",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "they",
+   "a": 0.34,
+   "b": 0.54
+  },
+  {
+   "w": "never",
+   "a": 0.54,
+   "b": 0.8
+  },
+  {
+   "w": "spoke",
+   "a": 0.8,
+   "b": 1.1
+  },
+  {
+   "w": "again,",
+   "a": 1.1,
+   "b": 1.52
+  },
+  {
+   "w": "but",
+   "a": 1.9,
+   "b": 2.1
+  },
+  {
+   "w": "the",
+   "a": 2.1,
+   "b": 2.26
+  },
+  {
+   "w": "truth",
+   "a": 2.26,
+   "b": 2.5
+  },
+  {
+   "w": "is",
+   "a": 2.5,
+   "b": 2.74
+  },
+  {
+   "w": "stranger,",
+   "a": 2.74,
+   "b": 3.18
+  },
+  {
+   "w": "they",
+   "a": 3.66,
+   "b": 3.78
+  },
+  {
+   "w": "kept",
+   "a": 3.78,
+   "b": 4.0
+  },
+  {
+   "w": "calling.",
+   "a": 4.0,
+   "b": 4.38
+  }
+ ],
+ "whisper": "You'd think they never spoke again, but the truth is stranger, they kept calling.",
+ "zgodnosc": 1.0
+}

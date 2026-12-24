@@ -1,0 +1,77 @@
+{
+ "text": "So in September 1985, Steve Jobs walked out of the company he had founded.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "September",
+   "a": 0.38,
+   "b": 0.88
+  },
+  {
+   "w": "1985,",
+   "a": 0.88,
+   "b": 2.14
+  },
+  {
+   "w": "Steve",
+   "a": 2.82,
+   "b": 3.18
+  },
+  {
+   "w": "Jobs",
+   "a": 3.18,
+   "b": 3.6
+  },
+  {
+   "w": "walked",
+   "a": 3.6,
+   "b": 3.98
+  },
+  {
+   "w": "out",
+   "a": 3.98,
+   "b": 4.24
+  },
+  {
+   "w": "of",
+   "a": 4.24,
+   "b": 4.34
+  },
+  {
+   "w": "the",
+   "a": 4.34,
+   "b": 4.44
+  },
+  {
+   "w": "company",
+   "a": 4.44,
+   "b": 4.74
+  },
+  {
+   "w": "he",
+   "a": 4.74,
+   "b": 5.0
+  },
+  {
+   "w": "had",
+   "a": 5.0,
+   "b": 5.12
+  },
+  {
+   "w": "founded.",
+   "a": 5.12,
+   "b": 5.48
+  }
+ ],
+ "whisper": "So in September 1985, Steve Jobs walked out of the company he had founded.",
+ "zgodnosc": 1.0
+}

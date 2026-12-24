@@ -1,0 +1,3 @@
+{
+  "pipeline": "## Technika\n\nTeatr papierowy rysowany kodem, silnik `uklad.py` + `papier.py` + klocki z `output/pracownia`. Kod filmu: `output/jobs-gates/`, jedno miejsce to jeden plik w `miejsca/`, ujęcie to funkcja `s_<klucz>`. Podgląd na żywo: `python3 -I output/jobs-gates/na_zywo.py 8`.\n\n- Chwile zdarzeń stoją na słowach lektora (`sl(klucz, słowo)`), więc po nagraniu właściwego głosu ujęcia same się dopasują.\n- Kontrole: `kontrola_ukladu.py --krok 1`, `kontrola_ruchu.py`, `kontrola_ciaglosci.py`, `kontrola_scenografii.py`.\n\n## Lektor\n\nW podglądzie jest głos zastępczy (Kokoro). Nagrania autora wkłada się do `output/jobs-gates/lektor_en/` i puszcza `slowa_lektora.py`.\n\n## Bez logo\n\nNazwy firm tylko własnym krojem, komputery bez znaków."
+}

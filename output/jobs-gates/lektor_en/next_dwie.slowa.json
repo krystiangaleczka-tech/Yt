@@ -1,0 +1,92 @@
+{
+ "text": "Because Jobs wanted to build the whole machine himself, and Gates wanted his software inside everyone else's.",
+ "slowa": [
+  {
+   "w": "because",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "Jobs",
+   "a": 0.24,
+   "b": 0.66
+  },
+  {
+   "w": "wanted",
+   "a": 0.66,
+   "b": 0.98
+  },
+  {
+   "w": "to",
+   "a": 0.98,
+   "b": 1.18
+  },
+  {
+   "w": "build",
+   "a": 1.18,
+   "b": 1.32
+  },
+  {
+   "w": "the",
+   "a": 1.32,
+   "b": 1.5
+  },
+  {
+   "w": "whole",
+   "a": 1.5,
+   "b": 1.76
+  },
+  {
+   "w": "machine",
+   "a": 1.76,
+   "b": 2.2
+  },
+  {
+   "w": "himself,",
+   "a": 2.2,
+   "b": 2.76
+  },
+  {
+   "w": "and",
+   "a": 3.26,
+   "b": 3.48
+  },
+  {
+   "w": "Gates",
+   "a": 3.48,
+   "b": 3.8
+  },
+  {
+   "w": "wanted",
+   "a": 3.8,
+   "b": 4.26
+  },
+  {
+   "w": "his",
+   "a": 4.26,
+   "b": 4.48
+  },
+  {
+   "w": "software",
+   "a": 4.48,
+   "b": 4.96
+  },
+  {
+   "w": "inside",
+   "a": 4.96,
+   "b": 5.5
+  },
+  {
+   "w": "everyone",
+   "a": 5.5,
+   "b": 6.04
+  },
+  {
+   "w": "else's.",
+   "a": 6.04,
+   "b": 6.52
+  }
+ ],
+ "whisper": "because Jobs wanted to build the whole machine himself, and Gates wanted his software inside everyone else's.",
+ "zgodnosc": 1.0
+}

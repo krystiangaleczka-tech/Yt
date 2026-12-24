@@ -1,0 +1,87 @@
+{
+ "text": "Jobs blamed John Sculley, the boss he had hired himself, and plotted to throw him out.",
+ "slowa": [
+  {
+   "w": "Jobs",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "blamed",
+   "a": 0.38,
+   "b": 0.72
+  },
+  {
+   "w": "John",
+   "a": 0.72,
+   "b": 1.16
+  },
+  {
+   "w": "Scully,",
+   "a": 1.16,
+   "b": 1.54
+  },
+  {
+   "w": "the",
+   "a": 2.02,
+   "b": 2.12
+  },
+  {
+   "w": "boss",
+   "a": 2.12,
+   "b": 2.4
+  },
+  {
+   "w": "he",
+   "a": 2.4,
+   "b": 2.6
+  },
+  {
+   "w": "had",
+   "a": 2.6,
+   "b": 2.68
+  },
+  {
+   "w": "hired",
+   "a": 2.68,
+   "b": 3.0
+  },
+  {
+   "w": "himself,",
+   "a": 3.0,
+   "b": 3.42
+  },
+  {
+   "w": "and",
+   "a": 3.82,
+   "b": 3.98
+  },
+  {
+   "w": "plotted",
+   "a": 3.98,
+   "b": 4.28
+  },
+  {
+   "w": "to",
+   "a": 4.28,
+   "b": 4.5
+  },
+  {
+   "w": "throw",
+   "a": 4.5,
+   "b": 4.72
+  },
+  {
+   "w": "him",
+   "a": 4.72,
+   "b": 4.9
+  },
+  {
+   "w": "out.",
+   "a": 4.9,
+   "b": 5.14
+  }
+ ],
+ "whisper": "Jobs blamed John Scully, the boss he had hired himself, and plotted to throw him out.",
+ "zgodnosc": 0.938
+}

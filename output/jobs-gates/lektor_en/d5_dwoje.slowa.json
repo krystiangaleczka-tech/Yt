@@ -1,0 +1,97 @@
+{
+ "text": "So for only the second time ever, they sat down for an interview together, and nobody threw anything.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "for",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "only",
+   "a": 0.34,
+   "b": 0.64
+  },
+  {
+   "w": "the",
+   "a": 0.64,
+   "b": 0.88
+  },
+  {
+   "w": "second",
+   "a": 0.88,
+   "b": 1.08
+  },
+  {
+   "w": "time",
+   "a": 1.08,
+   "b": 1.46
+  },
+  {
+   "w": "ever,",
+   "a": 1.46,
+   "b": 1.82
+  },
+  {
+   "w": "they",
+   "a": 2.1,
+   "b": 2.28
+  },
+  {
+   "w": "sat",
+   "a": 2.28,
+   "b": 2.5
+  },
+  {
+   "w": "down",
+   "a": 2.5,
+   "b": 2.88
+  },
+  {
+   "w": "for",
+   "a": 2.88,
+   "b": 3.12
+  },
+  {
+   "w": "an",
+   "a": 3.12,
+   "b": 3.24
+  },
+  {
+   "w": "interview",
+   "a": 3.24,
+   "b": 3.56
+  },
+  {
+   "w": "together",
+   "a": 3.56,
+   "b": 3.96
+  },
+  {
+   "w": "and",
+   "a": 3.96,
+   "b": 4.56
+  },
+  {
+   "w": "nobody",
+   "a": 4.56,
+   "b": 4.92
+  },
+  {
+   "w": "threw",
+   "a": 4.92,
+   "b": 5.28
+  },
+  {
+   "w": "anything.",
+   "a": 5.28,
+   "b": 5.66
+  }
+ ],
+ "whisper": "So for only the second time ever, they sat down for an interview together and nobody threw anything.",
+ "zgodnosc": 1.0
+}

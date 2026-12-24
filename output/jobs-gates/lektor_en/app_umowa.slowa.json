@@ -1,0 +1,77 @@
+{
+ "text": "Gates put in $150 million, and promised to keep making Office for the Mac.",
+ "slowa": [
+  {
+   "w": "Gates",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "put",
+   "a": 0.24,
+   "b": 0.48
+  },
+  {
+   "w": "in",
+   "a": 0.48,
+   "b": 0.64
+  },
+  {
+   "w": "$150",
+   "a": 0.64,
+   "b": 1.62
+  },
+  {
+   "w": "million",
+   "a": 1.62,
+   "b": 2.16
+  },
+  {
+   "w": "and",
+   "a": 2.16,
+   "b": 3.26
+  },
+  {
+   "w": "promised",
+   "a": 3.26,
+   "b": 3.62
+  },
+  {
+   "w": "to",
+   "a": 3.62,
+   "b": 3.88
+  },
+  {
+   "w": "keep",
+   "a": 3.88,
+   "b": 4.06
+  },
+  {
+   "w": "making",
+   "a": 4.06,
+   "b": 4.4
+  },
+  {
+   "w": "office",
+   "a": 4.4,
+   "b": 4.82
+  },
+  {
+   "w": "for",
+   "a": 4.82,
+   "b": 5.06
+  },
+  {
+   "w": "the",
+   "a": 5.06,
+   "b": 5.18
+  },
+  {
+   "w": "Mac.",
+   "a": 5.18,
+   "b": 5.36
+  }
+ ],
+ "whisper": "Gates put in $150 million and promised to keep making office for the Mac.",
+ "zgodnosc": 1.0
+}

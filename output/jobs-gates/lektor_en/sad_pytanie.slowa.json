@@ -1,0 +1,87 @@
+{
+ "text": "But if nobody stole anything, why did these two keep fighting for almost twenty more years?",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "if",
+   "a": 0.1,
+   "b": 0.22
+  },
+  {
+   "w": "nobody",
+   "a": 0.22,
+   "b": 0.58
+  },
+  {
+   "w": "stole",
+   "a": 0.58,
+   "b": 0.94
+  },
+  {
+   "w": "anything,",
+   "a": 0.94,
+   "b": 1.48
+  },
+  {
+   "w": "why",
+   "a": 2.1,
+   "b": 2.2
+  },
+  {
+   "w": "did",
+   "a": 2.2,
+   "b": 2.36
+  },
+  {
+   "w": "these",
+   "a": 2.36,
+   "b": 2.58
+  },
+  {
+   "w": "two",
+   "a": 2.58,
+   "b": 2.84
+  },
+  {
+   "w": "keep",
+   "a": 2.84,
+   "b": 3.12
+  },
+  {
+   "w": "fighting",
+   "a": 3.12,
+   "b": 3.6
+  },
+  {
+   "w": "for",
+   "a": 3.6,
+   "b": 3.92
+  },
+  {
+   "w": "almost",
+   "a": 3.92,
+   "b": 4.2
+  },
+  {
+   "w": "20",
+   "a": 4.2,
+   "b": 4.58
+  },
+  {
+   "w": "more",
+   "a": 4.58,
+   "b": 4.86
+  },
+  {
+   "w": "years?",
+   "a": 4.86,
+   "b": 5.14
+  }
+ ],
+ "whisper": "But if nobody stole anything, why did these two keep fighting for almost 20 more years?",
+ "zgodnosc": 0.968
+}

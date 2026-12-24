@@ -1,0 +1,82 @@
+{
+ "text": "So when a magazine sat them down together, they bickered like an old married couple.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "when",
+   "a": 0.16,
+   "b": 0.32
+  },
+  {
+   "w": "a",
+   "a": 0.32,
+   "b": 0.44
+  },
+  {
+   "w": "magazine",
+   "a": 0.44,
+   "b": 0.9
+  },
+  {
+   "w": "sat",
+   "a": 0.9,
+   "b": 1.24
+  },
+  {
+   "w": "them",
+   "a": 1.24,
+   "b": 1.44
+  },
+  {
+   "w": "down",
+   "a": 1.44,
+   "b": 1.66
+  },
+  {
+   "w": "together,",
+   "a": 1.66,
+   "b": 2.08
+  },
+  {
+   "w": "they",
+   "a": 2.48,
+   "b": 2.7
+  },
+  {
+   "w": "bickered",
+   "a": 2.7,
+   "b": 3.12
+  },
+  {
+   "w": "like",
+   "a": 3.12,
+   "b": 3.36
+  },
+  {
+   "w": "an",
+   "a": 3.36,
+   "b": 3.5
+  },
+  {
+   "w": "old",
+   "a": 3.5,
+   "b": 3.82
+  },
+  {
+   "w": "married",
+   "a": 3.82,
+   "b": 4.22
+  },
+  {
+   "w": "couple.",
+   "a": 4.22,
+   "b": 4.54
+  }
+ ],
+ "whisper": "So when a magazine sat them down together, they bickered like an old married couple.",
+ "zgodnosc": 1.0
+}

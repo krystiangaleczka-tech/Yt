@@ -1,0 +1,92 @@
+{
+ "text": "So Jobs started NeXT, to build a perfect black cube, and once again he needed Gates's programs.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Jobs",
+   "a": 0.18,
+   "b": 0.52
+  },
+  {
+   "w": "started",
+   "a": 0.52,
+   "b": 0.92
+  },
+  {
+   "w": "next",
+   "a": 0.92,
+   "b": 1.34
+  },
+  {
+   "w": "to",
+   "a": 1.34,
+   "b": 1.7
+  },
+  {
+   "w": "build",
+   "a": 1.7,
+   "b": 1.88
+  },
+  {
+   "w": "a",
+   "a": 1.88,
+   "b": 2.08
+  },
+  {
+   "w": "perfect",
+   "a": 2.08,
+   "b": 2.46
+  },
+  {
+   "w": "black",
+   "a": 2.46,
+   "b": 2.8
+  },
+  {
+   "w": "cube,",
+   "a": 2.8,
+   "b": 3.22
+  },
+  {
+   "w": "and",
+   "a": 3.62,
+   "b": 3.84
+  },
+  {
+   "w": "once",
+   "a": 3.84,
+   "b": 4.06
+  },
+  {
+   "w": "again",
+   "a": 4.06,
+   "b": 4.36
+  },
+  {
+   "w": "he",
+   "a": 4.36,
+   "b": 4.56
+  },
+  {
+   "w": "needed",
+   "a": 4.56,
+   "b": 4.82
+  },
+  {
+   "w": "Gates'",
+   "a": 4.82,
+   "b": 5.16
+  },
+  {
+   "w": "programs.",
+   "a": 5.36,
+   "b": 5.84
+  }
+ ],
+ "whisper": "So Jobs started next to build a perfect black cube, and once again he needed Gates' programs.",
+ "zgodnosc": 0.941
+}

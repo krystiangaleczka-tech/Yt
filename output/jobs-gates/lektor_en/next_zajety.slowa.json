@@ -1,0 +1,52 @@
+{
+ "text": "And upstairs, one engineer noticed, Jobs wasn't even busy.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "upstairs,",
+   "a": 0.12,
+   "b": 0.52
+  },
+  {
+   "w": "one",
+   "a": 0.84,
+   "b": 0.92
+  },
+  {
+   "w": "engineer",
+   "a": 0.92,
+   "b": 1.28
+  },
+  {
+   "w": "noticed.",
+   "a": 1.28,
+   "b": 1.82
+  },
+  {
+   "w": "Jobs",
+   "a": 2.62,
+   "b": 2.62
+  },
+  {
+   "w": "wasn't",
+   "a": 2.62,
+   "b": 3.0
+  },
+  {
+   "w": "even",
+   "a": 3.0,
+   "b": 3.18
+  },
+  {
+   "w": "busy.",
+   "a": 3.18,
+   "b": 3.5
+  }
+ ],
+ "whisper": "and upstairs, one engineer noticed. Jobs wasn't even busy.",
+ "zgodnosc": 1.0
+}

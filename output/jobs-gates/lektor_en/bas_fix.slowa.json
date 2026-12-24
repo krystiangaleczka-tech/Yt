@@ -1,0 +1,82 @@
+{
+ "text": "It starts with Apple's first big hit, a computer so basic it couldn't do decimals.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "starts",
+   "a": 0.12,
+   "b": 0.38
+  },
+  {
+   "w": "with",
+   "a": 0.38,
+   "b": 0.62
+  },
+  {
+   "w": "Apple's",
+   "a": 0.62,
+   "b": 1.12
+  },
+  {
+   "w": "first",
+   "a": 1.12,
+   "b": 1.32
+  },
+  {
+   "w": "big",
+   "a": 1.32,
+   "b": 1.62
+  },
+  {
+   "w": "hit,",
+   "a": 1.62,
+   "b": 1.92
+  },
+  {
+   "w": "a",
+   "a": 2.36,
+   "b": 2.42
+  },
+  {
+   "w": "computer",
+   "a": 2.42,
+   "b": 2.72
+  },
+  {
+   "w": "so",
+   "a": 2.72,
+   "b": 3.06
+  },
+  {
+   "w": "basic",
+   "a": 3.06,
+   "b": 3.48
+  },
+  {
+   "w": "it",
+   "a": 3.48,
+   "b": 3.72
+  },
+  {
+   "w": "couldn't",
+   "a": 3.72,
+   "b": 3.96
+  },
+  {
+   "w": "do",
+   "a": 3.96,
+   "b": 4.12
+  },
+  {
+   "w": "decimals.",
+   "a": 4.12,
+   "b": 4.68
+  }
+ ],
+ "whisper": "It starts with Apple's first big hit, a computer so basic it couldn't do decimals.",
+ "zgodnosc": 1.0
+}

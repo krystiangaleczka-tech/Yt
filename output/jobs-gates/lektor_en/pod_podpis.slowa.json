@@ -1,0 +1,107 @@
+{
+ "text": "So Apple signed a paper: Windows could use pieces of the Mac's look. That same week, Windows went on sale.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Apple",
+   "a": 0.16,
+   "b": 0.46
+  },
+  {
+   "w": "signed",
+   "a": 0.46,
+   "b": 0.8
+  },
+  {
+   "w": "a",
+   "a": 0.8,
+   "b": 0.94
+  },
+  {
+   "w": "paper.",
+   "a": 0.94,
+   "b": 1.28
+  },
+  {
+   "w": "Windows",
+   "a": 2.0,
+   "b": 2.0
+  },
+  {
+   "w": "could",
+   "a": 2.0,
+   "b": 2.28
+  },
+  {
+   "w": "use",
+   "a": 2.28,
+   "b": 2.54
+  },
+  {
+   "w": "pieces",
+   "a": 2.54,
+   "b": 2.9
+  },
+  {
+   "w": "of",
+   "a": 2.9,
+   "b": 3.16
+  },
+  {
+   "w": "the",
+   "a": 3.16,
+   "b": 3.28
+  },
+  {
+   "w": "Mac's",
+   "a": 3.28,
+   "b": 3.72
+  },
+  {
+   "w": "look.",
+   "a": 3.72,
+   "b": 3.9
+  },
+  {
+   "w": "That",
+   "a": 4.48,
+   "b": 4.6
+  },
+  {
+   "w": "same",
+   "a": 4.6,
+   "b": 4.88
+  },
+  {
+   "w": "week,",
+   "a": 4.88,
+   "b": 5.22
+  },
+  {
+   "w": "Windows",
+   "a": 5.46,
+   "b": 5.68
+  },
+  {
+   "w": "went",
+   "a": 5.68,
+   "b": 5.94
+  },
+  {
+   "w": "on",
+   "a": 5.94,
+   "b": 6.12
+  },
+  {
+   "w": "sale.",
+   "a": 6.12,
+   "b": 6.44
+  }
+ ],
+ "whisper": "So Apple signed a paper. Windows could use pieces of the Mac's look. That same week, Windows went on sale.",
+ "zgodnosc": 1.0
+}

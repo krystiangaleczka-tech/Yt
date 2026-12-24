@@ -1,0 +1,57 @@
+{
+ "text": "Steve Jobs and Bill Gates spent thirty years proving it.",
+ "slowa": [
+  {
+   "w": "Steve",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "Jobs",
+   "a": 0.26,
+   "b": 0.64
+  },
+  {
+   "w": "and",
+   "a": 0.64,
+   "b": 0.86
+  },
+  {
+   "w": "Bill",
+   "a": 0.86,
+   "b": 1.06
+  },
+  {
+   "w": "Gates",
+   "a": 1.06,
+   "b": 1.36
+  },
+  {
+   "w": "spent",
+   "a": 1.36,
+   "b": 1.62
+  },
+  {
+   "w": "30",
+   "a": 1.62,
+   "b": 2.06
+  },
+  {
+   "w": "years",
+   "a": 2.06,
+   "b": 2.36
+  },
+  {
+   "w": "proving",
+   "a": 2.36,
+   "b": 2.7
+  },
+  {
+   "w": "it.",
+   "a": 2.7,
+   "b": 2.96
+  }
+ ],
+ "whisper": "Steve Jobs and Bill Gates spent 30 years proving it.",
+ "zgodnosc": 0.947
+}

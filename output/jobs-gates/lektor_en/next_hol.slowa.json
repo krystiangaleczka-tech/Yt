@@ -1,0 +1,97 @@
+{
+ "text": "But when Gates came to visit, Jobs left him sitting in the lobby for up to an hour.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "when",
+   "a": 0.12,
+   "b": 0.28
+  },
+  {
+   "w": "Gates",
+   "a": 0.28,
+   "b": 0.56
+  },
+  {
+   "w": "came",
+   "a": 0.56,
+   "b": 0.84
+  },
+  {
+   "w": "to",
+   "a": 0.84,
+   "b": 1.02
+  },
+  {
+   "w": "visit,",
+   "a": 1.02,
+   "b": 1.32
+  },
+  {
+   "w": "Jobs",
+   "a": 1.92,
+   "b": 2.1
+  },
+  {
+   "w": "left",
+   "a": 2.1,
+   "b": 2.4
+  },
+  {
+   "w": "him",
+   "a": 2.4,
+   "b": 2.62
+  },
+  {
+   "w": "sitting",
+   "a": 2.62,
+   "b": 2.86
+  },
+  {
+   "w": "in",
+   "a": 2.86,
+   "b": 3.06
+  },
+  {
+   "w": "the",
+   "a": 3.06,
+   "b": 3.18
+  },
+  {
+   "w": "lobby",
+   "a": 3.18,
+   "b": 3.5
+  },
+  {
+   "w": "for",
+   "a": 3.5,
+   "b": 3.74
+  },
+  {
+   "w": "up",
+   "a": 3.74,
+   "b": 3.92
+  },
+  {
+   "w": "to",
+   "a": 3.92,
+   "b": 4.1
+  },
+  {
+   "w": "an",
+   "a": 4.1,
+   "b": 4.2
+  },
+  {
+   "w": "hour.",
+   "a": 4.2,
+   "b": 4.48
+  }
+ ],
+ "whisper": "But when Gates came to visit, Jobs left him sitting in the lobby for up to an hour.",
+ "zgodnosc": 1.0
+}

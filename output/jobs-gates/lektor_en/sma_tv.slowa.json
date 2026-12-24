@@ -1,0 +1,97 @@
+{
+ "text": "So he got even on national television. Microsoft's only problem, he said, was that they had no taste.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "he",
+   "a": 0.12,
+   "b": 0.26
+  },
+  {
+   "w": "got",
+   "a": 0.26,
+   "b": 0.44
+  },
+  {
+   "w": "even",
+   "a": 0.44,
+   "b": 0.8
+  },
+  {
+   "w": "on",
+   "a": 0.8,
+   "b": 1.06
+  },
+  {
+   "w": "national",
+   "a": 1.06,
+   "b": 1.52
+  },
+  {
+   "w": "television.",
+   "a": 1.52,
+   "b": 2.14
+  },
+  {
+   "w": "Microsoft's",
+   "a": 3.06,
+   "b": 3.58
+  },
+  {
+   "w": "only",
+   "a": 3.58,
+   "b": 3.82
+  },
+  {
+   "w": "problem,",
+   "a": 3.82,
+   "b": 4.36
+  },
+  {
+   "w": "he",
+   "a": 4.42,
+   "b": 4.58
+  },
+  {
+   "w": "said,",
+   "a": 4.58,
+   "b": 4.86
+  },
+  {
+   "w": "was",
+   "a": 5.16,
+   "b": 5.36
+  },
+  {
+   "w": "that",
+   "a": 5.36,
+   "b": 5.56
+  },
+  {
+   "w": "they",
+   "a": 5.56,
+   "b": 5.74
+  },
+  {
+   "w": "had",
+   "a": 5.74,
+   "b": 5.92
+  },
+  {
+   "w": "no",
+   "a": 5.92,
+   "b": 6.18
+  },
+  {
+   "w": "taste.",
+   "a": 6.18,
+   "b": 6.48
+  }
+ ],
+ "whisper": "So he got even on national television. Microsoft's only problem, he said, was that they had no taste.",
+ "zgodnosc": 1.0
+}

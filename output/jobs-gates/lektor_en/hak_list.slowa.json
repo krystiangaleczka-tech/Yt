@@ -1,0 +1,77 @@
+{
+ "text": "But when Jobs was dying, a letter beside his bed was from Bill Gates.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "when",
+   "a": 0.12,
+   "b": 0.3
+  },
+  {
+   "w": "Jobs",
+   "a": 0.3,
+   "b": 0.68
+  },
+  {
+   "w": "was",
+   "a": 0.68,
+   "b": 0.98
+  },
+  {
+   "w": "dying,",
+   "a": 0.98,
+   "b": 1.44
+  },
+  {
+   "w": "a",
+   "a": 1.88,
+   "b": 2.02
+  },
+  {
+   "w": "letter",
+   "a": 2.02,
+   "b": 2.22
+  },
+  {
+   "w": "beside",
+   "a": 2.22,
+   "b": 2.62
+  },
+  {
+   "w": "his",
+   "a": 2.62,
+   "b": 2.82
+  },
+  {
+   "w": "bed",
+   "a": 2.82,
+   "b": 3.12
+  },
+  {
+   "w": "was",
+   "a": 3.12,
+   "b": 3.34
+  },
+  {
+   "w": "from",
+   "a": 3.34,
+   "b": 3.58
+  },
+  {
+   "w": "Bill",
+   "a": 3.58,
+   "b": 3.84
+  },
+  {
+   "w": "Gates.",
+   "a": 3.84,
+   "b": 4.2
+  }
+ ],
+ "whisper": "But when Jobs was dying, a letter beside his bed was from Bill Gates.",
+ "zgodnosc": 1.0
+}

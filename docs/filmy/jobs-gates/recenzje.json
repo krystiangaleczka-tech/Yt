@@ -1,0 +1,67 @@
+{
+ "akty": {
+  "1": "zapowiedź, hak i zaloty Jobsa do Gatesa (0:00–1:41). Do oceny: czy idea ma być pierwszym zdaniem filmu.",
+  "2": "awantura i włamanie do Xeroksa (1:41–2:31). Do oceny: tempo wielkiej kłótni.",
+  "3": "Jobs traci Apple, a Sculley podpisuje zgodę dla Microsoftu; sąd (2:31–3:37). „Siberia” poważnie, bez gagów.",
+  "4": "NeXT, kanapa z 1991 roku, Windows 95 i przeprosiny (3:37–4:43). Do oceny: kurtynka na wulgarnej odmowie Gatesa.",
+  "5": "Apple tonie, powrót Jobsa, umowa ze 150 milionami i Boston (4:43–5:24).",
+  "6": "reklama, woda z lodem i scena z 2007 roku (5:24–6:04).",
+  "7": "ostatnia rozmowa i list (6:04–6:51). Poważnie, bez gagów poza dwoma biografami."
+ },
+ "lista": [
+  {
+   "key": "scenariusz",
+   "label": "Scenariusz",
+   "ok": true,
+   "note": "Zgodny z faktami i ze scenariuszem v2. Sam scenariusz czeka na zatwierdzenie."
+  },
+  {
+   "key": "chronologia",
+   "label": "Chronologia",
+   "ok": true,
+   "note": "1977 → 2011 po kolei; jedyny skok wstecz to żart Gatesa o Xeroksie (1979), z tabliczką roku."
+  },
+  {
+   "key": "beaty",
+   "label": "Beaty",
+   "ok": true,
+   "note": "Każda scena ma zmianę; kontrola retencji: 0 błędów, 0 uwag."
+  },
+  {
+   "key": "tempo",
+   "label": "Tempo",
+   "ok": true,
+   "note": "Średnio 5,5 s na ujęcie, pierwsza akcja w 11. sekundzie, najdłużej bez akcji 23 s."
+  },
+  {
+   "key": "narracja",
+   "label": "Narracja",
+   "ok": true,
+   "note": "71 kwestii, jeden zwrot wspólny z innym filmem („each of them”). Głos jest TYMCZASOWY."
+  },
+  {
+   "key": "ciaglosc",
+   "label": "Ciągłość",
+   "ok": true,
+   "note": "Księga świata 0/0/0, kontrola ciągłości ujęć 0 błędów."
+  },
+  {
+   "key": "pary",
+   "label": "Pary cięć",
+   "ok": true,
+   "note": "Klatki przed cięciem i po nim obejrzane; barwy sąsiednich miejsc wyraźnie różne (ΔE co najmniej 5)."
+  },
+  {
+   "key": "kadr",
+   "label": "Kadr",
+   "ok": true,
+   "note": "Klatki każdego ujęcia obejrzane, kontrola układu i ruchu bez błędów."
+  },
+  {
+   "key": "oryginalnosc",
+   "label": "Oryginalność",
+   "ok": true,
+   "note": "Rywalizacja dwóch ludzi i telefon ze sznurka: pierwszy raz na kanale; bez logo firm."
+  }
+ ]
+}

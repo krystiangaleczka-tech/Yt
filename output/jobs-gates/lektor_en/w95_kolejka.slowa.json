@@ -1,0 +1,87 @@
+{
+ "text": "But the world was picking a side: people lined up at midnight to buy Windows 95.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "the",
+   "a": 0.12,
+   "b": 0.22
+  },
+  {
+   "w": "world",
+   "a": 0.22,
+   "b": 0.52
+  },
+  {
+   "w": "was",
+   "a": 0.52,
+   "b": 0.78
+  },
+  {
+   "w": "picking",
+   "a": 0.78,
+   "b": 1.0
+  },
+  {
+   "w": "a",
+   "a": 1.0,
+   "b": 1.22
+  },
+  {
+   "w": "side.",
+   "a": 1.22,
+   "b": 1.64
+  },
+  {
+   "w": "People",
+   "a": 2.2,
+   "b": 2.4
+  },
+  {
+   "w": "lined",
+   "a": 2.4,
+   "b": 2.76
+  },
+  {
+   "w": "up",
+   "a": 2.76,
+   "b": 3.0
+  },
+  {
+   "w": "at",
+   "a": 3.0,
+   "b": 3.14
+  },
+  {
+   "w": "midnight",
+   "a": 3.14,
+   "b": 3.54
+  },
+  {
+   "w": "to",
+   "a": 3.54,
+   "b": 3.78
+  },
+  {
+   "w": "buy",
+   "a": 3.78,
+   "b": 4.0
+  },
+  {
+   "w": "Windows",
+   "a": 4.0,
+   "b": 4.4
+  },
+  {
+   "w": "95.",
+   "a": 4.4,
+   "b": 4.94
+  }
+ ],
+ "whisper": "But the world was picking a side. People lined up at midnight to buy Windows 95.",
+ "zgodnosc": 1.0
+}

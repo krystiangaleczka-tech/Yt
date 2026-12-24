@@ -1,0 +1,57 @@
+{
+ "text": "And Jobs just handed him a cold bottle of water.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "Jobs",
+   "a": 0.12,
+   "b": 0.48
+  },
+  {
+   "w": "just",
+   "a": 0.48,
+   "b": 0.68
+  },
+  {
+   "w": "handed",
+   "a": 0.68,
+   "b": 1.04
+  },
+  {
+   "w": "him",
+   "a": 1.04,
+   "b": 1.26
+  },
+  {
+   "w": "a",
+   "a": 1.26,
+   "b": 1.58
+  },
+  {
+   "w": "cold",
+   "a": 1.58,
+   "b": 1.88
+  },
+  {
+   "w": "bottle",
+   "a": 1.88,
+   "b": 2.28
+  },
+  {
+   "w": "of",
+   "a": 2.28,
+   "b": 2.5
+  },
+  {
+   "w": "water.",
+   "a": 2.5,
+   "b": 2.78
+  }
+ ],
+ "whisper": "and Jobs just handed him a cold bottle of water.",
+ "zgodnosc": 1.0
+}

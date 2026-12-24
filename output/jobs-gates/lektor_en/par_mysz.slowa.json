@@ -1,0 +1,77 @@
+{
+ "text": "Inside were windows, icons and a mouse, which Xerox had built but wasn't selling.",
+ "slowa": [
+  {
+   "w": "Inside",
+   "a": 0.0,
+   "b": 0.36
+  },
+  {
+   "w": "were",
+   "a": 0.36,
+   "b": 0.62
+  },
+  {
+   "w": "windows,",
+   "a": 0.62,
+   "b": 1.12
+  },
+  {
+   "w": "icons,",
+   "a": 1.44,
+   "b": 1.84
+  },
+  {
+   "w": "and",
+   "a": 2.08,
+   "b": 2.14
+  },
+  {
+   "w": "a",
+   "a": 2.14,
+   "b": 2.26
+  },
+  {
+   "w": "mouse,",
+   "a": 2.26,
+   "b": 2.56
+  },
+  {
+   "w": "which",
+   "a": 3.12,
+   "b": 3.22
+  },
+  {
+   "w": "Xerox",
+   "a": 3.22,
+   "b": 3.76
+  },
+  {
+   "w": "had",
+   "a": 3.76,
+   "b": 3.98
+  },
+  {
+   "w": "built",
+   "a": 3.98,
+   "b": 4.2
+  },
+  {
+   "w": "but",
+   "a": 4.2,
+   "b": 4.42
+  },
+  {
+   "w": "wasn't",
+   "a": 4.42,
+   "b": 4.76
+  },
+  {
+   "w": "selling.",
+   "a": 4.76,
+   "b": 5.08
+  }
+ ],
+ "whisper": "Inside were windows, icons, and a mouse, which Xerox had built but wasn't selling.",
+ "zgodnosc": 1.0
+}
