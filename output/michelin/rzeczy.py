@@ -713,10 +713,15 @@ def nozyczki(h=170, rozwarcie=0.5, seed=143):
 
 
 @klocek
-def zaspa(w=500, h=90, kolor=(240, 244, 249), seed=145):
+def zaspa(w=500, h=90, kolor=(240, 244, 249), zanik=False, seed=145):
+    """Kopczyk śniegu; zanik — dół arkusza rozpływa się w śniegu pod spodem."""
     r = random.Random(seed)
     pts = [(w * i / 16, h * (1 - math.sin(math.pi * i / 16) ** 0.7 * r.uniform(0.82, 0.96)) + 2) for i in range(17)]
-    return sklej(w, h, [(P(pts + [(w, h), (0, h)]), kolor, dict(edge=2, contrast=0.6, **G))], seed)
+    im = sklej(w, h, [(P(pts + [(w, h), (0, h)]), kolor, dict(edge=2, contrast=0.6, **G))], seed)
+    if zanik:
+        k = np.clip((h - np.arange(h)) / (h * 0.45), 0, 1)[:, None]
+        im.putalpha(Image.fromarray((np.asarray(im.getchannel("A")) * k).astype(np.uint8)))
+    return im
 
 
 @klocek
@@ -781,3 +786,143 @@ def widok_lak(w=440, h=340, pora="lato", seed=171):
         parts.append((P([(w * i / 20, h * (y0 - amp * math.sin(i * 0.42 + j * 2.1 + seed))) for i in range(21)] + [(w, h), (0, h)]), kol, dict(edge=2, kind="lisc", contrast=0.6)))
     im.alpha_composite(sklej(w, h, parts, seed))
     return im
+
+
+@klocek
+def niebo2(w=2800, h=780, gora=(150, 196, 214), dol=(238, 240, 214), chmury=None, n=7, gwiazdy=0, ksiezyc=None, slonce=None, seed=181):
+    """Niebo z dwóch barw (papierowy gradient) z chmurami wyciętymi z papieru; gwiazdy — ile drobnych punktów; ksiezyc/slonce — (u, v, promień, barwa)."""
+    t = np.linspace(0, 1, h)[:, None, None]
+    a = np.repeat(np.array(gora)[None, None, :] * (1 - t) + np.array(dol)[None, None, :] * t, w, axis=1).astype(np.float32)
+    lum = KL.Z0.texture("gladki", w, h, seed)[..., None]
+    im = Image.fromarray(np.clip(a * (1 + (lum - 1) * 0.5), 0, 255).astype(np.uint8)).convert("RGBA")
+    r = random.Random(seed)
+    parts = []
+    for c in (ksiezyc, slonce):
+        if c:
+            parts.append((E(c[0] * w, c[1] * h, c[2], c[2]), c[3], dict(edge=2, **G)))
+    if chmury:
+        for i in range(n):
+            x, y, s = w * (i + r.uniform(0.2, 0.8)) / n, h * r.uniform(0.08, 0.4), r.uniform(0.7, 1.4)
+            parts.append((M(*[E(x + dx * s, y - dy * s, rr * s, rr * s * 0.62) for dx, dy, rr in ((-90, 0, 52), (-36, 18, 66), (34, 22, 72), (92, 2, 54), (0, -4, 80))]), sh(chmury, r.uniform(0.95, 1.04)), dict(edge=2, cien=0.25, **G)))
+    if parts:
+        im.alpha_composite(sklej(w, h, parts, seed))
+    if gwiazdy:
+        d = ImageDraw.Draw(im)
+        for _ in range(gwiazdy):
+            x, y, s = r.uniform(0, w), r.uniform(0, h * 0.6), r.uniform(1.0, 2.6)
+            d.ellipse([x - s, y - s, x + s, y + s], fill=(244, 238, 210, 220))
+    return im
+
+
+@klocek
+def dom_z_bliska(w=900, h=300, kamien=(126, 116, 104), rama=(58, 54, 56), dach=(92, 84, 80), wyciete=(1, 3), swiatlo=(246, 206, 126), jasne=None, snieg=False, drzwi=True, seed=183):
+    """Ten sam dom na wzgórzu, bliżej: kamień, siedem wielkich szyb, płaski dach. Szyby z `wyciete` są naprawdę wycięte (za nimi stoi wnętrze i postać);
+    jasne — które z pozostałych świecą (None: wszystkie)."""
+    r = random.Random(seed)
+    parts = [(P([(w * 0.02, h - 2), (w * 0.03, h * 0.66), (w * 0.97, h * 0.66), (w * 0.99, h - 2)]), kamien, dict(edge=2, shade=0.2)), (R(w * 0.04, h * 0.2, w * 0.24, h * 0.7), sh(kamien, 1.08), dict(edge=2)), (R(w * 0.235, h * 0.2, w * 0.965, h * 0.68), rama, dict(edge=1))]
+    y = h * 0.7
+    while y < h - 8:  # kamienie cokołu
+        x = w * 0.04 + r.uniform(-10, 10)
+        while x < w * 0.95:
+            ww = r.uniform(34, 70)
+            parts.append((R(x, y, min(x + ww, w * 0.97), y + h * 0.085), sh(kamien, r.uniform(0.86, 1.16)), dict(edge=1, cien=0.25)))
+            x += ww + 4
+        y += h * 0.1
+    for yy in (0.27, 0.36, 0.45, 0.54, 0.62):
+        x = w * 0.05
+        while x < w * 0.225:
+            ww = r.uniform(26, 50)
+            parts.append((R(x, h * yy, min(x + ww, w * 0.235), h * (yy + 0.075)), sh(kamien, r.uniform(0.92, 1.2)), dict(edge=1, cien=0.25)))
+            x += ww + 4
+    if drzwi:
+        parts += [(R(w * 0.1, h * 0.3, w * 0.19, h * 0.7), (92, 62, 44), dict(edge=2)), (R(w * 0.112, h * 0.33, w * 0.178, h * 0.5), (240, 204, 130) if (jasne is None) else (74, 84, 92), dict(edge=1, **G)), (E(w * 0.178, h * 0.54, 4, 4), (212, 176, 96))]
+    for i in range(7):
+        x0, y0, x1, y1 = okno_domu(i, w, h)
+        if i not in wyciete:
+            j = jasne is None or i in jasne
+            parts.append((R(x0, y0, x1, y1), swiatlo if j else (78, 92, 102), dict(cien=0.2, **G)))
+            if j:
+                parts.append((R(x0, y0 + (y1 - y0) * 0.72, x1, y1), sh(swiatlo, 0.72), dict(cien=0.1, **G)))
+    parts += [(P([(0, h * 0.1), (w - 2, h * 0.04), (w - 2, h * 0.13), (0, h * 0.2)]), dach, dict(edge=2, shade=0.1)), (R(w * 0.13, 1, w * 0.18, h * 0.13), sh(kamien, 0.9), dict(edge=1))]
+    if snieg:
+        parts.append((P([(0, h * 0.09), (w * 0.4, h * 0.03), (w - 2, 0), (w - 2, h * 0.07), (w * 0.6, h * 0.09), (0, h * 0.14)]), (242, 246, 250), dict(edge=1, **G)))
+        parts += [(P([(x - 5, h * 0.12), (x + 5, h * 0.12), (x, h * 0.12 + r.uniform(12, 30))]), (226, 238, 246), dict(cien=0.1, **G)) for x in [w * u for u in (0.3, 0.36, 0.47, 0.55, 0.66, 0.73, 0.88)]]
+    im = sklej(w, h, parts, seed)
+    a = np.asarray(im.getchannel("A")).copy()
+    for i in wyciete:
+        x0, y0, x1, y1 = (int(v) for v in okno_domu(i, w, h))
+        a[y0:y1, x0:x1] = 0
+    im.putalpha(Image.fromarray(a))
+    return im
+
+
+def okno_domu(i, w=900, h=300):
+    """Prostokąt i-tej szyby (0–6) na arkuszu domu."""
+    s = 0.72 * w / 7
+    return w * 0.24 + s * i + 5, h * 0.235, w * 0.24 + s * (i + 1) - 5, h * 0.655
+
+
+@klocek
+def kapelusz(typ="melonik", w=110, kolor=(66, 58, 56), wstazka=(150, 60, 50), seed=185):
+    """Sam kapelusz (bez głowy): melonik | kapelusz | cylinder | beret | slomkowy."""
+    h = {"melonik": 0.56, "kapelusz": 0.56, "cylinder": 0.9, "beret": 0.42, "slomkowy": 0.44}[typ]
+    h = int(w * h)
+    if typ == "beret":
+        parts = [(E(w / 2, h * 0.52, w * 0.46, h * 0.4), kolor, dict(edge=2)), (R(w * 0.48, 1, w * 0.53, h * 0.18), kolor), (R(w * 0.22, h * 0.76, w * 0.78, h * 0.94), sh(kolor, 0.7), dict(edge=1))]
+    else:
+        g = {"melonik": 0.3, "kapelusz": 0.27, "cylinder": 0.26, "slomkowy": 0.29}[typ]
+        kor = M(R(w * (0.5 - g), h * 0.4, w * (0.5 + g), h * 0.88), E(w / 2, h * 0.42, w * g, h * 0.38)) if typ == "melonik" else (P([(w * (0.5 - g), h * 0.88), (w * (0.52 - g), h * 0.1), (w * 0.46, h * 0.18), (w * (0.48 + g), h * 0.06), (w * (0.5 + g), h * 0.88)]) if typ == "kapelusz" else R(w * (0.5 - g), 3, w * (0.5 + g), h * 0.88))
+        parts = [(kor, kolor, dict(edge=2, shade=0.14)), (R(w * (0.5 - g), h * 0.68, w * (0.5 + g), h * 0.82), wstazka, dict(edge=1)), (E(w / 2, h * 0.89, w * 0.48, h * 0.1 if typ != "cylinder" else h * 0.07), sh(kolor, 0.9), dict(edge=2))]
+    return sklej(w, h, parts, seed)
+
+
+@klocek
+def miotla(h=260, seed=187):
+    w = int(h * 0.26)
+    parts = [(R(w / 2 - 4, 2, w / 2 + 4, h * 0.72), (150, 108, 70), dict(edge=1)), (R(w * 0.26, h * 0.7, w * 0.74, h * 0.76), (150, 60, 50), dict(edge=1))]
+    for i in range(9):
+        parts.append((P([(w * (0.28 + 0.05 * i), h * 0.75), (w * (0.33 + 0.05 * i), h * 0.75), (w * (0.1 + 0.1 * i), h - 2), (w * (0.02 + 0.1 * i), h - 2)]), sh((214, 176, 100), 0.88 + 0.05 * (i % 4)), dict(edge=1, cien=0.25)))
+    return sklej(w, h, parts, seed)
+
+
+@klocek
+def skrzynka(w=110, h=240, kolor=(92, 112, 132), otwarta=0.0, seed=189):
+    """Skrzynka na listy na słupku: okrągły daszek, klapka z przodu (otwarta 0..1 — klapka uchylona)."""
+    parts = [(R(w / 2 - 9, h * 0.36, w / 2 + 9, h), (120, 92, 66), dict(edge=1)), (M(R(6, h * 0.14, w - 6, h * 0.4), E(w / 2, h * 0.15, w / 2 - 6, h * 0.13)), kolor, dict(edge=2, shade=0.14)),
+             (R(18, h * 0.19, w - 18, h * 0.24), (36, 40, 46), dict(cien=0.0)), (P([(16, h * 0.18 - 26 * otwarta), (w - 16, h * 0.18 - 26 * otwarta), (w - 18, h * 0.245 - 30 * otwarta), (18, h * 0.245 - 30 * otwarta)]), sh(kolor, 1.25), dict(edge=1))]
+    im = sklej(w, h, parts, seed)
+    return warstwa(im, lambda d: KL.napis(d, (w / 2, h * 0.32), "MAIL", w * 0.2, (240, 232, 208), waga=900))
+
+
+@klocek
+def koperta_tyl(w=330, h=210, kolor=(236, 222, 190), otwarta=True, seed=191):
+    """Tył koperty: skosy klapek; otwarta — widać wnętrze i klapkę odchyloną do góry (jeden arkusz, przód osobno: przod_koperty)."""
+    g = h * 0.4 if otwarta else 0
+    H = int(h + g)
+    parts = []
+    if otwarta:
+        parts.append((P([(6, g + 6), (w / 2, 4), (w - 6, g + 6)]), sh(kolor, 0.84), dict(edge=2)))
+    parts.append((R(2, g, w - 2, H - 2), sh(kolor, 0.7), dict(edge=2, **G)))
+    return sklej(w, H, parts, seed)
+
+
+@klocek
+def przod_koperty(w=330, h=210, kolor=(236, 222, 190), seed=193):
+    """Kieszeń koperty od tyłu: dwa boczne skosy i dolny trójkąt; u góry wycięcie w V, za które wpada zawartość."""
+    return sklej(w, h, [(P([(2, 4), (w * 0.52, h * 0.56), (2, h - 2)]), sh(kolor, 0.95), dict(edge=1)), (P([(w - 2, 4), (w * 0.48, h * 0.56), (w - 2, h - 2)]), sh(kolor, 0.95), dict(edge=1)), (P([(2, h - 2), (w / 2, h * 0.42), (w - 2, h - 2)]), kolor, dict(edge=2, cien=0.4))], seed)
+
+
+@klocek
+def kwiaty(w=180, h=90, kolory=((226, 176, 78), (204, 98, 96), (244, 240, 226)), lisc=(120, 146, 96), seed=195):
+    """Kępa kwiatów polnych (kwietnik w oponie)."""
+    r = random.Random(seed)
+    parts = []
+    for i in range(16):
+        x = w * (0.1 + 0.8 * i / 15)
+        t_ = r.uniform(0.0, 0.5) * h
+        parts.append((P([(x - 4, h), (x + 4, h), (x + r.uniform(-16, 16), t_ + 8)]), sh(lisc, r.uniform(0.8, 1.2)), dict(edge=1, cien=0.2)))
+        if i % 2 == 0:
+            for k in range(5):
+                parts.append((E(x + 7 * math.cos(k * 1.257), t_ + 12 + 7 * math.sin(k * 1.257), 6, 6), kolory[(i // 2) % len(kolory)], dict(cien=0.15)))
+            parts.append((E(x, t_ + 12, 4, 4), (240, 210, 110)))
+    return sklej(w, h, parts, seed)

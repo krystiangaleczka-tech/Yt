@@ -16,6 +16,8 @@ sys.path.insert(0, str(FILM.parent / "pracownia"))
 sys.path.insert(0, str(FILM.parents[1] / "docs/filmy/michelin/ujecia"))
 sys.path.append(str(FILM.parent / "pierwszy-cesarz"))
 
+from PIL import Image, ImageChops, ImageDraw  # noqa: E402
+
 import aktor as A  # noqa: E402
 import klocki as KL  # noqa: E402
 import rzeczy as RZ  # noqa: E402
@@ -327,12 +329,12 @@ def wnetrze(st, kolor, wzor="gladka", wzor_kolor=None, gzyms=None, cokol=None, b
     podloga(st, KL.podloga(2400, 200, podl[0], podl[1], podl[2] if len(podl) > 2 else None, seed=seed + 2))
 
 
-def rz(st, t, nazwa, img, x, y, h=None, w=None, p=None, anchor=(0.5, 1.0), rot=0.0, sx=1.0, z=0.0, rodzaj="rzecz", napisy=False, oprocz=(), **kw):
+def rz(st, t, nazwa, img, x, y, h=None, w=None, p=None, anchor=(0.5, 1.0), rot=0.0, sx=1.0, z=0.0, rodzaj="rzecz", napisy=False, oprocz=(), crop=True, **kw):
     """Rzecz z klocka w (x, y): h albo w (domyślnie szerokość arkusza); napisy=True — kontrola „napis cały i odsłonięty”."""
     u = K.uk(st, t)
     p = P_LALKI + 0.004 if p is None else p
     wym = dict(h=h) if h else dict(w=w or img.size[0])
-    u.put(nazwa, KL.spr(nazwa, img), x, y, p, rodzaj, anchor=anchor, rot=rot, sx=sx, z=z, **wym, **kw)
+    u.put(nazwa, KL.spr(nazwa, img) if crop else KL.spr(nazwa, img, crop=False, pad=0), x, y, p, rodzaj, anchor=anchor, rot=rot, sx=sx, z=z, **wym, **kw)
     if napisy:
         for x0, y0, x1, y1, txt in KL.napisy(img):
             a = ark(nazwa, img)
@@ -536,3 +538,89 @@ def snop(st, x, y, h, w=None, p=None, kolor=(255, 236, 196), alpha=0.35, rot=0.0
     """Snop światła z punktu (x, y) w dół (dodawany)."""
     st.put(KL.spr(f"snop {kolor}", KL.snop(300, 520, tuple(kolor))), x, y, P_LALKI + 0.02 if p is None else p, h=h, anchor=(0.5, 0.0), sx=(w or h * 300 / 520) / (h * 300 / 520),
            rot=rot, mode="add", alpha=alpha, shadow=None)
+
+
+def czapka(st, t, szk, key, rot=0.0, dy=0.0, dx=0.0, z=0.03, nazwa="czapka"):
+    """Kapelusz lalki narysowanej bez kapelusza (klucz z goly(key)): leży na głowie, można go przechylić i unieść."""
+    _, hat = U.bez_kapelusza(key)
+    f = J.figura(key)
+    x, y = szk["punkt_g"](150, 104)
+    K.uk(st, t).put(nazwa, hat, x + dx, y - dy, szk["p"], "rzecz", h=f.ch * szk["sc"], anchor=((f.cw / 2) / f.cw, 104 / f.ch), rot=szk["rot"] + rot * szk["flip"], sx=szk["flip"], z=z, shadow=(2, 3, 2.5, 0.42))
+
+
+def goly(key):
+    """Klucz tej samej lalki bez nakrycia głowy (kapelusz kładzie czapka())."""
+    return U.bez_kapelusza(key)[0]
+
+
+def niebo_barwy(st, gora, dol, chmury=None, y=-60, v=5.0, t=0.0, seed=181, **kw):
+    """Niebo z dwóch barw odsłony (chmury płyną powoli razem z arkuszem)."""
+    st.put(KL.spr(f"niebo {gora} {seed}", RZ.niebo2(2800, 780, tuple(gora), tuple(dol), chmury=tuple(chmury) if chmury else None, seed=seed, **kw), rim=0, crop=False, pad=0), CX + v * (t - 3), y, P.niebo, w=2800, anchor=(0.5, 0.0), shadow=None)
+
+
+def pas(st, y, p, kolor, amp=40, faza=0.0, h=360, w=2600, trawa=True, okresy=1.4, snieg=False, seed=107, blur=None):
+    """Pas ziemi (łąka, wzgórze, śnieg) w planie p; y — wysokość górnej fali."""
+    st.put(KL.spr(f"pas {kolor} {seed} {p}", RZ.zbocze(w, h, tuple(kolor), amp=amp, faza=faza, trawa=trawa, okresy=okresy, snieg=snieg, seed=seed)), CX, y, p, w=w, anchor=(0.5, 0.0), shadow=(0, -3, 6, 0.25), blur=blur)
+
+
+# ---------- książka-postać (przewodnik na cienkich nogach) ----------
+
+def ksiazka_postac(st, t, nazwa, x, y, h, gr=18, flip=1, lean=0.0, hop=0.0, oczy="otwarte", patrzy=0.0, nogi=True, rece=(20, 20), rok="", p=None, z=0.0, ukl=0.0, mina=0.0, tytul="GUIDE"):
+    """Przewodnik jako postać: zielona okładka, dwie nogi i ręce z pasków papieru, oczy-kropki nad etykietą.
+    (x, y) — ziemia między stopami; ukl — ukłon w stopniach; rece — kąty rąk (0 zwisa, 90 w bok); gr — grubość w px arkusza."""
+    p = P_LALKI if p is None else p
+    nog = h * 0.2 if nogi else 0.0
+    hb = h - nog
+    img = RZ.ksiazka(120, 170, gr, tytul=tytul, rok=rok)
+    podsk = abs(math.sin(t * 9)) * hop
+    rot = lean + flip * ukl
+    bx, by = x, y - nog - podsk
+    k = hb / 170
+    if nogi:
+        for s in (-1, 1):
+            sx_ = x + s * hb * 0.16
+            krok_ = s * math.sin(t * 9) * hop * 0.9
+            nitka(st, t, nazwa, [(bx + s * hb * 0.13, by - 3), (sx_ + krok_ * 0.5, y - nog * 0.45), (sx_ + krok_, y - 2)], p, width=max(2.4, h * 0.026), color=(58, 46, 40), alpha=1.0, z=z - 0.002)
+            nitka(st, t, nazwa, [(sx_ + krok_ - 1, y - 2), (sx_ + krok_ + flip * h * 0.06, y - 2)], p, width=max(3, h * 0.032), color=(58, 46, 40), alpha=1.0, z=z - 0.002)
+    rz(st, t, nazwa, img, bx, by, h=hb, p=p, rot=rot, z=z, napisy=False)
+    g = lambda u, v: (bx + SW._off((u - 60) * k, (v - 170) * k, rot)[0], by + SW._off((u - 60) * k, (v - 170) * k, rot)[1])  # noqa: E731
+    for i, s in enumerate((-1, 1)):
+        a = g(18 if s < 0 else 112, 104)
+        kat = math.radians(rece[i])
+        L = hb * 0.3
+        b = (a[0] + s * L * 0.55 * math.sin(kat), a[1] + L * 0.55 * math.cos(kat))
+        c = (b[0] + s * L * 0.5 * math.sin(kat + 0.35), b[1] + L * 0.5 * math.cos(kat + 0.35))
+        nitka(st, t, nazwa, [a, b, c], p, width=max(2.4, h * 0.024), color=(58, 46, 40), alpha=1.0, z=z + 0.003)
+        with K.uk(st, t).obiekt(nazwa, "rzecz", p=p):
+            st.put(KL.spr("dłoń książki", kropla((232, 190, 150))), c[0], c[1], p, h=h * 0.06, anchor=(0.5, 0.5), z=z + 0.004, shadow=(1, 1, 1, 0.3))
+    mr = U.mrugniecia(17 + len(nazwa), t)
+    for s in (-1, 1):
+        ex, ey = g(64 + 17 * s + 5 * patrzy, 22 + 2 * mina)
+        with K.uk(st, t).obiekt(nazwa, "rzecz", p=p):
+            st.put(KL.spr("oko książki", kropla((250, 240, 214))), ex, ey, p, h=h * (0.05 if oczy == "otwarte" and not mr else 0.012), w=None, anchor=(0.5, 0.5), z=z + 0.005, shadow=None)
+    return dict(punkt=g, gora=g(64, 4), rot=rot, k=k)
+
+
+@KL.klocek
+def ogniwo(d=22, kolor=(176, 150, 96), seed=173):
+    im = KL.sklej(d, d, [(KL.E(d / 2, d / 2, d / 2 - 1, d * 0.34), kolor, dict(edge=1))], seed)
+    a = Image.new("L", im.size, 255)
+    ImageDraw.Draw(a).ellipse([d * 0.24, d * 0.34, d * 0.76, d * 0.66], fill=0)
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), a))
+    return im
+
+
+def lancuch(st, t, nazwa, a, b, zwis=20.0, n=9, d=15, p=None, z=0.0, kolor=(176, 150, 96)):
+    """Łańcuch z papierowych ogniw między punktami a i b (zwis w środku) albo zwisający swobodnie, gdy b leży pod a."""
+    p = P_SC + 0.03 if p is None else p
+    pts = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n + zwis * 4 * (i / n) * (1 - i / n)) for i in range(n + 1)]
+    with K.uk(st, t).obiekt(nazwa, "rzecz", p=p):
+        for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
+            st.put(KL.spr(f"ogniwo {kolor}", ogniwo(kolor=kolor)), (x0 + x1) / 2, (y0 + y1) / 2, p, w=d, anchor=(0.5, 0.5), rot=math.degrees(math.atan2(y1 - y0, x1 - x0)), sy=1.0 if i % 2 else 0.55, z=z + 0.0002 * i, shadow=(1, 2, 2, 0.35))
+
+
+def rampa_dluga(st, *xs):
+    """Rampa pod długą jazdą: kolejne odcinki desek na środkach xs (każdy 2200 px, na zakładkę)."""
+    rampa(st)
+    for x in xs:
+        K.uk(st, st.t).put("rampa", J.stage_floor(), x, RAMPA, P.rampa - 0.0002, w=2200, anchor=(0.5, 0.0), shadow=None)

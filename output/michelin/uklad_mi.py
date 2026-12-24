@@ -32,6 +32,9 @@ def _w_zasiegu(cel, reka):
         S = szk["bark_" + reka]
         dx, dy = c[0] - S[0], c[1] - S[1]
         d, L = math.hypot(dx, dy), sum(szk["L"]) - 0.6
+        lo = abs(szk["L"][0] - szk["L"][1]) + 1.0  # za blisko barku: dłoń na najmniejszym promieniu łokcia
+        if 0.1 < d < lo:
+            return S[0] + dx * lo / d, S[1] + dy * lo / d
         return (S[0] + dx * L / d, S[1] + dy * L / d) if L < d <= L + LUZ else c
     return f
 
