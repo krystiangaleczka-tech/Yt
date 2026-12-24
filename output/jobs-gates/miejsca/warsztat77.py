@@ -143,7 +143,7 @@ def s_bas_kupno(st, w, t, T):
         przod = A.siega(wyj, t, t_m - 0.35, t_w, kat0=26)
     else:
         przod = lambda szk: tuple(a + (b - a) * q for a, b in zip(wyj, szk["punkt"](250, 200)))  # noqa: E731
-    jobs = K.lalka(st, t, "jobs77", "jobs77", X_J, flip=-1, y=W.STOPY + 76 * (1 - wst), lean=-38 * (1 - wst), przod=przod, tyl=24, mina=[(0, "zlosc"), (0.5, "zdziwienie"), (t_w, "radosc")], kiwa=4 * math.sin(t * 3) * q)
+    jobs = K.lalka(st, t, "jobs77", "jobs77", X_J, flip=-1, y=W.STOPY + 34 * (1 - wst), lean=-20 * (1 - wst), przod=przod, tyl=24, mina=[(0, "zlosc"), (0.5, "zdziwienie"), (t_w, "radosc")], kiwa=4 * math.sin(t * 3) * q)
     if trzyma:
         W.w_dloni(st, t, "taśma", szpula(), jobs, (0.5, 0.75), 52, rot=40 * t, napis=False)
     for i, (txt, x, y, h, dt) in enumerate((("SINCE 1975", px - 34, 404, 46, 0.0), ("SINCE 1976", X_KOMP - 8, 352, 32, 0.4))):

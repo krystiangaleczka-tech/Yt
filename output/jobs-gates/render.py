@@ -28,7 +28,8 @@ import scena as swiat  # noqa: E402
 import uklad_jg  # noqa: E402,F401
 import zestaw_jg as Z  # noqa: E402
 from dane import AKTY, HAK, kwestia, okno_kwestii, ujecia  # noqa: E402
-from papier import FPS, H, W, Stage, back, ease  # noqa: E402
+from papier import FPS, H, W, back, ease  # noqa: E402
+from papier import Stage as _Stage  # noqa: E402
 
 NAPISY = os.environ.get("NAPISY", "0") == "1"
 SZKIC = os.environ.get("SZKIC", "0") == "1"
@@ -123,6 +124,15 @@ def _kurtyna_overlay(st, t, T):
                anchor=(1.0 if strona < 0 else 0.0, 0.0),
                rot=0.5 * Z.noise(t, 300 + strona, 0.6) * (1 - k * 0.5),
                sx=0.86 + 0.14 * ease(k), blur=0, shadow=(8 * strona, 0, 14, 0.45))
+
+
+class Stage(_Stage):
+    """Scena filmu: gdy wycinek dostaje szerokość i wysokość naraz, jest rozciągany do obu (skrzydła drzwi, smugi światła)."""
+
+    def put(self, spr, x, y, p, h=None, w=None, sx=1.0, **kw):
+        if h and w:
+            sx = sx * w * spr.h / (h * spr.w)
+        super().put(spr, x, y, p, h=h, w=None if h else w, sx=sx, **kw)
 
 
 def uloz(t, void=None):

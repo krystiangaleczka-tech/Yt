@@ -545,7 +545,7 @@ CIAGLOSC_UJEC = {
     "k_list": ("skok: pokój Gatesa → jego biurko nocą", "pióro na papierze", "zaklejona koperta"),
     "k_koniec": ("skok: ta sama koperta przy łóżku Jobsa", "koperta przy lampce", "dłoń na liście, czerń"),
 }
-PRZEMIANY = {"sad_kat": [("gates83_maska", "gates83")]}
+PRZEMIANY = {"sad_kat": [("gates89_maska", "gates95")]}
 WEJSCIA_W_UJECIU = {}
 WEJSCIA_NA_CIECIU = {}
 
