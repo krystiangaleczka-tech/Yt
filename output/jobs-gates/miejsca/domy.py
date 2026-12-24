@@ -151,7 +151,7 @@ def s_hak_nigdy(st, w, t, T):
     """PO: nitka zwisa luźno; na „never” okna gasną; na „truth” nitka się napina i okna zapalają się, w każdym sylwetka z
     kubkiem; na „calling” po nitce biegnie drganie tam i z powrotem."""
     t_n, t_t, t_c = sl("hak_nigdy", "never"), sl("hak_nigdy", "truth"), sl("hak_nigdy", "calling")
-    A.kadr(st, t, T, "PO", na=(610, 370), do=(672, 366), ruch_="panorama", pf=0.72, seed=4, wstrzas=[(t_t, 2.0)])
+    A.kadr(st, t, T, "PO", na=(610, 370), do=(672, 366), ruch_="panorama", pf=0.72, seed=4, wstrzas=[(t_t, 2.0)], wejscie=(-110, 0, 1.0))
     j = 1.0 - A.okno(t, t_n, t_n + 0.08) + A.okno(t, t_t, t_t + 0.12)
     ol, op, sk = scena(st, w, t, jasno=(j, 1.0 - A.okno(t, t_n + 0.35, t_n + 0.43) + A.okno(t, t_t + 0.1, t_t + 0.22)))
     if t >= t_t:
@@ -174,7 +174,7 @@ def s_hak_nigdy(st, w, t, T):
 def s_hak_pytanie(st, w, t, T):
     """PP: duże okna; obaj z kubkami przy uchu, na „hard” biorą oddech i otwierają usta, na „talk” milkną i patrzą w kubki, nitka opada."""
     t_h, t_t = sl("hak_pytanie", "hard"), sl("hak_pytanie", "talk")
-    A.kadr(st, t, T, "PP", na=(640, 352), ruch_="odjazd", pf=0.72, seed=6)
+    A.kadr(st, t, T, "PP", na=(640, 352), ruch_="odjazd", pf=0.72, seed=6, wejscie=(100, 0, 1.0))
     ol, op, sk = scena(st, w, t, blisko=True)
     faza = 0 if t < t_h else (1 if t < t_t else 2)
     pkt = []
@@ -197,7 +197,7 @@ def s_sad_pytanie(st, w, t, T):
     """PO, zmierzch: nitka drga od krzyku; na „stole” telewizor na spadochronie; na „fighting” okna błyskają jak ostrzał; na
     „twenty” nad nitką przelatują kartki kalendarza."""
     t_s, t_f, t_20 = sl("sad_pytanie", "stole"), sl("sad_pytanie", "fighting"), sl("sad_pytanie", "twenty")
-    A.kadr(st, t, T, "PO", na=(670, 372), do=(606, 366), ruch_="panorama", pf=0.72, seed=8)
+    A.kadr(st, t, T, "PO", na=(670, 372), do=(606, 366), ruch_="panorama", pf=0.72, seed=8, wejscie=(-90, 0, 1.0))
     blysk = [1.0, 1.0]
     if t_f <= t < t_20 + 1.2:
         i = int((t - t_f) / 0.17)

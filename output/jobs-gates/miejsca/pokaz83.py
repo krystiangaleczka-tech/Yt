@@ -41,7 +41,7 @@ def s_win_pokaz(st, w, t, T):
     """PP: Gates ciągnie linę; spada kartka kalendarza; na „unveiled” kotara opada i odsłania wielkie okno; na „Windows” okiennice
     otwierają się z trzaskiem i błyskają flesze."""
     t_m, t_u, t_w = sl("win_pokaz", "months"), sl("win_pokaz", "unveiled"), sl("win_pokaz", "Windows")
-    A.kadr(st, t, T, "PP", na=(620, 384), do=(640, 372), typ_do="PS", ruch_="przejazd", od=t_u, przez=t_w - t_u, seed=45, wstrzas=[(t_u + 0.4, 5.0), (t_w + 0.12, 8.0)])
+    A.kadr(st, t, T, "PP", na=(620, 384), do=(640, 372), typ_do="PS", ruch_="przejazd", od=t_u, przez=t_w - t_u, seed=45, wstrzas=[(t_u + 0.4, 5.0), (t_w + 0.12, 8.0)], wejscie=(110, 0, 1.0))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (74, 62, 70), wzor="listwy", wzor_kolor=(60, 50, 60), cokol=(572, (44, 36, 42)), x0=W.SC_X0, y0=W.SC_Y0, seed=1207))
     W.podloga(st, KL.podloga(2400, 170, "parkiet", (150, 106, 72), seed=1209))
     for i, (x, r) in enumerate(((250, 16), (1030, -16))):
@@ -63,7 +63,7 @@ def s_win_pokaz(st, w, t, T):
         st.put(KL.spr("kotara na podłodze", kotara_czarna(640, 90, seed=1202)), OX, 676, W.P_SC + 0.03, w=660, anchor=(0.5, 1.0), shadow=(4, 8, 9, 0.45))
     # lina i Gates
     ciag = 26 * (0.5 - 0.5 * math.cos(t * 7)) if t < t_u - 0.1 else 60 * A.gladko(A.okno(t, t_u - 0.1, t_u + 0.1))
-    g = K.lalka(st, t, "gates81", "gates81", 1010, flip=-1, przod=lambda s: (s["x"] - 44, s["yy"] - 214 + ciag * 0.8), tyl=lambda s: (s["x"] - 38, s["yy"] - 176 + ciag * 0.8), lean=2 + ciag * 0.1,
+    g = K.lalka(st, t, "gates81", "gates81", 1010, flip=-1, przod=lambda s: (s["x"] - 44, s["yy"] - 214 + ciag * 0.8), tyl=lambda s: (s["x"] - 40, s["yy"] - 196 + ciag * 0.45), lean=2 + ciag * 0.1,
                 mina=[(0, "neutral"), (t_u, "radosc")], hop=0, kiwa=-6 * A.puls(t, t_w, 0.2, 1.4, 0.4))
     hx, hy = g["przod"]["dlon"]
     st.line([(OX + 300, 60), (960, 40), (hx, hy), (hx + 6, hy + 90), (hx + 16, 690)], W.P_LALKI + 0.004, width=4, color=(206, 170, 104), alpha=1.0)

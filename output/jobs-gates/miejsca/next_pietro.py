@@ -72,5 +72,5 @@ def s_next_zajety(st, w, t, T):
     # inżynier w drzwiach
     k = A.gladko(A.okno(t, t_e - 0.25, t_e + 0.1))
     if k > 0:
-        K.lalka(st, t, "inz_next", "inz_next", 1086 - 40 * k, h=306, flip=-1, rzad="przy_scianie", przod=lambda s: (s["x"] - 64, 560 + 10 * math.sin(t * 11)), tyl=12, lean=-8 * k, mina=[(0, "zdziwienie"), (t_b, "neutral"), (ciach, "strach")])
+        K.lalka(st, t, "inz_next", "inz_next", 1190 - 144 * k, h=306, flip=-1, rzad="przy_scianie", przod=lambda s: (s["x"] - 64, 560 + 10 * math.sin(t * 11)), tyl=12, lean=-8 * k, mina=[(0, "zdziwienie"), (t_b, "neutral"), (ciach, "strach")])
     W.swiatlo(st, w, t, extra=(1.02, 1.0, 0.97))

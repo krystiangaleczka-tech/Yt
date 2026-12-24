@@ -82,7 +82,7 @@ def s_pie_woda(st, w, t, T):
     """PŚ: Jobs mówi do sali; na „like” scena pod nim robi się czerwona i wyrastają papierowe płomienie; na „water” podaje w dół szklankę
     z lodem; na „hell” z zapadni wysuwają się ręce spoconych ludzi z laptopami i sięgają po nią."""
     t_l, t_w, t_h = sl("pie_woda", "like"), sl("pie_woda", "water"), sl("pie_woda", "hell")
-    A.kadr(st, t, T, "PP", na=(600, 390), do=(540, 430), typ_do="PB", ruch_="przejazd", od=t_l - 0.2, przez=1.0, seed=143)
+    A.kadr(st, t, T, "PP", na=(600, 390), do=(540, 430), typ_do="PB", ruch_="przejazd", od=t_l - 0.2, przez=1.0, seed=143, wejscie=(-110, 0, 1.1))
     cz = A.okno(t, t_l - 0.05, t_l + 0.4)
     scena(st, w, t, widownia_=False, czerwien=round(cz * 4) / 4, x_stolik=318)
     fotele(st, t)
@@ -101,7 +101,7 @@ def s_pie_woda(st, w, t, T):
     pod = A.gladko(A.okno(t, t_w - 0.2, t_w + 0.35))
     j = siedzi(st, t, "jobs07", "jobs07", XL, flip=1, lean=3 + 13 * pod, przod=(lambda s: s["punkt"](226 + 14 * math.sin(t * 5), 260 + 20 * math.sin(t * 6.1))) if pod <= 0 else (lambda s: (s["x"] + 40 + 62 * pod, 540 + 38 * pod)), tyl=(lambda s: s["punkt"](180, 392)), mina=[(0, "neutral"), (t_l, "radosc")], mowi=(0.0, T - 0.8), kiwa=5 * math.sin(t * 4))
     hx, hy = j["przod"]["dlon"]
-    W.rzecz(st, t, "szklanka", R.szklanka(), hx + 14, hy + 28, 54, W.P_LALKI + 0.006, rot=4 * math.sin(t * 5))
+    W.rzecz(st, t, "szklanka", R.szklanka(), hx + 18, hy + 32, 50, W.P_LALKI + 0.006, rot=4 * math.sin(t * 5))
     # ręce z zapadni
     for i in range(6):
         k = A.ruch(A.okno(t, t_h - 0.15 + 0.05 * i, t_h + 0.2 + 0.05 * i), 0, 0.12)
@@ -165,7 +165,7 @@ def s_d5_piosenka(st, w, t, T):
     """Z na Jobsa: na „friendship” patrzy na Gatesa; na „song” reflektor przygasa do ciepłego; na „road” za fotelami rozwija się papierowa
     droga: długa za nimi i bardzo krótka przed nimi; Gates patrzy na nią i przestaje się kołysać."""
     t_f, t_s, t_r = sl("d5_piosenka", "friendship"), sl("d5_piosenka", "song"), sl("d5_piosenka", "road")
-    A.kadr(st, t, T, "Z", na=(520, 420), do=(640, 416), typ_do="PS", ruch_="przejazd", od=t_r - 0.7, przez=1.0, seed=147)
+    A.kadr(st, t, T, "Z", na=(520, 420), do=(640, 416), typ_do="PS", ruch_="przejazd", od=t_r - 0.7, przez=1.0, seed=147, wejscie=(-90, 0, 1.0))
     cie = A.gladko(A.okno(t, t_s - 0.1, t_s + 0.8))
     scena(st, w, t, cieplo=cie, y_wid=690)
     fotele(st, t)

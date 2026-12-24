@@ -492,26 +492,26 @@ CIAGLOSC_UJEC = {
     "win_pokaz": ("skok: peryskop → otwarte okna Microsoftu", "Gates z liną przy kotarze", "okiennice otwarte, flesze"),
     "wez_krzyk": ("skok: flesz pokazu → zdjęcie w gazecie w dłoniach Jobsa", "Jobs z gazetą", "napięta nitka drga"),
     "sas_sam": ("skok: drganie nitki dotarło → Gates w drzwiach", "drzwi się otwierają", "szpaler ludzi Apple, popcorn"),
-    "sas_zdanie": ("ciąg", "Gates i Jobs przy stole", "dymek z willą XEROX"),
+    "sas_zdanie": ("skok: krzyk cichnie, nitka z haka leży już między nimi na stole", "Gates i Jobs przy stole", "dymek z willą XEROX"),
     "sas_telewizor": ("skok: willa z dymka staje się ulicą", "Gates w masce pod willą", "Jobs z telewizorem, obaj zastygają"),
     "par_bilet": ("skok: willa Xeroksa → jego prawdziwe laboratorium (1979)", "Jobs biegnie do ekranu", "szlaban w górze, akcje na szalce"),
-    "par_mysz": ("ciąg", "ten sam ekran, badacz przy myszy", "komputer pod pokrowcem"),
-    "par_pol": ("ciąg", "Jobs z rysunkiem okna", "inżynierowie z większym oknem"),
+    "par_mysz": ("skok: szlaban w górę → to samo biurko z bliska, Jobs już przy ekranie", "ten sam ekran, badacz przy myszy", "komputer pod pokrowcem"),
+    "par_pol": ("skok: komputer pod pokrowcem, badacz poszedł, Jobsowi został rysunek", "Jobs z rysunkiem okna", "inżynierowie z większym oknem"),
     "sas_remis": ("skok: sklejone okno → nitka ciągnięta w dwie strony (1983)", "Jobs i Gates ciągną nitkę", "każdy przytula swoje"),
     "mac_spadek": ("skok: Jobs z Makiem w ramionach → Mac w reflektorze", "stos pudełek rośnie", "scena zasypana pudełkami, palec"),
     "syb_winny": ("skok: palec spod pudełek → palec Jobsa na Sculleya (1985)", "Jobs krąży za plecami", "Jobs pcha fotel, który ani drgnie"),
-    "syb_glosowanie": ("ciąg", "ten sam stół", "Mac po stronie Sculleya, puste ręce Jobsa"),
+    "syb_glosowanie": ("skok: od kłótni do głosowania przy tym samym stole", "ten sam stół", "Mac po stronie Sculleya, puste ręce Jobsa"),
     "syb_budynek": ("skok: puste ręce → karton w rękach na ulicy", "Jobs z kartonem na ulicy", "jedno okno z sylwetką"),
     "syb_telefon": ("skok: jedyne świecące okno → jego wnętrze", "biurko w kącie", "zgaszona lampa"),
     "syb_odejscie": ("skok: zgaszona lampa → drzwi tego samego budynku (wrzesień)", "Jobs wychodzi z kartonem", "pusta ulica z liśćmi"),
     "pod_grozba": ("skok: pusta ulica → pusty fotel w sali zarządu (listopad)", "kubek dzwoni na stole", "Sculley blednie"),
-    "pod_podpis": ("ciąg", "papier na tym samym stole", "pudełko WINDOWS odjeżdża"),
+    "pod_podpis": ("skok: kubek odłożony → na ten sam stół spada papier", "papier na tym samym stole", "pudełko WINDOWS odjeżdża"),
     "sad_pozew": ("skok: pudełko z okienkami → okienka na wadze sądu (1989)", "sędzia liczy", "179 na liczniku"),
-    "sad_kat": ("ciąg", "ta sama sala, Gates w masce", "pusty fotel S. JOBS"),
+    "sad_kat": ("skok: z liczenia na chwilę wyroku, ta sama sala", "ta sama sala, Gates w masce", "pusty fotel S. JOBS"),
     "sad_pytanie": ("skok: pusty fotel → dwa domy, które dalej się kłócą", "nitka drga", "okna błyskają"),
     "next_dwie": ("skok: dwa okna → dwa stoły pod jedną lampą", "Jobs zamyka kostkę", "rząd komputerów świeci"),
     "next_prosba": ("skok: kostka ze wstążką → kostka na cokole (1986)", "Jobs ustawia kostkę", "pusta kostka, ćma"),
-    "next_hol": ("ciąg", "ten sam hol, Gates wchodzi", "roślina pod sufitem, zegar"),
+    "next_hol": ("skok: prośba na nitce → Gates staje w drzwiach tego samego holu", "ten sam hol, Gates wchodzi", "roślina pod sufitem, zegar"),
     "next_zajety": ("skok: zegar w holu → piętro nad nim w tej samej chwili", "Jobs na krześle", "przecięta nitka"),
     "next_odmowa": ("skok: przecięta nitka w biurze → jej koniec w dłoni Gatesa na ulicy", "Gates w drzwiach", "kurtynka na twarzy"),
     "sal_kanapa": ("skok: reporterzy → jeden reporter i kanapa (1991)", "obaj na końcach kanapy", "pióra w powietrzu"),
@@ -520,11 +520,11 @@ CIAGLOSC_UJEC = {
     "sma_tv": ("skok: ciemny hol → ciemne studio i jeden reflektor (1996)", "Jobs przed kamerą", "krzywy krawat na ekranie"),
     "sma_telefon": ("skok: ten sam program na telewizorze Gatesa", "dwa pokoje nocą", "nitka z supłem napięta"),
     "sma_powod": ("ciąg", "Gates z kubkiem przy uchu", "krzywy krawat"),
-    "sma_numer": ("ciąg", "supeł na nitce", "szuflada z wystającą nitką"),
+    "sma_numer": ("skok: rozmowa skończona, kubek wraca do szuflady", "supeł na nitce", "szuflada z wystającą nitką"),
     "app_tonie": ("skok: szuflada z nitką → firma, która będzie jej potrzebować (1997)", "budynek w trawniku", "budynek o piętro niżej"),
-    "app_powrot": ("ciąg", "wejście tonącego budynku", "Jobs z kluczem"),
+    "app_powrot": ("skok: budynek zatonął po dach, dźwig opuszcza kostkę", "wejście tonącego budynku", "Jobs z kluczem"),
     "app_wojna": ("skok: przez drzwi do biura", "adwokaci biegają", "Jobs zaplątany w nitkę"),
-    "app_telefon": ("ciąg", "Jobs w plątaninie", "prosta napięta nitka, kubek przy uchu"),
+    "app_telefon": ("skok: prawnicy wyszli, nitka została na biurku", "Jobs w plątaninie", "prosta napięta nitka, kubek przy uchu"),
     "app_umowa": ("skok: napięta nitka → jej drugi koniec u Gatesa", "Gates z worem", "Jobs pod worem i pudełkiem"),
     "bos_twarz": ("skok: umowa → scena w Bostonie, na której się o niej mówi", "Jobs idzie na środek", "ogromna twarz"),
     "bos_buczenie": ("ciąg", "ta sama twarz nad widownią", "pomidor na policzku"),
@@ -545,8 +545,15 @@ CIAGLOSC_UJEC = {
     "k_list": ("skok: pokój Gatesa → jego biurko nocą", "pióro na papierze", "zaklejona koperta"),
     "k_koniec": ("skok: ta sama koperta przy łóżku Jobsa", "koperta przy lampce", "dłoń na liście, czerń"),
 }
-PRZEMIANY = {"sad_kat": [("gates89_maska", "gates95")]}
-WEJSCIA_W_UJECIU = {}
+PRZEMIANY = {"sad_kat": [("gates89_maska", "gates95")],  # zdejmuje maskę
+             "sas_remis": [("jobs83", "jobs83_czolo"), ("gates81", "gates81_czolo")],  # maski lądują na czołach („innocent”)
+             "syb_telefon": [("jobs83", "jobs83_plaszcz")]}  # wkłada płaszcz
+WEJSCIA_W_UJECIU = {"hak_nigdy": ("jobs83", "gates81"),  # okna zapalają się: sylwetki widać dopiero w świetle
+                    "pod_grozba": ("mały Gates",),  # wysuwa się z kubka i chowa z powrotem
+                    "rek_pc": ("pan_pc",),  # rozsypuje się w stos papierów
+                    "syb_budynek": ("jobs83",),  # wchodzi przez drzwi, dalej idzie za ścianą
+                    "w95_kolejka": tuple(f"kupujący {i}" for i in range(5)),  # wybiegają zza ściany przez drzwi sklepu
+                    "app_powrot": ("jobs97",)}  # wychodzi z wnętrza kostki
 WEJSCIA_NA_CIECIU = {}
 
 KLUCZ_KWESTII = {}

@@ -18,7 +18,7 @@ def s_syb_telefon(st, w, t, T):
     płaszcz; na „depressed” gasi lampę i zostaje sam cień."""
     t_c, t_h, t_d = sl("syb_telefon", "calls"), sl("syb_telefon", "home"), sl("syb_telefon", "depressed")
     ciemno = A.okno(t, t_d + 0.05, t_d + 0.2)
-    A.kadr(st, t, T, "PO", na=(640, 380), do=(800, 400), typ_do="PS", ruch_="dojazd", seed=75)
+    A.kadr(st, t, T, "PO", na=(640, 380), do=(800, 400), typ_do="PS", ruch_="dojazd", seed=75, wejscie=(-110, 0, 1.1))
     W.okno(st, OKNO, KL.okno(310, 250, (150, 156, 168), szpr=(3, 1), seed=1801), KL.widok(520, 340, "parking", "zmierzch", seed=1803))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (142, 148, 160), wzor="gladka", cokol=(574, (96, 102, 114)), gzyms=(-20, (120, 126, 138)), otwory=[("okno", OKNO)], opaska=(176, 180, 190), x0=W.SC_X0, y0=W.SC_Y0, seed=1805))
     W.podloga(st, KL.podloga(2400, 170, "beton", (128, 132, 142), seed=1807))
@@ -43,8 +43,8 @@ def s_syb_telefon(st, w, t, T):
         j = K.lalka(st, t, "jobs83", "jobs83", 1000, flip=-1, y=sied, siedzi=True, nogi=704, rzad="lalki", przod=22 if trz else przod, tyl=(lambda s: s["punkt"](104, 146)) if trz else 14, mina="neutral", lean=-3)
     else:
         klucz = "jobs83_plaszcz" if t > t_h + 0.75 else "jobs83"
-        x = 1000 - 60 * q
-        gasi = A.siega((1074, 500), t, t_d - 0.35, t_d + 0.02, kat0=18)
+        x = 1000 - 34 * q
+        gasi = A.siega((1070, 502), t, t_d - 0.35, t_d + 0.02, kat0=18)
         j = K.lalka(st, t, "jobs83", klucz, x, flip=1 if t > t_h + 0.35 else -1, y=sied + (W.STOPY - sied) * q, rzad="lalki", przod=gasi if t > t_d - 0.35 else (A.siega(lambda s: s["punkt"](214, 236), t, t_h + 0.45, t_h + 0.75, kat0=30)), tyl=14, mina="neutral", kiwa=5 * A.okno(t, t_d - 0.6, t_d))
     if trz:
         a, _ = R.kubek_w_dloni(st, t, "kubek", j, "ucho", h=34, reka="tyl")

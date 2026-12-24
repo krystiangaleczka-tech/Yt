@@ -63,7 +63,7 @@ def s_k_trzy(st, w, t, T):
     przechodzi od popołudnia do zmierzchu."""
     t_t, t_h = sl("k_trzy", "talked"), sl("k_trzy", "hours")
     pora = 0.3 * t / T + 2.6 * A.gladko(A.okno(t, t_h - 0.7, T - 0.1))
-    A.kadr(st, t, T, "PS", na=(640, 412), do=(640, 416), typ_do="PB", ruch_="dojazd", seed=171)
+    A.kadr(st, t, T, "PS", na=(640, 412), do=(640, 416), typ_do="PB", ruch_="dojazd", seed=171, wejscie=(110, 0, 1.1))
     scena(st, w, t, pora)
     sm = t >= t_t + 0.35
     K.lalka(st, t, "jobs11", "jobs11", XJ, flip=1, przod=(lambda s: (XJ + 66, BLAT - 6)), tyl=lambda s: s["punkt"](170, 372), mina=[(0, "neutral"), (t_t + 0.35, "radosc")], kiwa=4 * math.sin(t * 11) * sm, lean=2 - 4 * sm, **siada("jobs11"))
@@ -77,11 +77,11 @@ def s_k_gates(st, w, t, T):
     """Z na Gatesa: odstawia kubek; na „whole” podnosi ze stołu małą czarną kostkę ze wstążką i stawia ją przed Jobsem; na „work” Jobs
     unosi brwi, zaskoczony."""
     t_a, t_w, t_k = sl("k_gates", "admitted"), sl("k_gates", "whole"), sl("k_gates", "work")
-    A.kadr(st, t, T, "Z", na=(730, 432), do=(640, 436), typ_do="Z", ruch_="panorama", od=t_w, przez=1.4, seed=173)
+    A.kadr(st, t, T, "Z", na=(730, 432), do=(640, 436), typ_do="Z", ruch_="panorama", od=t_w, przez=1.4, seed=173, wejscie=(90, 0, 1.0))
     scena(st, w, t, 2.95)
     # kostka: z prawej strony stołu w ręku Gatesa na środek, przed Jobsa
     u = A.gladko(A.okno(t, t_w + 0.1, t_w + 1.2))
-    kx, ky = 856 + (600 - 856) * u, BLAT + 1 - 74 * math.sin(math.pi * u)
+    kx, ky = 856 + (600 - 856) * u, BLAT + 1 - 5 * math.sin(math.pi * u)
     trz = t_w - 0.05 < t < t_w + 1.3
     if t < t_a + 0.45:
         prz = lambda s: (XG - 86, BLAT - 34 - 60 * (1 - A.gladko(A.okno(t, -0.15, t_a + 0.4))))  # noqa: E731
@@ -90,14 +90,14 @@ def s_k_gates(st, w, t, T):
     else:
         prz = lambda s: (XG - 78, BLAT - 6)  # noqa: E731
     g = K.lalka(st, t, "gates07", "gates07", XG - 26 * u * (1 - A.okno(t, t_w + 1.4, t_w + 1.8)), flip=-1 if not (t_w - 0.4 < t < t_w + 0.35) else A.zwrot(t, t_w - 0.4, -1, 1, 0.2) if t < t_w else A.zwrot(t, t_w + 0.15, 1, -1, 0.2), przod=prz, tyl=lambda s: s["punkt"](170, 376), mina=[(0, "neutral"), (t_w + 1.0, "radosc")],
-                mowi=(t_a, T - 0.6), lean=3 + 7 * math.sin(math.pi * min(1, u)), kiwa=4 * math.sin(t * 3), **siada("gates07"))
+                mowi=(t_a, T - 0.6), lean=3 + 1 * math.sin(math.pi * min(1, u)), kiwa=4 * math.sin(t * 3), **siada("gates07"))
     if t < t_a + 0.45:
         hx, hy = g["przod"]["dlon"]
         R.kubek_stoi(st, t, "kubek Gatesa", XG - 92, min(BLAT - 19, hy + 4), W.P_PRZOD + 0.004, h=44)
     else:
         kubek_herbaty(st, t, "kubek Gatesa", XG - 92)
     kubek_herbaty(st, t, "kubek Jobsa", XJ + 20 - 60)
-    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=True), kx, ky, 72, W.P_PRZOD + 0.005, rot=3 * math.sin(t * 6) * trz)
+    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=True), kx, ky, 54, W.P_PRZOD + 0.005, rot=3 * math.sin(t * 6) * trz)
     zd = A.gladko(A.okno(t, t_k - 0.05, t_k + 0.2))
     K.lalka(st, t, "jobs11", "jobs11", XJ, flip=1, przod=lambda s: (XJ + 60, BLAT - 6), tyl=lambda s: s["punkt"](170, 372), mina=[(0, "neutral"), (t_k, "zdziwienie")], lean=1 - 5 * zd, kiwa=5 * A.okno(t, t_w + 1.0, t_w + 1.4) * (1 - zd), **siada("jobs11"))
     swiatla(st, w, t, 2.95)
@@ -113,11 +113,11 @@ def s_k_jobs(st, w, t, T):
     """Z na Jobsa: na „back” wyjmuje z szuflady starą dyskietkę; na „model” kładzie ją obok kostki; na „worked” wsuwa dyskietkę w kostkę
     i kostka pierwszy raz się zapala; obaj patrzą na światło."""
     t_b, t_m, t_w = sl("k_jobs", "back"), sl("k_jobs", "model"), sl("k_jobs", "worked")
-    A.kadr(st, t, T, "Z", na=(560, 440), do=(640, 440), typ_do="Z", ruch_="panorama", od=t_m, przez=1.0, seed=175)
+    A.kadr(st, t, T, "Z", na=(560, 440), do=(640, 440), typ_do="Z", ruch_="panorama", od=t_m, przez=1.0, seed=175, wejscie=(-90, 0, 1.0))
     scena(st, w, t, 3.0)
     KX = 636
     osw = t >= t_w + 0.3
-    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=not osw, swieci=osw), KX, BLAT + 1, 76, W.P_PRZOD + 0.005)
+    W.rzecz(st, t, "mała kostka", R.kostka(wstazka=not osw, swieci=osw), KX, BLAT + 1, 56, W.P_PRZOD + 0.005)
     if osw:
         q = A.ruch(A.okno(t, t_w + 0.3, t_w + 0.6), 0, 0.2)
         for ww, a in ((760, 0.5), (300, 0.5)):
@@ -131,7 +131,7 @@ def s_k_jobs(st, w, t, T):
         prz = lambda s: (498, 596)  # noqa: E731
     elif t < odl:
         u = A.gladko(A.okno(t, t_b, odl))
-        prz = lambda s: (498 + 66 * u, 596 - 60 * math.sin(math.pi * u) - 44 * u)  # noqa: E731
+        prz = lambda s: (498 + 66 * u, 596 - 34 * math.sin(math.pi * u) - 44 * u)  # noqa: E731
     elif t < t_w + 0.32:
         prz = lambda s: (564 + 22 * wsu, 552 - 10 * wsu)  # noqa: E731
     else:
@@ -141,6 +141,6 @@ def s_k_jobs(st, w, t, T):
         hx, hy = j["przod"]["dlon"]
         W.rzecz(st, t, "dyskietka", R.dyskietka(90), hx + 14, hy + 17, 36, W.P_PRZOD + (0.0062 if wsu <= 0 else 0.0048), rot=4 * math.sin(t * 6))
     K.lalka(st, t, "gates07", "gates07", XG, flip=-1, przod=lambda s: (XG - 72, BLAT - 6), tyl=lambda s: s["punkt"](170, 376), mina=[(0, "neutral"), (t_m, "zdziwienie"), (t_w + 0.4, "radosc")], lean=3 + 5 * A.okno(t, t_w + 0.3, t_w + 0.7), kiwa=6, **siada("gates07"))
-    kubek_herbaty(st, t, "kubek Gatesa", XG + 30, para=False)
-    kubek_herbaty(st, t, "kubek Jobsa", XJ - 92, para=False)
+    kubek_herbaty(st, t, "kubek Gatesa", XG - 92, para=False)
+    kubek_herbaty(st, t, "kubek Jobsa", XJ - 40, para=False)
     swiatla(st, w, t, 3.0)

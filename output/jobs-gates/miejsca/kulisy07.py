@@ -91,10 +91,10 @@ def s_pie_rep(st, w, t, T):
 
     def odb():
         return K.lalka(st, t, "odbicie Gatesa", "gates07", ch["x"] + 118 if ch["x"] > XG + 4 else XG + 128, h=290, y=664, rzad="korytarz", flip=-1, przod=12, tyl=12, mina=[(0, "neutral"), (t_r - 1.8, "radosc")])
-    lustro(st, t, rogi=ro, odbicie=odb if ch["x"] < 900 else None)
+    lustro(st, t, rogi=ro, odbicie=odb)
     for i, (key, x, h) in enumerate(TECH):
         k = A.gladko(A.okno(t, t_r + 0.15, t_r + 0.6))
-        K.lalka(st, t, key, key, x + 40 * k + 20, h=h, flip=-1, rzad="przy_scianie", y=W.STOPY - 34, lean=-7 * k, przod=16 + 60 * k, tyl=14 + 50 * k, mina=[(0, "neutral"), (t_r + 0.15, "strach")], hop=6 * (0 < k < 1), kiwa=3 * math.sin(t * 2 + i))
+        K.lalka(st, t, key, key, x - 10 + 24 * k, h=h, flip=-1, rzad="przy_scianie", y=W.STOPY - 34, lean=-7 * k, przod=16 + 60 * k, tyl=14 + 50 * k, mina=[(0, "neutral"), (t_r + 0.15, "strach")], hop=6 * (0 < k < 1), kiwa=3 * math.sin(t * 2 + i))
     K.lalka(st, t, "jobs07", "jobs07", XJ, flip=1, przod=lambda s: s["punkt"](204, 372), tyl=14, mina=[(0, "neutral"), (0.9, "zdziwienie"), (t_r + 0.3, "zdziwienie")], kiwa=4 * math.sin(t * 1.6))
     K.lalka(st, t, "gates07", "gates07", flip=-1, przod=18 + 40 * A.puls(t, t_r - 1.4, 0.3, 1.2, 0.4), tyl=14, mina=[(0, "neutral"), (t_r - 1.8, "radosc")], mowi=(t_r - 1.9, T - 0.4), kiwa=5 * math.sin(t * 3), **ch)
     W.swiatlo(st, w, t, dim=0.98, extra=(1.05, 0.98, 0.97))
@@ -111,7 +111,7 @@ def s_pie_butelka(st, w, t, T):
     """Z: technicy zakrywają oczy; na „just” Jobs sięga do wiadra z lodem; na „cold” wyjmuje oszronioną butelkę; na „water” wciska ją
     Gatesowi w dłoń; Gates patrzy na butelkę, na Jobsa i pierwszy raz obaj się śmieją."""
     t_j, t_c, t_w = sl("pie_butelka", "just"), sl("pie_butelka", "cold"), sl("pie_butelka", "water")
-    A.kadr(st, t, T, "PB", na=(650, 420), do=(626, 430), typ_do="Z", ruch_="przejazd", od=t_c - 0.3, przez=0.7, seed=151)
+    A.kadr(st, t, T, "PB", na=(650, 420), do=(626, 430), typ_do="Z", ruch_="przejazd", od=t_c - 0.3, przez=0.7, seed=151, wejscie=(-90, 0, 0.9))
     scena(st, w, t)
 
     def odb():
@@ -119,7 +119,7 @@ def s_pie_butelka(st, w, t, T):
     lustro(st, t, rogi=1.0 - A.okno(t, t_w + 0.35, t_w + 0.8), odbicie=odb)
     for i, (key, x, h) in enumerate(TECH):
         ucz = lambda s: s["punkt"](190, 132)  # noqa: E731
-        K.lalka(st, t, key, key, x - 60 if i == 0 else x - 40, h=h, flip=-1, rzad="przy_scianie", y=W.STOPY - 34, lean=-6, przod=ucz, tyl=lambda s: s["punkt"](150, 128), mina="strach", oczy="zamkniete")
+        K.lalka(st, t, key, key, x - 44, h=h, flip=-1, rzad="przy_scianie", y=W.STOPY - 34, lean=-6, przod=ucz, tyl=lambda s: s["punkt"](150, 128), mina="strach", oczy="zamkniete")
     X_W, Y_W = X_ST - 18, 512  # butelka w wiadrze
     MET = (640, 508)  # tu spotykają się dłonie
     ma = t >= t_c - 0.05
@@ -132,7 +132,7 @@ def s_pie_butelka(st, w, t, T):
         prz = A.siega(MET, t, t_w, t_w, t_w + 0.6, t_w + 1.0, kat0=20)
     sm = t >= t_w + 0.55
     tr = 5 * math.sin(t * 15) * sm
-    j = K.lalka(st, t, "jobs07", "jobs07", XJ + 24, flip=1, przod=prz, tyl=14, mina=[(0, "neutral"), (t_w + 0.55, "radosc")], lean=5 - 4 * sm, kiwa=tr)
+    j = K.lalka(st, t, "jobs07", "jobs07", XJ + 34, flip=1, przod=prz, tyl=14, mina=[(0, "neutral"), (t_w + 0.55, "radosc")], lean=5 - 4 * sm, kiwa=tr)
     g = K.lalka(st, t, "gates07", "gates07", XG - 10, flip=-1, przod=A.siega((MET[0] + 14, MET[1] + 14), t, t_w - 0.3, t_w + 0.02, kat0=20) if t < t_w + 0.6 else (lambda s: (MET[0] + 26, MET[1] + 4)), tyl=14, mina=[(0, "neutral"), (t_w, "zdziwienie"), (t_w + 0.55, "radosc")], kiwa=8 * A.puls(t, t_w + 0.05, 0.12, 0.3, 0.15) + tr, lean=2)
     if ma:
         hx, hy = j["przod"]["dlon"] if t < t_w + 0.05 else g["przod"]["dlon"]

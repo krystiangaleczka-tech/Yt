@@ -343,3 +343,8 @@ def twarz(szk):
     """Środek twarzy lalki (oczy–nos) w kadrze wzorcowym i jej plan: cel dla najazd()."""
     x, y = (szk.get("punkt_g") or szk["punkt"])(155, 138)
     return (x, y), szk["p"]
+
+
+def w_drzwiach(dp=0.004):
+    """Postać przechodzi przez drzwi fasady: stoi za ścianą, przed wnętrzem — widać ją tylko w otworze."""
+    return dict(rzad="korytarz", glebia=(P_ZA_FASADA + dp - P_KOR) / 0.003)

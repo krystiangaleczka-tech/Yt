@@ -204,10 +204,10 @@ def s_par_pol(st, w, t, T):
     if t >= t_t - 0.15:
         W.w_dloni(st, t, "bilet", bilet(), j, (0.5, 0.85), 54, rot=5 * math.sin(t * 5))
     # inżynierowie Apple sklejają okno
-    if t > t_r - 0.5:
+    if t > t_r - 0.9:
         q = A.okno(t, t_r - 0.4, t_r + 0.5)
         for i, (key, x0, x1, fl) in enumerate((("apple5", -120, 262, 1), ("inzynier", -40, 566, -1))):
-            chi = A.chod(t, (t_r - 0.5 + 0.1 * i, x0 if i == 0 else 700), (t_r + 0.45, x1), krok=8, pochyl=3)
+            chi = A.chod(t, (t_r - 0.9 + 0.1 * i, x0 if i == 0 else 1400), (t_r + 0.45, x1), krok=8, pochyl=3)
             K.lalka(st, t, f"inż {key}", key, flip=fl, h=304, mina="radosc", rzad="lalki", glebia=-0.5, przod=lambda s, i=i: (s["x"] + s["flip"] * (70 + 6 * math.sin(t * 13 + i)), s["yy"] - 200 - 20 * math.sin(t * 9 + i)), tyl=30, **chi)
         for i in range(4):
             qi = A.ruch(A.okno(t, t_r + 0.1 + 0.22 * i, t_r + 0.4 + 0.22 * i), 0, 0.12)

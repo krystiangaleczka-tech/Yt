@@ -69,7 +69,7 @@ def s_bos_twarz(st, w, t, T):
         k = A.puls(t, t_a + 0.45, 0.2, 0.15, 0.25)
         if k > 0:
             st.put(KL.spr("wielki palec", palec()), 846, 560 - 270 * k, W.P_SC - 0.024, h=420, anchor=(0.5, 0.0), shadow=(6, 8, 10, 0.4))
-    ch = A.chod(t, (-0.3, 420), (t_s - 0.1, 636), krok=6, pochyl=3)
+    ch = A.chod(t, (-0.3, 420), (t_s - 0.1, 590), krok=6, pochyl=3)
     h = 236 - 84 * ros
     st.put(KL.spr("snop na Jobsa", KL.snop(300, 520, (255, 250, 236))), ch["x"], -40, W.P_LALKI + 0.004, h=760, w=260, anchor=(0.5, 0.0), mode="add", alpha=0.3, shadow=None)
     K.lalka(st, t, "jobs97", "jobs97", h=h, y=668 - 24 * ros, flip=1 if t < t_s + 0.2 else -1, przod=30, tyl=16, mina=[(0, "neutral"), (t_s + 0.1, "zdziwienie")], kiwa=-14 * A.okno(t, t_s + 0.15, t_s + 0.5), **ch)
@@ -99,7 +99,7 @@ def s_bos_buczenie(st, w, t, T):
         x, y, r = R.lot(t, t_s - 0.6, 0.6, (330, 640), CEL, 160, 500)
         if t > t_s - 0.6:
             st.put(KL.spr("pomidor", pomidor()), x, y, W.P_PRZOD, h=54 - 14 * A.okno(t, t_s - 0.6, t_s), anchor=(0.5, 0.5), rot=r, shadow=(3, 5, 5, 0.35))
-    K.lalka(st, t, "jobs97", "jobs97", 470, h=190, y=650, flip=-1, przod=60 + 20 * math.sin(t * 6), tyl=40, mina="strach", lean=-4)
+    K.lalka(st, t, "jobs97", "jobs97", 566, h=190, y=650, flip=-1, przod=60 + 20 * math.sin(t * 6), tyl=40, mina="strach", lean=-4)
     # kubki lecą na scenę
     for i in range(12):
         t0 = -0.3 + 0.26 * i
@@ -151,7 +151,7 @@ def s_bos_zero(st, w, t, T):
     """Z: Jobs przy krawędzi sceny podnosi obie dłonie i sala cichnie; na „drop” wyjmuje tabliczkę APPLE WINS = MICROSOFT LOSES; na „lose”
     łamie ją na pół i kładzie na scenie; wielka twarz za nim kiwa głową."""
     t_d, t_l = sl("bos_zero", "drop"), sl("bos_zero", "lose")
-    A.kadr(st, t, T, "PB", na=(640, 420), do=(640, 430), typ_do="Z", ruch_="dojazd", seed=135)
+    A.kadr(st, t, T, "PB", na=(640, 420), do=(640, 430), typ_do="Z", ruch_="dojazd", seed=135, wejscie=(0, 70, 0.9))
     zl = A.okno(t, t_l - 0.05, t_l + 0.12)
     kl = A.gladko(A.okno(t, t_l + 0.35, t_l + 0.9))
     kiw = 16 * abs(math.sin((t - t_l - 0.2) * 4.2)) * A.okno(t, t_l + 0.2, t_l + 0.4)
@@ -164,7 +164,7 @@ def s_bos_zero(st, w, t, T):
         prz, ty = (lambda s: (s["x"] + 74 + 14 * zl, s["yy"] - 196)), (lambda s: (s["x"] - 74 - 14 * zl, s["yy"] - 196))
     else:
         prz, ty = 30, 24
-    j = K.lalka(st, t, "jobs97", "jobs97", 640, flip=1, przod=prz, tyl=ty, mina=[(0, "neutral"), (t_l, "neutral"), (t_l + 0.8, "radosc")], mowi=(t_d, t_l), lean=7 * math.sin(math.pi * A.okno(t, t_l + 0.3, t_l + 1.0)))
+    j = K.lalka(st, t, "jobs97", "jobs97", 612, flip=1, przod=prz, tyl=ty, mina=[(0, "neutral"), (t_l, "neutral"), (t_l + 0.8, "radosc")], mowi=(t_d, t_l), lean=7 * math.sin(math.pi * A.okno(t, t_l + 0.3, t_l + 1.0)))
     if not rece:
         x, y = j["x"], j["yy"] - 172
         if zl <= 0:

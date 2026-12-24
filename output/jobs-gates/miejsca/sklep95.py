@@ -62,22 +62,23 @@ def s_w95_kolejka(st, w, t, T):
     for i, (key, x, h) in enumerate(KOLEJKA):
         rusz = A.okno(t, t_m + 0.35 + 0.07 * (8 - i), T + 1.5)
         x1 = x + 330 * rusz
-        if x1 > XD - 20:
+        if x1 > XD + 150:
             continue
         sk = abs(math.sin(t * 6.4 + i * 1.3)) * 24
-        K.lalka(st, t, key, key, x1, h=h, flip=1, rzad="lalki", glebia=0.5 * (i % 3), lift=sk, przod=24 + 66 * bij, tyl=18 + 70 * (bij and i % 2), mina="radosc" if i % 3 or bij else "zdziwienie", kiwa=4 * math.sin(t * 5 + i))
+        K.lalka(st, t, key, key, x1, h=h, flip=1, **(W.w_drzwiach(0.003) if x1 > XD - 24 else dict(rzad="lalki", glebia=0.5 * (i % 3))), lift=sk, przod=24 + 66 * bij, tyl=18 + 70 * (bij and i % 2), mina="radosc" if i % 3 or bij else "zdziwienie", kiwa=4 * math.sin(t * 5 + i))
     # wybiegają z pudełkami
     for i, (key, h, kier) in enumerate((("klient1", 296, 1), ("kawaler2", 304, 1), ("reporterka", 288, 1), ("apple7", 300, 1), ("technik", 300, 1))):
-        t0 = t_w - 0.15 + 0.34 * i
+        t0 = t_w - 0.55 + 0.36 * i
         if t < t0:
             continue
         d = t - t0
-        x = XD + 330 * d + 20
+        x = XD - 150 + 330 * d  # biegną zza ściany przez otwarte drzwi
+        wdrz = x < XD + 6
         if x > 1500:
             continue
-        s = K.lalka(st, t, f"kupujący {i}", key, x, h=h, flip=1, rzad="lalki", glebia=0.4 * (i % 2) + 1.6, przod=lambda q: q["punkt"](212, 10), tyl=lambda q: q["punkt"](116, 10), hop=20, lean=7, mina="radosc", y=W.STOPY - 26 * (1 - min(1, d * 2.4)))
-        X, Y = s["punkt"](164, 8)
-        W.rzecz(st, t, f"win95 {i}", win95(), X, Y + 8, 72, W.P_LALKI + 0.0085 + 0.001 * i, rot=5 * math.sin(t * 9 + i))
+        s = K.lalka(st, t, f"kupujący {i}", key, x, h=h, flip=1, **(W.w_drzwiach() if wdrz else dict(rzad="lalki", glebia=0.4 * (i % 2) + 1.6)), przod=lambda q: q["punkt"](212, 24), tyl=lambda q: q["punkt"](116, 24), hop=20, lean=7, mina="radosc", y=W.STOPY - 26 * (1 - min(1, d * 2.4)))
+        X, Y = s["punkt"](164, 14)
+        W.rzecz(st, t, f"win95 {i}", win95(), X, Y + 8, 66, W.P_ZA_FASADA + 0.0045 if wdrz else W.P_LALKI + 0.0076 + 0.0002 * i, rot=5 * math.sin(t * 9 + i))
     R.konfetti(st, t, t_m + 0.1, XD, 300, W.P_LALKI + 0.02, n=40, seed=7, sila=1.6, dl=3.4)
     W.zawieszka_czas(st, t, "MIDNIGHT, 1995", t0=0.1, trwanie=2.4, x=330, y=92)
     W.swiatlo(st, w, t, dim=1.02, extra=(1.02, 0.98, 1.0))

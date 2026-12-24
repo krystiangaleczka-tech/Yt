@@ -67,7 +67,7 @@ def s_app_wojna(st, w, t, T):
     W.mebel(st, t, "fotel", "a97_fotel", KL.fotel(200, 300, (70, 66, 74), nogi=(50, 46, 52), seed=2919), XB, 240, rzad="lalki", glebia=-1.5)
     sd = W.y_siedzi("jobs97", 312, 640)
     j = K.lalka(st, t, "jobs97", "jobs97", XB + 34 * prz, y=sd - 26 * wst + 30 * prz, siedzi=True, nogi=706, flip=1, lean=6 * wst + 24 * prz, przod=26 if ile < 4.6 else (lambda s: s["punkt"](190, 330)), tyl=20 if ile < 4.6 else (lambda s: s["punkt"](130, 330)),
-                mina=[(0, "zdziwienie"), (t_p, "zlosc"), (t_w + 0.15, "strach")], kiwa=8 * math.sin(t * 3.2))
+                twarz_zakryta=prz > 0.2, mina=[(0, "zdziwienie"), (t_p, "zlosc"), (t_w + 0.15, "strach")], kiwa=8 * math.sin(t * 3.2))
     bx, by = j["punkt"](150, 280)
     petle(st, ile, XB, gx=bx - XB, gy=by - 548 if prz > 0 else 0, dx=20 * prz, dy=12 * prz + 3 * wst, drg=2 * wst, t=t)
     # adwokaci po elipsie: dwa okrążenia, przed biurkiem i za nim
@@ -98,7 +98,7 @@ def s_app_telefon(st, w, t, T):
     """Z: Jobs zaplątany w nitkę patrzy na kubek; na „swallowed” przełyka ślinę i kula idzie w dół golfu; na „called” ciągnie za jeden
     koniec i plątanina prostuje się w jedną napiętą nitkę; podnosi kubek do ucha."""
     t_s, t_c = sl("app_telefon", "swallowed"), sl("app_telefon", "called")
-    A.kadr(st, t, T, "Z", na=(650, 440), do=(660, 430), typ_do="Z", ruch_="dojazd", seed=127)
+    A.kadr(st, t, T, "Z", na=(650, 440), do=(660, 430), typ_do="Z", ruch_="dojazd", seed=127, wejscie=(0, -70, 1.0))
     scena(st, w, t, lampa=False)
     W.rzecz(st, t, "lampa przewrócona", KL.lampka(150, (176, 60, 50), seed=2915), XB + 190, BLAT - 24, 110, W.P_PRZOD + 0.003, rot=-88, anchor=(0.5, 0.5))
     W.mebel(st, t, "fotel", "a97_fotel", KL.fotel(200, 300, (70, 66, 74), nogi=(50, 46, 52), seed=2919), XB, 240, rzad="lalki", glebia=-1.5)

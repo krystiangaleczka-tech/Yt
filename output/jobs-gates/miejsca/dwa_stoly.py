@@ -22,7 +22,7 @@ def s_next_dwie(st, w, t, T):
     """PŚ: Jobs zamyka czarną kostkę i zawiązuje na niej wstążkę; na „whole” obejmuje ją rękami; na „Gates” Gates rozdaje dyskietki,
     które wskakują do rzędu różnych komputerów; na „everyone” cały rząd zapala się naraz."""
     t_w, t_g, t_e = sl("next_dwie", "whole"), sl("next_dwie", "Gates"), sl("next_dwie", "everyone")
-    A.kadr(st, t, T, "PS", na=(420, 384), do=(760, 384), typ_do="PS", ruch_="panorama", od=t_g - 0.9, przez=0.9, seed=85, wstrzas=[(t_e, 3.0)])
+    A.kadr(st, t, T, "PS", na=(420, 384), do=(760, 384), typ_do="PS", ruch_="panorama", od=t_g - 0.9, przez=0.9, seed=85, wstrzas=[(t_e, 3.0)], wejscie=(-100, 0, 1.0))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (70, 54, 74), wzor="gladka", cokol=(574, (44, 34, 48)), x0=W.SC_X0, y0=W.SC_Y0, seed=2005))
     for s_, k, x in ((-1, (150, 92, 72), -160), (1, (58, 110, 106), 640)):
         st.put(KL.spr(f"tło {s_}", KL.sklej(400, 330, [(KL.R(0, 0, 400, 330), k, dict(edge=2, shade=0.12))], 2007 + s_)), x, -240, W.P_SC + 0.002, w=800, h=838, anchor=(0.0, 0.0), shadow=None)
@@ -36,16 +36,16 @@ def s_next_dwie(st, w, t, T):
     # Jobs i kostka
     zamk = t >= 0.5
     zaw = A.okno(t, 0.6, t_w - 0.15)
-    W.rzecz(st, t, "kostka", R.kostka(wstazka=zaw >= 1, klapka=not zamk), XL + 44, BLAT + 1, 130, W.P_PRZOD + 0.004, rot=0.6 * math.sin(t * 24) * (0.42 < t < 0.6))
+    W.rzecz(st, t, "kostka", R.kostka(wstazka=zaw >= 1, klapka=not zamk), XL + 48, BLAT + 1, 126, W.P_PRZOD + 0.004, rot=0.6 * math.sin(t * 24) * (0.42 < t < 0.6))
     if 0 < zaw < 1:
-        st.put(KL.spr("wstążka", tasma()), XL + 44, BLAT - 126, W.P_PRZOD + 0.005, h=126 * zaw, w=15, anchor=(0.5, 0.0), shadow=(1, 2, 2, 0.3))
+        st.put(KL.spr("wstążka", tasma()), XL + 48, BLAT - 122, W.P_PRZOD + 0.005, h=126 * zaw, w=15, anchor=(0.5, 0.0), shadow=(1, 2, 2, 0.3))
     ob = A.gladko(A.okno(t, t_w - 0.1, t_w + 0.35))
     if t < t_w - 0.1:
         prz = (lambda s: (XL + 30, BLAT - 134 + 12 * math.sin(t * 14))) if zamk else (lambda s: (XL + 20, BLAT - 150 + 30 * t))
         ty = (lambda s: (XL + 6, BLAT - 110 + 10 * math.sin(t * 14 + 2)))
     else:
         prz, ty = (lambda s: (XL + 30 + 40 * ob, BLAT - 134 + 40 * ob)), (lambda s: (XL + 4 - 10 * ob, BLAT - 110 + 60 * ob))
-    K.lalka(st, t, "jobs90", "jobs90", XL - 44 + 8 * ob, flip=1, rzad="lalki", glebia=0.0, przod=prz, tyl=ty, lean=4 + 7 * ob, mina=[(0, "neutral"), (t_w, "radosc"), (t_g + 0.4, "neutral"), (t_e, "zlosc")], oczy="zamkniete" if t_w + 0.3 < t < t_g else None)
+    K.lalka(st, t, "jobs90", "jobs90", XL - 78 + 2 * ob, flip=1, rzad="lalki", glebia=0.0, przod=prz, tyl=ty, lean=4 - 1 * ob, mina=[(0, "neutral"), (t_w, "radosc"), (t_g + 0.4, "neutral"), (t_e, "zlosc")], oczy="zamkniete" if t_w + 0.3 < t < t_g else None)
     if ob > 0:  # ręka na wierzchu kostki
         st.put(KL.spr("dłoń na kostce", KL.sklej(40, 24, [(KL.E(20, 12, 18, 10), (238, 196, 158), dict(edge=1))], 2019)), XL + 78, BLAT - 88, W.P_PRZOD + 0.006, w=26 * ob, anchor=(0.5, 0.5), shadow=(1, 2, 2, 0.3))
     # Gates, komputery, dyskietki

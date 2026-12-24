@@ -2,8 +2,12 @@
 
   python3 -I kontrola_ciaglosci.py [klucz,klucz,…]   → docs/filmy/jobs-gates/kontrola_ciaglosci.md, kod wyjścia 1 przy błędach
 """
+import os
 import sys
+from multiprocessing import Pool
 from pathlib import Path
+
+os.environ.setdefault("SZKIC", "1")
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -120,14 +124,19 @@ def na_cieciu(i):
     return bl
 
 
+def _jedno(i):
+    """Kontrola jednego ujęcia (osobny proces): cięcie i wnętrze ujęcia."""
+    return i, (na_cieciu(i) if i > 0 else []), w_ujeciu(i)
+
+
 def kontroluj(klucze=None):
     czesci, bledy = [], 0
-    for i, klucz in enumerate(render.KOL):
-        if render.FNS[i] is None or klucz in render.WYCINEK or (klucze and klucz not in klucze):
-            continue
+    lista = [i for i, klucz in enumerate(render.KOL) if render.FNS[i] is not None and klucz not in render.WYCINEK and (not klucze or klucz in klucze)]
+    with Pool(min(4, os.cpu_count() or 1)) as pool:
+        wyniki = pool.map(_jedno, lista, chunksize=1)
+    for i, cie, wu in wyniki:
+        klucz = render.KOL[i]
         zap = dane.CIAGLOSC_UJEC.get(klucz, ("?", "", ""))
-        cie = na_cieciu(i) if i > 0 else []
-        wu = w_ujeciu(i)
         bledy += len(cie) + len(wu)
         lin = [f"## {i + 1}. {klucz} — {zap[0]}", "", f"- wejście: {zap[1] if len(zap) > 1 else '—'}",
                f"- wyjście: {zap[2] if len(zap) > 2 else '—'}"]
@@ -135,11 +144,13 @@ def kontroluj(klucze=None):
         if not cie and not wu:
             lin.append("- OK")
         czesci.append("\n".join(lin))
-        print(f"{i + 1:2} {klucz:18} cięcie {len(cie)}  w ujęciu {len(wu)}", flush=True)
+        for x in cie + [f"{lt:.2f} s: {x}" for lt, x in wu]:
+            print(f"{i + 1:2} {klucz:18} {x}", flush=True)
     RAPORT.write_text("# Kontrola ciągłości ujęć — Jobs i Gates\n\n"
                       "Zapis ciągłości: `docs/filmy/jobs-gates/ujecia/dane.py` → `CIAGLOSC_UJEC`; kontrola: "
                       "`output/jobs-gates/kontrola_ciaglosci.py`.\n\n" + f"Błędów: {bledy}.\n\n" + "\n\n".join(czesci) + "\n",
                       encoding="utf-8")
+    print(f"ujęć {len(lista)}, błędów {bledy} → {RAPORT}")
     return bledy
 
 

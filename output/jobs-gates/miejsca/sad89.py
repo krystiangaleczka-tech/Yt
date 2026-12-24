@@ -92,7 +92,7 @@ def s_sad_pozew(st, w, t, T):
     t_c, t_1, t_7 = sl("sad_pozew", "counted"), sl("sad_pozew", "189"), sl("sad_pozew", "179")
     if t_7 <= t_1 + 0.3:
         t_7 = min(T - 1.3, t_1 + 3.0)
-    A.kadr(st, t, T, "PP", na=(640, 380), do=(700, 384), typ_do="PS", ruch_="dojazd", seed=81, wstrzas=[(t_7 + 0.05, 8.0)])
+    A.kadr(st, t, T, "PP", na=(640, 380), do=(700, 384), typ_do="PS", ruch_="dojazd", seed=81, wstrzas=[(t_7 + 0.05, 8.0)], wejscie=(-100, 0, 1.0))
     scena(st, w, t)
     stoly(st, t)
     N = 24
@@ -126,15 +126,15 @@ def s_sad_pozew(st, w, t, T):
     # sędzia: liczydło, młotek
     ud = A.puls(t, t_7 - 0.32, 0.22, 0.02, 0.08)
     li = int(t * 5) % 13 if t < t_1 else 12
-    W.rzecz(st, t, "liczydło", liczydlo(li), XS + 54, LAWA_Y + 4, 66, W.P.wzgorza + 0.032)
+    W.rzecz(st, t, "liczydło", liczydlo(li), XS + 66, LAWA_Y + 4, 58, W.P.wzgorza + 0.032)
     if t < t_7 - 0.5:
         s = sedzia(st, t, flip=1, przod=lambda q: (XS + 60 + 26 * math.sin(t * 15) * (t < t_1), LAWA_Y - 26 + 12 * math.sin(t * 7.5)), tyl=22, mina="neutral", kiwa=5 * math.sin(t * 5))
     else:
         s = sedzia(st, t, flip=-1, przod=lambda q: q["punkt"](262, 250 - 200 * ud), tyl=14, mina=[(0, "neutral"), (t_7, "zlosc")], lean=4 * ud)
-        W.w_dloni(st, t, "młotek", R.mlotek(), s, (0.5, 0.9), 62, rot=-62 + 60 * ud, napis=False)
+        W.w_dloni(st, t, "młotek", R.mlotek(), s, (0.2, 0.5), 40, rot=-62 + 60 * ud, napis=False)
     # strony
     K.lalka(st, t, "adwokatka", "adwokatka", 178, flip=1, przod=A.siega(lambda q: q["punkt"](238, 330), t, t_7 + 0.2, t_7 + 0.5, kat0=30), tyl=18, mina=[(0, "radosc"), (t_c + 0.4, "zdziwienie"), (t_7 + 0.2, "strach")], kiwa=4 * math.sin(t * 3))
-    K.lalka(st, t, "gates95", "gates95", 1086, flip=-1, przod=20 + 60 * A.gladko(A.okno(t, t_7 + 0.3, t_7 + 0.6)), tyl=16 + 50 * A.gladko(A.okno(t, t_7 + 0.3, t_7 + 0.6)), mina=[(0, "neutral"), (t_7 + 0.2, "zdziwienie"), (t_7 + 0.6, "radosc")], lean=4 * math.sin(t * 2.4))
+    K.lalka(st, t, "gates95", "gates95", 1108, flip=-1, przod=20 + 60 * A.gladko(A.okno(t, t_7 + 0.3, t_7 + 0.6)), tyl=16 + 50 * A.gladko(A.okno(t, t_7 + 0.3, t_7 + 0.6)), mina=[(0, "neutral"), (t_7 + 0.2, "zdziwienie"), (t_7 + 0.6, "radosc")], lean=4 * math.sin(t * 2.4))
     W.zawieszka_czas(st, t, "COURT, 1989", t0=0.1, trwanie=2.2, x=330, y=88)
     W.swiatlo(st, w, t, extra=(1.02, 1.0, 0.95))
 
@@ -144,7 +144,7 @@ def s_sad_kat(st, w, t, T):
     podpisany papier i chowa za nim twarz; na „door” kamera pokazuje w głębi uchylone drzwi i pusty fotel z tabliczką S. JOBS."""
     import zarzad85 as Z
     t_n, t_s, t_d = sl("sad_kat", "nothing"), sl("sad_kat", "signed"), sl("sad_kat", "door")
-    A.kadr(st, t, T, "PS", na=(560, 420), do=(840, 408), typ_do="PS", ruch_="panorama", od=t_d - 1.3, przez=1.1, seed=83)
+    A.kadr(st, t, T, "PS", na=(560, 420), do=(840, 408), typ_do="PS", ruch_="panorama", od=t_d - 1.3, przez=1.1, seed=83, wejscie=(100, 0, 1.0))
     scena(st, w, t, drzwi=0.5 + 0.35 * A.gladko(A.okno(t, t_d - 0.7, t_d + 0.1)))
     # pusty fotel w głębi, w otwartych drzwiach
     st.put(KL.spr("fotel w głębi", KL.fotel(200, 300, (60, 50, 54), nogi=(60, 44, 34), seed=1621)[0]), 1176, 606, W.P_KOR + 0.004, h=190, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.4))

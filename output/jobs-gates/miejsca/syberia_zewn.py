@@ -83,13 +83,14 @@ def s_syb_budynek(st, w, t, T):
     xd = FX + 350
     st.put(KL.spr("wnętrze wejścia", KL.sklej(80, 150, [(KL.R(0, 0, 80, 150), (34, 38, 50), dict(kind="gladki"))], 1719)), xd, FY + FH, W.P_ZA_FASADA - 0.002, w=78, anchor=(0.5, 1.0), shadow=None)
     st.put(KL.spr("skrzydło", KL.drzwi(136, 272, (96, 102, 114), styl="szyba", seed=1721)), xd - 34, FY + FH, W.P_SC + 0.004, w=68 * max(0.12, 1 - 0.85 * do), h=136, anchor=(0.0, 1.0), shadow=None)
-    if t < t_s - 0.55:
-        ch = A.chod(t, (-0.4, 236), (t_s - 1.2, xd - 30), (t_s - 0.6, xd + 4), krok=6, pochyl=6)
+    if t < t_s - 0.1:
+        ch = A.chod(t, (-0.4, 236), (t_s - 1.2, xd - 30), (t_s - 0.6, xd + 4), (t_s - 0.1, xd + 90), krok=6, pochyl=6)
+        wsz = t > t_s - 0.6  # próg: dalej idzie już za ścianą
         gl = A.okno(t, t_s - 1.4, t_s - 0.9)
         h = 296 - 158 * A.gladko(A.okno(t, -0.4, t_s - 1.2))
         y = 716 - 106 * A.gladko(A.okno(t, -0.4, t_s - 1.2))
-        j = K.lalka(st, t, "jobs83", "jobs83", h=h, y=y, flip=1, rzad="lalki" if gl < 0.5 else "przy_scianie", przod=lambda s: (s["x"] + 0.2 * h, s["yy"] - 0.56 * h), tyl=lambda s: (s["x"] + 0.14 * h, s["yy"] - 0.52 * h), mina="neutral", **ch)
-        W.rzecz(st, t, "karton", KL.karton(160, 120, seed=1723), j["przod"]["dlon"][0] + 0.02 * h, j["przod"]["dlon"][1] + 0.08 * h, 0.22 * h, W.P_LALKI + 0.006 if gl < 0.5 else W.P_SC + 0.012)
+        j = K.lalka(st, t, "jobs83", "jobs83", h=h, y=y, flip=1, **(W.w_drzwiach() if wsz else dict(rzad="lalki" if gl < 0.5 else "przy_scianie")), przod=lambda s: (s["x"] + 0.2 * h, s["yy"] - 0.56 * h), tyl=lambda s: (s["x"] + 0.14 * h, s["yy"] - 0.52 * h), mina="neutral", **ch)
+        W.rzecz(st, t, "karton", KL.karton(160, 120, seed=1723), j["przod"]["dlon"][0] + 0.02 * h, j["przod"]["dlon"][1] + 0.08 * h, 0.22 * h, W.P_ZA_FASADA + 0.0045 if wsz else W.P_LALKI + 0.006 if gl < 0.5 else W.P_SC + 0.012)
     k = A.okno(t, t_s - 0.05, t_s + 0.35)
     if k > 0:
         st.put(KL.spr("sylwetka w oknie", KL.sylwetka(120, (60, 52, 60), "stoi", seed=1725)), cx + 8 * (1 - k), cy + 60, W.P_ZA_FASADA - 0.002, h=86, anchor=(0.5, 1.0), shadow=None, alpha=k)
@@ -104,7 +105,7 @@ def s_syb_odejscie(st, w, t, T):
     t_w, t_f = sl("syb_odejscie", "walked"), sl("syb_odejscie", "founded")
     fx = 130
     xd = fx + 350
-    A.kadr(st, t, T, "PP", na=(560, 420), do=(690, 372), typ_do="PO", ruch_="przejazd", od=0.0, przez=t_f, seed=73)
+    A.kadr(st, t, T, "PP", na=(560, 420), do=(690, 372), typ_do="PO", ruch_="przejazd", od=0.0, przez=t_f, seed=73, wejscie=(-110, 0, 1.1))
     scena(st, w, t, False, fx=fx)
     do = 1 - A.gladko(A.okno(t, t_w - 1.6, t_w - 0.2))
     st.put(KL.spr("wnętrze wejścia", KL.sklej(80, 150, [(KL.R(0, 0, 80, 150), (44, 42, 48), dict(kind="gladki"))], 1727)), xd, FY + FH, W.P_ZA_FASADA - 0.002, w=78, anchor=(0.5, 1.0), shadow=None)
@@ -115,7 +116,7 @@ def s_syb_odejscie(st, w, t, T):
     h, y = 150 + 162 * k, 608 + 100 * k
     ch = A.chod(t, (-0.6, xd + 6), (t_w - 0.3, 700), (t_f - 0.05, 890), (t_f + 0.8, 890), (T + 0.5, 1080), krok=6, pochyl=4)
     f = A.zwrot(t, t_f, 1, -1, 0.2) if t < t_f + 0.45 else A.zwrot(t, t_f + 0.6, -1, 1, 0.2)
-    j = K.lalka(st, t, "jobs83", "jobs83", h=h, y=y, flip=f, rzad="lalki", przod=lambda s: (s["x"] + s["flip"] * 0.21 * h, s["yy"] - 0.55 * h), tyl=lambda s: (s["x"] + s["flip"] * 0.15 * h, s["yy"] - 0.51 * h), mina="neutral", **ch)
+    j = K.lalka(st, t, "jobs83", "jobs83", h=h, y=y, flip=f, rzad="lalki", przod=lambda s: (s["x"] + s["flip"] * 0.21 * h, s["yy"] - 0.55 * h), tyl=lambda s: (s["x"] + s["flip"] * 0.14 * h, s["yy"] - 0.515 * h), mina="neutral", **ch)
     W.rzecz(st, t, "karton", KL.karton(160, 120, seed=1723), j["x"] + 0.19 * h * f, j["yy"] - 0.47 * h, 0.21 * h, W.P_LALKI + 0.006)
     # liście: spadają zygzakiem, leżą i przybywa ich na śladzie
     for i in range(34):

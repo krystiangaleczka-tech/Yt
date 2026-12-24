@@ -142,7 +142,7 @@ def s_k_drzwi(st, w, t, T):
     """PP, poważnie: Gates popycha furtkę i idzie za nitką po trawie; na „lobby” przechodzi obok pustej ławki; na „gate” furtka domyka
     się za nim; na „open” drzwi kuchni stoją otworem i ciepłe światło pada na ścieżkę aż do jego butów."""
     t_l, t_g, t_o = sl("k_drzwi", "lobby"), sl("k_drzwi", "gate"), sl("k_drzwi", "open")
-    A.kadr(st, t, T, "PP", na=(610, 392), do=(840, 392), typ_do="PP", ruch_="panorama", seed=163)
+    A.kadr(st, t, T, "PP", na=(610, 392), do=(840, 392), typ_do="PP", ruch_="panorama", seed=163, wejscie=(-120, 0, 1.0))
     ogrod(st, t, furt=A.gladko(A.okno(t, -0.3, 0.35)) * (1 - A.gladko(A.okno(t, t_g - 0.2, t_g + 0.35))))
     otw = A.gladko(A.okno(t, t_o - 0.55, t_o + 0.1))
     dom(st, t, drzwi=0.25 + 0.75 * otw, kuchnia=0.6 + 0.4 * round(otw * 4) / 4)
@@ -159,7 +159,7 @@ def s_k_odp(st, w, t, T):
     trawie; na „only” dwa domy z haka stają za ogrodem jak wspomnienie; na „wrong” światło w obu oknach gaśnie i zostaje jedno, w kuchni."""
     import domy as D
     t_h, t_o, t_w = sl("k_odp", "hard"), sl("k_odp", "only"), sl("k_odp", "wrong")
-    A.kadr(st, t, T, "PS", na=(930, 420), do=(690, 366), typ_do="PO", ruch_="odjazd", seed=165)
+    A.kadr(st, t, T, "PS", na=(930, 420), do=(690, 366), typ_do="PO", ruch_="odjazd", seed=165, wejscie=(120, 0, 1.2))
     ogrod(st, t, noc=True, jablonie=((850, 330),))
     # wspomnienie: dwa domy na wzgórzach
     k = A.gladko(A.okno(t, t_o - 0.1, t_o + 0.6))

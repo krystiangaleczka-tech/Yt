@@ -88,9 +88,9 @@ def s_sea_pokaz(st, w, t, T):
     q = A.gladko(A.okno(t, t_po - 0.25, t_po))
     x = (ch["x"] + 92) * (1 - q) + mx * q
     y = (708 - 140) * (1 - q) + my * q
-    W.rzecz(st, t, "Mac", R.mac("jasny"), x, y, 128, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), x, y, 98, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
     if t < t_c:
-        st.put(KL.spr("płachta", plachta()), x, y + 3, W.P_PRZOD + 0.005, h=142, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.4))
+        st.put(KL.spr("płachta", plachta()), x, y + 3, W.P_PRZOD + 0.005, h=110, anchor=(0.5, 1.0), shadow=(3, 5, 6, 0.4))
     else:
         hx, hy = szk["przod"]["dlon"]
         zrz = A.okno(t, t_w + 0.1, t_w + 0.7)  # rzuca płachtę za siebie
@@ -98,7 +98,7 @@ def s_sea_pokaz(st, w, t, T):
             hx, hy, _ = R.lot(t, t_w + 0.1, 0.6, (474 + 40, 420), (250, 800), 90)
         st.put(KL.spr("płachta", plachta()), hx, hy, W.P_PRZOD + 0.006, h=130, anchor=(0.5, 0.05), rot=-46 + 26 * math.sin(t * 7) * math.exp(-(t - t_c)), shadow=(3, 5, 6, 0.4), sy=0.9)
     gates(st, t, x_g, mina=[(0, "neutral"), (t_c, "zdziwienie"), (t_c + 0.9, "neutral"), (t_w, "strach")], lean=6 * math.sin(t * 2.5) * (t < t_w) + 7 * A.puls(t, t_w, 0.12, 0.8, 0.5), przod=44, kiwa=-6 * A.puls(t, t_w, 0.1, 1, 0.4))
-    R.konfetti(st, t, t_c + 0.05, mx, my - 130, W.P_PRZOD + 0.01, n=34, seed=2)
+    R.konfetti(st, t, t_c + 0.05, mx, my - 100, W.P_PRZOD + 0.01, n=34, seed=2)
     W.swiatlo(st, w, t, extra=(0.98, 1.02, 0.98))
 
 
@@ -106,9 +106,9 @@ def s_sea_potrzeba(st, w, t, T):
     """Z: na „pitch” Jobs podsuwa Gatesowi czerwony kubek; na „don't” zabiera mu go sprzed nosa; na „might” podsuwa znowu; Gates sięga
     i nie wie, czy wolno."""
     t_p, t_d, t_m = sl("sea_potrzeba", "pitch"), sl("sea_potrzeba", "don't"), sl("sea_potrzeba", "might")
-    A.kadr(st, t, T, "PB", na=(690, 432), do=(752, 450), typ_do="Z", ruch_="przejazd", od=0.0, przez=t_d, seed=37)
+    A.kadr(st, t, T, "PB", na=(690, 432), do=(752, 450), typ_do="Z", ruch_="przejazd", od=0.0, przez=t_d, seed=37, wejscie=(80, 0, 0.9))
     scena(st, w, t, x_g=X_G + ODS)
-    W.rzecz(st, t, "Mac", R.mac("jasny"), 566, BLAT + 1, 128, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), 566, BLAT + 1, 98, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
     k = A.ruch(A.okno(t, t_p, t_p + 0.4), 0.05, 0.05) - A.ruch(A.okno(t, t_d, t_d + 0.22), 0.05, 0.05) + 0.92 * A.ruch(A.okno(t, t_m, t_m + 0.6), 0.05, 0.05)
     cel = lambda s: (s["x"] + 62 + 56 * k, 486 - 8 * k)  # noqa: E731
     j = K.lalka(st, t, "jobs83", "jobs83", 646, flip=1, lean=5 + 5 * k, przod=cel, tyl=lambda s: s["punkt"](186, 372), mina=[(0, "radosc"), (t_d, "neutral"), (t_m, "radosc")],
@@ -128,9 +128,9 @@ def s_sea_ludzie(st, w, t, T):
     """PŚ, odjazd: na „yes” Gates łapie kubek i nitka się napina; na „people” zza biurek wyskakują ludzie Microsoftu, każdy z komputerem;
     na „Jobs” Jobs się ogląda: za nim stoi jeden człowiek i macha."""
     t_y, t_p, t_j = sl("sea_ludzie", "yes"), sl("sea_ludzie", "people"), sl("sea_ludzie", "Jobs")
-    A.kadr(st, t, T, "PB", na=(700, 446), do=(690, 384), typ_do="PP", ruch_="przejazd", od=t_y + 0.3, przez=t_p - t_y + 0.4, seed=39, wstrzas=[(t_y + 0.1, 3.0)])
+    A.kadr(st, t, T, "PB", na=(700, 446), do=(690, 384), typ_do="PP", ruch_="przejazd", od=t_y + 0.3, przez=t_p - t_y + 0.4, seed=39, wstrzas=[(t_y + 0.1, 3.0)], wejscie=(-90, 0, 0.9))
     scena(st, w, t, x_g=X_G + ODS, ludzie=True)
-    W.rzecz(st, t, "Mac", R.mac("jasny"), 566, BLAT + 1, 128, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), 566, BLAT + 1, 98, W.P_PRZOD + 0.004, anchor=(0.5, 1.0))
     ma = t >= t_y + 0.1
     cofa = A.gladko(A.okno(t, t_y + 0.1, t_y + 0.6))
     j = K.lalka(st, t, "jobs83", "jobs83", 646 - 176 * A.gladko(A.okno(t, t_y + 0.2, t_y + 1.1)), flip=A.zwrot(t, t_j, 1, -1, 0.25), lean=8 * (1 - cofa),
@@ -144,11 +144,11 @@ def s_sea_ludzie(st, w, t, T):
         p, pl = R.kubek_w_dloni(st, t, "kubek", g, "usta" if t > t_y + 0.45 else "nisko", h=34)
     p2 = R.kubek_w_dloni(st, t, "kubek Jobsa", j, "nisko", h=34)[0] if ma else (640, 700)
     R.nitka(st, p, p2, W.P_LALKI + 0.012, zwis=60 * (1 - cofa) if ma else 20, drg=6 * A.puls(t, t_y + 0.4, 0.05, 0.1, 0.8), t=t, gr=3.4)
-    for i, (key, x, h) in enumerate((("ms1", 968, 300), ("ms2", 1022, 288), ("ms4", 1078, 304), ("ms3", 1136, 308), ("klient3", 1192, 296), ("inz_next", 1248, 300))):
+    for i, (key, x, h) in enumerate((("ms1", 962, 300), ("ms2", 1026, 288), ("ms4", 1090, 304), ("ms3", 1154, 308), ("klient3", 1218, 296), ("inz_next", 1282, 300))):
         q = A.ruch(A.okno(t, t_p + 0.16 * i, t_p + 0.16 * i + 0.3), 0.0, 0.08)
         if q <= 0.01:
             continue
-        s = K.lalka(st, t, f"ms {key}", key, x, h=h, rzad="przy_scianie", glebia=0.2 * i, flip=-1, sink=1 - min(1, q), lift=max(0, q - 1) * 120, mina="radosc", przod=lambda s: s["punkt"](206, 320), tyl=30)
+        s = K.lalka(st, t, f"ms {key}", key, x, h=h, rzad="przy_scianie", glebia=0.2 * i, flip=-1, sink=1 - min(1, q), lift=max(0, q - 1) * 120, mina="radosc", twarz_zakryta=q < 0.97, przod=lambda s: s["punkt"](206, 320), tyl=30)
         W.w_dloni(st, t, f"Mac {i}", R.mac("jasny"), s, (0.5, 0.7), 62)
-    K.lalka(st, t, "jeden z Apple", "apple4", 262, h=300, rzad="przy_scianie", glebia=0.4, flip=1, mina=[(0, "neutral"), (t_j, "radosc")], przod=lambda s: s["punkt"](236 + 18 * math.sin(t * 9), 120) if t > t_j - 0.1 else s["punkt"](196, 380), tyl=8)
+    K.lalka(st, t, "jeden z Apple", "apple4", h=300, rzad="przy_scianie", glebia=0.4, flip=1, **A.chod(t, (0.15, -60), (max(1.2, t_p - 0.1), 262), krok=6), mina=[(0, "neutral"), (t_j, "radosc")], przod=lambda s: s["punkt"](236 + 18 * math.sin(t * 9), 120) if t > t_j - 0.1 else s["punkt"](196, 380), tyl=8)
     W.swiatlo(st, w, t, extra=(0.98, 1.02, 0.98))

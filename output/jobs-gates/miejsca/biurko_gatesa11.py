@@ -48,7 +48,7 @@ def s_k_list(st, w, t, T):
     kartkę, wkłada do koperty i dociska dłonią."""
     import zarzad85 as Z
     t_p, t_k = sl("k_list", "proud"), sl("k_list", "kids")
-    A.kadr(st, t, T, "PB", na=(640, 430), do=(630, 452), typ_do="Z", ruch_="dojazd", seed=181)
+    A.kadr(st, t, T, "PB", na=(640, 430), do=(630, 452), typ_do="Z", ruch_="dojazd", seed=181, wejscie=(-100, 0, 1.1))
     W.okno(st, OKNO, KL.okno(240, 260, (150, 190, 184), szpr=(2, 2), seed=3605), KL.widok(420, 380, "gory", "noc", seed=3607))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (54, 100, 98), wzor="panele", wzor_kolor=(46, 88, 86), cokol=(576, (34, 58, 60)), otwory=[("okno", OKNO)], opaska=(150, 190, 184), x0=W.SC_X0, y0=W.SC_Y0, seed=3609))
     W.deko(st, "regał nocą", KL.regal(220, 320, drewno=(52, 78, 78), polki=3, seed=3611)[0], 1010, 200, h=320, napisy=False)

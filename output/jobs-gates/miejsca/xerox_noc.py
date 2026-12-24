@@ -84,8 +84,8 @@ def s_sas_telewizor(st, w, t, T):
     for x, sd in ((330, 1323), (930, 1325)):
         st.put(KL.spr(f"żywopłot {sd}", KL.pierwszy_plan("krzaki", 360, 80, (44, 66, 72), seed=sd)), x, 640 + KL.KRZAKI_ZAPAS * 0.5, W.P_SC + 0.01, w=250 if x < 500 else 170, anchor=(0.5, 1.0), shadow=None)
     # Jobs z telewizorem
-    if t > t_k - 0.75:
-        ch = A.chod(t, (t_k - 0.75, 1230), (t_k + 0.35, 1010), krok=12, pochyl=2)
+    if t > t_k - 0.95:
+        ch = A.chod(t, (t_k - 0.95, 1420), (t_k + 0.35, 1010), krok=12, pochyl=2)
         zast = t >= t_k + 0.35
         j = K.lalka(st, t, "jobs83_maska", "jobs83_maska", flip=-1, przod=60, tyl=lambda s: s["punkt"](70, 300), mina=[(0, "neutral"), (t_k + 0.3, "strach")], zywa=not zast, **dict(ch, lean=ch["lean"] + 10))
         x, y = j["punkt"](62, 270)

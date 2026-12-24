@@ -51,10 +51,10 @@ def zaslona(w=90, h=360, seed=809):
     return KL.sklej(w, h, parts, seed)
 
 
-def jobs_w_lozku(st, t, **kw):
+def jobs_w_lozku(st, t, x=580, lean=-17, **kw):
     """Jobs półleży oparty o poduszki; kołdra przykrywa go od pasa."""
     h = 312
-    szk = K.lalka(st, t, "jobs11", "jobs11", 580, h=h, y=W.y_siedzi("jobs11", h, 588), rzad="lalki", siedzi=True, flip=1, lean=-17, mina="neutral", mrugaj=False, oczy="zamkniete", **kw)
+    szk = K.lalka(st, t, "jobs11", "jobs11", x, h=h, y=W.y_siedzi("jobs11", h, 588), rzad="lalki", siedzi=True, flip=1, lean=lean, mina="neutral", mrugaj=False, oczy="zamkniete", **kw)
     st.put(KL.spr("kołdra", koldra()), 508, 556, W.P_LALKI + 0.008, w=540, anchor=(0.0, 0.0), shadow=(2, 5, 7, 0.4))
     return szk
 
@@ -74,7 +74,7 @@ def s_hak_list(st, w, t, T):
     """Z, poważnie: kamera zjeżdża z okna na stolik; na „letter” światło lampki podnosi się na kopertę; na „Gates” koperta obraca się
     i widać FROM BILL."""
     t_l, t_g = sl("hak_list", "letter"), sl("hak_list", "Gates")
-    A.kadr(st, t, T, "PS", na=(420, 330), do=(724, 486), typ_do="D", ruch_="przejazd", od=0.0, przez=t_g - 0.2, seed=25)
+    A.kadr(st, t, T, "PS", na=(420, 330), do=(724, 486), typ_do="D", ruch_="przejazd", od=0.0, przez=t_g - 0.2, seed=25, wejscie=(-60, -70, 1.1))
     k = 0.25 + 0.75 * A.gladko(A.okno(t, t_l - 0.2, t_l + 0.7))
     scena(st, w, t, k)
     jobs_w_lozku(st, t, przod=20, tyl=10)
@@ -92,11 +92,11 @@ def s_k_koniec(st, w, t, T):
     """Z, poważnie: ta sama sypialnia; kamera podjeżdża; na „bed” widać dłoń Jobsa na liście i jego spokojną twarz; na „argued” światło
     lampki cieplejsze; nitka leży zwinięta. Ostre cięcie do czerni."""
     t_b, t_a = sl("k_koniec", "bed"), sl("k_koniec", "argued")
-    A.kadr(st, t, T, "PB", na=(690, 470), do=(668, 482), typ_do="D", ruch_="przejazd", od=0.0, przez=T, seed=27)
+    A.kadr(st, t, T, "PB", na=(690, 470), do=(668, 482), typ_do="D", ruch_="przejazd", od=0.0, przez=T, seed=27, wejscie=(-100, 0, 1.2))
     ciepl = A.gladko(A.okno(t, t_a - 0.2, t_a + 1.2))
     scena(st, w, t, 0.7 + 0.45 * ciepl)
-    kop = (X_STOL - 72, BLAT_Y - 34)  # list stoi na brzegu stolika, dłoń leży na nim
-    jobs_w_lozku(st, t, przod=A.siega((kop[0] - 16, kop[1]), t, 0.0, max(0.5, t_b)), tyl=16)
+    kop = (X_STOL - 84, BLAT_Y - 34)  # list stoi na brzegu stolika, dłoń leży na nim
+    jobs_w_lozku(st, t, lean=-11, przod=A.siega((kop[0] - 18, kop[1]), t, 0.0, max(0.5, t_b)), tyl=16)
     W.rzecz(st, t, "koperta", R.koperta(), kop[0], BLAT_Y + 1, 46, W.P_LALKI - 0.001, anchor=(0.5, 1.0), rot=0)
     kubek_i_nitka(st, t, zwoj=True)
     st.spot = (X_STOL - 40, 480, W.P_PRZOD, 400 + 80 * ciepl, 0.4 - 0.1 * ciepl)

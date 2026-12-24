@@ -99,7 +99,7 @@ def s_app_tonie(st, w, t, T):
             X, Y = pkt(u, OKNA[nr][3])
             cy = (t * 1.5 + faza) % 1.0
             zam = A.puls(cy, 0.35, 0.2, 0.05, 0.25)
-            s = K.lalka(st, t, f"w oknie {key}", key, X, h=166, y=Y + 58, rzad="korytarz", flip=f, przod=lambda q: (X + f * (34 + 26 * zam), Y - 38 + 18 * zam), tyl=30, mina="strach")
+            s = K.lalka(st, t, f"w oknie {key}", key, X, h=166, y=Y + 58, rzad="korytarz", flip=f, przod=lambda q: (X + f * (31 + 13 * zam), Y - 38 + 18 * zam), tyl=30, mina="strach")
             hx, hy = s["przod"]["dlon"]
             st.put(KL.spr("wiadro", wiadro()), hx + 6 * f, hy + 4, W.P_SC + 0.004, h=32, anchor=(0.5, 0.3), rot=f * 110 * zam, shadow=(2, 3, 3, 0.35))
             # cyfry z wiadra

@@ -88,7 +88,7 @@ def narzedzia(seed=845):
 def s_bas_fix(st, w, t, T):
     """PP: Jobs wstukuje działanie; na „basic” na ekranie 5 / 2 =; na „decimals” ekran odpowiada 2 i komputer dzwoni; Jobs wali czołem w blat."""
     t_b, t_d = sl("bas_fix", "basic"), sl("bas_fix", "decimals")
-    A.kadr(st, t, T, "PP", na=(640, 392), do=(660, 456), typ_do="Z", ruch_="przejazd", od=0.4, przez=t_b - 0.3, seed=29, wstrzas=[(t_d + 0.75, 8.0)])
+    A.kadr(st, t, T, "PP", na=(640, 392), do=(660, 456), typ_do="Z", ruch_="przejazd", od=0.4, przez=t_b - 0.3, seed=29, wstrzas=[(t_d + 0.75, 8.0)], wejscie=(-100, 0, 0.9))
     n = min(3, int(max(0.0, t - t_b) / 0.16))
     lin = ["5 / 2 ="[:(1, 3, 5, 7)[n]]] if t >= t_b else ["READY"]
     if t >= t_d:
@@ -99,12 +99,12 @@ def s_bas_fix(st, w, t, T):
     stuk = A.puls(t, t_d + 0.75, 0.02, 0.02, 0.12)
     kl = 3 * abs(math.sin(t * 16)) * (t < t_d - 0.1)
     if t < t_o:
-        rece = dict(przod=(664, 548 - kl), tyl=(650, 550 - 3 + kl), flip=1)
+        rece = dict(przod=(660, 546 - kl), tyl=(636, 542 + kl), flip=1)
     else:
         rece = dict(przod=30, tyl=24, flip=A.zwrot(t, t_o, 1, -1, 0.2))
     if t >= t_o:
         W.najazd(st, t, t_o + 0.05, (520, 462), W.P_LALKI, m=1.5, dl=0.35)
-    K.lalka(st, t, "jobs77", "jobs77", X_J, y=W.STOPY + 76 * pada * pada, lean=4 - 42 * pada * pada + 5 * stuk, mina=[(0, "radosc"), (t_d + 0.05, "zdziwienie"), (t_o + 0.2, "zlosc")], kiwa=-3 * math.sin(t * 3) * (t < t_d), **rece)
+    K.lalka(st, t, "jobs77", "jobs77", X_J, y=W.STOPY + 76 * pada * pada, lean=4 - 42 * pada * pada + 5 * stuk, mina=[(0, "radosc"), (t_d + 0.05, "zdziwienie"), (t_o + 0.2, "zlosc")], kiwa=-3 * math.sin(t * 3) * (t < t_d), twarz_zakryta=pada > 0.2, **rece)  # czoło uderza w blat: twarz ma zniknąć za stołem
     if t >= t_d:
         for i in range(3):
             q = A.okno(t, t_d + 0.1 * i, t_d + 0.1 * i + 0.5)
@@ -143,7 +143,7 @@ def s_bas_kupno(st, w, t, T):
         przod = A.siega(wyj, t, t_m - 0.35, t_w, kat0=26)
     else:
         przod = lambda szk: tuple(a + (b - a) * q for a, b in zip(wyj, szk["punkt"](250, 200)))  # noqa: E731
-    jobs = K.lalka(st, t, "jobs77", "jobs77", X_J, flip=-1, y=W.STOPY + 34 * (1 - wst), lean=-20 * (1 - wst), przod=przod, tyl=24, mina=[(0, "zlosc"), (0.5, "zdziwienie"), (t_w, "radosc")], kiwa=4 * math.sin(t * 3) * q)
+    jobs = K.lalka(st, t, "jobs77", "jobs77", X_J, flip=-1, y=W.STOPY + 34 * (1 - wst), lean=-20 * (1 - wst), twarz_zakryta=wst < 0.98, przod=przod, tyl=24, mina=[(0, "zlosc"), (0.5, "zdziwienie"), (t_w, "radosc")], kiwa=4 * math.sin(t * 3) * q)
     if trzyma:
         W.w_dloni(st, t, "taśma", szpula(), jobs, (0.5, 0.75), 52, rot=40 * t, napis=False)
     for i, (txt, x, y, h, dt) in enumerate((("SINCE 1975", px - 34, 404, 46, 0.0), ("SINCE 1976", X_KOMP - 8, 352, 32, 0.4))):

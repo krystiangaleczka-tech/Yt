@@ -92,7 +92,7 @@ def s_next_prosba(st, w, t, T):
     """PP: Jobs ustawia czarną kostkę na cokole; na „cube” odchodzi krok i przesuwa ją o milimetr; na „Gates” zerka na kubek; na
     „programs” otwiera klapkę: w środku pusto i wylatuje ćma."""
     t_c, t_g, t_p = sl("next_prosba", "cube"), sl("next_prosba", "Gates"), sl("next_prosba", "programs")
-    A.kadr(st, t, T, "PP", na=(600, 384), do=(668, 420), typ_do="Z", ruch_="przejazd", od=t_c - 0.4, przez=1.0, seed=87)
+    A.kadr(st, t, T, "PP", na=(600, 384), do=(668, 420), typ_do="Z", ruch_="przejazd", od=t_c - 0.4, przez=1.0, seed=87, wejscie=(-90, 0, 1.0))
     scena(st, w, t, godz=(10.0, 0.0))
     W.mebel(st, t, "cokół", "nx_cokol", R.cokol(170, 150, (244, 244, 242), (214, 216, 218), seed=2125), X_COK, 150, rzad="lalki", glebia=0.5)
     ust = A.gladko(A.okno(t, -0.2, 0.55))
@@ -103,7 +103,7 @@ def s_next_prosba(st, w, t, T):
     st.put(W.J.glow(), X_COK, 500, W.P_LALKI + 0.001, w=420, anchor=(0.5, 0.5), mode="add", alpha=0.16, shadow=None)
     ch = A.chod(t, (-0.3, 508), (0.7, 512), (t_c, 512), (t_c + 0.35, 470), (t_c + 0.55, 508), (t_c + 0.95, 508), krok=6, pochyl=2)
     if t < 0.7:
-        prz, ty = (lambda s: (X_COK - 40, yk - 40)), (lambda s: (X_COK - 52, yk - 12))
+        prz, ty = (lambda s: (X_COK - 40, yk - 40)), (lambda s: (X_COK - 60, yk - 22))
     elif t_c + 0.4 < t < t_c + 1.0:
         prz, ty = (lambda s: (X_COK - 52 + mm, yk - 60)), 16
     elif t > t_p - 0.4:
@@ -169,7 +169,7 @@ def s_next_koniec(st, w, t, T):
     xr = 700 + 520 * A.gladko(A.okno(t, t_c - 0.55, t_c + 1.9))
     W.rzecz(st, t, "cokół niesiony", R.cokol(170, 150, (214, 218, 228), (190, 194, 204), seed=2125)[0], xr + 88, 612 - 4 * abs(math.sin(t * 7)), 140, W.P_LALKI + 0.004, rot=-4)
     for i, (key, dx, f) in enumerate((("robotnik", -20, 1), ("robotnik2", 196, 1))):
-        K.lalka(st, t, key, key, xr + dx, flip=f if i == 0 else -1, przod=lambda s, i=i: (s["x"] + s["flip"] * 58, 596), tyl=lambda s: (s["x"] + s["flip"] * 48, 560), hop=6 * abs(math.sin(t * 7 + i)) if t_c - 0.55 < t < t_c + 1.9 else 0, lean=4 if i == 0 else -4, mina="neutral")
+        K.lalka(st, t, key, key, xr + dx, flip=f if i == 0 else -1, przod=lambda s, i=i: (s["x"] + s["flip"] * 50, 573), tyl=lambda s: (s["x"] + s["flip"] * 48, 560), hop=6 * abs(math.sin(t * 7 + i)) if t_c - 0.55 < t < t_c + 1.9 else 0, lean=4 if i == 0 else -4, mina="neutral")
     # Jobs przychodzi z lewej i siada
     t_s = t_k + 0.25
     if t < t_s:

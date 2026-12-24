@@ -150,7 +150,7 @@ def s_wez_krzyk(st, w, t, T):
 def s_sas_sam(st, w, t, T):
     """PO: drzwi się otwierają, Gates wchodzi sam; na „alone” ludzie robią szpaler; na „ten” odwracają głowy; na „destroyed” ktoś wyciąga popcorn."""
     t_a, t_10, t_d = sl("sas_sam", "alone"), sl("sas_sam", "ten"), sl("sas_sam", "destroyed")
-    A.kadr(st, t, T, "PO", na=(700, 372), do=(596, 372), ruch_="panorama", seed=17)
+    A.kadr(st, t, T, "PO", na=(700, 372), do=(596, 372), ruch_="panorama", seed=17, wejscie=(-110, 0, 1.0))
     scena(st, w, t, drzwi=A.gladko(A.okno(t, 0.0, 0.55)), stol=False)
     ch = A.chod(t, (0.3, 1138), (t_a, 1040), (T - 0.2, 560), krok=6, pochyl=2)
     gx = ch["x"]
@@ -246,10 +246,10 @@ def s_sas_remis(st, w, t, T):
     R.nitka(st, a, b, W.P_LALKI + 0.005, zwis=0, drg=3 + 3 * abs(math.sin(t * 2.6)), t=t, gr=4)
     if t >= t_w - 0.1:
         k = A.ruch(A.okno(t, t_w - 0.1, t_w + 0.25), 0.0, 0.12)
-        x, y = gates["punkt"](110, 300)
-        W.rzecz(st, t, "okno Gatesa", R.okno_ui(200, 150), x, y + 40 * (1 - k), 104 * max(0.1, k), W.P_LALKI + 0.0045, anchor=(0.5, 0.5), rot=8)
+        x, y = gates["punkt"](106, 336)
+        W.rzecz(st, t, "okno Gatesa", R.okno_ui(200, 150), x, y + 40 * (1 - k), 86 * max(0.1, k), W.P_LALKI + 0.0045, anchor=(0.5, 0.5), rot=8)
     if t >= t_m - 0.1:
         k = A.ruch(A.okno(t, t_m - 0.1, t_m + 0.25), 0.0, 0.12)
-        x, y = jobs["punkt"](110, 306)
-        W.rzecz(st, t, "Mac Jobsa", R.mac("jasny"), x, y + 40 * (1 - k), 112 * max(0.1, k), W.P_LALKI + 0.0045, anchor=(0.5, 0.5), rot=-7)
+        x, y = jobs["punkt"](106, 340)
+        W.rzecz(st, t, "Mac Jobsa", R.mac("jasny"), x, y + 40 * (1 - k), 90 * max(0.1, k), W.P_LALKI + 0.0045, anchor=(0.5, 0.5), rot=-7)
     W.swiatlo(st, w, t, extra=(1.05, 0.98, 0.9))

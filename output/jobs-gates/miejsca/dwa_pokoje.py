@@ -87,10 +87,10 @@ def s_sma_telefon(st, w, t, T):
     """PP: Jobs wyciąga z szuflady dwa końce przeciętej nitki; na „called” wiąże na nich gruby supeł i nitka się napina; na „apologize”
     kubek Gatesa podskakuje i Gates odbiera zdziwiony."""
     t_c, t_a = sl("sma_telefon", "called"), sl("sma_telefon", "apologize")
-    A.kadr(st, t, T, "PB", na=(470, 420), do=(640, 392), typ_do="PP", ruch_="przejazd", od=t_c - 0.3, przez=0.7, seed=105)
+    A.kadr(st, t, T, "PB", na=(470, 420), do=(640, 392), typ_do="PP", ruch_="przejazd", od=t_c - 0.3, przez=0.7, seed=105, wejscie=(-100, 0, 1.0))
     scena(st, w, t, telewizor=True)
     szuflada(st, t, 1.0)
-    wyc = A.gladko(A.okno(t, 0.05, 0.75))
+    wyc = A.gladko(A.okno(t, -0.35, 0.6))
     zw = t >= t_c
     odb = t >= t_a + 0.35
     if not zw:
@@ -101,7 +101,7 @@ def s_sma_telefon(st, w, t, T):
             cel1, cel2 = (lambda s: (KOM[0] - 26 + m, KOM[1] - 78)), (lambda s: (KOM[0] - 44 - m, KOM[1] - 72))
     else:
         cel1, cel2 = R.cel_kubka("usta"), 18
-    j = K.lalka(st, t, "jobs97", "jobs97", X_J + 10, flip=1, przod=cel1, tyl=cel2, lean=6 - 3 * zw, mina=[(0, "neutral"), (t_c, "neutral"), (t_a, "zdziwienie")], mowi=(t_a, T) if zw else None, kiwa=6 * (1 - wyc))
+    j = K.lalka(st, t, "jobs97", "jobs97", X_J + 10, flip=1, przod=cel1, tyl=cel2, lean=6 - 3 * zw + 16 * (1 - wyc), mina=[(0, "neutral"), (t_c, "neutral"), (t_a, "zdziwienie")], mowi=(t_a, T) if zw else None, kiwa=6 * (1 - wyc))
     # nitki
     na_bl = (858, 562 - 22)
     if not zw:
@@ -110,10 +110,10 @@ def s_sma_telefon(st, w, t, T):
         R.nitka_pts(st, [(a[0], a[1]), (a[0] + 26, a[1] + 44), (560, 590), (610, 640), (660, 640), (720, 596), (770, 563), (na_bl[0], na_bl[1] + 18)], W.P_LALKI + 0.012)
     pod = abs(math.sin((t - t_a) * 16)) * 20 * (t_a - 0.05 < t < t_a + 0.35)
     if odb:
-        g = K.lalka(st, t, "gates95", "gates95", X_G, flip=-1, przod=A.siega(R.cel_kubka("usta"), t, t_a + 0.3, t_a + 0.65, kat0=60), tyl=14, mina=[(0, "neutral"), (t_a, "zdziwienie")], lean=-2)
+        g = K.lalka(st, t, "gates95", "gates95_krzywy", X_G, flip=-1, przod=A.siega(R.cel_kubka("usta"), t, t_a + 0.3, t_a + 0.65, kat0=60), tyl=14, mina=[(0, "neutral"), (t_a, "zdziwienie")], lean=-2)
         kg, _ = R.kubek_w_dloni(st, t, "kubek Gatesa", g, "usta", h=38)
     else:
-        K.lalka(st, t, "gates95", "gates95", X_G, flip=1 if t < t_a else -1, przod=A.siega((872, 540), t, t_a + 0.02, t_a + 0.33, kat0=20) if t > t_a else 20, tyl=14, mina=[(0, "neutral"), (t_a, "zdziwienie")], kiwa=3 * math.sin(t * 2))
+        K.lalka(st, t, "gates95", "gates95_krzywy", X_G, flip=1 if t < t_a else -1, przod=A.siega((872, 540), t, t_a + 0.02, t_a + 0.33, kat0=20) if t > t_a else 20, tyl=14, mina=[(0, "neutral"), (t_a, "zdziwienie")], kiwa=3 * math.sin(t * 2))
         kg = R.kubek_stoi(st, t, "kubek Gatesa", na_bl[0], na_bl[1] - pod, W.P_PRZOD + 0.004, h=42, rot=pod * 0.8)
     if zw:
         kj, _ = R.kubek_w_dloni(st, t, "kubek Jobsa", j, "usta", h=38)
@@ -129,7 +129,7 @@ def s_sma_powod(st, w, t, T):
     """Z: Gates z kubkiem przy uchu uśmiecha się wzruszony; na „saying” uśmiech mu gaśnie; na „public” Jobs po swojej stronie wzrusza
     ramionami; Gates patrzy na swój krzywy krawat i prostuje go, a krawat przekrzywia się znowu."""
     t_s, t_p = sl("sma_powod", "saying"), sl("sma_powod", "public")
-    A.kadr(st, t, T, "Z", na=(930, 420), do=(690, 400), typ_do="PB", ruch_="przejazd", od=t_p - 0.45, przez=0.45, seed=107)
+    A.kadr(st, t, T, "Z", na=(930, 420), do=(690, 400), typ_do="PB", ruch_="przejazd", od=t_p - 0.45, przez=0.45, seed=107, wejscie=(100, 0, 1.0))
     scena(st, w, t, telewizor=True, biurko=False)
     szuflada(st, t, 1.0)
     pr = A.okno(t, t_p + 0.35, t_p + 0.6)
@@ -165,8 +165,8 @@ def s_sma_numer(st, w, t, T):
         R.kubek_stoi(st, t, "kubek Jobsa", kx, min(ky, KOM[1] + 46), W.P_PRZOD + 0.004, h=44)
     szuflada(st, t, 1.0 - zam)
     pus = t > t_k + 0.4
-    cel = (lambda s: (kx - 10, ky - 14)) if not pus else A.siega((KOM[0] - 40, KOM[1] + 78), t, t_k + 0.4, t_n + 0.12, t_n + 0.5, t_n + 0.9, kat0=60)
-    K.lalka(st, t, "jobs97", "jobs97", X_J + 20, flip=1, przod=cel, tyl=14, lean=7, mina=[(0, "neutral"), (t_n + 0.4, "radosc")], kiwa=8)
+    cel = (lambda s: (kx - 10, min(ky - 14, KOM[1] - 26))) if not pus else A.siega((KOM[0] - 64, KOM[1] + 22), t, t_k + 0.4, t_n + 0.12, t_n + 0.5, t_n + 0.9, kat0=60)
+    K.lalka(st, t, "jobs97", "jobs97", X_J + 20, flip=1, przod=cel, tyl=14, lean=7 + 9 * A.gladko(A.okno(t, t_k + 0.3, t_k + 0.7)), mina=[(0, "neutral"), (t_n + 0.4, "radosc")], kiwa=8)
     # nitka: z szuflady przez szczelinę do Gatesa, z supłem pośrodku
     wy = KOM[1] + 60
     p0 = (kx + 14, min(ky, KOM[1] + 46) + 8) if not zam > 0.5 else (KOM[0] + 40, wy)
@@ -209,9 +209,9 @@ def s_app_umowa(st, w, t, T):
     """PP, dzień: Gates przypina do nitki wór $150,000,000; na „million” wór zjeżdża po nitce jak kolejka linowa do Jobsa; na „promised”
     za nim zjeżdża pudełko OFFICE FOR THE MAC; na „making” Jobs łapie oba i siada pod ich ciężarem."""
     t_m, t_p, t_k = sl("app_umowa", "million"), sl("app_umowa", "promised"), sl("app_umowa", "making")
-    A.kadr(st, t, T, "PP", na=(760, 390), do=(560, 400), typ_do="PP", ruch_="panorama", od=t_m - 0.1, przez=1.0, seed=111, wstrzas=[(t_k + 0.35, 4.0)])
+    A.kadr(st, t, T, "PP", na=(760, 390), do=(560, 400), typ_do="PP", ruch_="panorama", od=t_m - 0.1, przez=1.0, seed=111, wstrzas=[(t_k + 0.35, 4.0)], wejscie=(120, 0, 1.0))
     scena(st, w, t, dzien=True, biurko=False, komoda_=False)
-    a, b = (890, 336), (300, 452)  # nitka: haczyk u Gatesa → haczyk u Jobsa
+    a, b = (860, 380), (300, 452)  # nitka: haczyk u Gatesa → haczyk u Jobsa
     zj1 = A.okno(t, t_m, t_m + 1.05) ** 1.4
     zj2 = A.okno(t, t_p + 0.1, t_p + 1.0) ** 1.4
 
@@ -242,13 +242,13 @@ def s_app_umowa(st, w, t, T):
     if t > t_p - 0.3:
         if not zl2:
             x, y = na_nitce(zj2)
-            W.rzecz(st, t, "office", office(), x, y + 10, 92, W.P_LALKI + 0.0142, anchor=(0.5, 0.0), rot=10 * math.sin(t * 8) * (zj2 > 0))
+            W.rzecz(st, t, "office", office(), x - 14 * (1 - zj2), y + 10, 74 + 18 * zj2, W.P_LALKI + 0.0142, anchor=(0.5, 0.0), rot=10 * math.sin(t * 8) * (zj2 > 0))
             st.line([(x - 14, y), (x - 30, y + 14)], W.P_LALKI + 0.0143, width=2, color=(90, 70, 60))
             st.line([(x + 14, y), (x + 30, y + 14)], W.P_LALKI + 0.0143, width=2, color=(90, 70, 60))
         else:
-            W.rzecz(st, t, "office", office(), j["x"] + 54, j["yy"] - 128 - 112 + 40 * sied, 92, W.P_LALKI + 0.0138, rot=5)
+            W.rzecz(st, t, "office", office(), j["x"] + 66, j["yy"] - 128 - 100 + 40 * sied, 92, W.P_LALKI + 0.0138, rot=5)
     trz = t < t_m
-    K.lalka(st, t, "gates95", "gates95", 960, flip=-1, przod=(lambda s: (a[0] + 14, a[1] + 26)) if trz or t_p - 0.3 < t < t_p + 0.15 else 60 - 40 * A.okno(t, t_p + 0.5, t_p + 1.0), tyl=16, mina="radosc", kiwa=5 * math.sin(t * 3), lean=4 * trz)
+    K.lalka(st, t, "gates95", "gates95", 948, flip=-1, przod=(lambda s: (a[0] + 14, a[1] + 26)) if trz or t_p - 0.3 < t < t_p + 0.15 else 60 - 40 * A.okno(t, t_p + 0.5, t_p + 1.0), tyl=16, mina="radosc", kiwa=5 * math.sin(t * 3), lean=4 * trz)
     W.swiatlo(st, w, t, dim=1.02, extra=(1.03, 1.0, 0.96))
 
 
@@ -256,7 +256,7 @@ def s_k_ale(st, w, t, T):
     """PŚ: dwa pokoje naraz, każdy z biografem i dyktafonem; na „later” obaj oglądają się przez ramię; na „quietly” pochylają się do
     dyktafonu; na „added” nad każdym zjeżdża tabliczka BUT…; tabliczki zderzają się na środku."""
     t_l, t_q, t_a = sl("k_ale", "later"), sl("k_ale", "quietly"), sl("k_ale", "added")
-    A.kadr(st, t, T, "PP", na=(640, 400), do=(640, 384), typ_do="PP", ruch_="dojazd", seed=113, wstrzas=[(t_a + 0.75, 5.0)])
+    A.kadr(st, t, T, "PP", na=(640, 400), do=(640, 384), typ_do="PP", ruch_="dojazd", seed=113, wstrzas=[(t_a + 0.75, 5.0)], wejscie=(-100, 0, 1.0))
     scena(st, w, t, komoda_=False, biurko=False)
     for nz, key, x, s_, bk, bx in (("jobs", "jobs11", 400, -1, "biograf", 196), ("gates", "gates07", 880, 1, "reporterka", 1090)):
         W.mebel(st, t, f"stolik {nz}", "dp_stolik", KL.stol(200, 130, blat=(168, 118, 76) if s_ < 0 else (120, 156, 148), nogi=(110, 74, 50) if s_ < 0 else (70, 100, 96), seed=2749), (x + bx) / 2, 126, rzad="przod")

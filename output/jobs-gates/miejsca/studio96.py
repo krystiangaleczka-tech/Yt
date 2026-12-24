@@ -40,7 +40,7 @@ def s_sma_tv(st, w, t, T):
     """Z: Jobs w czarnej koszuli w świetle, przed nim kamera; na „television” zapala się ON AIR; na „problem” Jobs pochyla się do kamery;
     na „taste” za jego plecami na ekranie szary komputer w krzywym krawacie; reżyser za kamerą łapie się za głowę."""
     t_v, t_p, t_a = sl("sma_tv", "television"), sl("sma_tv", "problem"), sl("sma_tv", "taste")
-    A.kadr(st, t, T, "PS", na=(620, 400), do=(552, 420), typ_do="Z", ruch_="przejazd", od=t_v - 0.2, przez=t_p - t_v, seed=103)
+    A.kadr(st, t, T, "PS", na=(620, 400), do=(552, 420), typ_do="Z", ruch_="przejazd", od=t_v - 0.2, przez=t_p - t_v, seed=103, wejscie=(-90, 0, 1.0))
     od = A.gladko(A.okno(t, t_a - 0.35, t_a + 0.1))
     W.sciana(st, KL.sciana(W.SC_W, W.SC_H, (84, 34, 42), wzor="akustyczne", wzor_kolor=(66, 26, 34), cokol=(576, (34, 24, 30)), x0=W.SC_X0, y0=W.SC_Y0, seed=2607))
     W.podloga(st, KL.podloga(2400, 170, "beton", (70, 62, 70), seed=2609))

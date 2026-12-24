@@ -43,7 +43,7 @@ def s_hak_obelgi(st, w, t, T):
         x0, y0, x1, y1 = EKR[n]
         st.put(KL.spr(f"tło {n}", _ekran_tlo(260, 200, kol, 703)), (x0 + x1) / 2, (y0 + y1) / 2 + pod, W.P_KOR - 0.01, w=270, anchor=(0.5, 0.5), shadow=None)
         mowi = lj is not None and lj == (n == "L")
-        K.lalka(st, t, key, key, (x0 + x1) / 2 - 10 * flip, h=430, y=y0 + 0.892 * 430 + 62 + pod, rzad="korytarz", flip=flip, mina="zlosc" if (mowi or t >= t_i) else "neutral",
+        K.lalka(st, t, key, key, (x0 + x1) / 2 - 10 * flip, h=430, y=y0 + 0.892 * 430 + 74 + pod, rzad="korytarz", flip=flip, mina="zlosc" if (mowi or t >= t_i) else "neutral",
                 mowi=(0, T) if mowi else None, przod=A.wskazuje(t, t_i, kat=70 + 18 * mowi), lean=4 * flip * mowi)
     # środkowy ekran: młotek
     x0, y0, x1, y1 = EKR["S"]

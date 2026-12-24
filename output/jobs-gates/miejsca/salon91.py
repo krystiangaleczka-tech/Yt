@@ -61,7 +61,7 @@ def s_sal_kanapa(st, w, t, T):
         x = X[nz] + (62 * s_ * A.gladko(A.okno(t, t_b - 0.5, t_b)) if t < t_c else 62 * s_ * (1 - A.gladko(A.okno(t, t_c, t_c + 0.35))))
         kon = (640 - s_ * 46 + cg, 566)
         prz = (lambda s, kon=kon: kon) if trzyma else (lambda s: s["punkt"](206, 330) if obr else s["punkt"](200, 392))
-        ty = (lambda s, kon=kon: (kon[0], kon[1] - 26)) if trzyma else ((lambda s: s["punkt"](120, 316)) if obr else (lambda s: s["punkt"](180, 394)))
+        ty = (lambda s, kon=kon: (kon[0] - s_ * 20, kon[1] - 14)) if trzyma else ((lambda s: s["punkt"](120, 316)) if obr else (lambda s: s["punkt"](180, 394)))
         fl = s_ if not obr else A.zwrot(t, t_c + 0.5, s_, -s_, 0.22)
         K.lalka(st, t, f"{nz} na kanapie", key, x, y=W.y_siedzi(key, 312, 618), siedzi=True, nogi=704, flip=fl, przod=prz, tyl=ty, mina=[(0, "neutral"), (t_b, "zlosc"), (t_c + 0.05, "zdziwienie"), (t_c + 0.5, "zlosc")], mowi=(t_b, t_c), hop=3 if t < 0.9 else 0,
                 lean=(-7 * (0.5 + 0.5 * math.sin(t * 7 + (0 if s_ > 0 else math.pi)))) * s_ * 0 + (-6 if trzyma else 0))

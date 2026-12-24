@@ -45,7 +45,7 @@ def s_syb_winny(st, w, t, T):
     """PP: Jobs krąży za plecami siedzących; na „Sculley” podpis; na „hired” klepie go po ramieniu; na „throw” chwyta jego fotel i pcha go ku
     drzwiom, a fotel ani drgnie."""
     t_s, t_h, t_t = sl("syb_winny", "Sculley"), sl("syb_winny", "hired"), sl("syb_winny", "throw")
-    A.kadr(st, t, T, "PP", na=(600, 380), do=(850, 420), typ_do="PB", ruch_="przejazd", od=t_t - 0.5, przez=0.9, seed=63)
+    A.kadr(st, t, T, "PP", na=(600, 380), do=(850, 420), typ_do="PB", ruch_="przejazd", od=t_t - 0.5, przez=0.9, seed=63, wejscie=(-100, 0, 1.0))
     scena(st, w, t, drzwi=A.gladko(A.okno(t, t_t - 0.4, t_t)))
     zarzad(st, t, patrz=1000 if t > t_h else 700)
     pcha = A.okno(t, t_t - 0.1, t_t + 0.15)
@@ -78,7 +78,7 @@ def s_syb_glosowanie(st, w, t, T):
     scena(st, w, t, drzwi=1.0 - A.okno(t, 0, 0.5))
     ku = 13 * A.ruch(A.okno(t, t_c + 0.35, t_c + 0.65), 0, 0.12)
     for i, (key, x, h) in enumerate(CZL):
-        t0 = -0.12 + 0.16 * i
+        t0 = -0.45 + 0.2 * i
         fotel(st, t, f"fotel {key}", x, 236)
         l = K.lalka(st, t, key, key, x, h=h, y=W.STOPY - 12, flip=1, przod=A.siega(lambda q: q["punkt"](232, 26), t, t0, t0 + 0.26, kat0=20), tyl=16, mina="neutral")
         W.w_dloni(st, t, f"kartka {key}", R.tabliczka("SCULLEY", 250, 80, kolor=(250, 244, 228), tusz=(132, 46, 56), seed=1623), l, (0.5, 0.98), 38, rot=ku + 2 * math.sin(t * 6 + i))
@@ -86,7 +86,7 @@ def s_syb_glosowanie(st, w, t, T):
     q = A.gladko(A.okno(t, t_t - 0.05, t_t + 0.75))
     xm = 330 + 430 * q
     K.lalka(st, t, "sculley", "sculley", X_SC, y=W.STOPY - 12, flip=-1, przod=A.siega((800, 520), t, t_t + 0.35, t_t + 0.75, kat0=20), tyl=14, mina=[(0, "neutral"), (t_c + 0.3, "radosc"), (t_t + 0.6, "neutral")])
-    W.rzecz(st, t, "Mac", R.mac("jasny"), xm, BLAT + 1, 112, W.P_PRZOD + 0.004, rot=-4 * math.sin(math.pi * q))
+    W.rzecz(st, t, "Mac", R.mac("jasny"), xm, BLAT + 1, 88, W.P_PRZOD + 0.004, rot=-4 * math.sin(math.pi * q))
     # Jobs przed stołem z lewej strony
     K.lalka(st, t, "jobs83", "jobs83", 226 + 22 * q, flip=1, rzad="lalki", glebia=0.5, lean=3 + 13 * A.gladko(A.okno(t, t_t, t_t + 0.7)), przod=(lambda s: (min(xm - 46, s["x"] + 104), 500)) if t < T - 0.7 else (lambda s: (s["x"] + 100, 508 + 22 * A.gladko(A.okno(t, T - 0.7, T - 0.2)))),
             tyl=20, mina=[(0, "zdziwienie"), (t_c + 0.3, "strach"), (t_t + 0.5, "zdziwienie")])
@@ -110,19 +110,19 @@ def s_pod_grozba(st, w, t, T):
     fotel(st, t, "fotel Sculleya", X_SC, 246)
     ma = t >= 0.62
     bl = A.okno(t, t_x + 0.3, t_x + 0.9)
-    s = K.lalka(st, t, "sculley", "sculley", 838, y=W.STOPY - 12, flip=-1, przod=A.siega(lambda q: (720, 534), t, 0.1, 0.62, kat0=20) if not ma else A.siega(lambda q: q["punkt"](232, 190), t, 0.6, 0.95, kat0=60),
+    s = K.lalka(st, t, "sculley", "sculley", 838, y=W.STOPY - 12, flip=-1, przod=A.siega(lambda q: (752, 530), t, 0.1, 0.62, kat0=20) if not ma else A.siega(lambda q: q["punkt"](232, 190), t, 0.6, 0.95, kat0=60),
                 tyl=A.siega(lambda q: q["punkt"](262, 250), t, t_s - 0.25, t_s + 0.05, t_x + 0.3, t_x + 0.8, kat0=16, reka="tyl"), mina=[(0, "zdziwienie"), (t_g + 0.1, "zdziwienie"), (t_s, "zlosc"), (t_x + 0.25, "strach")], lean=3 - 9 * bl)
     if ma:
         a, p_ = R.kubek_w_dloni(st, t, "kubek", s, "usta", h=44, rot=-62)
         R.nitka(st, a, (300, 566), W.P_LALKI + 0.004, zwis=26, drg=1.5 if t < t_x + 0.5 else 0.3, t=t)
     else:
         sk = abs(math.sin(t * 17)) * 16
-        a = R.kubek_stoi(st, t, "kubek", 720 + 3 * math.sin(t * 40), BLAT - sk, W.P_PRZOD + 0.004, h=44, rot=9 * math.sin(t * 33))
-        R.nitka_pts(st, [(a[0], a[1] + 8), (700, 562), (560, 565), (300, 566)], W.P_PRZOD + 0.003)
+        a = R.kubek_stoi(st, t, "kubek", 752 + 3 * math.sin(t * 40), BLAT - sk, W.P_PRZOD + 0.004, h=44, rot=9 * math.sin(t * 33))
+        R.nitka_pts(st, [(a[0], a[1] + 8), (722, 562), (560, 565), (300, 566)], W.P_PRZOD + 0.003)
     if t > t_s - 0.3 and t < t_x + 1.0:
         W.w_dloni(st, t, "pozew", pozew(), s, (0.5, 0.8), 74, reka="tyl", rot=6)
     # mała głowa Gatesa z kubka: papierowe popiersie na wysuwanym pasku
-    k = A.ruch(A.okno(t, t_g - 0.05, t_g + 0.3), 0, 0.1)
+    k = A.ruch(A.okno(t, t_g - 0.05, t_g + 0.3), 0, 0.1) * (1 - A.gladko(A.okno(t, T - 0.42, T - 0.12)))  # na koniec chowa się w kubku
     if k > 0 and ma:
         hx, hy = s["przod"]["dlon"]
         gx, gy = hx - 96 * k, hy - 18
@@ -130,7 +130,8 @@ def s_pod_grozba(st, w, t, T):
         g = K.lalka(st, t, "mały Gates", "gates81", gx - 20, h=150 * max(0.2, k), y=gy + 98 * k, flip=1, rzad="lalki", glebia=2.95, mina=[(0, "neutral"), (t_g, "zlosc"), (t_x + 0.4, "radosc")], mowi=(t_g, T - 0.4),
                     przod=60 + 20 * math.sin(t * 7) if t < t_x else 10, tyl=14 if t < t_x else 24, kiwa=5 * math.sin(t * 9))
         ch = A.gladko(A.okno(t, t_x, t_x + 0.3))
-        W.rzecz(st, t, "programy do Maca", R.pudelko("FOR MAC", 150, 120, (222, 206, 176), seed=1629), gx - 20 + 52 * (1 - ch) - 34 * ch, g["punkt"](180, 420)[1], 46, W.P_LALKI + (0.0092 if ch < 0.5 else 0.0086))
+        if t > t_g + 0.3 and k > 0.6:
+            W.rzecz(st, t, "programy do Maca", R.pudelko("FOR MAC", 150, 120, (222, 206, 176), seed=1629), gx - 20 + 52 * (1 - ch) - 34 * ch, g["punkt"](180, 420)[1], 46, W.P_LALKI + (0.0092 if ch < 0.5 else 0.0086))
     W.zawieszka_czas(st, t, "NOVEMBER 1985", t0=0.1, trwanie=2.0, x=560, y=196)
     W.swiatlo(st, w, t, dim=1.0 - 0.06 * bl, extra=(1.03, 0.97, 0.92))
 

@@ -88,8 +88,8 @@ def s_next_odmowa(st, w, t, T):
         hx, hy = s["punkt"](150, 62)
         d = max(0, t - (t_s + 0.28 + 0.05 * i))
         if d == 0:
-            W.rzecz(st, t, f"kapelusz {i}", kapelusz(seed=2329 + i % 2), hx, hy + 6, 34, W.P_LALKI + 0.012, rot=4 * f)
+            st.put(KL.spr(f"kapelusz {i}", kapelusz(seed=2329 + i % 2)), hx, hy + 6, W.P_LALKI + 0.012, h=34, anchor=(0.5, 1.0), rot=4 * f, shadow=(2, 3, 3, 0.4))
         else:
             y = min(700, hy - 170 * d + 560 * d * d)
-            W.rzecz(st, t, f"kapelusz {i}", kapelusz(seed=2329 + i % 2), hx - f * 90 * min(d, 0.7), y, 34, W.P_LALKI + 0.012, rot=-f * 300 * min(d, 0.6), anchor=(0.5, 0.6))
+            st.put(KL.spr(f"kapelusz {i}", kapelusz(seed=2329 + i % 2)), hx - f * 90 * min(d, 0.7), y, W.P_LALKI + 0.012, h=34, anchor=(0.5, 0.6), rot=-f * 300 * min(d, 0.6), shadow=(2, 4, 4, 0.4))
     W.swiatlo(st, w, t, dim=1.03, extra=(1.05, 1.01, 0.93))
