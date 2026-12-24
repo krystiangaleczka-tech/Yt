@@ -1,0 +1,77 @@
+{
+ "text": "But one Apple engineer grew nervous: Microsoft kept asking how the Mac worked inside.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "one",
+   "a": 0.14,
+   "b": 0.42
+  },
+  {
+   "w": "Apple",
+   "a": 0.42,
+   "b": 0.84
+  },
+  {
+   "w": "engineer",
+   "a": 0.84,
+   "b": 1.34
+  },
+  {
+   "w": "grew",
+   "a": 1.34,
+   "b": 1.6
+  },
+  {
+   "w": "nervous.",
+   "a": 1.6,
+   "b": 2.02
+  },
+  {
+   "w": "Microsoft",
+   "a": 2.66,
+   "b": 3.12
+  },
+  {
+   "w": "kept",
+   "a": 3.12,
+   "b": 3.48
+  },
+  {
+   "w": "asking",
+   "a": 3.48,
+   "b": 3.9
+  },
+  {
+   "w": "how",
+   "a": 3.9,
+   "b": 4.2
+  },
+  {
+   "w": "the",
+   "a": 4.2,
+   "b": 4.36
+  },
+  {
+   "w": "Mac",
+   "a": 4.36,
+   "b": 4.62
+  },
+  {
+   "w": "worked",
+   "a": 4.62,
+   "b": 4.94
+  },
+  {
+   "w": "inside.",
+   "a": 4.94,
+   "b": 5.36
+  }
+ ],
+ "whisper": "but one Apple engineer grew nervous. Microsoft kept asking how the Mac worked inside.",
+ "zgodnosc": 1.0
+}

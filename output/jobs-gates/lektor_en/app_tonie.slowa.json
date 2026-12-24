@@ -1,0 +1,87 @@
+{
+ "text": "Because the company that had thrown him out was now losing a billion dollars a year.",
+ "slowa": [
+  {
+   "w": "because",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.42
+  },
+  {
+   "w": "company",
+   "a": 0.42,
+   "b": 0.8
+  },
+  {
+   "w": "that",
+   "a": 0.8,
+   "b": 1.06
+  },
+  {
+   "w": "had",
+   "a": 1.06,
+   "b": 1.2
+  },
+  {
+   "w": "thrown",
+   "a": 1.2,
+   "b": 1.46
+  },
+  {
+   "w": "him",
+   "a": 1.46,
+   "b": 1.66
+  },
+  {
+   "w": "out",
+   "a": 1.66,
+   "b": 1.98
+  },
+  {
+   "w": "was",
+   "a": 1.98,
+   "b": 2.34
+  },
+  {
+   "w": "now",
+   "a": 2.34,
+   "b": 2.66
+  },
+  {
+   "w": "losing",
+   "a": 2.66,
+   "b": 3.06
+  },
+  {
+   "w": "a",
+   "a": 3.06,
+   "b": 3.32
+  },
+  {
+   "w": "billion",
+   "a": 3.32,
+   "b": 3.6
+  },
+  {
+   "w": "dollars",
+   "a": 3.6,
+   "b": 4.04
+  },
+  {
+   "w": "a",
+   "a": 4.04,
+   "b": 4.32
+  },
+  {
+   "w": "year.",
+   "a": 4.32,
+   "b": 4.58
+  }
+ ],
+ "whisper": "because the company that had thrown him out was now losing a billion dollars a year.",
+ "zgodnosc": 1.0
+}

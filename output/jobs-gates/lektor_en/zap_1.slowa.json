@@ -1,0 +1,97 @@
+{
+ "text": "Your rival is the hardest person to talk to, because he's the only one who might be right.",
+ "slowa": [
+  {
+   "w": "Your",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "rival",
+   "a": 0.16,
+   "b": 0.54
+  },
+  {
+   "w": "is",
+   "a": 0.54,
+   "b": 0.84
+  },
+  {
+   "w": "the",
+   "a": 0.84,
+   "b": 1.02
+  },
+  {
+   "w": "hardest",
+   "a": 1.02,
+   "b": 1.38
+  },
+  {
+   "w": "person",
+   "a": 1.38,
+   "b": 1.74
+  },
+  {
+   "w": "to",
+   "a": 1.74,
+   "b": 2.04
+  },
+  {
+   "w": "talk",
+   "a": 2.04,
+   "b": 2.3
+  },
+  {
+   "w": "to,",
+   "a": 2.3,
+   "b": 2.64
+  },
+  {
+   "w": "because",
+   "a": 2.9,
+   "b": 3.26
+  },
+  {
+   "w": "he's",
+   "a": 3.26,
+   "b": 3.72
+  },
+  {
+   "w": "the",
+   "a": 3.72,
+   "b": 3.84
+  },
+  {
+   "w": "only",
+   "a": 3.84,
+   "b": 4.16
+  },
+  {
+   "w": "one",
+   "a": 4.16,
+   "b": 4.5
+  },
+  {
+   "w": "who",
+   "a": 4.5,
+   "b": 4.68
+  },
+  {
+   "w": "might",
+   "a": 4.68,
+   "b": 4.88
+  },
+  {
+   "w": "be",
+   "a": 4.88,
+   "b": 5.1
+  },
+  {
+   "w": "right.",
+   "a": 5.1,
+   "b": 5.38
+  }
+ ],
+ "whisper": "Your rival is the hardest person to talk to, because he's the only one who might be right.",
+ "zgodnosc": 1.0
+}

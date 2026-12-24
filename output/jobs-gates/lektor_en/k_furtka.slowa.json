@@ -1,0 +1,67 @@
+{
+ "text": "Four years later Jobs was dying, and Gates came to see him.",
+ "slowa": [
+  {
+   "w": "Four",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "years",
+   "a": 0.28,
+   "b": 0.54
+  },
+  {
+   "w": "later,",
+   "a": 0.54,
+   "b": 0.88
+  },
+  {
+   "w": "Jobs",
+   "a": 0.96,
+   "b": 1.24
+  },
+  {
+   "w": "was",
+   "a": 1.24,
+   "b": 1.48
+  },
+  {
+   "w": "dying",
+   "a": 1.48,
+   "b": 1.94
+  },
+  {
+   "w": "and",
+   "a": 1.94,
+   "b": 2.52
+  },
+  {
+   "w": "Gates",
+   "a": 2.52,
+   "b": 2.82
+  },
+  {
+   "w": "came",
+   "a": 2.82,
+   "b": 3.06
+  },
+  {
+   "w": "to",
+   "a": 3.06,
+   "b": 3.22
+  },
+  {
+   "w": "see",
+   "a": 3.22,
+   "b": 3.42
+  },
+  {
+   "w": "him.",
+   "a": 3.42,
+   "b": 3.64
+  }
+ ],
+ "whisper": "Four years later, Jobs was dying and Gates came to see him.",
+ "zgodnosc": 1.0
+}

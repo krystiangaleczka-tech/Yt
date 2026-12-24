@@ -1,0 +1,102 @@
+{
+ "text": "There he had one or two calls a day, and after a few hours he went home, deeply depressed.",
+ "slowa": [
+  {
+   "w": "There",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "he",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "had",
+   "a": 0.38,
+   "b": 0.56
+  },
+  {
+   "w": "one",
+   "a": 0.56,
+   "b": 0.8
+  },
+  {
+   "w": "or",
+   "a": 0.8,
+   "b": 0.94
+  },
+  {
+   "w": "two",
+   "a": 0.94,
+   "b": 1.18
+  },
+  {
+   "w": "calls",
+   "a": 1.18,
+   "b": 1.48
+  },
+  {
+   "w": "a",
+   "a": 1.48,
+   "b": 1.68
+  },
+  {
+   "w": "day,",
+   "a": 1.68,
+   "b": 1.94
+  },
+  {
+   "w": "and",
+   "a": 2.38,
+   "b": 2.6
+  },
+  {
+   "w": "after",
+   "a": 2.6,
+   "b": 2.82
+  },
+  {
+   "w": "a",
+   "a": 2.82,
+   "b": 2.98
+  },
+  {
+   "w": "few",
+   "a": 2.98,
+   "b": 3.14
+  },
+  {
+   "w": "hours",
+   "a": 3.14,
+   "b": 3.52
+  },
+  {
+   "w": "he",
+   "a": 3.52,
+   "b": 3.74
+  },
+  {
+   "w": "went",
+   "a": 3.74,
+   "b": 3.9
+  },
+  {
+   "w": "home,",
+   "a": 3.9,
+   "b": 4.34
+  },
+  {
+   "w": "deeply",
+   "a": 4.7,
+   "b": 4.94
+  },
+  {
+   "w": "depressed.",
+   "a": 4.94,
+   "b": 5.38
+  }
+ ],
+ "whisper": "There he had one or two calls a day, and after a few hours he went home, deeply depressed.",
+ "zgodnosc": 1.0
+}

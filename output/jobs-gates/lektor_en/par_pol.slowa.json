@@ -1,0 +1,97 @@
+{
+ "text": "But it was only half true: Apple had paid for its ticket, and its engineers rebuilt almost everything.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.08
+  },
+  {
+   "w": "it",
+   "a": 0.08,
+   "b": 0.16
+  },
+  {
+   "w": "was",
+   "a": 0.16,
+   "b": 0.28
+  },
+  {
+   "w": "only",
+   "a": 0.28,
+   "b": 0.6
+  },
+  {
+   "w": "half",
+   "a": 0.6,
+   "b": 0.88
+  },
+  {
+   "w": "true.",
+   "a": 0.88,
+   "b": 1.28
+  },
+  {
+   "w": "Apple",
+   "a": 1.96,
+   "b": 2.06
+  },
+  {
+   "w": "had",
+   "a": 2.06,
+   "b": 2.26
+  },
+  {
+   "w": "paid",
+   "a": 2.26,
+   "b": 2.44
+  },
+  {
+   "w": "for",
+   "a": 2.44,
+   "b": 2.7
+  },
+  {
+   "w": "its",
+   "a": 2.7,
+   "b": 2.86
+  },
+  {
+   "w": "ticket",
+   "a": 2.86,
+   "b": 3.24
+  },
+  {
+   "w": "and",
+   "a": 3.24,
+   "b": 3.64
+  },
+  {
+   "w": "its",
+   "a": 3.64,
+   "b": 3.78
+  },
+  {
+   "w": "engineers",
+   "a": 3.78,
+   "b": 4.34
+  },
+  {
+   "w": "rebuilt",
+   "a": 4.34,
+   "b": 4.8
+  },
+  {
+   "w": "almost",
+   "a": 4.8,
+   "b": 5.28
+  },
+  {
+   "w": "everything.",
+   "a": 5.28,
+   "b": 5.78
+  }
+ ],
+ "whisper": "but it was only half true. Apple had paid for its ticket and its engineers rebuilt almost everything.",
+ "zgodnosc": 1.0
+}

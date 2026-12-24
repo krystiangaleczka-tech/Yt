@@ -1,0 +1,97 @@
+{
+ "text": "But with Jobs gone, Gates made a threat: sue me, and I stop making programs for the Mac.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "with",
+   "a": 0.1,
+   "b": 0.24
+  },
+  {
+   "w": "jobs",
+   "a": 0.24,
+   "b": 0.56
+  },
+  {
+   "w": "gone,",
+   "a": 0.56,
+   "b": 1.04
+  },
+  {
+   "w": "Gates",
+   "a": 1.24,
+   "b": 1.38
+  },
+  {
+   "w": "made",
+   "a": 1.38,
+   "b": 1.6
+  },
+  {
+   "w": "a",
+   "a": 1.6,
+   "b": 1.74
+  },
+  {
+   "w": "threat.",
+   "a": 1.74,
+   "b": 2.14
+  },
+  {
+   "w": "Sue",
+   "a": 2.72,
+   "b": 2.74
+  },
+  {
+   "w": "me,",
+   "a": 2.74,
+   "b": 3.0
+  },
+  {
+   "w": "and",
+   "a": 3.26,
+   "b": 3.3
+  },
+  {
+   "w": "I",
+   "a": 3.3,
+   "b": 3.44
+  },
+  {
+   "w": "stopped",
+   "a": 3.44,
+   "b": 3.72
+  },
+  {
+   "w": "making",
+   "a": 3.72,
+   "b": 4.1
+  },
+  {
+   "w": "programs",
+   "a": 4.1,
+   "b": 4.56
+  },
+  {
+   "w": "for",
+   "a": 4.56,
+   "b": 4.82
+  },
+  {
+   "w": "the",
+   "a": 4.82,
+   "b": 4.94
+  },
+  {
+   "w": "Mac.",
+   "a": 4.94,
+   "b": 5.14
+  }
+ ],
+ "whisper": "But with jobs gone, Gates made a threat. Sue me, and I stopped making programs for the Mac.",
+ "zgodnosc": 0.944
+}

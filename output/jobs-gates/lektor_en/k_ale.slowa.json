@@ -1,0 +1,57 @@
+{
+ "text": "Of course, each of them later quietly added a 'but'.",
+ "slowa": [
+  {
+   "w": "Of",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "course,",
+   "a": 0.14,
+   "b": 0.46
+  },
+  {
+   "w": "each",
+   "a": 0.76,
+   "b": 0.9
+  },
+  {
+   "w": "of",
+   "a": 0.9,
+   "b": 1.06
+  },
+  {
+   "w": "them",
+   "a": 1.06,
+   "b": 1.18
+  },
+  {
+   "w": "later",
+   "a": 1.18,
+   "b": 1.42
+  },
+  {
+   "w": "quietly",
+   "a": 1.42,
+   "b": 1.92
+  },
+  {
+   "w": "added",
+   "a": 1.92,
+   "b": 2.34
+  },
+  {
+   "w": "a",
+   "a": 2.34,
+   "b": 2.54
+  },
+  {
+   "w": "but.",
+   "a": 2.54,
+   "b": 2.7
+  }
+ ],
+ "whisper": "Of course, each of them later quietly added a but.",
+ "zgodnosc": 0.9
+}

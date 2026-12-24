@@ -1,0 +1,97 @@
+{
+ "text": "So, legally, Gates stole nothing. Apple had signed it away, two months after Jobs walked out the door.",
+ "slowa": [
+  {
+   "w": "So,",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "legally,",
+   "a": 0.36,
+   "b": 0.68
+  },
+  {
+   "w": "Gates",
+   "a": 1.14,
+   "b": 1.28
+  },
+  {
+   "w": "stole",
+   "a": 1.28,
+   "b": 1.58
+  },
+  {
+   "w": "nothing.",
+   "a": 1.58,
+   "b": 1.96
+  },
+  {
+   "w": "Apple",
+   "a": 2.62,
+   "b": 2.86
+  },
+  {
+   "w": "had",
+   "a": 2.86,
+   "b": 3.04
+  },
+  {
+   "w": "signed",
+   "a": 3.04,
+   "b": 3.34
+  },
+  {
+   "w": "it",
+   "a": 3.34,
+   "b": 3.5
+  },
+  {
+   "w": "away",
+   "a": 3.5,
+   "b": 3.82
+  },
+  {
+   "w": "two",
+   "a": 3.82,
+   "b": 4.32
+  },
+  {
+   "w": "months",
+   "a": 4.32,
+   "b": 4.6
+  },
+  {
+   "w": "after",
+   "a": 4.6,
+   "b": 4.92
+  },
+  {
+   "w": "Jobs",
+   "a": 4.92,
+   "b": 5.28
+  },
+  {
+   "w": "walked",
+   "a": 5.28,
+   "b": 5.66
+  },
+  {
+   "w": "out",
+   "a": 5.66,
+   "b": 5.9
+  },
+  {
+   "w": "the",
+   "a": 5.9,
+   "b": 6.06
+  },
+  {
+   "w": "door.",
+   "a": 6.06,
+   "b": 6.3
+  }
+ ],
+ "whisper": "So, legally, Gates stole nothing. Apple had signed it away two months after Jobs walked out the door.",
+ "zgodnosc": 1.0
+}

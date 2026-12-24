@@ -1,0 +1,72 @@
+{
+ "text": "Ten people at Apple watch Steve Jobs scream that Bill Gates robbed him.",
+ "slowa": [
+  {
+   "w": "Ten",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "people",
+   "a": 0.18,
+   "b": 0.52
+  },
+  {
+   "w": "at",
+   "a": 0.52,
+   "b": 0.78
+  },
+  {
+   "w": "Apple",
+   "a": 0.78,
+   "b": 1.1
+  },
+  {
+   "w": "Watch",
+   "a": 1.1,
+   "b": 1.48
+  },
+  {
+   "w": "Steve",
+   "a": 1.48,
+   "b": 1.9
+  },
+  {
+   "w": "Jobs",
+   "a": 1.9,
+   "b": 2.36
+  },
+  {
+   "w": "screamed",
+   "a": 2.36,
+   "b": 2.78
+  },
+  {
+   "w": "that",
+   "a": 2.78,
+   "b": 3.14
+  },
+  {
+   "w": "Bill",
+   "a": 3.14,
+   "b": 3.38
+  },
+  {
+   "w": "Gates",
+   "a": 3.38,
+   "b": 3.66
+  },
+  {
+   "w": "robbed",
+   "a": 3.66,
+   "b": 4.06
+  },
+  {
+   "w": "him.",
+   "a": 4.06,
+   "b": 4.28
+  }
+ ],
+ "whisper": "Ten people at Apple Watch Steve Jobs screamed that Bill Gates robbed him.",
+ "zgodnosc": 0.923
+}

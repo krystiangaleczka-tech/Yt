@@ -1,0 +1,102 @@
+{
+ "text": "But this time there was no lobby. He came through the back gate, and the kitchen door was open.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "this",
+   "a": 0.12,
+   "b": 0.3
+  },
+  {
+   "w": "time",
+   "a": 0.3,
+   "b": 0.64
+  },
+  {
+   "w": "there",
+   "a": 0.64,
+   "b": 0.84
+  },
+  {
+   "w": "was",
+   "a": 0.84,
+   "b": 0.98
+  },
+  {
+   "w": "no",
+   "a": 0.98,
+   "b": 1.22
+  },
+  {
+   "w": "lobby.",
+   "a": 1.22,
+   "b": 1.68
+  },
+  {
+   "w": "He",
+   "a": 2.26,
+   "b": 2.4
+  },
+  {
+   "w": "came",
+   "a": 2.4,
+   "b": 2.58
+  },
+  {
+   "w": "through",
+   "a": 2.58,
+   "b": 2.86
+  },
+  {
+   "w": "the",
+   "a": 2.86,
+   "b": 3.0
+  },
+  {
+   "w": "back",
+   "a": 3.0,
+   "b": 3.24
+  },
+  {
+   "w": "gate",
+   "a": 3.24,
+   "b": 3.56
+  },
+  {
+   "w": "and",
+   "a": 3.56,
+   "b": 3.9
+  },
+  {
+   "w": "the",
+   "a": 3.9,
+   "b": 4.04
+  },
+  {
+   "w": "kitchen",
+   "a": 4.04,
+   "b": 4.3
+  },
+  {
+   "w": "door",
+   "a": 4.3,
+   "b": 4.62
+  },
+  {
+   "w": "was",
+   "a": 4.62,
+   "b": 4.84
+  },
+  {
+   "w": "open.",
+   "a": 4.84,
+   "b": 5.12
+  }
+ ],
+ "whisper": "but this time there was no lobby. He came through the back gate and the kitchen door was open.",
+ "zgodnosc": 1.0
+}

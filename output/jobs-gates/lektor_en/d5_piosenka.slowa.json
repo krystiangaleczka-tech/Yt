@@ -1,0 +1,107 @@
+{
+ "text": "Asked about their friendship, Jobs quoted an old Beatles song, about two people with more road behind them than ahead.",
+ "slowa": [
+  {
+   "w": "Asked",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "about",
+   "a": 0.26,
+   "b": 0.52
+  },
+  {
+   "w": "their",
+   "a": 0.52,
+   "b": 0.68
+  },
+  {
+   "w": "friendship,",
+   "a": 0.68,
+   "b": 1.22
+  },
+  {
+   "w": "Jobs",
+   "a": 1.78,
+   "b": 1.98
+  },
+  {
+   "w": "quoted",
+   "a": 1.98,
+   "b": 2.38
+  },
+  {
+   "w": "an",
+   "a": 2.38,
+   "b": 2.56
+  },
+  {
+   "w": "old",
+   "a": 2.56,
+   "b": 2.8
+  },
+  {
+   "w": "Beatles",
+   "a": 2.8,
+   "b": 3.12
+  },
+  {
+   "w": "song",
+   "a": 3.12,
+   "b": 3.6
+  },
+  {
+   "w": "about",
+   "a": 3.6,
+   "b": 4.34
+  },
+  {
+   "w": "two",
+   "a": 4.34,
+   "b": 4.68
+  },
+  {
+   "w": "people",
+   "a": 4.68,
+   "b": 5.04
+  },
+  {
+   "w": "with",
+   "a": 5.04,
+   "b": 5.24
+  },
+  {
+   "w": "more",
+   "a": 5.24,
+   "b": 5.48
+  },
+  {
+   "w": "road",
+   "a": 5.48,
+   "b": 5.88
+  },
+  {
+   "w": "behind",
+   "a": 5.88,
+   "b": 6.32
+  },
+  {
+   "w": "them",
+   "a": 6.32,
+   "b": 6.56
+  },
+  {
+   "w": "than",
+   "a": 6.56,
+   "b": 6.72
+  },
+  {
+   "w": "ahead.",
+   "a": 6.72,
+   "b": 7.02
+  }
+ ],
+ "whisper": "Asked about their friendship, Jobs quoted an old Beatles song about two people with more road behind them than ahead.",
+ "zgodnosc": 1.0
+}

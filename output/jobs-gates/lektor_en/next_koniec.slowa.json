@@ -1,0 +1,57 @@
+{
+ "text": "And Jobs? His company had given up making computers altogether.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "jobs,",
+   "a": 0.14,
+   "b": 0.66
+  },
+  {
+   "w": "his",
+   "a": 1.14,
+   "b": 1.28
+  },
+  {
+   "w": "company",
+   "a": 1.28,
+   "b": 1.66
+  },
+  {
+   "w": "had",
+   "a": 1.66,
+   "b": 1.94
+  },
+  {
+   "w": "given",
+   "a": 1.94,
+   "b": 2.16
+  },
+  {
+   "w": "up",
+   "a": 2.16,
+   "b": 2.32
+  },
+  {
+   "w": "making",
+   "a": 2.32,
+   "b": 2.64
+  },
+  {
+   "w": "computers",
+   "a": 2.64,
+   "b": 3.28
+  },
+  {
+   "w": "altogether.",
+   "a": 3.28,
+   "b": 3.76
+  }
+ ],
+ "whisper": "and jobs, his company had given up making computers altogether.",
+ "zgodnosc": 1.0
+}

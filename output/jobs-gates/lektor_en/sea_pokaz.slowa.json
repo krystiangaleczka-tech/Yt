@@ -1,0 +1,87 @@
+{
+ "text": "So he flew to Seattle to charm Gates, who later called it a weird seduction visit.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "he",
+   "a": 0.12,
+   "b": 0.26
+  },
+  {
+   "w": "flew",
+   "a": 0.26,
+   "b": 0.44
+  },
+  {
+   "w": "to",
+   "a": 0.44,
+   "b": 0.66
+  },
+  {
+   "w": "Seattle",
+   "a": 0.66,
+   "b": 1.02
+  },
+  {
+   "w": "to",
+   "a": 1.02,
+   "b": 1.3
+  },
+  {
+   "w": "charm",
+   "a": 1.3,
+   "b": 1.66
+  },
+  {
+   "w": "Gates,",
+   "a": 1.66,
+   "b": 2.04
+  },
+  {
+   "w": "who",
+   "a": 2.5,
+   "b": 2.66
+  },
+  {
+   "w": "later",
+   "a": 2.66,
+   "b": 2.84
+  },
+  {
+   "w": "called",
+   "a": 2.84,
+   "b": 3.16
+  },
+  {
+   "w": "it",
+   "a": 3.16,
+   "b": 3.34
+  },
+  {
+   "w": "a",
+   "a": 3.34,
+   "b": 3.48
+  },
+  {
+   "w": "weird",
+   "a": 3.48,
+   "b": 3.78
+  },
+  {
+   "w": "seduction",
+   "a": 3.78,
+   "b": 4.36
+  },
+  {
+   "w": "visit.",
+   "a": 4.36,
+   "b": 4.7
+  }
+ ],
+ "whisper": "So he flew to Seattle to charm Gates, who later called it a weird seduction visit.",
+ "zgodnosc": 1.0
+}

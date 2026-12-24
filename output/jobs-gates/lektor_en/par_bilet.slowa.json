@@ -1,0 +1,87 @@
+{
+ "text": "It stung, because Xerox really had opened its lab to Jobs, in exchange for Apple shares.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "stung",
+   "a": 0.12,
+   "b": 0.54
+  },
+  {
+   "w": "because",
+   "a": 0.54,
+   "b": 1.0
+  },
+  {
+   "w": "Xerox",
+   "a": 1.0,
+   "b": 1.56
+  },
+  {
+   "w": "really",
+   "a": 1.56,
+   "b": 1.88
+  },
+  {
+   "w": "had",
+   "a": 1.88,
+   "b": 2.08
+  },
+  {
+   "w": "opened",
+   "a": 2.08,
+   "b": 2.4
+  },
+  {
+   "w": "its",
+   "a": 2.4,
+   "b": 2.6
+  },
+  {
+   "w": "lab",
+   "a": 2.6,
+   "b": 2.9
+  },
+  {
+   "w": "to",
+   "a": 2.9,
+   "b": 3.1
+  },
+  {
+   "w": "jobs",
+   "a": 3.1,
+   "b": 3.58
+  },
+  {
+   "w": "in",
+   "a": 3.58,
+   "b": 4.14
+  },
+  {
+   "w": "exchange",
+   "a": 4.14,
+   "b": 4.62
+  },
+  {
+   "w": "for",
+   "a": 4.62,
+   "b": 4.96
+  },
+  {
+   "w": "Apple",
+   "a": 4.96,
+   "b": 5.28
+  },
+  {
+   "w": "shares.",
+   "a": 5.28,
+   "b": 5.6
+  }
+ ],
+ "whisper": "It stung because Xerox really had opened its lab to jobs in exchange for Apple shares.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,97 @@
+{
+ "text": "Gates could have sent lawyers. But he walked in alone, past ten people hoping to see him destroyed.",
+ "slowa": [
+  {
+   "w": "Gates",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "could",
+   "a": 0.24,
+   "b": 0.48
+  },
+  {
+   "w": "have",
+   "a": 0.48,
+   "b": 0.58
+  },
+  {
+   "w": "sent",
+   "a": 0.58,
+   "b": 0.8
+  },
+  {
+   "w": "liars,",
+   "a": 0.8,
+   "b": 1.42
+  },
+  {
+   "w": "but",
+   "a": 1.84,
+   "b": 2.0
+  },
+  {
+   "w": "he",
+   "a": 2.0,
+   "b": 2.1
+  },
+  {
+   "w": "walked",
+   "a": 2.1,
+   "b": 2.36
+  },
+  {
+   "w": "in",
+   "a": 2.36,
+   "b": 2.62
+  },
+  {
+   "w": "alone",
+   "a": 2.62,
+   "b": 3.02
+  },
+  {
+   "w": "past",
+   "a": 3.02,
+   "b": 3.48
+  },
+  {
+   "w": "10",
+   "a": 3.48,
+   "b": 3.78
+  },
+  {
+   "w": "people",
+   "a": 3.78,
+   "b": 4.18
+  },
+  {
+   "w": "hoping",
+   "a": 4.18,
+   "b": 4.5
+  },
+  {
+   "w": "to",
+   "a": 4.5,
+   "b": 4.78
+  },
+  {
+   "w": "see",
+   "a": 4.78,
+   "b": 4.96
+  },
+  {
+   "w": "him",
+   "a": 4.96,
+   "b": 5.12
+  },
+  {
+   "w": "destroyed.",
+   "a": 5.12,
+   "b": 5.58
+  }
+ ],
+ "whisper": "Gates could have sent liars, but he walked in alone past 10 people hoping to see him destroyed.",
+ "zgodnosc": 0.914
+}

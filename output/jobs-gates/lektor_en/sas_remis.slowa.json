@@ -1,0 +1,97 @@
+{
+ "text": "So nobody in that room was innocent, and nobody backed down. Gates kept Windows. Jobs launched the Mac.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "nobody",
+   "a": 0.16,
+   "b": 0.58
+  },
+  {
+   "w": "in",
+   "a": 0.58,
+   "b": 0.8
+  },
+  {
+   "w": "that",
+   "a": 0.8,
+   "b": 0.98
+  },
+  {
+   "w": "room",
+   "a": 0.98,
+   "b": 1.22
+  },
+  {
+   "w": "was",
+   "a": 1.22,
+   "b": 1.46
+  },
+  {
+   "w": "innocent",
+   "a": 1.46,
+   "b": 1.82
+  },
+  {
+   "w": "and",
+   "a": 1.82,
+   "b": 2.14
+  },
+  {
+   "w": "nobody",
+   "a": 2.14,
+   "b": 2.44
+  },
+  {
+   "w": "backed",
+   "a": 2.44,
+   "b": 2.78
+  },
+  {
+   "w": "down.",
+   "a": 2.78,
+   "b": 3.34
+  },
+  {
+   "w": "Gates",
+   "a": 3.92,
+   "b": 4.02
+  },
+  {
+   "w": "kept",
+   "a": 4.02,
+   "b": 4.3
+  },
+  {
+   "w": "windows.",
+   "a": 4.3,
+   "b": 4.84
+  },
+  {
+   "w": "Jobs",
+   "a": 5.6,
+   "b": 5.7
+  },
+  {
+   "w": "launched",
+   "a": 5.7,
+   "b": 6.08
+  },
+  {
+   "w": "the",
+   "a": 6.08,
+   "b": 6.28
+  },
+  {
+   "w": "Mac.",
+   "a": 6.28,
+   "b": 6.48
+  }
+ ],
+ "whisper": "So nobody in that room was innocent and nobody backed down. Gates kept windows. Jobs launched the Mac.",
+ "zgodnosc": 1.0
+}

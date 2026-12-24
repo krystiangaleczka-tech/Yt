@@ -1,0 +1,77 @@
+{
+ "text": "And Gates admitted it: building the whole machine yourself, Steve's way, really could work.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Gates",
+   "a": 0.16,
+   "b": 0.38
+  },
+  {
+   "w": "admitted",
+   "a": 0.38,
+   "b": 0.78
+  },
+  {
+   "w": "it.",
+   "a": 0.78,
+   "b": 1.06
+  },
+  {
+   "w": "Building",
+   "a": 1.48,
+   "b": 1.64
+  },
+  {
+   "w": "the",
+   "a": 1.64,
+   "b": 1.86
+  },
+  {
+   "w": "whole",
+   "a": 1.86,
+   "b": 2.08
+  },
+  {
+   "w": "machine",
+   "a": 2.08,
+   "b": 2.5
+  },
+  {
+   "w": "yourself,",
+   "a": 2.5,
+   "b": 2.96
+  },
+  {
+   "w": "Steve's",
+   "a": 3.34,
+   "b": 3.62
+  },
+  {
+   "w": "way,",
+   "a": 3.62,
+   "b": 3.84
+  },
+  {
+   "w": "really",
+   "a": 4.1,
+   "b": 4.32
+  },
+  {
+   "w": "could",
+   "a": 4.32,
+   "b": 4.6
+  },
+  {
+   "w": "work.",
+   "a": 4.6,
+   "b": 4.84
+  }
+ ],
+ "whisper": "and Gates admitted it. Building the whole machine yourself, Steve's way, really could work.",
+ "zgodnosc": 1.0
+}

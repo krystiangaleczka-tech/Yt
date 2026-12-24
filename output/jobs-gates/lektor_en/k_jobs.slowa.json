@@ -1,0 +1,67 @@
+{
+ "text": "But Jobs gave it right back: your model, he said, worked too.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "Jobs",
+   "a": 0.12,
+   "b": 0.44
+  },
+  {
+   "w": "gave",
+   "a": 0.44,
+   "b": 0.68
+  },
+  {
+   "w": "it",
+   "a": 0.68,
+   "b": 0.82
+  },
+  {
+   "w": "right",
+   "a": 0.82,
+   "b": 1.02
+  },
+  {
+   "w": "back.",
+   "a": 1.02,
+   "b": 1.42
+  },
+  {
+   "w": "Your",
+   "a": 1.82,
+   "b": 1.94
+  },
+  {
+   "w": "model,",
+   "a": 1.94,
+   "b": 2.28
+  },
+  {
+   "w": "he",
+   "a": 2.32,
+   "b": 2.44
+  },
+  {
+   "w": "said,",
+   "a": 2.44,
+   "b": 2.68
+  },
+  {
+   "w": "worked",
+   "a": 2.88,
+   "b": 2.94
+  },
+  {
+   "w": "too.",
+   "a": 2.94,
+   "b": 3.32
+  }
+ ],
+ "whisper": "but Jobs gave it right back. Your model, he said, worked too.",
+ "zgodnosc": 1.0
+}

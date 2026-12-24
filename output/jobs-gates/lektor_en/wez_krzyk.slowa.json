@@ -1,0 +1,47 @@
+{
+ "text": "So Jobs exploded: get Gates down here, immediately!",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "jobs",
+   "a": 0.16,
+   "b": 0.52
+  },
+  {
+   "w": "exploded.",
+   "a": 0.52,
+   "b": 1.2
+  },
+  {
+   "w": "Get",
+   "a": 1.66,
+   "b": 1.8
+  },
+  {
+   "w": "gates",
+   "a": 1.8,
+   "b": 2.1
+  },
+  {
+   "w": "down",
+   "a": 2.1,
+   "b": 2.4
+  },
+  {
+   "w": "here",
+   "a": 2.4,
+   "b": 2.68
+  },
+  {
+   "w": "immediately.",
+   "a": 2.68,
+   "b": 3.04
+  }
+ ],
+ "whisper": "So jobs exploded. Get gates down here immediately.",
+ "zgodnosc": 1.0
+}

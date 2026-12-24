@@ -1,0 +1,97 @@
+{
+ "text": "That's why it was so hard. Each was the only man alive who could prove the other wrong.",
+ "slowa": [
+  {
+   "w": "That's",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "why",
+   "a": 0.24,
+   "b": 0.48
+  },
+  {
+   "w": "it",
+   "a": 0.48,
+   "b": 0.62
+  },
+  {
+   "w": "was",
+   "a": 0.62,
+   "b": 0.76
+  },
+  {
+   "w": "so",
+   "a": 0.76,
+   "b": 1.0
+  },
+  {
+   "w": "hard.",
+   "a": 1.0,
+   "b": 1.5
+  },
+  {
+   "w": "Each",
+   "a": 2.1,
+   "b": 2.2
+  },
+  {
+   "w": "was",
+   "a": 2.2,
+   "b": 2.44
+  },
+  {
+   "w": "the",
+   "a": 2.44,
+   "b": 2.58
+  },
+  {
+   "w": "only",
+   "a": 2.58,
+   "b": 2.86
+  },
+  {
+   "w": "man",
+   "a": 2.86,
+   "b": 3.2
+  },
+  {
+   "w": "alive",
+   "a": 3.2,
+   "b": 3.62
+  },
+  {
+   "w": "who",
+   "a": 3.62,
+   "b": 3.94
+  },
+  {
+   "w": "could",
+   "a": 3.94,
+   "b": 4.1
+  },
+  {
+   "w": "prove",
+   "a": 4.1,
+   "b": 4.38
+  },
+  {
+   "w": "the",
+   "a": 4.38,
+   "b": 4.58
+  },
+  {
+   "w": "other",
+   "a": 4.58,
+   "b": 4.78
+  },
+  {
+   "w": "wrong.",
+   "a": 4.78,
+   "b": 5.08
+  }
+ ],
+ "whisper": "That's why it was so hard. Each was the only man alive who could prove the other wrong.",
+ "zgodnosc": 1.0
+}

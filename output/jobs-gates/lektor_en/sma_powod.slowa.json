@@ -1,0 +1,72 @@
+{
+ "text": "Not because it wasn't true, of course. Only for saying it in public.",
+ "slowa": [
+  {
+   "w": "Not",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "because",
+   "a": 0.22,
+   "b": 0.54
+  },
+  {
+   "w": "it",
+   "a": 0.54,
+   "b": 0.7
+  },
+  {
+   "w": "wasn't",
+   "a": 0.7,
+   "b": 1.08
+  },
+  {
+   "w": "true,",
+   "a": 1.08,
+   "b": 1.26
+  },
+  {
+   "w": "of",
+   "a": 1.36,
+   "b": 1.42
+  },
+  {
+   "w": "course,",
+   "a": 1.42,
+   "b": 1.76
+  },
+  {
+   "w": "only",
+   "a": 2.34,
+   "b": 2.44
+  },
+  {
+   "w": "for",
+   "a": 2.44,
+   "b": 2.68
+  },
+  {
+   "w": "saying",
+   "a": 2.68,
+   "b": 2.96
+  },
+  {
+   "w": "it",
+   "a": 2.96,
+   "b": 3.16
+  },
+  {
+   "w": "in",
+   "a": 3.16,
+   "b": 3.3
+  },
+  {
+   "w": "public.",
+   "a": 3.3,
+   "b": 3.58
+  }
+ ],
+ "whisper": "Not because it wasn't true, of course, only for saying it in public.",
+ "zgodnosc": 1.0
+}

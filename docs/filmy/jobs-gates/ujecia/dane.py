@@ -86,7 +86,7 @@ RETENCJA = {
         "d5_dwoje", "k_furtka", "k_gates", "k_jobs", "k_odp", "k_koniec",
     },
     "puenta": {
-        "sea_potrzeba", "haw_randka", "sas_telewizor", "par_mysz", "sad_kat", "next_zajety", "next_odmowa", "sal_kanapa",
+        "sea_potrzeba", "haw_randka", "win_pokaz", "sas_telewizor", "par_mysz", "sad_kat", "next_zajety", "next_odmowa", "sal_kanapa",
         "sma_powod", "app_powrot", "app_umowa", "bos_buczenie", "pie_butelka", "d5_piosenka", "k_drzwi", "k_jobs", "k_ale",
     },
     "cisza": {"hak_pytanie", "syb_telefon", "k_odp"},
@@ -133,12 +133,12 @@ AKTY = [
     (0, "They Kept Calling", "Zapowiedź z ideą, kurtyna, hak: awantura z 1983 r., telefon ze sznurka, list przy łóżku i pytanie filmu.", [
         ("Zapowiedź", "Migawki z filmu", [
             ("Pięć skrótów", [
-                ("zap_1", "Z", "szarp", 1.7, "0,0 s migawka z awantury (hak_krzyk): Jobs krzyczy z wyciągniętym palcem.",
+                ("zap_1", "Z", "szarp", 1.5, "0,0 s migawka z awantury (hak_krzyk): Jobs krzyczy z wyciągniętym palcem.",
                  'Lektor EN: "Your rival is the hardest person to talk to, because he\'s the only one who might be right."'),
-                ("zap_2", "PP", "stat", 1.1, "0,0 s migawka z holu (next_hol): Gates sam na kanapie, wskazówki zegara biegną.", ""),
-                ("zap_3", "PO", "naj", 1.6, "0,0 s migawka z Bostonu (bos_twarz): wielka twarz Gatesa nad malutkim Jobsem.", ""),
-                ("zap_4", "Z", "szarp", 1.0, "0,0 s migawka z kulis (pie_butelka): zimna butelka wody ląduje w dłoni Gatesa.", ""),
-                ("zap_5", "PP", "naj", 1.8, "0,0 s migawka z ogrodu (k_drzwi): otwarte drzwi kuchni świecą w półmroku.", ""),
+                ("zap_2", "PP", "stat", 0.9, "0,0 s migawka z holu (next_hol): Gates sam na kanapie, wskazówki zegara biegną.", ""),
+                ("zap_3", "PO", "naj", 1.4, "0,0 s migawka z Bostonu (bos_twarz): wielka twarz Gatesa nad malutkim Jobsem.", ""),
+                ("zap_4", "Z", "szarp", 0.9, "0,0 s migawka z kulis (pie_butelka): zimna butelka wody ląduje w dłoni Gatesa.", ""),
+                ("zap_5", "PP", "naj", 1.5, "0,0 s migawka z ogrodu (k_drzwi): otwarte drzwi kuchni świecą w półmroku.", ""),
             ]),
         ]),
         ("Kurtyna", "Dwa domy (noc)", [
@@ -672,7 +672,7 @@ def ujecia(akt=None):
                                    else "scena" if si < len(sceny) - 1 else "akt")
                         start, mowa = okno_kwestii(dzwiek, hak)
                         pauza = max(PAUZA_UJ.get(klucz, 0.0), HAK_PAUZA if hak else PAUZA_PO_AKT.get(n, PAUZA_PO)[granica])
-                        min_sec = round(start + mowa + 0.25, 1)
+                        min_sec = round(start + mowa + 0.65, 1)  # po kwestii co najmniej 0,65 s obrazu: następna wchodzi 0,3 s przed cięciem
                         baza = round(start + mowa + pauza + WYDLUZ.get(klucz, 0.0), 1)
                         sec = baza
                         kroki = [0] + [s * d for d in range(1, 55) for s in (-1, 1)]

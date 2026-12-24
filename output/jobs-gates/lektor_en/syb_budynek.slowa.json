@@ -1,0 +1,82 @@
+{
+ "text": "They moved him to a nearly empty building across the street. He called it Siberia.",
+ "slowa": [
+  {
+   "w": "they",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "moved",
+   "a": 0.14,
+   "b": 0.42
+  },
+  {
+   "w": "him",
+   "a": 0.42,
+   "b": 0.6
+  },
+  {
+   "w": "to",
+   "a": 0.6,
+   "b": 0.82
+  },
+  {
+   "w": "a",
+   "a": 0.82,
+   "b": 0.98
+  },
+  {
+   "w": "nearly",
+   "a": 0.98,
+   "b": 1.24
+  },
+  {
+   "w": "empty",
+   "a": 1.24,
+   "b": 1.74
+  },
+  {
+   "w": "building",
+   "a": 1.74,
+   "b": 2.2
+  },
+  {
+   "w": "across",
+   "a": 2.2,
+   "b": 2.58
+  },
+  {
+   "w": "the",
+   "a": 2.58,
+   "b": 2.84
+  },
+  {
+   "w": "street.",
+   "a": 2.84,
+   "b": 3.18
+  },
+  {
+   "w": "He",
+   "a": 3.68,
+   "b": 3.82
+  },
+  {
+   "w": "called",
+   "a": 3.82,
+   "b": 4.08
+  },
+  {
+   "w": "it",
+   "a": 4.08,
+   "b": 4.24
+  },
+  {
+   "w": "Siberia.",
+   "a": 4.24,
+   "b": 4.66
+  }
+ ],
+ "whisper": "they moved him to a nearly empty building across the street. He called it Siberia.",
+ "zgodnosc": 1.0
+}

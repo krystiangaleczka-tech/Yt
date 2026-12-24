@@ -1,0 +1,97 @@
+{
+ "text": "But his sales pitch, Gates remembered, was: I don't need you, but I might let you be involved.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "his",
+   "a": 0.1,
+   "b": 0.24
+  },
+  {
+   "w": "sales",
+   "a": 0.24,
+   "b": 0.52
+  },
+  {
+   "w": "pitch,",
+   "a": 0.52,
+   "b": 1.0
+  },
+  {
+   "w": "Gates",
+   "a": 1.4,
+   "b": 1.56
+  },
+  {
+   "w": "remembered",
+   "a": 1.56,
+   "b": 2.04
+  },
+  {
+   "w": "was,",
+   "a": 2.04,
+   "b": 2.48
+  },
+  {
+   "w": "I",
+   "a": 3.02,
+   "b": 3.16
+  },
+  {
+   "w": "don't",
+   "a": 3.16,
+   "b": 3.38
+  },
+  {
+   "w": "need",
+   "a": 3.38,
+   "b": 3.54
+  },
+  {
+   "w": "you,",
+   "a": 3.54,
+   "b": 3.78
+  },
+  {
+   "w": "but",
+   "a": 3.84,
+   "b": 3.94
+  },
+  {
+   "w": "I",
+   "a": 3.94,
+   "b": 4.08
+  },
+  {
+   "w": "might",
+   "a": 4.08,
+   "b": 4.28
+  },
+  {
+   "w": "let",
+   "a": 4.28,
+   "b": 4.48
+  },
+  {
+   "w": "you",
+   "a": 4.48,
+   "b": 4.66
+  },
+  {
+   "w": "be",
+   "a": 4.66,
+   "b": 4.82
+  },
+  {
+   "w": "involved.",
+   "a": 4.82,
+   "b": 5.22
+  }
+ ],
+ "whisper": "but his sales pitch, Gates remembered was, I don't need you, but I might let you be involved.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,47 @@
+{
+ "text": "So Jobs swallowed his pride and called Bill.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "Job",
+   "a": 0.14,
+   "b": 0.42
+  },
+  {
+   "w": "swallowed",
+   "a": 0.42,
+   "b": 0.96
+  },
+  {
+   "w": "his",
+   "a": 0.96,
+   "b": 1.14
+  },
+  {
+   "w": "pride",
+   "a": 1.14,
+   "b": 1.48
+  },
+  {
+   "w": "and",
+   "a": 1.48,
+   "b": 1.66
+  },
+  {
+   "w": "cold",
+   "a": 1.66,
+   "b": 1.92
+  },
+  {
+   "w": "bill.",
+   "a": 1.92,
+   "b": 2.22
+  }
+ ],
+ "whisper": "So Job swallowed his pride and cold bill.",
+ "zgodnosc": 0.75
+}

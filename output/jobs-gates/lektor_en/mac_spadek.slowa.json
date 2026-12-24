@@ -1,0 +1,82 @@
+{
+ "text": "But after a hot start, Mac sales collapsed, and somebody had to take the blame.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.1
+  },
+  {
+   "w": "after",
+   "a": 0.1,
+   "b": 0.38
+  },
+  {
+   "w": "a",
+   "a": 0.38,
+   "b": 0.54
+  },
+  {
+   "w": "hot",
+   "a": 0.54,
+   "b": 0.7
+  },
+  {
+   "w": "start,",
+   "a": 0.7,
+   "b": 1.28
+  },
+  {
+   "w": "max",
+   "a": 1.54,
+   "b": 1.62
+  },
+  {
+   "w": "sales",
+   "a": 1.62,
+   "b": 1.96
+  },
+  {
+   "w": "collapsed,",
+   "a": 1.96,
+   "b": 2.5
+  },
+  {
+   "w": "and",
+   "a": 2.92,
+   "b": 3.1
+  },
+  {
+   "w": "somebody",
+   "a": 3.1,
+   "b": 3.46
+  },
+  {
+   "w": "had",
+   "a": 3.46,
+   "b": 3.72
+  },
+  {
+   "w": "to",
+   "a": 3.72,
+   "b": 3.88
+  },
+  {
+   "w": "take",
+   "a": 3.88,
+   "b": 4.06
+  },
+  {
+   "w": "the",
+   "a": 4.06,
+   "b": 4.26
+  },
+  {
+   "w": "blame.",
+   "a": 4.26,
+   "b": 4.5
+  }
+ ],
+ "whisper": "But after a hot start, max sales collapsed, and somebody had to take the blame.",
+ "zgodnosc": 0.933
+}

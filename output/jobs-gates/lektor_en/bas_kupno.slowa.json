@@ -1,0 +1,82 @@
+{
+ "text": "So Apple bought the fix from Microsoft, a tiny company one year older than Apple.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Apple",
+   "a": 0.16,
+   "b": 0.48
+  },
+  {
+   "w": "bought",
+   "a": 0.48,
+   "b": 0.72
+  },
+  {
+   "w": "the",
+   "a": 0.72,
+   "b": 0.92
+  },
+  {
+   "w": "fix",
+   "a": 0.92,
+   "b": 1.1
+  },
+  {
+   "w": "from",
+   "a": 1.1,
+   "b": 1.36
+  },
+  {
+   "w": "Microsoft,",
+   "a": 1.36,
+   "b": 1.96
+  },
+  {
+   "w": "a",
+   "a": 2.64,
+   "b": 2.78
+  },
+  {
+   "w": "tiny",
+   "a": 2.78,
+   "b": 3.08
+  },
+  {
+   "w": "company",
+   "a": 3.08,
+   "b": 3.56
+  },
+  {
+   "w": "one",
+   "a": 3.56,
+   "b": 3.94
+  },
+  {
+   "w": "year",
+   "a": 3.94,
+   "b": 4.16
+  },
+  {
+   "w": "older",
+   "a": 4.16,
+   "b": 4.5
+  },
+  {
+   "w": "than",
+   "a": 4.5,
+   "b": 4.7
+  },
+  {
+   "w": "Apple.",
+   "a": 4.7,
+   "b": 5.06
+  }
+ ],
+ "whisper": "So Apple bought the fix from Microsoft, a tiny company one year older than Apple.",
+ "zgodnosc": 1.0
+}

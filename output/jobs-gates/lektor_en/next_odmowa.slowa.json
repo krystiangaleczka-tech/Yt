@@ -1,0 +1,92 @@
+{
+ "text": "So when reporters asked if he'd write for NeXT, Gates gave an answer we can't show you.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "when",
+   "a": 0.14,
+   "b": 0.34
+  },
+  {
+   "w": "reporters",
+   "a": 0.34,
+   "b": 0.84
+  },
+  {
+   "w": "asked",
+   "a": 0.84,
+   "b": 1.24
+  },
+  {
+   "w": "if",
+   "a": 1.24,
+   "b": 1.5
+  },
+  {
+   "w": "he'd",
+   "a": 1.5,
+   "b": 1.7
+  },
+  {
+   "w": "write",
+   "a": 1.7,
+   "b": 1.86
+  },
+  {
+   "w": "for",
+   "a": 1.86,
+   "b": 2.1
+  },
+  {
+   "w": "next,",
+   "a": 2.1,
+   "b": 2.48
+  },
+  {
+   "w": "Gates",
+   "a": 3.06,
+   "b": 3.16
+  },
+  {
+   "w": "gave",
+   "a": 3.16,
+   "b": 3.44
+  },
+  {
+   "w": "an",
+   "a": 3.44,
+   "b": 3.62
+  },
+  {
+   "w": "answer",
+   "a": 3.62,
+   "b": 3.94
+  },
+  {
+   "w": "we",
+   "a": 3.94,
+   "b": 4.16
+  },
+  {
+   "w": "can't",
+   "a": 4.16,
+   "b": 4.48
+  },
+  {
+   "w": "show",
+   "a": 4.48,
+   "b": 4.68
+  },
+  {
+   "w": "you.",
+   "a": 4.68,
+   "b": 4.94
+  }
+ ],
+ "whisper": "So when reporters asked if he'd write for next, Gates gave an answer we can't show you.",
+ "zgodnosc": 1.0
+}

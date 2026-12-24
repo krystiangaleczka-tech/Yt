@@ -1,0 +1,77 @@
+{
+ "text": "But Gates doesn't shout back. He answers with one calm sentence people still quote.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "Gates",
+   "a": 0.12,
+   "b": 0.38
+  },
+  {
+   "w": "doesn't",
+   "a": 0.38,
+   "b": 0.78
+  },
+  {
+   "w": "shout",
+   "a": 0.78,
+   "b": 0.96
+  },
+  {
+   "w": "back.",
+   "a": 0.96,
+   "b": 1.36
+  },
+  {
+   "w": "He",
+   "a": 1.92,
+   "b": 1.96
+  },
+  {
+   "w": "answers",
+   "a": 1.96,
+   "b": 2.34
+  },
+  {
+   "w": "with",
+   "a": 2.34,
+   "b": 2.58
+  },
+  {
+   "w": "one",
+   "a": 2.58,
+   "b": 2.88
+  },
+  {
+   "w": "calm",
+   "a": 2.88,
+   "b": 3.16
+  },
+  {
+   "w": "sentence",
+   "a": 3.16,
+   "b": 3.54
+  },
+  {
+   "w": "people",
+   "a": 3.54,
+   "b": 3.92
+  },
+  {
+   "w": "still",
+   "a": 3.92,
+   "b": 4.32
+  },
+  {
+   "w": "quote.",
+   "a": 4.32,
+   "b": 4.62
+  }
+ ],
+ "whisper": "but Gates doesn't shout back. He answers with one calm sentence people still quote.",
+ "zgodnosc": 1.0
+}

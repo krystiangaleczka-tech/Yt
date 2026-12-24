@@ -1,0 +1,92 @@
+{
+ "text": "So in Hawaii, Jobs staged a dating game, and Gates competed for a date with the Mac.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "Hawaii,",
+   "a": 0.38,
+   "b": 0.86
+  },
+  {
+   "w": "Job",
+   "a": 1.48,
+   "b": 1.6
+  },
+  {
+   "w": "staged",
+   "a": 1.6,
+   "b": 2.04
+  },
+  {
+   "w": "a",
+   "a": 2.04,
+   "b": 2.3
+  },
+  {
+   "w": "dating",
+   "a": 2.3,
+   "b": 2.52
+  },
+  {
+   "w": "game,",
+   "a": 2.52,
+   "b": 2.98
+  },
+  {
+   "w": "and",
+   "a": 3.32,
+   "b": 3.48
+  },
+  {
+   "w": "Gates",
+   "a": 3.48,
+   "b": 3.72
+  },
+  {
+   "w": "competed",
+   "a": 3.72,
+   "b": 4.18
+  },
+  {
+   "w": "for",
+   "a": 4.18,
+   "b": 4.5
+  },
+  {
+   "w": "a",
+   "a": 4.5,
+   "b": 4.6
+  },
+  {
+   "w": "date",
+   "a": 4.6,
+   "b": 4.76
+  },
+  {
+   "w": "with",
+   "a": 4.76,
+   "b": 4.98
+  },
+  {
+   "w": "the",
+   "a": 4.98,
+   "b": 5.1
+  },
+  {
+   "w": "Mac.",
+   "a": 5.1,
+   "b": 5.3
+  }
+ ],
+ "whisper": "So in Hawaii, Job staged a dating game, and Gates competed for a date with the Mac.",
+ "zgodnosc": 0.941
+}

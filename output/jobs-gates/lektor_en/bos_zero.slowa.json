@@ -1,0 +1,92 @@
+{
+ "text": "So Jobs told them to drop one idea: that for Apple to win, Microsoft has to lose.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Jobs",
+   "a": 0.16,
+   "b": 0.5
+  },
+  {
+   "w": "told",
+   "a": 0.5,
+   "b": 0.8
+  },
+  {
+   "w": "them",
+   "a": 0.8,
+   "b": 1.0
+  },
+  {
+   "w": "to",
+   "a": 1.0,
+   "b": 1.18
+  },
+  {
+   "w": "drop",
+   "a": 1.18,
+   "b": 1.44
+  },
+  {
+   "w": "one",
+   "a": 1.44,
+   "b": 1.72
+  },
+  {
+   "w": "idea,",
+   "a": 1.72,
+   "b": 2.26
+  },
+  {
+   "w": "that",
+   "a": 2.7,
+   "b": 2.9
+  },
+  {
+   "w": "for",
+   "a": 2.9,
+   "b": 3.08
+  },
+  {
+   "w": "Apple",
+   "a": 3.08,
+   "b": 3.34
+  },
+  {
+   "w": "to",
+   "a": 3.34,
+   "b": 3.58
+  },
+  {
+   "w": "win,",
+   "a": 3.58,
+   "b": 3.88
+  },
+  {
+   "w": "Microsoft",
+   "a": 4.3,
+   "b": 4.64
+  },
+  {
+   "w": "has",
+   "a": 4.64,
+   "b": 5.02
+  },
+  {
+   "w": "to",
+   "a": 5.02,
+   "b": 5.2
+  },
+  {
+   "w": "lose.",
+   "a": 5.2,
+   "b": 5.44
+  }
+ ],
+ "whisper": "So Jobs told them to drop one idea, that for Apple to win, Microsoft has to lose.",
+ "zgodnosc": 1.0
+}

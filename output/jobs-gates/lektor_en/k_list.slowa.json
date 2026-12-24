@@ -1,0 +1,102 @@
+{
+ "text": "So Gates put the rest in a letter: Jobs should be proud of his work, and of his kids.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Gates",
+   "a": 0.18,
+   "b": 0.48
+  },
+  {
+   "w": "put",
+   "a": 0.48,
+   "b": 0.72
+  },
+  {
+   "w": "the",
+   "a": 0.72,
+   "b": 0.88
+  },
+  {
+   "w": "rest",
+   "a": 0.88,
+   "b": 1.12
+  },
+  {
+   "w": "in",
+   "a": 1.12,
+   "b": 1.32
+  },
+  {
+   "w": "a",
+   "a": 1.32,
+   "b": 1.44
+  },
+  {
+   "w": "letter.",
+   "a": 1.44,
+   "b": 1.64
+  },
+  {
+   "w": "Jobs",
+   "a": 2.46,
+   "b": 2.5
+  },
+  {
+   "w": "should",
+   "a": 2.5,
+   "b": 2.78
+  },
+  {
+   "w": "be",
+   "a": 2.78,
+   "b": 2.94
+  },
+  {
+   "w": "proud",
+   "a": 2.94,
+   "b": 3.22
+  },
+  {
+   "w": "of",
+   "a": 3.22,
+   "b": 3.42
+  },
+  {
+   "w": "his",
+   "a": 3.42,
+   "b": 3.56
+  },
+  {
+   "w": "work",
+   "a": 3.56,
+   "b": 3.88
+  },
+  {
+   "w": "and",
+   "a": 3.88,
+   "b": 4.18
+  },
+  {
+   "w": "of",
+   "a": 4.18,
+   "b": 4.3
+  },
+  {
+   "w": "his",
+   "a": 4.3,
+   "b": 4.44
+  },
+  {
+   "w": "kids.",
+   "a": 4.44,
+   "b": 4.74
+  }
+ ],
+ "whisper": "So Gates put the rest in a letter. Jobs should be proud of his work and of his kids.",
+ "zgodnosc": 1.0
+}

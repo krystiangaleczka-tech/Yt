@@ -1,0 +1,67 @@
+{
+ "text": "So why was it so hard for these two to simply talk?",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "why",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "was",
+   "a": 0.36,
+   "b": 0.58
+  },
+  {
+   "w": "it",
+   "a": 0.58,
+   "b": 0.7
+  },
+  {
+   "w": "so",
+   "a": 0.7,
+   "b": 0.96
+  },
+  {
+   "w": "hard",
+   "a": 0.96,
+   "b": 1.28
+  },
+  {
+   "w": "for",
+   "a": 1.28,
+   "b": 1.48
+  },
+  {
+   "w": "these",
+   "a": 1.48,
+   "b": 1.68
+  },
+  {
+   "w": "two",
+   "a": 1.68,
+   "b": 1.94
+  },
+  {
+   "w": "to",
+   "a": 1.94,
+   "b": 2.12
+  },
+  {
+   "w": "simply",
+   "a": 2.12,
+   "b": 2.42
+  },
+  {
+   "w": "talk?",
+   "a": 2.42,
+   "b": 2.76
+  }
+ ],
+ "whisper": "So why was it so hard for these two to simply talk?",
+ "zgodnosc": 1.0
+}
