@@ -143,7 +143,7 @@ def s_pay_wskazowki(st, w, t, T):
     c = math.cos(math.pi * obr)
     sxx = max(0.05, abs(c))
     d1 = W.SW._off(-ww * 0.30 * sxx, 8, rot)
-    d2 = W.SW._off(ww * 0.24 * sxx, 8, rot)
+    d2 = W.SW._off(ww * (0.24 - 0.12 * fin) * sxx, 8, rot)
     szk = K.lalka(st, t, "Bras", "bras", x, h=400, przod=(tx + d2[0], ty + d2[1] + 8), tyl=(tx + d1[0], ty + d1[1] + 8), kiwa=12 * bl - 4 * fin, lean=-2 * zdj, mina=[(0.0, "neutral"), (tc, "zdziwienie"), (td + 0.5, "neutral")])
     sz = szk["punkt"](152, 214)
     sp = szk["punkt"](186, 214)

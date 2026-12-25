@@ -79,7 +79,7 @@ def s_str_sasiedzi(st, w, t, T):
         W.rz(st, t, f"tabliczka {napis}", tab_na_kiju(napis, kol), hx, hy + 14, h=(168, 168, 214)[i], p=szk["p"] + 0.002, anchor=(0.5, 0.97), rot=f * (6 - 3 * i) + 3 * math.sin(t * 6 + i), napisy=t > c + 0.4, oprocz=(f"sąsiad {i + 2}", f"tabliczka {'SPY!'}"))
     for i in range(3):
         W.rz(st, t, f"żywopłot {i + 1}", zywoplot(seed=3211 + i), 40 + 720 * i, 690, w=740, p=W.P_LALKI - 0.02, rodzaj="dekoracja")
-    st.put(KL.spr("chodnik osiedla", KL.sklej(2600, 60, [(KL.R(0, 4, 2600, 60), (206, 196, 190), dict(edge=2))] + [(KL.R(i * 130, 6, i * 130 + 4, 60), (170, 160, 156), dict(cien=0.0)) for i in range(20)], 3225)), 1000, 664, W.P_LALKI - 0.012, w=2600, anchor=(0.5, 0.0), shadow=None)
+    st.put(KL.spr("chodnik osiedla", W.skl(2600, 60, [(KL.R(0, 4, 2600, 60), (206, 196, 190), dict(edge=2))] + [(KL.R(i * 130, 6, i * 130 + 4, 60), (170, 160, 156), dict(cien=0.0)) for i in range(20)], 3225)), 1000, 664, W.P_LALKI - 0.012, w=2600, anchor=(0.5, 0.0), shadow=None)
     # mężczyzna w kapeluszu z teczką: nie odwraca się, tylko przyspiesza
     szk = K.lalka(st, t, "inspektor", "inspektor", x + 26 * A.gladko(A.okno(t, tk + 0.1, tk + 0.9)), h=334, hop=8, lean=4 + 3 * A.okno(t, tk, tk + 0.4), przod=16 * math.sin(t * 7), tyl=6, kiwa=9 * A.okno(t, tn, tn + 0.3), twarz_zakryta=True)
     W.w_dloni(st, t, "teczka", teczka(), szk, (0.5, 0.12), 62, rot=0, napis=False)

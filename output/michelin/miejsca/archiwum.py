@@ -145,7 +145,7 @@ def s_pay_linijki(st, w, t, T):
         W.rz(st, t, f"stary rocznik {i + 1}", rocznik(str(1921 + i)), 150 + 66 * i, yp, w=64, p=W.P_SC + 0.006)
     drabina(st, t, 1010, W.P_LALKI - 0.03, y=690)
     # pulpit ze starą książką
-    W.rz(st, t, "pulpit", KL.sklej(900, 80, [(KL.R(2, 2, 898, 78), (122, 86, 54), dict(edge=2, shade=0.12))], 2855), 600, 640, w=940, p=W.P_LALKI - 0.004, anchor=(0.5, 0.0), rodzaj="mebel")
+    W.rz(st, t, "pulpit", W.skl(900, 80, [(KL.R(2, 2, 898, 78), (122, 86, 54), dict(edge=2, shade=0.12))], 2855), 600, 640, w=940, p=W.P_LALKI - 0.004, anchor=(0.5, 0.0), rodzaj="mebel")
     bx, by, bw = 600, 662, 860
     k = bw / 1000
     p = W.P_LALKI

@@ -71,7 +71,7 @@ def s_kasa_relikt(st, w, t, T):
         W.snop(st, x, -60, 620, w=300, p=W.P_SC + 0.02, kolor=(255, 255, 246), alpha=0.16)
     # sąsiednia gablota z pierwszą oponą
     W.opona(st, t, "opona eksponat", 1010, 436, 146, p=W.P_LALKI - 0.034, rot=12)
-    W.rz(st, t, "stojak eksponatu", KL.sklej(120, 24, [(KL.P([(6, 22), (24, 4), (96, 4), (114, 22)]), (110, 112, 114), dict(edge=1))], 3419), 1010, 515, w=96, p=W.P_LALKI - 0.0335)
+    W.rz(st, t, "stojak eksponatu", W.skl(120, 24, [(KL.P([(6, 22), (24, 4), (96, 4), (114, 22)]), (110, 112, 114), dict(edge=1))], 3419), 1010, 515, w=96, p=W.P_LALKI - 0.0335)
     W.rz(st, t, "druga gablota", szafa_szklana(), 1010, 690, h=416, p=W.P_LALKI - 0.03, rodzaj="mebel", crop=False)
     # cokół, poduszka, przewodnik i klosz
     X = 640
@@ -81,7 +81,7 @@ def s_kasa_relikt(st, w, t, T):
     uk_ = sum(A.puls(t, c - 0.05, 0.07, 0.02, 0.14) for c in puk)
     lad = 0.62  # klosz siada
     zyw = A.gladko(A.okno(t, puk[0] - 0.5, puk[0] - 0.15))
-    W.ksiazka_postac(st, t, "przewodnik", X - 16 * zyw, yc - 30, 176, gr=16, flip=1, lean=-4 * math.sin(t * 9) * A.okno(t, lad, lad + 0.1) * (1 - A.okno(t, lad + 0.2, lad + 0.7)), hop=0, nogi=False, rece=(20 + 60 * zyw, 24 + 74 * zyw + 24 * uk_), patrzy=(1.0 if t < tc + 1.6 else 0.2) - 1.0 * (t > tc + 2.2) * (t < puk[0] - 0.5), mina=0.0, p=W.P_LALKI - 0.0105)
+    W.ksiazka_postac(st, t, "przewodnik", X - 16 * zyw, yc - 30, 176, gr=16, flip=1, lean=-4 * math.sin(t * 9) * A.okno(t, lad, lad + 0.1) * (1 - A.okno(t, lad + 0.2, lad + 0.7)), hop=0, nogi=False, rece=(20 + 20 * zyw, 24 + 74 * zyw + 24 * uk_), patrzy=(1.0 if t < tc + 1.6 else 0.2) - 1.0 * (t > tc + 2.2) * (t < puk[0] - 0.5), mina=0.0, p=W.P_LALKI - 0.0105)
     yk = A.tor(t, (-0.35, 250.0), (lad, float(yc - 14)), przestrzal=0.0)
     if t < lad + 0.9:  # klosz zjeżdża na nitce, potem nitka ucieka w górę
         gn = yk - 290 * 1.0 - 320 * A.gladko(A.okno(t, lad + 0.15, lad + 0.9))

@@ -106,7 +106,7 @@ def s_m_sedzia(st, w, t, T):
     zw = A.gladko(A.okno(t, ta + 0.05, ta + 0.75))
     sx_, sy_ = 236, 158
     wis = 3 * math.sin(t * 13) * (t < ta) + 5 * math.sin((t - ta) * 9) * math.exp(-2 * max(0, t - ta)) * (t > ta)
-    W.rz(st, t, "drążek szyldu", KL.sklej(250, 18, [(KL.R(2, 3, 248, 15), (112, 78, 54), dict(edge=1)), (KL.E(8, 9, 8, 8), (196, 160, 96), dict(edge=1)), (KL.E(242, 9, 8, 8), (196, 160, 96), dict(edge=1))], 2317), sx_, sy_, w=230, p=W.P_SC + 0.016, anchor=(0.5, 0.5), rot=wis * 0.3, rodzaj="dekoracja")
+    W.rz(st, t, "drążek szyldu", W.skl(250, 18, [(KL.R(2, 3, 248, 15), (112, 78, 54), dict(edge=1)), (KL.E(8, 9, 8, 8), (196, 160, 96), dict(edge=1)), (KL.E(242, 9, 8, 8), (196, 160, 96), dict(edge=1))], 2317), sx_, sy_, w=230, p=W.P_SC + 0.016, anchor=(0.5, 0.5), rot=wis * 0.3, rodzaj="dekoracja")
     H = 262
     if zw < 1:
         W.rz(st, t, "wąsaty szyld", ramka_ogl(5), sx_, sy_ + 4, h=H, p=W.P_SC + 0.012, anchor=(0.5, 0.0), rot=wis * 0.3, sy=max(0.05, 1 - zw))

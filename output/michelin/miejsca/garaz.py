@@ -246,7 +246,7 @@ def s_m_jeden(st, w, t, T):
     chw = A.gladko(A.okno(t, td - 0.4, td + 0.02))
     x = 1140 - 382 * wx
     pl, pp = (kx - 38, ky - 80), (kx + 40, ky - 86)
-    szk = K.lalka(st, t, "kierowca", "kierowca", x, h=400, flip=-1, hop=4 * (0 < wx < 1), przod=(lambda s: (s["bark_przod"][0] - 40 + (pp[0] + 6 - s["bark_przod"][0] + 40) * chw, s["bark_przod"][1] + 84 + (pp[1] - s["bark_przod"][1] - 84) * chw)), tyl=(lambda s: (s["bark_tyl"][0] - 40 + (pp[0] + 2 - s["bark_tyl"][0] + 40) * chw, s["bark_tyl"][1] + 92 + (pp[1] + 22 - s["bark_tyl"][1] - 92) * chw)), kiwa=8 * chw, lean=-5 * chw, mina=[(0.0, "neutral"), (td + 0.3, "radosc")], rzad="przod", glebia=0.9)
+    szk = K.lalka(st, t, "kierowca", "kierowca", x, h=400, flip=-1, hop=4 * (0 < wx < 1), przod=(lambda s: (s["bark_przod"][0] - 40 + (pp[0] + 6 - s["bark_przod"][0] + 40) * chw, s["bark_przod"][1] + 84 + (pp[1] - s["bark_przod"][1] - 84) * chw)), tyl=(lambda s: (s["bark_tyl"][0] - 40 + (pp[0] + 2 - s["bark_tyl"][0] + 40) * chw, s["bark_tyl"][1] + 92 + (pp[1] + 22 - s["bark_tyl"][1] - 92) * chw)), kiwa=5 * chw, lean=-3.6 * chw, mina=[(0.0, "neutral"), (td + 0.3, "radosc")], rzad="przod", glebia=0.9)
     for r in ("przod", "tyl"):
         hx, hy = szk[r]["dlon"]
         W.rz(st, t, f"rękawica {r}", rekawica(), hx, hy + 4, h=42, p=p + 0.0095, anchor=(0.5, 0.55), rot=-78, z=0.1)

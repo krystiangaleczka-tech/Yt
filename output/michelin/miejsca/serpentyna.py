@@ -46,7 +46,7 @@ def s_koda_auto(st, w, t, T):
     ts = 2.4
     si = A.gladko(A.okno(t, 3.95, 4.35))
     zd = A.gladko(A.okno(t, 4.4, 4.75))
-    W.rz(st, t, "wnętrze w oknie", KL.sklej(90, 110, [(KL.R(0, 0, 90, 110), (246, 206, 126), dict(edge=0, kind="gladki")), (KL.R(0, 0, 90, 14), (214, 160, 84), dict(edge=0)), (KL.R(44, 40, 90, 46), (150, 100, 60), dict(edge=1))], 3817), ox, od_ + 2, h=y1 - y0 + 8, p=P_D + 0.001, rodzaj="dekoracja", crop=False)
+    W.rz(st, t, "wnętrze w oknie", W.skl(90, 110, [(KL.R(0, 0, 90, 110), (246, 206, 126), dict(edge=0, kind="gladki")), (KL.R(0, 0, 90, 14), (214, 160, 84), dict(edge=0)), (KL.R(44, 40, 90, 46), (150, 100, 60), dict(edge=1))], 3817), ox, od_ + 2, h=y1 - y0 + 8, p=P_D + 0.001, rodzaj="dekoracja", crop=False)
     tx, tyy = ox + 17, og + 0.36 * (y1 - y0)
     hb = 118
     szk = K.lalka(st, t, "Bras w oknie", "bras", ox - 13 - 16 * (1 - A.gladko(A.okno(t, 2.7, 3.6))), h=hb, y=od_ + 0.60 * hb, rzad="za_szyba", przod=(lambda s: (s["bark_przod"][0] + 11 + (tx - 1 - s["bark_przod"][0] - 11) * si * (1 - zd) + 5 * zd, s["bark_przod"][1] + 30 + (tyy - 1 - s["bark_przod"][1] - 30) * si * (1 - zd) - 20 * zd)), tyl=10, kiwa=-7 * si * (1 - zd), mina=[(0.0, "neutral"), (4.8, "zdziwienie")])
@@ -94,13 +94,16 @@ def s_koda_auto(st, w, t, T):
                     a0 = x + 40 + 200 * m
                     szer = min(200, 1010 - a0)
                     if szer > 12:
-                        W.rz(st, t, "opona ślad bieżnika", im.crop((0, 0, int(620 * szer / 200), 46)), a0, 396 + y_ + (a0 - 600) * 0.012, w=szer, p=P_D + 0.0128, anchor=(0.0, 0.5), crop=False, shadow=None)
+                        W.rz(st, t, "opona ślad bieżnika", W.przytnij(im, 0, 0, int(620 * szer / 200), 46), a0, 396 + y_ + (a0 - 600) * 0.012, w=szer, p=P_D + 0.0128, anchor=(0.0, 0.5), crop=False, shadow=None)
     obr = A.tor(t, (-0.28, 1.0), (0.02, -1.0))
     sx = obr if abs(obr) > 0.08 else 0.08
     H = 74
     drz = 0.6 * math.sin(t * 40) * (1 - A.okno(t, ts, ts + 0.5))
     ham = 2.2 * A.puls(t, ts - 0.1, 0.12, 0.05, 0.3)
-    W.auto(st, t, "auto", x, y + 9, H, rodzaj="dzis", kolor=(120, 132, 140), droga=-dr, sx=sx, p=P_D + 0.016, skok=drz, przechyl=ham, swiatla=0.9, ludzie=[("inspektor", 0.47, dict(h=H * 0.95, przod=(60), tyl=40, twarz_zakryta=True, rzad="w_aucie"))])
+    W.auto(st, t, "auto", x, y + 9, H, rodzaj="dzis", kolor=(120, 132, 140), droga=-dr, sx=sx, p=P_D + 0.016, skok=drz, przechyl=ham, swiatla=0.9)
+    # za kierownicą sam kapelusz
+    W.rz(st, t, "kapelusz za kierownicą", RZ.kapelusz("kapelusz", 110, (52, 46, 48), (120, 58, 50)), x + sx * 4, y + 9 - H + H * 0.355 - drz + 0.8 * math.sin(t * 9) * (t < ts), w=25 * abs(sx), p=P_D + 0.0172, rot=ham)
+    W.rz(st, t, "kołnierz za kierownicą", W.skl(40, 24, [(KL.P([(6, 22), (10, 4), (30, 4), (34, 22)]), (70, 66, 70), dict(edge=1))], 3831), x + sx * 4, y + 9 - H + H * 0.43 - drz, w=20 * abs(sx), p=P_D + 0.0171, rot=ham)
     # światła omiatają zbocze
     kier = 1 if sx > 0 else -1
     fx, fy = x + sx * 66, y - 22

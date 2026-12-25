@@ -59,7 +59,7 @@ def s_h2_gwiazdka(st, w, t, T):
     kol_ = (2, 0, 3, 1, 4)
     for i, (x, naz, kol, wz, ak, da, kto) in enumerate(BIS):
         dx = x + 76 * S
-        st.put(KL.spr("sień bistra", KL.sklej(90, 200, [(KL.R(0, 0, 90, 200), (92, 66, 58), dict(kind="gladki"))], 2419)), dx, y0 - 194 * S, P_F - 0.012, w=86 * S, anchor=(0.5, 0.0), shadow=None)
+        st.put(KL.spr("sień bistra", W.skl(90, 200, [(KL.R(0, 0, 90, 200), (92, 66, 58), dict(kind="gladki"))], 2419)), dx, y0 - 194 * S, P_F - 0.012, w=86 * S, anchor=(0.5, 0.0), shadow=None)
         c = wyj[{1: 0, 0: 1, 2: 2, 4: 3, 3: 4}[i]]
         k = A.gladko(A.okno(t, c, c + 0.35))
         if k > 0:
@@ -71,11 +71,11 @@ def s_h2_gwiazdka(st, w, t, T):
         W.rz(st, t, f"bistro {naz}", dom_bistra(naz, kol, wz, ak, da, seed=2401 + i), x, y0, w=300 * S, p=P_F, crop=False, rodzaj="dekoracja")
         # skrzydło drzwi otwarte na zewnątrz
         otw = k
-        W.rz(st, t, f"skrzydło {i + 1}", KL.sklej(72, 190, [(KL.R(2, 2, 70, 188), KL.sh(ak, 0.9), dict(edge=2)), (KL.R(14, 18, 58, 90), (196, 206, 206), dict(edge=1)), (KL.E(62, 104, 4, 4), (226, 190, 110), dict(cien=0.1))], 2421 + i), dx - 36 * S, y0, w=72 * S, p=P_F + 0.002, anchor=(0.0, 1.0), sx=1 - 0.88 * otw, rodzaj="dekoracja", crop=False)
+        W.rz(st, t, f"skrzydło {i + 1}", W.skl(72, 190, [(KL.R(2, 2, 70, 188), KL.sh(ak, 0.9), dict(edge=2)), (KL.R(14, 18, 58, 90), (196, 206, 206), dict(edge=1)), (KL.E(62, 104, 4, 4), (226, 190, 110), dict(cien=0.1))], 2421 + i), dx - 36 * S, y0, w=72 * S, p=P_F + 0.002, anchor=(0.0, 1.0), sx=1 - 0.88 * otw, rodzaj="dekoracja", crop=False)
     W.rz(st, t, "garaż na rogu", garaz_rog(), 60, y0, w=300 * S, p=P_F, crop=False, rodzaj="dekoracja")
     st.put(KL.spr("bruk rynku", KL.podloga(3200, 220, "beton", (206, 178, 160), seed=2423)), 640, 596, P.drzewa, w=3200, anchor=(0.5, 0.0), shadow=None)
     W.opona(st, t, "opona przed garażem", 60, 622, 128, p=W.P_LALKI - 0.02, rot=-6)
-    W.rz(st, t, "stojak opony", KL.sklej(150, 34, [(KL.P([(6, 30), (30, 6), (120, 6), (144, 30)]), (110, 92, 84), dict(edge=2))], 2425), 60, 698, w=140, p=W.P_LALKI - 0.019)
+    W.rz(st, t, "stojak opony", W.skl(150, 34, [(KL.P([(6, 30), (30, 6), (120, 6), (144, 30)]), (110, 92, 84), dict(edge=2))], 2425), 60, 698, w=140, p=W.P_LALKI - 0.019)
     W.rz(st, t, "fontanna", fontanna(), 760, 704, w=300, p=W.P_LALKI - 0.01, rodzaj="dekoracja")
     for i in range(5):
         q = (t * 0.9 + i / 5) % 1

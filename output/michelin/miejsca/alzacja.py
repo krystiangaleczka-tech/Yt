@@ -66,7 +66,7 @@ def s_pow_alzacja(st, w, t, T):
     W.rz(st, t, "wierzba prawa", wierzba(seed=3104), 1230, 640, h=470, p=P.wzgorza + 0.006, rot=1.0 * math.sin(t * 0.9 + 1), rodzaj="dekoracja")
     # rzeka przed gospodą i kładka
     W.pas(st, 620, P.drzewa, (222, 224, 220), amp=12, faza=0.4, okresy=1.0, trawa=False, snieg=True, seed=3115)
-    st.put(KL.spr("rzeka", KL.sklej(1700, 90, [(KL.P([(0, 12), (500, 4), (1100, 14), (1700, 6), (1700, 90), (0, 90)]), (132, 152, 154), dict(edge=2, kind="gladki"))] + [(KL.P([(x, 34 + 14 * (i % 3)), (x + 90, 30 + 14 * (i % 3)), (x + 180, 34 + 14 * (i % 3)), (x + 90, 38 + 14 * (i % 3))]), (170, 188, 190), dict(cien=0.0)) for i, x in enumerate(range(20, 1600, 130))], 3117)), 120 + 14 * math.sin(t * 0.7), 664, P.drzewa + 0.004, w=1300, anchor=(0.5, 0.0), shadow=None)
+    st.put(KL.spr("rzeka", W.skl(1700, 90, [(KL.P([(0, 12), (500, 4), (1100, 14), (1700, 6), (1700, 90), (0, 90)]), (132, 152, 154), dict(edge=2, kind="gladki"))] + [(KL.P([(x, 34 + 14 * (i % 3)), (x + 90, 30 + 14 * (i % 3)), (x + 180, 34 + 14 * (i % 3)), (x + 90, 38 + 14 * (i % 3))]), (170, 188, 190), dict(cien=0.0)) for i, x in enumerate(range(20, 1600, 130))], 3117)), 120 + 14 * math.sin(t * 0.7), 664, P.drzewa + 0.004, w=1300, anchor=(0.5, 0.0), shadow=None)
     W.rz(st, t, "kładka", kladka(), 170, 716, w=360, p=P.drzewa + 0.008, rodzaj="dekoracja")
     W.opona(st, t, "opona w cieniu gospody", 1032, 610, 112, p=P.wzgorza + 0.012, rot=-9)
     # szyld i trzy gwiazdy na nitkach; trzecią zabiera nitka w górę

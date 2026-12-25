@@ -196,7 +196,7 @@ def s_h2_reklamy(st, w, t, T):
             W.rz(st, t, f"dłoń sprzedawcy {s}", dlon_ogl(), 940 + s * (150 + 10 * math.sin(t * 9 + s)), 452 - 96 * wy + 8 * math.sin(t * 11 + s), w=54, p=p + 0.012, anchor=(0.5, 0.5), rot=20 * s)
     # André idzie wzdłuż strony i zasłania uszy; w rogu prasa z kołem z opony
     W.opona(st, t, "koło zamachowe", 214, 596, 190, p=W.P_LALKI - 0.02, droga=-t * 420)
-    W.rz(st, t, "stojak koła", KL.sklej(120, 130, [(KL.P([(50, 4), (70, 4), (112, 128), (8, 128)]), (70, 84, 98), dict(edge=2))], 2045), 214, 700, w=120, p=W.P_LALKI - 0.021)
+    W.rz(st, t, "stojak koła", W.skl(120, 130, [(KL.P([(50, 4), (70, 4), (112, 128), (8, 128)]), (70, 84, 98), dict(edge=2))], 2045), 214, 700, w=120, p=W.P_LALKI - 0.021)
     ch = A.chod(t, (-0.4, 356), (ta - 0.2, 690), (T, 700))
     odch = A.puls(t, ta, 0.12, 0.8, 0.4)
     K.lalka(st, t, "andre", "andre", ch["x"] - 34 * A.gladko(A.okno(t, ta, ta + 0.3)), h=310, hop=ch["hop"], lean=ch["lean"] - 9 * odch, przod=(lambda s: (s["bark_przod"][0] + 36, s["bark_przod"][1] - 34 + 3 * math.sin(t * 12))), tyl=(lambda s: (s["bark_tyl"][0] - 34, s["bark_tyl"][1] - 34)), lokiec=("gora", "gora"), kiwa=4 * math.sin(t * 9), mina=[(0.0, "strach"), (te + 0.4, "zlosc"), (ta, "zdziwienie")])
@@ -210,7 +210,7 @@ def s_h2_cena(st, w, t, T):
     OK_ = (846, 130, 1066, 470)
     W.wnetrze(st, (222, 210, 182), wzor="pasy", wzor_kolor=(214, 201, 172), gzyms=(-20, (120, 96, 76)), cokol=(560, (132, 108, 84)), okna=[], drzwi_=[OK_], opaska=(120, 96, 76), podl=("deski", (150, 120, 88)), seed=2051)
     st.put(KL.spr("ulica za oknem", KL.widok(300, 420, "ulica", "dzien", seed=2053)), 956, 104, W.P_WIDOK, w=290, anchor=(0.5, 0.0), shadow=None)
-    W.rz(st, t, "parapet", KL.sklej(280, 30, [(KL.R(2, 4, 278, 27), (138, 110, 84), dict(edge=2))], 2055), 956, 484, w=268, p=W.P_SC + 0.03, rodzaj="dekoracja")
+    W.rz(st, t, "parapet", W.skl(280, 30, [(KL.R(2, 4, 278, 27), (138, 110, 84), dict(edge=2))], 2055), 956, 484, w=268, p=W.P_SC + 0.03, rodzaj="dekoracja")
     # koło zamachowe prasy w rogu
     W.rz(st, t, "prasa", prasa(), 150, 700, h=360, p=W.P_LALKI - 0.04, rodzaj="mebel")
     W.opona(st, t, "koło zamachowe", 250, 560, 190, p=W.P_LALKI - 0.036, droga=t * 260)
@@ -224,7 +224,7 @@ def s_h2_cena(st, w, t, T):
     wis = 12 * (1 - A.okno(t, t7 - 0.02, t7 + 0.02)) + 5 * math.sin((t - t7) * 20) * math.exp(-5 * max(0, t - t7)) * (t > t7)
     W.rz(st, t, "tabliczka ceny", RZ.tabliczka(300, 130, "7 FRANCS", tlo=(246, 236, 208), kolor=(181, 64, 46), ramka=(78, 74, 68)), 520, 236, w=252, p=W.P_SC + 0.02, anchor=(0.5, 0.2), rot=wis, napisy=t > t7 + 0.5, oprocz=("edouard", "młotek"))
     if t > t7 - 1.4:
-        W.rz(st, t, "gwóźdź", KL.sklej(20, 20, [(KL.E(10, 10, 8, 8), (110, 106, 104), dict(edge=1))], 2057), 520, 242, w=13, p=W.P_SC + 0.022, anchor=(0.5, 0.5))
+        W.rz(st, t, "gwóźdź", W.skl(20, 20, [(KL.E(10, 10, 8, 8), (110, 106, 104), dict(edge=1))], 2057), 520, 242, w=13, p=W.P_SC + 0.022, anchor=(0.5, 0.5))
     from garaz import mlotek
     opu = A.gladko(A.okno(t, t7 + 0.35, t7 + 0.8))
     cel = (470 - 46 * zam, 300 - 40 * zam)

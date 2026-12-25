@@ -233,9 +233,9 @@ def _wizytowka(st, w, t, T, tc, tg):
     alfa = 1.0
     rot = -6 + 4 * kob + 2 * math.sin(t * 3) * kob
     if uc > 0:
-        x += 90 * math.sin(uc * 5.2) * uc + 4 * uc
-        y -= 330 * uc
-        rot += 260 * uc
+        x += -190 * uc + 34 * math.sin(uc * 7) * uc
+        y -= 420 * uc
+        rot -= 230 * uc
     kart = RZ.tabliczka(260, 140, "NOT A\nGHOST" if kob > 0.05 else "", tlo=(248, 244, 232), kolor=(52, 42, 36), roz=46)
     if uc < 1:
         W.rz(st, t, "wizytówka", kart, x, y, w=150, p=W.P_PRZOD + 0.010, anchor=(0.5, 0.9), sy=sy, rot=rot, napisy=kob > 0.98 and t < tg - 0.4)

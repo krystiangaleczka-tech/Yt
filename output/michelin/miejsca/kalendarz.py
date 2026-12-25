@@ -48,7 +48,7 @@ def s_b_pozwolenie(st, w, t, T):
     i0 = min(3, int(f))
     kol = KL.mix(PORY[i0], PORY[i0 + 1], A.gladko(W.clamp(f - i0))) if f < 4 else PORY[4]
     W.poswiata(st, 640, 330, 1300, W.P_SC + 0.002, 0.34, tuple(c / 255 for c in kol))
-    st.put(KL.spr("okno na ścianie", KL.sklej(200, 260, [(KL.P([(0, 0), (92, 0), (92, 124), (0, 124)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(106, 0), (200, 0), (200, 124), (106, 124)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(0, 138), (92, 138), (92, 260), (0, 260)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(106, 138), (200, 138), (200, 260), (106, 260)]), (255, 255, 255), dict(cien=0.0, edge=0))], 3009), rim=0), 200 + 900 * ((f * 0.5) % 1.0) if f < 4 else 1010, 330, W.P_SC + 0.003, w=230, anchor=(0.5, 0.5), rot=8, alpha=0.24, tint=tuple(c / 255 for c in kol), shadow=None)
+    st.put(KL.spr("okno na ścianie", W.skl(200, 260, [(KL.P([(0, 0), (92, 0), (92, 124), (0, 124)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(106, 0), (200, 0), (200, 124), (106, 124)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(0, 138), (92, 138), (92, 260), (0, 260)]), (255, 255, 255), dict(cien=0.0, edge=0)), (KL.P([(106, 138), (200, 138), (200, 260), (106, 260)]), (255, 255, 255), dict(cien=0.0, edge=0))], 3009), rim=0), 200 + 900 * ((f * 0.5) % 1.0) if f < 4 else 1010, 330, W.P_SC + 0.003, w=230, anchor=(0.5, 0.5), rot=8, alpha=0.24, tint=tuple(c / 255 for c in kol), shadow=None)
     kx, ky = 640, 262  # środek górnej krawędzi kartek
     # zegar w oponie
     zx, zy = 640, 158

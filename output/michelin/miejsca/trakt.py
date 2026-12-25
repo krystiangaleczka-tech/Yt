@@ -347,11 +347,11 @@ def s_f_dom(st, w, t, T):
     W.opona(st, t, "opona zapasowa z tyłu", au["tyl"] + 2, 692 - 100 - drg, 84, p=W.P_LALKI - 0.0006, rot=14)
     pyl(st, t, au["tyl"] + 20, 694, -230, W.P_LALKI - 0.01, kolor=(232, 220, 184), n=10, skala=1.0, seed=4)
     # drogowskaz HOME na pierwszym planie
-    W.rz(st, t, "słup", slup(), xz, 704, h=390, p=W.P_LALKI + 0.004, rot=1.5 * math.sin((t - tb) * 22) * math.exp(-6 * max(0, t - tb)) * (t > tb), rodzaj="dekoracja")
+    W.rz(st, t, "słup", slup(), xz, 704, h=390, p=W.P_LALKI - 0.012, rot=1.5 * math.sin((t - tb) * 22) * math.exp(-6 * max(0, t - tb)) * (t > tb), rodzaj="dekoracja")
     c = math.cos(kat)
     strona = 1 if obr > 0.5 else -1
     st_k = max(0.06, abs(c))
-    W.rz(st, t, "drogowskaz HOME", RZ.drogowskaz(230, 90, "HOME", 0, strona), xz + strona * 26 * st_k, yz + 34, w=212, p=W.P_LALKI + 0.005, sx=st_k, rot=1.2 * math.sin(t * 2.1), napisy=st_k > 0.98, oprocz=("pasazerka", "auto pasazerka"))
+    W.rz(st, t, "drogowskaz HOME", RZ.drogowskaz(230, 90, "HOME", 0, strona), xz + strona * 26 * st_k, yz + 34, w=212, p=W.P_LALKI - 0.0115, sx=st_k, rot=1.2 * math.sin(t * 2.1), napisy=st_k > 0.98, oprocz=("pasazerka", "auto pasazerka"))
     W.rampa(st)
     W.swiatlo(st, w, t, dim=1.04, extra=(1.0, 1.0, 1.0))
 

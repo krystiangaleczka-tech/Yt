@@ -57,7 +57,7 @@ def scena(st, t, sciana, wzor_kol, drzwi_kol, podl, kat_klucza, lancuch_k, klamk
                           x0=W.SC_X0, y0=W.SC_Y0, seed=seed))
     W.podloga(st, KL.podloga(2400, 200, "deski", podl, seed=seed + 1))
     # za drzwiami noc albo świt: światło tylko w szparze pod skrzydłem
-    st.put(KL.spr("światło za drzwiami", KL.sklej(300, 40, [(KL.R(0, 0, 300, 40), (255, 222, 150) if not swietlik else (214, 228, 238), dict(kind="gladki"))], 1)), 620, y1 + 6, W.P_KOR, w=300, h=None, anchor=(0.5, 1.0), shadow=None)
+    st.put(KL.spr("światło za drzwiami", W.skl(300, 40, [(KL.R(0, 0, 300, 40), (255, 222, 150) if not swietlik else (214, 228, 238), dict(kind="gladki"))], 1)), 620, y1 + 6, W.P_KOR, w=300, h=None, anchor=(0.5, 1.0), shadow=None)
     W.rz(st, t, "drzwi", drzwi_dab(drzwi_kol), 620, y1 - 7, w=278, p=W.P_SC + 0.01, rodzaj="dekoracja")
     if swiatlo_szpary > 0:
         kol = (255, 214, 130) if not swietlik else (196, 220, 240)

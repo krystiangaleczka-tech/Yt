@@ -49,7 +49,7 @@ def maszyna_liczaca(seed=3307):
 def pokoj(st, t, drzwi_x=230, seed=3309):
     DR = (drzwi_x - 100, 166, drzwi_x + 100, 604)
     W.wnetrze(st, (52, 74, 64), wzor="pasy", wzor_kolor=(46, 67, 57), gzyms=(-20, (112, 86, 58)), boaz=(476, (106, 82, 56), "plyciny"), cokol=(572, (84, 64, 46)), drzwi_=[DR], opaska=(120, 92, 62), podl=("deski", (112, 88, 64)), seed=seed)
-    st.put(KL.spr("jasny korytarz", KL.sklej(210, 450, [(KL.R(0, 0, 210, 450), (236, 214, 160), dict(kind="gladki"))], 3311)), drzwi_x, 160, W.P_KOR, w=210, anchor=(0.5, 0.0), shadow=None)
+    st.put(KL.spr("jasny korytarz", W.skl(210, 450, [(KL.R(0, 0, 210, 450), (236, 214, 160), dict(kind="gladki"))], 3311)), drzwi_x, 160, W.P_KOR, w=210, anchor=(0.5, 0.0), shadow=None)
     W.plama_swiatla(st, drzwi_x + 30, 640, 420, 90, kolor=(255, 230, 170), alpha=0.4)
     return DR
 
@@ -98,7 +98,7 @@ def s_kasa_rachunek(st, w, t, T):
     for i in range(5):  # owija go po szyję
         k = A.ruch(W.clamp(ow * 5 - i), 0.0, 0.1)
         if k > 0:
-            W.rz(st, t, f"zwój {i + 1}", zwoj_rachunku(i), kx - 4 + (5 if i % 2 else -5) - 160 * (1 - k), 632 - 31 * i, w=164 - 5 * i, p=szk["p"] + 0.015 + 0.0004 * i, anchor=(0.5, 0.5), rot=(3, -4, 2, -3, 4)[i] + 40 * (1 - k))
+            W.rz(st, t, f"zwój {i + 1}", zwoj_rachunku(i), kx - 4 + (5 if i % 2 else -5) - 160 * (1 - k), 652 - 31 * i + 46 * (1 - k), w=164 - 5 * i, p=szk["p"] + 0.015 + 0.0004 * i, anchor=(0.5, 0.5), rot=(3, -4, 2, -3, 4)[i] + 40 * (1 - k))
     W.rampa(st)
     st.spot = (760, 520, W.P_LALKI, 520, 0.4)
     W.swiatlo(st, w, t, dim=1.08, extra=(0.98, 1.03, 0.92))

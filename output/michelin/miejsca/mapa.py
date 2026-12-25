@@ -94,7 +94,7 @@ def s_f_dokad(st, w, t, T):
     W.rz(st, t, "mapa", mapa(1100, 622, dom=(120, 300)), (x0 + x1) / 2, (y0 + y1) / 2, w=x1 - x0, p=W.P_DEKO, anchor=(0.5, 0.5), rodzaj="dekoracja")
     for nazwa, a in (("górna", (x0 - 18, y0 - 18, x1 + 18, y0)), ("dolna", (x0 - 18, y1, x1 + 18, y1 + 18)), ("lewa", (x0 - 18, y0, x0, y1)), ("prawa", (x1, y0, x1 + 18, y1))):
         ww, hh = a[2] - a[0], a[3] - a[1]
-        W.rz(st, t, f"listwa {nazwa}", KL.sklej(int(ww), int(hh), [(KL.R(1, 1, ww - 1, hh - 1), (118, 78, 46), dict(edge=2))], 2109), a[0], a[1], w=ww, p=W.P_DEKO + 0.001, anchor=(0.0, 0.0), rodzaj="dekoracja", crop=False)
+        W.rz(st, t, f"listwa {nazwa}", W.skl(int(ww), int(hh), [(KL.R(1, 1, ww - 1, hh - 1), (118, 78, 46), dict(edge=2))], 2109), a[0], a[1], w=ww, p=W.P_DEKO + 0.001, anchor=(0.0, 0.0), rodzaj="dekoracja", crop=False)
     W.lampa(st, t, 640, KL.lampa("klosz", (214, 150, 70)), h=96, y=-20, alpha=0.4, w_swiatla=700)
     buj = 3 * math.sin(t * 2.2) + 9 * math.sin((t - t3) * 16) * math.exp(-4 * max(0, t - t3)) * (t > t3)
     ox, oy = 652 + 56 * math.sin(math.radians(buj)), y1 + 14 + 40
@@ -385,7 +385,7 @@ def s_t_towar(st, w, t, T):
             q = (ap[0] - 6 - 30 * zam, ap[1] - 30 - 34 * zam)
             a = (a[0] + (q[0] - a[0]) * pch, a[1] + (q[1] - a[1]) * pch)
         return a
-    szk = K.lalka(st, t, "kartograf", "kartograf", 536, h=400, przod=cel, tyl=16, lean=6 + 3 * niesie, kiwa=8 + 5 * pch, mina=[(0.0, "neutral"), (tp + 0.2, "radosc")])
+    szk = K.lalka(st, t, "kartograf", "kartograf", 530, h=400, przod=cel, tyl=16, lean=6 + 3 * niesie, kiwa=8 + 5 * pch, mina=[(0.0, "neutral"), (tp + 0.2, "radosc")])
     stol_z_mapa(st, t, mapa(1500, 620, papier=(226, 230, 222), las=(147, 171, 162), woda=(150, 186, 196), drogi=(170, 140, 120), seed=2155), y=500, wys=124, front=(120, 140, 134))
     W.rz(st, t, "płaskowyż", plaskowyz_mini(), 716, 562, w=330, p=W.P_PRZOD + 0.002)
     p = W.P_PRZOD + 0.006

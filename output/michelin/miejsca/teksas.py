@@ -85,7 +85,7 @@ def bulwar(st, t):
     W.rz(st, t, "kaktus", kaktus(), 60, 640, h=300, p=P.drzewa + 0.01, rodzaj="dekoracja")
     W.rz(st, t, "kaktus mały", kaktus(seed=3612), 1250, 650, h=220, p=P.drzewa + 0.012, rodzaj="dekoracja")
     # szyld warsztatu: opona na wysokim słupie
-    W.rz(st, t, "słup szyldu", KL.sklej(60, 520, [(KL.R(22, 4, 38, 516), (122, 63, 47), dict(edge=2, shade=0.2))], 3621), 1086, 640, h=440, p=P.drzewa + 0.004, rodzaj="dekoracja")
+    W.rz(st, t, "słup szyldu", W.skl(60, 520, [(KL.R(22, 4, 38, 516), (122, 63, 47), dict(edge=2, shade=0.2))], 3621), 1086, 640, h=440, p=P.drzewa + 0.004, rodzaj="dekoracja")
     W.opona(st, t, "opona szyld", 1086, 196, 156, p=P.drzewa + 0.006, felga="stal", rot=3 * math.sin(t * 1.1))
 
 
@@ -110,7 +110,7 @@ def s_t_teksas(st, w, t, T):
     # menu wysuwa się ze szczeliny
     if t > td:
         L = 40 + 138 * W.clamp((t - td) / 0.8)
-        im = wydruk().crop((0, int(260 - 260 * L / 212), 116, 260)) if L < 212 else wydruk()
+        im = W.przytnij(wydruk(), 0, 260 - 260 * L / 212, 116, 260) if L < 212 else wydruk()
         W.rz(st, t, "menu z parkometru", im, XP + rotp * 3, YP - (520 - 272) * k, w=94, p=W.P_LALKI - 0.003, anchor=(0.5, 0.0), rot=2.5 * math.sin(t * 6), crop=False)
         for i in range(3):
             q = ((t - td) * 2.2 + i / 3) % 1
@@ -129,8 +129,8 @@ def s_t_teksas(st, w, t, T):
         ra = A.puls(t, td + 0.15 + 0.06 * i, 0.15, 0.5, 0.2)
         klucz = W.goly("burmistrz") if kto == "burmistrz" else kto
         szk = K.lalka(st, t, f"burmistrz {i + 1}", klucz, ch["x"], h=318 - 6 * (i % 2), hop=ch["hop"], lean=ch["lean"] + 5 * zam * rz_ - 5 * zam * (1 - rz_), glebia=0.3 - 0.15 * i, lift=10 * ra,
-                      przod=(lambda s: ((s["bark_przod"][0] + 26) * (1 - zam) + (s["bark_przod"][0] - 20 + 78 * rz_) * zam, (s["bark_przod"][1] + 88) * (1 - zam) + (s["bark_przod"][1] - 60 - 14 * rz_) * zam)), tyl=10, mina=[(0.0, "neutral"), (c, "zlosc"), (c + 0.5, "neutral"), (td + 0.2, "radosc")])
-        q0 = szk["punkt_g"](152, 104)
+                      przod=(lambda s: ((s["bark_przod"][0] + 26) * (1 - zam) + (s["bark_przod"][0] - 40 + 98 * rz_) * zam, (s["bark_przod"][1] + 88) * (1 - zam) + (s["bark_przod"][1] + 16 - 90 * rz_) * zam)), tyl=10, mina=[(0.0, "neutral"), (c, "zlosc"), (c + 0.5, "neutral"), (td + 0.2, "radosc")])
+        q0 = szk["punkt_g"](152, 98)
         W.rz(st, t, f"kapelusz {i + 1}", kowbojski(kh), q0[0], q0[1], w=104, p=szk["p"] + 0.0024, anchor=(0.5, 0.84), rot=szk["rot"] - 3, z=0.1)
         if ks:
             a_, b_ = szk["punkt"](118, 214), szk["punkt"](192, 330)

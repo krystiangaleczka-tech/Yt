@@ -54,7 +54,7 @@ def s_f_garaz(st, w, t, T):
     A.kadr(st, t, T, "Z", na=(640, 418), ruch_="dojazd", seed=11, wejscie=(24, 0, 0.8), drift=0.6)
     W.wnetrze(st, (88, 70, 54), wzor="panele", wzor_kolor=(74, 58, 45), cokol=(560, (62, 48, 38)), podl=("deski", (118, 92, 66)), seed=1911)
     W.deko(st, "siodło", siodlo(), 336, 196, h=110, napisy=False)
-    W.deko(st, "belka", KL.sklej(420, 26, [(KL.R(0, 0, 420, 26), (92, 68, 48), dict(edge=2))], 1913), 336, 296, w=300, napisy=False)
+    W.deko(st, "belka", W.skl(420, 26, [(KL.R(0, 0, 420, 26), (92, 68, 48), dict(edge=2))], 1913), 336, 296, w=300, napisy=False)
     # auto: przednie koło w środku kadru, maska nad nim
     H, xk, yk = 470, 606, 500
     dk = 0.46 * H

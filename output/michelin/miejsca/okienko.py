@@ -97,7 +97,7 @@ def s_list_klienci(st, w, t, T):
     pt = (734, 452)  # gdzie oddaje stronę
     kr = 9 * math.sin(t * 5.4) * (1 - A.okno(t, tr, tr + 0.4))
     szu = K.lalka(st, t, "urzędnik", "urzednik", ox + 8, h=330, y=oy + 300 + 118, flip=-1, rzad="w_okienku", lean=-7 - 3 * od, przod=(lambda s: ((s["bark_przod"][0] - 52) + (pt[0] + 36 - s["bark_przod"][0] + 52) * od * (1 - wsk) - 34 * wsk, (s["bark_przod"][1] + 52) + (pt[1] + 4 - s["bark_przod"][1] - 52) * od * (1 - wsk) - 64 * wsk)), tyl=24, kiwa=kr, mina=[(0.0, "zlosc"), (tr, "neutral"), (tc, "radosc")])
-    W.rz(st, t, "płyta pod okienkiem", KL.sklej(330, 160, [(KL.R(3, 0, 327, 158), (178, 122, 54), dict(edge=2)), (KL.R(26, 26, 304, 134), (190, 132, 62), dict(edge=1))], 2717), ox, oy + 318, w=ow, p=W.P_SC + 0.007, anchor=(0.5, 0.0), rodzaj="dekoracja")
+    W.rz(st, t, "płyta pod okienkiem", W.skl(330, 160, [(KL.R(3, 0, 327, 158), (178, 122, 54), dict(edge=2)), (KL.R(26, 26, 304, 134), (190, 132, 62), dict(edge=1))], 2717), ox, oy + 318, w=ow, p=W.P_SC + 0.007, anchor=(0.5, 0.0), rodzaj="dekoracja")
     W.rz(st, t, "okienko urzędu", okienko(), ox, oy, w=ow, p=W.P_SC + 0.008, anchor=(0.5, 0.0), rodzaj="dekoracja", napisy=True)
     W.rz(st, t, "lada", KL.lada(620, 190, (201, 138, 58), (239, 235, 226), (180, 150, 100), seed=2715)[0], 1000, 704, w=560, p=W.P_LALKI - 0.02, rodzaj="mebel")
     opona_przycisk(st, t, 1006, 540, 230, W.P_LALKI - 0.018)
@@ -166,7 +166,7 @@ def s_wol_tak(st, w, t, T):
     xu = 772
     noz = (ost[0] + 66, ost[1] + 13)
     dom0 = g(150, 200)
-    dom1 = (dom0[0] + 96, dom0[1] - 66)
+    dom1 = (dom0[0] + 88, dom0[1] - 66)
     dk = (dom0[0] + (dom1[0] - dom0[0]) * un, dom0[1] + (dom1[1] - dom0[1]) * un)
     chw = A.gladko(A.okno(t, tl - 0.85, tl - 0.55))
     def reka(s):  # noqa: E306
@@ -181,9 +181,9 @@ def s_wol_tak(st, w, t, T):
     if t < tl - 0.75:
         roz = 0.5 + 0.5 * math.sin(t * 15) if t < tg - 0.12 else (0.9 * (1 - A.okno(t, tg - 0.08, tg)) if t < tg + 0.1 else 0.2)
         hx, hy = szk["przod"]["dlon"]
-        W.rz(st, t, "nożyczki", RZ.nozyczki(170, round(roz * 6) / 6), hx, hy, h=112, p=pr, anchor=(0.5, 0.2), rot=101 - 60 * odj)
+        W.rz(st, t, "nożyczki", RZ.nozyczki(170, round(roz * 6) / 6), hx, hy, w=112, p=pr, anchor=(0.82, 0.5), rot=11 - 70 * odj)
     else:
-        W.rz(st, t, "nożyczki", RZ.nozyczki(170, 0.2), 770, yb + 8, h=100, p=pb, anchor=(0.5, 0.5), rot=84)
+        W.rz(st, t, "nożyczki", RZ.nozyczki(170, 0.2), 772, yb - 2, w=112, p=pb, anchor=(0.5, 0.5), rot=-6, sy=0.6)
     if wyc:
         y = dk[1]
         rot = -4 * un + 3 * math.sin(t * 6) * un
@@ -232,20 +232,20 @@ def s_mia_glos(st, w, t, T):
         W.rz(st, t, f"kabina {i + 1}", kotara_kabiny(), x, 110, h=470, p=W.P_SC + 0.03, anchor=(0.5, 0.0), rot=0.8 * math.sin(t * 1.3 + i), rodzaj="dekoracja")
     W.deko(st, "zamknięte okienko", KL.rama(200, 170, (150, 126, 80), "plakat", (207, 199, 176), "VOTE HERE", (94, 110, 102), seed=2737), 640, 110, h=136, napisy=False)
     ux, uy = 640, 706
-    W.rz(st, t, "stołek urny", KL.sklej(220, 90, [(KL.R(4, 4, 216, 28), (150, 126, 96), dict(edge=2)), (KL.R(24, 26, 44, 88), (126, 104, 78), dict(edge=1)), (KL.R(176, 26, 196, 88), (126, 104, 78), dict(edge=1))], 2739), ux, uy, w=230, p=W.P_LALKI + 0.001, rodzaj="mebel")
+    W.rz(st, t, "stołek urny", W.skl(220, 90, [(KL.R(4, 4, 216, 28), (150, 126, 96), dict(edge=2)), (KL.R(24, 26, 44, 88), (126, 104, 78), dict(edge=1)), (KL.R(176, 26, 196, 88), (126, 104, 78), dict(edge=1))], 2739), ux, uy, w=230, p=W.P_LALKI + 0.001, rodzaj="mebel")
     ug = uy - 88  # dół urny
     H = 232
     szp = (ux, ug - H + H * 22 / 270)
     p = W.P_LALKI + 0.004
     opona_przycisk(st, t, 920, 640, 190, W.P_LALKI - 0.03)
-    W.rz(st, t, "stolik komisji", KL.sklej(260, 70, [(KL.R(2, 2, 258, 22), (150, 126, 96), dict(edge=2)), (KL.R(20, 20, 38, 70), (126, 104, 78), dict(edge=1)), (KL.R(222, 20, 240, 70), (126, 104, 78), dict(edge=1))], 2741), 920, 704, w=270, p=W.P_LALKI - 0.031, rodzaj="mebel")
+    W.rz(st, t, "stolik komisji", W.skl(260, 70, [(KL.R(2, 2, 258, 22), (150, 126, 96), dict(edge=2)), (KL.R(20, 20, 38, 70), (126, 104, 78), dict(edge=1)), (KL.R(222, 20, 240, 70), (126, 104, 78), dict(edge=1))], 2741), 920, 704, w=270, p=W.P_LALKI - 0.031, rodzaj="mebel")
     # czek i bilet wsuwają się w szparę: część w urnie znika za jej przednią ścianką
     def wsuw(nazwa, img, ww, k, dx=0.0):  # noqa: E306
         hh = ww * img.size[1] / img.size[0]
         wid = max(0.0, 1 - k)
         if wid <= 0.01:
             return None
-        cz = img.crop((0, 0, img.size[0], max(2, int(img.size[1] * wid))))
+        cz = W.przytnij(img, 0, 0, img.size[0], max(2, int(img.size[1] * wid)))
         W.rz(st, t, nazwa, cz, szp[0] + dx, szp[1] + 3, w=ww, p=p + 0.002, anchor=(0.5, 1.0), crop=False)
         return szp[0] + dx, szp[1] - hh * wid
     W.rz(st, t, "urna", urna(), ux, ug, h=H, p=p, rodzaj="mebel")

@@ -100,7 +100,7 @@ def kamienica(i=0, seed=3519):
 
 def beben(st, t, x, y, d, p, uderz=0.0, nazwa="opona bęben"):
     """Bęben orkiestry: opona z membraną na krzyżaku."""
-    W.rz(st, t, "krzyżak bębna", KL.sklej(130, 70, [(KL.L([(12, 66), (108, 6)], 8), (110, 82, 60), dict(edge=1)), (KL.L([(118, 66), (22, 6)], 8), (110, 82, 60), dict(edge=1))], 3521), x, y + 4, w=d * 0.8, p=p - 0.0006)
+    W.rz(st, t, "krzyżak bębna", W.skl(130, 70, [(KL.L([(12, 66), (108, 6)], 8), (110, 82, 60), dict(edge=1)), (KL.L([(118, 66), (22, 6)], 8), (110, 82, 60), dict(edge=1))], 3521), x, y + 4, w=d * 0.8, p=p - 0.0006)
     cy = y - 20 - d / 2
     W.rz(st, t, "membrana", membrana(), x, cy, w=d * 0.70 * (1 - 0.03 * uderz), p=p, anchor=(0.5, 0.5))
     W.opona(st, t, nazwa, x, cy, d, p=p + 0.0006, felga="pusta", rot=2 * uderz)
@@ -139,7 +139,7 @@ def s_mia_placa(st, w, t, T):
     kl = A.gladko(A.okno(t, tp - 0.32, tp + 0.1))
     sag = A.ruch(A.okno(t, tp + 0.08, tp + 0.34), 0.0, 0.22)
     drz = 2.2 * math.sin(t * 21) * (t > tp + 0.1)
-    xk = 908
+    xk = 918
     ty = 566 + 34 * sag + drz * 0.6
     uklon_b = A.gladko(A.okno(t, tg + 0.45, tg + 0.85))
     szb = K.lalka(st, t, "burmistrz", W.goly("burmistrz"), ch["x"], h=322, hop=ch["hop"], lean=ch["lean"] + 5 * A.puls(t, tp - 0.3, 0.3, 0.1, 0.3) + 6 * uklon_b,
@@ -151,9 +151,9 @@ def s_mia_placa(st, w, t, T):
     hx, hy = szb["przod"]["dlon"]
     cx, cy = hx + 74, hy + 10
     cx, cy = cx + (xk - 96 - cx) * kl, cy + (ty - 8 - cy) * kl
-    W.rz(st, t, "czek", RZ.czek(), cx, cy, w=268, p=p + 0.001, anchor=(0.5, 0.5), rot=(-5 + 2.5 * math.sin(t * 7) * (1 - kl)) * (1 - kl) - 7 * sag * kl + drz * 0.5 * kl, sy=1 - 0.56 * A.gladko(A.okno(t, tp - 0.15, tp + 0.1)), napisy=0.5 < t < tp - 0.5)
+    W.rz(st, t, "czek", RZ.czek(), cx, cy, w=256, p=p + 0.001, anchor=(0.5, 0.5), rot=(-5 + 2.5 * math.sin(t * 7) * (1 - kl)) * (1 - kl) - 7 * sag * kl + drz * 0.5 * kl, sy=1 - 0.56 * A.gladko(A.okno(t, tp - 0.15, tp + 0.1)), napisy=0.5 < t < tp - 0.5)
     xg, yg = 1176, 584
-    W.rz(st, t, "postument", KL.sklej(170, 130, [(KL.R(20, 18, 150, 118), (244, 232, 204), dict(edge=2, shade=0.12)), (KL.R(6, 2, 164, 22), (250, 242, 222), dict(edge=2)), (KL.R(6, 112, 164, 128), (226, 210, 178), dict(edge=2))], 3523), xg, 704, w=164, p=W.P_LALKI - 0.012, rodzaj="mebel")
+    W.rz(st, t, "postument", W.skl(170, 130, [(KL.R(20, 18, 150, 118), (244, 232, 204), dict(edge=2, shade=0.12)), (KL.R(6, 2, 164, 22), (250, 242, 222), dict(edge=2)), (KL.R(6, 112, 164, 128), (226, 210, 178), dict(edge=2))], 3523), xg, 704, w=164, p=W.P_LALKI - 0.012, rodzaj="mebel")
     W.rz(st, t, "poduszka", poduszka((92, 110, 160)), xg, yg + 8, w=150, p=W.P_LALKI - 0.011)
     ukl = A.ruch(A.okno(t, tg - 0.15, tg + 0.35), 0.06, 0.06) - 0.75 * A.gladko(A.okno(t, tg + 1.0, tg + 1.4))
     W.ksiazka_postac(st, t, "przewodnik", xg + 8, yg - 26, 168, gr=16, flip=-1, ukl=34 * ukl, hop=0.0, rece=(20 + 46 * ukl, 20 + 8 * math.sin(t * 4)), patrzy=-1.0, p=W.P_LALKI - 0.0105, lean=1.5 * math.sin(t * 2.4))
@@ -203,7 +203,7 @@ def s_t_kupuja(st, w, t, T):
     szb = K.lalka(st, t, "burmistrz", "burmistrz", xm, h=366, glebia=-0.6, lean=10 * zagl - 3 * A.okno(t, ti, ti + 0.2), kiwa=14 * zagl, lift=8 * A.puls(t, ti, 0.06, 0.1, 0.2),
                   przod=(lambda s: ((X - 118 - 40 * zd) * (1 - odl) + (X - 150) * odl, (YG + 8 - 70 * zd) * (1 - odl) + (YG - 2) * odl)), tyl=(lambda s: (s["bark_tyl"][0] + 26 - 40 * odl, s["bark_tyl"][1] + 90)), mina=[(0.0, "radosc"), (ts, "zdziwienie"), (ti + 1.0, "neutral"), (tt + 0.3, "radosc")])
     if odl < 1:
-        W.rz(st, t, "wieko", wieko(), X - 30 * zd - 200 * odl, YG + 20 - 84 * zd + 60 * odl, w=356, p=p + 0.004 if odl < 0.2 else p - 0.008, anchor=(0.5, 0.9), rot=-13 * zd - 62 * odl)
+        W.rz(st, t, "wieko", wieko(), X + 26 * zd - 256 * odl, YG + 20 - 74 * zd + 60 * odl, w=356, p=p + 0.004 if odl <= 0 else p - 0.008, anchor=(0.5, 0.9), rot=-7 * zd - 68 * odl)
     else:
         W.rz(st, t, "wieko", wieko(), X - 230, YG - 4, w=356, p=p - 0.008, anchor=(0.5, 0.9), rot=-75)
     for i in range(5):  # tylko kurz
@@ -216,7 +216,7 @@ def s_t_kupuja(st, w, t, T):
     if k > 0:
         K.lalka(st, t, "inspektor", "inspektor", X + 6, h=352, y=708 + 260 - 318 * k, rzad="w_pudle", glebia=0, przod=12, tyl=8, kiwa=10 * math.sin((t - ti - 0.6) * 2.4) * A.okno(t, ti + 0.5, ti + 0.9) * (1 - A.okno(t, tt, tt + 0.3)), twarz_zakryta=True)
     W.rz(st, t, "pudło z gwiazdą", pudlo_gwiazdy(), X, yb, w=340, p=p + 0.002, rodzaj="mebel", crop=False)
-    W.rz(st, t, "podest pudła", KL.sklej(420, 60, [(KL.R(3, 3, 417, 57), (200, 107, 74), dict(edge=2, shade=0.1)), (KL.R(3, 3, 417, 14), (226, 150, 110), dict(edge=1))], 3537), X, yb - 4, w=430, p=p + 0.0022, anchor=(0.5, 0.0), rodzaj="mebel")
+    W.rz(st, t, "podest pudła", W.skl(420, 60, [(KL.R(3, 3, 417, 57), (200, 107, 74), dict(edge=2, shade=0.1)), (KL.R(3, 3, 417, 14), (226, 150, 110), dict(edge=1))], 3537), X, yb - 4, w=430, p=p + 0.0022, anchor=(0.5, 0.0), rodzaj="mebel")
     # wycieczka z aparatami ustawia się za kapeluszem
     TUR = (("turysta", 856, 0.0), ("turystka", 942, 0.26), ("gosc_slomka", 1020, 0.5), ("gosc_pani", 1096, 0.72))
     for i, (kto, x, d) in enumerate(TUR):
@@ -271,7 +271,7 @@ def s_mia_uslugi(st, w, t, T):
         st.put(KL.spr("kłąb pyłu", klab((250, 246, 236))), xm + 40 + 8 * math.sin(q * 5 + i), oy + 176 - 60 * q, pf + 0.0072, w=22 + 30 * q, anchor=(0.5, 0.5), alpha=0.6 * (1 - q), shadow=None)
     K.lalka(st, t, "urzędnik", "urzednik", xc + 34, h=300, y=oy + 262 + 118, flip=-1, rzad="okienka_ratusza", przod=(lambda s: (s["bark_przod"][0] - 40, s["bark_przod"][1] + 44 - 8 * math.sin(t * 4.5))), tyl=14, kiwa=8 * math.sin(t * 5.2) * (1 - A.okno(t, tu + 0.5, tu + 1.0)), mina=[(0.0, "neutral"), (tu + 0.6, "radosc")])
     for i, x in enumerate((xc, xm)):
-        W.rz(st, t, f"lada okienka {i + 1}", KL.sklej(280, 140, [(KL.R(10, 0, 270, 138), (214, 190, 146), dict(edge=2, shade=0.12)), (KL.R(34, 26, 246, 116), (226, 204, 162), dict(edge=1)), (KL.R(0, 0, 280, 16), (200, 107, 74), dict(edge=2))], 3547), x, oy + 282, w=300, p=pf + 0.012, anchor=(0.5, 0.0), rodzaj="dekoracja")
+        W.rz(st, t, f"lada okienka {i + 1}", W.skl(280, 140, [(KL.R(10, 0, 270, 138), (214, 190, 146), dict(edge=2, shade=0.12)), (KL.R(34, 26, 246, 116), (226, 204, 162), dict(edge=1)), (KL.R(0, 0, 280, 16), (200, 107, 74), dict(edge=2))], 3547), x, oy + 282, w=300, p=pf + 0.012, anchor=(0.5, 0.0), rodzaj="dekoracja")
     for nazwa, x, nap in (("okienko CUSTOMERS", xc, "CUSTOMERS"), ("okienko MENU", xm, "MENU")):
         W.rz(st, t, nazwa, okienko(nap, (200, 107, 74), (60, 96, 120)), x, oy, w=ow, p=pf + 0.011, anchor=(0.5, 0.0), rodzaj="dekoracja", napisy=t < tu, oprocz=("chorągiewki",))
     st.put(KL.spr("bruk placu", KL.podloga(3200, 220, "kamien", (226, 206, 168), seed=3518)), 700, 598, P.drzewa, w=3200, anchor=(0.5, 0.0), shadow=None)

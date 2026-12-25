@@ -553,6 +553,25 @@ def goly(key):
     return U.bez_kapelusza(key)[0]
 
 
+_SKL = {}
+
+
+def skl(w, h, parts, seed=0):
+    """Drobiazg sklejony wprost w ujęciu: raz na zawsze (ten sam opis = ten sam arkusz, nie nowy w każdej klatce)."""
+    k = (w, h, repr(parts), seed)
+    if k not in _SKL:
+        _SKL[k] = KL.sklej(w, h, parts, seed)
+    return _SKL[k]
+
+
+def przytnij(img, x0, y0, x1, y1):
+    """Kawałek arkusza zapamiętany po wymiarach (KL.spr pamięta wycinki po obrazie, więc obraz musi żyć)."""
+    k = (id(img), int(x0), int(y0), int(x1), int(y1))
+    if k not in _SKL:
+        _SKL[k] = (img.crop(k[1:]), img)
+    return _SKL[k][0]
+
+
 def niebo_barwy(st, gora, dol, chmury=None, y=-60, v=5.0, t=0.0, seed=181, **kw):
     """Niebo z dwóch barw odsłony (chmury płyną powoli razem z arkuszem)."""
     st.put(KL.spr(f"niebo {gora} {seed}", RZ.niebo2(2800, 780, tuple(gora), tuple(dol), chmury=tuple(chmury) if chmury else None, seed=seed, **kw), rim=0, crop=False, pad=0), CX + v * (t - 3), y, P.niebo, w=2800, anchor=(0.5, 0.0), shadow=None)

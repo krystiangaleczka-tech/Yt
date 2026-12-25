@@ -41,7 +41,7 @@ def s_pay_swiatla(st, w, t, T):
     blysk = [math.exp(-7 * max(0, t - c)) * (t >= c) for c in C]
     ton = lambda i: (lambda k: (k, k, k * (1.0 if k > 0.9 else 1.12)))(CIEMNO + (1 - CIEMNO) * J_[i])  # noqa: E731
     # sztankiet z reflektorami
-    W.rz(st, t, "sztankiet", KL.sklej(1400, 20, [(KL.R(0, 4, 1400, 16), (60, 58, 62), dict(edge=1))], 3705), 640, 34, w=1500, p=W.P_LALKI - 0.055, anchor=(0.5, 0.5), rodzaj="dekoracja")
+    W.rz(st, t, "sztankiet", W.skl(1400, 20, [(KL.R(0, 4, 1400, 16), (60, 58, 62), dict(edge=1))], 3705), 640, 34, w=1500, p=W.P_LALKI - 0.055, anchor=(0.5, 0.5), rodzaj="dekoracja")
     for i, x in enumerate(XS):
         W.rz(st, t, f"reflektor {i + 1}", reflektor(), x, 34, h=88, p=W.P_LALKI - 0.054, anchor=(0.5, 0.0), rot=(8, 4, -2, -5, -8)[i] * 0.5, rodzaj="dekoracja")
         if J_[i] > 0:
