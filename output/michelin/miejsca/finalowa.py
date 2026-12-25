@@ -33,7 +33,7 @@ def reflektor(seed=3703):
 
 def s_pay_swiatla(st, w, t, T):
     C = [sl("pay_swiatla", s) for s in ("tire", "hiding", "sight", "every", "scene")]
-    A.kadr(st, t, T, "Z", na=(560, 470), do=(640, 396), typ_do="PO", ruch_="przejazd", od=-0.35, przez=2.3, pf=W.P_LALKI, seed=81)
+    A.kadr(st, t, T, "Z", na=(560, 470), do=(640, 396), typ_do="PO", ruch_="przejazd", od=-0.3, przez=1.9, pf=W.P_LALKI, seed=81)
     kurtyna_tyl(st, t, tint=(0.30, 0.26, 0.30))
     W.podloga(st, deski_sceny(), y=566)
     XS = [152, 356, 736, 936, 1146]
@@ -59,7 +59,7 @@ def s_pay_swiatla(st, w, t, T):
     # 0: drogowskaz z poprzedniego ujęcia, od którego odjeżdża kamera
     dg = (0.62, 0.56, 0.56)
     W.rz(st, t, "słup drogowskazu", slup(), 560, 700, h=300, p=W.P_LALKI - 0.02, rodzaj="dekoracja", tint=dg)
-    W.rz(st, t, "drogowskaz", RZ.drogowskaz(230, 90, "600 KM", 0, 1, strzalka=True), 572, 478, w=236, p=W.P_LALKI - 0.019, anchor=(0.5, 0.5), rot=-2 + 1.5 * math.sin(t * 2) * math.exp(-t), tint=dg)
+    W.rz(st, t, "drogowskaz", RZ.drogowskaz(230, 90, "600 KM", 0, 1, strzalka=True), 572, 478, w=236, p=W.P_LALKI - 0.019, anchor=(0.5, 0.5), rot=-2 + 6 * math.sin(t * 5) * math.exp(-1.4 * t), tint=dg)
     # 3: huśtawka
     an = math.radians(9 * math.sin(t * 2.0 + 0.4))
     hx, hy = XS[2] + 320 * math.sin(an), 40 + 320 * math.cos(an)
@@ -165,7 +165,7 @@ def s_uklon_opon(st, w, t, T):
         dr = 640 + 60 * j
         t1 = 1.75 + 0.27 * j
         q = W.clamp((t + 0.75) / (t1 + 0.75))
-        q = 1 - (1 - q) ** 1.8
+        q = 1 - (1 - q) ** 2.1
         x = x1 + s * dr * (1 - q)
         x += s * 7 * math.sin((t - t1) * 9) * math.exp(-4.5 * (t - t1)) if t > t1 else 0
         kol = 5 * math.sin(t * 1.7 + i * 0.8) * A.gladko(A.okno(t, 4.4, 5.4))

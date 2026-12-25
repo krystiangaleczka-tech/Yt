@@ -315,7 +315,7 @@ AKTY = [
             ]),
             ('sala_lina', [
                 ('list_talerz', 'PŚ', 'naj', None,
-                 '0,0 s kelner już stawia krok na linie nad salą, z jednym talerzem na wyciągniętej dłoni; 1,2 s na „plate” lina się kołysze, talerz przechyla się na palcach; 3,9 s na „reputation” łapie równowagę na jednej nodze; 4,2 s w pauzie: sala wstrzymuje oddech, świece przygasają. Opona: oprawia lustro nad kominkiem.',
+                 '0,0 s kelner już stawia krok na linie nad salą, z jednym talerzem na wyciągniętej dłoni; 1,2 s na „plate” lina się kołysze, talerz przechyla się na palcach; 3,9 s na „reputation” łapie równowagę, druga ręka wyrzucona w bok; 4,2 s w pauzie: sala wstrzymuje oddech, świece przygasają. Opona: oprawia lustro nad kominkiem.',
                  'Lektor EN: "But a single bad plate, he said, could cost him his reputation." · Dźwięk: skrzypienie liny, zduszony wdech sali'),
                 ('str_winni', 'PO', 'pan', None,
                  '0,0 s reflektor śledczy już przesuwa się po stolikach; 0,8 s na „dining” pierwszy gość w świetle podnosi ręce; 1,6 s na „everybody” za nim drugi i trzeci; 2,4 s na „guilty” pies też podnosi łapy. Opona: oprawia lustro nad kominkiem.',
@@ -589,24 +589,24 @@ CIAGLOSC_UJEC = {
     'f_ta_sama': ('skok: błysk obrączki → błysk chłodni', 'Wielka okładka już napiera na framugę chłodni', 'trzask okładki → trzask rozkładanej serwety'),
     'f_jak': ('skok: trzask okładki → trzask rozkładanej serwety', 'Bras już idzie z talerzem między krzesłami na stołach', 'noga stolika → krzywa noga stołu w warsztacie'),
     'h1_warsztat': ('skok: noga stolika → krzywa noga stołu w warsztacie', 'Mechanik już wali młotkiem w blat', 'ciąg dalszy: André zostaje z książką w ręku'),
-    'h1_szacunek': ('ciąg', 'André zostaje z książką w ręku', 'wyjście: krzyk pierwszego sprzedawcy wchodzi przed obrazem'),
+    'h1_szacunek': ('skok: książki pod nogą stołu → ta sama książka na stole', 'André zostaje z książką w ręku', 'wyjście: krzyk pierwszego sprzedawcy wchodzi przed obrazem'),
     'h2_reklamy': ('skok: krzyk pierwszego sprzedawcy wchodzi przed obrazem', 'Sprzedawcy już krzyczą z ramek jeden przez drugiego', 'ciąg dalszy: ten sam sprzedawca w kadrze'),
-    'h2_cena': ('ciąg', 'ten sam sprzedawca w kadrze', 'wyjście: cisza po krzyku → cicha lada'),
+    'h2_cena': ('skok: ten sam sprzedawca na ścianie → ten sam sprzedawca na plakacie w biurze', 'ten sam sprzedawca w kadrze', 'wyjście: cisza po krzyku → cicha lada'),
     'm_jeden': ('skok: cisza po krzyku → cicha lada', 'Chuda książka już się rozgląda, komu się ukłonić', 'rękawiczka → rękawiczka z widelcem'),
     'h2_inspektor': ('skok: rękawiczka → rękawiczka z widelcem', 'Zza rozłożonej gazety już pracuje widelec', 'ciąg dalszy: ta sama gazeta z daleka'),
-    'm_sedzia': ('ciąg', 'ta sama gazeta z daleka', 'wyjście: widelec na talerzu → pusty talerz w stożku światła'),
+    'm_sedzia': ('skok: gazeta z bliska → ta sama gazeta z daleka', 'ta sama gazeta z daleka', 'wyjście: widelec na talerzu → pusty talerz w stożku światła'),
     'list_wizyty': ('skok: widelec na talerzu → pusty talerz w stożku światła', 'Stożek światła już stoi, gość w kapeluszu kroi mięso', 'ciemność → ranek na rynku'),
     'h2_gwiazdka': ('skok: ciemność → ranek na rynku', 'Pierwsza mała gwiazda już spada na szyld', 'gwiazda z nieba → gwiazda na nici'),
     'm_droga': ('skok: gwiazda z nieba → gwiazda na nici', 'Pierwsza gwiazda już ciągnie czerwoną nić przez mapę', 'napięta nić → prosta droga'),
     'pay_jedna': ('skok: napięta nić → prosta droga', 'Auto jedzie, drogowskaz już spada z góry', 'ciąg dalszy: auto rusza dalej'),
-    'pay_dwie': ('ciąg', 'auto rusza dalej', 'wyjście: ciąg: zakręt prostuje się w dal'),
-    'pay_trzy': ('ciąg', 'zakręt prostuje się w dal', 'wyjście: okruszek gumy na drodze → kółko na mapie'),
+    'pay_dwie': ('skok: auto mija drogowskaz → to samo auto jedzie dalej', 'auto rusza dalej', 'wyjście: ciąg: zakręt prostuje się w dal'),
+    'pay_trzy': ('skok: auto w zakręcie → to samo auto na prostej', 'zakręt prostuje się w dal', 'wyjście: okruszek gumy na drodze → kółko na mapie'),
     'm_guma': ('skok: okruszek gumy na drodze → kółko na mapie', 'Czarne kółko już sunie po mapie', 'kurtyna w 0,3 s → mgła na płaskowyżu'),
     'p_ktos': ('skok: kurtyna w 0,3 s → mgła na płaskowyżu', 'Ostatnie auto już dojeżdża do kolejki; nad każdym autem buja się na nitce pusty żołądek', 'żółte okno kuchni → słońce w tej samej kuchni, 1999'),
     'list_ojciec': ('skok: żółte okno kuchni → słońce w tej samej kuchni, 1999', 'Ojciec już zdejmuje z haka ciężki pęk gwiazd; zawieszka 1999', 'zioła na ścianie → listek w pęsecie'),
     'list_salatka': ('skok: zioła na ścianie → listek w pęsecie', 'Pęseta Brasa już niesie listek nad talerz', 'talerz na blacie → ten sam talerz na dłoni kelnera'),
     'list_talerz': ('skok: talerz na blacie → ten sam talerz na dłoni kelnera', 'Kelner już stawia krok na linie nad salą, z jednym talerzem na wyciągniętej dłoni', 'ciąg dalszy: ta sama sala, na dole zapala się reflektor'),
-    'str_winni': ('ciąg', 'ta sama sala, na dole zapala się reflektor', 'wyjście: krąg reflektora → okrągłe okienko w drzwiach'),
+    'str_winni': ('skok: lina nad salą → ta sama lina, pod nią reflektor', 'ta sama sala, na dole zapala się reflektor', 'wyjście: krąg reflektora → okrągłe okienko w drzwiach'),
     'str_para': ('skok: krąg reflektora → okrągłe okienko w drzwiach', 'W okrągłym okienku samotny gość już wącha widelec', 'okrągła rama okienka → okrągły magnes na lodówce'),
     'list_post': ('skok: okrągła rama okienka → okrągły magnes na lodówce', 'Bras już szarpie stronę z grubej książki', 'strona na lodówce → nitka spadająca z szyi'),
     'list_wolny': ('skok: strona na lodówce → nitka spadająca z szyi', 'Bras już ściąga przez głowę ciężką nitkę', 'jasna szyba → jasne okienko urzędu'),
@@ -629,7 +629,7 @@ CIAGLOSC_UJEC = {
     'str_duchy': ('ciąg', 'ten sam talerz, świeca gaśnie', 'wyjście: pusty stolik → sala pełna gości'),
     'z_kto_placi': ('skok: pusty stolik → sala pełna gości', 'Bras już idzie z rachunkiem do pierwszego stolika', 'rachunek w dłoni Brasa → rachunek długi jak dywan'),
     'kasa_rachunek': ('skok: rachunek w dłoni Brasa → rachunek długi jak dywan', 'Rachunek długi jak dywan już wjeżdża przez drzwi do pokoju księgowego', 'ciąg dalszy: księgowy zawinięty w rachunek patrzy na wykres'),
-    'kasa_strata': ('ciąg', 'księgowy zawinięty w rachunek patrzy na wykres', 'wyjście: kurz z dziury → kurz w gablocie'),
+    'kasa_strata': ('skok: księgowy zawinięty w rachunek → ten sam księgowy pod wykresem', 'księgowy zawinięty w rachunek patrzy na wykres', 'wyjście: kurz z dziury → kurz w gablocie'),
     'kasa_relikt': ('skok: kurz z dziury → kurz w gablocie', 'Konsultanci już opuszczają szklany klosz na książkę', 'szkło gabloty → szyba nad maszyną drukarską'),
     'kasa_zostaje': ('skok: szkło gabloty → szyba nad maszyną drukarską', 'Dłoń kierownika już wisi nad dźwignią STOP', 'książka na taśmie → książka w futrze na sankach'),
     'kasa_po_co': ('skok: książka na taśmie → książka w futrze na sankach', 'Książka w futrze i cylindrze już pozuje na sankach, błyska flesz', 'rękawiczka z rachunkiem → ręce z wielkim czekiem'),
@@ -642,7 +642,7 @@ CIAGLOSC_UJEC = {
     't_towar': ('skok: strażnik ustawia Brasa → kartograf ustawia go na mapie', 'Kartograf już niesie małego Brasa za fartuch nad mapę', 'główka pinezki → szpara urny'),
     'mia_glos': ('skok: główka pinezki → szpara urny', 'Wielki czek już wsuwa się w szparę urny', 'kurtyna → wycieczka po gabinecie dyrektora'),
     'pay_nalezy': ('skok: kurtyna → wycieczka po gabinecie dyrektora', 'Dyrektor już bierze z biurka kopertę z adresem TIRE COMPANY', 'ciąg dalszy: dyrektor odwraca się do ściany zdjęć'),
-    'pay_sprzedawca': ('ciąg', 'dyrektor odwraca się do ściany zdjęć', 'wyjście: ramka prostuje się → tabliczka zjeżdża na nitce'),
+    'pay_sprzedawca': ('skok: krzywa ramka za dyrektorem → ta sama ramka z bliska', 'dyrektor odwraca się do ściany zdjęć', 'wyjście: ramka prostuje się → tabliczka zjeżdża na nitce'),
     'kl_licznik': ('skok: ramka prostuje się → tabliczka zjeżdża na nitce', 'Bras już zamiata śnieg pod wielką tabliczką na nitce', 'miotła → chochla'),
     'kl_gotuje': ('skok: miotła → chochla', 'Bras już miesza obiema rękami w parze, bez nitek', 'talerz do kamery → talerz na łupku'),
     'kl_spokoj': ('skok: talerz do kamery → talerz na łupku', 'Pęseta Brasa już niesie ostatni kwiatek', 'listek nad koszem → zbocze góry na mapie'),
@@ -657,10 +657,20 @@ CIAGLOSC_UJEC = {
 }
 
 # Przemiana stroju / wieku lalki w ujęciu (Wytyczne 1.35)
-PRZEMIANY = {}
+PRZEMIANY = {
+    "m_sedzia": [("kucharz_bistro", "kucharz_bistro__bez_kapelusza")],  # czapka spada z głowy osobnym wycinkiem
+}
 # Kto wchodzi albo znika w trakcie ujęcia celowo (rekwizyt, drzwi, obrus, kapelusz)
-WEJSCIA_W_UJECIU = {}
-WEJSCIA_NA_CIECIU = {}
+WEJSCIA_W_UJECIU = {
+    "list_wizyty": ["inspektor"],  # gaśnie lampa, zostaje puste krzesło
+    "h2_gwiazdka": ["kucharz 1", "kucharz 2", "kucharz 3", "kucharz 4"],  # wychodzą z drzwi swoich restauracji
+    "p_ktos": ["Bras"],  # wysuwa się zza parapetu w oświetlonym oknie
+    "str_para": ["para 1", "samotny gość"],  # w okienku drzwi sala przesuwa się w okienku drzwi
+    "str_duchy": ["inspektor"],  # zdmuchnięty jak dym
+}
+WEJSCIA_NA_CIECIU = {
+    "str_duchy": ["inspektor"],  # siedzi przy stoliku od pierwszej klatki, bo to duch: kelner go zdmuchuje
+}
 
 _NAGRANIA = {}
 _START = {}

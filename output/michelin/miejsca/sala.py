@@ -157,7 +157,7 @@ def s_list_talerz(st, w, t, T):
 
 def s_str_winni(st, w, t, T):
     td, te, tg = sl("str_winni", "dining"), sl("str_winni", "everybody"), sl("str_winni", "guilty")
-    A.kadr(st, t, T, "PP", na=(470, 420), do=(760, 420), ruch_="panorama", seed=37, wejscie=(-60, 0, 0.8))
+    A.kadr(st, t, T, "PP", na=(470, 420), do=(760, 420), ruch_="panorama", seed=37, wejscie=(-90, 0, 0.8))
     _sala_ciemna(st, t, 0.4, seed=1331)
     X = (300, 590, 850)
     sx = A.tor(t, (-0.3, 20), (td - 0.05, X[0]), (te - 0.25, X[0] + 20), (te + 0.02, X[1]), (te + 0.3, X[1] + 20), (te + 0.5, X[2]), (tg - 0.2, X[2] + 10), (tg + 0.05, 1052), (T, 1060))

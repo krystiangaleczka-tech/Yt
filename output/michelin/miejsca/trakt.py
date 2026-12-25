@@ -109,7 +109,7 @@ def klab(kolor=(222, 200, 156), seed=1817):
 
 def s_h1_droga(st, w, t, T):
     ty, ta = sl("h1_droga", "once"), sl("h1_droga", "anyone")
-    A.kadr(st, t, T, "PO", na=(650, 388), ruch_="odjazd", seed=9, wejscie=(-40, 0, 1.0))
+    A.kadr(st, t, T, "PO", na=(650, 388), ruch_="odjazd", seed=9, wejscie=(-72, 0, 0.8))
     pejzaz(st, t, (178, 206, 208), (238, 234, 214), (130, 154, 150), (128, 150, 112), (86, 114, 84), chmury=(250, 248, 238), seed=0, y=640)
     # droga w głąb i jej skarpa: wózek jedzie pod górę
     W.rz(st, t, "droga w głąb", RZ.droga(900, 250, u0=0.72, sz0=0.012, u1=0.86, sz1=0.16, wygiecie=0.07), 760, 690, w=860, p=P.droga + 0.004, crop=False, rodzaj="dekoracja")

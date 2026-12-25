@@ -175,16 +175,16 @@ def s_h1_szacunek(st, w, t, T):
     kon = A.gladko(A.okno(t, tr + 1.0, tr + 1.4))
     ox, oy = 640, yb
     pis = (610 + 34 * W.clamp((t - tr) / 0.85) + 4 * math.sin(t * 26) * (tr < t < tr + 0.85), yb - 52 + 5 * math.cos(t * 26) * (tr < t < tr + 0.85))
-    szk = K.lalka(st, t, "andre", "andre", 470, h=392, lean=8 * dm + 5 * pisze * (1 - kon), kiwa=12 * dm + 10 * pisze * (1 - kon) - 4 * kon,
-                  przod=(lambda s: (s["bark_przod"][0] + 60 + (pis[0] - 8 - s["bark_przod"][0] - 60) * pisze * (1 - 0.35 * kon), s["bark_przod"][1] + 92 + (pis[1] - 40 - s["bark_przod"][1] - 92) * pisze * (1 - 0.2 * kon))), tyl=20, mina=[(0.0, "neutral"), (tp, "radosc")])
-    W.w_dloni(st, t, "ołówek", olowek(), szk, (0.5, 0.62), 92, rot=-24 * pisze, napis=False)
+    szk = K.lalka(st, t, "andre", "andre", 812, h=392, flip=-1, lean=8 * dm + 5 * pisze * (1 - kon), kiwa=12 * dm + 10 * pisze * (1 - kon) - 4 * kon,
+                  przod=(lambda s: (s["bark_przod"][0] - 60 + (pis[0] + 8 - s["bark_przod"][0] + 60) * pisze * (1 - 0.35 * kon), s["bark_przod"][1] + 92 + (pis[1] - 40 - s["bark_przod"][1] - 92) * pisze * (1 - 0.2 * kon))), tyl=20, mina=[(0.0, "neutral"), (tp, "radosc")])
+    W.w_dloni(st, t, "ołówek", olowek(), szk, (0.5, 0.62), 92, rot=24 * pisze, napis=False)
     # wióry zdmuchiwane z okładki
     for i in range(12):
         r = KL.random.Random(40 + i)
         q = W.clamp((t + 0.10 - 0.03 * i) / 0.9)
         x0, y0 = 560 + r.uniform(0, 160), yb - r.uniform(24, 70)
         if q < 1:
-            W.rz(st, t, f"wiór {i + 1}", wior(i % 3), x0 + (150 + 120 * r.random()) * q, y0 - 40 * math.sin(math.pi * q) + 60 * q * q, w=24, p=p + 0.006, anchor=(0.5, 0.5), rot=400 * q * r.random())
+            W.rz(st, t, f"wiór {i + 1}", wior(i % 3), x0 - (150 + 120 * r.random()) * q, y0 - 40 * math.sin(math.pi * q) + 60 * q * q, w=24, p=p + 0.006, anchor=(0.5, 0.5), rot=400 * q * r.random())
     W.rz(st, t, "stół", KL.stol(760, 190, (150, 108, 68), styl="proste", seed=1977)[0], 660, 799, w=860, p=p, rodzaj="mebel")
     W.rz(st, t, "okładka z ceną", okladka_z_cena(zn), ox, yb + 8, w=214, p=p + 0.003, anchor=(0.5, 1.0), sy=0.62, napisy=False)
     # mechanik szuka w kieszeni, wyciąga guzik i kładzie go na blacie
@@ -192,16 +192,16 @@ def s_h1_szacunek(st, w, t, T):
     wy = A.gladko(A.okno(t, tp - 0.1, tp + 0.4))
     tz = tp + 0.62
     pusc = t > tz
-    szm = K.lalka(st, t, "mechanik", "mechanik", 862, h=384, flip=-1, przod=(lambda s: (s["bark_przod"][0] - 14 + 6 * math.sin(t * 13) * szu + (786 - s["bark_przod"][0] + 14) * wy, s["bark_przod"][1] + 122 + 5 * math.cos(t * 13) * szu + (yb - 92 - s["bark_przod"][1] - 122) * wy)), tyl=16, kiwa=-8 * wy + 14 * A.okno(t, tz + 0.1, tz + 0.4), mina=[(0.0, "neutral"), (tr + 0.4, "zdziwienie"), (tz + 0.1, "radosc")])
+    szm = K.lalka(st, t, "mechanik", "mechanik", 418, h=384, przod=(lambda s: (s["bark_przod"][0] + 14 + 6 * math.sin(t * 13) * szu + (494 - s["bark_przod"][0] - 14) * wy, s["bark_przod"][1] + 122 + 5 * math.cos(t * 13) * szu + (yb - 92 - s["bark_przod"][1] - 122) * wy)), tyl=16, kiwa=-8 * wy + 14 * A.okno(t, tz + 0.1, tz + 0.4), mina=[(0.0, "neutral"), (tr + 0.4, "zdziwienie"), (tz + 0.1, "radosc")])
     if wy > 0.02:
         hx, hy = szm["przod"]["dlon"]
         if not pusc:
-            W.rz(st, t, "guzik", guzik(), hx - 6, hy + 4, w=36, p=szm["p"] + 0.003, anchor=(0.5, 0.5))
+            W.rz(st, t, "guzik", guzik(), hx + 6, hy + 4, w=36, p=szm["p"] + 0.003, anchor=(0.5, 0.5))
         else:
             q = t - tz
             yg = W.upadek(t, tz, yb - 88, yb - 8, dl=0.16, odb=0.34, dl_odb=0.22)
             lez = A.okno(t, tz + 0.38, tz + 0.7)
-            W.rz(st, t, "guzik", guzik(), 784 - 6 * W.clamp(q / 0.5), yg - 12 * (1 - lez), w=36, p=p + 0.004, anchor=(0.5, 0.5), sy=1 - 0.6 * lez, rot=420 * W.clamp(q / 0.6))
+            W.rz(st, t, "guzik", guzik(), 496 + 6 * W.clamp(q / 0.5), yg - 12 * (1 - lez), w=36, p=p + 0.004, anchor=(0.5, 0.5), sy=1 - 0.6 * lez, rot=420 * W.clamp(q / 0.6))
     W.rampa(st)
     st.spot = (640, 480, W.P_LALKI, 480, 0.42)
     W.swiatlo(st, w, t, dim=1.08, extra=(1.06, 0.98, 0.86))

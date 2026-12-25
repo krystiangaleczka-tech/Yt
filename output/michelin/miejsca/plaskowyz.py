@@ -145,7 +145,7 @@ def s_p_ktos(st, w, t, T):
 
 def s_czek_zima(st, w, t, T):
     ts, tl, ta = sl("czek_zima", "snow"), sl("czek_zima", "still"), sl("czek_zima", "answer")
-    A.kadr(st, t, T, "PO", na=(640, 390), ruch_="odjazd", seed=42, wejscie=(-50, 0, 0.9))
+    A.kadr(st, t, T, "PO", na=(640, 390), ruch_="odjazd", seed=42, wejscie=(-78, 0, 0.8))
     W.niebo_barwy(st, (108, 124, 156), (214, 208, 204), t=t, seed=184)
     W.pas(st, 372, P.gory_dal, (178, 190, 206), amp=70, faza=0.6, okresy=1.6, trawa=False, seed=1431)
     W.pas(st, 420, P.gory, (198, 208, 220), amp=60, faza=2.6, okresy=1.0, trawa=False, seed=1432)

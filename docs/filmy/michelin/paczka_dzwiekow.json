@@ -1,0 +1,5252 @@
+{
+ "opis": "Paczka dźwięków filmu o Brasie: prawdziwe nagrania i utwory, które wyzwala output/michelin/efekty.py i muzyka.py. Propozycja do decyzji reżysera (Podręcznik → Dźwięk).",
+ "efekty": [
+  {
+   "plik": "569_R17_34_Close_Steam.wav",
+   "strona": "https://archive.org/details/Red_Library_Air_Industry",
+   "url": "https://archive.org/download/Red_Library_Air_Industry/R17-34-Close%20Steam.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "7aa18779b0cd1ffe17453e65de680c3c3ef7781d869884d5195dedb3313f059b",
+   "kategorie": {
+    "para_ciagla": {
+     "tlo": [
+      3.0,
+      15.54
+     ],
+     "podejscia": [
+      [
+       0,
+       16.54
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3975_WATRBubl_CU_Large_Cauldron_Bubbling.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Water",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Water/WATER/BUBBLES/WATRBubl-Samsung%20Galaxy%20Smartphone%2C%20CU_Large%20Cauldron%20Bubbling_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "899f680583032630d3f841e5c02a89801ee2c5e587a366b6d93c09afaa5921fa",
+   "kategorie": {
+    "wrzenie": {
+     "tlo": [
+      0.4,
+      45.29
+     ],
+     "podejscia": [
+      [
+       0.33,
+       2.24
+      ],
+      [
+       4.16,
+       5.86
+      ],
+      [
+       5.99,
+       6.81
+      ],
+      [
+       7.44,
+       8.5
+      ],
+      [
+       9.23,
+       10.1
+      ],
+      [
+       12.04,
+       12.99
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4277_METLImpt_Metal_Clang_Small_Thin_Brassy_Asian_Gong_Ring.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Metal",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Metal/METAL/IMPACT/METLImpt-Blue%20Snowball%20Microphone_Metal%2C%20Clang%2C%20Small%2C%20Thin%2C%20Brassy%2C%20Asian%20Gong%20Ring_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "18c6283fa374b11b02247103597d412bf6496b1a4aa870df08b5d4fbf11217a1",
+   "kategorie": {
+    "gwiazda": {
+     "podejscia": [
+      [
+       0.01,
+       0.67
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4105_MUSCInst_CU_Tuning_Fork.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Musical",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Musical/MUSICAL/INSTRUMENT/MUSCInst-CU_Tuning%20Fork_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "ba6170f7a6dd1974abb2610be35699ee4f34a7d570669c8091c75ef610f19cf9",
+   "kategorie": {
+    "gwiazda": {
+     "podejscia": [
+      [
+       0,
+       2.72
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3555_CERMImpt_CU_Ceramic_Clink.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Ceramics",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Ceramics/CERAMICS/IMPACT/CERMImpt-Blue%20Snowball%20Microphone%2C%20CU_Ceramic%2C%20Clink_The%20Designer%27s%20Choice_GNRL2.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "6fc9a8a5e0f8b04d42da563fa923f525e1850fc08ec5c42ec2cb92205f615225",
+   "kategorie": {
+    "gwiazda": {
+     "podejscia": [
+      [
+       0.01,
+       0.36
+      ]
+     ]
+    },
+    "talerz_brzek": {
+     "podejscia": [
+      [
+       0.01,
+       0.36
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2692_TOONBoing_CU_Large_String_Snaps_with_a_Twang.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cartoon/CARTOON/BOING/TOONBoing-Blue%20Snowball%20Microphone%2C%20CU_Large%20String%20Snaps%20with%20a%20Twang_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "953f45059ebc6c2445cde5ea78edd1ac30e104a12490d0c30905bb2e46c83c29",
+   "kategorie": {
+    "nitka_pek": {
+     "podejscia": [
+      [
+       1.61,
+       2.15
+      ],
+      [
+       3.06,
+       3.72
+      ],
+      [
+       4.52,
+       5.25
+      ],
+      [
+       14.37,
+       14.96
+      ],
+      [
+       15.62,
+       16.5
+      ],
+      [
+       18.41,
+       19.06
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "101_R25_13_Pluck_Rubber_Band.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_3/R25-13-Pluck%20Rubber%20Band.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "2ad227274ea22e495c9a7e90d5658b05030afd8842403036a1fc554765f378a3",
+   "kategorie": {
+    "nitka_brzdek": {
+     "podejscia": [
+      [
+       6.6,
+       6.95
+      ],
+      [
+       17.11,
+       17.54
+      ],
+      [
+       24.36,
+       24.97
+      ],
+      [
+       27.59,
+       28.14
+      ],
+      [
+       30.16,
+       31.59
+      ],
+      [
+       33.34,
+       34.45
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "788_R19_10_Sheet_of_Paper_Movement_and_Crumple.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R19-10-Sheet%20of%20Paper%20Movement%20and%20Crumple.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "9576825aa9327887d025d15da75b9842c9c8add82ca1785e860e9dfb344c0274",
+   "kategorie": {
+    "papier": {
+     "podejscia": [
+      [
+       3.21,
+       5.01
+      ],
+      [
+       6.1,
+       6.67
+      ],
+      [
+       10.04,
+       10.74
+      ],
+      [
+       12.31,
+       14.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "768_R17_42_Paper_Rattling.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R17-42-Paper%20Rattling.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "a40d59c545847c63fe08430fbcf9a7b3fc5b839d6c5f4423cdd9aad12b471183",
+   "kategorie": {
+    "papier": {
+     "podejscia": [
+      [
+       2.19,
+       3.8
+      ],
+      [
+       4.21,
+       7.7
+      ],
+      [
+       9.58,
+       17.3
+      ],
+      [
+       22.02,
+       22.3
+      ],
+      [
+       22.5,
+       28.6
+      ],
+      [
+       30.0,
+       30.26
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "770_R17_48_Paper_Crumpling.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R17-48-Paper%20Crumpling.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "6715b6d18c62c86fae3dbad2c0b71956d3c868cf004d081ff81c72909bdac279",
+   "kategorie": {
+    "papier_zgniot": {
+     "podejscia": [
+      [
+       2.13,
+       6.24
+      ],
+      [
+       6.39,
+       10.11
+      ],
+      [
+       10.21,
+       11.67
+      ],
+      [
+       17.2,
+       19.11
+      ],
+      [
+       21.07,
+       25.18
+      ],
+      [
+       27.95,
+       37.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "786_R18_58_Crumple_Heavy_Paper.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-58-Crumple%20Heavy%20Paper.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "4c9998def954ec3e35f03220108c27ae591074ced9a94fc0992abdb29c386ef6",
+   "kategorie": {
+    "papier_zgniot": {
+     "podejscia": [
+      [
+       0,
+       0.17
+      ],
+      [
+       0.35,
+       10.62
+      ],
+      [
+       10.97,
+       12.31
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3862_PAPRRip_CU_Paper_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/RIP/PAPRRip-Blue%20Snowball%20Microphone%2C%20CU_Paper%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "5701f1b4980fc445da42785dbe4ab8cb794e42515726abea39f3a87fa8ad8038",
+   "kategorie": {
+    "papier_rozdarcie": {
+     "podejscia": [
+      [
+       0.07,
+       0.72
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3863_PAPRRip_Paper_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/RIP/PAPRRip-Blue%20Snowball%20Microphone_Paper%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "0aa8135673225ba6426736688e509457cd787df2d4fe0a002d28079940edc1b5",
+   "kategorie": {
+    "papier_rozdarcie": {
+     "podejscia": [
+      [
+       0.01,
+       0.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3864_PAPRRip_Paper_Slow.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/RIP/PAPRRip-Blue%20Snowball%20Microphone_Paper%2C%20Slow_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "71715c9a908c33a0e9984ddc6a21b9d4c895e86e3f706b2609ccd8cf2e6d26f1",
+   "kategorie": {
+    "papier_rozdarcie": {
+     "podejscia": [
+      [
+       0.01,
+       0.83
+      ],
+      [
+       0.94,
+       1.11
+      ],
+      [
+       1.39,
+       1.66
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1249_R15_04_Newspaper_Being_Opened.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R15-04-Newspaper%20Being%20Opened.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "633fc56066f4866a13bda429c18a79f26a772176e04d6e9d7eeb582ee9496bf0",
+   "kategorie": {
+    "gazeta": {
+     "podejscia": [
+      [
+       0.17,
+       1.88
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3855_PAPRHndl_MCU_Newspaper_Page_Flip.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/HANDLE/PAPRHndl-Samsung%20Galaxy%20Smartphone%2C%20MCU_Newspaper%2C%20Page%20Flip_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "4b6d21cd47af66ede4516834477f02111362e16cf1da8c1ce22ceb3af1b7d8f8",
+   "kategorie": {
+    "gazeta": {
+     "podejscia": [
+      [
+       0.01,
+       1.61
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3689_OBJBook_Book_Page_Turn_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/BOOK/OBJBook-Blue%20Snowball%20Microphone_Book%2C%20Page%2C%20Turn%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "686cdbc3032e3f3516db9f8d494d104ff48cd839f344bbecf5b406aaf936f78f",
+   "kategorie": {
+    "kartka": {
+     "podejscia": [
+      [
+       0.1,
+       0.98
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3690_OBJBook_Book_Page_Turn_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/BOOK/OBJBook-Blue%20Snowball%20Microphone_Book%2C%20Page%2C%20Turn%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "6922aac772efa664e892a00ca1991bc448ebd5bce8088a10bc5113239fe86b34",
+   "kategorie": {
+    "kartka": {
+     "podejscia": [
+      [
+       0.26,
+       1.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3691_OBJBook_Book_Page_Turn_03.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/BOOK/OBJBook-Blue%20Snowball%20Microphone_Book%2C%20Page%2C%20Turn%2003_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "76f2f5b811cfd20f40994578f48398d5603c7fbc37f54d519700c65adb24f21d",
+   "kategorie": {
+    "kartka": {
+     "podejscia": [
+      [
+       0.27,
+       1.18
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "771_R17_54_Turning_Magazine_Pages.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R17-54-Turning%20Magazine%20Pages.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "295fec8c5e932236fb9e9d00d13cf059de93c36b7bb732ce58d5b264df6ad75a",
+   "kategorie": {
+    "kartka": {
+     "podejscia": [
+      [
+       0.81,
+       2.33
+      ],
+      [
+       2.54,
+       2.94
+      ],
+      [
+       3.29,
+       3.54
+      ],
+      [
+       3.92,
+       6.05
+      ],
+      [
+       6.35,
+       8.21
+      ],
+      [
+       9.26,
+       9.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3011_GAMEBoard_MCU_Chess_Piece_Place_Onto_Board_Single.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Games",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Games/GAMES/BOARD/GAMEBoard-Samsung%20Galaxy%20Smartphone%2C%20MCU_Chess%2C%20Piece%2C%20Place%20Onto%20Board%2C%20Single_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "edd2b8f76b3432f5b40085a43a5feb6b95349ae11565696a02ff2772913df140",
+   "kategorie": {
+    "tabliczka": {
+     "podejscia": [
+      [
+       0,
+       0.68
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3010_GAMEBoard_MCU_Chess_Piece_Hits_On_Each_Board.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Games",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Games/GAMES/BOARD/GAMEBoard-Samsung%20Galaxy%20Smartphone%2C%20MCU_Chess%2C%20Piece%2C%20Hits%2C%20On%20Each%20Board_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "b46c739b6de5a13ce623b0d49216811f2b8ac883172624b7f957882e863155b7",
+   "kategorie": {
+    "tabliczka": {
+     "podejscia": [
+      [
+       0,
+       2.62
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3009_GAMEBoard_CU_Chess_Put_Down.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Games",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Games/GAMES/BOARD/GAMEBoard-Samsung%20Galaxy%20Smartphone%2C%20CU_Chess%2C%20Put%20Down_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "84df9b765bc50122cb63a79c13ad1bc92aebe085ed3cd38aef18550f2abb0d03",
+   "kategorie": {
+    "tabliczka": {
+     "podejscia": [
+      [
+       0.03,
+       0.64
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3695_OBJBook_Comic_Book_Drop_to_Floor.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/BOOK/OBJBook-Blue%20Snowball%20Microphone_Comic%20Book%2C%20Drop%20to%20Floor_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8514eabc4c453ef6ed3b9a0428e7521f7a07e69116746b59b5801d44bbb5b513",
+   "kategorie": {
+    "tabliczka": {
+     "podejscia": [
+      [
+       0.01,
+       0.34
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "245_R28_56_Sand_Bags_Dropped_onto_Wood_Floor.wav",
+   "strona": "https://archive.org/details/Red_Library_Impacts",
+   "url": "https://archive.org/download/Red_Library_Impacts/R28-56-Sand%20Bags%20Dropped%20onto%20Wood%20Floor.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "db1a4fe19d9cad741c530ec6846a422151cda02c676dfdaadf4a6a1b7c42193f",
+   "kategorie": {
+    "ksiazka": {
+     "podejscia": [
+      [
+       6.42,
+       7.51
+      ],
+      [
+       7.73,
+       12.01
+      ],
+      [
+       12.18,
+       12.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1004_R16_35_Metal_Thump.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-35-Metal%20Thump.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "dc14a6e0acd4e9167653721fd07a451cb6228fa11d321a959df570809de583f5",
+   "kategorie": {
+    "stempel": {
+     "podejscia": [
+      [
+       4.04,
+       4.52
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3803_OBJOffc_CU_Stapler_On_Paper_No_Staple.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/OFFICE/OBJOffc-Blue%20Snowball%20Microphone%2C%20CU_Stapler%2C%20On%20Paper%2C%20No%20Staple_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "297e5990acce0c8c92aea04e56572810a5859e6f1d8fb483d77c4588efad2ac6",
+   "kategorie": {
+    "stempel": {
+     "podejscia": [
+      [
+       0,
+       1.04
+      ],
+      [
+       5.93,
+       7.15
+      ],
+      [
+       11.49,
+       12.62
+      ],
+      [
+       14.65,
+       15.63
+      ],
+      [
+       18.25,
+       19.47
+      ],
+      [
+       21.36,
+       22.57
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "412_R08_14_Dinner_Party_or_Restaurant.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Indoor_1",
+   "url": "https://archive.org/download/Red_Library_Crowds_Indoor_1/R08-14-Dinner%20Party%20or%20Restaurant.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "c9a90349d47f1c9caa65f303b7040995e3f016090804ef744b5ddd898ab6ba14",
+   "kategorie": {
+    "gwar_sali": {
+     "tlo": [
+      3.0,
+      54.79
+     ],
+     "podejscia": [
+      [
+       0.06,
+       8.51
+      ],
+      [
+       8.63,
+       12.22
+      ],
+      [
+       12.38,
+       14.99
+      ],
+      [
+       17.0,
+       18.73
+      ],
+      [
+       19.05,
+       20.43
+      ],
+      [
+       31.95,
+       33.24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1238_R05_29_Dishes_and_Wood_Creaking.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R05-29-Dishes%20and%20Wood%20Creaking.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "e0f78663399856ab21e66fcb802266d4f4638f4be4e7690502cb97973f54684b",
+   "kategorie": {
+    "sztucce": {
+     "podejscia": [
+      [
+       2.88,
+       3.87
+      ],
+      [
+       4.21,
+       5.08
+      ],
+      [
+       5.88,
+       6.26
+      ],
+      [
+       9.42,
+       9.58
+      ],
+      [
+       11.87,
+       12.14
+      ],
+      [
+       13.33,
+       13.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1261_R17_08_Bottles_and_Dishes.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R17-08-Bottles%20and%20Dishes.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f27f288dfcb4a1951b9e940a0d1c4d730ba5fe51c4106a86a3a6904a7c02d532",
+   "kategorie": {
+    "sztucce": {
+     "podejscia": [
+      [
+       10.5,
+       10.86
+      ],
+      [
+       11.77,
+       15.59
+      ],
+      [
+       21.48,
+       23.66
+      ],
+      [
+       23.95,
+       24.65
+      ],
+      [
+       25.57,
+       26.1
+      ],
+      [
+       27.46,
+       27.98
+      ]
+     ]
+    },
+    "szklo": {
+     "podejscia": [
+      [
+       2.0,
+       3.94
+      ],
+      [
+       10.5,
+       10.86
+      ],
+      [
+       11.77,
+       15.59
+      ],
+      [
+       21.48,
+       23.66
+      ],
+      [
+       23.95,
+       24.65
+      ],
+      [
+       25.57,
+       26.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3553_CERMHndl_CU_Plate_Ceramic_Pull_Out_of_Stack_X4.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Ceramics",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Ceramics/CERAMICS/HANDLE/CERMHndl-Samsung%20Galaxy%20Smartphone%2C%20CU_Plate%2C%20Ceramic%2C%20Pull%20Out%20of%20Stack%2C%20X4_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "bc2be2bf6bc3733798b8e0ee0c1fcd0c054e4693bc270c6dbf44372e64b57b44",
+   "kategorie": {
+    "talerz": {
+     "podejscia": [
+      [
+       0.01,
+       1.32
+      ],
+      [
+       2.96,
+       3.97
+      ],
+      [
+       5.04,
+       6.01
+      ],
+      [
+       7.08,
+       8.33
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3554_CERMHndl_CU_Stack_of_Plates_Pick_Up_Put_Down.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Ceramics",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Ceramics/CERAMICS/HANDLE/CERMHndl-Samsung%20Galaxy%20Smartphone%2C%20CU_Stack%20of%20Plates%2C%20Pick%20Up%2C%20Put%20Down_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "9f733de21661cc663fa463470e1830378ef72fb38d7c7e63afe36f0d9673d52c",
+   "kategorie": {
+    "talerz": {
+     "podejscia": [
+      [
+       0.07,
+       0.69
+      ],
+      [
+       6.48,
+       6.92
+      ],
+      [
+       12.26,
+       14.88
+      ],
+      [
+       15.88,
+       18.12
+      ],
+      [
+       19.88,
+       21.19
+      ],
+      [
+       23.41,
+       24.39
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3557_CERMMisc_CU_Ceramic_Plate_Spinning_Long.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Ceramics",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Ceramics/CERAMICS/MISC/CERMMisc-Blue%20Snowball%20Microphone%2C%20CU_Ceramic%20Plate%2C%20Spinning%2C%20Long_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "a91b66d276dee92385664993fe62b0c13d901b8243f4ab2f8a82a2bb8319b67f",
+   "kategorie": {
+    "talerz": {
+     "podejscia": [
+      [
+       0.07,
+       0.29
+      ],
+      [
+       0.67,
+       0.96
+      ],
+      [
+       2.12,
+       5.52
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "168_R27_28_Big_Cold_Winter_Wind.wav",
+   "strona": "https://archive.org/details/Red_Library_Nature_Wind",
+   "url": "https://archive.org/download/Red_Library_Nature_Wind/R27-28-Big%20Cold%20Winter%20Wind.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "6442853da1b4c3185029144ca58e02489bd61db81999aece0a67d3b845822435",
+   "kategorie": {
+    "wiatr_zima": {
+     "tlo": [
+      3.0,
+      67.65
+     ],
+     "podejscia": [
+      [
+       0,
+       68.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "161_R22_11_Blustery_Wind_Loop.wav",
+   "strona": "https://archive.org/details/Red_Library_Nature_Wind",
+   "url": "https://archive.org/download/Red_Library_Nature_Wind/R22-11-Blustery%20Wind%20Loop.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f11f16bbe8bf1d66603a9b4fda5ee5073fc79c8a3b3c0fe9943ab2976b39c793",
+   "kategorie": {
+    "wiatr_zima": {
+     "tlo": [
+      3.0,
+      47.61
+     ],
+     "podejscia": [
+      [
+       0,
+       0.44
+      ],
+      [
+       9.31,
+       48.61
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3222_AMBRurl_Birds_Faint_Room_Tone_Buzzing_Light_Breeze_Through_T.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Ambiences",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Ambiences/AMBIENCES/RURAL/AMBRurl_Birds%2C%20Faint%20Room%20Tone%20Buzzing%2C%20Light%20Breeze%20Through%20Trees_The%20Designer%27s%20Choice_GNRL1.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8fbc333d18d32d8d57b50fd4fe8fd7fef7a5f2572c0cacf5265ad88aca0a990d",
+   "kategorie": {
+    "lato": {
+     "tlo": [
+      0.4,
+      70.09
+     ],
+     "podejscia": [
+      [
+       0,
+       71.09
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1072_R01_24_Birds_Chirping_Outside.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Birds",
+   "url": "https://archive.org/download/Red_Library_Animals_Birds/R01-24-Birds%20Chirping%20Outside.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5dfaccd580132003e7817dd25e821297ac7441bac1d1e2576819abead5bfe18d",
+   "kategorie": {
+    "lato": {
+     "tlo": [
+      3.0,
+      20.85
+     ],
+     "podejscia": [
+      [
+       4.62,
+       7.41
+      ],
+      [
+       8.97,
+       9.3
+      ],
+      [
+       9.63,
+       11.83
+      ],
+      [
+       12.06,
+       12.42
+      ],
+      [
+       17.68,
+       18.06
+      ],
+      [
+       18.25,
+       21.16
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2936_HMNBlow_MCU_X3.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/BLOW/HMNBlow-Blue%20Snowball%20Microphone%2C%20MCU_X3_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "85a75ccc49cfe56b15374dc1b10e0911a398f11bd204e7f50d8d17015c8e7da3",
+   "kategorie": {
+    "wydech": {
+     "podejscia": [
+      [
+       0.01,
+       0.62
+      ],
+      [
+       1.57,
+       2.57
+      ],
+      [
+       3.69,
+       4.53
+      ]
+     ]
+    },
+    "dmuchniecie": {
+     "podejscia": [
+      [
+       0.01,
+       0.62
+      ],
+      [
+       1.57,
+       2.57
+      ],
+      [
+       3.69,
+       4.53
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1044_R15_42_Man_Sighing.wav",
+   "strona": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "url": "https://archive.org/download/Red_Library_Voices_Men_1/R15-42-Man%20Sighing.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "de380de3c408af85629ba5e6000a1a0a3139e77bf7ffa62b1a7a8db3e99ad65f",
+   "kategorie": {
+    "wydech": {
+     "podejscia": [
+      [
+       5.79,
+       15.36
+      ],
+      [
+       19.96,
+       22.53
+      ],
+      [
+       22.98,
+       24.32
+      ],
+      [
+       25.18,
+       29.38
+      ],
+      [
+       29.73,
+       31.02
+      ],
+      [
+       81.23,
+       82.57
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "244_R28_55_Thumps_on_Large_Hollow_Wooden_Surface.wav",
+   "strona": "https://archive.org/details/Red_Library_Impacts",
+   "url": "https://archive.org/download/Red_Library_Impacts/R28-55-Thumps%20on%20Large%20Hollow%20Wooden%20Surface.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5e2e34c1e69af985cd3e4518b714a1ac37cb88208a76103dbd996161f00228f1",
+   "kategorie": {
+    "uderzenie": {
+     "podejscia": [
+      [
+       0.46,
+       1.08
+      ],
+      [
+       2.56,
+       4.2
+      ],
+      [
+       8.9,
+       10.8
+      ],
+      [
+       12.09,
+       12.81
+      ],
+      [
+       14.46,
+       15.36
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "317_R09_17_Sliding_Door_Slam.wav",
+   "strona": "https://archive.org/details/Red_Library_Doors",
+   "url": "https://archive.org/download/Red_Library_Doors/R09-17-Sliding%20Door%20Slam.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b5db63d16c2ceb40e048e53234de3f91613b90b2ec8439fc3693ed338301e7b5",
+   "kategorie": {
+    "zaluzja": {
+     "podejscia": [
+      [
+       1.15,
+       3.92
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "310_R09_03_Slide_and_Door_Slam.wav",
+   "strona": "https://archive.org/details/Red_Library_Doors",
+   "url": "https://archive.org/download/Red_Library_Doors/R09-03-Slide%20and%20Door%20Slam.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "46e3dab481adfd35e3b7d27faf857bf127e8c121681d168eec73272a8368972b",
+   "kategorie": {
+    "zaluzja": {
+     "podejscia": [
+      [
+       0.45,
+       3.28
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "342_R18_37_Sliding_Metal_Door_Closes.wav",
+   "strona": "https://archive.org/details/Red_Library_Doors",
+   "url": "https://archive.org/download/Red_Library_Doors/R18-37-Sliding%20Metal%20Door%20Closes.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b7b78c4b37e868cde69391ddca601b24387009791efeb0a1f94f683c6c7c3241",
+   "kategorie": {
+    "zaluzja": {
+     "podejscia": [
+      [
+       0.09,
+       4.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1254_R16_12_Wooden_Spoon_and_Bowl.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R16-12-Wooden%20Spoon%20and%20Bowl.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ff906cd99516cd70560eb7ba41c4dc23be08fc0197bc3e3a811bb061d3418b57",
+   "kategorie": {
+    "chochla": {
+     "podejscia": [
+      [
+       2.02,
+       2.63
+      ],
+      [
+       3.73,
+       4.42
+      ],
+      [
+       4.54,
+       5.13
+      ],
+      [
+       6.02,
+       6.7
+      ],
+      [
+       8.88,
+       10.77
+      ],
+      [
+       11.18,
+       11.63
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "335_R09_44_Unlocking_a_Door.wav",
+   "strona": "https://archive.org/details/Red_Library_Doors",
+   "url": "https://archive.org/download/Red_Library_Doors/R09-44-Unlocking%20a%20Door.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "9aec3972c339f599b48a46b6fb18493bce5f256dc191ea2d5ec01d9d78765452",
+   "kategorie": {
+    "klucz": {
+     "podejscia": [
+      [
+       2.23,
+       3.05
+      ],
+      [
+       8.05,
+       9.66
+      ],
+      [
+       12.66,
+       13.49
+      ],
+      [
+       13.71,
+       15.01
+      ],
+      [
+       15.93,
+       16.21
+      ],
+      [
+       18.48,
+       20.08
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "336_R09_45_Chain_Lock_on_Door.wav",
+   "strona": "https://archive.org/details/Red_Library_Doors",
+   "url": "https://archive.org/download/Red_Library_Doors/R09-45-Chain%20Lock%20on%20Door.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ab1f34ef3077ecf681c02f61f7a8ed268a0a574cb9ca3131d8df30dd176ba80d",
+   "kategorie": {
+    "lancuch": {
+     "podejscia": [
+      [
+       16.29,
+       17.05
+      ],
+      [
+       21.91,
+       27.19
+      ],
+      [
+       32.73,
+       34.15
+      ],
+      [
+       34.3,
+       37.24
+      ],
+      [
+       37.63,
+       40.17
+      ],
+      [
+       41.91,
+       46.74
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1835_DOORHdwr_Short_door_latch.wav",
+   "strona": "https://archive.org/details/SSE_Library_DOORS",
+   "url": "https://archive.org/download/SSE_Library_DOORS/HARDWARE/DOORHdwr_Short%20door%20latch_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "7aaa87fa5ea93d19bae411a38060cdc6c349485de9fe97497bf4e8d0a82a3f6b",
+   "kategorie": {
+    "klamka": {
+     "podejscia": [
+      [
+       0,
+       0.68
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "514_R17_23_Clicks_Clanks.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_4",
+   "url": "https://archive.org/download/Red_Library_Footsteps_4/R17-23-Clicks%20Clanks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "410682d33fd9723893b1c1180a880ed19ac3715a26550ffe466dc94f369e73dc",
+   "kategorie": {
+    "klamka": {
+     "podejscia": [
+      [
+       0,
+       1.48
+      ],
+      [
+       1.6,
+       3.52
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "484_R09_15_Creaky_Door.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R09-15-Creaky%20Door.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "6b1d7f5f40a793641a6e3c1027c57829bbb7081c59486939a04cb0628d028cc7",
+   "kategorie": {
+    "drzwi_skrzyp": {
+     "podejscia": [
+      [
+       2.85,
+       4.51
+      ],
+      [
+       8.33,
+       11.48
+      ],
+      [
+       19.12,
+       23.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "485_R09_16_Long_Door_Squeak.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R09-16-Long%20Door%20Squeak.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5405b7f6df54e67f979b283b751b6014d27c47d0cf3b591333a720c088864c4d",
+   "kategorie": {
+    "drzwi_skrzyp": {
+     "podejscia": [
+      [
+       0.26,
+       5.17
+      ],
+      [
+       6.37,
+       10.12
+      ],
+      [
+       10.68,
+       14.04
+      ],
+      [
+       15.34,
+       16.93
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1408_R25_19_Foley_Cow_Bell.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R25-19-Foley%20Cow%20Bell.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5ce162ed260a04157ce8c597265c6c45ee0ef329a10b9821d348273680cc8b37",
+   "kategorie": {
+    "dzwonek_krowy": {
+     "podejscia": [
+      [
+       11.51,
+       12.27
+      ],
+      [
+       12.48,
+       14.13
+      ],
+      [
+       16.22,
+       17.26
+      ],
+      [
+       21.48,
+       24.09
+      ],
+      [
+       26.61,
+       27.22
+      ],
+      [
+       27.56,
+       28.35
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2646_TOONAnml_CU_Cow_Moo_Snort_at_End.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cartoon/CARTOON/ANIMAL/TOONAnml-Blue%20Snowball%20Microphone%2C%20CU_Cow%2C%20Moo%2C%20Snort%20at%20End_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "85f2e53682c33a690d79b8caabf3a437ceaf24e05679a4169a57674058d896fe",
+   "kategorie": {
+    "krowa": {
+     "podejscia": [
+      [
+       0.16,
+       2.14
+      ],
+      [
+       2.67,
+       3.16
+      ],
+      [
+       4.62,
+       6.47
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "999_R16_29_Squeaky_Wheel.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-29-Squeaky%20Wheel.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "276b296402414c29c0cfd57ef8ce188375ebac8a3d79e28fc203c18ae39c9dd0",
+   "kategorie": {
+    "kolo_skrzyp": {
+     "tlo": [
+      3.0,
+      21.37
+     ],
+     "podejscia": [
+      [
+       3.07,
+       3.49
+      ],
+      [
+       5.06,
+       6.18
+      ],
+      [
+       7.12,
+       7.76
+      ],
+      [
+       8.14,
+       8.92
+      ],
+      [
+       9.79,
+       12.31
+      ],
+      [
+       15.04,
+       15.96
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1173_R18_44_Wheels_Squeak_on_Chair_or_Cart.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R18-44-Wheels%20Squeak%20on%20Chair%20or%20Cart.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "20c727e7fda9ae7ac0fefa2d70f662c5a2973fcfff4965f83b4f1ca89bddc6aa",
+   "kategorie": {
+    "kolo_skrzyp": {
+     "tlo": [
+      3.0,
+      57.6
+     ],
+     "podejscia": [
+      [
+       0.1,
+       10.82
+      ],
+      [
+       13.66,
+       24.81
+      ],
+      [
+       28.04,
+       38.51
+      ],
+      [
+       41.76,
+       54.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "370_R04_55_Creaky_Wagon.wav",
+   "strona": "https://archive.org/details/Red_Library_Wagons",
+   "url": "https://archive.org/download/Red_Library_Wagons/R04-55-Creaky%20Wagon.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "1ab5d50ee83f5b1c3a0fa842c98cab8aacade5368ba12363957d5d471a6c31e3",
+   "kategorie": {
+    "woz": {
+     "tlo": [
+      3.0,
+      52.39
+     ],
+     "podejscia": [
+      [
+       0,
+       53.39
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1356_R01_49_Crisp_Crickets.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Misc",
+   "url": "https://archive.org/download/Red_Library_Animals_Misc/R01-49-Crisp%20Crickets.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "085c364db91aa62407b18bd99fc1a2d6d0876eb53e108308ee80cacebbb023bd",
+   "kategorie": {
+    "swierszcze": {
+     "tlo": [
+      3.0,
+      14.0
+     ],
+     "podejscia": [
+      [
+       1.94,
+       3.18
+      ],
+      [
+       4.18,
+       4.96
+      ],
+      [
+       5.07,
+       7.06
+      ],
+      [
+       8.02,
+       11.75
+      ],
+      [
+       11.88,
+       14.0
+      ],
+      [
+       14.12,
+       14.91
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1366_R28_15_Chirping_Crickets.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Misc",
+   "url": "https://archive.org/download/Red_Library_Animals_Misc/R28-15-Chirping%20Crickets.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "e7d10ee6f825cf05c3e721ce9adacc151a0c1d30d97a0f474a97aedaf8eb17d9",
+   "kategorie": {
+    "swierszcze": {
+     "tlo": [
+      3.0,
+      20.94
+     ],
+     "podejscia": [
+      [
+       0.16,
+       21.77
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1347_R01_26_Crickets_Chirping_at_Night.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Misc",
+   "url": "https://archive.org/download/Red_Library_Animals_Misc/R01-26-Crickets%20Chirping%20at%20Night.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "82b421038283dd211c6b014e2492940fafb09a5c68c9c97a2ae68fa69b5df5ae",
+   "kategorie": {
+    "swierszcze": {
+     "tlo": [
+      3.0,
+      24.33
+     ],
+     "podejscia": [
+      [
+       0.67,
+       23.19
+      ],
+      [
+       23.38,
+       24.12
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1736_VEHAntq_Model_T_Ford_Car_steady_idle.wav",
+   "strona": "https://archive.org/details/SSE_Library_VEHICLES",
+   "url": "https://archive.org/download/SSE_Library_VEHICLES/ANTIQUE/VEHAntq_Model%20T%20Ford%20Car%20steady%20idle_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "322d1f9878e623fd171f2e9a233ad88abf9be059ed251cc1d06fa78ba1ffda26",
+   "kategorie": {
+    "auto1900_idle": {
+     "tlo": [
+      3.0,
+      33.33
+     ],
+     "podejscia": [
+      [
+       0,
+       34.33
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1430_R03_12_Antique_Auto_Sputter_and_Backfire.wav",
+   "strona": "https://archive.org/details/Red_Library_Cars_1",
+   "url": "https://archive.org/download/Red_Library_Cars_1/R03-12-Antique%20Auto%20Sputter%20and%20Backfire.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ad549c6b2eaa51592767881f1a0de5188f56a4e525edf55a166fbf8c3dee13bd",
+   "kategorie": {
+    "auto1900_kaszel": {
+     "podejscia": [
+      [
+       1.19,
+       6.92
+      ],
+      [
+       7.5,
+       8.07
+      ],
+      [
+       9.2,
+       10.31
+      ],
+      [
+       14.54,
+       15.39
+      ],
+      [
+       15.54,
+       16.08
+      ],
+      [
+       16.61,
+       16.86
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1090_R05_05_Chickens_Clucking.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Birds",
+   "url": "https://archive.org/download/Red_Library_Animals_Birds/R05-05-Chickens%20Clucking.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "db7ba60f7eaf036f733d3c5667659a055af73f519da62fab0331c44248677f04",
+   "kategorie": {
+    "kury": {
+     "podejscia": [
+      [
+       0.3,
+       1.36
+      ],
+      [
+       2.38,
+       4.36
+      ],
+      [
+       4.47,
+       5.95
+      ],
+      [
+       6.47,
+       8.0
+      ],
+      [
+       8.38,
+       12.01
+      ],
+      [
+       12.14,
+       14.58
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1077_R01_55_Chicken_Vocals.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Birds",
+   "url": "https://archive.org/download/Red_Library_Animals_Birds/R01-55-Chicken%20Vocals.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "0665047d472ea920e01311aae530b0199d68a709f2d00458c78ae93d109abb60",
+   "kategorie": {
+    "kury": {
+     "podejscia": [
+      [
+       2.13,
+       2.96
+      ],
+      [
+       4.11,
+       12.49
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2106_MACHInd_Old_printing_press_no_motor_noise.wav",
+   "strona": "https://archive.org/details/SSE_Library_MACHINES",
+   "url": "https://archive.org/download/SSE_Library_MACHINES/INDUSTRIAL/MACHInd_Old%20printing%20press%3B%20no%20motor%20noise_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "d2710a40bb483b3761c488d5acd28faf1d18714b9362cfa5ef4772f9956b00c9",
+   "kategorie": {
+    "prasa": {
+     "tlo": [
+      3.0,
+      45.38
+     ],
+     "podejscia": [
+      [
+       1.52,
+       2.09
+      ],
+      [
+       2.79,
+       4.95
+      ],
+      [
+       5.12,
+       5.65
+      ],
+      [
+       8.56,
+       9.23
+      ],
+      [
+       9.32,
+       41.49
+      ],
+      [
+       41.62,
+       42.68
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2694_TOONBoing_CU_Spring.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cartoon/CARTOON/BOING/TOONBoing-CU_Spring_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "54476b6208cf0230525e3374e3ef665c75ce20e1c3e1adee0676dd3f3de7f676",
+   "kategorie": {
+    "sprezyna": {
+     "podejscia": [
+      [
+       0,
+       1.99
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2695_TOONBoing_CU_Sproing.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cartoon/CARTOON/BOING/TOONBoing-CU_Sproing_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "b43fd81dc75b70587b108bd35df8f1d54663d1f4e84c124c174be4c9c631c717",
+   "kategorie": {
+    "sprezyna": {
+     "podejscia": [
+      [
+       0,
+       1.38
+      ],
+      [
+       1.48,
+       2.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2080_TOONBoing_Large_spring_snaps_with_a_twang.wav",
+   "strona": "https://archive.org/details/SSE_Library_CARTOON",
+   "url": "https://archive.org/download/SSE_Library_CARTOON/BOING/TOONBoing_Large%20spring%20snaps%20with%20a%20twang_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "405c203fe46f903894f338164026cb2e7df6a9ff7c23d7007097eef236c15908",
+   "kategorie": {
+    "sprezyna": {
+     "podejscia": [
+      [
+       0.12,
+       0.3
+      ],
+      [
+       1.39,
+       2.07
+      ],
+      [
+       2.81,
+       3.64
+      ],
+      [
+       4.0,
+       4.99
+      ],
+      [
+       5.29,
+       6.3
+      ],
+      [
+       6.94,
+       7.67
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2705_TOONHorn_CU_Bicycle_Bulb_Honking.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cartoon",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cartoon/CARTOON/HORN/TOONHorn-Blue%20Snowball%20Microphone%2C%20CU_Bicycle%2C%20Bulb%2C%20Honking_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "09aad1111c91f202e0e14c9276090b7fb4d634037c28f87dbf77369e75b74b13",
+   "kategorie": {
+    "trabka_gumowa": {
+     "podejscia": [
+      [
+       0.01,
+       0.48
+      ],
+      [
+       2.54,
+       3.02
+      ],
+      [
+       11.62,
+       14.88
+      ],
+      [
+       15.63,
+       16.09
+      ],
+      [
+       16.82,
+       17.95
+      ],
+      [
+       18.54,
+       18.97
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "483_R04_51_Creaky_Wood.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R04-51-Creaky%20Wood.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "a85420f519c3a64f84800161d20c44e914fd57704bc70fe2525aaa0c2c932a82",
+   "kategorie": {
+    "skrzyp_drewna": {
+     "podejscia": [
+      [
+       0.12,
+       8.84
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "496_R29_31_Slow_Wood_Floor_Creaks.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R29-31-Slow%20Wood%20Floor%20Creaks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b668a2c0baeaa9adde219d51d71a3e315f98de8c1f7ad72c5c4a6031fd5ff7c4",
+   "kategorie": {
+    "skrzyp_drewna": {
+     "podejscia": [
+      [
+       0.06,
+       0.4
+      ],
+      [
+       1.44,
+       2.39
+      ],
+      [
+       3.52,
+       4.25
+      ],
+      [
+       5.42,
+       6.96
+      ],
+      [
+       7.29,
+       9.26
+      ],
+      [
+       10.9,
+       11.94
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "799_R22_34_Light_Wood_Creaks.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R22-34-Light%20Wood%20Creaks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "4eea859376719abd60ae811858b95bfbebfb5e4dd8368cd5d7958217097345ba",
+   "kategorie": {
+    "skrzyp_drewna": {
+     "podejscia": [
+      [
+       8.18,
+       9.44
+      ],
+      [
+       12.85,
+       13.3
+      ],
+      [
+       15.14,
+       15.63
+      ],
+      [
+       17.2,
+       17.63
+      ],
+      [
+       18.16,
+       19.25
+      ],
+      [
+       20.82,
+       21.71
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3057_WOODFric_CU_Floorboard_Creak.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Wood",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Wood/WOOD/FRICTION/WOODFric-Samsung%20Galaxy%20Smartphone%2C%20CU_Floorboard%2C%20Creak_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "0c6484e7228ca7def6ad841e745b3984202fa82aedd0a32973e2342afffa6263",
+   "kategorie": {
+    "skrzyp_drewna": {
+     "podejscia": [
+      [
+       0,
+       0.84
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3188_RUBRFric_MCU_Rubber_Squeaking.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Rubber",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Rubber/RUBBER/FRICTION/RUBRFric-MCU_Rubber%20Squeaking_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "db6e7e9692b3dbf14ec2f16943c5d62b2e3ef97057d2d81fe6a1842daaac4b34",
+   "kategorie": {
+    "guma": {
+     "tlo": [
+      0.4,
+      57.02
+     ],
+     "podejscia": [
+      [
+       0.01,
+       0.41
+      ],
+      [
+       0.64,
+       1.74
+      ],
+      [
+       4.33,
+       7.25
+      ],
+      [
+       7.47,
+       10.33
+      ],
+      [
+       14.63,
+       22.19
+      ],
+      [
+       27.62,
+       28.55
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "515_R17_25_Dragging_and_Sliding.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_4",
+   "url": "https://archive.org/download/Red_Library_Footsteps_4/R17-25-Dragging%20and%20Sliding.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b1415813218c1766cce9585f8f102eacb25aade879c1c5b54090a44e11e06dd8",
+   "kategorie": {
+    "ciagniecie": {
+     "tlo": [
+      3.0,
+      38.99
+     ],
+     "podejscia": [
+      [
+       3.86,
+       7.45
+      ],
+      [
+       11.14,
+       12.48
+      ],
+      [
+       14.76,
+       16.33
+      ],
+      [
+       18.25,
+       21.59
+      ],
+      [
+       21.72,
+       32.22
+      ],
+      [
+       32.38,
+       37.46
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "778_R18_33_Drag_Wood_Box_on_Wood_Floor.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-33-Drag%20Wood%20Box%20on%20Wood%20Floor.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "c18c261580a861943128a75ad4af1bace4359410e421beb30b4756d7231b4e5f",
+   "kategorie": {
+    "ciagniecie": {
+     "tlo": [
+      3.0,
+      22.94
+     ],
+     "podejscia": [
+      [
+       0.98,
+       10.85
+      ],
+      [
+       12.82,
+       22.46
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3354_BELLHand_CU_Desk_Bell_Ring.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Bells",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Bells/BELLS/HANDBELL/BELLHand-Samsung%20Galaxy%20Smartphone%2C%20CU_Desk%20Bell%2C%20Ring_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8e32b3079708c7773d3f920bc2ffce4795dd647f76454d477ed1dcabcab0cbc3",
+   "kategorie": {
+    "ding": {
+     "podejscia": [
+      [
+       0,
+       1.21
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3352_BELLHand_CU_Desk_Bell_Double_Rings.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Bells",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Bells/BELLS/HANDBELL/BELLHand-Samsung%20Galaxy%20Smartphone%2C%20CU_Desk%20Bell%2C%20Double%20Rings_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "180d512666f0c1d6989acb2fad9473b763dd6416fcfe49dcf7a626d072f446d5",
+   "kategorie": {
+    "ding": {
+     "podejscia": [
+      [
+       0,
+       0.87
+      ],
+      [
+       1.67,
+       2.85
+      ],
+      [
+       3.61,
+       4.93
+      ],
+      [
+       5.61,
+       6.5
+      ],
+      [
+       6.92,
+       7.7
+      ],
+      [
+       8.07,
+       9.04
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4413_DOORAppl_MCU_Retro_50_s_Refrigerator_Open_Close.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Doors",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Doors/DOORS/APPLIANCE/DOORAppl-Samsung%20Galaxy%20Smartphone%2C%20MCU_Retro%2050%27s%20Refrigerator%2C%20Open%2C%20Close_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "830da4f74ed31b60f04c813dd645399b7fdf3acdb030ecea78e5022a5b607194",
+   "kategorie": {
+    "lodowka": {
+     "podejscia": [
+      [
+       1.92,
+       3.01
+      ],
+      [
+       6.41,
+       7.4
+      ],
+      [
+       10.7,
+       11.92
+      ],
+      [
+       19.84,
+       21.2
+      ],
+      [
+       24.32,
+       25.4
+      ],
+      [
+       29.21,
+       30.81
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1511_R10_24_Footsteps_on_Wooden_Floor.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_1",
+   "url": "https://archive.org/download/Red_Library_Footsteps_1/R10-24-Footsteps%20on%20Wooden%20Floor.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "1673277eaf5768843a1d740660ba599fe18d47f8e5677326ecccaa81a6ef8a23",
+   "kategorie": {
+    "kroki_drewno": {
+     "podejscia": [
+      [
+       0.56,
+       1.54
+      ],
+      [
+       1.84,
+       2.3
+      ],
+      [
+       2.59,
+       2.91
+      ],
+      [
+       3.19,
+       3.66
+      ],
+      [
+       3.98,
+       4.47
+      ],
+      [
+       5.36,
+       6.02
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1508_R10_21_Walking_with_Boots_on_Wooden_Floor.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_1",
+   "url": "https://archive.org/download/Red_Library_Footsteps_1/R10-21-Walking%20with%20Boots%20on%20Wooden%20Floor.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "cb960f672da91b1976d6ebb0a493b4c5545493b8912d7441f35bfcf0cc119f7d",
+   "kategorie": {
+    "kroki_drewno": {
+     "podejscia": [
+      [
+       0.27,
+       0.47
+      ],
+      [
+       0.59,
+       7.73
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "517_R19_07_Footsteps_on_wood_with_Leather.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_4",
+   "url": "https://archive.org/download/Red_Library_Footsteps_4/R19-07-Footsteps%20on%20wood%20with%20Leather.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "4d35548e0d7961b0b0a387c9407082199ae690046399f15aed13e3e1e6dec5f9",
+   "kategorie": {
+    "kroki_drewno": {
+     "podejscia": [
+      [
+       1.27,
+       1.58
+      ],
+      [
+       6.38,
+       6.6
+      ],
+      [
+       7.39,
+       7.68
+      ],
+      [
+       13.38,
+       13.65
+      ],
+      [
+       14.57,
+       14.93
+      ],
+      [
+       37.41,
+       37.92
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4334_TOOLHand_Hammer_Hammering_A_Nail_Pounding.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Tools",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Tools/TOOLS/HAND/TOOLHand-Samsung%20Galaxy%20Smartphone_Hammer%2C%20Hammering%20A%20Nail%2C%20Pounding_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "cbb6b57484dcb7ff405bb15c19ce2fea12b50e21f00c695046059645d41bb082",
+   "kategorie": {
+    "mlotek": {
+     "podejscia": [
+      [
+       1.06,
+       4.5
+      ],
+      [
+       7.93,
+       13.44
+      ],
+      [
+       14.99,
+       18.23
+      ],
+      [
+       18.59,
+       23.76
+      ],
+      [
+       25.04,
+       27.74
+      ],
+      [
+       28.52,
+       28.94
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1245_R12_47_Hit_or_Hammer_Wood.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R12-47-Hit%20or%20Hammer%20Wood.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "afa61812c4475dfbb3a37b2910ff0874c797d79c06eb8314a5bbf3e4eedad52e",
+   "kategorie": {
+    "mlotek": {
+     "podejscia": [
+      [
+       0.54,
+       0.81
+      ],
+      [
+       1.82,
+       2.07
+      ],
+      [
+       4.04,
+       4.33
+      ],
+      [
+       6.29,
+       6.6
+      ],
+      [
+       8.88,
+       9.19
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4295_METLImpt_CU_Metal_Wrench_Drop.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Metal",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Metal/METAL/IMPACT/METLImpt-Samsung%20Galaxy%20Smartphone%2C%20CU_Metal%20Wrench%2C%20Drop_The%20Designer%27s%20Choice_GNRL2.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8a8c586649ac63d71b03a5de5badb90544041590eef5b2c1843b354f92d2c81d",
+   "kategorie": {
+    "narzedzia": {
+     "podejscia": [
+      [
+       2.65,
+       3.28
+      ],
+      [
+       6.91,
+       7.81
+      ],
+      [
+       11.56,
+       12.32
+      ],
+      [
+       18.75,
+       19.35
+      ],
+      [
+       24.86,
+       25.41
+      ],
+      [
+       29.11,
+       29.78
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3841_OBJWrite_Pencil_Writing.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/WRITING/OBJWrite-Blue%20Snowball%20Microphone_Pencil%2C%20Writing_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "017c9d1030a1bd65997a3f7fafe57e062642555a0cfa0434d379e2b728c92510",
+   "kategorie": {
+    "olowek": {
+     "tlo": [
+      0.4,
+      61.74
+     ],
+     "podejscia": [
+      [
+       0,
+       62.74
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3831_OBJWrite_MCU_Quill_Pen_Writing.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/WRITING/OBJWrite-Blue%20Snowball%20Microphone%2C%20MCU_Quill%2C%20Pen%2C%20Writing_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "de75a5f3a033e99ad75eab84fbe609e5228bee672ec5e9dbfe151c96fafca4b8",
+   "kategorie": {
+    "olowek": {
+     "tlo": [
+      0.4,
+      38.87
+     ],
+     "podejscia": [
+      [
+       1.52,
+       3.16
+      ],
+      [
+       4.53,
+       4.72
+      ],
+      [
+       7.14,
+       8.1
+      ],
+      [
+       8.29,
+       9.97
+      ],
+      [
+       10.3,
+       10.74
+      ],
+      [
+       10.87,
+       13.51
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2374_AMBAmus_Carnival_Ambiance_mainly_voices_barkers.wav",
+   "strona": "https://archive.org/details/SSE_Library_AMBIENCE",
+   "url": "https://archive.org/download/SSE_Library_AMBIENCE/AMUSEMENT/AMBAmus_Carnival%20Ambiance%3B%20mainly%20voices%3B%20barkers_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "3988ec1b244903afefac74ec8ce2675b682411830340f3bbd33940b0bea89bf5",
+   "kategorie": {
+    "targ": {
+     "tlo": [
+      3.0,
+      43.35
+     ],
+     "podejscia": [
+      [
+       3.28,
+       3.71
+      ],
+      [
+       4.33,
+       5.44
+      ],
+      [
+       6.21,
+       7.15
+      ],
+      [
+       8.81,
+       9.3
+      ],
+      [
+       9.39,
+       9.76
+      ],
+      [
+       9.99,
+       10.27
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3699_OBJCoin_CU_Nickel_Drop_Spin_05.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Blue%20Snowball%20Microphone%2C%20CU_Nickel%2C%20Drop%2C%20Spin%2005_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "960807db1de2cd96231c347a045c9b8738c2edf09007b34a9c2bf7b6b22d426a",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       0.57
+      ],
+      [
+       0.69,
+       0.93
+      ],
+      [
+       1.32,
+       2.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3700_OBJCoin_CU_Nickel_Drop_Spin_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Nickel%2C%20Drop%2C%20Spin%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "c54ce4ce9cdaed90f4a2cfe0de81a4844b20c0343e3eee5e334ca9fc2eaf4e82",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       1.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3701_OBJCoin_CU_Nickel_Drop_Spin_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Nickel%2C%20Drop%2C%20Spin%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "513071f51a534569c64b1331c7634e271ffc3e22480430c85683619715756119",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       2.03
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3702_OBJCoin_CU_Nickel_Drop_Spin_03.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Nickel%2C%20Drop%2C%20Spin%2003_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "c638b9969c2ce087f3207886294d15260c206295851b943a612c3d48bb9266d6",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0.01,
+       0.92
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3703_OBJCoin_CU_Nickel_Drop_Spin_04.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Nickel%2C%20Drop%2C%20Spin%2004_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "7644cd34d6d0b9f609ca93df78b8f3276f77dec8727d670a17a0c996761f8b7d",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       1.74
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3704_OBJCoin_CU_Penny_Drop_Spin_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Penny%2C%20Drop%2C%20Spin%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "30ea37b69a2226143367f9d71b3f4dc7a249067fdf5088b106bad6c4299e76f5",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       2.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3705_OBJCoin_CU_Penny_Drop_Spin_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Penny%2C%20Drop%2C%20Spin%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "1a1799d9babc6dc3f17bfc4061676cfd1d92addb46905c208ef2ddd4ea9a9d67",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       0.61
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3706_OBJCoin_CU_Penny_Drop_Spin_03.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/COIN/OBJCoin-Samsung%20Galaxy%20Smartphone%2C%20CU_Penny%2C%20Drop%2C%20Spin%2003_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "e38cfc0037970880ec1793e8f4a0a3ce4ac254114538b0a9af57945b17a71dd9",
+   "kategorie": {
+    "monety": {
+     "podejscia": [
+      [
+       0,
+       1.49
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "906_R08_49_Men_Arguing.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Men",
+   "url": "https://archive.org/download/Red_Library_Crowds_Men/R08-49-Men%20Arguing.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "7e78b675d6061ac0c9d47da3027e0da94d53caf0a27aa178f419cd725409a7df",
+   "kategorie": {
+    "klotnia": {
+     "tlo": [
+      3.0,
+      27.05
+     ],
+     "podejscia": [
+      [
+       2.19,
+       2.57
+      ],
+      [
+       2.69,
+       22.39
+      ],
+      [
+       22.52,
+       25.07
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "911_R15_71_Men_Arguing.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Men",
+   "url": "https://archive.org/download/Red_Library_Crowds_Men/R15-71-Men%20Arguing.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "cb2b63c639c01e4597aa5dd1398aa7bab16d97ef11fed6e30b229b148767c4a3",
+   "kategorie": {
+    "klotnia": {
+     "tlo": [
+      3.0,
+      25.96
+     ],
+     "podejscia": [
+      [
+       1.73,
+       2.26
+      ],
+      [
+       2.4,
+       9.13
+      ],
+      [
+       9.47,
+       11.22
+      ],
+      [
+       14.41,
+       17.09
+      ],
+      [
+       18.56,
+       23.22
+      ],
+      [
+       23.47,
+       26.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4469_MECHClik_CU_Light_Switch_Button.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Mechanical",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Mechanical/MECHANICAL/CLICK/MECHClik-Blue%20Snowball%20Microphone%2C%20CU_Light%20Switch%2C%20Button_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "15a07fae7069bf03d4d9213d488125edec61ddb29965b916d8b814d7ca6e97e1",
+   "kategorie": {
+    "pstryk": {
+     "podejscia": [
+      [
+       2.98,
+       3.92
+      ],
+      [
+       4.21,
+       5.14
+      ],
+      [
+       5.87,
+       6.35
+      ],
+      [
+       12.48,
+       13.09
+      ],
+      [
+       16.11,
+       16.55
+      ],
+      [
+       17.47,
+       17.83
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4495_MECHSwtch_Lamp_Switch_Pull_Chain_Turn_On_Off.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Mechanical",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Mechanical/MECHANICAL/SWITCH/MECHSwtch-Blue%20Snowball%20Microphone_Lamp%20Switch%2C%20Pull%20Chain%2C%20Turn%20On%2C%20Off_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "66c320c834794df410f128dcbdd4fcb30b7df263263e39eff96aa1e9499a7a5f",
+   "kategorie": {
+    "pstryk": {
+     "podejscia": [
+      [
+       0.04,
+       0.84
+      ],
+      [
+       6.67,
+       7.89
+      ],
+      [
+       8.45,
+       9.56
+      ],
+      [
+       9.9,
+       11.01
+      ],
+      [
+       16.09,
+       17.21
+      ],
+      [
+       17.5,
+       18.91
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1568_MECHSwtch_Footsteps_turning_off_several_light_switches.wav",
+   "strona": "https://archive.org/details/SSE_Library_MECHANICAL",
+   "url": "https://archive.org/download/SSE_Library_MECHANICAL/SWITCH/MECHSwtch_Footsteps%3B%20turning%20off%20several%20light%20switches_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "58dc72a07a4f7ce76ecdc2dd5ba524960a72e2b533aec4e246d042c4e1d5b3ae",
+   "kategorie": {
+    "pstryk_duzy": {
+     "podejscia": [
+      [
+       1.09,
+       1.87
+      ],
+      [
+       2.26,
+       2.59
+      ],
+      [
+       3.07,
+       3.41
+      ],
+      [
+       3.82,
+       4.14
+      ],
+      [
+       4.44,
+       5.04
+      ],
+      [
+       13.62,
+       14.24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3778_OBJFurn_CU_Chair_Scrapes.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/FURNITURE/OBJFurn-Samsung%20Galaxy%20Smartphone%2C%20CU_Chair%20Scrapes_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "041bc3daf003190575b13bcd166f5c0b136c6ab018379ea589288c6c0c62ba17",
+   "kategorie": {
+    "krzeslo": {
+     "podejscia": [
+      [
+       0,
+       2.84
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "491_R17_41_Wooden_Chair.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R17-41-Wooden%20Chair.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "faaf07e54c6e694fd8a8a8c6b453b6c117acd470c08fe72f53a0106656ade536",
+   "kategorie": {
+    "krzeslo": {
+     "podejscia": [
+      [
+       0.39,
+       1.63
+      ],
+      [
+       1.76,
+       2.48
+      ],
+      [
+       2.67,
+       5.7
+      ],
+      [
+       6.0,
+       7.03
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1168_R18_19_Fishing_Reel_Spins.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R18-19-Fishing%20Reel%20Spins.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "04a045399fcc6fcbfb6e66899b58d2ff2a4ce9673f47b93a74e832c3acd87c6f",
+   "kategorie": {
+    "szpulka": {
+     "podejscia": [
+      [
+       0.55,
+       1.44
+      ],
+      [
+       2.52,
+       5.75
+      ],
+      [
+       6.02,
+       6.55
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2933_SPRTMisc_CU_Fishing_Reel_Winding.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Sports",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Sports/SPORTS/MISC/SPRTMisc-Samsung%20Galaxy%20Smartphone%2C%20CU_Fishing%20Reel%2C%20Winding_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "89bf4f6b96a5436219ac66912215d89a7b6e06f16c1f77a09c31f30620a8006f",
+   "kategorie": {
+    "szpulka": {
+     "podejscia": [
+      [
+       0,
+       1.99
+      ],
+      [
+       2.13,
+       5.74
+      ],
+      [
+       6.42,
+       11.76
+      ],
+      [
+       12.18,
+       17.83
+      ],
+      [
+       18.02,
+       24.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "633_R04_08_Car_with_Squeaky_Brakes.wav",
+   "strona": "https://archive.org/details/Red_Library_Cars_2",
+   "url": "https://archive.org/download/Red_Library_Cars_2/R04-08-Car%20with%20Squeaky%20Brakes.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "08940056a3e589e6883a54faf9b090c049c65dbef0b3d3ce1f7350a8e2f4213d",
+   "kategorie": {
+    "hamulec": {
+     "podejscia": [
+      [
+       0.07,
+       11.16
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1263_R17_17_Drag_and_Crinkle.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R17-17-Drag%20and%20Crinkle.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "dc90d169098888f16ad096bf7f3851640395104fae04fca5646c3f4d80c7daea",
+   "kategorie": {
+    "rulon": {
+     "podejscia": [
+      [
+       0.55,
+       0.71
+      ],
+      [
+       1.72,
+       2.38
+      ],
+      [
+       2.56,
+       3.16
+      ],
+      [
+       3.75,
+       7.08
+      ],
+      [
+       7.57,
+       11.0
+      ],
+      [
+       11.46,
+       14.56
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "794_R21_42_Heavy_Fabric_Rustling.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R21-42-Heavy%20Fabric%20Rustling.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ddfd2aaf8f4a296a622849fbd970f38ba6fc6dd964c3501c41eb358da26ffe9f",
+   "kategorie": {
+    "kurtyna": {
+     "podejscia": [
+      [
+       0,
+       0.35
+      ],
+      [
+       6.91,
+       7.39
+      ],
+      [
+       7.54,
+       18.55
+      ],
+      [
+       18.86,
+       19.79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "108_R26_10_Shaking_Heavy_Cloth.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_3/R26-10-Shaking%20Heavy%20Cloth.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5d539298ab846ea43dc045eb8c4d6ff46b089789bc88af9c82d89256c51edf89",
+   "kategorie": {
+    "kurtyna": {
+     "podejscia": [
+      [
+       0.41,
+       1.03
+      ],
+      [
+       4.88,
+       5.37
+      ],
+      [
+       6.0,
+       6.49
+      ],
+      [
+       15.85,
+       18.0
+      ],
+      [
+       19.04,
+       23.55
+      ],
+      [
+       32.35,
+       34.65
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "695_R04_15_Car_Drives_Up_and_Idles.wav",
+   "strona": "https://archive.org/details/Red_Library_Cars_3",
+   "url": "https://archive.org/download/Red_Library_Cars_3/R04-15-Car%20Drives%20Up%20and%20Idles.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "1b30b34e368d5b010e652b5db3bc83f6d2ab79a969b1cf75732d950bfcae0c21",
+   "kategorie": {
+    "auto_idle": {
+     "tlo": [
+      4.02,
+      23.26
+     ],
+     "podejscia": [
+      [
+       4.62,
+       23.61
+      ],
+      [
+       23.75,
+       23.96
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2964_HMNMisc_CU_Stomach_Growling_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/MISC/HMNMisc-Samsung%20Galaxy%20Smartphone%2C%20CU_Stomach%20Growling%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "d8094c0d67932e5d4ba784b0e30b36b9e8884940a27a81671f4cba499f084c71",
+   "kategorie": {
+    "burczenie": {
+     "podejscia": [
+      [
+       0.07,
+       2.68
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2965_HMNMisc_CU_Stomach_Growling_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/MISC/HMNMisc-Samsung%20Galaxy%20Smartphone%2C%20CU_Stomach%20Growling%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8e1d6d3a33fa897876de94af26b985cc6327c59eda7149597872f7d964227e0e",
+   "kategorie": {
+    "burczenie": {
+     "podejscia": [
+      [
+       0.01,
+       2.03
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2966_HMNMisc_CU_Stomach_Growling_03.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/MISC/HMNMisc-Samsung%20Galaxy%20Smartphone%2C%20CU_Stomach%20Growling%2003_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "ce1607493c66b3efeab14a31b85587e83946dc94d8c707588c1db8d11f4e6be5",
+   "kategorie": {
+    "burczenie": {
+     "podejscia": [
+      [
+       0,
+       1.05
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2938_HMNBrth_CU_Gasp_Long.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/BREATH/HMNBrth-Blue%20Snowball%20Microphone%2C%20CU_Gasp%2C%20Long_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "69b8ae8524cdeb0e36bc65c9bafb055c05429d319ce99d2397255d74a07fd265",
+   "kategorie": {
+    "wdech": {
+     "podejscia": [
+      [
+       0,
+       1.43
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2939_HMNBrth_CU_Gasps_Short_Various.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/BREATH/HMNBrth-Blue%20Snowball%20Microphone%2C%20CU_Gasps%2C%20Short%2C%20Various_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "dc816e6c68807ef9faa809d0a17cb26d9b562c3c19ee59d9372a301840edd98a",
+   "kategorie": {
+    "wdech": {
+     "podejscia": [
+      [
+       0,
+       0.53
+      ],
+      [
+       3.4,
+       3.91
+      ],
+      [
+       4.92,
+       5.37
+      ],
+      [
+       6.61,
+       7.14
+      ],
+      [
+       8.24,
+       8.72
+      ],
+      [
+       9.66,
+       10.15
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "85_R27_20_Small_Crowd_Gasps.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Indoor_2",
+   "url": "https://archive.org/download/Red_Library_Crowds_Indoor_2/R27-20-Small%20Crowd%20Gasps.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "6013ad9e1251de8f5330d5c9e90627b42a19ef048b73680f5b276817a5303e54",
+   "kategorie": {
+    "wdech_sali": {
+     "podejscia": [
+      [
+       0.66,
+       2.41
+      ],
+      [
+       3.56,
+       9.24
+      ],
+      [
+       14.14,
+       18.62
+      ],
+      [
+       23.77,
+       25.38
+      ],
+      [
+       27.98,
+       33.64
+      ],
+      [
+       37.55,
+       43.32
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2976_HMNSneez_CU_Sneeze.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/SNEEZE/HMNSneez-Samsung%20Galaxy%20Smartphone%2C%20CU_Sneeze_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "598c97d48434654161c739ecabd531b542207313ff111416ca9d1f170d1c0129",
+   "kategorie": {
+    "kichniecie": {
+     "podejscia": [
+      [
+       0.72,
+       1.57
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2_R01_13_Dog_Whimpering.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Dogs",
+   "url": "https://archive.org/download/Red_Library_Animals_Dogs/R01-13-Dog%20Whimpering.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "2d23319ba74c75066465af8791f9ee688e1ae60e5ba0629650eac9eb34c8c011",
+   "kategorie": {
+    "pies": {
+     "podejscia": [
+      [
+       0.62,
+       4.8
+      ],
+      [
+       5.18,
+       9.05
+      ],
+      [
+       9.71,
+       10.53
+      ],
+      [
+       10.62,
+       13.56
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "367_R27_19_Small_Group_Whisper_and_Laugh.wav",
+   "strona": "https://archive.org/details/Red_Library_Voices_Mixed",
+   "url": "https://archive.org/download/Red_Library_Voices_Mixed/R27-19-Small%20Group%20Whisper%20and%20Laugh.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "d7b144dd02969814ae5619431a283fcda156d7d614223d90ec470d652ff637e7",
+   "kategorie": {
+    "szept": {
+     "tlo": [
+      3.0,
+      28.23
+     ],
+     "podejscia": [
+      [
+       0.55,
+       2.37
+      ],
+      [
+       5.47,
+       13.67
+      ],
+      [
+       14.3,
+       14.93
+      ],
+      [
+       15.41,
+       16.95
+      ],
+      [
+       18.0,
+       20.54
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3116_TOYMisc_CU_Buzzing_Noisemaker_Magnets_Clack_Click.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Toys",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Toys/TOYS/MISC/TOYMisc-Blue%20Snowball%20Microphone%2C%20CU_Buzzing%20Noisemaker%20Magnets%2C%20Clack%2C%20Click_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "42a585575f4576b1ba2af2a82f17ca38cf4ae727d429769765b330cce43c0d28",
+   "kategorie": {
+    "magnes": {
+     "podejscia": [
+      [
+       0.1,
+       0.57
+      ],
+      [
+       4.31,
+       4.78
+      ],
+      [
+       5.33,
+       5.83
+      ],
+      [
+       7.38,
+       7.86
+      ],
+      [
+       9.52,
+       9.83
+      ],
+      [
+       13.52,
+       14.01
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1091_R21_40b_Bird_Wings_Flapping.wav",
+   "strona": "https://archive.org/details/Red_Library_Animals_Birds",
+   "url": "https://archive.org/download/Red_Library_Animals_Birds/R21-40b-Bird%20Wings%20Flapping.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "da93f0824e6a68a250bfe687f4e1420ffbb09beccad19650aa66023fabffb6be",
+   "kategorie": {
+    "skrzydla": {
+     "podejscia": [
+      [
+       0.12,
+       6.39
+      ],
+      [
+       7.38,
+       11.19
+      ],
+      [
+       12.52,
+       20.6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2954_HMNCough_CU_Clear_Throat.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Human",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Human/HUMAN/COUGH/HMNCough-Blue%20Snowball%20Microphone%2C%20CU_Clear%20Throat_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "d77c6423943b64d0374e0dbbce1458abf6f6dfb66340a3c6e818f595c56fa8df",
+   "kategorie": {
+    "odchrzakniecie": {
+     "podejscia": [
+      [
+       0.01,
+       1.43
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1036_R15_24_Man_Clearing_Throat_and_Coughing.wav",
+   "strona": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "url": "https://archive.org/download/Red_Library_Voices_Men_1/R15-24-Man%20Clearing%20Throat%20and%20Coughing.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "54470f36fb13ffbbf5d3d7ce43c86b6cb26e8867eeb76b84580253eb91e76e94",
+   "kategorie": {
+    "odchrzakniecie": {
+     "podejscia": [
+      [
+       0.39,
+       1.21
+      ],
+      [
+       1.66,
+       3.19
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1481_R10_45_Footsteps_in_Snow_or_Outdoor_Terrain.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_2",
+   "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-45-Footsteps%20in%20Snow%20or%20Outdoor%20Terrain.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "fd5c43d2e22792df9af92cb6d5d0e60764d943c4d55a9ffd68877723b69e836e",
+   "kategorie": {
+    "snieg": {
+     "podejscia": [
+      [
+       2.09,
+       2.8
+      ],
+      [
+       5.41,
+       6.16
+      ],
+      [
+       6.42,
+       7.19
+      ],
+      [
+       10.38,
+       10.85
+      ],
+      [
+       12.55,
+       12.97
+      ],
+      [
+       27.96,
+       28.46
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1471_R10_35_Footsteps_in_Deep_Snow.wav",
+   "strona": "https://archive.org/details/Red_Library_Footsteps_2",
+   "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-35-Footsteps%20in%20Deep%20Snow.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "98c53fbd04564c5564a274543afd6a0c73e36293c1c7aa25229532f676b4f16d",
+   "kategorie": {
+    "snieg": {
+     "podejscia": [
+      [
+       4.79,
+       7.56
+      ],
+      [
+       15.38,
+       16.22
+      ],
+      [
+       17.29,
+       17.67
+      ],
+      [
+       18.2,
+       18.62
+      ],
+      [
+       20.14,
+       20.61
+      ],
+      [
+       23.07,
+       24.61
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4422_DOORCab_CU_Metal_Mailbox_Open_Close_01.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Doors",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Doors/DOORS/CABINET/DOORCab-Samsung%20Galaxy%20Smartphone%2C%20CU_Metal%20Mailbox%2C%20Open%2C%20Close%2001_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "f94b3f7ac88b12cf0fa99035a7c451dabb61f3697f82be4aaf33574382362279",
+   "kategorie": {
+    "skrzynka": {
+     "podejscia": [
+      [
+       1.46,
+       2.53
+      ],
+      [
+       4.89,
+       5.34
+      ],
+      [
+       6.72,
+       9.7
+      ],
+      [
+       10.37,
+       11.47
+      ],
+      [
+       12.29,
+       13.53
+      ],
+      [
+       14.18,
+       15.07
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4423_DOORCab_CU_Metal_Mailbox_Open_Close_02.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Doors",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Doors/DOORS/CABINET/DOORCab-Samsung%20Galaxy%20Smartphone%2C%20CU_Metal%20Mailbox%2C%20Open%2C%20Close%2002_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "fd881611d9bafab5f1bfa911c056fb8f82d6d53d538cb64299af7995ed509a1f",
+   "kategorie": {
+    "skrzynka": {
+     "podejscia": [
+      [
+       0.01,
+       0.75
+      ],
+      [
+       1.4,
+       2.27
+      ],
+      [
+       3.88,
+       4.59
+      ],
+      [
+       4.83,
+       5.69
+      ],
+      [
+       6.02,
+       6.86
+      ],
+      [
+       8.17,
+       8.97
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1406_R21_51_Slide_Whistle.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R21-51-Slide%20Whistle.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "78f70074f481e9a69510b94b8e1f137bf4870c23c7fddc41c6b9de3a3abb9834",
+   "kategorie": {
+    "gwizdek_suwak": {
+     "podejscia": [
+      [
+       0,
+       0.6
+      ],
+      [
+       11.31,
+       13.1
+      ],
+      [
+       21.16,
+       23.19
+      ],
+      [
+       30.12,
+       32.43
+      ],
+      [
+       39.02,
+       39.45
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3804_OBJOffc_Scissors_Cutting_Cardboard.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/OFFICE/OBJOffc-Blue%20Snowball%20Microphone_Scissors%20Cutting%20Cardboard_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "c063465f3f799db9f0c509ac7c39437eb38a5d917180331e017ced7aed6fbb69",
+   "kategorie": {
+    "nozyczki": {
+     "podejscia": [
+      [
+       0.01,
+       0.49
+      ],
+      [
+       0.62,
+       1.66
+      ],
+      [
+       1.78,
+       2.62
+      ],
+      [
+       2.73,
+       2.87
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3805_OBJOffc_Scissors_Cutting_Paper.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/OFFICE/OBJOffc-Blue%20Snowball%20Microphone_Scissors%2C%20Cutting%20Paper_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "577aea96d9e81856c5d010cdffdf0e31d8f7ab78952a66505f8acb982b7d494d",
+   "kategorie": {
+    "nozyczki": {
+     "podejscia": [
+      [
+       0.04,
+       0.27
+      ],
+      [
+       0.86,
+       1.04
+      ],
+      [
+       1.16,
+       1.32
+      ],
+      [
+       1.55,
+       1.74
+      ],
+      [
+       1.9,
+       2.28
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3806_OBJOffc_Scissors_Small_Snipping.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/OFFICE/OBJOffc-Blue%20Snowball%20Microphone_Scissors%2C%20Small%2C%20Snipping_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "1519e1313d818cce9045db5ea4e1dcfa30a4bd345093cfd7aa6abbcb596d2d66",
+   "kategorie": {
+    "nozyczki": {
+     "podejscia": [
+      [
+       3.24,
+       3.59
+      ],
+      [
+       4.58,
+       4.98
+      ],
+      [
+       5.7,
+       6.11
+      ],
+      [
+       9.4,
+       10.17
+      ],
+      [
+       10.71,
+       11.25
+      ],
+      [
+       16.25,
+       16.89
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3809_OBJOffc_Scissors_Cut_on_Paper_Single.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/OFFICE/OBJOffc-Samsung%20Galaxy%20Smartphone_Scissors%2C%20Cut%20on%20Paper%2C%20Single_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "593cc9d0734cfc6c9769b6d1d74e9704c57d67604e14cbcf5ce4b801489cbef7",
+   "kategorie": {
+    "nozyczki": {
+     "podejscia": [
+      [
+       0,
+       0.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1005_R16_36_Screwdriver_on_Metal.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-36-Screwdriver%20on%20Metal.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "eb52602a56c718f23af1d9184a792f63a08d73fb089db8e9f7b053db3cdbd88b",
+   "kategorie": {
+    "srubokret": {
+     "podejscia": [
+      [
+       5.32,
+       5.74
+      ],
+      [
+       7.88,
+       8.71
+      ],
+      [
+       10.5,
+       11.18
+      ],
+      [
+       12.0,
+       13.18
+      ],
+      [
+       13.54,
+       13.93
+      ],
+      [
+       15.49,
+       16.29
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1311_R23_25_Water_Splash.wav",
+   "strona": "https://archive.org/details/Red_Library_Water_2",
+   "url": "https://archive.org/download/Red_Library_Water_2/R23-25-Water%20Splash.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "711f0022eb564aa9b20aa401249bde6c61d9b9bb0d8c9dbe330e35bd0d218e0d",
+   "kategorie": {
+    "chlust": {
+     "podejscia": [
+      [
+       0.99,
+       12.81
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1316_R23_37_Water_and_Squeaky_Faucet.wav",
+   "strona": "https://archive.org/details/Red_Library_Water_2",
+   "url": "https://archive.org/download/Red_Library_Water_2/R23-37-Water%20and%20Squeaky%20Faucet.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b7f4da49f9de63e5eed02077f8ad7496db9ad5297f09fa4b0050e84113695c43",
+   "kategorie": {
+    "kran": {
+     "podejscia": [
+      [
+       0.06,
+       2.71
+      ],
+      [
+       3.9,
+       5.11
+      ],
+      [
+       8.74,
+       9.38
+      ],
+      [
+       10.17,
+       16.02
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1182_R28_22_Small_Clock_Ticking.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R28-22-Small%20Clock%20Ticking.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "aeb8931af0268476be6f1747af5a933253c05064d41e7219aba65a2a0e74b7d3",
+   "kategorie": {
+    "tykanie": {
+     "tlo": [
+      3.0,
+      29.7
+     ],
+     "podejscia": []
+    }
+   }
+  },
+  {
+   "plik": "1178_R20_16_Mechanical_Clock_Tick_Tocks.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R20-16-Mechanical%20Clock%20Tick-Tocks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "1105c5da19c24affdebfdb3a8069a5655693c518ed217853a6828c233db65069",
+   "kategorie": {
+    "tykanie": {
+     "tlo": [
+      3.0,
+      40.49
+     ],
+     "podejscia": [
+      [
+       0.93,
+       40.73
+      ],
+      [
+       41.35,
+       41.49
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "570_R17_35_Steam_or_Compressed_Air.wav",
+   "strona": "https://archive.org/details/Red_Library_Air_Industry",
+   "url": "https://archive.org/download/Red_Library_Air_Industry/R17-35-Steam%20or%20Compressed%20Air.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "75deab41a331442a20880c1e462b4940936857111a6c4e3b8eddb9317d12aa48",
+   "kategorie": {
+    "syk": {
+     "tlo": [
+      2.06,
+      9.49
+     ],
+     "podejscia": [
+      [
+       0,
+       10.31
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1007_R16_43_Metal_Rattling_and_Dragging.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-43-Metal%20Rattling%20and%20Dragging.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "816146e836ed9f919376cd48fe316c4b2c3360faa34338d7015404078c092fa3",
+   "kategorie": {
+    "grzechot_metalu": {
+     "tlo": [
+      3.0,
+      46.1
+     ],
+     "podejscia": [
+      [
+       0.1,
+       7.59
+      ],
+      [
+       8.1,
+       16.29
+      ],
+      [
+       18.36,
+       21.66
+      ],
+      [
+       22.64,
+       28.9
+      ],
+      [
+       34.05,
+       37.31
+      ],
+      [
+       38.56,
+       41.32
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1318_R23_39_Small_Stream_or_River.wav",
+   "strona": "https://archive.org/details/Red_Library_Water_2",
+   "url": "https://archive.org/download/Red_Library_Water_2/R23-39-Small%20Stream%20or%20River.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "2386102fb40e287601f88443d82aefb0e7533b2bddfd49f79306791bcb61dd70",
+   "kategorie": {
+    "strumien": {
+     "tlo": [
+      3.0,
+      21.43
+     ],
+     "podejscia": [
+      [
+       0,
+       22.43
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1712_WATRSpray_Garden_lawn_sprinkler.wav",
+   "strona": "https://archive.org/details/SSE_Library_WATER",
+   "url": "https://archive.org/download/SSE_Library_WATER/SPRAY/WATRSpray_Garden%20lawn%20sprinkler_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f7acb9b8da8b09fba8fb0c1b135bf097ad2863190f7eac2a4375f83045556c75",
+   "kategorie": {
+    "zraszacz": {
+     "tlo": [
+      3.0,
+      46.78
+     ],
+     "podejscia": [
+      [
+       0,
+       0.15
+      ],
+      [
+       1.66,
+       1.81
+      ],
+      [
+       2.19,
+       2.34
+      ],
+      [
+       2.46,
+       2.63
+      ],
+      [
+       2.74,
+       2.91
+      ],
+      [
+       3.57,
+       3.73
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1255_R16_13_Match_Being_Struck_and_Lit.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R16-13-Match%20Being%20Struck%20and%20Lit.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f4ac853911f66eb50680d05bba426c08eee8b977e4854e65c6d7180464f81ada",
+   "kategorie": {
+    "zapalka": {
+     "podejscia": [
+      [
+       0.62,
+       1.42
+      ],
+      [
+       3.9,
+       4.72
+      ],
+      [
+       5.91,
+       6.76
+      ],
+      [
+       7.35,
+       8.14
+      ],
+      [
+       8.72,
+       9.89
+      ],
+      [
+       10.6,
+       11.41
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3391_FIREIgn_CU_Match_Strike.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Fire",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Fire/FIRE/IGNITE/FIREIgn-Samsung%20Galaxy%20Smartphone%2C%20CU_Match%20Strike_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "92f7e62e35bee93e1e13af3297c74d231808653660a3d383befdea259f90cb7c",
+   "kategorie": {
+    "zapalka": {
+     "podejscia": [
+      [
+       0,
+       1.17
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3097_TOYMech_CU_Cash_Register_Drawer_Open_Close_Bell.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Toys",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Toys/TOYS/MECHANICAL/TOYMech-Blue%20Snowball%20Microphone%2C%20CU_Cash%20Register%2C%20Drawer%2C%20Open%2C%20Close%2C%20Bell_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "e06813589ebe6fe03f5241d7c245d3bcccf18ed312ccf6d231faed435e2503af",
+   "kategorie": {
+    "kasa": {
+     "podejscia": [
+      [
+       0.06,
+       1.31
+      ],
+      [
+       6.75,
+       8.12
+      ],
+      [
+       8.3,
+       9.72
+      ],
+      [
+       10.29,
+       11.63
+      ],
+      [
+       19.59,
+       20.91
+      ],
+      [
+       21.36,
+       22.43
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1164_R17_02_Old_Office_Machines.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R17-02-Old%20Office%20Machines.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "c16c2e89606a21cba3f41d4ac412ca3108ea21a4e2a7c35000a1001598cffe41",
+   "kategorie": {
+    "maszyna_biurowa": {
+     "tlo": [
+      3.0,
+      51.45
+     ],
+     "podejscia": [
+      [
+       3.34,
+       3.7
+      ],
+      [
+       6.75,
+       9.97
+      ],
+      [
+       11.87,
+       12.5
+      ],
+      [
+       12.81,
+       14.78
+      ],
+      [
+       15.41,
+       27.31
+      ],
+      [
+       28.2,
+       51.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3827_OBJWrite_CU_Pencil_Snap_In_Half.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/WRITING/OBJWrite-Blue%20Snowball%20Microphone%2C%20CU_Pencil%2C%20Snap%20In%20Half_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "eb912ea301c1c08aacb2b9e30247dd0044fca9b09e4d8db31a885459575ec587",
+   "kategorie": {
+    "trzask_drewna": {
+     "podejscia": [
+      [
+       0.01,
+       0.25
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3828_OBJWrite_CU_Pencil_Snap.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Objects",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Objects/OBJECTS/WRITING/OBJWrite-Blue%20Snowball%20Microphone%2C%20CU_Pencil%2C%20Snap_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8913af5416053c4490845be016044bc34371247a7169e7eabc0d25ae882f4411",
+   "kategorie": {
+    "trzask_drewna": {
+     "podejscia": [
+      [
+       0,
+       0.08
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "494_R27_16_Wood_Splinters_and_Creaks.wav",
+   "strona": "https://archive.org/details/Red_Library_Creaks",
+   "url": "https://archive.org/download/Red_Library_Creaks/R27-16-Wood%20Splinters%20and%20Creaks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f7c748a59f5fd889154d8f99b2c1c175eb740b9d450368310660c8bb78a82275",
+   "kategorie": {
+    "trzask_drewna": {
+     "podejscia": [
+      [
+       13.97,
+       15.12
+      ],
+      [
+       39.51,
+       40.34
+      ],
+      [
+       40.48,
+       44.38
+      ],
+      [
+       44.52,
+       46.48
+      ],
+      [
+       47.26,
+       49.97
+      ],
+      [
+       54.09,
+       54.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2039_WEAPArro_Hard_arrow_thud_into_wooden_po.wav",
+   "strona": "https://archive.org/details/SSE_Library_WEAPONS",
+   "url": "https://archive.org/download/SSE_Library_WEAPONS/ARROW/WEAPArro_Hard%20arrow%20thud%20into%20wooden%20po_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "b3b32bf8e996a85f3709ea8017236ff456fad1497c7781605174ddc655904bf0",
+   "kategorie": {
+    "strzala": {
+     "podejscia": [
+      [
+       0.29,
+       0.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2040_WEAPArro_Hard_arrow_thuds_into_soft_wood.wav",
+   "strona": "https://archive.org/details/SSE_Library_WEAPONS",
+   "url": "https://archive.org/download/SSE_Library_WEAPONS/ARROW/WEAPArro_Hard%20arrow%20thuds%20into%20soft%20wood_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "7cfbfb4cddc743224a6d5322a81d6a68f6d70dde78eb828424081d117f42d1f7",
+   "kategorie": {
+    "strzala": {
+     "podejscia": [
+      [
+       0,
+       0.37
+      ],
+      [
+       0.53,
+       0.99
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1253_R15_86_Clinking_and_Bottle_Down.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_1/R15-86-Clinking%20and%20Bottle%20Down.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ce4530e375bde47b3eaaa223281075a6eb892f6978699bbd56159c1ad826b390",
+   "kategorie": {
+    "szklo": {
+     "podejscia": [
+      [
+       0.16,
+       2.67
+      ],
+      [
+       3.19,
+       6.11
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1185_R29_07_Mechanical_Machine_Start_Up.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R29-07-Mechanical%20Machine%20Start%20Up.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "e28c744454636a29ad24e09cce92d3485eeafd1f0a6792f9ee7ec4bca03cc0cf",
+   "kategorie": {
+    "rozruch": {
+     "podejscia": [
+      [
+       1.95,
+       2.17
+      ],
+      [
+       2.34,
+       7.19
+      ],
+      [
+       7.39,
+       8.95
+      ],
+      [
+       9.08,
+       9.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1171_R18_32_Distant_Machine_in_Factory.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R18-32-Distant%20Machine%20in%20Factory.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "921e815bfb8752b412ab4adfb503bcf70b54ebf824620c7e9074f10b12f9c2a3",
+   "kategorie": {
+    "hala": {
+     "tlo": [
+      3.0,
+      29.45
+     ],
+     "podejscia": [
+      [
+       5.33,
+       5.84
+      ],
+      [
+       11.35,
+       11.75
+      ],
+      [
+       15.27,
+       17.74
+      ],
+      [
+       17.84,
+       18.67
+      ],
+      [
+       22.48,
+       25.84
+      ],
+      [
+       26.04,
+       26.49
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3917_COMCam_CU_Kodak_Brownie_Hawkeye_Shutter_Flashbulb_Crackle_Bu.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Communications",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Communications/COMMUNICATIONS/CAMERA/COMCam-Blue%20Snowball%20Microphone%2C%20CU_Kodak%20Brownie%20Hawkeye%2C%20Shutter%2C%20Flashbulb%20Crackle%2C%20Burnout_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "3a23852add6e56028aa91ece19568bf9766fd11390eed4f17c340e9ba9e4a3cd",
+   "kategorie": {
+    "flesz": {
+     "podejscia": [
+      [
+       0.07,
+       0.72
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1403_R21_45_High_Pitched_Whistle.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R21-45-High-Pitched%20Whistle.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f21d249549b334d02dee3167ae8bf4e2b6074522761dd31e3fda160206f91876",
+   "kategorie": {
+    "gwizdek": {
+     "podejscia": [
+      [
+       0,
+       1.08
+      ],
+      [
+       1.74,
+       3.11
+      ],
+      [
+       4.12,
+       5.56
+      ],
+      [
+       6.29,
+       7.28
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1389_R12_41_Old_Car_Horn.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R12-41-Old%20Car%20Horn.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "98ef27cddec1696d7a3289f3ab039fc8b085fa44640c1b8a858b17c05d31cd95",
+   "kategorie": {
+    "klakson1900": {
+     "podejscia": [
+      [
+       1.58,
+       2.29
+      ],
+      [
+       2.51,
+       3.85
+      ],
+      [
+       6.96,
+       7.85
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1390_R12_42_Old_Car_Horn.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R12-42-Old%20Car%20Horn.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "f82dac3ba9422fd8a9bad2a7d5c3a16d0b5dba6f454be73903db5aae707fee9b",
+   "kategorie": {
+    "klakson1900": {
+     "podejscia": [
+      [
+       0.21,
+       0.83
+      ],
+      [
+       2.23,
+       3.39
+      ],
+      [
+       4.11,
+       5.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1393_R12_45_Car_Horn_Beeps.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R12-45-Car%20Horn%20Beeps.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "5ad7f93e86b6dad111b595581c4e2a305b9daea033bac8e4adb4b55a35abd5ed",
+   "kategorie": {
+    "klakson1900": {
+     "podejscia": [
+      [
+       0.16,
+       1.68
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1398_R18_31_Old_Car_Ahooga_Horn.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R18-31-Old%20Car%20Ahooga%20Horn.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "ea1323f7444089412182e4b9cd85252c8b62ce80da02657d83bdecfd3ab6737f",
+   "kategorie": {
+    "ahooga": {
+     "podejscia": [
+      [
+       0.51,
+       2.45
+      ],
+      [
+       2.85,
+       4.79
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1170_R18_26_Open_and_Close_Latches_on_Wooden_Case.wav",
+   "strona": "https://archive.org/details/Red_Library_Machines_2",
+   "url": "https://archive.org/download/Red_Library_Machines_2/R18-26-Open%20and%20Close%20Latches%20on%20Wooden%20Case.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "60f81e83d7355961da73d4af8c59c9686bb60a1fd1acd5f8a15f7d561048d79e",
+   "kategorie": {
+    "wieko": {
+     "podejscia": [
+      [
+       11.79,
+       18.78
+      ],
+      [
+       20.41,
+       23.28
+      ],
+      [
+       24.02,
+       25.78
+      ],
+      [
+       28.23,
+       29.97
+      ],
+      [
+       38.6,
+       39.2
+      ],
+      [
+       45.84,
+       47.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4329_TOOLGrdn_Samung_Galaxy_Smartphone_MCU_Broom_Sweep.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Tools",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Tools/TOOLS/GARDEN/TOOLGrdn-Samung%20Galaxy%20Smartphone%2C%20MCU_Broom%2C%20Sweep_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "87316f75bb62bf599a6d12880d553e27fe00d3bdc7923410921d24b5e99c9f50",
+   "kategorie": {
+    "miotla": {
+     "tlo": [
+      0.4,
+      34.0
+     ],
+     "podejscia": [
+      [
+       0,
+       35.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "784_R18_41_Push_Broom_Dirty_Floor.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-41-Push%20Broom%2C%20Dirty%20Floor.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "1fe64e9b17ac85e850db7433786e1ab0c9de19d8a33a2f1e60f687c49e1e8951",
+   "kategorie": {
+    "miotla": {
+     "tlo": [
+      3.0,
+      22.14
+     ],
+     "podejscia": [
+      [
+       1.77,
+       4.92
+      ],
+      [
+       6.58,
+       7.05
+      ],
+      [
+       7.48,
+       8.87
+      ],
+      [
+       11.74,
+       15.15
+      ],
+      [
+       15.46,
+       16.46
+      ],
+      [
+       18.54,
+       19.67
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3853_PAPRHndl_CU_Paper_Crumple.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/HANDLE/PAPRHndl-Blue%20Snowball%20Microphone%2C%20CU_Paper%2C%20Crumple_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "17271cec1807a4509e6ece35f0b0760ea5bcfa7121653a69d42e5b192a65fee3",
+   "kategorie": {
+    "kosz": {
+     "podejscia": [
+      [
+       0.01,
+       3.18
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3268_VEHDoor_Car_Door_Close.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Vehicles",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Vehicles/VEHICLES/DOOR/VEHDoor-Samsung%20Galaxy%20Smartphone_Car%20Door%2C%20Close_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "5377652e86c89360f894fd5a5e7973579b4e8d0053dfdc0ec73a07ae0a491c20",
+   "kategorie": {
+    "drzwi_auta": {
+     "podejscia": [
+      [
+       0,
+       0.41
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3269_VEHDoor_Car_Door_Open.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Vehicles",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Vehicles/VEHICLES/DOOR/VEHDoor-Samsung%20Galaxy%20Smartphone_Car%20Door%2C%20Open_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "e59469b080b6527afbb3372b474148b2728e28a9c154fd2086f95548c806249b",
+   "kategorie": {
+    "drzwi_auta": {
+     "podejscia": [
+      [
+       0,
+       0.33
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1771_VEHDoor_Car_door_movement.wav",
+   "strona": "https://archive.org/details/SSE_Library_VEHICLES",
+   "url": "https://archive.org/download/SSE_Library_VEHICLES/DOOR/VEHDoor_Car%20door%20movement_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "01b839645fe5408b807d866f94f6bd8dc05856976909bbd060cb80a0f8364b4a",
+   "kategorie": {
+    "drzwi_auta": {
+     "podejscia": [
+      [
+       2.27,
+       2.79
+      ],
+      [
+       5.42,
+       5.8
+      ],
+      [
+       8.29,
+       9.03
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3106_TOYMech_MCU_Robot_Wind_Up_Walk.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Toys",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Toys/TOYS/MECHANICAL/TOYMech-Blue%20Snowball%20Microphone%2C%20MCU_Robot%2C%20Wind%20Up%2C%20Walk_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "67701c93de19c0cc474f836d94bebafbd6e87dcd9f68398474653c6fff59e822",
+   "kategorie": {
+    "nakrecana": {
+     "podejscia": [
+      [
+       0.15,
+       2.66
+      ],
+      [
+       2.88,
+       15.42
+      ],
+      [
+       17.0,
+       17.41
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3114_TOYMech_MCU_Wind_Up_Toy_Clacking.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Toys",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Toys/TOYS/MECHANICAL/TOYMech-Samsung%20Galaxy%20Smartphone%2C%20MCU_Wind%20Up%20Toy%20Clacking_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "45916fd2fc89ab0f2cc9f8031799b543070277b9b49a0ea7fce4af0cc2766726",
+   "kategorie": {
+    "nakrecana": {
+     "podejscia": [
+      [
+       0,
+       8.34
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "2001_CHAINMvmt_Rattling_chains_or_spurs_high_metal_clinks.wav",
+   "strona": "https://archive.org/details/SSE_Library_CHAINS",
+   "url": "https://archive.org/download/SSE_Library_CHAINS/MOVEMENT/CHAINMvmt_Rattling%20chains%20or%20spurs%3B%20high%20metal%20clinks_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "8ba1ea2c5712de92558817be2b373cbb1f84aca126350722cff83826714b7bbc",
+   "kategorie": {
+    "kolka": {
+     "podejscia": [
+      [
+       3.85,
+       4.61
+      ],
+      [
+       5.04,
+       5.79
+      ],
+      [
+       10.04,
+       11.27
+      ],
+      [
+       18.36,
+       22.69
+      ],
+      [
+       22.8,
+       26.25
+      ],
+      [
+       26.77,
+       33.51
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1524_R16_21_Large_Truck_on_Gravel.wav",
+   "strona": "https://archive.org/details/Red_Library_Trucks",
+   "url": "https://archive.org/download/Red_Library_Trucks/R16-21-Large%20Truck%20on%20Gravel.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "89c27c419d038c12ce9f0d5954a538cff98fff64ddd71c72d96ec25379920806",
+   "kategorie": {
+    "auto_zwir": {
+     "tlo": [
+      3.0,
+      60.07
+     ],
+     "podejscia": [
+      [
+       0,
+       61.07
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1384_R04_62_Shop_Bell.wav",
+   "strona": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+   "url": "https://archive.org/download/Red_Library_Bells_Horns_Whistles/R04-62-Shop%20Bell.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "fd79e5f5653bb8edac030c7b7f3ff0564ec81d7d557ba0eb977944e8f28ba97a",
+   "kategorie": {
+    "dzwonek_sklep": {
+     "podejscia": [
+      [
+       0.39,
+       3.54
+      ],
+      [
+       3.74,
+       7.46
+      ],
+      [
+       7.62,
+       8.29
+      ],
+      [
+       8.79,
+       12.73
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4459_DOORWood_CU_Shop_Open_Close_Bells_Jingle.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Doors",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Doors/DOORS/WOOD/DOORWood-Samsung%20Galaxy%20Smartphone%2C%20CU_Shop%2C%20Open%2C%20Close%2C%20Bells%20Jingle_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "8e7a469c710c566cbf39442e467e42fc65e6d4e62c1902f7d0710267380dd142",
+   "kategorie": {
+    "dzwonek_sklep": {
+     "podejscia": [
+      [
+       0,
+       2.21
+      ],
+      [
+       4.53,
+       5.34
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "855_R02_07_Steady_Applause_Medium_Crowd.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Applause",
+   "url": "https://archive.org/download/Red_Library_Crowds_Applause/R02-07-Steady%20Applause%20Medium%20Crowd.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "c05c8617ff11873babc2594cb58eeab3a7e6b033bf596805c7a6464457ec6c29",
+   "kategorie": {
+    "oklaski": {
+     "podejscia": [
+      [
+       0.41,
+       6.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "854_R02_06_Medium_Crowd_Applause.wav",
+   "strona": "https://archive.org/details/Red_Library_Crowds_Applause",
+   "url": "https://archive.org/download/Red_Library_Crowds_Applause/R02-06-Medium%20Crowd%20Applause.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "fd1bd0b1eab75d290eb04d436b2911a44dae11948bac812f9a6de91564139c99",
+   "kategorie": {
+    "oklaski": {
+     "podejscia": [
+      [
+       0.26,
+       9.48
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1698_CRWDWalla_Good_church_picnic_walla_with_some_dishes.wav",
+   "strona": "https://archive.org/details/SSE_Library_CROWDS",
+   "url": "https://archive.org/download/SSE_Library_CROWDS/WALLA/CRWDWalla_Good%20church%20picnic%20walla%20with%20some%20dishes%3B_CS_USC.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "28265df72a09c9e1b9879b67df98b7adc79404f52a40fc0fca72a3fa609cdd7a",
+   "kategorie": {
+    "piknik": {
+     "tlo": [
+      3.0,
+      31.63
+     ],
+     "podejscia": [
+      [
+       6.92,
+       7.94
+      ],
+      [
+       11.72,
+       13.23
+      ],
+      [
+       13.5,
+       15.65
+      ],
+      [
+       18.27,
+       19.86
+      ],
+      [
+       21.81,
+       27.24
+      ],
+      [
+       27.52,
+       32.63
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "4371_CLOTHFlp_CU_Flag_Large_Flapping.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Cloth",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Cloth/CLOTH/FLAP/CLOTHFlp-Blue%20Snowball%20Microphone%2C%20CU_Flag%2C%20Large%2C%20Flapping_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "480c5dca479cd2de4a95da15de67231804f166a28385a4b1325ab442adb90355",
+   "kategorie": {
+    "flaga": {
+     "tlo": [
+      0.4,
+      77.94
+     ],
+     "podejscia": [
+      [
+       0.27,
+       0.8
+      ],
+      [
+       2.17,
+       2.58
+      ],
+      [
+       11.37,
+       11.95
+      ],
+      [
+       12.79,
+       13.25
+      ],
+      [
+       14.2,
+       14.84
+      ],
+      [
+       15.04,
+       16.33
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "1001_R16_31_Metal_Clank_and_Ring.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R16-31-Metal%20Clank%20and%20Ring.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "08043c46c7cd620f4f578e77b9db23782c20ddac959daad15b3815232d3b0203",
+   "kategorie": {
+    "metal_brzek": {
+     "podejscia": [
+      [
+       0.27,
+       1.75
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "994_R08_55_Metal_Clanks.wav",
+   "strona": "https://archive.org/details/Red_Library_Metal",
+   "url": "https://archive.org/download/Red_Library_Metal/R08-55-Metal%20Clanks.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "593e9639124f3fc50bd123abd7445c6f9aef30aca3549bb340403540eade60c0",
+   "kategorie": {
+    "metal_brzek": {
+     "podejscia": [
+      [
+       0.81,
+       2.26
+      ],
+      [
+       2.42,
+       3.7
+      ],
+      [
+       5.49,
+       5.81
+      ],
+      [
+       6.16,
+       6.99
+      ],
+      [
+       7.11,
+       7.42
+      ],
+      [
+       7.61,
+       9.12
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3509_MACHOffc_CU_CVS_Register_Reciept_Printout.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Machines",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Machines/MACHINES/OFFICE/MACHOffc-CU_CVS-Register%20Reciept%20Printout_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "553762e1cacc234eb2094b814dfee385a4142dd9cc41fa78931e474f459e51b0",
+   "kategorie": {
+    "drukarka": {
+     "podejscia": [
+      [
+       0,
+       1.31
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "775_R18_13_Heavy_Clothing_Movement_in_Room.wav",
+   "strona": "https://archive.org/details/Red_Library_Foley_Props_2",
+   "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-13-Heavy%20Clothing%20Movement%20in%20Room.wav",
+   "autor": "USC Cinematic Arts / Sunset Editorial (taśmy Craiga Smitha)",
+   "licencja": "CC0 1.0",
+   "sha256": "25d530832a10d0dc1cebdb6e3e3085d1a8a25819f7a74cf66ee62c82e9541ba5",
+   "kategorie": {
+    "recznik": {
+     "podejscia": [
+      [
+       4.82,
+       5.92
+      ],
+      [
+       6.93,
+       7.25
+      ],
+      [
+       10.25,
+       11.79
+      ],
+      [
+       14.67,
+       15.99
+      ],
+      [
+       18.72,
+       20.14
+      ],
+      [
+       22.81,
+       23.95
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "plik": "3859_PAPRRip_CU_Cardboard_Assorted.wav",
+   "strona": "https://archive.org/details/Designers-Choice-Collection-Paper",
+   "url": "https://archive.org/download/Designers-Choice-Collection-Paper/PAPER/RIP/PAPRRip-Blue%20Snowball%20Microphone%2C%20CU_Cardboard%2C%20Assorted_Nicholas%20Judy_TDC.wav",
+   "autor": "Nicholas A. Judy — The Designer’s Choice",
+   "licencja": "CC0 1.0",
+   "sha256": "026c3c2b07e9af472c823f746c76f21163540bde33ff7edd2768a0c20728fe8e",
+   "kategorie": {
+    "tektura": {
+     "podejscia": [
+      [
+       0.01,
+       0.57
+      ],
+      [
+       1.89,
+       2.32
+      ],
+      [
+       3.36,
+       3.73
+      ],
+      [
+       4.85,
+       5.42
+      ],
+      [
+       7.67,
+       8.0
+      ],
+      [
+       8.49,
+       8.86
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "muzyka": [
+  {
+   "temat": "hak",
+   "plik": "muzyka_Managing_Mischief.mp3",
+   "tytul": "Managing Mischief",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/comedy/Managing%20Mischief.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "bd4edf542d4875e79de7aa70a2d64aaab84624b22c4bb60b311a2a8590a4fb0b"
+  },
+  {
+   "temat": "droga1900",
+   "plik": "muzyka_Slice_of_Life.mp3",
+   "tytul": "Slice of Life",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/scoring/Slice%20of%20Life.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "39e0543fbeb06ced8a5f023daf7375385235238ea9063677f3ff71ab15bc04dc"
+  },
+  {
+   "temat": "maszyna",
+   "plik": "muzyka_Spring_Chicken.mp3",
+   "tytul": "Spring Chicken",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/comedy/Spring%20Chicken.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "cb6e536674d7cade8631977cd7edc3c56940e3646f542502d3648756b65340e9"
+  },
+  {
+   "temat": "kuchnia",
+   "plik": "muzyka_Busybody.mp3",
+   "tytul": "Busybody",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/comedy/Busybody.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "5170e23bc9a24f870b896965832c268e87db18418bd1ca9aa361ef5f52d67f98"
+  },
+  {
+   "temat": "wolnosc",
+   "plik": "muzyka_Neptunian_Princess.mp3",
+   "tytul": "Neptunian Princess",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/misc/Neptunian%20Princess.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "f81ff8af1417ce13b5d06db0b1440c50b65a88b9f14d61fdf9012ec96ff423ce"
+  },
+  {
+   "temat": "duchy",
+   "plik": "muzyka_And_Just_Like_That.mp3",
+   "tytul": "And Just Like That",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/upbeat/And%20Just%20Like%20That.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "75e6438a8d6d1dcb54dd42cc02f4944b484e73dac48502eb78514c438cada914"
+  },
+  {
+   "temat": "miasta",
+   "plik": "muzyka_Wakka_Wakka.mp3",
+   "tytul": "Wakka Wakka",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/comedy/Wakka%20Wakka.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "de261ef809e92732806ebd51534da59b1dda8aee9c9f8bd062c4234aa30eb10c"
+  },
+  {
+   "temat": "payoff",
+   "plik": "muzyka_Inventing_Flight.mp3",
+   "tytul": "Inventing Flight",
+   "strona": "https://archive.org/details/freepd",
+   "url": "https://archive.org/download/freepd/upbeat/Inventing%20Flight.mp3",
+   "autor": "Bryan Teoh",
+   "licencja": "domena publiczna (zapis autora w pliku)",
+   "zapis": "This piece was composed and dedicated to the Public Domain in 2020.",
+   "sha256": "916e736efa3caed4ea8534e727670dbac41af0fb44f00fa667aebaab9b2b6407"
+  }
+ ]
+}
