@@ -127,13 +127,13 @@ def s_list_wizyty(st, w, t, T):
         W.w_dloni(st, t, "widelec inspektora", RZ.sztuciec("widelec", 130), szg, (0.5, 0.86), 74, rot=160, reka="tyl", napis=False)
     top = stolik(st, t, 0, gx - 40, 708, 250, 150, W.P_PRZOD, obrus=(240, 230, 208), swieca=None)
     W.rz(st, t, "talerz", RZ.talerz(200, "mieso" if not pusto else "pusty"), gx - 60, top + 8, w=120, p=W.P_PRZOD + 0.003, anchor=(0.5, 0.8))
-    W.rz(st, t, "kieliszek", RZ.kieliszek(80), gx + 42, top + 4, h=60, p=W.P_PRZOD + 0.003)
+    W.rz(st, t, "kieliszek", RZ.kieliszek(80), gx + 68, top + 4, h=56, p=W.P_PRZOD + 0.003)
     if swieci > 0:
         W.snop(st, gx - 30, -60, 780, 640, p=W.P_LALKI + 0.012, kolor=(255, 226, 164), alpha=0.42 * swieci)
         W.plama_swiatla(st, gx - 30, 668, 660, 100, kolor=(255, 226, 164), alpha=0.5 * swieci)
     W.rampa(st)
-    st.spot = (gx - 30, 500, W.P_LALKI, 300 if swieci else 120, 0.62 if swieci else 0.8)
-    W.swiatlo(st, w, t, dim=1.16 if swieci else 0.62, extra=(1.05, 0.98, 0.88))
+    st.spot = (gx - 30, 500, W.P_LALKI, 300 if swieci else 260, 0.62 if swieci else 0.55)
+    W.swiatlo(st, w, t, dim=1.16 if swieci else 0.86, extra=(1.05, 0.98, 0.88))
 
 
 # ---------- szatnia ----------
@@ -165,15 +165,15 @@ def s_z_komu(st, w, t, T):
     zs = A.okno(t, ti, ti + 0.5)
     drg = 3 * math.sin(t * 16) * A.puls(t, tg, 0.05, 0.1, 0.3)
     p = W.P_LALKI - 0.004
-    W.rz(st, t, "hak", hak(), px, 360, h=40, p=p - 0.001, anchor=(0.5, 0.2), rodzaj="dekoracja")
+    W.rz(st, t, "hak", hak(), px, 400, h=40, p=p - 0.001, anchor=(0.5, 0.2), rodzaj="dekoracja")
     fald = 1 - 0.72 * zs ** 1.5
-    W.rz(st, t, "płaszcz inspektora", plaszcz((134, 130, 122), 330, seed=1751), px + 10 * zs, 372 + (W.STOPY - 6 - 372 - 334 * fald) * (zs ** 1.6), h=334, p=p, anchor=(0.5, 0.0), sy=fald, rot=drg + 7 * zs, sx=1 + 0.25 * zs)
-    y2 = 352 if t < ti else min(690 - 72, 352 + 1100 * (t - ti) ** 2)
+    W.rz(st, t, "płaszcz inspektora", plaszcz((134, 130, 122), 296, seed=1751), px + 10 * zs, 412 + (W.STOPY - 6 - 412 - 298 * fald) * (zs ** 1.6), h=298, p=p, anchor=(0.5, 0.0), sy=fald, rot=drg + 7 * zs, sx=1 + 0.25 * zs)
+    y2 = 392 if t < ti else min(690 - 72, 392 + 1100 * (t - ti) ** 2)
     W.rz(st, t, "drugi kapelusz", RZ.kapelusz("melonik", 110, (92, 70, 62), (214, 164, 80)), px + (18 * zs if t > ti else 0), y2 + 26, w=104, p=p + 0.002, rot=drg + 16 * zs)
     # Bras z kopertą: idzie, wyciąga kopertę, tylną ręką podnosi kapelusz
-    ch = A.chod(t, (-0.6, 420), (tg - 0.3, 612), (T, 616))
+    ch = A.chod(t, (-0.6, 420), (tg - 0.3, 634), (T, 638))
     pod = A.ruch(A.okno(t, tg + 0.35, ta), 0.05, 0.05)
-    y1 = 352 - 74 * pod
+    y1 = 392 - 52 * pod
     siega_k = A.gladko(A.okno(t, tg - 0.05, tg + 0.35))
     cel_k = (px - 40, y1 + 14)
     przod = lambda s: (s["bark_przod"][0] + 40 + (cel_k[0] - s["bark_przod"][0] - 40) * siega_k, s["bark_przod"][1] + 50 + (cel_k[1] - s["bark_przod"][1] - 50) * siega_k)  # noqa: E731
@@ -221,7 +221,8 @@ def stol_duzy(seed=1763):
 def _wizytowka(st, w, t, T, tc, tg):
     ytop = 552
     W.rz(st, t, "stół z bliska", stol_duzy(), 640, 716, w=760, p=W.P_PRZOD + 0.001, rodzaj="mebel")
-    _swieca_noc(st, t, 1.0, x=420, top=ytop + 10)
+    W.rz(st, t, "opona pod świecą", RZ.opona_lezy(200, 80), 420, ytop + 30, w=112, p=W.P_PRZOD + 0.0055)
+    _swieca_noc(st, t, 1.0, x=420, top=ytop - 8)
     W.rz(st, t, "pusty talerz", RZ.talerz(330, "pusty"), 690, ytop + 40, w=250, p=W.P_PRZOD + 0.005, anchor=(0.5, 1.0))
     # wizytówka: ślizga się płasko, staje i pokazuje napis, potem ucieka między palcami
     k = A.gladko(A.okno(t, -0.25, 1.05))
@@ -232,7 +233,7 @@ def _wizytowka(st, w, t, T, tc, tg):
     alfa = 1.0
     rot = -6 + 4 * kob + 2 * math.sin(t * 3) * kob
     if uc > 0:
-        x += 120 * math.sin(uc * 5.2) * uc + 40 * uc
+        x += 90 * math.sin(uc * 5.2) * uc + 4 * uc
         y -= 330 * uc
         rot += 260 * uc
     kart = RZ.tabliczka(260, 140, "NOT A\nGHOST" if kob > 0.05 else "", tlo=(248, 244, 232), kolor=(52, 42, 36), roz=46)
@@ -270,13 +271,13 @@ def s_str_duchy(st, w, t, T):
     gx = 660
     # kelner: stoi ze stolikiem, znika w mroku; na „leave” wraca i zagląda pod obrus
     kz = A.gladko(A.okno(t, tl - 0.55, tl))
-    ch = A.chod(t, (0.8, 852), (tg + 0.2, 1010), (tl - 1.6, 1010), (tl - 0.55, 842))
+    ch = A.chod(t, (0.8, 852), (tg + 0.2, 1010), (tl - 1.6, 1010), (tl - 0.55, 900))
     f = -1.0 if (t < 0.8 or t > tl - 1.7) else 1.0
     schyl = kz
     W.rz(st, t, "krzesło", KL.krzeslo(300, (126, 86, 60), "drewno", seed=1733), gx, W.STOPY - 4, h=258, p=W.P_LALKI - 0.006)
     if byl:
         K.lalka(st, t, "inspektor", "inspektor", gx, h=330, y=W.y_siedzi("inspektor", 330, 636), siedzi=True, flip=1, przod=(lambda s: (s["bark_przod"][0] + 60, s["bark_przod"][1] + 74)), tyl=20, kiwa=8)
-    ox, oy = 740, 690
+    ox, oy = 754, 690
     K.lalka(st, t, "kelner", "kelner", ch["x"], h=330, y=W.STOPY + 74 * schyl, flip=f, hop=ch["hop"], lean=-17 * schyl + ch["lean"], przod=(lambda s: (s["bark_przod"][0] - 40 + (ox + 8 - s["bark_przod"][0] + 40) * schyl, s["bark_przod"][1] + 60 + (640 - s["bark_przod"][1] - 60) * schyl)) if f < 0 else 14, tyl=12 + 20 * schyl, kiwa=12 * schyl + 5 * math.sin(t * 5) * (schyl > 0.9), mina=[(0.0, "neutral"), (tl, "zdziwienie"), (tl + 0.7, "strach")])
     top = stolik(st, t, 0, gx - 36, 708, 250, 150, W.P_PRZOD, obrus=(243, 237, 224), swieca=None)
     if schyl > 0.2:  # uniesiony róg obrusa, pod spodem ciemno i pusto
@@ -284,11 +285,11 @@ def s_str_duchy(st, w, t, T):
     W.rz(st, t, "talerz", RZ.talerz(200, "mieso" if byl else "pusty"), gx - 60, top + 8, w=120, p=W.P_PRZOD + 0.003, anchor=(0.5, 0.8))
     if not byl:
         W.rz(st, t, "złożona serwetka", serwetka(), gx - 60, top + 1, w=62, p=W.P_PRZOD + 0.004)
-    _swieca_noc(st, t, pl, x=gx + 40, h=66, top=top)
+    _swieca_noc(st, t, pl, x=gx + 66, h=60, top=top)
     W.poswiata(st, 250, 420, 420, W.P_SC + 0.05, 0.12, (0.5, 0.6, 0.9))
     W.rampa(st)
-    st.spot = (gx, 500, W.P_LALKI, 220 + 200 * pl, 0.72)
-    W.swiatlo(st, w, t, dim=0.62 + 0.5 * pl, extra=(1.05, 0.97, 0.87))
+    st.spot = (gx, 500, W.P_LALKI, 300 + 120 * pl, 0.6)
+    W.swiatlo(st, w, t, dim=0.86 + 0.28 * pl, extra=(1.05, 0.97, 0.87))
 
 
 @KL.klocek

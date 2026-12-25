@@ -358,10 +358,10 @@ def drogowskaz(w=230, h=90, napis="", gwiazdki=0, kierunek=1, kolor=(238, 228, 2
             parts.append((P(pts_gwiazdy(cx, h / 2 + 2 - (h * 0.12 if napis else 0), r * (0.8 if napis else 1.0))), ZLOTO, dict(edge=1)))
     if strzalka:
         k = kierunek or 1
-        parts.append((P([(w / 2 + k * x * w, h * y) for x, y in ((-0.34, 0.4), (0.06, 0.4), (0.06, 0.22), (0.34, 0.5), (0.06, 0.78), (0.06, 0.6), (-0.34, 0.6))]), (178, 60, 44), dict(edge=1)))
+        parts.append((P([(w / 2 + k * x * w, h * y) for x, y in (((-0.34, 0.4), (0.06, 0.4), (0.06, 0.22), (0.34, 0.5), (0.06, 0.78), (0.06, 0.6), (-0.34, 0.6)) if not napis else ((-0.36, 0.7), (0.12, 0.7), (0.12, 0.6), (0.27, 0.745), (0.12, 0.89), (0.12, 0.79), (-0.36, 0.79)))]), (178, 60, 44), dict(edge=1)))
     im = sklej(w, H, parts, seed)
     if napis:
-        KL.warstwa(im, lambda d: KL.napis(d, (sr, h * (0.5 if not gwiazdki else 0.78)), napis, min(h * (0.52 if not gwiazdki else 0.2), (w - h * 0.7) * 1.5 / max(4, len(napis))), TUSZ, waga=900))
+        KL.warstwa(im, lambda d: KL.napis(d, (sr, h * ((0.36 if strzalka else 0.5) if not gwiazdki else 0.78)), napis, min(h * (0.52 if not gwiazdki else 0.2), (w - h * 0.7) * 1.5 / max(4, len(napis))), TUSZ, waga=900))
     return im
 
 
@@ -562,7 +562,7 @@ def wulkany(w=2000, h=220, kolor=(120, 144, 140), seed=115):
     for i, (cx, ww, hh) in enumerate(((0.08, 0.3, 0.46), (0.27, 0.34, 0.74), (0.45, 0.28, 0.5), (0.63, 0.38, 0.93), (0.82, 0.3, 0.58), (0.97, 0.28, 0.7))):
         x, s = cx * w, ww * w / 2
         pts = [(x - s + 2 * s * k / 30, h - h * hh * math.sin(math.pi * k / 30) ** 1.35 * (0.93 if 13 < k < 17 else 1.0)) for k in range(31)]
-        parts.append((P(pts), sh(kolor, (0.94, 1.06, 0.9, 1.0, 1.08, 0.96)[i]), dict(edge=3, kind="lisc", shade=0.12)))
+        parts.append((P(pts), sh(kolor, (0.94, 1.06, 0.9, 1.0, 1.08, 0.96)[i]), dict(edge=3, kind="gladki", shade=0.12)))
     return sklej(w, h, parts, seed)
 
 
