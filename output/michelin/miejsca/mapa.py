@@ -78,7 +78,7 @@ def droga_pinezki(t, klucze):
             return poz, 0.0
         if t < c:
             k = A.gladko((t - c + 0.34) / 0.34)
-            return (poz[0] + (b[0] - poz[0]) * k, poz[1] + (b[1] - poz[1]) * k - 26 * math.sin(math.pi * k)), 1.0
+            return (poz[0] + (b[0] - poz[0]) * k, poz[1] + (b[1] - poz[1]) * k - 8 * math.sin(math.pi * k)), 1.0
         poz = b
     return poz, 0.0
 
@@ -110,14 +110,14 @@ def s_f_dokad(st, w, t, T):
     pinezka(st, t, px, py, h=46, p=W.P_DEKO + 0.006 if not wrece else W.P_LALKI - 0.001, rot=16 + (6 * math.sin((t - t3) * 30) * math.exp(-5 * (t - t3)) if t > t3 else 0))
     # Édouard: wbija, potem przebiega za brata i przekłada dalej, aż w ramę
     lap = lambda s, k: (s["bark_przod"][0] + 40 * s["flip"] + (px - 2 * s["flip"] - s["bark_przod"][0] - 40 * s["flip"]) * k, s["bark_przod"][1] + 66 + (py - 34 - s["bark_przod"][1] - 66) * k)  # noqa: E731
-    ch = A.chod(t, (0.7, 410), (t1 + 0.15, 420), (t2 - 0.42, 616), (t2, 786), (t3 - 0.34, 790), (t3, 912), (T, 914))
+    ch = A.chod(t, (0.7, 410), (t1 + 0.15, 420), (t2 - 0.42, 616), (t2 - 0.04, 796), (t3 - 0.4, 812), (t3 - 0.02, 918), (T, 914))
     ke = max(1 - A.okno(t, 0.45, 0.8), A.gladko(A.okno(t, t2 - 0.6, t2 - 0.36)))
     if t > t3 + 0.25:
         ke = 1 - 0.75 * A.gladko(A.okno(t, t3 + 0.25, t3 + 0.6))
     K.lalka(st, t, "edouard", "edouard", ch["x"], h=346, hop=ch["hop"], lean=ch["lean"] + 4 * ke, przod=lambda s: lap(s, ke), tyl=20, kiwa=8 * A.okno(t, t3 + 0.05, t3 + 0.3), mina=[(0.0, "neutral"), (t2, "radosc"), (t3 + 0.05, "strach")], rzad="przod", glebia=-0.6)
     ka = A.gladko(A.okno(t, t1 - 0.62, t1 - 0.36)) * (1 - A.gladko(A.okno(t, t1 + 0.12, t1 + 0.45)))
     ob = 1 if t > t1 - 0.22 else -1
-    xa = A.tor(t, (0.0, 586), (t1 - 0.4, 566), (t1, 580), (t3, 590))
+    xa = A.tor(t, (0.0, 586), (t1 - 0.4, 566), (t1, 586), (t3, 592))
     K.lalka(st, t, "andre", "andre", xa, h=350, flip=ob, przod=lambda s: lap(s, ka), tyl=16, kiwa=6 * A.puls(t, t2, 0.1, 0.4, 0.3), mina=[(0.0, "neutral"), (t1, "radosc"), (t3 + 0.1, "zdziwienie")])
     W.rampa(st)
     W.swiatlo(st, w, t, dim=1.05, extra=(1.05, 0.99, 0.88))

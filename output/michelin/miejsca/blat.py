@@ -120,11 +120,11 @@ def _listki(st, t, x, y, p, t0, t1, n=60, t_zdm=None, seed=5, gotowe=False):
 
 
 def _peseta(st, t, szk, rot, co=None, rot_l=0.0):
-    W.w_dloni(st, t, "pęseta", RZ.sztuciec("peseta", 150, (206, 210, 214)), szk, (0.5, 0.8), 116, rot=rot, napis=False)
+    W.w_dloni(st, t, "pęseta", RZ.sztuciec("peseta", 150, (206, 210, 214)), szk, (0.38, 0.62), 116, rot=rot, napis=False)
     if co is not None:
         hx, hy = szk["przod"]["dlon"]
         fl = szk["flip"]
-        dx, dy = W.SW._off(0, -116 * 0.77, rot * (1 if fl >= 0 else -1))
+        dx, dy = W.SW._off(0, -116 * 0.6, rot * (1 if fl >= 0 else -1))
         W.rz(st, t, "listek w pęsecie", RZ.listek(34, co), hx + dx, hy + dy, w=34, p=szk["p"] + 0.004, anchor=(0.5, 0.5), rot=rot_l, z=0.3)
         return hx + dx, hy + dy
 

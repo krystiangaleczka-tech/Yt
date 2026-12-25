@@ -12,10 +12,14 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
   jako ostateczny z jedną drobną podmianą w ujęciu 63”. [Scenariusz](szkice/a/SCENARIUSZ.md) · [długości i pauzy](szkice/SZKICE.md)
 - [x] 3–4. Pierwsze 3 minuty i plan scenografii (z odejściami od opisów szkicu) — decyzja reżysera (24.12.2026): „Rób ten film”.
   [Pierwsze 3 minuty](PIERWSZE_3_MINUTY.md) · [plan miejsc](PLAN_MIEJSC.md)
-- [ ] 5. Rozpiska, księga i ciągłość: gotowe 24.12.2026 ([rozpiska](ROZPISKA.md), retencja i ciągłość bez błędów). Rysunek po aktach: w toku
-- [ ] 6. Lektor i dźwięk
-- [ ] 7. Kontrole
-- [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
+- [ ] 5. Rozpiska, księga, ciągłość i rysunek: 84 ujęcia w 29 miejscach gotowe 25.12.2026 ([rozpiska](ROZPISKA.md)). Retencja, ciągłość i ruch bez
+  błędów ([ciągłość](kontrola_ciaglosci.md), [ruch](kontrola_ruchu.md), [układ](kontrola_ukladu.md)). Czeka na recenzję reżysera.
+- [ ] 6. Lektor i dźwięk: muzyka i efekty na cały film gotowe 25.12.2026 z prawdziwych nagrań ([spis z licencjami](paczka_dzwiekow.json)). **Czeka na
+  decyzję reżysera:** czy ta paczka zostaje. Nagranie lektora: `output/michelin/pc/1_nagraj_lektora.bat` (próbka głosu jest tylko na komputerze reżysera).
+- [ ] 7. Kontrole: cały tok nagrania → dźwięk → render → plik filmu przeszedł próbę na głosie zastępczym (84 ujęcia, 82 kwestie; lektor nad muzyką
+  17,3 dB, 10. centyl 11,0 dB). Do powtórzenia na prawdziwym lektorze. Studio: `output/michelin/studio_film.py`, uruchomić na komputerze ze Studio.
+- [ ] 8. Render (reżyser): `output/michelin/pc/2_renderuj_film.bat`. [Zestaw publikacji](../../../output/michelin/publikacja/PUBLIKACJA.md) gotowy:
+  trzy miniatury, opis, napisy EN i PL (chwile do przeliczenia po nagraniu).
 - [ ] 9. Prognoza w ciemno
 - [ ] 10. Wyniki
 
@@ -253,7 +257,9 @@ ani słowa, którego nie ma w kwestii.
   2. Środkowe pauzy: 49 i 80 mają po dwa zdania, więc cisza rośnie **między nimi**. Pauzy po 49, 52 i 80 mają już 2,5 s, czyli limit celowej
      ciszy (Retencja), a wszystkie pięć celowych cisz jest zajęte.
   3. Dopiero na końcu dłuższe 83, najwyżej do 9,5 s.
-- Długość sprawdzić zaraz po nagraniu, przed rysowaniem ujęć.
+- Długość sprawdzić zaraz po nagraniu (`output/michelin/dlugosc.py`). Ujęcia i dźwięki stoją na słowach lektora, więc przesuwają się same.
+- **Wymowa:** „Bras” z „s” na końcu, jak „brass” (tak w Aveyron, [fr.wikipedia](https://fr.wikipedia.org/wiki/Michel_Bras)). „Michelin”, „Sébastien”
+  i „André” w zwykłej pisowni.
 - Cel 4:00 wymaga przy 8:12 średnio 49 % obejrzenia.
 
 ## 9. Prognoza w ciemno

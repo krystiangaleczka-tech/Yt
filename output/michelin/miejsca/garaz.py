@@ -174,8 +174,8 @@ def s_h1_szacunek(st, w, t, T):
     zn = 0 if t < tr else min(3, 1 + int((t - tr) / 0.28))
     kon = A.gladko(A.okno(t, tr + 1.0, tr + 1.4))
     ox, oy = 640, yb
-    pis = (610 + 34 * W.clamp((t - tr) / 0.85) + 4 * math.sin(t * 26) * (tr < t < tr + 0.85), yb - 52 + 5 * math.cos(t * 26) * (tr < t < tr + 0.85))
-    szk = K.lalka(st, t, "andre", "andre", 812, h=392, flip=-1, lean=8 * dm + 5 * pisze * (1 - kon), kiwa=12 * dm + 10 * pisze * (1 - kon) - 4 * kon,
+    pis = (650 + 34 * W.clamp((t - tr) / 0.85) + 4 * math.sin(t * 26) * (tr < t < tr + 0.85), yb - 52 + 5 * math.cos(t * 26) * (tr < t < tr + 0.85))
+    szk = K.lalka(st, t, "andre", "andre", 768, h=392, flip=-1, lean=8 * dm + 6 * pisze * (1 - kon), kiwa=12 * dm + 10 * pisze * (1 - kon) - 4 * kon,
                   przod=(lambda s: (s["bark_przod"][0] - 60 + (pis[0] + 8 - s["bark_przod"][0] + 60) * pisze * (1 - 0.35 * kon), s["bark_przod"][1] + 92 + (pis[1] - 40 - s["bark_przod"][1] - 92) * pisze * (1 - 0.2 * kon))), tyl=20, mina=[(0.0, "neutral"), (tp, "radosc")])
     W.w_dloni(st, t, "ołówek", olowek(), szk, (0.5, 0.62), 92, rot=24 * pisze, napis=False)
     # wióry zdmuchiwane z okładki

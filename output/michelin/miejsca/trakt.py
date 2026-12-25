@@ -339,7 +339,7 @@ def s_f_dom(st, w, t, T):
     wych = A.ruch(A.okno(t, te - 0.1, te + 0.4), 0.05, 0.05) * (1 - A.gladko(A.okno(t, tb + 0.12, tb + 0.34)))
     obr = A.ruch(A.okno(t, tb - 0.02, tb + 0.34), 0.0, 0.10)
     kat = math.pi * obr
-    siega = A.gladko(A.okno(t, tb - 0.4, tb - 0.04)) * (1 - A.gladko(A.okno(t, tb + 0.34, tb + 0.6)))
+    siega = A.gladko(A.okno(t, tb - 0.3, tb)) * (1 - A.gladko(A.okno(t, tb + 0.06, tb + 0.26)))
     cel = (xz - 64 * math.cos(kat) if obr > 0 else xz - 64, yz + 28)
     au = W.auto(st, t, "auto", x, 692, 206, kolor=(150, 62, 46), droga=x, skok=drg, swiatla=0.5,
                 ludzie=[("pasazerka", 0.17, dict(h=228, lift=44 * wych, lean=6 * wych, kiwa=8 * wych * math.sin(t * 6), przod=(lambda s: (s["bark_przod"][0] + 40 + (cel[0] - s["bark_przod"][0] - 40) * siega, s["bark_przod"][1] + 40 - 34 * wych * (1 - siega) + (cel[1] - s["bark_przod"][1] - 40) * siega)), tyl=20, mina=[(0.0, "neutral"), (te, "zdziwienie"), (tb + 0.1, "radosc")])),

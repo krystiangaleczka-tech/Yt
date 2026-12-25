@@ -1,0 +1,408 @@
+[
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Rozpiska i księga świata filmu o Brasie: 84 ujęcia, 82 kwestie, 8:12",
+   "details": "Dlaczego: Zlecenie reżysera z 24.12.2026: „Rób ten film”, na podstawie zatwierdzonego szkicu A.\n\nWynik kontroli: retencja 0 błędów i 0 uwag; ciągłość księgi 0/0/0",
+   "files": [
+    "docs/filmy/michelin/ujecia/dane.py",
+    "docs/filmy/michelin/ujecia/ksiega.py",
+    "docs/filmy/michelin/ROZPISKA.md"
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Rysunek wszystkich 84 ujęć w 29 miejscach",
+   "details": "Dlaczego: Teatr papierowy z podglądem na żywo, bez klipów mp4 do Studio.\n\nWynik kontroli: ruch 0 błędów, 1 uwaga (kasa_zostaje rusza na końcu: celowo); ciągłość na cięciach 0; układ: 37 pojedynczych klatek w 14 ujęciach, opisane w raporcie; pustych miejsc w kadrze 0 w ostatnio zmienionych ujęciach",
+   "files": [
+    "output/michelin/miejsca",
+    "docs/filmy/michelin/kontrola_ukladu.md",
+    "docs/filmy/michelin/kontrola_ruchu.md",
+    "docs/filmy/michelin/kontrola_ciaglosci.md"
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Muzyka i efekty na cały film z prawdziwych nagrań (propozycja paczki do decyzji reżysera)",
+   "details": "Dlaczego: Zasada z 10.12.2026: kod tylko wyzwala gotowe pliki, a skąd wziąć paczkę, decyduje reżyser.\n\nWynik kontroli: 145 nagrań i 8 utworów, każdy w spisie z licencją; lektor nad muzyką 17,3 dB, 10. centyl 11,0 dB (głos zastępczy); w samych efektach model mowy nie słyszy słów; nikt nie odsłuchał ich uchem",
+   "files": [
+    "output/michelin/efekty.py",
+    "output/michelin/muzyka.py",
+    "output/michelin/paczka.py",
+    "docs/filmy/michelin/paczka_dzwiekow.json"
+   ]
+  }
+ },
+ {
+  "rodzaj": "log",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "entry": {
+   "who": "Claude",
+   "kind": "tworzenie",
+   "unit": null,
+   "summary": "Skrypty lektora, renderu końcowego i publikacji",
+   "details": "Dlaczego: Próbka głosu jest tylko na komputerze reżysera, a render końcowy robi reżyser.\n\nWynik kontroli: próba całego toku na głosie zastępczym: 84 klipy, 82 kwestie, gotowy plik filmu; prawdziwego lektora brak",
+   "files": [
+    "output/michelin/lektor_en.py",
+    "output/michelin/zloz.py",
+    "output/michelin/pc/CZYTAJ.txt",
+    "output/michelin/publikacja/PUBLIKACJA.md"
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "act": "act_01",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 1 z prologiem (32 ujęcia). Zostawione: karty dań mijają twarz jednej osoby w hak_talerze, dłoń Édouarda 16 px za krótka w jednej klatce f_dokad. Kontrole ruchu, ciągłości i retencji bez błędów. Czeka na recenzję reżysera; lektor do nagrania.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "act": "act_02",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 2 (14 ujęć). Zostawione: w str_para panorama przesuwa twarze za brzeg okienka z opony (o to chodzi w ujęciu). Kontrole ruchu, ciągłości i retencji bez błędów. Czeka na recenzję reżysera; lektor do nagrania.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "act": "act_03",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 3 (12 ujęć). Cztery ujęcia poważne bez gagów i bez muzyki. Zostawione: w z_kto_placi goście chowają twarze (gag). Kontrole ruchu, ciągłości i retencji bez błędów. Czeka na recenzję reżysera; lektor do nagrania.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "act": "act_04",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 4 (13 ujęć). Zostawione: worki i kartki mijają twarze na jedną klatkę w t_teksas i t_trzynascie. Kontrole ruchu, ciągłości i retencji bez błędów. Czeka na recenzję reżysera; lektor do nagrania.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ },
+ {
+  "rodzaj": "recenzja",
+  "kiedy": "2026-12-25T16:43",
+  "wyslane": null,
+  "act": "act_05",
+  "body": {
+   "status": "robocza",
+   "reviewer": "Claude (kontrole automatyczne + arkusze klatek)",
+   "notes": "Akt 5 (13 ujęć). Uwag brak. Gwiazdka z 2026 r. potwierdzona 25.12.2026 (AFP); sprawdzić jeszcze raz tuż przed nagraniem. Kontrole ruchu, ciągłości i retencji bez błędów. Czeka na recenzję reżysera; lektor do nagrania.",
+   "checklist": [
+    {
+     "key": "scenariusz",
+     "label": "scenariusz",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "chronologia",
+     "label": "chronologia",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "beaty",
+     "label": "beaty",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "tempo",
+     "label": "tempo",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "narracja",
+     "label": "narracja",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "ciaglosc",
+     "label": "ciaglosc",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "pary",
+     "label": "pary",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "kadr",
+     "label": "kadr",
+     "ok": true,
+     "note": ""
+    },
+    {
+     "key": "oryginalnosc",
+     "label": "oryginalnosc",
+     "ok": true,
+     "note": ""
+    }
+   ]
+  }
+ }
+]

@@ -118,7 +118,7 @@ def s_list_wolny(st, w, t, T):
     opus = A.gladko(A.okno(t, tf + 0.05, tf + 0.5))
     gora = -30 - 114 * k  # wysokość pętli nad barkami
     lg = 46 + 10 * math.sin(math.pi * k)
-    odch = 78 * A.gladko(A.okno(t, tf - 0.45, tf))
+    odch = 54 * A.gladko(A.okno(t, tf - 0.45, tf))
     def reka(s, z):  # noqa: E306
         b = s["bark_przod"] if z > 0 else s["bark_tyl"]
         c = (x + z * lg + odch, s["bark_przod"][1] + gora + 26 * A.okno(t, tf - 0.4, tf))

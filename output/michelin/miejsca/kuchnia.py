@@ -442,7 +442,7 @@ def s_list_post(st, w, t, T):
     W.deko(st, "lodówka", lodowka(220, 440), 930, 232, h=462, p=K.RZEDY["przy_scianie"], napisy=False)
     p = K.RZEDY["przy_scianie"] + 0.003
     W.deko(st, "lista zakupów", RZ.kartka(120, 150, (("SHOPPING", 0.13, 18, (60, 50, 44), 900), ("BUTTER", 0.36, 15, (90, 80, 70), 700), ("CREAM", 0.54, 15, (90, 80, 70), 700), ("LEEKS", 0.72, 15, (90, 80, 70), 700)), kolor=(250, 236, 180)), 984, 402, w=86, p=p, rot=3)
-    W.deko(st, "magnes listy", magnes(26, (86, 130, 96)), 984, 394, w=20, p=p + 0.002, napisy=False)
+    W.deko(st, "magnes listy", magnes(26, (86, 130, 96)), 984, 388, w=18, p=p + 0.002, napisy=False)
     for i, (x, y, k) in enumerate(((870, 300, (222, 178, 74)), (900, 318, (120, 150, 170)))):
         W.deko(st, f"magnes {i}", magnes(26, k), x, y, w=19, p=p, napisy=False)
     W.mebel(st, t, "blat", "mi_blat_lod", blat(420, 150, blat=(176, 150, 110), front=(120, 100, 74)), 330, 150, rzad="przod")
