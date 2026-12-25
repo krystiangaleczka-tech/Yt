@@ -1,0 +1,21 @@
+He Quit the Michelin Guide. It Put Him Back. — paczka na PC (lektor + render końcowy)
+=====================================================================================
+
+Rozpakuj w pusty folder (np. C:\bras) i zachowaj układ podkatalogów:
+  output\michelin\                kod filmu: 84 ujęcia w 29 miejscach, muzyka, efekty, lektor, składanie
+  output\pracownia\, output\pierwszy-cesarz\, output\imperium-papierowe\assets\   silnik teatru papierowego i tekstury
+  output\nvidia\lektor_en.py      wspólny kod nagrywania lektora (kwestie i wymowę bierze z tego filmu)
+  docs\filmy\michelin\            rozpiska (dane.py) i spis nagrań z licencjami (paczka_dzwiekow.json)
+  docos\                          obróbka studyjna lektora i kontrola ucięć
+  pilot\assets\ref_en_teatr_nizej_0.25pt.wav   próbka głosu autora (nie udostępniać)
+
+Kolejność na PC z kartą NVIDIA RTX:
+  1. output\michelin\pc\1_nagraj_lektora.bat
+     Nagrywa 82 kwestie EN (jedno podejście, Whisper sprawdza) i podaje długość filmu.
+     Tempo 0,97 i pełne pauzy: bez przyspieszania, bo film ma mieć co najmniej 8:02.
+     Odsłuchaj: „Bras” ma brzmieć jak „brass”, z „s” na końcu (tak mówi się w Aveyron), oraz Sébastien, André Michelin, Alsace, plateau.
+     Zła kwestia: usuń jej pliki z output\michelin\lektor_en\podejscia i uruchom bat jeszcze raz.
+     Tuż przed nagraniem sprawdź, czy Le Suquet ma nadal jedną gwiazdkę („today he's down to one”, ujęcie 74).
+  2. output\michelin\pc\2_renderuj_film.bat
+     Pobiera nagrania z archive.org (raz, ok. 820 MB), składa muzykę i efekty pod nagranego lektora,
+     renderuje 84 klipy 1440p i składa BRAS_1440p_YouTube.mp4. Przerwany render można wznowić.

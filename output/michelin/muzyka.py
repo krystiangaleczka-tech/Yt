@@ -22,7 +22,7 @@ import lektor as L  # noqa: E402
 import paczka as P  # noqa: E402
 
 SR = P.SR
-MUZYKA_DB = -23.5  # RMS każdego tematu, więc tematy nie skaczą głośnością
+MUZYKA_DB = -25.0  # RMS każdego tematu, więc tematy nie skaczą głośnością
 POD_LEKTOREM_DB = -8.0
 WYJSCIE, WEJSCIE = 0.12, 0.02  # stary temat gaśnie na cięciu, nowy wchodzi na nim od razu
 UTWOR = {e["temat"]: e for e in P.SPIS["muzyka"]}

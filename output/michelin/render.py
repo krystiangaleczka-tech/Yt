@@ -199,11 +199,17 @@ def klipy(out, only=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     idx = [i for i in range(len(SCENES)) if (FNS[i] is not None or KOL[i] in WYCINEK) and (not only or i + 1 in only)]
-    for i in idx:
-        p = out / f"{ODN[i]}.mp4"
-        if p.exists() and os.environ.get("NADPISZ") != "1":
-            continue
-        _, n = _klip((i, p))
+    prace = [(i, out / f"{ODN[i]}.mp4") for i in idx]
+    prace = [j for j in prace if os.environ.get("NADPISZ") == "1" or not j[1].exists()]
+    ile = int(os.environ.get("PROCESY", "1"))
+    if ile > 1 and len(prace) > 1:
+        from multiprocessing import get_context
+        with get_context("spawn").Pool(ile) as pool:  # spawn: tak samo na Windows, macOS i Linuksie
+            for i, n in pool.imap_unordered(_klip, prace, chunksize=1):
+                print(f"{ODN[i]} {KOL[i]}: {n} klatek", flush=True)
+        return
+    for j in prace:
+        i, n = _klip(j)
         print(f"{ODN[i]} {KOL[i]}: {n} klatek", flush=True)
 
 
