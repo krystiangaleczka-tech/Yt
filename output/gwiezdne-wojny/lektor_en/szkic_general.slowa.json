@@ -1,0 +1,57 @@
+{
+ "text": "In one early script, Luke Skywalker is a gruff old general.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "one",
+   "a": 0.18,
+   "b": 0.44
+  },
+  {
+   "w": "early",
+   "a": 0.44,
+   "b": 0.8
+  },
+  {
+   "w": "script",
+   "a": 0.8,
+   "b": 1.2
+  },
+  {
+   "w": "Luke",
+   "a": 1.2,
+   "b": 2.04
+  },
+  {
+   "w": "Skywalker",
+   "a": 2.04,
+   "b": 2.6
+  },
+  {
+   "w": "is",
+   "a": 2.6,
+   "b": 2.96
+  },
+  {
+   "w": "a",
+   "a": 2.96,
+   "b": 3.06
+  },
+  {
+   "w": "gruffle",
+   "a": 3.06,
+   "b": 3.46
+  },
+  {
+   "w": "general.",
+   "a": 3.46,
+   "b": 3.84
+  }
+ ],
+ "whisper": "In one early script Luke Skywalker is a gruffle general.",
+ "zgodnosc": 0.857
+}

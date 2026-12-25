@@ -1,0 +1,67 @@
+{
+ "text": "But Fox let him keep the sequel rights, because they seemed worthless.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "Fox",
+   "a": 0.24,
+   "b": 0.6
+  },
+  {
+   "w": "let",
+   "a": 0.6,
+   "b": 0.98
+  },
+  {
+   "w": "him",
+   "a": 0.98,
+   "b": 1.2
+  },
+  {
+   "w": "keep",
+   "a": 1.2,
+   "b": 1.5
+  },
+  {
+   "w": "the",
+   "a": 1.5,
+   "b": 1.7
+  },
+  {
+   "w": "sequel",
+   "a": 1.7,
+   "b": 2.04
+  },
+  {
+   "w": "rights",
+   "a": 2.04,
+   "b": 2.44
+  },
+  {
+   "w": "because",
+   "a": 2.44,
+   "b": 3.18
+  },
+  {
+   "w": "they",
+   "a": 3.18,
+   "b": 3.44
+  },
+  {
+   "w": "seemed",
+   "a": 3.44,
+   "b": 3.72
+  },
+  {
+   "w": "worthless.",
+   "a": 3.72,
+   "b": 4.18
+  }
+ ],
+ "whisper": "But Fox let him keep the sequel rights because they seemed worthless.",
+ "zgodnosc": 1.0
+}

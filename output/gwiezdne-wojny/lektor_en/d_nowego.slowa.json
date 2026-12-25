@@ -1,0 +1,77 @@
+{
+ "text": "And when he finally saw it, Iger writes, his verdict was: there's nothing new.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "when",
+   "a": 0.18,
+   "b": 0.32
+  },
+  {
+   "w": "he",
+   "a": 0.32,
+   "b": 0.44
+  },
+  {
+   "w": "finally",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "saw",
+   "a": 0.76,
+   "b": 1.14
+  },
+  {
+   "w": "it,",
+   "a": 1.14,
+   "b": 1.38
+  },
+  {
+   "w": "Igor",
+   "a": 1.66,
+   "b": 1.92
+  },
+  {
+   "w": "writes,",
+   "a": 1.92,
+   "b": 2.34
+  },
+  {
+   "w": "his",
+   "a": 2.84,
+   "b": 3.04
+  },
+  {
+   "w": "verdict",
+   "a": 3.04,
+   "b": 3.36
+  },
+  {
+   "w": "was,",
+   "a": 3.36,
+   "b": 3.74
+  },
+  {
+   "w": "there's",
+   "a": 4.42,
+   "b": 4.64
+  },
+  {
+   "w": "nothing",
+   "a": 4.64,
+   "b": 4.9
+  },
+  {
+   "w": "new.",
+   "a": 4.9,
+   "b": 5.24
+  }
+ ],
+ "whisper": "and when he finally saw it, Igor writes, his verdict was, there's nothing new.",
+ "zgodnosc": 0.929
+}

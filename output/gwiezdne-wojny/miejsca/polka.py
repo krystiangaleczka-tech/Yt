@@ -98,7 +98,7 @@ def _smuga(st, x, y, rot=16, alpha=0.30, w=420):
 
 def cz_kurtz_nieprawda():
     ku, ma = sl("kurtz_nieprawda", "kurtz"), sl("kurtz_nieprawda", "material")
-    return dict(kladzie=0.52, dmucha=0.66, pokrywa=ku + 0.02, zaglada=ku + 0.62, siega=ma - 0.42, wyjmuje=ma + 0.02, mol=ma + 0.16)
+    return dict(kladzie=min(0.52, ku - 0.50), dmucha=min(0.66, ku - 0.32), pokrywa=ku + 0.02, zaglada=ku + 0.62, siega=ma - 0.42, wyjmuje=ma + 0.02, mol=ma + 0.16)
 
 
 def s_kurtz_nieprawda(st, w, t, T):

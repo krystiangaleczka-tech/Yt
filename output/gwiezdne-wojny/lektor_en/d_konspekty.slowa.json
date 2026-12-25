@@ -1,0 +1,87 @@
+{
+ "text": "But Iger writes in his memoir that they bought them with no duty to use them.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Igor",
+   "a": 0.18,
+   "b": 0.64
+  },
+  {
+   "w": "writes",
+   "a": 0.64,
+   "b": 1.36
+  },
+  {
+   "w": "in",
+   "a": 1.36,
+   "b": 1.6
+  },
+  {
+   "w": "his",
+   "a": 1.6,
+   "b": 1.74
+  },
+  {
+   "w": "memoir",
+   "a": 1.74,
+   "b": 2.14
+  },
+  {
+   "w": "that",
+   "a": 2.14,
+   "b": 2.78
+  },
+  {
+   "w": "they",
+   "a": 2.78,
+   "b": 2.96
+  },
+  {
+   "w": "bought",
+   "a": 2.96,
+   "b": 3.3
+  },
+  {
+   "w": "him",
+   "a": 3.3,
+   "b": 3.46
+  },
+  {
+   "w": "with",
+   "a": 3.46,
+   "b": 3.62
+  },
+  {
+   "w": "no",
+   "a": 3.62,
+   "b": 3.82
+  },
+  {
+   "w": "duty",
+   "a": 3.82,
+   "b": 4.22
+  },
+  {
+   "w": "to",
+   "a": 4.22,
+   "b": 4.44
+  },
+  {
+   "w": "use",
+   "a": 4.44,
+   "b": 4.68
+  },
+  {
+   "w": "them.",
+   "a": 4.68,
+   "b": 4.9
+  }
+ ],
+ "whisper": "But Igor writes in his memoir that they bought him with no duty to use them.",
+ "zgodnosc": 0.875
+}

@@ -1,0 +1,87 @@
+{
+ "text": "George Lucas had loved Flash Gordon serials as a boy, and he wanted to remake them.",
+ "slowa": [
+  {
+   "w": "George",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "Lucas",
+   "a": 0.2,
+   "b": 0.58
+  },
+  {
+   "w": "had",
+   "a": 0.58,
+   "b": 0.74
+  },
+  {
+   "w": "loved",
+   "a": 0.74,
+   "b": 1.04
+  },
+  {
+   "w": "Flash",
+   "a": 1.04,
+   "b": 1.58
+  },
+  {
+   "w": "Gordon",
+   "a": 1.58,
+   "b": 1.9
+  },
+  {
+   "w": "serials",
+   "a": 1.9,
+   "b": 2.56
+  },
+  {
+   "w": "as",
+   "a": 2.56,
+   "b": 2.8
+  },
+  {
+   "w": "a",
+   "a": 2.8,
+   "b": 2.92
+  },
+  {
+   "w": "boy",
+   "a": 2.92,
+   "b": 3.22
+  },
+  {
+   "w": "and",
+   "a": 3.22,
+   "b": 4.02
+  },
+  {
+   "w": "he",
+   "a": 4.02,
+   "b": 4.12
+  },
+  {
+   "w": "wanted",
+   "a": 4.12,
+   "b": 4.32
+  },
+  {
+   "w": "to",
+   "a": 4.32,
+   "b": 4.52
+  },
+  {
+   "w": "remake",
+   "a": 4.52,
+   "b": 4.8
+  },
+  {
+   "w": "them.",
+   "a": 4.8,
+   "b": 5.16
+  }
+ ],
+ "whisper": "George Lucas had loved Flash Gordon serials as a boy and he wanted to remake them.",
+ "zgodnosc": 1.0
+}

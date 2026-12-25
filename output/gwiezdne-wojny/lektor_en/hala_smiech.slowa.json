@@ -1,0 +1,62 @@
+{
+ "text": "In England, the crew treated the whole thing as a joke.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "England,",
+   "a": 0.26,
+   "b": 0.56
+  },
+  {
+   "w": "the",
+   "a": 1.04,
+   "b": 1.42
+  },
+  {
+   "w": "crew",
+   "a": 1.42,
+   "b": 1.68
+  },
+  {
+   "w": "treated",
+   "a": 1.68,
+   "b": 2.08
+  },
+  {
+   "w": "the",
+   "a": 2.08,
+   "b": 2.3
+  },
+  {
+   "w": "whole",
+   "a": 2.3,
+   "b": 2.5
+  },
+  {
+   "w": "thing",
+   "a": 2.5,
+   "b": 2.76
+  },
+  {
+   "w": "as",
+   "a": 2.76,
+   "b": 3.14
+  },
+  {
+   "w": "a",
+   "a": 3.14,
+   "b": 3.26
+  },
+  {
+   "w": "joke.",
+   "a": 3.26,
+   "b": 3.5
+  }
+ ],
+ "whisper": "In England, the crew treated the whole thing as a joke.",
+ "zgodnosc": 1.0
+}

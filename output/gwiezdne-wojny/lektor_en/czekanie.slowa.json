@@ -1,0 +1,72 @@
+{
+ "text": "But after the third film he stopped, and the wait lasted sixteen years.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "after",
+   "a": 0.16,
+   "b": 0.46
+  },
+  {
+   "w": "the",
+   "a": 0.46,
+   "b": 0.64
+  },
+  {
+   "w": "third",
+   "a": 0.64,
+   "b": 0.92
+  },
+  {
+   "w": "film,",
+   "a": 0.92,
+   "b": 1.24
+  },
+  {
+   "w": "he",
+   "a": 1.26,
+   "b": 1.38
+  },
+  {
+   "w": "stopped",
+   "a": 1.38,
+   "b": 1.8
+  },
+  {
+   "w": "and",
+   "a": 1.8,
+   "b": 2.6
+  },
+  {
+   "w": "the",
+   "a": 2.6,
+   "b": 2.74
+  },
+  {
+   "w": "wait",
+   "a": 2.74,
+   "b": 2.98
+  },
+  {
+   "w": "lasted",
+   "a": 2.98,
+   "b": 3.46
+  },
+  {
+   "w": "16",
+   "a": 3.46,
+   "b": 3.9
+  },
+  {
+   "w": "years.",
+   "a": 3.9,
+   "b": 4.36
+  }
+ ],
+ "whisper": "But after the third film, he stopped and the wait lasted 16 years.",
+ "zgodnosc": 0.96
+}

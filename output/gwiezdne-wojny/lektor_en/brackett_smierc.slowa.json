@@ -1,0 +1,57 @@
+{
+ "text": "Just weeks after finishing it, Leigh Brackett died of cancer.",
+ "slowa": [
+  {
+   "w": "Just",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "weeks",
+   "a": 0.2,
+   "b": 0.46
+  },
+  {
+   "w": "after",
+   "a": 0.46,
+   "b": 0.74
+  },
+  {
+   "w": "finishing",
+   "a": 0.74,
+   "b": 1.14
+  },
+  {
+   "w": "it,",
+   "a": 1.14,
+   "b": 1.52
+  },
+  {
+   "w": "Lee",
+   "a": 2.04,
+   "b": 2.22
+  },
+  {
+   "w": "Brackett",
+   "a": 2.22,
+   "b": 2.66
+  },
+  {
+   "w": "died",
+   "a": 2.66,
+   "b": 2.88
+  },
+  {
+   "w": "of",
+   "a": 2.88,
+   "b": 3.08
+  },
+  {
+   "w": "cancer.",
+   "a": 3.08,
+   "b": 3.4
+  }
+ ],
+ "whisper": "Just weeks after finishing it, Lee Brackett died of cancer.",
+ "zgodnosc": 0.9
+}

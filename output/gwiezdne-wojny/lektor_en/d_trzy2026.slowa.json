@@ -1,0 +1,77 @@
+{
+ "text": "But ask him today, and he says he had three more movies to make.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "ask",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "him",
+   "a": 0.34,
+   "b": 0.5
+  },
+  {
+   "w": "today",
+   "a": 0.5,
+   "b": 0.94
+  },
+  {
+   "w": "when",
+   "a": 0.94,
+   "b": 1.7
+  },
+  {
+   "w": "he",
+   "a": 1.7,
+   "b": 1.82
+  },
+  {
+   "w": "says",
+   "a": 1.82,
+   "b": 2.04
+  },
+  {
+   "w": "he",
+   "a": 2.04,
+   "b": 2.24
+  },
+  {
+   "w": "had",
+   "a": 2.24,
+   "b": 2.44
+  },
+  {
+   "w": "three",
+   "a": 2.44,
+   "b": 2.72
+  },
+  {
+   "w": "more",
+   "a": 2.72,
+   "b": 2.92
+  },
+  {
+   "w": "movies",
+   "a": 2.92,
+   "b": 3.26
+  },
+  {
+   "w": "to",
+   "a": 3.26,
+   "b": 3.48
+  },
+  {
+   "w": "make.",
+   "a": 3.48,
+   "b": 3.7
+  }
+ ],
+ "whisper": "but ask him today when he says he had three more movies to make.",
+ "zgodnosc": 0.929
+}

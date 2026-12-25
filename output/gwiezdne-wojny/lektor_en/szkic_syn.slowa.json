@@ -1,0 +1,72 @@
+{
+ "text": "In the next he's a sensitive young artist who insists he's no warrior.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "the",
+   "a": 0.18,
+   "b": 0.28
+  },
+  {
+   "w": "next,",
+   "a": 0.28,
+   "b": 0.54
+  },
+  {
+   "w": "he's",
+   "a": 0.84,
+   "b": 1.06
+  },
+  {
+   "w": "a",
+   "a": 1.06,
+   "b": 1.2
+  },
+  {
+   "w": "sensitive",
+   "a": 1.2,
+   "b": 1.58
+  },
+  {
+   "w": "young",
+   "a": 1.58,
+   "b": 1.96
+  },
+  {
+   "w": "artist",
+   "a": 1.96,
+   "b": 2.3
+  },
+  {
+   "w": "who",
+   "a": 2.3,
+   "b": 2.56
+  },
+  {
+   "w": "insists",
+   "a": 2.56,
+   "b": 2.78
+  },
+  {
+   "w": "he's",
+   "a": 2.78,
+   "b": 3.2
+  },
+  {
+   "w": "no",
+   "a": 3.2,
+   "b": 3.36
+  },
+  {
+   "w": "warrior.",
+   "a": 3.36,
+   "b": 3.72
+  }
+ ],
+ "whisper": "In the next, he's a sensitive young artist who insists he's no warrior.",
+ "zgodnosc": 1.0
+}

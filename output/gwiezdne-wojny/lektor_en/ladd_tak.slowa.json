@@ -1,0 +1,82 @@
+{
+ "text": "At Fox, Alan Ladd Junior didn't quite get it either, but he believed in Lucas.",
+ "slowa": [
+  {
+   "w": "At",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Fox,",
+   "a": 0.18,
+   "b": 0.52
+  },
+  {
+   "w": "Alan",
+   "a": 1.24,
+   "b": 1.52
+  },
+  {
+   "w": "Lai",
+   "a": 1.52,
+   "b": 1.94
+  },
+  {
+   "w": "Jr.",
+   "a": 1.94,
+   "b": 2.26
+  },
+  {
+   "w": "didn't",
+   "a": 2.58,
+   "b": 2.78
+  },
+  {
+   "w": "quite",
+   "a": 2.78,
+   "b": 2.94
+  },
+  {
+   "w": "get",
+   "a": 2.94,
+   "b": 3.16
+  },
+  {
+   "w": "it",
+   "a": 3.16,
+   "b": 3.32
+  },
+  {
+   "w": "either,",
+   "a": 3.32,
+   "b": 3.68
+  },
+  {
+   "w": "but",
+   "a": 4.1,
+   "b": 4.28
+  },
+  {
+   "w": "he",
+   "a": 4.28,
+   "b": 4.4
+  },
+  {
+   "w": "believed",
+   "a": 4.4,
+   "b": 4.74
+  },
+  {
+   "w": "in",
+   "a": 4.74,
+   "b": 4.94
+  },
+  {
+   "w": "Lucas.",
+   "a": 4.94,
+   "b": 5.24
+  }
+ ],
+ "whisper": "At Fox, Alan Lai Jr. didn't quite get it either, but he believed in Lucas.",
+ "zgodnosc": 0.867
+}

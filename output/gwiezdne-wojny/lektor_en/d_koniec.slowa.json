@@ -1,0 +1,72 @@
+{
+ "text": "You get told no, cross out the number, and type the next page.",
+ "slowa": [
+  {
+   "w": "you",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "get",
+   "a": 0.18,
+   "b": 0.38
+  },
+  {
+   "w": "told",
+   "a": 0.38,
+   "b": 0.66
+  },
+  {
+   "w": "no,",
+   "a": 0.66,
+   "b": 0.98
+  },
+  {
+   "w": "cross",
+   "a": 1.5,
+   "b": 1.82
+  },
+  {
+   "w": "out",
+   "a": 1.82,
+   "b": 2.1
+  },
+  {
+   "w": "the",
+   "a": 2.1,
+   "b": 2.2
+  },
+  {
+   "w": "number",
+   "a": 2.2,
+   "b": 2.52
+  },
+  {
+   "w": "and",
+   "a": 2.52,
+   "b": 3.18
+  },
+  {
+   "w": "type",
+   "a": 3.18,
+   "b": 3.46
+  },
+  {
+   "w": "the",
+   "a": 3.46,
+   "b": 3.66
+  },
+  {
+   "w": "next",
+   "a": 3.66,
+   "b": 3.84
+  },
+  {
+   "w": "page.",
+   "a": 3.84,
+   "b": 4.16
+  }
+ ],
+ "whisper": "you get told no, cross out the number and type the next page.",
+ "zgodnosc": 1.0
+}

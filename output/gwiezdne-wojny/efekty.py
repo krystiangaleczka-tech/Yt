@@ -2,8 +2,8 @@
 
 Kod nie liczy żadnego dźwięku (reżyser 10.12.2026: „Wywal syntezę muzyki i SFX w kodzie — niech kod tylko wyzwala
 gotowe, prawdziwe pliki z lokalnej paczki”; Podręcznik → Dźwięk). Chwile bierze z funkcji cz_<klucz>() ujęć, więc obraz
-i dźwięk mają jedno źródło: po nagraniu lektora oba przesuną się razem. Miks (losowanie wariantu, ściszenie pod lektorem)
-dochodzi, kiedy reżyser wybierze źródło paczki.
+i dźwięk mają jedno źródło: po nagraniu lektora oba przesuną się razem. Pliki do kategorii dobiera paczka.py, a miks
+(kolejny wariant, ściszenie pod lektorem) robi miks_efektow.py.
 
   python3 -B -I efekty.py   → sprawdza listę i zapisuje docs/filmy/gwiezdne-wojny/DZWIEK.md
 """
@@ -661,8 +661,9 @@ def main():
     klucze = [render.KOL[i] for i in render.NARYSOWANE]
     brak = [k for k in klucze if "z_" + k not in globals()]
     uzyte, md = {}, ["# Dźwięk — zdarzenia ujęć", "",
-                     "Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra obraz. Dźwięki będą plikami z paczki "
-                     "(decyzja reżysera z 10.12.2026: bez syntezy w kodzie). Źródło paczki wybiera reżyser; do tego czasu film jest bez efektów.", ""]
+                     "Generuje `output/gwiezdne-wojny/efekty.py` z tych samych chwil, z których gra obraz. Dźwięki to pliki z lokalnej paczki "
+                     "(decyzja reżysera z 10.12.2026: bez syntezy w kodzie), spis w [LICENCJE_DZWIEKU.md](LICENCJE_DZWIEKU.md). "
+                     "Przepisy warstw: `paczka.py`, miks: `miks_efektow.py`.", ""]
     for k in klucze:
         if k in brak:
             continue

@@ -1,0 +1,92 @@
+{
+ "text": "Lucas took his movie to the Tunisian desert, and got the first winter rain in fifty years.",
+ "slowa": [
+  {
+   "w": "Lucas",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "took",
+   "a": 0.28,
+   "b": 0.48
+  },
+  {
+   "w": "his",
+   "a": 0.48,
+   "b": 0.62
+  },
+  {
+   "w": "movie",
+   "a": 0.62,
+   "b": 0.92
+  },
+  {
+   "w": "to",
+   "a": 0.92,
+   "b": 1.22
+  },
+  {
+   "w": "the",
+   "a": 1.22,
+   "b": 1.74
+  },
+  {
+   "w": "Tunisian",
+   "a": 1.74,
+   "b": 2.22
+  },
+  {
+   "w": "Desert",
+   "a": 2.22,
+   "b": 2.6
+  },
+  {
+   "w": "and",
+   "a": 2.6,
+   "b": 3.26
+  },
+  {
+   "w": "got",
+   "a": 3.26,
+   "b": 3.42
+  },
+  {
+   "w": "the",
+   "a": 3.42,
+   "b": 3.6
+  },
+  {
+   "w": "first",
+   "a": 3.6,
+   "b": 3.86
+  },
+  {
+   "w": "winter",
+   "a": 3.86,
+   "b": 4.16
+  },
+  {
+   "w": "rain",
+   "a": 4.16,
+   "b": 4.6
+  },
+  {
+   "w": "in",
+   "a": 4.6,
+   "b": 5.06
+  },
+  {
+   "w": "50",
+   "a": 5.06,
+   "b": 5.34
+  },
+  {
+   "w": "years.",
+   "a": 5.34,
+   "b": 5.66
+  }
+ ],
+ "whisper": "Lucas took his movie to the Tunisian Desert and got the first winter rain in 50 years.",
+ "zgodnosc": 0.97
+}

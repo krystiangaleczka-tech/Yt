@@ -490,7 +490,11 @@ def _strup(i=0, seed=351):
 
 def cz_d_zmiana():
     st_, tr, ac = sl("d_zmiana", "started"), sl("d_zmiana", "trilogy"), sl("d_zmiana", "actors")
-    return dict(podnosi=0.0, zerka=[0.95, 1.65], drapie=[st_ + 0.10, st_ + 0.66, tr - 0.02], zbiera=tr + 0.52, chowa=ac - 0.62, klepie=ac + 0.06)
+    d2 = min(tr - 0.02, ac - 1.40)   # przy szybszym lektorze drapanie zaczyna się wcześniej: każda okładka ma swoje 0,5 s, zanim schowa stosik
+    d1 = min(st_ + 0.66, d2 - 0.46)
+    d0 = min(st_ + 0.10, d1 - 0.52)
+    zb = min(tr + 0.52, ac - 0.98)
+    return dict(podnosi=0.0, zerka=[min(0.95, d0 - 1.00), min(1.65, d0 - 0.42)], drapie=[d0, d1, d2], zbiera=zb, chowa=max(zb + 0.40, ac - 0.62), klepie=ac + 0.06)
 
 
 def s_d_zmiana(st, w, t, T):

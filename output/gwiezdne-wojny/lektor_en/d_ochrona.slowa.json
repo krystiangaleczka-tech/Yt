@@ -1,0 +1,42 @@
+{
+ "text": "He wanted a giant to protect it.",
+ "slowa": [
+  {
+   "w": "you",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "wanted",
+   "a": 0.12,
+   "b": 0.36
+  },
+  {
+   "w": "a",
+   "a": 0.36,
+   "b": 0.56
+  },
+  {
+   "w": "giant",
+   "a": 0.56,
+   "b": 0.98
+  },
+  {
+   "w": "to",
+   "a": 0.98,
+   "b": 1.26
+  },
+  {
+   "w": "protect",
+   "a": 1.26,
+   "b": 1.6
+  },
+  {
+   "w": "it.",
+   "a": 1.6,
+   "b": 1.88
+  }
+ ],
+ "whisper": "you wanted a giant to protect it.",
+ "zgodnosc": 0.857
+}

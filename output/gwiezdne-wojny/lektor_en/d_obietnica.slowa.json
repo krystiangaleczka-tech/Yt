@@ -1,0 +1,67 @@
+{
+ "text": "Either way, Iger writes, Lucas took that purchase as a quiet promise.",
+ "slowa": [
+  {
+   "w": "Either",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "way,",
+   "a": 0.28,
+   "b": 0.66
+  },
+  {
+   "w": "Igor",
+   "a": 1.4,
+   "b": 1.62
+  },
+  {
+   "w": "writes,",
+   "a": 1.62,
+   "b": 2.14
+  },
+  {
+   "w": "Lucas",
+   "a": 2.6,
+   "b": 2.82
+  },
+  {
+   "w": "took",
+   "a": 2.82,
+   "b": 3.06
+  },
+  {
+   "w": "that",
+   "a": 3.06,
+   "b": 3.26
+  },
+  {
+   "w": "purchase",
+   "a": 3.26,
+   "b": 3.58
+  },
+  {
+   "w": "as",
+   "a": 3.58,
+   "b": 3.84
+  },
+  {
+   "w": "a",
+   "a": 3.84,
+   "b": 3.94
+  },
+  {
+   "w": "quiet",
+   "a": 3.94,
+   "b": 4.2
+  },
+  {
+   "w": "promise.",
+   "a": 4.2,
+   "b": 4.6
+  }
+ ],
+ "whisper": "Either way, Igor writes, Lucas took that purchase as a quiet promise.",
+ "zgodnosc": 0.917
+}

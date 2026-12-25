@@ -129,7 +129,7 @@ def scena_a(st, t, brama=1.0, rama=True):
 
 def cz_ilm_magazyn():
     fi, stu = sl("ilm_magazyn", "filled"), sl("ilm_magazyn", "students")
-    return dict(brama=0.0, otwarta=1.25, wchodzi=fi + 0.05, drugi=fi + 0.55, klinuje=stu + 0.12, puszcza=stu + 1.15)
+    return dict(brama=0.0, otwarta=1.25, wchodzi=min(fi + 0.05, stu - 0.80), drugi=min(fi + 0.55, stu - 0.36), klinuje=stu + 0.12, puszcza=stu + 1.15)
 
 
 def s_ilm_magazyn(st, w, t, T):
@@ -533,7 +533,7 @@ def wieza(st, t, nazwa, x, y, p, w, n, kol, zloz=0.0, prz=0.0, gotowe=None, czub
 
 def cz_wielkie():
     en, nb = sl("wielkie", "enormous"), sl("wielkie", "nobody")
-    return dict(pietro=0.42, wybija=en + 0.02, przechyla=nb - 0.10, sklada=nb + 0.42, lezy=nb + 1.25)
+    return dict(pietro=min(0.42, en - 0.50), wybija=en + 0.02, przechyla=nb - 0.10, sklada=nb + 0.42, lezy=nb + 1.25)
 
 
 def s_wielkie(st, w, t, T):

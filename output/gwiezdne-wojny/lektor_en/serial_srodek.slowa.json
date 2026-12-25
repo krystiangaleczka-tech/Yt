@@ -1,0 +1,72 @@
+{
+ "text": "But those came in weekly chapters, so you often walked in halfway through.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "those",
+   "a": 0.14,
+   "b": 0.4
+  },
+  {
+   "w": "came",
+   "a": 0.4,
+   "b": 0.7
+  },
+  {
+   "w": "in",
+   "a": 0.7,
+   "b": 0.92
+  },
+  {
+   "w": "weekly",
+   "a": 0.92,
+   "b": 1.38
+  },
+  {
+   "w": "chapters,",
+   "a": 1.38,
+   "b": 2.1
+  },
+  {
+   "w": "so",
+   "a": 2.56,
+   "b": 2.9
+  },
+  {
+   "w": "you",
+   "a": 2.9,
+   "b": 3.06
+  },
+  {
+   "w": "often",
+   "a": 3.06,
+   "b": 3.34
+  },
+  {
+   "w": "walked",
+   "a": 3.34,
+   "b": 3.7
+  },
+  {
+   "w": "in",
+   "a": 3.7,
+   "b": 3.92
+  },
+  {
+   "w": "halfway",
+   "a": 3.92,
+   "b": 4.24
+  },
+  {
+   "w": "through.",
+   "a": 4.24,
+   "b": 4.64
+  }
+ ],
+ "whisper": "But those came in weekly chapters, so you often walked in halfway through.",
+ "zgodnosc": 1.0
+}

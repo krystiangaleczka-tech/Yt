@@ -1,0 +1,92 @@
+{
+ "text": "And the ship's cockpit was filled with jet engine parts, because scrap was all they could afford.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "the",
+   "a": 0.14,
+   "b": 0.26
+  },
+  {
+   "w": "ship's",
+   "a": 0.26,
+   "b": 0.62
+  },
+  {
+   "w": "cockpit",
+   "a": 0.62,
+   "b": 1.04
+  },
+  {
+   "w": "was",
+   "a": 1.04,
+   "b": 1.5
+  },
+  {
+   "w": "filled",
+   "a": 1.5,
+   "b": 1.82
+  },
+  {
+   "w": "with",
+   "a": 1.82,
+   "b": 2.1
+  },
+  {
+   "w": "jet",
+   "a": 2.1,
+   "b": 2.36
+  },
+  {
+   "w": "engine",
+   "a": 2.36,
+   "b": 2.76
+  },
+  {
+   "w": "parts",
+   "a": 2.76,
+   "b": 3.26
+  },
+  {
+   "w": "because",
+   "a": 3.26,
+   "b": 4.0
+  },
+  {
+   "w": "scrap",
+   "a": 4.0,
+   "b": 4.42
+  },
+  {
+   "w": "was",
+   "a": 4.42,
+   "b": 4.68
+  },
+  {
+   "w": "all",
+   "a": 4.68,
+   "b": 4.94
+  },
+  {
+   "w": "they",
+   "a": 4.94,
+   "b": 5.08
+  },
+  {
+   "w": "could",
+   "a": 5.08,
+   "b": 5.22
+  },
+  {
+   "w": "afford.",
+   "a": 5.22,
+   "b": 5.48
+  }
+ ],
+ "whisper": "and the ship's cockpit was filled with jet engine parts because scrap was all they could afford.",
+ "zgodnosc": 1.0
+}

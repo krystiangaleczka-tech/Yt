@@ -70,6 +70,7 @@ def zmierz(film):
             s = t + zloz.okno_kwestii(snd, klucz in zloz.HAK)[0]
             v = wczytaj(wav) * zloz.LEKTOR_GLOSNOSC
             a = int(round(s * SR))
+            v, a = v[max(0, -a):], max(0, a)   # głos może zacząć się przed pierwszą klatką filmu
             b = min(len(glos), a + len(v))
             if b > a:
                 glos[a:b] += v[:b - a]

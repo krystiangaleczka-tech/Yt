@@ -1,0 +1,77 @@
+{
+ "text": "In her draft, Luke meets his father's ghost, so the villain is somebody else.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "her",
+   "a": 0.18,
+   "b": 0.32
+  },
+  {
+   "w": "draft,",
+   "a": 0.32,
+   "b": 0.74
+  },
+  {
+   "w": "Luke",
+   "a": 1.04,
+   "b": 1.3
+  },
+  {
+   "w": "meets",
+   "a": 1.3,
+   "b": 1.66
+  },
+  {
+   "w": "his",
+   "a": 1.66,
+   "b": 1.84
+  },
+  {
+   "w": "father's",
+   "a": 1.84,
+   "b": 2.32
+  },
+  {
+   "w": "ghost,",
+   "a": 2.32,
+   "b": 2.72
+  },
+  {
+   "w": "so",
+   "a": 3.06,
+   "b": 3.36
+  },
+  {
+   "w": "the",
+   "a": 3.36,
+   "b": 3.5
+  },
+  {
+   "w": "villain",
+   "a": 3.5,
+   "b": 3.76
+  },
+  {
+   "w": "is",
+   "a": 3.76,
+   "b": 4.12
+  },
+  {
+   "w": "somebody",
+   "a": 4.12,
+   "b": 4.44
+  },
+  {
+   "w": "else.",
+   "a": 4.44,
+   "b": 4.74
+  }
+ ],
+ "whisper": "In her draft, Luke meets his father's ghost, so the villain is somebody else.",
+ "zgodnosc": 1.0
+}

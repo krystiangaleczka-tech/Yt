@@ -1,0 +1,87 @@
+{
+ "text": "But Lucas and his producer, Gary Kurtz, still had one mischievous idea for the title page.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "Lucas",
+   "a": 0.16,
+   "b": 0.5
+  },
+  {
+   "w": "and",
+   "a": 0.5,
+   "b": 0.9
+  },
+  {
+   "w": "his",
+   "a": 0.9,
+   "b": 1.06
+  },
+  {
+   "w": "producer,",
+   "a": 1.06,
+   "b": 1.56
+  },
+  {
+   "w": "Gary",
+   "a": 2.16,
+   "b": 2.42
+  },
+  {
+   "w": "Kurtz,",
+   "a": 2.42,
+   "b": 3.04
+  },
+  {
+   "w": "still",
+   "a": 3.48,
+   "b": 3.78
+  },
+  {
+   "w": "had",
+   "a": 3.78,
+   "b": 4.02
+  },
+  {
+   "w": "one",
+   "a": 4.02,
+   "b": 4.28
+  },
+  {
+   "w": "mischievous",
+   "a": 4.28,
+   "b": 4.9
+  },
+  {
+   "w": "idea",
+   "a": 4.9,
+   "b": 5.34
+  },
+  {
+   "w": "for",
+   "a": 5.34,
+   "b": 5.54
+  },
+  {
+   "w": "the",
+   "a": 5.54,
+   "b": 5.66
+  },
+  {
+   "w": "title",
+   "a": 5.66,
+   "b": 5.9
+  },
+  {
+   "w": "page.",
+   "a": 5.9,
+   "b": 6.2
+  }
+ ],
+ "whisper": "But Lucas and his producer, Gary Kurtz, still had one mischievous idea for the title page.",
+ "zgodnosc": 1.0
+}

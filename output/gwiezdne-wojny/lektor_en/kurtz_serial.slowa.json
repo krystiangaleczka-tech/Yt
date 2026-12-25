@@ -1,0 +1,87 @@
+{
+ "text": "It would feel like those Saturday chapters: you walk in, and you've already missed the start.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "would",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "feel",
+   "a": 0.3,
+   "b": 0.54
+  },
+  {
+   "w": "like",
+   "a": 0.54,
+   "b": 0.94
+  },
+  {
+   "w": "those",
+   "a": 0.94,
+   "b": 1.28
+  },
+  {
+   "w": "Saturday",
+   "a": 1.28,
+   "b": 1.74
+  },
+  {
+   "w": "chapters",
+   "a": 1.74,
+   "b": 2.32
+  },
+  {
+   "w": "you",
+   "a": 2.32,
+   "b": 3.22
+  },
+  {
+   "w": "walk",
+   "a": 3.22,
+   "b": 3.56
+  },
+  {
+   "w": "in",
+   "a": 3.56,
+   "b": 3.9
+  },
+  {
+   "w": "and",
+   "a": 3.9,
+   "b": 4.54
+  },
+  {
+   "w": "you've",
+   "a": 4.54,
+   "b": 4.76
+  },
+  {
+   "w": "already",
+   "a": 4.76,
+   "b": 5.18
+  },
+  {
+   "w": "missed",
+   "a": 5.18,
+   "b": 5.5
+  },
+  {
+   "w": "the",
+   "a": 5.5,
+   "b": 5.7
+  },
+  {
+   "w": "start.",
+   "a": 5.7,
+   "b": 6.02
+  }
+ ],
+ "whisper": "It would feel like those Saturday chapters you walk in and you've already missed the start.",
+ "zgodnosc": 1.0
+}

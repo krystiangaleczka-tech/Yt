@@ -1,0 +1,92 @@
+{
+ "text": "So in London, set decorator Roger Christian turned an old camera flash handle into a legendary weapon.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.38
+  },
+  {
+   "w": "London,",
+   "a": 0.38,
+   "b": 0.72
+  },
+  {
+   "w": "said",
+   "a": 1.16,
+   "b": 1.52
+  },
+  {
+   "w": "decorator",
+   "a": 1.52,
+   "b": 2.16
+  },
+  {
+   "w": "Roger",
+   "a": 2.16,
+   "b": 2.44
+  },
+  {
+   "w": "Christian",
+   "a": 2.44,
+   "b": 2.92
+  },
+  {
+   "w": "turned",
+   "a": 2.92,
+   "b": 3.28
+  },
+  {
+   "w": "an",
+   "a": 3.28,
+   "b": 3.5
+  },
+  {
+   "w": "old",
+   "a": 3.5,
+   "b": 3.7
+  },
+  {
+   "w": "camera",
+   "a": 3.7,
+   "b": 4.12
+  },
+  {
+   "w": "flash",
+   "a": 4.12,
+   "b": 4.46
+  },
+  {
+   "w": "handle",
+   "a": 4.46,
+   "b": 4.9
+  },
+  {
+   "w": "into",
+   "a": 4.9,
+   "b": 5.46
+  },
+  {
+   "w": "a",
+   "a": 5.46,
+   "b": 5.66
+  },
+  {
+   "w": "legendary",
+   "a": 5.66,
+   "b": 6.1
+  },
+  {
+   "w": "weapon.",
+   "a": 6.1,
+   "b": 6.52
+  }
+ ],
+ "whisper": "So in London, said decorator Roger Christian turned an old camera flash handle into a legendary weapon.",
+ "zgodnosc": 0.941
+}

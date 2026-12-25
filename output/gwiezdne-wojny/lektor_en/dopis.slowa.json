@@ -1,0 +1,77 @@
+{
+ "text": "So in April 1981, the first movie finally had a Four pasted onto it.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "in",
+   "a": 0.18,
+   "b": 0.36
+  },
+  {
+   "w": "April",
+   "a": 0.36,
+   "b": 0.68
+  },
+  {
+   "w": "1981,",
+   "a": 0.68,
+   "b": 1.9
+  },
+  {
+   "w": "the",
+   "a": 2.44,
+   "b": 2.78
+  },
+  {
+   "w": "first",
+   "a": 2.78,
+   "b": 2.98
+  },
+  {
+   "w": "movie",
+   "a": 2.98,
+   "b": 3.4
+  },
+  {
+   "w": "finally",
+   "a": 3.4,
+   "b": 3.76
+  },
+  {
+   "w": "had",
+   "a": 3.76,
+   "b": 4.04
+  },
+  {
+   "w": "a",
+   "a": 4.04,
+   "b": 4.14
+  },
+  {
+   "w": "four",
+   "a": 4.14,
+   "b": 4.46
+  },
+  {
+   "w": "pasted",
+   "a": 4.46,
+   "b": 5.34
+  },
+  {
+   "w": "onto",
+   "a": 5.34,
+   "b": 5.54
+  },
+  {
+   "w": "it.",
+   "a": 5.54,
+   "b": 5.8
+  }
+ ],
+ "whisper": "So in April 1981, the first movie finally had a four pasted onto it.",
+ "zgodnosc": 1.0
+}

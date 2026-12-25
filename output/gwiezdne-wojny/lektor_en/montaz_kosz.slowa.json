@@ -1,0 +1,82 @@
+{
+ "text": "The first edit was so bad that they threw it out and started over.",
+ "slowa": [
+  {
+   "w": "on",
+   "a": 0.0,
+   "b": 0.4
+  },
+  {
+   "w": "the",
+   "a": 0.4,
+   "b": 0.66
+  },
+  {
+   "w": "first",
+   "a": 0.66,
+   "b": 1.0
+  },
+  {
+   "w": "edit",
+   "a": 1.0,
+   "b": 1.4
+  },
+  {
+   "w": "was",
+   "a": 1.4,
+   "b": 1.78
+  },
+  {
+   "w": "so",
+   "a": 1.78,
+   "b": 2.0
+  },
+  {
+   "w": "bad",
+   "a": 2.0,
+   "b": 2.34
+  },
+  {
+   "w": "that",
+   "a": 2.34,
+   "b": 2.92
+  },
+  {
+   "w": "they",
+   "a": 2.92,
+   "b": 3.06
+  },
+  {
+   "w": "threw",
+   "a": 3.06,
+   "b": 3.32
+  },
+  {
+   "w": "it",
+   "a": 3.32,
+   "b": 3.48
+  },
+  {
+   "w": "out",
+   "a": 3.48,
+   "b": 3.68
+  },
+  {
+   "w": "and",
+   "a": 3.68,
+   "b": 3.9
+  },
+  {
+   "w": "started",
+   "a": 3.9,
+   "b": 4.22
+  },
+  {
+   "w": "over.",
+   "a": 4.22,
+   "b": 4.54
+  }
+ ],
+ "whisper": "on the first edit was so bad that they threw it out and started over.",
+ "zgodnosc": 0.966
+}

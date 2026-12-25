@@ -1,0 +1,72 @@
+{
+ "text": "It starts with a refusal that had nothing to do with Star Wars.",
+ "slowa": [
+  {
+   "w": "It",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "starts",
+   "a": 0.16,
+   "b": 0.42
+  },
+  {
+   "w": "with",
+   "a": 0.42,
+   "b": 0.68
+  },
+  {
+   "w": "a",
+   "a": 0.68,
+   "b": 0.76
+  },
+  {
+   "w": "refusal",
+   "a": 0.76,
+   "b": 1.22
+  },
+  {
+   "w": "that",
+   "a": 1.22,
+   "b": 1.82
+  },
+  {
+   "w": "had",
+   "a": 1.82,
+   "b": 1.98
+  },
+  {
+   "w": "nothing",
+   "a": 1.98,
+   "b": 2.22
+  },
+  {
+   "w": "to",
+   "a": 2.22,
+   "b": 2.44
+  },
+  {
+   "w": "do",
+   "a": 2.44,
+   "b": 2.6
+  },
+  {
+   "w": "with",
+   "a": 2.6,
+   "b": 2.74
+  },
+  {
+   "w": "Star",
+   "a": 2.74,
+   "b": 3.0
+  },
+  {
+   "w": "Wars.",
+   "a": 3.0,
+   "b": 3.24
+  }
+ ],
+ "whisper": "It starts with a refusal that had nothing to do with Star Wars.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,72 @@
+{
+ "text": "But at an early meeting about Seven, he learned the story wasn't his.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.24
+  },
+  {
+   "w": "at",
+   "a": 0.24,
+   "b": 0.52
+  },
+  {
+   "w": "an",
+   "a": 0.52,
+   "b": 0.64
+  },
+  {
+   "w": "early",
+   "a": 0.64,
+   "b": 0.84
+  },
+  {
+   "w": "meeting",
+   "a": 0.84,
+   "b": 1.24
+  },
+  {
+   "w": "about",
+   "a": 1.24,
+   "b": 2.12
+  },
+  {
+   "w": "seven,",
+   "a": 2.12,
+   "b": 2.58
+  },
+  {
+   "w": "he",
+   "a": 2.96,
+   "b": 3.1
+  },
+  {
+   "w": "learned",
+   "a": 3.1,
+   "b": 3.3
+  },
+  {
+   "w": "the",
+   "a": 3.3,
+   "b": 3.48
+  },
+  {
+   "w": "story",
+   "a": 3.48,
+   "b": 3.76
+  },
+  {
+   "w": "wasn't",
+   "a": 3.76,
+   "b": 4.24
+  },
+  {
+   "w": "his.",
+   "a": 4.24,
+   "b": 4.4
+  }
+ ],
+ "whisper": "But at an early meeting about seven, he learned the story wasn't his.",
+ "zgodnosc": 1.0
+}

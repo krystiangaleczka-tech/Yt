@@ -1,0 +1,82 @@
+{
+ "text": "One became Four, Two became Five, and twelve became nine, then six, then nine again.",
+ "slowa": [
+  {
+   "w": "One",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "became",
+   "a": 0.22,
+   "b": 0.52
+  },
+  {
+   "w": "four,",
+   "a": 0.52,
+   "b": 1.04
+  },
+  {
+   "w": "two",
+   "a": 1.66,
+   "b": 1.84
+  },
+  {
+   "w": "became",
+   "a": 1.84,
+   "b": 2.16
+  },
+  {
+   "w": "five,",
+   "a": 2.16,
+   "b": 2.76
+  },
+  {
+   "w": "and",
+   "a": 3.1,
+   "b": 3.62
+  },
+  {
+   "w": "twelve",
+   "a": 3.62,
+   "b": 3.84
+  },
+  {
+   "w": "became",
+   "a": 3.84,
+   "b": 4.18
+  },
+  {
+   "w": "nine,",
+   "a": 4.18,
+   "b": 4.6
+  },
+  {
+   "w": "then",
+   "a": 5.04,
+   "b": 5.14
+  },
+  {
+   "w": "six,",
+   "a": 5.14,
+   "b": 5.52
+  },
+  {
+   "w": "then",
+   "a": 5.8,
+   "b": 5.92
+  },
+  {
+   "w": "nine",
+   "a": 5.92,
+   "b": 6.16
+  },
+  {
+   "w": "again.",
+   "a": 6.16,
+   "b": 6.42
+  }
+ ],
+ "whisper": "One became four, two became five, and twelve became nine, then six, then nine again.",
+ "zgodnosc": 1.0
+}

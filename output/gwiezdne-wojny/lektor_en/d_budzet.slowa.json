@@ -1,0 +1,77 @@
+{
+ "text": "When the board finally gave in, he got eight and a half million dollars.",
+ "slowa": [
+  {
+   "w": "When",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "the",
+   "a": 0.2,
+   "b": 0.34
+  },
+  {
+   "w": "board",
+   "a": 0.34,
+   "b": 0.6
+  },
+  {
+   "w": "finally",
+   "a": 0.6,
+   "b": 1.06
+  },
+  {
+   "w": "gave",
+   "a": 1.06,
+   "b": 1.44
+  },
+  {
+   "w": "in,",
+   "a": 1.44,
+   "b": 1.68
+  },
+  {
+   "w": "he",
+   "a": 2.02,
+   "b": 2.18
+  },
+  {
+   "w": "got",
+   "a": 2.18,
+   "b": 2.38
+  },
+  {
+   "w": "eight",
+   "a": 2.38,
+   "b": 2.68
+  },
+  {
+   "w": "and",
+   "a": 2.68,
+   "b": 2.86
+  },
+  {
+   "w": "a",
+   "a": 2.86,
+   "b": 2.96
+  },
+  {
+   "w": "half",
+   "a": 2.96,
+   "b": 3.22
+  },
+  {
+   "w": "million",
+   "a": 3.22,
+   "b": 3.64
+  },
+  {
+   "w": "dollars.",
+   "a": 3.64,
+   "b": 4.16
+  }
+ ],
+ "whisper": "When the board finally gave in, he got eight and a half million dollars.",
+ "zgodnosc": 1.0
+}

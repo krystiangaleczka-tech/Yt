@@ -1,0 +1,72 @@
+{
+ "text": "So Fox asked for another one, and the story suddenly needed more story.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "Fox",
+   "a": 0.14,
+   "b": 0.46
+  },
+  {
+   "w": "asked",
+   "a": 0.46,
+   "b": 0.96
+  },
+  {
+   "w": "for",
+   "a": 0.96,
+   "b": 1.24
+  },
+  {
+   "w": "another",
+   "a": 1.24,
+   "b": 1.54
+  },
+  {
+   "w": "one",
+   "a": 1.54,
+   "b": 1.88
+  },
+  {
+   "w": "and",
+   "a": 1.88,
+   "b": 2.66
+  },
+  {
+   "w": "the",
+   "a": 2.66,
+   "b": 2.8
+  },
+  {
+   "w": "story",
+   "a": 2.8,
+   "b": 3.12
+  },
+  {
+   "w": "suddenly",
+   "a": 3.12,
+   "b": 3.76
+  },
+  {
+   "w": "needed",
+   "a": 3.76,
+   "b": 4.12
+  },
+  {
+   "w": "more",
+   "a": 4.12,
+   "b": 4.48
+  },
+  {
+   "w": "story.",
+   "a": 4.48,
+   "b": 4.84
+  }
+ ],
+ "whisper": "So Fox asked for another one and the story suddenly needed more story.",
+ "zgodnosc": 1.0
+}

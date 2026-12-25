@@ -1,0 +1,72 @@
+{
+ "text": "Lucas tells it differently: one enormous script, cut up, starting in the middle.",
+ "slowa": [
+  {
+   "w": "Lucas",
+   "a": 0.0,
+   "b": 0.32
+  },
+  {
+   "w": "tells",
+   "a": 0.32,
+   "b": 0.64
+  },
+  {
+   "w": "it",
+   "a": 0.64,
+   "b": 0.88
+  },
+  {
+   "w": "differently.",
+   "a": 0.88,
+   "b": 1.32
+  },
+  {
+   "w": "One",
+   "a": 2.02,
+   "b": 2.34
+  },
+  {
+   "w": "enormous",
+   "a": 2.34,
+   "b": 2.66
+  },
+  {
+   "w": "script,",
+   "a": 2.66,
+   "b": 3.06
+  },
+  {
+   "w": "cut",
+   "a": 3.44,
+   "b": 3.68
+  },
+  {
+   "w": "up,",
+   "a": 3.68,
+   "b": 3.96
+  },
+  {
+   "w": "starting",
+   "a": 4.42,
+   "b": 4.78
+  },
+  {
+   "w": "in",
+   "a": 4.78,
+   "b": 5.02
+  },
+  {
+   "w": "the",
+   "a": 5.02,
+   "b": 5.1
+  },
+  {
+   "w": "middle.",
+   "a": 5.1,
+   "b": 5.3
+  }
+ ],
+ "whisper": "Lucas tells it differently. One enormous script, cut up, starting in the middle.",
+ "zgodnosc": 1.0
+}

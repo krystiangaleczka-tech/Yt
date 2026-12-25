@@ -225,7 +225,7 @@ def hustawka(st, t, kat, p=P_LALKI - 0.0022, ox=OSX, oy=OSY, dl=SZN):
 
 def cz_czekanie():
     th, sto, wa, six = (sl("czekanie", x) for x in ("third", "stopped", "wait", "sixteen"))
-    return dict(okladki=[0.62, th - 0.04, sto - 0.36], siada=sto + 0.40, lato=(-0.35, 1.25), jesien=(wa - 0.05, wa + 0.55), zima=(six - 0.02, six + 0.50))
+    return dict(okladki=[min(0.62, th - 0.56), th - 0.04, sto - 0.36], siada=sto + 0.40, lato=(-0.35, 1.25), jesien=(wa - 0.05, wa + 0.55), zima=(six - 0.02, six + 0.50))
 
 
 def s_czekanie(st, w, t, T):
@@ -854,7 +854,8 @@ def _tasma26(d_=78, seed=3221):
 
 def cz_d_trzy2026():
     to, th = sl("d_trzy2026", "today"), sl("d_trzy2026", "three")
-    return dict(wiatr=to - 0.10, okladki=[to, to + 0.16, to + 0.32], siega=[1.75, 2.45], goni=th - 0.04, znika=[4.30, 4.62, 4.95], staje=5.05)
+    sta = min(5.05, koniec_kw("d_trzy2026") + 0.30)   # staje z pustymi rękami tuż po „make”
+    return dict(wiatr=to - 0.10, okladki=[to, to + 0.16, to + 0.32], siega=[min(1.75, th - 1.10), min(2.45, th - 0.45)], goni=th - 0.04, znika=[sta - 0.75, sta - 0.43, sta - 0.10], staje=sta)
 
 
 def s_d_trzy2026(st, w, t, T):

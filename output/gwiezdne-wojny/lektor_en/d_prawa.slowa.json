@@ -1,0 +1,72 @@
+{
+ "text": "And inside that deal were the sequel rights that had once seemed worthless.",
+ "slowa": [
+  {
+   "w": "And",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "inside",
+   "a": 0.16,
+   "b": 0.78
+  },
+  {
+   "w": "that",
+   "a": 0.78,
+   "b": 1.06
+  },
+  {
+   "w": "deal",
+   "a": 1.06,
+   "b": 1.36
+  },
+  {
+   "w": "were",
+   "a": 1.36,
+   "b": 1.58
+  },
+  {
+   "w": "the",
+   "a": 1.58,
+   "b": 1.76
+  },
+  {
+   "w": "sequel",
+   "a": 1.76,
+   "b": 2.04
+  },
+  {
+   "w": "rights",
+   "a": 2.04,
+   "b": 2.4
+  },
+  {
+   "w": "that",
+   "a": 2.4,
+   "b": 2.68
+  },
+  {
+   "w": "had",
+   "a": 2.68,
+   "b": 2.84
+  },
+  {
+   "w": "once",
+   "a": 2.84,
+   "b": 3.08
+  },
+  {
+   "w": "seemed",
+   "a": 3.08,
+   "b": 3.42
+  },
+  {
+   "w": "worthless.",
+   "a": 3.42,
+   "b": 3.82
+  }
+ ],
+ "whisper": "And inside that deal were the sequel rights that had once seemed worthless.",
+ "zgodnosc": 1.0
+}

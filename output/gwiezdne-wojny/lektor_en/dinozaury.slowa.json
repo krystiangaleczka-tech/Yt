@@ -1,0 +1,67 @@
+{
+ "text": "But in 1993, his own effects company brought dinosaurs back with computers.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "in",
+   "a": 0.22,
+   "b": 0.58
+  },
+  {
+   "w": "1993,",
+   "a": 0.58,
+   "b": 1.66
+  },
+  {
+   "w": "his",
+   "a": 2.04,
+   "b": 2.6
+  },
+  {
+   "w": "own",
+   "a": 2.6,
+   "b": 2.88
+  },
+  {
+   "w": "effects",
+   "a": 2.88,
+   "b": 3.18
+  },
+  {
+   "w": "company",
+   "a": 3.18,
+   "b": 3.72
+  },
+  {
+   "w": "brought",
+   "a": 3.72,
+   "b": 4.34
+  },
+  {
+   "w": "dinosaurs",
+   "a": 4.34,
+   "b": 4.98
+  },
+  {
+   "w": "back",
+   "a": 4.98,
+   "b": 5.42
+  },
+  {
+   "w": "with",
+   "a": 5.42,
+   "b": 5.64
+  },
+  {
+   "w": "computers.",
+   "a": 5.64,
+   "b": 6.16
+  }
+ ],
+ "whisper": "But in 1993, his own effects company brought dinosaurs back with computers.",
+ "zgodnosc": 1.0
+}

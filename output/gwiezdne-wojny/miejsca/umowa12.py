@@ -746,7 +746,7 @@ def _rama_k(n=3, tyl=False, w=2 * RW_D, h=2 * RH_D, seed=3305):
 
 def cz_d_konspekty():
     bo, no, du, us = sl("d_konspekty", "bought"), sl("d_konspekty", "no"), sl("d_konspekty", "duty"), sl("d_konspekty", "use")
-    return dict(wsuwa=0.46, przeciera=[0.80, 1.30], unosi=1.72, wiesza=bo + 0.04, prostuje=[bo + 0.52, bo + 0.86], odwraca=du + 0.02, znow=us + 0.10)
+    return dict(wsuwa=0.46, przeciera=[0.80, 1.30], unosi=1.72, wiesza=bo + 0.04, prostuje=[max(bo + 0.30, min(bo + 0.52, du - 0.62)), min(bo + 0.86, du - 0.28)], odwraca=du + 0.02, znow=us + 0.10)
 
 
 def s_d_konspekty(st, w, t, T):
@@ -867,7 +867,10 @@ def _brzeg_e(w=1500, h=92, seed=3313):
 
 def cz_d_obietnica():
     lu, to, pu, pr = sl("d_obietnica", "Lucas"), sl("d_obietnica", "took"), sl("d_obietnica", "purchase"), sl("d_obietnica", "promise")
-    return dict(siega=lu - 0.1, wyrywa=to + 0.16, wiaze=[pu - 0.16, pu + 0.42], zjezdza=pr - 0.30, koniec=pr + 0.30)
+    w1 = min(pu + 0.42, pr - 0.66)   # przy szybszym lektorze cały gest idzie wcześniej, żeby dłoń nie przeskakiwała
+    w0 = min(pu - 0.16, w1 - 0.50)
+    wy = min(to + 0.16, w0 - 0.42)
+    return dict(siega=min(lu - 0.1, wy - 0.58), wyrywa=wy, wiaze=[w0, w1], zjezdza=pr - 0.30, koniec=pr + 0.30)
 
 
 def s_d_obietnica(st, w, t, T):

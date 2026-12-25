@@ -1,0 +1,82 @@
+{
+ "text": "But the giant took the wheel: he could still advise, but nobody had to listen.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "the",
+   "a": 0.16,
+   "b": 0.26
+  },
+  {
+   "w": "giant",
+   "a": 0.26,
+   "b": 0.54
+  },
+  {
+   "w": "took",
+   "a": 0.54,
+   "b": 0.78
+  },
+  {
+   "w": "the",
+   "a": 0.78,
+   "b": 0.94
+  },
+  {
+   "w": "wheel,",
+   "a": 0.94,
+   "b": 1.24
+  },
+  {
+   "w": "you",
+   "a": 1.74,
+   "b": 1.98
+  },
+  {
+   "w": "could",
+   "a": 1.98,
+   "b": 2.14
+  },
+  {
+   "w": "still",
+   "a": 2.14,
+   "b": 2.38
+  },
+  {
+   "w": "advise,",
+   "a": 2.38,
+   "b": 2.86
+  },
+  {
+   "w": "but",
+   "a": 3.54,
+   "b": 3.82
+  },
+  {
+   "w": "nobody",
+   "a": 3.82,
+   "b": 4.14
+  },
+  {
+   "w": "had",
+   "a": 4.14,
+   "b": 4.42
+  },
+  {
+   "w": "to",
+   "a": 4.42,
+   "b": 4.6
+  },
+  {
+   "w": "listen.",
+   "a": 4.6,
+   "b": 4.86
+  }
+ ],
+ "whisper": "But the giant took the wheel, you could still advise, but nobody had to listen.",
+ "zgodnosc": 0.933
+}

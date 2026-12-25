@@ -188,13 +188,14 @@ def scena(st, t, ekran="snieg", kartka=True, wisi=0.0):
 
 def cz_flash_chce():
     fl, rem = sl("flash_chce", "Flash"), sl("flash_chce", "remake")
-    return dict(start=fl - 0.12, nad=fl + 0.42, lapie=rem + 0.02, skoki=[0.36 * i for i in range(1, 4)])
+    return dict(start=fl - 0.12, nad=fl + 0.42, lapie=rem + 0.02, skoki=[0.36 * i for i in range(1, 4) if 0.36 * i < fl + 0.1])
 
 
 def s_flash_chce(st, w, t, T):
     """Chłopiec skacze na poduszce; rakieta wylatuje z ekranu na drucie, osmala mu grzywkę, zatacza koło i wpada w ramiona."""
     cz = cz_flash_chce()
     t0, nad, lap = cz["start"], cz["nad"], cz["lapie"]
+    tl = min(1.0, (lap - nad) / 3.38)   # lot rakiety w tempie lektora: między grzywką a „remake”
     X, H_ = 800, 250
     kadr(st, t, T, "PO", na=(652, 420), ruch_="stoi", pf=P_LALKI, seed=2, drift=0.5, mnoznik=1.2 + 0.03 * A.okno(t, 0, lap), wejscie=(-70, 14, 0.5))
     najazd(st, t, lap - 0.05, (X + 6, 478), P_LALKI, m=1.62, dl=0.4)
@@ -209,22 +210,22 @@ def s_flash_chce(st, w, t, T):
     glx, gly = X, 670 - H_ * 0.82
     rx = ry = None
     if t0 <= t:
-        rx, ry = A.tor(t, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34, (1010, 296)), (nad + 0.95, (1120, 240)), (nad + 1.6, (950, 170)), (nad + 2.35, (560, 206)), (nad + 2.95, (446, 420)), (lap, (X + 8, 516)))
-        a, b = A.tor(t - 0.05, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34, (1010, 296)), (nad + 0.95, (1120, 240)), (nad + 1.6, (950, 170)), (nad + 2.35, (560, 206)), (nad + 2.95, (446, 420)), (lap, (X + 8, 516)))
-        prawo = 1.0 if t < nad + 1.0 or t > nad + 2.62 else -1.0
-        sx = A.tor(t, (nad + 0.86, 1.0), (nad + 1.1, -1.0), (nad + 2.5, -1.0), (nad + 2.74, 1.0))
+        rx, ry = A.tor(t, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34 * tl, (1010, 296)), (nad + 0.95 * tl, (1120, 240)), (nad + 1.6 * tl, (950, 170)), (nad + 2.35 * tl, (560, 206)), (nad + 2.95 * tl, (446, 420)), (lap, (X + 8, 516)))
+        a, b = A.tor(t - 0.05, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34 * tl, (1010, 296)), (nad + 0.95 * tl, (1120, 240)), (nad + 1.6 * tl, (950, 170)), (nad + 2.35 * tl, (560, 206)), (nad + 2.95 * tl, (446, 420)), (lap, (X + 8, 516)))
+        prawo = 1.0 if t < nad + 1.0 * tl or t > nad + 2.62 * tl else -1.0
+        sx = A.tor(t, (nad + 0.86 * tl, 1.0), (nad + 1.1 * tl, -1.0), (nad + 2.5 * tl, -1.0), (nad + 2.74 * tl, 1.0))
         rot = max(-34, min(34, math.degrees(math.atan2(ry - b, max(6.0, abs(rx - a)))))) * prawo * (1 - A.okno(t, lap - 0.15, lap)) - 4 * A.okno(t, lap - 0.15, lap)
         sk = 0.24 + 0.76 * A.gladko(A.okno(t, t0, t0 + 0.34))
         for i in range(5):  # ogon dymu
             q = t - 0.05 * (i + 1)
             if t0 + 0.1 < q < lap - 0.1:
-                c, d = A.tor(q, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34, (1010, 296)), (nad + 0.95, (1120, 240)), (nad + 1.6, (950, 170)), (nad + 2.35, (560, 206)), (nad + 2.95, (446, 420)), (lap, (X + 8, 516)))
+                c, d = A.tor(q, (t0, (ex, ey)), (t0 + 0.24, (ex + 118, ey - 84)), (nad, (glx + 14, gly - 82)), (nad + 0.34 * tl, (1010, 296)), (nad + 0.95 * tl, (1120, 240)), (nad + 1.6 * tl, (950, 170)), (nad + 2.35 * tl, (560, 206)), (nad + 2.95 * tl, (446, 420)), (lap, (X + 8, 516)))
                 st.put(SW._klebek(), c - 82 * sx * sk, d + 3 * i, P_LALKI + 0.004, h=(13 + 6 * i) * sk, anchor=(0.5, 0.5), alpha=0.75 - 0.14 * i, rot=40 * i, shadow=None, blur=0)
         if t < lap - 0.02:
             st.line([(rx - 30, ry - 230 - (ry - 100) * 0.7), (rx, ry - 20 * sk)], P_LALKI + 0.004, width=1.5, color=(70, 58, 48), alpha=0.8)
         klad(st, "rakieta", rakieta(), rx, ry, P_LALKI + (0.0035 if t < lap - 0.1 else 0.0008), w=196 * sk, anchor=(0.5, 0.5), rot=rot, sx=sx, z=0.03)
     # chłopiec: patrzy na ekran, potem wodzi wzrokiem za rakietą
-    fl = A.tor(t, (nad - 0.02, -1.0), (nad + 0.2, 1.0), (nad + 1.75, 1.0), (nad + 1.97, -1.0), (lap - 0.02, -1.0))
+    fl = A.tor(t, (nad - 0.02, -1.0), (nad + 0.2, 1.0), (nad + 1.75 * tl, 1.0), (nad + 1.97 * tl, -1.0), (lap - 0.02, -1.0))
     tuli = A.ruch(A.okno(t, lap - 0.42, lap + 0.04), 0.05, 0.03)
     kat = 118 + 22 * math.sin(t * 17) if skacze > 0.05 else 28 + 10 * math.sin(t * 4)
 

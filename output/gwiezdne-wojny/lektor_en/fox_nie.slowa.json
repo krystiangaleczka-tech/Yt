@@ -1,0 +1,62 @@
+{
+ "text": "But Fox hated that, because it would only confuse the audience.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "Fox",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "hated",
+   "a": 0.42,
+   "b": 0.76
+  },
+  {
+   "w": "that,",
+   "a": 0.76,
+   "b": 1.14
+  },
+  {
+   "w": "because",
+   "a": 1.6,
+   "b": 1.84
+  },
+  {
+   "w": "it",
+   "a": 1.84,
+   "b": 2.14
+  },
+  {
+   "w": "would",
+   "a": 2.14,
+   "b": 2.38
+  },
+  {
+   "w": "only",
+   "a": 2.38,
+   "b": 2.72
+  },
+  {
+   "w": "confuse",
+   "a": 2.72,
+   "b": 3.2
+  },
+  {
+   "w": "the",
+   "a": 3.2,
+   "b": 3.54
+  },
+  {
+   "w": "audience.",
+   "a": 3.54,
+   "b": 3.88
+  }
+ ],
+ "whisper": "But Fox hated that, because it would only confuse the audience.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,77 @@
+{
+ "text": "In fairness, Lucas did have notes on the past, around fifteen pages of them.",
+ "slowa": [
+  {
+   "w": "In",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "fairness,",
+   "a": 0.16,
+   "b": 0.58
+  },
+  {
+   "w": "Lucas",
+   "a": 1.18,
+   "b": 1.52
+  },
+  {
+   "w": "did",
+   "a": 1.52,
+   "b": 1.78
+  },
+  {
+   "w": "have",
+   "a": 1.78,
+   "b": 1.98
+  },
+  {
+   "w": "notes",
+   "a": 1.98,
+   "b": 2.3
+  },
+  {
+   "w": "on",
+   "a": 2.3,
+   "b": 2.5
+  },
+  {
+   "w": "the",
+   "a": 2.5,
+   "b": 2.58
+  },
+  {
+   "w": "past,",
+   "a": 2.58,
+   "b": 3.02
+  },
+  {
+   "w": "around",
+   "a": 3.48,
+   "b": 3.74
+  },
+  {
+   "w": "15",
+   "a": 3.74,
+   "b": 4.22
+  },
+  {
+   "w": "pages",
+   "a": 4.22,
+   "b": 4.56
+  },
+  {
+   "w": "of",
+   "a": 4.56,
+   "b": 4.86
+  },
+  {
+   "w": "them.",
+   "a": 4.86,
+   "b": 5.04
+  }
+ ],
+ "whisper": "In fairness, Lucas did have notes on the past, around 15 pages of them.",
+ "zgodnosc": 0.963
+}

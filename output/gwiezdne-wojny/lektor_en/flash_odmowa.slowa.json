@@ -1,0 +1,67 @@
+{
+ "text": "But the people who owned the rights sent him away with nothing.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "the",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "people",
+   "a": 0.3,
+   "b": 0.52
+  },
+  {
+   "w": "who",
+   "a": 0.52,
+   "b": 0.72
+  },
+  {
+   "w": "owned",
+   "a": 0.72,
+   "b": 1.06
+  },
+  {
+   "w": "the",
+   "a": 1.06,
+   "b": 1.28
+  },
+  {
+   "w": "rights",
+   "a": 1.28,
+   "b": 1.64
+  },
+  {
+   "w": "sent",
+   "a": 1.64,
+   "b": 2.16
+  },
+  {
+   "w": "him",
+   "a": 2.16,
+   "b": 2.4
+  },
+  {
+   "w": "away",
+   "a": 2.4,
+   "b": 2.8
+  },
+  {
+   "w": "with",
+   "a": 2.8,
+   "b": 3.18
+  },
+  {
+   "w": "nothing.",
+   "a": 3.18,
+   "b": 3.42
+  }
+ ],
+ "whisper": "but the people who owned the rights sent him away with nothing.",
+ "zgodnosc": 1.0
+}

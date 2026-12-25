@@ -1,0 +1,62 @@
+{
+ "text": "The next day, Lucas was in the hospital with chest pains.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.12
+  },
+  {
+   "w": "next",
+   "a": 0.12,
+   "b": 0.3
+  },
+  {
+   "w": "day",
+   "a": 0.3,
+   "b": 0.72
+  },
+  {
+   "w": "Lucas",
+   "a": 0.72,
+   "b": 1.48
+  },
+  {
+   "w": "was",
+   "a": 1.48,
+   "b": 1.94
+  },
+  {
+   "w": "in",
+   "a": 1.94,
+   "b": 2.2
+  },
+  {
+   "w": "the",
+   "a": 2.2,
+   "b": 2.34
+  },
+  {
+   "w": "hospital",
+   "a": 2.34,
+   "b": 2.76
+  },
+  {
+   "w": "with",
+   "a": 2.76,
+   "b": 3.14
+  },
+  {
+   "w": "chest",
+   "a": 3.14,
+   "b": 3.44
+  },
+  {
+   "w": "pains.",
+   "a": 3.44,
+   "b": 3.8
+  }
+ ],
+ "whisper": "The next day Lucas was in the hospital with chest pains.",
+ "zgodnosc": 1.0
+}

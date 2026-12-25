@@ -1,0 +1,77 @@
+{
+ "text": "To write it, he hired Leigh Brackett, a veteran of westerns and space adventures.",
+ "slowa": [
+  {
+   "w": "To",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "write",
+   "a": 0.14,
+   "b": 0.34
+  },
+  {
+   "w": "it,",
+   "a": 0.34,
+   "b": 0.6
+  },
+  {
+   "w": "we",
+   "a": 1.02,
+   "b": 1.18
+  },
+  {
+   "w": "hired",
+   "a": 1.18,
+   "b": 1.44
+  },
+  {
+   "w": "Lee",
+   "a": 1.44,
+   "b": 1.74
+  },
+  {
+   "w": "Brackett,",
+   "a": 1.74,
+   "b": 2.26
+  },
+  {
+   "w": "a",
+   "a": 2.76,
+   "b": 2.92
+  },
+  {
+   "w": "veteran",
+   "a": 2.92,
+   "b": 3.28
+  },
+  {
+   "w": "of",
+   "a": 3.28,
+   "b": 3.66
+  },
+  {
+   "w": "westerns",
+   "a": 3.66,
+   "b": 4.46
+  },
+  {
+   "w": "and",
+   "a": 4.46,
+   "b": 4.56
+  },
+  {
+   "w": "space",
+   "a": 4.56,
+   "b": 4.86
+  },
+  {
+   "w": "adventures.",
+   "a": 4.86,
+   "b": 5.4
+  }
+ ],
+ "whisper": "To write it, we hired Lee Brackett, a veteran of westerns and space adventures.",
+ "zgodnosc": 0.857
+}

@@ -1,0 +1,87 @@
+{
+ "text": "But he hated writing; he said that whenever he sat down, he bled on the page.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "he",
+   "a": 0.28,
+   "b": 0.56
+  },
+  {
+   "w": "hated",
+   "a": 0.56,
+   "b": 1.0
+  },
+  {
+   "w": "writing,",
+   "a": 1.0,
+   "b": 1.38
+  },
+  {
+   "w": "he",
+   "a": 2.14,
+   "b": 2.28
+  },
+  {
+   "w": "said",
+   "a": 2.28,
+   "b": 2.56
+  },
+  {
+   "w": "that",
+   "a": 2.56,
+   "b": 2.8
+  },
+  {
+   "w": "whenever",
+   "a": 2.8,
+   "b": 3.24
+  },
+  {
+   "w": "he",
+   "a": 3.24,
+   "b": 3.52
+  },
+  {
+   "w": "sat",
+   "a": 3.52,
+   "b": 3.74
+  },
+  {
+   "w": "down,",
+   "a": 3.74,
+   "b": 4.1
+  },
+  {
+   "w": "he",
+   "a": 4.44,
+   "b": 4.68
+  },
+  {
+   "w": "bled",
+   "a": 4.68,
+   "b": 5.0
+  },
+  {
+   "w": "on",
+   "a": 5.0,
+   "b": 5.16
+  },
+  {
+   "w": "the",
+   "a": 5.16,
+   "b": 5.28
+  },
+  {
+   "w": "page.",
+   "a": 5.28,
+   "b": 5.52
+  }
+ ],
+ "whisper": "But he hated writing, he said that whenever he sat down, he bled on the page.",
+ "zgodnosc": 1.0
+}

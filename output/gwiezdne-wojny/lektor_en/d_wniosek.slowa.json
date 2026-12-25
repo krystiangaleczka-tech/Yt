@@ -1,0 +1,82 @@
+{
+ "text": "The dates suggest the father did that, though we found no quote from Lucas saying so.",
+ "slowa": [
+  {
+   "w": "The",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "dates",
+   "a": 0.18,
+   "b": 0.42
+  },
+  {
+   "w": "suggest",
+   "a": 0.42,
+   "b": 0.8
+  },
+  {
+   "w": "the",
+   "a": 0.8,
+   "b": 1.1
+  },
+  {
+   "w": "father",
+   "a": 1.1,
+   "b": 1.32
+  },
+  {
+   "w": "did",
+   "a": 1.32,
+   "b": 1.62
+  },
+  {
+   "w": "that,",
+   "a": 1.62,
+   "b": 2.0
+  },
+  {
+   "w": "though",
+   "a": 2.32,
+   "b": 2.44
+  },
+  {
+   "w": "we",
+   "a": 2.44,
+   "b": 2.58
+  },
+  {
+   "w": "found",
+   "a": 2.58,
+   "b": 2.86
+  },
+  {
+   "w": "no",
+   "a": 2.86,
+   "b": 3.1
+  },
+  {
+   "w": "quote",
+   "a": 3.1,
+   "b": 3.38
+  },
+  {
+   "w": "from",
+   "a": 3.38,
+   "b": 3.66
+  },
+  {
+   "w": "Luca",
+   "a": 3.66,
+   "b": 3.9
+  },
+  {
+   "w": "Sainzo.",
+   "a": 3.9,
+   "b": 4.54
+  }
+ ],
+ "whisper": "The dates suggest the father did that, though we found no quote from Luca Sainzo.",
+ "zgodnosc": 0.839
+}

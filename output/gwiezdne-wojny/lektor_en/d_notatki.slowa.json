@@ -1,0 +1,72 @@
+{
+ "text": "But notes aren't finished scripts, so the past still had to be invented.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "notes",
+   "a": 0.16,
+   "b": 0.48
+  },
+  {
+   "w": "aren't",
+   "a": 0.48,
+   "b": 1.02
+  },
+  {
+   "w": "finished",
+   "a": 1.02,
+   "b": 1.26
+  },
+  {
+   "w": "scripts,",
+   "a": 1.26,
+   "b": 1.82
+  },
+  {
+   "w": "so",
+   "a": 2.28,
+   "b": 2.52
+  },
+  {
+   "w": "the",
+   "a": 2.52,
+   "b": 2.66
+  },
+  {
+   "w": "path",
+   "a": 2.66,
+   "b": 2.94
+  },
+  {
+   "w": "still",
+   "a": 2.94,
+   "b": 3.28
+  },
+  {
+   "w": "had",
+   "a": 3.28,
+   "b": 3.46
+  },
+  {
+   "w": "to",
+   "a": 3.46,
+   "b": 3.58
+  },
+  {
+   "w": "be",
+   "a": 3.58,
+   "b": 3.72
+  },
+  {
+   "w": "invented.",
+   "a": 3.72,
+   "b": 4.1
+  }
+ ],
+ "whisper": "but notes aren't finished scripts, so the path still had to be invented.",
+ "zgodnosc": 0.923
+}

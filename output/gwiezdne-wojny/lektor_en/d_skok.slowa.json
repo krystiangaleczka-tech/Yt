@@ -1,0 +1,82 @@
+{
+ "text": "But two title pages survive from April 1978: one says Episode Two, one Episode Five.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "two",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "title",
+   "a": 0.36,
+   "b": 0.68
+  },
+  {
+   "w": "pages",
+   "a": 0.68,
+   "b": 1.0
+  },
+  {
+   "w": "survive",
+   "a": 1.0,
+   "b": 1.52
+  },
+  {
+   "w": "from",
+   "a": 1.52,
+   "b": 1.8
+  },
+  {
+   "w": "April",
+   "a": 1.8,
+   "b": 2.08
+  },
+  {
+   "w": "1978.",
+   "a": 2.08,
+   "b": 2.96
+  },
+  {
+   "w": "One",
+   "a": 3.74,
+   "b": 3.98
+  },
+  {
+   "w": "says",
+   "a": 3.98,
+   "b": 4.22
+  },
+  {
+   "w": "episode",
+   "a": 4.22,
+   "b": 4.64
+  },
+  {
+   "w": "two,",
+   "a": 4.64,
+   "b": 5.12
+  },
+  {
+   "w": "one",
+   "a": 5.78,
+   "b": 5.98
+  },
+  {
+   "w": "episode",
+   "a": 5.98,
+   "b": 6.36
+  },
+  {
+   "w": "five.",
+   "a": 6.36,
+   "b": 6.84
+  }
+ ],
+ "whisper": "but two title pages survive from April 1978. One says episode two, one episode five.",
+ "zgodnosc": 1.0
+}

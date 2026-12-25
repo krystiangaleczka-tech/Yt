@@ -1,0 +1,72 @@
+{
+ "text": "And if the sequel is Five, the old movie has to become Four.",
+ "slowa": [
+  {
+   "w": "And",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "if",
+   "a": 0.18,
+   "b": 0.3
+  },
+  {
+   "w": "the",
+   "a": 0.3,
+   "b": 0.44
+  },
+  {
+   "w": "sequel",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "is",
+   "a": 0.76,
+   "b": 0.98
+  },
+  {
+   "w": "5,",
+   "a": 0.98,
+   "b": 1.32
+  },
+  {
+   "w": "the",
+   "a": 2.02,
+   "b": 2.16
+  },
+  {
+   "w": "old",
+   "a": 2.16,
+   "b": 2.4
+  },
+  {
+   "w": "movie",
+   "a": 2.4,
+   "b": 2.74
+  },
+  {
+   "w": "has",
+   "a": 2.74,
+   "b": 2.94
+  },
+  {
+   "w": "to",
+   "a": 2.94,
+   "b": 3.08
+  },
+  {
+   "w": "become",
+   "a": 3.08,
+   "b": 3.36
+  },
+  {
+   "w": "4.",
+   "a": 3.36,
+   "b": 3.72
+  }
+ ],
+ "whisper": "And if the sequel is 5, the old movie has to become 4.",
+ "zgodnosc": 0.917
+}

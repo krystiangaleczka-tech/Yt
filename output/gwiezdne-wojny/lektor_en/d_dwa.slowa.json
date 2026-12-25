@@ -1,0 +1,42 @@
+{
+ "text": "Its last page even promises Episode Two.",
+ "slowa": [
+  {
+   "w": "Its",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "last",
+   "a": 0.22,
+   "b": 0.56
+  },
+  {
+   "w": "page",
+   "a": 0.56,
+   "b": 1.06
+  },
+  {
+   "w": "even",
+   "a": 1.06,
+   "b": 1.64
+  },
+  {
+   "w": "promises",
+   "a": 1.64,
+   "b": 2.14
+  },
+  {
+   "w": "episode",
+   "a": 2.14,
+   "b": 2.46
+  },
+  {
+   "w": "2.",
+   "a": 2.46,
+   "b": 2.96
+  }
+ ],
+ "whisper": "Its last page even promises episode 2.",
+ "zgodnosc": 0.923
+}

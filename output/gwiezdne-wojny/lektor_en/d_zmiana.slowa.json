@@ -1,0 +1,92 @@
+{
+ "text": "But he'd taken back his own no: he'd started a new trilogy and talked to the actors.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.38
+  },
+  {
+   "w": "he'd",
+   "a": 0.38,
+   "b": 0.86
+  },
+  {
+   "w": "taken",
+   "a": 0.86,
+   "b": 1.08
+  },
+  {
+   "w": "back",
+   "a": 1.08,
+   "b": 1.36
+  },
+  {
+   "w": "his",
+   "a": 1.36,
+   "b": 1.6
+  },
+  {
+   "w": "own",
+   "a": 1.6,
+   "b": 1.78
+  },
+  {
+   "w": "know,",
+   "a": 1.78,
+   "b": 2.08
+  },
+  {
+   "w": "he'd",
+   "a": 2.68,
+   "b": 2.84
+  },
+  {
+   "w": "started",
+   "a": 2.84,
+   "b": 3.14
+  },
+  {
+   "w": "a",
+   "a": 3.14,
+   "b": 3.32
+  },
+  {
+   "w": "new",
+   "a": 3.32,
+   "b": 3.48
+  },
+  {
+   "w": "trilogy",
+   "a": 3.48,
+   "b": 3.88
+  },
+  {
+   "w": "and",
+   "a": 3.88,
+   "b": 4.12
+  },
+  {
+   "w": "talked",
+   "a": 4.12,
+   "b": 4.3
+  },
+  {
+   "w": "to",
+   "a": 4.3,
+   "b": 4.46
+  },
+  {
+   "w": "the",
+   "a": 4.46,
+   "b": 4.58
+  },
+  {
+   "w": "actors.",
+   "a": 4.58,
+   "b": 4.82
+  }
+ ],
+ "whisper": "But he'd taken back his own know, he'd started a new trilogy and talked to the actors.",
+ "zgodnosc": 0.941
+}

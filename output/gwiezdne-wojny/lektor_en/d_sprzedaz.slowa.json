@@ -1,0 +1,77 @@
+{
+ "text": "So in 2012 he sold all of Lucasfilm to Disney, for about four billion dollars.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "in",
+   "a": 0.2,
+   "b": 0.6
+  },
+  {
+   "w": "2012,",
+   "a": 0.6,
+   "b": 1.42
+  },
+  {
+   "w": "he",
+   "a": 2.0,
+   "b": 2.08
+  },
+  {
+   "w": "sold",
+   "a": 2.08,
+   "b": 2.42
+  },
+  {
+   "w": "all",
+   "a": 2.42,
+   "b": 2.84
+  },
+  {
+   "w": "of",
+   "a": 2.84,
+   "b": 3.14
+  },
+  {
+   "w": "Lucasfilm",
+   "a": 3.14,
+   "b": 3.72
+  },
+  {
+   "w": "to",
+   "a": 3.72,
+   "b": 3.9
+  },
+  {
+   "w": "Disney",
+   "a": 3.9,
+   "b": 4.32
+  },
+  {
+   "w": "for",
+   "a": 4.32,
+   "b": 5.26
+  },
+  {
+   "w": "about",
+   "a": 5.26,
+   "b": 5.5
+  },
+  {
+   "w": "$4",
+   "a": 5.5,
+   "b": 5.94
+  },
+  {
+   "w": "billion.",
+   "a": 5.94,
+   "b": 6.34
+  }
+ ],
+ "whisper": "So in 2012, he sold all of Lucasfilm to Disney for about $4 billion.",
+ "zgodnosc": 0.923
+}

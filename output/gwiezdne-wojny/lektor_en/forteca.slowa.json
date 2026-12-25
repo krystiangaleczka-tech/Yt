@@ -1,0 +1,72 @@
+{
+ "text": "So he borrowed from Kurosawa: a general, a princess and two squabbling peasants.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "he",
+   "a": 0.14,
+   "b": 0.28
+  },
+  {
+   "w": "borrowed",
+   "a": 0.28,
+   "b": 0.62
+  },
+  {
+   "w": "from",
+   "a": 0.62,
+   "b": 0.96
+  },
+  {
+   "w": "Kurosawa,",
+   "a": 0.96,
+   "b": 1.88
+  },
+  {
+   "w": "a",
+   "a": 2.62,
+   "b": 2.88
+  },
+  {
+   "w": "general,",
+   "a": 2.88,
+   "b": 3.3
+  },
+  {
+   "w": "a",
+   "a": 3.58,
+   "b": 3.64
+  },
+  {
+   "w": "princess",
+   "a": 3.64,
+   "b": 4.1
+  },
+  {
+   "w": "and",
+   "a": 4.1,
+   "b": 4.64
+  },
+  {
+   "w": "two",
+   "a": 4.64,
+   "b": 4.86
+  },
+  {
+   "w": "squabbling",
+   "a": 4.86,
+   "b": 5.38
+  },
+  {
+   "w": "peasants.",
+   "a": 5.38,
+   "b": 5.9
+  }
+ ],
+ "whisper": "So he borrowed from Kurosawa, a general, a princess and two squabbling peasants.",
+ "zgodnosc": 1.0
+}

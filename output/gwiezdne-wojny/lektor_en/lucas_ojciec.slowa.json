@@ -1,0 +1,77 @@
+{
+ "text": "And in those handwritten pages, the villain turns out to be the hero's father.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "in",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "those",
+   "a": 0.3,
+   "b": 0.5
+  },
+  {
+   "w": "handwritten",
+   "a": 0.5,
+   "b": 1.02
+  },
+  {
+   "w": "pages,",
+   "a": 1.02,
+   "b": 1.56
+  },
+  {
+   "w": "the",
+   "a": 2.02,
+   "b": 2.26
+  },
+  {
+   "w": "villain",
+   "a": 2.26,
+   "b": 2.48
+  },
+  {
+   "w": "turns",
+   "a": 2.48,
+   "b": 2.8
+  },
+  {
+   "w": "out",
+   "a": 2.8,
+   "b": 3.06
+  },
+  {
+   "w": "to",
+   "a": 3.06,
+   "b": 3.24
+  },
+  {
+   "w": "be",
+   "a": 3.24,
+   "b": 3.44
+  },
+  {
+   "w": "the",
+   "a": 3.44,
+   "b": 3.82
+  },
+  {
+   "w": "hero's",
+   "a": 3.82,
+   "b": 4.3
+  },
+  {
+   "w": "father.",
+   "a": 4.3,
+   "b": 4.64
+  }
+ ],
+ "whisper": "and in those handwritten pages, the villain turns out to be the hero's father.",
+ "zgodnosc": 1.0
+}

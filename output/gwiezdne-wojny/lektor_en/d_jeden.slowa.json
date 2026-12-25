@@ -1,0 +1,77 @@
+{
+ "text": "This is the Star Wars script from January 1975, and it says Episode One.",
+ "slowa": [
+  {
+   "w": "This",
+   "a": 0.0,
+   "b": 0.64
+  },
+  {
+   "w": "is",
+   "a": 0.64,
+   "b": 0.86
+  },
+  {
+   "w": "the",
+   "a": 0.86,
+   "b": 1.02
+  },
+  {
+   "w": "Star",
+   "a": 1.02,
+   "b": 1.24
+  },
+  {
+   "w": "Wars",
+   "a": 1.24,
+   "b": 1.48
+  },
+  {
+   "w": "script",
+   "a": 1.48,
+   "b": 1.78
+  },
+  {
+   "w": "from",
+   "a": 1.78,
+   "b": 2.22
+  },
+  {
+   "w": "January",
+   "a": 2.22,
+   "b": 2.56
+  },
+  {
+   "w": "1975,",
+   "a": 2.56,
+   "b": 3.64
+  },
+  {
+   "w": "and",
+   "a": 4.36,
+   "b": 4.66
+  },
+  {
+   "w": "it",
+   "a": 4.66,
+   "b": 4.86
+  },
+  {
+   "w": "says",
+   "a": 4.86,
+   "b": 5.14
+  },
+  {
+   "w": "Episode",
+   "a": 5.14,
+   "b": 5.64
+  },
+  {
+   "w": "1.",
+   "a": 5.64,
+   "b": 6.14
+  }
+ ],
+ "whisper": "This is the Star Wars script from January 1975, and it says Episode 1.",
+ "zgodnosc": 0.96
+}

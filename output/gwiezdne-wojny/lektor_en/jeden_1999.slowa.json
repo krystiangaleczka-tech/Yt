@@ -1,0 +1,62 @@
+{
+ "text": "So in May 1999, a movie called Episode One finally opens.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "in",
+   "a": 0.18,
+   "b": 0.38
+  },
+  {
+   "w": "May",
+   "a": 0.38,
+   "b": 0.6
+  },
+  {
+   "w": "1999,",
+   "a": 0.6,
+   "b": 1.54
+  },
+  {
+   "w": "a",
+   "a": 2.18,
+   "b": 2.8
+  },
+  {
+   "w": "movie",
+   "a": 2.8,
+   "b": 3.06
+  },
+  {
+   "w": "called",
+   "a": 3.06,
+   "b": 3.38
+  },
+  {
+   "w": "Episode",
+   "a": 3.38,
+   "b": 3.74
+  },
+  {
+   "w": "1",
+   "a": 3.74,
+   "b": 4.28
+  },
+  {
+   "w": "finally",
+   "a": 4.28,
+   "b": 4.82
+  },
+  {
+   "w": "opens.",
+   "a": 4.82,
+   "b": 5.26
+  }
+ ],
+ "whisper": "So in May 1999, a movie called Episode 1 finally opens.",
+ "zgodnosc": 0.947
+}

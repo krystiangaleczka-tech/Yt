@@ -1,0 +1,77 @@
+{
+ "text": "So Lucas had to write the next version himself, all of it by hand.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "Lucas",
+   "a": 0.3,
+   "b": 0.68
+  },
+  {
+   "w": "had",
+   "a": 0.68,
+   "b": 1.12
+  },
+  {
+   "w": "to",
+   "a": 1.12,
+   "b": 1.38
+  },
+  {
+   "w": "write",
+   "a": 1.38,
+   "b": 1.62
+  },
+  {
+   "w": "the",
+   "a": 1.62,
+   "b": 2.06
+  },
+  {
+   "w": "next",
+   "a": 2.06,
+   "b": 2.3
+  },
+  {
+   "w": "version",
+   "a": 2.3,
+   "b": 2.72
+  },
+  {
+   "w": "himself,",
+   "a": 2.72,
+   "b": 3.26
+  },
+  {
+   "w": "all",
+   "a": 3.8,
+   "b": 4.04
+  },
+  {
+   "w": "of",
+   "a": 4.04,
+   "b": 4.2
+  },
+  {
+   "w": "it",
+   "a": 4.2,
+   "b": 4.32
+  },
+  {
+   "w": "by",
+   "a": 4.32,
+   "b": 4.5
+  },
+  {
+   "w": "hand.",
+   "a": 4.5,
+   "b": 4.82
+  }
+ ],
+ "whisper": "So Lucas had to write the next version himself, all of it by hand.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,52 @@
+{
+ "text": "United Artists turned that down, and so did Universal.",
+ "slowa": [
+  {
+   "w": "United",
+   "a": 0.0,
+   "b": 0.44
+  },
+  {
+   "w": "Artists",
+   "a": 0.44,
+   "b": 1.18
+  },
+  {
+   "w": "turned",
+   "a": 1.18,
+   "b": 1.62
+  },
+  {
+   "w": "that",
+   "a": 1.62,
+   "b": 1.94
+  },
+  {
+   "w": "down,",
+   "a": 1.94,
+   "b": 2.32
+  },
+  {
+   "w": "and",
+   "a": 2.62,
+   "b": 2.98
+  },
+  {
+   "w": "so",
+   "a": 2.98,
+   "b": 3.22
+  },
+  {
+   "w": "did",
+   "a": 3.22,
+   "b": 3.42
+  },
+  {
+   "w": "Universal.",
+   "a": 3.42,
+   "b": 3.8
+  }
+ ],
+ "whisper": "United Artists turned that down, and so did Universal.",
+ "zgodnosc": 1.0
+}

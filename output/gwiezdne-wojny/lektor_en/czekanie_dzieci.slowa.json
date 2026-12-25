@@ -1,0 +1,72 @@
+{
+ "text": "He wanted to raise his kids, and the past had one practical problem.",
+ "slowa": [
+  {
+   "w": "He",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "wanted",
+   "a": 0.14,
+   "b": 0.38
+  },
+  {
+   "w": "to",
+   "a": 0.38,
+   "b": 0.62
+  },
+  {
+   "w": "raise",
+   "a": 0.62,
+   "b": 0.86
+  },
+  {
+   "w": "his",
+   "a": 0.86,
+   "b": 1.04
+  },
+  {
+   "w": "kids",
+   "a": 1.04,
+   "b": 1.36
+  },
+  {
+   "w": "and",
+   "a": 1.36,
+   "b": 1.96
+  },
+  {
+   "w": "the",
+   "a": 1.96,
+   "b": 2.08
+  },
+  {
+   "w": "bus",
+   "a": 2.08,
+   "b": 2.36
+  },
+  {
+   "w": "had",
+   "a": 2.36,
+   "b": 2.62
+  },
+  {
+   "w": "one",
+   "a": 2.62,
+   "b": 2.94
+  },
+  {
+   "w": "practical",
+   "a": 2.94,
+   "b": 3.5
+  },
+  {
+   "w": "problem.",
+   "a": 3.5,
+   "b": 4.02
+  }
+ ],
+ "whisper": "He wanted to raise his kids and the bus had one practical problem.",
+ "zgodnosc": 0.923
+}

@@ -1,0 +1,77 @@
+{
+ "text": "But today that same movie is Episode Four, and it almost never got made.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "today",
+   "a": 0.16,
+   "b": 0.46
+  },
+  {
+   "w": "that",
+   "a": 0.46,
+   "b": 0.68
+  },
+  {
+   "w": "same",
+   "a": 0.68,
+   "b": 0.9
+  },
+  {
+   "w": "movie",
+   "a": 0.9,
+   "b": 1.22
+  },
+  {
+   "w": "is",
+   "a": 1.22,
+   "b": 1.36
+  },
+  {
+   "w": "Episode",
+   "a": 1.36,
+   "b": 1.6
+  },
+  {
+   "w": "4",
+   "a": 1.6,
+   "b": 2.16
+  },
+  {
+   "w": "and",
+   "a": 2.16,
+   "b": 2.92
+  },
+  {
+   "w": "it",
+   "a": 2.92,
+   "b": 3.06
+  },
+  {
+   "w": "almost",
+   "a": 3.06,
+   "b": 3.38
+  },
+  {
+   "w": "never",
+   "a": 3.38,
+   "b": 3.8
+  },
+  {
+   "w": "got",
+   "a": 3.8,
+   "b": 4.12
+  },
+  {
+   "w": "made.",
+   "a": 4.12,
+   "b": 4.48
+  }
+ ],
+ "whisper": "But today that same movie is Episode 4 and it almost never got made.",
+ "zgodnosc": 0.963
+}

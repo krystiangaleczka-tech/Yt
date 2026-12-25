@@ -1,0 +1,92 @@
+{
+ "text": "With six films done, he ruled out Seven, Eight and Nine: there isn't any story, he said.",
+ "slowa": [
+  {
+   "w": "With",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "six",
+   "a": 0.16,
+   "b": 0.42
+  },
+  {
+   "w": "films",
+   "a": 0.42,
+   "b": 0.78
+  },
+  {
+   "w": "done,",
+   "a": 0.78,
+   "b": 1.12
+  },
+  {
+   "w": "he",
+   "a": 1.72,
+   "b": 1.94
+  },
+  {
+   "w": "ruled",
+   "a": 1.94,
+   "b": 2.24
+  },
+  {
+   "w": "out",
+   "a": 2.24,
+   "b": 2.54
+  },
+  {
+   "w": "seven,",
+   "a": 2.54,
+   "b": 3.0
+  },
+  {
+   "w": "eight,",
+   "a": 3.22,
+   "b": 3.42
+  },
+  {
+   "w": "and",
+   "a": 3.66,
+   "b": 3.68
+  },
+  {
+   "w": "nine.",
+   "a": 3.68,
+   "b": 4.0
+  },
+  {
+   "w": "There",
+   "a": 4.66,
+   "b": 4.84
+  },
+  {
+   "w": "isn't",
+   "a": 4.84,
+   "b": 5.22
+  },
+  {
+   "w": "any",
+   "a": 5.22,
+   "b": 5.36
+  },
+  {
+   "w": "story,",
+   "a": 5.36,
+   "b": 5.76
+  },
+  {
+   "w": "he",
+   "a": 5.88,
+   "b": 5.96
+  },
+  {
+   "w": "said.",
+   "a": 5.96,
+   "b": 6.22
+  }
+ ],
+ "whisper": "With six films done, he ruled out seven, eight, and nine. There isn't any story, he said.",
+ "zgodnosc": 1.0
+}

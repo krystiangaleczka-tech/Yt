@@ -1,0 +1,87 @@
+{
+ "text": "So was there ever a plan? There were several, and every single one got crossed out.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "was",
+   "a": 0.26,
+   "b": 0.44
+  },
+  {
+   "w": "there",
+   "a": 0.44,
+   "b": 0.58
+  },
+  {
+   "w": "ever",
+   "a": 0.58,
+   "b": 0.8
+  },
+  {
+   "w": "a",
+   "a": 0.8,
+   "b": 0.98
+  },
+  {
+   "w": "plan?",
+   "a": 0.98,
+   "b": 1.3
+  },
+  {
+   "w": "There",
+   "a": 2.1,
+   "b": 2.36
+  },
+  {
+   "w": "were",
+   "a": 2.36,
+   "b": 2.52
+  },
+  {
+   "w": "several",
+   "a": 2.52,
+   "b": 2.94
+  },
+  {
+   "w": "and",
+   "a": 2.94,
+   "b": 3.28
+  },
+  {
+   "w": "every",
+   "a": 3.28,
+   "b": 3.64
+  },
+  {
+   "w": "single",
+   "a": 3.64,
+   "b": 4.02
+  },
+  {
+   "w": "one",
+   "a": 4.02,
+   "b": 4.36
+  },
+  {
+   "w": "got",
+   "a": 4.36,
+   "b": 4.76
+  },
+  {
+   "w": "crossed",
+   "a": 4.76,
+   "b": 5.1
+  },
+  {
+   "w": "out.",
+   "a": 5.1,
+   "b": 5.46
+  }
+ ],
+ "whisper": "So was there ever a plan? There were several and every single one got crossed out.",
+ "zgodnosc": 1.0
+}

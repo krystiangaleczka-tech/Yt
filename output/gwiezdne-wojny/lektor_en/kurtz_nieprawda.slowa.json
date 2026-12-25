@@ -1,0 +1,67 @@
+{
+ "text": "That's not true, said Kurtz; there wasn't enough material for other movies.",
+ "slowa": [
+  {
+   "w": "That's",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "not",
+   "a": 0.28,
+   "b": 0.44
+  },
+  {
+   "w": "true,",
+   "a": 0.44,
+   "b": 0.76
+  },
+  {
+   "w": "said",
+   "a": 0.9,
+   "b": 1.02
+  },
+  {
+   "w": "Kurtz,",
+   "a": 1.02,
+   "b": 1.56
+  },
+  {
+   "w": "there",
+   "a": 2.0,
+   "b": 2.1
+  },
+  {
+   "w": "wasn't",
+   "a": 2.1,
+   "b": 2.46
+  },
+  {
+   "w": "enough",
+   "a": 2.46,
+   "b": 2.68
+  },
+  {
+   "w": "material",
+   "a": 2.68,
+   "b": 3.18
+  },
+  {
+   "w": "for",
+   "a": 3.18,
+   "b": 3.44
+  },
+  {
+   "w": "other",
+   "a": 3.44,
+   "b": 3.62
+  },
+  {
+   "w": "movies.",
+   "a": 3.62,
+   "b": 3.96
+  }
+ ],
+ "whisper": "That's not true, said Kurtz, there wasn't enough material for other movies.",
+ "zgodnosc": 1.0
+}

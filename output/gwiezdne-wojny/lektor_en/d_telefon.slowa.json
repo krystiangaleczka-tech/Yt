@@ -1,0 +1,62 @@
+{
+ "text": "Seven months later, it was Lucas who picked up the phone.",
+ "slowa": [
+  {
+   "w": "Seven",
+   "a": 0.0,
+   "b": 0.3
+  },
+  {
+   "w": "months",
+   "a": 0.3,
+   "b": 0.64
+  },
+  {
+   "w": "later,",
+   "a": 0.64,
+   "b": 1.14
+  },
+  {
+   "w": "it",
+   "a": 1.66,
+   "b": 1.92
+  },
+  {
+   "w": "was",
+   "a": 1.92,
+   "b": 2.16
+  },
+  {
+   "w": "Lucas",
+   "a": 2.16,
+   "b": 2.5
+  },
+  {
+   "w": "who",
+   "a": 2.5,
+   "b": 2.82
+  },
+  {
+   "w": "picked",
+   "a": 2.82,
+   "b": 3.02
+  },
+  {
+   "w": "up",
+   "a": 3.02,
+   "b": 3.24
+  },
+  {
+   "w": "the",
+   "a": 3.24,
+   "b": 3.38
+  },
+  {
+   "w": "phone.",
+   "a": 3.38,
+   "b": 3.66
+  }
+ ],
+ "whisper": "Seven months later, it was Lucas who picked up the phone.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,87 @@
+{
+ "text": "The same memoir says Lucas felt betrayed: the last rejection in this story hit its author.",
+ "slowa": [
+  {
+   "w": "the",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "same",
+   "a": 0.14,
+   "b": 0.42
+  },
+  {
+   "w": "memoir",
+   "a": 0.42,
+   "b": 0.78
+  },
+  {
+   "w": "says",
+   "a": 0.78,
+   "b": 1.14
+  },
+  {
+   "w": "Lucas",
+   "a": 1.14,
+   "b": 1.48
+  },
+  {
+   "w": "felt",
+   "a": 1.48,
+   "b": 1.86
+  },
+  {
+   "w": "betrayed.",
+   "a": 1.86,
+   "b": 2.34
+  },
+  {
+   "w": "The",
+   "a": 3.14,
+   "b": 3.28
+  },
+  {
+   "w": "last",
+   "a": 3.28,
+   "b": 3.56
+  },
+  {
+   "w": "rejection",
+   "a": 3.56,
+   "b": 4.08
+  },
+  {
+   "w": "in",
+   "a": 4.08,
+   "b": 4.38
+  },
+  {
+   "w": "this",
+   "a": 4.38,
+   "b": 4.6
+  },
+  {
+   "w": "story",
+   "a": 4.6,
+   "b": 4.94
+  },
+  {
+   "w": "hit",
+   "a": 4.94,
+   "b": 5.22
+  },
+  {
+   "w": "its",
+   "a": 5.22,
+   "b": 5.42
+  },
+  {
+   "w": "author.",
+   "a": 5.42,
+   "b": 5.78
+  }
+ ],
+ "whisper": "the same memoir says Lucas felt betrayed. The last rejection in this story hit its author.",
+ "zgodnosc": 1.0
+}

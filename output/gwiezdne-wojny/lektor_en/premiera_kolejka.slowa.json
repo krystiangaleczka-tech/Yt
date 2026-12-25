@@ -1,0 +1,82 @@
+{
+ "text": "But the line went around the block, and Lucas had forgotten it was opening day.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "the",
+   "a": 0.16,
+   "b": 0.3
+  },
+  {
+   "w": "line",
+   "a": 0.3,
+   "b": 0.58
+  },
+  {
+   "w": "went",
+   "a": 0.58,
+   "b": 0.82
+  },
+  {
+   "w": "around",
+   "a": 0.82,
+   "b": 1.16
+  },
+  {
+   "w": "the",
+   "a": 1.16,
+   "b": 1.34
+  },
+  {
+   "w": "block",
+   "a": 1.34,
+   "b": 1.7
+  },
+  {
+   "w": "and",
+   "a": 1.7,
+   "b": 2.42
+  },
+  {
+   "w": "Lukas",
+   "a": 2.42,
+   "b": 2.86
+  },
+  {
+   "w": "had",
+   "a": 2.86,
+   "b": 3.02
+  },
+  {
+   "w": "forgotten",
+   "a": 3.02,
+   "b": 3.48
+  },
+  {
+   "w": "it",
+   "a": 3.48,
+   "b": 4.18
+  },
+  {
+   "w": "was",
+   "a": 4.18,
+   "b": 4.38
+  },
+  {
+   "w": "opening",
+   "a": 4.38,
+   "b": 4.78
+  },
+  {
+   "w": "day.",
+   "a": 4.78,
+   "b": 5.22
+  }
+ ],
+ "whisper": "But the line went around the block and Lukas had forgotten it was opening day.",
+ "zgodnosc": 0.933
+}

@@ -1,0 +1,82 @@
+{
+ "text": "Back home, his effects team had burned half its money on a handful of shots.",
+ "slowa": [
+  {
+   "w": "Back",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "home,",
+   "a": 0.18,
+   "b": 0.54
+  },
+  {
+   "w": "his",
+   "a": 0.96,
+   "b": 1.24
+  },
+  {
+   "w": "FX",
+   "a": 1.24,
+   "b": 1.48
+  },
+  {
+   "w": "team",
+   "a": 1.48,
+   "b": 1.88
+  },
+  {
+   "w": "had",
+   "a": 1.88,
+   "b": 2.1
+  },
+  {
+   "w": "burned",
+   "a": 2.1,
+   "b": 2.38
+  },
+  {
+   "w": "half",
+   "a": 2.38,
+   "b": 2.68
+  },
+  {
+   "w": "its",
+   "a": 2.68,
+   "b": 2.88
+  },
+  {
+   "w": "money",
+   "a": 2.88,
+   "b": 3.22
+  },
+  {
+   "w": "on",
+   "a": 3.22,
+   "b": 3.68
+  },
+  {
+   "w": "a",
+   "a": 3.68,
+   "b": 3.8
+  },
+  {
+   "w": "handful",
+   "a": 3.8,
+   "b": 4.08
+  },
+  {
+   "w": "of",
+   "a": 4.08,
+   "b": 4.26
+  },
+  {
+   "w": "shots.",
+   "a": 4.26,
+   "b": 4.54
+  }
+ ],
+ "whisper": "Back home, his FX team had burned half its money on a handful of shots.",
+ "zgodnosc": 0.933
+}

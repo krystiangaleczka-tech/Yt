@@ -1,0 +1,57 @@
+{
+ "text": "Fox got so nervous that it froze the entire project.",
+ "slowa": [
+  {
+   "w": "Fox",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "got",
+   "a": 0.2,
+   "b": 0.5
+  },
+  {
+   "w": "so",
+   "a": 0.5,
+   "b": 0.72
+  },
+  {
+   "w": "nervous",
+   "a": 0.72,
+   "b": 1.16
+  },
+  {
+   "w": "that",
+   "a": 1.16,
+   "b": 1.76
+  },
+  {
+   "w": "it",
+   "a": 1.76,
+   "b": 1.88
+  },
+  {
+   "w": "froze",
+   "a": 1.88,
+   "b": 2.22
+  },
+  {
+   "w": "the",
+   "a": 2.22,
+   "b": 2.48
+  },
+  {
+   "w": "entire",
+   "a": 2.48,
+   "b": 2.8
+  },
+  {
+   "w": "project.",
+   "a": 2.8,
+   "b": 3.3
+  }
+ ],
+ "whisper": "Fox got so nervous that it froze the entire project.",
+ "zgodnosc": 1.0
+}

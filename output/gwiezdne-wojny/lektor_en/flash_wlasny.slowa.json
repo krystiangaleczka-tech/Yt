@@ -1,0 +1,77 @@
+{
+ "text": "So, as Francis Ford Coppola remembers it, Lucas said he'd simply invent his own.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "as",
+   "a": 0.2,
+   "b": 0.56
+  },
+  {
+   "w": "Francis",
+   "a": 0.56,
+   "b": 0.92
+  },
+  {
+   "w": "Ford",
+   "a": 0.92,
+   "b": 1.32
+  },
+  {
+   "w": "Coppola",
+   "a": 1.32,
+   "b": 1.9
+  },
+  {
+   "w": "remembers",
+   "a": 1.9,
+   "b": 2.34
+  },
+  {
+   "w": "it,",
+   "a": 2.34,
+   "b": 2.68
+  },
+  {
+   "w": "Lucas",
+   "a": 2.96,
+   "b": 3.18
+  },
+  {
+   "w": "said",
+   "a": 3.18,
+   "b": 3.52
+  },
+  {
+   "w": "he'd",
+   "a": 3.52,
+   "b": 3.76
+  },
+  {
+   "w": "simply",
+   "a": 3.76,
+   "b": 4.0
+  },
+  {
+   "w": "invent",
+   "a": 4.0,
+   "b": 4.34
+  },
+  {
+   "w": "his",
+   "a": 4.34,
+   "b": 4.62
+  },
+  {
+   "w": "own.",
+   "a": 4.62,
+   "b": 4.84
+  }
+ ],
+ "whisper": "So as Francis Ford Coppola remembers it, Lucas said he'd simply invent his own.",
+ "zgodnosc": 1.0
+}

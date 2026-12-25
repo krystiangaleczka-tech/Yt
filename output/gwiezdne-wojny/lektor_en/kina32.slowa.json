@@ -1,0 +1,77 @@
+{
+ "text": "So in 1977, it opened with no number at all, in just thirty-two theaters.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "in",
+   "a": 0.22,
+   "b": 0.48
+  },
+  {
+   "w": "1977,",
+   "a": 0.48,
+   "b": 1.6
+  },
+  {
+   "w": "it",
+   "a": 2.16,
+   "b": 2.4
+  },
+  {
+   "w": "opened",
+   "a": 2.4,
+   "b": 2.78
+  },
+  {
+   "w": "with",
+   "a": 2.78,
+   "b": 3.12
+  },
+  {
+   "w": "no",
+   "a": 3.12,
+   "b": 3.4
+  },
+  {
+   "w": "number",
+   "a": 3.4,
+   "b": 3.74
+  },
+  {
+   "w": "at",
+   "a": 3.74,
+   "b": 3.92
+  },
+  {
+   "w": "all",
+   "a": 3.92,
+   "b": 4.3
+  },
+  {
+   "w": "in",
+   "a": 4.3,
+   "b": 4.82
+  },
+  {
+   "w": "just",
+   "a": 4.82,
+   "b": 5.04
+  },
+  {
+   "w": "32",
+   "a": 5.04,
+   "b": 5.5
+  },
+  {
+   "w": "theaters.",
+   "a": 5.5,
+   "b": 6.02
+  }
+ ],
+ "whisper": "So in 1977, it opened with no number at all in just 32 theaters.",
+ "zgodnosc": 0.923
+}

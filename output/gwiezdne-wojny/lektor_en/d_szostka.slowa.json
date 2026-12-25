@@ -1,0 +1,67 @@
+{
+ "text": "And one undated, handwritten outline even calls this same movie Episode Six.",
+ "slowa": [
+  {
+   "w": "and",
+   "a": 0.0,
+   "b": 0.52
+  },
+  {
+   "w": "one",
+   "a": 0.52,
+   "b": 1.52
+  },
+  {
+   "w": "undated",
+   "a": 1.52,
+   "b": 2.0
+  },
+  {
+   "w": "handwritten",
+   "a": 2.0,
+   "b": 2.82
+  },
+  {
+   "w": "outline",
+   "a": 2.82,
+   "b": 3.34
+  },
+  {
+   "w": "even",
+   "a": 3.34,
+   "b": 3.9
+  },
+  {
+   "w": "calls",
+   "a": 3.9,
+   "b": 4.3
+  },
+  {
+   "w": "the",
+   "a": 4.3,
+   "b": 4.6
+  },
+  {
+   "w": "same",
+   "a": 4.6,
+   "b": 5.02
+  },
+  {
+   "w": "movie",
+   "a": 5.02,
+   "b": 5.36
+  },
+  {
+   "w": "Episode",
+   "a": 5.36,
+   "b": 5.8
+  },
+  {
+   "w": "6.",
+   "a": 5.8,
+   "b": 6.2
+  }
+ ],
+ "whisper": "and one undated handwritten outline even calls the same movie Episode 6.",
+ "zgodnosc": 0.87
+}

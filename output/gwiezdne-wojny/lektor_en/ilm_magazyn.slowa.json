@@ -1,0 +1,77 @@
+{
+ "text": "So he rented a hot warehouse and filled it with students, artists and tinkerers.",
+ "slowa": [
+  {
+   "w": "So,",
+   "a": 0.0,
+   "b": 0.34
+  },
+  {
+   "w": "he",
+   "a": 0.72,
+   "b": 0.94
+  },
+  {
+   "w": "rented",
+   "a": 0.94,
+   "b": 1.18
+  },
+  {
+   "w": "a",
+   "a": 1.18,
+   "b": 1.34
+  },
+  {
+   "w": "hot",
+   "a": 1.34,
+   "b": 1.54
+  },
+  {
+   "w": "warehouse",
+   "a": 1.54,
+   "b": 1.94
+  },
+  {
+   "w": "and",
+   "a": 1.94,
+   "b": 2.54
+  },
+  {
+   "w": "filled",
+   "a": 2.54,
+   "b": 2.84
+  },
+  {
+   "w": "it",
+   "a": 2.84,
+   "b": 2.98
+  },
+  {
+   "w": "with",
+   "a": 2.98,
+   "b": 3.1
+  },
+  {
+   "w": "students,",
+   "a": 3.1,
+   "b": 3.56
+  },
+  {
+   "w": "artists",
+   "a": 3.96,
+   "b": 4.28
+  },
+  {
+   "w": "and",
+   "a": 4.28,
+   "b": 4.58
+  },
+  {
+   "w": "tinkerers.",
+   "a": 4.58,
+   "b": 5.2
+  }
+ ],
+ "whisper": "So, he rented a hot warehouse and filled it with students, artists and tinkerers.",
+ "zgodnosc": 1.0
+}

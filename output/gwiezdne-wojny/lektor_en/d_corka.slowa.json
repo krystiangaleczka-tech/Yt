@@ -1,0 +1,92 @@
+{
+ "text": "But a trilogy takes ten years, and with a daughter coming, he chose to be a father.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "the",
+   "a": 0.26,
+   "b": 0.42
+  },
+  {
+   "w": "trilogy",
+   "a": 0.42,
+   "b": 0.88
+  },
+  {
+   "w": "takes",
+   "a": 0.88,
+   "b": 1.14
+  },
+  {
+   "w": "10",
+   "a": 1.14,
+   "b": 1.56
+  },
+  {
+   "w": "years",
+   "a": 1.56,
+   "b": 1.92
+  },
+  {
+   "w": "and",
+   "a": 1.92,
+   "b": 2.52
+  },
+  {
+   "w": "with",
+   "a": 2.52,
+   "b": 2.7
+  },
+  {
+   "w": "a",
+   "a": 2.7,
+   "b": 2.84
+  },
+  {
+   "w": "daughter",
+   "a": 2.84,
+   "b": 3.08
+  },
+  {
+   "w": "coming,",
+   "a": 3.08,
+   "b": 3.52
+  },
+  {
+   "w": "he",
+   "a": 4.04,
+   "b": 4.26
+  },
+  {
+   "w": "chose",
+   "a": 4.26,
+   "b": 4.52
+  },
+  {
+   "w": "to",
+   "a": 4.52,
+   "b": 4.76
+  },
+  {
+   "w": "be",
+   "a": 4.76,
+   "b": 4.9
+  },
+  {
+   "w": "a",
+   "a": 4.9,
+   "b": 5.0
+  },
+  {
+   "w": "father.",
+   "a": 5.0,
+   "b": 5.32
+  }
+ ],
+ "whisper": "but the trilogy takes 10 years and with a daughter coming, he chose to be a father.",
+ "zgodnosc": 0.909
+}

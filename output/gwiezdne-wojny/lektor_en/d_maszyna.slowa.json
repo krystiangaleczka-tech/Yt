@@ -1,0 +1,82 @@
+{
+ "text": "Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.",
+ "slowa": [
+  {
+   "w": "Great",
+   "a": 0.0,
+   "b": 0.28
+  },
+  {
+   "w": "sagas",
+   "a": 0.28,
+   "b": 0.9
+  },
+  {
+   "w": "aren't",
+   "a": 0.9,
+   "b": 1.24
+  },
+  {
+   "w": "planned.",
+   "a": 1.24,
+   "b": 1.6
+  },
+  {
+   "w": "They're",
+   "a": 2.5,
+   "b": 2.68
+  },
+  {
+   "w": "improvised,",
+   "a": 2.68,
+   "b": 3.48
+  },
+  {
+   "w": "and",
+   "a": 3.86,
+   "b": 4.14
+  },
+  {
+   "w": "this",
+   "a": 4.14,
+   "b": 4.34
+  },
+  {
+   "w": "one",
+   "a": 4.34,
+   "b": 4.52
+  },
+  {
+   "w": "has",
+   "a": 4.52,
+   "b": 4.74
+  },
+  {
+   "w": "the",
+   "a": 4.74,
+   "b": 4.92
+  },
+  {
+   "w": "numbers",
+   "a": 4.92,
+   "b": 5.2
+  },
+  {
+   "w": "to",
+   "a": 5.2,
+   "b": 5.44
+  },
+  {
+   "w": "prove",
+   "a": 5.44,
+   "b": 5.76
+  },
+  {
+   "w": "it.",
+   "a": 5.76,
+   "b": 5.96
+  }
+ ],
+ "whisper": "Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.",
+ "zgodnosc": 1.0
+}

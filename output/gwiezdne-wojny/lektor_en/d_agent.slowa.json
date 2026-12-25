@@ -1,0 +1,77 @@
+{
+ "text": "But his first attempt was two handwritten pages that his own agent couldn't follow.",
+ "slowa": [
+  {
+   "w": "but",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "his",
+   "a": 0.16,
+   "b": 0.34
+  },
+  {
+   "w": "first",
+   "a": 0.34,
+   "b": 0.58
+  },
+  {
+   "w": "attempt",
+   "a": 0.58,
+   "b": 1.0
+  },
+  {
+   "w": "was",
+   "a": 1.0,
+   "b": 1.3
+  },
+  {
+   "w": "two",
+   "a": 1.3,
+   "b": 1.64
+  },
+  {
+   "w": "handwritten",
+   "a": 1.64,
+   "b": 2.2
+  },
+  {
+   "w": "pages",
+   "a": 2.2,
+   "b": 2.78
+  },
+  {
+   "w": "that",
+   "a": 2.78,
+   "b": 3.3
+  },
+  {
+   "w": "his",
+   "a": 3.3,
+   "b": 3.46
+  },
+  {
+   "w": "own",
+   "a": 3.46,
+   "b": 3.64
+  },
+  {
+   "w": "agent",
+   "a": 3.64,
+   "b": 4.04
+  },
+  {
+   "w": "couldn't",
+   "a": 4.04,
+   "b": 4.52
+  },
+  {
+   "w": "follow.",
+   "a": 4.52,
+   "b": 4.8
+  }
+ ],
+ "whisper": "but his first attempt was two handwritten pages that his own agent couldn't follow.",
+ "zgodnosc": 1.0
+}

@@ -1,0 +1,77 @@
+{
+ "text": "But Kathleen Kennedy, who ran Lucasfilm next, remembers only a couple of paragraphs.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.26
+  },
+  {
+   "w": "Kathleen",
+   "a": 0.26,
+   "b": 0.7
+  },
+  {
+   "w": "Kennedy,",
+   "a": 0.7,
+   "b": 1.32
+  },
+  {
+   "w": "who",
+   "a": 1.74,
+   "b": 2.24
+  },
+  {
+   "w": "will",
+   "a": 2.24,
+   "b": 2.34
+  },
+  {
+   "w": "run",
+   "a": 2.34,
+   "b": 2.52
+  },
+  {
+   "w": "Lucasfilm",
+   "a": 2.52,
+   "b": 3.08
+  },
+  {
+   "w": "next,",
+   "a": 3.08,
+   "b": 3.46
+  },
+  {
+   "w": "remembers",
+   "a": 3.9,
+   "b": 4.26
+  },
+  {
+   "w": "only",
+   "a": 4.26,
+   "b": 4.78
+  },
+  {
+   "w": "a",
+   "a": 4.78,
+   "b": 4.92
+  },
+  {
+   "w": "couple",
+   "a": 4.92,
+   "b": 5.12
+  },
+  {
+   "w": "of",
+   "a": 5.12,
+   "b": 5.28
+  },
+  {
+   "w": "paragraphs.",
+   "a": 5.28,
+   "b": 5.68
+  }
+ ],
+ "whisper": "But Kathleen Kennedy, who will run Lucasfilm next, remembers only a couple of paragraphs.",
+ "zgodnosc": 0.889
+}

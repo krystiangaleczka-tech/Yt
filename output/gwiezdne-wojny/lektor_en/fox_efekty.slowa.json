@@ -1,0 +1,87 @@
+{
+ "text": "By then Fox had shut down its whole effects department, so nobody could make his spaceships.",
+ "slowa": [
+  {
+   "w": "By",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "then,",
+   "a": 0.18,
+   "b": 0.5
+  },
+  {
+   "w": "Fox",
+   "a": 0.64,
+   "b": 0.98
+  },
+  {
+   "w": "had",
+   "a": 0.98,
+   "b": 1.32
+  },
+  {
+   "w": "shut",
+   "a": 1.32,
+   "b": 1.54
+  },
+  {
+   "w": "down",
+   "a": 1.54,
+   "b": 1.86
+  },
+  {
+   "w": "its",
+   "a": 1.86,
+   "b": 2.06
+  },
+  {
+   "w": "whole",
+   "a": 2.06,
+   "b": 2.34
+  },
+  {
+   "w": "effects",
+   "a": 2.34,
+   "b": 2.68
+  },
+  {
+   "w": "department",
+   "a": 2.68,
+   "b": 3.32
+  },
+  {
+   "w": "so",
+   "a": 3.32,
+   "b": 4.04
+  },
+  {
+   "w": "nobody",
+   "a": 4.04,
+   "b": 4.4
+  },
+  {
+   "w": "could",
+   "a": 4.4,
+   "b": 4.66
+  },
+  {
+   "w": "make",
+   "a": 4.66,
+   "b": 4.88
+  },
+  {
+   "w": "his",
+   "a": 4.88,
+   "b": 5.02
+  },
+  {
+   "w": "spaceships.",
+   "a": 5.02,
+   "b": 5.58
+  }
+ ],
+ "whisper": "By then, Fox had shut down its whole effects department so nobody could make his spaceships.",
+ "zgodnosc": 1.0
+}
