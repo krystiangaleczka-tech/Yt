@@ -72,10 +72,12 @@ def _laka(pora="lato", w=1560, h=190, seed=3011):
 @KL.klocek
 def _dab(w=960, h=800, seed=3021):
     """Dąb: gruby pień, długa gałąź w lewo na huśtawkę, konary; koronę kładzie `_korona`."""
-    par = [(KL.P([(560, h - 3), (590, 640), (584, 470), (620, 400), (690, 396), (714, 480), (706, 640), (752, h - 3)]), PIEN, dict(edge=3, shade=0.2)),
-           (KL.L([(640, 450), (520, 372), (330, 346), (150, 356)], 38), PIEN, dict(edge=2)), (KL.L([(340, 348), (230, 300), (170, 236)], 20), PIEN, GL2),
-           (KL.L([(650, 430), (640, 280), (560, 130)], 40), PIEN, dict(edge=2)), (KL.L([(668, 440), (790, 320), (880, 180)], 36), PIEN, dict(edge=2)), (KL.L([(644, 300), (740, 170), (750, 70)], 22), PIEN, GL2),
-           (KL.L([(590, 190), (470, 120), (420, 60)], 18), PIEN, GL2), (KL.L([(840, 250), (920, 240)], 14), PIEN, GL2)]
+    # pień i wszystkie konary to jeden wycięty kształt: osobno doklejone konary wyglądały na oderwane (recenzja 25.12.2026)
+    par = [(KL.M(KL.P([(560, h - 3), (590, 640), (584, 470), (620, 400), (690, 396), (714, 480), (706, 640), (752, h - 3)]),
+                 KL.L([(640, 450), (520, 372), (330, 346)], 38), KL.L([(345, 347), (230, 344)], 30), KL.L([(240, 344), (150, 352)], 20), KL.L([(160, 351), (96, 362)], 11),
+                 KL.L([(430, 362), (320, 328), (236, 290)], 19), KL.L([(244, 294), (170, 236)], 12),
+                 KL.L([(650, 430), (640, 280), (560, 130)], 40), KL.L([(668, 440), (790, 320), (880, 180)], 36), KL.L([(644, 300), (740, 170), (750, 70)], 22),
+                 KL.L([(590, 190), (470, 120), (420, 60)], 18), KL.L([(840, 250), (920, 240)], 14)), PIEN, dict(edge=3, shade=0.2))]
     im = KL.sklej(w, h, par, seed)
     r = np.random.default_rng(seed)
     return KL.warstwa(im, lambda d: [d.line([(x, y), (x + r.uniform(-6, 6), y + r.uniform(20, 46))], fill=KL.sh(PIEN, 0.72) + (200,), width=3) for x, y in zip(r.uniform(604, 696, 26), r.uniform(440, 720, 26))])
@@ -311,7 +313,7 @@ def s_czekanie_dzieci(st, w, t, T):
     cz = cz_czekanie_dzieci()
     la, pu, wi = cz["lapie"], cz["puszcza"], cz["wiatr"]
     e = A.gladko(A.okno(t, pu + 0.25, wi + 0.1))
-    kadr(st, t, T, "PO", na=(660 - 184 * e, 414 + 40 * e), ruch_="stoi", pf=P_LALKI, seed=57, drift=0.5, mnoznik=1.34 + 0.14 * A.gladko(A.okno(t, 0.6, la)) - 0.08 * e, wejscie=(24, 0, 0.3))
+    kadr(st, t, T, "PO", na=(660 - 146 * e, 414 + 40 * e), ruch_="stoi", pf=P_LALKI, seed=57, drift=0.5, mnoznik=1.34 + 0.14 * A.gladko(A.okno(t, 0.6, la)) - 0.08 * e, wejscie=(24, 0, 0.3))
     u = uk(st, t)
     kor = pory(st, t, [("lato", 0, 0)])
     dab(st, t, kor)

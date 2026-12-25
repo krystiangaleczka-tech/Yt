@@ -321,8 +321,10 @@ def s_kurtz_pomysl(st, w, t, T):
             return a[0] + (b[0] - a[0]) * kl, a[1] + (b[1] - a[1]) * kl - 40 * math.sin(math.pi * min(1, max(0, kl))) * (kl < 1)
 
         def tyl(s, fl=fl, i=i):
+            if i == 0:  # lewa dłoń Lucasa leży na blacie obok okładki, żeby rękawy się nie krzyżowały (recenzja 25.12.2026)
+                return OX_ - 214 - 4 * gest, OY_ - 2
             a = (OX_ - fl * 112, OY_ - 14)
-            b = (OX_ - fl * (22 + (70 if i == 0 else 30) * rz), OY_ - 6)
+            b = (OX_ - fl * (22 + 30 * rz), OY_ - 6)
             return a[0] + (b[0] - a[0]) * kl, a[1] + (b[1] - a[1]) * kl
         s = u.lalka(nz, key, x0, 396, y=STOPY + 8, flip=fl, lean=15 * (1 - 0.3 * nies) + 2 * gest, przod=blisko(przod), tyl=blisko(tyl, "tyl"), rece=RECE + 0.0004, mina=[(0, "radosc"), (lo, "neutral"), (ze + 0.05, "zdziwienie"), (od + 0.35, "radosc")], wejscie=False, kiwa=8 * (1 - nies) - 12 * nies + 2 * gest)
         if i == 0:

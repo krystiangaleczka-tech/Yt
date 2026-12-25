@@ -1,6 +1,6 @@
 """Biurko z maszyną (`biurko75`): detal maszyny do pisania na mahoniowym biurku.
 
-Warianty: A — prolog, noc, tylko zielona lampa, bez człowieka (`d_maszyna`); B — finał, ten sam kadr o przedświcie,
+Warianty: B — finał, przedświt,
 Lucas siedzi przy maszynie z prawej, w świetle lampy (`d_koniec`). Maszyna działa jak prawdziwa: czcionka wylatuje z kosza, taśma unosi
 się przed kartkę, po uderzeniu wózek z kartką przeskakuje o jedną literę w lewo, a miejsce uderzenia się nie rusza.
 """
@@ -294,48 +294,6 @@ def scena(st, t, wariant="A", skok=0.0, okno_=True, swieci_=1.0):
 
 
 # ---------- ujęcia ----------
-
-def cz_d_maszyna():
-    """Chwile zdarzeń ujęcia: z nich gra obraz i dźwięk (efekty.py)."""
-    im, nu, it = sl("d_maszyna", "improvised"), sl("d_maszyna", "numbers"), koniec_kw("d_maszyna")
-    ud = [(0.05 + 0.17 * i, z, i, 0, False) for i, z in enumerate("EPISODE")]
-    ud += [(im + d, z, 2 + i, 1, True) for i, (d, z) in enumerate(((0.03, "O"), (0.52, "N"), (1.02, "E")))]
-    return dict(uderzenia=ud, powrot=(1.17, 1.47), najazd=nu - 0.12, staje=nu, wyjazd=it + 0.02)
-
-
-def s_d_maszyna(st, w, t, T):
-    cz = cz_d_maszyna()
-    ud, pow_, nu, it = cz["uderzenia"], cz["powrot"], cz["staje"], cz["wyjazd"] - 0.02
-    kadr(st, t, T, "PO", na=(706, 236), ruch_="dojazd", pf=P_M, seed=1, drift=0.5, mnoznik=1.33, wstrzas=[(q[0], 9) for q in ud if q[4]] + [(q[0], 2.2) for q in ud if not q[4]])
-    najazd(st, t, nu - 0.12, (806, 262), P_M, m=1.52, dl=0.3)
-    skok = max((A.puls(t, q[0], 0.03, 0.0, 0.2) for q in ud if q[4]), default=0.0)
-    scena(st, t, "A", skok)
-    # po ostatnich słowach kartka wyskakuje z maszyny w górę (tym samym ruchem otwiera się okładka w ujęciu 2)
-    wyj = A.okno(t, it + 0.02, it + 0.44)
-    dy = 10 * A.gladko(A.okno(t, it - 0.12, it + 0.02)) * (wyj <= 0) - 760 * wyj ** 2.2
-    maszyna(st, t, ud, pow_, kart_dy=dy)
-    # filiżanka jedzie od uderzeń, przy „numbers” staje z połową spodka za krawędzią i jeszcze się chwieje
-    c = ud[7:]
-    x = A.tor(t, (0.05, 1058), (0.95, 1064), (c[0][0], 1066), (c[0][0] + 0.3, 1080), (c[1][0], 1082), (c[1][0] + 0.3, 1096), (c[2][0], 1098), (nu + 0.02, BLAT_X1 + 6))
-    hop = max(A.puls(t, q[0], 0.04, 0.0, 0.14) for q in c)
-    drz = 1.3 * math.sin(t * 46) * (c[0][0] < t < nu) * (0.5 + hop)
-    chw = 7.5 * math.sin((t - nu) * 11) * math.exp(-2.6 * max(0, t - nu)) * (t > nu) + 2.2 * A.puls(t, it + 0.1, 0.1, 0.1, 0.3)
-    u = uk(st, t)
-    with u.obiekt("filiżanka", "rzecz", p=P_M + 0.004):
-        for i in range(3):
-            k = (t * 0.45 + i / 3.0) % 1.0
-            st.put(KL.spr("para", _para(), rim=0), x - 8 + 12 * math.sin(i * 2 + t), BLAT_Y - 92 - 74 * k, P_M + 0.003, h=70, anchor=(0.5, 1.0), alpha=0.42 * math.sin(math.pi * k), shadow=None, blur=1.4, rot=6 * math.sin(t * 1.3 + i))
-        st.put(KL.spr("filiżanka", _filizanka(), crop=False, pad=0), x, BLAT_Y - 12 * hop, P_M + 0.004, w=136, anchor=(0.5, 0.985), rot=drz + chw, shadow=(5, 5, 5, 0.45), blur=0)
-    if t > nu:
-        u.w_kadrze("filiżanka")
-    if pow_[1] < t < it - 0.15:  # litery na kartce: ułamki arkusza kartki
-        u.napis("kartka", (0.13, 0.755, 0.87, 0.865), "EPISODE")
-        if t > ud[9][0] + 0.25:
-            u.napis("kartka", (0.34, 0.875, 0.66, 0.985), "ONE")
-    swieci(st, 560, 330, 1100, P_M + 0.02, alpha=0.16, barwa=(1.0, 0.9, 0.6))
-    swieci(st, BLAT_X1 + 40, 480, 620, P_SCIANA + 0.03, alpha=0.34, barwa=(1.0, 0.72, 0.4))
-    swiatlo(st, w, t, barwa=(1.0, 0.97, 0.9), dim=1.06 - 0.1 * skok, reflektor=(720, 360, P_M, 980, 0.66))
-
 
 # ------------------------------------------------------------------------------------------------ B: finał
 def cz_d_koniec():

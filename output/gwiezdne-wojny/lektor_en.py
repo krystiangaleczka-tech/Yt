@@ -22,7 +22,7 @@ _s.loader.exec_module(L)
 
 L.AKTORSKIE = {}
 L.WYMOWA = [  # tekst mówiony; napisy na scenie zostają bez zmian. Do odsłuchania w próbie pięciu kwestii
-    ("Iger", "Eyegur"),
+    ("Iger", "Eiger"),  # „Eyegur” przed „writes” brzmiało jak „Igor” (recenzja 25.12.2026); „Eiger”, jak szczyt w Alpach, model zna
     ("Leigh", "Lee"),
     ("Hirsch", "Hersh"),
     ("Ladd", "Lad"),

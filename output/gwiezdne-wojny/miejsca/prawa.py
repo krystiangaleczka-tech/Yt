@@ -2,18 +2,17 @@
 
 Warianty w jednym pliku: A — skrzydło drzwi na wprost jak plansza tytułowa, jeden reflektor (`d_tytul`); B — hol w głąb
 o poranku (`flash_odmowa`) dochodzi z aktem 1 w tym pliku.
-Tytuł na karcie jest tymczasowy: ostateczny wchodzi po analizie vidIQ z 23.12.2026 (KARTA.md, sekcja 3) — wtedy zmienia
-się tylko TYTUL.
+Na karcie stoi tytuł filmu zatwierdzony przez reżysera 22.12.2026 (decyzja D2 w księdze); drugie zdanie tytułu mówi już sam film.
 """
 from wspolne import *  # noqa: F401,F403
-from wspolne import A, CX, KL, P, Image, math, np
+from wspolne import A, CX, KL, P, Image, ImageChops, math, np
 
-TYTUL = ("TYTUŁ ROBOCZY", "placeholder do 23.12.2026")
+TYTUL = ("STAR WARS", "WAS NEVER PLANNED")
 MARMUR, ORZECH, MOSIADZ, CIEN_K = (207, 200, 189), (74, 50, 38), (185, 139, 62), (125, 122, 120)
 P_HOL, P_DRZWI, P_TYT = 0.52, 0.72, P.lalki
 ZAW_X, DRZ_W, DRZ_DOL = 1092, 904, 612  # zawias (prawy brzeg skrzydła), szerokość, próg
-TYT_W, TYT_H = 640, 196
-G1, G2 = (400, 206), (880, 206)  # gwoździe
+TYT_W, TYT_H = 640, 272  # na dole puste pole: tam trafia pieczątka i tytuł zostaje czytelny
+G1, G2 = (400, 178), (880, 178)  # gwoździe
 
 
 @KL.klocek
@@ -93,14 +92,40 @@ def _tytul(l1, l2, w=TYT_W, h=TYT_H, seed=409):
     lit = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = KL.ImageDraw.Draw(lit)
     d.rounded_rectangle([18, 18, w - 18, h - 18], radius=8, outline=(150, 34, 38, 230), width=4)
-    sz = 84
-    while czcionka(sz).getlength(l1) > w - 84:
-        sz -= 2
-    pisz(d, (w / 2, h * (0.44 if l2 else 0.53)), l1, sz, (36, 28, 32))
-    if l2:
-        pisz(d, (w / 2, h * 0.745), l2, 27, (120, 60, 56))
+    for txt, sz, y, kol in ((l1, 84, 78 / h if l2 else 0.53, (36, 28, 32)), (l2, 62, 146 / h, (150, 34, 38))):
+        while txt and czcionka(sz).getlength(txt) > w - 84:
+            sz -= 2
+        if txt:
+            pisz(d, (w / 2, h * y), txt, sz, kol)
     im.alpha_composite(tusz(lit, 0.2, seed))
     return KL.warstwa(im, lambda q: [q.ellipse([x - 7, 9, x + 7, 23], fill=(70, 46, 34, 255)) for x in (w / 2 - 240, w / 2 + 240)])
+
+
+OD_X, OD_Y, OD_W, OD_R = 800, 374, 268, -5   # odcisk REJECTED: środek na scenie, szerokość, kąt; cały mieści się na tabliczce, drzwi zostają czyste
+
+
+def _odcisk_na(w, h, x, y, kol):
+    """Odcisk REJECTED na przezroczystym arkuszu w × h, środkiem w (x, y)."""
+    o = odcisk(kol=kol, w=420)
+    o = o.resize((OD_W, round(o.height * OD_W / o.width)), Image.LANCZOS).rotate(-OD_R, resample=Image.BICUBIC, expand=True)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    im.paste(o, (round(x - o.width / 2), round(y - o.height / 2)), o)
+    return im
+
+
+def _na_tablicy():
+    """Środek odcisku we współrzędnych arkusza tabliczki wiszącej prosto na dwóch gwoździach."""
+    return OD_X - (G2[0] - 240) + TYT_W / 2, OD_Y - G2[1] + 16
+
+
+@KL.klocek
+def _tytul_z_odciskiem(l1, l2, w=TYT_W, h=TYT_H):
+    """Tabliczka po uderzeniu: tusz zostaje na kartonie i spada razem z nim (recenzja 25.12.2026)."""
+    im = _tytul(l1, l2).copy()
+    tu = _odcisk_na(w, h, *_na_tablicy(), kol=(206, 40, 40))
+    tu.putalpha(ImageChops.multiply(tu.getchannel("A"), im.getchannel("A")))
+    im.alpha_composite(tu)
+    return im
 
 
 @KL.klocek
@@ -137,14 +162,10 @@ def s_d_tytul(st, w, t, T):
     zamk = 0.84 + 0.16 * A.okno(t, -0.06, zatrz) ** 1.6
     scena_a(st, t, zamk)
     u = uk(st, t)
-    # odcisk REJECTED na drzwiach
-    ox, oy = 912, 486
-    if t >= ud:
-        with u.obiekt("odcisk REJECTED", "tekst", p=P_DRZWI + 0.004):
-            st.put(KL.spr("odcisk REJECTED", odcisk(kol=(240, 70, 62), w=420), rim=0, crop=False, pad=0), ox, oy, P_DRZWI + 0.004, w=330, anchor=(0.5, 0.5), rot=-6, shadow=None, blur=0)
+    ox, oy = OD_X, OD_Y  # odcisk REJECTED jest częścią tabliczki i spada razem z nią
     # tytuł: kołysze się po stuku drzwi, przekrzywia na prawym gwoździu, zrywa i spada
     p = P_TYT
-    spr = KL.spr("tytuł", _tytul(*TYTUL), crop=False, pad=0)
+    spr = KL.spr("tytuł", _tytul(*TYTUL), crop=False, pad=0) if t < ud else KL.spr("tytuł z odciskiem", _tytul_z_odciskiem(*TYTUL), crop=False, pad=0)
     ku, kv = (TYT_W / 2 + 240) / TYT_W, 16 / TYT_H  # otwór prawego gwoździa na arkuszu
     gx = ZAW_X - (ZAW_X - G2[0]) * zamk
     cien = (7, 10, 9, 0.5)
@@ -161,7 +182,10 @@ def s_d_tytul(st, w, t, T):
     else:
         q = A.okno(t, zryw, ladu)
         # środek dolnej krawędzi: z pozycji przekrzywionej na posadzkę
-        x0, y0, r0 = 700, 470, -28.0
+        r0 = -28.0
+        c_, s_ = math.cos(math.radians(r0)), math.sin(math.radians(r0))
+        du, dv = -240.0, TYT_H * 0.985 - 16   # środek dolnej krawędzi względem prawego gwoździa
+        x0, y0 = G2[0] + du * c_ - dv * s_, G2[1] + du * s_ + dv * c_
         r = r0 * (1 - A.okno(t, zryw, ladu)) + 3.2 * math.sin((t - ladu) * 22) * math.exp(-8 * (t - ladu)) * (t > ladu)
         x_, y_ = x0 - 110 * q, y0 + (662 - y0) * q ** 1.9
         pad_ = A.okno(t, klap, klap + 0.13) ** 1.8
@@ -199,6 +223,7 @@ def s_d_tytul(st, w, t, T):
     kreski(st, t, ud, ox, oy, p + 0.007, r=190, ile=16, trwa=0.24, gr=5)
     swieci(st, 640, 250, 1300, p + 0.03, alpha=0.18, barwa=(1.0, 0.88, 0.62), sy=0.8)
     swiatlo(st, w, t, barwa=(1.02, 0.98, 0.94), dim=1.06, reflektor=(680, 330, P_TYT, 760, 0.78))
+    zaslona(st, t, T, 1)
 
 
 # ---------- wariant B: hol w głąb (flash_odmowa, 1971) ----------

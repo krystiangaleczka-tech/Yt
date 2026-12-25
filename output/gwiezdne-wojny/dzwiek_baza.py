@@ -120,14 +120,17 @@ def maszyna(b):
     stopnie = [1, 3, 4, 5]
     for tk in b.takty:
         k, d = tk.klucz, stopnie[tk.nr % 4]
-        if k in ("d_tytul", "d_plan", "d_koniec"):
+        if k in ("d_tytul", "d_plan", "d_koniec", "d_ojciec05"):
             continue
         ak, bas = troj(d, 50), st(d, 38)
         if bas > 45:
             bas -= 12
         cienko = k == "d_pytanie"
-        if k == "d_maszyna" and tk.i == 0:      # w pierwszych dwóch sekundach grają same czcionki
-            p.nuta("bas", tk.t + 2 * tk.beat, tk.beat * 1.6, bas, 60)
+        if k in ("d_sekret", "d_pojedynek"):                       # pojedynek cieni: tremolo i kotły w chwili zderzeń (niżej), bez melodii
+            p.akord("trem", tk.t, dl_ := tk.n * tk.beat * .98, [ak[0] + 12, ak[1] + 12, ak[2] + 12], 60)
+            p.nuta("wlcz", tk.t, dl_, bas + (12 if bas < 36 else 0), 74)
+            for q in range(tk.n * 2):
+                p.nuta("bas", tk.t + q * tk.beat / 2, tk.beat * .35, bas, 78 if q % 2 == 0 else 58)
             continue
         for q in range(tk.n):
             t = tk.t + q * tk.beat
@@ -137,17 +140,29 @@ def maszyna(b):
         melodia(p, "klar", tk, MOTYW[tk.nr % 4], D, "moll", 60 if cienko else 74)
         if not cienko:
             melodia(p, "cel", tk, MOTYW[tk.nr % 4], D + 12, "moll", 50)
-            if k != "d_maszyna":
+            if k not in ("d_calosc", "d_inny"):
                 rytm(p, "perk", tk, "0.10.01.0.110.1.", (75, 33), 34)
         if k in ("d_cztery", "d_bilans"):
             p.akord("smy", tk.t, tk.n * tk.beat * .96, [ak[0] + 12, ak[2] + 12], 62)
-        if tk.i == tk.ile - 1 and k in ("d_jeden", "d_dwa"):
-            p.nuta("perk", tk.kon - tk.beat, .5, 34, 52)      # dzwonek wózka na końcu wiersza
+    if "d_sekret" in b.start:
+        c = b.c("d_sekret")
+        for i, q in enumerate([*c["ciosy"], c["spycha"]]):
+            p.nuta("kot", b.t("d_sekret", q), .5, (38, 41, 36, 43)[i % 4], 104 if q else 112)
+        t0 = b.t("d_sekret", c["dlon"])                       # dłoń ojca: wszystko staje, zostaje jeden akord
+        p.akord("fp", t0, 1.6, [38, 50, 57, 62], 74, .03)
+    if "d_calosc" in b.start:
+        for q in b.c("d_calosc")["macha"]:
+            p.nuta("kot", b.t("d_calosc", q), .3, 45, 60)
+    if "d_inny" in b.start:                                   # duch wyskakuje na sprężynie: czelesta w górę
+        t0 = b.t("d_inny", b.c("d_inny")["duch"])
+        for i, w in enumerate((62, 65, 69, 74, 77, 81)):
+            p.nuta("cel", t0 + i * .055, .5, w, 78 - 3 * i)
     if "d_cztery" in b.start:
-        for q, w in zip([*b.c("d_cztery")["pieczatki"], b.c("d_cztery")["duza"]], (50, 48, 46, 45, 43, 41, 38, 36, 36, 36)):
-            p.nuta("kot", b.t("d_cztery", q), .5, max(w, 36), 92)
+        c = b.c("d_cztery")
+        p.nuta("kot", b.t("d_cztery", c["odrywa"]), .4, 45, 78)
+        p.nuta("kot", b.t("d_cztery", c["four"]), .6, 38, 98)
     if "d_pytanie" in b.start:
-        b.cisza(b.slowo("d_pytanie", "plan") + .15, b.kon("d_pytanie"))
+        b.cisza(b.slowo("d_pytanie", "plan") + .30, b.kon("d_pytanie"))
     if "d_tytul" in b.start:
         t0, c = b.t("d_tytul"), b.c("d_tytul")
         p.nuta("wlcz", t0 + .1, c["ud"] + .2, 38, 60)
@@ -169,6 +184,25 @@ def maszyna(b):
             if t0 + .1 + i * .42 < kon:
                 p.nuta("klar", t0 + .1 + i * .42, .4, w, 62)
         b.cisza(kon, b.kon("d_plan"))
+    if "d_pojedynek" in b.start:                              # ten sam pojedynek co w pierwszej klatce filmu, pół tonu ciemniej w kotłach
+        c = b.c("d_pojedynek")
+        for i, q in enumerate([*c["ciosy"], c["puszcza"]]):
+            p.nuta("kot", b.t("d_pojedynek", q), .5, (38, 41, 36, 43)[i % 4], 106)
+        p.gest("trem", b.t("d_pojedynek", c["zwarcie"]), b.t("d_pojedynek", c["puszcza"]), 62, 116)
+    if "d_ojciec05" in b.start:                               # cień: niski akord, motyw „numer” w wiolonczelach, na końcu zostaje kwinta
+        t0, c = b.t("d_ojciec05"), b.c("d_ojciec05")
+        p.nuta("kot", t0 + c["wytraca"], .8, 38, 112)
+        q = t0 + c["cien"]
+        kon = t0 + c["rozjazd"][0] + .5                       # muzyka gaśnie, kiedy połówki kadru odjeżdżają
+        p.akord("trem", q, kon - q, [50, 57, 62], 58)
+        p.nuta("wlcz", q, kon - q, 38, 78)
+        p.nuta("kot", t0 + c["tnie"], 1.2, 38, 118)
+        p.akord("fp", t0 + c["tnie"], 1.6, [26, 38, 45], 84)
+        p.nuta("kot", q + .3, 1.6, 38, 92)
+        for i, w in enumerate((50, 50, 53, 52, 50)):
+            if c["kartka"] + .3 + i * .55 < c["tnie"] - .3:
+                p.nuta("klar", t0 + c["kartka"] + .3 + i * .55, .5, w + 12, 56)
+        p.akord("fp", t0 + c["luk"][1], .9, [38, 45, 50], 60, .04)
     if "d_koniec" in b.start:                                 # motyw wolno na fortepianie; ostatni dźwięk zostaje otwarty
         t0, dl = b.t("d_koniec"), b.sek["d_koniec"]
         cw = (dl - 2.6) / 8
@@ -372,6 +406,18 @@ def pisanie(b):
             for q in range(tk.n):
                 p.nuta("pizz", tk.t + q * tk.beat, tk.beat * .4, st(d + (0, 4, 2, 4)[q % 4], 48, "dur"), 68)
             melodia(p, "flet", tk, [(0, .45, d + 4), (.5, .45, d + 5), (1, .9, d + 7), (2, .45, d + 6), (2.5, .45, d + 5), (3, .9, d + 4)], 60, "dur", 64)
+        elif k in ("d_jeden", "d_dwa"):                        # dwie stare strony: sam ołówek harmonii, zanim wejdą trzej bohaterowie
+            for q in range(tk.n):
+                p.nuta("pizz", tk.t + q * tk.beat, tk.beat * .4, st(d + (0, 2, 4, 2)[q % 4], 45), 64)
+            p.nuta("wlcz", tk.t, dl * .95, st(d, 45) - (12 if st(d, 45) > 52 else 0), 56)
+            melodia(p, "fag", tk, [(0, .9, d + 2), (1, .4, d + 3), (1.5, .4, d + 4), (2, 1.6, d + 1)], A, "moll", 58)
+        elif k in ("sub_liczba", "sub_prosba"):                # widownia: lekko i w dur
+            d = (1, 6, 4, 5)[tk.nr % 4]
+            for q in range(tk.n):
+                p.nuta("pizz", tk.t + q * tk.beat, tk.beat * .4, st(d + (0, 4, 2, 4)[q % 4], 48, "dur"), 66)
+                p.nuta("harfa", tk.t + (q + .5) * tk.beat, tk.beat * .5, st(d + (2, 4)[q % 2], 60, "dur"), 52)
+            if k == "sub_prosba":
+                melodia(p, "flet", tk, [(0, .9, d + 4), (1, .45, d + 5), (1.5, .45, d + 4), (2, 1.6, d + 2)], 60, "dur", 58)
         elif k == "d_trzy":
             do = b.t(k, b.c(k)["zderzenie"])
             for q in range(tk.n):
@@ -379,6 +425,14 @@ def pisanie(b):
                 if t < do - .1:
                     p.nuta(("fag", "skrz", "flet")[q % 3], t, tk.beat * .9, (45, 69, 76)[q % 3], 66)
                     p.nuta("pizz", t + tk.beat / 2, .2, (57, 64)[q % 2], 56)
+    if "sub_liczba" in b.start:
+        for i, w in enumerate((60, 64, 67, 72, 76)):
+            p.nuta("harfa", b.t("sub_liczba", b.c("sub_liczba")["obrot"]) + i * .05, .8, w, 74)
+    if "sub_prosba" in b.start:
+        t0 = b.t("sub_prosba", b.c("sub_prosba")["kartki"])
+        for i, w in enumerate((60, 64, 67, 72, 76, 79, 84)):
+            p.nuta("harfa", t0 + i * .07, 1.2, w, 80)
+        p.akord("smy", t0 + .3, max(.8, b.kon("sub_prosba") - t0 - .5), [60, 64, 67, 72], 62)
     if "d_trzy" in b.start:                                    # trzy tony, które nie składają się w akord
         q = b.t("d_trzy", b.c("d_trzy")["zderzenie"])
         p.nuta("fag", q, 1.3, 50, 82); p.nuta("skrz", q, 1.3, 68, 72); p.nuta("flet", q, 1.3, 78, 70)

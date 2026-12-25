@@ -19,7 +19,7 @@ sys.path[:0] = [str(HERE.parent / "szkice"), str(HERE.parents[3] / "scripts")]
 import buduj_szkice as B  # noqa: E402
 import kontrola_retencji as R  # noqa: E402
 
-CEL = (500.0, 510.0)          # 8:20–8:30
+CEL = (500.0, 530.0)          # od 8:20; górę podniosły dwie prośby o subskrypcję (reżyser 25.12.2026)
 PROG = 480.0                  # 8:00, próg mid-rolli
 SZKIC = B.plaska("d")        # zatwierdzony szkic; dane.py i buduj.py podmieniają potem B.plaska na oś planu
 SREDNIA_MAX = R.PRZERWA_SREDNIA   # 0,75 s: wyżej zawory nie wchodzą
@@ -28,17 +28,17 @@ OGON_MAX = 4.0                # ostatnie ujęcie: ile obrazu po ostatnim słowie
 
 # klucz ujęcia: (przerwa głosu w sekundach, co w niej gra). Rekwizyt rusza zaraz po ostatnim słowie i kończy najpóźniej 0,7 s przed cięciem.
 ODDECHY = {
-    "d_cztery": (1.2, "ostatnia, największa pieczątka spada na okładkę i okładka zwija się jak naleśnik na przedramionach Lucasa"),
-    "d_pytanie": (1.5, "oba rogi naklejki ONE odskakują naraz; Lucas zastyga z dłońmi na dwóch końcach okładki, muzyka milczy"),
+    "d_pytanie": (1.2, "oba rogi naklejki ONE odskakują naraz; Lucas zastyga z dłońmi na dwóch końcach okładki, muzyka milczy"),
     "flash_odmowa": (1.0, "odcięty dziób rakiety toczy się po marmurze do buta Lucasa"),
     "studia_nie": (1.0, "trzeci urzędnik z rozpędu stempluje Lucasowi kapelusz"),
     "prawa_zabawki": (1.8, "Lucas nakrywa kosz kapeluszem i bardzo wolno wychodzi; kurtyna"),
     "d_budzet": (1.2, "Lucas odwraca jedyny banknot i sprawdza, czy z drugiej strony nie ma drugiego"),
+    "sub_prosba": (1.0, "pieczątka YES odskakuje, cała widownia trzyma kartki w górze"),
     "d_kokpit": (1.6, "stróż dokłada na taczkę własny budzik, budzik dzwoni; kurtyna"),
-    "szpital": (1.6, "Lucas wyjmuje z kieszeni jedyny banknot i kładzie go na szafce; słychać tylko zegar"),
+    "szpital": (1.6, "ból puszcza: Lucas opada na poduszkę, a taśma z zapisem serca się uspokaja; słychać tylko zegar"),
     "kurtz_srodek": (1.0, "cyfra V odkleja się jako ostatnia i zjeżdża na brzeg stołu"),
     "premiera_kolejka": (1.5, "ktoś zabiera Lucasowi krzesło, dopiero wtedy Lucas się ogląda; kurtyna"),
-    "d_skok": (1.2, "od uderzenia naklejką FIVE z półki spadają III i IV"),
+    "d_skok": (1.2, "od uderzenia naklejką FIVE pominięte THREE i FOUR chwieją się na półce i spadają jedna po drugiej"),
     "liczenie": (1.0, "karteczka FOUR sfruwa w puste miejsce, przekrzywia się i zostaje"),
     "jeden_1999": (1.5, "okładka EPISODE ONE dobija liną do chodnika, latarki gasną jedna po drugiej; kurtyna"),
     "d_nie2008": (1.2, "roleta CLOSED spada, zacina się w połowie i opada do końca"),
@@ -47,14 +47,19 @@ ODDECHY = {
     "d_koperty": (1.0, "Lucas poprawia trzecią kopertę o milimetr"),
     "d_zdrada": (1.8, "nitka zsuwa się z palca, pieczątka opada bez dźwięku"),
     "d_plan": (1.5, "naklejki odrywają się jedna po drugiej, aż zostaje pierwsze ONE"),
+    "d_pojedynek": (1.4, "ostrza się zwierają, kładka się kołysze, obaj odskakują"),
+    "d_ojciec05": (1.3, "przecięte połówki kadru rozjeżdżają się i odsłaniają maszynę do pisania"),
     "d_koniec": (3.3, "wałek wraca z dzwonkiem, miejsce po numerze zostaje puste, lampa gaśnie"),
 }
-PUENTA = {"d_cztery", "d_budzet", "d_nie2008", "d_prawa"}   # plan oznacza je jako puenty (limit 1,2 s)
+PUENTA = {"d_budzet", "d_nie2008", "d_prawa"}   # plan oznacza je jako puenty (limit 1,2 s)
 CISZA = {"d_plan"}                                        # piąta i ostatnia dozwolona cisza (limit 2,5 s)
 # korekta długości o ±0,1–0,4 s: sąsiednie ujęcia różnią się o co najmniej 0,25 s, a trzy z rzędu nie mieszczą się w 0,6 s (Wytyczne 1.9)
-KOREKTA = {"serial_srodek": 0.4, "flash_wlasny": 0.3, "d_agent": -0.3, "pustynia_deszcz": 0.3, "szpital": -0.3, "kurtz_pomysl": 0.4, "kurtz_serial": 0.1,
+KOREKTA = {"d_tytul": 0.3, "serial_srodek": 0.4, "flash_wlasny": 0.3, "d_agent": -0.3, "pustynia_deszcz": 0.3, "szpital": -0.3, "kurtz_pomysl": 0.4, "kurtz_serial": 0.1,
            "kina32": 0.3, "lucas_wersja": 0.1, "kurtz_nieprawda": -0.1, "uczciwie": -0.1, "d_notatki": 0.2, "czekanie": 0.1, "czekanie_dzieci": -0.1,
            "wielkie": -0.1, "dinozaury": 0.2, "d_corka": 0.2, "d_sprzedaz": -0.1, "d_konspekty": 0.3, "d_obietnica": -0.1, "d_spotkanie": 0.1}
+
+# to samo po nagraniu, kiedy długości kwestii są już prawdziwe (dolicza `zawory`); plan ze szkicu ich nie widzi
+KOREKTA_NAGRANIA = {"serial_srodek": 0.2, "szkic_syn": 0.3, "d_trzy": 0.3, "fox_drugi": 0.3, "d_notatki": -0.5, "czekanie": 0.2, "d_koperty": -0.2, "szpital": 0.3, "d_spotkanie": 0.3, "d_plan": 0.5, "d_koniec": 0.7, "d_skok": 0.7, "sub_final": -0.4, "d_pojedynek": -0.9, "d_ojciec05": -0.5}
 
 
 def szkic():
@@ -91,7 +96,8 @@ def przerwy_planu():
 def zawory(mowa, przerwy=None, cel=CEL[0]):
     """Przerwy po otwarciu zaworów: dolicza brakujący czas najpierw oddechom, potem reszcie, każdej do jej limitu, a średniej do 0,75 s."""
     uj, _ = szkic()
-    kurt, p = kurtyny(), list(przerwy or przerwy_planu())
+    kurt = kurtyny()
+    p = [g + KOREKTA_NAGRANIA.get(u[2]["k"], 0.0) for g, u in zip(przerwy or przerwy_planu(), uj)]
     brak = min(cel - dlugosc(mowa, p), max(0.0, SREDNIA_MAX * (len(p) - 1) - sum(p[:-1])))
     for grupa in ([i for i, u in enumerate(uj) if u[2]["k"] in ODDECHY], [i for i, u in enumerate(uj) if u[2]["k"] not in ODDECHY]):
         zapas = {i: max(0.0, limit(uj[i][2], kurt) - p[i]) for i in grupa}

@@ -112,11 +112,37 @@ def uloz(t, void=None):
     return st, napis
 
 
+def _przejscie(k):
+    """po_<klucz>(obraz, t, T, pod, jeszcze): przejście rysowane na gotowej klatce ujęcia; pod(dt) — klatka następnego ujęcia w chwili dt (przed cięciem dt < 0),
+    jeszcze() — ta sama klatka narysowana drugi raz (np. bez jednej rzeczy)."""
+    for m in _MIEJSCA:
+        f = getattr(m, "po_" + k, None)
+        if f is not None:
+            return f
+    return None
+
+
+PO = [_przejscie(k) for k in KOL]
+
+
+def _pod(idx, dt):
+    st = Stage(dt, seed=idx)
+    wspolne.uk(st, dt)
+    st.T = SZKIC_CZAS[idx][0]
+    FNS[idx](st, swiat.stan(idx), czas_akcji(idx, dt), SZKIC_CZAS[idx][0])
+    return st.render()
+
+
 def frame(t, void=None):
     st, _ = uloz(float(t), void=void)
     if void is not None:
         return st.render(post=False)
-    return st.render()
+    im = st.render()
+    idx = next((i for i, (a, b, *_) in enumerate(SCENES) if t < b), len(SCENES) - 1)
+    if PO[idx] is not None and idx + 1 < len(SCENES):
+        a, b = SCENES[idx][:2]
+        im = PO[idx](im, czas_akcji(idx, t - a), SZKIC_CZAS[idx][0], lambda dt: _pod(idx + 1, dt), lambda: uloz(float(t))[0].render())
+    return im
 
 
 def arkusz(only=None, out=None, cols=4, tw=320):

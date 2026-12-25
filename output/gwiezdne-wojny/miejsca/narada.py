@@ -316,9 +316,9 @@ def s_d_spotkanie(st, w, t, T):
     unies = 60 * f
     kraw = 24 * (1 - A.gladko(A.okno(t, op + 0.05, op + 0.35)))
     roz = [(op + 0.35, pod - 0.05), (gl + 0.35, T - 0.35)]
-    u.lalka("osoba z ekipy", "narada2", 604, 372, y=STOPY - 34, flip=1.0 if t < zag + 0.1 or t > opu + 0.3 else -1.0, rzad="za_meblem", lean=3 * f, przod=blisko(lambda s: (668, BY0 + 34 - unies - kraw)), tyl=blisko(lambda s: (560, BY0 + 40 - unies - kraw), "tyl"), rece=0.0185, mowi=roz,
+    u.lalka("osoba z ekipy", "narada2", 604, 372, y=STOPY - 34, flip=1.0 if t < zag + 0.1 or t > opu + 0.3 else -1.0, rzad="za_meblem", lean=3 * f, przod=blisko(lambda s: (680 if s["flip"] > 0 else 528, BY0 + 34 - unies - kraw)), tyl=blisko(lambda s: (528 if s["flip"] > 0 else 680, BY0 + 40 - unies - kraw), "tyl"), lokiec=("przod", "tyl"), rece=0.0185, mowi=roz,
             mina=[(0, "radosc"), (zag + 0.1, "zdziwienie"), (opu, "neutral"), (gl + 0.3, "radosc")], wejscie=False)
-    u.lalka("druga osoba z ekipy", "narada1", 1046, 388, y=STOPY - 26, flip=-1.0, rzad="za_meblem", lean=-3 * f, przod=blisko(lambda s: (980, BY0 + 16 - unies - kraw)), tyl=blisko(lambda s: (1066, BY0 + 40 - 0.2 * unies - kraw), "tyl"), rece=0.0185, mowi=[(op + 0.9, pod + 0.3)],
+    u.lalka("druga osoba z ekipy", "narada1", 1046, 388, y=STOPY - 26, flip=-1.0, rzad="za_meblem", lean=-3 * f, przod=blisko(lambda s: (980, BY0 + 16 - unies - kraw)), tyl=blisko(lambda s: (1116, BY0 + 40 - 0.2 * unies - kraw), "tyl"), lokiec=("przod", "tyl"), rece=0.0185, mowi=[(op + 0.9, pod + 0.3)],
             mina=[(0, "radosc"), (zag + 0.25, "zdziwienie"), (opu + 0.1, "neutral")], wejscie=False)
     stol_n(st, t, BX_, BY0, BW0, BW1, BGL, 84)
     # okładka jak obrus

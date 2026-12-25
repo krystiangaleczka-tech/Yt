@@ -1,87 +1,92 @@
 {
- "text": "But he hated writing; he said that whenever he sat down, he bled on the page.",
+ "text": "The trouble was, he hated writing; he said whenever he sat down, he bled on the page.",
  "slowa": [
   {
-   "w": "But",
+   "w": "The",
    "a": 0.0,
-   "b": 0.28
+   "b": 0.14
+  },
+  {
+   "w": "trouble",
+   "a": 0.14,
+   "b": 0.44
+  },
+  {
+   "w": "was,",
+   "a": 0.44,
+   "b": 0.84
   },
   {
    "w": "he",
-   "a": 0.28,
-   "b": 0.56
+   "a": 1.28,
+   "b": 1.44
   },
   {
    "w": "hated",
-   "a": 0.56,
-   "b": 1.0
+   "a": 1.44,
+   "b": 1.72
   },
   {
    "w": "writing,",
-   "a": 1.0,
-   "b": 1.38
+   "a": 1.72,
+   "b": 2.06
   },
   {
    "w": "he",
-   "a": 2.14,
-   "b": 2.28
+   "a": 2.86,
+   "b": 3.02
   },
   {
    "w": "said",
-   "a": 2.28,
-   "b": 2.56
-  },
-  {
-   "w": "that",
-   "a": 2.56,
-   "b": 2.8
+   "a": 3.02,
+   "b": 3.32
   },
   {
    "w": "whenever",
-   "a": 2.8,
-   "b": 3.24
+   "a": 3.32,
+   "b": 3.72
   },
   {
    "w": "he",
-   "a": 3.24,
-   "b": 3.52
+   "a": 3.72,
+   "b": 3.96
   },
   {
    "w": "sat",
-   "a": 3.52,
-   "b": 3.74
+   "a": 3.96,
+   "b": 4.18
   },
   {
    "w": "down,",
-   "a": 3.74,
-   "b": 4.1
+   "a": 4.18,
+   "b": 4.6
   },
   {
    "w": "he",
-   "a": 4.44,
-   "b": 4.68
+   "a": 4.78,
+   "b": 4.86
   },
   {
    "w": "bled",
-   "a": 4.68,
-   "b": 5.0
-  },
-  {
-   "w": "on",
-   "a": 5.0,
-   "b": 5.16
-  },
-  {
-   "w": "the",
-   "a": 5.16,
+   "a": 4.86,
    "b": 5.28
   },
   {
-   "w": "page.",
+   "w": "on",
    "a": 5.28,
    "b": 5.52
+  },
+  {
+   "w": "the",
+   "a": 5.52,
+   "b": 5.66
+  },
+  {
+   "w": "page.",
+   "a": 5.66,
+   "b": 6.02
   }
  ],
- "whisper": "But he hated writing, he said that whenever he sat down, he bled on the page.",
+ "whisper": "The trouble was, he hated writing, he said whenever he sat down, he bled on the page.",
  "zgodnosc": 1.0
 }

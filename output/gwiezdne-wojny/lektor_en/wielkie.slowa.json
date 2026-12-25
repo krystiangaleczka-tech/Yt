@@ -1,72 +1,67 @@
 {
- "text": "But the beginning needed enormous cities, and nobody could build models that big.",
+ "text": "The beginning needed enormous cities, and nobody could build models that big.",
  "slowa": [
   {
-   "w": "But",
+   "w": "The",
    "a": 0.0,
    "b": 0.14
   },
   {
-   "w": "the",
-   "a": 0.14,
-   "b": 0.28
-  },
-  {
    "w": "beginning",
-   "a": 0.28,
-   "b": 0.6
+   "a": 0.14,
+   "b": 0.5
   },
   {
    "w": "needed",
-   "a": 0.6,
-   "b": 0.98
+   "a": 0.5,
+   "b": 1.06
   },
   {
    "w": "enormous",
-   "a": 0.98,
-   "b": 1.64
+   "a": 1.06,
+   "b": 1.78
   },
   {
-   "w": "cities,",
-   "a": 1.64,
-   "b": 2.16
+   "w": "cities",
+   "a": 1.78,
+   "b": 2.34
   },
   {
    "w": "and",
-   "a": 2.56,
-   "b": 3.04
+   "a": 2.34,
+   "b": 3.12
   },
   {
    "w": "nobody",
-   "a": 3.04,
-   "b": 3.3
+   "a": 3.12,
+   "b": 3.42
   },
   {
    "w": "could",
-   "a": 3.3,
-   "b": 3.56
+   "a": 3.42,
+   "b": 3.74
   },
   {
    "w": "build",
-   "a": 3.56,
-   "b": 3.78
+   "a": 3.74,
+   "b": 4.04
   },
   {
    "w": "models",
-   "a": 3.78,
-   "b": 4.18
+   "a": 4.04,
+   "b": 4.58
   },
   {
    "w": "that",
-   "a": 4.18,
-   "b": 4.5
+   "a": 4.58,
+   "b": 4.94
   },
   {
    "w": "big.",
-   "a": 4.5,
-   "b": 4.76
+   "a": 4.94,
+   "b": 5.26
   }
  ],
- "whisper": "But the beginning needed enormous cities, and nobody could build models that big.",
+ "whisper": "The beginning needed enormous cities and nobody could build models that big.",
  "zgodnosc": 1.0
 }

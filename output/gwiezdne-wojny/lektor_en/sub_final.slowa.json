@@ -1,0 +1,82 @@
+{
+ "text": "Before the final count, please hit like and subscribe, and tell me: plan, or improvisation?",
+ "slowa": [
+  {
+   "w": "Before",
+   "a": 0.0,
+   "b": 0.22
+  },
+  {
+   "w": "the",
+   "a": 0.22,
+   "b": 0.44
+  },
+  {
+   "w": "final",
+   "a": 0.44,
+   "b": 0.7
+  },
+  {
+   "w": "count,",
+   "a": 0.7,
+   "b": 1.16
+  },
+  {
+   "w": "please",
+   "a": 1.52,
+   "b": 1.8
+  },
+  {
+   "w": "hit",
+   "a": 1.8,
+   "b": 2.04
+  },
+  {
+   "w": "like",
+   "a": 2.04,
+   "b": 2.4
+  },
+  {
+   "w": "and",
+   "a": 2.4,
+   "b": 2.6
+  },
+  {
+   "w": "subscribe",
+   "a": 2.6,
+   "b": 3.14
+  },
+  {
+   "w": "and",
+   "a": 3.14,
+   "b": 4.0
+  },
+  {
+   "w": "tell",
+   "a": 4.0,
+   "b": 4.22
+  },
+  {
+   "w": "me",
+   "a": 4.22,
+   "b": 4.4
+  },
+  {
+   "w": "plan",
+   "a": 4.4,
+   "b": 4.8
+  },
+  {
+   "w": "or",
+   "a": 4.8,
+   "b": 5.76
+  },
+  {
+   "w": "improvisation.",
+   "a": 5.76,
+   "b": 6.6
+  }
+ ],
+ "whisper": "Before the final count, please hit like and subscribe and tell me plan or improvisation.",
+ "zgodnosc": 1.0
+}

@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/gwiezdne-wojny/ujecia"))
 from dane import O, X  # noqa: E402
 
-KWESTIE = ["d_maszyna", "kina32", "lucas_ojciec", "d_sniadanie", "d_zdrada"]
+KWESTIE = ["d_jeden", "kina32", "lucas_ojciec", "d_sniadanie", "d_zdrada"]
 CZYTANIA = {"lektor_proba_a": "A · jak w „NVIDII”", "lektor_proba_b": "B · spokojniej"}
 
 

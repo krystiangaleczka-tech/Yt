@@ -246,7 +246,7 @@ def s_lucas_wersja(st, w, t, T):
     cz = cz_lucas_wersja()
     sj, (c1, c2), sp, ru = cz["staje"], cz["ciecie"], cz["spada"], cz["rusza"]
     X0, X1 = 170, 470
-    ch = A.chod(t, (-0.6, X0 - 90), (sj, X1), (c2 - 0.12, X1), (c2 + 0.06, X1 + 58), (sp + 0.1, X1 + 58), (ru - 0.05, X1), (T + 0.3, X1 + 560))
+    ch = A.chod(t, (-0.6, X0 - 190), (sj, X1), (c2 - 0.12, X1), (c2 + 0.06, X1 + 44), (sp + 0.1, X1 + 44), (ru - 0.05, X1), (T + 0.3, X1 + 560))
     x = ch["x"]
     odj = max(0.0, x - X1) if t > ru - 0.05 else 0.0
     # taczka jedzie z Lucasem, w czasie cięcia stoi

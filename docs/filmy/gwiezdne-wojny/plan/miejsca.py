@@ -1,4 +1,4 @@
-"""Scenografia całego filmu: 30 miejsc w 30 plikach. Z tych danych `buduj.py` składa PLAN_MIEJSC.md i PALETY.png.
+"""Scenografia całego filmu: 32 miejsca w 32 plikach. Z tych danych `buduj.py` składa PLAN_MIEJSC.md i PALETY.png.
 
 Reżyser 22.12.2026: „powtarzalne lokacje (np. dom pisarki + pusty, 3 wersje rancza) łącz jako warianty w jednym pliku zamiast osobnych dekoracji”.
 Jedna lokacja = jeden wpis = jeden plik. Inna pora, rok albo strona tego samego miejsca to wariant, w razie potrzeby z własną paletą.
@@ -11,11 +11,25 @@ Każde ujęcie filmu stoi w dokładnie jednym wariancie. Powrót do miejsca w in
 RANCZO12 = [("blade słońce", "#d9c9a2"), ("zimowa zieleń", "#7d9160"), ("czerwona skrzynka", "#b8392f"), ("długi cień", "#5b5f78")]
 
 MIEJSCA = {
+    "cienie": ("Teatr cieni", "Scena", "cienie",
+        [("nocne płótno", "#4a689e"), ("czerń sylwetek", "#12121c"), ("czerwone ostrze", "#e23028"), ("niebieskie ostrze", "#4696f6")],
+        "granatowa kurtyna, przed nią podświetlone płótno z gwiazdami z dziurek · deski proscenium · dwie kukiełki na patykach", "dwie kukiełki z mieczami ze świecącej bibuły",
+        {"A": ("samo płótno na cały kadr", "światło zza płótna", ["d_sekret"]),
+         "B": ("cała scena, Lucas przed płótnem z patykami w dłoniach", "światło zza płótna i reflektor na Lucasie", ["d_calosc", "d_inny"])}),
+    "widownia": ("Widownia papierowego teatru", "Scena", "widownia",
+        [("bordo kurtyny", "#7d1f2c"), ("krem tabliczek", "#f3ead2"), ("czerwień kartek", "#d4342c"), ("światło rampy", "#ffdf9e")],
+        "bordowa kurtyna i rampa sceny widziane z ostatnich rzędów · rzędy krzeseł · sto głów od tyłu", "czerwona kartka w dłoni widza",
+        {"A": ("sto głów od tyłu, przed nimi zamknięta kurtyna", "ciemna sala, jasna rampa", ["sub_liczba", "sub_prosba"]),
+         "B": ("te same rzędy, na scenie dwa pudełka na głosy", "ciemna sala, dwa reflektory na pudełkach", ["sub_final"])}),
+    "wulkan": ("Papierowy wulkan", "Scena", "wulkan",
+        [("czarna skała", "#241c22"), ("lawa", "#f0641e"), ("żar", "#ffc24a"), ("niebieskie ostrze", "#4696f6")],
+        "dymne niebo i stożki wulkanów z papieru · pasy lawy przesuwane na wałkach jak morze w dawnym teatrze · kładka na sznurkach", "pasy papierowej lawy, które płyną w przeciwne strony",
+        {"A": ("kładka nad lawą, obaj na całej szerokości kadru", "łuna od dołu", ["d_pojedynek"]),
+         "B": ("czarny brzeg przed skalną ścianą, na którą pada cień", "łuna z lewej, wielki cień na skale", ["d_ojciec05"])}),
     "maszyna75": ("Biurko z maszyną", "Maszynopis", "biurko75",
         [("mahoń", "#3a1f1a"), ("papier", "#efe4c8"), ("zielony klosz", "#2f7d55"), ("mosiądz", "#c79a4b")],
         "boazeria w cieniu · blat biurka zamiast podłogi · maszyna do pisania, lampa z zielonym kloszem, filiżanka", "maszyna z czcionkami, które naprawdę biją",
-        {"A": ("detal kartki w wałku, bez człowieka", "noc, tylko zielona lampa", ["d_maszyna"]),
-         "B": ("ten sam kadr, a obok wałka twarz i barki Lucasa", "przedświt, okno szarzeje, lampa gaśnie", ["d_koniec"])}),
+        {"B": ("detal kartki w wałku, a obok twarz i barki Lucasa", "przedświt, okno szarzeje, lampa gaśnie", ["d_koniec"])}),
     "okladka": ("Okładka na całą scenę", "Maszynopis", "okladka",
         [("granat kurtyny", "#1f2a44"), ("czerwień okładki", "#a3262a"), ("złoto", "#d0a24c"), ("biel strony", "#f1e9d6")],
         "kurtyna teatru w fałdach · deski proscenium · pulpit, półka, spinacz", "czerwona okładka, z aktu na akt grubsza od naklejek",
@@ -185,7 +199,7 @@ DLONIE = {
     "d_notatki": "Lucas uchyla okładkę jak drzwi i zagląda do środka",
     "d_ochrona": "olbrzym w garniturze zagląda przez szklaną ścianę; widać twarz i bark, ręka z parasolem wchodzi przez uchylone okno",
     "d_bilans": "Lucas na drabinie, klej w jednej ręce, nożyczki w drugiej",
-    "d_koniec": "Lucas przy maszynie, twarz i barki w świetle lampy; w pierwszym ujęciu filmu nie było widać, kto pisze",
+    "d_koniec": "Lucas przy maszynie, twarz i barki w świetle lampy",
 }
 
 

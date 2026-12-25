@@ -43,6 +43,14 @@ Kolejne odczyty dopisuj do tej tabeli.
 | GTA 6's Ending vs Bonnie and Clyde (25.11) | 18:20 | 105 | 518 / 2,7 % | 2:40 / 14,6 % | 31,2 % | przedstawienie Bonnie i Clyde'a z podpisami, od 0:29 hak z kliszą |
 | Who Fought Russia? The Imam (28.11) | 10:07 | 155 | 10 379 / 0,8 % | 1:08 / 11,3 % | 26,5 % | słowniczek z Diuny (kindjal, kanly, sietch), od 0:21 zamiana pustyni w góry |
 | Warren Buffett (12.2026; odczyt reżysera 13.12) | 6:57 | — | — | 2:46 / ok. 40 % | — | odpływ 2:20–3:30 na kronice „w roku X” (GEICO, Graham, spółka 1956, dom 1958); konflikt dopiero ok. 3:25 — Retencja, rozdział 16 |
+| Nintendo (24.12; odczyt po ok. 36 h, 25.12) | 6:26 | 157 | 792 / 2,9 % | 2:49 / 41 % | 60 % | zagadka w akcji, od ok. 0:25 pytanie i cofnięcie o szesnaście lat |
+
+- **„Nintendo” trzyma najlepiej na kanale.** [dane, mała próba] W 30. sekundzie zostaje 60 % widzów (poprzednie filmy 26–35 %), średnio
+  oglądają 41 % filmu. Spadek z 60 % na 42 % przypada na 0:30–0:40, czyli na pytanie i cofnięcie w czasie; potem linia jest prawie płaska do 6:05 (31 %).
+  Ostatni spadek zaczyna się z pierwszym zdaniem podsumowania. Wykres stoi na ok. 19 osobach, a prawdziwych odtworzeń było ok. 50 (2,3 h ÷ 2:49).
+- **88 % czasu oglądania „Nintendo” to widzowie bez subskrypcji.** [dane] To udział w czasie, nie liczba osób. Zero nowych subskrypcji przy ok. 50
+  odtworzeniach nie jest jeszcze dowodem. [hipoteza, sprawdza „Gwiezdne wojny”] Film prosi o polubienie, komentarz i subskrypcję dwa razy: w środku, przy
+  własnej liczbie kanału, i **przed** podsumowaniem, bo przy podsumowaniu widzowie wychodzą.
 
 - **Kto przetrwa pierwszą minutę, zostaje do końca.** [dane] Wszystkie cztery krzywe po stromym spadku w pierwszych
   30–60 s są prawie płaskie do końca, na poziomie ok. 10–15 % (odczyt z wykresu). Środek tamtych filmów trzymał — ale

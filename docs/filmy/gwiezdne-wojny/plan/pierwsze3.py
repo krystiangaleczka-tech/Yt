@@ -1,4 +1,4 @@
-"""Plan pierwszych trzech minut: ujęcia 1–32 szkicu D. Z tych danych `buduj.py` składa PLAN_3_MINUTY.md.
+"""Plan pierwszych trzech minut: ujęcia 1–36 szkicu D. Z tych danych `buduj.py` składa PLAN_3_MINUTY.md.
 
 Pola ujęcia:
   war   — wariant miejsca (litera z miejsca.py)
@@ -12,49 +12,51 @@ Oddech po kwestii jest w `oddechy.py` i dopisuje się sam.
 """
 
 UJECIA = {
-    "d_maszyna": dict(
-        war="A", kam="Detal kartki w wałku, powolny dojazd; szybki najazd na ONE przy „numbers”.",
-        zd=[(0, "Czcionka E jest już w powietrzu; EPISODE wybija się litera po literze."),
-            ("improvised", "O, N, E: trzy osobne, cięższe uderzenia. Lampa podskakuje przy każdym."),
-            ("numbers", "Filiżanka, która jechała od uderzeń, staje z połową spodka za krawędzią biurka.")],
-        napis="EPISODE ONE", dzw="Pierwszy dźwięk filmu to uderzenie czcionki, w 0:00. Dzwonek wałka pod koniec kwestii.",
-        lacz=("początek", "film zaczyna się w środku uderzenia, bez zapowiedzi i bez kurtyny"),
-        kto="Nikogo nie widać: w kadrze są same dźwignie czcionek i kartka, klawiatura jest poza dolną krawędzią. Kto pisał, pokazuje dopiero ostatnie ujęcie filmu."),
-    "d_jeden": dict(
-        war="A", kam="Zbliżenie z góry pod kątem; najazd na EPISODE ONE.",
-        zd=[(0, "Ciężka czerwona okładka już się otwiera, tym samym ruchem w górę, którym kartka wyszła z maszyny."),
-            ("January", "Kartka z kalendarza wsuwa się pod spinacz w rogu."),
-            ("Episode", "Światło lampy przesuwa się po stronie: reszta liter jest zatarta, czytelne zostaje tylko EPISODE ONE.")],
-        napis="JANUARY 1975 · EPISODE ONE", dzw="Skrzyp grubej okładki, cyknięcie spinacza.",
-        lacz=("skok", "te same dwa słowa: z kartki w maszynie na stronę tytułową")),
-    "d_dwa": dict(
-        war="A", kam="Detal rogu kartek, szarpnięcie w prawo za ostatnią stroną.",
-        zd=[(0, "Strony już się kartkują, jakby od przeciągu."),
-            ("Episode", "Ostatnia strona staje, EPISODE TWO wyskakuje na papierowej sprężynce; kartka pod spodem jest pusta.")],
-        napis="EPISODE TWO", dzw="Furkot stron przyspiesza i urywa się na sprężynce.",
-        lacz=("ciąg", "ten sam scenariusz, od pierwszej strony do ostatniej")),
+    "d_sekret": dict(
+        war="A", kam="Podświetlone płótno na cały kadr, powolny dojazd; szarpnięcie przy zderzeniu mieczy.",
+        zd=[(0, "Dwie wycięte sylwetki już lecą na siebie, czerwone ostrze zderza się z niebieskim i sypie iskry."),
+            ("villain", "Wysoka w pelerynie spycha małą o krok."),
+            ("father", "Wysoka opuszcza miecz i wyciąga dłoń; mała zastyga.")],
+        napis="—", dzw="Zderzenie dwóch drewnianych listew w 0:00, świst papieru.",
+        lacz=("początek", "film zaczyna się w środku pojedynku, bez zapowiedzi i bez kurtyny"),
+        kto="Dwie kukiełki teatru cieni, własne sylwetki bez hełmu i znaków z filmu; kto je trzyma, pokazuje następne ujęcie."),
+    "d_calosc": dict(
+        war="B", kam="Odjazd od płótna do planu ogólnego sceny.",
+        zd=[(0, "Kamera już się cofa: kukiełki są na patykach, a patyki trzyma Lucas."),
+            ("whole", "Macha obiema naraz i odgrywa walkę sam ze sobą."),
+            ("start", "Kłania się zadowolony, kukiełki kłaniają się razem z nim.")],
+        napis="GEORGE LUCAS", dzw="Skrzyp patyków, dwa stuknięcia drewna, ciche brawa kukiełek.",
+        lacz=("ciąg", "to samo płótno, te same kukiełki"),
+        kto="Lucas, cała lalka przed płótnem."),
+    "d_inny": dict(
+        war="B", kam="Plan pełny, szarpnięcie w prawo za duchem.",
+        zd=[(0, "Na płótno spada tabliczka FIRST SCRIPT 1978; Lucas podnosi głowę."),
+            ("father", "Z prawej wyskakuje na sprężynie blady duch z tabliczką FATHER."),
+            ("somebody", "Złoczyńca na patyku wzrusza ramionami, Lucas patrzy to na jednego, to na drugiego.")],
+        napis="FIRST SCRIPT · 1978 · FATHER", dzw="Klapnięcie tabliczki, sprężyna.",
+        lacz=("ciąg", "ta sama scena, niebieska kukiełka już zeszła"),
+        kto="Lucas, cała lalka przed płótnem."),
     "d_cztery": dict(
-        war="A", kam="Plan ogólny rzędu okienek; przy „almost” szarpnięcie w tył, żeby zmieścić deszcz pieczątek.",
-        zd=[(0, "Lucas (bez podpisu) już trzyma okładkę na ladzie i odrywa róg ONE; naklejka puszcza z trzaskiem."),
-            ("Four", "Przykleja FOUR, krzywo."),
-            ("almost", "Z góry lecą pieczątki REJECTED, jedna po drugiej, każda na okładkę, żadna na twarz.")],
-        napis="ONE → FOUR · REJECTED", dzw="Trzask odrywanej naklejki; pieczątki schodzą w coraz niższy ton.",
-        lacz=("skok", "ta sama okładka, teraz w dłoniach człowieka przy okienku"),
+        war="A", kam="Plan pełny Lucasa z okładką, powolny dojazd do naklejki.",
+        zd=[(0, "Lucas już trzyma okładkę na ladzie i podważa róg ONE."),
+            ("One", "Naklejka puszcza z trzaskiem i leci na podłogę."),
+            ("Four", "Przykleja FOUR, krzywo.")],
+        napis="ONE → FOUR", dzw="Trzask odrywanej naklejki, klapnięcie nowej.",
+        lacz=("skok", "od ducha z tabliczką do okładki z numerem"),
         kto="Lucas, cała lalka przy ladzie."),
     "d_pytanie": dict(
         war="B", kam="Plan pełny okładki wielkiej jak kurtyna, powolny odjazd do ciszy.",
-        zd=[(0, "Spod krzywego FOUR już wystaje róg ONE."),
-            ("Four", "Lucas przygładza róg całym przedramieniem."),
-            ("plan", "Róg odskakuje po drugiej stronie, Lucas przebiega i sięga tam.")],
+        zd=[(0, "Spod krzywego FOUR już wystaje róg ONE; Lucas przygładza go przedramieniem."),
+            ("ever", "Róg odskakuje po drugiej stronie, Lucas przebiega i sięga tam.")],
         napis="FOUR, a pod nim ONE", dzw="Muzyka milknie na „plan”. W oddechu tylko dwa papierowe pstryknięcia.",
         lacz=("skok", "ta sama naklejka, powiększona na całą scenę"),
         kto="Lucas, widoczny od pasa w górę przy krawędzi okładki."),
     "d_tytul": dict(
         war="A", kam="Karta tytułowa, kamera stoi; drżenie tylko od uderzenia.",
         zd=[(0, "Skrzydło ogromnych drzwi domyka się, a tytuł wisi na nim na dwóch gwoździach i jeszcze się kołysze."),
-            ("refusal", "Pieczątka REJECTED na sznurku uderza obok tytułu; puszcza pierwszy gwóźdź i tytuł przekrzywia się."),
-            ("do", "Tytuł zrywa się z drugiego gwoździa i spada na marmur jeszcze pod ostatnimi słowami, bez pauzy po kwestii.")],
-        napis="TYTUŁ ROBOCZY (placeholder do 23.12.2026) · REJECTED", dzw="Głuche uderzenie w dębowe drzwi, długi pogłos marmuru.",
+            ("refusal", "Pieczątka REJECTED na sznurku uderza w puste pole tabliczki i odcisk na niej zostaje; puszcza pierwszy gwóźdź i tytuł przekrzywia się."),
+            ("do", "Tytuł razem z odciskiem zrywa się z drugiego gwoździa i spada na marmur jeszcze pod ostatnimi słowami; zamyka się kurtyna z naklejką 1.")],
+        napis="STAR WARS WAS NEVER PLANNED · REJECTED · kurtyna 1", dzw="Głuche uderzenie w tabliczkę na dębowych drzwiach, długi pogłos marmuru.",
         lacz=("skok", "pstryknięcie rogu naklejki staje się stuknięciem drzwi")),
     "flash_chce": dict(
         war="A", kam="Plan pełny pokoju, najazd na twarz chłopca przy „remake”.",
@@ -87,7 +89,7 @@ UJECIA = {
         kto="Lucas i Coppola, obaj w kadrze od pasa w górę."),
     "d_agent": dict(
         war="A", kam="Plan pełny, powolna panorama za obracającą się kartką.",
-        zd=[(0, "Dwie odręczne kartki już wlatują agentowi do rąk; czyta pierwszą normalnie."),
+        zd=[(0, "Dwie odręczne kartki z numerami 1 i 2 już wlatują agentowi do rąk, każda osobno; pokój jest pusty, bez stosów. Czyta pierwszą normalnie."),
             ("handwritten", "Obraca ją bokiem, potem do góry nogami."),
             ("agent", "Bierze lupę i czyta od tyłu; oddaje kartkę Lucasowi dwoma palcami.")],
         napis="odręczne zawijasy, bez czytelnego tekstu", dzw="Szelest przy każdym obrocie, sceptyczne „hm” klarnetu.",
@@ -142,19 +144,32 @@ UJECIA = {
         kto="Lucas na drabince, cała lalka."),
     "szkic_syn": dict(
         war="A", kam="Plan średni, szarpnięcie w górę do nowego słowa.",
-        zd=[(0, "Gruba czerwona kreska już przekreśla GENERAL, broda spada."),
+        zd=[(0, "Gruba czerwona kreska już przekreśla GENERAL, rzucona kredka przekreśla AGE 60, broda spada."),
             ("artist", "Wyżej wskakuje ARTIST, kartka dostaje beret."),
             ("no", "Lucas podaje jej ołówek jak miecz; kartka odpycha go rogiem.")],
-        napis="GENERAL skreślone → ARTIST", dzw="Mokry pisk mazaka, skrzypce zamiast bębna.",
+        napis="GENERAL i AGE 60 skreślone → ARTIST", dzw="Mokry pisk mazaka, skrzypce zamiast bębna.",
         lacz=("ciąg", "ta sama kartka i ten sam Lucas na drabince"),
         kto="Lucas, w kadrze od pasa w górę."),
+    "d_jeden": dict(
+        war="A", kam="Zbliżenie z góry pod kątem; najazd na EPISODE ONE.",
+        zd=[(0, "Ciężka czerwona okładka już się otwiera."),
+            ("January", "Kartka z kalendarza wsuwa się pod spinacz w rogu."),
+            ("Episode", "Światło lampy przesuwa się po stronie: reszta liter jest zatarta, czytelne zostaje tylko EPISODE ONE.")],
+        napis="JANUARY 1975 · EPISODE ONE", dzw="Skrzyp grubej okładki, cyknięcie spinacza.",
+        lacz=("skok", "ten sam scenariusz: ze spisu ról na jego stronę tytułową")),
+    "d_dwa": dict(
+        war="A", kam="Detal rogu kartek, szarpnięcie w prawo za ostatnią stroną.",
+        zd=[(0, "Strony już się kartkują, jakby od przeciągu."),
+            ("Episode", "Ostatnia strona staje, EPISODE TWO wyskakuje na papierowej sprężynce; kartka pod spodem jest pusta.")],
+        napis="EPISODE TWO", dzw="Furkot stron przyspiesza i urywa się na sprężynce.",
+        lacz=("ciąg", "ten sam scenariusz, od pierwszej strony do ostatniej")),
     "szkic_dziewczyna": dict(
         war="A", kam="Zbliżenie linijki HERO, szarpnięcie do HE.",
         zd=[(0, "ARTIST jest już przekreślony, ołówek większy od Lucasa szuka wolnego miejsca."),
             ("1975", "Dwie kartki kalendarza przelatują przed kadrem."),
             ("even", "Przed HE dokleja się litera S i robi się SHE.")],
         napis="ARTIST skreślone · HE → SHE", dzw="Dwa zerwane arkusze, pstryk naklejanej litery.",
-        lacz=("ciąg", "ta sama linijka, bliżej"),
+        lacz=("skok", "druga strona maszynopisu → pokój, w którym powstawały wcześniejsze szkice"),
         kto="Lucas obejmuje ołówek oburącz, w kadrze głowa i ramiona."),
     "d_trzy": dict(
         war="C", kam="Plan ogólny z odjazdem, żeby zmieścić trzy okładki.",
@@ -164,6 +179,22 @@ UJECIA = {
         napis="—", dzw="Trzy różne tony przy zderzeniu, nie składają się w akord.",
         lacz=("skok", "trzy skreślone role = trzy osobne okładki"),
         kto="Lucas, cała lalka między okładkami."),
+    "sub_liczba": dict(
+        war="A", kam="Plan ogólny widowni od tyłu, powolny dojazd nad głowami do kurtyny.",
+        zd=[(0, "Na kurtynę już spada tabliczka z liczbą; sto głów podnosi się naraz."),
+            ("eighty", "Tabliczka obraca się: 88%."),
+            ("people", "Dwanaście osób podnosi czerwoną kartkę, reszta rozgląda się po sobie.")],
+        napis="88%", dzw="Klapnięcie tabliczki, szmer widowni.",
+        lacz=("skok", "trzy historie zostają za kurtyną, widać tych, którzy patrzą"),
+        kto="Widownia: sto głów od tyłu, kartki trzymają sami widzowie."),
+    "sub_prosba": dict(
+        war="A", kam="Plan pełny sceny nad pierwszymi rzędami, najazd na tabliczkę SUBSCRIBE.",
+        zd=[(0, "Na sznurkach już zjeżdżają serce i dymek."),
+            ("subscribe", "Spada czerwona tabliczka SUBSCRIBE, pieczątka przybija na niej YES."),
+            ("theater", "Rząd po rzędzie widownia podnosi czerwone kartki.")],
+        napis="SUBSCRIBE · YES", dzw="Dwa klapnięcia tabliczek, uderzenie pieczątki, szelest stu kartek.",
+        lacz=("ciąg", "ta sama widownia, bliżej sceny"),
+        kto="Widownia, kartki trzymają sami widzowie."),
     "fox_efekty": dict(
         war="B", kam="Plan pełny, panorama za kartonem wzdłuż stołu do drzwi.",
         zd=[(0, "Urzędnik już pcha po długim stole karton EFFECTS; specjalista od efektów idzie obok i próbuje jeszcze włożyć do niego swoją lampkę."),
@@ -232,12 +263,12 @@ UJECIA = {
         lacz=("skok", "sznur z kartkami → wstęga rachunku"),
         kto="Lucas, cała lalka przy stole."),
     "szpital": dict(
-        war="A", kam="Plan średni, kamera stoi. Bez gagu.",
-        zd=[(0, "Lucas już siedzi na brzegu łóżka, w płaszczu na piżamie; firanka porusza się od oddechu nocy."),
-            ("chest", "Prostuje się i kładzie dłoń na piersi.")],
-        napis="—", dzw="Muzyka milknie na cięciu. Zegar ścienny, nic więcej.",
+        war="A", kam="Plan pełny, kamera jedzie z łóżkiem, przy bólu podchodzi bliżej, potem odsłania aparat z taśmą. Bez gagu.",
+        zd=[(0, "Łóżko na kółkach już wjeżdża; Lucas w piżamie leży na podniesionym oparciu, pielęgniarka idzie obok, aparat rysuje równy zapis serca."),
+            ("chest", "Ból podrywa go z poduszki, dłoń łapie za pierś, zapis skacze; pielęgniarka wyciąga do niego rękę, a on powoli opada.")],
+        napis="—", dzw="Muzyka milknie na cięciu. Kółka łóżka, zegar ścienny, nic więcej.",
         lacz=("skok", "maszyna licząca staje, zostaje tykanie zegara"),
-        kto="Lucas, cała lalka w kadrze."),
+        kto="Lucas na łóżku, pielęgniarka za łóżkiem."),
     "montaz_kosz": dict(
         war="A", kam="Plan ogólny montażowni, szarpnięcie w dół z koszem.",
         zd=[(0, "Kilometr taśmy już wjeżdża do kosza."),
@@ -258,11 +289,11 @@ UJECIA = {
 # Rekwizyty, które z pierwszych trzech minut wracają później: (rzecz, gdzie się pojawia, gdzie wraca, na co uważać)
 WRACA = [
     ("Naklejka ONE pod krzywym FOUR", "d_cztery", ["liczenie", "dopis", "d_plan"], "ten sam krój, to samo przekrzywienie; ONE nigdy nie znika, tylko jest zakryte"),
-    ("Jedyny mały banknot", "d_budzet", ["szpital"], "w szpitalu leży na szafce; żadnego żartu"),
+    ("Jedyny mały banknot", "d_budzet", ["szpital"], "w szpitalu leży na szafce pod szklanką; żadnego żartu"),
     ("Kartka SEQUEL RIGHTS", "prawa_zabawki", ["d_prawa"], "ta sama cieniutka kartka wypada z podszewki tego samego kapelusza"),
     ("Kapelusz ze stemplem REJECTED", "studia_nie", ["ladd_tak", "prawa_zabawki", "d_prawa"], "stempel zostaje na kapeluszu do końca filmu"),
-    ("Pieczątka REJECTED", "d_cztery", ["fox_nie", "d_nie2008", "d_zdrada"], "jeden projekt: najpierw stemplują Lucasa, potem on, na końcu znowu jego"),
+    ("Pieczątka REJECTED", "d_tytul", ["studia_nie", "fox_nie", "d_nie2008", "d_zdrada"], "jeden projekt: najpierw stemplują Lucasa, potem on, na końcu znowu jego"),
     ("Kalendarz SATURDAY i miska płatków", "serial_srodek", ["kurtz_serial"], "ten sam pokój, dochodzą dwie dorosłe piżamy"),
     ("Okienko podawcze", "d_cztery", ["d_nie2008", "d_zmiana", "d_zdrada"], "za każdym razem inna strona szyby i inne światło"),
-    ("Maszyna, zielona lampa i filiżanka", "d_maszyna", ["d_koniec"], "ostatnie ujęcie to ten sam kadr; filiżanka stoi już dalej od krawędzi, a przy maszynie widać Lucasa"),
+    ("Dwie kukiełki teatru cieni", "d_sekret", ["d_calosc", "d_inny"], "własne sylwetki, bez hełmu, znaków i kroju z filmu; po 0:16 już nie wracają"),
 ]

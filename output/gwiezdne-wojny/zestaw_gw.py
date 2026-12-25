@@ -79,6 +79,7 @@ LALKI = {
     "zarzad1": dict(_BIURO, fryzura="gladkie", wlosy=(70, 62, 60), okulary=True, gora=(94, 78, 66), krawat=(70, 110, 120), ziarno="za1"),
     "zarzad2": dict(_BIURO, fryzura="boki", wlosy=(120, 84, 56), gora=(74, 92, 88), krawat=(206, 160, 80), szer=1.14, ziarno="za2"),
     "zarzad3": dict(_BIURO, fryzura="krotkie", wlosy=(206, 176, 120), gora=(98, 92, 116), krawat=(220, 206, 170), szer=0.94, ziarno="za3"),
+    "pielegniarka": dict(stroj="suknia", fryzura="kok", wlosy=(72, 46, 36), nakrycie="toczek", nakr_kol=(246, 248, 248), gora=(232, 240, 242), spodnica=(222, 232, 236), dol=(226, 192, 166), buty=(240, 242, 242), ziarno="pie"),
     "sekretarka": dict(stroj="suknia", fryzura="kok", wlosy=(104, 58, 38), okulary="okragle", gora=(176, 74, 66), spodnica=(150, 58, 54), dol=(222, 178, 148), buty=(80, 36, 36), ziarno="sek"),
     "bankier": dict(_BIURO, fryzura="gladkie", wlosy=(60, 54, 56), wasy=True, okulary="okragle", gora=(52, 52, 60), krawat=(60, 104, 82), szer=1.08, ziarno="ban"),
     # restauracja, sklep, ulica
@@ -93,6 +94,9 @@ LALKI = {
     "ksiezniczka": dict(stroj="kimono", fryzura="kucyk", wlosy=(26, 22, 26), gora=(216, 112, 84), spod=(246, 236, 220), pas=(238, 196, 96), spodnica=(200, 92, 74), dol=(232, 220, 200), buty=(90, 50, 44), ziarno="ksi"),
     "chlop1": dict(stroj="kimono", fryzura="czub", wlosy=(52, 42, 40), gora=(166, 140, 98), spod=(206, 186, 150), pas=(96, 78, 58), nakrycie="opaska", nakr_kol=(232, 222, 200), dol=(150, 128, 94), buty=(120, 90, 60), szer=0.94, wasy=True, ziarno="ch1"),
     "chlop2": dict(stroj="kimono", fryzura="lysy", wlosy=(60, 48, 44), gora=(112, 126, 116), spod=(196, 190, 166), pas=(82, 70, 54), nakrycie="opaska", nakr_kol=(200, 96, 70), dol=(98, 108, 100), buty=(120, 90, 60), szer=1.12, ziarno="ch2"),
+    # finałowy pojedynek (reżyser 25.12.2026): lalki tego teatru w prostych szatach, bez podobieństwa do aktorów
+    "obiwan": dict(stroj="kimono", fryzura="gladkie", wlosy=(168, 104, 52), broda="krotka", gora=(232, 214, 178), spod=(188, 150, 100), pas=(112, 72, 44), dol=(176, 144, 102), buty=(88, 58, 40), ziarno="obi"),
+    "anakin": dict(stroj="kimono", fryzura="do_ramion", wlosy=(122, 82, 48), gora=(74, 54, 52), spod=(128, 88, 62), pas=(196, 148, 84), dol=(58, 48, 54), buty=(38, 30, 32), ziarno="ana"),
     # efekty i plany zdjęciowe
     "efekciarz": dict(stroj="kombinezon", fryzura="boki", wlosy=(210, 204, 196), okulary=True, gora=(206, 176, 112), kombinezon=(86, 98, 122), dol=(86, 98, 122), ziarno="efe"),
     "studentka": dict(stroj="kombinezon", fryzura="afro", wlosy=(44, 30, 28), skora=(168, 116, 82), gora=(240, 196, 70), kombinezon=(70, 110, 140), dol=(70, 110, 140), ziarno="stu"),

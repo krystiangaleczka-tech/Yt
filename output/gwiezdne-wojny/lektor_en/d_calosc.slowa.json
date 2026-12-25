@@ -1,0 +1,67 @@
+{
+ "text": "George Lucas has said the whole story was there from the start.",
+ "slowa": [
+  {
+   "w": "George",
+   "a": 0.0,
+   "b": 0.2
+  },
+  {
+   "w": "Lucas",
+   "a": 0.2,
+   "b": 0.64
+  },
+  {
+   "w": "has",
+   "a": 0.64,
+   "b": 0.86
+  },
+  {
+   "w": "said",
+   "a": 0.86,
+   "b": 1.04
+  },
+  {
+   "w": "the",
+   "a": 1.04,
+   "b": 1.2
+  },
+  {
+   "w": "whole",
+   "a": 1.2,
+   "b": 1.36
+  },
+  {
+   "w": "story",
+   "a": 1.36,
+   "b": 1.74
+  },
+  {
+   "w": "was",
+   "a": 1.74,
+   "b": 1.98
+  },
+  {
+   "w": "there",
+   "a": 1.98,
+   "b": 2.14
+  },
+  {
+   "w": "from",
+   "a": 2.14,
+   "b": 2.38
+  },
+  {
+   "w": "the",
+   "a": 2.38,
+   "b": 2.5
+  },
+  {
+   "w": "start.",
+   "a": 2.5,
+   "b": 2.74
+  }
+ ],
+ "whisper": "George Lucas has said the whole story was there from the start.",
+ "zgodnosc": 1.0
+}

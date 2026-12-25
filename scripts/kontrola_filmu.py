@@ -7,6 +7,7 @@ Sprawdza (Podręcznik → Jak pracujemy, „Nowy film krok po kroku”; Wytyczne
   1. rytm rozpiski (dane.kontrola_rytmu: samotne krótkie ujęcia, trzy równe długości, kwestia bez wydarzeń) i tempo początku
      (dane.AKCJA: pierwsza akcja najpóźniej 0:30, co najmniej 3 ujęcia akcji przed 3:00, najwyżej 75 s bez akcji),
   2. lektor: każda kwestia ma nagranie z tym samym tekstem (dane.nagranie),
+  2a. zaślepki („roboczy”, „placeholder”…) w tekstach ujęć i dwie kwestie z rzędu zaczęte od „But”,
   2b. lektor nad muzyką: głos w chwilach mowy dość głośno nad muzyką i efektami (docos/lektor_nad_muzyka.py — reżyser
      16.12.2026 o filmie o Buffecie: „za cicho lektora do muzyki”, było 11,7 dB),
   3. kwestie bez zdań z innych filmów (scripts/powtorzenia_kwestii.py — do przejrzenia, nie zawsze błąd),
@@ -52,6 +53,20 @@ def call(path, body=None):
                                  headers={"Content-Type": "application/json", "X-Docos-Request": "1"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.loads(r.read())
+
+
+ZASLEPKA = re.compile(r"(tytuł|napis|tekst|wersja) robocz|placeholder|zaślepk|lorem|\btodo\b|\bxxx\b", re.I)
+
+
+def zaslepki(out):
+    """Robocze napisy w kodzie ujęć: („plik:wiersz «tekst»”). Komentarze i opisy funkcji się nie liczą."""
+    out_, pliki = [], [f for f in [*out.glob("*.py"), *out.glob("miejsca/*.py")] if not f.name.startswith(("kontrola", "miniatura", "studio"))]
+    for f in sorted(pliki):
+        drzewo = ast.parse(f.read_text(encoding="utf-8"))
+        opisy = {id(n.value) for n in ast.walk(drzewo) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+        out_ += [f"{f.name}:{n.lineno} „{n.value[:40]}”" for n in ast.walk(drzewo)
+                 if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in opisy and ZASLEPKA.search(n.value)]
+    return out_
 
 
 def dekoracje_i_obce(out):
@@ -132,6 +147,11 @@ def main():
     if hasattr(dane, "nagranie"):
         brak = [r[2] for r in kw if dane.nagranie(r[7]) is None]
         wynik(not brak, "lektor", f"{len(kw)} kwestii nagranych" if not brak else f"bez nagrania: {', '.join(brak)}")
+    # 2a. zaślepki w kadrze i „But” w dwóch kwestiach obok siebie („Gwiezdne wojny” 25.12.2026: „TYTUŁ ROBOCZY / placeholder” na drzwiach w 0:30)
+    zas = zaslepki(out)
+    wynik(not zas, "zaślepki", "żadnego roboczego napisu w ujęciach" if not zas else "; ".join(zas[:6]))
+    ale = [f"{a[2]} + {b[2]}" for a, b in zip(kw, kw[1:]) if dane.kwestia(a[7]).startswith("But ") and dane.kwestia(b[7]).startswith("But ")]
+    wynik(not ale, "„But” dwa razy z rzędu", "nigdzie" if not ale else "; ".join(ale), ostrzezenie=True)
     # 2b. lektor nad muzyką (głośności ścieżek z zloz.py filmu, tak jak w Studio i w renderze końcowym)
     if (out / "zloz.py").exists() and hasattr(dane, "nagranie") and kw and all(dane.nagranie(r[7]) for r in kw):
         p = subprocess.run([sys.executable, "-I", str(ROOT / "docos/lektor_nad_muzyka.py"), str(out), "--cicho"],

@@ -253,9 +253,19 @@ def s_szkic_general(st, w, t, T):
     swiatlo(st, w, t, barwa=(1.02, 1.0, 0.96), dim=1.04)
 
 
+WIEK_W = 214  # szerokość wiersza AGE 60 na karcie
+
+
+def _skreslony_wiek(st, k, ile):
+    """Kreska przez AGE 60, rysowana od prawej: młody artysta i bohaterka nie mają sześćdziesięciu lat."""
+    if ile > 0:
+        x, y = _na_karcie(k, 0.07 + WIEK_W / KW, W2)
+        klad(st, "kreska AGE", _krecha(max(0.15, round(ile * 14) / 14), 250, 833).transpose(Image.FLIP_LEFT_RIGHT), x + 14, y, P_KARTA + 0.0003, w=WIEK_W + 26, anchor=(1.0, 0.5), rot=k["rot"] + 2, cien=None)
+
+
 def cz_szkic_syn():
     ar, no = sl("szkic_syn", "artist"), sl("szkic_syn", "no", 1)
-    return dict(kreska=0.0, broda=0.34, artysta=ar - 0.02, beret=ar + 0.42, olowek=no - 0.55, odpycha=no + 0.10)
+    return dict(kreska=0.0, broda=0.34, wiek=0.62, artysta=ar - 0.02, beret=ar + 0.42, olowek=no - 0.55, odpycha=no + 0.10)
 
 
 def _artist(st, t, k, t0, skok=1.0):
@@ -268,9 +278,9 @@ def _artist(st, t, k, t0, skok=1.0):
 
 
 def s_szkic_syn(st, w, t, T):
-    """Czerwona kreska przekreśla GENERAL, broda spada, wyżej wskakuje ARTIST w berecie; karta odpycha ołówek podany jak miecz."""
+    """Czerwona kreska przekreśla GENERAL, rzucona kredka przekreśla AGE 60, broda spada, wyżej wskakuje ARTIST w berecie; karta odpycha ołówek podany jak miecz."""
     cz = cz_szkic_syn()
-    bro, ar, be, ol, od = cz["broda"], cz["artysta"], cz["beret"], cz["olowek"], cz["odpycha"]
+    bro, ar, be, ol, od, wi = cz["broda"], cz["artysta"], cz["beret"], cz["olowek"], cz["odpycha"], cz["wiek"]
     kadr(st, t, T, "PO", na=(664 + 16 * A.okno(t, ol - 0.2, od), 418 - 46 * A.gladko(A.okno(t, ar - 0.3, ar))), ruch_="stoi", pf=P_LALKI, seed=18, drift=0.5, mnoznik=1.30 + 0.05 * A.okno(t, ar, od), wejscie=(30, 0, 0.4), wstrzas=[(od, 5)])
     u = uk(st, t)
     g = 1 - A.gladko(A.okno(t, 0.05, 0.6))  # prostuje się ze zgarbienia
@@ -280,6 +290,7 @@ def s_szkic_syn(st, w, t, T):
     kk = A.okno(t, -0.10, 0.34)
     x, y = _na_karcie(k, 0.44, W1)
     klad(st, "czerwona kreska", _krecha(round(kk * 14) / 14), x - 4, y, P_KARTA + 0.0003, w=300, anchor=(0.0, 0.5), rot=k["rot"] - 2, cien=None)
+    _skreslony_wiek(st, k, A.okno(t, wi, wi + 0.16))
     # broda odpada
     bx, by = _na_karcie(k, 0.50, 0.60)
     q = A.okno(t, bro, bro + 0.5)
@@ -299,16 +310,25 @@ def s_szkic_syn(st, w, t, T):
 
     def przod(s):
         a = A.dlon_z_kata(s, 34)
-        if t < 0.7:
-            q = 1 - A.gladko(A.okno(t, 0.36, 0.7))
+        if t < 1.0:  # skreśla GENERAL, bierze zamach i rzuca kredką w AGE 60
             c = (kon[0] + 300 * kk + 20, kon[1] + 6)
+            zam, rzut = A.gladko(A.okno(t, 0.34, 0.46)), A.okno(t, 0.46, wi - 0.08) ** 1.5
+            c = (c[0] + 74 * zam - 120 * rzut, c[1] + 64 * zam - 44 * rzut)  # zamach nisko, przy biodrze: kredka nie zasłania twarzy
+            q = 1 - A.gladko(A.okno(t, wi + 0.05, 1.0))
             return a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q
         c = s["punkt"](290, 250)
         return a[0] + (c[0] - a[0]) * wyc, a[1] + (c[1] - a[1]) * wyc
     L = u.lalka("Lucas", "lucas75", 868 - 24 * (1 - A.okno(t, 0.4, 0.8)) - 22 * wyc + 14 * odp, 344, y=SZCZEBEL, flip=-1.0, lean=5 * wyc - 11 * odp, przod=blisko(przod), tyl=blisko((DRX + 30, 430), "tyl"), mina=[(0, "neutral"), (be, "radosc"), (od, "zdziwienie")], wejscie=False, kiwa=5 * math.sin(t * 4))
     hx, hy = L["przod"]["dlon"]
-    if t < 0.72:
+    if t < wi - 0.08:
         klad(st, "kredka", _kredka(), hx, hy, L["p"] + 0.002, w=92, anchor=(0.62, 0.5), rot=18, z=0.05)
+    elif t < wi + 0.75:  # leci, w locie przekreśla AGE 60 od prawej i odbija się pod kadr
+        pr, le = _na_karcie(k, 0.07 + WIEK_W / KW, W2), _na_karcie(k, 0.07, W2)
+        kx, ky = A.tor(t, (wi - 0.08, (hx - 20, hy)), (wi, (pr[0] + 30, pr[1])), (wi + 0.16, (le[0] + 6, le[1])))
+        if t > wi + 0.16:
+            dt = t - wi - 0.16
+            kx, ky = kx - 150 * dt, ky - 240 * dt + 1700 * dt * dt / 1.0
+        klad(st, "kredka", _kredka(), kx, ky, L["p"] + 0.002, w=92, anchor=(0.06, 0.5), rot=18 * (t < wi) - 900 * max(0.0, t - wi - 0.16), z=0.05)
     elif t > ol - 0.35:
         w_ = A.gladko(A.okno(t, ol - 0.35, ol))
         klad(st, "ołówek jak miecz", olowek_(300, plastry=0).transpose(Image.FLIP_LEFT_RIGHT), hx, hy, L["p"] + 0.002, w=250, anchor=(0.86, 0.5), rot=(-70 + 82 * wyc + 66 * odp) * w_ - 60 * (1 - w_), z=0.05, alpha=1.0)
@@ -342,6 +362,7 @@ def s_szkic_dziewczyna(st, w, t, T):
     scena_a(st, t, k)
     x, y = _na_karcie(k, 0.44, W1)
     klad(st, "czerwona kreska", _krecha(1.0), x - 4, y, P_KARTA + 0.0003, w=300, anchor=(0.0, 0.5), rot=k["rot"] - 2, cien=None)
+    _skreslony_wiek(st, k, 1.0)
     _artist(st, t, k, -1.0, 0)
     x, y = _na_karcie(k, 0.66, W1 - 0.17)
     klad(st, "druga kreska", _krecha(1.0, 330, 829), x, y, P_KARTA + 0.0006, w=290, anchor=(0.5, 0.5), rot=k["rot"] - 5, cien=None)

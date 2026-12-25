@@ -1,77 +1,47 @@
 {
- "text": "So how does One become Four, and was there ever a plan at all?",
+ "text": "So did Star Wars ever have a plan?",
  "slowa": [
   {
    "w": "So",
    "a": 0.0,
-   "b": 0.3
+   "b": 0.24
   },
   {
-   "w": "how",
-   "a": 0.3,
-   "b": 0.72
+   "w": "did",
+   "a": 0.24,
+   "b": 0.38
   },
   {
-   "w": "does",
-   "a": 0.72,
-   "b": 1.0
+   "w": "Star",
+   "a": 0.38,
+   "b": 0.68
   },
   {
-   "w": "one",
-   "a": 1.0,
-   "b": 1.3
-  },
-  {
-   "w": "become",
-   "a": 1.3,
-   "b": 1.56
-  },
-  {
-   "w": "four",
-   "a": 1.56,
-   "b": 2.06
-  },
-  {
-   "w": "and",
-   "a": 2.06,
-   "b": 2.88
-  },
-  {
-   "w": "was",
-   "a": 2.88,
-   "b": 3.22
-  },
-  {
-   "w": "there",
-   "a": 3.22,
-   "b": 3.42
+   "w": "Wars",
+   "a": 0.68,
+   "b": 0.94
   },
   {
    "w": "ever",
-   "a": 3.42,
-   "b": 3.66
+   "a": 0.94,
+   "b": 1.22
+  },
+  {
+   "w": "have",
+   "a": 1.22,
+   "b": 1.44
   },
   {
    "w": "a",
-   "a": 3.66,
-   "b": 3.8
+   "a": 1.44,
+   "b": 1.52
   },
   {
-   "w": "plan",
-   "a": 3.8,
-   "b": 4.06
-  },
-  {
-   "w": "at",
-   "a": 4.06,
-   "b": 4.26
-  },
-  {
-   "w": "all?",
-   "a": 4.26,
-   "b": 4.54
+   "w": "plan?",
+   "a": 1.52,
+   "b": 1.8
   }
  ],
- "whisper": "So how does one become four and was there ever a plan at all?",
+ "whisper": "So did Star Wars ever have a plan?",
  "zgodnosc": 1.0
 }

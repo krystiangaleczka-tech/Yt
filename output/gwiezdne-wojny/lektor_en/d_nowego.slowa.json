@@ -1,77 +1,82 @@
 {
- "text": "And when he finally saw it, Iger writes, his verdict was: there's nothing new.",
+ "text": "And when he finally saw it, in Iger's telling, his verdict was: there's nothing new.",
  "slowa": [
   {
-   "w": "and",
+   "w": "And",
    "a": 0.0,
-   "b": 0.18
+   "b": 0.36
   },
   {
    "w": "when",
-   "a": 0.18,
-   "b": 0.32
-  },
-  {
-   "w": "he",
-   "a": 0.32,
-   "b": 0.44
-  },
-  {
-   "w": "finally",
-   "a": 0.44,
+   "a": 0.36,
    "b": 0.76
   },
   {
-   "w": "saw",
+   "w": "he",
    "a": 0.76,
+   "b": 0.9
+  },
+  {
+   "w": "finally",
+   "a": 0.9,
    "b": 1.14
   },
   {
-   "w": "it,",
+   "w": "saw",
    "a": 1.14,
-   "b": 1.38
+   "b": 1.54
   },
   {
-   "w": "Igor",
-   "a": 1.66,
-   "b": 1.92
+   "w": "it,",
+   "a": 1.54,
+   "b": 1.82
   },
   {
-   "w": "writes,",
-   "a": 1.92,
-   "b": 2.34
+   "w": "in",
+   "a": 2.18,
+   "b": 2.66
+  },
+  {
+   "w": "Iger's",
+   "a": 2.66,
+   "b": 3.1
+  },
+  {
+   "w": "telling",
+   "a": 3.1,
+   "b": 3.32
   },
   {
    "w": "his",
-   "a": 2.84,
-   "b": 3.04
+   "a": 3.32,
+   "b": 3.62
   },
   {
    "w": "verdict",
-   "a": 3.04,
-   "b": 3.36
+   "a": 3.62,
+   "b": 3.92
   },
   {
    "w": "was,",
-   "a": 3.36,
-   "b": 3.74
+   "a": 3.92,
+   "b": 4.22
   },
   {
    "w": "there's",
-   "a": 4.42,
-   "b": 4.64
+   "a": 4.48,
+   "b": 4.68
   },
   {
    "w": "nothing",
-   "a": 4.64,
-   "b": 4.9
+   "a": 4.68,
+   "b": 4.92
   },
   {
    "w": "new.",
-   "a": 4.9,
-   "b": 5.24
+   "a": 4.92,
+   "b": 5.28
   }
  ],
- "whisper": "and when he finally saw it, Igor writes, his verdict was, there's nothing new.",
- "zgodnosc": 0.929
+ "whisper": "And when he finally saw it, in Iger's telling his verdict was, there's nothing new.",
+ "zgodnosc": 1.0
 }

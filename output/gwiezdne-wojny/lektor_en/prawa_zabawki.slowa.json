@@ -1,67 +1,67 @@
 {
- "text": "But Fox let him keep the sequel rights, because they seemed worthless.",
+ "text": "Fox even let him keep the sequel rights, because they seemed worthless.",
  "slowa": [
   {
-   "w": "But",
+   "w": "Fox",
    "a": 0.0,
    "b": 0.24
   },
   {
-   "w": "Fox",
+   "w": "even",
    "a": 0.24,
-   "b": 0.6
+   "b": 0.64
   },
   {
    "w": "let",
-   "a": 0.6,
-   "b": 0.98
+   "a": 0.64,
+   "b": 0.9
   },
   {
    "w": "him",
-   "a": 0.98,
-   "b": 1.2
+   "a": 0.9,
+   "b": 1.1
   },
   {
    "w": "keep",
-   "a": 1.2,
-   "b": 1.5
+   "a": 1.1,
+   "b": 1.4
   },
   {
    "w": "the",
-   "a": 1.5,
-   "b": 1.7
+   "a": 1.4,
+   "b": 1.64
   },
   {
    "w": "sequel",
-   "a": 1.7,
-   "b": 2.04
+   "a": 1.64,
+   "b": 1.96
   },
   {
    "w": "rights",
-   "a": 2.04,
-   "b": 2.44
+   "a": 1.96,
+   "b": 2.36
   },
   {
    "w": "because",
-   "a": 2.44,
-   "b": 3.18
+   "a": 2.36,
+   "b": 3.04
   },
   {
    "w": "they",
-   "a": 3.18,
-   "b": 3.44
+   "a": 3.04,
+   "b": 3.26
   },
   {
-   "w": "seemed",
-   "a": 3.44,
-   "b": 3.72
+   "w": "seem",
+   "a": 3.26,
+   "b": 3.46
   },
   {
    "w": "worthless.",
-   "a": 3.72,
-   "b": 4.18
+   "a": 3.46,
+   "b": 3.82
   }
  ],
- "whisper": "But Fox let him keep the sequel rights because they seemed worthless.",
- "zgodnosc": 1.0
+ "whisper": "Fox even let him keep the sequel rights because they seem worthless.",
+ "zgodnosc": 0.917
 }

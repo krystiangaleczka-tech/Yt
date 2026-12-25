@@ -1,87 +1,82 @@
 {
- "text": "But he wanted to sell the company and still steer the story, so talks collapsed twice.",
+ "text": "He wanted to sell the company and still steer the story, so talks collapsed twice.",
  "slowa": [
   {
-   "w": "But",
+   "w": "He",
    "a": 0.0,
-   "b": 0.24
-  },
-  {
-   "w": "he",
-   "a": 0.24,
-   "b": 0.48
+   "b": 0.12
   },
   {
    "w": "wanted",
-   "a": 0.48,
-   "b": 0.7
+   "a": 0.12,
+   "b": 0.32
   },
   {
    "w": "to",
-   "a": 0.7,
-   "b": 0.92
+   "a": 0.32,
+   "b": 0.54
   },
   {
    "w": "sell",
-   "a": 0.92,
-   "b": 1.2
+   "a": 0.54,
+   "b": 0.78
   },
   {
    "w": "the",
-   "a": 1.2,
-   "b": 1.34
+   "a": 0.78,
+   "b": 0.94
   },
   {
    "w": "company",
-   "a": 1.34,
-   "b": 1.8
+   "a": 0.94,
+   "b": 1.42
   },
   {
    "w": "and",
-   "a": 1.8,
-   "b": 2.3
+   "a": 1.42,
+   "b": 1.88
   },
   {
    "w": "still",
-   "a": 2.3,
-   "b": 2.6
+   "a": 1.88,
+   "b": 2.2
   },
   {
-   "w": "steer",
-   "a": 2.6,
-   "b": 2.92
+   "w": "steal",
+   "a": 2.2,
+   "b": 2.48
   },
   {
    "w": "the",
-   "a": 2.92,
-   "b": 3.12
+   "a": 2.48,
+   "b": 2.68
   },
   {
    "w": "story,",
-   "a": 3.12,
-   "b": 3.5
+   "a": 2.68,
+   "b": 3.1
   },
   {
    "w": "so",
-   "a": 3.8,
+   "a": 3.56,
    "b": 3.9
   },
   {
    "w": "talks",
    "a": 3.9,
-   "b": 4.2
+   "b": 4.16
   },
   {
    "w": "collapsed",
-   "a": 4.2,
-   "b": 4.76
+   "a": 4.16,
+   "b": 4.62
   },
   {
    "w": "twice.",
-   "a": 4.76,
-   "b": 5.12
+   "a": 4.62,
+   "b": 5.04
   }
  ],
- "whisper": "But he wanted to sell the company and still steer the story, so talks collapsed twice.",
- "zgodnosc": 1.0
+ "whisper": "He wanted to sell the company and still steal the story, so talks collapsed twice.",
+ "zgodnosc": 0.933
 }

@@ -1,87 +1,82 @@
 {
- "text": "But Iger writes in his memoir that they bought them with no duty to use them.",
+ "text": "In his memoir, Iger writes that Disney bought them with no duty to use them.",
  "slowa": [
   {
-   "w": "But",
+   "w": "In",
    "a": 0.0,
-   "b": 0.18
-  },
-  {
-   "w": "Igor",
-   "a": 0.18,
-   "b": 0.64
-  },
-  {
-   "w": "writes",
-   "a": 0.64,
-   "b": 1.36
-  },
-  {
-   "w": "in",
-   "a": 1.36,
-   "b": 1.6
+   "b": 0.16
   },
   {
    "w": "his",
-   "a": 1.6,
-   "b": 1.74
+   "a": 0.16,
+   "b": 0.3
   },
   {
-   "w": "memoir",
-   "a": 1.74,
-   "b": 2.14
+   "w": "memoir,",
+   "a": 0.3,
+   "b": 0.76
+  },
+  {
+   "w": "Igar",
+   "a": 1.3,
+   "b": 1.78
+  },
+  {
+   "w": "writes",
+   "a": 1.78,
+   "b": 2.06
   },
   {
    "w": "that",
-   "a": 2.14,
-   "b": 2.78
+   "a": 2.06,
+   "b": 2.32
   },
   {
-   "w": "they",
-   "a": 2.78,
-   "b": 2.96
+   "w": "Disney",
+   "a": 2.32,
+   "b": 2.68
   },
   {
    "w": "bought",
-   "a": 2.96,
-   "b": 3.3
+   "a": 2.68,
+   "b": 3.0
   },
   {
-   "w": "him",
-   "a": 3.3,
-   "b": 3.46
+   "w": "them",
+   "a": 3.0,
+   "b": 3.22
   },
   {
    "w": "with",
-   "a": 3.46,
-   "b": 3.62
+   "a": 3.22,
+   "b": 3.38
   },
   {
    "w": "no",
-   "a": 3.62,
-   "b": 3.82
+   "a": 3.38,
+   "b": 3.56
   },
   {
    "w": "duty",
-   "a": 3.82,
-   "b": 4.22
+   "a": 3.56,
+   "b": 3.86
   },
   {
    "w": "to",
-   "a": 4.22,
-   "b": 4.44
+   "a": 3.86,
+   "b": 4.1
   },
   {
    "w": "use",
-   "a": 4.44,
-   "b": 4.68
+   "a": 4.1,
+   "b": 4.32
   },
   {
    "w": "them.",
-   "a": 4.68,
-   "b": 4.9
+   "a": 4.32,
+   "b": 4.5
   }
  ],
- "whisper": "But Igor writes in his memoir that they bought him with no duty to use them.",
- "zgodnosc": 0.875
+ "whisper": "In his memoir, Igar writes that Disney bought them with no duty to use them.",
+ "zgodnosc": 0.933
 }

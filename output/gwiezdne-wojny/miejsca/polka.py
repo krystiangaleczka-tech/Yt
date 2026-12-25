@@ -326,7 +326,7 @@ def s_uczciwie(st, w, t, T):
     LX, CEL = 588, (784, 520)
     zj = A.okno(t, -0.55, la) ** 1.12
     ty = -300 + (CEL[1] + 300) * zj
-    kam = A.tor(t, (0, -150), (la * 0.5, 40), (la - 0.15, 400), (wa, 410), (T, 408))
+    kam = A.tor(t, (0, 40), (la * 0.5, 120), (la - 0.05, 400), (wa, 410), (T, 408))
     kadr(st, t, T, "PO", na=(690, kam), ruch_="stoi", pf=P_LALKI, seed=54, drift=0.4, mnoznik=1.34 + 0.24 * A.gladko(A.okno(t, wa - 0.1, me + 0.5)), wejscie=(0, -30, 0.3), wstrzas=[(la + 0.04, 5)])
     u = uk(st, t)
     scena_a(st, t)

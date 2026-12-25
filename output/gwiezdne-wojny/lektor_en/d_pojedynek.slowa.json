@@ -1,0 +1,72 @@
+{
+ "text": "But one handwritten line survived, and in 2005, Obi-Wan fought Anakin Skywalker.",
+ "slowa": [
+  {
+   "w": "But",
+   "a": 0.0,
+   "b": 0.18
+  },
+  {
+   "w": "one",
+   "a": 0.18,
+   "b": 0.44
+  },
+  {
+   "w": "handwritten",
+   "a": 0.44,
+   "b": 1.0
+  },
+  {
+   "w": "line",
+   "a": 1.0,
+   "b": 1.3
+  },
+  {
+   "w": "survived",
+   "a": 1.3,
+   "b": 1.88
+  },
+  {
+   "w": "and",
+   "a": 1.88,
+   "b": 2.6
+  },
+  {
+   "w": "in",
+   "a": 2.6,
+   "b": 2.74
+  },
+  {
+   "w": "2005",
+   "a": 2.74,
+   "b": 3.54
+  },
+  {
+   "w": "Obi",
+   "a": 3.54,
+   "b": 4.22
+  },
+  {
+   "w": "-Wan",
+   "a": 4.22,
+   "b": 4.68
+  },
+  {
+   "w": "fought",
+   "a": 4.68,
+   "b": 4.96
+  },
+  {
+   "w": "Anakin",
+   "a": 4.96,
+   "b": 5.56
+  },
+  {
+   "w": "Skywalker.",
+   "a": 5.56,
+   "b": 6.0
+  }
+ ],
+ "whisper": "But one handwritten line survived and in 2005 Obi -Wan fought Anakin Skywalker.",
+ "zgodnosc": 1.0
+}

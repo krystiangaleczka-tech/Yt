@@ -508,7 +508,7 @@ def s_d_ochrona(st, w, t, T):
     _pekniecia(st, t, 0, stale=True)
     rzeczy_b(st, t, kap=True)
     klad(st, "kartka SEQUEL RIGHTS", kartka_praw(), KARTKA_B[0] + 30, KARTKA_B[1], P_BLAT + 0.0020, w=150, anchor=(0.5, 0.62), rot=-3, sy=0.72, cien=(4, 6, 6, 0.36))
-    umowa_b(st, t)
+    umowa_b(st, t, iger=False)  # Iger stał ucięty w rogu kadru (recenzja 25.12.2026)
     L = u.lalka("Lucas", "lucas12", LX_B - 40, H_B, y=STOPY - 6, flip=1.0, rzad="za_meblem", lean=-5 * A.gladko(A.okno(t, 0.1, 0.5)), przod=blisko(lambda s: (s["bark_przod"][0] - 4, T0Y + 60)), tyl=blisko(lambda s: (s["bark_przod"][0] + 74, T0Y + 40), "tyl"), rece=0.0210, mina=[(0, "zdziwienie"), (na, "radosc")], wejscie=False, kiwa=-13 * A.gladko(A.okno(t, 0.1, 0.5)) + 16 * A.gladko(A.okno(t, na - 0.4, na)))
     # parasol
     osi = A.puls(t, na, 0.05, 0.02, 0.14)

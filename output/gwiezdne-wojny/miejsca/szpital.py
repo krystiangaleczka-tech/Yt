@@ -1,6 +1,6 @@
 """Sala szpitalna nocą (`szpital`): łóżko, okno z firanką, szafka, zegar i dużo pustej ściany. Scena poważna: bez gagu (`szpital`)."""
 from wspolne import *  # noqa: F401,F403
-from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, math, np
+from wspolne import A, CX, GL, GL2, KL, P_BLAT, P_LALKI, P_PRZOD, P_SC, POD_Y, RECE, STOPY, TLO, Image, ImageDraw, krzywa, math, np
 
 GRANAT_N, POSCIEL, SELEDYN, KSIEZYC = (24, 35, 59), (233, 237, 240), (157, 185, 173), (201, 214, 230)
 OX = (300, 170, 500, 430)  # okno
@@ -48,65 +48,173 @@ def _szklanka(w=40, h=58, seed=1511):
     return im
 
 
+@KL.klocek
+def _wozek_sz(w=640, h=390, seed=1521):
+    """Łóżko na kółkach z boku: rama, materac, wysokie podniesione oparcie z poduszką z lewej, półka na aparat z prawej."""
+    m = (196, 206, 212)
+    par = [(KL.L([(60, 266), (60, 338)], 12), m, GL), (KL.L([(560, 266), (560, 338)], 12), m, GL), (KL.L([(60, 306), (560, 306)], 9), KL.sh(m, 0.86), GL), (KL.L([(120, 250), (60, 150)], 9), KL.sh(m, 0.8), GL),
+           (KL.R(36, 248, 616, 270), KL.sh(m, 0.82), GL2), (KL.L([(606, 260), (606, 174)], 12), m, GL), (KL.R(486, 166, 632, 178), m, GL2),
+           (KL.P([(140, 208), (600, 208), (604, 250), (136, 252)]), POSCIEL, dict(edge=2, shade=0.12)), (KL.L([(168, 226), (46, 44)], 46), POSCIEL, dict(edge=2, shade=0.12)),
+           (KL.L([(92, 98), (52, 38)], 62), (250, 251, 251), GL2)]
+    return KL.sklej(w, h, par, seed)
+
+
+@KL.klocek
+def _kolko_sz(seed=1523):
+    im = KL.sklej(46, 46, [(KL.E(23, 23, 21, 21), (58, 62, 72), dict(kind="gladki", edge=1)), (KL.E(23, 23, 9, 9), (190, 198, 204), GL)], seed)
+    ImageDraw.Draw(im).line([(23, 6), (23, 40)], fill=(150, 158, 166, 255), width=3)
+    return im
+
+
+@KL.klocek
+def _koc_sz(w=420, h=130, seed=1525):
+    """Seledynowy koc na nogach: garb kolan, zwis z boku, biały brzeg prześcieradła."""
+    im = KL.sklej(w, h, [(KL.P([(8, 34), (60, 14), (150, 6), (236, 20), (330, 34), (404, 40), (412, 118), (300, 126), (160, 122), (12, 126)]), SELEDYN, dict(edge=2, shade=0.16)),
+                         (KL.P([(4, 36), (56, 14), (82, 14), (44, 126), (8, 126)]), (246, 248, 248), GL2)], seed)
+    return KL.warstwa(im, lambda d: [d.line(p, fill=KL.sh(SELEDYN, 0.84) + (255,), width=3) for p in ([(150, 26), (170, 110)], [(236, 40), (244, 112)], [(320, 48), (318, 108)])])
+
+
+@KL.klocek
+def _ekg(w=230, h=170, seed=1527):
+    """Aparat z taśmą: blaszana skrzynka i okno na papier w kratkę."""
+    im = KL.sklej(w, h, [(KL.P([(6, 10), (w - 8, 6), (w - 4, h - 6), (4, h - 4)]), (112, 134, 140), dict(edge=3, shade=0.14)), (KL.R(18, 20, w - 18, 122), (250, 240, 226), dict(kind="gladki", edge=1)),
+                         (KL.E(36, 144, 9, 9), (190, 60, 54), GL), (KL.E(64, 144, 9, 9), (226, 232, 230), GL)], seed)
+    return KL.warstwa(im, lambda d: [d.line([(x, 22), (x, 120)], fill=(236, 196, 186, 255), width=1) for x in range(28, w - 18, 11)] + [d.line([(20, y), (w - 20, y)], fill=(236, 196, 186, 255), width=1) for y in range(31, 120, 11)])
+
+
+@KL.klocek
+def _glowka_st(seed=1531):
+    """Główka stetoskopu: metalowy krążek z jaśniejszą membraną."""
+    return KL.sklej(60, 60, [(KL.E(30, 30, 27, 27), (120, 130, 142), dict(kind="gladki", edge=2, shade=0.2)), (KL.E(30, 30, 18, 18), (232, 238, 242), GL2), (KL.E(24, 24, 5, 4), (255, 255, 255), GL)], seed)
+
+
+def _bicia(pi, ba, T):
+    """Chwile uderzeń serca i ich siła: równo, po dotknięciu stetoskopem gęsto i wysoko, potem coraz spokojniej."""
+    b, x = [], -2.4
+    while x < pi - 0.35:
+        b.append((x, 1.0))
+        x += 0.74
+    b += [(pi + 0.17 * i, (2.3, 1.8, 2.4, 1.9, 2.3, 1.8, 2.1, 1.7)[i % 8]) for i in range(int((ba + 0.25 - pi) / 0.17) + 1)]  # puls ponad cztery razy szybszy
+    x = b[-1][0] + 0.45
+    while x < T + 0.5:
+        b.append((x, max(0.7, 1.2 - 0.25 * (x - ba))))
+        x += 0.86
+    return b
+
+
 def cz_szpital():
-    return dict(piers=sl("szpital", "chest") + 0.02, banknot=koniec_kw("szpital") + 0.12)
+    pi = sl("szpital", "chest") + 0.02
+    return dict(staje=1.08, bierze=1.42, piers=pi, dlon=pi + 0.12, puszcza=koniec_kw("szpital") + 0.35)
 
 
 def s_szpital(st, w, t, T):
-    """Lucas siedzi na brzegu łóżka, kładzie dłoń na piersi; w ciszy wyjmuje z kieszeni jedyny banknot i kładzie go na szafce."""
+    """Pielęgniarka wwozi Lucasa na łóżku, zdejmuje z szyi stetoskop i przykłada mu go do piersi. Zimny krążek: Lucasowi obie ręce wyskakują w górę, a pisak
+    aparatu szaleje; potem ręce opadają i zapis się uspokaja (reżyser 25.12.2026: „niech ona go nie łapie, tylko bada stetoskopem”)."""
     cz = cz_szpital()
-    pi, ba = cz["piers"], cz["banknot"]
-    kadr(st, t, T, "PO", na=(612, 424), ruch_="stoi", pf=P_LALKI, seed=30, drift=0.25, mnoznik=1.42, wejscie=(0, 10, 0.5))
+    sta, bi, pi, pu = cz["staje"], cz["bierze"], cz["piers"], cz["puszcza"]
+    q = A.okno(t, -0.35, sta)
+    dx = -640 * (1 - q) ** 2.0                            # łóżko wjeżdża z lewej i hamuje
+    ham = math.exp(-5 * (t - sta)) * math.sin((t - sta) * 16) if t > sta else 0.0
+    B = 650 + dx + 7 * ham
+    e = A.gladko(A.okno(t, pu + 0.3, pu + 1.3))
+    kadr(st, t, T, "PO", na=(640 + 0.30 * dx - 34 * A.gladko(A.okno(t, sta, pi)) + 74 * e, 444), ruch_="stoi", pf=P_LALKI, seed=30, drift=0.25,
+         mnoznik=A.tor(t, (0, 1.24), (sta, 1.30), (pi - 0.1, 1.42), (pi + 0.4, 1.56), (pu + 0.3, 1.56), (T, 1.50)), wejscie=(0, 0, 0.1), wstrzas=[(sta, 3)])
     u = uk(st, t)
     x0, y0, x1, y1 = OX
     with u.obiekt("noc za oknem", "dekoracja", rzad="korytarz", p=0.47):
         st.put(KL.spr("noc za oknem", _noc(), rim=0, crop=False, pad=0), (x0 + x1) / 2, (y0 + y1) / 2, 0.47, w=290, anchor=(0.5, 0.5), shadow=None)
     tlo(st, _sciana_s())
     podloga(st, KL.podloga(2300, 200, "wykladzina", (96, 124, 122)), y=POD_Y)
-    for x in (x0 + 100,):
-        st.line([(x, y0), (x, y1)], P_SC + 0.002, width=7, color=(206, 214, 216), alpha=1.0)
-    dych = math.sin(t * 1.5)
-    klad(st, "firanka lewa", _firana(), x0 + 2, 142, P_SC + 0.006, h=320, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=2.5 + 3.5 * dych, sx=1 + 0.10 * dych, blur=0)
-    klad(st, "firanka prawa", _firana(seed=1506), x1 + 8, 142, P_SC + 0.006, h=320, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=-2 + 2.6 * math.sin(t * 1.5 + 0.7), sx=1 + 0.08 * dych, blur=0)
+    st.line([(x0 + 100, y0), (x0 + 100, y1)], P_SC + 0.002, width=7, color=(206, 214, 216), alpha=1.0)
+    wiatr = A.puls(t, 0.1, 0.4, 0.3, 1.2)                  # firanki porusza przejeżdżające łóżko, potem ledwo oddychają
+    klad(st, "firanka lewa", _firana(), x0 + 2, 142, P_SC + 0.006, h=320, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=2.5 - 7 * wiatr + 0.8 * math.sin(t * 1.1), blur=0)
+    klad(st, "firanka prawa", _firana(seed=1506), x1 + 8, 142, P_SC + 0.006, h=320, rodzaj="dekoracja", anchor=(0.5, 0.0), rot=-2 - 8 * wiatr + 0.8 * math.sin(t * 1.1 + 0.7), blur=0)
     st.line([(x0 - 50, 144), (x1 + 50, 144)], P_SC + 0.007, width=6, color=(170, 180, 188), alpha=1.0)
-    # zegar: sekundnik co sekundę przeskakuje
-    ZX_, ZY_ = 742, 250
+    ZX_, ZY_ = 930, 214
     klad(st, "zegar", KL.zegar_tarcza(110, (120, 130, 138), (226, 232, 230)), ZX_, ZY_, P_SC + 0.004, w=92, rodzaj="dekoracja", anchor=(0.5, 0.5), blur=0)
     sek = math.floor(t + 0.2) + A.ruch(min(1.0, ((t + 0.2) % 1.0) / 0.12), 0.0, 0.25)
-    for a, dl, gr, kol in ((-60, 20, 5, (40, 44, 56)), (72, 31, 4, (40, 44, 56)), (sek * 6 - 90 + 200, 34, 2, (170, 60, 56))):
-        q = math.radians(a)
-        st.line([(ZX_, ZY_), (ZX_ + dl * math.cos(q), ZY_ + dl * math.sin(q))], P_SC + 0.005, width=gr, color=kol, alpha=1.0)
-    # łóżko i szafka
-    LX_, SIE = 700, 604
-    klad(st, "łóżko", _lozko_sz(), LX_ + 40, 700, P_LALKI - 0.004, w=560, sy=0.72, rodzaj="mebel", rzad="lalki")
-    SZX, SZY = 392, 700 - 152
-    klad(st, "szafka", _szafka_sz(), SZX, 700, P_LALKI - 0.003, w=110, rodzaj="mebel", rzad="lalki")
-    klad(st, "szklanka wody", _szklanka(), SZX + 34, SZY + 6, P_LALKI - 0.0028, h=44, cien=(3, 4, 4, 0.4))
-    # Lucas
-    wst = A.gladko(A.okno(t, pi - 0.12, pi + 0.35))
-    wyj = A.gladko(A.okno(t, ba - 0.35, ba))
-    kl = A.gladko(A.okno(t, ba, ba + 0.5))
-    wr = A.gladko(A.okno(t, ba + 0.62, ba + 1.0))
-    sia = A.ruch(A.okno(t, -0.05, 0.75), 0.0, 0.05)  # osiada na brzegu łóżka
-    X = 566
+    for a, d_, gr, kol in ((-60, 20, 5, (40, 44, 56)), (72, 31, 4, (40, 44, 56)), (sek * 6 - 90 + 200, 34, 2, (170, 60, 56))):
+        k = math.radians(a)
+        st.line([(ZX_, ZY_), (ZX_ + d_ * math.cos(k), ZY_ + d_ * math.sin(k))], P_SC + 0.005, width=gr, color=kol, alpha=1.0)
+    # szafka z jedynym banknotem pod szklanką
+    SZX, SZY = 1046, 700 - 152
+    klad(st, "szafka", _szafka_sz(), SZX, 700, P_LALKI - 0.012, w=110, rodzaj="mebel", rzad="lalki")
+    klad(st, "banknot", banknot(), SZX - 6, SZY + 6, P_LALKI - 0.0118, w=80, anchor=(0.5, 0.6), rot=-3, sy=0.34, cien=(3, 4, 4, 0.4))
+    klad(st, "szklanka wody", _szklanka(), SZX + 14, SZY + 4, P_LALKI - 0.0116, h=44, cien=(3, 4, 4, 0.4))
+    GORA = 712 - 182                                # wierzch materaca
+    # Lucas: leży na podniesionym oparciu przez całe ujęcie; dotyk zimnego krążka wyrzuca mu obie ręce w górę
+    lek = A.okno(t, pi, pi + 0.13) ** 0.7 * (1 - A.gladko(A.okno(t, pu, pu + 0.55)))
+    drzy = math.sin((t - pi) * 46) * math.exp(-2.2 * max(0.0, t - pi)) * (t > pi)
+    HX = B - 58
+    lean = -34 + 5 * ham + 7 * lek + 1.2 * drzy + 0.9 * math.sin(t * 2.0) * (1 - lek)
+    glowa = 8 + 7 * ham - 13 * lek + 2.5 * drzy
 
-    def tyl(s):  # ręka od strony szafki: z kolana do kieszeni i na blat
-        a, k, b = s["punkt"](236, 330), s["punkt"](196, 330), (SZX + 6, SZY - 8)
-        x, y = a[0] + (k[0] - a[0]) * wyj, a[1] + (k[1] - a[1]) * wyj
-        x, y = x + (b[0] - x) * kl, y + (b[1] - y) * kl - 26 * math.sin(math.pi * kl)
-        return x + (a[0] - x) * wr, y + (a[1] - y) * wr
+    def l_reka(reka, a0, a1):
+        """Prawie prosta ręka obraca się w barku łukiem na zewnątrz, więc dłoń nie przechodzi przed twarzą."""
+        def g(s_):
+            b, r_, a = s_["bark_" + reka], 0.95 * sum(s_["L"]), math.radians(a0 + (a1 - a0) * lek + 3 * drzy)
+            return b[0] + r_ * math.cos(a), b[1] + r_ * math.sin(a)
+        return blisko(g, reka)
+    L = u.lalka("Lucas", "lucas77p", HX, 372, y=y_siedzi("lucas77p", 372, GORA + 6), flip=1.0, siedzi=True, lean=lean, kiwa=glowa, rece=0.0034,
+                przod=l_reka("przod", 42, -76), tyl=l_reka("tyl", 74, 232),
+                mina=[(0, "zmeczenie"), (bi + 0.5, "neutral"), (pi, "strach"), (pu + 0.35, "zmeczenie")], wejscie=False)
+    PX, PY = L["punkt"](168, 262)                           # miejsce na piersi, do którego trafia krążek
+    # pielęgniarka: prowadzi łóżko, odwraca się, bierze krążek stetoskopu z szyi i przykłada go do piersi; ani razu nie chwyta Lucasa
+    pod = A.gladko(A.okno(t, sta + 0.1, bi + 0.3))
+    bada = A.gladko(A.okno(t, bi + 0.25, pi)) * (1 - A.gladko(A.okno(t, pu + 0.25, pu + 0.85)))
+    bierz = A.gladko(A.okno(t, bi - 0.25, bi))
+    odsk = A.puls(t, pi + 0.04, 0.08, 0.10, 0.35)
+    NX = B + 62 + 4 * pod - 160 * bada + 10 * odsk
+    ch = A.chod(t, (-0.4, 0), (sta, 640))
+    fl = 1.0 - 2.0 * A.okno(t, sta + 0.04, sta + 0.20)      # idzie przodem w prawo, po zahamowaniu odwraca się do Lucasa
+    fl = math.copysign(max(0.08, abs(fl)), fl)
 
-    def przod(s):
-        a, b = s["punkt"](214, 336), s["punkt"](190, 226)
-        k = wst
-        return a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + 2.0 * math.sin(t * 2.4) * k
-    L = u.lalka("Lucas", "lucas_szpital", X, 372, y=y_siedzi("lucas_szpital", 372, SIE) - 26 * (1 - sia), flip=-1.0, siedzi=True, nogi=STOPY - 8, lean=9 * (1 - wst) + 9 * (1 - sia) + 5 * kl * (1 - wr) + 0.8 * dych, tyl=blisko(przod, "tyl"), przod=blisko(tyl), rece=RECE,
-                mina=[(0, "zmeczenie"), (pi, "strach"), (ba - 0.3, "zmeczenie")], wejscie=False, kiwa=10 * (1 - wst) + 6 * kl * (1 - 0.4 * wr) + 1.5 * dych)
-    hx, hy = L["przod"]["dlon"]
-    if t > ba - 0.12:
-        lezy = t > ba + 0.5
-        bx, by = (SZX - 6, SZY + 5) if lezy else (hx - 6, hy + 6)
-        klad(st, "banknot", banknot(), bx, by, L["p"] + (RECE + 0.0006 if not lezy else 0.0008), w=84, anchor=(0.5, 0.6), rot=-3, sy=0.34 + 0.66 * (1 - kl) if not lezy else 0.34, z=0.04, cien=(3, 4, 4, 0.4))
-    swieci(st, 560, 560, 760, P_LALKI + 0.004, alpha=0.14, barwa=(0.72, 0.84, 1.0), sy=0.7)
+    def n_przod(s_):
+        a = (NX + (54 if t < sta else -46), GORA - 36)       # dłoń na poręczy
+        g = s_["punkt"](262, 262)                            # krążek wisi na piersi pielęgniarki
+        c = (PX + 13, PY - 5)
+        x, y = a[0] + (g[0] - a[0]) * bierz, a[1] + (g[1] - a[1]) * bierz
+        return x + (c[0] - x) * bada, y + (c[1] - y) * bada - 26 * math.sin(math.pi * bada) * (t < pi)
+    N = u.lalka("pielęgniarka", "pielegniarka", NX, 420, y=STOPY - 26, flip=fl, hop=ch["hop"] if t < sta else 0.0, lean=6 * (1 - q) + 15 * bada - 4 * ham - 5 * odsk, rzad="za_meblem", rece=0.0172, przod=blisko(n_przod),
+                tyl=blisko(lambda s_: (NX + (30 if t < sta else 62), GORA - 34), "tyl"), lokiec=("dol", "tyl"), mina=[(0, "neutral"), (pi + 0.06, "zdziwienie"), (pu + 0.4, "neutral")], wejscie=False, kiwa=9 * bada)
+    # stetoskop: rurka od uszu przez kark do krążka; w spoczynku krążek wisi na jej piersi
+    dn = N["przod"]["dlon"]
+    wis = N["punkt"](186, 268)
+    sx0, sy0 = wis[0] + (dn[0] - wis[0]) * bierz, wis[1] + (dn[1] - wis[1]) * bierz
+    sx0, sy0 = sx0 + (PX - sx0) * bada ** 3, sy0 + (PY - sy0) * bada ** 3
+    PN = N["p"] + 0.0178
+    if abs(fl) > 0.5:
+        u1, u2, k1, k2 = N["punkt_g"](120, 138), N["punkt_g"](132, 142), N["punkt"](124, 200), N["punkt"](172, 204)
+        zl = N["punkt"](158, 240)
+        for a_, b_ in ((u1, k1), (u2, k2)):
+            st.line(krzywa(a_, ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2), b_, zl), PN, width=4.2, color=(46, 52, 66), alpha=1.0, z=0.10)
+        luz = 1 - bada
+        st.line(krzywa(zl, (zl[0] + (sx0 - zl[0]) * 0.3, zl[1] + 34 + 22 * bada), (zl[0] + (sx0 - zl[0]) * 0.75, sy0 + 26 + 10 * luz), (sx0, sy0)), PN, width=5.0, color=(46, 52, 66), alpha=1.0, z=0.11)
+        klad(st, "stetoskop", _glowka_st(), sx0, sy0, PN, w=34, anchor=(0.5, 0.5), z=0.13, cien=(2, 3, 3, 0.4))
+    klad(st, "łóżko na kółkach", _wozek_sz(), B, 712, P_LALKI - 0.004, w=640, rodzaj="mebel", rzad="lalki", cien=(6, 10, 14, 0.4))
+    for i, kx in enumerate((-260, 240)):
+        klad(st, f"kółko {i + 1}", _kolko_sz(), B + kx, 688, P_LALKI - 0.0036, w=44, anchor=(0.5, 0.5), rot=dx / 22 * 57.3, cien=(3, 4, 5, 0.4))
+    klad(st, "koc", _koc_sz(), HX + 118, GORA + 72, L["p"] + 0.0024, w=350, rodzaj="rzecz", sy=1 + 0.04 * lek + 0.01 * drzy, cien=(3, 5, 6, 0.35))
+    # aparat z taśmą na półce przy nogach: pisak rysuje prawdziwy zapis
+    EX, EY = B + 262, GORA - 44 + 62
+    klad(st, "aparat z taśmą", _ekg(), EX, EY - 60, L["p"] + 0.0030, w=206, rodzaj="rzecz", cien=(6, 8, 9, 0.4))
+    sk = 206 / 230
+    lx, rx, sy_ = EX - 95 * sk, EX + 82 * sk, EY - 60 - (170 - 74) * sk
+    bic = _bicia(pi, pu, T)
+
+    def ek(x):
+        v = 0.0
+        for c, a in bic:
+            d = x - c
+            if -0.06 < d < 0.40:
+                v += a * (math.exp(-((d - 0.02) / 0.022) ** 2) * 20 - math.exp(-((d - 0.065) / 0.022) ** 2) * 8 + math.exp(-((d - 0.23) / 0.05) ** 2) * 4)
+        return min(43.0, max(-22.0, v))
+    pkt = [(lx + (rx - lx) * i / 70, sy_ + 12 - ek(t - 1.5 * (1 - i / 70)) * sk) for i in range(71)]
+    st.line(pkt, L["p"] + 0.0034, width=3.0, color=(38, 44, 66), alpha=1.0, z=0.05)
+    st.line([(rx + 8, sy_ + 58), pkt[-1]], L["p"] + 0.0035, width=4.0, color=(178, 46, 44), alpha=1.0, z=0.06)
+    sx_, sy2 = L["punkt"](196, 262)
+    st.line(krzywa((EX - 92, EY - 92), (EX - 150, GORA - 60), (HX + 96, GORA - 66), (sx_ + 6, sy2)), L["p"] + 0.0026, width=3.2, color=(64, 70, 84), alpha=1.0, z=0.03)
+    swieci(st, EX, sy_, 330, L["p"] + 0.004, alpha=0.12 + 0.16 * lek, barwa=(1.0, 0.92, 0.78))
+    swieci(st, HX, 520, 760, P_LALKI + 0.008, alpha=0.14, barwa=(0.72, 0.84, 1.0), sy=0.7)
     rampa(st)
-    swiatlo(st, w, t, barwa=(0.90, 0.95, 1.06), dim=1.14, reflektor=(560, 450, P_LALKI, 460, 0.26))
+    swiatlo(st, w, t, barwa=(0.90, 0.95, 1.06), dim=1.14, reflektor=(610, 450, P_LALKI, 520, 0.22 + 0.22 * lek))

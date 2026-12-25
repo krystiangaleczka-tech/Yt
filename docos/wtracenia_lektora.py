@@ -4,6 +4,8 @@ Chatterbox potrafi dopowiedzieć „Um,” albo „Uh,” przed kwestią, zwłas
 przeciągnąć „a” w „uh” (Gemini 12.12.2026, Warren Buffett: „Uh, the first two were his wedding rings” tuż przed puentą,
 „Um, the answer begins…”, „put uh, a $25…”). Zwykła kontrola Whisperem tego nie łapie, bo Whisper domyślnie pomija
 wtrącenia; tu dostaje podpowiedź pełną wtrąceń, więc je zapisuje. Działa też na gotowych próbkach mp4 (cały miks).
+Po złożeniu filmu uruchom go jeszcze raz na próbkach mp4 aktów: „Ah, then, at an early meeting…” („Gwiezdne wojny” 25.12.2026)
+przeszło kontrolę pojedynczych nagrań, a wyszło dopiero w miksie.
 
 uruchom:  HF_HUB_OFFLINE=1 .venv-align/bin/python -I docos/wtracenia_lektora.py <katalog lektora | plik.mp4 …> [klucz …]
 Kod wyjścia 1, gdy coś znalazł (kwestia albo plik, wtrącenie, sekunda). Naprawa: wtrącenie na początku — wyciąć

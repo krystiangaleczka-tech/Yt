@@ -1,0 +1,72 @@
+{
+ "text": "You know the secret of Star Wars: the villain is the hero's father.",
+ "slowa": [
+  {
+   "w": "You",
+   "a": 0.0,
+   "b": 0.16
+  },
+  {
+   "w": "know",
+   "a": 0.16,
+   "b": 0.36
+  },
+  {
+   "w": "the",
+   "a": 0.36,
+   "b": 0.56
+  },
+  {
+   "w": "secret",
+   "a": 0.56,
+   "b": 0.98
+  },
+  {
+   "w": "of",
+   "a": 0.98,
+   "b": 1.22
+  },
+  {
+   "w": "Star",
+   "a": 1.22,
+   "b": 1.58
+  },
+  {
+   "w": "Wars,",
+   "a": 1.58,
+   "b": 1.94
+  },
+  {
+   "w": "the",
+   "a": 2.68,
+   "b": 3.0
+  },
+  {
+   "w": "villain",
+   "a": 3.0,
+   "b": 3.28
+  },
+  {
+   "w": "is",
+   "a": 3.28,
+   "b": 3.72
+  },
+  {
+   "w": "the",
+   "a": 3.72,
+   "b": 3.92
+  },
+  {
+   "w": "hero's",
+   "a": 3.92,
+   "b": 4.48
+  },
+  {
+   "w": "father.",
+   "a": 4.48,
+   "b": 4.78
+  }
+ ],
+ "whisper": "You know the secret of Star Wars, the villain is the hero's father.",
+ "zgodnosc": 1.0
+}

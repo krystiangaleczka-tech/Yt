@@ -153,25 +153,28 @@ STEMPLE = ((4, -292, -5), (10, -82, 5), (-2, -34, -4), (14, -216, 9))  # środki
 
 
 def cz_d_cztery():
-    four, alm, kon = sl("d_cztery", "Four"), sl("d_cztery", "almost"), koniec_kw("d_cztery")
-    return dict(odrywa=0.46, four=four, odjazd=alm - 0.22, pieczatki=[alm + 0.05, alm + 0.42, alm + 0.76, alm + 1.08], duza=kon + 0.24)
+    """Od 25.12.2026 (nowe otwarcie): ONE wierci się przy „moved”, puszcza przy „One”, FOUR ląduje na „Four”. Pieczątki zaczynają się dopiero na drzwiach z tytułem."""
+    mv, one, four = sl("d_cztery", "moved"), sl("d_cztery", "One"), sl("d_cztery", "Four")
+    return dict(wierci=mv, odrywa=one + 0.02, four=four)
 
 
 def s_d_cztery(st, w, t, T):
     cz = cz_d_cztery()
-    four, t_od, uderz, duza = cz["four"], cz["odrywa"], cz["pieczatki"], cz["duza"]
-    alm = cz["odjazd"] + 0.22
+    four, t_od, mv = cz["four"], cz["odrywa"], cz["wierci"]
+    uderz, duza, alm = [], T + 9.0, T + 9.0  # deszcz pieczątek z pierwszej wersji ujęcia: wyłączony, bo lektor już o nim nie mówi
+    sk = (four - t_od) / 1.90
+    zg = lambda x: t_od + (x - 0.46) * sk  # noqa: E731  chwile lotu starej i nowej naklejki rozłożone między „One” a „Four”
     X, H_ = 520, 430
     # kamera: blisko okładki, przy „almost” szarpnięcie w tył do planu ogólnego
     k = 1.0 - (1.0 - A.okno(t, alm - 0.22, alm + 0.02)) ** 3
-    m = 1.44 + 0.04 * A.okno(t, 0, alm) + (1.03 - 1.48) * k + 0.03 * A.okno(t, alm, T) * k
+    m = 1.44 + 0.03 * A.okno(t, 0, T)
     kadr(st, t, T, "PO", na=(604 + 26 * k, 386 - 22 * k), ruch_="stoi", pf=P_LALKI, seed=5, drift=0.6, mnoznik=m, wejscie=(-60, 20, 0.5),
          wstrzas=[(x, 6 + 2 * i) for i, x in enumerate(uderz)] + [(duza, 22), (four, 3)])
     scena_a(st, t, zip((1, 3, 0, 4, 2), uderz + [duza]))
     u = uk(st, t)
     po_duzej = t >= duza + 0.03
     # okładka na ladzie: drga przy odrywaniu i przy każdym stemplu, duża pieczątka ją spłaszcza
-    drga = 1.6 * math.sin(t * 42) * A.puls(t, 0.0, 0.05, t_od - 0.1, 0.12) + sum(2.4 * math.sin((t - x) * 46) * math.exp(-9 * (t - x)) for x in uderz if x <= t < x + 0.6)
+    drga = 1.6 * math.sin(t * 42) * (A.puls(t, 0.0, 0.05, 0.35, 0.2) + 1.6 * A.puls(t, mv, 0.05, 0.35, 0.2) + A.puls(t, t_od - 0.5, 0.2, 0.25, 0.1)) + sum(2.4 * math.sin((t - x) * 46) * math.exp(-9 * (t - x)) for x in uderz if x <= t < x + 0.6)
     okr = -1.5 + drga
     spl = 1.0 - 0.93 * A.okno(t, duza - 0.055, duza + 0.03)
     LX, LY = OKL_X, LADA_Y + 4
@@ -179,7 +182,8 @@ def s_d_cztery(st, w, t, T):
     def na_okl(du, dv):
         c, s = math.cos(math.radians(okr)), math.sin(math.radians(okr))
         return LX + du * c - dv * s, LY + du * s + dv * c * spl
-    nx, ny = 0.06 * OKL_W, -0.462 * OKL_H  # środek naklejki względem dolnej krawędzi okładki
+    wier = A.puls(t, mv, 0.05, 0.36, 0.22) if t < t_od else 0.0  # „the numbers moved”: ONE wierci się pod palcami
+    nx, ny = 0.06 * OKL_W + 15 * wier * math.sin((t - mv) * 26), -0.462 * OKL_H - 9 * wier * abs(math.sin((t - mv) * 13))  # środek naklejki względem dolnej krawędzi okładki
     if not po_duzej:
         with u.obiekt("okładka", "rzecz", p=P_OKL):
             st.put(KL.spr("okładka", okladka(), crop=False, pad=0), LX, LY, P_OKL, w=OKL_W, anchor=(0.5, 1.0), rot=okr, sy=spl, shadow=(9, 10, 9, 0.45), blur=0)
@@ -190,7 +194,7 @@ def s_d_cztery(st, w, t, T):
         nap = "FOUR" if t >= four else ("ONE" if t < t_od else "")
         if nap:
             a, b = na_okl(nx, ny)
-            zd = A.okno(t, 0.0, t_od) if nap == "ONE" else 0.0  # ONE odłazi od lewej: zwęża się ku prawej krawędzi
+            zd = A.okno(t, mv + 0.5, t_od) if nap == "ONE" else 0.0  # ONE odłazi od lewej: zwęża się ku prawej krawędzi
             prz = 1.0 + 0.10 * math.exp(-10 * max(0, t - four)) * math.cos((t - four) * 30) if nap == "FOUR" else 1.0
             with u.obiekt("naklejka na okładce", "rzecz", p=P_OKL):
                 st.put(KL.spr("naklejka " + nap, naklejka(nap, 300, 130, seed=24 if nap == "ONE" else 25), crop=False, pad=0), a + 72 * math.cos(math.radians(okr)), b, P_OKL, w=144 if nap == "ONE" else 152 * prz, anchor=(1.0, 0.5),
@@ -205,16 +209,16 @@ def s_d_cztery(st, w, t, T):
     trzyma = lambda szk: (LX - OKL_W / 2 + 12, LY - 58)  # noqa: E731  tylna ręka trzyma okładkę przy grzbiecie
     kiesz = lambda szk: szk["korpus"](168, 330)  # noqa: E731
     if t < t_od:
-        zd = A.okno(t, 0.0, t_od)
+        zd = A.okno(t, mv + 0.5, t_od)
         przod = (L_nakl[0] + 35 * zd ** 1.4 - 4, L_nakl[1] - 10 * zd)
-    elif t < 1.62:
-        q = A.gladko(A.okno(t, t_od, 1.2))
+    elif t < zg(1.62):
+        q = A.gladko(A.okno(t, t_od, zg(1.2)))
 
         def przod(szk, q=q, x0=L_nakl[0] + 31, y0=L_nakl[1] - 10):  # z okładki do kieszeni na piersi, dołem
             a = szk["korpus"](168, 330)
             return x0 + (a[0] - x0) * q, y0 + (a[1] - y0) * q + 26 * math.sin(math.pi * q)
     elif t < alm + 0.02:
-        q = A.ruch(A.okno(t, 1.62, four), 0.05, 0.03)
+        q = A.ruch(A.okno(t, zg(1.62), four), 0.05, 0.03)
         cel = na_okl(nx - 34, ny + 16)
 
         def przod(szk, q=q, cel=cel):
@@ -229,21 +233,21 @@ def s_d_cztery(st, w, t, T):
     ugiecie = ugiecie_
     tyl = trzyma if not po_duzej else (X + 98, 436 + 6 * ugiecie_)
     lek = max((A.puls(t, x, 0.04, 0.02, 0.16) for x in uderz), default=0.0)
-    mina = [(0.0, "zlosc"), (t_od + 0.05, "neutral"), (1.66, "zdziwienie"), (four + 0.06, "radosc"), (uderz[0] + 0.03, "strach"), (duza + 0.42, "zmeczenie")]
-    szk = u.lalka("Lucas", "lucas75", X - 6 * lek, H_, y=STOPY + 5 * ugiecie, flip=1.0, lean=-3.0 * A.okno(t, 0, t_od) * (1 - A.gladko(A.okno(t, t_od, t_od + 0.35))) - 4.0 * lek - 3.0 * ugiecie, przod=przod, tyl=tyl,
+    mina = [(0.0, "neutral"), (mv + 0.04, "zdziwienie"), (mv + 0.62, "zlosc"), (t_od + 0.05, "neutral"), (zg(1.66), "zdziwienie"), (four + 0.06, "radosc")]
+    szk = u.lalka("Lucas", "lucas75", X - 6 * lek, H_, y=STOPY + 5 * ugiecie, flip=1.0, lean=-3.0 * A.okno(t, mv + 0.5, t_od) - 4.0 * wier * (1 - A.gladko(A.okno(t, t_od, t_od + 0.35))) - 4.0 * lek - 3.0 * ugiecie, przod=przod, tyl=tyl,
                   lokiec=("dol", "dol"), mina=mina, wejscie=False, kiwa=3 - 8 * lek + 9 * A.gladko(A.okno(t, duza + 0.45, duza + 0.75)))
     hx, hy = szk["przod"]["dlon"]
     # naklejka ONE odlatuje i spada, FOUR wyjeżdża z kieszeni w dłoni
-    if t_od <= t < 1.75:
-        q = A.okno(t, t_od, 1.7)
+    if t_od <= t < zg(1.75):
+        q = A.okno(t, t_od, zg(1.7))
         a = OKL_X - 150 - 190 * (1 - (1 - q) ** 2) + 26 * math.sin(q * 9)
         b = 330 - 70 * math.sin(math.pi * min(1, q * 2.4)) * (q < 0.42) + 330 * max(0, q - 0.16) ** 1.5
         with u.obiekt("oderwana naklejka", "rzecz", p=P_LALKI - 0.004):
             st.put(KL.spr("naklejka ONE", naklejka("ONE", 300, 130, seed=24), crop=False, pad=0), a, b, P_LALKI - 0.004, w=144, anchor=(0.5, 0.5), rot=11 - 190 * q, sy=0.35 + 0.65 * abs(math.cos(q * 8)), z=0.5, blur=0)
     kreski(st, t, t_od, *L_nakl, P_LALKI + 0.003, r=54, ile=8, trwa=0.2)
-    if 1.3 <= t < four:
-        with u.obiekt("nowa naklejka", "rzecz", p=P_LALKI + (0.003 if t > 1.5 else -0.003)):
-            st.put(KL.spr("naklejka FOUR", naklejka("FOUR", 300, 130, seed=25), crop=False, pad=0), hx + 34, hy - 14, P_LALKI + (0.003 if t > 1.5 else -0.003), w=152, anchor=(0.5, 0.5), rot=-8 - 26 * (1 - A.okno(t, 1.5, four)), z=0.04, blur=0)
+    if zg(1.3) <= t < four:
+        with u.obiekt("nowa naklejka", "rzecz", p=P_LALKI + (0.003 if t > zg(1.5) else -0.003)):
+            st.put(KL.spr("naklejka FOUR", naklejka("FOUR", 300, 130, seed=25), crop=False, pad=0), hx + 34, hy - 14, P_LALKI + (0.003 if t > zg(1.5) else -0.003), w=152, anchor=(0.5, 0.5), rot=-8 - 26 * (1 - A.okno(t, zg(1.5), four)), z=0.04, blur=0)
     kreski(st, t, four, *na_okl(nx, ny), P_LALKI + 0.003, r=88, ile=10, trwa=0.18)
     # pieczątki: każda na okładkę, żadna na twarz
     for i, (x0, (du, dv)) in enumerate(zip(uderz, [q[:2] for q in STEMPLE])):

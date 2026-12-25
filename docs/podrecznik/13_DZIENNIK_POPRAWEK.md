@@ -281,6 +281,49 @@ Reżyser po konspekcie szkicu D: „Widzisz, zapisz w wytycznych, że musisz szu
 | Ciekawy fakt mówiony samym tekstem to za mało | Każdy zwrot szkicu D ma rekwizyt: naklejka, kartka z kapelusza, trzy koperty, nitka | Trzeci bezpiecznik „Rekwizyt” (Oryginalność 3; kolumna w karcie 2) |
 | Pełny zapis zasady w kilku plikach szybko się rozjedzie | — | Pełny opis tylko w Oryginalności 3; w CLAUDE.md i Metodzie jedna linijka z odsyłaczem |
 
+## 25.12.2026 — „Gwiezdne wojny”: recenzja pierwszego podglądu z dźwiękiem
+
+Reżyser wkleił recenzję całego filmu (8:17) z poleceniem „popraw to”.
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| 0:30: na drzwiach wisiała robocza tabliczka „TYTUŁ ROBOCZY / placeholder”, choć tytuł był zatwierdzony trzy dni wcześniej | „STAR WARS WAS NEVER PLANNED” na tabliczce (`prawa.TYTUL`) | Zaślepka w kadrze to błąd: `kontrola_filmu.py` szuka jej w kodzie ujęć przed wysłaniem podglądu |
+| Akty 2–7 miały kurtynę z numerem, akt 1 nie | Kurtyna z naklejką 1 na styku ujęć 6 i 7, bez wydłużania ciszy | Numerowanie części jest komplet albo wcale: skoro jest 2, musi być 1 |
+| Bohater zmieniał się na młodego artystę i na dziewczynę, a na karcie dalej stało AGE 60 | Rzucona kredka przekreśla też AGE 60 | Kiedy na planszy zmienia się jedna cecha, sprawdź wszystkie pozostałe wiersze |
+| Lektor: „two handwritten pages”, w kadrze ściana notatek i sterta kulek | Dwie kartki z numerami 1 i 2, pokój bez innych papierów | Liczba w kwestii = tyle rzeczy w kadrze, a podobnych rzeczy obok nie ma |
+| Szpital: Lucas kiwał się w kółko tym samym ruchem | Siada, podnosi głowę, ból zgina go wpół, prostuje się; kamera podchodzi | Scena poważna też ma wydarzenia; ruch z klatek kluczowych, nie sam sinus |
+| Między TWO i FIVE stały klocki III i IV i myliły | Karty THREE i FOUR tą samą czcionką, odwracają się po kolei po TWO | Jeden ciąg numerów w ujęciu ma jeden zapis |
+| „Uh” i „Um” na początku dwóch kwestii; `wtracenia_lektora.py` istniał, ale nie był uruchomiony | Obie kwestie nagrane od nowa; w nowych nagraniach kontrola złapała jeszcze „Um” w `serial_srodek`, a w miksie „Ah” w `d_spotkanie` | `docos/wtracenia_lektora.py` obowiązkowo po każdym nagraniu **i jeszcze raz na próbkach mp4 każdego aktu**: krótkie „Ah” przed „Then” słychać dopiero w miksie. Najczęściej dotyczy kwestii zaczętych od „Th…” |
+| „Iger” w trzech kwestiach brzmiał jak „Igor” | Pisownia do czytania „Eiger” zamiast „Eyegur”, a krótkie wtrącenia „Iger writes” przebudowane („Bob Iger says”, „in Iger's telling”): nieakcentowane nazwisko zlewało się z czasownikiem | Nazwisko sprawdza się w każdej kwestii, w której pada, a nie tylko w próbnej; w krótkim wtrąceniu stoi z imieniem albo przed wyraźną spółgłoską |
+| 24 z 83 kwestii zaczynały się od „But”, czasem trzy po kolei | Dziesięć kwestii przeredagowanych, zostało 14, nigdy dwie obok siebie | Zwrot akcji to „ale” w historii, a nie słowo „But” na początku zdania |
+
+## 25.12.2026 — „Gwiezdne wojny”: nowe otwarcie i druga recenzja
+
+Reżyser: „początek filmu tak do 25 s jest bardzo nudny i nie wiadomo, o co chodzi”, potem „ZROB TO OTWARCIE” i recenzja drugiego podglądu.
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| Pierwsze 25 s: maszynopis, numery i okienka, a widz nie wie, o jakim filmie mowa | Teatr cieni z pojedynkiem na miecze od pierwszej klatki, temat pada w pierwszym zdaniu, wątpliwość w dziewiątej sekundzie | Pierwszy obraz pokazuje temat tak, żeby rozpoznał go ktoś, kto nie czytał tytułu; najpierw to, co widz już wie, potem „ale” |
+| 5:32: konary dębu doklejone osobnymi paskami, jeden wyglądał na oderwany i lewitujący | Pień i konary to jeden wycięty kształt ze zwężonymi końcami | Części jednej rzeczy łączy się w jeden kształt przed wycięciem; osobny obrys w środku rzeczy czyta się jak przerwa |
+| 0:30: stempel trafiał w róg tabliczki, a tusz zostawał na drzwiach | Puste pole na tabliczce, cały odcisk na niej i spada razem z nią | Ślad zostaje na tym, w co uderzono, i porusza się razem z tą rzeczą |
+| 2:45: szpital po pierwszej poprawce dalej najsztywniejszy | Nowa inscenizacja: łóżko wjeżdża, pielęgniarka, zapis serca | Kiedy druga recenzja wraca do tej samej sceny, zmienia się inscenizację, a nie klatki tej samej pozy |
+| 3:08: oba rękawy Lucasa na sobie po jednej stronie okładki | Lewa dłoń na stole obok, prawa na okładce | Dwie ręce tej samej lalki idą w różne miejsca |
+| 4:27: gag z THREE i FOUR trwał 1,6 s | Cyfry stoją ponad 2,5 s i chwieją się, zanim spadną | Napis, który jest puentą, ma co najmniej 2 s, zanim zacznie się ruszać |
+| 6:50: ucięta mała postać w rogu za olbrzymem | Postać usunięta z ujęcia | Postać z poprzedniego ujęcia zostaje w scenie tylko wtedy, gdy mieści się w nowym kadrze |
+| 5:31: „past” brzmiało jak „path” | Kwestia nagrana od nowa | Słowo kończące się na „-st” przed spółgłoską odsłuchuje się osobno |
+
+## 25.12.2026 — „Gwiezdne wojny”: trzecia tura uwag
+
+Reżyser po obejrzeniu 8:43: „napraw ręce tej pani, bo ma je do środka obie”, „tej pielęgniarce daj stetoskop”, „na końcu jakaś scena walki Obi-Wana z Anakinem”.
+
+| Co było nie tak | Jak poprawione | Zasada na przyszłość |
+|---|---|---|
+| 1:13: urzędniczka miała obie ręce skrzyżowane do środka: cele dłoni stały w miejscu, a lalka się odwróciła i barki zamieniły się stronami | Każda dłoń leży po stronie własnego barku, łokcie na zewnątrz; tak samo osoby przy stole w 7:48 i prezes w 3:41 | Cel dłoni liczy się od barku, nie od stałego punktu na stole; po odwróceniu lalki cele zamieniają się razem z barkami |
+| 3:03: pielęgniarka łapała Lucasa za ramię, a on dziwnie się podrywał | Ma stetoskop na szyi i przykłada krążek do piersi; Lucas zostaje na oparciu, obie ręce wyskakują w górę, pisak rysuje ponad cztery razy szybszy puls | Dotyk w scenie idzie przez narzędzie zawodu, a reakcja ma jeden czytelny gest i skutek na przyrządzie w tej samej chwili |
+| Film kończył się podliczeniem numerów, bez sceny, na którą czeka widz „Gwiezdnych wojen” | Pojedynek nad papierową lawą i cień przegranego, który staje się złoczyńcą z otwarcia; odręczna kartka z 1978 r. spina to z tezą | Temat z pierwszej klatki wraca w finale w większej skali |
+| 8:46: po pojawieniu się cienia nic się już nie działo, a Obi-Wan stał z opuszczonymi rękami | Obi-Wan podnosi ręce i gubi miecz, cień przecina środek kadru, wypalone połówki rozjeżdżają się i odsłaniają następne ujęcie (`po_<klucz>` w `render.py`) | Najmocniejszy obraz sceny sam robi przejście: rzecz z kadru otwiera następne ujęcie, zamiast zwykłego cięcia |
+| 8:46: przecinając kadr, ostrze wystawało po drugiej stronie szczeliny, jakby świeciło za nią | Czubek prowadzi cięcie z góry na dół i kończy się w szczelinie, prawa połówka jest rysowana bez ostrza, a światło miecza wpada do środka | Narzędzie, które coś przecina, kończy się w miejscu cięcia: ślad powstaje na jego czubku, a za krawędzią go nie widać |
+
 ## Lista kontrolna z dziennika (przed oddaniem każdego filmu i Shortsa)
 
 1. Pierwsza sekunda pokazuje obraz puenty; w żadnym miejscu ponad ok. 1 s bez ruchu na scenie. Zaczepka na lambrekinie
@@ -292,7 +335,8 @@ Reżyser po konspekcie szkicu D: „Widzisz, zapisz w wytycznych, że musisz szu
 5. Lalki zwrócone w lewo: napisy na strojach i rekwizytach czytają się normalnie.
 6. Lektor: Whisper każdej kwestii i całego miksu, profil głośności bez przerw w słowach; skróty fonetycznie jako słowa
    („Ay Eye”, „Gee Pee You”), bez kropek, spacji między literami i łączników; szczyty filmu z „!”; po nowym nagraniu
-   przeliczone chwile wydarzeń.
+   przeliczone chwile wydarzeń. `docos/wtracenia_lektora.py` („uh”, „um”) po każdym nagraniu i na gotowym miksie; nazwiska w każdej kwestii,
+   w której padają; dwie kwestie obok siebie nie zaczynają się od „But”.
 7. Własne arkusze filmu (podłogi, meble, dekoracje); kontrola scenografii przepisana na ten film; `kontrola_filmu.py`
    zero błędów; `render.py kontrola` (koniec świata) przy każdym nowym ruchu kamery.
 8. Mapa: każdy poziom w najbliższym zbliżeniu — każdy kraj ma swój kolor; granica, o której mówi lektor, wyróżniona.

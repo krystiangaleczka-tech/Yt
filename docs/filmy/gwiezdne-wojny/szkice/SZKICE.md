@@ -6,7 +6,7 @@ Decyzja reżysera (22.12.2026): „Bierzemy szkic A jako bazę, ale przerób go 
 
 | Szkic | Długość | Ujęć | Śr. ujęcie | Zbliżenia i detale | Plenery | Dekoracji w 2 min | Gagi | Błędy tempa |
 |---|---|---|---|---|---|---|---|---|
-| [D · Star Wars Was Never Planned. The Numbers Prove It.](d/SCENARIUSZ.md) | 8:11 | 83 | 5.9 s | 30% | 18% | co najmniej 9 | 61 | 0 |
+| [D · Star Wars Was Never Planned. The Numbers Prove It.](d/SCENARIUSZ.md) | 8:50 | 90 | 5.9 s | 27% | 19% | co najmniej 9 | 65 | 1 |
 | [A · Everyone Said No to Star Wars](a/SCENARIUSZ.md) | 7:37 | 83 | 5.8 s | 29% | 28% | co najmniej 9 | 58 | 0 |
 | [B · Star Wars Was Episode One. Then It Wasn't.](b/SCENARIUSZ.md) | 7:57 | 88 | 5.7 s | 39% | 17% | co najmniej 11 | 63 | 0 |
 | [C · Star Wars Is Made of Junk](c/SCENARIUSZ.md) | 7:46 | 85 | 5.7 s | 35% | 17% | co najmniej 12 | 59 | 0 |
@@ -17,9 +17,9 @@ Hybryda A + B wskazana przez reżysera. Zaczynamy od maszynopisu z 1975 r. z nap
 
 - Mocne: jedna oś i jeden rekwizyt od pierwszej do ostatniej klatki; odmowy z A i dowody z B pracują na to samo zdanie; finał domyka początek (na starcie odsyłają go właściciele cudzego bohatera, na końcu właściciele jego własnego).
 - Słabe: bardzo gęsty: ponad 50 lat w ośmiu minutach; dwa ostatnie akty dzieją się głównie przy stołach, więc muszą je nieść rekwizyty: koło sterowe, koperty, nitka i pieczątka.
-- Idea: **Wielkich sag nikt nie planuje, tylko się je improwizuje, a ta ma na to dowód w swoich numerach.**
-- Pierwsze zdanie filmu: „Great sagas aren't planned. They're improvised, and this one has the numbers to prove it.”
-- Pytanie, które trzyma film: „How does One become Four, and was there ever a plan at all?”
+- Idea: **Sekret tej sagi zna każdy, ale nawet on nie był zaplanowany: wielką sagę improwizowano, a dowodem są jej numery.**
+- Pierwsze zdanie filmu: „You know the secret of Star Wars: the villain is the hero's father.”
+- Pytanie, które trzyma film: „Did Star Wars ever have a plan?”
 
 ## A · Everyone Said No to Star Wars
 

@@ -41,9 +41,9 @@ BIBLIA = {
                "ostatnią odmowę w tej historii dostał jej autor.",
     "tone": "Ciepły, rzeczowy, z żartem w rekwizycie. Lektor nie kpi z Lucasa: improwizacja to sposób, w jaki to powstało, nie zarzut. "
             "Szpital, śmierć Leigh Brackett, samotne pisanie, zdrada i cicha sala kinowa są bez gagów i bez akcentów muzycznych.",
-    "style": "Teatr papierowy rysowany kodem, 16:9, 30 miejsc z własną paletą. Żart niosą ludzie i papier: naklejki, pieczątki, taśma, kartki. "
+    "style": "Teatr papierowy rysowany kodem, 16:9, 33 miejsca z własną paletą. Żart niosą ludzie i papier: naklejki, pieczątki, taśma, kartki. "
              "Gag ma być możliwy w teatrze (reżyser 22.12.2026: „lekko uziemij gag, żeby nie odstawały kreskówkowością”).",
-    "rules": "W kadrze nie ma postaci, statków, logo ani kroju tytułowego z „Gwiezdnych wojen”; nazwy firm zwykłymi literami. "
+    "rules": "W kadrze nie ma wiernych postaci, statków, logo ani kroju tytułowego z „Gwiezdnych wojen”; własne sylwetki teatru cieni ze świetlnymi mieczami są tylko w otwarciu, a Obi-Wan i Anakin tylko w finałowym pojedynku, jako zwykłe lalki tego teatru, bez podobieństwa do aktorów. Nazwy firm zwykłymi literami. "
              "Żadna postać nie dostaje zmyślonego cytatu. Związek ojca z numerami lektor nazywa wnioskiem z dat. Spór Lucas–Kurtz i niedatowany konspekt zostają. "
              "Kwestia i obraz mówią o tym samym w tej samej sekundzie. Dłoń w kadrze ma widocznego właściciela.",
     "characters": "George Lucas (chłopiec z lat 50.; dorosły 1971–1978; starszy 1981–1999; siwy 2008–2026), Gary Kurtz, Alan Ladd Jr., Leigh Brackett, "
@@ -80,9 +80,9 @@ SWIAT = {
     "tempo": {"minSeconds": 28, "maxSeconds": 115, "maxVoiceShare": 1.0},
     "places": _miejsca(),
     "characters": [
-        {"name": "George Lucas", "aliases": [], "role": "Autor; bohater filmu", "namedIn": od("flash_chce"),
+        {"name": "George Lucas", "aliases": [], "role": "Autor; bohater filmu", "namedIn": od("d_calosc"),
          "costume": "Chłopiec: piżama. 1971–1978: ciemna broda, okulary, kraciasta koszula, kapelusz. 1981–1999: broda siwieje na brzegach. 2008–2026: siwa broda, sweter. "
-                    "W prologu dorosły z 1975 r., bez podpisu; pierwszy podpis w 0:35. Od ujęcia u wytwórni kapelusz ma stempel REJECTED."},
+                    "W prologu dorosły w miodowej koszuli z 1975 r. Od ujęcia u wytwórni kapelusz ma stempel REJECTED."},
         {"name": "Coppola", "aliases": ["Francis Ford Coppola"], "role": "Przyjaciel, świadek obiadu", "costume": "gęsta czarna broda, okulary, marynarka z welwetu",
          "namedIn": w_ujeciach("flash_wlasny")},
         {"name": "Ladd", "aliases": ["Alan Ladd"], "role": "Szef produkcji w Foxie, który wierzy w Lucasa", "costume": "szary garnitur, bordowy krawat, gładkie włosy", "namedIn": od("ladd_tak")},
@@ -97,12 +97,12 @@ SWIAT = {
         {"name": "Kennedy", "aliases": ["Kathleen Kennedy"], "role": "Następna szefowa Lucasfilmu", "costume": "jasny żakiet, włosy do ramion", "namedIn": w_ujeciach("d_akapity")},
     ],
     "props": [
-        {"id": "okladka75", "name": "Czerwona okładka z 1975 r.", "owner": "George Lucas", "place": "okladka", "seeded": ref("d_jeden", "okładka"),
-         "uses": refy("d_cztery~okładk", "d_pytanie", "d_trzy", "kurtz_srodek", "d_notatki", "d_sprzedaz~okładk", "d_plan")},
+        {"id": "okladka75", "name": "Czerwona okładka z 1975 r.", "owner": "George Lucas", "place": "okladka", "seeded": ref("d_cztery", "okładk"),
+         "uses": refy("d_pytanie", "d_jeden~okładka", "d_trzy", "kurtz_srodek", "d_notatki", "d_sprzedaz~okładk", "d_plan")},
         {"id": "naklejka_one", "name": "ONE pod krzywym FOUR", "owner": "George Lucas", "place": "okienko", "seeded": ref("d_cztery", "FOUR"),
          "uses": refy("d_pytanie~ONE", "liczenie~FOUR", "d_plan~ONE")},
-        {"id": "pieczatka", "name": "Pieczątka REJECTED", "owner": "ten, kto akurat odmawia", "place": "okienko", "seeded": ref("d_cztery", "REJECTED"),
-         "uses": refy("d_tytul~REJECTED", "studia_nie~REJECTED", "fox_nie~REJECTED", "d_nie2008~REJECTED", "d_zmiana~REJECTED", "d_zdrada~REJECTED")},
+        {"id": "pieczatka", "name": "Pieczątka REJECTED", "owner": "ten, kto akurat odmawia", "place": "prawa", "seeded": ref("d_tytul", "REJECTED"),
+         "uses": refy("studia_nie~REJECTED", "fox_nie~REJECTED", "d_nie2008~REJECTED", "d_zmiana~REJECTED", "d_zdrada~REJECTED")},
         {"id": "rakieta", "name": "Papierowa rakieta z serialu", "owner": "George Lucas", "place": "telewizor", "seeded": ref("flash_chce", "rakieta"),
          "uses": refy("serial_srodek~rakieta", "flash_odmowa~rakiet", "flash_wlasny~rakieta")},
         {"id": "kapelusz", "name": "Kapelusz ze stemplem REJECTED", "owner": "George Lucas", "place": "brama", "seeded": ref("studia_nie"),
@@ -128,7 +128,10 @@ SWIAT = {
         {"id": "koperty", "name": "Trzy koperty z konspektami", "owner": "George Lucas, potem Disney", "place": "narada", "seeded": ref("d_koperty", "kopert"),
          "uses": refy("d_konspekty~konspekty", "d_spotkanie~kopert")},
         {"id": "nitka", "name": "Nitka na palcu", "owner": "George Lucas", "place": "umowa12", "seeded": ref("d_obietnica", "nitka"), "uses": refy("d_zdrada~nitka")},
-        {"id": "maszyna75", "name": "Maszyna, zielona lampa i filiżanka", "owner": "George Lucas", "place": "maszyna75", "seeded": ref("d_maszyna", "filiżanka"), "uses": refy("d_koniec~filiżanka")},
+        {"id": "maszyna75", "name": "Maszyna, zielona lampa i filiżanka", "owner": "George Lucas", "place": "maszyna75", "seeded": ref("d_koniec", "filiżanka"), "uses": []},
+        {"id": "kukielki", "name": "Dwie kukiełki teatru cieni", "owner": "George Lucas", "place": "cienie", "seeded": ref("d_sekret", "sylwetki"), "uses": refy("d_calosc~kukiełki", "d_inny~Złoczyńca")},
+        {"id": "miecz_anakina", "name": "Miecz Anakina", "owner": "Anakin", "place": "wulkan", "seeded": ref("d_pojedynek", "Miecze"), "uses": refy("d_ojciec05~wytrąca")},
+        {"id": "tabliczka_sub", "name": "Czerwona tabliczka SUBSCRIBE", "owner": "teatr", "place": "widownia", "seeded": ref("sub_prosba", "SUBSCRIBE"), "uses": refy("sub_final~SUBSCRIBE")},
     ],
     "resources": [],
     "rules": [
@@ -152,25 +155,33 @@ SWIAT = {
     ],
     "threads": _petle() + [
         {"id": "t_okienko", "title": "Okienko: po której stronie szyby stoi Lucas", "setup": refy("d_cztery"), "clues": refy("d_nie2008", "d_zmiana"), "payoff": refy("d_zdrada"), "open": False},
-        {"id": "t_maszyna", "title": "Kto pisze na maszynie z pierwszej klatki", "setup": refy("d_maszyna"), "clues": [], "payoff": refy("d_koniec"), "open": False},
-        {"id": "t_ojciec", "title": "FATHER i VILLAIN: od dwóch linijek do jednej", "setup": refy("brackett_duch"), "clues": refy("lucas_ojciec"), "payoff": refy("d_wniosek"), "open": False},
+        {"id": "t_ojciec", "title": "FATHER i VILLAIN: od dwóch osób do jednej", "setup": refy("d_sekret", "d_inny"), "clues": refy("brackett_duch", "lucas_ojciec"), "payoff": refy("d_wniosek", "d_ojciec05"), "open": False},
         {"id": "t_kapelusz", "title": "Kapelusz: odmowa, kosz, bank, dąb, umowa", "setup": refy("studia_nie"), "clues": refy("prawa_zabawki", "finansuje", "czekanie"), "payoff": refy("d_prawa"), "open": False},
     ],
     "spoilers": [
         {"pattern": r"\bEpisode Five\b", "notBefore": ref("d_skok"), "why": "przeskok na piątkę to pierwszy zwrot filmu"},
         {"pattern": r"\bDisney\b", "notBefore": ref("d_sniadanie"), "why": "kupiec wchodzi dopiero po „nie” z 2008 r."},
-        {"pattern": r"villain.*father", "notBefore": ref("lucas_ojciec"), "why": "że czarny charakter jest ojcem bohatera"},
         {"pattern": r"\bbetrayed\b", "notBefore": ref("d_zdrada"), "why": "ostatnią odmowę dostaje autor"},
         {"pattern": r"\b1999\b", "notBefore": ref("jeden_1999"), "why": "kiedy naprawdę wychodzi Episode One"},
         {"pattern": r"\bfour billion\b", "notBefore": ref("d_sprzedaz"), "why": "cena firmy jest puentą aktu 6"},
     ],
     "decisions": [
+        {"id": "D11", "at": "2026-12-25", "by": "reżyser („ZROB TO OTWARCIE”)", "text": "Nowe pierwsze 25 sekund: teatr cieni z własnymi sylwetkami i świetlnymi mieczami, zdanie Lucasa o całej historii i pierwszy scenariusz z innym ojcem. "
+                 "Zwrot „złoczyńca jest ojcem” pada od razu, bo zna go każdy; pytaniem filmu jest, czy to było zaplanowane. Maszynopis ze stycznia 1975 r. przeszedł do aktu 2, scena z maszyną z pierwszej klatki wypadła. "
+                 "Zdanie „he'd known it all along” zamienione na „the whole story was there from the start”, bo na pierwsze jest tylko jedno źródło."},
+        {"id": "D14", "at": "2026-12-25", "by": "reżyser („na końcu jakaś scena walki Obi-Wana z Anakinem”)", "text": "Między pytaniem o plan a ostatnią kartką stoi pojedynek z 2005 r. i cień przegranego, który staje się złoczyńcą z otwarcia. "
+                 "Spina to odręczną kartkę FATHER–VILLAIN z 1978 r. z filmem, który ją pokazał. Na koniec cień przecina kadr mieczem i odsłania maszynę do pisania, a Obi-Wan stoi z rękami w górze."},
+        {"id": "D13", "at": "2026-12-25", "by": "reżyser („Dodaj miecze”)", "text": "Miecze w otwarciu mają własny dźwięk z zatwierdzonej próbki: buczenie, zamachy i zderzenia z lokalnej paczki, bez próbek z filmu (miecze.py)."},
+        {"id": "D12", "at": "2026-12-25", "by": "reżyser", "text": "Dwie prośby o polubienie, komentarz i subskrypcję: po 1:30 (z liczbą 88 % czasu oglądania bez subskrypcji) i pod koniec. Druga stoi tuż przed podliczeniem numerów, "
+                 "bo w filmie o Nintendo połowa widzów wyszła, gdy zaczęło się podsumowanie. Film może mieć ponad 8:30."},
         {"id": "D1", "at": "2026-12-22", "by": "reżyser", "text": "Szkic A jako baza, hybryda z faktami o numeracji ze szkicu B, bez wymyślonej archiwistki. Obraz na okładkach, pieczątkach REJECTED, kalendarzach i maszynopisach; bez postaci, statków i logo z filmu."},
         {"id": "D2", "at": "2026-12-22", "by": "reżyser", "text": "Tytuł 1: „Star Wars Was Never Planned. The Numbers Prove It.”; tytuł 3 do testu A/B. Wątek seriali wycięty, dopisana odmowa dla autora (Iger) i jedno zdanie kontry Kathleen Kennedy."},
         {"id": "D3", "at": "2026-12-22", "by": "reżyser", "text": "Szkic D v2 zatwierdzony. Wyraźne pauzy oddechowe 1–2 s na naklejki i rekwizyty, gotowe audio 8:20–8:30."},
         {"id": "D4", "at": "2026-12-22", "by": "reżyser", "text": "Plan pierwszych 3 minut i scenografia zatwierdzone. Kurtyny z samą naklejką, bez pytania. Trzy podejścia tylko dla scenerii z co najmniej trzema wizytami."},
         {"id": "D5", "at": "2026-12-22", "by": "reżyser", "text": "Lektor 1.00, bez przyspieszania w obróbce, test pięciu kwestii przed nagraniem całości. „Zablokuj ratowanie czasu „zaworami” do średniej 1,1 s ciszy — wolę skorygować tempo głosu niż rozwlec film pauzami.”"},
         {"id": "D6", "at": "2026-12-22", "by": "reżyser", "text": "Ujęcie 6: tytuł jest placeholderem do 23.12.2026 (po vidIQ), oddech po kwestii wycięty, żeby nie było podwójnej ciszy przy 0:30."},
+        {"id": "D10", "at": "2026-12-25", "by": "reżyser (wklejona recenzja, „popraw to”)", "text": "Na drzwiach w ujęciu 6 stoi zatwierdzony tytuł „Star Wars Was Never Planned”; akt 1 ma kurtynę z naklejką 1 jak pozostałe. "
+                 "AGE 60 skreślone razem z GENERAL. U agenta widać dokładnie dwie kartki. Na półce między okładkami stoją THREE i FOUR. Dziesięć kwestii bez „But” na początku, dwa zdania z „But” nie stoją już obok siebie."},
         {"id": "D7", "at": "2026-12-22", "by": "reżyser", "text": "Powtarzalne lokacje to warianty w jednym pliku: 30 miejsc. Ujęcia 21 i 27 uziemione: bez gołębia w cylindrze i bez chmury z walizką."},
         {"id": "D8", "at": "2026-12-22", "by": "wykonawca (kontrola ciągłości)", "text": "Kapelusz ze stemplem idzie w zastaw do banku w 1978 r., a w 2012 r. wypada z niego kartka SEQUEL RIGHTS. "
                  "Żeby się nie rozjechało, w ujęciu „czekanie” kapelusz wisi już na dębie."},

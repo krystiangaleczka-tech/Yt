@@ -2,6 +2,7 @@
 
   python3 docs/filmy/gwiezdne-wojny/plan/buduj.py
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -66,6 +67,13 @@ def rozne(a, b):
     return sum((p - q) ** 2 for p, q in zip(lab(a), lab(b))) ** 0.5
 
 
+def nagrany():
+    """Czy każda kwestia ma nagranie lektora z tym samym tekstem."""
+    lek = HERE.parents[3] / "output/gwiezdne-wojny/lektor_en"
+    pl = [(lek / f"{r[2]['k']}.json", r[2]["kw"]) for r in OS]
+    return all(p.exists() and json.loads(p.read_text(encoding="utf-8")).get("text") == kw for p, kw in pl)
+
+
 def kontrola():
     bledy = []
     # 1. Tempo i mapa akcji całego filmu z oddechami, tą samą kontrolą co szkice
@@ -73,9 +81,10 @@ def kontrola():
     B.WARIANTY["d"] = {**B.WARIANTY["d"], "min": O.CEL[0], "maks": O.CEL[1]}
     s = B.kontrola_tempa("d")
     bledy += s["bledy"]
-    bledy += [f"{b[2]['k']}: prawie ta sama długość co poprzednie ujęcie" for a, b in zip(OS, OS[1:]) if abs(a[3] - b[3]) < 0.245]
-    bledy += [f"{c[2]['k']}: trzy ujęcia z rzędu w przedziale 0,6 s" for a, b, c in zip(OS, OS[1:], OS[2:])
-              if max(a[3], b[3], c[3]) - min(a[3], b[3], c[3]) < 0.595]
+    if not nagrany():   # po nagraniu długości są prawdziwe i rytm sprawdza ujecia/dane.py (kontrola_rytmu), a nie szacunek z tempa szkicu
+        bledy += [f"{b[2]['k']}: prawie ta sama długość co poprzednie ujęcie" for a, b in zip(OS, OS[1:]) if abs(a[3] - b[3]) < 0.245]
+        bledy += [f"{c[2]['k']}: trzy ujęcia z rzędu w przedziale 0,6 s" for a, b, c in zip(OS, OS[1:], OS[2:])
+                  if max(a[3], b[3], c[3]) - min(a[3], b[3], c[3]) < 0.595]
     # 2. Oddechy: od ok. 1 s, w limitach kontroli retencji
     kurt = O.kurtyny()
     for (_a, _s, x, _sec, _st), g in zip(OS, PRZERWY):

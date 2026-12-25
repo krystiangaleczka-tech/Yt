@@ -11,14 +11,14 @@ OKNO = (486, 118, 724, 398)
 
 
 @KL.klocek
-def _sciana_p(w=2300, h=1000, seed=701, noc=False):
-    """Szara ściana z boazerią i cokołem, wycięte okno, przypięte kartki w linie. x = 0 arkusza to x = −510 sceny."""
+def _sciana_p(w=2300, h=1000, seed=701, noc=False, kartki=True):
+    """Szara ściana z boazerią i cokołem, wycięte okno, przypięte kartki w linie (kartki=False — goła ściana). x = 0 arkusza to x = −510 sceny."""
     k = (62, 74, 98) if noc else (166, 168, 170)
     im = KL.sklej(w, h, [(KL.R(0, 0, w, h), k, TLO), (KL.R(0, 760, w, h), KL.sh(k, 0.8), dict(TLO, edge=1)), (KL.R(-4, 748, w + 4, 768), KL.sh(k, 1.16), GL2), (KL.R(-4, 872, w + 4, 902), KL.sh(k, 0.62), GL2)], seed)
     r = np.random.default_rng(seed)
 
     def rys(d):
-        for x, y, a, b in ((590, 470, 92, 118), (706, 430, 86, 108), (820, 500, 96, 120), (640, 610, 90, 112), (762, 640, 84, 96), (1290, 440, 96, 122), (1410, 480, 88, 108), (1330, 590, 92, 112), (1520, 430, 90, 116), (1640, 520, 92, 112), (440, 520, 88, 104), (1762, 440, 90, 112)):
+        for x, y, a, b in ((590, 470, 92, 118), (706, 430, 86, 108), (820, 500, 96, 120), (640, 610, 90, 112), (762, 640, 84, 96), (1290, 440, 96, 122), (1410, 480, 88, 108), (1330, 590, 92, 112), (1520, 430, 90, 116), (1640, 520, 92, 112), (440, 520, 88, 104), (1762, 440, 90, 112)) if kartki else ():
             q = LINIE if not noc else KL.sh(LINIE, 0.62)
             d.rectangle([x + 3, y + 4, x + a + 3, y + b + 4], fill=(40, 40, 46, 90))
             d.rectangle([x, y, x + a, y + b], fill=q + (255,), outline=KL.sh(q, 0.8) + (255,))
@@ -84,8 +84,8 @@ def kulka(w=58, seed=711, kol=(238, 232, 210)):
 
 
 @KL.klocek
-def reczna(w=150, h=196, seed=713, tyl=False, kol=(246, 240, 216)):
-    """Odręczna kartka: pętle i zawijasy, strzałki, skreślenia — nic do przeczytania; tyl — kreski prześwitują od spodu."""
+def reczna(w=150, h=196, seed=713, tyl=False, kol=(246, 240, 216), nr=0):
+    """Odręczna kartka: pętle i zawijasy, strzałki, skreślenia — nic do przeczytania; tyl — kreski prześwitują od spodu; nr — numer strony w rogu."""
     im = KL.sklej(w, h, [(KL.P([(3, 4), (w - 5, 2), (w - 2, h - 6), (5, h - 3)]), kol if not tyl else KL.sh(kol, 0.95), dict(kind="gladki", edge=1, contrast=0.6))], seed)
     r = np.random.default_rng(seed)
     a = 215 if not tyl else 62
@@ -112,6 +112,10 @@ def reczna(w=150, h=196, seed=713, tyl=False, kol=(246, 240, 216)):
             n += 1
         d.arc([w * 0.55, h * 0.36, w * 0.94, h * 0.62], 200, 520, fill=(190, 56, 48, a), width=3)
         d.line([(w * 0.6, h * 0.62), (w * 0.3, h * 0.78), (w * 0.4, h * 0.79)], fill=(190, 56, 48, a), width=3)
+        if nr:
+            x, y = w * 0.80, h * 0.865
+            d.ellipse([x - 21, y - 21, x + 21, y + 21], fill=kol + (255,), outline=(46, 58, 100, a), width=3)
+            KL.napis(d, (x, y), str(nr), 32, (46, 58, 100, a), waga=800)
     KL.warstwa(im, rys)
     return im if not tyl else im.transpose(Image.FLIP_LEFT_RIGHT)
 
@@ -134,13 +138,13 @@ def _krzeslo_a(h=300, seed=719):
     return krzeslo_giete(h, (96, 62, 44), (84, 104, 88), seed)
 
 
-def scena_p(st, t, pora="zima", biurko=(1010, 0.70, 560), kulki=14):
+def scena_p(st, t, pora="zima", biurko=(1010, 0.70, 560), kulki=14, podloga_=8, kartki=True):
     u = uk(st, t)
     noc = pora == "noc"
     x0, y0, x1, y1 = OKNO
     with u.obiekt("widok za oknem", "dekoracja", rzad="korytarz", p=0.47):
         st.put(KL.spr("za oknem " + pora, _za_oknem(pora), rim=0, crop=False, pad=0), (x0 + x1) / 2, (y0 + y1) / 2, 0.47, w=320, anchor=(0.5, 0.5), shadow=None)
-    tlo(st, _sciana_p(noc=noc))
+    tlo(st, _sciana_p(noc=noc, kartki=kartki))
     klad(st, "szprosy", _szprosy(noc=noc), (x0 + x1) / 2, (y0 + y1) / 2, P_SC + 0.002, w=x1 - x0 + 8, rodzaj="dekoracja", anchor=(0.5, 0.5), blur=None)
     podloga(st, KL.podloga(2300, 200, "deski", (120, 96, 78) if not noc else (72, 60, 62)), y=POD_Y)
     if biurko:
@@ -149,7 +153,7 @@ def scena_p(st, t, pora="zima", biurko=(1010, 0.70, 560), kulki=14):
         r = np.random.default_rng(5)
         for i in range(kulki):
             klad(st, f"kulka tła {i}", kulka(58, 711 + i % 5), bx - bw * 0.42 + bw * 0.84 * r.random(), 664 - bw * 250 / 640 + 26 - 26 * (i % 3) * (r.random() > 0.3), bp + 0.001 + 0.0001 * i, w=34 + 12 * r.random(), rodzaj="dekoracja", blur=None, cien=(2, 3, 3, 0.35))
-        for i in range(8):
+        for i in range(podloga_):
             klad(st, f"kulka podłogi {i}", kulka(58, 711 + i % 5), 760 + 560 * r.random(), 660 + 14 * r.random(), 0.72 + 0.01 * i, w=36 + 14 * r.random(), rodzaj="dekoracja", blur=None, cien=(3, 4, 4, 0.4))
 
 
@@ -163,7 +167,7 @@ def s_d_agent(st, w, t, T):
     cz = cz_d_agent()
     lad, bok, dog, lu, ty, od = cz["laduja"], cz["bok"], cz["do_gory"], cz["lupa"], cz["tyl"], cz["oddaje"]
     kadr(st, t, T, "PO", na=(560 + 74 * A.gladko(A.okno(t, 0.2, od)), 424), ruch_="stoi", pf=P_LALKI, seed=11, drift=0.5, mnoznik=1.36 + 0.06 * A.okno(t, 0, od), wejscie=(-90, 0, 0.45))
-    scena_p(st, t)
+    scena_p(st, t, kulki=0, podloga_=0, kartki=False)  # cały dorobek to dwie kartki: bez stosów i bez notatek na ścianie (recenzja 25.12.2026)
     u = uk(st, t)
     AX, H_, SIEDZ = 404, 386, 590
     ys = y_siedzi("agent", H_, SIEDZ)
@@ -220,9 +224,9 @@ def s_d_agent(st, w, t, T):
     szk = u.lalka("agent", "agent", AX, H_, y=ys, flip=1.0, siedzi=True, nogi=STOPY, lean=3 + 5 * lup - 4 * q, przod=blisko(przod), tyl=blisko(prawa, "tyl") if trzyma else (470, 500), lokiec=("dol", "dol"), mina=mina, wejscie=False, kiwa=przech + 9 * lup)
     # druga kartka leży na kolanach
     e = A.okno(t, -0.1, lad + 0.12)
-    k2 = A.tor(t, (-0.1, (300, 96)), (0.14, (536, 196)), (lad + 0.12, (AX + 40, 582)))
-    klad(st, "druga kartka", reczna(seed=714), k2[0], k2[1], P_LALKI + 0.0006, w=112, anchor=(0.5, 0.5), rot=40 - 24 * e, sy=0.62 if e >= 1 else 1.0, z=0.06)
-    klad(st, "kartka", reczna(tyl=odw > 0.5), kx, ky, P_LALKI + (0.0008 if prz < 0.5 else 0.0010), w=152, anchor=(0.5, 0.5), rot=obr, sx=max(0.05, sx), z=0.04, cien=(6, 9, 9, 0.42))
+    k2 = A.tor(t, (-0.1, (214, 470)), (0.12, (330, 440)), (lad + 0.12, (AX + 40, 582)))  # leci osobno, niżej: od pierwszej klatki widać dwie
+    klad(st, "druga kartka", reczna(seed=714, nr=2), k2[0], k2[1], P_LALKI + 0.0006, w=112, anchor=(0.5, 0.5), rot=40 - 24 * e, sy=0.62 if e >= 1 else 1.0, z=0.06)
+    klad(st, "kartka", reczna(tyl=odw > 0.5, nr=1), kx, ky, P_LALKI + (0.0008 if prz < 0.5 else 0.0010), w=152, anchor=(0.5, 0.5), rot=obr, sx=max(0.05, sx), z=0.04, cien=(6, 9, 9, 0.42))
     if lup > 0.02 or (t > lu and t < od + 0.2):
         hx, hy = szk["tyl"]["dlon"]
         klad(st, "lupa", lupa(), hx, hy + 8, P_LALKI + 0.0014, h=104, anchor=(0.5, 0.86), rot=14 - 30 * lup, z=0.1, alpha=1.0)

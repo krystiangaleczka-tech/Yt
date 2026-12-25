@@ -4,69 +4,69 @@
   {
    "w": "He",
    "a": 0.0,
-   "b": 0.14
+   "b": 0.12
   },
   {
    "w": "wanted",
-   "a": 0.14,
+   "a": 0.12,
    "b": 0.38
   },
   {
    "w": "to",
    "a": 0.38,
-   "b": 0.62
+   "b": 0.6
   },
   {
    "w": "raise",
-   "a": 0.62,
+   "a": 0.6,
    "b": 0.86
   },
   {
    "w": "his",
    "a": 0.86,
-   "b": 1.04
+   "b": 1.08
   },
   {
    "w": "kids",
-   "a": 1.04,
-   "b": 1.36
+   "a": 1.08,
+   "b": 1.44
   },
   {
    "w": "and",
-   "a": 1.36,
-   "b": 1.96
+   "a": 1.44,
+   "b": 2.0
   },
   {
    "w": "the",
-   "a": 1.96,
-   "b": 2.08
+   "a": 2.0,
+   "b": 2.12
   },
   {
-   "w": "bus",
-   "a": 2.08,
-   "b": 2.36
+   "w": "past",
+   "a": 2.12,
+   "b": 2.38
   },
   {
    "w": "had",
-   "a": 2.36,
-   "b": 2.62
+   "a": 2.38,
+   "b": 2.64
   },
   {
    "w": "one",
-   "a": 2.62,
-   "b": 2.94
+   "a": 2.64,
+   "b": 2.88
   },
   {
    "w": "practical",
-   "a": 2.94,
-   "b": 3.5
+   "a": 2.88,
+   "b": 3.38
   },
   {
    "w": "problem.",
-   "a": 3.5,
-   "b": 4.02
+   "a": 3.38,
+   "b": 3.92
   }
  ],
- "whisper": "He wanted to raise his kids and the bus had one practical problem.",
- "zgodnosc": 0.923
+ "whisper": "He wanted to raise his kids and the past had one practical problem.",
+ "zgodnosc": 1.0
 }

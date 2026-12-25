@@ -2,81 +2,76 @@
  "text": "The first edit was so bad that they threw it out and started over.",
  "slowa": [
   {
-   "w": "on",
+   "w": "The",
    "a": 0.0,
-   "b": 0.4
-  },
-  {
-   "w": "the",
-   "a": 0.4,
-   "b": 0.66
+   "b": 0.16
   },
   {
    "w": "first",
-   "a": 0.66,
-   "b": 1.0
+   "a": 0.16,
+   "b": 0.52
   },
   {
    "w": "edit",
-   "a": 1.0,
-   "b": 1.4
+   "a": 0.52,
+   "b": 0.94
   },
   {
    "w": "was",
-   "a": 1.4,
-   "b": 1.78
+   "a": 0.94,
+   "b": 1.26
   },
   {
    "w": "so",
-   "a": 1.78,
-   "b": 2.0
+   "a": 1.26,
+   "b": 1.56
   },
   {
    "w": "bad",
-   "a": 2.0,
-   "b": 2.34
+   "a": 1.56,
+   "b": 1.98
   },
   {
    "w": "that",
-   "a": 2.34,
-   "b": 2.92
+   "a": 1.98,
+   "b": 2.48
   },
   {
    "w": "they",
-   "a": 2.92,
-   "b": 3.06
+   "a": 2.48,
+   "b": 2.7
   },
   {
    "w": "threw",
-   "a": 3.06,
-   "b": 3.32
+   "a": 2.7,
+   "b": 3.02
   },
   {
    "w": "it",
-   "a": 3.32,
-   "b": 3.48
+   "a": 3.02,
+   "b": 3.18
   },
   {
    "w": "out",
-   "a": 3.48,
-   "b": 3.68
+   "a": 3.18,
+   "b": 3.42
   },
   {
    "w": "and",
-   "a": 3.68,
-   "b": 3.9
+   "a": 3.42,
+   "b": 3.74
   },
   {
    "w": "started",
-   "a": 3.9,
-   "b": 4.22
+   "a": 3.74,
+   "b": 4.16
   },
   {
    "w": "over.",
-   "a": 4.22,
-   "b": 4.54
+   "a": 4.16,
+   "b": 4.52
   }
  ],
- "whisper": "on the first edit was so bad that they threw it out and started over.",
- "zgodnosc": 0.966
+ "whisper": "The first edit was so bad that they threw it out and started over.",
+ "zgodnosc": 1.0
 }

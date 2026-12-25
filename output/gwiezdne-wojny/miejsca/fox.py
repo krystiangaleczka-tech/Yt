@@ -252,21 +252,27 @@ def s_prawa_zabawki(st, w, t, T):
     UX = A.tor(t, (0.0, 706), (1.25, 776), (ch, 776), (zm - 0.2, 716), (zm + 0.5, 730))
     H_ = 394
 
-    def przod(szk):
-        a = (640 + 250 * q0 - 0, BLAT_Y0 + 40 - 18 * math.sin(math.pi * q0))
-        zz = A.gladko(A.okno(t, zm - 0.5, zm - 0.16))
-        ud = A.okno(t, zm - 0.16, zm + 0.05)
-        c = (668, BLAT_Y0 + 8)
-        d = (592 - 0 * ud, BLAT_Y0 + 34)
-        x, y = a[0] + (c[0] - a[0]) * zz, a[1] + (c[1] - a[1]) * zz
-        x, y = x + (d[0] - x) * ud, y + (d[1] - y) * ud
-        wr = A.gladko(A.okno(t, zm + 0.2, zm + 0.6))
-        x, y = x + (700 - x) * wr, y + (BLAT_Y0 + 40 - y) * wr
-        b = szk["bark_przod"]
-        D, L = math.hypot(x - b[0], y - b[1]), sum(szk["L"]) - 2
-        return b[0] + (x - b[0]) * min(1, L / D), b[1] + (y - b[1]) * min(1, L / D)
     q0 = A.tor(t, (0.0, 0.0), (0.55, 0.42), (0.66, 0.42), (1.25, 1.0))
-    u.lalka("urzędnik Foxa", "urzednik3", UX, H_, y=y_siedzi("urzednik3", H_, 606), flip=1.0 if t < 1.5 else A.tor(t, (1.5, 1.0), (1.7, -1.0)), siedzi=True, rece=RECE, przod=przod, tyl=lambda s: (UX + 40 * (-1 if t < 1.6 else 1), BLAT_Y0 + 46),
+    obr = A.okno(t, 1.5, 1.7)                                  # odwraca się od teczki do Lucasa
+    zz = A.gladko(A.okno(t, zm - 0.5, zm - 0.16)) * (1 - A.gladko(A.okno(t, zm + 0.2, zm + 0.6)))
+    ud = A.okno(t, zm - 0.16, zm + 0.05)
+
+    def swoja(szk, reka, dx, y):
+        """Dłoń po stronie własnego barku, łokieć na zewnątrz (reżyser 25.12: „ma obie ręce do środka, a nie normalnie”)."""
+        b = szk["bark_" + reka]
+        return b[0] + dx * (1 if b[0] > szk["punkt"](150, 260)[0] else -1), y
+
+    def przod(szk):
+        x, y = swoja(szk, "przod", 82, BLAT_Y0 + 44)
+        if t < 1.5:                                            # pcha umowy do teczki
+            pc = math.sin(math.pi * min(1.0, q0 * 1.02)) ** 0.5
+            return x + 58 * pc, y - 10 * pc
+        gx, gy = 668 - 76 * ud, BLAT_Y0 + 8 + 26 * ud          # zamach nad kartką i zmiecenie jej z blatu
+        return x + (gx - x) * zz, y + (gy - y) * zz
+
+    def tyl(szk):
+        return swoja(szk, "tyl", 78, BLAT_Y0 + 50)
+    u.lalka("urzędnik Foxa", "urzednik3", UX, H_, y=y_siedzi("urzednik3", H_, 606), flip=1.0 if t < 1.5 else A.tor(t, (1.5, 1.0), (1.7, -1.0)), siedzi=True, rece=RECE, przod=blisko(przod), tyl=blisko(tyl, "tyl"), lokiec=("przod", "tyl"),
             mina=[(0, "neutral"), (ch, "zdziwienie"), (zm - 0.3, "neutral"), (zm + 0.3, "radosc")], wejscie=False, kiwa=6)
     if t < 0.62:  # Ladd wstał i wychodzi w prawo
         lx = A.tor(t, (0.0, 932), (0.62, 1340))
@@ -817,7 +823,7 @@ def s_fox_nie(st, w, t, T):
         k = (KRX - 34, 486)
         return c[0] + (k[0] - c[0]) * ku, c[1] + (k[1] - c[1]) * ku
     KRX = 774
-    R = u.lalka("prezes", "prezes", PX + 24 * od * (1 - za), H_, y=y_siedzi("prezes", H_, 602) - 14 * math.sin(math.pi * A.okno(t, ud, ud + 0.24)), flip=-1.0, siedzi=True, rece=RECE + 0.0016, lean=12 - 19 * od * (1 - za), przod=blisko(przod), tyl=blisko((PX + 40, 566), "tyl"),
+    R = u.lalka("prezes", "prezes", PX + 24 * od * (1 - za), H_, y=y_siedzi("prezes", H_, 602) - 14 * math.sin(math.pi * A.okno(t, ud, ud + 0.24)), flip=-1.0, siedzi=True, rece=RECE + 0.0016, lean=12 - 19 * od * (1 - za), przod=blisko(przod), tyl=blisko((PX + 88, 566), "tyl"), lokiec=("przod", "tyl"),
                 mina=[(0, "neutral"), (sp, "strach"), (ws, "zdziwienie"), (kr + 0.05, "zlosc")], wejscie=False, kiwa=8 * (1 - od) - 9 * od * (1 - za) + 13 * za + 4 * math.sin(t * 3))
     # krawat leży szpicem na stole, więc pieczątka przybija i jego
     nx, ny = R["punkt"](158, 196)

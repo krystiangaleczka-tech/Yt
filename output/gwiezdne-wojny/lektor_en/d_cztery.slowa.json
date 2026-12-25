@@ -1,77 +1,77 @@
 {
- "text": "But today that same movie is Episode Four, and it almost never got made.",
+ "text": "Even the numbers moved: the first movie was Episode One, and now it's Four.",
  "slowa": [
   {
-   "w": "But",
+   "w": "Even",
    "a": 0.0,
-   "b": 0.16
+   "b": 0.26
   },
   {
-   "w": "today",
-   "a": 0.16,
-   "b": 0.46
+   "w": "the",
+   "a": 0.26,
+   "b": 0.4
   },
   {
-   "w": "that",
-   "a": 0.46,
-   "b": 0.68
+   "w": "numbers",
+   "a": 0.4,
+   "b": 0.66
   },
   {
-   "w": "same",
-   "a": 0.68,
-   "b": 0.9
+   "w": "moved,",
+   "a": 0.66,
+   "b": 1.14
+  },
+  {
+   "w": "the",
+   "a": 1.76,
+   "b": 1.92
+  },
+  {
+   "w": "first",
+   "a": 1.92,
+   "b": 2.14
   },
   {
    "w": "movie",
-   "a": 0.9,
-   "b": 1.22
+   "a": 2.14,
+   "b": 2.44
   },
   {
-   "w": "is",
-   "a": 1.22,
-   "b": 1.36
+   "w": "was",
+   "a": 2.44,
+   "b": 2.66
   },
   {
    "w": "Episode",
-   "a": 1.36,
-   "b": 1.6
+   "a": 2.66,
+   "b": 2.88
   },
   {
-   "w": "4",
-   "a": 1.6,
-   "b": 2.16
+   "w": "1,",
+   "a": 2.88,
+   "b": 3.34
   },
   {
    "w": "and",
-   "a": 2.16,
-   "b": 2.92
-  },
-  {
-   "w": "it",
-   "a": 2.92,
-   "b": 3.06
-  },
-  {
-   "w": "almost",
-   "a": 3.06,
-   "b": 3.38
-  },
-  {
-   "w": "never",
-   "a": 3.38,
-   "b": 3.8
-  },
-  {
-   "w": "got",
-   "a": 3.8,
-   "b": 4.12
-  },
-  {
-   "w": "made.",
-   "a": 4.12,
+   "a": 4.1,
    "b": 4.48
+  },
+  {
+   "w": "now",
+   "a": 4.48,
+   "b": 4.68
+  },
+  {
+   "w": "it's",
+   "a": 4.68,
+   "b": 4.88
+  },
+  {
+   "w": "4.",
+   "a": 4.88,
+   "b": 5.14
   }
  ],
- "whisper": "But today that same movie is Episode 4 and it almost never got made.",
- "zgodnosc": 0.963
+ "whisper": "Even the numbers moved, the first movie was Episode 1, and now it's 4.",
+ "zgodnosc": 0.923
 }

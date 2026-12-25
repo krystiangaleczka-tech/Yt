@@ -1,6 +1,6 @@
 # Karta filmu: jak powstała idea „Gwiezdnych wojen”
 
-Paper Theatre · lektor EN · 16:9 · szkic 8:11, cel audio 8:20–8:30 · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
+Paper Theatre · lektor EN · 16:9 · 8:56 po nowym otwarciu, dwóch prośbach o subskrypcję i finałowym pojedynku (25.12.2026) (cel 8:20–8:30) · gałąź `claude/gifted-mendel-40xcpc` · Studio: projekt „Star Wars: Where the Idea
 Came From” (tytuł roboczy; zakłada go `python3 docs/filmy/gwiezdne-wojny/studio_projekt.py`, w chmurze i na komputerze reżysera) ·
 silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 
@@ -14,7 +14,12 @@ silnik: teatr papierowy z podglądem na żywo, wzór `output/pracownia`
 - [x] 3–4. [Pierwsze 3 minuty](PLAN_3_MINUTY.md) i [plan scenografii](PLAN_MIEJSC.md) — zatwierdzone (22.12.2026): „Zatwierdzam plan pierwszych 3 minut i scenografię.
   Przechodź do rozpiski całego filmu, księgi świata z kontrolą ciągłości i rysowania prologu”, z pięcioma korektami (niżej)
 - [ ] 5. [Rozpiska całego filmu](ROZPISKA.md) i księga świata — gotowe, kontrole 0 błędów · rysunek całego filmu na polecenie reżysera („Rysuj cały film”, 22.12.2026): **narysowane wszystkie ujęcia 1–83 (cały film)**, kontrole całości 0 błędów; [odstępstwa od rozpiski](ODSTEPSTWA.md); czeka na ocenę reżysera
-- [ ] 6. Lektor i dźwięk — zdarzenia narysowanych ujęć rozpisane ([DZWIEK.md](DZWIEK.md)); dźwięki będą plikami z paczki (decyzja z 10.12.2026), jej źródło wybiera reżyser
+- [ ] 6. Lektor i dźwięk — **nagrane 25.12.2026, czeka na odsłuch reżysera**. Film ma 8:56 (cel był 8:20–8:30, próg 8:00; ponad cel wychodzą dwie prośby o subskrypcję i pojedynek, o który prosił reżyser), lektor jest 16,7 dB nad muzyką i efektami.
+  Lektor: Chatterbox, `lektor_mac.py`, spokojniejsze czytanie (cfg 0,22), obróbka 0,97. Muzyka: 27 bloków z motywem „numer” (`dzwiek_baza.py`).
+  Efekty: lista zdarzeń ([DZWIEK.md](DZWIEK.md)) i pliki z lokalnej paczki, licencje w [LICENCJE_DZWIEKU.md](LICENCJE_DZWIEKU.md).
+  Akcja 12 ujęć dopasowana do prawdziwego głosu. Do odsłuchu: „Alan Ladd Junior”, „past” w `d_notatki` i `czekanie_dzieci`.
+  **Po recenzji z 25.12.2026 („popraw to”)**: tytuł na drzwiach zamiast roboczej tabliczki, kurtyna 1, skreślone AGE 60, dwie kartki u agenta, nowa gra w szpitalu, karty THREE i FOUR;
+  14 kwestii nagranych od nowa (dziesięć bez „But” na początku, dwie bez „Uh”/„Um”, nazwisko Iger). Co i dlaczego: [dziennik poprawek](../../podrecznik/13_DZIENNIK_POPRAWEK.md)
 - [ ] 7. Kontrole
 - [ ] 8. Tury markerów, render (reżyser), zestaw publikacji
 - [ ] 9. Prognoza w ciemno
@@ -129,7 +134,7 @@ Co badanie zmieniło w tym, co „każdy wie” (pełna lista ze źródłami: [F
 - Granica tonu, bez żartów i bez akcentów muzycznych: `szpital`, `brackett_smierc`, `lucas_sam`, w D także `d_zdrada`, w A `a_przysiega`.
 - Palety: pomarańcz i turkus kina 1977, zielona lampa i mahoń archiwum, musztarda gabinetu Foxa, ochra Tunezji, złoto Kalifornii. Bez hanafudowego
   cynobru i warsztatowego bursztynu z Nintendo.
-- **W kadrze nie ma postaci, statków, logo ani kroju tytułowego z filmu** (wytyczna reżysera z 22.12.2026). W D bohatera i złoczyńcę grają linijki
+- **W kadrze nie ma wiernych postaci, statków, logo ani kroju tytułowego z filmu** (wytyczna reżysera z 22.12.2026). Wyjątek z 25.12.2026 („ZROB TO OTWARCIE”): pierwsze 14 sekund to teatr cieni z własnymi sylwetkami (peleryna ze szpiczastym kapturem, chłopiec) i świetlnymi mieczami, bez hełmu i muzyki z filmu. W D bohatera i złoczyńcę grają linijki
   spisu ról, modeli nie widać wcale, ekran kina świeci na twarze, litery na kartkach są zatarte. Nazwy mówi tylko lektor.
 
 ## 2. Fakty
@@ -197,7 +202,7 @@ składa i sprawdza je `python3 docs/filmy/gwiezdne-wojny/plan/buduj.py`.
 
 Miejsca, palety, warianty i kolejność rysowania: **[PLAN_MIEJSC.md](PLAN_MIEJSC.md)**, paski kolorów: [PALETY.png](PALETY.png). Dane: `plan/miejsca.py`.
 
-- 30 miejsc w 30 plikach, 7 plenerów (18 % czasu), co najmniej 8 miejsc na każde 2 minuty. Powtarzalne lokacje są wariantami w jednym pliku.
+- 32 miejsca w 32 plikach, 7 plenerów (18 % czasu), co najmniej 8 miejsc na każde 2 minuty. Powtarzalne lokacje są wariantami w jednym pliku.
 - Każda sceneria, do której film wraca trzy razy albo częściej, ma co najmniej trzy podejścia.
 - Ujęcia, w których szkic mówi o samej dłoni, mają zapisanego właściciela dłoni w kadrze (Wytyczne 1.41).
 

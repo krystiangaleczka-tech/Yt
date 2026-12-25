@@ -346,7 +346,7 @@ def _sprezynuje(t, t0, dl=0.6, f=26, tlum=6.0):
 
 
 def cz_d_pytanie():
-    four, plan_, kon = sl("d_pytanie", "Four"), sl("d_pytanie", "plan"), koniec_kw("d_pytanie")
+    four, plan_, kon = max(0.40, sl("d_pytanie", "Star")), max(0.92, sl("d_pytanie", "ever")), koniec_kw("d_pytanie")  # od 25.12.2026: „So did Star Wars ever have a plan?”
     # lewy2 — lewy róg odskakuje drugi raz; v — dłonie na obu końcach; oba — oba rogi naraz
     return dict(four=four, plan=plan_, docisk=plan_ + 0.80, lewy2=kon + 0.02, v=kon + 0.42, oba=kon + 0.70)
 
@@ -402,7 +402,7 @@ def s_d_pytanie(st, w, t, T):
         # flip = -1: ręka przednia sięga w lewo, tylna w prawo
         kk = A.okno(t, t_l2 + 0.1, t_v)
         przod = A.siega((lt[0] + 22, lt[1] + 4), t, t_l2 + 0.08, t_v, None, None, 60)
-        tyl = A.siega((pt[0] - 26, pt[1] + 10), t, t_l2 + 0.02, t_v, None, None, 60, reka="tyl") if kk > 0 else 60
+        tyl = A.siega((pt[0] - 34, pt[1] + 10), t, t_l2 + 0.02, t_v, None, None, 60, reka="tyl") if kk > 0 else 60
     mina = [(0.0, "neutral"), (0.55, "zdziwienie"), (four - 0.2, "neutral"), (four + 0.62, "radosc"), (plan_ + 0.06, "strach"), (plan_ + 0.98, "neutral"), (t_l2 + 0.08, "strach"),
             (t_v + 0.06, "neutral"), (t_oba + 0.06, "strach"), (t_oba + 0.55, "zmeczenie")]
     u.lalka("Lucas", "lucas75", x, H_, y=656, flip=flip, hop=hop, lean=lean, przod=przod, tyl=tyl, lokiec=("przod", "tyl") if four + 1.14 < t < plan_ + 0.1 else ("dol", "dol"), mina=mina, wejscie=False,
@@ -666,10 +666,11 @@ def _numer_e(txt="TWO"):
 
 
 @KL.klocek
-def _cyfra_e(txt="III", w=120, h=120, seed=283):
-    """Cyfra z grubego kartonu: stoi na półce."""
+def _cyfra_e(txt="THREE", w=212, h=112, seed=283):
+    """Karta z numerem słownie, tą samą czcionką co okładki; stoi na półce. Bez tekstu — czysty tył."""
     im = KL.sklej(w, h, [(KL.R(4, 8, w - 4, h - 3), (240, 228, 200), dict(edge=3, shade=0.12))], seed)
-    KL.napis(ImageDraw.Draw(im), (w / 2, h / 2 + 3), txt, h * 0.62, (150, 34, 40), waga=900)
+    if txt:
+        pisz(ImageDraw.Draw(im), (w / 2, h / 2 + 5), txt, 54, (150, 34, 40))
     return im
 
 
@@ -688,27 +689,29 @@ def scena_e(st, t):
 
 def cz_d_skok():
     ap, tw, fi = sl("d_skok", "april"), sl("d_skok", "two", 2), sl("d_skok", "five")
-    return dict(daty=(0.34, ap + 0.02), two=tw, five=fi + 0.02, spada=fi + 0.16)
+    return dict(daty=(0.34, ap + 0.02), two=tw, odwraca=(tw + 0.14, tw + 0.44), five=fi + 0.02, spada=fi + 0.98)
 
 
 def s_d_skok(st, w, t, T):
-    """Datownik stempluje obie strony tą samą datą; na lewej zapala się TWO, na prawą Lucas wbija pięścią FIVE, a z półki lecą III i IV."""
+    """Datownik stempluje obie strony tą samą datą; na lewej zapala się TWO, na półce odwracają się THREE i FOUR, a Lucas wbija pięścią FIVE i obie spadają."""
     cz = cz_d_skok()
     da, tw, fi, sp = cz["daty"], cz["two"], cz["five"], cz["spada"]
     P5 = P_LALKI - 0.02
     kadr(st, t, T, "PO", na=(A.tor(t, (0, 452), (0.8, 470), (da[1] - 0.05, 620), (tw, 604), (T, 606)), 394), ruch_="stoi", pf=P5, seed=46, drift=0.4, mnoznik=A.tor(t, (0, 1.42), (0.8, 1.40), (da[1] - 0.05, 1.24), (tw, 1.27), (T, 1.25)), wejscie=(0, -40, 0.3), wstrzas=[(da[0], 6), (da[1], 6), (fi, 11)])
-    najazd(st, t, sp - 0.02, (586, 348), P5, m=1.38, dl=0.26, t1=sp + 0.62, dl1=0.4)
+    najazd(st, t, fi + 0.14, (586, 330), P5, m=1.34, dl=0.30, t1=sp + 0.95, dl1=0.4)
     scena_e(st, t)
     u = uk(st, t)
     ud = math.exp(-6 * (t - fi)) * math.sin((t - fi) * 34) if t > fi else 0.0
+    chw = math.sin((t - fi) * 15) * (0.35 + 0.65 * A.okno(t, fi + 0.2, sp)) if t > fi else 0.0  # cyfry chwieją się na brzegu półki, zanim spadną
     # półka z cyframi między stronami; od uderzenia pęka zawias
     PX, PY = 581, 214
     klad(st, "półka", _polka_e(), PX, PY, P_KURT + 0.05, w=310, rodzaj="mebel", rzad="podloga", anchor=(0.5, 0.0), rot=3.5 * ud, blur=0, cien=(8, 10, 10, 0.4))
-    for i, (txt, dx, t0, xk, rk) in enumerate((("III", -62, sp, -150, -62), ("IV", 62, sp + 0.14, 146, 48))):
+    for i, (txt, dx, t0, xk, rk) in enumerate((("THREE", -77, sp, -150, -62), ("FOUR", 77, sp + 0.34, 146, 48))):
         y, tu = spada(t, t0, PY + 4, 664, g=2700.0, odbicie=0.10)
         q = A.okno(t, t0, tu)
-        klad(st, f"cyfra {txt}", _cyfra_e(txt), PX + dx * (1 - q * 0.35), y - (3 * abs(ud) if q == 0 else 0), P_KURT + 0.052 if q == 0 else P_LALKI - 0.004 + 0.001 * i, w=88, rot=rk * q * (0.9 + 0.1 * math.cos(9 * max(0, t - tu)) * math.exp(-5 * max(0, t - tu))), rodzaj="rzecz", blur=0, cien=(5, 7, 7, 0.45), **(dict(rzad="podloga") if q == 0 else {}))
-        kurz(st, t, tu, PX + dx * 0.65, 672, P_LALKI, sila=0.7, ile=6, seed=20 + i)
+        ob = A.okno(t, cz["odwraca"][i] - 0.10, cz["odwraca"][i] + 0.10)  # liczy po kolei: TWO, potem THREE, potem FOUR; wcześniej widać czysty tył
+        klad(st, f"cyfra {txt}", _cyfra_e(txt if ob > 0.5 else ""), PX + dx * (1 - q * 0.62), y - (3 * abs(ud) if q == 0 else 0), P_KURT + 0.052 if q == 0 else P_LALKI - 0.004 + 0.001 * i, w=148, sx=max(0.08, abs(math.cos(math.pi * ob))), rot=rk * q * (0.9 + 0.1 * math.cos(9 * max(0, t - tu)) * math.exp(-5 * max(0, t - tu))) + (0 if q else (4.5, -4.5)[i] * chw), rodzaj="rzecz", blur=0, cien=(5, 7, 7, 0.45), **(dict(rzad="podloga") if q == 0 else {}))
+        kurz(st, t, tu, PX + dx * 0.38, 672, P_LALKI, sila=0.7, ile=6, seed=20 + i)
     for i, (x, d0) in enumerate(((E1, da[0]), (E2, da[1]))):
         odb = 1.6 * math.exp(-9 * (t - d0)) * math.sin((t - d0) * 40) if t > d0 else 0
         klad(st, f"strona {i + 1}", _strona_e(seed=281 + i), x, EY_, P5, w=EW, rodzaj="mebel", rzad="przy_scianie", rot=(-1.2, 1.4)[i] + odb + (0.9 * ud if i else 0.3 * ud), blur=0, cien=(12, 12, 14, 0.45))

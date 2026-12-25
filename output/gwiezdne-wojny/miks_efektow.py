@@ -36,6 +36,7 @@ AKUSTYKA = {
     "ilm93": (20, .10, 3000), "sklep_foto": (14, .08, 3600), "zlomowisko": (0, 0, 0), "pustynia76": (0, 0, 0), "hala_uk": (88, .28, 2800), "szpital": (44, .16, 3400),
     "montaz": (20, .10, 3400), "kabina": (12, .14, 4200), "pokaz15": (40, .10, 2200), "bank": (98, .34, 3000), "kalendarz": (34, .16, 3600), "umowa12": (46, .20, 5200),
     "narada": (36, .16, 3200), "pokoj": (18, .10, 3800), "ilm": (92, .28, 3000), "kino": (34, .12, 2800), "dom_brackett": (18, .09, 3800), "ranczo": (0, 0, 0),
+    "cienie": (34, .16, 3600), "widownia": (62, .20, 3200), "wulkan": (46, .16, 3000),
 }
 
 
@@ -130,7 +131,7 @@ def akt(nr):
         k, a = render.KOL[i], render.SCENES[i][0]
         m, r = dane.WARIANT[k][0], random.Random(zlib.crc32(k.encode()))
         for j, (q, kat, opis) in enumerate(E.zdarzenia(k)):
-            if kat in Z.T:
+            if kat in Z.T or kat.startswith("miecz"):         # miecze mają własną ścieżkę: miecze.py
                 continue
             if kat == "cisza":                                # tło schodzi do zera na pół sekundy
                 p, d = int((a + q - a0) * SR), int(.5 * SR)
@@ -152,6 +153,8 @@ def main():
         from dzwiek_baza import zapisz_m4a
         P, czesci, spis = Z.Paczka(), [], []
         for kat in E.KATEGORIE:
+            if kat.startswith("miecz"):                        # własna ścieżka: miecze.py
+                continue
             x = (P.tlo(kat, 2.5, 1) * 3 if kat in Z.T else P.zdarzenie(kat, 1))
             if x is None:
                 continue
@@ -172,6 +175,15 @@ def main():
     buf *= 10 ** (WZMOCNIENIE_DB / 20)
     buf *= sciszanie(okna_glosu(render.SCENES), n, SR, POD_LEKTOREM_DB, przerwa=1.0, przed=.15, wejscie=.2, wyjscie=.5)[:, None]
     buf = np.tanh(buf / .9) * .9
+    import miecze
+    from zloz import EFEKTY
+    m = miecze.sciezka()                                      # poziom jak w próbce, którą reżyser zatwierdził 25.12.2026, dlatego po ściszaniu i liczony od gotowego miksu
+    k = min(len(m), n)
+    buf[:k] += m[:k] * miecze.GLOSNOSC / EFEKTY
+    a, m = miecze.final()
+    a = int(a * SR)
+    k = min(len(m), n - a)
+    buf[a:a + k] += m[:k] * miecze.GLOSNOSC / EFEKTY
     ko = int(.5 * SR)
     buf[-ko:] *= np.linspace(1, 0, ko)[:, None]
     zapisz_m4a(buf, OUT / "efekty.m4a")

@@ -49,6 +49,8 @@ KATEGORIE = {  # kategoria → jakiego pliku szukać (w nawiasie liczba wariant�
     "ruch: kroki": "kroki w butach po scenicznych deskach (4)",
     "kamera: świst": "krótki świst szybkiego najazdu, 0,3 s (3)",
     "kurz: puf": "miękkie sapnięcie kurzu (2)",
+    "miecz: buczenie": "niskie buczenie miecza, przy zamachu wyżej i głośniej (własna ścieżka: miecze.py)",
+    "miecz: zderzenie": "krótki trzask prądu z metalem (własna ścieżka: miecze.py)",
     "tło: noc w pokoju": "cichy pokój, zegar za ścianą, noc za oknem (1, w pętli)",
     "tło: pusta scena": "powietrze pustej sali, bardzo cicho (1, w pętli)",
     "tło: urząd": "hala z okienkami, daleki szmer (1, w pętli)",
@@ -231,12 +233,37 @@ def _cz(klucz):
     raise KeyError(f"ujęcie {klucz} nie ma funkcji cz_{klucz}()")
 
 
-def z_d_maszyna(c, T):
-    z = [(0.0, "tło: noc w pokoju", "tło przez całe ujęcie")]
-    z += [(u[0], "maszyna: klawisz mocno" if u[4] else "maszyna: klawisz", f"litera {u[1]}") for u in c["uderzenia"]]
-    return z + [(c["powrot"][0], "maszyna: powrót wózka", "wózek wraca, kartka idzie o wiersz w górę"),
-                (c["najazd"], "kamera: świst", "szybki najazd na EPISODE ONE"), (c["staje"] - 0.35, "porcelana: sunie", "filiżanka jedzie do krawędzi blatu"),
-                (c["staje"], "porcelana: staje", "staje z połową spodka za krawędzią"), (c["wyjazd"], "maszyna: kartka z wałka", "kartka wyskakuje z maszyny")]
+def z_d_sekret(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(max(0.0, q - 0.16), "kamera: świst", f"zamach mieczami nr {i + 1}") for i, q in enumerate(c["ciosy"])] + [
+        (c["spycha"], "tektura: zderzenie", "złoczyńca spycha bohatera"), (c["opuszcza"], "kamera: świst", "miecze opadają"), (c["dlon"], "płótno: osiada", "wyciągnięta dłoń, peleryna opada")] + [
+        (0.0, "miecz: buczenie", "dwa miecze buczą, przy zamachu wyżej")] + [(q, "miecz: zderzenie", f"zderzenie nr {i + 1}") for i, q in enumerate([*c["ciosy"], c["spycha"]])]
+
+
+def z_d_calosc(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.02, "kamera: świst", "szybki odjazd od płótna"), (0.12, "ruch: skok", "Lucas wyskakuje zza rampy")] + [(q, "tektura: klepnięcie", f"kukiełki zderzają się, raz {i + 1}") for i, q in enumerate(c["macha"])] + [
+        (c["klania"], "tektura: klepnięcie", "wszyscy troje się kłaniają"), (0.0, "miecz: buczenie", "ciszej, bo to kukiełki")] + [(q, "miecz: zderzenie", f"zderzenie kukiełek nr {i + 1}") for i, q in enumerate(c["macha"])]
+
+
+def z_d_inny(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "miecz: buczenie", "gaśnie, kiedy miecze spadają za płótno"), (0.08, "sznur", "FIRST SCRIPT 1978 zjeżdża na sznurkach"), (0.42, "tablica: kołysze się", "tabliczka dobija"), (0.5, "tektura: spada na deski", "kukiełka bohatera i miecz znikają za płótnem"),
+            (c["duch"], "metal: sprężynka", "duch FATHER wyskakuje na sprężynie"), (c["wzrusza"], "tkanina: szarpnięcie", "złoczyńca wzrusza ramionami")]
+
+
+# ---------- widownia ----------
+
+def z_sub_liczba(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.02, "krzesło", "sto głów podnosi się naraz"), (0.04, "sznur", "tablica spada na sznurkach"), (0.30, "tablica: kołysze się", "tablica dobija"), (c["obrot"], "papier: gruba karta", "tablica obraca się na 88%"),
+            (c["kartki"][0], "papier: furkot", "dwanaście czerwonych kartek w górę")]
+
+
+def z_sub_prosba(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "sznur", "serce i dymek zjeżdżają"), (c["bije"], "papier: przyklejenie", "serce podskakuje"), (c["gada"], "papier: przyklejenie", "dymek podskakuje"), (c["sub"], "sznur", "spada SUBSCRIBE"),
+            (c["sub"] + 0.28, "tablica: kołysze się", "tabliczka dobija"), (c["tak"], "pieczątka", "YES"), (c["kartki"], "papier: furkot", "cała widownia podnosi kartki")]
+
+
+def z_sub_final(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "koła: po szynie", "wjeżdżają dwa pudełka"), (0.46, "tektura: spada na deski", "pudełka stają"), (c["serce"], "sznur", "serce na sznurku"), (c["sub"], "sznur", "spada SUBSCRIBE"), (c["sub"] + 0.28, "tablica: kołysze się", "tabliczka dobija"),
+            (c["plan"][0], "papier: furkot", "głosy lecą do PLAN"), (c["plan"][0] + 0.46, "papier: spada", "pierwszy głos wpada"), (c["impro"][0], "papier: furkot", "głosy lecą do IMPROVISATION"), (c["impro"][0] + 0.46, "papier: spada", "wpadają do drugiego pudełka")]
 
 
 def z_d_jeden(c, T):
@@ -251,12 +278,7 @@ def z_d_dwa(c, T):
 
 
 def z_d_cztery(c, T):
-    z = [(0.0, "tło: urząd", "tło przez całe ujęcie"), (0.0, "papier: odklejanie", "ONE odłazi od okładki"), (c["odrywa"], "papier: odklejanie", "ONE puszcza"), (1.6, "papier: spada", "ONE opada na podłogę"),
-         (c["four"], "papier: przyklejenie", "FOUR klepnięte dłonią"), (c["odjazd"], "kamera: świst", "kamera szarpie w tył")]
-    for i, q in enumerate(c["pieczatki"]):
-        z += [(q, "pieczątka", f"REJECTED nr {i + 1}"), (q + 0.16, "roleta", f"opada roleta okienka nr {i + 1}")]
-    return z + [(c["duza"], "pieczątka: wielka", "największa pieczątka spłaszcza okładkę"), (c["duza"] + 0.02, "kurz: puf", "kurz spod pieczątki"),
-                (c["duza"] + 0.05, "papier: zwinięcie", "okładka zwisa na rękach jak naleśnik"), (c["duza"] + 0.16, "roleta", "opada ostatnia roleta")]
+    return [(0.0, "tło: urząd", "tło przez całe ujęcie"), (c["wierci"], "skrobanie", "ONE wierci się pod palcami"), (c["odrywa"], "papier: odklejanie", "ONE puszcza"), (c["odrywa"] + 1.0, "papier: spada", "ONE opada na podłogę"), (c["four"], "papier: przyklejenie", "FOUR klepnięte dłonią")]
 
 
 def z_d_pytanie(c, T):
@@ -267,14 +289,15 @@ def z_d_pytanie(c, T):
 
 def z_d_tytul(c, T):
     return [(0.0, "tło: marmurowy hol", "tło przez całe ujęcie"), (c["zatrz"], "drzwi: domknięcie", "skrzydło się domyka"), (c["zatrz"] + 0.05, "tablica: kołysze się", "tytuł kołysze się na gwoździach"),
-            (c["ud"], "pieczątka: wielka", "REJECTED uderza w drzwi obok tytułu"), (c["ud"] + 0.02, "metal: gwóźdź", "pierwszy gwóźdź wyskakuje"),
-            (c["zryw"], "metal: gwóźdź", "tytuł zrywa się z drugiego"), (c["ladu"], "tablica: upadek", "krawędź uderza o marmur, tytuł pada na płask"), (c["klap"] + 0.12, "kurz: puf", "kurz spod tablicy")]
+            (c["ud"], "pieczątka: wielka", "REJECTED uderza w tabliczkę z tytułem"), (c["ud"] + 0.02, "metal: gwóźdź", "pierwszy gwóźdź wyskakuje"),
+            (c["zryw"], "metal: gwóźdź", "tytuł zrywa się z drugiego"), (c["ladu"], "tablica: upadek", "krawędź uderza o marmur, tytuł pada na płask"), (c["klap"] + 0.12, "kurz: puf", "kurz spod tablicy"),
+            (T - 0.62, "kurtyna", "kurtyna się domyka, naklejka 1")]
 
 
 # ---------- akt 1 ----------
 
 def z_flash_chce(c, T):
-    return [(0.0, "tło: poranek w domu", "tło przez całe ujęcie"), (0.0, "telewizor: szum", "ekran śnieży")] + [(q, "ruch: skok", "chłopiec skacze na poduszce") for q in c["skoki"]] + [
+    return [(0.0, "tło: poranek w domu", "tło przez całe ujęcie"), (0.0, "kurtyna", "kurtyna się rozsuwa, akt 1"), (0.0, "telewizor: szum", "ekran śnieży")] + [(q, "ruch: skok", "chłopiec skacze na poduszce") for q in c["skoki"]] + [
         (c["start"], "rakieta: syk", "rakieta wylatuje z ekranu"), (c["nad"], "rakieta: spalone", "osmala grzywkę"), (c["nad"] + 1.6, "rakieta: syk", "wraca nad oknem"), (c["lapie"], "papier: przyklejenie", "chłopiec łapie rakietę w ramiona")]
 
 
@@ -330,7 +353,7 @@ def z_szkic_general(c, T):
 
 
 def z_szkic_syn(c, T):
-    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "ołówek", "czerwona kreska przez GENERAL"), (c["broda"], "papier: odklejanie", "broda schodzi z karty"), (c["artysta"], "maszyna: klawisz mocno", "ARTIST"), (c["beret"], "kapelusz: filc", "beret ląduje na karcie"),
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "ołówek", "czerwona kreska przez GENERAL"), (c["broda"], "papier: odklejanie", "broda schodzi z karty"), (c["wiek"], "ołówek", "rzucona kredka przekreśla AGE 60"), (c["artysta"], "maszyna: klawisz mocno", "ARTIST"), (c["beret"], "kapelusz: filc", "beret ląduje na karcie"),
             (c["olowek"], "ołówek", "wielki ołówek sięga do karty"), (c["odpycha"], "papier: gruba karta", "karta odpycha ołówek")]
 
 
@@ -390,7 +413,8 @@ def z_ilm_garstka(c, T):
 
 
 def z_szpital(c, T):
-    return [(0.0, "tło: szpital w nocy", "tło przez całe ujęcie, bez muzyki"), (0.0, "zegar: sekundnik", "skok co sekundę"), (c["banknot"] + 0.5, "banknot", "jedyny banknot na szafce")]
+    return [(0.0, "tło: szpital w nocy", "tło przez całe ujęcie, bez muzyki"), (0.0, "koła: po szynie", "łóżko wjeżdża na kółkach"), (0.0, "zegar: sekundnik", "skok co sekundę"), (c["bierze"], "metal: spinacz", "pielęgniarka bierze krążek stetoskopu"), (c["piers"], "łokcie na papier", "zimny krążek: Lucasowi ręce wyskakują w górę"),
+            (c["puszcza"] + 0.5, "płótno: osiada", "opada na poduszkę")]
 
 
 def z_montaz_kosz(c, T):
@@ -467,8 +491,8 @@ def z_lucas_ojciec(c, T):
 
 
 def z_d_skok(c, T):
-    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(q, "datownik", "APRIL 1978") for q in c["daty"]] + [(c["two"], "dzwonek: ton", "zapala się TWO"), (c["five"], "pięść w papier", "Lucas dociska FIVE"), (c["five"] + 0.02, "dzwonek: ton", "wyższy ton pod FIVE"), (c["spada"], "kamera: świst", "szarpnięcie do półki"),
-            (c["spada"] + 0.58, "tektura: spada na deski", "III na deskach"), (c["spada"] + 0.72, "tektura: spada na deski", "IV na deskach")]
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie")] + [(q, "datownik", "APRIL 1978") for q in c["daty"]] + [(c["two"], "dzwonek: ton", "zapala się TWO"), (c["odwraca"][0], "papier: gruba karta", "na półce odwraca się THREE"), (c["odwraca"][1], "papier: gruba karta", "odwraca się FOUR"), (c["five"], "pięść w papier", "Lucas dociska FIVE"), (c["five"] + 0.02, "dzwonek: ton", "wyższy ton pod FIVE"), (c["spada"], "kamera: świst", "szarpnięcie do półki"),
+            (c["spada"] + 0.58, "tektura: spada na deski", "THREE na deskach"), (c["spada"] + 0.92, "tektura: spada na deski", "FOUR na deskach")]
 
 
 def z_d_wniosek(c, T):
@@ -641,8 +665,24 @@ def z_d_plan(c, T):
         (q - 0.34, "ołówek", f"czerwona kreska przez {n}"), (q, "papier: odklejanie", f"puszcza {n}"), (min(T - 0.05, q + c["odpada_dl"]), "papier: spada", f"{n} kładzie się na deskach"))]
 
 
+def z_d_pojedynek(c, T):
+    s0, s1 = c["salto"]
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "miecz: buczenie", "dwa miecze, przy zamachu wyżej")] + [(max(0.0, q - 0.16), "kamera: świst", f"zamach nr {i + 1}") for i, q in enumerate(c["ciosy"])] + [
+        (q, "miecz: zderzenie", f"zderzenie nr {i + 1}") for i, q in enumerate([*c["ciosy"], c["puszcza"]])] + [
+        (s0, "ruch: skok", "Anakin skacze saltem"), (s0 + 0.2, "tkanina: szarpnięcie", "szata w obrocie"), (s1, "tektura: spada na deski", "ląduje na kładce"), (c["rok"], "nitka: szelest", "tabliczka 2005 zjeżdża"),
+        (c["rok"] + 0.28, "tablica: kołysze się", "tabliczka dobija"), (c["zwarcie"] + 0.1, "sznur", "sznurki kładki skrzypią pod naporem"), (c["puszcza"], "ruch: poślizg", "obaj odskakują")]
+
+
+def z_d_ojciec05(c, T):
+    return [(0.0, "tło: pusta scena", "tło przez całe ujęcie"), (0.0, "miecz: buczenie", "gaśnie, kiedy miecz wpada do lawy"), (c["wytraca"], "miecz: zderzenie", "Obi-Wan wytrąca miecz"), (c["wytraca"] + 0.12, "kamera: świst", "miecz wiruje"),
+            (c["kleka"], "tektura: spada na deski", "Anakin pada na kolana"), (c["wpada"], "rakieta: syk", "miecz tonie w lawie"), (c["cien"], "płótno: osiada", "cień rośnie na skale"), (c["kartka"], "nitka: szelest", "kartka zjeżdża na sznurkach"),
+            (c["kartka"] + 0.34, "tablica: kołysze się", "kartka dobija"), (c["luk"][0], "ołówek", "łuk od VILLAIN do FATHER"), (c["luk"][1] + 0.1, "datownik", "APRIL 1978"),
+            (c["rece"], "tkanina: szarpnięcie", "Obi-Wan podnosi ręce"), (c["tonie"], "rakieta: syk", "upuszczony miecz tonie w lawie"), (c["wychodzi"], "płótno: osiada", "cień wychodzi ze skały"),
+            (c["tnie"] - 0.14, "kamera: świst", "zamach przez cały kadr"), (c["tnie"], "miecz: zderzenie", "cięcie przez środek obrazu"), (c["dotnie"], "rakieta: spalone", "brzegi się wypalają"), (c["rozjazd"][0], "papier: rozdarcie", "połówki kadru rozjeżdżają się")]
+
+
 def z_d_koniec(c, T):
-    return [(0.0, "tło: noc w pokoju", "to samo tło co w pierwszej klatce"), (0.0, "maszyna: wkręcanie kartki", "czysta kartka wchodzi ząbek po ząbku"), (c["pochyla"], "krzesło", "Lucas się pochyla"), (c["odsuwa"][0], "porcelana: sunie", "filiżanka odjeżdża od krawędzi"), (c["odsuwa"][1], "porcelana: staje", "staje bezpiecznie")] + [
+    return [(0.0, "tło: noc w pokoju", "tło przez całe ujęcie"), (0.0, "maszyna: wkręcanie kartki", "czysta kartka wchodzi ząbek po ząbku"), (c["pochyla"], "krzesło", "Lucas się pochyla"), (c["odsuwa"][0], "porcelana: sunie", "filiżanka odjeżdża od krawędzi"), (c["odsuwa"][1], "porcelana: staje", "staje bezpiecznie")] + [
         (q[0], "maszyna: klawisz", f"litera {q[1]}, wolniej niż w prologu") for q in c["uderzenia"]] + [(c["powrot"][0], "maszyna: powrót wózka", "wózek wraca z dzwonkiem, miejsce po numerze puste"), (c["prostuje"], "krzesło", "Lucas się prostuje"), (c["gasnie"], "włącznik", "lampa gaśnie")]
 
 

@@ -1,29 +1,32 @@
 # Kontrola układu sceny (uklad.py) — „Star Wars Was Never Planned”
 
-Ujęć: 83, błędów razem: 2.
+Ujęć: 90, błędów razem: 0.
 
-# d00_01 d_maszyna — 39 klatek (co 4.) — błędów: 0
-
-| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
-|---|---|---|---|
-| kartka: napis „EPISODE” cały i odsłonięty | 0 / 26 | 0 |  |
-| kartka: napis „ONE” cały i odsłonięty | 0 / 12 | 0 |  |
-| filiżanka: rekwizyt z kwestii w kadrze | 0 / 10 | 0 |  |
-
-
-# d00_02 d_jeden — 42 klatek (co 4.) — błędów: 0
+# d00_01 d_sekret — 35 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| kalendarz: rekwizyt z kwestii w kadrze | 0 / 4 | 0 |  |
-| kalendarz: napis „1975” cały i odsłonięty | 0 / 4 | 0 |  |
 
 
-# d00_03 d_dwa — 22 klatek (co 4.) — błędów: 0
+# d00_02 d_calosc — 21 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| tabliczka EPISODE TWO: tekst w strefie | 0 / 8 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 21 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 21 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 20 | 1 — głowa poza kadrem (1) |  |
+| podpis „GEORGE LUCAS”: tekst w strefie | 0 / 9 | 0 |  |
+
+
+# d00_03 d_inny — 27 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Lucas: dłoń (tylna) sięga celu | 0 / 27 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 27 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 27 | 0 |  |
+| FIRST SCRIPT 1978: napis „FIRST SCRIPT · 1978” cały i odsłonięty | 0 / 23 | 0 |  |
+| FATHER: napis „FATHER” cały i odsłonięty | 0 / 10 | 0 |  |
 
 
 # d00_04 d_cztery — 36 klatek (co 4.) — błędów: 0
@@ -33,48 +36,46 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
 | Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
 | Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
-| okładka z numerem w kadrze | 0 / 8 | 0 |  |
-| naklejka na okładce: napis „FOUR” cały i odsłonięty | 0 / 12 | 3 — zasłonięty chwilowo (krócej niż 1.0 s) (3) |  |
+| okładka z numerem w kadrze | 0 / 6 | 0 |  |
+| naklejka na okładce: napis „FOUR” cały i odsłonięty | 0 / 2 | 0 |  |
 
 
-# d00_05 d_pytanie — 39 klatek (co 4.) — błędów: 1
+# d00_05 d_pytanie — 20 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| naklejka FOUR: napis „FOUR” cały i odsłonięty | 0 / 39 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 39 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 28 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 1 / 17 | 0 | 5.17 s: 1.0816371727251528 |
-| naklejka ONE: napis „ONE” cały i odsłonięty | 0 / 3 | 0 |  |
+| naklejka FOUR: napis „FOUR” cały i odsłonięty | 0 / 20 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 20 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 16 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 7 | 0 |  |
 
 
-# d00_06 d_tytul — 24 klatek (co 4.) — błędów: 0
+# d00_06 d_tytul — 26 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | tytuł: tekst w strefie | 0 / 2 | 0 |  |
-| odcisk REJECTED: tekst w strefie | 0 / 20 | 0 |  |
 
 
 # d01_01 flash_chce — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas (chłopiec): twarz odsłonięta | 0 / 36 | 0 |  |
+| Lucas (chłopiec): twarz odsłonięta | 0 / 33 | 0 |  |
 | podpis „GEORGE LUCAS”: tekst w strefie | 0 / 15 | 0 |  |
 | Lucas (chłopiec): dłoń (tylna) sięga celu | 0 / 12 | 0 |  |
 | Lucas (chłopiec): dłoń (przednia) sięga celu | 0 / 12 | 0 |  |
 
 
-# d01_02 serial_srodek — 35 klatek (co 4.) — błędów: 0
+# d01_02 serial_srodek — 33 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas (chłopiec): dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
+| Lucas (chłopiec): dłoń (tylna) sięga celu | 0 / 33 | 0 |  |
 | kalendarz: napis „SATURDAY” cały i odsłonięty | 0 / 2 | 0 |  |
-| Lucas (chłopiec): twarz odsłonięta | 0 / 31 | 0 |  |
-| miska: w dłoni | 0 / 35 | 0 |  |
-| ekran: napis „CHAPTER 8” cały i odsłonięty | 0 / 11 | 19 — pierwsza sprawdzona klatka: nie wiadomo, czy napis stoi, czy wjeżdża (1); napis w ruchu (wjeżdża albo wyjeżdża z kamerą) (1); napisu nie ma w kadrze (17) |  |
+| Lucas (chłopiec): twarz odsłonięta | 0 / 28 | 1 — głowa poza kadrem (1) |  |
+| miska: w dłoni | 0 / 33 | 0 |  |
+| ekran: napis „CHAPTER 8” cały i odsłonięty | 0 / 8 | 21 — napisu nie ma w kadrze (21) |  |
 
 
 # d01_03 flash_odmowa — 29 klatek (co 4.) — błędów: 0
@@ -166,28 +167,28 @@ Ujęć: 83, błędów razem: 2.
 | maszynopis: napis „YES” cały i odsłonięty | 0 / 6 | 0 |  |
 
 
-# d01_09 prawa_zabawki — 35 klatek (co 4.) — błędów: 0
+# d01_09 prawa_zabawki — 33 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| urzędnik Foxa: dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
-| urzędnik Foxa: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
-| urzędnik Foxa: twarz odsłonięta | 0 / 32 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
-| kartka SEQUEL RIGHTS w kadrze | 0 / 12 | 0 |  |
-| SEQUEL RIGHTS: napis „SEQUEL RIGHTS” cały i odsłonięty | 0 / 6 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 9 | 0 |  |
+| urzędnik Foxa: dłoń (tylna) sięga celu | 0 / 33 | 0 |  |
+| urzędnik Foxa: dłoń (przednia) sięga celu | 0 / 33 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 33 | 0 |  |
+| urzędnik Foxa: twarz odsłonięta | 0 / 30 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 30 | 0 |  |
+| kartka SEQUEL RIGHTS w kadrze | 0 / 11 | 0 |  |
+| SEQUEL RIGHTS: napis „SEQUEL RIGHTS” cały i odsłonięty | 0 / 5 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 8 | 0 |  |
 
 
-# d02_01 szkice_krew — 42 klatek (co 4.) — błędów: 0
+# d02_01 szkice_krew — 44 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 42 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 42 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 39 | 0 |  |
-| słowo 1: napis „THE” cały i odsłonięty | 0 / 17 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 44 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 44 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 41 | 0 |  |
+| słowo 1: napis „THE” cały i odsłonięty | 0 / 20 | 0 |  |
 
 
 # d02_02 szkic_general — 28 klatek (co 4.) — błędów: 0
@@ -201,17 +202,32 @@ Ujęć: 83, błędów razem: 2.
 | wiersz AGE: napis „AGE 60” cały i odsłonięty | 0 / 1 | 0 |  |
 
 
-# d02_03 szkic_syn — 28 klatek (co 4.) — błędów: 0
+# d02_03 szkic_syn — 30 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 28 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 28 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 28 | 0 |  |
-| wiersz ARTIST: napis „ARTIST” cały i odsłonięty | 0 / 13 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 30 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 30 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 30 | 0 |  |
+| wiersz ARTIST: napis „ARTIST” cały i odsłonięty | 0 / 15 | 0 |  |
 
 
-# d02_04 szkic_dziewczyna — 33 klatek (co 4.) — błędów: 0
+# d02_04 d_jeden — 35 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| kalendarz: rekwizyt z kwestii w kadrze | 0 / 4 | 0 |  |
+| kalendarz: napis „1975” cały i odsłonięty | 0 / 4 | 0 |  |
+
+
+# d02_05 d_dwa — 22 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| tabliczka EPISODE TWO: tekst w strefie | 0 / 9 | 0 |  |
+
+
+# d02_06 szkic_dziewczyna — 33 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -221,18 +237,33 @@ Ujęć: 83, błędów razem: 2.
 | naklejka S: napis „S” cały i odsłonięty | 0 / 12 | 0 |  |
 
 
-# d02_05 d_trzy — 33 klatek (co 4.) — błędów: 0
+# d02_07 d_trzy — 34 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | okładka ARTIST: napis „ARTIST” cały i odsłonięty | 0 / 5 | 0 |  |
 | okładka GENERAL: napis „GENERAL” cały i odsłonięty | 0 / 5 | 0 |  |
 | okładka SHE: napis „SHE” cały i odsłonięty | 0 / 3 | 2 — zasłonięty chwilowo (krócej niż 1.0 s) (2) |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 13 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 13 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 14 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 14 | 0 |  |
 
 
-# d02_06 fox_efekty — 38 klatek (co 4.) — błędów: 0
+# d02_08 sub_liczba — 42 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| tablica z liczbą: napis „88%” cały i odsłonięty | 0 / 34 | 0 |  |
+
+
+# d02_09 sub_prosba — 40 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| tabliczka SUBSCRIBE: napis „SUBSCRIBE” cały i odsłonięty | 0 / 27 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| odcisk YES: napis „YES” cały i odsłonięty | 0 / 23 | 0 |  |
+
+
+# d02_10 fox_efekty — 38 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -245,7 +276,7 @@ Ujęć: 83, błędów razem: 2.
 | karton EFFECTS: napis „EFFECTS” cały i odsłonięty | 0 / 7 | 0 |  |
 
 
-# d02_07 ilm_magazyn — 36 klatek (co 4.) — błędów: 0
+# d02_11 ilm_magazyn — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -263,7 +294,7 @@ Ujęć: 83, błędów razem: 2.
 | człowiek z basenem: dłoń (przednia) sięga celu | 0 / 21 | 0 |  |
 
 
-# d02_08 fox_stop — 25 klatek (co 4.) — błędów: 0
+# d02_12 fox_stop — 25 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -278,7 +309,7 @@ Ujęć: 83, błędów razem: 2.
 | sekretarka: twarz odsłonięta | 0 / 18 | 3 — głowa poza kadrem (3) |  |
 
 
-# d02_09 d_budzet — 35 klatek (co 4.) — błędów: 0
+# d02_13 d_budzet — 35 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -298,7 +329,7 @@ Ujęć: 83, błędów razem: 2.
 | kwota: napis „$8.5 MILLION” cały i odsłonięty | 0 / 9 | 0 |  |
 
 
-# d02_10 d_lampa — 44 klatek (co 4.) — błędów: 0
+# d02_14 d_lampa — 44 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -310,7 +341,7 @@ Ujęć: 83, błędów razem: 2.
 | sprzedawca: dłoń (przednia) sięga celu | 0 / 7 | 0 |  |
 
 
-# d02_11 d_kokpit — 42 klatek (co 4.) — błędów: 0
+# d02_15 d_kokpit — 42 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -367,22 +398,25 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: twarz odsłonięta | 0 / 22 | 1 — głowa poza kadrem (1) |  |
 
 
-# d03_04 szpital — 34 klatek (co 4.) — błędów: 0
+# d03_04 szpital — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 34 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| pielęgniarka: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| pielęgniarka: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
+| pielęgniarka: twarz odsłonięta | 0 / 36 | 0 |  |
 
 
-# d03_05 montaz_kosz — 32 klatek (co 4.) — błędów: 0
+# d03_05 montaz_kosz — 31 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 31 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 31 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 31 | 0 |  |
 
 
 # d03_06 montaz_troje — 41 klatek (co 4.) — błędów: 0
@@ -472,36 +506,36 @@ Ujęć: 83, błędów razem: 2.
 | szyld kina: napis „32” cały i odsłonięty | 0 / 10 | 0 |  |
 
 
-# d03_12 premiera_kolejka — 39 klatek (co 4.) — błędów: 0
+# d03_12 premiera_kolejka — 37 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| szyld kina: napis „STAR WARS” cały i odsłonięty | 0 / 8 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 20 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 26 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 21 | 2 — głowa poza kadrem (2) |  |
+| szyld kina: napis „STAR WARS” cały i odsłonięty | 0 / 9 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 17 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 22 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 17 | 2 — głowa poza kadrem (2) |  |
 | gość z baru: dłoń (przednia) sięga celu | 0 / 7 | 0 |  |
-| gość z baru: twarz odsłonięta | 0 / 11 | 1 — głowa poza kadrem (1) |  |
-| gość z baru: dłoń (tylna) sięga celu | 0 / 8 | 0 |  |
+| gość z baru: twarz odsłonięta | 0 / 10 | 1 — głowa poza kadrem (1) |  |
+| gość z baru: dłoń (tylna) sięga celu | 0 / 7 | 0 |  |
 
 
-# d04_01 fox_drugi — 38 klatek (co 4.) — błędów: 0
+# d04_01 fox_drugi — 40 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| zarząd 1: dłoń (tylna) sięga celu | 0 / 38 | 0 |  |
-| zarząd 1: dłoń (przednia) sięga celu | 0 / 38 | 0 |  |
-| zarząd 2: dłoń (tylna) sięga celu | 0 / 38 | 0 |  |
-| zarząd 2: dłoń (przednia) sięga celu | 0 / 38 | 0 |  |
-| prezes: dłoń (tylna) sięga celu | 0 / 38 | 0 |  |
-| prezes: dłoń (przednia) sięga celu | 0 / 38 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 38 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 38 | 0 |  |
-| zarząd 1: twarz odsłonięta | 0 / 35 | 0 |  |
-| zarząd 2: twarz odsłonięta | 0 / 35 | 0 |  |
-| prezes: twarz odsłonięta | 0 / 35 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 35 | 0 |  |
-| pusta kartka: widać ≥ 80% | 0 / 11 | 0 |  |
+| zarząd 1: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
+| zarząd 1: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
+| zarząd 2: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
+| zarząd 2: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
+| prezes: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
+| prezes: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
+| zarząd 1: twarz odsłonięta | 0 / 37 | 0 |  |
+| zarząd 2: twarz odsłonięta | 0 / 37 | 0 |  |
+| prezes: twarz odsłonięta | 0 / 37 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 37 | 0 |  |
+| pusta kartka: widać ≥ 80% | 0 / 13 | 0 |  |
 
 
 # d04_02 finansuje — 34 klatek (co 4.) — błędów: 0
@@ -560,16 +594,16 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
 
 
-# d04_08 d_skok — 50 klatek (co 4.) — błędów: 0
+# d04_08 d_skok — 54 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (przednia) sięga celu | 0 / 50 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 43 | 7 — głowa poza kadrem (7) |  |
-| data 1: napis „APRIL 1978” cały i odsłonięty | 0 / 44 | 0 |  |
-| data 2: napis „APRIL 1978” cały i odsłonięty | 0 / 36 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
-| numer TWO: napis „TWO” cały i odsłonięty | 0 / 23 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
-| naklejka FIVE: napis „FIVE” cały i odsłonięty | 0 / 13 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 54 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 47 | 7 — głowa poza kadrem (7) |  |
+| data 1: napis „APRIL 1978” cały i odsłonięty | 0 / 48 | 0 |  |
+| data 2: napis „APRIL 1978” cały i odsłonięty | 0 / 40 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| numer TWO: napis „TWO” cały i odsłonięty | 0 / 28 | 0 |  |
+| naklejka FIVE: napis „FIVE” cały i odsłonięty | 0 / 16 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 
 
 # d04_09 d_wniosek — 32 klatek (co 4.) — błędów: 0
@@ -612,13 +646,13 @@ Ujęć: 83, błędów razem: 2.
 | pasek EPISODE IV: napis „EPISODE IV” cały i odsłonięty | 0 / 17 | 0 |  |
 
 
-# d04_13 lucas_wersja — 37 klatek (co 4.) — błędów: 1
+# d04_13 lucas_wersja — 37 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | Lucas: dłoń (tylna) sięga celu | 0 / 37 | 0 |  |
 | Lucas: dłoń (przednia) sięga celu | 0 / 37 | 0 |  |
-| Lucas: twarz odsłonięta | 1 / 37 | 0 | 3.83 s: 0.7% zasłonięte |
+| Lucas: twarz odsłonięta | 0 / 37 | 0 |  |
 
 
 # d04_14 kurtz_nieprawda — 28 klatek (co 4.) — błędów: 0
@@ -646,28 +680,28 @@ Ujęć: 83, błędów razem: 2.
 |---|---|---|---|
 | Lucas: dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
 | Lucas: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 28 | 7 — głowa poza kadrem (7) |  |
+| Lucas: twarz odsłonięta | 0 / 33 | 2 — głowa poza kadrem (2) |  |
 | teczka NOTES: napis „NOTES” cały i odsłonięty | 0 / 31 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | metka 15 PAGES: napis „15 PAGES” cały i odsłonięty | 0 / 8 | 0 |  |
 
 
-# d04_17 d_notatki — 35 klatek (co 4.) — błędów: 0
+# d04_17 d_notatki — 32 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
 | okładka: napis „EPISODE ONE” cały i odsłonięty | 0 / 2 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 29 | 0 |  |
 
 
-# d05_01 czekanie — 34 klatek (co 4.) — błędów: 0
+# d05_01 czekanie — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 31 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 20 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 33 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 19 | 0 |  |
 
 
 # d05_02 czekanie_dzieci — 28 klatek (co 4.) — błędów: 0
@@ -682,28 +716,28 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: twarz odsłonięta | 0 / 28 | 0 |  |
 
 
-# d05_03 wielkie — 34 klatek (co 4.) — błędów: 0
+# d05_03 wielkie — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| modelarz 1: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
-| modelarz 1: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| modelarz 2: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
-| modelarz 2: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| modelarz 3: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
-| modelarz 3: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| modelarz 1: twarz odsłonięta | 0 / 34 | 0 |  |
-| modelarz 2: twarz odsłonięta | 0 / 34 | 0 |  |
-| modelarz 3: twarz odsłonięta | 0 / 34 | 0 |  |
+| modelarz 1: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| modelarz 1: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| modelarz 2: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| modelarz 2: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| modelarz 3: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| modelarz 3: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| modelarz 1: twarz odsłonięta | 0 / 36 | 0 |  |
+| modelarz 2: twarz odsłonięta | 0 / 36 | 0 |  |
+| modelarz 3: twarz odsłonięta | 0 / 36 | 0 |  |
 
 
-# d05_04 dinozaury — 45 klatek (co 4.) — błędów: 0
+# d05_04 dinozaury — 44 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| programistka: dłoń (tylna) sięga celu | 0 / 45 | 0 |  |
-| programistka: dłoń (przednia) sięga celu | 0 / 45 | 0 |  |
-| programistka: twarz odsłonięta | 0 / 45 | 0 |  |
+| programistka: dłoń (tylna) sięga celu | 0 / 44 | 0 |  |
+| programistka: dłoń (przednia) sięga celu | 0 / 44 | 0 |  |
+| programistka: twarz odsłonięta | 0 / 44 | 0 |  |
 | podpis „1993”: tekst w strefie | 0 / 17 | 0 |  |
 
 
@@ -775,29 +809,29 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: dłoń (tylna) sięga celu | 0 / 17 | 0 |  |
 
 
-# d06_05 d_sterowanie — 36 klatek (co 4.) — błędów: 0
+# d06_05 d_sterowanie — 35 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Iger: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
-| Iger: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
-| okładka LUCASFILM: napis „LUCASFILM” cały i odsłonięty | 0 / 33 | 0 |  |
-| Iger: twarz odsłonięta | 0 / 36 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
+| Iger: dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
+| Iger: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 35 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 35 | 0 |  |
+| okładka LUCASFILM: napis „LUCASFILM” cały i odsłonięty | 0 / 32 | 0 |  |
+| Iger: twarz odsłonięta | 0 / 35 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 35 | 0 |  |
 
 
-# d06_06 d_zmiana — 34 klatek (co 4.) — błędów: 0
+# d06_06 d_zmiana — 37 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
-| okładka VII: napis „VII” cały i odsłonięty | 0 / 10 | 0 |  |
-| okładka VIII: napis „VIII” cały i odsłonięty | 0 / 7 | 0 |  |
-| okładka IX: napis „IX” cały i odsłonięty | 0 / 6 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 29 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 37 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 37 | 0 |  |
+| okładka VII: napis „VII” cały i odsłonięty | 0 / 12 | 0 |  |
+| okładka VIII: napis „VIII” cały i odsłonięty | 0 / 9 | 0 |  |
+| okładka IX: napis „IX” cały i odsłonięty | 0 / 7 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
 
 
 # d06_07 d_corka — 40 klatek (co 4.) — błędów: 0
@@ -840,12 +874,9 @@ Ujęć: 83, błędów razem: 2.
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | olbrzym: dłoń (przednia) sięga celu | 0 / 15 | 0 |  |
-| Iger: dłoń (tylna) sięga celu | 0 / 15 | 0 |  |
-| Iger: dłoń (przednia) sięga celu | 0 / 15 | 0 |  |
 | Lucas: dłoń (tylna) sięga celu | 0 / 15 | 0 |  |
 | Lucas: dłoń (przednia) sięga celu | 0 / 15 | 0 |  |
 | olbrzym: twarz odsłonięta | 0 / 15 | 0 |  |
-| Iger: twarz odsłonięta | 0 / 15 | 0 |  |
 | Lucas: twarz odsłonięta | 0 / 15 | 0 |  |
 
 
@@ -862,35 +893,35 @@ Ujęć: 83, błędów razem: 2.
 | wtyczka w kadrze | 0 / 14 | 0 |  |
 
 
-# d06_12 d_siodemka — 43 klatek (co 4.) — błędów: 0
+# d06_12 d_siodemka — 42 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | naklejka SEVEN: napis „SEVEN” cały i odsłonięty | 0 / 8 | 0 |  |
 
 
-# d07_01 d_koperty — 41 klatek (co 4.) — błędów: 0
+# d07_01 d_koperty — 40 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 41 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 41 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 38 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 37 | 0 |  |
 | koperta VII: napis „VII” cały i odsłonięty | 0 / 20 | 0 |  |
 | koperta VIII: napis „VIII” cały i odsłonięty | 0 / 7 | 0 |  |
 | koperta IX: napis „IX” cały i odsłonięty | 0 / 4 | 0 |  |
 
 
-# d07_02 d_konspekty — 36 klatek (co 4.) — błędów: 0
+# d07_02 d_konspekty — 34 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Iger: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
-| Iger: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
-| Iger: twarz odsłonięta | 0 / 36 | 0 |  |
-| ramka z konspektami: napis „VII” cały i odsłonięty | 0 / 3 | 0 |  |
-| ramka z konspektami: napis „VIII” cały i odsłonięty | 0 / 3 | 0 |  |
-| ramka z konspektami: napis „IX” cały i odsłonięty | 0 / 3 | 0 |  |
+| Iger: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
+| Iger: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
+| Iger: twarz odsłonięta | 0 / 34 | 0 |  |
+| ramka z konspektami: napis „VII” cały i odsłonięty | 0 / 4 | 0 |  |
+| ramka z konspektami: napis „VIII” cały i odsłonięty | 0 / 4 | 0 |  |
+| ramka z konspektami: napis „IX” cały i odsłonięty | 0 / 4 | 0 |  |
 
 
 # d07_03 d_akapity — 40 klatek (co 4.) — błędów: 0
@@ -907,31 +938,31 @@ Ujęć: 83, błędów razem: 2.
 | mól z walizką: rekwizyt z kwestii w kadrze | 0 / 11 | 0 |  |
 
 
-# d07_04 d_obietnica — 32 klatek (co 4.) — błędów: 0
+# d07_04 d_obietnica — 34 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 34 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 34 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 34 | 0 |  |
 | zszyta umowa: napis „CONTRACT” cały i odsłonięty | 0 / 23 | 0 |  |
-| nitka: rekwizyt z kwestii w kadrze | 0 / 7 | 0 |  |
+| nitka: rekwizyt z kwestii w kadrze | 0 / 9 | 0 |  |
 
 
-# d07_05 d_spotkanie — 32 klatek (co 4.) — błędów: 0
+# d07_05 d_spotkanie — 36 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| osoba z ekipy: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
-| osoba z ekipy: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
-| druga osoba z ekipy: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
-| druga osoba z ekipy: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
-| Lucas: dłoń (tylna) sięga celu | 0 / 32 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 32 | 0 |  |
-| osoba z ekipy: twarz odsłonięta | 0 / 32 | 0 |  |
-| druga osoba z ekipy: twarz odsłonięta | 0 / 32 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 32 | 0 |  |
-| okładka SEVEN: napis „SEVEN” cały i odsłonięty | 0 / 26 | 0 |  |
+| osoba z ekipy: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| osoba z ekipy: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| druga osoba z ekipy: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| druga osoba z ekipy: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
+| osoba z ekipy: twarz odsłonięta | 0 / 36 | 0 |  |
+| druga osoba z ekipy: twarz odsłonięta | 0 / 36 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
+| okładka SEVEN: napis „SEVEN” cały i odsłonięty | 0 / 30 | 0 |  |
 
 
 # d07_06 d_zdrada — 48 klatek (co 4.) — błędów: 0
@@ -951,19 +982,28 @@ Ujęć: 83, błędów razem: 2.
 | Lucas: dłoń (tylna) sięga celu | 0 / 36 | 0 |  |
 | Lucas: dłoń (przednia) sięga celu | 0 / 36 | 0 |  |
 | Lucas: twarz odsłonięta | 0 / 36 | 0 |  |
-| okładka SEVEN na kolanach: napis „SEVEN” cały i odsłonięty | 0 / 9 | 0 |  |
+| okładka SEVEN na kolanach: napis „SEVEN” cały i odsłonięty | 0 / 13 | 0 |  |
 
 
-# d07_08 d_trzy2026 — 29 klatek (co 4.) — błędów: 0
+# d07_08 d_trzy2026 — 27 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 29 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 29 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 29 | 0 |  |
+| Lucas: dłoń (tylna) sięga celu | 0 / 27 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 27 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 27 | 0 |  |
 
 
-# d07_09 d_bilans — 45 klatek (co 4.) — błędów: 0
+# d07_09 sub_final — 41 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| pudełko PLAN: napis „PLAN” cały i odsłonięty | 0 / 34 | 4 — zasłonięty chwilowo (krócej niż 1.0 s) (4) |  |
+| pudełko IMPROVISATION: napis „IMPROVISATION” cały i odsłonięty | 0 / 37 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| tabliczka SUBSCRIBE: napis „SUBSCRIBE” cały i odsłonięty | 0 / 26 | 0 |  |
+
+
+# d07_10 d_bilans — 45 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
@@ -976,23 +1016,52 @@ Ujęć: 83, błędów razem: 2.
 | kartka liczby: napis „6” cały i odsłonięty | 0 / 2 | 0 |  |
 
 
-# d07_10 d_plan — 44 klatek (co 4.) — błędów: 0
+# d07_11 d_plan — 47 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
 | naklejka FOUR: napis „FOUR” cały i odsłonięty | 0 / 11 | 0 |  |
 | naklejka NINE: napis „NINE” cały i odsłonięty | 0 / 1 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
 | naklejka SIX: napis „SIX” cały i odsłonięty | 0 / 1 | 3 — zasłonięty chwilowo (krócej niż 1.0 s) (3) |  |
-| naklejka ONE: napis „ONE” cały i odsłonięty | 0 / 8 | 0 |  |
+| naklejka ONE: napis „ONE” cały i odsłonięty | 0 / 11 | 0 |  |
 
 
-# d07_11 d_koniec — 45 klatek (co 4.) — błędów: 0
+# d07_12 d_pojedynek — 43 klatek (co 4.) — błędów: 0
 
 | kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
 |---|---|---|---|
-| Lucas: dłoń (tylna) sięga celu | 0 / 40 | 0 |  |
-| Lucas: dłoń (przednia) sięga celu | 0 / 40 | 0 |  |
-| Lucas: twarz odsłonięta | 0 / 37 | 3 — głowa poza kadrem (3) |  |
-| filiżanka: rekwizyt z kwestii w kadrze | 0 / 32 | 0 |  |
-| kartka: napis „EPISODE” cały i odsłonięty | 0 / 15 | 0 |  |
+| Obi-Wan: dłoń (tylna) sięga celu | 0 / 43 | 0 |  |
+| Obi-Wan: dłoń (przednia) sięga celu | 0 / 43 | 0 |  |
+| Anakin: dłoń (tylna) sięga celu | 0 / 43 | 0 |  |
+| Anakin: dłoń (przednia) sięga celu | 0 / 43 | 0 |  |
+| Obi-Wan: twarz odsłonięta | 0 / 43 | 0 |  |
+| Anakin: twarz odsłonięta | 0 / 39 | 0 |  |
+| 2005: napis „2005” cały i odsłonięty | 0 / 13 | 1 — zasłonięty chwilowo (krócej niż 1.0 s) (1) |  |
+| podpis „OBI-WAN KENOBI”: tekst w strefie | 0 / 20 | 0 |  |
+| podpis „ANAKIN SKYWALKER”: tekst w strefie | 0 / 12 | 0 |  |
+
+
+# d07_13 d_ojciec05 — 39 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Obi-Wan: dłoń (tylna) sięga celu | 0 / 39 | 0 |  |
+| Obi-Wan: dłoń (przednia) sięga celu | 0 / 39 | 0 |  |
+| Anakin: dłoń (tylna) sięga celu | 0 / 39 | 0 |  |
+| Anakin: dłoń (przednia) sięga celu | 0 / 39 | 0 |  |
+| Obi-Wan: twarz odsłonięta | 0 / 39 | 0 |  |
+| Anakin: twarz odsłonięta | 0 / 23 | 0 |  |
+| słowo FATHER: napis „FATHER” cały i odsłonięty | 0 / 7 | 0 |  |
+| słowo VILLAIN: napis „VILLAIN” cały i odsłonięty | 0 / 7 | 0 |  |
+
+
+# d07_14 d_koniec — 49 klatek (co 4.) — błędów: 0
+
+| kontrola | klatek z błędem / sprawdzonych | pominiętych (powód) | pierwsze błędy |
+|---|---|---|---|
+| Lucas: dłoń (tylna) sięga celu | 0 / 44 | 0 |  |
+| Lucas: dłoń (przednia) sięga celu | 0 / 44 | 0 |  |
+| Lucas: twarz odsłonięta | 0 / 41 | 3 — głowa poza kadrem (3) |  |
+| filiżanka: rekwizyt z kwestii w kadrze | 0 / 36 | 0 |  |
+| kartka: napis „EPISODE” cały i odsłonięty | 0 / 19 | 0 |  |
 

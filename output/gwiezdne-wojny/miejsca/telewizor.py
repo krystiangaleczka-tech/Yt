@@ -251,6 +251,7 @@ def s_flash_chce(st, w, t, T):
     rampa(st)
     swieci(st, 660, 330, 900, P_LALKI + 0.02, alpha=0.10, barwa=(1.0, 0.9, 0.66))
     swiatlo(st, w, t, barwa=(1.03, 1.0, 0.95), dim=1.05)
+    odslona(st, t, 1)
 
 
 def cz_serial_srodek():

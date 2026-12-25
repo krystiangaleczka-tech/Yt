@@ -1,9 +1,9 @@
-"""Rozpiska całego filmu o „Gwiezdnych wojnach”: 83 ujęcia szkicu D, czytana przez silnik, Studio, dźwięk i kontrole.
+"""Rozpiska całego filmu o „Gwiezdnych wojnach”: 88 ujęć szkicu D, czytana przez silnik, Studio, dźwięk i kontrole.
 
 Nic się tu nie powtarza ręcznie. Skąd co się bierze:
   ../szkice/     zatwierdzone kwestie, kolejność, kadry, łańcuch ALE/DLATEGO, pętle
-  ../plan/       miejsca i warianty, akcja ujęć 1–32, oddechy między kwestiami
-  dalsze.py      akcja ujęć 33–83
+  ../plan/       miejsca i warianty, akcja ujęć 1–36, oddechy między kwestiami
+  dalsze.py      akcja ujęć 37–88
 Dopóki nie ma nagrań lektora (output/gwiezdne-wojny/lektor_en), czasy liczą się z tempa szkicu; potem z prawdziwych kwestii.
 """
 import importlib.util
@@ -45,7 +45,7 @@ ODDECH_OPIS = {k: v[1] for k, v in O.ODDECHY.items()}   # co gra w ciszy po kwes
 HAK = {x["k"] for a, _s, x, _o in SZKIC if a == 0}
 POWAGA = {"szpital", "brackett_smierc", "lucas_sam", "d_zdrada", "d_nowego"}   # bez gagów i akcentów muzycznych
 KRYZYS = {"fox_stop", "pustynia_deszcz", "hala_smiech", "ilm_garstka", "montaz_kosz", "finansuje"}
-AKCJA = {"d_maszyna", "d_cztery", "flash_chce", "flash_odmowa", "flash_wlasny", "forteca", "fox_efekty", "ilm_magazyn", "fox_stop", "d_budzet",
+AKCJA = {"d_sekret", "d_calosc", "d_cztery", "flash_chce", "flash_odmowa", "flash_wlasny", "forteca", "fox_efekty", "ilm_magazyn", "fox_stop", "d_budzet",
          "pustynia_deszcz", "ilm_garstka", "montaz_kosz", "fox_nie", "premiera_kolejka", "finansuje", "d_skok", "lucas_wersja", "wielkie",
          "dinozaury", "d_nie2008", "d_sterowanie", "d_sprzedaz", "d_trzy2026", "d_bilans"}
 
@@ -54,7 +54,7 @@ RETENCJA["puenta"] = RETENCJA["puenta"] | O.PUENTA
 RETENCJA["cisza"] = RETENCJA["cisza"] | O.CISZA
 
 OPIS_AKTU = {
-    0: "Najkrótsza wersja całej historii: na okładce z 1975 r. stoi ONE, dziś ten film ma numer cztery i prawie nie powstał.",
+    0: "Najkrótsza wersja całej historii: Lucas mówi, że miał wszystko od początku, a pierwszy scenariusz i numery na okładce mówią co innego.",
     1: "Lucas chce cudzego bohatera, dostaje odmowę i wymyśla własnego. Fox się zgadza, bo wierzy w człowieka, i oddaje prawa, które uważa za nic niewarte.",
     2: "Trzy scenariusze to trzy różne historie. Fox zamraża projekt, a film powstaje z odpadów: z lampy błyskowej i części samolotów.",
     3: "Deszcz, śmiech ekipy, szpital, zły montaż. Lucas i Kurtz chcą dopisać numer ze środka, Fox się boi, więc film wchodzi do kin bez numeru.",
@@ -72,12 +72,14 @@ def temat_muzyki(klucz):
         return "cisza"
     if klucz in KRYZYS:
         return "kryzys"
-    if klucz in ("d_plan", "d_koniec", "d_bilans"):
+    if klucz in ("sub_final", "d_plan", "d_pojedynek", "d_ojciec05", "d_koniec", "d_bilans"):
         return "maszyna"
+    if klucz in ("sub_liczba", "sub_prosba"):
+        return "pisanie"
     if MIEJSCA[WARIANT[klucz][0]][1] == "Kalifornia":
         return "ranczo"
     if akt == 2:
-        return "pisanie" if klucz.startswith("szkic") or klucz == "d_trzy" else "zlom"
+        return "pisanie" if klucz.startswith("szkic") or klucz in ("d_trzy", "d_jeden", "d_dwa") else "zlom"
     return {0: "maszyna", 1: "serial", 3: "serial", 4: "numery", 5: "ranczo", 6: "kontrakt", 7: "odmowa"}[akt]
 
 
@@ -94,6 +96,8 @@ def slowa_kwestii(t):
     return re.findall(r"[a-zA-Z0-9']+", t)
 
 
+PRZESUN = max(0.0, -START[KOLEJNOSC[0]])   # przed pierwszą klatką nie ma czego wyprzedzać: ujemny start uciąłby pierwsze słowo filmu
+START[KOLEJNOSC[0]] += PRZESUN              # głos rusza z obrazem, a pierwsze ujęcie jest o tyle dłuższe (_os), więc oddech po kwestii zostaje
 KLUCZ_KWESTII = {x["kw"]: k for k, x in X.items()}
 _META = {}
 
@@ -172,7 +176,8 @@ def _os():
     """[sekundy ujęcia] w kolejności filmu: oddechy planu, a po nagraniu całości długości z prawdziwych kwestii."""
     mowa = [okno_kwestii(_snd(k))[1] for k in KOLEJNOSC]
     komplet = all(_meta(k) for k in KOLEJNOSC)
-    return [round(r[3], 1) for r in O.os_planu(mowa, O.zawory(mowa) if komplet else None)]
+    sek = [round(r[3], 1) for r in O.os_planu(mowa, O.zawory(mowa) if komplet else None)]
+    return [round(sek[0] + PRZESUN, 1)] + sek[1:]
 
 
 # --- rozpiska --------------------------------------------------------------------------------------------------------
@@ -231,6 +236,7 @@ for _k in KOLEJNOSC:
 
 PRZEMIANY = {}            # klucz → [(wycinek przed, wycinek po)] — dopisywane razem z rysunkiem ujęć
 WEJSCIA_W_UJECIU = {      # klucz → postacie, które wchodzą albo wychodzą w trakcie ujęcia i jak
+    "d_inny": ("duch",),                                 # wyskakuje na sprężynie zza prawego brzegu płótna
     "forteca": ("pierwszy chłop", "drugi chłop"),        # zjeżdżają ze zbocza za wysoką trawę
     "studia_nie": ("urzędnik 1", "urzędnik 2", "urzędnik 3"),  # wstają zza parapetu okienka i siadają z powrotem
     "d_trzy": ("Lucas",),                                # wychodzi zza trzeciej okładki w szparę między okładkami

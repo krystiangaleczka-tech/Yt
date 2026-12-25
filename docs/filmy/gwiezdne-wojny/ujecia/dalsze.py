@@ -1,4 +1,4 @@
-"""Rozpiska ujęć 33–83 szkicu D: ten sam zapis co w ../plan/pierwsze3.py (ujęcia 1–32).
+"""Rozpiska ujęć 37–88 szkicu D: ten sam zapis co w ../plan/pierwsze3.py (ujęcia 1–36).
 
 Pola: war — wariant miejsca (plan/miejsca.py) · kam — kamera · zd — wydarzenia (0 = pierwsza klatka albo słowo lektora) ·
 napis — co widz ma przeczytać · dzw — dźwięk · lacz — ("ciąg" albo "skok", co przenosi widza) · kto — właściciel dłoni.
@@ -109,9 +109,9 @@ UJECIA = {
     "d_skok": dict(
         war="E", kam="Plan pełny dwóch stron, szarpnięcie do półki przy uderzeniu.",
         zd=[(0, "Datownik APRIL 1978 już spada na pierwszą stronę, potem na drugą."),
-            ("Two:2", "Na lewej stronie zapala się TWO."),
-            ("Five", "Lucas dociska pięścią naklejkę FIVE na prawej.")],
-        napis="APRIL 1978 · TWO · FIVE", dzw="Dwa stuknięcia datownika, dwuton Two–Five, uderzenie pięści.",
+            ("Two:2", "Na lewej stronie zapala się TWO, a na półce odwracają się po kolei THREE i FOUR."),
+            ("Five", "Lucas dociska pięścią naklejkę FIVE na prawej; pominięte THREE i FOUR spadają z półki.")],
+        napis="APRIL 1978 · TWO · THREE · FOUR · FIVE", dzw="Dwa stuknięcia datownika, dwuton Two–Five, uderzenie pięści.",
         lacz=("skok", "złożona kartka rozkłada się w dwie strony tytułowe"),
         kto="Lucas za stołem, od pasa w górę; pięść spada przed nim."),
     "d_wniosek": dict(
@@ -379,13 +379,21 @@ UJECIA = {
         napis="—", dzw="Wiatr, trzy klapnięcia papieru, rozwijana taśma.",
         lacz=("skok", "ciemna sala → niskie słońce; te same trzy okładki spod swetra"),
         kto="Lucas, cała lalka pod słońce."),
+    "sub_final": dict(
+        war="B", kam="Plan pełny sceny nad głowami widowni, powolny dojazd do pudełek.",
+        zd=[(0, "Na scenę już wjeżdżają dwa pudełka na głosy, PLAN i IMPROVISATION."),
+            ("subscribe", "Nad nimi spada na sznurku czerwona tabliczka SUBSCRIBE."),
+            ("plan", "Z widowni lecą kartki, raz do jednego, raz do drugiego pudełka.")],
+        napis="PLAN · IMPROVISATION · SUBSCRIBE", dzw="Dwa pudełka na deskach, klapnięcie tabliczki, szelest lecących kartek.",
+        lacz=("skok", "trzy okładki uciekły za wzgórze, na scenie teatru czekają pudełka na głosy"),
+        kto="Widownia, kartki rzucają sami widzowie."),
     "d_bilans": dict(
         war="D", kam="Plan ogólny kalendarza na całą scenę, szarpnięcie przy każdej cyfrze.",
         zd=[(0, "Kalendarz już klapie jak tablica odlotów: ONE przeskakuje na FOUR."),
             ("Two", "TWO przeskakuje na FIVE; Lucas na drabinie nie nadąża z klejem."),
             ("twelve", "12, 9, 6 i znowu 9: klej i nożyczki sklejają mu się w dłoniach.")],
         napis="1→4 · 2→5 · 12→9→6→9", dzw="Klapki w rytmie słów, coraz gęściej, staje na ostatniej dziewiątce.",
-        lacz=("skok", "okładki uciekły za wzgórze, zostały ich numery"),
+        lacz=("skok", "głosy policzone, kalendarz podlicza numery"),
         kto="Lucas na drabinie, klej w jednej ręce, nożyczki w drugiej."),
     "d_plan": dict(
         war="G", kam="Plan ogólny samej okładki, powolny odjazd do pustej sceny.",
@@ -394,12 +402,28 @@ UJECIA = {
             ("single", "Lecą następne: TWELVE, NINE, SIX.")],
         napis="FOUR · FIVE · TWELVE · NINE · SIX → ONE", dzw="Muzyka milknie po pytaniu; pstryknięcia naklejek coraz rzadsze.",
         lacz=("skok", "kalendarz staje → naklejki puszczają")),
+    "d_pojedynek": dict(
+        war="A", kam="Plan ogólny kładki, kamera jedzie z walczącymi; zbliżenie na skrzyżowane ostrza na końcu.",
+        zd=[(0, "Miecze zderzają się w pierwszej klatce, z lawy strzelają iskry."),
+            ("2005", "Na sznurkach spada tabliczka 2005, Anakin przelatuje saltem nad Obi-Wanem."),
+            ("Anakin", "Ostrza się zwierają, obaj napierają, kładka się kołysze.")],
+        napis="2005 · OBI-WAN KENOBI · ANAKIN SKYWALKER", dzw="Buczenie i zderzenia mieczy, skrzypienie sznurków, kotły.",
+        lacz=("skok", "ONE zostaje na pustej okładce → czerwona łuna i dwa miecze"),
+        kto="Obi-Wan i Anakin, całe lalki, miecze w dłoniach."),
+    "d_ojciec05": dict(
+        war="B", kam="Plan pełny na dwóch, odjazd do skalnej ściany, na której rośnie cień.",
+        zd=[(0, "Obi-Wan wytrąca miecz, ostrze wiruje i wpada do lawy."),
+            ("villain", "Cień Anakina na skale rośnie i dostaje kaptur złoczyńcy z otwarcia; na sznurku zjeżdża odręczna kartka z 1978 r.: FATHER, łuk ołówkiem, VILLAIN; Obi-Wan podnosi ręce, miecz wypada mu z dłoni."),
+            ("wrote", "Cień wychodzi ze skały i przecina mieczem środek kadru; wypalone połówki rozjeżdżają się na boki i odsłaniają maszynę do pisania.")],
+        napis="FATHER ⌒ VILLAIN · APRIL 1978", dzw="Zderzenie, syk żaru, zamach przez cały kadr, rozdarcie papieru.",
+        lacz=("ciąg", "ta sama wyspa, dalej od kładki"),
+        kto="Anakin na kolanie, Obi-Wan z rękami w górze."),
     "d_koniec": dict(
-        war="B", kam="Ten sam detal co w pierwszej klatce, powolny odjazd, aż widać, kto pisze.",
-        zd=[(0, "Czysta kartka już wkręca się w wałek tym samym ruchem co na początku filmu."),
-            ("cross", "Filiżanka stoi dalej od krawędzi; w świetle lampy pochyla się Lucas."),
+        war="B", kam="Detal kartki w wałku, powolny odjazd, aż widać, kto pisze.",
+        zd=[(0, "Czysta kartka już wkręca się w wałek."),
+            ("cross", "W świetle lampy pochyla się Lucas, obok stygnie filiżanka."),
             ("type", "Czcionki wybijają EPISODE i stają.")],
-        napis="EPISODE ▮", dzw="Te same uderzenia co w 0:00, wolniejsze; dzwonek wałka, pstryk lampy.",
-        lacz=("skok", "ONE na okładce → ta sama maszyna, na której powstało"),
+        napis="EPISODE ▮", dzw="Wolne, ciężkie uderzenia czcionek; dzwonek wałka, pstryk lampy.",
+        lacz=("skok", "kadr przecięty mieczem rozsuwa się, pod nim stoi maszyna, na której wszystko powstało"),
         kto="Lucas przy maszynie, twarz i barki w świetle lampy."),
 }

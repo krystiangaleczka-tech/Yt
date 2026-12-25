@@ -1,67 +1,72 @@
 {
- "text": "Either way, Iger writes, Lucas took that purchase as a quiet promise.",
+ "text": "Either way, Bob Iger says, Lucas took that purchase as a quiet promise.",
  "slowa": [
   {
    "w": "Either",
    "a": 0.0,
-   "b": 0.28
+   "b": 0.22
   },
   {
    "w": "way,",
-   "a": 0.28,
-   "b": 0.66
+   "a": 0.22,
+   "b": 0.6
   },
   {
-   "w": "Igor",
-   "a": 1.4,
-   "b": 1.62
+   "w": "Bob",
+   "a": 1.14,
+   "b": 1.34
   },
   {
-   "w": "writes,",
-   "a": 1.62,
-   "b": 2.14
+   "w": "Iger",
+   "a": 1.34,
+   "b": 1.72
+  },
+  {
+   "w": "says,",
+   "a": 1.72,
+   "b": 2.06
   },
   {
    "w": "Lucas",
-   "a": 2.6,
-   "b": 2.82
+   "a": 2.56,
+   "b": 2.78
   },
   {
    "w": "took",
-   "a": 2.82,
-   "b": 3.06
+   "a": 2.78,
+   "b": 3.02
   },
   {
-   "w": "that",
-   "a": 3.06,
-   "b": 3.26
+   "w": "their",
+   "a": 3.02,
+   "b": 3.2
   },
   {
    "w": "purchase",
-   "a": 3.26,
-   "b": 3.58
+   "a": 3.2,
+   "b": 3.54
   },
   {
    "w": "as",
-   "a": 3.58,
-   "b": 3.84
+   "a": 3.54,
+   "b": 3.78
   },
   {
    "w": "a",
-   "a": 3.84,
-   "b": 3.94
+   "a": 3.78,
+   "b": 3.88
   },
   {
    "w": "quiet",
-   "a": 3.94,
-   "b": 4.2
+   "a": 3.88,
+   "b": 4.16
   },
   {
    "w": "promise.",
-   "a": 4.2,
-   "b": 4.6
+   "a": 4.16,
+   "b": 4.54
   }
  ],
- "whisper": "Either way, Igor writes, Lucas took that purchase as a quiet promise.",
- "zgodnosc": 0.917
+ "whisper": "Either way, Bob Iger says, Lucas took their purchase as a quiet promise.",
+ "zgodnosc": 0.923
 }

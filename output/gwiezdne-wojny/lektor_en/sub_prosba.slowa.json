@@ -1,0 +1,72 @@
+{
+ "text": "So please like, comment and subscribe; it really helps this little theater grow.",
+ "slowa": [
+  {
+   "w": "So",
+   "a": 0.0,
+   "b": 0.14
+  },
+  {
+   "w": "please,",
+   "a": 0.14,
+   "b": 0.44
+  },
+  {
+   "w": "like,",
+   "a": 1.04,
+   "b": 1.36
+  },
+  {
+   "w": "comment",
+   "a": 1.5,
+   "b": 1.76
+  },
+  {
+   "w": "and",
+   "a": 1.76,
+   "b": 2.06
+  },
+  {
+   "w": "subscribe.",
+   "a": 2.06,
+   "b": 2.58
+  },
+  {
+   "w": "It",
+   "a": 3.42,
+   "b": 3.58
+  },
+  {
+   "w": "really",
+   "a": 3.58,
+   "b": 3.84
+  },
+  {
+   "w": "helps",
+   "a": 3.84,
+   "b": 4.1
+  },
+  {
+   "w": "this",
+   "a": 4.1,
+   "b": 4.28
+  },
+  {
+   "w": "little",
+   "a": 4.28,
+   "b": 4.56
+  },
+  {
+   "w": "theatre",
+   "a": 4.56,
+   "b": 4.9
+  },
+  {
+   "w": "grow.",
+   "a": 4.9,
+   "b": 5.36
+  }
+ ],
+ "whisper": "So please, like, comment and subscribe. It really helps this little theatre grow.",
+ "zgodnosc": 0.923
+}
