@@ -68,7 +68,7 @@ def s_str_sasiedzi(st, w, t, T):
         W.rz(st, t, "woda zraszacza", W.kropla((190, 218, 232)), 905 + k * (40 + 120 * kat) * q, 560 - 190 * q + 230 * q * q, h=9, p=P.drzewa + 0.004, anchor=(0.5, 0.5))
     # sąsiedzi wyskakują zza żywopłotu z tabliczkami
     YZ = 700
-    SAS = (("gosc_broda", 640, tn - 0.05, "SPY?", 1, (86, 92, 108)), ("gosc_pani", 830, tn + 0.22, "DENTIST?", -1, (79, 118, 128)), ("sasiadka", 1010, tk - 0.05, "SPY!", -1, (192, 57, 43)))
+    SAS = (("gosc_broda", 650, tn - 0.05, "SPY?", -1, (86, 92, 108)), ("gosc_pani", 806, tn + 0.22, "DENTIST?", 1, (79, 118, 128)), ("sasiadka", 1040, tk - 0.05, "SPY!", 1, (192, 57, 43)))
     for i, (kto, xs, c, napis, f, kol) in enumerate(SAS):
         k = A.ruch(A.okno(t, c - 0.2, c + 0.1), 0.0, 0.10)
         if k <= 0:
@@ -76,7 +76,7 @@ def s_str_sasiedzi(st, w, t, T):
         wys = 212 * k + (14 * abs(math.sin((t - c) * 7)) * math.exp(-1.2 * max(0, t - c)) if i == 2 else 0)
         szk = K.lalka(st, t, f"sąsiad {i + 1}", kto, xs, h=300, y=YZ + 208 - wys, flip=f, rzad="za_zywoplotem", przod=(lambda s: (s["bark_przod"][0] + s["flip"] * 34, s["bark_przod"][1] - 42)), tyl=20, kiwa=5 * math.sin(t * 7 + i), mina=[(0.0, "zdziwienie" if i < 2 else "radosc")], twarz_zakryta=k < 1)
         hx, hy = szk["przod"]["dlon"]
-        W.rz(st, t, f"tabliczka {napis}", tab_na_kiju(napis, kol), hx, hy + 14, h=(168, 168, 206)[i], p=szk["p"] + 0.002, anchor=(0.5, 0.97), rot=f * (6 - 3 * i) + 3 * math.sin(t * 6 + i), napisy=t > c + 0.4, oprocz=(f"sąsiad {i + 2}", f"tabliczka {'SPY!'}"))
+        W.rz(st, t, f"tabliczka {napis}", tab_na_kiju(napis, kol), hx, hy + 14, h=(168, 168, 214)[i], p=szk["p"] + 0.002, anchor=(0.5, 0.97), rot=f * (6 - 3 * i) + 3 * math.sin(t * 6 + i), napisy=t > c + 0.4, oprocz=(f"sąsiad {i + 2}", f"tabliczka {'SPY!'}"))
     for i in range(3):
         W.rz(st, t, f"żywopłot {i + 1}", zywoplot(seed=3211 + i), 40 + 720 * i, 690, w=740, p=W.P_LALKI - 0.02, rodzaj="dekoracja")
     st.put(KL.spr("chodnik osiedla", KL.sklej(2600, 60, [(KL.R(0, 4, 2600, 60), (206, 196, 190), dict(edge=2))] + [(KL.R(i * 130, 6, i * 130 + 4, 60), (170, 160, 156), dict(cien=0.0)) for i in range(20)], 3225)), 1000, 664, W.P_LALKI - 0.012, w=2600, anchor=(0.5, 0.0), shadow=None)

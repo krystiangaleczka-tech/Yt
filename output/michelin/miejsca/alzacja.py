@@ -57,7 +57,7 @@ def szyld_gospody(seed=3107):
 
 def s_pow_alzacja(st, w, t, T):
     tl, tf = sl("pow_alzacja", "lost"), sl("pow_alzacja", "fifty-one")
-    A.kadr(st, t, T, "PS", na=(640, 412), ruch_="dojazd", seed=53, wejscie=(-46, 0, 1.0), drift=0.6)
+    A.kadr(st, t, T, "PS", na=(640, 404), ruch_="dojazd", seed=53, wejscie=(-46, 0, 1.0), drift=0.6)
     W.niebo_barwy(st, (186, 194, 190), (226, 224, 214), chmury=(206, 210, 206), t=t, seed=3109)
     W.pas(st, 420, P.gory, (176, 184, 180), amp=60, faza=0.8, okresy=1.4, trawa=False, seed=3111)
     W.pas(st, 486, P.droga, (206, 210, 208), amp=26, faza=2.0, okresy=1.0, trawa=False, snieg=True, seed=3113)
@@ -70,7 +70,7 @@ def s_pow_alzacja(st, w, t, T):
     W.rz(st, t, "kładka", kladka(), 170, 716, w=360, p=P.drzewa + 0.008, rodzaj="dekoracja")
     W.opona(st, t, "opona w cieniu gospody", 1032, 610, 112, p=P.wzgorza + 0.012, rot=-9)
     # szyld i trzy gwiazdy na nitkach; trzecią zabiera nitka w górę
-    sx, sy = 640, 300
+    sx, sy = 640, 226
     ps = P.wzgorza + 0.014
     for s in (-1, 1):
         W.nitka(st, t, "łańcuszek szyldu", [(sx + s * 92, sy - 30), (sx + s * 92, sy + 6)], ps, width=2.4, color=(80, 66, 58))

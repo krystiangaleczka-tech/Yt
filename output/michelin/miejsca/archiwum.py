@@ -139,7 +139,7 @@ def linijka(txt, seed=2853):
 def s_pay_linijki(st, w, t, T):
     ts, td, tj = sl("pay_linijki", "stop"), sl("pay_linijki", "detour"), sl("pay_linijki", "journey")
     A.kadr(st, t, T, "PB", na=(650, 410), ruch_="dojazd", seed=79, wejscie=(-60, 0, 0.9), drift=0.6)
-    W.podloga(st, KL.podloga(2400, 200, "deski", (96, 70, 48), seed=2857))
+    W.podloga(st, KL.podloga(2400, 200, "deski", (96, 70, 48), seed=2857), y=580)
     yp = regal(st, t, W.P_SC, y0=-300)
     for i in range(16):
         W.rz(st, t, f"stary rocznik {i + 1}", rocznik(str(1921 + i)), 150 + 66 * i, yp, w=64, p=W.P_SC + 0.006)

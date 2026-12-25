@@ -164,7 +164,7 @@ def s_wol_tak(st, w, t, T):
     spad = tl + 0.85
     ota = A.gladko(A.okno(t, spad - 0.02, spad + 0.12))
     xu = 772
-    noz = (ost[0] + 48, ost[1] + 12)
+    noz = (ost[0] + 66, ost[1] + 13)
     dom0 = g(150, 200)
     dom1 = (dom0[0] + 96, dom0[1] - 66)
     dk = (dom0[0] + (dom1[0] - dom0[0]) * un, dom0[1] + (dom1[1] - dom0[1]) * un)
@@ -181,7 +181,7 @@ def s_wol_tak(st, w, t, T):
     if t < tl - 0.75:
         roz = 0.5 + 0.5 * math.sin(t * 15) if t < tg - 0.12 else (0.9 * (1 - A.okno(t, tg - 0.08, tg)) if t < tg + 0.1 else 0.2)
         hx, hy = szk["przod"]["dlon"]
-        W.rz(st, t, "nożyczki", RZ.nozyczki(170, round(roz * 6) / 6), hx, hy, h=112, p=pr, anchor=(0.5, 0.82), rot=-72 + 40 * odj)
+        W.rz(st, t, "nożyczki", RZ.nozyczki(170, round(roz * 6) / 6), hx, hy, h=112, p=pr, anchor=(0.5, 0.2), rot=101 - 60 * odj)
     else:
         W.rz(st, t, "nożyczki", RZ.nozyczki(170, 0.2), 770, yb + 8, h=100, p=pb, anchor=(0.5, 0.5), rot=84)
     if wyc:
@@ -190,7 +190,7 @@ def s_wol_tak(st, w, t, T):
         if t > spad:
             y = W.upadek(t, spad, dk[1], yb - 46, dl=0.32, odb=0.10, dl_odb=0.18)
             rot = -4 + 14 * W.clamp((t - spad) / 0.32)
-        W.rz(st, t, "wycięty domek", domek_wyciety(), dk[0] + (18 if t > spad else 0) * W.clamp((t - spad) / 0.32), y, h=H, p=p + 0.0016 if un < 0.02 else (pr + 0.001 if t < spad else pb + 0.001), anchor=(0.5, 200 / 380), rot=rot, crop=False)
+        W.rz(st, t, "wycięty domek", domek_wyciety(), dk[0] - (26 if t > spad else 0) * W.clamp((t - spad) / 0.32), y, h=H, p=p + 0.0016 if un < 0.02 else (pr + 0.001 if t < spad else pb + 0.001), anchor=(0.5, 200 / 380), rot=rot, crop=False)
     W.zawieszka_czas(st, t, "JANUARY 2018", t0=0.05, trwanie=2.0, x=860, y=236)
     W.rampa(st)
     st.spot = (620, 470, W.P_PRZOD, 460, 0.36)
@@ -279,7 +279,7 @@ def s_mia_glos(st, w, t, T):
     uch = (ch[0] + 107 * math.sin(math.radians(katc)), ch[1] - 107 * math.cos(math.radians(katc)))
     pusc = t > spad
     od = A.gladko(A.okno(t, spad, spad + 0.4))
-    szk = K.lalka(st, t, "Bras", "bras", 818, h=392, flip=-1, przod=(lambda s: (uch[0] + (s["bark_przod"][0] - 30 - uch[0]) * od, uch[1] + (s["bark_przod"][1] + 96 - uch[1]) * od)), tyl=16, kiwa=10 - 6 * bok + 8 * od, lean=-3 * wj, mina=[(0.0, "neutral"), (tm, "zdziwienie"), (tv, "zlosc"), (spad + 0.1, "zdziwienie")])
+    szk = K.lalka(st, t, "Bras", "bras", 802, h=392, flip=-1, przod=(lambda s: (uch[0] + (s["bark_przod"][0] - 30 - uch[0]) * od, uch[1] + (s["bark_przod"][1] + 96 - uch[1]) * od)), tyl=16, kiwa=10 - 6 * bok + 8 * od, lean=-3 * wj, mina=[(0.0, "neutral"), (tm, "zdziwienie"), (tv, "zlosc"), (spad + 0.1, "zdziwienie")])
     if not pusc:
         hx, hy = szk["przod"]["dlon"]
         W.rz(st, t, "chochla", RZ.chochla(200), hx, hy, h=134, p=szk["p"] + 0.004, anchor=(0.5, 0.2), rot=katc)

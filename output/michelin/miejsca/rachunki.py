@@ -72,7 +72,7 @@ def s_kasa_rachunek(st, w, t, T):
     kon = A.gladko(A.okno(t, -0.6, tc - 0.05))
     front = 90 + (kx - 62 - 90) * kon
     fal = lambda x: 684 - 7 * math.sin(x * 0.026 - t * 7) * (1 - A.okno(t, tb, tb + 0.6)) - 3  # noqa: E731
-    szk = K.lalka(st, t, "księgowy", "ksiegowy", kx, h=344, y=W.y_siedzi("ksiegowy", 344, 622), siedzi=True, flip=-1, przod=(lambda s: (s["bark_przod"][0] - 46 + (kx - 62 - s["bark_przod"][0] + 46) * lap, s["bark_przod"][1] + 74 + (508 - s["bark_przod"][1] - 74) * lap)), tyl=(lambda s: (s["bark_tyl"][0] - 34 - 20 * lap, s["bark_tyl"][1] + 82 - 14 * lap)), kiwa=6 + 7 * lap * (1 - ow) - 10 * ow, lean=-4 * lap * (1 - ow), mina=[(0.0, "neutral"), (0.8, "zdziwienie"), (tc + 0.4, "strach"), (tb + 0.3, "zdziwienie")])
+    szk = K.lalka(st, t, "księgowy", "ksiegowy", kx, h=344, y=W.y_siedzi("ksiegowy", 344, 622), siedzi=True, flip=-1, przod=(lambda s: (s["bark_przod"][0] - 46 + (kx - 74 - s["bark_przod"][0] + 46) * lap, s["bark_przod"][1] + 74 + (548 - s["bark_przod"][1] - 74) * lap)), tyl=(lambda s: (s["bark_tyl"][0] - 34 - 20 * lap, s["bark_tyl"][1] + 82 - 14 * lap)), kiwa=6 + 7 * lap * (1 - ow) - 10 * ow, lean=-4 * lap * (1 - ow), mina=[(0.0, "neutral"), (0.8, "zdziwienie"), (tc + 0.4, "strach"), (tb + 0.3, "zdziwienie")])
     # rachunek jak dywan: wjeżdża z korytarza przez drzwi i całą podłogę
     p = W.P_LALKI + 0.006
     n = 26
@@ -94,7 +94,7 @@ def s_kasa_rachunek(st, w, t, T):
         k_ = lap
         kr = [(g[0], g[1]), (g[0] + 30 * k_, g[1] - 60 * k_), (g[0] + (hx - g[0]) * k_, g[1] + (hy - g[1]) * k_)]
         W.nitka(st, t, "rachunek dywan", kr, p + 0.0006, width=40, color=(244, 236, 214), alpha=1.0)
-        W.rz(st, t, "nagłówek rachunku", naglowek(), kr[-1][0], kr[-1][1] + 6, w=104, p=szk["p"] + 0.0145, anchor=(0.5, 0.6), rot=-6 + 3 * math.sin(t * 5), alpha=min(1.0, lap * 3))
+        W.rz(st, t, "nagłówek rachunku", naglowek(), kr[-1][0] - 26 * ow, kr[-1][1] + 6 + 34 * ow, w=92, p=szk["p"] + 0.0145, anchor=(0.5, 0.5), rot=-6 + 3 * math.sin(t * 5), alpha=min(1.0, lap * 3))
     for i in range(5):  # owija go po szyję
         k = A.ruch(W.clamp(ow * 5 - i), 0.0, 0.1)
         if k > 0:
@@ -159,7 +159,7 @@ def s_kasa_strata(st, w, t, T):
         czub = (bx + 6 * k2, by + 58 * k2 + (fy + 34 - by - 58) * k3 + 2.5 * math.sin(t * 40) * math.exp(-5 * (t - t15)))
     P0 = W.P_LALKI + 0.004
     # biurko z przebitym blatem, za nim księgowy w fotelu z opon
-    kx = 838
+    kx = 852
     W.rz(st, t, "fotel z opon", fotel_opona(), kx, 690, h=330, p=W.P_LALKI - 0.03, rodzaj="mebel")
     sk = A.puls(t, t15, 0.05, 0.25, 0.3) + 1.2 * A.puls(t, t11, 0.05, 0.3, 0.4)
     K.lalka(st, t, "księgowy", "ksiegowy", kx, h=326, y=W.y_siedzi("ksiegowy", 326, 612), siedzi=True, flip=-1, glebia=-0.8, lift=14 * sk, lean=4 * sk, przod=(lambda s: (s["bark_przod"][0] - 40, s["bark_przod"][1] + 60 - 96 * W.clamp(sk))), tyl=(lambda s: (s["bark_tyl"][0] - 20, s["bark_tyl"][1] + 70 - 100 * W.clamp(sk))), kiwa=5 + 10 * A.okno(t, 0.3, t15) - 14 * W.clamp(sk), mina=[(0.0, "neutral"), (0.7, "zdziwienie"), (t15, "strach")])
@@ -187,8 +187,8 @@ def s_kasa_strata(st, w, t, T):
     # tabliczka z kwotą spada i zawisa na linii
     if t > t15 + 0.02:
         y = W.upadek(t, t15 + 0.02, 120, 402, dl=0.34, odb=0.07, dl_odb=0.2)
-        W.rz(st, t, "tabliczka straty", RZ.tabliczka(260, 104, "−€15M", tlo=(246, 236, 212), kolor=(192, 57, 43), ramka=(110, 84, 60)), 716, y + 5 * math.sin((t - t15) * 9) * math.exp(-2 * (t - t15)), w=178, p=P0 + 0.003, anchor=(0.5, 0.5), rot=-5 + 5 * math.sin((t - t15) * 7) * math.exp(-1.5 * (t - t15)), napisy=t > t15 + 0.8)
-        W.nitka(st, t, "nitka tabliczki", [(716, -120), (716, y - 34)], P0 + 0.002, width=2.4, color=(214, 200, 166))
+        W.rz(st, t, "tabliczka straty", RZ.tabliczka(260, 104, "−€15M", tlo=(246, 236, 212), kolor=(192, 57, 43), ramka=(110, 84, 60)), 702, y + 5 * math.sin((t - t15) * 9) * math.exp(-2 * (t - t15)), w=158, p=P0 + 0.003, anchor=(0.5, 0.5), rot=-5 + 5 * math.sin((t - t15) * 7) * math.exp(-1.5 * (t - t15)), napisy=t > t15 + 0.8)
+        W.nitka(st, t, "nitka tabliczki", [(702, -120), (702, y - 30)], P0 + 0.002, width=2.4, color=(214, 200, 166))
     W.rampa(st)
     st.spot = (640, 480, W.P_LALKI, 460, 0.36)
     W.swiatlo(st, w, t, dim=1.08, extra=(0.98, 1.03, 0.92))
