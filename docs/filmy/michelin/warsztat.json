@@ -49,6 +49,54 @@
     {
       "path": "output/michelin/kontrola_ruchu.py",
       "role": "kontrola pierwszego ruchu w ujęciu"
+    },
+    {
+      "path": "output/michelin/paczka.py",
+      "role": "paczka nagrań: pobiera z archive.org i sprawdza spis, sumy i licencje"
+    },
+    {
+      "path": "docs/filmy/michelin/paczka_dzwiekow.json",
+      "role": "spis nagrań i muzyki: strona, autor, licencja, suma kontrolna"
+    },
+    {
+      "path": "output/michelin/efekty.py",
+      "role": "efekty: zdarzenia ujęć i tła miejsc, wyzwalane z paczki"
+    },
+    {
+      "path": "output/michelin/muzyka.py",
+      "role": "muzyka: utwór na temat, zmiana na cięciu, ściszenie pod lektorem"
+    },
+    {
+      "path": "output/michelin/lektor_en.py",
+      "role": "nagranie lektora na PC (wymowa: Bras jak „brass”)"
+    },
+    {
+      "path": "output/michelin/dlugosc.py",
+      "role": "długość filmu po nagraniu i próg 8:02"
+    },
+    {
+      "path": "output/michelin/zloz.py",
+      "role": "złożenie filmu: klipy, lektor, muzyka, efekty"
+    },
+    {
+      "path": "output/michelin/paczka_pc.py",
+      "role": "ZIP na PC reżysera (pc/: nagranie lektora i render końcowy)"
+    },
+    {
+      "path": "output/michelin/studio_film.py",
+      "role": "wgranie filmu do Studio, dziennik i recenzje z kolejki"
+    },
+    {
+      "path": "output/michelin/napisy.py",
+      "role": "napisy EN i PL oraz rozdziały"
+    },
+    {
+      "path": "output/michelin/miniatura.py",
+      "role": "trzy miniatury do testu"
+    },
+    {
+      "path": "output/michelin/publikacja/PUBLIKACJA.md",
+      "role": "zestaw publikacji"
     }
   ]
 }
