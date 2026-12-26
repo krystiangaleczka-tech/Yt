@@ -565,9 +565,9 @@ def po_d_ojciec05(im, t, T, pod, jeszcze):
     dd = np.abs(x - os_x[:, None]) / s
     sila = (1 - e) ** 2
     b += (np.exp(-(dd / 5.0) ** 2) * (g * (0.4 + 0.6 * swiez))[:, None] * swiez)[..., None] * np.array([255, 236, 214], np.float32) * 1.3 * sila
-    b += (np.exp(-(dd / 46.0) ** 2) * (np.where(ciete, 1.0, 0.0) * (0.22 + 0.5 * swiez) * zar)[:, None])[..., None] * np.array([255, 74, 30], np.float32) * sila
+    b += (np.exp(-(dd / 46.0) ** 2) * (np.clip((front - y[:, 0]) / (110 * s), 0, 1) * (0.22 + 0.5 * swiez) * zar)[:, None])[..., None] * np.array([255, 74, 30], np.float32) * sila
     if wsun > 0:                                                      # rozżarzony styk: ostrze dotyka brzegu dziury; na prawą połówkę ledwie sięga
-        str_ = np.where(x <= (os_x + wypal)[:, None], 1.0, 0.25) * wsun
+        str_ = (0.25 + 0.75 * np.clip(1 - (x - (os_x + wypal)[:, None]) / (70 * s), 0, 1)) * wsun
         b += (np.exp(-blisko_ / 15 ** 2) * str_)[..., None] * np.array([255, 240, 226], np.float32) * 1.3
         b += (np.exp(-blisko_ / 58 ** 2) * str_)[..., None] * np.array([255, 70, 40], np.float32) * 0.8
     # iskry odrywające się od brzegu

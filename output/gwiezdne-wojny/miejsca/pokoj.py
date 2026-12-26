@@ -330,13 +330,13 @@ def s_szkice_krew(st, w, t, T):
     klad(st, "słowo 1", _slowo("THE"), *S1, P_BLAT + 0.0003, w=92, anchor=(0.5, 0.5), rot=-2, cien=None)
     k1 = A.okno(t, -0.5, 0.62)
     if t >= 0.0:
-        klad(st, "skreślenie 1", _skreslenie(round(k1 * 12) / 12), *S1, P_BLAT + 0.0004, w=112, anchor=(0.5, 0.5), cien=None)
+        klad(st, "skreślenie 1", _skreslenie(max(1, round(k1 * 12)) / 12), *S1, P_BLAT + 0.0004, w=112, anchor=(0.5, 0.5), cien=None)
     kp = A.okno(t, pi, pi + 0.42)
     if kp > 0:
         klad(st, "słowo 2", _slowo("A"), S2[0], S2[1], P_BLAT + 0.0003, w=92, anchor=(0.5, 0.5), rot=3, cien=None, alpha=min(1, kp * 1.6))
     k2 = A.okno(t, s2, s2 + 0.6)
     if k2 > 0:
-        klad(st, "skreślenie 2", _skreslenie(round(k2 * 12) / 12, seed=740), S2[0], S2[1], P_BLAT + 0.0004, w=82, anchor=(0.5, 0.5), cien=None)
+        klad(st, "skreślenie 2", _skreslenie(max(1, round(k2 * 12)) / 12, seed=740), S2[0], S2[1], P_BLAT + 0.0004, w=82, anchor=(0.5, 0.5), cien=None)
     # dłoń z ołówkiem: idzie po słowach
     def pisak():
         if t < 0.62:
