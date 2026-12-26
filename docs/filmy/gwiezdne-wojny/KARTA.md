@@ -184,6 +184,17 @@ każda kwestia ma fakt albo jest oznaczona jako komentarz.
     Lucas z miną, bo plan bez twarzy słabo się klika (Wytyczne 5.6). Wersja 4K powstanie po zatwierdzeniu.
   - Przy ok. 120 wyświetleniach miniatury na wariant test nie wskaże zwycięzcy; wtedy zostaje para 1.
 
+- **Miniatury do wyboru (26.12.2026):** `output/gwiezdne-wojny/publikacja/miniatura_{1..5}_1440p.jpg`, skrypt `miniatura_sceny.py`, styl „karton w warstwach” z filmu o Nintendo.
+  - 1 — STAR WARS (nad głową złoczyńcy) / WAS / NEVER PLANNED? na pierwszej klatce filmu: pojedynek cieni na tle księżyca (reżyser wskazał tę klatkę po dwóch odrzuconych wersjach z rysowanym złoczyńcą).
+  - 2 — młody i stary Lucas walczą na ołówki nad lawą: 4 BEFORE 1?!
+  - 3 — VADER / NOT THE FATHER?!: duch z tabliczką FATHER z teczki z 1978 r. (film: 0:09 i 4:17); 4 — STAR WARS / REJECTED!: Lucas płacze, wielki stempel (1:01);
+    5 — $4 BILLION / PLAN: TRASHED!: trzy konspekty w koszu (6:55–7:54; „TRASHED” to skrót: Disney je kupił i nie użył).
+  - **Trzy na innych pomysłach (26.12.2026, reżyser: „1 nową”, potem „jeszcze 2 inne”; skill antialgorithm):** osobne skrypty `miniatura_6.py`, `miniatura_7.py`, `miniatura_8.py`.
+    6 — THIS IS / LUKE?!: jedna twarz rozdarta na pół, stary generał i młoda kobieta (1:28 i 1:48; fakt o szkicach potwierdzony);
+    7 — STAR WARS / MASTER PLAN: z wielkiego pudła wylatuje tylko mól (5:19, Kurtz; puste pudło to żart sceny, Lucas miał ok. 15 stron notatek);
+    8 — STAR WARS / FROZEN!: Lucas w bryle lodu z szalikiem (2:23, Fox wstrzymał projekt w październiku 1975 r.).
+  - Okładka EPISODE ONE → FOUR odpadła (reżyser). W 2–5 nie ma cudzych postaci ani mieczy świetlnych; VADER jest tylko napisem. Werdykt reżysera: czeka.
+
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |
 |---|---|---|---|
 | **1 — tytuł filmu** | Star Wars Was Never Planned. The Numbers Prove It. | okładka scenariusza: EPISODE, ONE przekreślone czerwoną kredką, krzywo naklejone FOUR; obok młody Lucas z otwartymi ustami | pierwsza klatka i zrywanie numeru w 0:15 |
