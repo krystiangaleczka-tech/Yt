@@ -1,4 +1,4 @@
-"""Wspólne narzędzia lalek Shortsa „Milioner 1945” (papier, klej, kreskowanie, kontur) i pierwsza wersja bohatera w swetrze w pasy."""
+"""Wspólne narzędzia lalek filmu „Milioner 1945” (papier, klej, kreskowanie, kontur) i pierwsza wersja bohatera w swetrze w pasy."""
 import math, random, sys
 from functools import lru_cache
 from pathlib import Path

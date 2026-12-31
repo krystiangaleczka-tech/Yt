@@ -1,4 +1,4 @@
-"""Dekoracje, rekwizyty i klienci Shortsa „Milioner 1945” — wszystko z papieru (faktura, darty brzeg, klej), tusz i kreskowanie."""
+"""Dekoracje, rekwizyty i klienci filmu „Milioner 1945” — wszystko z papieru (faktura, darty brzeg, klej), tusz i kreskowanie."""
 import hashlib
 import math
 import os
@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 import lalka as L
 from lalka import K, P, Z, kawalek, klej, kreski, krzywa, px, sh
-from silnik import H, INK, OTWOR, Q, W, zrob
+from silnik import H, INK, Q, W, zrob
 FONT = next(f for f in ("/System/Library/Fonts/Supplemental/Baskerville.ttc", "C:/Windows/Fonts/georgiab.ttf",
                         "/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf") if os.path.exists(f))
 font = lru_cache(None)(lambda r: ImageFont.truetype(FONT, int(r), index=1 if FONT.endswith("Baskerville.ttc") else 0))
@@ -103,29 +103,18 @@ def wiezowiec(rodzaj, zloty):
 
 @arkusz
 def lada():
-    """Drewniana lada domu towarowego: blat (tylna krawędź y 0, przednia 46) i front z deskami. Kotwica (430, 0)."""
-    w, h = 860, 440
+    """Drewniana lada domu towarowego: blat (tylna krawędź y 0, przednia 46) i front z deskami. Kotwica (1050, 0)."""
+    w, h = 2100, 440
     im = nowy(w, h)
     im = klej(im, kawalek(w, h, pr_(-6, 40, w + 6, h + 6), (120, 76, 48), 501, edge=0, contrast=0.8, shade=0.1))
     d = ImageDraw.Draw(im)
     for x in range(30, w, 96):
         d.line([(px(x), px(46)), (px(x + 2), px(h))], fill=(58, 34, 24, 220), width=px(2.4))
-    hat(im, 0, 66, 60, 15, 0, 7, 22, (52, 28, 20), 0.40, 1.5)
+    hat(im, 0, 66, 140, 15, 0, 7, 22, (52, 28, 20), 0.40, 1.5)
     im = klej(im, kawalek(w, h, pr_(-6, 2, w + 6, 48), (168, 112, 70), 502, edge=4, contrast=0.7))
-    for j in range(5):
+    for j in range(12):
         kreski(im, [((40 + j * 170, 18 + (j % 2) * 10), (150 + j * 170, 20 + (j % 2) * 10))], (92, 54, 34), 0.5, 1.5)
-    return zrob(im, (430, 0), 1.0, kontur=2.6)
-
-
-@arkusz
-def baner():
-    """Papierowy baner przypięty do lady. Kotwica: lewa pinezka."""
-    im = kawalek(576, 132, pr_(8, 8, 568, 124), KREM, 503, "gladki", edge=5, contrast=1.1)
-    napis(im, "WRITES UNDER WATER!", 288, 68, 42, CZERW)
-    d = ImageDraw.Draw(im)
-    for x in (24, 552):
-        d.ellipse([px(x - 6), px(18), px(x + 6), px(30)], fill=(206, 164, 84, 255), outline=INK + (255,), width=px(1.6))
-    return zrob(im, (24, 24), 1.0, kontur=2.4)[0]
+    return zrob(im, (1050, 0), 1.0, kontur=2.6)
 
 
 # ---------- kula z wodą: środek (0, 0) = środek szkła ----------
@@ -313,27 +302,37 @@ def blysk():
     return zrob(im, (45, 45), 0.8, kontur=2.6, cien_=False)[0]
 
 
+PLASZCZE = {("kapelusz", 0): (96, 88, 62), ("kapelusz", 1): (62, 70, 84), ("dama", 0): (150, 52, 66), ("dama", 1): (196, 146, 58), ("dama", 2): (66, 118, 122), ("marynarz", 0): (40, 50, 88),
+            ("lysy", 0): (112, 74, 54)}
+
+
 # ---------- klienci od tyłu: arkusz 280 × 660, kotwica (140, 476); barki (±78, −222) ----------
 @arkusz
 def klient(kto):
+    kto, war = kto if isinstance(kto, tuple) else (kto, 0)
     w, h, cx = 280, 660, 140  # płaszcz sięga niżej niż linia kotwicy (476), żeby pod postacią nie było dziury
     im = nowy(w, h)
     skora = (232, 190, 158)
-    plaszcz = {"kapelusz": (96, 88, 62), "dama": (150, 52, 66), "marynarz": (40, 50, 88)}[kto]
+    plaszcz = PLASZCZE[kto, war]
+    loki = ((126, 62, 34), (52, 38, 36), (222, 178, 92))[war]
     if kto == "dama":  # loki pod kapelusikiem
-        im = klej(im, kawalek(w, h, krzywa([(cx - 62, 110), (cx, 70), (cx + 62, 110), (cx + 76, 170), (cx + 66, 226), (cx, 238), (cx - 66, 226), (cx - 76, 170)], 8), (126, 62, 34), 611, edge=2, contrast=1.1))
+        im = klej(im, kawalek(w, h, krzywa([(cx - 62, 110), (cx, 70), (cx + 62, 110), (cx + 76, 170), (cx + 66, 226), (cx, 238), (cx - 66, 226), (cx - 76, 170)], 8), loki, 611, edge=2, contrast=1.1))
         for j in range(6):
             x = cx - 60 + j * 24
-            ImageDraw.Draw(im).arc([px(x - 13), px(192), px(x + 13), px(230)], 20, 330, fill=(70, 30, 16, 230), width=px(3))
-        kreski(im, [((cx - 50 + j * 11, 112), (cx - 58 + j * 12.6, 188)) for j in range(10)], (70, 30, 16), 0.6, 2)
+            ImageDraw.Draw(im).arc([px(x - 13), px(192), px(x + 13), px(230)], 20, 330, fill=sh(loki, 0.5) + (230,), width=px(3))
+        kreski(im, [((cx - 50 + j * 11, 112), (cx - 58 + j * 12.6, 188)) for j in range(10)], sh(loki, 0.5), 0.6, 2)
     else:
         im = klej(im, kawalek(w, h, pr_(cx - 26, 170, cx + 26, 260), sh(skora, 0.92), 612, "gladki", edge=0))
         for zn in (-1, 1):
             im = klej(im, kawalek(w, h, krzywa([(cx + zn * 56, 124), (cx + zn * 72, 122), (cx + zn * 72, 148), (cx + zn * 56, 154)], 6), skora, 613 + zn, "gladki", edge=2))
-        wl = (62, 44, 34) if kto == "kapelusz" else (196, 146, 76)
+        wl = ((62, 44, 34), (150, 146, 142))[war] if kto == "kapelusz" else (196, 146, 76)
         im = klej(im, kawalek(w, h, krzywa([(cx - 60, 110), (cx, 70), (cx + 60, 110), (cx + 58, 164), (cx + 34, 200), (cx - 34, 200), (cx - 58, 164)], 8), skora, 615, "gladki", edge=3))
-        im = klej(im, kawalek(w, h, krzywa([(cx - 61, 104), (cx, 66), (cx + 61, 104), (cx + 58, 150), (cx + 30, 176), (cx - 30, 176), (cx - 58, 150)], 8), wl, 616, "gladki", edge=2, contrast=1.3), 0.3)
-        kreski(im, [((cx - 48 + j * 8, 108), (cx - 44 + j * 7.4, 168)) for j in range(13)], sh(wl, 0.55), 0.6, 1.8)
+        if kto == "lysy":  # wianek siwych włosów
+            im = klej(im, kawalek(w, h, krzywa([(cx - 61, 130), (cx - 30, 146), (cx, 150), (cx + 30, 146), (cx + 61, 130), (cx + 56, 168), (cx + 28, 186), (cx - 28, 186), (cx - 56, 168)], 7), (190, 184, 176), 616, "gladki", edge=2, contrast=1.3), 0.3)
+            wl = (190, 184, 176)
+        else:
+            im = klej(im, kawalek(w, h, krzywa([(cx - 61, 104), (cx, 66), (cx + 61, 104), (cx + 58, 150), (cx + 30, 176), (cx - 30, 176), (cx - 58, 150)], 8), wl, 616, "gladki", edge=2, contrast=1.3), 0.3)
+        kreski(im, [((cx - 48 + j * 8, 108 if kto != "lysy" else 152), (cx - 44 + j * 7.4, 168 if kto != "lysy" else 178)) for j in range(13)], sh(wl, 0.55), 0.6, 1.8)
     im = klej(im, kawalek(w, h, krzywa([(cx - 34, 236), (cx + 34, 236), (cx + 92, 256), (cx + 122, 300), (cx + 128, 484), (cx + 128, 664), (cx - 128, 664), (cx - 128, 484), (cx - 122, 300), (cx - 92, 256)], 8), plaszcz, 621, edge=5))
     hat(im, cx + 84, 300, 14, 1, 12, 26, -8, sh(plaszcz, 0.4), 0.6, 1.9)
     if kto == "marynarz":  # kołnierz z trzema białymi lampasami
@@ -345,15 +344,18 @@ def klient(kto):
         im = klej(im, kawalek(w, h, krzywa([(cx - 50, 66), (cx, 40), (cx + 50, 66), (cx + 52, 92), (cx - 52, 92)], 7), (240, 236, 224), 623, edge=3))
         im = klej(im, kawalek(w, h, krzywa([(cx - 68, 74), (cx, 66), (cx + 68, 74), (cx + 62, 108), (cx, 114), (cx - 62, 108)], 7), (248, 245, 236), 624, edge=4))
         hat(im, cx - 54, 78, 14, 8.4, 0, -3, 24, (130, 132, 140), 0.45, 1.6)
+    elif kto == "lysy":
+        im = klej(im, kawalek(w, h, [(cx - 46, 236), (cx + 46, 236), (cx + 36, 262), (cx - 36, 262)], (240, 236, 224), 625, "gladki", edge=3))
     elif kto == "kapelusz":
+        kap = ((124, 92, 62), (98, 102, 112))[war]
         im = klej(im, kawalek(w, h, [(cx - 44, 238), (cx + 44, 238), (cx + 34, 262), (cx - 34, 262)], sh(plaszcz, 0.8), 625, edge=3))
-        im = klej(im, kawalek(w, h, krzywa([(cx - 58, 96), (cx - 50, 40), (cx - 18, 24), (cx, 32), (cx + 18, 24), (cx + 50, 40), (cx + 58, 96)], 8), (124, 92, 62), 626, edge=4))
-        im = klej(im, kawalek(w, h, krzywa([(cx - 58, 74), (cx + 58, 74), (cx + 62, 98), (cx - 62, 98)], 6), (54, 40, 34), 627, "gladki", edge=2))
-        im = klej(im, kawalek(w, h, krzywa([(cx - 104, 100), (cx, 86), (cx + 104, 100), (cx + 92, 118), (cx, 122), (cx - 92, 118)], 8), (132, 98, 66), 628, edge=4))
+        im = klej(im, kawalek(w, h, krzywa([(cx - 58, 96), (cx - 50, 40), (cx - 18, 24), (cx, 32), (cx + 18, 24), (cx + 50, 40), (cx + 58, 96)], 8), kap, 626, edge=4))
+        im = klej(im, kawalek(w, h, krzywa([(cx - 58, 74), (cx + 58, 74), (cx + 62, 98), (cx - 62, 98)], 6), sh(kap, 0.42), 627, "gladki", edge=2))
+        im = klej(im, kawalek(w, h, krzywa([(cx - 104, 100), (cx, 86), (cx + 104, 100), (cx + 92, 118), (cx, 122), (cx - 92, 118)], 8), sh(kap, 1.07), 628, edge=4))
         hat(im, cx + 24, 44, 5, 5, 4, 14, 20, (60, 38, 24), 0.6, 1.8)
     else:
-        im = klej(im, kawalek(w, h, krzywa([(cx + 28, 74), (cx + 66, 20), (cx + 84, 8), (cx + 82, 40), (cx + 44, 86)], 7), (222, 176, 84), 629, edge=3))
-        im = klej(im, kawalek(w, h, krzywa([(cx - 62, 98), (cx - 44, 60), (cx, 48), (cx + 46, 60), (cx + 62, 98), (cx, 110)], 8), (94, 30, 48), 630, edge=4))
+        im = klej(im, kawalek(w, h, krzywa([(cx + 28, 74), (cx + 66, 20), (cx + 84, 8), (cx + 82, 40), (cx + 44, 86)], 7), ((222, 176, 84), (200, 70, 60), (236, 232, 220))[war], 629, edge=3))
+        im = klej(im, kawalek(w, h, krzywa([(cx - 62, 98), (cx - 44, 60), (cx, 48), (cx + 46, 60), (cx + 62, 98), (cx, 110)], 8), ((94, 30, 48), (44, 92, 70), (48, 74, 120))[war], 630, edge=4))
         hat(im, cx - 40, 68, 9, 9, 0, -4, 28, (44, 10, 22), 0.55, 1.8)
     return zrob(im, (cx, 476), 0.92, kontur=2.8, warianty=3)
 
@@ -361,7 +363,7 @@ def klient(kto):
 @arkusz
 def reka_klienta(kto):
     """Uniesiona ręka klienta: bark (55, 300), pięść (55, 46)."""
-    kol = {"kapelusz": (96, 88, 62), "dama": (150, 52, 66), "marynarz": (40, 50, 88)}[kto]
+    kol = PLASZCZE[kto if isinstance(kto, tuple) else (kto, 0)]
     im = nowy(110, 330)
     im = klej(im, kawalek(110, 330, krzywa([(36, 34), (55, 24), (74, 34), (76, 62), (68, 84), (42, 84), (34, 62)], 7), (232, 190, 158), 641, "gladki", edge=3))
     kreski(im, [((44 + j * 8, 30), (44 + j * 8, 46)) for j in range(4)], INK, 0.6, 1.7)
@@ -370,74 +372,27 @@ def reka_klienta(kto):
     return zrob(im, (55, 300), 0.92, kontur=2.8, warianty=3)
 
 
-# ---------- rama teatru (standard Shortsów „Litwa 1992”: lambrekin z zaczepką, rampa ze światłami) ----------
+# ---------- rampa i tytuł ----------
 @arkusz
-def rama(zaczepka=("DUMBEST WAY", "TO GET RICH IN 1945?")):
-    s = Q
-    w, h = int(round(W * s)), int(round(H * s))
-    x0, y0, x1, y1 = (int(round(v * s)) for v in OTWOR)
-    m = Image.new("L", (w, h), 255)
-    ImageDraw.Draw(m).rectangle([x0, y0, x1, y1], fill=0)
-    im = Z.paper(m, (70, 42, 30), "gnieciony", 5, contrast=0.9)
-    d = ImageDraw.Draw(im)
-    d.rectangle([x0 - 5 * s, y0 - 5 * s, x1 + 5 * s, y1 + 5 * s], outline=(210, 168, 82, 255), width=max(1, int(2.4 * s)))
-    lam = Image.new("L", (w, int(150 * s)), 0)
-    dl = ImageDraw.Draw(lam)
-    dl.rectangle([0, 0, w, int(118 * s)], fill=255)
-    for i in range(8):
-        cx = (i + 0.5) * w / 8
-        dl.ellipse([cx - w / 16 - 2 * s, int(96 * s), cx + w / 16 + 2 * s, int(146 * s)], fill=255)
-    lam_im = Z.paper(lam, (128, 26, 38), "gnieciony", 9, contrast=0.8)
-    fal = Image.new("L", (w, 1))
-    fal.putdata([int(255 * (0.78 + 0.22 * (0.5 + 0.5 * math.cos(x / (w / 16) * math.pi)))) for x in range(w)])
-    fal = fal.resize(lam_im.size)
-    lam_im = Image.merge("RGBA", [ImageChops.multiply(c, fal) for c in lam_im.split()[:3]] + [lam_im.getchannel("A")])
-    ci = Image.new("RGBA", (w, h), (10, 6, 10, 0))
-    al = Image.new("L", (w, h), 0)
-    al.paste(lam, (0, int(8 * s)))
-    ci.putalpha(al.filter(ImageFilter.GaussianBlur(8 * s)).point(lambda v: int(v * 0.5)))
-    im.alpha_composite(ci)
-    im.alpha_composite(lam_im)
-    d = ImageDraw.Draw(im)
-    for i in range(8):
-        cx = (i + 0.5) * w / 8
-        d.arc([cx - w / 16, int(96 * s), cx + w / 16, int(146 * s)], 20, 160, fill=(210, 168, 82, 255), width=max(2, int(4 * s)))
-    f = font(41 * s)
-    bw, bh = int(max(f.getlength(z) for z in zaczepka) + 56 * s), int(98 * s)
-    bx, by = (w - bw) // 2, int(12 * s)
-    d.rounded_rectangle([bx + 4 * s, by + 5 * s, bx + bw + 4 * s, by + bh + 5 * s], int(8 * s), fill=(20, 10, 6, 140))
-    d.rounded_rectangle([bx, by, bx + bw, by + bh], int(8 * s), fill=KREM + (255,), outline=(210, 168, 82, 255), width=max(2, int(3 * s)))
-    for n, z in enumerate(zaczepka):
-        d.text((w / 2, by + bh * (0.29 + 0.43 * n)), z, font=f, fill=((48, 28, 22), CZERW)[n] + (255,), anchor="mm")
-    ry = y1
-    d.rectangle([0, ry, w, ry + int(14 * s)], fill=(210, 168, 82, 255))
-    g = Image.new("L", (w, h), 0)
-    gd = ImageDraw.Draw(g)
-    for i in range(9):
-        cx = (i + 0.5) * w / 9
-        d.ellipse([cx - 9 * s, ry + 20 * s, cx + 9 * s, ry + 38 * s], fill=(255, 226, 150, 255))
-        gd.ellipse([cx - 40 * s, ry - 4 * s, cx + 40 * s, ry + 60 * s], fill=90)
-    g = g.filter(ImageFilter.GaussianBlur(14 * s))
-    g.paste(0, (0, 0, w, ry))
-    gl = Image.new("RGBA", (w, h), (255, 210, 140, 0))
-    gl.putalpha(g)
-    im.alpha_composite(gl)
-    ImageDraw.Draw(im).text((w / 2, int(1266 * s)), "Paper History", font=font(18 * s), fill=(210, 168, 82, 230), anchor="mm")
-    return im
+def rampa():
+    """Drewniana rampa na pierwszym planie (jak w długich filmach). Kotwica: środek górnej krawędzi."""
+    im = nowy(1500, 90)
+    im = klej(im, kawalek(1500, 90, pr_(-6, 22, 1506, 96), (92, 56, 36), 701, edge=0, contrast=0.9, shade=0.2))
+    im = klej(im, kawalek(1500, 90, pr_(-6, 8, 1506, 28), (176, 120, 74), 702, edge=3, contrast=0.8))
+    hat(im, 0, 36, 75, 20, 0, 9, 26, (44, 24, 18), 0.4, 1.6)
+    return zrob(im, (750, 8), 1.0, kontur=2.2)[0]
 
 
 @arkusz
-def podpis(txt):
-    """Pasek napisu lektora: standard Shortsów (krój 37, środek y 940)."""
-    s = Q
-    f = font(37 * s)
-    bw, bh = int(f.getlength(txt) + 48 * s), int(68 * s)
-    im = Image.new("RGBA", (bw + int(8 * s), bh + int(10 * s)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([5 * s, 7 * s, bw + 5 * s, bh + 7 * s], int(8 * s), fill=(20, 12, 8, 120))
-    d.rounded_rectangle([0, 0, bw, bh], int(8 * s), fill=(238, 224, 192, 248))
-    d.text((bw / 2, bh / 2 - 2 * s), txt, font=f, fill=(44, 28, 22, 255), anchor="mm")
-    return im
+def tytul(linie=("THE WEIRDEST WAY", "TO GET RICH", "IN 1945")):
+    """Szyld z tytułem na nitkach. Kotwica: środek górnej krawędzi."""
+    w, h = 376, 196
+    im = kawalek(w, h, pr_(8, 8, w - 8, h - 8), (146, 92, 48), 711, edge=4, contrast=0.8)
+    hat(im, 14, 14, 42, 8, 0, 5, 10, (70, 38, 20), 0.5, 1.5)
+    im = klej(im, kawalek(w, h, pr_(22, 20, w - 22, h - 20), KREM, 712, "gladki", edge=3, contrast=0.9))
+    for z, y, r, k in zip(linie, (50, 98, 146), (35, 42, 42), (CZERW, (48, 28, 22), (48, 28, 22))):
+        napis(im, z, w / 2, y, r, k)
+    return zrob(im, (w / 2, 8), 1.0, kontur=2.8, warianty=3)
 
 
 # ---------- bohater: arkusze lalki przygotowane do animacji (jednostki lalki × SK) ----------

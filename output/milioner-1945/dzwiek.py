@@ -16,7 +16,7 @@ rng = np.random.default_rng(5)
 def dodaj(s, t, g=1.0, x=360):
     i = int(t * SR)
     s = s[:max(0, N - i)] * g
-    p = min(1, max(0, x / 720)) * 0.6 + 0.2
+    p = min(1, max(0, (x + 420) / 1640)) * 0.7 + 0.15
     mix[i:i + len(s), 0] += s * math.cos(p * math.pi / 2)
     mix[i:i + len(s), 1] += s * math.sin(p * math.pi / 2)
 
@@ -68,8 +68,9 @@ def plusk(d=0.75, g=1.0):
 # wyskok zza lady i szyld na nitkach
 dodaj(swist(0.32, 400, 2200), 0.0, 0.50, 236)
 dodaj(sprezyna(), 0.28, 0.26, 236)
-dodaj(swist(0.36, 900, 5000), 0.05, 0.22, 568)
-dodaj(stuk(210), 0.34, 0.42, 568)
+dodaj(swist(0.36, 900, 5000), 0.05, 0.22, U.SZX)
+dodaj(stuk(210), 0.34, 0.42, U.SZX)
+dodaj(stuk(180), 0.27, 0.42, U.TX)
 for t0 in (0.52, 0.80, 7.10):
     dodaj(dzwon(2350, 0.6, 9) + dzwon(3520, 0.6, 11), t0, 0.07, 410)
 # zamach, zanurzenie, plusk
@@ -92,15 +93,15 @@ dodaj(pop(520), U.RYBA_CZYTA + 0.06, 0.34, 620)
 dodaj(pop(780), U.RYBA_CZYTA + 0.17, 0.30, 620)
 # wyjęcie ręki, krople
 dodaj(plusk(0.5, 0.6), U.WYJMUJE + 0.10, 0.30, 510)
-# klienci wyskakują, trzy „HA!” (bez głosu: tabliczki)
+# klienci wyskakują, „HA!” (bez głosu: tabliczki)
 for kto, x, op, *_ in U.KLIENCI:
     dodaj(swist(0.2, 300, 1600), U.TLUM + op, 0.28, x)
     dodaj(stuk(120), U.TLUM + op + 0.22, 0.34, x)
-for t0, f, x in ((0.04, 360, 92), (0.22, 470, 470), (0.42, 410, 628)):
+for (t0, _, x, *_r), f in zip(U.HA[:4], (360, 470, 320, 410)):
+    t0 -= U.SMIECH
     dodaj(pop(f, 0.12), U.SMIECH + t0, 0.46, x)
     for j in range(3):  # podrygiwanie
         dodaj(pop(f * 0.7, 0.05), U.SMIECH + t0 + 0.14 + j * 0.1, 0.12, x)
-dodaj(swist(0.4, 1500, 7000), U.TLUM + 0.18, 0.24)  # baner spada
 # „buys”: ręce z banknotami, słońce, miasto
 for kto, x, op, *_ in U.KLIENCI:
     dodaj(swist(0.18, 900, 5200), U.KUPUJE + op * 0.6, 0.42, x)
@@ -109,18 +110,18 @@ dodaj(ton(150, 46, 0.7, 5.5, 0.002), U.SLONCE, 0.80)
 for j, f in enumerate((523.25, 659.25, 783.99, 1046.5)):
     dodaj(dzwon(f, 1.4, 3.2), U.SLONCE + 0.03 + j * 0.055, 0.13)
 for _, x, _, kol in U.DOMY:
-    dodaj(stuk(190 + 34 * kol, 0.1), U.SLONCE + 0.06 + 0.07 * kol + 0.2, 0.26, x)
+    dodaj(stuk(190 + 34 * kol, 0.1), U.SLONCE + 0.05 + 0.05 * kol + 0.2, 0.15, x)
 # licznik: terkot bębenków, zwalnia pod koniec, kasa
 t = U.LICZY[0]
 while t < U.LICZY[1]:
     k = (t - U.LICZY[0]) / (U.LICZY[1] - U.LICZY[0])
-    dodaj(ton(1500 + 700 * k, 1200 + 600 * k, 0.025, 60, 0.001), t, 0.17, 568)
+    dodaj(ton(1500 + 700 * k, 1200 + 600 * k, 0.025, 60, 0.001), t, 0.17, U.SZX)
     t += 0.034 + 0.075 * k ** 4
-dodaj(dzwon(1568, 1.0, 4), U.LICZY[1], 0.30, 568)
-dodaj(dzwon(2093, 1.0, 4), U.LICZY[1] + 0.09, 0.30, 568)
-dodaj(stuk(130, 0.2), U.LICZY[1] - 0.03, 0.42, 568)
+dodaj(dzwon(1568, 1.0, 4), U.LICZY[1], 0.30, U.SZX)
+dodaj(dzwon(2093, 1.0, 4), U.LICZY[1] + 0.09, 0.30, U.SZX)
+dodaj(stuk(130, 0.2), U.LICZY[1] - 0.03, 0.42, U.SZX)
 for i, (kto, x, *_) in enumerate(U.KLIENCI):
-    odd = U.LICZY[0] + 0.05 + 0.13 * i
+    odd = U.LICZY[0] + 0.05 + U.KROK * i
     dodaj(swist(0.36, 1200, 6000), odd, 0.20, x)
     dodaj(pop(640), odd + 0.56, 0.26, x)
 # cylinder: gwizd w dół, siada

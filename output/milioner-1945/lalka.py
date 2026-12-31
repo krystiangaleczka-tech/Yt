@@ -1,4 +1,4 @@
-"""Bohater Shortsa „Milioner 1945”: owalne okulary, wąs i bródka, bluza z szerokim kapturem, limonkowa koszulka.
+"""Bohater filmu „Milioner 1945”: owalne okulary, wąs i bródka, bluza z szerokim kapturem, limonkowa koszulka.
 Arkusze do animacji: tulow(), kaptur(), glowa(mina, wzrok, mrug), ramie(), przedramie(dlon)."""
 import os
 os.environ["BUZIA"] = "K"

@@ -1,7 +1,7 @@
-"""Mały silnik ujęcia w pionie 720 × 1280: kładzenie wycinków z kamerą i paralaksą, żywy kontur tuszem, krzywe ruchu.
+"""Mały silnik ujęcia filmu 1280 × 720 (16:9): kładzenie wycinków z kamerą i paralaksą, żywy kontur tuszem, krzywe ruchu.
 
 Ruch „kreskówkowy” (zamach, przestrzał, spłaszczenie i rozciągnięcie, drgająca kreska) na papierowych wycinkach.
-Geometria kadru jak w standardzie Shortsów (Podręcznik 12, „Kadr Shortsa”): otwór sceny OTWOR, napisy y 940.
+Scena ma własne jednostki: przy z = 1 kamera patrzy w BAZA i widzi ok. 1640 × 923 jednostki.
 """
 import math
 import os
@@ -11,11 +11,11 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-W, H, FPS = 720, 1280, 24
-Q = float(os.environ.get("Q", "1.5"))  # 1.5 = 1080 × 1920
+W, H, FPS = 1280, 720, 24
+Q = float(os.environ.get("Q", "1.5"))  # 1.5 = 1920 × 1080
 PPU = 2.1  # pikseli wycinka na jednostkę kadru (zapas na najazd)
-S0 = (360.0, 540.0)  # punkt ekranu, w który patrzy kamera
-OTWOR = (22, 118, 698, 1214)
+BAZA = (400.0, 592.0)  # punkt sceny w środku kadru
+Z0 = 0.78  # pikseli kadru 1280 na jednostkę sceny przy z = 1
 INK = (26, 24, 38)
 
 clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))
@@ -78,7 +78,7 @@ class Spr:
 def _prog(v):
     """Mapa progu konturu: grubość kreski płynie jak przy pędzelku; trzy warianty = drgająca kreska."""
     r = np.random.default_rng(100 + v)
-    m = Image.fromarray((r.random((130, 130)) * 255).astype(np.uint8)).resize((2600, 2600), Image.BICUBIC)
+    m = Image.fromarray((r.random((130, 260)) * 255).astype(np.uint8)).resize((5200, 2600), Image.BICUBIC)
     return np.asarray(m, np.float32) / 255
 
 
@@ -137,16 +137,16 @@ def zrob(im, kotwica, skala=1.0, k=3.0, kontur=2.6, warianty=1, cien_=True, zapa
 
 # ---------- kamera i kładzenie ----------
 class Kamera:
-    def __init__(self, x=S0[0], y=S0[1], z=1.0, dx=0.0, dy=0.0, rot=0.0):
+    def __init__(self, x=BAZA[0], y=BAZA[1], z=1.0, dx=0.0, dy=0.0, rot=0.0):
         self.x, self.y, self.z, self.dx, self.dy = x, y, z, dx, dy
 
     def zp(self, par):
-        return 1 + (self.z - 1) * par
+        return Z0 * (1 + (self.z - 1) * par)
 
     def pkt(self, x, y, par=1.0):
         k = self.zp(par)
-        fx, fy = S0[0] + (self.x - S0[0]) * par, S0[1] + (self.y - S0[1]) * par
-        return Q * (S0[0] + (x - fx) * k + self.dx * par), Q * (S0[1] + (y - fy) * k + self.dy * par)
+        fx, fy = BAZA[0] + (self.x - BAZA[0]) * par, BAZA[1] + (self.y - BAZA[1]) * par
+        return Q * (W / 2 + (x - fx) * k + self.dx * par), Q * (H / 2 + (y - fy) * k + self.dy * par)
 
 
 def klad(can, s, x, y, kam, par=1.0, rot=0.0, sx=1.0, sy=1.0, alfa=1.0):

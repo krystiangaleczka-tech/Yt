@@ -1,19 +1,21 @@
-"""Ujęcie próbne Shortsa „Milioner 1945”: długopis, który pisze pod wodą (otwarcie, 8,0 s, pion 1080 × 1920).
+"""Ujęcie próbne filmu „The Weirdest Way to Get Rich in 1945”: długopis, który pisze pod wodą (otwarcie, 8,0 s, 1920 × 1080).
 
 Reżyser 31.12.2026: „weź tego gościa i zrób tego Shortsa, pokaż mi jedno ujęcie, jak to będzie wyglądać; zachować nasz styl
-papierowy, ale z animacją z tego linku”. Z filmu z linku: ruch kreskówkowy (zamach, przestrzał, spłaszczenie), drgający
+papierowy, ale z animacją z tego linku”; potem: „nie dumbest, tylko weirdest i zrób film, a nie Shorts”. Z filmu z linku: ruch kreskówkowy (zamach, przestrzał, spłaszczenie), drgający
 kontur tuszem, kreskowanie, wiszący licznik pieniędzy, promienie słońca na bogactwo. Nasze: papier, lalka, teatr, rampa.
 
-Elementy: bohater wyskakuje zza lady z długopisem · szyld PROFIT zjeżdża na nitkach · zamach i ręka w kulę z wodą, plusk ·
+Elementy: bohater wyskakuje zza lady z długopisem · szyldy z tytułem i PROFIT zjeżdżają na nitkach · zamach i ręka w kulę z wodą, plusk ·
 pisze pod wodą HI FISH · rybka czyta, „?!” · klienci (kapelusz, marynarz, dama) wychylają się i się śmieją, HA! · na „buys” ręce
 z banknotami w górę · słońce rozkłada się jak wachlarz, wyrasta złoty Nowy Jork · licznik do $541,000, DAY 1 → DAY 30 ·
-banknoty lecą do niego, długopisy do nich · cylinder spada mu na głowę · klienci zrywają baner z lady.
+banknoty lecą do niego, długopisy do nich · cylinder spada mu na głowę.
+
+Kwestie lektora (nie wypalane w obrazie, Podręcznik „Rytm”): KWESTIE niżej.
 
 Fakty (The New Yorker, 17.02.1951, o Miltonie Reynoldsie): sprzedaż od 29.10.1945 w Gimbels w Nowym Jorku po $12.50; hasło „It
 writes under water”; pomysł z kartką na dnie miski z wodą; „the object was to make people tell each other what a ridiculous thing
 it was to boast about”; po pierwszym miesiącu zysk netto po podatkach $541,000. Inscenizacja: bohater, rybka, „HI FISH”, cylinder.
 
-python3 ujecie_woda.py arkusz | klatka 2.4 | klip [numery sekund do przerysowania, np. 0 5]     (Q=0.75 szkic 540 × 960, Q=1.5 pełny 1080 × 1920)
+python3 ujecie_woda.py arkusz | klatka 2.4 | klip [numery sekund do przerysowania, np. 0 5]     (Q=0.75 szkic 960 × 540, Q=1.5 pełny 1920 × 1080)
 """
 import math
 import os
@@ -42,8 +44,8 @@ SLONCE = 5.44
 LICZY = (5.56, 6.98)
 RADOSC = 5.92
 CYL = 6.62
-KWESTIE = [(0.30, 1.62, "1945. His million-dollar idea?"), (1.72, 3.40, "A pen that writes… under water."), (3.96, 5.02, "Everybody laughs."), (5.12, 6.72, "Then everybody buys one.")]
-# ---------- geometria (kadr 720 × 1280) ----------
+KWESTIE = [(0.20, 1.70, "The weirdest way to get rich in 1945?"), (1.75, 3.40, "A pen that writes… under water."), (3.96, 5.02, "Everybody laughs."), (5.12, 6.72, "Then everybody buys one.")]
+# ---------- geometria (jednostki sceny) ----------
 HX, HY = 236, 440  # środek twarzy
 LADA_Y = 806
 KULA = (510, 694)
@@ -111,8 +113,8 @@ def pioro(t):
 
 # ---------- kamera ----------
 def kamera(t):
-    x, y, z = tor(t, [(0, (360, 540, 1.03)), (0.6, (360, 540, 1.0)), (1.42, (360, 540, 1.0)), (1.80, (386, 592, 1.17), wyh), (3.46, (394, 602, 1.20)),
-                      (3.86, (360, 540, 1.0), ease), (5.30, (360, 540, 1.02)), (5.52, (360, 548, 0.975), wyh), (6.55, (360, 540, 1.0)), (8.0, (330, 516, 1.07))])
+    x, y, z = tor(t, [(0, (330, 560, 1.16)), (0.62, (380, 584, 1.04)), (1.42, (400, 592, 1.0)), (1.80, (404, 604, 1.36), wyh), (3.46, (412, 608, 1.40)),
+                      (3.90, (400, 592, 1.0), ease), (5.30, (400, 592, 1.02)), (5.52, (400, 592, 1.0), wyh), (6.55, (396, 590, 1.01)), (8.0, (352, 566, 1.10))])
     ws = 5.0 * math.exp(-7 * (t - PLUSK)) * (t > PLUSK) + 7 * math.exp(-7 * (t - SLONCE)) * (t > SLONCE) + 6 * math.exp(-8 * (t - CYL)) * (t > CYL)
     return Kamera(x, y, z, ws * math.sin(t * 71), ws * math.cos(t * 57))
 
@@ -218,7 +220,7 @@ def rysuj_bohatera(can, t, v, kam, st):
     szy = _na_kadr(220, 283, st)
     hsx, hsy = 1 - 0.5 * sq + 0.004 * gdy, 1 + 0.9 * sq - 0.006 * gdy
     klad(w, R.bohater("glowa", mina, wz, mrug), szy[0], szy[1] + gdy * 0.4, kam, 1, lean + grot, hsx, hsy)
-    w = obrys(w, 3.0 * Q, v)
+    w = obrys(w, 2.5 * Q, v)
     can.alpha_composite(cien(w, (9 * Q, 13 * Q), 9 * Q, 0.40))
     # czubek głowy (dla cylindra)
     r = math.radians(lean + grot)
@@ -237,16 +239,17 @@ def rysuj_przedramie(can, t, v, kam, b):
     klad(w, R.bohater("przed", "piesc"), *b["lok"], kam, 1, b["kp"])
     m = Image.new("L", can.size, 255)  # kontur znika przy łokciu, żeby ręka była jednym rękawem
     X, Y = kam.pkt(*b["lok"])
-    rr = 62 * Q * kam.z
+    rr = 62 * Q * kam.zp(1)
     ImageDraw.Draw(m).ellipse([X - rr, Y - rr, X + rr, Y + rr], fill=0)
-    w = obrys(w, 3.0 * Q, v, maska=m.filter(ImageFilter.GaussianBlur(9 * Q)))
+    w = obrys(w, 2.5 * Q, v, maska=m.filter(ImageFilter.GaussianBlur(9 * Q)))
     can.alpha_composite(cien(w, (6 * Q, 9 * Q), 6 * Q, 0.34))
     r = math.radians(kat)
     return b["dlon"][0] - math.sin(r) * R.PIORO, b["dlon"][1] + math.cos(r) * R.PIORO
 
 
 # ---------- tło: wieczór i złote słońce ----------
-DOMY = [("blok", 70, 0.92, 0), ("schodki", 214, 1.0, 2), ("empire", 392, 1.02, 1), ("waski", 498, 1.06, 4), ("chrysler", 596, 0.98, 3), ("blok", 690, 0.86, 5)]
+DOMY = [("empire", -470, 0.80, 7), ("blok", -330, 1.0, 6), ("chrysler", -205, 0.86, 5), ("waski", -80, 1.02, 3), ("schodki", 60, 0.98, 2), ("blok", 214, 0.92, 0), ("empire", 400, 1.0, 1), ("waski", 512, 1.0, 2),
+        ("chrysler", 640, 0.98, 3), ("schodki", 790, 0.90, 4), ("blok", 940, 0.98, 5), ("empire", 1090, 0.84, 6), ("schodki", 1250, 0.80, 7)]
 
 
 def tlo(t, v, kam, can):
@@ -276,11 +279,11 @@ def tlo(t, v, kam, can):
     for zloty in (False, True):
         for i, (rodz, x, sk, kol) in enumerate(DOMY):
             if zloty:
-                k = back(pr(t, SLONCE + 0.06 + 0.07 * kol, 0.42), 2.2)
+                k = back(pr(t, SLONCE + 0.05 + 0.05 * kol, 0.42), 2.2)
                 if k <= 0:
                     continue
                 klad(can, R.wiezowiec(rodz, True)[0], x, 880, kam, 0.55, 0, sk * (1.12 - 0.12 * k), sk * k)
-            elif t < SLONCE + 0.06 + 0.07 * kol + 0.42:
+            elif t < SLONCE + 0.05 + 0.05 * kol + 0.42:
                 klad(can, R.wiezowiec(rodz, False)[0], x, 880, kam, 0.55, 0, sk, sk)
 
 
@@ -290,7 +293,8 @@ def _z_maska(im, m):
     return im
 
 
-# ---------- szyld z licznikiem ----------
+# ---------- szyldy: tytuł i licznik ----------
+TX, SZX = -152, 962
 def licznik(t):
     k = pr(t, *(LICZY[0], LICZY[1] - LICZY[0]))
     return 541000 * (k ** 2.2 * (1 - k) + k * (1 - (1 - k) ** 2.6))
@@ -298,14 +302,21 @@ def licznik(t):
 
 def szyld(can, t, v):
     kam = Kamera()
-    zj = back(pr(t, 0.02, 0.50), 1.4)
-    x, y = 568, lerp(-60, 170, zj)
-    kat = drga(t, 0.36, 7, 1.5, 1.6) + 1.0 * math.sin(t * 1.9) + drga(t, LICZY[1], 5, 3.2, 3) + (1.4 * math.sin(t * 47) if LICZY[0] < t < LICZY[1] else 0)
-    s = 1 + 0.10 * math.exp(-6 * (t - LICZY[1])) * (t > LICZY[1])
-    r = math.radians(kat)
     d = ImageDraw.Draw(can)
-    for dx in (-84, 84):  # nitki
-        d.line([(Q * (568 + dx), 0), (Q * (x + dx * math.cos(r)), Q * (y + dx * math.sin(r) + 4))], fill=(236, 226, 200, 235), width=max(1, int(1.8 * Q)))
+
+    def nitki(x0, x, y, r, rozst):
+        for dx in (-rozst, rozst):
+            d.line([kam.pkt(x0 + dx, 90), kam.pkt(x + dx * math.cos(r), y + dx * math.sin(r) + 4)], fill=(236, 226, 200, 235), width=max(1, int(1.6 * Q)))
+    ty = lerp(-130, 164, back(pr(t, 0.0, 0.42), 1.4))
+    tk = -2 + drga(t, 0.30, 6, 1.3, 1.6) + 0.9 * math.sin(t * 1.6 + 1) + drga(t, SLONCE, 4, 2.4, 2)
+    nitki(TX, TX, ty, math.radians(tk), 130)
+    klad(can, R.tytul()[v], TX, ty, kam, 1, tk)
+    zj = back(pr(t, 0.08, 0.46), 1.4)
+    x, y = SZX, lerp(-150, 164, zj)
+    kat = drga(t, 0.36, 7, 1.5, 1.6) + 1.0 * math.sin(t * 1.9) + drga(t, LICZY[1], 5, 3.2, 3) + (1.4 * math.sin(t * 47) if LICZY[0] < t < LICZY[1] else 0)
+    s = 1.28 * (1 + 0.10 * math.exp(-6 * (t - LICZY[1])) * (t > LICZY[1]))
+    r = math.radians(kat)
+    nitki(SZX, x, y, r, 84 * 1.28)
     dz = 1 + int(29 * pr(t, *(LICZY[0], LICZY[1] - LICZY[0])) + 0.02)
     skok = (LICZY[0] < t < LICZY[1]) * 0.05 * (int(t * 12) % 2)
     klad(can, R.kartonik(f"DAY {dz}", 27), x - math.sin(r) * 151 * s, y + math.cos(r) * 151 * s, kam, 1, kat * 1.5, s + skok, s + skok)
@@ -369,7 +380,7 @@ def kula(can, t, v, kam, reka):
     klad(can, R.kartka(), *ob(*KART), kam, 1, kol - 1.5)
     _, odc = pioro(t)
     d = ImageDraw.Draw(can)
-    gr = 5.6 * Q * kam.z
+    gr = 5.6 * Q * kam.zp(1)
     for a, b in odc:
         A, B = kam.pkt(*ob(*a)), kam.pkt(*ob(*b))
         d.line([A, B], fill=(26, 54, 150, 255), width=int(round(gr)))
@@ -409,14 +420,16 @@ def krople(can, t, kam):
 
 
 # ---------- klienci ----------
-KLIENCI = [("dama", 384, 0.17, 0.92, 1146), ("kapelusz", 112, 0.00, 1.0, 1176), ("marynarz", 616, 0.09, 0.96, 1176)]  # (kto, x, spóźnienie, skala, linia kotwicy)
+KLIENCI = [(("dama", 0), 384, 0.14, 0.92, 1150, 1), (("dama", 1), -66, 0.10, 0.96, 1160, 1), (("lysy", 0), 866, 0.18, 1.0, 1166, -1), (("kapelusz", 0), 108, 0.00, 1.0, 1176, 1), (("marynarz", 0), 634, 0.07, 0.96, 1176, -1),
+           (("kapelusz", 1), -292, 0.20, 1.03, 1180, 1), (("dama", 2), 1096, 0.24, 1.0, 1172, -1)]  # (kto, x, spóźnienie, skala, linia kotwicy, strona ręki)
+KROK = 0.075  # co tyle odlatuje następny banknot
 
 
 def klienci(can, t, v, kam):
     """Tłum przy ladzie, od tyłu: wyskakują z dołu, trzęsą się ze śmiechu, na „buys” ręce w górę: banknot, potem długopis."""
     if t < TLUM:
         return
-    for i, (kto, x, op, sk, dol) in enumerate(KLIENCI):
+    for i, (kto, x, op, sk, dol, str_) in enumerate(KLIENCI):
         k = back(pr(t, TLUM + op, 0.36), 2.0)
         sm = pr(t, SMIECH + op, 0.15) * (1 - pr(t, 4.98, 0.12))
         f = (t - SMIECH) * 2 * math.pi * (5.2 + 0.6 * i) + i * 2
@@ -424,16 +437,15 @@ def klienci(can, t, v, kam):
         y = dol + 460 * (1 - k) - 13 * sm * abs(math.sin(f)) - 14 * drga(t, KUPUJE + op * 0.6, 1, 2.6, 4) - 9 * abs(math.sin((t - RADOSC) * 2 * math.pi * 1.7 + i)) * pr(t, RADOSC, 0.3)
         rot = 5.0 * sm * math.sin(f * 0.5 + i) + 1.4 * szum(t, 20 + i, 1.1) + (2.2 * math.sin((t - RADOSC) * 5.3 + i * 2) if t > RADOSC else 0)
         sq = 0.03 * sm * math.sin(f)
-        str_ = (1, 1, -1)[i]
         if kup > 0:  # ręka w górę, z barku tej postaci
             r = math.radians(rot)
             bx, by = 92 * str_ * 0.92 * sk, -196 * 0.92 * sk
             bark = (x + bx * math.cos(r) - by * math.sin(r), y + bx * math.sin(r) + by * math.cos(r))
-            kr = lerp(105 * str_, -10 if kto == "kapelusz" else 9 * str_, back(kup, 2.2)) + 7 * math.sin((t - KUPUJE) * 11 + i * 2)
+            kr = lerp(105 * str_, -10 if x == 108 else 9 * str_, back(kup, 2.2)) + 7 * math.sin((t - KUPUJE) * 11 + i * 2)
             dl = 254 * 0.92 * sk
             rr = math.radians(kr)
             pie = (bark[0] + math.sin(rr) * dl, bark[1] - math.cos(rr) * dl)
-            odd = LICZY[0] + 0.05 + 0.13 * i
+            odd = LICZY[0] + 0.05 + KROK * i
             if t < odd:
                 klad(can, R.banknot(), pie[0], pie[1] - 26, kam, 1.12, kr * 0.6 + 6 * math.sin(t * 17 + i), sk, sk)
             else:
@@ -444,7 +456,7 @@ def klienci(can, t, v, kam):
                 w = pr(t, odd + 0.16, 0.40)  # a długopis łukiem do jego ręki
                 if w > 0:
                     a = (404, 372)
-                    s = (470, 640) if kto == "kapelusz" else ((a[0] + pie[0]) / 2, 300)  # do kapelusza dołem, obok twarzy
+                    s = (470, 640) if x < 236 else ((a[0] + pie[0]) / 2, 300)  # na lewo dołem, obok twarzy
                     p = tuple((1 - w) ** 2 * m + 2 * w * (1 - w) * q + w * w * n for m, q, n in zip(a, s, pie))
                     klad(can, R.dlugopis()[v], *p, kam, 1.08, lerp(180, 540 + 14 * str_, wyh(w)))
             klad(can, R.reka_klienta(kto)[v], *bark, kam, 1.12, kr, sk, sk)
@@ -454,10 +466,10 @@ def klienci(can, t, v, kam):
 def deszcz(can, t, kam, przod):
     """Banknoty z góry, od chwili gdy licznik się rozpędza; przed bohaterem lecą tylko obok twarzy, reszta za nim."""
     r = random.Random(31)
-    for i in range(30):
-        t0 = 5.95 + 0.058 * i
+    for i in range(64):
+        t0 = 5.95 + 0.028 * i
         prz = i % 2 == 0
-        x = r.choice((r.uniform(24, 66), r.uniform(436, 690), r.uniform(436, 690))) if prz else r.uniform(30, 690)
+        x = r.choice((r.uniform(-420, 50), r.uniform(440, 1220), r.uniform(440, 1220))) if prz else r.uniform(-420, 1220)
         vy, f, sk, par = r.uniform(330, 520), r.uniform(0, 6), r.uniform(0.62, 0.95), 1.08 if prz else 0.8
         u = t - t0
         if u > 0 and prz == przod:
@@ -466,9 +478,12 @@ def deszcz(can, t, kam, przod):
                 klad(can, R.banknot(), x + 34 * math.sin(u * 3.2 + f), y, kam, par, 28 * math.sin(u * 3.2 + f + 0.8), sk, sk * (0.35 + 0.65 * abs(math.cos(u * 4.1 + f))))
 
 
+HA = [(SMIECH + 0.04, 5.04, 40, 650, 46, "HA!", -9), (SMIECH + 0.20, 5.08, 742, 640, 54, "HA!", 7), (SMIECH + 0.32, 5.02, -232, 610, 54, "HA!", -6), (SMIECH + 0.44, 5.12, 1010, 610, 46, "HA!", 10),
+      (RYBA_CZYTA + 0.06, 3.84, 640, 566, 42, "?!", 9)]
+
+
 def tabliczki(can, t, kam):
-    for t0, t1, x, y, r, txt, kat in ((SMIECH + 0.04, 5.04, 92, 640, 42, "HA!", -9), (SMIECH + 0.22, 5.08, 470, 664, 50, "HA!", 7), (SMIECH + 0.42, 5.12, 628, 566, 42, "HA!", 12),
-                                      (RYBA_CZYTA + 0.06, 3.84, 622, 566, 40, "?!", 9)):
+    for t0, t1, x, y, r, txt, kat in HA:
         k = back(pr(t, t0, 0.20), 3.0)
         if t < t0 or k <= 0:
             continue
@@ -528,10 +543,7 @@ def klatka(t):
     st = stan(t)
     deszcz(can, t, kam, False)
     b = rysuj_bohatera(can, t, v, kam, st)
-    klad(can, R.lada()[0], 360, LADA_Y, kam, 1)
-    sp = max(0.0, t - TLUM - 0.16)  # klienci napierają na ladę: baner puszcza z jednej pinezki i spada pod rampę
-    if sp < 0.8:
-        klad(can, R.baner(), 96, LADA_Y + 230 + 1500 * max(0, sp - 0.12) ** 2, kam, 1, 34 * wej(pr(sp, 0, 0.35)))
+    klad(can, R.lada()[0], 400, LADA_Y, kam, 1)
     kon = kula(can, t, v, kam, b)
     klad(can, R.cena(), 266, 780, kam, 1, -8 + drga(t, 0.4, 10, 2.5, 3) + drga(t, PLUSK, 9, 3, 3) + drga(t, SLONCE, 12, 3, 2.5))
     if kon is None:
@@ -546,12 +558,8 @@ def klatka(t):
     deszcz(can, t, kam, True)
     klienci(can, t, v, kam)
     tabliczki(can, t, kam)
+    klad(can, R.rampa(), 400 + 0.35 * (400 - kam.x), 998, Kamera(), 1, 0, 1.2, 1.2)
     szyld(can, t, v)
-    can.alpha_composite(R.rama())
-    for a, z, txt in KWESTIE:
-        if a <= t < z:
-            p = R.podpis(txt)
-            can.alpha_composite(p, ((OW - p.size[0]) // 2, int(940 * Q - p.size[1] / 2)))
     return can.convert("RGB")
 
 
@@ -559,10 +567,10 @@ def klatka(t):
 def rozgrzej():
     """Arkusze liczone równolegle do build/."""
     from concurrent.futures import ProcessPoolExecutor
-    zad = [("tlo_papier", ((58, 112, 118), 7)), ("tlo_papier", ((250, 216, 128), 8)), ("tlo_papier", ((236, 172, 62), 9)), ("rama", ()), ("lada", ()), ("baner", ()), ("kula_tyl", ()), ("woda", ("tafla",)), ("woda", ("przod",)),
+    zad = [("tlo_papier", ((58, 112, 118), 7)), ("tlo_papier", ((250, 216, 128), 8)), ("tlo_papier", ((236, 172, 62), 9)), ("rampa", ()), ("tytul", ()), ("lada", ()), ("kula_tyl", ()), ("woda", ("tafla",)), ("woda", ("przod",)),
            ("kartka", ()), ("rybka", ("cialo",)), ("rybka", ("ogon",)), ("dlugopis", ()), ("szyld", ()), ("cena", ()), ("banknot", ()), ("cylinder", ()), ("kropla", (0,)), ("kropla", (1,)), ("babel", ()), ("blysk", ()),
            ("bohater", ("tulow",)), ("bohater", ("kaptur",)), ("bohater", ("ramie",)), ("bohater", ("przed", "piesc"))]
-    zad += [(f, (k,)) for f in ("klient", "reka_klienta") for k in ("kapelusz", "dama", "marynarz")]
+    zad += [(f, (k,)) for f in ("klient", "reka_klienta") for k in R.PLASZCZE]
     zad += [("wiezowiec", (d, z)) for d in ("empire", "chrysler", "blok", "schodki", "waski") for z in (False, True)]
     zad += [("bohater", g) for g in {("glowa",) + stan(i / FPS)[5:8] for i in range(int(T * FPS))}]
     zad = [z for z in zad if not (R.SKLAD / (z[0] + "_" + R.hashlib.md5(repr(z[1]).encode()).hexdigest()[:8] + ".pkl")).exists()]
@@ -588,7 +596,7 @@ def _czesc(arg):
 
 def _mala(t):
     im = klatka(t)
-    return im.resize((360, 640), Image.LANCZOS)
+    return im.resize((640, 360), Image.LANCZOS)
 
 
 if __name__ == "__main__":
@@ -602,11 +610,11 @@ if __name__ == "__main__":
         ts = [float(x) for x in sys.argv[2:]] or [i * 0.4 + 0.02 for i in range(20)]
         with Pool(4) as p:
             ims = p.map(_mala, ts, 1)
-        kol = 5
-        a = Image.new("RGB", (360 * kol, 640 * math.ceil(len(ts) / kol)))
+        kol = 4
+        a = Image.new("RGB", (640 * kol, 360 * math.ceil(len(ts) / kol)))
         for i, (t, im) in enumerate(zip(ts, ims)):
             ImageDraw.Draw(im).text((6, 4), f"{t:.2f}", fill=(255, 255, 0))
-            a.paste(im, (360 * (i % kol), 640 * (i // kol)))
+            a.paste(im, (640 * (i % kol), 360 * (i // kol)))
         a.save(HERE / "build" / "arkusz.png")
     else:
         kat = HERE / "build"
