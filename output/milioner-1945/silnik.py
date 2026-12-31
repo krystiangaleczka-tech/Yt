@@ -16,7 +16,8 @@ Q = float(os.environ.get("Q", "1.5"))  # 1.5 = 1920 × 1080
 PPU = 2.1  # pikseli wycinka na jednostkę kadru (zapas na najazd)
 BAZA = (400.0, 592.0)  # punkt sceny w środku kadru
 Z0 = 0.78  # pikseli kadru 1280 na jednostkę sceny przy z = 1
-INK = (26, 24, 38)
+KRES = os.environ.get("KRESKOWKA") == "1"  # wariant „minimalnie bardziej kreskówkowy” (reżyser 31.12.2026)
+INK = (18, 16, 26) if KRES else (26, 24, 38)
 
 clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))
 lerp = lambda a, b, k: a + (b - a) * k
@@ -83,7 +84,8 @@ def _prog(v):
 
 
 def obrys(im, gr, v=0, kolor=INK, maska=None):
-    """Kontur tuszem pod wycinkiem, nierównej grubości; gr w pikselach obrazu."""
+    """Kontur tuszem pod wycinkiem, nierównej grubości; gr w pikselach obrazu. Kreskówka: grubszy i gładszy."""
+    gr, nier = (gr * 1.45, 0.09) if KRES else (gr, 0.20)
     bb = im.getbbox()
     if not bb:
         return im
@@ -91,7 +93,7 @@ def obrys(im, gr, v=0, kolor=INK, maska=None):
     bb = (max(0, bb[0] - m), max(0, bb[1] - m), min(im.size[0], bb[2] + m), min(im.size[1], bb[3] + m))
     a = im.getchannel("A").crop(bb).point(lambda x: 255 if x > 110 else 0).filter(ImageFilter.GaussianBlur(gr * 0.85))
     b = np.asarray(a, np.float32) / 255
-    k = np.clip((b - (0.03 + 0.20 * _prog(v)[:b.shape[0], :b.shape[1]])) / 0.10, 0, 1)
+    k = np.clip((b - (0.03 + nier * _prog(v)[:b.shape[0], :b.shape[1]])) / 0.10, 0, 1)
     if maska is not None:
         k = k * (np.asarray(maska.crop(bb), np.float32) / 255)
     o = Image.new("RGBA", im.size, kolor + (0,))

@@ -149,10 +149,11 @@ def glowa(mina="neutral", wzrok=(0, 0), mrug=False):
             L(luk(-3 + wzrok[1] * 0.4, 3), 3.2)
         ex, ey = ex + wzrok[0], ey + wzrok[1]
         if mina == "neutral":
-            E(ex, ey + 1.5, 5, 6, fill=INK + (250,)); E(ex + 1.9, ey - 0.8, 1.4, 1.4, fill=(214, 226, 214, 235))
+            m = 1.32 if B.KRES else 1.0
+            E(ex, ey + 1.5, 5 * m, 6 * m, fill=INK + (250,)); E(ex + 1.9 * m, ey - 0.8 * m, 1.4 * m * m, 1.4 * m * m, fill=(214, 226, 214, 235))
         else:
-            q = 7.2 if mina == "panika" else 6.6
-            E(ex, ey + 1.5, q, q + 1, fill=INK + (250,)); E(ex + 2.6, ey - 1.6, 1.9, 1.9, fill=(214, 226, 214, 235))
+            q = 7.2 if mina == "panika" else 8.4 if B.KRES else 6.6
+            E(ex, ey + 1.5, q, q + 1, fill=INK + (250,)); E(ex + 2.6, ey - 1.6, *(2.8, 2.8) if B.KRES else (1.9, 1.9), fill=(214, 226, 214, 235))
     # okulary owalne: ciemnobrązowa, grubsza oprawka z szerokim mostkiem i zawiasami
     OX, OY, RX, RY = 34.5, -6, 26, 18
     szk = Image.new("RGBA", im.size, (226, 240, 246, 0)); ds = ImageDraw.Draw(szk); cie = Image.new("RGBA", im.size, (40, 20, 14, 0)); dc = ImageDraw.Draw(cie)
@@ -174,11 +175,11 @@ def glowa(mina="neutral", wzrok=(0, 0), mrug=False):
         F(krzywa([(-14, 47), (0, 47.8), (14, 47), (8, 53), (0, 54.4), (-8, 53)], 6), (212, 140, 126, 230))
         L([(-22, 43), (-17, 45.4), (-8, 47), (0, 47.5), (8, 47), (17, 45.4), (22, 43)], 2.5)
     elif mina == "radosc":
-        pt = [(px(GX + x), px(GY + y)) for x, y in krzywa([(-23, 41.5), (-12, 44), (0, 44.6), (12, 44), (23, 41.5), (15, 56), (0, 62), (-15, 56)], 8)]
+        pt = [(px(GX + x), px(GY + y)) for x, y in krzywa([(-23, 41.5), (-12, 44), (0, 44.6), (12, 44), (23, 41.5), (15, 56 + 3 * B.KRES), (0, 62 + 5 * B.KRES), (-15, 56 + 3 * B.KRES)], 8)]
         d.polygon(pt, fill=(94, 34, 34, 255)); F([(-19, 43.8), (-10, 46), (0, 46.6), (10, 46), (19, 43.8), (14, 49.5), (0, 52), (-14, 49.5)], (246, 240, 224, 255))
         d.line(pt + pt[:2], fill=INK + (255,), width=px(2.6), joint="curve")
     elif mina == "zdziwienie":
-        E(0, 52, 8, 10, fill=(94, 34, 34, 255), outline=INK + (255,), width=px(2.7))
+        E(0, 52, *(10, 12.5) if B.KRES else (8, 10), fill=(94, 34, 34, 255), outline=INK + (255,), width=px(2.7))
     else:
         L([(-18, 50), (-12, 45.5), (-6, 50), (0, 45.5), (6, 50), (12, 45.5), (18, 50)], 2.9)
         x, y = 68, -46

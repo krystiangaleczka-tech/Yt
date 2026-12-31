@@ -1,5 +1,5 @@
 """Wspólne narzędzia lalek filmu „Milioner 1945” (papier, klej, kreskowanie, kontur) i pierwsza wersja bohatera w swetrze w pasy."""
-import math, random, sys
+import math, os, random, sys
 from functools import lru_cache
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
@@ -24,7 +24,8 @@ def _faktura(kind, w, h, seed=0):
     return np.clip(c * (1 + (_tx("gladki", w, h, seed + 9) - 1) * 1.1), 0.55, 1.4)
 
 
-Z.texture = _faktura
+KRES = os.environ.get("KRESKOWKA") == "1"  # wariant kreskówkowy: papier zostaje, ale zagniecenia są o ponad połowę słabsze
+Z.texture = (lambda *a, **k: 1 + (_faktura(*a, **k) - 1) * 0.42) if KRES else _faktura
 K = 3.0  # wszystko w jednostkach lalki × K pikseli
 W, H = 470, 850
 INK = (26, 24, 38)

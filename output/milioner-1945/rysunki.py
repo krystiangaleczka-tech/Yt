@@ -11,12 +11,12 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 import lalka as L
 from lalka import K, P, Z, kawalek, klej, kreski, krzywa, px, sh
-from silnik import H, INK, Q, W, zrob
+from silnik import H, INK, KRES, Q, W, zrob
 FONT = next(f for f in ("/System/Library/Fonts/Supplemental/Baskerville.ttc", "C:/Windows/Fonts/georgiab.ttf",
                         "/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf") if os.path.exists(f))
 font = lru_cache(None)(lambda r: ImageFont.truetype(FONT, int(r), index=1 if FONT.endswith("Baskerville.ttc") else 0))
 HERE = Path(__file__).resolve().parent
-_wersja = hashlib.md5(b"".join((HERE / f).read_bytes() for f in ("rysunki.py", "silnik.py", "lalka.py", "lalka_baza.py")) + str(Q).encode()).hexdigest()[:10]
+_wersja = hashlib.md5(b"".join((HERE / f).read_bytes() for f in ("rysunki.py", "silnik.py", "lalka.py", "lalka_baza.py")) + f"{Q}{KRES or ''}".encode()).hexdigest()[:10]
 SKLAD = HERE / "build" / _wersja
 
 

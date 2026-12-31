@@ -16,6 +16,7 @@ writes under water”; pomysł z kartką na dnie miski z wodą; „the object wa
 it was to boast about”; po pierwszym miesiącu zysk netto po podatkach $541,000. Inscenizacja: bohater, rybka, „HI FISH”, cylinder.
 
 python3 ujecie_woda.py arkusz | klatka 2.4 | klip [numery sekund do przerysowania, np. 0 5]     (Q=0.75 szkic 960 × 540, Q=1.5 pełny 1920 × 1080)
+KRESKOWKA=1 — wariant minimalnie bardziej kreskówkowy; pliki idą do build/kreskowka/, oryginał bez zmian.
 """
 import math
 import os
@@ -25,12 +26,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import rysunki as R
-from silnik import FPS, H, Q, W, Kamera, Spr, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
+from silnik import FPS, H, INK, KRES, Q, W, Kamera, Spr, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
 
 HERE = Path(__file__).resolve().parent
+BUD = HERE / "build" / ("kreskowka" if KRES else "")
 T = 8.0
 SK = R.SK
 OW, OH = int(round(W * Q)), int(round(H * Q))
@@ -115,6 +117,8 @@ def pioro(t):
 def kamera(t):
     x, y, z = tor(t, [(0, (330, 560, 1.16)), (0.62, (380, 584, 1.04)), (1.42, (400, 592, 1.0)), (1.80, (404, 604, 1.36), wyh), (3.46, (412, 608, 1.40)),
                       (3.90, (400, 592, 1.0), ease), (5.30, (400, 592, 1.02)), (5.52, (400, 592, 1.0), wyh), (6.55, (396, 590, 1.01)), (8.0, (352, 566, 1.10))])
+    if KRES:  # większa głowa: na zbliżeniu kadr odrobinę wyżej, żeby nie ciąć włosów
+        y -= tor(t, [(1.42, 0), (1.80, 30), (3.40, 30), (3.52, 48), (3.68, 48), (3.98, 0)])
     ws = 5.0 * math.exp(-7 * (t - PLUSK)) * (t > PLUSK) + 7 * math.exp(-7 * (t - SLONCE)) * (t > SLONCE) + 6 * math.exp(-8 * (t - CYL)) * (t > CYL)
     return Kamera(x, y, z, ws * math.sin(t * 71), ws * math.cos(t * 57))
 
@@ -131,6 +135,8 @@ def stan(t):
         f = (t - RADOSC) * 2 * math.pi * 1.7
         dy += -9 * abs(math.sin(f)) * (1 if t < CYL - 0.12 or t > CYL + 0.35 else 0)
         lean += 2.2 * math.sin(f) * pr(t, RADOSC, 0.3)
+    if KRES:  # kreskówka: ta sama gra, mocniejsza sprężystość
+        sq *= 1.7
     sq += 0.007 * math.sin(t * 2 * math.pi / 3.3)
     grot = tor(t, [(0, -6), (0.45, 5), (0.8, 3), (ZAMACH, 3), (1.40, -9), (PLUSK, 9, wej), (1.9, 6), (3.0, 7), (3.2, 2), (3.8, -4), (4.3, -3), (4.5, 4), (5.1, 3), (5.36, -6), (5.6, 0), (8, 0)])
     grot += 1.2 * szum(t, 3, 1.4) + (3.0 * math.sin((t - RADOSC) * 2 * math.pi * 1.7 + 0.6) if t > RADOSC else 0)
@@ -221,6 +227,8 @@ def rysuj_bohatera(can, t, v, kam, st):
     klad(w, R.bohater("kaptur"), *pas, kam, 1, lean, sx, sy)
     szy = _na_kadr(220, 283, st)
     hsx, hsy = 1 - 0.5 * sq + 0.004 * gdy, 1 + 0.9 * sq - 0.006 * gdy
+    if KRES:
+        hsx, hsy = hsx * 1.07, hsy * 1.07
     klad(w, R.bohater("glowa", mina, wz, mrug), szy[0], szy[1] + gdy * 0.4, kam, 1, lean + grot, hsx, hsy)
     w = obrys(w, 2.5 * Q, v)
     can.alpha_composite(cien(w, (9 * Q, 13 * Q), 9 * Q, 0.40))
@@ -438,7 +446,7 @@ def klienci(can, t, v, kam):
         kup = pr(t, KUPUJE + op * 0.6, 0.14)
         y = dol + 460 * (1 - k) - 13 * sm * abs(math.sin(f)) - 14 * drga(t, KUPUJE + op * 0.6, 1, 2.6, 4) - 9 * abs(math.sin((t - RADOSC) * 2 * math.pi * 1.7 + i)) * pr(t, RADOSC, 0.3)
         rot = 5.0 * sm * math.sin(f * 0.5 + i) + 1.4 * szum(t, 20 + i, 1.1) + (2.2 * math.sin((t - RADOSC) * 5.3 + i * 2) if t > RADOSC else 0)
-        sq = 0.03 * sm * math.sin(f)
+        sq = (0.06 if KRES else 0.03) * sm * math.sin(f) + (0.10 * drga(t, KUPUJE + op * 0.6, 1, 2.6, 4) if KRES else 0)
         if kup > 0:  # ręka w górę, z barku tej postaci
             r = math.radians(rot)
             bx, by = 92 * str_ * 0.92 * sk, -196 * 0.92 * sk
@@ -521,6 +529,43 @@ def blyski(can, t, kam, kon):
             klad(can, R.blysk(), kon[0] + dx, kon[1] + dy, kam, 1, 90 * u, s, s)
 
 
+# ---------- wariant kreskówkowy: smugi za ręką i kreski uderzenia ----------
+def _tusz(can, wielokat):
+    d = ImageDraw.Draw(can)
+    d.polygon(wielokat, fill=(255, 248, 226, 255))
+    d.line(wielokat + wielokat[:2], fill=INK + (255,), width=max(1, round(2.2 * Q)), joint="curve")
+
+
+def smugi(can, t, kam, st):
+    """Trzy zwężające się smugi tam, gdzie dłoń była przed chwilą; pod bohaterem, więc twarzy nie zasłaniają."""
+    bark = _na_kadr(298, 356, st)
+    for od, do, cel in ((1.46, PLUSK + 0.04, lambda s: cel_prawej(s, bark)[0]), (RADOSC - 0.06, RADOSC + 0.20, cel_lewej)):
+        if not od < t < do:
+            continue
+        for o, krok in ((-30, 0.012), (0, 0.024), (30, 0.015)):  # środkowa najdłuższa, żeby nie wyglądały jak zadrapania
+            sl = [cel(max(od - 0.04, t - 0.02 - krok * j)) for j in range(6)]
+            pkt = []
+            for j, (p, n) in enumerate(zip(sl, sl[1:])):
+                dx, dy = n[0] - p[0], n[1] - p[1]
+                dl = math.hypot(dx, dy)
+                if dl > 1:
+                    pkt.append((p[0] - dy / dl * o, p[1] + dx / dl * o, -dy / dl, dx / dl, 11 * (1 - j / 5)))
+            if len(pkt) > 2:
+                _tusz(can, [kam.pkt(x + nx * g, y + ny * g) for x, y, nx, ny, g in pkt] + [kam.pkt(x - nx * g, y - ny * g) for x, y, nx, ny, g in pkt[::-1]])
+
+
+def uderzenia(can, t, kam, czub):
+    """Krótkie kreski rozchodzące się od miejsca uderzenia: plusk i cylinder."""
+    for t0, x, y, r0, katy in ((PLUSK, KULA[0] + 40, 610, 150, (20, 40, 60, 80)), (CYL, czub[0], czub[1] - 60, 125, (-78, -48, 48, 78))):
+        u = pr(t, t0, 0.26)
+        if not 0 < u < 1:
+            continue
+        for k in katy:
+            c, s = math.sin(math.radians(k)), -math.cos(math.radians(k))
+            a, b, g = r0 + 95 * wyh(u), r0 + 95 * wyh(u) + 74 * (1 - u), 8 * (1 - u) + 1.5
+            _tusz(can, [kam.pkt(x + c * a, y + s * a), kam.pkt(x + c * (a + b) / 2 - s * g, y + s * (a + b) / 2 + c * g), kam.pkt(x + c * b, y + s * b), kam.pkt(x + c * (a + b) / 2 + s * g, y + s * (a + b) / 2 - c * g)])
+
+
 # ---------- klatka ----------
 _winieta = None
 
@@ -544,6 +589,8 @@ def klatka(t):
     tlo(t, v, kam, can)
     st = stan(t)
     deszcz(can, t, kam, False)
+    if KRES:
+        smugi(can, t, kam, st)
     b = rysuj_bohatera(can, t, v, kam, st)
     klad(can, R.lada()[0], 400, LADA_Y, kam, 1)
     kon = kula(can, t, v, kam, b)
@@ -553,6 +600,8 @@ def klatka(t):
     cylinder(can, t, v, kam, b["czub"])
     krople(can, t, kam)
     blyski(can, t, kam, kon)
+    if KRES:
+        uderzenia(can, t, kam, b["czub"])
     noc = 1 - pr(t, SLONCE, 0.25)
     if noc > 0:
         w = winieta()
@@ -562,7 +611,8 @@ def klatka(t):
     tabliczki(can, t, kam)
     klad(can, R.rampa(), 400 + 0.35 * (400 - kam.x), 998, Kamera(), 1, 0, 1.2, 1.2)
     szyld(can, t, v)
-    return can.convert("RGB")
+    can = can.convert("RGB")
+    return ImageEnhance.Color(can).enhance(1.16) if KRES else can
 
 
 # ---------- uruchamianie ----------
@@ -605,9 +655,9 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     co = sys.argv[1] if len(sys.argv) > 1 else "arkusz"
     rozgrzej()
-    (HERE / "build").mkdir(exist_ok=True)
+    BUD.mkdir(parents=True, exist_ok=True)
     if co == "klatka":
-        klatka(float(sys.argv[2])).save(HERE / "build" / "klatka.png")
+        klatka(float(sys.argv[2])).save(BUD / "klatka.png")
     elif co == "arkusz":
         ts = [float(x) for x in sys.argv[2:]] or [i * 0.4 + 0.02 for i in range(20)]
         with Pool(4) as p:
@@ -617,14 +667,14 @@ if __name__ == "__main__":
         for i, (t, im) in enumerate(zip(ts, ims)):
             ImageDraw.Draw(im).text((6, 4), f"{t:.2f}", fill=(255, 255, 0))
             a.paste(im, (640 * (i % kol), 360 * (i // kol)))
-        a.save(HERE / "build" / "arkusz.png")
+        a.save(BUD / "arkusz.png")
     else:
-        kat = HERE / "build"
+        kat = BUD
         n = math.ceil(int(T * FPS) / 8)
         with Pool(4) as p:
             assert not any(p.map(_czesc, [(i, n, kat) for i in ([int(x) for x in sys.argv[2:]] or range(8))], 1))
         (kat / "lista.txt").write_text("".join(f"file 'cz{i}.mp4'\n" for i in range(8)))
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(kat / "lista.txt"), "-c", "copy", str(kat / "obraz.mp4")], check=True)
-        if (kat / "efekty.wav").exists():  # dźwięk z dzwiek.py, ok. −16 LUFS
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(kat / "obraz.mp4"), "-i", str(kat / "efekty.wav"), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,volume=-1.7dB", "-ar", "48000", "-c:v", "copy",
+        if (HERE / "build/efekty.wav").exists():  # dźwięk z dzwiek.py, ok. −16 LUFS
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(kat / "obraz.mp4"), "-i", str(HERE / "build/efekty.wav"), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,volume=-1.7dB", "-ar", "48000", "-c:v", "copy",
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(kat / "ujecie_woda.mp4")], check=True)
