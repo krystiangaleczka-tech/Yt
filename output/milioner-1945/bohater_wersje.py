@@ -216,7 +216,7 @@ def glowa2(mina):
 
 
 # ---------- 3: ostra karykatura ----------
-POWIEKA = -2.4  # dolna krawędź powieki nad środkiem oka; reżyser 31.12: „minimalnie bardziej przymknij, ale mini” (było −5.5)
+POWIEKA = 0.4  # dolna krawędź powieki nad środkiem oka; reżyser 31.12 dwa razy: „minimalnie bardziej przymknij”, „jeszcze minimalnie w dół” (było −5.5, potem −2.4)
 
 
 def glowa3(mina, wzrok=(0, 0), mrug=False, kapelusz=False):
