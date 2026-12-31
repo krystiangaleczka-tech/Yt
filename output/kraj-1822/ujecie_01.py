@@ -19,6 +19,7 @@ import rysunki_kraj as D
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from rysunki_kraj import R
 from silnik import BAZA, FPS, H, INK, Q, W, Kamera, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
+from wspolne import reka_ik
 
 HERE = Path(__file__).resolve().parent
 BUD = HERE / "build"
@@ -28,6 +29,7 @@ SZARP, ROZW, LUPA, PLACI, ODKL, CHLAST, SIADA = (0.04, 0.36), 0.36, (0.82, 1.12)
 KWESTIE = [(0.20, 2.02, "People check the small lies."), (2.14, 4.05, "The big ones, they pay for.")]
 # ---------- geometria (jednostki sceny) ----------
 HX, HY, LADA_Y = 118, 448, 806
+SPOCZYNEK_L = (HX - 134, 930)  # lewa dłoń za ladą, łokieć na zewnątrz
 MX, MY = 688, 248  # środek wałka mapy
 PX, PY = MX - 350 + D.PAL[0], MY - 50 + D.PAL[1]  # środek pałacu i dziury
 ZX, ZY = PX + D.ZAWIAS[0], PY + D.ZAWIAS[1]
@@ -100,7 +102,7 @@ def cel(t):
     """Prawa dłoń: sznurek → pokazuje mapę → cofa się na widok dziury → łapie wiszący pałac i zatrzaskuje."""
     pok = (352 + 5 * szum(t, 8, 1.1), 548 + 7 * math.sin(t * 4.6))
     zostaje = (462, 486)
-    return tor(t, [(0, (352, 350)), (SZARP[1], (352, 742), wej), (0.50, (352, 742)), (0.86, pok, back), (3.58, pok), (3.72, (322, 560), wyh), (4.58, (322, 566)), (4.82, (548, 742)), (4.96, (420, 590), wej), (CHLAST, zostaje, wyh), (T, zostaje)])
+    return tor(t, [(0, (352, 350)), (SZARP[1], (424, 736), wej), (0.50, (424, 736)), (0.86, pok, back), (3.58, pok), (3.72, (322, 560), wyh), (4.58, (322, 566)), (4.82, (548, 742)), (4.96, (420, 590), wej), (CHLAST, zostaje, wyh), (T, zostaje)])
 
 
 def bohater(can, t, v, kam, st):
@@ -109,8 +111,8 @@ def bohater(can, t, v, kam, st):
     w = Image.new("RGBA", can.size, (0, 0, 0, 0))
     pas, bl, bp = na_kadr(220, 580, st), na_kadr(*BARK_L, st), na_kadr(*BARK_P, st)
     klad(w, R.bohater("tulow"), *pas, kam, 1, lean, sx, sy)
-    lok, dlon, kr, kp = lokiec(bp, cel(t), LU, LF, 1)
-    ll, _, klr, klp = lokiec(bl, (HX - 128, 1000), LU, LF, -1)
+    lok, dlon, kr, kp = reka_ik("bohater", bp, cel(t), LU, LF, 1)
+    ll, _, klr, klp = reka_ik("bohater", bl, SPOCZYNEK_L, LU, LF, -1)
     klad(w, R.bohater("ramie"), *bl, kam, 1, klr, -1)
     klad(w, R.bohater("przed", "piesc"), *ll, kam, 1, klp, -1)
     klad(w, R.bohater("ramie"), *bp, kam, 1, kr)

@@ -572,6 +572,21 @@ mała lalka go nie sięga. Ręka, która wędruje z dołu do twarzy albo zza ple
 prosta droga przechodzi przez bark, gdzie łokieć nie umie się zgiąć. Niska postać nie sięga dłoni wysokiej podniesionej
 nad głowę — łapie za przedramię nad łokciem (kontrola układu 4.12, „Joulupukki”: koniec1, futro, koniec3, puk, grzeczne).
 
+**Łokieć nigdy do środka** (reżyser 31.12.2026, film o Poyais: „nigdy nie wygina ręki do środka”, „nigdy nie mają być łokcie
+do środka”). Dotyczy każdej lalki z łokciem, każdej pozy i każdej klatki, także w środku gestu:
+- **Spoczynek:** ręce wiszą po bokach tułowia, łokcie odstają lekko na zewnątrz, dłonie wracają do bioder. Obie ręce razem
+  dają kształt „‹ ›”, nigdy „› ‹”.
+- **Dłoń podniesiona albo wyciągnięta w bok:** łokieć jest w dole, pod linią bark–dłoń, a przedramię idzie do góry.
+- **Dłoń za blisko barku** (bliżej niż ok. 40% zasięgu ręki, trochę poniżej barku) nie ma dobrego układu: łokieć wchodzi
+  w tułów albo sterczy nad bark. Odsuń dłoń na zewnątrz albo unieś ją ponad bark.
+- **Ręka za rzeczą:** nie zostaje samo przedramię na wierzchu z barkiem schowanym za rzeczą. Albo cała ręka jest za rzeczą
+  i na brzegu widać pięść (mapa), albo cała ręka od barku jest przed rzeczą (chwyt makiety).
+- **Kto pilnuje:** rig, nie ujęcie. Stronę zgięcia liczy jedna funkcja z kierunku dłoni; ujęcie podaje tylko punkt, którego
+  dotyka dłoń. Przejście między „na zewnątrz” i „w dół” jest płynne, bez przeskoku łokcia. Wzór: `reka_ik` w
+  `output/kraj-1822/wspolne.py`.
+- **Nowa postać:** zanim zagra, rysuje się planszę obsady z rękami w spoczynku i z jedną ręką podniesioną, i ogląda łokcie.
+- **Kontrola:** wszystkie klatki ujęcia, na sucho (wzór: `output/kraj-1822/kontrola_rak.py`), 0 łokci do środka.
+
 **Narzędzie ustawia się od końca, który pracuje.** Rzecz z dwoma ważnymi punktami (dzbanek: ucho i dzióbek; konewka, łyżka
 z czerpakiem, pióro, nóż) liczy się od tego, co robi: najpierw dzióbek nad otworem filiżanki (z filiżanki, która stoi na
 blacie), z niego i z przechyłu — ucho, z ucha — cel dłoni, z celu dłoni — miejsce postaci. Przechylając dzbanek, obraca się
@@ -984,6 +999,7 @@ Zanim ujęcie trafi do Studio do oceny:
      głowy i barku w tym kadrze to błąd, także w klatce pełnego najazdu; przy każdym meblu zapisz, kto stoi za nim, a kto
      przed nim — nic z blatu nie leży na torsie, nikt zza stołu nie wychodzi za jego koniec (reżyser 18.12.2026: „co to
      za ręka znikąd”, „postacie za jakimiś rzeczami, a nie przed”).
+   - **Łokcie** (1.28): żaden łokieć nie zgina się do środka ciała, w żadnej klatce; w spoczynku obie ręce dają „‹ ›”.
    - **Pary cięć**: dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
      dnia, kto gdzie jest, kto co trzyma, co leży), i czy n+1 to kontynuuje. Gdzie wynikanie się rwie, wolno dodać krótkie
      ujęcie-pomost (reżyser 21.11, „Bonnie and Clyde”: „zobacz każde ujęcie n i sprawdź, czy n+1 i n−1 jest spójne w miarę
@@ -1376,6 +1392,7 @@ i błędy znalezione w kontroli.
 | NVIDIA, ocena czterech próbek na telefon (16.12, reżyser wkleił ocenę Gemini) | „rozsypane czcionki (□□□)” w całym filmie (brak fontu w sparse checkout, cichy zapasowy font); kamera statyczna w puentach, nieczytelny monitor Hintona, gazeta Muska i tabliczka Denny's, zawieszki zasłaniały cel; Jensen bez reakcji na groźbę; szef Segi dwiema różnymi lalkami; Alex i Ilya jak klony; prasa H100 powtarzała gag DGX-1; reżyser: napis „I'LL K*** YOU” i piknięcie w lektorze | brak fontu = błąd (Podręcznik → Dziennik poprawek 14); 1.39 (najazd, mina, nic nie zasłania celu, tekst ekranu ≤ 2 linie); 1.40 (jedna osoba = jedna lalka, różne sylwetki); żaden gag dwa razy; `cenzura.py` |
 | NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
 | NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
+| Kraj, którego nie ma (Poyais), plansza obsady i ujęcia 2–9 (31.12.2026, reżyser narysował kreski na planszy) | „nigdy nie wygina ręki do środka, bo już widzę, że kilka ujęć je ma” — w spoczynku łokcie szły do tułowia, bo stronę zgięcia wpisywało się ręcznie w każdym ujęciu; teraz liczy ją rig | 1.28 |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

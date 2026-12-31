@@ -133,6 +133,7 @@ akty wyglądałyby inaczej niż nowe).
 | Moduł | Co | Gdzie w kodzie | Zasada |
 |---|---|---|---|
 | Ruch lalek | bezruch żyje (oddech, ciężar, skinienia, mrugnięcie samo), cztery miny (`mina=`), ruch z rozbiegiem, przygotowaniem i osiadaniem; kiwanie w rytm mowy tylko u postaci mówiącej w kadrze | `uklad.py` (`Uklad.lalka`: oddech i przechył w geometrii korpusu, mrugnięcie z ziarna), arkusz głowy w zestawie filmu (4 miny), pomocnicze ruchu w `ujecia_a.py` | Wytyczne 1.37 |
+| Ręce z łokciem (31.12.2026) | łokieć nigdy nie zgina się do środka ciała: w spoczynku na zewnątrz („‹ ›”), przy dłoni podniesionej w dół; stronę zgięcia liczy rig z kierunku dłoni, ujęcie jej nie podaje | wzór: `reka_ik` w `output/kraj-1822/wspolne.py`, kontrola `kontrola_rak.py` | Wytyczne 1.28 |
 | Dźwięk | muzyka i efekty tylko z gotowych plików lokalnej paczki, kod je wyzwala i miksuje; synteza w numpy wycofana; pauza bez znaku w tekście > 0,3 s skracana także w wersji angielskiej | `efekty.py` → wyzwalacze plików; lektor: `pauzy_lektora.py` dla EN | rozdziały „Dźwięk” i „Lektor” |
 | Strefy bezpieczne | margines tekstu 64 px z boków, 48 px u góry, dół do y = 576; rekwizyt z kwestii cały w kadrze (32 px); nic na twarzy | `scena._w_kadrze` (marginesy strefy, ucieczka zawieszki z twarzy), `kontrola_ukladu.py` (trzy nowe kontrole) | Wytyczne 1.36 |
 

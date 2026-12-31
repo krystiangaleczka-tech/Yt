@@ -1,0 +1,52 @@
+"""Story Bible i księga świata filmu „Kraj 1822”."""
+from dane import AKTY, ujecia
+
+REF = {u[2]: f"d{u[0]:02d}_{u[1]:02d}" for u in ujecia()}
+r = REF.__getitem__
+WARSZTAT = {}
+BIBLIA = {
+    "premise": "Oszust sprzedaje w Londynie 1822 r. kraj, którego nie ma. Ostrożni ludzie sprawdzają cenę, bank i umowę, a mapy nikt. Idea: małe kłamstwa ludzie sprawdzają, ale za wielkie płacą.",
+    "tone": "Kreskówkowy teatr papierowy, suchy humor. Granica: od »macgregor« do »flota« bez gagów; z ofiar nie żartujemy nigdy.",
+    "style": "Papier, tusz i kreskowanie, silnik z milioner-1945, bohater „ostra karykatura” (zatwierdzony 31.12.2026). Własna paleta każdego miejsca (KARTA.md).",
+    "rules": "Bez białek oczu, nic nie zasłania twarzy, każda ręka ma właściciela, napisy w marginesach. Król Miskito nosi angielski mundur jak w źródłach z epoki i to on robi lepszy interes.",
+    "characters": "Ty (bohater w bluzie), Gregor MacGregor (od »macgregor«), król George Frederic Augustus, szewc z Edynburga, rodzina z walizkami, bankierzy, urzędnik z Belize, urzędnik w Paryżu.",
+    "narration": "Lektor EN mówi „you”, dopóki bohater jest w skórze oszusta; od nabrzeża „he”.",
+    "humor": "Wielka rzecz podparta patykiem: każdy dowód na istnienie kraju widać od tyłu.",
+}
+SWIAT = {
+    "version": 1, "unitLabel": "Rozdział", "tempo": {"minSeconds": 25, "maxSeconds": 75, "maxVoiceShare": 0.92},
+    "places": [{"id": m, "name": t, "note": "Paleta i rekwizyt: KARTA.md, plan miejsc", "connects": []} for m, t in {m: t for _, _, _, s in AKTY for t, m, _ in s}.items()],
+    "characters": [
+        {"name": "Gregor MacGregor", "aliases": ["MacGregor"], "role": "Prawdziwy oszust, „Cazique” Poyais", "costume": "mundur, szarfa, kapelusz z piórami", "namedIn": [r(k) for k in REF if REF[k] >= r("macgregor")]},
+        {"name": "Szewc", "aliases": ["cobbler", "Shoemaker"], "role": "Szewc z Edynburga; umiera na miejscu, lektor o tym nie mówi", "costume": "fartuch, wielki order", "namedIn": [r("szewc")]},
+    ],
+    "props": [
+        {"id": "mapa", "name": "Mapa Poyais z dziurą", "owner": "Ty", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r(k) for k in ("budzisz", "pytanie", "brzeg", "prawda", "odpowiedz", "klamra")]},
+        {"id": "dokument", "name": "Nadanie 8 mln akrów z pieczęcią", "owner": "Ty", "place": "wybrzeze", "seeded": r("krol"), "uses": [r("dzungla")]},
+        {"id": "opera", "name": "Opera z książki pop-up", "owner": "Ty", "place": "pracownia", "seeded": r("przewodnik"), "uses": [r("prawda")]},
+        {"id": "banknoty", "name": "Dolary Banku Poyais", "owner": "Ty", "place": "pracownia", "seeded": r("szewc"), "uses": [r("zamiana"), r("czekaja"), r("wstyd")]},
+        {"id": "pantofelek", "name": "Niedokończony pantofelek księżniczki: różowy, bez obcasa, z igłą i nitką", "owner": "Szewc", "place": "pracownia", "seeded": r("szewc"), "uses": [r("ofiary")]},
+        {"id": "flaga", "name": "Flaga Poyais: biała, zielony krzyż", "owner": "Ty", "place": "mapa_ameryki", "seeded": r("pytanie"), "uses": [r("szewc"), r("polowa"), r("mieszkac")]},
+        {"id": "komar", "name": "Komar z dziury w mapie", "owner": "dżungla", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r("budzisz"), r("dzungla")]},
+        {"id": "walizki", "name": "Walizki rodziny", "owner": "Rodzina", "place": "ksiazka", "seeded": r("stawka"), "uses": [r("mieszkac"), r("zamiana"), r("brzeg"), r("ofiary")]},
+        {"id": "kapelusz", "name": "Kapelusz z piórami", "owner": "Ty, potem MacGregor", "place": "nabrzeze", "seeded": r("bank"), "uses": [r("macgregor"), r("paryz"), r("pogrzeb")]},
+        {"id": "telefon", "name": "Telefon", "owner": "Ty", "place": "salon", "seeded": r("budzisz"), "uses": [r("kanapa"), r("klamra")]},
+    ],
+    "resources": [],
+    "rules": [{"id": "r_ty", "name": "„Ty” jesteś w skórze oszusta", "from": r("zap_idea"), "to": r("macgregor"), "note": "Potem bohater znika aż do »odpowiedz« i klamry; sprzedaje MacGregor."},
+              {"id": "r_powaga", "name": "Bez gagów", "from": r("macgregor"), "to": r("flota"), "note": "Granica tonu."}],
+    "events": [{"at": r("ofiary"), "needs": ["r_powaga"], "note": "Śmierć 180 osób tylko przez ślad: walizki i pantofelek."}],
+    "threads": [
+        {"id": "t_dziura", "title": "Dziura w mapie", "setup": [r("zap_idea")], "clues": [r("budzisz"), r("pytanie"), r("brzeg")], "payoff": [r("odpowiedz"), r("klamra")], "open": False},
+        {"id": "t_szewc", "title": "Szewc księżniczki", "setup": [r("szewc")], "clues": [], "payoff": [r("ofiary")], "open": False},
+        {"id": "t_rodzina", "title": "Rodzina z walizkami", "setup": [r("stawka")], "clues": [r("mieszkac"), r("zamiana")], "payoff": [r("brzeg")], "open": False},
+        {"id": "t_kara", "title": "Czy oszust za to zapłaci?", "setup": [r("macgregor")], "clues": [r("bronia"), r("urzednik")], "payoff": [r("pogrzeb")], "open": False},
+    ],
+    "spoilers": [{"pattern": r"\bMacGregor\b", "notBefore": r("macgregor"), "why": "Zwrot w połowie filmu: to zrobił prawdziwy człowiek"}],
+    "decisions": [
+        {"id": "D1", "text": "Bohater: „ostra karykatura” z przymkniętymi powiekami. Reżyser: „Zatwierdzam”.", "at": "2026-12-31", "by": "reżyser"},
+        {"id": "D2", "text": "Film o kraju, który nie istnieje; scenariusz łączy wersję własną i wersję Gemini. Reżyser: „Zatwierdzam scenariusz i ujęcie, rób kolejne ujęcia”.", "at": "2026-12-31", "by": "reżyser"},
+        {"id": "D3", "text": "Kapelusz z piórami bohater wkłada w »bank«, żeby w »macgregor« było co odłożyć.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D4", "text": "Na orderze szewca jest but, nie przedmiot, który z daleka może wyglądać jak broń: prawdziwy szewc odebrał sobie życie, więc nic w kadrze do tego nie nawiązuje.", "at": "2026-12-31", "by": "wykonawca"},
+    ],
+}

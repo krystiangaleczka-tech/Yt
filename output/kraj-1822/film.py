@@ -1,0 +1,107 @@
+"""Składanie ujęć filmu „Kraj 1822”.
+
+python3 film.py arkusz budzisz [czasy]   → build/arkusz_budzisz.png     (Q=0.5 szkic, Q=1.5 pełny)
+python3 film.py klip budzisz stawka …    → build/ujecia/<ujęcie>.mp4 z efektami
+python3 film.py dzwiek stawka …          → sam dźwięk, obraz zostaje
+python3 film.py zloz zap_idea budzisz …  → build/film_dotad.mp4 (kolejność z rozpiski, wyrównana głośność)
+Ujęcia: moduły u_*.py ze słownikiem UJECIA = {klucz: (klatka(t), dzwiek(Slad))}; długości z docs/filmy/kraj-1822/ujecia/dane.py.
+"""
+import importlib
+import math
+import subprocess
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "docs/filmy/kraj-1822/ujecia"))
+import dane  # noqa: E402
+import wspolne as C  # noqa: E402
+
+# długość, na którą rozpisano zdarzenia ujęcia; czas z rozpiski jest krótszy, więc całe ujęcie gra odrobinę szybciej
+DL = dict(budzisz=9.2, stawka=11.2, pytanie=8.1, glupcy=8.7, krol=9.4, dzungla=4.7, przewodnik=10.1, szewc=11.3)
+TEMPO = lambda k: DL[k] / dane.CZAS[k]
+UJ, BUD = {}, HERE / "build" / "ujecia"
+for m in sorted(HERE.glob("u_*.py")):
+    UJ.update(importlib.import_module(m.stem).UJECIA)
+
+
+def _licz(z):
+    getattr(importlib.import_module(z[0]), z[1])(*z[2])
+
+
+def rozgrzej(p, zad):
+    """Próba na sucho: zbiera arkusze potrzebne w tych chwilach, potem rysuje je równolegle."""
+    C.SUCHO = []
+    for k, t in zad:
+        UJ[k][0](t * TEMPO(k))
+    lista, C.SUCHO = list(dict.fromkeys(C.SUCHO)), None
+    p.map(_licz, lista, 1)
+
+
+def _mala(a):
+    return UJ[a[0]][0](a[1] * TEMPO(a[0])).resize((640, 360), C.Image.LANCZOS)
+
+
+def _czesc(a):
+    k, i, f0, f1 = a
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{C.OW}x{C.OH}", "-r", str(C.FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-crf", "16",
+                          "-preset", "fast", "-pix_fmt", "yuv420p", str(BUD / f"{k}_{i:02d}.mp4")], stdin=subprocess.PIPE)
+    for f in range(f0, f1):
+        p.stdin.write(UJ[k][0](f / C.FPS * TEMPO(k)).tobytes())
+    p.stdin.close()
+    return p.wait()
+
+
+def zmontuj(k):
+    """Dźwięk ujęcia i sklejenie narysowanych kawałków; gdy kawałków już nie ma, podmienia sam dźwięk w gotowym klipie."""
+    import dzwieki
+    S = dzwieki.Slad(round(dane.CZAS[k] * C.FPS) / C.FPS, TEMPO(k))
+    UJ[k][1](S)
+    S.zapisz(BUD / f"{k}.wav")
+    cz, wy = sorted(BUD.glob(f"{k}_[0-9][0-9].mp4")), BUD / f"{k}.mov"
+    if cz:
+        (BUD / f"{k}.txt").write_text("".join(f"file '{c.name}'\n" for c in cz))
+        we = ["-f", "concat", "-safe", "0", "-i", str(BUD / f"{k}.txt")]
+    else:
+        stary = wy.rename(BUD / f"{k}_stary.mov")
+        we = ["-i", str(stary)]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *we, "-i", str(BUD / f"{k}.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "pcm_s16le", str(wy)], check=True)
+    for c in cz or [stary]:
+        c.unlink()
+
+
+if __name__ == "__main__":
+    co, arg = sys.argv[1], sys.argv[2:]
+    BUD.mkdir(parents=True, exist_ok=True)
+    if co == "arkusz":
+        k, T = arg[0], dane.CZAS[arg[0]]
+        ts = [float(x) for x in arg[1:]] or [0.02 + (T - 0.06) * i / 15 for i in range(16)]
+        with Pool(4) as p:
+            rozgrzej(p, [(k, t) for t in ts])
+            ims = p.map(_mala, [(k, t) for t in ts], 1)
+        a = C.Image.new("RGB", (2560, 360 * math.ceil(len(ts) / 4)))
+        for i, (t, im) in enumerate(zip(ts, ims)):
+            C.ImageDraw.Draw(im).text((6, 4), f"{t:.2f}", fill=(255, 255, 0))
+            a.paste(im, (640 * (i % 4), 360 * (i // 4)))
+        a.save(HERE / "build" / f"arkusz_{k}.png")
+    elif co == "klip":
+        with Pool(4) as p:
+            rozgrzej(p, [(k, f / C.FPS) for k in arg for f in range(0, round(dane.CZAS[k] * C.FPS))])
+            zad = []
+            for k in arg:
+                n = round(dane.CZAS[k] * C.FPS)
+                kr = max(1, math.ceil(n / 12))
+                zad += [(k, i, f, min(n, f + kr)) for i, f in enumerate(range(0, n, kr))]
+            assert not any(p.map(_czesc, zad, 1))
+        for k in arg:
+            zmontuj(k)
+    elif co == "dzwiek":
+        for k in arg:
+            zmontuj(k)
+    else:
+        kl = [u[2] for u in dane.ujecia() if u[2] in arg or not arg and (BUD / f"{u[2]}.mov").exists()]
+        (BUD / "film.txt").write_text("".join(f"file '{k}.mov'\n" for k in kl))
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(BUD / "film.txt"), "-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-movflags", "+faststart", str(HERE / "build/film_dotad.mp4")], check=True)
+        print(kl)
