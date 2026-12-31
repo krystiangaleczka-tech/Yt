@@ -196,10 +196,12 @@ def cel_prawej(t, bark):
 
 
 def cel_lewej(t):
-    if t < RADOSC - 0.12:
+    """Lewa dłoń: w dole za ladą, w radości łukiem na zewnątrz i w górę. Reżyser (kreska na klatce): łokieć na zewnątrz,
+    ok. (2, 520), przedramię od niego w górę do środka — jak w lustrze prawej ręki."""
+    if t < RADOSC - 0.18:
         return (108, 1000)
-    p = tor(t, [(RADOSC - 0.12, (100, 900)), (RADOSC + 0.14, (62, 300), back), (T, (66, 316))])
-    return p[0] + 4 * math.sin((t - RADOSC) * 10.7 + 1), p[1] - 17 * abs(math.sin((t - RADOSC) * 2 * math.pi * 1.7)) * pr(t, RADOSC, 0.3)
+    p = tor(t, [(RADOSC - 0.18, (90, 985)), (RADOSC - 0.06, (-70, 720), wej), (RADOSC + 0.06, (-44, 440), lambda k: k), (RADOSC + 0.22, (78, 338), back), (T, (78, 338))])
+    return p[0] + 4 * math.sin((t - RADOSC) * 10.7 + 1), p[1] - 15 * abs(math.sin((t - RADOSC) * 2 * math.pi * 1.7)) * pr(t, RADOSC + 0.1, 0.3)
 
 
 def rysuj_bohatera(can, t, v, kam, st):
@@ -212,7 +214,7 @@ def rysuj_bohatera(can, t, v, kam, st):
     bl, bp = _na_kadr(142, 356, st), _na_kadr(298, 356, st)
     c, strona, kpi = cel_prawej(t, bp)
     lok, dlon, kr, kp = lokiec(bp, c, LU, LF, strona)
-    ll, dl, klr, klp = lokiec(bl, cel_lewej(t), LU, LF, 1)
+    ll, dl, klr, klp = lokiec(bl, cel_lewej(t), LU, LF, -1)
     klad(w, R.bohater("ramie"), *bl, kam, 1, klr, -1)
     klad(w, R.bohater("przed", "piesc"), *ll, kam, 1, klp, -1)
     klad(w, R.bohater("ramie"), *bp, kam, 1, kr)
