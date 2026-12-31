@@ -21,13 +21,13 @@ SWIAT = {
         {"name": "Szewc", "aliases": ["cobbler", "Shoemaker"], "role": "Szewc z Edynburga; umiera na miejscu, lektor o tym nie mówi", "costume": "fartuch, wielki order", "namedIn": [r("szewc")]},
     ],
     "props": [
-        {"id": "mapa", "name": "Mapa Poyais z dziurą", "owner": "Ty", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r(k) for k in ("budzisz", "pytanie", "brzeg", "prawda", "odpowiedz", "klamra")]},
+        {"id": "mapa", "name": "Mapa Poyais z dziurą", "owner": "Ty", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r(k) for k in ("budzisz", "stawka", "pytanie", "brzeg", "prawda", "odpowiedz", "klamra")]},
         {"id": "dokument", "name": "Nadanie 8 mln akrów z pieczęcią", "owner": "Ty", "place": "wybrzeze", "seeded": r("krol"), "uses": [r("dzungla")]},
-        {"id": "opera", "name": "Opera z książki pop-up", "owner": "Ty", "place": "pracownia", "seeded": r("przewodnik"), "uses": [r("prawda")]},
+        {"id": "opera", "name": "Opera z książki pop-up", "owner": "Ty", "place": "pracownia", "seeded": r("przewodnik"), "uses": [r("szewc"), r("prawda")]},
         {"id": "banknoty", "name": "Dolary Banku Poyais", "owner": "Ty", "place": "pracownia", "seeded": r("szewc"), "uses": [r("zamiana"), r("czekaja"), r("wstyd")]},
         {"id": "pantofelek", "name": "Niedokończony pantofelek księżniczki: różowy, bez obcasa, z igłą i nitką", "owner": "Szewc", "place": "pracownia", "seeded": r("szewc"), "uses": [r("ofiary")]},
         {"id": "flaga", "name": "Flaga Poyais: biała, zielony krzyż", "owner": "Ty", "place": "mapa_ameryki", "seeded": r("pytanie"), "uses": [r("szewc"), r("polowa"), r("mieszkac")]},
-        {"id": "komar", "name": "Komar z dziury w mapie", "owner": "dżungla", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r("budzisz"), r("dzungla")]},
+        {"id": "komar", "name": "Komar z dziury w mapie", "owner": "dżungla", "place": "stoisko", "seeded": r("zap_idea"), "uses": [r("budzisz"), r("pytanie"), r("krol"), r("dzungla")]},
         {"id": "walizki", "name": "Walizki rodziny", "owner": "Rodzina", "place": "ksiazka", "seeded": r("stawka"), "uses": [r("mieszkac"), r("zamiana"), r("brzeg"), r("ofiary")]},
         {"id": "kapelusz", "name": "Kapelusz z piórami", "owner": "Ty, potem MacGregor", "place": "nabrzeze", "seeded": r("bank"), "uses": [r("macgregor"), r("paryz"), r("pogrzeb")]},
         {"id": "telefon", "name": "Telefon", "owner": "Ty", "place": "salon", "seeded": r("budzisz"), "uses": [r("kanapa"), r("klamra")]},
@@ -39,7 +39,7 @@ SWIAT = {
     "threads": [
         {"id": "t_dziura", "title": "Dziura w mapie", "setup": [r("zap_idea")], "clues": [r("budzisz"), r("pytanie"), r("brzeg")], "payoff": [r("odpowiedz"), r("klamra")], "open": False},
         {"id": "t_szewc", "title": "Szewc księżniczki", "setup": [r("szewc")], "clues": [], "payoff": [r("ofiary")], "open": False},
-        {"id": "t_rodzina", "title": "Rodzina z walizkami", "setup": [r("stawka")], "clues": [r("mieszkac"), r("zamiana")], "payoff": [r("brzeg")], "open": False},
+        {"id": "t_rodzina", "title": "Rodzina z walizkami", "setup": [r("stawka")], "clues": [r("glupcy"), r("mieszkac"), r("zamiana")], "payoff": [r("brzeg")], "open": False},
         {"id": "t_kara", "title": "Czy oszust za to zapłaci?", "setup": [r("macgregor")], "clues": [r("bronia"), r("urzednik")], "payoff": [r("pogrzeb")], "open": False},
     ],
     "spoilers": [{"pattern": r"\bMacGregor\b", "notBefore": r("macgregor"), "why": "Zwrot w połowie filmu: to zrobił prawdziwy człowiek"}],
@@ -48,5 +48,7 @@ SWIAT = {
         {"id": "D2", "text": "Film o kraju, który nie istnieje; scenariusz łączy wersję własną i wersję Gemini. Reżyser: „Zatwierdzam scenariusz i ujęcie, rób kolejne ujęcia”.", "at": "2026-12-31", "by": "reżyser"},
         {"id": "D3", "text": "Kapelusz z piórami bohater wkłada w »bank«, żeby w »macgregor« było co odłożyć.", "at": "2026-12-31", "by": "wykonawca"},
         {"id": "D4", "text": "Na orderze szewca jest but, nie przedmiot, który z daleka może wyglądać jak broń: prawdziwy szewc odebrał sobie życie, więc nic w kadrze do tego nie nawiązuje.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D5", "text": "Język ruchu z filmu wskazanego przez reżysera („za zbyt stateczny, skopiuj styl animacji całego filmu”): bohater gra całym ciałem, nowa sytuacja co 3–4 s, szybka kamera (Wytyczne 1.42). Scenariusz bez zmian. Ujęcia od »brzeg« do »flota« zostają spokojne.", "at": "2026-12-31", "by": "reżyser"},
+        {"id": "D6", "text": "Ojciec, matka i dziecko przechodzą ulicą przed bankiem w »glupcy«, bez walizek: to ta sama rodzina, zanim cokolwiek kupi.", "at": "2026-12-31", "by": "wykonawca"},
     ],
 }

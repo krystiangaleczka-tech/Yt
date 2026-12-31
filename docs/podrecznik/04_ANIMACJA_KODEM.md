@@ -142,3 +142,20 @@ zmieniają w rysunku, tylko pilnują) → ruch lalek na jednej scenie próbnej �
 i nowym rigu) → po akceptacji rysowanie całego filmu → dźwięk z paczki przy etapie dźwięku. Każdy moduł ma dowód celowym
 błędem (Wytyczne 1.32): tabliczka postawiona na twarzy musi dać błąd kontroli.
 
+## Zestaw ruchu (31.12.2026, „Kraj, który nie istnieje”)
+
+Powód i zasady: Wytyczne 1.42. Kod: `output/kraj-1822/ruch.py`. Wszystkie funkcje biorą czas `t`, kamerę i miejsce na ziemi, a nie wysokość pasa.
+
+| Potrzeba | Funkcja | Uwaga |
+|---|---|---|
+| Bohater całym ciałem | `cialo(can, t, v, kam, x, ziemia, p)` | `chod` = faza kroku w cyklach, `kuc`, `skok`, `stopy`, `wP` / `wL` = dłoń względem pasa |
+| Osoba z obsady całym ciałem | `cala(…, kto, …)` | te same parametry |
+| Przechodzień w tle | `idzie(…)` | 12 gotowych faz, tani w rysowaniu |
+| Salto, spadanie | `poza_b("skok")`, `poza_b("lot1")` | jeden wycinek, można go obracać |
+| Hamowanie, lądowanie | `kurzy(…)` i `stopy` z `bok=True` | kurz w kolorze miejsca (`ton`) |
+| Szybka kamera | `smuga(obraz, kamera przed klatką, kamera teraz)` | działa sama dopiero od pewnej prędkości |
+| Wejście przez dziurę | `otwor(…)` | dwa pełne obrazy, kształt rośnie do brzegów kadru |
+
+- Prędkość chodu dobieraj do kroku (`V_CHODU`), inaczej stopy ślizgają się po ziemi.
+- Dłoń bliżej barku niż ok. 40 % długości ręki nie ma dobrej pozy: odsuń postać albo rzecz, nie wymuszaj łokcia. Każde nowe ujęcie przechodzi `kontrola_rak.py`.
+- Rzeczy, których postać dotyka w biegu (gałka dźwigni, drzewce flagi, papier), mają jedną funkcję położenia; dłoń i rzecz czytają to samo miejsce.

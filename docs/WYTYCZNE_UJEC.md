@@ -964,6 +964,39 @@ początkowe 12 ujęć, bo tam też są jakieś dziwne rzeczy, np. postacie za ja
   w którym rzędzie, czy coś z blatu leży komuś na torsie. Na twarz i dłoń postaci, o której jest ujęcie, kontrola układu
   `u.widac(…, 0.95)`.
 
+### 1.42 Ujęcie jest w ruchu: ciało, kamera i świat grają cały czas (reżyser 31.12.2026)
+
+Reżyser o ujęciach 2–9 filmu „Kraj, który nie istnieje”: „jest za zbyt stateczny, skopiuj styl animacji całego filmu”
+(wzór: „Could You Become a Billionaire If You Woke Up in 1920?”). Bierzemy **język ruchu**, nie treść, rysunki ani gagi wzoru
+(Podręcznik → Oryginalność).
+
+Jak rusza się wzór (290 s przejrzane w arkuszach po 2,5 klatki/s; ustawienia liczone ręcznie, więc w przybliżeniu):
+
+| Co | Wzór | Nasze 1–9 przed zmianą |
+|---|---|---|
+| Nowe ustawienie albo nowa sytuacja | co ok. 3,5 s | co ok. 7 s |
+| Cięcia | ok. jedna trzecia zmian, resztę prowadzi kamera albo przemiana | tak samo mało cięć, ale bez zmian pomiędzy |
+| Bohater | całe ciało: idzie, biegnie, skacze, spada, hamuje | stoi do pasa, ruszają się ręce i głowa |
+
+Zasady dla filmów w tym stylu:
+
+- **Nowa sytuacja najpóźniej co 3–4 s**, a coś nowego wchodzi do kadru co 0,4–1 s: z góry, z boku, spod nóg albo z książki.
+- **Bohater ma nogi i ich używa.** Wchodzi krokiem albo biegiem, hamuje na piętach, skacze na rzecz, o której mowa, spada, wspina się.
+  Stoi tylko wtedy, gdy patrzy na nas albo czeka na skutek.
+- **Poza strzela w 2–4 klatki i trzyma 0,4–0,8 s.** Równy, powolny ruch przez całe ujęcie to nie jest gra.
+- **Kamera odpoczywa, potem przeskakuje w 0,2–0,35 s ze smugą.** Powolny najazd przez całe ujęcie nie zastępuje zmiany kadru.
+  Szybki ruch ma powód: wyprzedza bohatera, pokazuje skutek albo cenę, wraca na twarz.
+- **Zmiana miejsca jest akcją**, a nie cięciem w środku ujęcia: ściany otwierają się jak książka, bohater spada przez niebo, wchodzimy przez dziurę w mapie,
+  papier zmienia się w statek, mapa opada jak kurtyna.
+- **Tło żyje:** przechodnie idą, tłum rośnie, rzeczy na sznurze kołyszą się od huku. Rzecz, o której mowa, jest większa, niż widz się spodziewa.
+- **Licznik jest rekwizytem** (tabliczka na sznurku, karty kalendarza), nie nakładką w rogu (1.38).
+- **Oddech zostaje:** po każdym gagu 0,4–0,8 s ciszy w obrazie, najlepiej na twarzy bohatera. Ujęcia poważne (śmierć, żałoba, puenta) tej zasady nie
+  stosują: tam ruch jest wolny albo go nie ma.
+- Smuga i pęd nie zwalniają z 1.36 i 1.40–1.41: w chwili, gdy poza się zatrzymuje, twarz jest odsłonięta, a napis cały w kadrze.
+
+Narzędzia: `output/kraj-1822/ruch.py` (całe ciało z kolanami, fazy chodu, lot, kurz, promienie, smuga, przelot przez otwór).
+Miara: odsetek zmienionych pikseli na 1/12 s porównany z wzorem w tym samym odcinku filmu.
+
 ## 2. Obrazy generowane do ujęć (AI, Paper Theatre, pozy)
 
 - Osobne warstwy: tło bez postaci, postać (PNG RGBA, przezroczyste tło), **pierwszy plan zasłaniający** (drzwi z
@@ -995,6 +1028,8 @@ Zanim ujęcie trafi do Studio do oceny:
    - **Dźwięk**: przy opisie ujęcia przejdź listę `efekty.ZDARZENIA` — każde zdarzenie z osi czasu (0.4) ma swój
      dźwięk w tej samej sekundzie; wysuwanie lalek, opadanie płacht i gesty też.
    - **Wydarzenie się kończy**: na ostatniej klatce wzrost, przemarsz albo upadek jest skończony i stoi chwilę (1.18).
+   - **Ruch** (1.42, filmy w stylu „ends”): nowa sytuacja najpóźniej co 3–4 s; bohater choć raz idzie, biegnie, skacze albo spada; kamera ma szybki przeskok,
+     a nie tylko powolny najazd; pozy strzelają i trzymają; po gagu jest oddech. Ujęcia poważne sprawdzasz odwrotnie: czy nic nie skacze.
    - **Dłonie i meble** (1.41): przy każdej dłoni w kadrze wskaż lalkę, do której należy — sama dłoń albo rękaw bez
      głowy i barku w tym kadrze to błąd, także w klatce pełnego najazdu; przy każdym meblu zapisz, kto stoi za nim, a kto
      przed nim — nic z blatu nie leży na torsie, nikt zza stołu nie wychodzi za jego koniec (reżyser 18.12.2026: „co to
@@ -1393,6 +1428,8 @@ i błędy znalezione w kontroli.
 | NVIDIA, druga ocena czterech próbek (17.12, reżyser wkleił ocenę) | ucięty szyld COMPUTERS · SOFTWARE · GAMES (nv1_polki); kreska skreślenia na planie „przód” jechała po „NV2” i napis czytał się jak odwrócony (tokio_spowiedz); krzaki pierwszego planu z prostą krawędzią arkusza (riva_premiera, krypto_wyprzedaz); Jensen zasłaniał „30 DAYS” głową i dłonią, bo napis zegara sklejonego w kodzie nie trafiał do kontroli (riva_zegar); tabliczki KILL CUDA! niesione do góry nogami (wallstreet_bunt); ściśnięty ekran telefonu na ladzie jak czarny artefakt (tatuaz_placz); piknięcie nie zakrywało końcówki „-l” w „kill” | 1.29 (krawędź arkusza, rzecz leżąca płasko), 1.34 (tył tabliczki, znak w arkuszu rzeczy), 1.36 (napis dekoracji sklejonej w kodzie); `cenzura.py`: zapas po słowie osobno dla każdego słowa |
 | NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
 | Kraj, którego nie ma (Poyais), plansza obsady i ujęcia 2–9 (31.12.2026, reżyser narysował kreski na planszy) | „nigdy nie wygina ręki do środka, bo już widzę, że kilka ujęć je ma” — w spoczynku łokcie szły do tułowia, bo stronę zgięcia wpisywało się ręcznie w każdym ujęciu; teraz liczy ją rig | 1.28 |
+| Kraj, który nie istnieje (Poyais), ujęcia 2–9 (31.12.2026, reżyser przysłał nagranie wzoru) | „jest za zbyt stateczny, skopiuj styl animacji całego filmu” — bohater stał do pasa, nowa sytuacja co ok. 7 s, kamera powoli najeżdżała; osiem ujęć rozpisanych od nowa na chód, bieg, skok i szybką kamerę | 1.42 |
+| Kraj, który nie istnieje, order szewca (31.12.2026, kontrola wykonawcy) | order nadlatywał na linie na szyję szewca, a prawdziwy szewc odebrał sobie życie; lina usunięta, bohater podaje order z ręki, szewc po upadku śmieje się | księga świata D4: przed nowym gagiem z prawdziwą osobą przeczytaj jej los |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

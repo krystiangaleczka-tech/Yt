@@ -1,6 +1,7 @@
 """Miejsce „mapa_ameryki”: wielka ścienna mapa Ameryki (pytanie; później polowa i flota)."""
 import math
 
+import ruch as M
 import rysunki_kraj as D
 import rzeczy as RZ
 from rysunki_kraj import ATRAMENT, hat, kawalek, klej, napis, nowy, pr_, px
@@ -123,10 +124,23 @@ def zaslona(can, u, kam=None):
         klad(can, rewers(), 400, 60 - 1140 * (1 - u), Kamera(), 1.0, 0.6 * math.sin(u * 3))
 
 
+@RY
+def podloga():
+    """Deski gabinetu. Kotwica: środek tylnej krawędzi."""
+    w, h = 2000, 260
+    im = kawalek(w, h, pr_(-6, 22, w + 6, h + 6), (150, 104, 74), 121, edge=0)
+    for j, y in enumerate((62, 112, 176)):
+        RZ.kr(im, [((0, y), (w, y))] + [((x + 100 * (j % 2), y), (x + 100 * (j % 2) - 10, y + (50, 64, 80)[j])) for x in range(40, w, 230)], (86, 54, 40), 0.8, 2.8)
+    im = klej(im, kawalek(w, h, pr_(-6, 2, w + 6, 34), (222, 206, 178), 122, edge=3))
+    return zrob(im, (w / 2, 4), 1.0, kontur=2.6)[0]
+
+
 # ---------- pytanie ----------
-WBIJA, PEKA, WPADA, RUSZA, BRZEG, SPADA = 0.30, 2.55, 3.30, 0.9, 6.30, 7.40
-HX, HY, S = 44, 930, 0.86
-SZLAK = [LON, GEO(-14, 46), GEO(-34, 36), GEO(-52, 27), GEO(-63, 20), (POY[0] + 128, POY[1] - 10)]
+# słowa lektora: how 0,0 · sell 1,1 · country 1,9 · doesn't exist 2,7–3,3 · what happens 3,8 · buyers 5,4 · arrive 5,7–6,1
+WBIJA, SALE, PEKA, WPADA, ZAJRZ, RUSZA, BRZEG, LAPIE, SPADA = 0.34, 1.10, 2.56, 3.10, 3.36, 4.34, 5.66, 6.04, 7.14
+S, ZIE = 0.52, 972
+SZLAK = [LON, GEO(-14, 46), GEO(-34, 36), GEO(-52, 27), GEO(-63, 20), (POY[0] + 150, POY[1] - 6)]
+KUPCY = [("pan0", -300, 0.0, 1), ("dama1", -90, 0.10, 1), ("pan3", 640, 0.05, 1), ("dama0", 850, 0.16, -1), ("pan1", 1020, 0.10, -1)]
 
 
 def _szlak(u):
@@ -137,99 +151,248 @@ def _szlak(u):
     return tuple(0.5 * (2 * b[k] + (c[k] - a[k]) * q + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * q * q + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * q ** 3) for k in (0, 1))
 
 
+faza_szlaku = lambda t: tor(t, [(RUSZA, 0), (BRZEG - 0.30, 0.90), (BRZEG, 1.0, wyh)])
+
+
+def gdzie_statek(t):
+    x, y = na(_szlak(faza_szlaku(t)))
+    n = pr(t, BRZEG, 0.2)
+    ciag = 0 if t < LAPIE else 1
+    return x - 22 * n + 30 * ease(pr(t, LAPIE, 0.3)) + 9 * math.sin((t - LAPIE) * 13) * ciag, y + 12 * n - 6 * ease(pr(t, LAPIE, 0.3)), n
+
+
+def kam_pytanie(t):
+    if RUSZA + 0.06 < t < BRZEG + 0.10:  # jedzie razem ze statkiem
+        x, y, _ = gdzie_statek(t)
+        k = ease(pr(t, RUSZA + 0.06, 0.2))
+        q = Kamera(lerp(980, x - 30, k), lerp(300, y - 44, k), 2.0)
+    else:
+        x0, y0, _ = gdzie_statek(BRZEG + 0.10)
+        q = Kamera(*M.kam_tor(t, [(0, (60, 600, 1.02)), (WBIJA, (180, 606, 1.10)), (WBIJA + 0.12, (300, 600, 1.34), wyh), (0.86, (300, 600, 1.36)), (1.06, (340, 598, 1.04), wyh), (PEKA, (340, 598, 1.06)), (PEKA + 0.16, (330, 590, 1.40), wyh), (WPADA, (336, 588, 1.46)), (ZAJRZ, (340, 590, 1.46)),
+                            (ZAJRZ + 0.20, (PX + 4, PY + 2, 2.7), wyh), (RUSZA - 0.24, (PX + 8, PY + 2, 2.85)), (RUSZA + 0.06, (980, 300, 2.0)), (BRZEG + 0.10, (x0 - 30, y0 - 44, 2.0)), (LAPIE - 0.10, (x0 - 30, y0 - 40, 2.06)), (LAPIE + 0.10, (520, 640, 1.34), wyh), (SPADA, (524, 638, 1.44)), (8, (524, 638, 1.44))]))
+    d = 11 * math.exp(-9 * (t - WBIJA)) * (t > WBIJA) + 10 * math.exp(-9 * (t - WPADA)) * (t > WPADA) + 5 * math.exp(-9 * (t - BRZEG)) * (t > BRZEG)
+    q.dx, q.dy = d * math.sin(t * 73), d * math.cos(t * 61)
+    return q
+
+
 def pytanie(t):
-    """Bohater wbija flagę POYAIS w mapę i jest dumny · z Londynu rusza mały statek po kreskach · na „doesn't exist” papier pęka, flaga wpada w dziurę, widać dżunglę ·
-    on zagląda, potem patrzy na nas · na „arrive” statek dojeżdża do brzegu dziury i kiwa się nad nią · mapa spada z listwy i zakrywa kadr."""
-    kam = Kamera(*tor(t, [(0, (270, 590, 1.30)), (0.40, (276, 592, 1.28)), (1.6, (420, 584, 1.03)), (PEKA, (400, 584, 1.05)), (WPADA + 0.1, (260, 606, 1.42), wyh), (4.6, (264, 606, 1.45)), (5.5, (330, 590, 1.26)), (BRZEG, (330, 600, 1.40)), (8.1, (330, 602, 1.46))]),
-                 6 * math.exp(-9 * (t - WBIJA)) * (t > WBIJA) * math.sin(t * 73), 6 * math.exp(-9 * (t - WPADA)) * (t > WPADA) * math.cos(t * 61))
+    """Bohater wpada z rozbiegu i z wyskoku wbija flagę w ścienną mapę · odskakuje, prezentuje, spada FOR SALE, z dołu wyrastają ręce z pieniędzmi · na „doesn't exist” papier pęka, flaga z tabliczką wpadają w dziurę, ręce znikają ·
+    kamera wchodzi do dziury: liście, trzy pary ślepi, on zagląda z boku · komar ucieka i prowadzi wzrok do Londynu · statek pełen ludzi płynie, kamera razem z nim · staje dziobem nad dziurą, ludzie milkną ·
+    bohater łapie go za rufę i zapiera się piętami, patrzy na nas · mapa spada i zakrywa kadr."""
+    kam = kam_pytanie(t)
     v = int(t * 8 + 1e-6) % 3
     can = plotno((92, 130, 150), 23)
     klad(can, sciana(), 400, 1140, kam, 0.7)
+    klad(can, podloga(), 240, 908, kam, 0.96)
     dz = t > WPADA
     if dz:
         klad(can, D.dzungla(), PX, PY, kam, 0.95, 1.2 * math.sin(t * 1.7), 0.74, 0.70)
-        o = clamp((t - 4.0) / 0.06) * (0.1 if 5.0 < t < 5.08 else 1)
-        if o:
-            klad(can, D.oczy(), PX - 34, PY + 14, kam, 0.97, 0, 0.62, 0.62 * o)
-    klad(can, mapa_am(dz), MX, MY, kam, 1, drga(t, WBIJA, 0.5, 5, 6) + drga(t, WPADA, 0.5, 5, 6), MS, MS)
+        for x, y, s, a in ((-34, 14, 0.62, ZAJRZ + 0.16), (52, -10, 0.42, ZAJRZ + 0.32), (22, 44, 0.36, ZAJRZ + 0.44)):
+            o = back(pr(t, a, 0.10), 3) * (0.1 if a + 0.28 < t < a + 0.34 else 1)
+            if o > 0:
+                klad(can, D.oczy(), PX + x + 5 * math.sin(t * 9) * (t > a + 0.34), PY + y, kam, 0.97, 0, s, s * o)
+    klad(can, mapa_am(dz), MX, MY, kam, 1, drga(t, WBIJA, 0.9, 5, 5) + drga(t, WPADA, 0.8, 5, 6) + drga(t, BRZEG, 0.4, 5, 6), MS, MS)
     d = ImageDraw.Draw(can)
-    k = ease(pr(t, RUSZA, BRZEG - RUSZA)) if t < BRZEG else 1
-    k = tor(t, [(RUSZA, 0), (4.0, 0.52), (BRZEG, 1)])
+    k = faza_szlaku(t)
     for j in range(46):  # kreski szlaku
         if j / 46 < k:
             a, b = (kam.pkt(*na(_szlak(q))) for q in (j / 46, (j + 0.5) / 46))
-            d.line([a, b], fill=(178, 44, 40, 255), width=round(4 * Q))
-    if PEKA < t <= WPADA:  # pęknięcia przed dziurą
+            d.line([a, b], fill=(178, 44, 40, 255), width=round(3.4 * Q * kam.zp(1) / 0.78))
+    if PEKA < t <= WPADA:  # pęknięcia rosną skokami
         q = pr(t, PEKA, WPADA - PEKA)
-        for j in range(7):
-            a = j * 0.9 + 0.3
+        for j in range(8):
+            a = j * 0.79 + 0.3
             p = [(PX, PY)]
-            for m in range(1, 5):
-                r = 30 * m * MS
-                if m <= q * 5:
-                    p.append((PX + r * math.cos(a + 0.13 * (-1) ** m), PY + 0.8 * r * math.sin(a + 0.13 * (-1) ** m)))
+            for m in range(1, 6):
+                r_ = 28 * m * MS
+                if m <= q * 7 - (j % 3) * 0.8:
+                    p.append((PX + r_ * math.cos(a + 0.16 * (-1) ** m), PY + 0.85 * r_ * math.sin(a + 0.16 * (-1) ** m)))
             if len(p) > 1:
-                d.line([kam.pkt(*c) for c in p], fill=(60, 40, 34, 255), width=round(3 * Q), joint="curve")
+                d.line([kam.pkt(*c) for c in p], fill=(60, 40, 34, 255), width=round(3 * Q * kam.zp(1) / 0.78), joint="curve")
     if dz:
         for j, (x, y, rot, s) in enumerate(((-104, 30, -100, 0.7), (6, -78, -4, 0.8), (112, -6, 70, 0.7), (46, 76, 168, 0.75))):
-            klad(can, strzep(j % 2), PX + x * MS, PY + y * MS, kam, 1.01, rot + drga(t, WPADA, 30, 4, 4) + 3 * math.sin(t * 3 + j), s, s * back(pr(t, WPADA, 0.2)))
-        for i, (x, y, rot, s, od) in enumerate(((-60, 56, 158, 0.50, 0.1), (30, 60, 62, 0.44, 0.2), (-44, -40, 214, 0.42, 0.3))):
-            q = back(pr(t, WPADA + od, 0.3), 2.6) * s
+            klad(can, strzep(j % 2), PX + x * MS, PY + y * MS, kam, 1.01, rot + drga(t, WPADA, 34, 4, 4) + 3 * math.sin(t * 3 + j), s, s * back(pr(t, WPADA, 0.16)))
+        for i, (x, y, rot, s, od) in enumerate(((-60, 56, 158, 0.50, 0.30), (30, 60, 62, 0.44, 0.38), (-44, -40, 214, 0.42, 0.46))):
+            q = back(pr(t, WPADA + od, 0.18), 3) * s
             klad(can, D.lisc(i % 3), PX + x, PY + y, kam, 1.02, rot + 6 * math.sin(t * 3.1 + i * 1.7), q, q)
-    # flaga i tabliczka POYAIS
-    if t < WPADA + 0.45:
-        u = t - WPADA
-        dy = tor(t, [(0, -110), (WBIJA, 0, wej)]) if u < 0 else 40 * u + 700 * u * u
-        w = 1 if u < 0 else max(0.05, 1 - u * 2.1)
-        if u < 0.40:
-            rot = drga(t, WBIJA, 8, 5, 4) + 2 * math.sin(t * 2.4) + (4 * math.sin(t * 50) * pr(t, PEKA, 0.5) if u < 0 else 60 * u)
-            klad(can, RZ.flaga(), PX, PY + 6 + (dy if u < 0 else dy * 0.35), kam, 1.02, rot, 0.86 * w, 0.86 * w)
-    if 0.42 < t < WPADA + 0.45:  # podpis pod flagą, wpada razem z nią
-        u = max(0, t - WPADA)
-        w = back(pr(t, 0.42, 0.28), 2.2) * max(0.02, 1 - 2.2 * u)
-        klad(can, RZ.tabliczka("POYAIS", 44, (250, 243, 222), (48, 28, 22), (64, 148, 84)), PX + 118 - 160 * u, PY + 14 + 60 * u, kam, 1.02, 2 * math.sin(t * 2.1) + 120 * u + 3 * math.sin(t * 47) * pr(t, PEKA, 0.5) * (u == 0), w, w)
-    # statek
-    if t > RUSZA - 0.3:
-        x, y = na(_szlak(k))
-        nad = clamp((t - BRZEG) / 0.3)
-        rot = 3 * math.sin(t * 5) - 13 * nad + 9 * nad * math.sin((t - BRZEG) * 7)
-        klad(can, RZ.statek(), x - 6 * nad, y + 16, kam, 1.03, rot, -0.23 * back(pr(t, RUSZA - 0.3, 0.3)), 0.23 * back(pr(t, RUSZA - 0.3, 0.3)))
-    # bohater przed mapą, za biurkiem
-    mina = "radosc" if WBIJA < t < PEKA - 0.1 else "zdziwienie" if WPADA < t < 4.05 or BRZEG - 0.1 < t < 7.1 else "neutral"
-    wz = (6, -4) if t < WBIJA else (6, 3) if t < 4.05 else (0.01, 0) if t < 5.0 else (6, -4)
-    dl = tor(t, [(0, (PX - 10, PY - 124)), (WBIJA, (PX - 2, PY - 44), wej), (0.8, (PX - 4, PY - 46)), (1.15, (PX - 40, PY + 20)), (PEKA, (PX - 40, PY + 20)), (WPADA, (PX - 60, PY - 60)), (WPADA + 0.2, (PX - 150, PY + 30), wyh), (4.2, (PX - 150, PY + 40)), (5.2, (PX - 144, PY + 44)), (BRZEG - 0.1, (PX - 144, PY + 44)), (BRZEG + 0.2, (PX - 100, PY - 14), back), (8.1, (PX - 100, PY - 10))])
-    bohater(can, t, v, kam, HX, HY, dict(dy=tor(t, [(0, -18), (WBIJA, 14, wej), (0.7, 0, back), (WPADA, 0), (WPADA + 0.1, -18, wyh), (3.8, 0)]), sq=tor(t, [(0, 0.04), (WBIJA, -0.05, wej), (0.7, 0, back), (8.1, 0)]) + 0.007 * math.sin(t * 2),
-                                         lean=tor(t, [(0, 4), (WBIJA, 9, wej), (1.2, 1), (PEKA, 2), (WPADA + 0.15, -5, wyh), (4.2, 0), (BRZEG, 2), (BRZEG + 0.2, 6)]),
-                                         grot=tor(t, [(0, 3), (WBIJA, 8), (1.0, -5), (1.8, 4), (PEKA, 6), (WPADA + 0.1, -6, wyh), (4.1, -2), (5.2, 4), (8.1, 5)]) + szum(t, 4, 1.2), mina=mina, wz=wz, mrug=mina != "radosc" and mrugniecie(t, 4.45, 5.6), s=S,
-                                         P=(dl, 1), L=((HX - 112, 940 + 3 * math.sin(t * 2)), 1), dP="piesc" if t < 0.86 else "otwarta"))
-    klad(can, biurko(), 400, 936, kam, 1.03)
-    klad(can, sloik(), -210, 1000, kam, 1.06, 0.6 * math.sin(t * 2) + drga(t, WBIJA, 3, 6, 6), 0.9, 0.9)
+    for j in range(9):  # strzępy lecą po pęknięciu
+        u = pr(t, WPADA, 0.7)
+        if 0 < u < 1:
+            a = j * 0.7
+            klad(can, strzep(j % 2), PX + (90 + 260 * u) * math.cos(a), PY + (70 + 90 * u) * math.sin(a) + 520 * u * u, kam, 1.06, 500 * u + 40 * j, 0.42, 0.42)
+    # flaga i tabliczki: stoją, drżą przy pękaniu, wpadają w dziurę
+    drz = 4 * math.sin(t * 50) * pr(t, PEKA, 0.4) * (t < WPADA)
+    u = max(0, t - WPADA)
+    if WBIJA <= t < WPADA + 0.4:
+        w = max(0.05, 1 - u * 2.4)
+        klad(can, RZ.flaga(), PX, PY + 6 + 30 * u + 240 * u * u, kam, 1.02, drga(t, WBIJA, 16, 5, 4) + 2 * math.sin(t * 2.4) + drz + 110 * u, 0.92 * w, 0.92 * w)
+        for txt, r_, kol, farba, rama, x, y, a in (("POYAIS", 44, (250, 243, 222), (48, 28, 22), (64, 148, 84), 128, 18, 0.44), ("FOR SALE", 46, (196, 58, 48), (252, 244, 222), (120, 36, 32), 190, 96, SALE)):
+            if t > a:
+                w2 = back(pr(t, a, 0.18), 2.6) * max(0.02, 1 - 2.4 * u)
+                klad(can, RZ.tabliczka(txt, r_, kol, farba, rama), PX + x - 260 * u, PY + y + 40 * u, kam, 1.03, 2 * math.sin(t * 2.1 + x) + drga(t, a + 0.1, 9, 5, 5) - 160 * u + drz, w2, w2)
+    statek_z_ludzmi(can, t, kam)
+    hero(can, t, v, kam)
+    klad(can, sloik(), -190, 990, kam, 1.02, 0.6 * math.sin(t * 2) + drga(t, WBIJA, 5, 6, 5), 0.8, 0.8)
+    if RUSZA - 0.62 < t < RUSZA + 0.5:  # komar wylatuje z dziury w stronę Londynu
+        x, y = tor(t, [(RUSZA - 0.62, (PX + 40, PY + 10)), (RUSZA - 0.34, (PX + 96, PY - 60)), (RUSZA - 0.14, (PX + 60, PY - 90)), (RUSZA + 0.24, (LON_[0] - 60, LON_[1] - 50), wyh), (RUSZA + 0.5, (LON_[0] + 420, LON_[1] - 260))])
+        klad(can, D.komar(int(t * 24) % 2), x + 5 * math.sin(t * 31), y + 4 * math.cos(t * 27), kam, 1.03, 0, 0.44, 0.44)
+    for i, (kto, x, od, str_) in enumerate(KUPCY):  # ręce z pieniędzmi z dołu
+        a = SALE + 0.10 + od
+        k = back(pr(t, a, 0.20), 2) * (1 - wej(pr(t, WPADA + od * 0.5, 0.16)))
+        if k > 0:
+            y = 1396 - 78 * k - 10 * abs(math.sin(t * 7 + i))
+            rot = 3 * math.sin(t * 6 + i)
+            r_ = math.radians(rot)
+            bark = (x + 88 * str_ * math.cos(r_) + 226 * math.sin(r_), y + 88 * str_ * math.sin(r_) - 226 * math.cos(r_))
+            klad(can, D.reka(kto, "banknot")[v], *bark, kam, 1.08, (8 + 3 * (i % 2)) * str_ + 8 * math.sin(t * 10 + i * 2), 1.0, 1.0 * k)
+            klad(can, D.klient(kto)[v], x, y, kam, 1.08, rot, 1, 1)
     winieta(can, (10, 20, 34), 140)
-    im = can
+    im = koniec(can, kam)
+    im = M.smuga(im, kam_pytanie(t - 1 / 24), kam) if t > 0.05 else im
     if t > SPADA:
-        zaslona(im, wej(pr(t, SPADA, 0.30)) * 1.03 - 0.03 * pr(t, SPADA + 0.3, 0.12))
-    return koniec(im, kam)
+        im = im.convert("RGBA")
+        zaslona(im, wej(pr(t, SPADA, 0.24)) * 1.03 - 0.03 * pr(t, SPADA + 0.24, 0.10))
+        from wspolne import rampa
+        rampa(im, kam)
+        im = im.convert("RGB")
+    return im
 
 
-def dz_pytanie(S):
-    from dzwieki import cykady, dzwon, fale, papier, pop, skrzyp, stuk, swist, ton
-    S.dodaj(swist(0.26, 700, 3000), 0.02, 0.35, PX)
-    S.dodaj(stuk(200, 0.18), WBIJA, 0.62, PX)
-    S.dodaj(dzwon(1046, 0.8, 5), WBIJA + 0.12, 0.12)
-    S.dodaj(dzwon(1568, 0.9, 5), WBIJA + 0.24, 0.12)
-    S.dodaj(pop(500), RUSZA - 0.25, 0.2, 1000)
-    for j in range(12):
-        S.dodaj(fale(0.3), RUSZA + 0.2 + j * 0.44, 0.05, 1000 - 50 * j)
+LON_ = na(LON)
+
+
+def statek_z_ludzmi(can, t, kam):
+    import u_ksiazka as K
+    if t < RUSZA:
+        return
+    o = back(pr(t, RUSZA, 0.2), 2.4)
+    x, y, n = gdzie_statek(t)
+    r = 6 * math.sin(t * 7) * (1 - n) - 17 * n + 5 * n * math.sin((t - BRZEG) * 8) + 9 * ease(pr(t, LAPIE, 0.3)) + drga(t, BRZEG, -10, 3, 4)
+    s = 0.27 * o
+    rr = math.radians(r)
+    p = lambda a, b: (x + (a * math.cos(rr) - b * math.sin(rr)) * s, y + 18 + (a * math.sin(rr) + b * math.cos(rr)) * s)  # punkt statku (jednostki rysunku, dziób w lewo)
+    klad(can, RZ.statek(), x, y + 18, kam, 1.0, r, -s, s)
+    for i, (kto, a) in enumerate((("ojciec", -190), ("matka", -60), ("bankier1", 70), ("dziecko", 180))):
+        cisza = t > BRZEG + 0.06 + 0.05 * i
+        sk = 0 if cisza else 26 * abs(math.sin(t * 11 + i * 1.3))
+        X, Y = p(a, 40 - sk)
+        q = M.przechodzien(kto, 0 if cisza else int((t * 1.8 + i * 0.3) % 1 * M.N_FAZ), "zdziwienie" if cisza else "radosc", "" if cisza else "gora")
+        klad(can, q, X, Y, kam, 1.0, r, -0.42 * s, 0.42 * s)
+    klad(can, K.kadlub(), x, y + 18, kam, 1.0, r, -s, s)
+    if t < BRZEG:  # fale z papieru przed dziobem
+        for z in (0, 1):
+            klad(can, RZ.chlap(int(t * 10 + z) % 2), x - 62 + 116 * z, y + 24, kam, 1.0, 0, 0.13, 0.12 + 0.05 * math.sin(t * 20 + z))
+
+
+def hero(can, t, v, kam):
+    p = dict(s=S, sq=0.008 * math.sin(t * 3))
+    zie = ZIE
+    if t < 1.5:  # rozbieg w powietrzu, wbicie, odskok
+        u = pr(t, -0.06, WBIJA + 0.06)
+        x = tor(t, [(0, -260), (WBIJA, 196, lambda q: q), (0.74, 196), (0.98, 74, wyh), (1.5, 74)])
+        p["skok"] = (150 * math.sin(math.pi * (0.25 + 0.55 * u)) if t < WBIJA else tor(t, [(WBIJA, 88), (WBIJA + 0.10, 84), (WBIJA + 0.26, 0, wej), (0.74, 0), (0.86, 46, wyh), (0.98, 0, wej)]))
+        p["stopy"] = tor(t, [(0, ((-104 + 0), 74)), (WBIJA, (-60, 40)), (WBIJA + 0.26, (-40, 0)), (0.74, (-34, 0)), (0.86, (-64, 30)), (0.98, (-34, 0))]), tor(t, [(0, (112, 70)), (WBIJA, (96, 60)), (WBIJA + 0.26, (52, 0)), (0.74, (34, 0)), (0.86, (54, 34)), (0.98, (34, 0))])
+        p["lean"] = tor(t, [(0, -12), (WBIJA, 15, wej), (0.6, 4), (0.74, 0), (0.86, -7), (1.0, 0)])
+        p["kuc"] = tor(t, [(WBIJA + 0.26, 26), (0.56, 0, back), (0.74, 20), (0.80, 0), (0.98, 24), (1.14, 0, back)]) if t > WBIJA + 0.26 else 0
+        p["mina"], p["wz"] = ("radosc", (0, 0)) if t > 0.92 else ("neutral", (6, 2))
+        pas = zie - p["skok"] - (M.BIODRO - 4) * S + p["kuc"]
+        chw = (PX - 4, PY - 58)
+        gora = (x + 168 * S, pas - 560 * S)
+        if t < 0.76:
+            k = pr(t, WBIJA - 0.12, 0.12)
+            p["P"] = (tuple(lerp(a, b, wej(k)) for a, b in zip(gora, chw)),)
+        else:
+            k = back(pr(t, 0.96, 0.16), 2)
+            p["wP"], p["dP"] = (lerp(150, 262, k), lerp(-420, -352, k)), "otwarta"
+            p["wL"], p["dL"] = (lerp(-150, -238, k), lerp(-40, -300, k)), "otwarta"
+        h = p["P"][0] if p.get("P") else None
+        if t < WBIJA:
+            kf = math.radians(lerp(-42, 0, wej(k)))
+            klad(can, RZ.flaga(), h[0] - 72 * math.sin(kf), h[1] + 72 * math.cos(kf), kam, 1.02, math.degrees(kf), 0.92, 0.92)
+    elif t < WPADA + 0.02:  # prezentuje, potem słyszy pękanie
+        x = 74
+        pek = t > PEKA + 0.05
+        p["skok"] = 0 if pek else 16 * abs(math.sin((t - 1.5) * 9))
+        p["mina"], p["wz"] = ("neutral", (6, 2)) if pek else ("radosc", (0, 0))
+        p["grot"] = 9 if pek else 3 * math.sin(t * 9)
+        p["lean"] = tor(t, [(PEKA, 0), (PEKA + 0.12, 5, wyh)])
+        k = 1 - wyh(pr(t, PEKA, 0.14))
+        p["wP"], p["dP"] = (lerp(128, 262, k), lerp(20, -352 + 24 * math.sin(t * 9), k)), "otwarta" if k > 0.5 else "piesc"
+        p["wL"], p["dL"] = (lerp(-128, -238, k), lerp(20, -300 - 24 * math.sin(t * 9), k)), "otwarta" if k > 0.5 else "piesc"
+        if pek:
+            p["mrug"] = mrugniecie(t, PEKA + 0.3)
+    elif t < RUSZA + 0.1:  # odskok, potem zagląda w dziurę z lewej
+        x = tor(t, [(WPADA, 74), (WPADA + 0.14, 30, wyh), (ZAJRZ, 40), (ZAJRZ + 0.3, 128)])
+        p["skok"] = 60 * math.sin(math.pi * pr(t, WPADA, 0.2))
+        p["lean"] = tor(t, [(WPADA, 5), (WPADA + 0.1, -14, wyh), (ZAJRZ, -4), (ZAJRZ + 0.3, 14)])
+        p["mina"], p["wz"] = ("zdziwienie", (6, 2)) if t < ZAJRZ + 0.62 else ("neutral", (0.01, 0))
+        p["grot"] = tor(t, [(WPADA, 0), (ZAJRZ + 0.3, 8), (ZAJRZ + 0.62, 8), (ZAJRZ + 0.74, -3, wyh)])
+        k = pr(t, WPADA, 0.1) * (1 - pr(t, ZAJRZ, 0.2))
+        a, b = tor(k, [(0, (128, 20)), (0.5, (286, -190)), (1, (226, -420))])  # łukiem na zewnątrz, nie przez tułów
+        p["wP"], p["wL"] = (a, b), (-a, b)
+        p["dP"] = p["dL"] = "otwarta" if k > 0.3 else "piesc"
+        p["mrug"] = mrugniecie(t, ZAJRZ + 0.66)
+    elif t < LAPIE - 0.18:
+        return
+    else:  # łapie statek za rufę i zapiera się
+        sx_, sy_, _ = gdzie_statek(t)
+        rufa = (sx_ + 82, sy_ - 4)
+        u = pr(t, LAPIE - 0.18, 0.18)
+        szarp = math.sin((t - LAPIE) * 13) * (t > LAPIE)
+        x = lerp(1000, rufa[0] + 56, wyh(u)) + 6 * szarp
+        p["kuc"] = 46 + 8 * szarp if u >= 1 else 20
+        p["lean"] = lerp(-10, 9, u) + 3 * szarp
+        p["stopy"], p["but"], p["bok"] = ((-150 + 60 * (1 - u), 0), (-60 + 90 * (1 - u), 0)), 0, True
+        p["kier"] = -1
+        p["P"], p["L"] = ((rufa[0] + 30, rufa[1] - 2),), ((rufa[0] - 4, rufa[1] + 14),)
+        p["mina"], p["wz"] = ("zdziwienie", (-6, 0)) if t < LAPIE + 0.42 else ("neutral", (0.01, 0))
+        p["grot"] = -6 + 2 * szarp
+        p["mrug"] = mrugniecie(t, LAPIE + 0.44, LAPIE + 0.84)
+        M.kurzy(can, t, LAPIE, x - 40, ZIE + 6, kam, 0.8)
+    M.cialo(can, t, v, kam, x, zie, p)
+    M.kurzy(can, t, WBIJA + 0.24, 210, ZIE + 6, kam, 0.8)
+    M.kurzy(can, t, 0.96, 74, ZIE + 6, kam, 0.6)
+
+
+def dz_pytanie(S_):
+    from dzwieki import cykady, dzwon, fale, komar, papier, pop, skrzyp, stuk, swist, ton
+    S_.dodaj(swist(0.34, 500, 3000), 0.0, 0.42, 100)
+    S_.dodaj(stuk(170, 0.2), WBIJA, 0.75, PX)
+    S_.dodaj(skrzyp(240, 0.3), WBIJA + 0.02, 0.12, PX)
+    S_.dodaj(stuk(200, 0.12), WBIJA + 0.26, 0.35, 200)
+    S_.dodaj(pop(520), 0.46, 0.24, PX)
+    S_.dodaj(swist(0.16), 0.78, 0.2, 130)
+    S_.dodaj(stuk(210, 0.12), 0.97, 0.3, 74)
+    S_.dodaj(stuk(300, 0.1), SALE + 0.06, 0.45, PX + 150)
+    S_.dodaj(dzwon(1046, 0.8, 5), SALE + 0.10, 0.12)
+    S_.dodaj(dzwon(1568, 0.9, 5), SALE + 0.20, 0.12)
+    for i, (_, x, od, _) in enumerate(KUPCY):
+        S_.dodaj(pop(340 + 50 * i), SALE + 0.12 + od, 0.18, x)
+        S_.dodaj(papier(0.08), SALE + 0.2 + od, 0.2, x)
+    for j in range(6):
+        S_.dodaj(papier(0.08), PEKA + 0.09 * j, 0.2 + 0.05 * j, PX)
+        S_.dodaj(stuk(700 - 60 * j, 0.04), PEKA + 0.09 * j, 0.2, PX)
+    S_.dodaj(papier(0.35), WPADA, 0.6, PX)
+    S_.dodaj(ton(800, 180, 0.5, 2, 0.02), WPADA + 0.04, 0.15, PX)
+    S_.dodaj(swist(0.22), ZAJRZ, 0.3, PX)
+    S_.dodaj(cykady(RUSZA + 0.1 - ZAJRZ), ZAJRZ + 0.02, 0.20, PX)
+    for j, f in enumerate((300, 380, 440)):
+        S_.dodaj(pop(f), ZAJRZ + (0.16, 0.32, 0.44)[j], 0.2, PX)
+    S_.dodaj(komar(0.9), RUSZA - 0.6, 0.12, 600)
+    S_.dodaj(swist(0.34, 300, 2600), RUSZA - 0.26, 0.42, 800)
+    S_.dodaj(pop(500), RUSZA, 0.34, 1000)
+    S_.dodaj(fale(BRZEG - RUSZA), RUSZA, 0.14, 760)
+    for j in range(7):
+        S_.dodaj(pop(520 + 60 * (j % 3)), RUSZA + 0.16 + 0.16 * j, 0.12, 980 - 70 * j)
+    S_.dodaj(skrzyp(330, 0.24), BRZEG, 0.24, 460)
+    S_.dodaj(stuk(130, 0.2), BRZEG, 0.5, 460)
+    S_.dodaj(swist(0.18), LAPIE - 0.18, 0.26, 800)
+    S_.dodaj(stuk(170, 0.14), LAPIE, 0.45, 560)
     for j in range(5):
-        S.dodaj(papier(0.09), PEKA + 0.15 * j, 0.16 + 0.05 * j, PX)
-    S.dodaj(papier(0.35), WPADA, 0.55, PX)
-    S.dodaj(ton(800, 180, 0.5, 2, 0.02), WPADA + 0.02, 0.14, PX)
-    S.dodaj(cykady(SPADA - WPADA), WPADA + 0.05, 0.14, PX)
-    for j in range(4):
-        S.dodaj(skrzyp(330 - 20 * j, 0.22), BRZEG + 0.05 + j * 0.27, 0.12, PX)
-    S.dodaj(swist(0.32, 200, 1600), SPADA - 0.02, 0.45)
-    S.dodaj(papier(0.4), SPADA, 0.45)
-    S.dodaj(stuk(110, 0.2), SPADA + 0.3, 0.5)
+        S_.dodaj(skrzyp(300 - 18 * (j % 2), 0.18), LAPIE + 0.05 + 0.22 * j, 0.13, 520)
+    S_.dodaj(swist(0.28, 200, 1600), SPADA - 0.02, 0.45)
+    S_.dodaj(papier(0.36), SPADA, 0.45)
+    S_.dodaj(stuk(110, 0.18), SPADA + 0.24, 0.5)
 
 
 UJECIA = {"pytanie": (pytanie, dz_pytanie)}

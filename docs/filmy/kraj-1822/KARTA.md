@@ -8,7 +8,8 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - 31.12.2026, temat: „robimy film o kraju, który nie istnieje”.
 - 31.12.2026, scenariusz ostateczny i ujęcie 1: „Zatwierdzam scenariusz i ujęcie, rób kolejne ujęcia”.
 - 31.12.2026, ręce: „nigdy nie wygina ręki do środka” (Wytyczne 1.28); poprawione we wszystkich ujęciach, także w ujęciu 1.
-- Czeka: ujęcia 2–9 (reszta haka i rozdział 1).
+- 31.12.2026, ruch: „za zbyt stateczny, skopiuj styl animacji całego filmu” (nagranie wzoru). Ujęcia 2–9 rozpisane od nowa, w zatwierdzonym ujęciu 1 zmieniona sama kamera (Wytyczne 1.42).
+- Czeka: nowe ujęcia 2–9 i nowa kamera w ujęciu 1.
 - Czeka: paczka dźwięków. W ujęciach 1–9 grają dźwięki robocze liczone w kodzie, a Podręcznik („Dźwięk”) wymaga gotowych plików.
 
 ## Etapy
@@ -17,7 +18,7 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - [x] 2. Scenariusz: zatwierdzony; kontrola retencji 0 błędów, 1 uwaga (przerwy głosu średnio 0,78 s przy celu 0,75 s)
 - [x] 3–4. Plan miejsc (niżej)
 - [x] 5a. Rozpiska (`ujecia/dane.py`) i księga świata (`ujecia/ksiega.py`), kontrola ciągłości: 0 błędów wagi 3 i 2
-- [ ] 5b. Rysunek miejscami: hak i rozdział 1 (ujęcia 1–9) narysowane, czekają na reżysera; rozdziały 2–4 i klamra (ujęcia 10–28) do zrobienia
+- [ ] 5b. Rysunek miejscami: hak i rozdział 1 (ujęcia 1–9) narysowane w nowym języku ruchu, czekają na reżysera; rozdziały 2–4 i klamra (ujęcia 10–28) do zrobienia
 - [ ] 6. Lektor i dźwięk · 7. Kontrole i Studio · 8. Poprawki, render (reżyser), publikacja
 
 ## Idea i oś

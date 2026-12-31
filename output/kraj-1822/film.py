@@ -19,7 +19,7 @@ import dane  # noqa: E402
 import wspolne as C  # noqa: E402
 
 # długość, na którą rozpisano zdarzenia ujęcia; czas z rozpiski jest krótszy, więc całe ujęcie gra odrobinę szybciej
-DL = dict(budzisz=9.2, stawka=11.2, pytanie=8.1, glupcy=8.7, krol=9.4, dzungla=4.7, przewodnik=10.1, szewc=11.3)
+DL = dict(budzisz=8.7, stawka=11.0, pytanie=7.5, glupcy=8.3, krol=9.1, dzungla=4.3, przewodnik=9.7, szewc=10.6)
 TEMPO = lambda k: DL[k] / dane.CZAS[k]
 UJ, BUD = {}, HERE / "build" / "ujecia"
 for m in sorted(HERE.glob("u_*.py")):
@@ -30,13 +30,19 @@ def _licz(z):
     getattr(importlib.import_module(z[0]), z[1])(*z[2])
 
 
-def rozgrzej(p, zad):
-    """Próba na sucho: zbiera arkusze potrzebne w tych chwilach, potem rysuje je równolegle."""
+def _sucho(zad):
     C.SUCHO = []
     for k, t in zad:
         UJ[k][0](t * TEMPO(k))
     lista, C.SUCHO = list(dict.fromkeys(C.SUCHO)), None
-    p.map(_licz, lista, 1)
+    return lista
+
+
+def rozgrzej(p, zad):
+    """Próba na sucho: zbiera arkusze potrzebne w tych chwilach, potem rysuje je równolegle."""
+    n = max(1, math.ceil(len(zad) / 24))
+    lista = [a for q in p.map(_sucho, [zad[i:i + n] for i in range(0, len(zad), n)], 1) for a in q]
+    p.map(_licz, list(dict.fromkeys(lista)), 1)
 
 
 def _mala(a):

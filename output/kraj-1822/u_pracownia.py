@@ -2,6 +2,7 @@
 import math
 
 import ludzie as LD
+import ruch as M
 import rzeczy as RZ
 import u_ksiazka as KS
 from PIL import ImageDraw
@@ -152,7 +153,7 @@ def patyk(dl):
 
 
 def pracownia(can, t, kam):
-    for j in (-1, 0, 1):
+    for j in (-2, -1, 0, 1):
         klad(can, sciana_p(), -900 + 1298 * j + 1298, 890, kam, 0.8)
     klad(can, podloga(), 400, 846, kam, 0.9)
     klad(can, podloga(), 2290, 846, kam, 0.9)
@@ -168,113 +169,211 @@ def pranie(can, t, kam, x0, x1, n, y=236):
 
 
 # ---------- przewodnik ----------
-LADUJE, OTWIERA, KART0, KART1, OPE, KAT, RZE, ODJ, CHWYT = 0.30, 1.55, 2.55, 4.45, 4.75, 5.85, 6.75, 8.00, 8.62
-BX, BY = 400, 836
-STRONY = (1, 48, 96, 144, 201, 260, 310, 355)
+# słowa lektora: guidebook 1,1 · three hundred and fifty-five pages 1,9–4,2 · opera house 5,0 · cathedral 6,1 · gold in the rivers 6,9–8,4
+WALI, PCHA, LEZY, BIEG0, BIEG1, OPE, DACH, SKOK, KAT, NURK, RZE, ODJ, OBROT, CHWYT = 0.46, 1.36, 1.72, 1.98, 4.22, 4.86, 5.28, 5.74, 6.02, 6.70, 7.10, 8.42, 8.54, 9.12
+GR, SB, OPX, KAX, RZX = 946, 0.52, 236, 640, 1070
+STRONY = (1, 24, 48, 72, 96, 120, 144, 172, 201, 230, 260, 285, 310, 332, 355)
+
+
+def kam_przewodnik(t):
+    x, y, z = M.kam_tor(t, [(0, (110, 640, 1.26)), (WALI, (290, 636, 1.30)), (PCHA, (330, 640, 1.42)), (PCHA + 0.24, (380, 610, 1.06), wyh), (BIEG0, (396, 620, 1.12)), (BIEG0 + 0.2, (420, 650, 1.52), wyh), (BIEG1, (420, 640, 1.62)), (BIEG1 + 0.2, (400, 610, 1.24), wyh), (OPE, (390, 610, 1.24)), (OPE + 0.28, (260, 470, 1.18), wyh),
+                      (SKOK, (268, 474, 1.24)), (SKOK + 0.12, (420, 440, 1.08), wyh), (KAT + 0.18, (630, 456, 1.10), wyh), (NURK, (640, 456, 1.14)), (NURK + 0.22, (850, 470, 1.02), wyh), (RZE + 0.10, (1030, 690, 1.40), wyh), (ODJ - 0.04, (1050, 684, 1.50)), (ODJ + 0.18, (560, 590, 1.0), wyh), (CHWYT, (600, 592, 1.03)), (CHWYT + 0.20, (980, 650, 1.62), wyh), (9.8, (990, 650, 1.72))])
+    d = 13 * math.exp(-8 * (t - WALI)) * (t > WALI) + 12 * math.exp(-8 * (t - LEZY)) * (t > LEZY) + 7 * math.exp(-9 * (t - OPE)) * (t > OPE) + 7 * math.exp(-9 * (t - KAT)) * (t > KAT) + 6 * math.exp(-9 * (t - CHWYT)) * (t > CHWYT)
+    return Kamera(x, y, z, d * math.sin(t * 72), d * math.cos(t * 59))
+
+
+OP_K = lambda t: 34 * wej(pr(t, 8.80, 0.20)) + drga(t, 9.0, 3, 4, 5)  # opera pada w prawo, na katedrę
+KA_K = lambda t: tor(t, [(8.98, 0), (CHWYT, 31, wej), (CHWYT + 0.16, 22, back), (9.8, 22)]) + drga(t, CHWYT + 0.1, 2, 4, 3)
+
+
+def stopy_prz(t):
+    """Gdzie stoi bohater: x i wysokość stóp."""
+    if t < BIEG0:
+        return tor(t, [(0, -250), (WALI - 0.02, 250, lambda u: u), (WALI + 0.18, 178, wyh), (1.12, 178), (PCHA - 0.02, 168, wej), (PCHA + 0.2, 214), (LEZY + 0.02, 214), (BIEG0, 400)]), 962 - (962 - GR) * ease(pr(t, LEZY + 0.02, 0.2)) - 130 * math.sin(math.pi * pr(t, LEZY + 0.02, BIEG0 - LEZY - 0.02)) - 70 * math.sin(math.pi * pr(t, WALI, 0.2))
+    dach_o, dach_k = GR - 0.86 * 326, GR - 0.92 * 322
+    if t < SKOK:
+        u = pr(t, OPE, DACH - OPE)
+        return lerp(400, OPX, u), lerp(GR, dach_o, u) - 170 * math.sin(math.pi * u) * (t > OPE)
+    if t < NURK:
+        u = pr(t, SKOK, KAT + 0.16 - SKOK)
+        return lerp(OPX, KAX, u), lerp(dach_o, dach_k, u) - 80 * math.sin(math.pi * u)
+    u = pr(t, NURK, RZE - NURK)
+    return lerp(KAX, RZX, u), lerp(dach_k, 968, u) - 150 * math.sin(math.pi * u)
 
 
 def przewodnik(t):
-    """Bohater z hukiem kładzie przewodnik (prawdziwy tytuł) i jest z niego dumny · książka się otwiera, kartki lecą, licznik stron dobija do 355 ·
-    z książki wyskakują: opera, katedra, rzeka ze złotem · odjazd: opera obraca się tyłem i widać, że stoi na patyku, katedra się przewraca, bohater łapie ją w ostatniej chwili i patrzy na nas."""
-    kam = Kamera(*tor(t, [(0, (400, 596, 1.10)), (1.4, (410, 606, 1.18)), (KART0, (400, 606, 1.10)), (OPE, (330, 600, 1.16)), (KAT, (390, 600, 1.18)), (RZE, (440, 620, 1.20)), (7.8, (440, 620, 1.22)), (ODJ + 0.5, (400, 580, 0.99), ease), (10.1, (404, 584, 1.03))]),
-                 7 * math.exp(-9 * (t - LADUJE)) * (t > LADUJE) * math.sin(t * 72), 8 * math.exp(-9 * (t - LADUJE)) * (t > LADUJE) * math.cos(t * 59))
+    """Bohater idzie z rękami w kieszeni kroku, przed nosem ląduje przewodnik większy od niego (prawdziwy tytuł) · pcha okładkę, książka pada i się otwiera · wbiega na kartki jak na bieżnię, licznik stron pędzi do 355 ·
+    spod nóg wyskakuje opera i wystrzeliwuje go na dach, skacze na katedrę, z katedry salto do rzeki ze złotem · odjazd: opera obraca się tyłem, stoi na patyku, pada na katedrę, a on łapie ją jedną ręką i patrzy na nas."""
+    kam = kam_przewodnik(t)
     v = int(t * 8 + 1e-6) % 3
     can = plotno(SEP, 51)
     pracownia(can, t, kam)
-    pranie(can, t, kam, -380, 1190, 9)
-    # bohater za stołem
-    HX, HY = 400, 850
-    otw = ease(pr(t, OTWIERA, 0.45))
-    spd = wej(pr(t, 0, LADUJE))
-    by = lerp(BY - 190, BY + 6, spd)
-    up = tor(t, [(ODJ + 0.05, 0), (CHWYT, 1, wej)])  # katedra się przewraca
-    katk = 58 * up if t < CHWYT else tor(t, [(CHWYT, 58), (CHWYT + 0.30, 13, back), (10.1, 13)]) + drga(t, CHWYT + 0.3, 3, 3, 3)
-    KX_ = 640
-    # punkt chwytu na katedrze
-    r = math.radians(katk)
-    ch = (KX_ + 126 * math.cos(r) + 176 * math.sin(r), BY + 24 + 126 * math.sin(r) - 176 * math.cos(r))  # zewnętrzny brzeg dalszej wieży: ręka prawie wyprostowana
-    odl = tor(t, [(0, 0), (OTWIERA, 0), (OTWIERA + 0.4, 1), (OPE - 0.1, 1)])  # odsuwa się za książkę
-    sx = HX + tor(t, [(0, -236), (OTWIERA - 0.1, -236), (OTWIERA + 0.55, 0), (KART1, 0), (OPE - 0.1, 10), (ODJ, 10), (CHWYT, 66), (10.1, 60)])
-    KS_ = 600  # zamknięta książka stoi obok niego
-    dP = tor(t, [(0, (KS_ - 176, by - 250)), (LADUJE, (KS_ - 176, BY - 244), wej), (0.8, (KS_ - 170, BY - 250)), (1.0, (KS_ - 120, BY - 446), back), (OTWIERA - 0.05, (KS_ - 120, BY - 446)), (OTWIERA + 0.45, (HX + 236, BY - 246)), (KART0, (HX + 236, BY - 238)), (KART1, (HX + 236, BY - 238)), (OPE + 0.1, (HX + 156, BY - 330), back), (KAT - 0.05, (HX + 156, BY - 300)), (KAT + 0.18, (HX + 262, BY - 170)),
-                 (6.4, (HX + 106, BY - 34)), (ODJ, (HX + 106, BY - 34)), (ODJ + 0.28, (HX + 284, BY - 70)), (CHWYT - 0.12, (HX + 300, BY - 130)), (CHWYT, ch, wej)])
-    if t >= CHWYT:
-        dP = ch
-    if KART0 < t < KART1:
-        dP = (dP[0] - 26 * abs(math.sin(t * 7.5)), dP[1] - 70 * abs(math.sin(t * 7.5)))
-    dL = tor(t, [(0, (sx - 116, BY - 34)), (OTWIERA, (sx - 116, BY - 34)), (KART0, (HX - 236, BY - 238)), (KART1, (HX - 236, BY - 238)), (OPE, (HX - 106, BY - 34))])
-    if KART0 < t < KART1:
-        dL = (dL[0] + 26 * abs(math.cos(t * 7.5)), dL[1] - 70 * abs(math.cos(t * 7.5)))
-    rP = (dP, tor(t, [(0, 1), (OTWIERA, 1), (OTWIERA + 0.4, -1), (KART1, -1), (OPE, 1), (KAT, 1), (6.4, -1), (ODJ, -1), (CHWYT, 1)]))
-    rL = (dL, 1)
-    tyl = "" if t < OTWIERA + 0.3 else "LP" if t < OPE + 0.04 else "L" if t < KAT or t > ODJ + 0.3 else "LP"  # za rozkładankami rąk nie widać
-    mina = "radosc" if LADUJE < t < 1.45 or OPE < t < ODJ - 0.1 else "zdziwienie" if ODJ + 0.1 < t < CHWYT + 0.45 else "neutral"
-    wz = (0, 7) if t < KART1 + 0.2 else (6, 3) if t < CHWYT + 0.45 else (0.01, 0)
-    uniesienie = -120 * (0.5 + 0.5 * odl)  # stoi za stołem
-
-    def ksiazka(c, info):
-        klad(can, blat(), 400, BY, kam, 1.0)
-        if otw < 0.5:
-            klad(can, okladka(), KS_ + 10 - 200 * otw, by + 22, kam, 1.02, drga(t, LADUJE, 2.4, 5, 6), 0.80 * (1 - 1.7 * otw), 0.80 * (1 - 0.05 * drga(t, LADUJE, 1, 5, 8)))
-        else:
-            klad(can, KS.ksiega(), BX, BY + 2, kam, 1.02, 0, 0.62 * (0.4 + 1.2 * (otw - 0.5)), 0.30)
-        if t > OPE:  # patyk stoi za operą, widać go dopiero, gdy się odwróci
-            o = back(pr(t, OPE, 0.34), 1.7)
-            obr = math.cos(math.pi * ease(pr(t, ODJ, 0.5)))
-            klad(can, opera(obr < 0), 196, BY + 20, kam, 1.02, 0.6 * math.sin(t * 1.3) + drga(t, OPE + 0.3, 3, 3, 4), 0.92 * (abs(obr) if abs(obr) > 0.04 else 0.04), 0.92 * o)
-            if obr < 0:
-                klad(can, patyk(250), 274, BY - 216, kam, 1.03, 9, abs(obr), 1.0)
-        if t > RZE:
-            q = back(pr(t, RZE, 0.4), 1.5)
-            klad(can, rzeka(), 850, BY + 8, kam, 1.02, 0, 0.92 * q, 0.36 * q)
-            for j in range(7):
-                od = RZE + 0.25 + j * 0.13
-                if t > od:
-                    x, y = 850 + (-80, 60, -20, 130, -130, 30, 90)[j], BY + (30, 26, 48, 58, 64, 70, 40)[j]
-                    u = pr(t, od, 0.26)
-                    klad(can, zloto(j % 2), x + 5 * math.sin(t * 2 + j), y - 130 * 4 * u * (1 - u) * 0.6, kam, 1.03, 30 * j + 90 * (1 - u), 0.62 * back(u), 0.62 * back(u))
-        if t > KAT:
-            o = back(pr(t, KAT, 0.34), 1.7)
-            if t > ODJ:
-                klad(can, patyk(200), KX_ + 34, BY - 150, kam, 1.01, -14 - 50 * up, 0.9, 0.9)
-            klad(can, katedra_p(), KX_, BY + 24, kam, 1.03, katk + 0.6 * math.sin(t * 1.5 + 1) + drga(t, KAT + 0.3, 3, 3, 4), 0.80, 0.80 * o)
-        if KART0 - 0.1 < t < KART1 + 0.25:  # lecące kartki
-            for j in range(4):
-                u = (t * 3.1 + j / 4) % 1
-                klad(can, KS.strona(), BX, BY + 22, kam, 1.03, 0, 0.60 * math.cos(math.pi * u) * pr(t, KART0 - 0.1, 0.2), 0.20 + 0.15 * math.sin(math.pi * u))
-
-    bohater(can, t, v, kam, sx, HY, dict(s=0.84, dy=tor(t, [(0, -40), (LADUJE, 12, wej), (0.7, 0, back), (ODJ + 0.1, 0), (CHWYT, 10), (CHWYT + 0.4, 0)]), sq=0.007 * math.sin(t * 2),
-                                         lean=tor(t, [(0, -2), (LADUJE, 3, wej), (0.8, 0), (ODJ + 0.1, 0), (CHWYT, 10, wej), (CHWYT + 0.4, 5), (10.1, 5)]), grot=tor(t, [(0, 0), (LADUJE, 6), (0.9, -5), (1.5, 4), (KART0, 6), (KART1, 5), (OPE + 0.2, -6), (KAT + 0.2, 6), (RZE + 0.2, 9), (ODJ, 2), (CHWYT, 9), (CHWYT + 0.5, -3), (10.1, 0)]) + szum(t, 12, 1.2),
-                                         mina=mina, wz=wz, mrug=mina == "neutral" and mrugniecie(t, 1.75, 3.6, 9.35), P=rP, L=rL, tyl=tyl, cala="P" if t > ODJ + 0.3 else "", dP="otwarta" if t > OTWIERA else "piesc", dL="otwarta" if t > OTWIERA else "piesc"), ksiazka)
-    if KART0 - 0.1 < t < OPE + 0.5:  # licznik stron
-        i = min(len(STRONY) - 1, int(pr(t, KART0, KART1 - KART0 - 0.1) * len(STRONY)))
-        k = back(pr(t, KART0 - 0.1, 0.25)) * (1 - pr(t, OPE + 0.2, 0.25))
-        d = drga(t, KART1 - 0.1, 0.25, 4, 5)
-        klad(can, RZ.tabliczka(f"PAGE {STRONY[i]}", 66, KREM, CZERW if i == 7 else ATRAMENT), 790, 330, kam, 1.03, 3 * math.sin(t * 2.1) + (2 * math.sin(t * 40) if i < 7 else 0), max(0.01, k * (1 + d)), max(0.01, k * (1 + d)))
+    w = 3.2 * math.exp(-3 * (t - WALI)) * (t > WALI) + 3 * math.exp(-3 * (t - LEZY)) * (t > LEZY)
+    sznur(can, kam, (-420, 236), (1420, 246), 4, par=0.85)
+    for j in range(13):
+        klad(can, arkusz_sus(j % 2), -340 + 140 * j, 240, kam, 0.85, (2.2 + 4 * w) * math.sin(t * (1.5 + (6 if w > 0.1 else 0)) + j * 1.3) + (9 * math.sin(t * 9 + j) if BIEG0 < t < BIEG1 else 0), 0.9, 0.9)
+    x, zie = stopy_prz(t)
+    # książka
+    if t < LEZY:
+        y = tor(t, [(WALI - 0.22, -120), (WALI, GR + 10, wej), (9, GR + 10)])
+        pad = wej(pr(t, PCHA, LEZY - PCHA))
+        d = drga(t, WALI, 1, 5, 7)
+        if t > WALI - 0.24:
+            klad(can, okladka(), 520, y, kam, 1.0, drga(t, PCHA, 2, 5, 5), (1.04 + 0.5 * pad) * (1 + 0.07 * d), 1.04 * (1 - 0.86 * pad) * (1 - 0.10 * d))
+    else:
+        q = back(pr(t, LEZY, 0.2), 1.8)
+        klad(can, KS.ksiega(), 400, GR - 26, kam, 1.0, 0, 0.72 * (0.45 + 0.55 * q), 0.40 * (1.5 - 0.5 * q))
+    M.kurzy(can, t, WALI, 520, GR + 16, kam, 1.7, 6)
+    M.kurzy(can, t, LEZY, 400, GR + 20, kam, 2.4, 8)
+    if RZE + 0.26 < t < ODJ:  # blask złota
+        q = back(pr(t, RZE + 0.26, 0.18), 1.6)
+        klad(can, M.promienie((255, 228, 140)), RZX, 760, kam, 1, t * 22, 0.7 * q, 0.7 * q)
+    if BIEG0 - 0.1 < t < BIEG1 + 0.1:  # kartki pod stopami jak bieżnia
+        q = pr(t, BIEG0 - 0.1, 0.12) * (1 - pr(t, BIEG1, 0.1))
+        for j in range(5):
+            u = (t * (2.6 + 0.3 * (t - BIEG0)) + j / 5) % 1
+            klad(can, KS.strona(), 400, GR - 2, kam, 1.0, 0, 0.72 * math.cos(math.pi * u) * q, 0.10 + 0.44 * math.sin(math.pi * u) * q)
+        for j in range(9):  # wyrwane kartki lecą za nim
+            u = (t * 1.7 + j / 9) % 1
+            klad(can, arkusz_sus(1), 330 - 800 * u, GR - 40 - (120 + 60 * (j % 5)) * math.sin(math.pi * 0.62 * u) * 2.0, kam, (0.96, 1.04, 1.12)[j % 3], -420 * u + 50 * j, 0.55 * q, 0.55 * q)
+    # opera
+    if t > OPE:
+        o = back(pr(t, OPE, 0.20), 2.4)
+        obr = math.cos(math.pi * ease(pr(t, OBROT, 0.2)))
+        a = OP_K(t)
+        r = math.radians(a)
+        ox, oy = OPX + 168 - 168 * math.cos(r), GR - 168 * math.sin(r)
+        klad(can, opera(obr < 0), ox, oy, kam, 1.0, a + drga(t, OPE + 0.2, 3, 3, 4) + drga(t, DACH, 2, 4, 5), 0.86 * (abs(obr) if abs(obr) > 0.04 else 0.04), 0.86 * o * (1 - 0.05 * drga(t, DACH, 1, 4, 6)))
+        if obr < 0:
+            klad(can, patyk(230), ox + 66 * math.cos(r) + 200 * math.sin(r), oy + 66 * math.sin(r) - 200 * math.cos(r), kam, 1.01, a + 9, abs(obr), 0.94)
+    if t > KAT:
+        o = back(pr(t, KAT, 0.20), 2.4)
+        a = KA_K(t)
+        r = math.radians(a)
+        kx, ky = KAX + 153 - 153 * math.cos(r), GR - 153 * math.sin(r)
+        if t > ODJ:
+            klad(can, patyk(230), kx - 90 * math.cos(r) + 190 * math.sin(r), ky - 90 * math.sin(r) - 190 * math.cos(r), kam, 0.99, a - 12, 0.9, 0.94)
+        klad(can, katedra_p(), kx, ky, kam, 1.01, a + drga(t, KAT + 0.2, 3, 3, 4), 0.92, 0.92 * o)
+    if t > RZE - 0.16:
+        q = back(pr(t, RZE - 0.16, 0.2), 1.8)
+        klad(can, rzeka(), RZX, GR - 34, kam, 1.0, 0, 1.14 * q, 0.62 * q)
+    bohater_prz(can, t, v, kam, x, zie)
+    if t > RZE:  # złota woda i samorodki
+        u = (t - RZE) / 0.5
+        klad(can, RZ.fala(1, (92, 172, 190)), RZX, 958 + 4 * math.sin(t * 3), kam, 1.03, 0, 0.27, 0.9)
+        if u < 1:
+            klad(can, RZ.odcien(RZ.chlap(int(u * 3) % 2), (1.16, 0.84, 0.36)), RZX, 975, kam, 1.03, 0, 1.0 + 0.8 * u, 1.7 * math.sin(math.pi * min(1, u * 0.9 + 0.12)), 1 - u ** 3)
+        for j in range(24):  # fontanny: przy wpadnięciu i przy dwóch garściach
+            a = RZE + 0.02 * (j % 8) + (0, 0.42, 0.84)[j // 8]
+            u = t - a
+            vx, vy = (-420 + 118 * (j % 8)) * (1 + 0.14 * (j // 8)), 920 + 90 * ((j * 5) % 4)
+            if 0 < u:
+                y0 = 880 if j < 8 else 720
+                y = y0 - vy * u + 1150 * u * u
+                pod = 962 + 9 * (j % 4)
+                if y > pod:
+                    if j % 8 in (0, 7):
+                        continue
+                    u = (vy + math.sqrt(vy * vy + 4600 * (pod - y0))) / 2300
+                    y = pod
+                klad(can, zloto(j % 2), RZX + (0 if j < 8 else 112 if vx > 0 else -112) + vx * u * 0.62, y, kam, 1.04, 300 * u + 50 * j, 0.62, 0.62)
+    if BIEG0 - 0.1 < t < OPE + 0.3:  # licznik stron na sznurku
+        i = min(len(STRONY) - 1, int(pr(t, BIEG0, BIEG1 - BIEG0 - 0.06) ** 0.9 * len(STRONY)))
+        y = tor(t, [(BIEG0 - 0.1, 60), (BIEG0 + 0.12, 474, back), (OPE, 474), (OPE + 0.2, 60, wej)]) + drga(t, BIEG1 - 0.06, 14, 4, 5)
+        d = drga(t, BIEG1 - 0.06, 0.25, 4, 5)
+        for z in (-1, 1):
+            sznur(can, kam, (716 + z * 90, -40), (716 + z * 90, y))
+        klad(can, RZ.tabliczka(f"PAGE {STRONY[i]}", 60, KREM, CZERW if i == len(STRONY) - 1 else ATRAMENT), 716, y, kam, 1.03, 2.4 * math.sin(t * 38) * (i < len(STRONY) - 1) + drga(t, BIEG1, 5, 3, 4), 1 + d, 1 + d)
     winieta(can, (40, 20, 10), 140)
-    return koniec(can, kam)
+    im = koniec(can, kam)
+    return M.smuga(im, kam_przewodnik(t - 1 / 24), kam) if t > 0.05 else im
+
+
+def bohater_prz(can, t, v, kam, x, zie):
+    if NURK + 0.06 < t < RZE - 0.02:  # salto
+        u = pr(t, NURK + 0.06, RZE - NURK - 0.08)
+        klad(can, M.poza_b("skok"), x, zie - (M.BIODRO + 146) * SB, kam, 1.02, 360 * u, SB, SB)
+        return
+    p = dict(s=SB, kier=1, sq=0.008 * math.sin(t * 3))
+    pas = lambda: zie - (M.BIODRO - 4) * SB + p.get("kuc", 0)
+    if t < WALI - 0.02:
+        p.update(chod=t * 1.9, dlk=96, wys=48)
+    elif t < WALI + 0.22:  # odskakuje
+        p.update(stopy=((-20, 40), (90, 60)), wP=(214, -420), wL=(-214, -420), dP="otwarta", dL="otwarta", lean=-10, mina="zdziwienie", wz=(6, 0))
+    elif t < PCHA + 0.24 and t > 1.12:  # pcha okładkę
+        k = pr(t, 1.12, 0.16)
+        u = pr(t, PCHA, 0.2)
+        p.update(P=((lerp(x + 124 * SB, 298 + 50 * u, k), lerp(pas() + 20, pas() - 214 * SB, k)),), dP="otwarta", lean=lerp(0, 9, k) + 6 * u, stopy=((-70 * k, 0), (40, 0)), bok=True, wz=(6, -4))
+    elif BIEG0 <= t < BIEG1:
+        f = 2.4 * (t - BIEG0) + 0.22 * (t - BIEG0) ** 2
+        p.update(chod=f, dlk=112, wys=86, lean=5 + 2 * (t - BIEG0), skok=16 * abs(math.sin(2 * math.pi * f)))
+        p["mina"] = "zdziwienie" if t > 3.5 else "neutral"
+        p["wz"] = (6, -4) if t < 2.7 else (0.01, 0) if t < 3.3 else (6, -5)
+        p["mrug"] = t < 3.5 and mrugniecie(t, 2.66, 3.3)
+    elif BIEG1 <= t < OPE:  # hamuje, sapie
+        k = 1 - pr(t, BIEG1 + 0.14, 0.12)
+        p.update(stopy=((-34 + 40 * k, 0), (34 + 60 * k, 0)), but=-14 * k, bok=k > 0, lean=-13 * k, sq=0.035 * math.sin(t * 19), kuc=16 * (1 - k), wz=(6, -5) if t < OPE - 0.28 else (0.01, 0), mrug=mrugniecie(t, OPE - 0.32), wP=(124, 20 if k > 0 else 6), wL=(-124, 6))
+    elif OPE <= t < DACH or SKOK <= t < KAT + 0.16 or NURK <= t:  # lot
+        a, b = (OPE, DACH) if t < DACH else (SKOK, KAT + 0.16) if t < KAT + 0.16 else (NURK, RZE)
+        if t < RZE:
+            m_ = math.sin(math.pi * pr(t, a, b - a))
+            p.update(stopy=((-50 - 40 * m_, 100 * m_), (50 + 40 * m_, 70 * m_)), wP=(210, -470 + 40 * math.sin(t * 26)), wL=(-210, -470 - 40 * math.sin(t * 26)), dP="otwarta", dL="otwarta", mina="zdziwienie" if t < DACH else "radosc", wz=(0, -5), lean=8 * m_ * (-1 if t < DACH else 1))
+        elif t < ODJ:  # rzuca złoto garściami
+            u = ((t - RZE - 0.24) / 0.42) % 1 if RZE + 0.24 < t < RZE + 1.08 else 1
+            k = pr(t, RZE + 0.02, 0.1)
+            a, b = tor(u, [(0, (150, 24)), (0.35, (170, 10)), (0.6, (222, -440), wyh), (1, (214, -470))])
+            p.update(kuc=tor(u, [(0, 40), (0.35, 52), (0.6, 0, back), (1, 0)]), wP=(a, b * k + 24 * (1 - k)), wL=(-a, b * k + 24 * (1 - k)), dP="otwarta", dL="otwarta", mina="radosc", grot=4 * math.sin(t * 14))
+        else:  # łapie katedrę jedną ręką
+            r = math.radians(KA_K(t))
+            ch = (KAX + 153 + 300 * math.sin(r) - 0, GR - 300 * math.cos(r))
+            k = pr(t, CHWYT - 0.14, 0.14)
+            p.update(L=((lerp(x - 128 * SB, ch[0] + 4, k), lerp(pas() + 24, ch[1], k)),), dL="otwarta" if k > 0 else "piesc", lean=tor(t, [(CHWYT - 0.14, 0), (CHWYT, -7, wyh), (CHWYT + 0.2, -3)]), mina="zdziwienie" if 8.62 < t < CHWYT + 0.10 else "neutral", wz=(-6, 0) if t < CHWYT + 0.26 else (0.01, 0), mrug=mrugniecie(t, CHWYT + 0.24), grot=tor(t, [(CHWYT, -6), (CHWYT + 0.3, 0)]))
+    else:  # stoi: ogląda okładkę, pozuje na dachu
+        naz = DACH <= t < SKOK or KAT + 0.16 <= t < NURK
+        a0 = DACH if t < SKOK else KAT + 0.16 if naz else WALI + 0.22
+        p.update(wz=(0, 0) if naz else (6, -6) if t < 1.0 else (0.01, 0), mina="radosc" if naz else "neutral", sq=-0.10 * drga(t, a0, 1, 4, 6), kuc=tor(t, [(a0, 0), (a0 + 0.07, 34, wyh), (a0 + 0.24, 0, back), (9.8, 0)]))
+        p["mrug"] = not naz and mrugniecie(t, 0.98)
+        if naz:
+            k = back(pr(t, a0 + 0.06, 0.14), 2)
+            p.update(wP=(lerp(214, 226, k), lerp(-430, -430, k) - 20 * math.sin(t * 13)), dP="otwarta", wL=(-200, -40), dL="piesc")
+    p.setdefault("wz", (6, 0))
+    p["grot"] = p.get("grot", 0) + szum(t, 12, 1.2)
+    M.cialo(can, t, v, kam, x, zie, p)
+    M.kurzy(can, t, BIEG1 + 0.02, 460, GR + 6, kam, 0.6)
 
 
 def dz_przewodnik(S):
-    from dzwieki import dzwon, moneta, papier, pop, skrzyp, stuk, swist
-    S.dodaj(swist(0.28, 200, 1200), 0, 0.35)
-    S.dodaj(stuk(72, 0.34), LADUJE, 0.85)
-    S.dodaj(dzwon(1046, 0.8, 5), LADUJE + 0.2, 0.12)
-    S.dodaj(papier(0.4), OTWIERA, 0.4)
-    S.dodaj(stuk(130, 0.16), OTWIERA + 0.42, 0.35)
-    for j in range(16):
-        S.dodaj(papier(0.09), KART0 + j * 0.118, 0.28, 300 + 20 * j)
-        S.dodaj(stuk(900, 0.02), KART0 + j * 0.118, 0.10, 860)
-    S.dodaj(dzwon(1568, 0.8, 6), KART1 - 0.1, 0.18, 860)
-    for x, t0, f in ((196, OPE, 300), (640, KAT, 360), (850, RZE, 420)):
-        S.dodaj(pop(f, 0.14), t0, 0.4, x)
-        S.dodaj(papier(0.16), t0 + 0.04, 0.35, x)
-    for j in range(7):
-        S.dodaj(moneta(2300 + 180 * j), RZE + 0.45 + j * 0.13, 0.13, 850)
-    S.dodaj(swist(0.5, 300, 1500), ODJ, 0.3, 200)
-    S.dodaj(skrzyp(210, 0.5), ODJ + 0.08, 0.2, 640)
-    S.dodaj(stuk(160, 0.14), CHWYT, 0.5, 700)
-    S.dodaj(stuk(480, 0.05), CHWYT + 0.12, 0.2, 720)
+    from dzwieki import dzwon, moneta, papier, plusk, pop, skrzyp, stuk, swist
+    for j in range(3):
+        S.dodaj(stuk(230, 0.06), 0.1 + 0.13 * j, 0.2, -100 + 130 * j)
+    S.dodaj(swist(0.22, 200, 1300), WALI - 0.22, 0.4, 520)
+    S.dodaj(stuk(62, 0.4), WALI, 1.0, 520)
+    S.dodaj(skrzyp(180, 0.3), PCHA - 0.1, 0.2, 400)
+    S.dodaj(swist(0.3, 200, 900), PCHA + 0.06, 0.4, 480)
+    S.dodaj(stuk(56, 0.44), LEZY, 1.0)
+    S.dodaj(papier(0.3), LEZY + 0.02, 0.5)
+    for j in range(24):
+        a = BIEG0 + j * 0.094
+        S.dodaj(papier(0.08), a, 0.26, 380)
+        S.dodaj(stuk(240 + 40 * (j % 2), 0.05), a + 0.04, 0.24, 400)
+        S.dodaj(stuk(900, 0.02), a, 0.09, 716)
+    S.dodaj(dzwon(1568, 0.8, 6), BIEG1 - 0.06, 0.2, 716)
+    S.dodaj(skrzyp(420, 0.14), BIEG1, 0.16, 460)
+    for xx, t0, f in ((OPX, OPE, 260), (KAX, KAT, 320), (RZX, RZE - 0.16, 400)):
+        S.dodaj(pop(f, 0.14), t0, 0.6, xx)
+        S.dodaj(papier(0.16), t0 + 0.03, 0.4, xx)
+    for a, b in ((OPE + 0.02, DACH), (SKOK, KAT + 0.16), (NURK, RZE)):
+        S.dodaj(swist(b - a, 400, 2200), a, 0.3)
+    S.dodaj(stuk(150, 0.12), DACH, 0.4, OPX)
+    S.dodaj(stuk(150, 0.12), KAT + 0.16, 0.4, KAX)
+    S.dodaj(plusk(0.7), RZE, 0.7, RZX)
+    for j in range(18):
+        S.dodaj(moneta(2300 + 170 * (j % 6)), RZE + 0.06 + 0.075 * j, 0.11, RZX - 200 + 60 * (j % 7))
+    S.dodaj(swist(0.2), ODJ, 0.34, 500)
+    S.dodaj(papier(0.16), OBROT, 0.4, OPX)
+    S.dodaj(skrzyp(200, 0.3), 8.74, 0.24, OPX)
+    S.dodaj(stuk(130, 0.18), 9.0, 0.6, 480)
+    S.dodaj(stuk(170, 0.14), CHWYT, 0.6, 900)
 
 
 # ---------- szewc ----------
@@ -388,129 +487,231 @@ def pantofelek():
     return zrob(im, (110, 80), 1.0, kontur=2.6)[0]
 
 
-DRUK = [3.06, 3.44, 3.82, 4.20]  # uderzenia prasy
-FLAG, PAN2, GOD, DRZ, WYSZ, ORD, PADA = 1.02, 2.65, 4.72, 5.75, 6.05, 7.95, 9.35
-PX_, DX_ = 560, 1330
-ZIEM = 950
+# słowa lektora: country 1,9 · print the money 2,7–3,4 · embassy 4,6 · cobbler 6,1 · Edinburgh 6,9 · Official Shoemaker 7,3–8,0 · Princess 8,8
+RZUT, STOI, FLAG, CHWYT_D = 0.66, 0.92, 1.86, 2.64
+DRUK = [2.92, 3.20, 3.48, 3.76, 4.04]  # uderzenia prasy
+GOD, HAMUJ, DRZ, WYSZ, EDYN, SIEGA, ORD, PADA = 4.28, 4.94, 5.52, 5.62, 6.84, 7.00, 7.60, 9.26
+PX_, DX_, OX, SH = 560, 1330, -60, 0.62
+
+
+def kam_szewc(t):
+    x, y, z = M.kam_tor(t, [(0, (-330, 600, 1.06)), (STOI, (-190, 600, 1.12)), (1.44, (-170, 590, 1.12)), (FLAG - 0.2, (-150, 500, 1.08), wyh), (FLAG, (-110, 570, 1.28), wyh), (2.08, (-100, 590, 1.32)), (2.40, (400, 580, 1.08), wyh), (DRUK[0], (450, 580, 1.10)), (DRUK[-1], (480, 572, 1.20)), (4.12, (490, 572, 1.20)), (4.40, (1180, 566, 1.0), wyh), (DRZ, (1190, 576, 1.06)),
+                      (DRZ + 0.24, (1240, 600, 1.34), wyh), (6.96, (1260, 600, 1.40)), (7.16, (1190, 566, 1.02), wyh), (ORD, (1190, 570, 1.03)), (7.98, (1240, 590, 1.24), wyh), (PADA - 0.3, (1236, 590, 1.28)), (PADA + 0.1, (1180, 590, 1.08), wyh), (9.98, (1160, 600, 1.12)), (10.16, (1172, 664, 1.28), wyh), (10.7, (1176, 668, 1.34))])
+    d = 7 * math.exp(-9 * (t - STOI)) * (t > STOI) + 6 * math.exp(-9 * (t - FLAG)) * (t > FLAG) + 7 * sum(math.exp(-12 * (t - a)) * (t > a) for a in DRUK) + 11 * math.exp(-9 * (t - GOD - 0.24)) * (t > GOD + 0.24) + 7 * math.exp(-9 * (t - ORD)) * (t > ORD) + 14 * math.exp(-8 * (t - PADA - 0.36)) * (t > PADA + 0.36)
+    return Kamera(x, y, z, d * math.sin(t * 72) * 0.7, d * math.cos(t * 60))
+
+
+wcisk = lambda t: max((1 - abs(t - a) / 0.13 if abs(t - a) < 0.13 else 0) for a in DRUK)
+
+
+def galka(t):
+    """Czerwona gałka dźwigni: w górze, przy uderzeniu w dole."""
+    w = ease(wcisk(t))
+    kd = 200 - 46 * w
+    return PX_ + 4 + 203 * math.cos(math.radians(kd)), 414 + 40 * w + 203 * math.sin(math.radians(kd)), kd
 
 
 def szewc(t):
-    """Na stole stoi samotna opera; bohater wbija w nią flagę POYAIS, bo opera potrzebuje kraju · prasa bije banknoty, lecą na wszystkie strony ·
-    nad drzwi spada godło z jednorożcami EMBASSY OF POYAIS · drzwi się otwierają, wychodzi szewc z niedokończonym pantofelkiem · bohater wiesza mu order większy od niego ·
-    szewc jest dumny i przewraca się pod ciężarem: zza orderu wystaje tylko głowa i podeszwy."""
-    kam = Kamera(*tor(t, [(0, (130, 580, 1.08)), (1.0, (100, 590, 1.14)), (PAN2 - 0.4, (160, 586, 1.08)), (PAN2 + 0.4, (500, 586, 1.04)), (GOD - 0.4, (540, 586, 1.05)), (GOD + 0.35, (1210, 572, 0.99)), (ORD, (1210, 572, 1.0)), (PADA + 0.4, (1200, 580, 1.03)), (11.3, (1200, 584, 1.05))]),
-                 5 * sum(math.exp(-11 * (t - a)) * (t > a) for a in DRUK) * math.sin(t * 72) * 0.7 + 6 * math.exp(-9 * (t - GOD - 0.26)) * (t > GOD + 0.26) * math.sin(t * 70), 8 * math.exp(-8 * (t - PADA - 0.42)) * (t > PADA + 0.42) * math.cos(t * 60))
+    """Bohater wnosi operę nad głową, ciska ją na podłogę, skacze i wbija w dach flagę POYAIS · biegnie, łapie dźwignię prasy i ujeżdża ją, banknoty tryskają fontanną ·
+    kamera wyprzedza go do drzwi, spada godło EMBASSY OF POYAIS, on hamuje pod nim · drzwi się otwierają, wychodzi dumny szewc z niedokończonym pantofelkiem ·
+    bohater schyla się i wyciąga spod rampy order większy od szewca, zawiesza mu go · szewc promienieje, chwieje się i siada pod ciężarem, dalej uśmiechnięty, macha nogami · bohater patrzy na nas.
+    Bez liny i bez niczego przy szyi z góry: prawdziwy szewc odebrał sobie życie (księga świata, D4)."""
+    kam = kam_szewc(t)
     v = int(t * 8 + 1e-6) % 3
     can = plotno(SEP, 51)
     pracownia(can, t, kam)
-    pranie(can, t, kam, -420, 820, 7)
-    # drzwi, godło
+    pranie(can, t, kam, -900, 820, 12)
     klad(can, drzwi_p("rama"), DX_, 900, kam, 1, 0, 0.86, 0.80)
-    o = 1 - 0.86 * back(pr(t, DRZ, 0.3), 1.3)
-    # stół z operą
-    klad(can, blat(), -90, 836, kam, 1.0, 0, 0.56, 1)
-    klad(can, opera(False), -110, 852, kam, 1.0, 0.7 * math.sin(t * 1.4) + drga(t, FLAG, 5, 4, 5), 0.86, 0.86)
-    # prasa
-    wcis = max((1 - abs((t - a) / 0.13 + 0.0) if abs(t - a) < 0.13 else 0) for a in DRUK) if t < 4.6 else 0
-    klad(can, prasa("plyta"), PX_, 296 + 104 * ease(wcis) - 24, kam, 1, 0, 0.90, 0.90)
-    klad(can, prasa("rama"), PX_, 952, kam, 1, drga(t, DRUK[0], 0.8, 6, 6), 0.92, 0.92)
-    kd = 194 - 36 * ease(wcis)  # dźwignia: gałka w górze, przy uderzeniu w dole
-    dz = (PX_ + 4 + 203 * math.cos(math.radians(kd)), 414 + 40 * ease(wcis) + 203 * math.sin(math.radians(kd)))
-    for i, a in enumerate(DRUK):  # banknoty: po trzy na uderzenie, spadają i zostają na podłodze
-        for j in range(4):
-            u = t - a - 0.05 - 0.05 * j
-            if u < 0:
-                continue
-            zz = 900 + 22 * ((i * 3 + j) % 4)
-            kx = PX_ + (-300 + 145 * ((i * 5 + j * 2) % 6)) + 60 * j
-            q = clamp(u / 1.05)
-            x = lerp(PX_ + 60, kx, wyh(q))
-            y = lerp(750, zz, q) - 330 * 4 * q * (1 - q) * (0.7 + 0.15 * j)
-            klad(can, banknot(), x + 10 * math.sin(u * 9) * (1 - q), y, kam, 1.03, (260 * q + 40 * j) * (1 if j % 2 else -1) if q < 1 else (12 * ((i + j) % 5) - 24), 0.62, 0.62 * (1 if q < 1 else 0.62))
-    klad(can, prasa("dzwignia"), PX_ + 4, 414 + 40 * ease(wcis), kam, 1.0, kd, 0.72, 0.9)
+    o = 1 - 0.86 * back(pr(t, DRZ, 0.2), 1.6)
+    # opera: niesiona, w locie, stoi z flagą
+    hx, hs = szewc_hx(t)
+    pasb = 962 - (M.BIODRO - 4) * SH
+    if t < RZUT:
+        ox, oy, ok = hx, pasb - 478 * SH + 5 * math.sin(t * 24), 3 * math.sin(t * 12)
+    else:
+        u = pr(t, RZUT, STOI - RZUT)
+        ox, oy, ok = lerp(-330, OX, u), lerp(pasb - 478 * SH, 950, u) - 70 * math.sin(math.pi * u), 14 * math.sin(math.pi * u)
+    d = drga(t, STOI, 1, 4, 6)
+    klad(can, opera(False), ox, oy, kam, 1.0, ok + drga(t, FLAG, 5, 4, 5), 0.86 * (1 + 0.08 * d), 0.86 * (1 - 0.12 * d))
+    M.kurzy(can, t, STOI, OX, 960, kam, 1.4, 6)
+    # prasa z dźwignią
+    w = ease(wcisk(t))
+    klad(can, prasa("plyta"), PX_, 272 + 104 * w, kam, 1, 0, 0.90, 0.90)
+    klad(can, prasa("rama"), PX_, 952, kam, 1, 1.1 * w * math.sin(t * 50), 0.92 * (1 + 0.02 * w), 0.92 * (1 - 0.02 * w))
+    gx, gy, kd = galka(t)
+    if t > ORD + 0.10 and t < PADA:
+        q = back(pr(t, ORD + 0.10, 0.18), 1.6)
+        klad(can, M.promienie((255, 232, 160)), DX_ - 30, 640, kam, 1, t * 20, 0.8 * q, 0.8 * q)
+
+    def banknoty(par):  # fontanna: co uderzenie dziewięć, opadają i zostają na podłodze
+        for i, a in enumerate(DRUK):
+            for j in range(9):
+                if (j % 3 == 0) != (par > 1.05):
+                    continue
+                u = t - a - 0.012 * j
+                if u < 0:
+                    continue
+                vx, vy = -640 + 190 * ((j * 4 + i * 2) % 9), 1250 + 110 * ((j * 5 + i) % 5)
+                pod = 906 + 17 * ((i * 3 + j) % 5)
+                y = 742 - vy * u + 1050 * u * u
+                kl = (vy + math.sqrt(vy * vy + 4200 * (pod - 742))) / 2100
+                lezy = u >= kl
+                u2 = min(u, kl)
+                klad(can, banknot(), PX_ + 40 + vx * u2 + 20 * math.sin(u2 * 8 + j), pod if lezy else y, kam, par, 330 * u2 * (1 if j % 2 else -1) + 40 * j if not lezy else 14 * ((i + j) % 5) - 28, 0.62, 0.62 * (0.6 if lezy else 0.35 + 0.65 * abs(math.cos(u * 7 + j))))
+    if t > DRUK[0]:
+        banknoty(1.0)
+    klad(can, prasa("dzwignia"), PX_ + 4, 414 + 40 * w, kam, 1.0, kd, 0.72, 0.9)
     # warsztat szewca na prawo od drzwi
     klad(can, blat(), 1800, 836, kam, 1.0, 0, 0.42, 1)
-    klad(can, RZ.tabliczka("COBBLER", 46), 1790, 440, kam, 1.0, -2)
+    klad(can, RZ.tabliczka("COBBLER", 46), 1652, 440, kam, 1.0, -2 + drga(t, GOD + 0.24, 4, 3, 3))
+    if t > EDYN:
+        klad(can, RZ.tabliczka("EDINBURGH", 34), 1652, tor(t, [(EDYN, 450), (EDYN + 0.14, 530, wej), (EDYN + 0.3, 522, back)]), kam, 0.999, drga(t, EDYN + 0.14, 7, 2.6, 3))
     for j, m in enumerate(((1, 1, 1), (0.5, 0.8, 1.3), (0.7, 1.4, 0.8))):
-        klad(can, RZ.odcien(pantofelek(), m), 1640 + 150 * j, 812, kam, 1.0, 0, 0.84, 0.84)
+        klad(can, RZ.odcien(pantofelek(), m), 1640 + 150 * j, 812 - 26 * abs(drga(t, GOD + 0.24, 1, 3, 5)), kam, 1.0, 0, 0.84, 0.84)
     if t > GOD:
-        y = tor(t, [(GOD, -240), (GOD + 0.26, 188, wej), (GOD + 0.5, 176, back)]) + drga(t, GOD + 0.26, 9, 3, 5)
+        y = tor(t, [(GOD, -240), (GOD + 0.24, 190, wej), (GOD + 0.46, 176, back)]) + drga(t, GOD + 0.24, 10, 3, 5)
         for z in (-1, 1):
             sznur(can, kam, (DX_ + z * 150, -60), (DX_ + z * 150, y + 70))
-        klad(can, godlo(), DX_, y - 14, kam, 1.01, 1.0 * math.sin(t * 1.7) + drga(t, GOD + 0.26, 5, 2.2, 3), 0.72, 0.72)
-    # szewc
-    pada = pr(t, PADA, 0.42)
-    kat = -84 * wej(pada) + drga(t, PADA + 0.42, -5, 4, 5)
-    if t > DRZ + 0.1:
-        SX = tor(t, [(WYSZ, DX_), (WYSZ + 0.9, DX_ - 30), (11.3, DX_ - 30)])
-        s = tor(t, [(WYSZ, 0.55), (WYSZ + 0.9, 0.62)])
-        zie = tor(t, [(WYSZ, 896), (WYSZ + 0.9, 950)])
-        idz = WYSZ < t < WYSZ + 0.9
-        ordr = t > ORD
-        mina = "neutral" if t < 6.9 else "radosc" if ordr and t < PADA else "zdziwienie"
-        if pada <= 0:
-            pas = zie - 313 * s
-            u, w = tor(t, [(WYSZ, (122, 30)), (WYSZ + 0.30, (286, -150)), (WYSZ + 0.62, (206, -404), back)])  # wychodzi i dumnie podnosi pantofelek
-            ld = (SX + u * s, pas + w * s + 4 * math.sin(t * 2))
-            if t > WYSZ + 0.08:  # wyszedł przed drzwi
-                klad(can, drzwi_p("skrzydlo"), DX_ + 143, 897, kam, 1.01, 0, -0.84 * o, 0.79)
-            RZ.stoi(can, v, kam, "szewc", SX, zie, dict(s=s, dy=-6 * abs(math.sin(t * 9)) * idz, mina=mina, wz=-1 if t < ORD else 0, mrug=mina == "neutral" and mrugniecie(t, 6.6), grot=tor(t, [(6, 0), (6.6, 5), (7.2, -4), (ORD, 2), (ORD + 0.4, -6), (PADA, -8)]), lean=tor(t, [(ORD, 0), (ORD + 0.12, 7, wyh), (ORD + 0.5, 0), (PADA - 0.35, 0), (PADA, 4)]),
-                                                          L=((SX - 122 * s, pas + 34 * s), 1), P=(ld, 1), dP="piesc"), t * 9 if idz else None,
-                    lambda c, i: klad(c, pantofelek(), ld[0] + 26, ld[1] - 34, kam, 1.02, -8 + 3 * math.sin(t * 2), 0.62, 0.62) if t < ORD + 0.2 else None)
-        else:
-            # leży na plecach pod orderem: zza orderu wystaje głowa, przed nim podeszwy (rysowane niżej)
-            k = wej(pada)
-            klad(can, LD.glowa("szewc", "zdziwienie" if t < 10.2 else "neutral", mrugniecie(t, 10.6)), SX, lerp(640, 728, k) + drga(t, PADA + 0.42, -12, 5, 7), kam, 1.02, 0, 0.62, 0.62)
+        klad(can, godlo(), DX_, y - 14, kam, 1.01, 1.0 * math.sin(t * 1.7) + drga(t, GOD + 0.24, 7, 2.2, 3), 0.72, 0.72)
+    pada = pr(t, PADA, 0.36)
+    if t > DRZ + 0.06:
+        szewc_gra(can, t, v, kam, pada, o)
     if t <= WYSZ + 0.08 or pada > 0:
         klad(can, drzwi_p("skrzydlo"), DX_ + 143, 897, kam, 1.01, 0, -0.84 * o, 0.79)
-    # bohater
-    hx = tor(t, [(0, 150), (PAN2 - 0.1, 156), (GOD - 0.4, 156), (GOD + 0.45, 1000), (11.3, 1000)])
-    idb = GOD - 0.4 < t < GOD + 0.45
-    S = 0.74
-    pasb = 962 - 313 * S
-    dp = tor(t, [(0, (hx + 94, 756)), (PAN2 + 0.1, (hx + 94, 756)), (DRUK[0] - 0.14, dz)])
-    dl = tor(t, [(0, (hx - 206, 480)), (0.5, (hx - 204, 440)), (FLAG - 0.24, (-90, 424)), (FLAG, (-104, 566), wej), (FLAG + 0.25, (-100, 560)), (1.7, (hx - 94, 756)), (GOD, (hx - 94, 756)), (11.3, (hx - 94, 756))])
-    stP, stL = tor(t, [(0, -1), (PAN2 + 0.1, -1), (DRUK[0] - 0.14, 1)]), tor(t, [(0, -1), (1.3, -1), (1.7, 1)])
-    if DRUK[0] - 0.14 < t < GOD - 0.4:
-        dp, stP = dz, 1
-    elif t >= GOD - 0.4:
-        oc = ord_xy(t)
-        dp = tor(t, [(GOD - 0.4, dz), (GOD - 0.2, (hx + 94, 756)), (6.95, (hx + 94, 756)), (7.25, (hx + 226, 660)), (ORD - 0.35, (hx + 190, 508)), (ORD, (hx + 214, 510), wyh), (ORD + 0.6, (hx + 196, 512)), (ORD + 0.9, (hx + 94, 756)), (11.3, (hx + 94, 756))])
-        stP = tor(t, [(GOD - 0.4, 1), (GOD - 0.2, -1), (6.9, -1), (7.2, 1), (ORD + 0.6, 1), (ORD + 0.8, -1)])
-    mina = "radosc" if FLAG < t < 2.0 or GOD + 0.3 < t < 5.6 or ORD + 0.1 < t < PADA + 0.1 else "zdziwienie" if PADA + 0.3 < t < 10.1 else "neutral"
-    wz = (-6, 3) if t < 2.2 else (6, 2) if t < 10.1 else (0.01, 0)
-    if t < GOD + 6.6 + 1:
-        RZ.stoi_b(can, t, v, kam, hx, 962, dict(s=S, dy=-8 * abs(math.sin(t * 9)) * idb - 14 * drga(t, FLAG, 1, 3, 5), sq=0.007 * math.sin(t * 2), lean=tor(t, [(0, -2), (FLAG - 0.24, 3), (FLAG, -7, wej), (1.6, 0), (PAN2 + 0.6, 0), (PAN2 + 0.9, 5), (GOD - 0.5, 5), (GOD, 3), (GOD + 0.4, 0), (ORD - 0.3, 0), (ORD, 6), (ORD + 0.8, 0)]) + 4 * ease(wcis),
-                                                    grot=tor(t, [(0, -4), (FLAG, -7), (1.9, 3), (3.4, 4), (GOD + 0.3, -5), (6, 5), (ORD, 5), (PADA + 0.4, 9), (10.2, -2)]) + szum(t, 14, 1.2), mina=mina, wz=wz, mrug=mina == "neutral" and mrugniecie(t, 2.5, 6.3, 7.4, 10.5), P=(dp, stP), L=(dl, stL)), t * 9 if idb else None,
-                    lambda c, i: klad(c, RZ.flaga(), *((dl[0] + 2, dl[1] + 46) if t < FLAG else (-108, 604)), kam, 1.01, drga(t, FLAG, 9, 4, 4) + 3 * math.sin(t * 2.6), 0.56, 0.56))
-    if t > ORD - 0.4:  # order: niesiony, zawieszony, leży na szewcu
+    M.kurzy(can, t, GOD + 0.24, DX_, 380, kam, 1.2, 6)
+    bohater_sz(can, t, v, kam, hx, hs, (gx, gy))
+    if t > DRUK[0]:
+        banknoty(1.10)
+    if t > SIEGA + 0.12:  # order w dłoni bohatera, potem na szewcu
         x, y, kt, sk = ord_xy(t)
         klad(can, order_(), x, y, kam, 1.04, kt, 0.62, 0.62 * sk)
         if pada > 0:
             for z in (-1, 1):
-                klad(can, podeszwa(), x + z * 52, 1000 + drga(t, PADA + 0.42, -20, 5, 6), kam, 1.05, z * 14, 0.72, 0.72 * max(0.05, wej(pada)))
-    if t > PADA + 0.42:
-        for j in range(5):
-            u = clamp((t - PADA - 0.42) / 0.7)
-            if u < 1:
-                klad(can, RZ.mgla(j % 2), DX_ - 30 + (-220 + 110 * j) * (0.5 + 0.7 * u), 940 - 40 * u, kam, 1.05, 0, 0.16 + 0.16 * u, 0.2 + 0.2 * u, (1 - u) * 0.9)
+                klad(can, podeszwa(), x + z * 52, 1000 + drga(t, PADA + 0.36, -20, 5, 6), kam, 1.05, z * 14 + 9 * math.sin(t * 13 + z), 0.72, 0.72 * max(0.05, wej(pada)))
+    M.kurzy(can, t, PADA + 0.36, DX_ - 30, 984, kam, 2.3, 8)
     if t > ORD + 0.2:  # pantofelek upada obok
         u = t - ORD - 0.2
-        klad(can, pantofelek(), DX_ + 90 + 70 * wyh(clamp(u / 0.4)), min(948, 590 + 1700 * u * u), kam, 1.05, -12 + 40 * min(u, 0.4), 0.62, 0.62)
+        klad(can, pantofelek(), DX_ + 90 + 100 * wyh(clamp(u / 0.4)), min(948, 590 + 1700 * u * u), kam, 1.05, -12 + 40 * min(u, 0.4), 0.62, 0.62)
     winieta(can, (40, 20, 10), 140)
-    return koniec(can, kam)
+    im = koniec(can, kam)
+    return M.smuga(im, kam_szewc(t - 1 / 24), kam) if t > 0.05 else im
+
+
+def szewc_hx(t):
+    """x bohatera i wysokość stóp nad ziemią."""
+    x = tor(t, [(0, -640), (RZUT - 0.04, -340, lambda u: u), (1.42, -340), (FLAG, -218, lambda u: u), (2.04, -196), (2.10, -196), (2.44, 150, lambda u: u), (CHWYT_D, galka(2.7)[0] - 196 * SH, lambda u: u), (DRUK[-1] + 0.1, galka(2.7)[0] - 196 * SH), (HAMUJ, 1000, lambda u: u), (HAMUJ + 0.12, 1012, wyh), (11, 1012)])
+    s = 0
+    if 1.42 < t < 2.04:
+        s = 150 * math.sin(math.pi * pr(t, 1.42, 0.62))
+    if 2.44 < t < CHWYT_D:
+        s = lerp(0, 962 - (galka(2.7)[1] + 470 * SH + (M.BIODRO - 4) * SH), wyh(pr(t, 2.44, CHWYT_D - 2.44)))
+    if CHWYT_D <= t < DRUK[-1] + 0.02:
+        s = 962 - (galka(t)[1] + 470 * SH + (M.BIODRO - 4) * SH)
+    if DRUK[-1] + 0.02 <= t < DRUK[-1] + 0.1:
+        s = 0
+    return x, s
+
+
+def szewc_gra(can, t, v, kam, pada, o):
+    SX = tor(t, [(WYSZ, DX_), (WYSZ + 0.5, DX_ - 30), (11.3, DX_ - 30)])
+    s = tor(t, [(WYSZ, 0.55), (WYSZ + 0.5, 0.62)])
+    zie = tor(t, [(WYSZ, 896), (WYSZ + 0.5, 950)])
+    if pada > 0:  # leży na plecach pod orderem: zza orderu wystaje głowa, przed nim podeszwy
+        klad(can, LD.glowa("szewc", "zdziwienie" if t < 9.86 else "radosc", False), SX, lerp(640, 728, wej(pada)) + drga(t, PADA + 0.36, -12, 5, 7), kam, 1.02, 0, 0.62, 0.62)
+        return
+    idz, ordr = WYSZ < t < WYSZ + 0.5, t > ORD
+    chw = ordr * pr(t, 8.74, 0.3) * math.sin((t - 8.74) * 13) * 11  # chwieje się pod ciężarem
+    pas = zie - (M.BIODRO - 4) * s
+    u, w = tor(t, [(WYSZ, (128, 20)), (WYSZ + 0.24, (286, -150)), (WYSZ + 0.46, (206, -420), back), (9, (206, -420))])
+    if 8.4 < t:
+        u, w = 236, -330 + 90 * math.sin(t * 15)
+    p = dict(s=s, chod=t * 2.0 if idz else None, dlk=60, wys=40, kier=-1, mina="neutral" if t < 6.5 else "zdziwienie" if t > 8.74 else "radosc", wz=-1 if t < 7.2 or t > 9.1 else 0, sq=-0.12 * drga(t, ORD, 1, 4, 6) + 0.01 * math.sin(t * 4), kuc=tor(t, [(ORD, 0), (ORD + 0.07, 60, wyh), (ORD + 0.3, 18, back), (11, 18)]),
+             grot=tor(t, [(6, 0), (6.4, 5), (7.0, -4), (ORD, 2), (ORD + 0.2, -6), (PADA, -8)]) + 0.5 * chw, lean=drga(t, ORD, 9, 3, 4) + chw, wP=(u, w + 8 * math.sin(t * 9)), wL=(-128, 24) if t < 8.74 else (-236, -330 - 90 * math.sin(t * 15)), dP="piesc" if t < ORD + 0.2 else "otwarta", dL="piesc" if t < 8.74 else "otwarta")
+    p["mrug"] = p["mina"] == "neutral" and mrugniecie(t, 6.2)
+    if chw:
+        p["stopy"] = ((-30 - 26 * (chw > 5), 40 * (chw > 5)), (30 + 26 * (chw < -5), 40 * (chw < -5)))
+    if t > WYSZ + 0.08:
+        klad(can, drzwi_p("skrzydlo"), DX_ + 143, 897, kam, 1.01, 0, -0.84 * o, 0.79)
+
+    def but(c, info):
+        if t < ORD + 0.2:
+            d = info["rece"]["P"]["dlon"]
+            klad(c, pantofelek(), d[0] + 24, d[1] - 36, kam, 1.02, -8 + 6 * math.sin(t * 9), 0.62, 0.62)
+    M.cala(can, t, v, kam, "szewc", SX, zie, p, but)
+
+
+def bohater_sz(can, t, v, kam, x, sk, g):
+    p = dict(s=SH, kier=1, skok=sk, sq=0.008 * math.sin(t * 3))
+    zie = 962
+    pas = zie - (M.BIODRO - 4) * SH
+    flaga_ = False
+    if t < STOI + 0.1:  # niesie i ciska
+        idz = t < RZUT - 0.04
+        k = pr(t, RZUT - 0.04, 0.1)
+        p.update(chod=t * 1.9 if idz else None, dlk=92, wys=48, wP=(lerp(196, 262, k), lerp(-468, -300, k)), wL=(lerp(-196, -262, k), lerp(-468, -300, k)), dP="otwarta", dL="otwarta", lean=-4 if idz else 10 * k, wz=(6, -3), mina="zdziwienie" if idz else "neutral")
+    elif t < 2.06:  # skok z flagą
+        k = pr(t, 1.10, 0.2)
+        a, b = tor(t, [(1.0, (128, 24)), (1.10, (250, -100)), (1.30, (206, -440), wyh), (FLAG - 0.16, (196, -500)), (FLAG, (262, -210), wej), (2.06, (230, -200))])
+        m_ = math.sin(math.pi * pr(t, 1.42, 0.62))
+        p.update(wP=(a, b), wL=(-206, -300 - 130 * m_) if t > 1.42 else None, dL="otwarta" if m_ > 0 else "piesc", stopy=((-40 - 70 * m_, 70 * m_), (40 + 50 * m_, 50 * m_)), kuc=tor(t, [(1.24, 0), (1.40, 44), (1.46, 0), (2.02, 0), (2.06, 10)]), mina="radosc" if t > 1.42 else "neutral", wz=(6, 0) if t < 1.06 or t > 1.24 else (0.01, 0), mrug=mrugniecie(t, 1.04), lean=tor(t, [(1.42, 0), (FLAG - 0.16, -9), (FLAG, 13, wej), (2.06, 5)]))
+        flaga_ = 1.12 < t < FLAG
+    elif t < CHWYT_D:
+        k = pr(t, 2.44, 0.16)
+        p.update(chod=None if t > 2.44 else (t - 2.06) * 3.0, dlk=108, wys=76, lean=9 - 14 * k, mina="neutral", wz=(6, -3))
+        if t > 2.44:
+            p.update(P=((lerp(x + 124 * SH, g[0], k), lerp(pas - sk, g[1], k)),), stopy=((-80, 60), (90, 40)), wL=(-206, -440))
+    elif t < DRUK[-1] + 0.04:  # ujeżdża dźwignię
+        w = wcisk(t)
+        p.update(P=(g,), dP="piesc", wL=(-206, -440 - 60 * math.sin(t * 22.4)), dL="otwarta", stopy=((-90 + 30 * w, 90 * (1 - w)), (70 + 10 * w, 50 * (1 - w))), lean=8 - 14 * w, mina="radosc", grot=-6 + 12 * w, wz=(6, -3))
+        if sk < 0:
+            p["kuc"], p["skok"] = -sk, 0
+            p["stopy"] = ((-50, 0), (60, 0))
+    elif t < HAMUJ + 0.24:
+        ham = t > HAMUJ - 0.06
+        k = 1 - pr(t, HAMUJ + 0.1, 0.12)
+        p.update(chod=None if ham else t * 3.1, dlk=112, wys=78, lean=-14 * k if ham else 11, wz=(6, -5))
+        if ham:
+            p.update(stopy=((-34 + 40 * k, 0), (34 + 64 * k, 0)), but=-14 * k, bok=True)
+    else:
+        mina = "radosc" if ORD + 0.05 < t < PADA - 0.4 else "zdziwienie" if PADA - 0.3 < t < 9.98 else "neutral"
+        wz = (6, -7) if t < 5.44 else (6, 0) if t < SIEGA else (4, 7) if t < 7.36 else (6, -3) if t < ORD else (6, 0) if t < 10.12 else (0.01, 0)
+        p.update(mina=mina, wz=wz, mrug=mina == "neutral" and mrugniecie(t, 5.42, 6.96, 10.10), grot=tor(t, [(5.4, 0), (5.7, 5), (SIEGA, 5), (7.14, 9), (7.40, -7, wyh), (ORD, 6), (ORD + 0.2, 5), (PADA, 4), (PADA + 0.4, 10, wyh), (10.1, 0)]))
+        # schyla się po order, zarzuca go szewcowi, potem kłania się i odskakuje przed upadkiem
+        if SIEGA < t < 8.02:
+            hp = tor(t, [(SIEGA, (x + 128 * SH, pas + 24)), (SIEGA + 0.14, ORD_T[0][1]), (ORD - 0.30, ORD_T[0][1]), (ORD - 0.14, ORD_T[2][1], wyh), (ORD, (1254, 520), wej), (7.76, (1250, 514)), (8.02, (x + 128 * SH, pas + 24))])
+            p["P"], p["dP"] = (hp,), "piesc" if t < ORD else "otwarta"
+        p["kuc"] = tor(t, [(SIEGA, 0), (SIEGA + 0.14, 96, wyh), (ORD - 0.30, 100), (ORD - 0.14, 0, back), (8.30, 0), (8.46, 26, wyh), (8.66, 26), (8.80, 0), (11, 0)])
+        p["lean"] = tor(t, [(SIEGA, 0), (SIEGA + 0.14, 10, wyh), (ORD - 0.30, 12), (ORD - 0.14, -8, wyh), (ORD, 12, wej), (7.80, 6), (8.02, 0), (8.30, 0), (8.46, 15, wyh), (8.66, 15), (8.80, 0), (PADA + 0.3, 0), (PADA + 0.40, -11, wyh), (9.9, -2), (11, 0)])
+        if 8.26 < t < 8.9:
+            c, d = tor(t, [(8.26, (128, 24)), (8.46, (264, -190), wyh), (8.66, (264, -190)), (8.9, (128, 24))])
+            p["wP"], p["dP"] = (c, d), "otwarta"
+        p["skok"] = 46 * math.sin(math.pi * pr(t, PADA + 0.36, 0.2))
+    p["grot"] = p.get("grot", 0) + szum(t, 14, 1.2)
+
+    def fl(c, info):
+        if flaga_:
+            d = info["rece"]["P"]["dlon"]
+            klad(c, RZ.flaga(), d[0] + 2, d[1] + 46, kam, 1.01, 8 * math.sin(t * 9), 0.56, 0.56)
+    if t >= FLAG:
+        klad(can, RZ.flaga(), OX - 4, 706, kam, 1.0, drga(t, FLAG, 12, 4, 4) + 3 * math.sin(t * 5), 0.56, 0.56)
+    M.cialo(can, t, v, kam, x, zie, p, fl)
+    M.kurzy(can, t, 2.03, -196, 966, kam, 0.7)
+    M.kurzy(can, t, HAMUJ, 1040, 966, kam, 0.8)
+
+
+ORD_T = [(7.14, (1112, 872)), (7.30, (1112, 872)), (7.46, (1166, 420), wyh), (7.60, (1300, 534), wej)]
 
 
 def ord_xy(t):
-    """Położenie orderu: (x, y góry wstęgi, obrót, spłaszczenie przy upadku)."""
+    """Położenie orderu: (x, y góry wstęgi, obrót, spłaszczenie przy upadku). Najpierw w dłoni bohatera, spod rampy."""
     sx = DX_ - 30
     if t < ORD:
-        u = ease(pr(t, ORD - 0.4, 0.4))
-        return lerp(1130, sx, u), lerp(1060, 500, u), lerp(-30, 0, u), 1
+        return *tor(t, ORD_T), tor(t, [(7.30, 0), (7.46, 26, wyh), (ORD, -12, wej)]), 1
     if t < PADA:
-        return sx, 500 + drga(t, ORD, 16, 4, 6), drga(t, ORD, 7, 2.4, 3) + 1.2 * math.sin(t * 2), 1
-    k = wej(pr(t, PADA, 0.42))
-    return sx, lerp(500, 716, k) + drga(t, PADA + 0.42, -14, 5, 7), 0, lerp(1, 0.56, k)
+        ch = pr(t, 8.74, 0.3) * math.sin((t - 8.74) * 13) * 11
+        return sx + 1.6 * ch, 534 + drga(t, ORD, 26, 4, 5), drga(t, ORD, -9, 2.4, 3) + 1.2 * math.sin(t * 2) + ch, 1
+    k = wej(pr(t, PADA, 0.36))
+    return sx, lerp(534, 716, k) + drga(t, PADA + 0.36, -16, 5, 7), 0, lerp(1, 0.56, k)
 
 
 @RY
@@ -522,32 +723,48 @@ def podeszwa():
 
 
 def dz_szewc(S):
-    from dzwieki import dzwon, papier, pisz, plusk, pop, skrzyp, stuk, swist
+    from dzwieki import dzwon, papier, pop, skrzyp, stuk, swist
+    for j in range(4):
+        S.dodaj(stuk(200, 0.07), 0.08 + 0.15 * j, 0.26, -560 + 70 * j)
+    S.dodaj(swist(0.24, 200, 1000), RZUT, 0.34, -200)
+    S.dodaj(stuk(74, 0.34), STOI, 0.9, OX)
+    S.dodaj(swist(0.4, 400, 2200), 1.42, 0.34, -200)
+    S.dodaj(stuk(240, 0.14), FLAG, 0.7, OX)
+    S.dodaj(dzwon(1318, 0.8, 5), FLAG + 0.06, 0.15, OX)
+    for j in range(4):
+        S.dodaj(stuk(230 + 30 * (j % 2), 0.05), 2.12 + 0.09 * j, 0.22, -100 + 90 * j)
+    S.dodaj(swist(0.3, 300, 2000), 2.12, 0.3, 300)
     for i, a in enumerate(DRUK):
-        S.dodaj(skrzyp(150 + 8 * i, 0.12), a - 0.14, 0.12, PX_)
-        S.dodaj(stuk(84, 0.24), a, 0.35 if a < PAN2 else 0.65, PX_)
-        for j in range(3):
-            S.dodaj(papier(0.1), a + 0.06 + 0.06 * j, 0.10 if a < PAN2 else 0.22, PX_ + 60 * j)
-    S.dodaj(swist(0.24), FLAG - 0.24, 0.3, 0)
-    S.dodaj(stuk(260, 0.12), FLAG, 0.5, 0)
-    S.dodaj(dzwon(1318, 0.8, 5), FLAG + 0.1, 0.13, 0)
-    S.dodaj(swist(0.7, 250, 1300), PAN2 - 0.1, 0.22)
-    S.dodaj(swist(0.7, 250, 1300), GOD - 0.45, 0.25)
-    S.dodaj(stuk(110, 0.24), GOD + 0.26, 0.7, 600)
-    S.dodaj(dzwon(1046, 1.0, 4), GOD + 0.30, 0.13)
-    S.dodaj(dzwon(1568, 1.0, 4), GOD + 0.42, 0.13)
-    S.dodaj(skrzyp(260, 0.3), DRZ, 0.2, 700)
-    for j in range(4):
-        S.dodaj(stuk(280, 0.06), WYSZ + 0.1 + j * 0.24, 0.2, 640)
-    S.dodaj(swist(0.4, 300, 1500), ORD - 0.4, 0.3)
-    S.dodaj(stuk(90, 0.3), ORD, 0.6)
+        S.dodaj(skrzyp(170 + 14 * i, 0.12), a - 0.14, 0.16, PX_)
+        S.dodaj(stuk(80, 0.26), a, 0.75, PX_)
+        S.dodaj(pop(300 + 50 * i), a + 0.02, 0.24, PX_)
+        for j in range(4):
+            S.dodaj(papier(0.1), a + 0.04 + 0.05 * j, 0.22, PX_ - 200 + 130 * j)
+    S.dodaj(swist(0.3, 250, 2000), 4.12, 0.4, 900)
+    for j in range(8):
+        S.dodaj(stuk(240 + 30 * (j % 2), 0.05), 4.2 + 0.09 * j, 0.2, 400 + 80 * j)
+    S.dodaj(stuk(86, 0.3), GOD + 0.24, 0.95, DX_)
+    S.dodaj(dzwon(1046, 1.0, 4), GOD + 0.28, 0.14, DX_)
+    S.dodaj(dzwon(1568, 1.0, 4), GOD + 0.38, 0.14, DX_)
+    S.dodaj(skrzyp(420, 0.14), HAMUJ, 0.18, 1000)
+    S.dodaj(skrzyp(260, 0.2), DRZ, 0.24, DX_)
+    S.dodaj(stuk(190, 0.1), DRZ + 0.18, 0.3, DX_)
+    for j in range(3):
+        S.dodaj(stuk(280, 0.06), WYSZ + 0.1 + j * 0.16, 0.24, DX_)
+    S.dodaj(pop(620), WYSZ + 0.46, 0.2, DX_)
+    S.dodaj(stuk(340, 0.08), EDYN + 0.14, 0.3, 1652)
+    S.dodaj(skrzyp(240, 0.14), SIEGA + 0.02, 0.2, 1080)
+    S.dodaj(swist(0.3, 200, 1500), ORD - 0.30, 0.5, 1150)
+    S.dodaj(stuk(84, 0.32), ORD, 0.8, DX_)
     for j, f in enumerate((1046, 1318, 1568, 2093)):
-        S.dodaj(dzwon(f, 0.9, 4), ORD + 0.1 + j * 0.09, 0.13)
-    S.dodaj(pop(300), ORD + 0.55, 0.16)
-    S.dodaj(skrzyp(180, 0.35), PADA - 0.25, 0.2)
-    S.dodaj(stuk(58, 0.42), PADA + 0.42, 0.95)
+        S.dodaj(dzwon(f, 0.9, 4), ORD + 0.1 + j * 0.08, 0.14, DX_)
+    S.dodaj(pop(300), ORD + 0.62, 0.16, DX_)
+    for j in range(3):
+        S.dodaj(skrzyp(190 + 20 * (j % 2), 0.16), 8.76 + 0.2 * j, 0.18, DX_)
+    S.dodaj(swist(0.3, 200, 900), PADA, 0.3, DX_)
+    S.dodaj(stuk(54, 0.46), PADA + 0.36, 1.0, DX_)
     for j in range(4):
-        S.dodaj(dzwon(900 - 60 * j, 0.3, 12), PADA + 0.55 + j * 0.13, 0.12 - 0.02 * j)
+        S.dodaj(dzwon(900 - 60 * j, 0.3, 12), PADA + 0.5 + j * 0.11, 0.13 - 0.02 * j, DX_)
 
 
 UJECIA = {"przewodnik": (przewodnik, dz_przewodnik), "szewc": (szewc, dz_szewc)}

@@ -23,6 +23,25 @@ def rysuj(k, t):
     C.reka_ik("bohater", U1.na_kadr(*U1.BARK_L, st), U1.SPOCZYNEK_L, U1.LU, U1.LF, -1)
 
 
+def z_wycinkow():
+    """Pozy zapisane jako gotowe wycinki (przechodnie, lot): ręce liczone tak samo, tylko raz na pozę."""
+    import ludzie as LD
+    import ruch as M
+    n = bl = 0
+    for f, zest in ((M.przechodzien, [(kto, fz, "neutral", r) for kto in LD.OSOBY for fz in range(-1, M.N_FAZ) for r in ("", "gora", "parasol", "walizka")]), (M.poza_b, [(p,) for p in M.POZY])):
+        for a in zest:
+            C.ZGIECIA.clear()
+            f.__wrapped__(*a)
+            n += 1
+            for kto, r, zg, zew, zas in C.ZGIECIA:
+                if not zew or zas > 1.04:
+                    bl += 1
+                    print("  ", a, kto, r, "łokieć do środka" if not zew else f"dłoń poza zasięgiem ×{zas:.2f}")
+    print(f"gotowe pozy: {n}, błędów {bl}")
+    return bl
+
+
+zle += z_wycinkow()
 for k in arg or ["zap_idea", *film.DL]:
     n, seria, bl = round(film.dane.CZAS[k] * C.FPS), {}, []
     for f in range(n):

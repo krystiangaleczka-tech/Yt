@@ -19,7 +19,7 @@ import rysunki_kraj as D
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from rysunki_kraj import R
 from silnik import BAZA, FPS, H, INK, Q, W, Kamera, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
-from wspolne import reka_ik
+from wspolne import rampa, reka_ik
 
 HERE = Path(__file__).resolve().parent
 BUD = HERE / "build"
@@ -42,8 +42,11 @@ CENA = (962, 704)
 
 
 def kamera(t):
-    x, y, z = tor(t, [(0, (430, 566, 1.00)), (0.9, (402, 556, 0.97)), (2.7, (430, 552, 1.00)), (3.62, (436, 552, 1.01)), (3.90, (376, 466, 1.21), wyh), (4.86, (372, 466, 1.24)),
-                      (CHLAST, (380, 480, 1.18), wej), (5.62, (404, 548, 1.00)), (T, (408, 550, 0.99))])
+    # kamera jak we wzorze reżysera (31.12.2026: „za zbyt stateczny”): stoi, potem szybko skacze do tego, o czym mówi kwestia
+    from ruch import kam_tor
+    x, y, z = kam_tor(t, [(0, (300, 520, 1.42)), (SZARP[1] - 0.06, (306, 540, 1.46)), (SZARP[1] + 0.16, (410, 556, 0.98), wyh), (0.84, (404, 556, 0.98)), (1.04, (908, 688, 2.10), wyh), (2.34, (916, 692, 2.22)), (2.54, (430, 552, 0.99), wyh), (PLACI, (430, 552, 0.99)),
+                      (PLACI + 0.12, (430, 556, 1.07), wyh), (3.56, (430, 552, 1.04)), (3.78, (PX + 118, PY + 16, 2.05), wyh), (4.18, (PX + 112, PY + 18, 2.16)), (4.34, (176, 360, 1.96), wyh), (4.62, (176, 360, 2.02)), (4.80, (372, 466, 1.20), wyh), (CHLAST, (380, 480, 1.16), wej),
+                      (5.50, (404, 548, 0.99)), (6.16, (404, 548, 0.99)), (6.40, (262, 500, 1.36), wyh), (T, (258, 500, 1.42))])
     ws = 4 * math.exp(-8 * (t - 0.40)) * (t > 0.40) + 9 * math.exp(-8 * (t - CHLAST)) * (t > CHLAST)
     return Kamera(x, y, z, ws * math.sin(t * 71), ws * math.cos(t * 57))
 
@@ -259,8 +262,10 @@ def klatka(t):
     k = komar(t)
     if k:
         klad(can, D.komar(int(t * 24) % 2 if t < SIADA else 1), k[0], k[1], kam, 1.12, 0, k[2] * 1.25, 1.25)
-    klad(can, D.rampa(), 400 + 0.35 * (400 - kam.x), 1000, Kamera(), 1)
-    return ImageEnhance.Color(can.convert("RGB")).enhance(1.14)
+    rampa(can, kam)
+    im = ImageEnhance.Color(can.convert("RGB")).enhance(1.14)
+    from ruch import smuga
+    return smuga(im, kamera(t - 1 / FPS), kam) if t > 0.05 else im
 
 
 # ---------- uruchamianie ----------
