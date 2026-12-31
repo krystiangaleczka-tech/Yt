@@ -223,6 +223,19 @@ def uspokoj(p, szeroki, k=None):
     return tuple(lerp(a, b, k) for a, b in zip(szeroki[:2], p[:2])) + (szeroki[2] * (p[2] / szeroki[2]) ** k,)
 
 
+def wprost(p, szeroki, k=None):
+    """Odwrotność `uspokoj`: klucz kamery, który po uspokojeniu da dokładnie kadr p (do łączenia ujęć tą samą rzeczą w tym samym miejscu)."""
+    k = SPOKOJ if k is None else k
+    return tuple(a + (b - a) / k for a, b in zip(szeroki[:2], p[:2])) + (szeroki[2] * (p[2] / szeroki[2]) ** (1 / k),)
+
+
+def kadr_za(kam, a, b, skala=1.0):
+    """Kadr, w którym punkt b wypada tam, gdzie w kadrze `kam` był punkt a; skala: ile razy większa rzecz w b niż w a (ta sama wielkość na ekranie)."""
+    kz = kam.zp(1) / C.Z0
+    z = kz / skala
+    return b[0] - (a[0] - kam.x) * kz / z, b[1] - (a[1] - kam.y) * kz / z, z
+
+
 def kam_tor(t, klucze):
     """Droga kamery: małe przesunięcia między skokami (poniżej 8 % kadru i 12 % zbliżenia) zostają w miejscu, więc kamera stoi, a potem skacze.
     Ruch z podaną krzywą i ostatni odcinek (najazd w puencie, Wytyczne 1.39) nietknięte; całość uspokojona o SPOKOJ."""
@@ -330,3 +343,17 @@ if __name__ == "__main__":
     klad(can, poza_b("lot1"), 880, 800, kam, 1, 40, 0.44, 0.44)
     klad(can, poza_b("lot2"), 1060, 800, kam, 1, 160, 0.44, 0.44)
     can.convert("RGB").save(C.HERE / "build/ruch.png")
+
+
+def reka_nad(can, v, kam, kto, x, ziemia, p, kl="P"):
+    """Jedna ręka osoby z obsady narysowana jeszcze raz, nad rzeczami położonymi przed nią (lada, półka, papier). p to samo, co w `cala` (wP / wL, s, lean, kuc)."""
+    s, z = p.get("s", 1.0), 1 if kl == "P" else -1
+    y = ziemia - p.get("skok", 0) - (BIODRO - 4) * s + p.get("kuc", 0)
+    a = p["w" + kl]
+    cel, r, wb = (x + a[0] * s, y + a[1] * s), math.radians(p.get("lean", 0)), LD.OSOBY[kto]["w"] * SK3
+    bark = (x + (z * wb * math.cos(r) + 296 * math.sin(r)) * s, y + (z * wb * math.sin(r) - 296 * math.cos(r)) * s)
+    lok, _, k1, k2 = LD.reka_ik(kto, bark, cel, LD.LU * s, LD.LF * s, z)
+    w = LD.warstwa(can)
+    klad(w, LD.reka(kto, "ramie"), *bark, kam, 1, k1, z * s, s)
+    klad(w, LD.reka(kto, "przed", p.get("d" + kl, "piesc")), *lok, kam, 1, k2, z * s, s)
+    can.alpha_composite(LD.obrys(w, 2.0 * Q * s, v))

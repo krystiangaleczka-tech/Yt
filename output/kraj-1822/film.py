@@ -2,6 +2,7 @@
 
 python3 film.py arkusz budzisz [czasy]   → build/arkusz_budzisz.png     (Q=0.5 szkic, Q=1.5 pełny)
 python3 film.py klip budzisz stawka …    → build/ujecia/<ujęcie>.mp4 z efektami
+python3 film.py dokoncz budzisz …        → to samo po przerwaniu: rysuje tylko brakujące kawałki
 python3 film.py dzwiek stawka …          → sam dźwięk, obraz zostaje
 python3 film.py zloz zap_idea budzisz …  → build/film_dotad.mp4 (kolejność z rozpiski, wyrównana głośność)
 Ujęcia: moduły u_*.py ze słownikiem UJECIA = {klucz: (klatka(t), dzwiek(Slad))}; długości z docs/filmy/kraj-1822/ujecia/dane.py.
@@ -20,6 +21,7 @@ import wspolne as C  # noqa: E402
 
 # długość, na którą rozpisano zdarzenia ujęcia; czas z rozpiski jest krótszy, więc całe ujęcie gra odrobinę szybciej
 DL = dict(budzisz=8.7, stawka=11.0, pytanie=7.5, glupcy=8.3, krol=9.1, dzungla=4.3, przewodnik=9.7, szewc=10.6)
+DL = {**dane.CZAS, **DL}  # ujęcia 10–28 rozpisane od razu na długość z rozpiski
 TEMPO = lambda k: DL[k] / dane.CZAS[k]
 UJ, BUD = {}, HERE / "build" / "ujecia"
 for m in sorted(HERE.glob("u_*.py")):
@@ -59,6 +61,12 @@ def _czesc(a):
     return p.wait()
 
 
+def klatek(plik):
+    """Liczba klatek w narysowanym kawałku; 0, gdy pliku nie ma albo jest urwany."""
+    w = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(plik)], capture_output=True, text=True).stdout.strip(" ,\n")
+    return int(w) if w.isdigit() else 0
+
+
 def zmontuj(k):
     """Dźwięk ujęcia i sklejenie narysowanych kawałków; gdy kawałków już nie ma, podmienia sam dźwięk w gotowym klipie."""
     import dzwieki
@@ -91,14 +99,17 @@ if __name__ == "__main__":
             C.ImageDraw.Draw(im).text((6, 4), f"{t:.2f}", fill=(255, 255, 0))
             a.paste(im, (640 * (i % 4), 360 * (i // 4)))
         a.save(HERE / "build" / f"arkusz_{k}.png")
-    elif co == "klip":
+    elif co in ("klip", "dokoncz"):
         with Pool(4) as p:
-            rozgrzej(p, [(k, f / C.FPS) for k in arg for f in range(0, round(dane.CZAS[k] * C.FPS))])
             zad = []
             for k in arg:
                 n = round(dane.CZAS[k] * C.FPS)
                 kr = max(1, math.ceil(n / 12))
                 zad += [(k, i, f, min(n, f + kr)) for i, f in enumerate(range(0, n, kr))]
+            if co == "dokoncz":  # po przerwaniu: tylko kawałki, których nie ma albo mają za mało klatek
+                zad = [z for z in zad if klatek(BUD / f"{z[0]}_{z[1]:02d}.mp4") != z[3] - z[2]]
+                print("do narysowania:", " ".join(f"{z[0]}_{z[1]:02d}" for z in zad), flush=True)
+            rozgrzej(p, [(k, f / C.FPS) for k, _, f0, f1 in zad for f in range(f0, f1)])
             assert not any(p.map(_czesc, zad, 1))
         for k in arg:
             zmontuj(k)

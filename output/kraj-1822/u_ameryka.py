@@ -399,4 +399,379 @@ def dz_pytanie(S_):
     S_.dodaj(stuk(110, 0.18), SPADA + 0.24, 0.5)
 
 
-UJECIA = {"pytanie": (pytanie, dz_pytanie)}
+
+# ---------- polowa ----------
+# słowa lektora: Here's half the trick 0,0–1,0 · New countries 1,1–1,5 · all over 2,3–2,7 · South America 3,0–3,4 · Yours is one 3,8–5,0 · more flag 5,4–5,7
+GP = lambda lon, lat: (40 + (lon + 118) * 8.6, 34 + (33 - lat) * 8.6)
+PD = [(-117, 33), (-79, 33), (-81, 31), (-80, 27), (-81, 25), (-83, 29), (-89, 30), (-95, 29), (-97, 26), (-97, 21), (-94, 18), (-91, 19), (-87, 21), (-88, 16), (-84, 15.5), (-83, 11), (-80, 9), (-77, 8.5), (-75, 11), (-72, 12), (-68, 11), (-62, 10.5), (-57, 6), (-51, 4), (-50, 0),
+      (-44, -2), (-38, -4), (-35, -7), (-38, -13), (-39, -18), (-42, -23), (-48, -26), (-49, -29), (-53, -33), (-57, -35), (-57, -38), (-62, -39), (-65, -43), (-66, -46), (-69, -50), (-68, -54), (-72, -53), (-75, -48), (-73, -42), (-73, -37), (-71, -30), (-70, -20), (-76, -14), (-81, -6),
+      (-80, 0), (-78, 4), (-78, 7), (-80, 7.5), (-83, 8.5), (-86, 11), (-92, 14.5), (-97, 16), (-105, 20), (-109, 25), (-112, 30)]
+PMX, PMY, PMS = 70, 196, 0.92
+nap = lambda lon, lat: tuple(a + b * PMS for a, b in zip((PMX, PMY), GP(lon, lat)))
+FL = nap(-84.5, 14.6)
+OBLX, OBLY = nap(-40, 14)
+ZERWIE, POP, DRAB, WBITA, TAS1, TAS2, OPADA, KONIEC_ = 0.52, (1.06, 1.48, 1.90, 2.26, 2.62), 3.62, 4.76, 5.10, 5.36, 5.74, 6.84
+KRAJE = [("COLOMBIA", (-71, 3)), ("PERU", (-75, -9)), ("CHILE", (-71, -31)), ("LA PLATA", (-61, -33)), ("BRAZIL", (-49, -9))]
+DRX = FL[0] - 168
+
+
+@RY
+def mapa_pd():
+    """Ameryka Południowa i Środkowa na listwach. Kotwica: lewy górny róg."""
+    w, h = 900, 830
+    im = kawalek(w, h, pr_(8, 8, w - 8, h - 8), (246, 234, 204), 211, edge=5)
+    im = klej(im, kawalek(w, h, pr_(22, 26, w - 22, h - 26), (150, 196, 208), 212, "gladki", edge=2))
+    RZ.kr(im, [((x, 28), (x, h - 28)) for x in range(110, w, 150)] + [((24, y), (w - 24, y)) for y in range(120, h, 150)], (84, 142, 160), 0.5, 2)
+    ram = lambda q: [(min(w - 23, max(23, x)), min(h - 27, max(27, y))) for x, y in (GP(*p) for p in q)]
+    for i, q in enumerate([PD] + WYSPY[4:6]):
+        im = klej(im, kawalek(w, h, ram(q), (236, 214, 160), 213 + i, edge=3))
+    for a, b in ((-73, -18), (-70, -24), (-77, -4), (-76, 5), (-71, -42), (-103, 27), (-107, 30)):
+        x, y = GP(a, b)
+        im = klej(im, kawalek(w, h, [(x - 18, y + 15), (x, y - 15), (x + 18, y + 15)], (204, 170, 112), int(x) + 240, "gladki", edge=2), 0.2)
+        hat(im, x + 2, y - 8, 4, 2, 6, 7, 7, (120, 84, 50), 0.6, 1.6)
+    rz = [GP(*p) for p in ((-51, -1), (-56, -3), (-60, -3), (-65, -4), (-71, -4))]
+    RZ.kr(im, list(zip(rz, rz[1:])), (110, 170, 190), 1, 7)
+    for a, b in ((-100, 2), (-92, -14), (-104, -26), (-90, -40), (-38, 22), (-46, -44), (-36, -34)):
+        x, y = GP(a, b)
+        RZ.kr(im, [((x, y), (x + 9, y - 6)), ((x + 9, y - 6), (x + 18, y)), ((x + 18, y), (x + 27, y - 6))], (56, 112, 134), 0.8, 2.4)
+    x, y = GP(-100, -16)
+    napis(im, "PACIFIC", x, y, 36, (56, 104, 126))
+    x, y = GP(-84.5, 14.6)  # łata na dziurze z ujęcia 4
+    im = klej(im, kawalek(w, h, [(x - 46, y - 34), (x + 40, y - 40), (x + 48, y + 30), (x - 40, y + 38)], (250, 242, 218), 241, "gladki", edge=3))
+    for a, b, r_ in ((-44, -34, 0), (42, 28, 1)):
+        im = klej(im, kawalek(w, h, [(x + a - 26, y + b - 4), (x + a + 18, y + b - 20), (x + a + 26, y + b), (x + a - 18, y + b + 16)], (236, 224, 160), 242 + r_, "gladki", edge=2), 0.25)
+    for y in (0, h - 26):
+        im = klej(im, kawalek(w, h, pr_(0, y, w, y + 26), (150, 100, 62), 250 + y, edge=3))
+    return zrob(im, (0, 0), 1.0, kontur=3.0)[0]
+
+
+@RY
+def flaga_k(kto):
+    """Flaga nowego kraju na drzewcu. Kotwica: dół drzewca."""
+    w, h = 230, 220
+    b, cz, n, zi, zo = (250, 246, 232), (196, 52, 46), (62, 92, 160), (58, 140, 82), (240, 196, 76)
+    im = kawalek(w, h, [(16, 6), (28, 6), (26, 196), (22, 216), (18, 196)], (150, 100, 62), 261, edge=2)
+    fx = lambda x: 10 * math.sin((x - 26) / 188 * 5)
+
+    def pas(x0, x1, u0, u1, k, z):
+        g = [(x, 14 + 104 * u0 + fx(x)) for x in (x0 + (x1 - x0) * j / 8 for j in range(9))]
+        d = [(x, 14 + 104 * u1 + fx(x)) for x in (x0 + (x1 - x0) * j / 8 for j in range(9))]
+        return klej(im, kawalek(w, h, g + d[::-1], k, z, "gladki", edge=2), 0.15)
+    if kto == "COLOMBIA":
+        for j, (k, a, c) in enumerate(((zo, 0, 0.5), (n, 0.5, 0.75), (cz, 0.75, 1))):
+            im = pas(26, 214, a, c, k, 262 + j)
+    elif kto == "PERU":
+        for j, k in enumerate((cz, b, cz)):
+            im = pas(26 + 62.6 * j, 26 + 62.6 * (j + 1), 0, 1, k, 265 + j)
+    elif kto == "CHILE":
+        im = pas(26, 214, 0, 0.5, b, 268)
+        im = pas(26, 214, 0.5, 1, cz, 269)
+        im = pas(26, 92, 0, 0.5, n, 270)
+        c = (59, 40 + fx(59))
+        im = klej(im, kawalek(w, h, [(c[0] + (15 if j % 2 == 0 else 6) * math.sin(j * math.pi / 5), c[1] - (15 if j % 2 == 0 else 6) * math.cos(j * math.pi / 5)) for j in range(10)], b, 271, "gladki", edge=1), 0.1)
+    elif kto == "LA PLATA":
+        for j, k in enumerate(((142, 190, 226), b, (142, 190, 226))):
+            im = pas(26, 214, j / 3, (j + 1) / 3, k, 272 + j)
+        im = klej(im, kawalek(w, h, RZ.elipsa_(120, 66 + fx(120), 13, 13), zo, 275, "gladki", edge=1), 0.1)
+    else:
+        im = pas(26, 214, 0, 1, zi, 276)
+        im = klej(im, kawalek(w, h, [(120, 22 + fx(120)), (200, 66 + fx(200)), (120, 110 + fx(120)), (40, 66 + fx(40))], zo, 277, "gladki", edge=2), 0.15)
+        im = klej(im, kawalek(w, h, RZ.elipsa_(120, 66 + fx(120), 20, 24), n, 278, "gladki", edge=1), 0.1)
+    return zrob(im, (22, 214), 1.0, kontur=2.6)[0]
+
+
+@RY
+def drabina():
+    """Drabinka biblioteczna. Kotwica: środek dołu."""
+    w, h, cx = 260, 250, 130
+    im = nowy(w, h)
+    for z in (-1, 1):
+        im = klej(im, kawalek(w, h, [(cx + z * 46 - 10, 14), (cx + z * 46 + 10, 14), (cx + z * 104 + 10, 244), (cx + z * 104 - 10, 244)], (150, 100, 62), 281 + z, edge=3))
+    for j, y in enumerate((14, 90, 168)):
+        d = 52 + 58 * (y - 14) / 230
+        im = klej(im, kawalek(w, h, pr_(cx - d - 12, y, cx + d + 12, y + 20), (176, 122, 76), 284 + j, edge=3))
+    return zrob(im, (cx, 244), 1.0, kontur=2.8)[0]
+
+
+def kam_polowa(t):
+    import u_sala as SA
+    P0, P1 = nap(-71, -6), nap(-66, -30)
+    ps = M.wprost(M.kadr_za(SA.kam_sala(7.88), (SA.HX - 90 - 22, SA.ZIE - 6 - (M.BIODRO - 4) * SA.S - 150 * SA.S + 4), (OBLX, OBLY + 4)), (520, 590, 0.98))  # obligacja tam, gdzie trzymał ją bohater w banku
+    x, y, z = M.kam_tor(t, [(0, ps), (ZERWIE - 0.16, ps), (ZERWIE + 0.02, (520, 590, 1.0), wyh), (POP[0] - 0.10, (520, 590, 1.0)), (POP[0] + 0.06, (P0[0], P0[1] - 60, 1.72), wyh), (POP[2] + 0.10, (P0[0], P0[1] - 60, 1.76)), (POP[3] - 0.02, (P1[0] + 60, 600, 1.36), wyh),
+                         (POP[4] + 0.10, (P1[0] + 60, 600, 1.38)), (POP[4] + 0.34, (520, 590, 0.98), wyh), (DRAB, (520, 590, 1.0)), (DRAB + 0.22, (FL[0] - 20, 520, 1.30), wyh), (WBITA - 0.05, (FL[0] - 20, 440, 1.36)), (WBITA + 0.10, (FL[0] + 10, 376, 1.52), wyh), (OPADA + 0.36, (FL[0] + 10, 376, 1.54)),
+                         (KONIEC_ - 0.24, (FL[0] + 10, 376, 1.56)), (KONIEC_, (FL[0] + 98, FL[1] - 118, 2.32), wyh), (8, (FL[0] + 98, FL[1] - 118, 2.38))])
+    d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((WBITA, 9), (TAS1, 4), (TAS2, 4), *((p, 4) for p in POP)))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+
+
+def polowa(t):
+    """Obligacja z banku przypięta do mapy, bohater zrywa ją i odsłania Amerykę Południową · nowe flagi wyskakują jedna po drugiej, on odskakuje przed Brazylią ·
+    przebiega na drabinkę, wbija flagę Poyais, drzewiec pęka, dwa kawałki taśmy · flaga i tak opada krzywo · zerka na nas · zbliżenie na krzywą flagę."""
+    import tlum as T
+    import u_stoisko as ST
+    kam = kam_polowa(t)
+    v = int(t * 8 + 1e-6) % 3
+    can = plotno((92, 130, 150), 23)
+    klad(can, sciana(), 400, 1140, kam, 0.7)
+    klad(can, podloga(), 440, 908, kam, 0.96)
+    klad(can, mapa_pd(), PMX, PMY, kam, 1, sum(drga(t, p, 0.3, 5, 6) for p in POP) + drga(t, WBITA, 0.8, 5, 5), PMS, PMS)
+    for i, ((kto, geo), a) in enumerate(zip(KRAJE, POP)):
+        if t < a:
+            continue
+        x, y = nap(*geo)
+        q = back(pr(t, a, 0.20), 2.6)
+        for j in range(6):  # strzępy papieru przy przebiciu
+            u = pr(t, a, 0.45)
+            if u < 1:
+                r_ = 0.5 + j * 1.05
+                klad(can, strzep(j % 2), x + 130 * u * math.cos(r_), y - 40 * u + 90 * u * math.sin(r_) + 260 * u * u, kam, 1.04, 400 * u + 50 * j, 0.32, 0.32)
+        klad(can, flaga_k(kto), x, y, kam, 1.0, drga(t, a, 20, 4, 4) + 3 * math.sin(t * 5 + i), 0.66 * q, 0.66 * q)
+        k = back(pr(t, a + 0.08, 0.16), 2)
+        if k > 0:
+            klad(can, RZ.tabliczka(kto, 26), x + (-92, -62, -66, 84, 60)[i], y + (-34, -30, -34, -26, -4)[i], kam, 1.0, drga(t, a + 0.1, 8, 4, 4), k * 0.80, k * 0.80)
+    # flaga Poyais w mapie: pęka, taśma, opada
+    if t >= WBITA:
+        kl = -24 * (1 - pr(t, WBITA + 0.12, 0.10)) + 46 * pr(t, WBITA + 0.12, 0.12) * (1 - back(pr(t, TAS1 - 0.06, 0.10), 1.6)) + 18 * back(pr(t, OPADA, 0.20), 2) + drga(t, OPADA + 0.2, 8, 3, 3)
+        klad(can, D.lisc(1), FL[0] - 26, FL[1] + 16, kam, 1.0, 150 + 5 * math.sin(t * 3), 0.40 * back(pr(t, 6.2, 0.24), 2) or 0.001, 0.40)
+        ST.krzywa_flaga(can, kam, FL[0], FL[1] + 10, -6 + drga(t, WBITA, 9, 5, 5) + 2 * math.sin(t * 2.6), 0.62, 1.0, kl, (t > TAS1) + (t > TAS2))
+    klad(can, drabina(), DRX, 976, kam, 1.0, 1.2 * drga(t, DRAB + 0.62, 1, 5, 5), 1.0, 0.98)
+    bohater_po(can, t, v, kam)
+    # obligacja: przypięta, zerwana, leci
+    if t < ZERWIE + 0.7:
+        u = max(0, t - ZERWIE)
+        klad(can, T.obligacja(), OBLX - 900 * u, OBLY + 4 - 520 * u + 2600 * u * u, kam, 1.02, 1.2 * math.sin(t * 3) + 340 * u, 0.56, 0.56)
+        if t < ZERWIE:
+            klad(can, pinezka(), OBLX, OBLY - 74, kam, 1.03, 0, 1, 1)
+    klad(can, sloik(), 1130, 990, kam, 1.02, 0.6 * math.sin(t * 2), 0.8, 0.8)
+    winieta(can, (10, 20, 34), 140)
+    im = koniec(can, kam)
+    return M.smuga(im, kam_polowa(t - 1 / 24), kam) if t > 0.05 else im
+
+
+@RY
+def pinezka():
+    im = kawalek(46, 46, RZ.elipsa_(23, 23, 14, 14), (196, 52, 46), 291, "gladki", edge=3)
+    RZ.kr(im, [((16, 18), (22, 14))], (255, 236, 220), 0.9, 4)
+    return zrob(im, (23, 23), 1.0, kontur=2.4)[0]
+
+
+def bohater_po(can, t, v, kam):
+    import u_stoisko as ST
+    s = 0.56
+    hx0 = OBLX + 190
+    x = tor(t, [(0, hx0), (POP[4] + 0.02, hx0), (POP[4] + 0.34, hx0 + 60, wyh), (3.30, hx0 + 60), (DRAB + 0.42, DRX + 130, lambda u: u), (DRAB + 0.70, DRX, lambda u: u), (9, DRX)])
+    zie = 972 - tor(t, [(DRAB + 0.42, 0), (DRAB + 0.70, 222, lambda u: u), (9, 222)])
+    p = dict(s=s, kap=True, sq=0.008 * math.sin(t * 3))
+    wz, mina = (-6, 0), "neutral"
+    if t < POP[0] - 0.1:  # zrywa obligację
+        k = pr(t, ZERWIE - 0.06, 0.12)
+        p["skok"] = 124 * math.sin(math.pi * pr(t, ZERWIE - 0.22, 0.42))
+        p["kuc"] = 26 * math.sin(math.pi * pr(t, 0.12, 0.2))
+        cel = (lerp(OBLX + 70, OBLX + 20, k), lerp(OBLY + 84, OBLY + 96, k)) if ZERWIE - 0.10 < t < ZERWIE + 0.06 else None
+        if cel:
+            p["L"] = (cel,)
+        elif t < ZERWIE:
+            b = pr(t, ZERWIE - 0.24, 0.14)
+            p["wL"] = tor(b, [(0, (-128, 24)), (0.5, (-262, -190)), (1, (-206, -520))])
+        else:
+            b = pr(t, ZERWIE + 0.06, 0.2)
+            p.update(wL=(-236, lerp(-420, -300, b)), dL="otwarta")
+            mina = "radosc"
+        p["lean"] = -8 * (1 - k) + 5 * k
+    elif t < POP[4]:  # patrzy, jak wyskakują, wskazuje kolejne
+        i = sum(t >= a for a in POP) - 1
+        a = POP[max(0, i)]
+        mina = "zdziwienie" if t < a + 0.2 and i >= 0 else "radosc"
+        wz = (-6, 4)
+        p.update(wL=(-250, -280 + 30 * i + 20 * drga(t, a, 1, 5, 5)), dL="otwarta", skok=24 * math.sin(math.pi * pr(t, a, 0.2)), lean=-4)
+    elif t < 3.30:  # Brazylia wyskakuje mu pod łokciem
+        u = pr(t, POP[4], 0.34)
+        mina = "zdziwienie" if t < POP[4] + 0.4 else "radosc"
+        m_ = math.sin(math.pi * u)
+        p.update(skok=130 * m_, wP=(206, -430), wL=(-206, -430), dP="otwarta", dL="otwarta", stopy=((-40 - 60 * m_, 40 * m_), (40 + 60 * m_, 60 * m_)), lean=9 * m_)
+        if u >= 1:
+            p["skok"] = 22 * abs(math.sin(t * 9))
+    elif t < DRAB + 0.70:  # biegnie na drabinkę z flagą
+        p.update(kier=-1, chod=(t - 3.30) * 3.1, dlk=108, wys=78, lean=-9)
+        p["wP"] = (188, -420)
+    elif t < WBITA + 0.06:
+        k = wej(pr(t, WBITA - 0.12, 0.12))
+        a, b = tor(t, [(DRAB + 0.70, (196, -430)), (WBITA - 0.12, (190, -520)), (9, (190, -520))])
+        cel = (x + a * s, zie - (M.BIODRO - 4) * s + b * s)
+        p["P"] = ((lerp(cel[0], FL[0] - 6, k), lerp(cel[1], FL[1] - 30, k)),)
+        p.update(lean=tor(t, [(DRAB + 0.7, -4), (WBITA - 0.12, -8), (WBITA, 13, wej), (9, 13)]), wz=(6, -3), skok=30 * math.sin(math.pi * pr(t, WBITA - 0.24, 0.26)))
+        wz = (6, -2)
+    else:  # taśma, taśma, krok w tył, spojrzenie
+        kl = (pr(t, TAS1 - 0.10, 0.10) if t < TAS1 + 0.14 else pr(t, TAS2 - 0.10, 0.10)) * (1 - pr(t, TAS2 + 0.10, 0.16))
+        baz = (x + 206 * s, zie - (M.BIODRO - 4) * s - 330 * s)
+        kc = 1 if t < WBITA + 0.24 else kl
+        if t < TAS2 + 0.28:
+            p["P"] = ((lerp(baz[0], FL[0] - 8, kc), lerp(baz[1], FL[1] - 46, kc)),)
+            p["dP"] = "otwarta" if t > WBITA + 0.24 else "piesc"
+        p["lean"] = tor(t, [(WBITA, 13), (TAS2 + 0.1, 11), (TAS2 + 0.34, -4, wyh), (9, -2)])
+        mina = "zdziwienie" if t < TAS1 - 0.1 else "radosc" if TAS2 + 0.14 < t < OPADA + 0.1 else "neutral"
+        wz = (6, -2) if t < OPADA + 0.44 else (0.01, 0)
+        if TAS2 + 0.28 <= t < OPADA + 0.06:
+            p.update(wP=(236, -300), wL=(-236, -300), dP="otwarta", dL="otwarta")
+        p["mrug"] = mina == "neutral" and mrugniecie(t, OPADA + 0.42, OPADA + 0.92)
+        p["grot"] = tor(t, [(OPADA, 0), (OPADA + 0.1, 8, wyh), (OPADA + 0.42, 8), (OPADA + 0.52, -2, wyh), (9, -2)])
+    p.update(wz=wz, mina=mina)
+    p["grot"] = p.get("grot", 0) + szum(t, 3, 1.1)
+
+    def rzeczy(c, info):
+        import tlum as T
+        T.na_glowie(c, kam, info, s, rot=p.get("lean", 0) + p["grot"], sk=0.92)
+        if 3.30 < t < WBITA:
+            d = info["rece"]["P"]["dlon"]
+            klad(c, RZ.flaga(), d[0], d[1] + 40, kam, 1.0, -8 + 6 * math.sin(t * 12) if t < WBITA - 0.12 else -6, 0.62, 0.62)
+        elif WBITA + 0.24 < t < TAS2:
+            d = info["rece"]["P"]["dlon"]
+            klad(c, ST.tasma(), d[0] + 12, d[1] - 6, kam, 1.0, 12, 0.6, 0.6)
+    M.cialo(can, t, v, kam, x, zie, p, rzeczy)
+    M.kurzy(can, t, POP[4] + 0.34, hx0 + 60, 978, kam, 0.7)
+
+
+def dz_polowa(S_):
+    from dzwieki import dzwon, papier, pop, skrzyp, stuk, swist, ton
+    S_.dodaj(papier(0.3), ZERWIE - 0.02, 0.6, OBLX)
+    S_.dodaj(swist(0.22), ZERWIE - 0.14, 0.34, 600)
+    for i, a in enumerate(POP):
+        S_.dodaj(papier(0.12), a, 0.4, 500)
+        S_.dodaj(pop(330 + 60 * i), a, 0.5, 500)
+        S_.dodaj(dzwon((659, 784, 880, 988, 1175)[i], 0.7, 6), a + 0.04, 0.13, 500)
+    S_.dodaj(stuk(200, 0.12), POP[4] + 0.34, 0.35, 900)
+    S_.dodaj(swist(0.26), POP[4] + 0.12, 0.3)
+    for j in range(5):
+        S_.dodaj(stuk(280 + 30 * (j % 2), 0.05), 3.36 + 0.13 * j, 0.24, 800 - 100 * j)
+    for j in range(3):
+        S_.dodaj(stuk(360 + 40 * j, 0.07), DRAB + 0.46 + 0.08 * j, 0.34, DRX)
+    S_.dodaj(stuk(180, 0.18), WBITA, 0.8, FL[0])
+    S_.dodaj(stuk(900, 0.05), WBITA + 0.12, 0.5, FL[0])
+    S_.dodaj(skrzyp(420, 0.16), WBITA + 0.14, 0.2, FL[0])
+    for a in (TAS1, TAS2):
+        S_.dodaj(papier(0.16), a - 0.08, 0.4, FL[0])
+        S_.dodaj(stuk(320, 0.06), a, 0.4, FL[0])
+    S_.dodaj(skrzyp(330, 0.3), OPADA, 0.24, FL[0])
+    S_.dodaj(ton(520, 300, 0.4, 4, 0.02), OPADA + 0.04, 0.08, FL[0])
+    S_.dodaj(pop(260), 6.2, 0.16, FL[0])
+    S_.dodaj(swist(0.22), KONIEC_ - 0.24, 0.24)
+
+
+# ---------- flota ----------
+# słowa lektora: But five more 0,0–0,4 · ships 0,7 · on their way 1,9–2,3 · The navy 2,9–3,4 · has to stop them 3,8–4,9
+DOLYCH, OKRET, ZNAK, ZAWR = 0.10, 2.70, 4.30, 4.95
+TRASA = [GEO(*p) for p in ((-9, 47.5), (-22, 42), (-38, 35), (-52, 28.5), (-64, 23.5), (-71, 20.6), (-76.5, 18.2), (-81, 16.4), (-84, 14.8))]
+
+
+def szlak(u):
+    """Punkt trasy Londyn → dziura, u 0–1."""
+    q = [0.0]
+    for a, b in zip(TRASA, TRASA[1:]):
+        q.append(q[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    u = clamp(u) * q[-1]
+    for i in range(len(q) - 1):
+        if u <= q[i + 1]:
+            k = (u - q[i]) / (q[i + 1] - q[i])
+            return na((lerp(TRASA[i][0], TRASA[i + 1][0], k), lerp(TRASA[i][1], TRASA[i + 1][1], k)))
+    return na(TRASA[-1])
+
+
+KOL_ = [0.70, 0.575, 0.45, 0.325, 0.20]  # gdzie stanie który statek, pierwszy najbliżej dziury
+
+
+def flota_u(i, t):
+    """Gdzie na trasie jest statek i: płyną, zatrzymują się jeden za drugim, zawracają."""
+    st = ZNAK + 0.06 + 0.14 * i
+    if t < st:
+        return KOL_[i] - 0.052 * (st - t) - 0.012 * (st - t) * (i == 0) * 0
+    z = ZAWR + 0.10 * (4 - i)
+    return KOL_[i] + 0.008 * (1 - math.exp(-3 * (t - st))) - (0.060 * (t - z) ** 1.5 if t > z else 0)
+
+
+@RY
+def szlak_s():
+    """Kropkowana trasa na mapie. Kotwica jak mapy: lewy górny róg."""
+    from wspolne import Spr
+    im = Image.new("RGBA", (px(1160), px(830)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for j in range(46):
+        x, y = szlak(j / 45)
+        x, y = (x - MX) / MS, (y - MY) / MS
+        d.ellipse([px(x - 3.4), px(y - 3.4), px(x + 3.4), px(y + 3.4)], fill=(150, 52, 44, 235))
+    return Spr(im, px(1000) / 1000, 0, 0)
+
+
+@RY
+def proporzec(kol):
+    """Trójkątna flaga sygnałowa na drzewcu. Kotwica: dół drzewca."""
+    im = kawalek(120, 170, pr_(14, 6, 22, 164), (110, 76, 50), 301, "gladki", edge=1)
+    im = klej(im, kawalek(120, 170, krzywa([(20, 14), (60, 26), (112, 44), (60, 62), (20, 78)], 3), kol, 302, edge=3))
+    return zrob(im, (18, 164), 1.0, kontur=2.6)[0]
+
+
+_kf = szlak(flota_u(4, 6.76))
+KON_FL = (_kf[0] + 10, _kf[1] - 71, 2.62)
+
+
+def kam_flota(t):
+    p0 = M.wprost((na(GEO(-44, 33))[0], na(GEO(-34, 45))[1] + 88, 2.6), (560, 560, 1.12))  # grzbiet fali na tej samej wysokości kadru co na plaży
+    dz = na(GEO(-73, 20))
+    x, y, z = M.kam_tor(t, [(0, p0), (0.25, p0), (1.7, (560, 560, 1.12), ease), (OKRET, (490, 540, 1.30)), (OKRET + 1.3, (dz[0] + 60, dz[1] + 6, 2.05), ease), (ZAWR, (dz[0] + 84, dz[1] - 6, 2.34)), (6.8, KON_FL, ease)])  # za ostatnim statkiem do Londynu
+    return Kamera(x, y, z)
+
+
+def flota(t):
+    """Fala z plaży jest już falą na mapie · odjazd: pięć papierowych statków płynie po kropkach z Londynu w stronę dziury · od dziury wypływa okręt, staje im w poprzek i podnosi czerwony proporzec · statki zatrzymują się jeden za drugim i zawracają."""
+    kam = kam_flota(t)
+    can = plotno((92, 130, 150), 23)
+    klad(can, sciana(), 400, 1140, kam, 0.7)
+    klad(can, podloga(), 240, 908, kam, 0.96)
+    klad(can, D.dzungla(), PX, PY, kam, 0.95, 1.0 * math.sin(t * 1.3), 0.74, 0.70)
+    klad(can, mapa_am(True), MX, MY, kam, 1, 0, MS, MS)
+    klad(can, szlak_s(), MX, MY, kam, 1, 0, MS, MS)
+    # morze z papieru na otwartym Atlantyku, statki między falami
+    pasy = [(-34, 45, 0), (-37, 38.5, 1), (-41, 32, 0), (-45, 25.5, 1), (-49, 19, 0)]
+    st = []
+    for i in range(5):
+        u = flota_u(i, t)
+        x, y = szlak(u)
+        z = ZAWR + 0.10 * (4 - i)
+        o = math.cos(math.pi * ease(pr(t, z - 0.15, 0.45)))
+        st.append((y, i, x, o if abs(o) > 0.06 else 0.06))
+    rys = [(na(GEO(a, b))[1], "f", na(GEO(a, b))[0], v) for a, b, v in pasy] + [(y + 4, "s", x, (i, o)) for y, i, x, o in st]
+    ok = ease(pr(t, OKRET, 1.35))
+    a, b = na(GEO(-81.5, 15.6)), na(GEO(-74.6, 18.9))
+    ox, oy = lerp(a[0], b[0], ok), lerp(a[1], b[1], ok)
+    if t > OKRET:
+        rys.append((oy + 4, "o", ox, None))
+    for y, co, x, d in sorted(rys, key=lambda r: r[0]):
+        if co == "f":
+            q = ease(pr(t, DOLYCH, 0.9))
+            klad(can, RZ.fala(d, (112, 172, 188), True), x + 15 * math.sin(t * 1.3 + y), y + 3 * math.sin(t * 1.9 + y), kam, 1.0, 0, 0.17 * lerp(4.4, 1, q), lerp(0.36, 0.15, q))
+        elif co == "s":
+            i, o = d
+            wst = back(pr(t, 0.10 + 0.11 * i, 0.30), 1.8)  # wynurzają się zza fal na „five more ships”
+            if wst <= 0:
+                continue
+            klad(can, RZ.statek(i % 2), x, y + 1.6 * math.sin(t * 2 + i), kam, 1.0, 1.6 * math.sin(t * 1.6 + 1.3 * i), -0.118 * o, 0.118 * wst)
+        else:
+            s = 0.150 * min(1, 0.3 + ok * 2)
+            klad(can, RZ.odcien(RZ.statek(1), (0.86, 0.90, 1.0)), x, y + 1.4 * math.sin(t * 1.8), kam, 1.0, 1.2 * math.sin(t * 1.5), s, s)
+            f = back(pr(t, ZNAK, 0.34), 1.6)
+            if f > 0:
+                klad(can, proporzec((206, 52, 46)), x + 4, y - 84, kam, 1.0, 3 * math.sin(t * 6), 0.42, 0.42 * f)
+    winieta(can, (20, 34, 44), 140)
+    im = koniec(can, kam)
+    return M.smuga(im, kam_flota(t - 1 / 24), kam) if t > 0.05 else im
+
+
+def dz_flota(S_):
+    from dzwieki import dzwon, fale, papier
+    S_.dodaj(fale(S_.T), 0, 0.24)
+    for a in (OKRET + 0.9, ZNAK):
+        S_.dodaj(dzwon(620, 1.1), a, 0.10, 300)
+    for i in range(5):
+        S_.dodaj(papier(0.14), ZAWR + 0.10 * i, 0.10, 300 + 90 * i)
+
+
+UJECIA = {"flota": (flota, dz_flota), "pytanie": (pytanie, dz_pytanie), "polowa": (polowa, dz_polowa)}

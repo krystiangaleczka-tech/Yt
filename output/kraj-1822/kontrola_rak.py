@@ -27,8 +27,9 @@ def z_wycinkow():
     """Pozy zapisane jako gotowe wycinki (przechodnie, lot): ręce liczone tak samo, tylko raz na pozę."""
     import ludzie as LD
     import ruch as M
+    import tlum as TL
     n = bl = 0
-    for f, zest in ((M.przechodzien, [(kto, fz, "neutral", r) for kto in LD.OSOBY for fz in range(-1, M.N_FAZ) for r in ("", "gora", "parasol", "walizka")]), (M.poza_b, [(p,) for p in M.POZY])):
+    for f, zest in ((M.przechodzien, [(kto, fz, "neutral", r) for kto in LD.OSOBY for fz in range(-1, M.N_FAZ) for r in ("", "gora", "parasol", "walizka")]), (TL.osoba, [(kto, fz, "neutral", r) for kto in LD.OSOBY for fz in (-1, 0, 3, 6, 9) for r in TL.RECE]), (M.poza_b, [(p,) for p in M.POZY])):
         for a in zest:
             C.ZGIECIA.clear()
             f.__wrapped__(*a)

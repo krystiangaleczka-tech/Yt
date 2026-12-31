@@ -86,6 +86,11 @@ Każda postać lub rzecz wchodzi przez drzwi, zza krawędzi kadru, zza przeszkod
 - Rzecz, która jest skutkiem zdarzenia w tym ujęciu, pojawia się w kadrze w chwili zdarzenia: czapki zabitych spadają
   z góry i dopiero potem leżą, kapelusz wylatuje z okna auta i ląduje — nie leży od pierwszej klatki (markery 24.11 w ujęciu
   48 „Bonnie and Clyde”: „spada czapka”, „spada druga czapka”).
+- **Postać schodzi z kadru na oczach widza.** Wybiega, wychodzi, chowa się za rzecz albo kamera ją zostawia; nigdy nie ma jej po prostu w następnej
+  klatce, także pod szybkim ruchem kamery, mgłą albo smugą. Przy bohaterze sprawdź klatka po klatce ostatnią sekundę, w której go widać, i zapisz, dokąd
+  poszedł (reżyser 31.12.2026: „w 22 s zniknął Chris (główny bohater), zrób, żeby uciekł (wybiegł za kadr)” — kamera przejechała na rodzinę, a lalka
+  gasła w pół kroku). Ucieczka ma trzy części: decyzja na twarzy, zamach w przeciwną stronę, bieg aż za krawędź; koniec biegu wypada wtedy, gdy ta strona
+  kadru jest jeszcze widoczna.
 - Efekty świetlne, maski jasności i migotanie nie mogą przypadkiem wygasić ważnego elementu (oczy w ciemności muszą
   zostać wszystkie i nie mrugać razem z lampą). Elementy do zachowania wybieraj z obrazu **przed** maską i migotaniem.
 
@@ -1434,6 +1439,7 @@ i błędy znalezione w kontroli.
 | Kraj, który nie istnieje (Poyais), ujęcia 2–9 (31.12.2026, reżyser przysłał nagranie wzoru) | „jest za zbyt stateczny, skopiuj styl animacji całego filmu” — bohater stał do pasa, nowa sytuacja co ok. 7 s, kamera powoli najeżdżała; osiem ujęć rozpisanych od nowa na chód, bieg, skok i szybką kamerę | 1.42 |
 | Kraj, który nie istnieje, ujęcia 1–9 (31.12.2026) | reżyser: „uspokój o 10 %”; przy kontroli par: dokument z czerwoną pieczęcią z ujęcia 6 wracał w ujęciu 7 bez pieczęci, a trzy z ośmiu łączeń nie przenosiły nic poza bohaterem | 1.42, Podręcznik → „Mechanika filmu” 4: pary ostatnia klatka / pierwsza klatka następnego |
 | Kraj, który nie istnieje, order szewca (31.12.2026, kontrola wykonawcy) | order nadlatywał na linie na szyję szewca, a prawdziwy szewc odebrał sobie życie; lina usunięta, bohater podaje order z ręki, szewc po upadku śmieje się | księga świata D4: przed nowym gagiem z prawdziwą osobą przeczytaj jej los |
+| Kraj, który nie istnieje, ujęcie 3, 22. sekunda (31.12.2026, reżyser) | „w 22 s zniknął Chris (główny bohater), zrób, żeby uciekł (wybiegł za kadr)” — kamera przejechała na rodzinę, a bohater w tym czasie przestawał być rysowany; teraz pokazuje rodzinie drogę, robi zamach i wybiega w lewo za krawędź | 1.2: postać schodzi z kadru na oczach widza |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

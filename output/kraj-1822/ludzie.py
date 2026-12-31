@@ -21,6 +21,24 @@ OSOBY = {
     "ojciec": dict(skora=(240, 196, 162), kol=(96, 82, 62), kol2=(168, 84, 62), typ="frak", w=88, b=4, twarz="kwadrat", nos="ostry", wlosy=(128, 72, 40), czapka="kaszkiet"),
     "matka": dict(skora=(246, 208, 180), kol=(92, 116, 140), kol2=(216, 186, 140), typ="szal", w=74, b=6, twarz="okragla", nos="maly", wlosy=(150, 88, 48), czapka="czepek"),
     "dziecko": dict(skora=(248, 212, 184), kol=(170, 92, 74), kol2=(236, 220, 186), typ="szal", w=62, b=2, twarz="okragla", nos="maly", wlosy=(170, 104, 54), czapka="kaszkiet"),
+    # rozdziały 3–6: kolejka, prawdziwy MacGregor, urzędnicy, sąd, ocaleni
+    "kupiec": dict(skora=(240, 190, 156), kol=(128, 82, 56), kol2=(196, 158, 74), typ="frak", w=98, b=34, twarz="okragla", nos="kulka", wlosy=(96, 62, 40), zarost="wasy", czapka="cylinder"),
+    "dama": dict(skora=(248, 212, 188), kol=(150, 58, 76), kol2=(228, 184, 120), typ="szal", w=74, b=8, twarz="waska", nos="ostry", wlosy=(60, 40, 38), czapka="czepek"),
+    "lekarz": dict(skora=(238, 196, 166), kol=(60, 84, 104), kol2=(200, 196, 176), typ="frak", w=80, b=0, twarz="kwadrat", nos="duzy", wlosy=(168, 164, 158), zarost="boki", czapka="cylinder", okulary=True),
+    "macgregor": dict(skora=(244, 194, 162), kol=(166, 42, 44), kol2=(240, 228, 196), typ="mundur", w=100, b=8, twarz="kwadrat", nos="duzy", wlosy=(176, 88, 38), zarost="boki", czapka=None, rekaw=(250, 246, 236), czub=True),
+    "macgregor_st": dict(skora=(236, 190, 162), kol=(148, 40, 44), kol2=(240, 228, 196), typ="mundur", w=100, b=14, twarz="kwadrat", nos="duzy", wlosy=(206, 200, 192), zarost="boki", czapka=None, czub=True, rekaw=(246, 244, 238)),
+    "zolnierz": dict(skora=(206, 154, 118), kol=(44, 62, 112), kol2=(214, 60, 52), typ="mundur", w=88, b=2, twarz="kwadrat", nos="szeroki", wlosy=(38, 30, 30), zarost="wasy", czapka="toczek"),
+    "bennet": dict(skora=(226, 168, 130), kol=(226, 214, 184), kol2=(96, 122, 132), typ="frak", w=88, b=6, twarz="waska", nos="ostry", wlosy=(104, 74, 50), zarost="wasy", czapka=None, czub=True),
+    "paryzanin": dict(skora=(242, 202, 174), kol=(44, 58, 104), kol2=(200, 60, 54), typ="frak", w=80, b=2, twarz="waska", nos="duzy", wlosy=(40, 34, 36), zarost="wasy", czapka="kaszkiet", okulary=True),
+    "paryzanka": dict(skora=(248, 210, 184), kol=(116, 82, 138), kol2=(238, 200, 122), typ="szal", w=74, b=6, twarz="okragla", nos="ostry", wlosy=(120, 66, 40), czapka="czepek"),
+    "malarz": dict(skora=(242, 198, 168), kol=(74, 116, 150), kol2=(232, 226, 206), typ="fartuch", w=78, b=-4, twarz="waska", nos="kulka", wlosy=(70, 46, 36), zarost="wasy", czapka="beret"),
+    "kucharz": dict(skora=(246, 196, 164), kol=(214, 206, 190), kol2=(248, 244, 232), typ="fartuch", w=106, b=34, twarz="okragla", nos="kulka", wlosy=(60, 44, 38), zarost="wasy", czapka="kucharska"),
+    "urzednik": dict(skora=(240, 196, 166), kol=(52, 74, 70), kol2=(208, 176, 96), typ="frak", w=88, b=12, twarz="gruszka", nos="ostry", wlosy=(120, 108, 100), zarost="boki", czapka=None, czub=True, monokl=True),
+    "sedzia": dict(skora=(240, 194, 168), kol=(44, 38, 48), kol2=(150, 36, 40), typ="toga", w=104, b=30, twarz="gruszka", nos="kulka", wlosy=(222, 218, 210), zarost="boki", czapka="toczek"),
+    "oc_stary": dict(skora=(226, 176, 146), kol=(96, 104, 104), kol2=(150, 138, 116), typ="frak", w=82, b=-4, twarz="waska", nos="kulka", wlosy=(196, 190, 182), zarost="wasy", czapka="kaszkiet"),
+    "oc_mlody": dict(skora=(236, 190, 158), kol=(108, 96, 82), kol2=(120, 130, 120), typ="fartuch", w=80, b=-6, twarz="kwadrat", nos="maly", wlosy=(92, 62, 42), czapka="kaszkiet"),
+    "oc_wdowa": dict(skora=(240, 200, 174), kol=(72, 74, 88), kol2=(136, 132, 128), typ="szal", w=72, b=4, twarz="waska", nos="maly", wlosy=(84, 66, 56), czapka="czepek"),
+    "oc_kowal": dict(skora=(214, 162, 126), kol=(88, 78, 74), kol2=(116, 84, 60), typ="fartuch", w=104, b=12, twarz="gruszka", nos="szeroki", wlosy=(56, 44, 40), zarost="wasy", czapka=None),
 }
 TWARZE = {
     "okragla": krzywa([(0, -76), (52, -62), (74, -8), (62, 52), (0, 84), (-62, 52), (-74, -8), (-52, -62)], 7),
@@ -53,6 +71,11 @@ def tors(kto):
         A.wyc([(-46, -250), (46, -250), (w + b - 14, -120), (w + b - 14, 20), (-w - b + 14, 20), (-w - b + 14, -120)], k2, 2.4, 3, "gnieciony")
         A.kreski([[(-46, -250), (-60, -318)], [(46, -250), (60, -318)]], 9, k2, None, 255)
         A.wyc([(-44, -104), (44, -104), (40, -30), (-40, -30)], sh(k2, 1.15), 2, 2)
+    elif o["typ"] == "toga":
+        for z in (-1, 1):
+            A.wyc([(z * 8, -318), (z * 40, -314), (z * (46 + b * 0.5), 16), (z * (14 + b * 0.3), 18)], k2, 2.2, 2, klip=m)
+        A.wyc(krzywa([(-30, -326), (30, -326), (34, -230), (18, -190), (0, -204), (-18, -190), (-34, -230)], 5), BIEL, 2.2, 1)
+        A.kreski([[(x, -306), (x * 0.9, -206)] for x in (-16, 0, 16)], 2.2, sh(BIEL, 0.6), None, 170)
     elif o["typ"] == "szal":
         A.wyc([(-w - 6, -300), (w + 6, -300), (w + 20, -210), (0, -120), (-w - 20, -210)], k2, 2.6, 3, "gnieciony")
         A.kreski([[(-w + 6 + j * w / 5, -290), (-w * 0.55 + j * w / 9, -196)] for j in range(10)], 2.2, sh(k2, 0.55), None, 150)
@@ -103,6 +126,8 @@ def glowa(kto, mina="neutral", mrug=False, wz=0):
         elif o["typ"] in ("szal",) or o["czapka"] == "kaszkiet":
             A.wyc(krzywa([(-szer - 2, y0 + 4), (-szer + 2, y0 - 60), (-20, y0 - 84), (0, y0 - 60), (24, y0 - 84), (szer - 2, y0 - 60), (szer + 2, y0 + 4), (szer - 12, y0 - 30), (0, y0 - 46), (-szer + 12, y0 - 30)], 5), wl, 2.2, 2, contrast=1.2)
         else:
+            if o.get("czub"):
+                A.wyc(krzywa([(-szer - 4, y0 - 34), (-szer - 6, y0 - 78), (-szer * 0.6, y0 - 104), (0, y0 - 112), (szer * 0.6, y0 - 104), (szer + 6, y0 - 78), (szer + 4, y0 - 34), (szer * 0.5, y0 - 62), (-szer * 0.2, y0 - 54), (-szer * 0.7, y0 - 66)], 6), wl, 2.4, 2, contrast=1.2)
             for z in (-1, 1):
                 A.wyc(krzywa([(z * (szer - 10), y0 - 52), (z * (szer + 18), y0 - 44), (z * (szer + 26), y0 - 8), (z * (szer + 8), y0 + 16), (z * (szer - 6), y0 - 10)], 6), wl, 2.2, 2, contrast=1.2)
     # usta, nos, zarost
@@ -121,7 +146,8 @@ def glowa(kto, mina="neutral", mrug=False, wz=0):
     ns = {"kulka": elipsa(0, y0 + 12, 20, 17), "maly": elipsa(0, y0 + 14, 10, 8), "ostry": [(-4, y0 - 24), (8, y0 - 20), (26, y0 + 22), (18, y0 + 32), (-12, y0 + 30), (-12, y0 + 20)],
           "duzy": [(-4, y0 - 34), (9, y0 - 28), (36, y0 + 22), (30, y0 + 40), (-12, y0 + 38), (-14, y0 + 24)], "szeroki": krzywa([(-7, y0 - 22), (7, y0 - 22), (12, y0 + 8), (27, y0 + 20), (20, y0 + 32), (0, y0 + 35), (-20, y0 + 32), (-27, y0 + 20), (-12, y0 + 8)], 5)}[o["nos"]]
     A.wyc(ns, sh(sk, 1.04) if o["nos"] != "kulka" else (232, 138, 112), 2.2, 1)
-    # oczy: kreska powieki i źrenica prosto na skórze
+    # oczy: kreska powieki i źrenica prosto na skórze; wz: −1 / 1 w bok albo para (w bok, w dół) jak u bohatera
+    ox, oy = wz if isinstance(wz, tuple) else (wz * 6, 0)
     for z in (-1, 1):
         x, y = z * 30, y0 - 22
         if mina == "radosc":
@@ -130,8 +156,8 @@ def glowa(kto, mina="neutral", mrug=False, wz=0):
             A.linia([(x - 13, y + 2), (x, y + 6), (x + 13, y + 2)], 4)
         else:
             r = 9 if mina == "zdziwienie" else 7
-            A.plama(elipsa(x + wz * 6, y + 2, r, r * 1.3))
-            A.plama(elipsa(x + wz * 6 + 2, y - 2, 2.2, 2.6), (255, 250, 236))
+            A.plama(elipsa(x + ox, y + 2 + oy, r, r * 1.3))
+            A.plama(elipsa(x + ox + 2, y - 2 + oy, 2.2, 2.6), (255, 250, 236))
             if mina != "zdziwienie":
                 A.linia([(x - 15, y - 7), (x, y - 11), (x + 15, y - 7)], 3.2)
         if o.get("okulary"):
@@ -157,6 +183,15 @@ def glowa(kto, mina="neutral", mrug=False, wz=0):
         kap = sh(o["kol"], 0.75)
         A.wyc(krzywa([(-szer - 12, y0 - 52), (-szer - 8, y0 - 98), (0, y0 - 118), (szer + 8, y0 - 98), (szer + 12, y0 - 52), (0, y0 - 62)], 7), kap, 2.6, 3, "gnieciony")
         A.wyc(krzywa([(-szer + 4, y0 - 62), (0, y0 - 70), (szer - 4, y0 - 62), (szer - 14, y0 - 44), (0, y0 - 38), (-szer + 14, y0 - 44)], 6), sh(kap, 1.25), 2.4, 2)
+    elif o["czapka"] == "toczek":
+        A.wyc([(-szer - 6, y0 - 124), (szer + 6, y0 - 126), (szer + 10, y0 - 50), (-szer - 10, y0 - 48)], sh(o["kol"], 1.1), 2.6, 3, "gnieciony")
+        A.wyc([(-szer - 9, y0 - 72), (szer + 9, y0 - 74), (szer + 10, y0 - 50), (-szer - 10, y0 - 48)], ZL, 2, 1)
+    elif o["czapka"] == "beret":
+        A.wyc(krzywa([(-szer - 26, y0 - 66), (-szer - 34, y0 - 96), (-20, y0 - 132), (szer + 8, y0 - 116), (szer + 10, y0 - 60), (0, y0 - 56)], 7), (150, 44, 46), 2.6, 3, "gnieciony")
+        A.linia([(-14, y0 - 128), (-20, y0 - 148)], 5)
+    elif o["czapka"] == "kucharska":
+        A.wyc(krzywa([(-szer - 14, y0 - 110), (-szer - 30, y0 - 170), (-szer + 6, y0 - 208), (0, y0 - 196), (szer - 6, y0 - 212), (szer + 30, y0 - 168), (szer + 12, y0 - 108), (0, y0 - 100)], 7), (250, 248, 240), 2.6, 3, "gnieciony")
+        A.wyc([(-szer - 6, y0 - 118), (szer + 6, y0 - 118), (szer + 6, y0 - 56), (-szer - 6, y0 - 54)], (236, 232, 220), 2.4, 2)
     elif o["czapka"] == "blazen":
         for z, k in ((-1, o["kol"]), (1, o["kol2"])):
             A.wyc(krzywa([(0, y0 - 60), (z * (szer + 6), y0 - 44), (z * (szer + 34), y0 - 96), (z * (szer + 78), y0 - 86), (z * (szer + 92), y0 - 52), (z * (szer + 74), y0 - 128), (z * (szer + 14), y0 - 156), (0, y0 - 130)], 7), k, 2.6, 3, "gnieciony")
@@ -178,15 +213,15 @@ def reka(kto, co, dlon="piesc"):
         A = Arkusz(170, 310, 85, 45)
         d, w0, w1 = B3.LF3 - 34, 43, 34
         if dlon == "piesc":
-            B3.piesc(A, 0, B3.LF3 + 2, 180, 1.25, o["skora"])
+            B3.piesc(A, 0, B3.LF3 + 2, 180, 1.25, o.get("rekaw", o["skora"]))
         else:
-            B3.otwarta(A, 0, B3.LF3 - 4, 0, 1.25, o["skora"], n=4)
+            B3.otwarta(A, 0, B3.LF3 - 4, 0, 1.25, o.get("rekaw", o["skora"]), n=4)
     q = krzywa([(-w0 / 2, 0), (-w0 * 0.36, -w0 * 0.4), (0, -w0 / 2), (w0 * 0.36, -w0 * 0.4), (w0 / 2, 0), ((w0 + w1) / 4, d / 2), (w1 / 2, d)]
                + ([(w1 * 0.36, d + w1 * 0.36), (0, d + w1 / 2), (-w1 * 0.36, d + w1 * 0.36)] if co == "ramie" else []) + [(-w1 / 2, d), (-(w0 + w1) / 4, d / 2)], 8)
     m = A.wyc(q, sh(kol, 0.97), 2.4, 3, "gnieciony", bez=(0, d + 4, 34) if co == "ramie" else (0, 0, 36))
     A.kreski([[(w0 * 0.42 - j * 0.4, 34 + j * 11), (w0 * 0.10 - j * 0.3, 41 + j * 11)] for j in range(7)], 2.2, sh(kol, 0.4), m, 200)
     if co == "przed":
-        A.wyc([(-21, d - 8), (21, d - 8), (20, d + 12), (-20, d + 12)], ZL if o["typ"] == "mundur" else BIEL if o["typ"] in ("frak", "szal") else sh(kol, 0.75), 2.2, 1)
+        A.wyc([(-21, d - 8), (21, d - 8), (20, d + 12), (-20, d + 12)], ZL if o["typ"] == "mundur" else BIEL if o["typ"] in ("frak", "szal", "toga") else sh(kol, 0.75), 2.2, 1)
     return zrob(A.im, (A.ox, A.oy), SK3, kontur=0, cien_=False)[0]
 
 

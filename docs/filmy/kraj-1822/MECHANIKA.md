@@ -1,7 +1,7 @@
 # Mechanika filmu: kraj, który nie istnieje
 
 Wypełniony szablon z Podręcznika („Mechanika filmu”). Scenariusz jest zatwierdzony i **nie zmienia się tu ani jedno zdanie**: tabela pokazuje,
-jak ma zbudowane rozdziały i co przechodzi z ujęcia do ujęcia. Ujęcia 1–9 są narysowane, dla 10–28 to plan do rysowania.
+jak ma zbudowane rozdziały i co przechodzi z ujęcia do ujęcia. Narysowane są wszystkie ujęcia, 1–28.
 
 ## 1. Hak
 
@@ -60,29 +60,31 @@ Czego nie mamy, a wzór ma: rachunku odejmowanego na oczach widza. Najbliżej je
 | 6 krol → 7 dzungla | **rzecz:** dokument z czerwoną pieczęcią | poprawione 31.12, w ujęciu 7 brakowało pieczęci |
 | 7 dzungla → 8 przewodnik | **rzecz:** komar na nosie | dodane 31.12 |
 | 8 przewodnik → 9 szewc | **rzecz:** opera | jest |
-| 9 szewc → 10 drozej | **rzecz:** banknoty z prasy leżą na ladzie | plan |
-| 10 drozej → 11 bank | **poza:** panowie z początku kolejki, w tym samym miejscu kadru | plan |
-| 11 bank → 12 polowa | **rzecz:** obligacja z sali banku przypięta do mapy | plan |
-| 12 polowa → 13 mieszkac | **rzecz:** krzywa flaga na taśmie, teraz na ladzie | plan |
-| 13 mieszkac → 14 zamiana | **rzecz:** walizki rodziny | plan |
-| 14 zamiana → 15 macgregor | **miejsce:** to samo nabrzeże, bliżej | plan |
-| 15 macgregor → 16 brzeg | **rzecz:** walizki pasażerów | plan |
-| 16 brzeg → 17 czekaja | **miejsce:** ten sam brzeg, zmierzch | plan |
-| 17 czekaja → 18 prawda | **miejsce:** ten sam brzeg, wiosna | plan |
-| 18 prawda → 19 ofiary | **miejsce:** ten sam brzeg, pusty | plan |
-| 19 ofiary → 20 flota | **rzecz:** fala z plaży → fala na mapie | plan |
-| 20 flota → 21 bronia | **rzecz:** statek | plan |
-| 21 bronia → 22 wstyd | **miejsce:** jeden z sześciorga, bliżej | plan |
-| 22 wstyd → 23 paryz | **rzecz:** banknot z kieszeni → banknot na ladzie | plan |
-| 23 paryz → 24 urzednik | **ruch:** paszport wsuwany pod okienko | plan |
-| 24 urzednik → 25 odpowiedz | **rzecz:** okrągła pieczątka → pieczęć pod lupą | plan |
-| 25 odpowiedz → 26 pogrzeb | **rzecz:** pieczęć na umowie → pieczęć sądu | plan |
-| 26 pogrzeb → 27 kanapa | **przejście:** bruk składa się w kanapę | plan |
-| 27 kanapa → 28 klamra | **rzecz:** telefon, bliżej | plan |
+| 9 szewc → 10 drozej | **rzecz:** banknoty z prasy spadają na ladę | jest |
+| 10 drozej → 11 bank | **poza:** panowie z początku kolejki, w tym samym miejscu kadru | jest |
+| 11 bank → 12 polowa | **rzecz:** obligacja z sali banku przypięta do mapy | jest |
+| 12 polowa → 13 mieszkac | **rzecz:** krzywa flaga na taśmie, teraz na ladzie | jest |
+| 13 mieszkac → 14 zamiana | **rzecz:** walizki rodziny | jest |
+| 14 zamiana → 15 macgregor | **miejsce:** to samo nabrzeże, bliżej | jest |
+| 15 macgregor → 16 brzeg | **rzecz:** walizki pasażerów, już na piasku | jest |
+| 16 brzeg → 17 czekaja | **miejsce:** ten sam brzeg, zmierzch | jest |
+| 17 czekaja → 18 prawda | **miejsce:** ten sam brzeg, wiosna | jest |
+| 18 prawda → 19 ofiary | **miejsce:** ten sam brzeg, pusty | jest |
+| 19 ofiary → 20 flota | **rzecz:** fala z plaży → fala na mapie | jest |
+| 20 flota → 21 bronia | **rzecz:** ostatni statek z mapy dobija do Londynu | jest |
+| 21 bronia → 22 wstyd | **miejsce:** jeden z sześciorga, bliżej | jest |
+| 22 wstyd → 23 paryz | **rzecz:** banknot z kieszeni → banknot na ladzie | jest |
+| 23 paryz → 24 urzednik | **ruch:** paszport wsuwany pod okienko | jest |
+| 24 urzednik → 25 odpowiedz | **rzecz:** okrągła pieczątka NON → pieczęć pod lupą | jest |
+| 25 odpowiedz → 26 pogrzeb | **rzecz:** pieczęć na umowie → pieczęć na wyroku, to samo miejsce kadru | jest |
+| 26 pogrzeb → 27 kanapa | **przejście:** bruk placu zamyka się jak książka i otwiera na salonie | jest |
+| 27 kanapa → 28 klamra | **rzecz:** telefon, bliżej | jest |
 
 Bez przenośnika: 1 z 27. Przejść jest 4, w tym trzy w haku, bo hak trzy razy zmienia czas.
 
-## 5. Do decyzji przy rysowaniu 10–28
+## 5. Jak wyszło przy rysowaniu 10–28
 
-Nasze ujęcie trwa średnio 8,4 s, a we wzorze 5,9 s. Kwestie zostają te same, ale dłuższe z nich mogą dostać dwa ujęcia. Wtedy 19 kwestii da ok. 24 ujęcia.
-Rozdział „Kupujący dopływają” zostaje wolny, bez dzielenia.
+- **Kwestie nie zostały dzielone na dwa ujęcia.** Zamiast tego każde ujęcie od 10 do 15 i od 23 do 28 ma w środku od trzech do ośmiu nowych sytuacji, każdą na swoim
+  słowie lektora. Średnia długość ujęcia to nadal 8,4 s, ale kadr zmienia się częściej.
+- **Rozdział „Kupujący dopływają” jest wolny celowo** (16–20): kamera stoi albo odjeżdża, ludzie prawie się nie ruszają, bez gagów i bez szybkich przeskoków.
+- **Ta sama rzecz w tym samym miejscu kadru** na ostatniej i pierwszej klatce: 14 → 15, 21 → 22, 23 → 24, 25 → 26, 26 → 27, 27 → 28.

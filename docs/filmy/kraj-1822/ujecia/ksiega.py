@@ -46,10 +46,15 @@ SWIAT = {
     "decisions": [
         {"id": "D1", "text": "Bohater: „ostra karykatura” z przymkniętymi powiekami. Reżyser: „Zatwierdzam”.", "at": "2026-12-31", "by": "reżyser"},
         {"id": "D2", "text": "Film o kraju, który nie istnieje; scenariusz łączy wersję własną i wersję Gemini. Reżyser: „Zatwierdzam scenariusz i ujęcie, rób kolejne ujęcia”.", "at": "2026-12-31", "by": "reżyser"},
-        {"id": "D3", "text": "Kapelusz z piórami bohater wkłada w »bank«, żeby w »macgregor« było co odłożyć.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D3", "text": "Kapelusz z piórami bohater wkłada w »bank« i nosi bez przerwy do »macgregor« (także w »polowa«, »mieszkac« i »zamiana«), żeby było co odłożyć.", "at": "2026-12-31", "by": "wykonawca"},
         {"id": "D4", "text": "Na orderze szewca jest but, nie przedmiot, który z daleka może wyglądać jak broń: prawdziwy szewc odebrał sobie życie, więc nic w kadrze do tego nie nawiązuje.", "at": "2026-12-31", "by": "wykonawca"},
         {"id": "D5", "text": "Język ruchu z filmu wskazanego przez reżysera („za zbyt stateczny, skopiuj styl animacji całego filmu”): bohater gra całym ciałem, nowa sytuacja co 3–4 s, szybka kamera (Wytyczne 1.42). Scenariusz bez zmian. Ujęcia od »brzeg« do »flota« zostają spokojne.", "at": "2026-12-31", "by": "reżyser"},
         {"id": "D6", "text": "Ojciec, matka i dziecko przechodzą ulicą przed bankiem w »glupcy«, bez walizek: to ta sama rodzina, zanim cokolwiek kupi.", "at": "2026-12-31", "by": "wykonawca"},
         {"id": "D7", "text": "Mechanika filmu obowiązuje od tego filmu (Podręcznik → „Mechanika filmu”, u nas MECHANIKA.md): każde łączenie ma przenośnik. Dokument króla ma od podpisania zawsze czerwoną pieczęć. Komar kończy pod przewodnikiem i potem nie wraca. Reżyser: „przenieść mechanikę… do każdego filmu”.", "at": "2026-12-31", "by": "reżyser"},
+        {"id": "D8", "text": "Bohater schodzi z kadru na oczach widza. W »stawka« pokazuje rodzinie drogę i wybiega w lewo; w »macgregor« zostaje na nabrzeżu, a odpływa kamera; wraca dopiero w »odpowiedz«. Reżyser: „w 22 s zniknął Chris, zrób, żeby uciekł (wybiegł za kadr)”.", "at": "2026-12-31", "by": "reżyser"},
+        {"id": "D9", "text": "Na plaży w »ofiary« leży 25 walizek, po jednej na dziesięć z ok. 250 osób; po fali zostaje 7, bo zmarło co najmniej 180. Ludzi ani grobów nie pokazujemy.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D10", "text": "W »prawda« przy walizkach rodziny są dwa puste miejsca; lektor o tym nie mówi. Ojciec z rodziny jest w »bronia« i »wstyd« jednym z sześciorga ocalałych i chowa banknot przy sercu.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D11", "text": "Opera, którą dziecko niesie od »brzeg«, to ta sama wycinanka co w przewodniku; w »prawda« znika w zgięciu mapy. Papierowa katedra z przewodnika pada w »pogrzeb«, a za nią stoi prawdziwa, kamienna.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D12", "text": "W reklamie w »klamra« pałac wisi na tym samym zawiasie co na stoisku i odpada w tę samą stronę; za nim ta sama dżungla. Nazwa w reklamie to PARADISE, nie żadna prawdziwa firma.", "at": "2026-12-31", "by": "wykonawca"},
     ],
 }

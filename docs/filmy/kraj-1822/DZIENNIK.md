@@ -124,3 +124,39 @@ Metodzie, Retencji, karcie filmu i Wytycznych 1.42; `docs/filmy/kraj-1822/` (`ME
 - Do decyzji reżysera: ujęcia 1–9 ze spokojniejszą kamerą, potem rysowanie 10–28.
 - Średnia długość ujęcia 8,4 s wobec 5,9 s we wzorze: dłuższe kwestie w ujęciach 10–28 mogą dostać dwa ujęcia (`MECHANIKA.md`, punkt 5).
 - Bez zmian: dźwięk roboczy, paczka dźwięków od reżysera, drugie źródło spoza Wikipedii dla haka i puenty, lektor.
+
+## 31.12.2026 — Chris wybiega za kadr, ujęcia 10–28
+
+**Co:** poprawka w ujęciu 3 (22. sekunda filmu) i narysowane ujęcia 10–28, czyli cały film w wersji roboczej: 28 ujęć, bez lektora.
+
+**Dlaczego:** reżyser: „Zatwierdzam ujęcia 1–9, ale popraw: w 22 s zniknął Chris (główny bohater), zrób, żeby uciekł (wybiegł za kadr), rób kolejne ujęcia”.
+
+**Ujęcie 3:** kamera przejeżdżała na rodzinę, a bohatera w tym czasie po prostu przestawało być. Teraz pokazuje im drogę, robi wielkie oczy, bierze zamach
+i wybiega w lewo za krawędź; za nim zostaje kurz. Reszta ujęcia bez zmian. Zasada dopisana do Wytycznych 1.2, wiersz w tabeli „Skąd te zasady”.
+
+**Jak zbudowany jest film dalej:**
+- 10–13 (działa za dobrze): dwie podwyżki, bójka o krzesło w banku, krzywa flaga na taśmie, rodzina na ladzie;
+- 14–15 (nabrzeże): złoto za papier na wadze, MacGregor przejmuje kapelusz; Chris zostaje na nabrzeżu, a kamera odpływa;
+- 16–20 (bez gagów): brzeg widziany przez dziurę w mapie, świece gasnące w deszczu, opera znikająca w zgięciu mapy, 25 walizek, z których po fali zostaje 7, okręt zawracający pięć statków;
+- 21–24 (najdziwniejszy zwrot): oświadczenie sześciorga zasłania portret, banknot przy sercu, to samo stoisko po francusku, globus i NON;
+- 25–28: lupy sprawdzają wszystko oprócz mapy, papierowa katedra pada i odsłania kamienną, bruk zamyka się jak książka, w reklamie odpada ten sam pałac.
+
+**Przy okazji:** `film.py dokoncz <ujęcie>` dorysowuje tylko brakujące kawałki klipu (przydało się po braku pamięci w „prawda”); kartka „1839”
+w „pogrzeb” to rok emerytury i obywatelstwa, bo lektor mówi o nich przed pogrzebem.
+
+**Pliki:** `output/kraj-1822/` (`u_*.py`, `ludzie.py`, `tlum.py`, `ruch.py`, `film.py`, `kontrola_rak.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`: opisy i ciągłość;
+`ujecia/ksiega.py`: decyzje D8–D12; `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md`. Zdania lektora bez zmian.
+
+### Wynik kontroli
+| Kontrola | Wynik |
+|---|---|
+| Łokcie (`kontrola_rak.py`) | 0 błędów w 28 ujęciach i w 2719 gotowych pozach |
+| Ruch i dźwięk klipów (`kontrola_ruchu.py`) | 0 błędów w 28 klipach: pierwsza zmiana najpóźniej 0,50 s, najdłuższy bezruch 0,71 s (w „wstyd”, celowo); razem 3:55,9 |
+| Pary cięć | obejrzane wszystkie 27; poprawione trzy: 12 → 13 (Chris tracił kapelusz między bankiem a nabrzeżem), 20 → 21 (statek), 26 → 27 (brakowało słońca) |
+| Retencja | 0 błędów, 1 uwaga jak wcześniej: przerwy głosu średnio 1,15 s przy celu 0,75 s |
+| Ciągłość | waga 3 / 2 / 1: 0 / 0 / 4 |
+
+### Otwarte
+- Do decyzji reżysera: ujęcie 3 po poprawce i ujęcia 10–28.
+- Przed nagraniem: drugie źródło spoza Wikipedii dla haka i puenty; flaga i herb Poyais niepotwierdzone w drugim źródle.
+- Bez zmian: dźwięk roboczy, paczka dźwięków od reżysera, lektor, wgranie do Studio.

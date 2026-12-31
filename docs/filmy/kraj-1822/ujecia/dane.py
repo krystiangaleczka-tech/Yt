@@ -24,7 +24,7 @@ zap_idea | PO | naj | 2.5 | otwarcie | Bohater rozwija mapę Poyais; klient spra
 @ salon | Kanapa, potem mokry bruk
 budzisz | PP | jaz | 1.0 | skok: noc i sam bohater, tylko w salonie | Bohater śpi na kanapie z telefonem; salon otwiera się jak okładki książki, on wisi w powietrzu, spada przez chmury i dachy, ląduje w kałuży; zjeżdża tabliczka LONDON, 1822; wywraca kieszenie, jedyny guzik toczy się do kałuży; wiatr przykleja mu mapę do twarzy, patrzy przez dziurę w środku; z dziury wylatuje komar, bohater klaszcze w niego mapą, mapa leci na kamerę i przez dziurę wchodzimy w następne ujęcie
 @ ksiazka | Dwie strony otwartej książki
-stawka | PO | pan | 1.0 | skok: mapa staje się książką | Kartki się przewracają, bohater wbiega na książkę, wyskakuje bank; klienci rzucają worki, rosną mu wieżą na głowie, tabliczka pędzi od £0 do £200,000; na „debt” wylatuje obligacja, wieża się wali, on goni papier; obligacja zmienia się w statek, SPRING, trap, rodzina z walizkami; ojciec rozkłada mapę z dziurą, mgła zabiera ich po kolei, dziecko na końcu
+stawka | PO | pan | 1.0 | skok: mapa staje się książką | Kartki się przewracają, bohater wbiega na książkę, wyskakuje bank; klienci rzucają worki, rosną mu wieżą na głowie, tabliczka pędzi od £0 do £200,000; na „debt” wylatuje obligacja, wieża się wali, on goni papier; obligacja zmienia się w statek, SPRING, trap, rodzina z walizkami; ojciec rozkłada mapę z dziurą, bohater pokazuje im drogę, robi zamach i wybiega w lewo za kadr; mgła zabiera rodzinę po kolei, dziecko na końcu
 @ mapa_ameryki | Ścienna mapa Ameryki
 pytanie | PŚ | naj | 1.0 | skok: mgła ze stawki rozsuwa się i odsłania mapę, statek z książki płynie po niej | Bohater wskakuje i wbija flagę POYAIS, spada FOR SALE, z dołu ręce z pieniędzmi; mapa pęka, flaga wpada w dziurę, z dżungli patrzą trzy pary oczu; komar prowadzi kamerę do Londynu, statek pełen ludzi płynie do dziury i staje na jej brzegu; bohater łapie go za rufę i patrzy na nas; mapa spada jak kurtyna
 # 1 | Zbuduj kraj z papieru | Papier, przewodnik i pieniądze udają państwo
@@ -38,38 +38,38 @@ przewodnik | PO | odj | 1.2 | skok: komar z nosa leci przodem | Przewodnik z pra
 szewc | PP | pan | 1.0 | ciąg miejsca: ta sama pracownia, prasa obok | Bohater wnosi operę nad głową i wbija w nią flagę; ujeżdża dźwignię prasy, banknoty tryskają fontanną; nad drzwi spada godło EMBASSY OF POYAIS; wychodzi szewc z niedokończonym pantofelkiem; bohater zawiesza mu order większy od niego, szewc promienieje, siada pod ciężarem i dalej się śmieje
 # 2 | Działa za dobrze | Im drożej, tym więcej chętnych, aż ktoś chce tam zamieszkać
 @ stoisko | Stoisko w Londynie, dzień
-drozej | PŚ | stat | 1.0 | skok: banknoty z prasy leżą już na ladzie | Bohater dopisuje wyższą cenę, kolejka się wydłuża; dopisuje jeszcze raz, znowu dłuższa; patrzy w kamerę
+drozej | PŚ | stat | 1.0 | rzecz: banknoty z prasy lądują na ladzie | Plik banknotów ląduje na ladzie obok worka funtów; odjazd: trzech panów w kolejce; bohater biegnie do tablicy i przybija wyższą cenę, wszyscy zamierają, kolejka wiwatuje i rośnie; przybija jeszcze wyższą, kolejka na całą ulicę; banknot siada mu na głowie, patrzy na nas
 @ bank | Sala banku
-bank | PO | naj | 1.0 | skok: z kolejki prosto do banku | Drzwi otwierają się same; panowie w cylindrach walczą o ostatnie krzesło; licznik pędzi do 200 000
+bank | PO | naj | 1.0 | poza: ci sami panowie z początku kolejki | Drzwi otwierają się same, kamera wpada za panami do sali; bohater na podium wkłada kapelusz z piórami; trzej panowie biją się o ostatnie krzesło; młotek, licznik pędzi do £200,000; spada 6%; bohater podnosi obligację do kamery
 @ mapa_ameryki | Ścienna mapa Ameryki
-polowa | PŚ | stat | 1.2 | skok: ta sama mapa co w haku | Nowe flagi wyskakują z Ameryki Południowej; jedna krzywa, na taśmie
+polowa | PŚ | stat | 1.2 | rzecz: obligacja z sali banku przypięta do mapy | Obligacja przypięta do mapy; bohater zrywa ją i odsłania Amerykę Południową; nowe flagi wyskakują jedna po drugiej, on odskakuje; wbija flagę Poyais, drzewiec pęka, dwa kawałki taśmy, flaga i tak opada krzywo; zerka na nas
 @ stoisko | Stoisko w Londynie, dzień
-mieszkac | PŚ | stat | 1.0 | skok: flaga z mapy stoi na ladzie | Rodzina z walizkami puka w ladę; uśmiech bohatera gaśnie
+mieszkac | PŚ | stat | 1.0 | rzecz: krzywa flaga na taśmie, teraz na ladzie | Krzywa flaga na ladzie, bohater liczy pieniądze; puk, puk; na ladę wjeżdżają trzy walizki, wyrasta uśmiechnięta rodzina; z walizki wyskakuje tekturowy domek HOME; jego uśmiech gaśnie; za nim odpada pałac, zasłania dziurę plecami
 @ nabrzeze | Nabrzeże o świcie
-zamiana | D | stat | 1.0 | skok: ta sama rodzina, walizki | Złoto spada na jedną szalę, papierowe dolary na drugą; waga ani drgnie
-macgregor | PŚ | naj | 1.2 | ciąg miejsca: ta sama kolejka przy statku | Bohater odkłada kapelusz z piórami; bierze go dłoń w białej rękawiczce; MacGregor wkłada kapelusz i kłania się pasażerom
+zamiana | D | stat | 1.0 | rzecz: walizki rodziny | Rodzina w kolejce na pomoście, na statku machają; ojciec wysypuje złoto ze skarpety, matka z fartucha, dziecko jedną monetę ze skarbonki; bohater kładzie na drugiej szali plik za plikiem, waga ani drgnie; banknoty lecą jak pierze, rodzina macha; on zostaje ze złotem
+macgregor | PŚ | naj | 1.2 | ciąg miejsca: ta sama kolejka przy statku | Dziecko macha do bohatera; on zdejmuje kapelusz i kładzie na polerze; dłoń w białej rękawiczce bierze kapelusz, MacGregor wkłada go sobie; tabliczka z nazwiskiem; podaje rękę każdemu, kłania się; statek odbija, bohater zostaje na nabrzeżu z gołą głową, kamera płynie z rodziną
 # 3 | Kupujący dopływają | Na miejscu nie ma nic; bez gagów
 @ brzeg | Brzeg i obóz
-brzeg | PO | odj | 1.2 | skok: statek dopłynął | Ta sama dziura w mapie widziana od strony dżungli; w niej stoją ludzie z walizkami
-czekaja | PP | stat | 1.0 | ciąg miejsca: zmierzch, deszcz | Banknoty rozmiękają na piasku; świece w namiotach gasną po kolei
-prawda | PŚ | stat | 1.0 | ciąg miejsca: wiosna, statek na horyzoncie | Urzędnik z Belize składa mapę na pół; opera znika w zgięciu
-ofiary | Z | stat | 2.5 | ciąg miejsca: plaża pusta | Puste walizki i jeden niedokończony pantofelek; fale
+brzeg | PO | odj | 1.2 | rzecz: walizki pasażerów, już na piasku | Rodzina na piasku, uśmiechy gasną; dziecko podnosi papierową operę i szuka jej w krajobrazie, opuszcza; odjazd: stoją w dziurze mapy, patrzymy na nich z dżungli; w dole omszałe kamienie dawnej osady; ojciec stawia walizkę
+czekaja | PP | stat | 1.0 | ciąg miejsca: zmierzch, deszcz | Rodzina ogląda przewodnik; stają cztery namioty; zmierzch, siedzą na walizkach i patrzą w morze, zapalają się świece; deszcz, wchodzą do środka; banknoty rozmiękają na piasku; świece gasną jedna po drugiej, zostaje ostatnia
+prawda | PŚ | stat | 1.0 | ciąg miejsca: wiosna, statek na horyzoncie | Wiosna: dwa miejsca przy walizkach są puste; żagiel na horyzoncie, wstają; urzędnik z Belize rozkłada mapę, dziecko przystawia operę do dziury po pałacu; urzędnik składa mapę na pół, opera znika w zgięciu; nikt się nie rusza
+ofiary | Z | stat | 2.5 | ciąg miejsca: plaża pusta | Pusta plaża: dwadzieścia pięć walizek (po jednej na dziesięć osób), ślady butów, dwa statki odpływają; jedna fala przechodzi przez całą plażę; zostaje siedem walizek; cisza i niedokończony pantofelek
 @ mapa_ameryki | Ścienna mapa Ameryki
-flota | PO | pan | 1.0 | skok: z plaży na morze na mapie | Pięć statków płynie w stronę dziury; okręt staje im w poprzek
+flota | PO | pan | 1.0 | rzecz: fala z plaży jest falą na mapie | Fala z plaży jest falą na mapie; pięć papierowych statków płynie z Londynu w stronę dziury; okręt staje im w poprzek i podnosi proporzec; zatrzymują się jeden za drugim i zawracają
 # 4 | Najdziwniejszy zwrot | Oszukani go bronią, urzędnik od paszportów nie wierzy, sąd go puszcza
 @ londyn_szary | Londyn po powrocie
-bronia | PŚ | stat | 1.0 | skok: statek wrócił do Londynu | Sześcioro ocalałych podpisuje kartkę i zasłania nią portret MacGregora przed gazetami
-wstyd | Z | naj | 1.2 | ciąg: jeden z sześciorga | Mężczyzna patrzy na banknot i chowa go do kieszeni przy sercu
+bronia | PŚ | stat | 1.0 | rzecz: statek dobija do Londynu | Statek dobija do szarego Londynu, wysiada sześcioro; portret MacGregora, dookoła gazety FRAUD! i HOAX!; każde podpisuje jeden wspólny arkusz; razem unoszą go i zasłaniają nim portret, gazety się odbijają; ojciec opuszcza rękę i sięga do kieszeni
+wstyd | Z | naj | 1.2 | miejsce: ten sam mur, bliżej ojca | Ojciec wyjmuje banknot Poyais, patrzy na niego, odwraca wzrok, składa go na pół i chowa przy sercu; dłoń zostaje na piersi
 @ paryz | Paryż
-paryz | PP | stat | 1.0 | skok: to samo stoisko, szyld po francusku | MacGregor sprzedaje; kolejka do okienka PASSEPORTS rośnie
-urzednik | PŚ | stat | 1.0 | ciąg: za okienkiem | Urzędnik kręci globusem raz, drugi, trzeci; wbija pieczątkę NON; łańcuch opada przed statkiem
+paryz | PP | stat | 1.0 | rzecz: banknot z kieszeni leży na ladzie w Paryżu | Dłoń w białej rękawiczce podnosi się z banknotu na ladzie; to samo stoisko, szyld obraca się na PAYS À VENDRE; kolejka rośnie, nieruchomieje i biegnie do okienka PASSEPORTS; żaluzja w górę, pierwszy klient wsuwa paszport
+urzednik | PŚ | stat | 1.0 | rzecz: paszport wsuwany pod okienko | Urzędnik czyta paszport i kręci globusem raz, drugi, trzeci, coraz mocniej; patrzy na globus, na paszport, na nas; zamach pieczątką, NON; za oknem przed statkiem opada łańcuch; najazd na okrągłą pieczątkę
 @ stoisko | Stoisko w Londynie, zmierzch
-odpowiedz | Z | odj | 1.2 | skok: kadr z pierwszej sekundy | Panowie oglądają przez lupy cenę, pieczęć i umowę; mapa z dziurą leży pod ich łokciami
+odpowiedz | Z | odj | 1.2 | rzecz: okrągła pieczątka → pieczęć pod lupą; kadr z pierwszej sekundy | Pieczęć na umowie pod lupą; odjazd: trzej panowie z lupami tyłem do mapy, bohater obok; pałac odpada, za nim dżungla, nikt się nie odwraca; lupy do oczu; cena, bank, umowa: ptaszek przy każdym; każdy wskazuje kciukiem sąsiada; najazd na dziurę nad ich głowami; powrót na pieczęć
 @ katedra | Sąd i katedra w Caracas
-pogrzeb | PO | naj | 1.0 | skok: pieczęć → sąd → katedra | Sędzia rozkłada ręce; generalski kapelusz na trumnie wjeżdża do prawdziwej katedry
+pogrzeb | PO | naj | 1.0 | rzecz: pieczęć na umowie → pieczęć na wyroku | Czerwona pieczęć na wyroku; sędzia rozkłada ręce, bramka ławy się otwiera; sala składa się jak strona książki, kartka 1839, Wenezuela; stary MacGregor dostaje sakiewkę z emeryturą; trumna z kapeluszem, papierowa katedra pada, za nią stoi kamienna; bruk zaczyna się zamykać
 @ salon | Mokry bruk, potem kanapa
-kanapa | PP | stat | 1.0 | skok: odwrócony początek | Bruk rozkłada się z powrotem w kanapę; telefon świeci reklamą: palmy, pałac, SALE
-klamra | Z | naj | 2.5 | ciąg | W reklamie jest mała dziura; kciuk wisi nad BUY
+kanapa | PP | stat | 1.0 | przejście: bruk zamyka się jak książka | Bruk zamyka się jak książka i otwiera na salonie; bohater spada z góry na kanapę i podskakuje; klepie siedzenie: prawdziwa; telefon spada mu w dłoń; na ekran wskakują palmy, pałac, SALE i BUY NOW; uśmiecha się do reklamy
+klamra | Z | naj | 2.5 | rzecz: telefon, bliżej | Najazd na telefon: wszystko rysowane; palec nad BUY NOW; na „no photographs” pałac odpada jak na stoisku, za nim dżungla i ślepia; odjazd: bohater podnosi wzrok na nas; z telefonu wylatuje komar; cisza
 """
 
 AKTY, MIEJSCE, CIAGLOSC = [], {}, {}

@@ -102,6 +102,7 @@ LADUJE = [a + 0.62 for _, a in KUP]  # worek ląduje na stosie
 HX = -196
 RODZ = [("ojciec", 0.0, 0.36, 1318), ("matka", 0.24, 0.35, 1236), ("bankier1", 0.50, 0.36, 1160), ("dziecko", 0.80, 0.28, 1096)]
 SX, SY = 850, 886  # statek przy brzegu, linia wody
+UCIEKA = 6.92  # pokazał rodzinie drogę, a sam wybiega w lewo za kadr (reżyser 31.12.2026: „zrób, żeby uciekł”)
 
 
 def kam_stawka(t):
@@ -113,8 +114,8 @@ def kam_stawka(t):
 
 def biegnie(t):
     """(x, faza chodu) bohatera: wpada z lewej, hamuje przed bankiem, potem goni obligację aż do wody."""
-    x = tor(t, [(0, -640), (0.56, HX + 20, lambda u: u), (0.72, HX), (BON + 0.34, HX), (BON + 0.46, HX + 20), (STAT + 0.02, 520, lambda u: u), (STAT + 0.16, 556), (11, 556)])
-    f = (t * 2.7 if t < 0.56 else (t - BON - 0.34) * 2.9 if BON + 0.36 < t < STAT + 0.02 else None)
+    x = tor(t, [(0, -640), (0.56, HX + 20, lambda u: u), (0.72, HX), (BON + 0.34, HX), (BON + 0.46, HX + 20), (STAT + 0.02, 520, lambda u: u), (STAT + 0.16, 556), (UCIEKA, 556), (UCIEKA + 0.10, 540, wej), (UCIEKA + 1.10, 20, lambda u: u)])
+    f = (t * 2.7 if t < 0.56 else (t - BON - 0.34) * 2.9 if BON + 0.36 < t < STAT + 0.02 else (t - UCIEKA) * 2.9 if t > UCIEKA + 0.02 else None)
     return x, f
 
 
@@ -152,7 +153,7 @@ def stawka(t):
 
 
 def lewa(can, t, v, kam):
-    if t > 6.6:
+    if t > 8.1:  # dopiero tu cała lewa strona jest już poza kadrem
         return
     if TAB < t < BON + 0.5:  # promienie za kwotą
         q = back(pr(t, TAB, 0.22), 1.6)
@@ -236,10 +237,10 @@ def kucnij(t):
 
 def hero(can, t, v, kam):
     x, f = biegnie(t)
-    p = dict(s=S, kuc=kucnij(t), chod=f, kier=1, dlk=104, wys=70)
+    p = dict(s=S, kuc=kucnij(t) + tor(t, [(UCIEKA - 0.20, 0), (UCIEKA - 0.06, 54, wyh), (UCIEKA + 0.10, 0)]), chod=f, kier=-1 if t > UCIEKA else 1, dlk=104, wys=70)
     ile = sum(t > a for a in LADUJE)
     p["sq"] = -0.05 * sum(math.exp(-9 * (t - a)) * (t > a) for a in LADUJE) + 0.008 * math.sin(t * 3)
-    p["lean"] = tor(t, [(0, 8), (0.54, 10), (0.66, -16, wyh), (0.95, -8), (1.3, 0), (BON + 0.30, 0), (BON + 0.5, 14), (STAT, 14), (STAT + 0.12, -17, wyh), (STAT + 0.42, -4), (STAT + 0.8, 0), (11, 0)])
+    p["lean"] = tor(t, [(0, 8), (0.54, 10), (0.66, -16, wyh), (0.95, -8), (1.3, 0), (BON + 0.30, 0), (BON + 0.5, 14), (STAT, 14), (STAT + 0.12, -17, wyh), (STAT + 0.42, -4), (STAT + 0.8, 0), (UCIEKA - 0.20, 0), (UCIEKA - 0.06, 9, wyh), (UCIEKA + 0.10, -13, wyh), (11, -13)])
     if f is None and (0.56 <= t < 1.0 or STAT < t < STAT + 0.42):  # hamuje na piętach
         p["stopy"], p["bok"], p["but"] = ((10, 0), (100, 0)), True, -16 * (1 - pr(t, 0.9 if t < 2 else STAT + 0.3, 0.1))
     if f is not None or t < 1.5:
@@ -247,7 +248,7 @@ def hero(can, t, v, kam):
     elif ile and t < BON + 0.3:
         p["mina"], p["wz"] = ("zdziwienie", (5, -4)) if ile == 1 else ("neutral", (0.01, 0) if TAB + 0.2 < t < BON - 0.05 else (5, -5))
     elif t > STAT + 1.35:
-        p["mina"], p["wz"] = ("radosc", (0, 0)) if t < 7.2 else ("neutral", (6, 0))
+        p["mina"], p["wz"] = ("radosc", (0, 0)) if t < UCIEKA - 0.24 else ("zdziwienie", (6, 0)) if t < UCIEKA else ("neutral", (-6, 0))
     else:
         p["mina"], p["wz"] = ("zdziwienie", (6, -4)) if t < STAT + 0.8 else ("neutral", (6, -2))
     p["mrug"] = p["mina"] == "neutral" and mrugniecie(t, 1.42, 2.7, 3.6, 6.0, 7.5)
@@ -256,13 +257,14 @@ def hero(can, t, v, kam):
         p["wP"], p["wL"], p["dP"], p["dL"] = (226 + 14 * math.sin(t * 40), -400), (-226 + 14 * math.sin(t * 40), -400), "otwarta", "otwarta"
     elif LADUJE[0] - 0.2 < t < BON + 0.26:  # podtrzymuje wieżę
         p["wP"], p["wL"], p["dP"], p["dL"] = (150, -610), (-150, -610), "otwarta", "otwarta"
-    elif f is not None and t > BON:  # goni z wyciągniętą ręką
+    elif f is not None and BON < t < STAT + 0.1:  # goni z wyciągniętą ręką
         p["wP"], p["dP"] = (250, -440 + 20 * math.sin(t * 30)), "otwarta"
-    elif t > STAT + 1.35:  # pokazuje rodzinie drogę
+    elif STAT + 1.35 < t < UCIEKA - 0.06:  # pokazuje rodzinie drogę
         k = back(pr(t, STAT + 1.35, 0.18), 2)
         p["wP"], p["dP"] = (lerp(124, 268, k) + 10 * math.sin(t * 9), lerp(38, -330, k)), "otwarta"
-    if t < 6.6:
+    if t < UCIEKA + 1.1:
         M.cialo(can, t, v, kam, x, ZIE, p)
+    M.kurzy(can, t, UCIEKA + 0.06, 580, ZIE + 6, kam, 0.8)
     if t < BON + 0.24:
         for j in range(ile):
             xw, yw, rw = wieza(j, t)
@@ -371,6 +373,9 @@ def dz_stawka(S_):
     S_.dodaj(plusk(0.6), STAT + 0.42, 0.6, 740)
     S_.dodaj(skrzyp(420, 0.14), STAT + 0.02, 0.12, 560)
     S_.dodaj(fale(S_.T - STAT), STAT, 0.10, 760)
+    S_.dodaj(swist(0.2, 300, 1500), UCIEKA - 0.02, 0.24, 520)
+    for j in range(5):
+        S_.dodaj(stuk(290 + 30 * (j % 2), 0.05), UCIEKA + 0.10 + 0.14 * j, 0.2, 500 - 80 * j)
     for i in range(4):
         S_.dodaj(pop(420 + 70 * i), 5.62 + 0.13 * i, 0.22, 740)
     S_.dodaj(stuk(90, 0.26), DOB, 0.6, 800)
