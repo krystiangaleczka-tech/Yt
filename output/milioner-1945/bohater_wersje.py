@@ -12,7 +12,7 @@ import random
 import sys
 from pathlib import Path
 
-os.environ["KRESKOWKA"] = "1"  # spokojniejsza faktura papieru
+os.environ.setdefault("KRESKOWKA", "1")  # spokojniejsza faktura papieru
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import lalka as L
@@ -65,8 +65,8 @@ class Arkusz:
     def o(self, q):
         return [(x + self.ox, y + self.oy) for x, y in q]
 
-    def wyc(self, q, kol, tusz=2.0, edge=2, rodz="gladki", klip=None, cien=0.35, rough=1.2, contrast=0.8):
-        """Papierowy wycinek z konturem; zwraca maskę (do kreskowania i przycinania)."""
+    def wyc(self, q, kol, tusz=2.0, edge=2, rodz="gladki", klip=None, cien=0.35, rough=1.2, contrast=0.8, bez=None):
+        """Papierowy wycinek z konturem; zwraca maskę (do kreskowania i przycinania). bez=(x, y, r): przy zawiasie bez tuszu."""
         self.n += 1
         m = Z.rough_mask(P(self.o(q)), px(self.w), px(self.h), rough, 900 + self.n)
         if klip is not None:
@@ -74,6 +74,10 @@ class Arkusz:
         t = Z.paper(m, kol, rodz, 900 + self.n, edge=edge, contrast=contrast)
         if tusz:
             a = m.filter(ImageFilter.GaussianBlur(px(tusz) * 0.8)).point(lambda v: min(255, max(0, (v - 14) * 9)))
+            if bez:
+                g = Image.new("L", a.size, 255)
+                ImageDraw.Draw(g).polygon([(px(x), px(y)) for x, y in self.o(elipsa(bez[0], bez[1], bez[2], bez[2]))], fill=0)
+                a = ImageChops.multiply(a, g.filter(ImageFilter.GaussianBlur(px(3))))
             k = Image.new("RGBA", t.size, TUSZ + (0,))
             k.putalpha(a)
             k.alpha_composite(t)
@@ -212,7 +216,11 @@ def glowa2(mina):
 
 
 # ---------- 3: ostra karykatura ----------
-def glowa3(mina):
+POWIEKA = -2.4  # dolna krawędź powieki nad środkiem oka; reżyser 31.12: „minimalnie bardziej przymknij, ale mini” (było −5.5)
+
+
+def glowa3(mina, wzrok=(0, 0), mrug=False, kapelusz=False):
+    """Wybrana postać. wzrok: przesunięcie źrenic; kapelusz: czupryna spłaszczona pod rondem cylindra."""
     A = Arkusz(300, 390, 150, 200)
     A.wyc(krzywa([(-60, -22), (-84, -30), (-94, -8), (-84, 22), (-58, 28)], 7), sh(SKORA, 0.92))
     A.linia([(-80, -14), (-72, -2), (-80, 10)], 2.6, (150, 88, 62))
@@ -234,10 +242,11 @@ def glowa3(mina):
             A.linia(luk(x, y + 8, 15, 15), 6, TUSZ)
         else:
             r = 8 if mina == "neutral" else 6
-            A.plama(elipsa(x + 5, y + (4 if mina == "neutral" else 0), r, r * 1.2), TUSZ, s)
-            if mina == "neutral":  # powieka: cwaniackie spojrzenie
-                A.plama([(x - 40, y - 40), (x + 40, y - 40), (x + 40, y - 7), (x - 40, y - 4)], sh(SKORA, 0.86), s)
-                A.linia([(x - 40, y - 4), (x + 40, y - 7)], 3.4, TUSZ, s)
+            A.plama(elipsa(x + (5 if wzrok == (0, 0) else 1.5 * wzrok[0]), y + (4 if mina == "neutral" else 0) + wzrok[1] * 0.8, r, r * 1.2), TUSZ, s)
+            if mina == "neutral" or mrug:  # powieka: cwaniackie spojrzenie
+                p = y + (11 if mrug else POWIEKA)
+                A.plama([(x - 40, y - 40), (x + 40, y - 40), (x + 40, p - 1.5), (x - 40, p + 1.5)], sh(SKORA, 0.86), s)
+                A.linia([(x - 40, p + 1.5), (x + 40, p - 1.5)], 3.4, TUSZ, s)
         A.linia(elipsa(x, y, rx, ry) + elipsa(x, y, rx, ry)[:2], 5.6, OPR)
         d = {"neutral": 0, "radosc": -4, "zdziwienie": -15}[mina]
         kb = kb if mina == "neutral" else (-10 if x < 0 else 10)
@@ -246,8 +255,9 @@ def glowa3(mina):
     A.linia([(-62, -22), (-74, -24)], 5.6, OPR); A.linia([(60, -24), (68, -25)], 5.6, OPR)
     n = A.wyc([(0, -14), (9, -10), (15, 14), (32, 36), (26, 50), (6, 52), (-14, 49), (-15, 40), (-4, 26)], sh(SKORA, 1.03), 2.4, 2, rough=1.0)
     A.kreski([[(10 + j * 3.4, 6 + j * 8), (2 + j * 3, 10 + j * 8)] for j in range(5)], 2, (176, 98, 70), n, 220)
-    h = A.wyc([(-68, -36), (-80, -84), (-74, -120), (-96, -132), (-66, -146), (-74, -172), (-38, -160), (-22, -192), (0, -164), (30, -194), (40, -162), (76, -182), (74, -150), (106, -150), (86, -122), (104, -106), (78, -92), (70, -40),
-                (58, -76), (46, -94), (32, -74), (20, -98), (2, -72), (-12, -96), (-28, -70), (-40, -94), (-52, -72)], WL, 2.6, 0, contrast=1.2)
+    czub = lambda q: [(x, max(y, -118)) for x, y in q] if kapelusz else q
+    h = A.wyc(czub([(-68, -36), (-80, -84), (-74, -120), (-96, -132), (-66, -146), (-74, -172), (-38, -160), (-22, -192), (0, -164), (30, -194), (40, -162), (76, -182), (74, -150), (106, -150), (86, -122), (104, -106), (78, -92), (70, -40),
+                (58, -76), (46, -94), (32, -74), (20, -98), (2, -72), (-12, -96), (-28, -70), (-40, -94), (-52, -72)]), WL, 2.6, 0, contrast=1.2)
     r = random.Random(5)
     A.kreski([[(x * 0.7 + 4, -168 + abs(x) * 0.2), (x * 0.92 + r.uniform(-4, 4), -126), (x + 2, -92 + r.uniform(-8, 8))] for x in range(-72, 76, 9)], 2.6, (20, 13, 14), h, 230)
     A.kreski([[(x * 0.7, -160 + abs(x) * 0.2), (x * 0.86, -128)] for x in range(-60, 70, 20)], 2.8, (134, 98, 82), h, 200)
@@ -342,6 +352,13 @@ def postac2(mina="neutral"):
     return A
 
 
+def poly(A):
+    """Szeroki kaptur rozłożony na ramionach."""
+    for z in (-1, 1):
+        k = A.wyc([(z * 22, 338), (z * 50, 340), (z * 88, 366), (z * 122, 398), (z * 84, 418), (z * 54, 436), (z * 8, 496), (z * -5, 480), (z * 20, 420)], sh(BLUZA, 1.15), 2.6, 3, "gnieciony")
+        A.kreski([[(z * (40 + j * 9), 362 + j * 5), (z * (32 + j * 7), 418 - j * 1)] for j in range(5)], 2, sh(BLUZA, 0.45), k, 190)
+
+
 def postac3(mina="neutral"):
     A = Arkusz(520, 800, 250, 0)
     for q, z, bx in (([(-34, 500), (-40, 600), (-46, 700)], -1, -50), ([(30, 500), (52, 596), (44, 700)], 1, 50)):
@@ -358,9 +375,7 @@ def postac3(mina="neutral"):
     A.wyc([(-34, 350), (34, 348), (6, 462), (-4, 464)], LIM, 2, 2)
     A.wyc([(-24, 318), (28, 316), (26, 362), (4, 384), (-22, 364)], sh(SKORA, 0.84), 2, 0)
     A.kreski([[(-20 + j * 5, 340 + j * 4), (24, 336 + j * 7)] for j in range(4)], 2, (176, 98, 70), None, 150)
-    for z in (-1, 1):
-        k = A.wyc([(z * 22, 338), (z * 50, 340), (z * 88, 366), (z * 122, 398), (z * 84, 418), (z * 54, 436), (z * 8, 496), (z * -5, 480), (z * 20, 420)], sh(BLUZA, 1.15), 2.6, 3, "gnieciony")
-        A.kreski([[(z * (40 + j * 9), 362 + j * 5), (z * (32 + j * 7), 418 - j * 1)] for j in range(5)], 2, sh(BLUZA, 0.45), k, 190)
+    poly(A)
     otwarta(A, -78, 522, -80, 1.15, SKORA, -1, n=4)
     dlugopis(A, 172, 268, 10, 1.25)
     m = A.wyc(rura([(86, 404), (150, 434), (186, 380), (174, 312)], 48, 32), BLUZA, 2.6, 3, "gnieciony")
@@ -369,6 +384,40 @@ def postac3(mina="neutral"):
     piesc(A, 172, 272, 4, 1.2, SKORA)
     doklej_glowe(A, glowa3(mina), 2, 208, 3)
     return A
+
+
+# ---------- wybrana postać (3) rozcięta do animacji ----------
+SK3, HYD = 1.12, 8  # jednostek sceny na jednostkę rysunku; o ile niżej stoi niż stara lalka
+LU3, LF3 = 165.2 / SK3, 196 / SK3  # ramię i przedramię tak długie jak w starej lalce
+PAS3 = 208 + 516.6 / SK3  # zawias pasa (pod ladą)
+
+
+def czesc3(co, *a):
+    """(obraz, kotwica) części postaci: tulow, kaptur, ramie, przed, glowa."""
+    if co == "glowa":
+        A = glowa3(*a)
+        return A.im, (A.ox, A.oy + 101 / SK3)
+    if co in ("ramie", "przed"):
+        A = Arkusz(140, 290, 70, 45)
+        d, w0, w1 = (LU3, 50, 44) if co == "ramie" else (LF3 - 34, 45, 36)
+        rek = krzywa([(-w0 / 2, 0), (-w0 * 0.36, -w0 * 0.4), (0, -w0 / 2), (w0 * 0.36, -w0 * 0.4), (w0 / 2, 0), ((w0 + w1) / 4, d / 2), (w1 / 2, d)]
+                     + ([(w1 * 0.36, d + w1 * 0.36), (0, d + w1 / 2), (-w1 * 0.36, d + w1 * 0.36)] if co == "ramie" else []) + [(-w1 / 2, d), (-(w0 + w1) / 4, d / 2)], 8)
+        if co == "przed":
+            piesc(A, 0, LF3 + 2, 180, 1.3, SKORA)
+        m = A.wyc(rek, sh(BLUZA, 0.97), 2.4, 3, "gnieciony", bez=(0, d + 4, 34) if co == "ramie" else (0, 0, 36))
+        A.kreski([[(w0 * 0.42 - j * 0.4, 34 + j * 11), (w0 * 0.10 - j * 0.3, 41 + j * 11)] for j in range(7)], 2.2, sh(BLUZA, 0.4), m, 210)
+        if co == "przed":
+            A.wyc([(-22, d - 8), (22, d - 8), (21, d + 12), (-21, d + 12)], sh(BLUZA, 0.78), 2.2, 2)
+        return A.im, (A.ox, A.oy)
+    A = Arkusz(520, 760, 250, 0)
+    if co == "tulow":
+        m = bluza(A, [(-50, 356), (52, 354), (104, 384), (92, 460), (78, 540), (76, 690), (-74, 690), (-74, 540), (-94, 456), (-106, 388)])
+        A.kreski([[(88 - j * 1.2, 410 + j * 13), (62 - j * 1.0, 420 + j * 13)] for j in range(15)], 2.4, sh(BLUZA, 0.4), m, 230)
+        A.wyc([(-34, 350), (34, 348), (6, 462), (-4, 464)], LIM, 2, 2)
+        A.wyc([(-24, 300), (28, 298), (26, 362), (4, 384), (-22, 364)], sh(SKORA, 0.84), 2, 0)
+    else:
+        poly(A)
+    return A.im, (A.ox, PAS3)
 
 
 GLOWY, POSTACIE, NAZWY = (glowa1, glowa2, glowa3), (postac1, postac2, postac3), ("WIELKA GŁOWA", "GUMOWY Z LAT 40.", "OSTRA KARYKATURA")

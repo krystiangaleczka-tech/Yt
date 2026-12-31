@@ -16,7 +16,8 @@ Q = float(os.environ.get("Q", "1.5"))  # 1.5 = 1920 × 1080
 PPU = 2.1  # pikseli wycinka na jednostkę kadru (zapas na najazd)
 BAZA = (400.0, 592.0)  # punkt sceny w środku kadru
 Z0 = 0.78  # pikseli kadru 1280 na jednostkę sceny przy z = 1
-KRES = os.environ.get("KRESKOWKA") == "1"  # wariant „minimalnie bardziej kreskówkowy” (reżyser 31.12.2026)
+WARIANT = os.environ.get("KRESKOWKA", "")  # "" oryginał, "1" minimalnie bardziej kreskówkowy, "3" to samo z bohaterem „ostra karykatura” (reżyser 31.12.2026)
+KRES, NOWY = WARIANT in ("1", "3"), WARIANT == "3"
 INK = (18, 16, 26) if KRES else (26, 24, 38)
 
 clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))

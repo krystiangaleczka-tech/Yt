@@ -24,7 +24,7 @@ def _faktura(kind, w, h, seed=0):
     return np.clip(c * (1 + (_tx("gladki", w, h, seed + 9) - 1) * 1.1), 0.55, 1.4)
 
 
-KRES = os.environ.get("KRESKOWKA") == "1"  # wariant kreskówkowy: papier zostaje, ale zagniecenia są o ponad połowę słabsze
+KRES = os.environ.get("KRESKOWKA") in ("1", "3")  # wariant kreskówkowy: papier zostaje, ale zagniecenia są o ponad połowę słabsze
 Z.texture = (lambda *a, **k: 1 + (_faktura(*a, **k) - 1) * 0.42) if KRES else _faktura
 K = 3.0  # wszystko w jednostkach lalki × K pikseli
 W, H = 470, 850

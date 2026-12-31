@@ -16,7 +16,8 @@ writes under water”; pomysł z kartką na dnie miski z wodą; „the object wa
 it was to boast about”; po pierwszym miesiącu zysk netto po podatkach $541,000. Inscenizacja: bohater, rybka, „HI FISH”, cylinder.
 
 python3 ujecie_woda.py arkusz | klatka 2.4 | klip [numery sekund do przerysowania, np. 0 5]     (Q=0.75 szkic 960 × 540, Q=1.5 pełny 1920 × 1080)
-KRESKOWKA=1 — wariant minimalnie bardziej kreskówkowy; pliki idą do build/kreskowka/, oryginał bez zmian.
+KRESKOWKA=1 — wariant minimalnie bardziej kreskówkowy (build/kreskowka/); KRESKOWKA=3 — to samo z wybranym bohaterem
+„ostra karykatura” (build/karykatura/); bez zmiennej oryginał.
 """
 import math
 import os
@@ -29,10 +30,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import rysunki as R
-from silnik import FPS, H, INK, KRES, Q, W, Kamera, Spr, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
+from silnik import FPS, H, INK, KRES, NOWY, Q, W, WARIANT, Kamera, Spr, back, cien, clamp, drga, ease, klad, lerp, lokiec, obrys, pr, szum, tor, wej, wyh
 
 HERE = Path(__file__).resolve().parent
-BUD = HERE / "build" / ("kreskowka" if KRES else "")
+BUD = HERE / "build" / {"1": "kreskowka", "3": "karykatura"}.get(WARIANT, "")
 T = 8.0
 SK = R.SK
 OW, OH = int(round(W * Q)), int(round(H * Q))
@@ -48,7 +49,8 @@ RADOSC = 5.92
 CYL = 6.62
 KWESTIE = [(0.20, 1.70, "The weirdest way to get rich in 1945?"), (1.75, 3.40, "A pen that writes… under water."), (3.96, 5.02, "Everybody laughs."), (5.12, 6.72, "Then everybody buys one.")]
 # ---------- geometria (jednostki sceny) ----------
-HX, HY = 236, 440  # środek twarzy
+HX, HY = 236, 448 if NOWY else 440  # środek twarzy
+BARK_L, BARK_P = ((150, 366), (290, 366)) if NOWY else ((142, 356), (298, 356))  # zawiasy ramion w jednostkach lalki
 LADA_Y = 806
 KULA = (510, 694)
 KART = (512, 762)
@@ -118,7 +120,11 @@ def kamera(t):
     x, y, z = tor(t, [(0, (330, 560, 1.16)), (0.62, (380, 584, 1.04)), (1.42, (400, 592, 1.0)), (1.80, (404, 604, 1.36), wyh), (3.46, (412, 608, 1.40)),
                       (3.90, (400, 592, 1.0), ease), (5.30, (400, 592, 1.02)), (5.52, (400, 592, 1.0), wyh), (6.55, (396, 590, 1.01)), (8.0, (352, 566, 1.10))])
     if KRES:  # większa głowa: na zbliżeniu kadr odrobinę wyżej, żeby nie ciąć włosów
-        y -= tor(t, [(1.42, 0), (1.80, 30), (3.40, 30), (3.52, 48), (3.68, 48), (3.98, 0)])
+        y -= tor(t, [(1.42, 0), (1.80, 30), (3.40, 30), (3.52, 48), (3.68, 48), (3.98, 0)]) * (1.4 if NOWY else 1)
+    if NOWY:  # wyższa głowa: najazdy odrobinę szersze
+        z = 1 + (z - 1) * 0.8
+        x += tor(t, [(1.20, 0), (1.50, -44), (1.80, -64), (3.70, -60), (3.98, 0)])
+        y -= tor(t, [(0, 50), (0.36, 46), (0.80, 0), (1.20, 0), (1.44, 30), (1.80, 0), (5.20, 0), (5.36, 22), (5.60, 0)])
     ws = 5.0 * math.exp(-7 * (t - PLUSK)) * (t > PLUSK) + 7 * math.exp(-7 * (t - SLONCE)) * (t > SLONCE) + 6 * math.exp(-8 * (t - CYL)) * (t > CYL)
     return Kamera(x, y, z, ws * math.sin(t * 71), ws * math.cos(t * 57))
 
@@ -136,7 +142,12 @@ def stan(t):
         dy += -9 * abs(math.sin(f)) * (1 if t < CYL - 0.12 or t > CYL + 0.35 else 0)
         lean += 2.2 * math.sin(f) * pr(t, RADOSC, 0.3)
     if KRES:  # kreskówka: ta sama gra, mocniejsza sprężystość
-        sq *= 1.7
+        sq *= 1.2 if NOWY else 1.7
+    krok = 0
+    if NOWY:  # długa głowa: łagodniejsze podskoki, a przy pisaniu krok w lewo, żeby łokieć nie wchodził na brodę
+        dy += tor(t, [(0, 0), (0.30, 40), (0.60, 0), (5.24, 0), (5.40, 18), (5.62, 0)])
+        lean -= tor(t, [(1.42, 0), (PLUSK, 5), (3.40, 4), (3.66, 0)])
+        krok = tor(t, [(1.52, 0), (PLUSK + 0.06, -62), (3.40, -62), (3.66, 0)])
     sq += 0.007 * math.sin(t * 2 * math.pi / 3.3)
     grot = tor(t, [(0, -6), (0.45, 5), (0.8, 3), (ZAMACH, 3), (1.40, -9), (PLUSK, 9, wej), (1.9, 6), (3.0, 7), (3.2, 2), (3.8, -4), (4.3, -3), (4.5, 4), (5.1, 3), (5.36, -6), (5.6, 0), (8, 0)])
     grot += 1.2 * szum(t, 3, 1.4) + (3.0 * math.sin((t - RADOSC) * 2 * math.pi * 1.7 + 0.6) if t > RADOSC else 0)
@@ -164,7 +175,7 @@ def stan(t):
         mina, wz = "radosc", (0, 0)
     if mina == "radosc":
         wz, mrug = (0, 0), False
-    return dy, sq, lean, grot, gdy, mina, wz, mrug
+    return dy, sq, lean, grot, gdy, mina, wz, mrug, krok
 
 
 def _na_kadr(u, v, st):
@@ -172,7 +183,7 @@ def _na_kadr(u, v, st):
     dy, sq, lean = st[:3]
     x, y = (u - 220) * SK * (1 - 0.7 * sq), (v - 580) * SK * (1 + sq)
     r = math.radians(lean)
-    return HX + x * math.cos(r) - y * math.sin(r), HY + (580 - 211) * SK + dy + x * math.sin(r) + y * math.cos(r)
+    return HX + st[8] + x * math.cos(r) - y * math.sin(r), HY + (580 - 211) * SK + dy + x * math.sin(r) + y * math.cos(r)
 
 
 def cel_prawej(t, bark):
@@ -212,12 +223,12 @@ def cel_lewej(t):
 
 def rysuj_bohatera(can, t, v, kam, st):
     """Tułów, ramiona, kaptur i głowa jako jeden kształt z jednym drgającym konturem; prawe przedramię osobno (idzie do kuli)."""
-    dy, sq, lean, grot, gdy, mina, wz, mrug = st
+    dy, sq, lean, grot, gdy, mina, wz, mrug = st[:8]
     sx, sy = 1 - 0.7 * sq, 1 + sq
     w = Image.new("RGBA", can.size, (0, 0, 0, 0))
     pas = _na_kadr(220, 580, st)
     klad(w, R.bohater("tulow"), *pas, kam, 1, lean, sx, sy)
-    bl, bp = _na_kadr(142, 356, st), _na_kadr(298, 356, st)
+    bl, bp = _na_kadr(*BARK_L, st), _na_kadr(*BARK_P, st)
     c, strona, kpi = cel_prawej(t, bp)
     lok, dlon, kr, kp = lokiec(bp, c, LU, LF, strona)
     ll, dl, klr, klp = lokiec(bl, cel_lewej(t), LU, LF, -1)
@@ -227,14 +238,14 @@ def rysuj_bohatera(can, t, v, kam, st):
     klad(w, R.bohater("kaptur"), *pas, kam, 1, lean, sx, sy)
     szy = _na_kadr(220, 283, st)
     hsx, hsy = 1 - 0.5 * sq + 0.004 * gdy, 1 + 0.9 * sq - 0.006 * gdy
-    if KRES:
+    if KRES and not NOWY:
         hsx, hsy = hsx * 1.07, hsy * 1.07
-    klad(w, R.bohater("glowa", mina, wz, mrug), szy[0], szy[1] + gdy * 0.4, kam, 1, lean + grot, hsx, hsy)
+    klad(w, R.bohater("glowa", mina, wz, mrug, *((t >= CYL,) if NOWY else ())), szy[0], szy[1] + gdy * 0.4, kam, 1, lean + grot, hsx, hsy)
     w = obrys(w, 2.5 * Q, v)
     can.alpha_composite(cien(w, (9 * Q, 13 * Q), 9 * Q, 0.40))
     # czubek głowy (dla cylindra)
     r = math.radians(lean + grot)
-    hh = 180 * SK * hsy
+    hh = (266 if NOWY else 180 * SK) * hsy
     czub = (szy[0] + math.sin(r) * hh, szy[1] + gdy * 0.4 - math.cos(r) * hh, lean + grot)
     return dict(lok=lok, dlon=dlon, kp=kp, kpi=kpi, czub=czub, bark=bp)
 
@@ -538,7 +549,7 @@ def _tusz(can, wielokat):
 
 def smugi(can, t, kam, st):
     """Trzy zwężające się smugi tam, gdzie dłoń była przed chwilą; pod bohaterem, więc twarzy nie zasłaniają."""
-    bark = _na_kadr(298, 356, st)
+    bark = _na_kadr(*BARK_P, st)
     for od, do, cel in ((1.46, PLUSK + 0.04, lambda s: cel_prawej(s, bark)[0]), (RADOSC - 0.06, RADOSC + 0.20, cel_lewej)):
         if not od < t < do:
             continue
@@ -624,7 +635,7 @@ def rozgrzej():
            ("bohater", ("tulow",)), ("bohater", ("kaptur",)), ("bohater", ("ramie",)), ("bohater", ("przed", "piesc"))]
     zad += [(f, (k,)) for f in ("klient", "reka_klienta") for k in R.PLASZCZE]
     zad += [("wiezowiec", (d, z)) for d in ("empire", "chrysler", "blok", "schodki", "waski") for z in (False, True)]
-    zad += [("bohater", g) for g in {("glowa",) + stan(i / FPS)[5:8] for i in range(int(T * FPS))}]
+    zad += [("bohater", g) for g in {("glowa",) + stan(i / FPS)[5:8] + ((i / FPS >= CYL,) if NOWY else ()) for i in range(int(T * FPS))}]
     zad = [z for z in zad if not (R.SKLAD / (z[0] + "_" + R.hashlib.md5(repr(z[1]).encode()).hexdigest()[:8] + ".pkl")).exists()]
     if zad:
         with ProcessPoolExecutor(4) as ex:
