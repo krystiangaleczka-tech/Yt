@@ -1,6 +1,6 @@
 # Budzisz się w 1822 i sprzedajesz kraj, który nie istnieje
 
-**Tytuł:** You Wake Up in 1822 and Sell a Country That Doesn't Exist · **Narracja z pauzami:** 3:07, z gagami ok. 3:30
+**Tytuł:** You Wake Up in 1822 and Sell a Country That Doesn't Exist · **Narracja z pauzami:** 3:44, z gagami ok. 3:50
 
 - **Wszyscy myślą:** nieistniejący kraj kupi tylko głupiec.
 - **Naprawdę:** pożyczkę wypuścił prawdziwy londyński bank, a na statki wsiedli bankier i lekarze.
@@ -8,91 +8,124 @@
 
 ## Hak
 
-**0:00** · Stoisko z szyldem COUNTRY FOR SALE. Bohater w bluzie wskazuje mapę z pałacem. W mapie jest dziura, a przez nią widać samą dżunglę.  
-> People check small lies. The big ones, they pay for.
+**0:00** · Stoisko COUNTRY FOR SALE. Bohater szarpie sznurek i rozwija mapę z pałacem. Klient sprawdza lupą cenę akra. Wszyscy podnoszą pieniądze, a pałac odkleja się i zwisa: w mapie jest dziura, za nią sama dżungla. Bohater zatrzaskuje go krzywo z powrotem. Nikt nic nie zauważył.  
+> People check the small lies. The big ones, they pay for.
 
-**0:04** · Kanapa składa się jak książka pop-up i zostaje mokry londyński bruk. Z kieszeni wypadają moneta i zwinięta mapa.  
-> You wake up in London, in 1822, with no money and a map of a place that isn't there.
+**0:04** · Kanapa składa się jak książka pop-up i zostaje mokry londyński bruk. Z kieszeni wypadają guzik i zwinięta mapa.  
+> You wake up in London, in 1822. You have no money, and a map of a country that isn't there.
 
-**0:12** · Lewa połowa: worki funtów. Prawa: ludzie z walizkami schodzą ze statku w mgłę.  
-> By October, you'll borrow two hundred thousand pounds in its name. By spring, real people will step off a real ship to look for it.
+**0:13** · Lewa połowa: bank z workami. Prawa: rodzina z walizkami schodzi ze statku we mgłę.  
+> By October, a bank will sell two hundred thousand pounds of its debt. By spring, real families will step off a ship to look for it.
 
-**0:22** · Mapa zwija się i zakrywa kadr jak kurtyna.  
+**0:23** · Mapa zwija się i zakrywa kadr jak kurtyna.  
 > So how do you sell a country that doesn't exist? And what happens when the buyers arrive?
 
 ## 1. Zbuduj kraj z papieru
 
-**0:30** · Bohater mija kolejkę błaznów i puka do drzwi z tabliczką BANK.  
-> But everyone thinks only a fool would buy it. So you don't look for fools. You look for bankers.
+**0:31** · Bohater mija kolejkę błaznów z pustymi kieszeniami i puka do drzwi z tabliczką BANK.  
+> But you don't look for fools. Fools have no money. You look for careful people, because they love paperwork.
 
-**0:38** · Pieczątka TRUE. Portrecik Gregora MacGregora. Król podpisuje, bohater podaje beczkę rumu.  
-> And you copy a real man. Gregor MacGregor, a Scottish soldier, got eight million acres from a king on the Mosquito Coast. He paid in rum and jewellery.
+**0:39** · Król w cieniu palm podpisuje, bohater podaje beczkę rumu i naszyjnik. Papier ma pieczęć większą niż tekst.  
+> And you have a paper. On the Mosquito Coast, a king signed you eight million acres, for some rum and jewellery.
 
-**0:49** · Komar siada na mapie i ją przebija. Bohater zakleja dziurę rysunkiem opery.  
-> But it's jungle. So he sells a guidebook instead, three hundred and fifty-five pages long.
+**0:48** · Bohater siada na swojej ziemi. Ziemia robi „plusk”. Komar przebija dokument na wylot.  
+> But it's jungle, and nobody invests in mosquitoes.
 
-**0:56** · Z książki wyskakują pop-upy: opera, katedra, złota rzeka. Każdy podparty patykiem.  
-> Now there's a capital with an opera house. Three harvests a year. Gold in the rivers.
+**0:51** · Z książki wyskakują pop-upy: opera, katedra, złota rzeka. Każdy podparty patykiem.  
+> So you publish a guidebook instead. Three hundred and fifty-five pages, with an opera house, a cathedral, and gold in the rivers.
 
-**1:03** · Prasa pluje banknotami. Szewc dostaje order większy od siebie.  
-> Then he prints the money, and gives a cobbler from Edinburgh a grand title. Official Shoemaker to the Princess.
+**1:01** · Prasa pluje banknotami, nad drzwiami wjeżdża godło z jednorożcem. Szewc dostaje order większy od siebie.  
+> But an opera house needs a country. You print the money, open an embassy, and make a cobbler from Edinburgh Official Shoemaker to the Princess.
 
 ## 2. Działa za dobrze
 
-**1:11** · Panowie w cylindrach biją się o ostatnie krzesło. Licznik pędzi do 200 000.  
-> And it works. The land gets more expensive, and a real London bank launches the loan. Two hundred thousand pounds, at six percent.
+**1:11** · Bohater dopisuje na szyldzie wyższą cenę. Kolejka robi się dłuższa. Dopisuje jeszcze raz, znowu dłuższa. Patrzy w kamerę.  
+> And it works. You raise the price, and they keep buying.
 
-**1:20** · Mapa Ameryki: nowe flagi wyskakują jak grzyby, jedna krzywo przyklejona taśmą.  
-> Here's half the trick. That year, new countries are appearing all over South America. Yours looks no stranger than the rest.
+**1:16** · Drzwi banku otwierają się same. Panowie w cylindrach biją się o ostatnie krzesło. Licznik pędzi do 200 000.  
+> So a respected London bank puts your country on the market. Two hundred thousand pounds, at six percent.
 
-**1:29** · Rodzina z walizkami puka w stoisko. Uśmiech bohatera gaśnie.  
-> But there's one problem with selling land. People want to live on it.
+**1:24** · Mapa Ameryki: nowe flagi wyskakują jak grzyby. Jedna krzywa, przyklejona taśmą.  
+> Here's half the trick. New countries are appearing all over South America. Yours is one more flag.
 
-**1:35** · Statek na papierowych falach. Bohater na nabrzeżu macha, żeby zawrócili. Nikt nie patrzy.  
-> So two ships leave, with about two hundred and fifty people. A banker, doctors, the shoemaker. They've swapped their savings for your money.
+**1:31** · Rodzina z walizkami puka w stoisko. Uśmiech bohatera gaśnie.  
+> But there's one problem with selling land. Some people want to live on it.
 
-## 3. Kupujący dopływają (bez gagów)
+**1:37** · Nabrzeże. Złote monety spadają na jedną szalę, papierowe dolary Poyais na drugą. Waga ani drgnie.  
+> So they line up at the ship with their life savings. And they swap real gold for the money you printed.
 
-**1:44** · Kadr z pierwszej sekundy odwrócony: ta sama dziura w mapie, tylko teraz stoją w niej ludzie.  
-> But there's no harbour. No opera house. Only a few old ruins, and trees.
+## 3. Tu byś przestał
 
-**1:51** · Deszcz. Banknoty z drukarni rozmiękają na ziemi. Świece gasną po kolei.  
-> They wait for the capital to send someone. The rain comes instead, and then the fever.
+**1:46** · Bohater zdejmuje kapelusz z piórami i kładzie go na pachołku. Bierze go czyjaś dłoń w białej rękawiczce: prawdziwy MacGregor wkłada kapelusz i kłania się pasażerom.  
+> But this is where you'd stop. The real man didn't. His name was Gregor MacGregor, and he wished them all good luck.
 
-**1:58** · Urzędnik z Belize składa mapę na pół. Opera znika w zgięciu.  
-> At last a ship from Belize finds them. An official tells them the one thing nobody had checked. There is no such country.
+## 4. Kupujący dopływają (bez gagów)
 
-**2:07** · Puste walizki na plaży. Cisza, tylko fale.  
-> Of those two hundred and fifty people, at least a hundred and eighty died.
+**1:55** · Kadr z pierwszej sekundy odwrócony: ta sama dziura w mapie, tylko teraz patrzymy z dżungli, a w dziurze stoją ludzie z walizkami.  
+> But when they land, there's no city. No opera house. Only trees, and the rubble of an old settlement.
 
-## 4. Najdziwniejszy zwrot
+**2:04** · Deszcz. Banknoty z drukarni rozmiękają na piasku. Świece w namiotach gasną po kolei.  
+> They think it's a mistake, so they camp on the shore and wait for the government. The rain finds them first. Then the fever.
 
-**2:14** · Londyn. Ocalali stają przed MacGregorem i zasłaniają go przed gazetami.  
-> But when the survivors get home, some of them defend him. They blame his helpers.
+**2:13** · Urzędnik z Belize składa mapę na pół. Opera znika w zgięciu.  
+> At last a ship finds them. An official from Belize has to tell them there is no such country.
 
-**2:21** · Mężczyzna patrzy na bezwartościowy banknot i chowa go do kieszeni przy sercu.  
+**2:21** · Puste walizki na plaży i jeden niedokończony pantofelek. Cisza, tylko fale.  
+> About two hundred and fifty people sailed on those two ships. At least a hundred and eighty died.
+
+**2:30** · Pięć papierowych statków płynie w stronę dziury w mapie. Okręt staje im w poprzek.  
+> But five more ships are already on their way. The navy has to stop them.
+
+## 5. Najdziwniejszy zwrot
+
+**2:37** · Londyn. Sześcioro ocalałych podpisuje kartkę i zasłania nią portret MacGregora przed gazetami.  
+> But when the survivors get home, six of them sign a statement. It says MacGregor was the one who'd been cheated.
+
+**2:45** · Mężczyzna patrzy na bezwartościowy banknot i chowa go do kieszeni przy sercu.  
 > Maybe because it hurts less to be unlucky than to be fooled.
 
-**2:26** · To samo stoisko, nowy szyld po francusku. Krata opada i zaraz się podnosi.  
-> So he goes to Paris, and sells the same country again. He's arrested, put on trial, and acquitted.
+**2:51** · To samo stoisko, nowy szyld po francusku. Kolejka do okienka PASSEPORTS rośnie.  
+> So he goes to Paris, and sells the same country again. It goes well, until his customers ask for passports.
 
-**2:34** · Kupcy z lupami oglądają cenę, pieczęć, umowę. Mapa leży pod ich łokciami.  
-> So who buys a country that isn't there? Careful people. They checked the price, the bank and the contract, and thought someone else had checked the map.
+**2:59** · Urzędnik kręci globusem raz, drugi, trzeci. Wbija pieczątkę NON. Łańcuch opada przed statkiem.  
+> But the officials have never heard of the place. So they do what the bank never did. They get suspicious.
 
-**2:45** · Kolejne stoisko, tym razem puste. Kurz.  
-> But a lie that big has one weakness. Sooner or later, somebody goes to look. His next big loan failed.
+**3:08** · Londyn, klatka z początku. Panowie w cylindrach oglądają przez lupy cenę, pieczęć, umowę. Mapa z dziurą leży pod ich łokciami.  
+> That's who buys a country that isn't there. Careful people. They checked the price, the bank and the contract. Each of them thought someone else had checked the map.
+
+**3:20** · Sędzia rozkłada ręce. Kondukt z generalskim kapeluszem na trumnie wchodzi do prawdziwej katedry.  
+> But the court lets him go. And in the end, Venezuela gives the old soldier a general's pension, and buries him in a cathedral. A real one.
 
 ## Klamra
 
-**2:54** · Bruk rozkłada się z powrotem w kanapę. Telefon świeci: palmy, pałac, SALE. *(zmyślone)*  
+**3:31** · Bruk rozkłada się z powrotem w kanapę. Telefon świeci: palmy, pałac, SALE. *(zmyślone)*  
 > You wake up on your couch. Your phone is showing you an ad. A piece of paradise, at a great price.
 
-**3:02** · Zbliżenie: w reklamie jest mała dziura. Kciuk wisi nad przyciskiem BUY. *(zmyślone)*  
+**3:39** · Zbliżenie: w reklamie jest mała dziura. Kciuk wisi nad przyciskiem BUY. *(zmyślone)*  
 > It has beautiful drawings. But no photographs.
 
-## Źródła i ostrożność
+## Fakty i ostrożność
 
-- [Wikipedia: Gregor MacGregor](https://en.wikipedia.org/wiki/Gregor_MacGregor), [Historic UK](https://www.historic-uk.com/HistoryUK/HistoryofScotland/Gregor-MacGregor-Prince-of-Poyais/), [praca D. Clavela, University of Pennsylvania](https://www.history.upenn.edu/sites/default/files/PEHF_Clavel.pdf) (pożyczka: 200 000 funtów, 6 %).
-- Zmyślone są pobudka, klamra i zachowanie bohatera. „Maybe because it hurts less…” to nasza interpretacja, dlatego lektor mówi „maybe”.
-- Szewc według źródeł odebrał sobie życie. Nie mówimy tego i nie robimy z tego żartu.
-- Do sprawdzenia przed nagraniem w drugim źródle: tytuł szewca, liczba stron przewodnika i zapłata rumem.
+| Co mówi lektor | Co mówią źródła |
+|---|---|
+| 8 mln akrów za rum i biżuterię | Nadanie z 29 kwietnia 1820 r. od króla George'a Frederica Augustusa [1] |
+| przewodnik: 355 stron, opera, katedra, złoto w rzekach | „Sketch of the Mosquito Shore”, połowa 1822 r., podpisany przez „kapitana Strangewaysa” [1] |
+| pieniądze, ambasada, szewc księżniczki | Dolary Banku Poyais, poselstwo przy Dowgate Hill, „Official Shoemaker to the Princess of Poyais” [1] |
+| cena ziemi rośnie, a ludzie kupują | Z 2 szylingów i 3 pensów do 4 szylingów za akr „bez spadku sprzedaży” [1] |
+| bank wystawia 200 000 funtów na 6 % | Sir John Perring, Shaw, Barber & Co., 23 października 1822 r. To wartość wystawionych obligacji, nie zebranych pieniędzy: większość kupujących nie wpłaciła następnej raty [1] |
+| zamiana złota na wydrukowane pieniądze | Przy odpłynięciu „Honduras Packet”, 10 września 1822 r. [1][2] |
+| życzył im powodzenia | „MacGregor spoke briefly to each of the settlers to wish them luck” [1] |
+| brak miasta, ruiny, obóz, deszcz, gorączka | Pierwszy statek dopłynął w listopadzie 1822 r., drugi w marcu 1823 r. [1] |
+| urzędnik z Belize | Marshal Bennet na szkunerze „Mexican Eagle”, początek maja 1823 r. [1] |
+| ok. 250 osób, co najmniej 180 zmarło | [1]; popularny [2] pisze „prawie 200” |
+| pięć następnych statków | Zatrzymała je Royal Navy [1] |
+| sześcioro ocalałych broni MacGregora | Oświadczenie z 22 października 1823 r.: winni są Hall i inni agenci [1] |
+| paszporty w Paryżu | Urzędnicy nie słyszeli o takim kraju i zatrzymali statek w porcie, 1825 r. [1][3] |
+| sąd go puszcza | Uniewinniony w lipcu 1826 r., skazano wspólnika [1][2] |
+| generał i katedra | Stopień i emerytura w 1839 r. za udział w wojnie o niepodległość, pogrzeb w katedrze w Caracas w 1845 r. [1][2] |
+
+**Źródła:** [1] [Wikipedia: Gregor MacGregor](https://en.wikipedia.org/wiki/Gregor_MacGregor) (głównie za biografią Davida Sinclaira), [2] [Historic UK](https://www.historic-uk.com/HistoryUK/HistoryofScotland/Gregor-MacGregor-Prince-of-Poyais/), [3] [Amusing Planet](https://www.amusingplanet.com/2025/05/the-poyais-scam-nation-that-never-was.html), tylko z wyników wyszukiwarki. Hak i puenta nie mają jeszcze niezależnego źródła spoza Wikipedii, a tego wymaga Podręcznik (Oryginalność 3).
+
+- **Zmyślone:** pobudka, klamra, zachowanie bohatera i gagi. „Maybe because it hurts less…” i „each of them thought someone else had checked the map” to nasza interpretacja.
+- **Szewc** odebrał sobie życie na miejscu. Nie mówimy tego i nie robimy z tego żartu; zostaje niedokończony pantofelek.
+- **Mosquito Coast** to nazwa ludu Miskito, nie od komarów. Żart o komarach dotyczy dżungli, a król jest władcą, nie gagiem: bez egzotycznych przebrań.
