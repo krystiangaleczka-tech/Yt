@@ -92,6 +92,8 @@ Trzy różne scenariusze z hakami jako „Szkice ujęć” w Studio (`docs/filmy
 - **łańcuch napięcia** (od 13.12.2026, Retencja): pętla makro, rozdziały-problemy zamiast dekad, łącznik ALE/DLATEGO przed
   każdą kwestią, mikropętle co 60–90 s zazębione, stawka w każdym oknie 40 s, punkt obietnicy w połowie; szkic ma
   adnotację `RETENCJA` i przechodzi `scripts/kontrola_retencji.py` bez błędów, zanim trafi do reżysera;
+- **mechanika** (od 31.12.2026, rozdział „Mechanika filmu”): wypełniony szablon `szablony/mechanika_filmu.md` — hak w siedmiu krokach, próby
+  z rachunkiem i sufitem, tablica stanu, rzeczy i miejsca, które wracają zmienione;
 - **opakowanie od razu**: tytuł i trzy pary miniatura + tytuł do testu (Publikacja, Wytyczne 5), każda obiecuje to, co
   pokazuje pierwsza minuta. Opakowanie decyduje, kto przyjdzie na pierwsze 30 s (Imam: 10 tys. wyświetleń miniatury,
   CTR 0,8 %);
@@ -148,6 +150,9 @@ każda kwestia wynika z poprzedniej (ALE/DLATEGO), a stawka pada co ok. 40 s (Re
 Kolejność z Podręcznika → Jak pracujemy (kroki 4–6) i Sekwencja, świat i ciągłość: spójność scenariusza i kwestie bez zdań
 z innych filmów (`scripts/powtorzenia_kwestii.py`), rozpiska `dane.py` (jedyne źródło), księga `ksiega.py`, kontrola
 ciągłości bez błędów wagi 3 i 2, potem rysunek po aktach na najnowszym silniku (`uklad.py`) z arkuszem klatek po każdym akcie.
+
+Od 31.12.2026 rozpiska ma przy każdym ujęciu dwie rzeczy: zdarzenie na każdej części kwestii i **przenośnik do następnego ujęcia** (Mechanika filmu 3
+i 4). Bez nich ujęcia się nie rysuje.
 
 ## 6. Lektor i dźwięk
 

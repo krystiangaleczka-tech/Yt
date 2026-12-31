@@ -3,6 +3,7 @@ import math
 
 import ludzie as LD
 import ruch as M
+import rysunki_kraj as D
 import rzeczy as RZ
 import u_ksiazka as KS
 from PIL import ImageDraw
@@ -179,7 +180,7 @@ def kam_przewodnik(t):
     x, y, z = M.kam_tor(t, [(0, (110, 640, 1.26)), (WALI, (290, 636, 1.30)), (PCHA, (330, 640, 1.42)), (PCHA + 0.24, (380, 610, 1.06), wyh), (BIEG0, (396, 620, 1.12)), (BIEG0 + 0.2, (420, 650, 1.52), wyh), (BIEG1, (420, 640, 1.62)), (BIEG1 + 0.2, (400, 610, 1.24), wyh), (OPE, (390, 610, 1.24)), (OPE + 0.28, (260, 470, 1.18), wyh),
                       (SKOK, (268, 474, 1.24)), (SKOK + 0.12, (420, 440, 1.08), wyh), (KAT + 0.18, (630, 456, 1.10), wyh), (NURK, (640, 456, 1.14)), (NURK + 0.22, (850, 470, 1.02), wyh), (RZE + 0.10, (1030, 690, 1.40), wyh), (ODJ - 0.04, (1050, 684, 1.50)), (ODJ + 0.18, (560, 590, 1.0), wyh), (CHWYT, (600, 592, 1.03)), (CHWYT + 0.20, (980, 650, 1.62), wyh), (9.8, (990, 650, 1.72))])
     d = 13 * math.exp(-8 * (t - WALI)) * (t > WALI) + 12 * math.exp(-8 * (t - LEZY)) * (t > LEZY) + 7 * math.exp(-9 * (t - OPE)) * (t > OPE) + 7 * math.exp(-9 * (t - KAT)) * (t > KAT) + 6 * math.exp(-9 * (t - CHWYT)) * (t > CHWYT)
-    return Kamera(x, y, z, d * math.sin(t * 72), d * math.cos(t * 59))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 72), M.SPOKOJ * d * math.cos(t * 59))
 
 
 OP_K = lambda t: 34 * wej(pr(t, 8.80, 0.20)) + drga(t, 9.0, 3, 4, 5)  # opera pada w prawo, na katedrę
@@ -258,6 +259,12 @@ def przewodnik(t):
         q = back(pr(t, RZE - 0.16, 0.2), 1.8)
         klad(can, rzeka(), RZX, GR - 34, kam, 1.0, 0, 1.14 * q, 0.62 * q)
     bohater_prz(can, t, v, kam, x, zie)
+    if t < WALI:  # komar z poprzedniego ujęcia: siedzi na nosie, leci przodem i spada na niego przewodnik
+        nx, ny = x + 2, zie - (M.BIODRO - 4 + 474) * SB
+        a = WALI - 0.36
+        q = ease(pr(t, a, 0.26))
+        kx, ky = lerp(nx, 520, q), lerp(ny, 806, q) - 120 * math.sin(math.pi * q)
+        klad(can, D.komar(int(t * 24) % 2 if t > a else 1), kx + 5 * math.sin(t * 31) * (t > a), ky + 5 * math.cos(t * 27) * (t > a), kam, 1.03, 0, 1.0, 1.0)
     if t > RZE:  # złota woda i samorodki
         u = (t - RZE) / 0.5
         klad(can, RZ.fala(1, (92, 172, 190)), RZX, 958 + 4 * math.sin(t * 3), kam, 1.03, 0, 0.27, 0.9)
@@ -343,9 +350,10 @@ def bohater_prz(can, t, v, kam, x, zie):
 
 
 def dz_przewodnik(S):
-    from dzwieki import dzwon, moneta, papier, plusk, pop, skrzyp, stuk, swist
+    from dzwieki import dzwon, komar, moneta, papier, plusk, pop, skrzyp, stuk, swist
     for j in range(3):
         S.dodaj(stuk(230, 0.06), 0.1 + 0.13 * j, 0.2, -100 + 130 * j)
+    S.dodaj(komar(WALI - 0.02), 0.0, 0.10, 300)
     S.dodaj(swist(0.22, 200, 1300), WALI - 0.22, 0.4, 520)
     S.dodaj(stuk(62, 0.4), WALI, 1.0, 520)
     S.dodaj(skrzyp(180, 0.3), PCHA - 0.1, 0.2, 400)
@@ -498,7 +506,7 @@ def kam_szewc(t):
     x, y, z = M.kam_tor(t, [(0, (-330, 600, 1.06)), (STOI, (-190, 600, 1.12)), (1.44, (-170, 590, 1.12)), (FLAG - 0.2, (-150, 500, 1.08), wyh), (FLAG, (-110, 570, 1.28), wyh), (2.08, (-100, 590, 1.32)), (2.40, (400, 580, 1.08), wyh), (DRUK[0], (450, 580, 1.10)), (DRUK[-1], (480, 572, 1.20)), (4.12, (490, 572, 1.20)), (4.40, (1180, 566, 1.0), wyh), (DRZ, (1190, 576, 1.06)),
                       (DRZ + 0.24, (1240, 600, 1.34), wyh), (6.96, (1260, 600, 1.40)), (7.16, (1190, 566, 1.02), wyh), (ORD, (1190, 570, 1.03)), (7.98, (1240, 590, 1.24), wyh), (PADA - 0.3, (1236, 590, 1.28)), (PADA + 0.1, (1180, 590, 1.08), wyh), (9.98, (1160, 600, 1.12)), (10.16, (1172, 664, 1.28), wyh), (10.7, (1176, 668, 1.34))])
     d = 7 * math.exp(-9 * (t - STOI)) * (t > STOI) + 6 * math.exp(-9 * (t - FLAG)) * (t > FLAG) + 7 * sum(math.exp(-12 * (t - a)) * (t > a) for a in DRUK) + 11 * math.exp(-9 * (t - GOD - 0.24)) * (t > GOD + 0.24) + 7 * math.exp(-9 * (t - ORD)) * (t > ORD) + 14 * math.exp(-8 * (t - PADA - 0.36)) * (t > PADA + 0.36)
-    return Kamera(x, y, z, d * math.sin(t * 72) * 0.7, d * math.cos(t * 60))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 72) * 0.7, M.SPOKOJ * d * math.cos(t * 60))
 
 
 wcisk = lambda t: max((1 - abs(t - a) / 0.13 if abs(t - a) < 0.13 else 0) for a in DRUK)

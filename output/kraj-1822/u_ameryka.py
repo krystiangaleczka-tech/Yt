@@ -165,13 +165,13 @@ def kam_pytanie(t):
     if RUSZA + 0.06 < t < BRZEG + 0.10:  # jedzie razem ze statkiem
         x, y, _ = gdzie_statek(t)
         k = ease(pr(t, RUSZA + 0.06, 0.2))
-        q = Kamera(lerp(980, x - 30, k), lerp(300, y - 44, k), 2.0)
+        q = Kamera(*M.uspokoj((lerp(980, x - 30, k), lerp(300, y - 44, k), 2.0), (60, 600, 1.02)))
     else:
         x0, y0, _ = gdzie_statek(BRZEG + 0.10)
         q = Kamera(*M.kam_tor(t, [(0, (60, 600, 1.02)), (WBIJA, (180, 606, 1.10)), (WBIJA + 0.12, (300, 600, 1.34), wyh), (0.86, (300, 600, 1.36)), (1.06, (340, 598, 1.04), wyh), (PEKA, (340, 598, 1.06)), (PEKA + 0.16, (330, 590, 1.40), wyh), (WPADA, (336, 588, 1.46)), (ZAJRZ, (340, 590, 1.46)),
                             (ZAJRZ + 0.20, (PX + 4, PY + 2, 2.7), wyh), (RUSZA - 0.24, (PX + 8, PY + 2, 2.85)), (RUSZA + 0.06, (980, 300, 2.0)), (BRZEG + 0.10, (x0 - 30, y0 - 44, 2.0)), (LAPIE - 0.10, (x0 - 30, y0 - 40, 2.06)), (LAPIE + 0.10, (520, 640, 1.34), wyh), (SPADA, (524, 638, 1.44)), (8, (524, 638, 1.44))]))
     d = 11 * math.exp(-9 * (t - WBIJA)) * (t > WBIJA) + 10 * math.exp(-9 * (t - WPADA)) * (t > WPADA) + 5 * math.exp(-9 * (t - BRZEG)) * (t > BRZEG)
-    q.dx, q.dy = d * math.sin(t * 73), d * math.cos(t * 61)
+    q.dx, q.dy = M.SPOKOJ * d * math.sin(t * 73), M.SPOKOJ * d * math.cos(t * 61)
     return q
 
 
@@ -246,6 +246,10 @@ def pytanie(t):
             bark = (x + 88 * str_ * math.cos(r_) + 226 * math.sin(r_), y + 88 * str_ * math.sin(r_) - 226 * math.cos(r_))
             klad(can, D.reka(kto, "banknot")[v], *bark, kam, 1.08, (8 + 3 * (i % 2)) * str_ + 8 * math.sin(t * 10 + i * 2), 1.0, 1.0 * k)
             klad(can, D.klient(kto)[v], x, y, kam, 1.08, rot, 1, 1)
+    if t < 0.5:  # mgła z poprzedniego ujęcia rozsuwa się na boki i odsłania mapę
+        u = wej(pr(t, 0.0, 0.46)) ** 0.7
+        for i, (x, y, s, dx) in enumerate(((1180, 560, 2.0, 1500), (1130, 860, 1.9, 1700), (-60, 560, 2.0, -1500), (300, 880, 2.1, -1900))):
+            klad(can, RZ.mgla(i % 2), x + dx * u, y, Kamera(), 1.0, 0, s, s * 1.35)
     winieta(can, (10, 20, 34), 140)
     im = koniec(can, kam)
     im = M.smuga(im, kam_pytanie(t - 1 / 24), kam) if t > 0.05 else im

@@ -214,13 +214,24 @@ def poza_b(nazwa, q=Q):
     return Spr(can.crop(bb), C.Z0 * Q * s, X - bb[0], Y - bb[1])
 
 
+SPOKOJ = 0.9  # reżyser 31.12.2026: „uspokój o 10 %”; 1.0 = pełny ruch kamery
+
+
+def uspokoj(p, szeroki, k=None):
+    """Kadr (x, y, z) przysunięty o 10 % w stronę najszerszego kadru ujęcia: krótszy przeskok, mniejszy najazd, nigdy ciaśniej niż w planie."""
+    k = SPOKOJ if k is None else k
+    return tuple(lerp(a, b, k) for a, b in zip(szeroki[:2], p[:2])) + (szeroki[2] * (p[2] / szeroki[2]) ** k,)
+
+
 def kam_tor(t, klucze):
-    """Droga kamery: małe przesunięcia między skokami (poniżej 6 % kadru i 10 % zbliżenia) zostają w miejscu, więc kamera stoi, a potem skacze.
-    Ruch z podaną krzywą i ostatni odcinek (najazd w puencie, Wytyczne 1.39) nietknięte."""
+    """Droga kamery: małe przesunięcia między skokami (poniżej 8 % kadru i 12 % zbliżenia) zostają w miejscu, więc kamera stoi, a potem skacze.
+    Ruch z podaną krzywą i ostatni odcinek (najazd w puencie, Wytyczne 1.39) nietknięte; całość uspokojona o SPOKOJ."""
+    szer = min((k[1] for k in klucze), key=lambda p: p[2])
+    klucze = [(k[0], uspokoj(k[1], szer), *k[2:]) for k in klucze]
     w = [klucze[0]]
     for i, k in enumerate(klucze[1:], 1):
         a, b = w[-1][1], k[1]
-        maly = math.hypot(b[0] - a[0], b[1] - a[1]) * a[2] < 0.06 * 1640 and 0.9 < b[2] / a[2] < 1.1
+        maly = math.hypot(b[0] - a[0], b[1] - a[1]) * a[2] < 0.08 * 1640 and 0.88 < b[2] / a[2] < 1.13
         w.append((k[0], a) if len(k) < 3 and maly and i < len(klucze) - 1 else k)
     return tor(t, w)
 

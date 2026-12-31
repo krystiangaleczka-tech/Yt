@@ -26,6 +26,9 @@
   (`docs/podrecznik/16_RETENCJA.md`): każdy film ma jedną ideę (zdanie, którego dowodzi historia; lektor mówi je jako pierwsze zdanie prologu), łańcuch ALE/DLATEGO zamiast kroniki, pętle, stawka co ~40 s, krótkie przerwy
   głosu z J-cut. Po zmianie uruchom `python3 scripts/kontrola_retencji.py docs/filmy/<film>/ujecia` — zero błędów,
   zanim cokolwiek zostanie narysowane. Cel reżysera: średni czas obejrzenia co najmniej 4:00.
+- Przed szkicem scenariusza i przed rozpiską przeczytaj rozdział „Mechanika filmu” Podręcznika (`docs/podrecznik/17_MECHANIKA_FILMU.md`) i wypełnij
+  dla filmu szablon `docs/podrecznik/szablony/mechanika_filmu.md`: hak w krokach, próby, tablica stanu, powroty, a przy każdym ujęciu zdarzenie na
+  każdej części kwestii i przenośnik do następnego ujęcia.
 - Ujęcia wynikają ze stanu świata: przed rozpisaniem jednostki (dnia) przeczytaj jej wejście w księdze świata
   (Continuity Editor → Świat), po rozpisaniu dopisz, co zasiewa, zużywa i rozwiązuje, i uruchom kontrolę ciągłości
   (`POST /api/projects/{id}/continuity/check`). Zero błędów wagi 3, zanim cokolwiek zostanie narysowane albo wgrane.

@@ -72,6 +72,7 @@ silnik `[gałąź wzoru, uklad.py]` · eksperyment z planu `[nr]`
 ## 3. Szkice i opakowanie
 
 - Szkice: `docs/filmy/<film>/szkice/[…]` · wybór reżysera: […]
+- Mechanika (hak, próby, tablica stanu, powroty, przenośniki): `docs/filmy/<film>/MECHANIKA.md` z szablonu `mechanika_filmu.md`: […]
 - Opakowanie — trzy pary do Test & Compare (każda obiecuje to, co pokazuje pierwsza minuta):
 
 | Para | Tytuł EN | Miniatura (co na niej widać) | Co z pierwszej minuty obiecuje |

@@ -85,7 +85,7 @@ def kam_glupcy(t):
     x, y, z = M.kam_tor(t, [(0, (-430, 606, 1.10)), (STOP, (230, 610, 1.16), lambda u: u), (PUSTE + 0.10, (90, 640, 1.42), wyh), (PUSTE + 0.86, (110, 640, 1.46)), (PUSTE + 1.0, (260, 620, 1.50), wyh), (ROZG - 0.1, (280, 616, 1.56)), (DRZWI, (980, 590, 1.0)), (WYSK + 0.5, (980, 590, 1.02)),
                       (LUPY + 0.05, (930, 610, 1.50), wyh), (UMOWA - 0.1, (930, 612, 1.56)), (UMOWA + 0.18, (990, 562, 1.0), wyh), (OKO, (992, 562, 1.02)), (OKO + 0.18, (850, 556, 1.86), wyh), (9, (850, 556, 1.98))])
     d = 9 * math.exp(-9 * (t - DRZWI - 0.1)) * (t > DRZWI + 0.1) + 5 * math.exp(-9 * (t - LAPIA)) * (t > LAPIA)
-    return Kamera(x, y, z, d * math.sin(t * 70), d * math.cos(t * 61))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 70), M.SPOKOJ * d * math.cos(t * 61))
 
 
 def blazny(can, t, v, kam):

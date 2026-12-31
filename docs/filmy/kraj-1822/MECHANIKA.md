@@ -1,0 +1,88 @@
+# Mechanika filmu: kraj, który nie istnieje
+
+Wypełniony szablon z Podręcznika („Mechanika filmu”). Scenariusz jest zatwierdzony i **nie zmienia się tu ani jedno zdanie**: tabela pokazuje,
+jak ma zbudowane rozdziały i co przechodzi z ujęcia do ujęcia. Ujęcia 1–9 są narysowane, dla 10–28 to plan do rysowania.
+
+## 1. Hak
+
+| Krok | U nas | Ujęcie |
+|---|---|---|
+| 0. Idea filmu | „People check the small lies. The big ones, they pay for.” | 1 |
+| 1. Sytuacja | „You wake up in London, in 1822…” | 2 |
+| 2. Przewaga: trzy rzeczy | jest jedna: mapa kraju, którego nie ma | 2 |
+| 3. Fałszywy wniosek: łatwe | „By October, a bank will sell two hundred thousand pounds of its debt.” | 3 |
+| 4. Zaprzeczenie rzeczą | „By spring, real families will step off a ship to look for it.” Mgła zabiera rodzinę | 3 |
+| 5. Czego nie masz | „You have no money” | 2 |
+| 6. Zegar | październik i wiosna na kartach kalendarza | 3 |
+| 7. Pytanie do widza | „So how do you sell a country that doesn't exist?” ok. 0:27 | 4 |
+
+Mamy wszystkie kroki poza listą trzech rzeczy. Nasz hak jest krótszy (34 s wobec 41 s) i zdradza skutek, a wzór zdradza tylko trudność.
+
+## 2. Próby
+
+Szkielet: drabina, która od „macgregor” zmienia się w skutek. Bohater przestaje próbować, a płacą inni.
+
+| Próba | Pomysł | Dowód | Mur | Obejście | Działa | Rachunek albo skala | Sufit | Most |
+|---|---|---|---|---|---|---|---|---|
+| 1. Papier | ostrożni ludzie kochają papier | król podpisał 8 mln akrów | dżungla i komary | przewodnik, potem pieniądze, ambasada, szewc | — | 355 stron, 8 mln akrów | — | banknoty z prasy |
+| 2. Działa za dobrze | podnosisz cenę | kupują dalej | — | bank | £200,000 na 6 % | waga: złoto za wydrukowany papier | ktoś chce tam zamieszkać | kapelusz z piórami |
+| 3. Skutek (bez gagów) | — | — | nie ma miasta | czekają na rząd | — | 250 osób, co najmniej 180 zmarło | okręt zatrzymuje pięć statków | statek wraca do Londynu |
+| 4. Jeszcze raz | Paryż, ten sam kraj | kolejka | urzędnik nie zna takiego miejsca | — | — | prawdziwa emerytura i prawdziwa katedra | odpowiedź: każdy myślał, że mapę sprawdził ktoś inny | bruk składa się w kanapę |
+
+Czego nie mamy, a wzór ma: rachunku odejmowanego na oczach widza. Najbliżej jest waga w „zamiana”. Tam jedna szala zabiera złoto, a druga ani drgnie.
+
+## 3. Stan gry i powroty
+
+- **Tablica stanu:** kwota na szyldzie. £0 → £200,000 (zapowiedź) → cena akra rośnie dwa razy → £200,000 na 6 %. Od „brzeg” do „flota” liczb na
+  tablicy nie ma. Zamiast nich gasną po kolei świece w namiotach.
+
+| Rzecz albo miejsce | Zasiane | Wraca zmienione | Rozwiązane |
+|---|---|---|---|
+| Dziura w mapie | 1, 2 | 3, 4; „brzeg” (widok z dżungli), „flota” | „odpowiedz”, „klamra” |
+| Rodzina z walizkami | 3 | „mieszkac”, „zamiana”, „brzeg” | „ofiary”: puste walizki |
+| Opera i katedra z papieru | 8, 9 | „prawda”: znikają w zgięciu mapy | „pogrzeb”: prawdziwa katedra |
+| Banknoty Poyais | 9 | „zamiana”, „czekaja” | „wstyd”: w kieszeni przy sercu |
+| Pantofelek szewca | 9 | — | „ofiary” |
+| Lupa | 1, 5 | — | „odpowiedz”: ostrożni sprawdzili wszystko oprócz mapy |
+| Stoisko | 1 | „drozej”, „mieszkac”, „paryz” (szyld po francusku) | „odpowiedz” |
+| Kanapa | 2 | — | „kanapa” |
+| Komar | 2, 4, 6, 7 | — | 8: spada na niego przewodnik |
+
+## 4. Łączenia
+
+| Z → do | Przenośnik | Stan |
+|---|---|---|
+| 1 zap_idea → 2 budzisz | **nowa myśl:** sam bohater, skok do dzisiaj | jest |
+| 2 budzisz → 3 stawka | **przejście:** wlatujemy przez dziurę w mapie | jest |
+| 3 stawka → 4 pytanie | **przejście:** mgła rozsuwa się i odsłania mapę | dodane 31.12 |
+| 4 pytanie → 5 glupcy | **przejście:** mapa opada jak kurtyna i podnosi się nad ulicą | jest |
+| 5 glupcy → 6 krol | **rzecz:** kartki umowy → rulon w ręku | jest |
+| 6 krol → 7 dzungla | **rzecz:** dokument z czerwoną pieczęcią | poprawione 31.12, w ujęciu 7 brakowało pieczęci |
+| 7 dzungla → 8 przewodnik | **rzecz:** komar na nosie | dodane 31.12 |
+| 8 przewodnik → 9 szewc | **rzecz:** opera | jest |
+| 9 szewc → 10 drozej | **rzecz:** banknoty z prasy leżą na ladzie | plan |
+| 10 drozej → 11 bank | **poza:** panowie z początku kolejki, w tym samym miejscu kadru | plan |
+| 11 bank → 12 polowa | **rzecz:** obligacja z sali banku przypięta do mapy | plan |
+| 12 polowa → 13 mieszkac | **rzecz:** krzywa flaga na taśmie, teraz na ladzie | plan |
+| 13 mieszkac → 14 zamiana | **rzecz:** walizki rodziny | plan |
+| 14 zamiana → 15 macgregor | **miejsce:** to samo nabrzeże, bliżej | plan |
+| 15 macgregor → 16 brzeg | **rzecz:** walizki pasażerów | plan |
+| 16 brzeg → 17 czekaja | **miejsce:** ten sam brzeg, zmierzch | plan |
+| 17 czekaja → 18 prawda | **miejsce:** ten sam brzeg, wiosna | plan |
+| 18 prawda → 19 ofiary | **miejsce:** ten sam brzeg, pusty | plan |
+| 19 ofiary → 20 flota | **rzecz:** fala z plaży → fala na mapie | plan |
+| 20 flota → 21 bronia | **rzecz:** statek | plan |
+| 21 bronia → 22 wstyd | **miejsce:** jeden z sześciorga, bliżej | plan |
+| 22 wstyd → 23 paryz | **rzecz:** banknot z kieszeni → banknot na ladzie | plan |
+| 23 paryz → 24 urzednik | **ruch:** paszport wsuwany pod okienko | plan |
+| 24 urzednik → 25 odpowiedz | **rzecz:** okrągła pieczątka → pieczęć pod lupą | plan |
+| 25 odpowiedz → 26 pogrzeb | **rzecz:** pieczęć na umowie → pieczęć sądu | plan |
+| 26 pogrzeb → 27 kanapa | **przejście:** bruk składa się w kanapę | plan |
+| 27 kanapa → 28 klamra | **rzecz:** telefon, bliżej | plan |
+
+Bez przenośnika: 1 z 27. Przejść jest 4, w tym trzy w haku, bo hak trzy razy zmienia czas.
+
+## 5. Do decyzji przy rysowaniu 10–28
+
+Nasze ujęcie trwa średnio 8,4 s, a we wzorze 5,9 s. Kwestie zostają te same, ale dłuższe z nich mogą dostać dwa ujęcia. Wtedy 19 kwestii da ok. 24 ujęcia.
+Rozdział „Kupujący dopływają” zostaje wolny, bez dzielenia.

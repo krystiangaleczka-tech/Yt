@@ -146,7 +146,7 @@ def kam_budzisz(t):
     x, y, z = M.kam_tor(t, [(LAD, (392, 600, 1.0)), (WSTAJE, (392, 604, 1.04)), (WSTAJE + 0.3, (392, 612, 1.06)), (KIESZ - 0.06, (392, 612, 1.06)), (KIESZ + 0.16, (392, 566, 1.56), wyh), (GUZ + 0.16, (394, 568, 1.60)), (GUZ + 0.46, (420, 606, 1.02)), (MAPA_ - 0.05, (410, 600, 1.0)),
                       (MAPA_ + 0.12, (372, 590, 1.10), wyh), (DZIURA_ - 0.12, (380, 590, 1.10)), (DZIURA_ + 0.22, (HX, 556, 2.02), wyh), (KOM - 0.2, (HX, 556, 2.10)), (PLASK - 0.1, (HX, 556, 2.12)), (PLASK + 0.18, (HX, 566, 1.46), wyh), (9, (HX, 566, 1.46))])
     d = 13 * math.exp(-8 * (t - LAD)) + 6 * math.exp(-10 * (t - MAPA_)) * (t > MAPA_) + 9 * math.exp(-10 * (t - PLASK)) * (t > PLASK)
-    return Kamera(x, y, z, d * math.sin(t * 70), d * math.cos(t * 57))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 70), M.SPOKOJ * d * math.cos(t * 57))
 
 
 ULICA = [("bankier0", -760, 1, 0.0, "parasol"), ("matka", 1330, -1, 0.35, "parasol"), ("ojciec", -330, 1, 0.6, ""), ("bankier2", 1000, -1, 0.2, "parasol"), ("bankier1", 1880, -1, 0.75, ""), ("dziecko", -1140, 1, 0.5, "")]
@@ -373,8 +373,8 @@ def mapa_w_kamere(im, t, kam):
     dol = pierwsza_stawka()
     s = kk * C.Z0 * C.Q * 1.40
     z = min(1.0, 1.06 * 2 * s * max(max(abs(a) for a, _ in D.DZIURA) / C.OW, max(abs(b + 14 / 1.4) for _, b in D.DZIURA) / C.OH))  # wnętrze zawsze zakrywa całą dziurę
-    d2 = Image.new("RGB", im.size, (20, 30, 44))
     m = dol.resize((round(C.OW * z), round(C.OH * z)), Image.BILINEAR)
+    d2 = Image.new("RGB", im.size, m.getpixel((m.size[0] // 2, m.size[1] - 2)))  # pod listwą sceny ten sam kolor, bez pustego pasa
     zjazd = -(1 - ease(pr(t, LEC, 0.14))) * 0.5 * C.OH
     d2.paste(m, (round(X - m.size[0] / 2), round(Y - m.size[1] / 2 + zjazd)))
     return M.otwor(d2, w.convert("RGB"), kam, (X, Y + 14 * kk * C.Z0 * C.Q), D.DZIURA, s)

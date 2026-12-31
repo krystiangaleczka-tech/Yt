@@ -50,5 +50,6 @@ SWIAT = {
         {"id": "D4", "text": "Na orderze szewca jest but, nie przedmiot, który z daleka może wyglądać jak broń: prawdziwy szewc odebrał sobie życie, więc nic w kadrze do tego nie nawiązuje.", "at": "2026-12-31", "by": "wykonawca"},
         {"id": "D5", "text": "Język ruchu z filmu wskazanego przez reżysera („za zbyt stateczny, skopiuj styl animacji całego filmu”): bohater gra całym ciałem, nowa sytuacja co 3–4 s, szybka kamera (Wytyczne 1.42). Scenariusz bez zmian. Ujęcia od »brzeg« do »flota« zostają spokojne.", "at": "2026-12-31", "by": "reżyser"},
         {"id": "D6", "text": "Ojciec, matka i dziecko przechodzą ulicą przed bankiem w »glupcy«, bez walizek: to ta sama rodzina, zanim cokolwiek kupi.", "at": "2026-12-31", "by": "wykonawca"},
+        {"id": "D7", "text": "Mechanika filmu obowiązuje od tego filmu (Podręcznik → „Mechanika filmu”, u nas MECHANIKA.md): każde łączenie ma przenośnik. Dokument króla ma od podpisania zawsze czerwoną pieczęć. Komar kończy pod przewodnikiem i potem nie wraca. Reżyser: „przenieść mechanikę… do każdego filmu”.", "at": "2026-12-31", "by": "reżyser"},
     ],
 }

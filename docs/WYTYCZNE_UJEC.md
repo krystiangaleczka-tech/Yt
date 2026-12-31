@@ -970,12 +970,13 @@ Reżyser o ujęciach 2–9 filmu „Kraj, który nie istnieje”: „jest za zby
 (wzór: „Could You Become a Billionaire If You Woke Up in 1920?”). Bierzemy **język ruchu**, nie treść, rysunki ani gagi wzoru
 (Podręcznik → Oryginalność).
 
-Jak rusza się wzór (290 s przejrzane w arkuszach po 2,5 klatki/s; ustawienia liczone ręcznie, więc w przybliżeniu):
+Jak rusza się wzór (pierwsze 4:50 z 15:53, bo tyle obejmuje nagranie; przejrzane w arkuszach po 2,5 klatki/s, ustawienia liczone ręcznie, więc
+w przybliżeniu). Rozbiór ujęcie po ujęciu i zasady łączenia: Podręcznik → „Mechanika filmu”.
 
 | Co | Wzór | Nasze 1–9 przed zmianą |
 |---|---|---|
 | Nowe ustawienie albo nowa sytuacja | co ok. 3,5 s | co ok. 7 s |
-| Cięcia | ok. jedna trzecia zmian, resztę prowadzi kamera albo przemiana | tak samo mało cięć, ale bez zmian pomiędzy |
+| Cięcia | ok. połowa zmian (ok. 40), resztę prowadzi kamera albo przemiana | tak samo mało cięć, ale bez zmian pomiędzy |
 | Bohater | całe ciało: idzie, biegnie, skacze, spada, hamuje | stoi do pasa, ruszają się ręce i głowa |
 
 Zasady dla filmów w tym stylu:
@@ -986,6 +987,8 @@ Zasady dla filmów w tym stylu:
 - **Poza strzela w 2–4 klatki i trzyma 0,4–0,8 s.** Równy, powolny ruch przez całe ujęcie to nie jest gra.
 - **Kamera odpoczywa, potem przeskakuje w 0,2–0,35 s ze smugą.** Powolny najazd przez całe ujęcie nie zastępuje zmiany kadru.
   Szybki ruch ma powód: wyprzedza bohatera, pokazuje skutek albo cenę, wraca na twarz.
+- **Kamera filmu jest o 10 % spokojniejsza niż w pierwszej wersji** (reżyser 31.12.2026: „uspokój o 10 %”): `ruch.SPOKOJ = 0.9` skraca przeskoki
+  i zmniejsza najazdy oraz wstrząsy.
 - **Zmiana miejsca jest akcją**, a nie cięciem w środku ujęcia: ściany otwierają się jak książka, bohater spada przez niebo, wchodzimy przez dziurę w mapie,
   papier zmienia się w statek, mapa opada jak kurtyna.
 - **Tło żyje:** przechodnie idą, tłum rośnie, rzeczy na sznurze kołyszą się od huku. Rzecz, o której mowa, jest większa, niż widz się spodziewa.
@@ -1035,7 +1038,7 @@ Zanim ujęcie trafi do Studio do oceny:
      przed nim — nic z blatu nie leży na torsie, nikt zza stołu nie wychodzi za jego koniec (reżyser 18.12.2026: „co to
      za ręka znikąd”, „postacie za jakimiś rzeczami, a nie przed”).
    - **Łokcie** (1.28): żaden łokieć nie zgina się do środka ciała, w żadnej klatce; w spoczynku obie ręce dają „‹ ›”.
-   - **Pary cięć**: dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
+   - **Pary cięć**: obejrzyj obok siebie ostatnią klatkę ujęcia i pierwszą następnego i nazwij, co przechodzi (przenośnik: Mechanika filmu 4). Dla każdego ujęcia n sprawdź n−1 → n → n+1 — czy n wynika z tego, co stało się w n−1 (miejsce, pora
      dnia, kto gdzie jest, kto co trzyma, co leży), i czy n+1 to kontynuuje. Gdzie wynikanie się rwie, wolno dodać krótkie
      ujęcie-pomost (reżyser 21.11, „Bonnie and Clyde”: „zobacz każde ujęcie n i sprawdź, czy n+1 i n−1 jest spójne w miarę
      z poprzedzającymi wydarzeniami… możesz dodać sceny jakieś pomiędzy łączące te dwa ujęcia — możesz, nie musisz”; 19.11:
@@ -1429,6 +1432,7 @@ i błędy znalezione w kontroli.
 | NVIDIA, reżyser w Studio i na czacie (18.12) | „co to za ręka znikąd” — wycinek rękawa z dłonią kręcący sumatorem bez postaci (riva_przychod); Jensen przed biurkiem w rzędzie lalek z laptopem i kartą na piersi, wydruk schowany za laptopem (hak_pytanie); czek przesuwany na Jensena zasłaniał mu dłoń, a przy najeździe w kadrze zostawała sama dłoń Valentine'a (valentine_grozba); inżynier wychodził za koniec stołu i był nim ucięty, dłoń wystawała zza pada (nv1_porty); rozmazane napisy GEFORCE i maska PIXELS (stanford_haki), za mała koperta i księga (odmowa_powod), ucięta tabliczka „50 T” i kartka ×250 do góry nogami (dgx_budowa); w przeglądzie całego filmu te same klasy: ręka analityka w najeździe (wallstreet_bunt), Jensen wypchnięty paralaksą z najazdu na tablicę (samotny_cuda), tabliczka KILL CUDA! na głowie (alex_cuda) | nowa 1.41 (dłoń ma właściciela, za meblem albo przed nim); 1.34 (lecący napis obraca się najwyżej o ±90°); 1.36 (napis ≥ 12 px, gładkie pola wzoru, napis za krawędzią usunąć) |
 | Kraj, którego nie ma (Poyais), plansza obsady i ujęcia 2–9 (31.12.2026, reżyser narysował kreski na planszy) | „nigdy nie wygina ręki do środka, bo już widzę, że kilka ujęć je ma” — w spoczynku łokcie szły do tułowia, bo stronę zgięcia wpisywało się ręcznie w każdym ujęciu; teraz liczy ją rig | 1.28 |
 | Kraj, który nie istnieje (Poyais), ujęcia 2–9 (31.12.2026, reżyser przysłał nagranie wzoru) | „jest za zbyt stateczny, skopiuj styl animacji całego filmu” — bohater stał do pasa, nowa sytuacja co ok. 7 s, kamera powoli najeżdżała; osiem ujęć rozpisanych od nowa na chód, bieg, skok i szybką kamerę | 1.42 |
+| Kraj, który nie istnieje, ujęcia 1–9 (31.12.2026) | reżyser: „uspokój o 10 %”; przy kontroli par: dokument z czerwoną pieczęcią z ujęcia 6 wracał w ujęciu 7 bez pieczęci, a trzy z ośmiu łączeń nie przenosiły nic poza bohaterem | 1.42, Podręcznik → „Mechanika filmu” 4: pary ostatnia klatka / pierwsza klatka następnego |
 | Kraj, który nie istnieje, order szewca (31.12.2026, kontrola wykonawcy) | order nadlatywał na linie na szyję szewca, a prawdziwy szewc odebrał sobie życie; lina usunięta, bohater podaje order z ręki, szewc po upadku śmieje się | księga świata D4: przed nowym gagiem z prawdziwą osobą przeczytaj jej los |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,

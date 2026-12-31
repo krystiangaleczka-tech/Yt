@@ -68,14 +68,21 @@ def stol():
 
 
 @RY
-def dokument(dziura=0):
-    """Nadanie ziemi: 8,000,000 ACRES; dziura = ile dziur od komarów. Kotwica: środek."""
+def dokument(dziura=0, gotowy=False):
+    """Nadanie ziemi: 8,000,000 ACRES; dziura = ile dziur od komarów; gotowy = z podpisem i pieczęcią króla. Kotwica: środek."""
     w, h, cx = 420, 380, 210
     im = kawalek(w, h, krzywa([(10, 14), (210, 8), (410, 14), (404, 190), (410, 368), (210, 372), (10, 366), (16, 190)], 5), (250, 240, 210), 61, "gladki", edge=5)
     napis(im, "8,000,000", cx, 62, 70, ATRAMENT)
     napis(im, "ACRES", cx, 122, 50, ATRAMENT)
     RZ.kr(im, [((50, 162 + j * 20), (370 - 70 * (j == 4), 162 + j * 20)) for j in range(6)], ATRAMENT, 0.55, 3)
     RZ.kr(im, [((210, 316), (374, 316))], ATRAMENT, 0.8, 2.6)
+    if gotowy:
+        for sp, x0, y0, sk in ((podpis(), cx, 302, 0.90), (RZ.pieczec(120), cx - 46, 236, 1.12)):
+            k_ = sk * px(1000) / 1000 / sp.ppu
+            m_ = sp.im.convert("RGBA").resize((max(1, round(sp.im.size[0] * k_)), max(1, round(sp.im.size[1] * k_))), Image.LANCZOS)
+            w_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            w_.paste(m_, (round(px(x0) - sp.ax * k_), round(px(y0) - sp.ay * k_)))
+            im.alpha_composite(w_)
     for x0, y0, r0 in ((128, 226, 1.0), (300, 96, 0.8), (276, 262, 1.1), (92, 100, 0.8), (196, 176, 0.9), (348, 190, 0.8))[:int(dziura)]:
         wytnij(im, [(x0 + r0 * (34 if j % 2 else 21) * math.cos(j * 0.62), y0 + r0 * (34 if j % 2 else 21) * math.sin(j * 0.62)) for j in range(10)])
     return zrob(im, (cx, 190), 1.0, kontur=2.8)[0]
@@ -169,7 +176,7 @@ def kam_krol(t):
                       (PIEC + 0.04, (460, 634, 1.36), wyh), (PIEC + 0.6, (464, 630, 1.34)), (TOCZY - 0.05, (460, 626, 1.30)), (TOCZY + 0.18, (440, 590, 1.04), wyh), (NASZ - 0.05, (450, 590, 1.06)), (NASZ + 0.32, (510, 600, 1.28), wyh), (IDZIE_, (514, 602, 1.30)),
                       (IDZIE_ + 0.22, (520, 610, 1.10), wyh), (SAM + 0.10, (480, 610, 1.12)), (SAM + 0.30, (340, 634, 1.46), wyh), (9.2, (340, 634, 1.54))])
     d = 13 * math.exp(-8 * (t - PIEC)) * (t > PIEC) + 5 * math.exp(-10 * (t - KOK)) * (t > KOK) + 6 * math.exp(-9 * (t - PLAZA - 0.24)) * (t > PLAZA + 0.24)
-    return Kamera(x, y, z, d * math.sin(t * 70), d * math.cos(t * 59))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 70), M.SPOKOJ * d * math.cos(t * 59))
 
 
 def krol(t):
@@ -414,7 +421,7 @@ def kam_dzungla(t):
     x, y, z = M.kam_tor(t, [(0, (hx + 150, 620, 1.10)), (WBIJA2, (hx + 150, 616, 1.14)), (WBIJA2 + 0.12, (hx + 120, 640, 1.30), wyh), (TONIE + 0.3, (hx + 100, 660, 1.30)), (ROJ, (hx + 60, 660, 1.26)), (ROJ + 0.26, (hx + 40, 620, 1.04), wyh), (KLUJE[-1], (hx + 30, 620, 1.08)), (NOS - 0.26, (hx, 650, 1.10)),
                       (NOS - 0.04, (hx + 62, 640, 1.56), wyh), (4.4, (hx + 62, 646, 1.66))])
     d = 9 * math.exp(-9 * (t - WBIJA2)) * (t > WBIJA2) + 8 * math.exp(-9 * (t - TONIE)) * (t > TONIE)
-    return Kamera(x, y, z, d * math.sin(t * 71), d * math.cos(t * 60))
+    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 60))
 
 
 marsz = lambda t: tor(t, [(0, -260), (WBIJA2 - 0.10, HX2, lambda u: u), (9, HX2)])
@@ -477,7 +484,7 @@ def dzungla(t):
             p["wP"], p["dP"] = (214 + 30 * math.sin(t * 21), -430 - 70 * math.sin(t * 21 + 1.2)) if t < NOS - 0.1 else (222, -400), "otwarta"
     ld = (hx - 262 * S2, pas - (430 + 10 * math.sin(t * 13)) * S2 + drga(t, KLUJE[max(0, ile - 1)], 12, 5, 6) * (ile > 0))
     p["L"] = (ld,)
-    M.cialo(can, t, v, kam, hx, BAG + ton, p, lambda c, i: klad(c, dokument(ile), ld[0] - 62, ld[1] - 64, kam, 1.01, -8 + 3 * math.sin(t * 5) + drga(t, KLUJE[max(0, ile - 1)], 12, 4, 5) * (ile > 0), 0.60, 0.60))
+    M.cialo(can, t, v, kam, hx, BAG + ton, p, lambda c, i: klad(c, dokument(ile, True), ld[0] - 62, ld[1] - 64, kam, 1.01, -8 + 3 * math.sin(t * 5) + drga(t, KLUJE[max(0, ile - 1)], 12, 4, 5) * (ile > 0), 0.60, 0.60))
     if t >= WBIJA2 - 0.06:
         tabl()
     # bagno przed nim

@@ -148,6 +148,9 @@ Lektor czyta ok. 2,6 słowa/s, więc 40 s to ok. 100 słów. Liczby są orientac
 | 4:45–6:15 | rozdział 4: zwrot i odpowiedź na makro (najwcześniej 65 %) | ok. 230 | zamyka mikro po kolei |
 | 6:15–7:00 | klamra: powrót do obrazu z haku, jedna cicha puenta | ok. 60 | wszystko zamknięte |
 
+Jak zbudować pojedynczy rozdział-problem (pomysł, dowód, mur, obejście, działa, rachunek, sufit, most) i jak z kwestii robi się ujęcia: rozdział
+„Mechanika filmu”.
+
 ## Cel 4:00 a długość filmu
 
 Średni czas = długość × średni procent obejrzenia. „Buffett”: 6:57 × 40 % = 2:46. Żeby mieć 4:00:

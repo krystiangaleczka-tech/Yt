@@ -9,7 +9,8 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - 31.12.2026, scenariusz ostateczny i ujęcie 1: „Zatwierdzam scenariusz i ujęcie, rób kolejne ujęcia”.
 - 31.12.2026, ręce: „nigdy nie wygina ręki do środka” (Wytyczne 1.28); poprawione we wszystkich ujęciach, także w ujęciu 1.
 - 31.12.2026, ruch: „za zbyt stateczny, skopiuj styl animacji całego filmu” (nagranie wzoru). Ujęcia 2–9 rozpisane od nowa, w zatwierdzonym ujęciu 1 zmieniona sama kamera (Wytyczne 1.42).
-- Czeka: nowe ujęcia 2–9 i nowa kamera w ujęciu 1.
+- 31.12.2026, kamera i mechanika: „Uspokój o 10% i sprawdź, jak w tym filmie, co wysłałem, są łączone i tworzone ujęcie po ujęciu… by przenieść mechanikę… do każdego filmu”. Kamera spokojniejsza o 10 % (`ruch.SPOKOJ`), rozdział Podręcznika „Mechanika filmu”, dla tego filmu `MECHANIKA.md`.
+- Czeka: ujęcia 1–9 ze spokojniejszą kamerą.
 - Czeka: paczka dźwięków. W ujęciach 1–9 grają dźwięki robocze liczone w kodzie, a Podręcznik („Dźwięk”) wymaga gotowych plików.
 
 ## Etapy

@@ -84,3 +84,43 @@ w skokach, kamera płynąca przez połowę czasu.
 ### Otwarte
 - Do decyzji reżysera: nowa kamera w zatwierdzonym ujęciu 1. Poprzednia wersja jest w commicie `ef64118`.
 - Bez zmian: dźwięk roboczy, paczka dźwięków od reżysera, drugie źródło spoza Wikipedii dla haka i puenty, lektor.
+
+## 31.12.2026 — kamera spokojniejsza o 10 %, mechanika filmu z wzoru
+
+**Co:** uspokojona kamera w ujęciach 1–9; rozbiór wzoru na 49 ujęć i 48 łączeń; nowy rozdział Podręcznika „Mechanika filmu: od zdania do ujęcia
+i łączenia” z szablonem dla każdego filmu; `MECHANIKA.md` tego filmu; trzy poprawki w ujęciach 4, 7 i 8.
+
+**Dlaczego:** reżyser: „Uspokój o 10% i sprawdź, jak w tym filmie, co wysłałem, są łączone i tworzone ujęcie po ujęciu, co na nich jest, by przenieść
+mechanikę tworzenia ich według scenariusza, który jest, i samego scenariusza do każdego filmu”.
+
+**Kamera** (`ruch.SPOKOJ = 0.9`, jedno miejsce dla wszystkich ujęć): krótsze przeskoki, mniejsze najazdy, słabsze wstrząsy, drobne ruchy zostają w miejscu.
+
+**Poprawki z kontroli par** (ostatnia klatka ujęcia i pierwsza następnego):
+- ujęcie 7: dokument ma podpis i czerwoną pieczęć, tak jak zostawiło go ujęcie 6; komary dziurawią też pieczęć;
+- 3 → 4: mgła rozsuwa się i odsłania mapę;
+- 7 → 8: komar leci z nosa przodem i spada na niego przewodnik;
+- ujęcie 2: przy wlocie przez mapę zniknął pusty ciemny pas pod sceną.
+
+**Sprostowanie:** poprzedni wpis mówi, że wzór został przejrzany w całości. Nagranie obejmuje pierwsze 4:49 z 15:53 filmu, a tekst lektora znamy tylko do
+0:47. Zakończenia wzoru nie znamy.
+
+**Pliki:** `docs/podrecznik/17_MECHANIKA_FILMU.md`, `docs/podrecznik/szablony/mechanika_filmu.md`, `studio_core/handbook.py`, odsyłacze w `CLAUDE.md`,
+Metodzie, Retencji, karcie filmu i Wytycznych 1.42; `docs/filmy/kraj-1822/` (`MECHANIKA.md`, `ujecia/`); `output/kraj-1822/` (`ruch.py`, `u_*.py`, `ujecie_01.py`).
+
+### Wynik kontroli
+| Kontrola | Wynik |
+|---|---|
+| Kamera, liczona z kodu | droga 12,6 → 11,2 szerokości kadru (−11 %), najazdy −11 %, czas w ruchu 38,5 → 35,6 % |
+| Kamera, mierzona z obrazu | czas w ruchu 44 → 42 % (wzór 20 %) |
+| Zmienione piksele na 1/12 s | 20,5 → 19,8 % (wzór 17,2 %) |
+| Łokcie (`kontrola_rak.py`) | 0 błędów w dziewięciu ujęciach i w 575 gotowych pozach |
+| Ruch i dźwięk klipów (`kontrola_ruchu.py`) | 0 błędów w 9 klipach: pierwsza zmiana najpóźniej 0,12 s, najdłuższy bezruch 0,33 s; razem 76,2 s |
+| Retencja | 0 błędów, 1 uwaga: przerwy głosu średnio 1,15 s przy celu 0,75 s |
+| Ciągłość | waga 3 / 2 / 1: 0 / 0 / 4 |
+| Łączenia 1–9 bez przenośnika | 3 → 1 z 8 |
+| Testy Podręcznika w Studio | 15 z 15 |
+
+### Otwarte
+- Do decyzji reżysera: ujęcia 1–9 ze spokojniejszą kamerą, potem rysowanie 10–28.
+- Średnia długość ujęcia 8,4 s wobec 5,9 s we wzorze: dłuższe kwestie w ujęciach 10–28 mogą dostać dwa ujęcia (`MECHANIKA.md`, punkt 5).
+- Bez zmian: dźwięk roboczy, paczka dźwięków od reżysera, drugie źródło spoza Wikipedii dla haka i puenty, lektor.

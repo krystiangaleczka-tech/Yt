@@ -16,6 +16,8 @@ MANIFEST = [
     ("sekwencja", "Sekwencja, świat i ciągłość", "docs/podrecznik/02_SEKWENCJA_I_SWIAT.md"),
     ("rytm", "Rytm i tempo ujęć", "docs/podrecznik/03_RYTM.md"),
     ("retencja", "Retencja: scenariusz jako łańcuch napięcia", "docs/podrecznik/16_RETENCJA.md"),
+    ("mechanika", "Mechanika filmu: od zdania do ujęcia i łączenia", "docs/podrecznik/17_MECHANIKA_FILMU.md"),
+    ("mechanika-szablon", "Szablon: mechanika filmu (do skopiowania)", "docs/podrecznik/szablony/mechanika_filmu.md"),
     ("kadr", "Wytyczne ujęć: jak budujemy kadr i czego nie wolno", "docs/WYTYCZNE_UJEC.md"),
     ("animacja", "Animacja rysowana kodem", "docs/podrecznik/04_ANIMACJA_KODEM.md"),
     ("szybka-pracownia", "Szybka pracownia: ta sama jakość w połowie czasu", "docs/podrecznik/15_SZYBKA_PRACOWNIA.md"),
