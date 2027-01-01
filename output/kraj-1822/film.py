@@ -9,6 +9,7 @@ Ujęcia: moduły u_*.py ze słownikiem UJECIA = {klucz: (klatka(t), dzwiek(Slad)
 """
 import importlib
 import math
+import os
 import subprocess
 import sys
 from multiprocessing import Pool
@@ -156,6 +157,7 @@ if __name__ == "__main__":
     else:
         kl = [u[2] for u in dane.ujecia() if u[2] in arg or not arg and (BUD / f"{u[2]}.mov").exists()]
         (BUD / "film.txt").write_text("".join(f"file '{k}.mov'\n" for k in kl))
+        wy = "film_dotad.mp4"
         caly, muz = len(kl) == len(dane.CZAS), HERE / "build/muzyka.wav"
         if caly and muz.exists():  # cały film: efekty z klipów + muzyka (muzyka.py), razem −16 LUFS
             import muzyka as M
@@ -165,13 +167,21 @@ if __name__ == "__main__":
             n = min(len(e), len(m))
             e, m = e[:n], m[:n]
             e = M.ogranicz(e * 10 ** (EFEKTY / 20), 0.5)[0]  # najgłośniejsze stuki nie przykrywają muzyki
-            x = e + m
+            import glos
+            z_glosem = not glos.brakuje() and not os.environ.get("BEZ_GLOSU")
+            if z_glosem:  # lektor nagrany: głos na osi, tło ciszej pod nim
+                x, rap = glos.miks(e, m)
+                print(rap)
+            else:
+                x = e + m
             x, _ = M.ogranicz(x * 10 ** ((-16 - M.lufs(M.waga_k(x))) / 20), 0.84)
             M.tabela(x, "muzyka z efektami")
-            M.zapisz(x, HERE / "build/miks.wav")
-            dz = ["-i", str(HERE / "build/miks.wav"), "-map", "0:v", "-map", "1:a"]
+            miks = HERE / "build" / ("miks_lektor.wav" if z_glosem else "miks.wav")
+            M.zapisz(x, miks)
+            wy = "film_z_lektorem.mp4" if z_glosem else wy
+            dz = ["-i", str(miks), "-map", "0:v", "-map", "1:a"]
         else:
             dz = ["-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "48000"]
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(BUD / "film.txt"), *dz, "-c:v", "copy", "-c:a", "aac", "-b:a", "224k",
-                        "-movflags", "+faststart", str(HERE / "build/film_dotad.mp4")], check=True)
+                        "-movflags", "+faststart", str(HERE / "build" / wy)], check=True)
         print(kl)
