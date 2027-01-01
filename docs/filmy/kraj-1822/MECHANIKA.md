@@ -96,7 +96,7 @@ Reżyser: „Tak, dorysuj te 10 ujęć i skróć długie sceny”. Zdania lektor
 | Miara | 28 ujęć | 46 ujęć | Wzór |
 |---|---|---|---|
 | Średnia długość ujęcia | 8,4 s | 5,1 s | 5,9 s |
-| Długość filmu bez lektora | 3:55,8 | 3:54,5 | — |
+| Długość filmu bez lektora | 3:55,8 | 3:53,9 | — |
 | Szybkie szarpnięcia kamery | 98, ok. 5 % czasu | zamienione na powolne zbliżenia | — |
 | Czytelne oddalenia kamery | — | 21 w 18 ujęciach, po uwadze reżysera 32 w 27 | — |
 

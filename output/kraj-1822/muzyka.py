@@ -652,8 +652,8 @@ def odc_ofiary(O):
     """2:29 Walizki: prawie nic. Nuta pod spodem i cztery dźwięki fortepianu, potem jeden."""
     a = P0["ofiary"]
     O.nuta("cb", a - 0.1, midi("D2"), 4.2, 0.18, atak=0.6, do=0.14)
-    O.nuta("vc", a + 3.9, midi("D2"), 4.0, 0.16, atak=0.9, do=0.08)
-    for t, n, d, g in ((0.55, "D4", 1.1, 0.34), (1.60, "E4", 0.75, 0.30), (2.35, "F4", 1.1, 0.32), (3.45, "E4", 2.0, 0.26), (5.9, "A3", 2.6, 0.26), (5.9, "D3", 2.6, 0.24)):
+    O.nuta("vc", a + 3.9, midi("D2"), 3.4, 0.16, atak=0.9, do=0.08)
+    for t, n, d, g in ((0.55, "D4", 1.1, 0.34), (1.60, "E4", 0.75, 0.30), (2.35, "F4", 1.1, 0.32), (3.45, "E4", 2.0, 0.26), (5.9, "A3", 2.0, 0.26), (5.9, "D3", 2.0, 0.24)):
         O.nuta("fn", a + t, midi(n), d, g)
 
 

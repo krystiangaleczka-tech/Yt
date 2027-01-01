@@ -37,7 +37,7 @@ UJ["zap_idea"] = (ujecie_01.klatka, dzwiek_01.dz_zap_idea)
 # ujęcia, które są fragmentem dłuższej sceny (podział kwestii: dane.CZESCI): ujęcie: (scena, od, do) w czasie rozpisanym sceny
 WYCINEK = dict(przewodnik=("przewodnik", 0, 2.31), opera=("przewodnik", 4.80, 9.70), szewc=("szewc", 0, 2.69), ambasada=("szewc", 4.20, 10.60), drozej=("drozej", 0, 2.58), zamiana=("zamiana", 0, 6.33), zloto=("zamiana", 7.98, 9.10),
                macgregor=("macgregor", 0, 1.95), kapelusz=("macgregor", 3.06, 9.70), czekaja=("czekaja", 0, 4.35), swiece=("czekaja", 5.70, 10.20), bronia=("bronia", 0, 2.40), portret=("bronia", 4.10, 9.10), paryz=("paryz", 1.62, 8.70),
-               urzednik=("urzednik", 0, 1.70), pieczatka=("urzednik", 3.50, 8.70), odpowiedz=("odpowiedz", 0, 7.20), dziura=("odpowiedz", 9.60, 12.40), ofiary=("ofiary", 1.20, 9.40))
+               urzednik=("urzednik", 0, 1.70), pieczatka=("urzednik", 3.50, 8.70), odpowiedz=("odpowiedz", 0, 7.20), dziura=("odpowiedz", 9.60, 12.40), ofiary=("ofiary", 1.20, 8.80))
 
 
 class SladOd:

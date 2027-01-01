@@ -248,3 +248,18 @@ Nagrania leżą poza repozytorium (`/home/user/efekty_probki`), odtwarza je `efe
 ### Otwarte
 - Do decyzji reżysera: 46 ujęć, próbka muzyki i próbka efektów z nagrań (nowy rodzaj dźwięku czeka na zgodę; nie da się go ocenić pomiarem).
 - Bez zmian: lektor, drugie źródło spoza Wikipedii dla haka i puenty, flaga i herb w drugim źródle, wgranie do Studio.
+
+## 1.01.2027 — dwie poprawki z drugiej oceny
+
+**Reżyser** wkleił ocenę scena po scenie (całość 9/10). Konkretne uwagi były dwie: „w 00:40–00:41 deszcz latających dokumentów nadal lekko przeładowuje kadr” i przy fali „może minimalnie za długi oddech na samym końcu”.
+Reszta scen bez zmian.
+
+| Ujęcie | Zmiana |
+|---|---|
+| glupcy (0:34) | cztery spadające kartki zamiast dziewięciu, tylko po bokach; w rękach dwie zamiast sześciu; środkowy pan macha jedną pięścią, więc widać wszystkie trzy twarze; szelest papieru rzadszy |
+| ofiary (2:29) | koniec krótszy o 0,6 s (`dane.py`: przerwa 1,2 → 0,6 s), najazd na pantofelek kończy się razem z ujęciem; muzyka i dźwięk dalej przeliczone do nowych czasów |
+
+**Kontrole:** ruch 0 błędów („glupcy”, „ofiary”, „flota”); łokcie „glupcy” 0 błędów w 199 klatkach; retencja 3:53,9, 0 błędów, 0 uwag; ciągłość 0 / 0 / 5; dźwięki 0 błędów; −16,3 LUFS, szczyt −1,4 dB.
+Porównanie z ocenioną wersją: poza tymi ujęciami miks jest ten sam, różni się tylko miejsce w nagraniu szumu morza i powozu.
+
+**Pliki:** `output/kraj-1822/` (`u_bank.py`, `u_brzeg.py`, `film.py`, `muzyka.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`, `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md` (1.42, tabela).

@@ -135,6 +135,7 @@ def blazny(can, t, v, kam):
             klad(can, RZ.cma(int(t * 14) % 2), x + 40 + 110 * u + 16 * math.sin(u * 9), ZIE - 250 - 210 * u + 14 * math.cos(u * 11), kam, 1.05, 12 * math.sin(u * 7), 0.76, 0.76)
 
 
+KARTKA = dict(bankier1=(("L", -1),), bankier2=(("P", 1),), bankier0=())  # kartki tylko w zewnętrznych rękach, żeby było widać wszystkie trzy twarze
 PAN = [("bankier1", -128, 0.10, 0.55), ("bankier2", 138, 0.20, 0.55), ("bankier0", 14, 0.0, 0.52)]
 
 
@@ -156,12 +157,14 @@ def panowie(can, t, v, kam, konc):
             p["L"] = ((lerp(x - 120 * s, lx + 8, lu), lerp(pas + 20, ly + 118, lu)),)
         if rad:  # każdy trzyma swoje kartki nad głową
             p["wL"], p["wP"] = (-196, -470 - 50 * math.sin(t * 17 + od * 20)), (196, -470 + 50 * math.sin(t * 17 + od * 20))
+            if kto == "bankier0":  # środkowy macha jedną pięścią, drugą ma na biodrze: widać twarz sąsiada
+                p["wP"] = (150, -40 + 12 * math.sin(t * 17))
         elif zl > 0:
             p["L"] = ((lerp(x - 120 * s, konc[0], zl), lerp(pas + 20, konc[1], zl)),)
 
         def kartki(c, info, od=od, s=s):
             if rad:
-                for kl, z in (("L", -1), ("P", 1)):
+                for kl, z in KARTKA[kto]:
                     d = info["rece"][kl]["dlon"]
                     klad(c, zakladka(0), d[0] - 40 + z * 26, d[1] - 74, kam, 1.0, z * 14 + 8 * math.sin(t * 12 + od * 9), 0.8, 0.62)
         M.cala(can, t, v, kam, kto, x, zie, p, kartki)
@@ -203,8 +206,8 @@ def glupcy(t):
         blazny(can, t, v, kam)
     bohater_idzie(can, t, v, kam, x_b, konc)
     if t > LAWINA - 0.3:  # lawina kartek z góry, zostają na schodach
-        for j, x0 in enumerate((560, 1500, 420, 1600, 640, 1450, 340, 1680, 500)):  # dziewięć kartek po bokach drzwi, twarze odsłonięte (reżyser 1.01.2027: „deszcz dokumentów przeładowuje kadr”)
-            u = t - LAWINA + 0.3 - 0.15 * j
+        for j, x0 in enumerate((610, 1520, 1680, 1600)):  # cztery kartki po bokach drzwi, z dala od twarzy (reżyser 1.01.2027: „deszcz latających dokumentów nadal lekko przeładowuje kadr”)
+            u = t - LAWINA + 0.3 - 0.28 * j
             if u < 0:
                 continue
             pod = 944 + (j * 29) % 44
@@ -285,7 +288,7 @@ def dz_glupcy(S_):
     for j, f in enumerate((1046, 1318, 1568)):
         S_.dodaj(dzwon(f, 0.9, 5), LAPIA + 0.05 + 0.07 * j, 0.12)
     for j in range(16):
-        S_.dodaj(papier(0.10), LAWINA + 0.11 * j, 0.15, 700 + (j * 137) % 700)
+        S_.dodaj(papier(0.10), LAWINA + 0.11 * j, 0.06 if j % 4 else 0.15, 700 + (j * 137) % 700)
     for j in range(8):
         S_.dodaj(stuk(200 + 20 * (j % 3), 0.07), LAPIA + 0.3 + 0.185 * j, 0.16, DX)
     S_.dodaj(swist(0.2), OKO, 0.26, 850)
