@@ -160,3 +160,47 @@ w „pogrzeb” to rok emerytury i obywatelstwa, bo lektor mówi o nich przed po
 - Do decyzji reżysera: ujęcie 3 po poprawce i ujęcia 10–28.
 - Przed nagraniem: drugie źródło spoza Wikipedii dla haka i puenty; flaga i herb Poyais niepotwierdzone w drugim źródle.
 - Bez zmian: dźwięk roboczy, paczka dźwięków od reżysera, lektor, wgranie do Studio.
+
+## 1.01.2027 — 46 ujęć, spokojna kamera, muzyka na orkiestrę
+
+**Co:** dziesięć nowych ujęć, długie kwestie podzielone, poprawki z listy reżysera, kamera na powolnych zbliżeniach i muzyka do całego filmu. Film ma 3:54,5. Zdania lektora bez zmian.
+
+**Dlaczego:** reżyser: „Tak, dorysuj te 10 ujęć i skróć długie sceny… i musimy zrobić bardzo dobrą muzykę, taką filmową”; „może być muzyka w kodzie, a szczerze musi być”; „te 5% ruchów kamery zamień na zbliżenia powolne po prostu”.
+
+**Lista z oceny i co z nią zrobione:**
+
+| Uwaga | Zmiana |
+|---|---|
+| 0:05, za dużo smugi | spokojniejsze klucze kamery, smuga słabsza o połowę i tylko przy prawdziwym pędzie |
+| 0:40, deszcz kartek zasłania kadr | 26 → 9 kartek, lecą obok drzwi, twarze odsłonięte |
+| 2:30, walizki za długo | ujęcie krótsze o ok. 1,5 s, zaczyna się później |
+| 3:22, szybkie rozmyte zbliżenia na lupy | trzy powolne najazdy, a żart o „kimś innym” ma własne ujęcie (`rzad`) |
+| 3:42, „SALE −70 %” zbyt dosłowne | papierowa metka „1 ACRE $49” i przygaszony przycisk BUY |
+| 5 % ruchów kamery | odczytane jako 98 szybkich szarpnięć, bo zajmowały ok. 5 % czasu filmu; wszystkie przechodzą przez `ruch.POWOLI` |
+
+**Przy okazji:** w „rekawiczka” cała scena odbita, bo MacGregor stał po drugiej stronie kapelusza niż w następnym ujęciu; z efektów zdjęte niskie buczenia, które udawały muzykę; „czekaja” nie rysowało się
+(dźwięk deszczu miał ujemną długość po skróceniu ujęcia).
+
+**Muzyka:** 23 odcinki, 3308 nut, dwa tematy z tych samych nut. Opis, kolejność i licencja próbek: `MUZYKA.md`. Wykonawca nie słyszy, więc muzyka jest sprawdzona pomiarem, a nie uchem: **ocena brzmienia należy do reżysera**.
+
+**Pliki:** `output/kraj-1822/` (`u_nowe.py`, `u_nowe2.py`, `muzyka.py`, `orkiestra.py`, `kontrola_muzyki.py`, `pobierz_probki.sh`, `film.py`, `ruch.py`, `u_*.py`, `ujecie_01.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`,
+`ujecia/ksiega.py`: D13–D17, `MUZYKA.md`, `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md` (1.42, tabela), `docs/podrecznik/08_DZWIEK.md`.
+
+### Wynik kontroli
+| Kontrola | Wynik |
+|---|---|
+| Ruch i dźwięk klipów (`kontrola_ruchu.py`) | 0 błędów w 46 klipach; najdłuższy bezruch 0,71 s (w „wstyd”, celowo) |
+| Łokcie | 0 błędów w ujęciach ze zmienionymi pozami; w pozostałych zmieniła się tylko kamera albo cięcie |
+| Pary cięć z gotowego filmu | obejrzane wszystkie 45; poprawiona jedna (23 → 24, strona kapelusza) |
+| Najszybszy ruch kamery na klatkę | 39 % → 9,6 % kadru (spadanie w „budzisz”); wejście przez drzwi banku to zmiana miejsca |
+| Retencja | 0 błędów, 0 uwag; ujęcie średnio 5,1 s (było 8,4 s) |
+| Ciągłość | waga 3 / 2 / 1: 0 / 0 / 5 |
+| Strój próbek | 26 instrumentów zmierzonych; odchyłka zwykle do 20 centów, kotły skorygowane według pomiaru |
+| Zgrzyty półtonowe dłuższe niż 0,2 s | 6: cztery zamierzone (mgła, rój, „wstyd”), dwa przejściowe |
+| Muzyka a obraz | młotek, pieczątka NON, kapelusz, klaps i £200,000 w gotowym pliku 0–10 ms od zdarzenia |
+| Głośność | muzyka −19 LUFS, z efektami −16,2 LUFS, szczyt −1,5 dB |
+
+### Otwarte
+- Do decyzji reżysera: 46 ujęć i próbka muzyki (nowy rodzaj dźwięku czeka na zgodę).
+- Lektor: po nagraniu głosu muzyka schodzi o 8 dB pod kwestiami, a próg 16 dB trzeba zmierzyć.
+- Bez zmian: efekty robocze, drugie źródło spoza Wikipedii dla haka i puenty, flaga i herb w drugim źródle, wgranie do Studio.

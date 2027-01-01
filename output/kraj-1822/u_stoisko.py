@@ -93,8 +93,8 @@ STOS = [(470, 0), (556, 0), (512, 78), (400, 0), (438, 76), (476, 150), (596, 74
 
 
 def kam_drozej(t):
-    x, y, z = M.kam_tor(t, [(0, (250, 640, 1.95)), (0.56, (250, 640, 2.0)), (0.72, (400, 566, 0.98), wyh), (BIEG + 0.10, (400, 566, 0.98)), (KARTA1 - 0.06, (-130, 600, 1.56), wyh), (1.58, (-130, 600, 1.60)), (1.74, (600, 590, 1.16), wyh), (KARTA2 - 0.30, (610, 590, 1.16)),
-                      (KARTA2 - 0.08, (-130, 590, 1.50), wyh), (TLUM - 0.02, (-130, 590, 1.52)), (TLUM + 0.30, (860, 414, 0.64), wyh), (OKO - 0.10, (880, 412, 0.625)), (OKO + 0.12, (190, 560, 1.20), wyh), (4.88, (200, 562, 1.20)), (5.06, (532, 600, 1.20), wyh), (6, (532, 600, 1.20))])  # koniec: trzej panowie w tym samym miejscu kadru co przed bankiem
+    x, y, z = M.kam_tor(t, [(0, (250, 640, 1.95)), (0.40, (250, 640, 1.98)), (1.15, (196, 584, 1.0), ease), (TLUM - 0.02, (176, 588, 1.10)),  # jeden szeroki kadr: tablica z ceną i pierwsi w kolejce naraz
+                      (TLUM + 0.30, (860, 414, 0.64), wyh), (OKO - 0.10, (880, 412, 0.625)), (OKO + 0.12, (190, 560, 1.20), wyh), (4.88, (200, 562, 1.20)), (5.06, (532, 600, 1.20), wyh), (6, (532, 600, 1.20))])  # koniec: trzej panowie w tym samym miejscu kadru co przed bankiem
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((PLIK, 6), (KARTA1, 9), (KARTA2, 9), (OKO + 0.3, 5)))
     return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
 
@@ -399,7 +399,7 @@ def bohater_mi(can, t, v, kam):
 
 
 def dz_mieszkac(S_):
-    from dzwieki import cykady, dzwon, papier, pop, skrzyp, stuk, swist, szum as sz, ton
+    from dzwieki import cykady, dzwon, papier, pop, skrzyp, stuk, swist, szum as sz
     S_.dodaj(sz(S_.T, 150, 900), 0, 0.03)
     for j in range(5):
         S_.dodaj(papier(0.06), 0.02 + 0.11 * j, 0.22, 330)
@@ -421,7 +421,6 @@ def dz_mieszkac(S_):
     S_.dodaj(cykady(ZASL - ODPADA - 0.2), ODPADA + 0.2, 0.22, 250)
     S_.dodaj(swist(0.2), ZASL - 0.2, 0.28, 280)
     S_.dodaj(stuk(150, 0.16), ZASL, 0.6, 250)
-    S_.dodaj(ton(420, 300, 0.4, 5, 0.02), OKO2, 0.06)
 
 
 UJECIA = {"drozej": (drozej, dz_drozej), "mieszkac": (mieszkac, dz_mieszkac)}

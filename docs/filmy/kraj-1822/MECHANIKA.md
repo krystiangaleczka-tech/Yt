@@ -1,7 +1,7 @@
 # Mechanika filmu: kraj, który nie istnieje
 
 Wypełniony szablon z Podręcznika („Mechanika filmu”). Scenariusz jest zatwierdzony i **nie zmienia się tu ani jedno zdanie**: tabela pokazuje,
-jak ma zbudowane rozdziały i co przechodzi z ujęcia do ujęcia. Narysowane są wszystkie ujęcia, 1–28.
+jak ma zbudowane rozdziały i co przechodzi z ujęcia do ujęcia. Narysowane są wszystkie ujęcia. Punkty 1–5 opisują wersję z 28 ujęciami (numery ujęć z tamtej wersji), punkt 6 podział na 46 (1.01.2027).
 
 ## 1. Hak
 
@@ -88,3 +88,30 @@ Bez przenośnika: 1 z 27. Przejść jest 4, w tym trzy w haku, bo hak trzy razy 
   słowie lektora. Średnia długość ujęcia to nadal 8,4 s, ale kadr zmienia się częściej.
 - **Rozdział „Kupujący dopływają” jest wolny celowo** (16–20): kamera stoi albo odjeżdża, ludzie prawie się nie ruszają, bez gagów i bez szybkich przeskoków.
 - **Ta sama rzecz w tym samym miejscu kadru** na ostatniej i pierwszej klatce: 14 → 15, 21 → 22, 23 → 24, 25 → 26, 26 → 27, 27 → 28.
+
+## 6. Podział na 46 ujęć (1.01.2027)
+
+Reżyser: „Tak, dorysuj te 10 ujęć i skróć długie sceny”. Zdania lektora zostały, zmieniło się to, ile ujęć przypada na zdanie (`dane.CZESCI`).
+
+| Miara | 28 ujęć | 46 ujęć | Wzór |
+|---|---|---|---|
+| Średnia długość ujęcia | 8,4 s | 5,1 s | 5,9 s |
+| Długość filmu bez lektora | 3:55,8 | 3:54,5 | — |
+| Szybkie szarpnięcia kamery | 98, ok. 5 % czasu | zamienione na powolne zbliżenia | — |
+
+Nowe ujęcia i to, co przenosi widza przez cięcie:
+
+| Ujęcie | Co widać, czego jeszcze nie było | Wchodzi z | Wychodzi na |
+|---|---|---|---|
+| plan | plan miasta z góry, Chris biegnie po kartce | wbiega na rozkładówkę | staje na rysunku opery → opera wystrzeliwuje |
+| prasa | wnętrze maszyny, jedzie na walcu | łapie dźwignię prasy | banknot leci w kamerę → ambasada |
+| schody | ceny są schodami | wyższa cena na tablicy | drzwi banku |
+| stol | stół ze złotem dokładnie z góry | złoto na wadze | banknot zakrywa ostatnią monetę → rodzina z papierem |
+| rekawiczka | sylwetka pod światło | kapelusz zostawiony na polerze | kapelusz ląduje na głowie MacGregora |
+| namiot | cień opery na płótnie | świeca zapalona w namiocie | pierwsza kropla deszczu |
+| podpisy | sześć głów z góry nad arkuszem | stają przy stole | arkusz idzie w górę → portret |
+| powoz | podróż Londyn → Paryż, szyld się obraca | nowy rozdział (walc) | szyld PAYS À VENDRE → stoisko w Paryżu |
+| globus | jeden przedmiot na cały kadr | urzędnik sięga do globusa | nic tam nie ma → urzędnik patrzy na nas |
+| rzad | rząd panów bez końca, puste krzesło | trzy ptaszki | nikt nie sprawdził mapy → dziura |
+
+Muzyka zmienia temat na cięciach (23 odcinki, najdłuższy 25,5 s): spis w `MUZYKA.md`.

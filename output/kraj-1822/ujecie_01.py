@@ -42,11 +42,10 @@ CENA = (962, 704)
 
 
 def kamera(t):
-    # kamera jak we wzorze reżysera (31.12.2026: „za zbyt stateczny”): stoi, potem szybko skacze do tego, o czym mówi kwestia
+    # powolne najazdy na to, o czym mówi kwestia (reżyser 1.01.2027: zamiast szybkich skoków i rozmycia w 0:05)
     from ruch import SPOKOJ, kam_tor
     x, y, z = kam_tor(t, [(0, (300, 520, 1.42)), (SZARP[1] - 0.06, (306, 540, 1.46)), (SZARP[1] + 0.16, (410, 556, 0.98), wyh), (0.84, (404, 556, 0.98)), (1.04, (908, 688, 2.10), wyh), (2.34, (916, 692, 2.22)), (2.54, (430, 552, 0.99), wyh), (PLACI, (430, 552, 0.99)),
-                      (PLACI + 0.12, (430, 556, 1.07), wyh), (3.56, (430, 552, 1.04)), (3.78, (PX + 118, PY + 16, 2.05), wyh), (4.18, (PX + 112, PY + 18, 2.16)), (4.34, (176, 360, 1.96), wyh), (4.62, (176, 360, 2.02)), (4.80, (372, 466, 1.20), wyh), (CHLAST, (380, 480, 1.16), wej),
-                      (5.50, (404, 548, 0.99)), (6.16, (404, 548, 0.99)), (6.40, (262, 500, 1.36), wyh), (T, (258, 500, 1.42))])
+                      (PLACI + 0.12, (430, 556, 1.07), wyh), (3.56, (430, 552, 1.04)), (3.78, (PX + 118, PY + 16, 2.05), wyh), (4.30, (PX + 90, PY + 22, 2.10)), (5.30, (404, 548, 0.99), ease), (6.16, (404, 548, 0.99)), (6.40, (262, 500, 1.36), wyh), (T, (258, 500, 1.42))])
     ws = 4 * math.exp(-8 * (t - 0.40)) * (t > 0.40) + 9 * math.exp(-8 * (t - CHLAST)) * (t > CHLAST)
     return Kamera(x, y, z, SPOKOJ * ws * math.sin(t * 71), SPOKOJ * ws * math.cos(t * 57))
 

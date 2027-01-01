@@ -45,20 +45,20 @@ def obrazek(dziura):
 
 @RY
 def cenowka():
-    """Gwiazda SALE. Kotwica: środek."""
-    w = 150
-    q = [(75 + (68 if j % 2 else 54) * math.cos(j * math.pi / 11), 75 + (68 if j % 2 else 54) * math.sin(j * math.pi / 11)) for j in range(22)]
-    im = kawalek(w, w, q, (214, 54, 48), 31, "gladki", edge=3)
-    napis(im, "SALE", 75, 62, 40, KREM)
-    napis(im, "-70%", 75, 98, 32, (255, 224, 120))
-    return zrob(im, (75, 75), 1.0, kontur=2.2)[0]
+    """Papierowa metka, taka sama jak przy mapie w pierwszym ujęciu: 1 ACRE i cena. Kotwica: środek."""
+    w, h = 150, 128
+    im = kawalek(w, h, [(34, 8), (116, 8), (142, 36), (142, 120), (8, 120), (8, 36)], KREM, 31, "gladki", edge=3)
+    im = klej(im, kawalek(w, h, [(75 + 6 * math.cos(a * math.pi / 5), 22 + 6 * math.sin(a * math.pi / 5)) for a in range(10)], (70, 50, 46), 32, "gladki", edge=0), 0.0)
+    napis(im, "1 ACRE", 75, 56, 30, (48, 28, 22))
+    napis(im, "$49", 75, 94, 42, CZERW)
+    return zrob(im, (75, 64), 1.0, kontur=2.2)[0]
 
 
 @RY
 def kup(w_=0):
-    """Przycisk BUY NOW. Kotwica: środek."""
-    im = kawalek(190, 70, krzywa([(20, 8), (170, 8), (184, 35), (170, 62), (20, 62), (6, 35)], 6), (58, 142, 84), 41, "gladki", edge=3)
-    napis(im, "BUY NOW", 95, 36, 36, KREM)
+    """Przycisk BUY. Kotwica: środek."""
+    im = kawalek(190, 70, krzywa([(40, 8), (150, 8), (164, 35), (150, 62), (40, 62), (26, 35)], 6), (92, 128, 108), 41, "gladki", edge=3)
+    napis(im, "BUY", 95, 36, 34, KREM)
     return zrob(im, (95, 35), 1.0, kontur=2.2)[0]
 
 
@@ -129,7 +129,7 @@ def pokoj_k(can, t, kam, q=1.0, ks=1.0):
 
 def kanapa(t):
     """Bruk placu zawija się do środka i zamyka jak kartka · otwiera się salon, wstaje kanapa, Chris spada na nią z góry i podskakuje · rozgląda się, klepie siedzenie · telefon spada mu prosto w dłoń ·
-    ekran się zapala: palmy, pałac, SALE −70 %, BUY NOW · uśmiecha się do reklamy."""
+    ekran się zapala: palmy, pałac, papierowa metka 1 ACRE $49, przycisk BUY · uśmiecha się do reklamy."""
     kam = kam_kanapa(t)
     v = int(t * 8 + 1e-6) % 3
     can = plotno((236, 214, 170), 31)
@@ -207,7 +207,7 @@ def chris_k(can, t, v, kam, klam=None):
         elif t > TEL - 0.42:  # spada z góry, prosto w dłoń
             q = wej(pr(t, TEL - 0.42, 0.42))
             telefon(cn, t, kam, TX, lerp(-260, TY, q), -200 * (1 - q) - 3, OD)
-        if c is not None:  # palec wyciąga się do BUY NOW, potem cofa się pod pięść
+        if c is not None:  # palec wyciąga się do BUY, potem cofa się pod pięść
             wy = ease(pr(c, KCI + 0.2, 0.25)) * (1 - ease(pr(c, SPOJ + 0.1, 0.4)))
             g = info["rece"]["P"]["dlon"]
             if wy > 0.03:
@@ -249,7 +249,7 @@ def kam_klamra(t):
 
 
 def klamra(t):
-    """Najazd na ekran: palmy, pałac, wszystko rysowane · palec zbliża się do BUY NOW · na „no photographs” pałac odpada jak na stoisku, za nim dżungla i ślepia · odjazd: Chris podnosi wzrok na nas · z telefonu wylatuje komar · cisza."""
+    """Najazd na ekran: palmy, pałac, wszystko rysowane · palec zbliża się do BUY · na „no photographs” pałac odpada jak na stoisku, za nim dżungla i ślepia · odjazd: Chris podnosi wzrok na nas · z telefonu wylatuje komar · cisza."""
     kam = kam_klamra(t)
     T_ = t + 9.1
     v = int(T_ * 8 + 1e-6) % 3

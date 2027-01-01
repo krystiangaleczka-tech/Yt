@@ -120,7 +120,7 @@ def _start_br():
 
 def kam_brzeg(t):
     p0 = _start_br()
-    x, y, z = M.kam_tor(t, [(0, p0), (1.3, p0), (DRZEWA - 0.1, (X0 + 110, 640, 1.42), ease), (DRZEWA + 1.5, (DZX, 506, 0.72), ease), (GRUZ + 0.4, (DZX, 506, 0.72)), (GRUZ + 1.9, (DZX + 60, 690, 1.02), ease), (9, (DZX + 60, 690, 1.05))])
+    x, y, z = M.kam_tor(t, [(0, p0), (0.15, p0), (DRZEWA - 0.1, (X0 + 110, 640, 1.42), ease), (DRZEWA + 1.5, (DZX, 506, 0.72), ease), (GRUZ + 0.4, (DZX, 506, 0.72)), (GRUZ + 1.9, (DZX + 60, 690, 1.02), ease), (9, (DZX + 60, 690, 1.05))])
     return Kamera(x, y, z)
 
 
@@ -189,12 +189,11 @@ x_od = lambda i: X0 + RODZ[i][1]
 
 
 def dz_brzeg(S_):
-    from dzwieki import cykady, fale, papier, stuk, ton
+    from dzwieki import cykady, fale, papier, stuk
     S_.dodaj(fale(S_.T), 0, 0.26)
     S_.dodaj(cykady(S_.T - DRZEWA), DRZEWA, 0.12)
     S_.dodaj(papier(0.16), OPERA_ + 0.1, 0.16, 560)
     S_.dodaj(papier(0.3), DRZEWA + 0.4, 0.12)
-    S_.dodaj(ton(147, 138, 3.0, 0.8, 0.4), MIASTO, 0.09)
     S_.dodaj(stuk(110, 0.2), STAW + 0.5, 0.34, 330)
 
 
@@ -388,7 +387,7 @@ def ludzie_ob(can, t, v, kam, pora):
 
 
 def dz_czekaja(S_):
-    from dzwieki import deszcz, fale, papier, stuk, swist, szum as sz, ton
+    from dzwieki import deszcz, fale, papier, stuk, swist, szum as sz
     S_.dodaj(fale(S_.T), 0, 0.22)
     for a in (0.72, 1.42):
         S_.dodaj(papier(0.24), a, 0.22, 330)
@@ -398,8 +397,8 @@ def dz_czekaja(S_):
             S_.dodaj(stuk(260 + 20 * j, 0.06), a + 0.3 + 0.16 * j, 0.16, NX[i])
     for i, a in enumerate(SWIECE):
         S_.dodaj(sz(0.2, 1800, 6000), a, 0.10, NX[i])
-    S_.dodaj(deszcz(S_.T - DESZCZ), DESZCZ, 0.34)
-    S_.dodaj(ton(110, 104, 4.2, 0.4, 0.6), DESZCZ + 0.2, 0.08)
+    if S_.T > DESZCZ:  # w pierwszej części kwestii („czekaja”) deszcz jeszcze nie pada
+        S_.dodaj(deszcz(S_.T - DESZCZ), DESZCZ, 0.34)
     for i, a in enumerate(GASNA):
         S_.dodaj(sz(0.4, 600, 3000, lambda u: (1 - u) ** 2), a, 0.20, NX[[2, 0, 3][i]])
 
@@ -534,7 +533,7 @@ def prawda(t):
 
 
 def dz_prawda(S_):
-    from dzwieki import fale, papier, stuk, swist, ton
+    from dzwieki import fale, papier, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.26)
     for a in (0.50, 0.86):
         S_.dodaj(swist(0.26, 1500, 2700), a, 0.07, 1200)
@@ -543,7 +542,6 @@ def dz_prawda(S_):
     S_.dodaj(papier(0.34), OTW, 0.26, BX)
     S_.dodaj(papier(0.16), POKAZ + 0.8, 0.18, BX)
     S_.dodaj(papier(0.7), ZLOZ + 0.1, 0.34, BX)
-    S_.dodaj(ton(131, 124, 2.6, 0.6, 0.5), ZLOZ + 0.8, 0.09)
 
 
 # ---------- ofiary ----------

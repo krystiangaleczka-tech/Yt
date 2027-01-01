@@ -24,8 +24,57 @@ DL = dict(budzisz=8.7, stawka=11.0, pytanie=7.5, glupcy=8.3, krol=9.1, dzungla=4
 DL = {**dane.CZAS, **DL}  # ujęcia 10–28 rozpisane od razu na długość z rozpiski
 TEMPO = lambda k: DL[k] / dane.CZAS[k]
 UJ, BUD = {}, HERE / "build" / "ujecia"
+EFEKTY = -25.0  # głośność efektów (LUFS) pod muzyką −19
 for m in sorted(HERE.glob("u_*.py")):
     UJ.update(importlib.import_module(m.stem).UJECIA)
+
+import dzwiek_01  # noqa: E402
+import ujecie_01  # noqa: E402
+
+
+def _dz_idea(S):
+    """Efekty pierwszego ujęcia mają własny moduł; tu tylko na ścieżkę klipu."""
+    import wave
+    dzwiek_01.zapisz(BUD / "zap_idea_efekty.wav")
+    with wave.open(str(BUD / "zap_idea_efekty.wav")) as w:
+        a = C.np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2) / 32768
+    (BUD / "zap_idea_efekty.wav").unlink()
+    n = min(len(a), S.n)
+    S.mix[:n] += a[:n]
+
+
+UJ["zap_idea"] = (ujecie_01.klatka, _dz_idea)
+
+# ujęcia, które są fragmentem dłuższej sceny (podział kwestii: dane.CZESCI): ujęcie: (scena, od, do) w czasie rozpisanym sceny
+WYCINEK = dict(przewodnik=("przewodnik", 0, 2.31), opera=("przewodnik", 4.80, 9.70), szewc=("szewc", 0, 2.69), ambasada=("szewc", 4.20, 10.60), drozej=("drozej", 0, 2.58), zamiana=("zamiana", 0, 6.33), zloto=("zamiana", 7.98, 9.10),
+               macgregor=("macgregor", 0, 1.95), kapelusz=("macgregor", 3.06, 9.70), czekaja=("czekaja", 0, 4.35), swiece=("czekaja", 5.70, 10.20), bronia=("bronia", 0, 2.40), portret=("bronia", 4.10, 9.10), paryz=("paryz", 1.62, 8.70),
+               urzednik=("urzednik", 0, 1.70), pieczatka=("urzednik", 3.50, 8.70), odpowiedz=("odpowiedz", 0, 7.20), dziura=("odpowiedz", 9.60, 12.40), ofiary=("ofiary", 1.20, 9.40))
+
+
+class SladOd:
+    """Ścieżka sceny widziana od chwili `od`: dźwięki sprzed cięcia grają dalej od środka, a te po końcu wypadają."""
+
+    def __init__(self, S, od):
+        self.S, self.od, self.T = S, od, S.T + od
+
+    def dodaj(self, s, t, g=1.0, x=400):
+        u = max(0, t) - self.od
+        if u >= 0:
+            self.S.dodaj(s, u, g, x)
+        elif (n := int(-u / self.S.tempo * 48000)) < len(s) - 2400:
+            s = s[n:].copy()
+            s[:960] *= C.np.linspace(0, 1, 960)
+            self.S.dodaj(s, 0, g, x)
+
+
+def _wytnij(scena, od):
+    kl, dz = scena
+    return lambda t: kl(t + od), lambda S: dz(SladOd(S, od))
+
+
+_sceny = dict(UJ)
+for k, (z_, od, do) in WYCINEK.items():
+    UJ[k], DL[k] = _wytnij(_sceny[z_], od), do - od
 
 
 def _licz(z):
@@ -119,6 +168,22 @@ if __name__ == "__main__":
     else:
         kl = [u[2] for u in dane.ujecia() if u[2] in arg or not arg and (BUD / f"{u[2]}.mov").exists()]
         (BUD / "film.txt").write_text("".join(f"file '{k}.mov'\n" for k in kl))
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(BUD / "film.txt"), "-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        caly, muz = len(kl) == len(dane.CZAS), HERE / "build/muzyka.wav"
+        if caly and muz.exists():  # cały film: efekty z klipów + muzyka (muzyka.py), razem −16 LUFS
+            import muzyka as M
+            from orkiestra import wczytaj
+            e = C.np.concatenate([wczytaj(BUD / f"{k}.wav")[0] for k in kl])
+            m = wczytaj(muz)[0]
+            n = min(len(e), len(m))
+            e, m = e[:n], m[:n]
+            e = M.ogranicz(e * 10 ** ((EFEKTY - M.lufs(M.waga_k(e))) / 20), 0.5)[0]  # najgłośniejsze stuki nie przykrywają muzyki
+            x = e + m
+            x, _ = M.ogranicz(x * 10 ** ((-16 - M.lufs(M.waga_k(x))) / 20), 0.84)
+            M.tabela(x, "muzyka z efektami")
+            M.zapisz(x, HERE / "build/miks.wav")
+            dz = ["-i", str(HERE / "build/miks.wav"), "-map", "0:v", "-map", "1:a"]
+        else:
+            dz = ["-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "48000"]
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(BUD / "film.txt"), *dz, "-c:v", "copy", "-c:a", "aac", "-b:a", "224k",
                         "-movflags", "+faststart", str(HERE / "build/film_dotad.mp4")], check=True)
         print(kl)

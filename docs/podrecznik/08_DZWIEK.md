@@ -19,6 +19,10 @@ tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekt
   Żadnego dźwięku liczonego w numpy.
 - **Kontrola** jak niżej (głośność na ujęcie, brak pliku to cisza z ostrzeżeniem), plus: każdy użyty plik jest w spisie
   z licencją.
+- **Muzyka skomponowana w kodzie jest dozwolona, jeśli grają ją nagrane instrumenty** (reżyser 1.01.2027, „Kraj, który nie istnieje”: „może być muzyka
+  w kodzie, a szczerze musi być”, „bardzo dobra, taka filmowa”). Kod pisze nuty, tempo i dynamikę, a brzmienie bierze z próbek prawdziwej orkiestry (VSCO 2 Community
+  Edition, CC0, paczka poza repo). Dźwięku liczonego w numpy (fale, szumy) nadal nie ma. Wzór: `output/kraj-1822/orkiestra.py` (instrumenty, sala) i `muzyka.py`
+  (tematy, odcinki, kotwice uderzenie → sekunda zdarzenia w scenie, więc zmiana długości ujęć sama przestawia muzykę), kontrola: `kontrola_muzyki.py` (zgrzyty, skok na cięciu).
 - **„Warren Buffett”** nie ma jeszcze dźwięku — przy tym etapie zapytać reżysera, czy już z paczki plików.
 
 ## Muzyka

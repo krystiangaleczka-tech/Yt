@@ -236,17 +236,29 @@ def kadr_za(kam, a, b, skala=1.0):
     return b[0] - (a[0] - kam.x) * kz / z, b[1] - (a[1] - kam.y) * kz / z, z
 
 
-def kam_tor(t, klucze):
-    """Droga kamery: małe przesunięcia między skokami (poniżej 8 % kadru i 12 % zbliżenia) zostają w miejscu, więc kamera stoi, a potem skacze.
-    Ruch z podaną krzywą i ostatni odcinek (najazd w puencie, Wytyczne 1.39) nietknięte; całość uspokojona o SPOKOJ."""
+POWOLI = 0.42  # reżyser 1.01.2027: „te 5 % ruchów kamery zamień na zbliżenia powolne”; ile sekund w każdą stronę rozkłada się przeskok (0 = dawne szarpnięcia)
+_WAGI = [(u, math.exp(-0.5 * u * u)) for u in (-2.2, -1.76, -1.32, -0.88, -0.44, 0.0, 0.44, 0.88, 1.32, 1.76, 2.2)]
+
+
+def kam_tor(t, klucze, powoli=None):
+    """Droga kamery: klucze mówią, na co patrzy w której chwili, a przeskok między nimi rozkłada się na powolny najazd albo odjazd (średnia z sąsiednich chwil).
+    Na samym początku ujęcia wygładzenie rośnie od zera, żeby kadr po cięciu został dokładnie ten sam; całość uspokojona o SPOKOJ."""
     szer = min((k[1] for k in klucze), key=lambda p: p[2])
-    klucze = [(k[0], uspokoj(k[1], szer), *k[2:]) for k in klucze]
-    w = [klucze[0]]
-    for i, k in enumerate(klucze[1:], 1):
-        a, b = w[-1][1], k[1]
-        maly = math.hypot(b[0] - a[0], b[1] - a[1]) * a[2] < 0.08 * 1640 and 0.88 < b[2] / a[2] < 1.13
-        w.append((k[0], a) if len(k) < 3 and maly and i < len(klucze) - 1 else k)
-    return tor(t, w)
+    w = [(k[0], uspokoj(k[1], szer), *k[2:]) for k in klucze]
+    sg = min(POWOLI if powoli is None else powoli, 0.06 + max(0.0, t - w[0][0]) / 1.1)
+    if sg < 0.07:
+        return tor(t, w)
+    a = [(g, tor(max(w[0][0], t + u * sg), w)) for u, g in _WAGI]
+    n = sum(g for g, _ in a)
+    return sum(g * p[0] for g, p in a) / n, sum(g * p[1] for g, p in a) / n, math.exp(sum(g * math.log(p[2]) for g, p in a) / n)
+
+
+def powoli(droga, t, s=POWOLI):
+    """To samo wygładzenie dla kamery, która raz stoi według kluczy, a raz jedzie za postacią; droga(t) → (x, y, z)."""
+    sg = min(s, 0.06 + max(0.0, t) / 1.1)
+    a = [(g, droga(max(0.0, t + u * sg))) for u, g in _WAGI]
+    n = sum(g for g, _ in a)
+    return sum(g * p[0] for g, p in a) / n, sum(g * p[1] for g, p in a) / n, math.exp(sum(g * math.log(p[2]) for g, p in a) / n)
 
 
 # ---------- akcenty ----------
@@ -298,15 +310,18 @@ def kurzy(can, t, t0, x, y, kam, s=1.0, n=4, ton=None):
             klad(can, RZ.odcien(k, ton) if ton else k, x + z * (30 + 60 * (j // 2) + 110 * wyh(u)) * s, y - 26 * s * u, kam, 1.02, 0, z * q, q)
 
 
-def smuga(im, k0, k1, prog=16):
+SMUGA = 0.26  # ile drogi między klatkami rozmywa smuga; reżyser 1.01.2027: „nadmiar motion blur” (było 0.55)
+
+
+def smuga(im, k0, k1, prog=24):
     """Rozmycie w kierunku ruchu kamery między sąsiednimi klatkami (k0 → k1); przy wolnej kamerze nic nie robi."""
     if C.SUCHO is not None:
         return im
     a, b = k0.pkt(*C.BAZA), k1.pkt(*C.BAZA)
-    dx, dy, z = (b[0] - a[0]) * 0.55, (b[1] - a[1]) * 0.55, (k1.zp(1) / k0.zp(1) - 1) * 0.55
-    if math.hypot(dx, dy) < prog * Q / 1.5 and abs(z) < 0.035:
+    dx, dy, z = (b[0] - a[0]) * SMUGA, (b[1] - a[1]) * SMUGA, (k1.zp(1) / k0.zp(1) - 1) * SMUGA
+    if math.hypot(dx, dy) < prog * Q / 1.5 and abs(z) < 0.03:
         return im
-    n = int(clamp(max(math.hypot(dx, dy) / (5 * Q), abs(z) * 130), 4, 21))
+    n = int(clamp(max(math.hypot(dx, dy) / (5 * Q), abs(z) * 260), 9, 25))
     s = np.zeros((im.size[1], im.size[0], 3), np.float32)
     w, h = im.size
     for j in range(n):

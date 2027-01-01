@@ -161,15 +161,18 @@ def gdzie_statek(t):
     return x - 22 * n + 30 * ease(pr(t, LAPIE, 0.3)) + 9 * math.sin((t - LAPIE) * 13) * ciag, y + 12 * n - 6 * ease(pr(t, LAPIE, 0.3)), n
 
 
-def kam_pytanie(t):
+def _droga_pyt(t):
     if RUSZA + 0.06 < t < BRZEG + 0.10:  # jedzie razem ze statkiem
         x, y, _ = gdzie_statek(t)
         k = ease(pr(t, RUSZA + 0.06, 0.2))
-        q = Kamera(*M.uspokoj((lerp(980, x - 30, k), lerp(300, y - 44, k), 2.0), (60, 600, 1.02)))
-    else:
-        x0, y0, _ = gdzie_statek(BRZEG + 0.10)
-        q = Kamera(*M.kam_tor(t, [(0, (60, 600, 1.02)), (WBIJA, (180, 606, 1.10)), (WBIJA + 0.12, (300, 600, 1.34), wyh), (0.86, (300, 600, 1.36)), (1.06, (340, 598, 1.04), wyh), (PEKA, (340, 598, 1.06)), (PEKA + 0.16, (330, 590, 1.40), wyh), (WPADA, (336, 588, 1.46)), (ZAJRZ, (340, 590, 1.46)),
-                            (ZAJRZ + 0.20, (PX + 4, PY + 2, 2.7), wyh), (RUSZA - 0.24, (PX + 8, PY + 2, 2.85)), (RUSZA + 0.06, (980, 300, 2.0)), (BRZEG + 0.10, (x0 - 30, y0 - 44, 2.0)), (LAPIE - 0.10, (x0 - 30, y0 - 40, 2.06)), (LAPIE + 0.10, (520, 640, 1.34), wyh), (SPADA, (524, 638, 1.44)), (8, (524, 638, 1.44))]))
+        return M.uspokoj((lerp(980, x - 30, k), lerp(300, y - 44, k), 2.0), (60, 600, 1.02))
+    x0, y0, _ = gdzie_statek(BRZEG + 0.10)
+    return M.kam_tor(t, [(0, (60, 600, 1.02)), (WBIJA, (180, 606, 1.10)), (WBIJA + 0.12, (300, 600, 1.34), wyh), (0.86, (300, 600, 1.36)), (1.06, (340, 598, 1.04), wyh), (PEKA, (340, 598, 1.06)), (PEKA + 0.16, (330, 590, 1.40), wyh), (WPADA, (336, 588, 1.46)), (ZAJRZ, (340, 590, 1.46)),
+                            (ZAJRZ + 0.20, (PX + 4, PY + 2, 2.7), wyh), (RUSZA - 0.24, (PX + 8, PY + 2, 2.85)), (RUSZA + 0.06, (980, 300, 2.0)), (BRZEG + 0.10, (x0 - 30, y0 - 44, 2.0)), (LAPIE - 0.10, (x0 - 30, y0 - 40, 2.06)), (LAPIE + 0.10, (520, 640, 1.34), wyh), (SPADA, (524, 638, 1.44)), (8, (524, 638, 1.44))], 0)
+
+
+def kam_pytanie(t):
+    q = Kamera(*M.powoli(_droga_pyt, t))
     d = 11 * math.exp(-9 * (t - WBIJA)) * (t > WBIJA) + 10 * math.exp(-9 * (t - WPADA)) * (t > WPADA) + 5 * math.exp(-9 * (t - BRZEG)) * (t > BRZEG)
     q.dx, q.dy = M.SPOKOJ * d * math.sin(t * 73), M.SPOKOJ * d * math.cos(t * 61)
     return q
@@ -632,7 +635,7 @@ def bohater_po(can, t, v, kam):
 
 
 def dz_polowa(S_):
-    from dzwieki import dzwon, papier, pop, skrzyp, stuk, swist, ton
+    from dzwieki import dzwon, papier, pop, skrzyp, stuk, swist
     S_.dodaj(papier(0.3), ZERWIE - 0.02, 0.6, OBLX)
     S_.dodaj(swist(0.22), ZERWIE - 0.14, 0.34, 600)
     for i, a in enumerate(POP):
@@ -652,7 +655,6 @@ def dz_polowa(S_):
         S_.dodaj(papier(0.16), a - 0.08, 0.4, FL[0])
         S_.dodaj(stuk(320, 0.06), a, 0.4, FL[0])
     S_.dodaj(skrzyp(330, 0.3), OPADA, 0.24, FL[0])
-    S_.dodaj(ton(520, 300, 0.4, 4, 0.02), OPADA + 0.04, 0.08, FL[0])
     S_.dodaj(pop(260), 6.2, 0.16, FL[0])
     S_.dodaj(swist(0.22), KONIEC_ - 0.24, 0.24)
 

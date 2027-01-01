@@ -216,7 +216,7 @@ def _start_za():
 
 def kam_zamiana(t):
     p0 = _start_za()
-    x, y, z = M.kam_tor(t, [(0, p0), (MARSZ, p0), (MARSZ + 0.20, (-420, 580, 1.0), wyh), (STATEK_ - 0.04, (-80, 580, 1.0), lambda u: u), (STATEK_ + 0.18, (1420, 430, 0.86), wyh), (WAGA_ - 0.20, (1430, 430, 0.88)), (WAGA_, (640, 590, 1.20), wyh), (P1 - 0.20, (640, 590, 1.22)),
+    x, y, z = M.kam_tor(t, [(0, p0), (0.10, p0), (STATEK_ + 0.30, (980, 480, 0.84), ease), (WAGA_ - 0.30, (980, 480, 0.85)), (WAGA_ + 0.30, (640, 590, 1.20), ease), (P1 - 0.20, (640, 590, 1.22)),
                          (P1 - 0.02, (790, 556, 1.52), wyh), (DMUCH + 0.40, (790, 554, 1.58)), (BIORA - 0.02, (790, 554, 1.58)), (BIORA + 0.18, (780, 580, 1.05), wyh), (OKO - 0.06, (780, 580, 1.05)), (OKO + 0.12, (950, 556, 1.54), wyh), (9.4, (954, 552, 1.64))])
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((OJ + 0.34, 7), (MA + 0.2, 4), (P1, 3), (P2, 3), (P3, 3), (P4, 3)))
     return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
@@ -420,15 +420,19 @@ PASAZ = [("ojciec", 1056, 0.62, 5.62), ("matka", 1190, 0.60, 6.02), ("dziecko", 
 odplyw_m = lambda t: 250 + (0 if t < ODBIJA else 420 * ((t - ODBIJA) ** 1.6))
 
 
-def kam_macgregor(t):
+def _droga_mg(t):
     if t > NAPOK - 0.02:  # jedzie razem ze statkiem, przy rodzinie na pokładzie
         xs = SX0 + odplyw_m(t)
         k = ease(pr(t, NAPOK - 0.02, 0.3))
-        a = kam_macgregor(NAPOK - 0.03)
-        return Kamera(lerp(a.x, xs + 700, k), lerp(a.y, 560, k), lerp(a.z, 1.72, k))
-    x, y, z = M.kam_tor(t, [(0, (960, 560, 1.50)), (ZDEJM - 0.10, (960, 560, 1.50)), (ZDEJM + 0.10, (740, 560, 1.52), wyh), (WCH, (730, 566, 1.54)), (WCH + 0.24, (560, 560, 1.12), wyh), (BIERZE - 0.18, (560, 560, 1.14)), (BIERZE, (600, 600, 1.72), wyh), (NASADZA + 0.02, (590, 590, 1.74)),
+        a = _droga_mg(NAPOK - 0.03)
+        return lerp(a[0], xs + 700, k), lerp(a[1], 560, k), lerp(a[2], 1.72, k)
+    return M.kam_tor(t, [(0, (960, 560, 1.50)), (ZDEJM - 0.10, (960, 560, 1.50)), (ZDEJM + 0.10, (740, 560, 1.52), wyh), (WCH, (730, 566, 1.54)), (WCH + 0.24, (560, 560, 1.12), wyh), (BIERZE - 0.18, (560, 560, 1.14)), (BIERZE, (600, 600, 1.72), wyh), (NASADZA + 0.02, (590, 590, 1.74)),
                          (NASADZA + 0.18, (540, 500, 1.30), wyh), (IMIE - 0.10, (540, 500, 1.32)), (IMIE + 0.06, (560, 452, 1.10), wyh), (RUSZYL, (560, 452, 1.10)), (RUSZYL + 0.50, (1010, 580, 1.24)), (UKLON - 0.10, (1020, 580, 1.26)), (UKLON + 0.10, (960, 590, 1.62), wyh), (ODBIJA - 0.10, (960, 590, 1.64)),
-                         (ODBIJA + 0.12, (1260, 520, 0.84), wyh), (NAPOK, (1300, 520, 0.84))])
+                         (ODBIJA + 0.12, (1260, 520, 0.84), wyh), (NAPOK, (1300, 520, 0.84))], 0)
+
+
+def kam_macgregor(t):
+    x, y, z = M.powoli(_droga_mg, t)
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((NASADZA, 8), (IMIE, 7)))
     return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
 
@@ -589,7 +593,7 @@ def mcgregor_gra(can, t, v, kam):
 
 
 def dz_macgregor(S_):
-    from dzwieki import dzwon, fale, papier, pop, skrzyp, stuk, swist, ton
+    from dzwieki import dzwon, fale, papier, pop, skrzyp, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.12)
     S_.dodaj(swist(0.16), ZDEJM - 0.1, 0.2, HM)
     S_.dodaj(papier(0.12), ZDEJM + 0.04, 0.24, HM)
@@ -612,7 +616,6 @@ def dz_macgregor(S_):
     S_.dodaj(swist(0.2, 300, 1800), UKLON, 0.28, 960)
     S_.dodaj(dzwon(880, 1.4, 3), ODBIJA, 0.3, 1100)
     S_.dodaj(skrzyp(120, 0.8), ODBIJA + 0.1, 0.18, 1100)
-    S_.dodaj(ton(196, 185, 1.4, 1.2, 0.2), NAPOK, 0.07)
 
 
 UJECIA = {"zamiana": (zamiana, dz_zamiana), "macgregor": (macgregor, dz_macgregor)}

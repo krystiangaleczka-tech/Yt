@@ -203,13 +203,10 @@ def glupcy(t):
         blazny(can, t, v, kam)
     bohater_idzie(can, t, v, kam, x_b, konc)
     if t > LAWINA - 0.3:  # lawina kartek z góry, zostają na schodach
-        for j in range(26):
-            u = t - LAWINA + 0.3 - 0.07 * j * (0.6 + 0.5 * ((j * 7) % 5) / 5)
+        for j, x0 in enumerate((560, 1500, 420, 1600, 640, 1450, 340, 1680, 500)):  # dziewięć kartek po bokach drzwi, twarze odsłonięte (reżyser 1.01.2027: „deszcz dokumentów przeładowuje kadr”)
+            u = t - LAWINA + 0.3 - 0.15 * j
             if u < 0:
                 continue
-            x0 = 640 + (j * 137) % 760
-            if 690 < x0 < 960:  # nie przed twarzą bohatera
-                x0 -= 280
             pod = 944 + (j * 29) % 44
             y = min(pod, 60 + 560 * u + 90 * u * u)
             lezy = y >= pod

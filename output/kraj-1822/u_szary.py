@@ -298,11 +298,10 @@ def wstyd(t):
 
 
 def dz_wstyd(S_):
-    from dzwieki import papier, ton
+    from dzwieki import papier
     S_.dodaj(papier(0.24), 0.36, 0.18, 330)
     S_.dodaj(papier(0.3), ZLOZY, 0.24, 330)
     S_.dodaj(papier(0.2), SERCE + 0.2, 0.12, 330)
-    S_.dodaj(ton(147, 139, 2.6, 0.8, 0.6), 1.9, 0.06)
 
 
 UJECIA = {"bronia": (bronia, dz_bronia), "wstyd": (wstyd, dz_wstyd)}

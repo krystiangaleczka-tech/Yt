@@ -11,8 +11,11 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - 31.12.2026, ruch: „za zbyt stateczny, skopiuj styl animacji całego filmu” (nagranie wzoru). Ujęcia 2–9 rozpisane od nowa, w zatwierdzonym ujęciu 1 zmieniona sama kamera (Wytyczne 1.42).
 - 31.12.2026, kamera i mechanika: „Uspokój o 10% i sprawdź, jak w tym filmie, co wysłałem, są łączone i tworzone ujęcie po ujęciu… by przenieść mechanikę… do każdego filmu”. Kamera spokojniejsza o 10 % (`ruch.SPOKOJ`), rozdział Podręcznika „Mechanika filmu”, dla tego filmu `MECHANIKA.md`.
 - 31.12.2026, ujęcia 1–9: „Zatwierdzam ujęcia 1–9, ale popraw: w 22 s zniknął Chris (główny bohater), zrób, żeby uciekł (wybiegł za kadr), rób kolejne ujęcia”. Bohater ma imię **Chris**; w ujęciu 3 wybiega w lewo za kadr (Wytyczne 1.2).
-- Czeka: ujęcia 10–28 i poprawione ujęcie 3.
-- Czeka: paczka dźwięków. We wszystkich ujęciach grają dźwięki robocze liczone w kodzie, a Podręcznik („Dźwięk”) wymaga gotowych plików.
+- 1.01.2027, cały film: „Tak, dorysuj te 10 ujęć i skróć długie sceny” z wklejoną oceną scena po scenie (za dużo smugi, za dużo kartek, za długie walizki, zbyt dosłowna reklama). Film ma teraz 46 ujęć, 3:54.
+- 1.01.2027, kamera: „te 5% ruchów kamery zamień na zbliżenia powolne po prostu” (Wytyczne 1.42).
+- 1.01.2027, muzyka: „musimy zrobić bardzo dobrą muzykę, taką filmową”, „może być muzyka w kodzie, a szczerze musi być”. Partytura w `output/kraj-1822/muzyka.py`, spis próbek z licencją: `MUZYKA.md`.
+- Czeka: 46 ujęć i próbka muzyki.
+- Czeka: paczka efektów. W ujęciach grają efekty robocze liczone w kodzie, a Podręcznik („Dźwięk”) wymaga gotowych plików.
 
 ## Etapy
 
@@ -20,8 +23,8 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - [x] 2. Scenariusz: zatwierdzony; kontrola retencji 0 błędów, 1 uwaga (przerwy głosu średnio 0,78 s przy celu 0,75 s)
 - [x] 3–4. Plan miejsc (niżej)
 - [x] 5a. Rozpiska (`ujecia/dane.py`) i księga świata (`ujecia/ksiega.py`), kontrola ciągłości: 0 błędów wagi 3 i 2
-- [ ] 5b. Rysunek miejscami: hak i rozdział 1 (ujęcia 1–9) zatwierdzone; rozdziały 2–4 i klamra (ujęcia 10–28) narysowane, czekają na reżysera
-- [ ] 6. Lektor i dźwięk · 7. Kontrole i Studio · 8. Poprawki, render (reżyser), publikacja
+- [ ] 5b. Rysunek miejscami: całość w 46 ujęciach narysowana (z ujęć 1–9, zatwierdzonych 31.12, zmienione kamera i podział), czeka na reżysera
+- [ ] 6. Muzyka skomponowana (próbka czeka na zgodę); lektor i efekty: do zrobienia · 7. Kontrole i Studio · 8. Poprawki, render (reżyser), publikacja
 
 ## Idea i oś
 
@@ -34,16 +37,16 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 
 | Miejsce | Paleta | Rekwizyt główny | Ujęcia |
 |---|---|---|---|
-| Stoisko w Londynie, zmierzch | fiolet, krem, czerwień | mapa z dziurą | zap_idea, drozej, mieszkac, odpowiedz |
+| Stoisko w Londynie, zmierzch | fiolet, krem, czerwień | mapa z dziurą | zap_idea, drozej, schody, mieszkac, odpowiedz, rzad, dziura |
 | Kanapa i mokry bruk | granat, żółte okna | kanapa jak książka pop-up | budzisz, kanapa, klamra |
 | Drzwi i sala banku | butelkowa zieleń, złoto | ostatnie wolne krzesło | glupcy, bank |
 | Wybrzeże Moskitów, dzień | zieleń, ochra | dokument z wielką pieczęcią | krol, dzungla |
-| Książka pop-up i drukarnia | sepia, czerwony | przewodnik, banknoty, order szewca | przewodnik, szewc |
+| Książka pop-up i drukarnia | sepia, czerwony | przewodnik, banknoty, order szewca | przewodnik, plan, opera, szewc, prasa, ambasada |
 | Mapa Ameryki | błękit, krem | flaga na taśmie | polowa, flota, stawka, pytanie |
-| Nabrzeże, świt | stal, blady róż | waga, kapelusz z piórami | zamiana, macgregor |
-| Brzeg i obóz w deszczu | ciemna zieleń, szarość | rozmokłe banknoty, puste walizki | brzeg, czekaja, prawda, ofiary |
-| Londyn po powrocie | szarość, atrament | oświadczenie sześciorga | bronia, wstyd |
-| Paryż | biel, błękit, złoto | globus i pieczątka NON | paryz, urzednik |
+| Nabrzeże, świt | stal, blady róż | waga, kapelusz z piórami | zamiana, stol, zloto, macgregor, rekawiczka, kapelusz |
+| Brzeg i obóz w deszczu | ciemna zieleń, szarość | rozmokłe banknoty, puste walizki | brzeg, czekaja, namiot, swiece, prawda, ofiary |
+| Londyn po powrocie | szarość, atrament | oświadczenie sześciorga | bronia, podpisy, portret, wstyd |
+| Paryż | biel, błękit, złoto | globus i pieczątka NON | powoz, paryz, urzednik, globus, pieczatka |
 | Katedra w Caracas | biel, złote słońce | generalski kapelusz | pogrzeb |
 
 ## Fakty
