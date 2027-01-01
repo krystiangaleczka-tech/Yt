@@ -70,6 +70,12 @@ DODATKI = dict(
 )
 
 
+# komiksowe odgłosy wycięte poza zatwierdzonym środkiem filmu (recenzja 1.01.2027: „zostaw analogowe, wytnij komiksowe”): rodzaj → czym zastąpić, None = cisza
+KOMIKS = dict(gwizd=None, dzwonki=None, marimba=None, ksylofon=None, trojkat=None, pop="papier_k", bonk="stuk")
+SRODEK = set("mieszkac zamiana stol zloto macgregor rekawiczka kapelusz brzeg czekaja namiot swiece prawda ofiary flota bronia podpisy portret wstyd".split())
+ZAMIENNIK = 0.7  # o tyle ciszej od dawnego odgłosu
+
+
 # ---------- pliki ----------
 @functools.cache
 def spis():
@@ -143,7 +149,7 @@ class Suchy:
         self.L.append((s, 0.0, -u < s.d))
 
 
-PLAN, KIEDY, GRUPY = {}, {}, ("dzwonki", "marimba", "ksylofon", "dzwonki", "marimba", "trojkat")
+PLAN, KIEDY, CHWILA, GRUPY = {}, {}, {}, ("dzwonki", "marimba", "ksylofon", "dzwonki", "marimba", "trojkat")
 
 
 def zaplanuj(UJ, dlugosci, tempo):
@@ -158,7 +164,7 @@ def zaplanuj(UJ, dlugosci, tempo):
         L += [(Z(r, d or 1.0, 0, None), t, True, ("d", j)) for j, (r, nr, t, d, _, _) in enumerate(DODATKI.get(u, ())) if nr is None]
         t_nuty, ins, rn = -9.0, None, 0
         for z, t, gra, i in sorted(L, key=lambda a: (a[1], str(a[3]))):
-            r = z.rodzaj
+            r, CHWILA[u, i] = z.rodzaj, (t0 + t, gra)
             if r.startswith("tlo") or r in ("owad", "roj"):
                 PLAN[u, i] = (r, rn if r == "roj" else None, 1.0)
                 rn += r == "roj"
@@ -194,6 +200,28 @@ def zaplanuj(UJ, dlugosci, tempo):
             PLAN[u, i] = (r, j, k)
         POCZ[u], DLUG[u] = t0, T
         t0 += T
+    _bez_komiksu()
+
+
+def _bez_komiksu():
+    """Podmienia albo ucisza komiksowe odgłosy; reszta planu (i cały środek filmu) zostaje, jak była."""
+    for (u, i), (r, j, _) in list(PLAN.items()):
+        if r not in KOMIKS or u in SRODEK:
+            continue
+        t, gra = CHWILA[u, i]
+        if gra and r in ("gwizd", "pop", "bonk"):
+            KIEDY[r, j] = [a for a in KIEDY[r, j] if a != (round(t, 2), u)]
+            if not KIEDY[r, j]:
+                del KIEDY[r, j]
+        na = KOMIKS[r]
+        if na is None:
+            PLAN[u, i] = (None, 0, 1.0)
+            continue
+        V = range(len(spis()[na]))
+        j = max(V, key=lambda j: (min((abs(a - t) for a, _ in KIEDY.get((na, j), ())), default=1e3), -j))  # nagranie, które najdłużej nie grało ani przed, ani po
+        if gra:
+            KIEDY[na, j] = sorted(KIEDY.get((na, j), []) + [(round(t, 2), u)])
+        PLAN[u, i] = (na, j, 1 + random.Random(f"{u}{i}k").uniform(-0.06, 0.06))
 
 
 POCZ, DLUG = {}, {}
@@ -242,6 +270,10 @@ def brzmi(u, nr, z, t, tempo, x0):
     """Dźwięk zdarzenia: tablica mono albo stereo (owad lata po panoramie)."""
     r, j, k = PLAN[u, nr]
     d = z.d / tempo
+    if r is None:
+        return np.zeros(1)
+    if r != z.rodzaj and z.rodzaj in KOMIKS:
+        return _dopasuj(wysokosc(trafia(r, j), k), z) * ZAMIENNIK
     if r in ("tlo_morze", "tlo_deszcz"):
         return miejsce(r, (MORZE if r == "tlo_morze" else DESZCZ)[u], u, t, d) * moc(z.wzor(), True)
     if r == "tlo_zalew":

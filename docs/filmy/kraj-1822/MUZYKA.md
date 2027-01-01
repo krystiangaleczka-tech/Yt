@@ -1,30 +1,20 @@
 # Muzyka: kraj, który nie istnieje
 
-Reżyser, 1.01.2027: „musimy zrobić bardzo dobrą muzykę, taką filmową”, „może być muzyka w kodzie, a szczerze musi być”. **Czeka na zgodę reżysera.**
+Reżyser, 1.01.2027: „musimy zrobić bardzo dobrą muzykę, taką filmową”, „może być muzyka w kodzie, a szczerze musi być”.
+Po ocenie z 1.01.2027 (wklejonej przez reżysera) początek i koniec są napisane od nowa na skład kameralny, a środek (1:37–2:58) został bez zmian. **Czeka na zgodę reżysera.**
 
-Muzyka jest skomponowana w kodzie (`output/kraj-1822/muzyka.py`), a grają ją nagrane instrumenty prawdziwej orkiestry (`orkiestra.py`).
+Muzyka jest skomponowana w kodzie (`output/kraj-1822/muzyka.py`), a grają ją nagrane instrumenty: środek orkiestra w sali (`orkiestra.py`), akt I i epilog skład kameralny z bliska (`kameralna.py`).
 Nie ma tu gotowych utworów ani cudzych melodii.
 
-## Dwa tematy z tych samych nut
+## Jeden motyw, trzy akty
 
-- **Przekręt** (G–C–D–Es–D, moll) zmienia przebrania razem z oszustwem: skradanka na fagocie i pizzicato, cyrk, marsz banku, hymn obrońców, walc paryski, dżingiel z reklamy.
-- **Rodzina** (C–D–E–D, dur) to ten sam początek, wolno i od serca: ta sama melodia dla jednych jest kłamstwem, a dla drugich nadzieją. Na pustym brzegu (2:02) opada w niej jedna nuta i od tej chwili temat jest w moll.
-- W ostatnim ujęciu fagot zaczyna motyw przekrętu i **nie dogrywa piątej nuty**. Początek filmu dogrywa go od razu.
-
-## Odcinki
+- **Przekręt** (G–C–D–Es–D, moll) jest teraz krokiem kontrabasu od pierwszej sekundy. W środku filmu ten sam motyw gra pełna orkiestra, kiedy MacGregor zakłada kapelusz (1:56), i hymn obrońców (2:44).
+- **Rodzina** (C–D–E–D, dur) to ten sam początek, wolno i od serca. Wiolonczela zapowiada ją w 0:20, w 1:43 gra cała orkiestra, na pustym brzegu (2:02) opada w niej jedna nuta.
+- W ostatnim ujęciu kontrabas zaczyna motyw przekrętu i **nie dogrywa piątej nuty**. Początek filmu dogrywa go od razu.
 
 | Czas | Kod | Co gra |
 |---|---|---|
-| 0:00 | `odc_idea` | Hak: przekręt od pierwszej sekundy; pałac odpada — tuba; komar; klaps i cisza; komar siada. |
-| 0:07 | `odc_budzisz` | Sen otwiera się jak książka: lśnienie, zawis, spadek, ląduje w kałuży; deszcz nad Londynem, samotny klarnet z motywem. |
-| 0:16 | `odc_stawka` | Licznik: tykanie, sześć worków w górę skali, £200,000 pełną blachą; potem temat rodziny w zapowiedzi i mgła. |
-| 0:27 | `odc_pytanie` | Skradanka do FOR SALE; mapa pęka — tryton i cisza nad dziurą; komar prowadzi do statku; złapany na krawędzi. |
-| 0:34 | `odc_glupcy` | Cyrk dla głupców; puste kieszenie na tłumiku; dla ostrożnych — skradanka pod drzwiami banku i lawina kartek. |
-| 0:42 | `odc_krol` | Wybrzeże Moskitów: habanera na marimbie; pieczęć jak gong; królewski zadzior blachy; przerwana w pół nuty. |
-| 0:52 | `odc_dzungla` | Tabliczka w bagnie, tuba tonie razem z nim; rój na tremolo; ukąszenia; komar na nosie. |
-| 0:56 | `odc_bieg` | Bieg przez kłamstwo: przewodnik, plan, opera, flaga, prasa, ambasada, kolejka, schody. Tonacja rośnie z ceną: c, Es, d, F, e, f. |
-| 1:21 | `odc_bank` | Powaga banku: marsz w B z motywem przekrętu w dur; młotek; licznik; sześć procent; obligacja i fagot, który wie. |
-| 1:29 | `odc_polowa` | Nowe kraje: każda flaga ma własną fanfarę, coraz wyżej; flaga Poyais — werble, trzask, taśma i puzon, który opada razem z nią. |
+| 0:00–1:37 | `akt_przekret` | Jeden utwór w c-moll, ok. 106 na minutę: kontrabas, klawesyn z tłumikiem, pizzicato kwartetu, pianino z filcem, miotełki od 0:34. Warstwy dochodzą i odpadają: klaps i cisza (0:05), Londyn na pianinie i wiolonczeli (0:08), akord na £200,000 (0:19), dziura w mapie (0:29), klawesyn króla (0:43), puls znika w dżungli (0:52), kwartet przy operze (1:01), wspinaczka półtonami do drzwi banku (1:16). |
 | 1:37 | `odc_rodzina` | Liczy pieniądze; puk, puk; rodzina — ten sam motyw, ale w dur i od serca; złoto znika pod papierem i harmonia go zdradza. |
 | 1:52 | `odc_kapelusz` | Tu byś przestał: róg solo, prawie cisza; rękawiczka — serce w kotle; kapelusz na głowie i przekręt w pełnej orkiestrze; statek odbija. |
 | 2:02 | `odc_brzeg` | Pusty brzeg: jeden wysoki dźwięk; obój zaczyna temat rodziny w dur i tercja mu opada. |
@@ -33,72 +23,87 @@ Nie ma tu gotowych utworów ani cudzych melodii.
 | 2:29 | `odc_ofiary` | Walizki: prawie nic. Nuta pod spodem i cztery dźwięki fortepianu, potem jeden. |
 | 2:37 | `odc_flota` | Pięć statków płynie dalej: niskie ostinato i kocioł; okręt staje w poprzek — rogi; zawracają i puls gaśnie. |
 | 2:44 | `odc_hymn` | Ocaleni bronią oszusta: motyw przekrętu jako hymn na blachę i organy, pięknie i fałszywie; potem wstyd na wiolonczelach. |
-| 2:59 | `odc_walc` | Paryż: ten sam przekręt w 3/4; kolejka zastyga i muzyka razem z nią; paszporty; globus zwalnia; podejrzenia rosną do NON. |
-| 3:16 | `odc_odpowiedz` | Ostrożni ludzie: tykanie, trzy ptaszki coraz pewniejsze, rząd palców po skali — i puste krzesło bez ostatniej nuty. |
-| 3:29 | `odc_pogrzeb` | Wyrok lekki jak pizzicato; Wenezuela — fanfara z motywu w dur; organy; papierowa katedra pada, a prawdziwa stoi w C-dur. |
-| 3:40 | `odc_kanapa` | Własna kanapa: ciepły akord; reklama gra habanerę z Wybrzeża Moskitów na dzwonkach; przy KUP wraca fagot. |
-| 3:49 | `odc_klamra` | Kciuk nad przyciskiem: motyw na dzwonkach, pałac odpada, dziura; fagot zaczyna jeszcze raz i nie dogrywa ostatniej nuty. |
+| 2:58–3:54 | `akt_epilog` | Ten sam motyw, 96 na minutę, sucho: staccato w Paryżu, wiolonczela podejrzewa o pół tonu więcej co uderzenie aż do NON (3:14), skradane pizzicato przy lupach (3:16), temat rodziny na wiolonczeli i C-dur, kiedy staje prawdziwa katedra (3:37), reklama w dur na klawesynie, motyw bez ostatniej nuty (3:52). |
 
-Uderzenia są przypięte do chwil zdarzeń w scenach (`zd("bank", 3.20)` to młotek), więc po zmianie długości ujęć wystarczy uruchomić `muzyka.py` jeszcze raz.
+Uderzenia są przypięte do chwil zdarzeń w scenach (`zd("polowa", 4.76)` to spadająca flaga), więc po zmianie długości ujęć wystarczy uruchomić `muzyka.py` jeszcze raz.
+
+## Dlaczego tak (ocena z 1.01.2027)
+
+| Uwaga | Przedtem | Teraz |
+|---|---|---|
+| „poszatkowanie bez motywu przewodniego” | 15 krótkich odcinków poza środkiem filmu | 2 długie utwory |
+| „plastikowe, MIDI-owe brzmienie” | zespoły smyczków i blacha w dużej sali | solowe instrumenty z bliska, kilka nagrań każdej nuty na zmianę, mały pokój |
+| „trąbki wah-wah, puzonowe zjazdy, gwizdy” | 43 brzmienia w akcie I | 14, bez blachy, fletów, dzwonków i ksylofonu |
+| „zbyt gęste pasmo pod lektora” | akt I 19,6 nuty na sekundę, epilog 13,0 | 6,6 i 4,3; w paśmie 1–3 kHz pod głosem o 7–10 dB mniej (w tym korekcja −4 dB) |
+
+Długość: akt I trwa 97 s, czyli trochę więcej niż 90 s z Podręcznika (Dźwięk, zasada 11). O długie akty prosi ta ocena, a bodziec daje zmiana warstw.
 
 ## Głośność
 
-Bez lektora: całość −19 LUFS, efekty −25 LUFS, razem −16 LUFS. Najciszej „ofiary”, najgłośniej „kapelusz”. Pod lektorem muzyka zejdzie o 8 dB (`muzyka.py --lektor`), a po nagraniu głosu trzeba zmierzyć
-`docos/lektor_nad_muzyka.py` (próg: mediana 16 dB).
+Bez lektora wszystko razem ma −16 LUFS. Muzyka i efekty mają stałe wzmocnienie (`muzyka.WZMOCNIENIE`, `film.EFEKTY`), więc zmiana jednego aktu nie rusza pozostałych. Pod lektorem muzyka zejdzie o 8 dB,
+a po nagraniu głosu trzeba zmierzyć, czy lektor jest nad tłem (próg: mediana 16 dB).
 
-Efekty są robocze. Niskie buczenia, które wcześniej udawały muzykę, są z nich zdjęte.
+## Próbki i licencje
 
-## Próbki i licencja
+Paczki leżą poza repozytorium. Wszystko wolno użyć w filmie, który zarabia, bez podpisu.
 
-Versilian Studios Chamber Orchestra 2: Community Edition (VSCO 2 CE). Autorzy nagrań: Sam Gossner i Simon Dalzell (Versilian Studios). Źródło: github.com/sgossner/VSCO-2-CE, gałąź SFZ.
-Licencja **CC0 1.0** (domena publiczna): wolno używać w filmie z zarabianiem, bez podawania autora. Paczka (3 GB) leży poza repozytorium, pobiera ją `output/kraj-1822/pobierz_probki.sh`.
+| Paczka | Co gra | Licencja | Źródło |
+|---|---|---|---|
+| Versilian Studios Chamber Orchestra 2 CE (S. Gossner, S. Dalzell) | orkiestra w środku filmu, krótki smyk w Paryżu | CC0 1.0 | github.com/sgossner/VSCO-2-CE (`pobierz_probki.sh`) |
+| Karoryfer Meatbass (D. Smolken, L. Zamenhof) | kontrabas | CC0 1.0 | github.com/sfzinstruments/karoryfer.meatbass |
+| Karoryfer Swirly Drums | werbel miotełkami | CC0 1.0 | github.com/sfzinstruments/karoryfer.swirly-drums |
+| Versilian Community Sample Library | klawesyn Zuckermann, pianino Knight | CC0 1.0 | github.com/sgossner/VCSL |
+| University of Iowa, Musical Instrument Samples (L. Fritts) | skrzypce, altówka, wiolonczela solo | „may be downloaded and used for any projects, without restrictions” | theremin.music.uiowa.edu |
 
-| Plik w paczce | Instrument | Nut w filmie |
+Cztery ostatnie pobiera i tnie na nuty `output/kraj-1822/kameralne_przygotuj.py`.
+
+| Skład kameralny | Skąd | Nut w filmie |
 |---|---|---|
-| `ViolaEnsPizz.sfz` | altówki pizzicato | 309 |
-| `Harp.sfz` | harfa | 293 |
-| `ViolinEnsPizz.sfz` | skrzypce pizzicato | 251 |
-| `BassoonStac.sfz` | fagot, krótko | 127 |
-| `ContrabassPizz.sfz` | kontrabas pizzicato | 123 |
-| `FHornSus.sfz` | róg | 121 |
-| `ViolinEnsSpic.sfz` | skrzypce spiccato | 106 |
-| `CelloEnsSpic.sfz` | wiolonczele spiccato | 103 |
-| `ViolaEnsSpic.sfz` | altówki spiccato | 102 |
-| `FluteStac.sfz` | flet, krótko | 95 |
-| `ViolinEnsSusVib.sfz` | skrzypce II, długie | 77 |
-| `TrumpetStac.sfz` | trąbka, krótko | 71 |
-| `ClarinetStac.sfz` | klarnet, krótko | 64 |
-| `ViolinEnsSusVib.sfz` | skrzypce I, długie | 64 |
-| `Glockenspiel.sfz` | dzwonki | 63 |
-| `CelloEnsSusVib.sfz` | wiolonczele, długie | 60 |
-| `ContrabassSusVB.sfz` | kontrabas, długi | 58 |
-| `TromboneSus.sfz` | puzon | 57 |
-| `Timpani.sfz` | kotły | 56 |
-| `TromboneStac.sfz` | puzon, krótko | 56 |
-| `TrumpetSusVib.sfz` | trąbka | 55 |
-| `FHornStac.sfz` | róg, krótko | 54 |
-| `Marimba.sfz` | marimba | 54 |
-| `ViolaEnsSusVib.sfz` | altówki, długie | 48 |
-| `CelloEnsPizz.sfz` | wiolonczele pizzicato | 47 |
-| `OrganQuiet.sfz` | organy | 47 |
-| `Xylophone.sfz` | ksylofon | 46 |
-| `ClarinetSus.sfz` | klarnet | 39 |
-| `ContrabassSpic.sfz` | kontrabas spiccato | 37 |
-| `FluteSusVib.sfz` | flet | 35 |
-| `TubaSus.sfz` | tuba | 34 |
-| `TubaStac.sfz` | tuba, krótko | 32 |
-| `ViolinEnsTrem.sfz` | skrzypce tremolo | 27 |
-| `OboeSusVib.sfz` | obój | 19 |
-| `BassoonVib.sfz` | fagot | 17 |
-| `PiccoloStac.sfz` | pikolo | 17 |
-| `TrumpetHarmonMuteSus.sfz` | trąbka z tłumikiem | 16 |
-| `ViolaEnsTrem.sfz` | altówki tremolo | 14 |
-| `OrganQuietPedal.sfz` | organy, pedał | 14 |
-| `CelloEnsTrem.sfz` | wiolonczele tremolo | 7 |
-| `TimpaniRolls.sfz` | kotły, tremolo | 7 |
-| `UprightPiano.sfz` | pianino | 7 |
-| `SViolinVib.sfz` | skrzypce solo | 7 |
-| `TubularBells.sfz` | dzwony rurowe | 4 |
-| `ContrabassTrem.sfz` | kontrabas tremolo | 2 |
+| kontrabas palcami | Karoryfer Meatbass | 183 |
+| altówka solo pizzicato | Iowa | 146 |
+| klawesyn z tłumikiem (lutnia) | VCSL (Zuckermann) | 135 |
+| pianino z filcem | VCSL (Knight) | 122 |
+| klawesyn | VCSL (Zuckermann) | 74 |
+| wiolonczela solo pizzicato | Iowa | 59 |
+| wiolonczela solo smyczkiem | Iowa | 40 |
+| skrzypce solo pizzicato | Iowa | 14 |
+| altówka solo smyczkiem | Iowa | 14 |
+| skrzypce solo smyczkiem | Iowa | 5 |
+| kontrabas smyczkiem | Karoryfer Meatbass | 4 |
 
-Perkusja: bęben wielki (`BDrumNewhit`); werbel (`Snare2-HitSN`); talerze (`cymbal-crash1`, `susCymb1-cresc`); gong (`gongHit_mf`); triangel (`Triangle3-Hit`); klawesy (`Claves1_Hit`); tamburyn (`Tamb1-Hit`); kowadło (`Anvil_Hit1`); conga (`Conga-HitN`); cabasa, bicz (`slapstick1`), drewienko (`wood_click3`).
+| Plik orkiestry | Instrument | Nut w filmie |
+|---|---|---|
+| `ViolinEnsSusVib.sfz` | skrzypce, długie | 83 |
+| `Harp.sfz` | harfa | 74 |
+| `FHornSus.sfz` | róg | 61 |
+| `CelloEnsSpic.sfz` | wiolonczele spiccato | 56 |
+| `CelloEnsSusVib.sfz` | wiolonczele, długie | 40 |
+| `ViolaEnsSpic.sfz` | altówki spiccato | 38 |
+| `ContrabassSusVB.sfz` | kontrabas, długi | 33 |
+| `ViolaEnsSusVib.sfz` | altówki, długie | 29 |
+| `Timpani.sfz` | kotły | 27 |
+| `OrganQuiet.sfz` | organy | 27 |
+| `TromboneSus.sfz` | puzon | 25 |
+| `ContrabassSpic.sfz` | kontrabas spiccato | 20 |
+| `TromboneStac.sfz` | puzon, krótko | 16 |
+| `TrumpetSusVib.sfz` | trąbka | 14 |
+| `TubaSus.sfz` | tuba | 12 |
+| `ContrabassPizz.sfz` | kontrabas pizzicato | 9 |
+| `OrganQuietPedal.sfz` | organy, pedał | 9 |
+| `Glockenspiel.sfz` | dzwonki | 8 |
+| `TubaStac.sfz` | tuba, krótko | 8 |
+| `OboeSusVib.sfz` | obój | 7 |
+| `ViolaEnsPizz.sfz` | altówki pizzicato | 7 |
+| `SViolinVib.sfz` | skrzypce solo | 7 |
+| `CelloEnsPizz.sfz` | wiolonczele pizzicato | 6 |
+| `UprightPiano.sfz` | pianino | 6 |
+| `ViolinEnsPizz.sfz` | skrzypce pizzicato | 6 |
+| `FluteSusVib.sfz` | flet | 5 |
+| `ClarinetSus.sfz` | klarnet | 5 |
+| `ViolaEnsTrem.sfz` | altówki tremolo | 5 |
+| `SViolinSpic.sfz` | skrzypce solo, krótki smyk | 4 |
+| `BassoonStac.sfz` | fagot, krótko | 2 |
+| `TimpaniRolls.sfz` | kotły, tremolo | 2 |
+| `CelloEnsTrem.sfz` | wiolonczele tremolo | 1 |
+
+Perkusja: bęben wielki (`BDrumNewhit`), werbel (`Snare2-HitSN`), talerze (`cymbal-crash1`, `susCymb1-cresc`) i drewienko (`wood_click3`) w środku filmu; w akcie I i w Paryżu werbel miotełkami.

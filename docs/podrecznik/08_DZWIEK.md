@@ -28,6 +28,10 @@ tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekt
   w kodzie, a szczerze musi być”, „bardzo dobra, taka filmowa”). Kod pisze nuty, tempo i dynamikę, a brzmienie bierze z próbek prawdziwej orkiestry (VSCO 2 Community
   Edition, CC0, paczka poza repo). Dźwięku liczonego w numpy (fale, szumy) nadal nie ma. Wzór: `output/kraj-1822/orkiestra.py` (instrumenty, sala) i `muzyka.py`
   (tematy, odcinki, kotwice uderzenie → sekunda zdarzenia w scenie, więc zmiana długości ujęć sama przestawia muzykę), kontrola: `kontrola_muzyki.py` (zgrzyty, skok na cięciu).
+- **Kilka długich aktów, nie kilkanaście ścinków; kameralnie, nie kreskówkowo** (ocena muzyki wklejona przez reżysera 1.01.2027, „Kraj, który nie istnieje”). Film dostaje 3–4 akty z jednym motywem, a nie nowy
+  styl co 8–15 s. Pod lektorem gra kontrabas, rytm i pojedyncze akordy, a melodia wychodzi tylko w przerwach głosu (ok. 4–7 nut na sekundę, nie 13–20). Ironię niosą pizzicato, klawesyn i pianino z kamienną twarzą, a nie
+  trąbka z tłumikiem, zjazd puzonu, gwizdek, ksylofon i „pop”. Mały skład nagrywa się z bliska: solowe instrumenty, kilka nagrań każdej nuty na zmianę, mały pokój zamiast sali. Pełna orkiestra zostaje na dramat.
+  Pomiar: ile nut na sekundę pod głosem, ile energii w paśmie 1–3 kHz i czy na głośniku telefonu (od 300 Hz) muzykę jeszcze słychać. Wzór: `output/kraj-1822/kameralna.py`, `muzyka.akt_przekret`.
 - **„Warren Buffett”** nie ma jeszcze dźwięku — przy tym etapie zapytać reżysera, czy już z paczki plików.
 
 ## Muzyka

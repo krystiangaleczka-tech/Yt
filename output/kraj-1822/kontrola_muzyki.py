@@ -8,6 +8,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import muzyka as M  # noqa: E402
+from kameralna import SKLAD  # noqa: E402
 from orkiestra import INSTR, SR, wczytaj  # noqa: E402
 
 NZ = "C C# D Eb E F F# G Ab A Bb B".split()
@@ -25,7 +26,7 @@ def zgrzyty():
                 d = abs(a[3] - b[3]) % 12
                 if d not in (1, 11) or abs(a[3] - b[3]) > 25:
                     continue
-                dl = lambda n: n[4] if INSTR[n[1]][4] < 5 else min(n[4], 0.16)
+                dl = lambda n: n[4] if n[1] in SKLAD or INSTR[n[1]][4] < 5 else min(n[4], 0.16)
                 w = min(a[2] + dl(a), b[2] + dl(b)) - max(a[2], b[2])
                 razem = abs(a[2] - b[2]) < 0.03
                 if w >= 0.2 or (razem and w > 0.05):

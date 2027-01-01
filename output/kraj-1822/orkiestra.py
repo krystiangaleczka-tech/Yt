@@ -22,7 +22,7 @@ INSTR = {
     "va": ("ViolaEnsSusVib", 0.18, -7, -9, 0.30), "vat": ("ViolaEnsTrem", 0.18, -11, -8, 0.30), "vap": ("ViolaEnsPizz", 0.18, -3, -11, 9), "vas": ("ViolaEnsSpic", 0.18, -9, -11, 9),
     "vc": ("CelloEnsSusVib", 0.24, -6, -10, 0.34), "vct": ("CelloEnsTrem", 0.24, -10, -9, 0.34), "vcp": ("CelloEnsPizz", 0.22, -2, -12, 9), "vcs": ("CelloEnsSpic", 0.22, -7, -12, 9),
     "cb": ("ContrabassSusVB", 0.20, -6, -13, 0.34), "cbt": ("ContrabassTrem", 0.20, -9, -11, 0.34), "cbp": ("ContrabassPizz", 0.16, -1, -14, 9), "cbs": ("ContrabassSpic", 0.16, -6, -13, 9),
-    "svl": ("SViolinVib", -0.12, -6, -7, 0.34), "fl": ("FluteSusVib", -0.14, -6, -9, 0.16), "fls": ("FluteStac", -0.14, -6, -10, 9), "picc": ("PiccoloStac", -0.10, -14, -10, 9), "ob": ("OboeSusVib", 0.08, -7, -9, 0.14), "obs": ("OboeStac", 0.08, -11, -10, 9),
+    "svl": ("SViolinVib", -0.12, -6, -7, 0.34), "sks": ("SViolinSpic", -0.26, -11, -12, 9), "fl": ("FluteSusVib", -0.14, -6, -9, 0.16), "fls": ("FluteStac", -0.14, -6, -10, 9), "picc": ("PiccoloStac", -0.10, -14, -10, 9), "ob": ("OboeSusVib", 0.08, -7, -9, 0.14), "obs": ("OboeStac", 0.08, -11, -10, 9),
     "cl": ("ClarinetSus", -0.14, -4, -10, 0.14), "cls": ("ClarinetStac", -0.14, -5.5, -11, 9), "fg": ("BassoonVib", 0.16, -6, -11, 0.14), "fgs": ("BassoonStac", 0.12, -4, -12, 9),
     "hn": ("FHornSus", -0.30, -6, -7, 0.24), "hns": ("FHornStac", -0.30, -8, -8, 9), "tp": ("TrumpetSusVib", 0.28, -8, -9, 0.18), "tps": ("TrumpetStac", 0.28, -11.5, -10, 9), "tpm": ("TrumpetHarmonMuteSus", 0.28, -9, -9, 0.16),
     "tb": ("TromboneSus", 0.28, -8, -9, 0.20), "tbs": ("TromboneStac", 0.28, -11, -10, 9), "tu": ("TubaSus", 0.24, -8, -11, 0.20), "tus": ("TubaStac", 0.24, -6, -12, 9),

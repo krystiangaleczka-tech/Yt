@@ -24,7 +24,7 @@ DL = dict(budzisz=8.7, stawka=11.0, pytanie=7.5, glupcy=8.3, krol=9.1, dzungla=4
 DL = {**dane.CZAS, **DL}  # ujęcia 10–28 rozpisane od razu na długość z rozpiski
 TEMPO = lambda k: DL[k] / dane.CZAS[k]
 UJ, BUD = {}, HERE / "build" / "ujecia"
-EFEKTY = -25.0  # głośność efektów (LUFS) pod muzyką −19
+EFEKTY = -3.57  # stałe wzmocnienie efektów (dB): zmiana efektów w jednym ujęciu nie rusza głośności pozostałych
 for m in sorted(HERE.glob("u_*.py")):
     UJ.update(importlib.import_module(m.stem).UJECIA)
 
@@ -164,7 +164,7 @@ if __name__ == "__main__":
             m = wczytaj(muz)[0]
             n = min(len(e), len(m))
             e, m = e[:n], m[:n]
-            e = M.ogranicz(e * 10 ** ((EFEKTY - M.lufs(M.waga_k(e))) / 20), 0.5)[0]  # najgłośniejsze stuki nie przykrywają muzyki
+            e = M.ogranicz(e * 10 ** (EFEKTY / 20), 0.5)[0]  # najgłośniejsze stuki nie przykrywają muzyki
             x = e + m
             x, _ = M.ogranicz(x * 10 ** ((-16 - M.lufs(M.waga_k(x))) / 20), 0.84)
             M.tabela(x, "muzyka z efektami")

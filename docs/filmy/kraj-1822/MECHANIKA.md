@@ -129,8 +129,8 @@ Nowe ujęcia i to, co przenosi widza przez cięcie:
 | rekawiczka | sylwetka pod światło | kapelusz zostawiony na polerze | kapelusz ląduje na głowie MacGregora |
 | namiot | cień opery na płótnie | świeca zapalona w namiocie | pierwsza kropla deszczu |
 | podpisy | sześć głów z góry nad arkuszem | stają przy stole | arkusz idzie w górę → portret |
-| powoz | podróż Londyn → Paryż, szyld się obraca | nowy rozdział (walc) | szyld PAYS À VENDRE → stoisko w Paryżu |
+| powoz | podróż Londyn → Paryż, szyld się obraca | nowy rozdział (epilog) | szyld PAYS À VENDRE → stoisko w Paryżu |
 | globus | jeden przedmiot na cały kadr | urzędnik sięga do globusa | nic tam nie ma → urzędnik patrzy na nas |
 | rzad | rząd panów bez końca, puste krzesło | trzy ptaszki | nikt nie sprawdził mapy → dziura |
 
-Muzyka zmienia temat na cięciach (23 odcinki, najdłuższy 25,5 s): spis w `MUZYKA.md`.
+Muzyka ma trzy akty: przekręt (0:00–1:37), dramat (1:37–2:58, osiem odcinków orkiestry) i epilog (2:58–3:54); spis w `MUZYKA.md`.

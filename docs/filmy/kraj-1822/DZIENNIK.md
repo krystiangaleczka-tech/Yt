@@ -284,3 +284,25 @@ Porównanie z ocenioną wersją: poza tymi ujęciami miks jest ten sam, różni 
 retencja 3:53,9, 0 błędów, 0 uwag; ciągłość 0 / 0 / 5; −16,3 LUFS, szczyt −1,4 dB.
 
 **Pliki:** `output/kraj-1822/` (`rzeczy.py`, `ruch.py`, `u_brzeg.py`, `u_ameryka.py`, `dzwieki.py`, `nagrania.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`, `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md` (1.42, tabela).
+
+## 1.01.2027 — muzyka od nowa na początku i na końcu
+
+**Reżyser** wkleił ocenę muzyki: obraz 9,5/10, a ścieżka „w połowie filmu brzmi jak darmowa biblioteka ze stocka”. Cztery powody: plastikowe brzmienie dętych i szybkich smyczków, kreskówkowa pierwsza połowa (trąbki wah-wah, zjazdy puzonu,
+gwizdy), prawie dziesięć mikrofragmentów w 90 s, za gęsto pod lektora. Środek (1:39–2:56) „o klasę wyżej”, „prawie nic nie ruszaj”. Ocena podsuwa hasła do generatora AI; muzyka zostaje w kodzie, bo tak zdecydował reżyser tego samego dnia
+(„szczerze musi być”), a z haseł wzięte są instrumenty, tempo i nastrój.
+
+| Co | Przedtem | Teraz |
+|---|---|---|
+| 0:00–1:37 | 10 odcinków orkiestry | jeden utwór, ok. 106 na minutę, motyw przekrętu w kontrabasie |
+| 1:37–2:58 | 8 odcinków orkiestry | bez zmian: różnica próbek poniżej −54 dB, od 1:39 |
+| 2:58–3:54 | 5 odcinków (walc, fanfara, organy, dzwonki) | jeden utwór, 96 na minutę, staccato i pizzicato |
+| brzmienia (instrument i sposób gry) w akcie I | 43 | 14: kontrabas, kwartet, klawesyn, pianino, miotełki |
+| nut na sekundę | 19,6 i 13,0 | 6,6 i 4,3 |
+| pasmo 1–3 kHz pod głosem | −35 dB | −42 dB w akcie I, −46 dB w epilogu |
+| odgłosy komiksowe poza środkiem | 180 (122 „popy”, gwizdki, ksylofony, dzwonki, trójkąty) | 0; „pop” to ciche stuknięcie papieru |
+
+**Kontrole:** muzyka: wszystkie nuty w skali nagrań, 21 półtonów obok siebie w nowych aktach (nuty przejściowe basu, najdłuższa 0,62 s w akordzie As7+); bez martwej ciszy w miksie (najciszej −49 dB); dźwięki 0 błędów;
+plan nagrań w środku filmu bez żadnej zmiany; −16,3 LUFS, szczyt −1,4 dB; retencja 3:53,9, 0 błędów, 0 uwag. Obraz nietknięty. Brzmienie ocenia reżyser.
+
+**Pliki:** `output/kraj-1822/` (`kameralna.py`, `kameralne_przygotuj.py`, `muzyka.py`, `orkiestra.py`, `nagrania.py`, `film.py`, `kontrola_muzyki.py`), `docs/filmy/kraj-1822/` (`MUZYKA.md`, `KARTA.md`, `MECHANIKA.md`, `SPIS_DZWIEKOW.md`),
+`docs/podrecznik/08_DZWIEK.md`.

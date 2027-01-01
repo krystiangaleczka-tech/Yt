@@ -3,6 +3,9 @@
 Wszystkie nagrania są na licencji **CC0** (wolno użyć w filmie, który zarabia na YouTube, bez podpisu). Paczka leży poza repozytorium;
 odtwarza ją `output/kraj-1822/efekty_przygotuj.py pobierz` i `potnij`. Licencję i autora skrypt czyta ze strony każdego nagrania.
 
+Od 1.01.2027 odgłosy komiksowe (`gwizd`, `bonk`, `pop`, `dzwonki`, `ksylofon`, `marimba`, `trojkat`) grają tylko w zatwierdzonym środku filmu (1:37–2:58); gdzie indziej „pop” i „bonk” zastępuje ciche
+stuknięcie papieru i drewna, a reszta milknie (`nagrania.KOMIKS`).
+
 | Rodzaj | Nagranie | Autor | Źródło |
 |---|---|---|---|
 | krok_drewno | footstep00 | Kenney | https://opengameart.org/content/50-rpg-sound-effects |
