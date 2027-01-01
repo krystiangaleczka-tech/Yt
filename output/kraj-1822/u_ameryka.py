@@ -661,7 +661,7 @@ def dz_polowa(S_):
 
 # ---------- flota ----------
 # słowa lektora: But five more 0,0–0,4 · ships 0,7 · on their way 1,9–2,3 · The navy 2,9–3,4 · has to stop them 3,8–4,9
-DOLYCH, OKRET, ZNAK, ZAWR = 0.10, 2.70, 4.30, 4.95
+OKRET, ZNAK, ZAWR = 2.70, 4.30, 4.95
 TRASA = [GEO(*p) for p in ((-9, 47.5), (-22, 42), (-38, 35), (-52, 28.5), (-64, 23.5), (-71, 20.6), (-76.5, 18.2), (-81, 16.4), (-84, 14.8))]
 
 
@@ -716,14 +716,14 @@ KON_FL = (_kf[0] + 10, _kf[1] - 71, 2.62)
 
 
 def kam_flota(t):
-    p0 = M.wprost((na(GEO(-44, 33))[0], na(GEO(-34, 45))[1] + 88, 2.6), (560, 560, 1.12))  # grzbiet fali na tej samej wysokości kadru co na plaży
+    p0 = M.wprost((800, 402, 2.25), (560, 560, 1.12))  # spod opadającej fali: pięć statków i Londyn
     dz = na(GEO(-73, 20))
-    x, y, z = M.kam_tor(t, [(0, p0), (0.25, p0), (1.7, (560, 560, 1.12), ease), (OKRET, (490, 540, 1.30)), (OKRET + 1.3, (dz[0] + 60, dz[1] + 6, 2.05), ease), (ZAWR, (dz[0] + 84, dz[1] - 6, 2.34)), (6.8, KON_FL, ease)])  # za ostatnim statkiem do Londynu
+    x, y, z = M.kam_tor(t, [(0, p0), (0.45, p0), (2.60, (560, 560, 1.12), ease), (OKRET + 1.3, (dz[0] + 60, dz[1] + 6, 2.05), ease), (ZAWR, (dz[0] + 84, dz[1] - 6, 2.34)), (6.8, KON_FL, ease)])  # za ostatnim statkiem do Londynu
     return Kamera(x, y, z)
 
 
 def flota(t):
-    """Fala z plaży jest już falą na mapie · odjazd: pięć papierowych statków płynie po kropkach z Londynu w stronę dziury · od dziury wypływa okręt, staje im w poprzek i podnosi czerwony proporzec · statki zatrzymują się jeden za drugim i zawracają."""
+    """Fala z plaży zakrywa cięcie i opada, pod nią jest już mapa z pięcioma statkami · powolny odjazd: pięć papierowych statków płynie po kropkach z Londynu w stronę dziury · od dziury wypływa okręt, staje im w poprzek i podnosi czerwony proporzec · statki zatrzymują się jeden za drugim i zawracają."""
     kam = kam_flota(t)
     can = plotno((92, 130, 150), 23)
     klad(can, sciana(), 400, 1140, kam, 0.7)
@@ -732,7 +732,7 @@ def flota(t):
     klad(can, mapa_am(True), MX, MY, kam, 1, 0, MS, MS)
     klad(can, szlak_s(), MX, MY, kam, 1, 0, MS, MS)
     # morze z papieru na otwartym Atlantyku, statki między falami
-    pasy = [(-34, 45, 0), (-37, 38.5, 1), (-41, 32, 0), (-45, 25.5, 1), (-49, 19, 0)]
+    pasy = [(-34, 46, 0), (-37, 41, 1), (-41, 32, 0), (-45, 26.5, 1), (-49, 21, 0)]  # tylko na oceanie, nie na lądzie ani na napisie
     st = []
     for i in range(5):
         u = flota_u(i, t)
@@ -748,14 +748,10 @@ def flota(t):
         rys.append((oy + 4, "o", ox, None))
     for y, co, x, d in sorted(rys, key=lambda r: r[0]):
         if co == "f":
-            q = ease(pr(t, DOLYCH, 0.9))
-            klad(can, RZ.fala(d, (112, 172, 188), True), x + 15 * math.sin(t * 1.3 + y), y + 3 * math.sin(t * 1.9 + y), kam, 1.0, 0, 0.17 * lerp(4.4, 1, q), lerp(0.36, 0.15, q))
+            klad(can, RZ.fala(d, (112, 172, 188), True), x + 15 * math.sin(t * 1.3 + y), y + 3 * math.sin(t * 1.9 + y), kam, 1.0, 0, 0.17, 0.15)
         elif co == "s":
             i, o = d
-            wst = back(pr(t, 0.10 + 0.11 * i, 0.30), 1.8)  # wynurzają się zza fal na „five more ships”
-            if wst <= 0:
-                continue
-            klad(can, RZ.statek(i % 2), x, y + 1.6 * math.sin(t * 2 + i), kam, 1.0, 1.6 * math.sin(t * 1.6 + 1.3 * i), -0.118 * o, 0.118 * wst)
+            klad(can, RZ.statek(i % 2), x, y + 1.6 * math.sin(t * 2 + i), kam, 1.0, 1.6 * math.sin(t * 1.6 + 1.3 * i), -0.118 * o, 0.118)
         else:
             s = 0.150 * min(1, 0.3 + ok * 2)
             klad(can, RZ.odcien(RZ.statek(1), (0.86, 0.90, 1.0)), x, y + 1.4 * math.sin(t * 1.8), kam, 1.0, 1.2 * math.sin(t * 1.5), s, s)
@@ -763,17 +759,18 @@ def flota(t):
             if f > 0:
                 klad(can, proporzec((206, 52, 46)), x + 4, y - 84, kam, 1.0, 3 * math.sin(t * 6), 0.42, 0.42 * f)
     winieta(can, (20, 34, 44), 140)
-    im = koniec(can, kam)
-    return M.smuga(im, kam_flota(t - 1 / 24), kam) if t > 0.05 else im
+    M.zalew(can, t)
+    return koniec(can, kam)  # bez smugi: rozmywała brzegi mapy przy odjeździe (reżyser 1.01.2027)
 
 
 def dz_flota(S_):
-    from dzwieki import dzwon, fale, papier, rzecz
+    from dzwieki import dzwon, fale, papier, rzecz, zalew
     S_.dodaj(fale(S_.T), 0, 0.24)
     for a in (OKRET + 0.9, ZNAK):
         S_.dodaj(rzecz("boja", dzwon(620, 1.1), d=2.2), a, 0.10, 300)
     for i in range(5):
         S_.dodaj(papier(0.14), ZAWR + 0.10 * i, 0.10, 300 + 90 * i)
+    S_.uciete(zalew(M.ZAL_W + M.ZAL_Z), -M.ZAL_W, 0.34)
 
 
 UJECIA = {"flota": (flota, dz_flota), "pytanie": (pytanie, dz_pytanie), "polowa": (polowa, dz_polowa)}

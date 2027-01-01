@@ -100,9 +100,9 @@ czekaja | PP | stat | 1.0 | ciąg miejsca: zmierzch, deszcz | Rodzina ogląda pr
 namiot | Z | stat | 1.0 | rzecz: świeca w namiocie, teraz w środku | Wnętrze namiotu: dziecko trzyma papierową operę przed świecą, na płótnie rośnie jej cień, rodzice patrzą; pierwsza kropla spada na przewodnik
 swiece | PP | stat | 1.0 | ruch: krople → deszcz | Deszcz, wchodzą do środka; banknoty rozmiękają na piasku; świece gasną jedna po drugiej, zostaje ostatnia
 prawda | PŚ | stat | 1.0 | ciąg miejsca: wiosna, statek na horyzoncie | Wiosna: dwa miejsca przy walizkach są puste; żagiel na horyzoncie, wstają; urzędnik z Belize rozkłada mapę, dziecko przystawia operę do dziury po pałacu; urzędnik składa mapę na pół, opera znika w zgięciu; nikt się nie rusza
-ofiary | Z | stat | 0.6 | ciąg miejsca: plaża pusta | Pusta plaża: dwadzieścia pięć walizek (po jednej na dziesięć osób), ślady butów, dwa statki odpływają; jedna fala przechodzi przez całą plażę; zostaje siedem walizek; cisza i niedokończony pantofelek
+ofiary | Z | stat | 0.6 | ciąg miejsca: plaża pusta | Pusta plaża: dwadzieścia pięć walizek (po jednej na dziesięć osób), ślady butów, dwa statki odpływają; jedna fala przechodzi przez całą plażę; zostaje siedem walizek; cisza i niedokończony pantofelek; jedna fala podnosi się na cały kadr
 @ mapa_ameryki | Ścienna mapa Ameryki
-flota | PO | pan | 1.0 | rzecz: fala z plaży jest falą na mapie | Fala z plaży jest falą na mapie; pięć papierowych statków płynie z Londynu w stronę dziury; okręt staje im w poprzek i podnosi proporzec; zatrzymują się jeden za drugim i zawracają
+flota | PO | pan | 1.0 | rzecz: ta sama fala zakrywa plażę i odsłania mapę | Fala opada i odsłania mapę; pięć papierowych statków płynie z Londynu w stronę dziury; okręt staje im w poprzek i podnosi proporzec; zatrzymują się jeden za drugim i zawracają
 # 4 | Najdziwniejszy zwrot | Oszukani go bronią, urzędnik od paszportów nie wierzy, sąd go puszcza
 @ londyn_szary | Londyn po powrocie
 bronia | PŚ | stat | 1.0 | rzecz: statek dobija do Londynu | Statek dobija do szarego Londynu, wysiada sześcioro; portret MacGregora, dookoła gazety FRAUD! i HOAX!; stają przy stole

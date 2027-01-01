@@ -547,6 +547,7 @@ def dz_prawda(S_):
 # ---------- ofiary ----------
 # słowa lektora: two hundred and fifty 0,0–1,1 · sailed 1,9 · two ships 3,0–3,4 · At least 3,8–4,2 · a hundred and eighty 5,0–5,7 · died 6,1; potem cisza
 FALA_, SZCZYT, COFA = 4.30, 5.70, 6.30
+CIECIE = 8.80  # koniec ujęcia (film.WYCINEK)
 
 
 def woda(t):
@@ -573,7 +574,7 @@ def kam_ofiary(t):
 
 
 def ofiary(t):
-    """Ten sam brzeg, pusty: dwadzieścia pięć walizek, ślady butów, na horyzoncie odpływają dwa statki · jedna fala przechodzi przez całą plażę i cofa się · zostaje siedem walizek, śladów nie ma · cisza, najazd na niedokończony pantofelek."""
+    """Ten sam brzeg, pusty: dwadzieścia pięć walizek, ślady butów, na horyzoncie odpływają dwa statki · jedna fala przechodzi przez całą plażę i cofa się · zostaje siedem walizek, śladów nie ma · cisza, najazd na niedokończony pantofelek · jedna fala podnosi się na cały kadr i zakrywa cięcie."""
     kam = kam_ofiary(t)
     pora = PORY["pusto"]
     ton = pora[4]
@@ -595,6 +596,7 @@ def ofiary(t):
                 klad(can, RZ.odcien(pantof(), ton), WAL[i][0] + 84, WAL[i][1] - 20, kam, 1.0, -6, 0.46, 0.46)
     plaza(can, t, kam, pora, fala=woda(t), statki=stat, na_piasku=rzeczy)
     winieta(can, (30, 30, 40), 140)
+    M.zalew(can, t - CIECIE)  # fala zakrywa plażę i cięcie na mapę
     return koniec(can, kam)
 
 
@@ -604,9 +606,10 @@ def pantof():
 
 
 def dz_ofiary(S_):
-    from dzwieki import fale, rzecz, swist
+    from dzwieki import fale, rzecz, swist, zalew
     S_.dodaj(fale(S_.T), 0, 0.24)
     S_.dodaj(rzecz("fala", swist(3.8), d=5.0), FALA_ - 0.7, 0.34)
+    S_.dodaj(zalew(M.ZAL_W + M.ZAL_Z), CIECIE - M.ZAL_W, 0.34)
 
 
 UJECIA = {"brzeg": (brzeg, dz_brzeg), "czekaja": (czekaja, dz_czekaja), "prawda": (prawda, dz_prawda), "ofiary": (ofiary, dz_ofiary)}

@@ -278,6 +278,25 @@ def drgniecie(d, t):
     return 0.0, SPOKOJ * 0.4 * d * math.sin(t * 21)
 
 
+ZAL_W, ZAL_Z = 1.05, 1.00  # fala na cięciu: ile sekund się podnosi i ile opada
+
+
+def zalew(can, t, kol=(20, 34, 44), sila=140):
+    """Jedna fala podnosi się od dołu na cały kadr, zakrywa cięcie i opada w następnym ujęciu. t: sekundy od cięcia (w pierwszym ujęciu ujemne); na cięciu obie klatki są takie same."""
+    if not -ZAL_W < t < ZAL_Z:
+        return
+    s = RZ.zalew()
+    if C.SUCHO is not None:
+        return
+    k = ease(pr(t, -ZAL_W, ZAL_W)) if t < 0 else 1 - ease(pr(t, 0, ZAL_Z))  # 1: woda w całym kadrze
+    w = Image.new("RGBA", can.size, (0, 0, 0, 0))
+    klad(w, s, 400 - 70 * t, lerp(1100, 40, k), Kamera(), 1, (-4 if t < 0 else 4) * (1 - k))
+    a = w.getchannel("A")
+    C.winieta(w, kol, sila)
+    w.putalpha(a)
+    can.alpha_composite(w)
+
+
 # ---------- akcenty ----------
 @RY
 def promienie(kol=(244, 214, 132), n=18):

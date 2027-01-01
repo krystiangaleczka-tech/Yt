@@ -263,3 +263,24 @@ Reszta scen bez zmian.
 Porównanie z ocenioną wersją: poza tymi ujęciami miks jest ten sam, różni się tylko miejsce w nagraniu szumu morza i powozu.
 
 **Pliki:** `output/kraj-1822/` (`u_bank.py`, `u_brzeg.py`, `film.py`, `muzyka.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`, `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md` (1.42, tabela).
+
+## 1.01.2027 — przejście z plaży na mapę (2:37)
+
+**Reżyser** wkleił rozbiór klatka po klatce (to miejsce 6/10, całość 9/10): „twardy przeskok zamiast płynnego przejścia”, fale „rozlewają się na Amerykę i Europę” i „gwałtownie kurczą się”, statki „po prostu wyskakują zza wody”,
+„wraca ciężki zoom blur”; do tego pusta plaża „przetrzymana ok. 1 s za długo”. Poprawka z uwagi: jedna warstwa fal na cały kadr jeszcze nad plażą, a fale od razu tylko na oceanie.
+
+**Skąd zgrzyt:** fale na mapie celowo zaczynały 4,4 raza za szerokie i malały, statki wyrastały po kolei, a odjazd zmieniał kadr o 2,5 % na klatkę. Kontrola par oglądała tylko ostatnią i pierwszą klatkę, więc wszystko to przeszło.
+
+| Co | Teraz |
+|---|---|
+| cięcie | jedna fala (`RZ.zalew`, `ruch.zalew`) podnosi się nad plażą przez 1 s, zakrywa cały kadr na 8 klatek, cięcie jest w środku, potem opada i odsłania mapę |
+| fale na mapie | stały rozmiar, tylko na Atlantyku; rozsunięte tak, że nie zasłaniają napisu ATLANTIC |
+| statki | pięć od pierwszej chwili na trasie |
+| kamera | odjazd zaczyna się, gdy fala opada, i jest wolniejszy (1,7 % na klatkę); w tym ujęciu nie ma smugi |
+| plaża | bucik zakrywa fala ok. 0,8 s przed cięciem, więc pusta plaża stoi krócej; długości ujęć bez zmian |
+| dźwięk | szum fali narasta do cięcia i opada po nim (nagranie z paczki, CC0); reszta miksu identyczna (różnica tylko 2:35,9–2:37,5) |
+
+**Kontrole:** przejście obejrzane klatka po klatce (60 klatek); ruch „ofiary”, „flota”, „bronia” 0 błędów; koniec „flota” co do punktu ten sam, więc następne cięcie bez zmian; dźwięki 0 błędów, bez trzasku na cięciu;
+retencja 3:53,9, 0 błędów, 0 uwag; ciągłość 0 / 0 / 5; −16,3 LUFS, szczyt −1,4 dB.
+
+**Pliki:** `output/kraj-1822/` (`rzeczy.py`, `ruch.py`, `u_brzeg.py`, `u_ameryka.py`, `dzwieki.py`, `nagrania.py`), `docs/filmy/kraj-1822/` (`ujecia/dane.py`, `MECHANIKA.md`, `KARTA.md`), `docs/WYTYCZNE_UJEC.md` (1.42, tabela).

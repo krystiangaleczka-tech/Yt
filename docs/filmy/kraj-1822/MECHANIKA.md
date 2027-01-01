@@ -70,7 +70,7 @@ Czego nie mamy, a wzór ma: rachunku odejmowanego na oczach widza. Najbliżej je
 | 16 brzeg → 17 czekaja | **miejsce:** ten sam brzeg, zmierzch | jest |
 | 17 czekaja → 18 prawda | **miejsce:** ten sam brzeg, wiosna | jest |
 | 18 prawda → 19 ofiary | **miejsce:** ten sam brzeg, pusty | jest |
-| 19 ofiary → 20 flota | **rzecz:** fala z plaży → fala na mapie | jest |
+| 19 ofiary → 20 flota | **rzecz:** ta sama fala na cały kadr: zakrywa plażę, opada i odsłania mapę | jest, poprawione 1.01.2027 |
 | 20 flota → 21 bronia | **rzecz:** ostatni statek z mapy dobija do Londynu | jest |
 | 21 bronia → 22 wstyd | **miejsce:** jeden z sześciorga, bliżej | jest |
 | 22 wstyd → 23 paryz | **rzecz:** banknot z kieszeni → banknot na ladzie | jest |

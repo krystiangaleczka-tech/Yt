@@ -38,6 +38,7 @@ fale = lambda d: Z("tlo_morze", d, 0, lambda: W.fale(d))
 deszcz = lambda d: Z("tlo_deszcz", d, 0, lambda: W.deszcz(d))
 cykady = lambda d: Z("tlo_dzungla", d, 0, lambda: W.cykady(d))
 komar = lambda d: Z("owad", d, 0, lambda: W.komar(d))
+zalew = lambda d: Z("tlo_zalew", d, 0, lambda: W.swist(d, 200, 1400))  # fala przez cięcie, najgłośniej w środku
 roj = lambda d: Z("roj", d, 0, lambda: W.komar(d))
 
 

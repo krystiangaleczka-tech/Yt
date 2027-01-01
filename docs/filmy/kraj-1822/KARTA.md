@@ -16,6 +16,7 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - 1.01.2027, muzyka: „musimy zrobić bardzo dobrą muzykę, taką filmową”, „może być muzyka w kodzie, a szczerze musi być”. Partytura w `output/kraj-1822/muzyka.py`, spis próbek z licencją: `MUZYKA.md`.
 - 1.01.2027, kamera i dźwięk: „zmień ten dźwięk tego owada”, „od początku filmu coś kamera laguje”, „owady… za każdym razem mają mieć inny dźwięk bzyczenia, żeby nie nudziło widza, no i inne rzeczy też”, „za mało jest oddaleń kamery albo w ogóle ich nie ma”. Kamera gładka, oddaleń tyle co zbliżeń (Wytyczne 1.42); wszystkie efekty z nagrań CC0 (`SPIS_DZWIEKOW.md`).
 - 1.01.2027, druga ocena scena po scenie (wklejona przez reżysera, 9/10): mniej latających kartek w „glupcy”, krótszy koniec „ofiary”. Film ma 3:53,9.
+- 1.01.2027, trzecia ocena (wklejona przez reżysera, całość 9/10): „jedyny realny zgrzyt” to przejście z plaży na mapę w 2:37. Jedna fala zakrywa cięcie, fale i statki stoją od razu na swoim miejscu, odjazd bez smugi.
 - Czeka: 46 ujęć, próbka muzyki i próbka efektów z nagrań.
 
 ## Etapy

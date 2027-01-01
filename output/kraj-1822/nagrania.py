@@ -244,6 +244,9 @@ def brzmi(u, nr, z, t, tempo, x0):
     d = z.d / tempo
     if r in ("tlo_morze", "tlo_deszcz"):
         return miejsce(r, (MORZE if r == "tlo_morze" else DESZCZ)[u], u, t, d) * moc(z.wzor(), True)
+    if r == "tlo_zalew":
+        y = plik("fala", 1)[:int(d * SR)]
+        return _dopasuj(y * np.sin(np.linspace(0, np.pi, len(y))) ** 2, z)
     if r == "tlo_dzungla":
         i, od, _ = DZUNGLE[u]
         return _dopasuj(_brzegi(kawalek_tla(r, i, od, d), 0.10), z, True)

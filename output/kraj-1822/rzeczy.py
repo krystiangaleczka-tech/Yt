@@ -274,6 +274,19 @@ def fala(v=0, kol=(96, 164, 178), konce=False):
 
 
 @RY
+def zalew(kol=(112, 172, 188)):
+    """Jedna fala na cały kadr: grzbiet u góry, niżej sama woda. Zakrywa cięcie z plaży na mapę (ruch.zalew). Kotwica: środek grzbietu."""
+    w, h = 1960, 1130
+    q = [(-6, 74)]
+    for j in range(10):
+        x = j * 200 - 20
+        q += [(x, 66), (x + 72, 16), (x + 130, 26), (x + 118, 58), (x + 170, 76)]
+    im = kawalek(w, h, [(-6, h + 6)] + krzywa(q + [(w + 6, 66)], 4)[:-4] + [(w + 6, h + 6)], kol, 167, "gladki", edge=6)
+    kr(im, [((20 + (j * 173) % 1900, 130 + j * 21), (20 + (j * 173) % 1900 + 78, 130 + j * 21)) for j in range(46)], sh(kol, 1.5), 0.7, 3.6)
+    return zrob(im, (w / 2, 60), 1.0, kontur=3.0)[0]
+
+
+@RY
 def bank(napis_="BANK"):
     """Fasada banku: kolumny, tympanon, schody, ciemne wejście. Kotwica: środek dołu."""
     w, h, cx, k = 780, 800, 390, (222, 216, 190)
