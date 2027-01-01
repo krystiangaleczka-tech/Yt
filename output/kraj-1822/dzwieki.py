@@ -1,75 +1,100 @@
-"""Zestaw dźwięków z syntezy dla ujęć filmu „Kraj 1822” (bez nagrań). Ścieżka ujęcia: S = Slad(sekundy); S.dodaj(dźwięk, chwila, głośność, x)."""
+"""Efekty do ujęć filmu „Kraj 1822” z prawdziwych nagrań (nagrania.py). Ścieżka ujęcia: S = Slad(sekundy); S.dodaj(dźwięk, chwila, głośność, x).
+
+Funkcje opisują zdarzenie (co, jak długo, jak wysoko), a konkretne nagranie dobiera plan całego filmu: to samo zdarzenie nigdy nie dostaje
+dwa razy z rzędu tego samego pliku, a każdy owad ma swoje (reżyser 1.01.2027: „za każdym razem mają mieć inny dźwięk, żeby nie nudziło widza”).
+"""
 import math
 import wave
 
 import numpy as np
 
+import nagrania as N
+import wzory as W
+
 SR = 48000
-rng = np.random.default_rng(11)
-cz = lambda d: np.arange(int(d * SR)) / SR
+Z = N.Z
 
 
-def pasmo(s, lo, hi):
-    f, q = np.fft.rfft(s), np.fft.rfftfreq(len(s), 1 / SR)
-    return np.fft.irfft(f / (1 + (lo / np.maximum(q, 1)) ** 4) / (1 + (q / hi) ** 4), len(s))
+def _rodzaj_stuku(f, d):
+    if d <= 0.04 or f >= 420:
+        return "tyk"
+    if d <= 0.075 and 110 <= f <= 400:
+        return "krok"
+    if d >= 0.24 or f <= 110 and d >= 0.14:
+        return "ciezkie"
+    return "stuk_jasny" if f >= 200 else "stuk"
 
 
-def ton(f0, f1, d, gas=8.0, atak=0.004, harm=((1, 1.0),)):
-    t = cz(d)
-    fi = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * t / d) / SR
-    return sum(a * np.sin(fi * h) for h, a in harm) * np.minimum(1, t / atak) * np.exp(-gas * t) * np.minimum(1, (d - t) / 0.01)
+stuk = lambda f=170, d=0.14: Z(_rodzaj_stuku(f, d), d, f, lambda: W.stuk(f, d))
+krok = lambda f=150, d=0.10: Z("krok", d, f, lambda: W.stuk(f, d))
+papier = lambda d=0.2: Z("papier_k" if d <= 0.14 else "papier_s" if d < 0.3 else "papier_d", d, 0, lambda: W.papier(d))
+swist = lambda d=0.25, lo=500, hi=2600: Z("swist", d, (lo * hi) ** 0.5, lambda: W.swist(d, lo, hi))
+pop = lambda f=420, d=0.09: Z("pop", d, f, lambda: W.pop(f, d))
+moneta = lambda f=2600: Z("moneta", 0.5, f, lambda: W.moneta(f))
+skrzyp = lambda f=300, d=0.3: Z("skrzyp", d, f, lambda: W.skrzyp(f, d))
+plusk = lambda d=0.6: Z("plusk", d, 0, lambda: W.plusk(d))
+pisz = lambda d=0.5: Z("pioro", d, 0, lambda: W.pisz(d))
+fale = lambda d: Z("tlo_morze", d, 0, lambda: W.fale(d))
+deszcz = lambda d: Z("tlo_deszcz", d, 0, lambda: W.deszcz(d))
+cykady = lambda d: Z("tlo_dzungla", d, 0, lambda: W.cykady(d))
+komar = lambda d: Z("owad", d, 0, lambda: W.komar(d))
+roj = lambda d: Z("roj", d, 0, lambda: W.komar(d))
 
 
-def szum(d, lo, hi, obw=lambda u: np.ones_like(u)):
-    s = pasmo(rng.standard_normal(int(d * SR)), lo, hi)
-    u = cz(d) / d
-    return s / (np.abs(s).max() + 1e-9) * obw(u) * np.minimum(1, np.minimum(u, 1 - u) * d / 0.02 + 0.02)
+def dzwon(f, d=1.0, gas=5):
+    """Dzwonek: krótki brzęk, dzwon kościelny albo nuta (instrument dobiera plan, jeden na akord)."""
+    return Z("dzyn" if gas >= 12 else "koscielny" if f < 500 and d >= 1.5 else "nuta", d, f, lambda: W.dzwon(f, d, gas))
 
 
-swist = lambda d=0.25, lo=500, hi=2600: szum(d, lo, hi, lambda u: np.sin(np.pi * u) ** 2)
-stuk = lambda f=170, d=0.14: ton(f * 1.5, f, d, 30, 0.001, ((1, 1), (2.7, 0.35))) + 0.35 * szum(d, 300, 3000, lambda u: np.exp(-18 * u))
-papier = lambda d=0.2: szum(d, 1400, 7500, lambda u: np.sin(np.pi * u) ** 0.7 * (0.55 + 0.45 * np.sign(np.sin(u * 60))))
-dzwon = lambda f, d=1.0, gas=5: ton(f, f, d, gas, 0.002, ((1, 1), (2.76, 0.45), (5.4, 0.2)))
-pop = lambda f=420, d=0.09: ton(f * 0.55, f * 1.5, d, 26, 0.002)
-moneta = lambda f=2600: dzwon(f, 0.5, 9) + 0.6 * dzwon(f * 1.34, 0.5, 11)
-skrzyp = lambda f=300, d=0.3: ton(f, f * 1.35, d, 3, 0.03, ((1, 1), (2, 0.6), (3, 0.5), (5, 0.3))) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 46 * cz(d))))
-fale = lambda d: szum(d, 120, 1500, lambda u: 0.55 + 0.45 * np.sin(u * d * 2.1))
-deszcz = lambda d: szum(d, 1800, 9000) * 0.7 + szum(d, 300, 1200) * 0.3
-pisz = lambda d=0.5: szum(d, 2200, 5200, lambda u: 0.4 + 0.6 * np.abs(np.sin(u * d * 26)))
-
-
-def plusk(d=0.6, g=1.0):
-    s = szum(d, 250, 5200, lambda u: np.minimum(1, u / 0.012) * np.exp(-6.5 * u)) + 0.8 * np.pad(ton(170, 62, 0.22, 14), (0, int(d * SR) - int(0.22 * SR)))
-    return s * g
-
-
-def komar(d):
-    t = cz(d)
-    fi = 2 * np.pi * np.cumsum(560 + 60 * np.sin(2 * np.pi * 1.7 * t) + 30 * np.sin(2 * np.pi * 7 * t)) / SR
-    return (np.sin(fi) + 0.6 * np.sin(2 * fi) + 0.4 * np.sin(3 * fi)) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.05)
-
-
-def cykady(d):
-    t = cz(d)
-    s = pasmo(rng.standard_normal(len(t)), 4200, 6800) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 19 * t))) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.6 * t))
-    return s / np.abs(s).max() * np.minimum(1, t / 0.12) * np.minimum(1, (d - t) / 0.05)
+def rzecz(rodzaj, jak=None, d=None, nr=None):
+    """Zdarzenie z nazwanego rodzaju (drzwi_otw, mlotek, stempel, tkanina …); `jak`: dźwięk, z którego bierze głośność i długość; `nr`: konkretne nagranie."""
+    jak = jak or stuk(170, 0.14)
+    return Z(rodzaj, d or jak.d, 0, jak.wzor, nr)
 
 
 class Slad:
-    def __init__(self, T, tempo=1.0):
+    def __init__(self, T, tempo=1.0, ujecie=""):
         """tempo: ile sekund rozpisanych zdarzeń mieści się w sekundzie ujęcia (film.TEMPO); `T` i chwile w `dodaj` są w czasie rozpisanym."""
-        self.T, self.n, self.tempo = T * tempo, int(round(T * SR)), tempo
+        self.T, self.n, self.tempo, self.ujecie, self.nr = T * tempo, int(round(T * SR)), tempo, ujecie, 0
         self.mix = np.zeros((self.n, 2))
 
+    def _brzmi(self, s, u, x):
+        if isinstance(s, Z):
+            s = N.brzmi(self.ujecie, self.nr, s, u / self.tempo, self.tempo, x)
+            self.nr += 1
+        return s
+
     def dodaj(self, s, t, g=1.0, x=400):
-        i = int(max(0, t) / self.tempo * SR)
+        u = max(0, t)
+        if isinstance(s, Z) and u >= self.T:  # po końcu ujęcia
+            self.nr += 1
+            return
+        self.wloz(self._brzmi(s, u, x), u / self.tempo, g, x)
+
+    def uciete(self, s, u, g=1.0, x=400):
+        """Dźwięk, który zaczął się przed cięciem (u < 0): gra dalej od środka."""
+        if isinstance(s, Z) and -u > s.d + 1.5:  # dawno wybrzmiał
+            self.nr += 1
+            return
+        s, n = self._brzmi(s, u, x), int(-u / self.tempo * SR)
+        if n < len(s) - 2400:
+            s = s[n:].copy()
+            s[:960] = (s[:960].T * np.linspace(0, 1, 960)).T
+            self.wloz(s, 0, g, x)
+
+    def wloz(self, s, sek, g, x):
+        i = int(sek * SR)
         s = s[:max(0, self.n - i)] * g
+        if s.ndim == 2:
+            self.mix[i:i + len(s)] += s
+            return
         p = min(1, max(0, (x + 420) / 1640)) * 0.7 + 0.15
         self.mix[i:i + len(s), 0] += s * math.cos(p * math.pi / 2)
         self.mix[i:i + len(s), 1] += s * math.sin(p * math.pi / 2)
 
     def zapisz(self, plik):
-        m = self.mix / max(1, np.abs(self.mix).max() / 0.92)
+        from muzyka import ogranicz
+        m = ogranicz(self.mix, 0.92)[0] if np.abs(self.mix).max() > 0.92 else self.mix  # ścina same szczyty, nie ścisza całego ujęcia
         with wave.open(str(plik), "wb") as w:
             w.setnchannels(2)
             w.setsampwidth(2)

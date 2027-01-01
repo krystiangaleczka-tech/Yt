@@ -242,7 +242,7 @@ def kam_paryz(t):
     p0 = M.wprost(M.kadr_za(SZ.kam_wstyd(5.74), (SZ.OJ[1] + 58 * SZ.OJ[2], pas - 214 * SZ.OJ[2]), (NOTX, NOTY - 12), S / SZ.OJ[2]), (600, 556, 0.93))
     x, y, z = M.kam_tor(t, [(0, p0), (0.18, p0), (1.10, (360, 530, 0.98), ease), (POKAZ - 0.1, (380, 530, 1.0)), (POKAZ + 0.16, (190, 470, 1.62), wyh), (STUK + 0.16, (190, 470, 1.68)), (FALA_ + 0.10, (600, 556, 0.93), wyh), (BIEGNA, (610, 556, 0.95)), (ROLETA, (OKX - 180, 600, 1.10), ease), (WSUWA, (OKX - 150, 600, 1.16)), (8.7, (OKX - 40, 640, 1.84), ease)])
     d = 7 * math.exp(-9 * (t - FLIP - 0.3)) * (t > FLIP + 0.3) + 6 * math.exp(-10 * (t - STUK)) * (t > STUK) + 5 * math.exp(-10 * (t - ROLETA - 0.24)) * (t > ROLETA + 0.24)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def ulica_p(can, t, kam):
@@ -388,17 +388,17 @@ def mcg(can, t, v, kam):
 
 
 def dz_paryz(S_):
-    from dzwieki import moneta, papier, pop, skrzyp, stuk, swist
+    from dzwieki import krok, moneta, papier, pop, rzecz, skrzyp, stuk, swist
     S_.dodaj(papier(0.18), ZDEJ, 0.16, 160)
     S_.dodaj(swist(0.3, 500, 1800), FLIP, 0.22, 350)
     S_.dodaj(stuk(170, 0.14), FLIP + 0.32, 0.40, 350)
     for a in (SPRZ + 0.6, SPRZ + 1.1, *(FALA_ + 0.46 + 0.13 * j for j in range(7))):
-        S_.dodaj(moneta(2300), a, 0.16, 480)
+        S_.dodaj(rzecz("monety", moneta(2300)), a, 0.16, 480)
         S_.dodaj(stuk(120, 0.10), a, 0.20, 480)
     S_.dodaj(stuk(300, 0.08), STUK, 0.40, 200)
     S_.dodaj(skrzyp(260, 0.12), STUK + 0.48, 0.20, 240)
     for j in range(12):
-        S_.dodaj(stuk(150, 0.06), BIEGNA + 0.05 + 0.085 * j, 0.16, 700 + 70 * j)
+        S_.dodaj(krok(150, 0.06), BIEGNA + 0.05 + 0.085 * j, 0.16, 700 + 70 * j)
     S_.dodaj(skrzyp(180, 0.26), ROLETA, 0.24, 900)
     S_.dodaj(stuk(140, 0.12), ROLETA + 0.26, 0.40, 900)
     S_.dodaj(papier(0.5), WSUWA + 0.1, 0.20, 800)
@@ -414,9 +414,9 @@ PX2, PY2 = OKX + 44, POLKA + 2  # paszport pod pieczątką
 def kam_urzednik(t):
     k = kam_paryz(8.66)
     p0 = M.wprost((k.x, k.y, k.z), (OKX, 610, 1.6))
-    x, y, z = M.kam_tor(t, [(0, p0), (0.9, (OKX - 60, 610, 1.90), ease), (KRECI[0], (OKX - 84, 606, 1.94)), (LUPA, (OKX - 100, 606, 2.02)), (POROWN + 0.3, (OKX - 20, 604, 1.80), ease), (BIERZ_S, (OKX, 604, 1.84)), (NON_ - 0.10, (OKX + 10, 612, 1.70), ease), (NON_, (OKX + 14, 616, 1.82), wyh), (LANC, (OKX + 40, 606, 1.84)), (LANC + 0.44, (OKX + 60, 604, 1.86)), (8.46, (PX2 + 4, PY2 + 4, 3.1), ease), (9, (PX2 + 4, PY2 + 4, 3.14))])
+    x, y, z = M.kam_tor(t, [(0, p0), (0.1, p0), (2.1, (OKX - 60, 590, 1.16), ease), (2.3, (OKX - 60, 590, 1.16)), (2.5, (OKX - 84, 606, 1.94)), (LUPA, (OKX - 100, 606, 2.02)), (POROWN + 0.3, (OKX - 20, 604, 1.80), ease), (4.5, (OKX, 604, 1.84)), (NON_ - 0.20, (OKX - 90, 596, 1.20), ease), (NON_ + 0.35, (OKX + 14, 616, 1.70), ease), (LANC, (OKX + 40, 606, 1.84)), (LANC + 0.44, (OKX + 60, 604, 1.86)), (8.46, (PX2 + 4, PY2 + 4, 3.1), ease), (9, (PX2 + 4, PY2 + 4, 3.14))])
     d = 13 * math.exp(-9 * (t - NON_)) * (t > NON_) + 6 * math.exp(-9 * (t - LANC - 0.16)) * (t > LANC + 0.16) + 3 * sum(math.exp(-12 * (t - a)) * (t > a) for a in KRECI)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def obrot_g(t):
@@ -507,17 +507,17 @@ def reka_s(can, t, v, kam, p, s):
 
 
 def dz_urzednik(S_):
-    from dzwieki import papier, skrzyp, stuk, swist, szum as sz
+    from dzwieki import papier, rzecz, skrzyp, stuk, swist
     S_.dodaj(papier(0.3), BIERZE, 0.22, 380)
     for i, a in enumerate(KRECI):
         S_.dodaj(stuk(240, 0.07), a, 0.26, 260)
-        S_.dodaj(sz(0.6, 300, 1600, lambda u: (1 - u) ** 1.5), a + 0.02, 0.10 + 0.03 * i, 260)
+        S_.dodaj(rzecz("toczy", swist(0.6), d=0.7), a + 0.02, 0.10 + 0.03 * i, 260)
     S_.dodaj(papier(0.2), POROWN + 0.2, 0.18, 460)
     S_.dodaj(stuk(200, 0.08), BIERZ_S + 0.1, 0.22, 520)
     S_.dodaj(swist(0.18, 400, 1400), NON_ - 0.18, 0.20, 440)
-    S_.dodaj(stuk(80, 0.30), NON_, 0.80, 440)
-    for j in range(5):
-        S_.dodaj(stuk(620 + 60 * (j % 2), 0.05), LANC + 0.03 * j, 0.20, 640)
+    S_.dodaj(rzecz("stempel", stuk(80, 0.30)), NON_, 0.80, 440)
+    S_.dodaj(stuk(80, 0.30), NON_, 0.40, 440)
+    S_.dodaj(rzecz("lancuch", stuk(620, 0.05)), LANC, 0.36, 640)
     S_.dodaj(stuk(130, 0.2), LANC + 0.16, 0.40, 640)
 
 

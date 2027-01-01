@@ -130,13 +130,17 @@ bieg_u = lambda t: 0.06 + 0.94 * tor(t, [(0, 0), (STAJE, 1, lambda u: u + 0.10 *
 OPX, OPY = PGX + 724, PY0 + 548
 
 
-def kam_plan(t):
+def _droga_plan(t):
     x, y, _ = na_trasie(bieg_u(t))
     a = tor(t, [(0, 1.0), (0.95, 0.0, ease), (9, 0)])  # odjazd od bohatera
     b = ease(pr(t, 1.55, 0.95))  # dojazd do opery
-    z = lerp(lerp(0.98, 2.0, a), 1.62, b)
+    z = lerp(lerp(0.98, 1.5, a), 1.34, b)
     cx, cy = lerp(lerp(PGX + 0.30 * (x - PGX), x + 8, a), OPX - 40, b), lerp(lerp(PY0 + 420, y - 60, a), OPY - 70, b)
-    return Kamera(cx, cy, z)
+    return cx, cy, z
+
+
+def kam_plan(t):
+    return Kamera(*M.powoli(_droga_plan, t, 0.34))
 
 
 def plan(t):
@@ -224,7 +228,9 @@ def belka_p(w, h, n):
 
 
 def kam_prasa(t):
-    return Kamera(tor(t, [(0, 400), (1.9, 470, ease)]), 564, tor(t, [(0, 1.06), (1.9, 1.0, ease)]))
+    u = pr(t, -0.2, 2.3)  # oddalenie od biegnącego Chrisa do całej drukarni
+    u = u * u * (3 - 2 * u)
+    return Kamera(lerp(400, 470, u), lerp(446, 560, u), math.exp(lerp(math.log(1.34), 0, u)))
 
 
 VT = 560.0  # prędkość papieru
@@ -267,7 +273,7 @@ def prasa_w(t):
 
 def dz_prasa(S_):
     for j in range(8):
-        S_.dodaj(DZ.stuk(90 + 8 * (j % 2), 0.16), 0.04 + 0.24 * j, 0.5, 400)
+        S_.dodaj(DZ.rzecz("ciezkie", DZ.stuk(90, 0.16), nr=11 + j % 2), 0.04 + 0.24 * j, 0.5, 400)
         S_.dodaj(DZ.papier(0.14), 0.14 + 0.24 * j, 0.30, 800)
     S_.dodaj(DZ.skrzyp(170, 0.5), 0.1, 0.12, 300)
 
@@ -401,7 +407,9 @@ DZIE = 720  # jedyna moneta ze skarbonki
 
 
 def kam_stol(t):
-    return Kamera(400, 566, tor(t, [(0, 1.10), (1.7, 1.0, ease)]))
+    u = pr(t, -0.2, 2.1)  # oddalenie od kilku monet do całego stołu
+    u = u * u * (3 - 2 * u)
+    return Kamera(lerp(300, 400, u), lerp(470, 566, u), math.exp(lerp(math.log(1.66), 0, u)))
 
 
 def stol_z(t):

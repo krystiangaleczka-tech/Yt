@@ -116,7 +116,7 @@ def kam_kanapa(t):
     p0 = M.wprost((k.x - (FN.KTX - 10 - 400), k.y, k.z), (400, 590, 0.98))
     x, y, z = M.kam_tor(t, [(0, p0), (SKLAD + 0.1, p0), (0.9, (400, 590, 0.98), ease), (TEL - 0.2, (392, 584, 1.10)), (TEL + 0.3, (360, 570, 1.42), ease), (REKL - 0.1, (340, 560, 1.50)), (REKL + 0.5, (HX - 100, 556, 2.20), ease), (CENA_ - 0.34, (HX - 104, 556, 2.30)), (CENA_ - 0.02, (TX + 14, TY - 8, 3.30), ease), (KUP_ + 0.42, (TX + 12, TY + 4, 3.38)), (KUP_ + 0.80, (HX - 116, 562, 2.44), ease), (9.1, (HX - 116, 562, 2.50))])
     d = 9 * math.exp(-8 * (t - SPADL)) * (t > SPADL)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def pokoj_k(can, t, kam, q=1.0, ks=1.0):
@@ -216,7 +216,7 @@ def chris_k(can, t, v, kam, klam=None):
 
 
 def dz_kanapa(S_):
-    from dzwieki import papier, pop, stuk, swist, ton
+    from dzwieki import papier, pop, rzecz, stuk, swist
     S_.dodaj(papier(0.34), 0.02, 0.40, 400)
     S_.dodaj(papier(0.3), SKLAD, 0.34, 400)
     S_.dodaj(swist(0.3, 300, 1500), 0.30, 0.22, 380)
@@ -225,8 +225,7 @@ def dz_kanapa(S_):
     for a in (1.44, 1.70):
         S_.dodaj(stuk(130, 0.09), a, 0.26, 500)
     S_.dodaj(stuk(260, 0.07), TEL, 0.36, 240)
-    for j, a in enumerate((REKL, REKL + 0.12)):
-        S_.dodaj(ton(880 + 294 * j, 880 + 294 * j, 0.22, 9, 0.003), a, 0.16, 240)
+    S_.dodaj(rzecz("telefon", pop(620), nr=0), REKL, 0.30, 240)
     for j, a in enumerate((PALMY, PALAC_, CENA_, KUP_)):
         S_.dodaj(pop(430 + 60 * j), a, 0.34, 240)
 
@@ -244,7 +243,7 @@ def kat_t(c):
 def kam_klamra(t):
     k = kam_kanapa(9.06)
     p0 = M.wprost((k.x, k.y, k.z), (HX - 60, 540, 1.9))
-    x, y, z = M.kam_tor(t, [(0, p0), (0.62, (TX + 6, TY + 4, 3.10), ease), (ODP + 0.60, (TX + 8, TY + 6, 3.24)), (SPOJ - 0.05, (HX - 66, 540, 1.98), ease), (5.2, (HX - 30, 520, 2.24), ease)])
+    x, y, z = M.kam_tor(t, [(0, p0), (0.62, (TX + 6, TY + 4, 3.10), ease), (ODP + 0.60, (TX + 8, TY + 6, 3.24)), (SPOJ - 0.05, (HX - 66, 540, 1.98), ease), (5.9, (400, 592, 1.0), ease)])  # finał: oddalenie do całego pokoju, jak w pierwszym ujęciu na kanapie
     return Kamera(x, y, z)
 
 
@@ -269,7 +268,7 @@ def dz_klamra(S_):
     from dzwieki import komar, skrzyp, stuk
     S_.dodaj(skrzyp(330, 0.12), ODP, 0.26, 240)
     S_.dodaj(stuk(210, 0.09), ODP + 0.18, 0.34, 240)
-    S_.dodaj(komar(2.3), ODP + 0.9, 0.12, 420)
+    S_.dodaj(komar(2.3), ODP + 0.9, 0.09, 420)
 
 
 UJECIA = {"kanapa": (kanapa, dz_kanapa), "klamra": (klamra, dz_klamra)}

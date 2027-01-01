@@ -96,7 +96,7 @@ def kam_drozej(t):
     x, y, z = M.kam_tor(t, [(0, (250, 640, 1.95)), (0.40, (250, 640, 1.98)), (1.15, (196, 584, 1.0), ease), (TLUM - 0.02, (176, 588, 1.10)),  # jeden szeroki kadr: tablica z ceną i pierwsi w kolejce naraz
                       (TLUM + 0.30, (860, 414, 0.64), wyh), (OKO - 0.10, (880, 412, 0.625)), (OKO + 0.12, (190, 560, 1.20), wyh), (4.88, (200, 562, 1.20)), (5.06, (532, 600, 1.20), wyh), (6, (532, 600, 1.20))])  # koniec: trzej panowie w tym samym miejscu kadru co przed bankiem
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((PLIK, 6), (KARTA1, 9), (KARTA2, 9), (OKO + 0.3, 5)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def cena_na_tablicy(can, t, kam):
@@ -211,13 +211,12 @@ def bohater_dr(can, t, v, kam):
 
 
 def dz_drozej(S_):
-    from dzwieki import dzwon, moneta, papier, pop, stuk, swist, szum as sz
-    S_.dodaj(sz(S_.T, 150, 900), 0, 0.03)
+    from dzwieki import dzwon, moneta, papier, pop, rzecz, stuk, swist
     S_.dodaj(stuk(150, 0.2), PLIK, 0.8, 160)
     S_.dodaj(papier(0.12), PLIK, 0.3, 160)
     for i, (a, _) in enumerate(WORKI):
         S_.dodaj(stuk(190 + 12 * (i % 3), 0.14), a, 0.42, 480)
-        S_.dodaj(moneta(2300 + 160 * (i % 4)), a + 0.02, 0.15, 480)
+        S_.dodaj(rzecz("monety", moneta(2300)), a + 0.02, 0.15, 480)
     S_.dodaj(swist(0.2), 0.56, 0.3)
     for j in range(4):
         S_.dodaj(stuk(280 + 30 * (j % 2), 0.05), BIEG + 0.05 + 0.10 * j, 0.24, -20 - 40 * j)
@@ -225,7 +224,7 @@ def dz_drozej(S_):
         S_.dodaj(swist(0.14), a - 0.14, 0.28, -300)
         S_.dodaj(stuk(210, 0.16), a, 0.8, -300)
         S_.dodaj(papier(0.18), a + 0.02, 0.3, -300)
-    S_.dodaj(sz(0.5, 200, 700, lambda u: 1 - u), KARTA1 + 0.1, 0.05, 800)
+    S_.dodaj(rzecz("westchnienie", swist(0.5), d=1.3, nr=0), KARTA1 + 0.06, 0.12, 800)
     for i in range(12):
         S_.dodaj(pop(360 + 45 * (i % 5)), max(WIWAT + 0.04 * i, KOLEJKA[i][1] + 0.4), 0.16, KOLX(i))
     for j, f in enumerate((784, 988, 1175)):
@@ -286,9 +285,9 @@ def _start_mi():
 def kam_mieszkac(t):
     p0 = _start_mi()
     x, y, z = M.kam_tor(t, [(0, p0), (PUK + 0.34, p0), (PUK + 0.54, (430, 590, 1.18), wyh), (RODZ, (440, 590, 1.2)), (RODZ + 0.22, (640, 596, 1.40), wyh), (DOMEK - 0.10, (640, 596, 1.42)), (DOMEK + 0.08, (520, 590, 1.30), wyh), (ODPADA - 0.06, (520, 590, 1.32)),
-                      (ODPADA + 0.10, (222, 524, 1.80), wyh), (ZASL + 0.20, (222, 524, 1.80)), (OKO2 - 0.06, (222, 524, 1.80)), (OKO2 + 0.12, (244, 504, 2.0), wyh), (7, (244, 502, 2.14))])
+                      (ODPADA + 0.10, (222, 524, 1.80), wyh), (ZASL + 0.10, (222, 524, 1.84)), (7.0, (560, 590, 0.98), ease)])  # oddalenie: on zasłania dziurę, a obok stoi szczęśliwa rodzina
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((PUK, 4), (PUK + 0.18, 4), (W1, 7), (W2, 6), (W3, 4), (ZASL, 6)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 @RY
@@ -359,7 +358,7 @@ def mieszkac(t):
         if t < a + 0.4:
             T.idzie(can, t, kam, kto, x0, ZIE + 10, s, -1, 2.0, 0.3 * i, "radosc", "")
         else:
-            rad = t < ODPADA + 0.3
+            rad = t < ODPADA + 0.3 or t > ZASL + 0.30 + 0.12 * i  # dziura zasłonięta: znowu się cieszą
             sk = 22 * abs(math.sin((t - RODZ) * 7.4 + i)) if RODZ + 0.05 * i < t < ODPADA else 0
             T.stoi(can, kam, kto, x0, ZIE + 10 - sk, s, -1, "radosc" if rad else "zdziwienie", ("machac", "", "gora")[i] if RODZ + 0.05 * i < t < ODPADA else "wskaz" if i == 0 and t < 1.3 else "", rot=2.5 * math.sin(t * 5 + i), wz=1)
     winieta(can, sila=140)
@@ -399,8 +398,7 @@ def bohater_mi(can, t, v, kam):
 
 
 def dz_mieszkac(S_):
-    from dzwieki import cykady, dzwon, papier, pop, skrzyp, stuk, swist, szum as sz
-    S_.dodaj(sz(S_.T, 150, 900), 0, 0.03)
+    from dzwieki import cykady, dzwon, papier, pop, skrzyp, stuk, swist
     for j in range(5):
         S_.dodaj(papier(0.06), 0.02 + 0.11 * j, 0.22, 330)
     for a in (PUK, PUK + 0.18):

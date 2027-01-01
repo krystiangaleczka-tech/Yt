@@ -204,3 +204,47 @@ w „pogrzeb” to rok emerytury i obywatelstwa, bo lektor mówi o nich przed po
 - Do decyzji reżysera: 46 ujęć i próbka muzyki (nowy rodzaj dźwięku czeka na zgodę).
 - Lektor: po nagraniu głosu muzyka schodzi o 8 dB pod kwestiami, a próg 16 dB trzeba zmierzyć.
 - Bez zmian: efekty robocze, drugie źródło spoza Wikipedii dla haka i puenty, flaga i herb w drugim źródle, wgranie do Studio.
+
+## 1.01.2027 — gładka kamera, oddalenia, efekty z prawdziwych nagrań
+
+**Reżyser:** „W 29 zmień ten dźwięk tego owada, od początku filmu coś kamera laguje, nie wiem czemu, czy to przez tę zmianę? […] więcej dźwięków, bo jeśli mamy owady i one są np. 3/4 razy na cały film,
+to one za każdym razem mają mieć inny dźwięk bzyczenia, żeby nie nudziło widza, no i inne rzeczy też”, a potem: „I według mnie za mało jest oddaleń kamery albo w ogóle ich nie ma”.
+
+**Skąd zacinanie:** tak, z poprzedniej zmiany. Powolna kamera była wygładzana z 11 punktów, więc każdy ruch był schodkami (2127 zmian kierunku przyspieszenia w filmie), do tego drżenie po uderzeniach
+i smuga, która raz była, a raz nie. Pojedyncze klatki wyglądały dobrze, dlatego poprzednia kontrola tego nie złapała.
+
+**Co się zmieniło**
+
+| Uwaga | Zmiana |
+|---|---|
+| kamera laguje | nowa droga kamery (`ruch.powoli`, `kam_tor`): gładki łuk liczony gęściej niż co klatkę, jedno miękkie skinienie zamiast drżenia, stała krótka smuga |
+| za mało oddaleń | 17 ujęć ma nowe albo mocniejsze oddalenie; lista z tym, co odsłania: `MECHANIKA.md`, sekcja 6 |
+| owad w 0:29 | zamiast jednego tonu z syntezy nagranie muchy przy mikrofonie, a dżungla z dziury to nagranie bagna |
+| każdy owad inny | dziewięć wystąpień, dziewięć nagrań (komar, trzmiel, mucha, osa, pszczoły), a rój w dżungli to trzy kolejne |
+| „i inne rzeczy też” | wszystkie efekty filmu są teraz z nagrań: kroki osobno po drewnie, bruku i piasku, papier, monety, stuknięcia, drzwi, młotek, pieczątka, pióro, dzwony, morze, deszcz. Doszły mewy, gwar ulicy, stara prasa drukarska, powóz, świerszcze, wiatr |
+
+**Przy okazji:** rodzina w „mieszkac” cieszy się znowu, gdy Chris zasłoni dziurę (wcześniej była wtedy poza kadrem); „zamiana” zaczyna się szerzej, żeby matka miała w kadrze głowę.
+
+**Pliki:** `output/kraj-1822/` (`ruch.py`, `u_*.py`, `ujecie_01.py`, `film.py`, `dzwieki.py`, `dzwiek_01.py`, nowe `nagrania.py`, `wzory.py`, `efekty_przygotuj.py`, `kontrola_dzwieku.py`),
+`docs/filmy/kraj-1822/` (`SPIS_DZWIEKOW.md`, `MECHANIKA.md`, `KARTA.md`, `ujecia/ksiega.py`: D18–D19), `docs/WYTYCZNE_UJEC.md` (1.42, tabela), `docs/podrecznik/08_DZWIEK.md`.
+Nagrania leżą poza repozytorium (`/home/user/efekty_probki`), odtwarza je `efekty_przygotuj.py pobierz` i `potnij`.
+
+### Kontrole
+
+| Kontrola | Wynik |
+|---|---|
+| Płynność mierzona z gotowego obrazu (4 fragmenty, dawniej → teraz) | drżenie przesuwu 0,9–10,4 → 0,1–0,8 px na klatkę, drżenie zbliżenia 2,3–13,9 → 0,2–1,9 px |
+| Zmiany kierunku przyspieszenia kamery w filmie | 2127 → 37 |
+| Czytelne oddalenia (co najmniej 0,9 s i ×1,28) | 21 w 18 ujęciach → 32 w 27; przybliżanie 127 → 114 s, oddalanie ok. 78 → 99 s |
+| Ruch i dźwięk klipów (`kontrola_ruchu.py`) | 0 błędów w 46 klipach |
+| Dźwięki (`kontrola_dzwieku.py`) | 0 błędów; 378 różnych nagrań, każdy owad i każda dżungla z innego; każde nagranie ma autora i źródło w spisie |
+| Owady wobec muzyki | pierwszy (0:04) ginął pod czołówką, podgłośniony o 7 dB; pozostałe przebijają się w swoich pasmach |
+| Pary cięć z gotowego filmu | obejrzane wszystkie 45, bez poprawek |
+| Łokcie | 0 błędów w „mieszkac”, „krol”, „stawka”; w pozostałych pozy bez zmian |
+| Retencja | 0 błędów, 0 uwag |
+| Ciągłość | waga 3 / 2 / 1: 0 / 0 / 5 |
+| Głośność | −16,3 LUFS, szczyt −1,4 dB |
+
+### Otwarte
+- Do decyzji reżysera: 46 ujęć, próbka muzyki i próbka efektów z nagrań (nowy rodzaj dźwięku czeka na zgodę; nie da się go ocenić pomiarem).
+- Bez zmian: lektor, drugie źródło spoza Wikipedii dla haka i puenty, flaga i herb w drugim źródle, wgranie do Studio.

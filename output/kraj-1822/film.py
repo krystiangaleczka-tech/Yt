@@ -32,18 +32,7 @@ import dzwiek_01  # noqa: E402
 import ujecie_01  # noqa: E402
 
 
-def _dz_idea(S):
-    """Efekty pierwszego ujęcia mają własny moduł; tu tylko na ścieżkę klipu."""
-    import wave
-    dzwiek_01.zapisz(BUD / "zap_idea_efekty.wav")
-    with wave.open(str(BUD / "zap_idea_efekty.wav")) as w:
-        a = C.np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2) / 32768
-    (BUD / "zap_idea_efekty.wav").unlink()
-    n = min(len(a), S.n)
-    S.mix[:n] += a[:n]
-
-
-UJ["zap_idea"] = (ujecie_01.klatka, _dz_idea)
+UJ["zap_idea"] = (ujecie_01.klatka, dzwiek_01.dz_zap_idea)
 
 # ujęcia, które są fragmentem dłuższej sceny (podział kwestii: dane.CZESCI): ujęcie: (scena, od, do) w czasie rozpisanym sceny
 WYCINEK = dict(przewodnik=("przewodnik", 0, 2.31), opera=("przewodnik", 4.80, 9.70), szewc=("szewc", 0, 2.69), ambasada=("szewc", 4.20, 10.60), drozej=("drozej", 0, 2.58), zamiana=("zamiana", 0, 6.33), zloto=("zamiana", 7.98, 9.10),
@@ -59,12 +48,7 @@ class SladOd:
 
     def dodaj(self, s, t, g=1.0, x=400):
         u = max(0, t) - self.od
-        if u >= 0:
-            self.S.dodaj(s, u, g, x)
-        elif (n := int(-u / self.S.tempo * 48000)) < len(s) - 2400:
-            s = s[n:].copy()
-            s[:960] *= C.np.linspace(0, 1, 960)
-            self.S.dodaj(s, 0, g, x)
+        (self.S.dodaj if u >= 0 else self.S.uciete)(s, u, g, x)
 
 
 def _wytnij(scena, od):
@@ -119,8 +103,12 @@ def klatek(plik):
 def zmontuj(k):
     """Dźwięk ujęcia i sklejenie narysowanych kawałków; gdy kawałków już nie ma, podmienia sam dźwięk w gotowym klipie."""
     import dzwieki
-    S = dzwieki.Slad(round(dane.CZAS[k] * C.FPS) / C.FPS, TEMPO(k))
+    import nagrania
+    import wzory
+    nagrania.zaplanuj(UJ, {u[2]: round(dane.CZAS[u[2]] * C.FPS) / C.FPS for u in dane.ujecia()}, TEMPO)
+    S = dzwieki.Slad(round(dane.CZAS[k] * C.FPS) / C.FPS, TEMPO(k), k)
     UJ[k][1](S)
+    nagrania.dodatki(S, wzory.fale(3.0), wzory.stuk(170, 0.14))
     S.zapisz(BUD / f"{k}.wav")
     cz, wy = sorted(BUD.glob(f"{k}_[0-9][0-9].mp4")), BUD / f"{k}.mov"
     if cz:

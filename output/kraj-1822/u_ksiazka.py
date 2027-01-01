@@ -107,9 +107,9 @@ UCIEKA = 6.92  # pokazał rodzinie drogę, a sam wybiega w lewo za kadr (reżyse
 
 def kam_stawka(t):
     x, y, z = M.kam_tor(t, [(0, (150, 600, 1.02)), (0.34, (-60, 600, 1.10), wyh), (BANK_ + 0.3, (-60, 604, 1.12)), (1.5, (-70, 600, 1.16)), (TAB - 0.10, (-70, 588, 1.20)), (TAB + 0.10, (-90, 506, 1.46), wyh), (BON - 0.12, (-92, 502, 1.52)), (BON + 0.10, (-40, 590, 1.10)), (4.30, (60, 600, 1.08)),
-                      (STAT + 0.06, (690, 600, 1.14)), (5.55, (760, 640, 1.20)), (5.72, (770, 690, 1.62), wyh), (DOB, (772, 690, 1.66)), (DOB + 0.30, (930, 620, 1.12), wyh), (7.7, (1080, 640, 1.24)), (SZUKA, (1130, 650, 1.30)), (SZUKA + 0.22, (1190, 700, 1.74), wyh), (9.5, (1184, 704, 1.80)), (9.86, (1096, 750, 2.10), wyh), (11.0, (1092, 752, 2.24))])
+                      (STAT + 0.06, (690, 600, 1.14)), (5.55, (760, 640, 1.20)), (5.72, (770, 690, 1.62), wyh), (DOB, (772, 690, 1.66)), (DOB + 0.30, (930, 620, 1.12), wyh), (7.7, (1080, 640, 1.24)), (SZUKA, (1160, 680, 1.56)), (9.3, (1180, 704, 1.84)), (11.6, (1230, 590, 0.92), ease)])  # oddalenie: rodzina robi się malutka przed wielką pustką
     w = sum(math.exp(-11 * (t - a)) * (t > a) for a in LADUJE) * 5 + 9 * math.exp(-9 * (t - BANK_ - 0.12)) * (t > BANK_ + 0.12) + 9 * math.exp(-9 * (t - DOB)) * (t > DOB) + 8 * math.exp(-9 * (t - TAB - 0.1)) * (t > TAB + 0.1)
-    return Kamera(x, y, z, M.SPOKOJ * w * math.sin(t * 73), M.SPOKOJ * w * math.cos(t * 61))
+    return Kamera(x, y, z, *M.drgniecie(w, t))
 
 
 def biegnie(t):
@@ -341,7 +341,7 @@ def ojciec(can, t, v, kam, x, zie, s, obr):
 
 
 def dz_stawka(S_):
-    from dzwieki import dzwon, fale, moneta, papier, plusk, pop, skrzyp, stuk, swist
+    from dzwieki import dzwon, fale, moneta, papier, plusk, pop, rzecz, skrzyp, stuk, swist
     S_.dodaj(papier(0.36), 0, 0.5)
     S_.dodaj(swist(0.3), 0.02, 0.3)
     for j in range(5):
@@ -357,7 +357,7 @@ def dz_stawka(S_):
             S_.dodaj(stuk(330 + 30 * (q % 2), 0.04), a - 0.55 + 0.17 * q, 0.13, 640 - 150 * q)
         S_.dodaj(pop(420), a + 0.16, 0.2, 60)
         S_.dodaj(stuk(100, 0.18), b, 0.5, HX)
-        S_.dodaj(moneta(2300 + 14 * a * 60), b + 0.01, 0.16, HX)
+        S_.dodaj(rzecz("monety", moneta(2300)), b + 0.01, 0.16, HX)
     S_.dodaj(stuk(150, 0.2), TAB, 0.5, 60)
     for j, f in enumerate((1046, 1318, 1568)):
         S_.dodaj(dzwon(f, 0.9, 5), TAB + 0.05 * j, 0.14, 60)

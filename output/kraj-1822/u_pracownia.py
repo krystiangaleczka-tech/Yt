@@ -180,7 +180,7 @@ def kam_przewodnik(t):
     x, y, z = M.kam_tor(t, [(0, (110, 640, 1.26)), (WALI, (290, 636, 1.30)), (PCHA, (330, 640, 1.42)), (PCHA + 0.24, (380, 610, 1.06), wyh), (BIEG0, (396, 620, 1.12)), (BIEG0 + 0.2, (420, 650, 1.52), wyh), (BIEG1, (420, 640, 1.62)), (BIEG1 + 0.2, (400, 610, 1.24), wyh), (OPE, (390, 610, 1.24)), (OPE + 0.28, (260, 436, 1.14), wyh),
                       (SKOK, (268, 474, 1.24)), (SKOK + 0.12, (420, 440, 1.08), wyh), (KAT + 0.18, (630, 456, 1.10), wyh), (NURK, (640, 456, 1.14)), (NURK + 0.22, (850, 470, 1.02), wyh), (RZE + 0.10, (1030, 690, 1.40), wyh), (ODJ - 0.04, (1050, 684, 1.50)), (ODJ + 0.18, (560, 590, 1.0), wyh), (CHWYT, (600, 592, 1.03)), (CHWYT + 0.20, (980, 650, 1.62), wyh), (9.8, (990, 650, 1.72))])
     d = 13 * math.exp(-8 * (t - WALI)) * (t > WALI) + 12 * math.exp(-8 * (t - LEZY)) * (t > LEZY) + 7 * math.exp(-9 * (t - OPE)) * (t > OPE) + 7 * math.exp(-9 * (t - KAT)) * (t > KAT) + 6 * math.exp(-9 * (t - CHWYT)) * (t > CHWYT)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 72), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 OP_K = lambda t: 34 * wej(pr(t, 8.80, 0.20)) + drga(t, 9.0, 3, 4, 5)  # opera pada w prawo, na katedrę
@@ -504,9 +504,9 @@ PX_, DX_, OX, SH = 560, 1330, -60, 0.62
 
 def kam_szewc(t):
     x, y, z = M.kam_tor(t, [(0, (-330, 600, 1.06)), (STOI, (-190, 600, 1.12)), (1.44, (-170, 590, 1.12)), (FLAG - 0.2, (-150, 500, 1.08), wyh), (FLAG, (-110, 570, 1.28), wyh), (2.08, (-100, 590, 1.32)), (2.40, (400, 580, 1.08), wyh), (DRUK[0], (450, 580, 1.10)), (DRUK[-1], (480, 572, 1.20)), (4.12, (490, 572, 1.20)), (4.40, (1180, 566, 1.0), wyh), (DRZ, (1190, 576, 1.06)),
-                      (DRZ + 0.24, (1240, 600, 1.34), wyh), (6.96, (1260, 600, 1.40)), (7.16, (1190, 566, 1.02), wyh), (ORD, (1190, 570, 1.03)), (7.98, (1240, 590, 1.24), wyh), (PADA - 0.3, (1236, 590, 1.28)), (PADA + 0.1, (1180, 590, 1.08), wyh), (9.98, (1160, 600, 1.12)), (10.16, (1172, 664, 1.28), wyh), (10.7, (1176, 668, 1.34))])
+                      (DRZ + 0.24, (1240, 600, 1.34), wyh), (6.96, (1260, 600, 1.40)), (7.16, (1190, 566, 1.02), wyh), (ORD, (1190, 570, 1.03)), (7.98, (1240, 590, 1.24), wyh), (PADA - 0.3, (1236, 590, 1.28)), (PADA + 0.1, (1220, 600, 1.32)), (11.0, (1090, 580, 0.92), ease)])  # oddalenie: godło spadło, a cała pracownia w butach i papierach
     d = 7 * math.exp(-9 * (t - STOI)) * (t > STOI) + 6 * math.exp(-9 * (t - FLAG)) * (t > FLAG) + 7 * sum(math.exp(-12 * (t - a)) * (t > a) for a in DRUK) + 11 * math.exp(-9 * (t - GOD - 0.24)) * (t > GOD + 0.24) + 7 * math.exp(-9 * (t - ORD)) * (t > ORD) + 14 * math.exp(-8 * (t - PADA - 0.36)) * (t > PADA + 0.36)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 72) * 0.7, M.SPOKOJ * d * math.cos(t * 60))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 wcisk = lambda t: max((1 - abs(t - a) / 0.13 if abs(t - a) < 0.13 else 0) for a in DRUK)

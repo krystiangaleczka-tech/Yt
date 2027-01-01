@@ -236,29 +236,46 @@ def kadr_za(kam, a, b, skala=1.0):
     return b[0] - (a[0] - kam.x) * kz / z, b[1] - (a[1] - kam.y) * kz / z, z
 
 
-POWOLI = 0.42  # reżyser 1.01.2027: „te 5 % ruchów kamery zamień na zbliżenia powolne”; ile sekund w każdą stronę rozkłada się przeskok (0 = dawne szarpnięcia)
-_WAGI = [(u, math.exp(-0.5 * u * u)) for u in (-2.2, -1.76, -1.32, -0.88, -0.44, 0.0, 0.44, 0.88, 1.32, 1.76, 2.2)]
+POWOLI = 0.45  # reżyser 1.01.2027: „te 5 % ruchów kamery zamień na zbliżenia powolne”; ile sekund w każdą stronę rozkłada się przeskok (0 = dawne szarpnięcia)
+KROK = 1 / 48  # co ile sekund próbkowana jest droga przy wygładzaniu; rzadziej niż co klatkę = schodki, które widać jako zacinanie (reżyser 1.01.2027: „kamera laguje”)
+START = 1.15  # przez tyle sekund kamera płynnie schodzi z kadru zapisanego na cięciu na wygładzoną drogę
 
 
-def kam_tor(t, klucze, powoli=None):
-    """Droga kamery: klucze mówią, na co patrzy w której chwili, a przeskok między nimi rozkłada się na powolny najazd albo odjazd (średnia z sąsiednich chwil).
-    Na samym początku ujęcia wygładzenie rośnie od zera, żeby kadr po cięciu został dokładnie ten sam; całość uspokojona o SPOKOJ."""
+def powoli(droga, t, s=None, t0=0.0):
+    """Powolna kamera: droga(t) → (x, y, zbliżenie) uśredniona gaussem gęsto co KROK, więc prędkość rośnie i maleje bez schodków.
+    Pierwszy kadr po cięciu zostaje dokładnie taki, jak zapisany: różnica wobec wygładzonej drogi zanika w START sekund."""
+    s = POWOLI if s is None else s
+    if s <= 0:
+        return tuple(droga(max(t0, t)))
+    n = int(2.6 * s / KROK)
+    U = np.arange(-n, n + 1) * KROK
+    G = np.exp(-0.5 * (U / s) ** 2)
+    G /= G.sum()
+
+    def srednia(c):
+        P = np.array([droga(max(t0, c + u)) for u in U], float)
+        P[:, 2] = np.log(P[:, 2])
+        return G @ P
+    p = srednia(t)
+    u = (t - t0) / START
+    if u < 1:
+        d = np.array(droga(t0), float)
+        d[2] = math.log(d[2])
+        u = max(0.0, u)
+        p = p + (d - srednia(t0)) * (1 - u * u * u * (u * (6 * u - 15) + 10))
+    return float(p[0]), float(p[1]), math.exp(p[2])
+
+
+def kam_tor(t, klucze, powoli_=None):
+    """Droga kamery: klucze mówią, na co patrzy w której chwili, a przejście między nimi jest powolnym najazdem albo odjazdem; całość uspokojona o SPOKOJ."""
     szer = min((k[1] for k in klucze), key=lambda p: p[2])
     w = [(k[0], uspokoj(k[1], szer), *k[2:]) for k in klucze]
-    sg = min(POWOLI if powoli is None else powoli, 0.06 + max(0.0, t - w[0][0]) / 1.1)
-    if sg < 0.07:
-        return tor(t, w)
-    a = [(g, tor(max(w[0][0], t + u * sg), w)) for u, g in _WAGI]
-    n = sum(g for g, _ in a)
-    return sum(g * p[0] for g, p in a) / n, sum(g * p[1] for g, p in a) / n, math.exp(sum(g * math.log(p[2]) for g, p in a) / n)
+    return powoli(lambda c: tor(c, w), t, powoli_, w[0][0])
 
 
-def powoli(droga, t, s=POWOLI):
-    """To samo wygładzenie dla kamery, która raz stoi według kluczy, a raz jedzie za postacią; droga(t) → (x, y, z)."""
-    sg = min(s, 0.06 + max(0.0, t) / 1.1)
-    a = [(g, droga(max(0.0, t + u * sg))) for u, g in _WAGI]
-    n = sum(g for g, _ in a)
-    return sum(g * p[0] for g, p in a) / n, sum(g * p[1] for g, p in a) / n, math.exp(sum(g * math.log(p[2]) for g, p in a) / n)
+def drgniecie(d, t):
+    """Reakcja kamery na uderzenie: jedno miękkie kiwnięcie w pionie. Dawne drżenie 11 razy na sekundę przy 24 klatkach wyglądało jak zacinanie."""
+    return 0.0, SPOKOJ * 0.4 * d * math.sin(t * 21)
 
 
 # ---------- akcenty ----------
@@ -310,18 +327,22 @@ def kurzy(can, t, t0, x, y, kam, s=1.0, n=4, ton=None):
             klad(can, RZ.odcien(k, ton) if ton else k, x + z * (30 + 60 * (j // 2) + 110 * wyh(u)) * s, y - 26 * s * u, kam, 1.02, 0, z * q, q)
 
 
-SMUGA = 0.26  # ile drogi między klatkami rozmywa smuga; reżyser 1.01.2027: „nadmiar motion blur” (było 0.55)
+SMUGA = 0.34  # ile drogi między klatkami rozmywa smuga, jak krótka migawka; reżyser 1.01.2027: „nadmiar motion blur” (było 0.55 i szybkie przejazdy)
+
+SMUGA_MAX = 11  # najdłuższa smuga w pikselach kadru 1920: twarz i napis zostają czytelne nawet w przejeździe
 
 
-def smuga(im, k0, k1, prog=24):
-    """Rozmycie w kierunku ruchu kamery między sąsiednimi klatkami (k0 → k1); przy wolnej kamerze nic nie robi."""
+def smuga(im, k0, k1, prog=3.0):
+    """Delikatne rozmycie w kierunku ruchu kamery między sąsiednimi klatkami (k0 → k1). Przy powolnej kamerze to kilka pikseli: nie widać go jako rozmycia, a ruch nie skacze."""
     if C.SUCHO is not None:
         return im
     a, b = k0.pkt(*C.BAZA), k1.pkt(*C.BAZA)
     dx, dy, z = (b[0] - a[0]) * SMUGA, (b[1] - a[1]) * SMUGA, (k1.zp(1) / k0.zp(1) - 1) * SMUGA
-    if math.hypot(dx, dy) < prog * Q / 1.5 and abs(z) < 0.03:
+    g = min(1.0, SMUGA_MAX * Q / 1.5 / max(1e-6, math.hypot(dx, dy)), SMUGA_MAX / 960 / max(1e-6, abs(z)))
+    dx, dy, z = dx * g, dy * g, z * g
+    if math.hypot(dx, dy) < prog * Q / 1.5 and abs(z) < 0.004:
         return im
-    n = int(clamp(max(math.hypot(dx, dy) / (5 * Q), abs(z) * 260), 9, 25))
+    n = int(clamp(max(math.hypot(dx, dy) / (2.2 * Q), abs(z) * 260), 5, 25))
     s = np.zeros((im.size[1], im.size[0], 3), np.float32)
     w, h = im.size
     for j in range(n):

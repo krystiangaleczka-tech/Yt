@@ -67,7 +67,9 @@ KAP = [(0.95, 1.30, 640, 372), (1.28, 1.62, DZX + 156, 642), (1.60, 2.0, 120, 52
 
 
 def kam_namiot(t):
-    return Kamera(400, lerp(598, 590, ease(pr(t, 0, 2))), tor(t, [(0, 1.0), (2.0, 1.09, lambda u: u)]))
+    u = pr(t, -0.3, 2.6)  # oddalenie od zabawki i jej cienia do całej rodziny
+    u = u * u * (3 - 2 * u)
+    return Kamera(lerp(330, 400, u), lerp(690, 592, u), math.exp(lerp(math.log(1.62), 0, u)))
 
 
 def namiot_w(t):
@@ -128,7 +130,7 @@ def dz_namiot(S_):
     S_.dodaj(DZ.papier(0.3), 0.1, 0.14, 300)
     for a, b, x, _ in KAP:
         S_.dodaj(DZ.pop(900, 0.07), b, 0.24, x)
-    S_.dodaj(DZ.szum(1.0, 300, 2400, lambda u: u), S_.T - 1.0, 0.05, 400)
+    S_.dodaj(DZ.deszcz(S_.T), 0, 0.03, 400)
 
 
 # ---------- podpisy: sześć głów z góry ----------
@@ -180,7 +182,9 @@ GL = [("oc_mlody", -46, 1), ("matka", 130, -1), ("ojciec", 330, 1), ("oc_stary",
 
 
 def kam_podpisy(t):
-    return Kamera(400, 592, tor(t, [(0, 1.0), (2.1, 1.08, lambda u: u)]))
+    u = pr(t, -0.3, 2.7)  # oddalenie od pierwszego podpisu do całego stołu
+    u = u * u * (3 - 2 * u)
+    return Kamera(lerp(250, 400, u), lerp(650, 592, u), math.exp(lerp(math.log(1.66), 0, u)))
 
 
 def podpisy(t):
@@ -266,7 +270,9 @@ GRAN = 1180  # gdzie w świecie kończy się Londyn
 
 
 def kam_powoz(t):
-    return Kamera(400, 560, tor(t, [(0, 1.16), (2.0, 1.0, ease)]))
+    u = pr(t, -0.3, 2.6)  # oddalenie od twarzy w oknie do całego powozu i szyldu
+    u = u * u * (3 - 2 * u)
+    return Kamera(400, lerp(590, 560, u), math.exp(lerp(math.log(1.74), 0, u)))
 
 
 def powoz(t):
@@ -320,9 +326,7 @@ def powoz(t):
 
 
 def dz_powoz(S_):
-    for j in range(int(S_.T * 7)):
-        S_.dodaj(DZ.stuk(210 + 60 * (j % 2), 0.06), 0.02 + j / 7, 0.28, 800)
-    S_.dodaj(DZ.szum(S_.T, 90, 700), 0, 0.10, 400)
+    # kopyta i koła: nagranie powozu (nagrania.DODATKI)
     S_.dodaj(DZ.skrzyp(240, 0.24), 0.6, 0.08, 400)
     S_.dodaj(DZ.swist(0.3, 300, 1800), 1.0, 0.22, 400)
     S_.dodaj(DZ.stuk(240, 0.1), 1.34, 0.34, 400)
@@ -399,7 +403,7 @@ def kula(can, kam, t):
 
 
 def kam_globus(t):
-    return Kamera(tor(t, [(0, 400), (2.1, 400)]), tor(t, [(0, 592), (STOP_G - 0.1, 592), (STOP_G + 0.62, 592, ease), (9, 592)]), tor(t, [(0, 0.96), (STOP_G - 0.1, 0.98), (STOP_G + 0.72, 2.0, ease), (2.1, 2.06)]))
+    return Kamera(tor(t, [(0, 400), (2.1, 400)]), 592, tor(t, [(0, 0.96), (1.72, 2.0, ease), (2.1, 2.0)]))
 
 
 @RY
@@ -453,7 +457,7 @@ GDZIE = lambda i: 0.30 + 1.86 * clamp((RXS[i] - 560) / (RXS[-1] + 190 - 660)) **
 
 
 def kam_rzad(t):
-    return Kamera(JAZ(t), 590, tor(t, [(0, 1.14), (0.5, 1.10), (1.5, 1.04, ease), (2.6, 1.18, ease)]))
+    return Kamera(JAZ(t), 590, tor(t, [(0, 1.34), (2.8, 0.94, lambda u: u * u * (3 - 2 * u))]))  # oddalenie: cały rząd, a na końcu puste krzesło
 
 
 def rzad(t):

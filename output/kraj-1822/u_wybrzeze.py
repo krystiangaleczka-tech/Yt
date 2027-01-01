@@ -173,10 +173,9 @@ DS = 0.66  # skala dokumentu
 
 def kam_krol(t):
     x, y, z = M.kam_tor(t, [(0, (120, 630, 1.26)), (HAM, (320, 630, 1.34)), (PLAZA, (330, 626, 1.42)), (PLAZA + 0.26, (400, 590, 0.98), wyh), (WCHODZI, (404, 590, 1.0)), (PODP - 0.06, (450, 604, 1.06)), (PODP + 0.12, (470, 642, 1.42), wyh), (PIEC - 0.10, (468, 642, 1.46)),
-                      (PIEC + 0.04, (460, 634, 1.36), wyh), (PIEC + 0.6, (464, 630, 1.34)), (TOCZY - 0.05, (460, 626, 1.30)), (TOCZY + 0.18, (440, 590, 1.04), wyh), (NASZ - 0.05, (450, 590, 1.06)), (NASZ + 0.32, (510, 600, 1.28), wyh), (IDZIE_, (514, 602, 1.30)),
-                      (IDZIE_ + 0.22, (520, 610, 1.10), wyh), (SAM + 0.10, (480, 610, 1.12)), (SAM + 0.30, (340, 634, 1.46), wyh), (9.2, (340, 634, 1.54))])
+                      (PIEC + 0.04, (460, 634, 1.36), wyh), (PIEC + 0.6, (464, 630, 1.34)), (TOCZY - 0.05, (460, 626, 1.30)), (TOCZY + 0.18, (440, 590, 1.04), wyh), (NASZ - 0.05, (450, 590, 1.06)), (NASZ + 0.32, (510, 600, 1.28), wyh), (IDZIE_ - 0.15, (514, 602, 1.42)), (9.6, (430, 560, 0.74), ease)])  # oddalenie: król odszedł, Chris sam na wielkiej plaży
     d = 13 * math.exp(-8 * (t - PIEC)) * (t > PIEC) + 5 * math.exp(-10 * (t - KOK)) * (t > KOK) + 6 * math.exp(-9 * (t - PLAZA - 0.24)) * (t > PLAZA + 0.24)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 70), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def krol(t):
@@ -354,7 +353,7 @@ def klad_bez_pamieci(can, s, x, y, kam, par, sk):
 
 
 def dz_krol(S_):
-    from dzwieki import dzwon, fale, komar, moneta, papier, pisz, pop, stuk, swist
+    from dzwieki import dzwon, fale, komar, krok, moneta, papier, pisz, pop, rzecz, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.07)
     for j in range(5):
         S_.dodaj(stuk(210 + 20 * (j % 2), 0.06), 0.06 + 0.1 * j, 0.24, 60 * j)
@@ -365,16 +364,17 @@ def dz_krol(S_):
         S_.dodaj(pop(260 + 60 * j), PLAZA + 0.06 + od, 0.28, (-330, 1150, 330, 900)[j])
     S_.dodaj(swist(0.2), MIEJ, 0.24, 640)
     S_.dodaj(stuk(240, 0.12), MIEJ + 0.20, 0.35, 640)
-    S_.dodaj(stuk(420, 0.12), KOK, 0.7, 330)
+    S_.dodaj(rzecz("bonk", stuk(420, 0.12)), KOK, 0.7, 330)
     S_.dodaj(pop(700), KOK + 0.02, 0.2, 330)
     for j in range(4):
-        S_.dodaj(stuk(150, 0.1), WCHODZI + 0.06 + 0.2 * j, 0.26, 1200 - 150 * j)
+        S_.dodaj(krok(150, 0.1), WCHODZI + 0.06 + 0.2 * j, 0.26, 1200 - 150 * j)
     S_.dodaj(pisz(0.62), PODP + 0.16, 0.34, 480)
     S_.dodaj(swist(0.2, 300, 1800), PIEC - 0.19, 0.5)
-    S_.dodaj(stuk(66, 0.36), PIEC, 1.0)
-    S_.dodaj(swist(STOPB - TOCZY, 200, 900), TOCZY, 0.4, 200)
+    S_.dodaj(rzecz("stempel", stuk(66, 0.36)), PIEC, 0.9)
+    S_.dodaj(stuk(66, 0.36), PIEC, 0.6)
+    S_.dodaj(rzecz("toczy", swist(STOPB - TOCZY, 200, 900), d=STOPB - TOCZY), TOCZY, 0.4, 200)
     for j in range(4):
-        S_.dodaj(stuk(130, 0.08), TOCZY + 0.06 + 0.16 * j, 0.26, -300 + 260 * j)
+        S_.dodaj(krok(130, 0.08), TOCZY + 0.06 + 0.16 * j, 0.26, -300 + 260 * j)
     S_.dodaj(swist(0.2, 500, 2400), TOCZY + 0.1, 0.24, 330)
     S_.dodaj(stuk(100, 0.2), STOPB, 0.5, 560)
     S_.dodaj(swist(0.3, 700, 3000), NASZ, 0.3, 500)
@@ -383,7 +383,7 @@ def dz_krol(S_):
     S_.dodaj(dzwon(1318, 0.9, 5), NASZ + 0.34, 0.14, KX)
     S_.dodaj(dzwon(1568, 0.9, 5), NASZ + 0.42, 0.14, KX)
     for j in range(5):
-        S_.dodaj(stuk(150, 0.08), IDZIE_ + 0.1 + 0.2 * j, 0.22, 700 + 120 * j)
+        S_.dodaj(krok(150, 0.08), IDZIE_ + 0.1 + 0.2 * j, 0.22, 700 + 120 * j)
     S_.dodaj(komar(0.8), SAM - 0.1, 0.14, 360)
     S_.dodaj(pop(420), SAM + 0.70, 0.12, 330)
 
@@ -416,12 +416,16 @@ def kepa(v):
     return zrob(im, (210, 290), 1.0, kontur=2.4)[0]
 
 
-def kam_dzungla(t):
+def _droga_dz(t):
     hx = marsz(t)
-    x, y, z = M.kam_tor(t, [(0, (hx + 150, 620, 1.10)), (WBIJA2, (hx + 150, 616, 1.14)), (WBIJA2 + 0.12, (hx + 120, 640, 1.30), wyh), (TONIE + 0.3, (hx + 100, 660, 1.30)), (ROJ, (hx + 60, 660, 1.26)), (ROJ + 0.26, (hx + 40, 620, 1.04), wyh), (KLUJE[-1], (hx + 30, 620, 1.08)), (NOS - 0.26, (hx, 650, 1.10)),
-                      (NOS - 0.04, (hx + 62, 640, 1.56), wyh), (4.4, (hx + 62, 646, 1.66))])
+    return M.kam_tor(t, [(0, (hx + 150, 620, 1.10)), (WBIJA2, (hx + 150, 616, 1.14)), (WBIJA2 + 0.12, (hx + 120, 640, 1.30), wyh), (ROJ - 0.1, (hx + 60, 660, 1.44)), (KLUJE[-1], (hx + 30, 590, 0.90), ease), (NOS - 0.26, (hx + 20, 600, 0.92)),
+                      (NOS - 0.04, (hx + 62, 640, 1.56), wyh), (4.4, (hx + 62, 646, 1.66))], 0)
+
+
+def kam_dzungla(t):
+    x, y, z = M.powoli(_droga_dz, t)
     d = 9 * math.exp(-9 * (t - WBIJA2)) * (t > WBIJA2) + 8 * math.exp(-9 * (t - TONIE)) * (t > TONIE)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 60))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 marsz = lambda t: tor(t, [(0, -260), (WBIJA2 - 0.10, HX2, lambda u: u), (9, HX2)])
@@ -529,7 +533,7 @@ def dzungla(t):
 
 
 def dz_dzungla(S_):
-    from dzwieki import cykady, komar, papier, plusk, pop, stuk, swist, ton
+    from dzwieki import cykady, komar, papier, plusk, pop, roj, stuk, swist
     S_.dodaj(cykady(S_.T), 0, 0.10)
     for j in range(6):
         S_.dodaj(papier(0.12), 0.02 + 0.13 * j, 0.24, -100 + 120 * j)
@@ -539,12 +543,12 @@ def dz_dzungla(S_):
     S_.dodaj(plusk(0.8), TONIE, 0.7, 380)
     for j in range(8):
         S_.dodaj(pop(150 + 30 * (j % 3), 0.12), TONIE + 0.3 + j * 0.36, 0.2, 300 + 30 * j)
-    S_.dodaj(komar(NOS - ROJ), ROJ, 0.15, 500)
-    S_.dodaj(komar(NOS - ROJ - 0.4), ROJ + 0.4, 0.13, 100)
-    S_.dodaj(komar(NOS - ROJ - 0.5), ROJ + 0.5, 0.11, 800)
+    S_.dodaj(roj(NOS - ROJ), ROJ, 0.11, 500)
+    S_.dodaj(roj(NOS - ROJ - 0.4), ROJ + 0.4, 0.10, 100)
+    S_.dodaj(roj(NOS - ROJ - 0.5), ROJ + 0.5, 0.08, 800)
     for a in KLUJE:
         S_.dodaj(papier(0.08), a, 0.5, 240)
-        S_.dodaj(ton(700, 300, 0.12, 14), a, 0.16, 240)
+        S_.dodaj(pop(620, 0.07), a, 0.16, 240)
     S_.dodaj(pop(560), NOS, 0.24, 380)
     S_.dodaj(komar(S_.T - NOS), NOS, 0.05, 700)
 

@@ -98,6 +98,25 @@ Reżyser: „Tak, dorysuj te 10 ujęć i skróć długie sceny”. Zdania lektor
 | Średnia długość ujęcia | 8,4 s | 5,1 s | 5,9 s |
 | Długość filmu bez lektora | 3:55,8 | 3:54,5 | — |
 | Szybkie szarpnięcia kamery | 98, ok. 5 % czasu | zamienione na powolne zbliżenia | — |
+| Czytelne oddalenia kamery | — | 21 w 18 ujęciach, po uwadze reżysera 32 w 27 | — |
+
+Oddalenia dołożone 1.01.2027 (reżyser: „za mało jest oddaleń kamery albo w ogóle ich nie ma”); każde odsłania coś, czego nie było w kadrze:
+
+| Ujęcie | Od | Do: co się odsłania |
+|---|---|---|
+| stawka | twarze rodziny | rodzina malutka przed wielką białą pustką |
+| krol | Chris i król | Chris sam na wielkiej plaży |
+| dzungla | Chris w bagnie | rój z każdej strony |
+| ambasada | spadające godło | cała pracownia w butach i banknotach |
+| prasa, stol, powoz, podpisy | jedna rzecz albo twarz | cała maszyna, cały stół, cały powóz z szyldem, wszyscy podpisujący |
+| mieszkac | dziura zasłonięta plecami | obok szczęśliwa rodzina, która nic nie widzi |
+| namiot | dziecko z zabawką | cała rodzina i cień opery na płótnie |
+| swiece | jeden namiot | kolejne namioty, w których gaśnie światło |
+| ofiary | jedna walizka i pantofelek | plaża pełna walizek |
+| wstyd | ojciec chowa banknot | wszyscy trzymają to samo oświadczenie |
+| urzednik, pieczatka | twarz urzędnika | kolejka i napis PASSEPORTS |
+| rzad | pierwszy pan w rzędzie | koniec rzędu: puste krzesło |
+| klamra | telefon | cały pokój, jak w pierwszym ujęciu na kanapie |
 
 Nowe ujęcia i to, co przenosi widza przez cięcie:
 

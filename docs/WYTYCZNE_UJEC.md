@@ -993,6 +993,13 @@ Zasady dla filmów w tym stylu:
 - **Kamera robi powolne zbliżenia, a nie szybkie przeskoki** (reżyser 1.01.2027: „te 5 % ruchów kamery zamień na zbliżenia powolne po prostu”;
   wcześniej, 31.12, przeskoki w 0,2–0,35 s ze smugą). Widok zmienia się **cięciem**, a wewnątrz ujęcia kamera płynie ok. 1–2 s (`ruch.POWOLI`). Smuga tylko tam,
   gdzie sam bohater leci albo spada; puenta, twarz, napis i lista rzeczy zawsze ostre. Powolny najazd nadal nie zastępuje nowej sytuacji w kadrze.
+- **Powolna kamera musi płynąć gładko w każdej klatce** (reżyser 1.01.2027: „od początku filmu coś kamera laguje”). Trzy przyczyny zacinania: wygładzanie liczone
+  z kilkunastu punktów (robi schodki zamiast łuku), szybkie drżenie po uderzeniu i smuga, która raz jest, a raz jej nie ma. Droga kamery jest więc liczona gęściej
+  niż co klatkę (`ruch.KROK`), uderzenie to jedno miękkie skinienie (`ruch.drgniecie`), a smuga jest stała i krótka (`ruch.SMUGA_MAX`). Miara: przyspieszenie kamery
+  nie zmienia znaku kilka razy na sekundę; sprawdza się to na drodze kamery, bo pojedyncza klatka wygląda dobrze.
+- **Oddaleń jest tyle samo co zbliżeń** (reżyser 1.01.2027: „za mało jest oddaleń kamery albo w ogóle ich nie ma”). Zbliżenie pokazuje szczegół albo twarz;
+  oddalenie **odsłania coś, czego nie było w kadrze**: że bohater jest sam, że walizek jest cała plaża, że obok stoi ktoś, kto nie wie. Czytelne oddalenie trwa co
+  najmniej ok. 1 s i kończy się nowym obrazem. Ostatnie ujęcie filmu odjeżdża do szerokiego planu.
 - **Cięć jest dużo, a rodzaje kadru się zmieniają.** Kwestia dłuższa niż ok. 6 s dostaje dwa–trzy ujęcia (`dane.CZESCI`), a wśród nich są takie, których jeszcze nie było:
   z góry, pod światło, wnętrze maszyny, cień, jeden przedmiot na cały kadr. Miara wzoru: cięcie średnio co 5,9 s; u nas było 8,4 s, jest 5,1 s.
 - **Jeden żart na raz w kadrze.** Deszcz rzeczy leci obok twarzy i obok przedmiotu, o którym mowa, i jest rzadki (ok. 10 kartek, nie 26).
@@ -1445,6 +1452,7 @@ i błędy znalezione w kontroli.
 | Kraj, który nie istnieje, order szewca (31.12.2026, kontrola wykonawcy) | order nadlatywał na linie na szyję szewca, a prawdziwy szewc odebrał sobie życie; lina usunięta, bohater podaje order z ręki, szewc po upadku śmieje się | księga świata D4: przed nowym gagiem z prawdziwą osobą przeczytaj jej los |
 | Kraj, który nie istnieje, ujęcie 3, 22. sekunda (31.12.2026, reżyser) | „w 22 s zniknął Chris (główny bohater), zrób, żeby uciekł (wybiegł za kadr)” — kamera przejechała na rodzinę, a bohater w tym czasie przestawał być rysowany; teraz pokazuje rodzinie drogę, robi zamach i wybiega w lewo za krawędź | 1.2: postać schodzi z kadru na oczach widza |
 | Kraj, który nie istnieje, cały film (1.01.2027, reżyser wkleił ocenę scena po scenie i dopisał swoje) | „nadmiar motion blur” przy przejściu w 5. sekundzie, szybkie rozmyte zbliżenia na lupy męczą oko, deszcz kartek zasłaniał panów, walizki stały o 1–2 s za długo, reklama „SALE −70 %” zbyt dosłowna; reżyser: „dorysuj te 10 ujęć i skróć długie sceny”, „te 5 % ruchów kamery zamień na zbliżenia powolne” — 98 szybkich szarpnięć kamery zajmowało ok. 5 % filmu, a ujęcie trwało średnio 8,4 s | 1.42: powolne zbliżenia, więcej cięć i rodzajów kadru, jeden żart na raz, finał bez tłumaczenia |
+| Kraj, który nie istnieje, cały film po zmianie kamery na powolną (1.01.2027, reżyser) | „od początku filmu coś kamera laguje”: wygładzanie drogi z 11 punktów robiło z każdego ruchu schodki (2127 zmian kierunku przyspieszenia w całym filmie), do tego drżenie 11 Hz po uderzeniach i migająca smuga; „za mało jest oddaleń kamery”: kamera zbliżała się 127 s, a oddalała 80 s i prawie każde ujęcie kończyło się najazdem; „zmień dźwięk tego owada… za każdym razem mają mieć inny dźwięk”: dziewięć owadów grało jednym dźwiękiem z syntezy | 1.42: gładka droga kamery, oddaleń tyle co zbliżeń; Podręcznik → „Dźwięk”: to samo zdarzenie nigdy nie brzmi dwa razy tak samo |
 
 Otwarte: słuchawka w „Starym telefonie” nie ma kabla do aparatu, a po spadnięciu telefon dzwoni dalej (świadomie,
 dla ciągłości z następnym ujęciem) — do decyzji reżysera.

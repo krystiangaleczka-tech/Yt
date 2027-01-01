@@ -219,10 +219,10 @@ def bronia(t):
 
 
 def dz_bronia(S_):
-    from dzwieki import fale, papier, pisz, stuk, swist
+    from dzwieki import fale, krok, papier, pisz, stuk, swist
     S_.dodaj(fale(1.8), 0, 0.20)
     for j in range(7):
-        S_.dodaj(stuk(130, 0.09), IDA + 0.1 + 0.20 * j, 0.16, -300 + 100 * j)
+        S_.dodaj(krok(130, 0.09), IDA + 0.1 + 0.20 * j, 0.16, -300 + 100 * j)
     for i, a in enumerate(PODPIS):
         S_.dodaj(pisz(0.22), a - 0.02, 0.26, SZESC[i][1])
     S_.dodaj(papier(0.5), WGORE, 0.30, 410)
@@ -239,7 +239,7 @@ OJ = SZESC[2]
 
 def kam_wstyd(t):
     p0 = M.wprost(tuple((lambda k: (k.x, k.y, k.z))(kam_bronia(TB - 1 / 24))), (OJ[1], 650, 1.5))
-    x, y, z = M.kam_tor(t, [(0, p0), (1.3, (OJ[1] + 6, 668, 2.05), ease), (ZLOZY, (OJ[1] + 6, 664, 2.16)), (5.9, (OJ[1] + 8, 650, 2.40), ease)])
+    x, y, z = M.kam_tor(t, [(0, p0), (1.3, (OJ[1] + 6, 668, 2.05), ease), (ZLOZY + 0.3, (OJ[1] + 6, 664, 2.16)), (6.5, (420, 600, 1.10), ease)])  # oddalenie: nie on jeden, wszyscy trzymają to oświadczenie
     return Kamera(x, y, z)
 
 

@@ -294,7 +294,7 @@ def banknot_mokry(k):
 
 
 def kam_czekaja(t):
-    x, y, z = M.kam_tor(t, [(0, (400, 600, 1.34)), (1.7, (400, 600, 1.40)), (2.5, (400, 590, 1.0), ease), (5.5, (400, 590, 1.03)), (NOTY, (400, 600, 1.06)), (NOTY + 0.74, (330, 890, 2.3), ease), (WROC, (330, 892, 2.4)), (WROC + 0.70, (400, 610, 1.06), ease), (10.4, (400, 640, 1.22), lambda u: u)])
+    x, y, z = M.kam_tor(t, [(0, (400, 600, 1.34)), (1.7, (400, 600, 1.40)), (2.5, (400, 590, 1.0), ease), (5.5, (400, 590, 1.03)), (NOTY, (400, 600, 1.06)), (NOTY + 0.74, (330, 890, 2.3), ease), (WROC - 0.2, (330, 892, 2.4)), (10.7, (400, 600, 0.86), ease)])  # oddalenie: ostatnie światła w wielkiej nocy
     return Kamera(x, y, z)
 
 
@@ -387,20 +387,20 @@ def ludzie_ob(can, t, v, kam, pora):
 
 
 def dz_czekaja(S_):
-    from dzwieki import deszcz, fale, papier, stuk, swist, szum as sz
+    from dzwieki import deszcz, fale, papier, rzecz, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.22)
     for a in (0.72, 1.42):
         S_.dodaj(papier(0.24), a, 0.22, 330)
     for i, a in enumerate(NAM):
-        S_.dodaj(sz(0.5, 200, 1500), a, 0.14, NX[i])
+        S_.dodaj(rzecz("tkanina", swist(0.5)), a, 0.16, NX[i])
         for j in range(3):
-            S_.dodaj(stuk(260 + 20 * j, 0.06), a + 0.3 + 0.16 * j, 0.16, NX[i])
+            S_.dodaj(rzecz("szewc", stuk(260, 0.1)), a + 0.3 + 0.16 * j, 0.16, NX[i])
     for i, a in enumerate(SWIECE):
-        S_.dodaj(sz(0.2, 1800, 6000), a, 0.10, NX[i])
+        S_.dodaj(rzecz("pioro", swist(0.2)), a, 0.10, NX[i])
     if S_.T > DESZCZ:  # w pierwszej części kwestii („czekaja”) deszcz jeszcze nie pada
         S_.dodaj(deszcz(S_.T - DESZCZ), DESZCZ, 0.34)
     for i, a in enumerate(GASNA):
-        S_.dodaj(sz(0.4, 600, 3000, lambda u: (1 - u) ** 2), a, 0.20, NX[[2, 0, 3][i]])
+        S_.dodaj(rzecz("dmuch", swist(0.4)), a, 0.20, NX[[2, 0, 3][i]])
 
 
 # ---------- walizki na brzegu (prawda, ofiary) ----------
@@ -533,12 +533,12 @@ def prawda(t):
 
 
 def dz_prawda(S_):
-    from dzwieki import fale, papier, stuk, swist
+    from dzwieki import fale, krok, papier, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.26)
     for a in (0.50, 0.86):
         S_.dodaj(swist(0.26, 1500, 2700), a, 0.07, 1200)
     for j in range(4):
-        S_.dodaj(stuk(120, 0.10), OFIC + 0.12 + 0.30 * j, 0.16, 1300 - 140 * j)
+        S_.dodaj(krok(120, 0.10), OFIC + 0.12 + 0.30 * j, 0.16, 1300 - 140 * j)
     S_.dodaj(papier(0.34), OTW, 0.26, BX)
     S_.dodaj(papier(0.16), POKAZ + 0.8, 0.18, BX)
     S_.dodaj(papier(0.7), ZLOZ + 0.1, 0.34, BX)
@@ -568,7 +568,7 @@ def slad():
 
 def kam_ofiary(t):
     x0, y0, _, r0, k0 = WAL[PAN][0], WAL[PAN][1], 0, 0, 0
-    x, y, z = M.kam_tor(t, [(0, (400, 650, 1.02)), (2.6, (420, 716, 1.04), ease), (COFA + 0.2, (430, 726, 1.06)), (9.4, (x0 + 34, y0 - 110, 1.74), ease)])
+    x, y, z = M.kam_tor(t, [(0, (x0 + 34, y0 - 60, 2.1)), (1.3, (x0 + 34, y0 - 60, 2.1)), (4.1, (410, 690, 0.98), ease), (COFA + 0.2, (430, 726, 1.04)), (9.4, (x0 + 34, y0 - 110, 1.74), ease)])
     return Kamera(x, y, z)
 
 
@@ -604,9 +604,9 @@ def pantof():
 
 
 def dz_ofiary(S_):
-    from dzwieki import fale, szum as sz
+    from dzwieki import fale, rzecz, swist
     S_.dodaj(fale(S_.T), 0, 0.24)
-    S_.dodaj(sz(3.8, 120, 1400, lambda u: __import__("numpy").sin(math.pi * u) ** 1.6), FALA_ - 0.2, 0.34)
+    S_.dodaj(rzecz("fala", swist(3.8), d=5.0), FALA_ - 0.7, 0.34)
 
 
 UJECIA = {"brzeg": (brzeg, dz_brzeg), "czekaja": (czekaja, dz_czekaja), "prawda": (prawda, dz_prawda), "ofiary": (ofiary, dz_ofiary)}

@@ -14,8 +14,8 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - 1.01.2027, cały film: „Tak, dorysuj te 10 ujęć i skróć długie sceny” z wklejoną oceną scena po scenie (za dużo smugi, za dużo kartek, za długie walizki, zbyt dosłowna reklama). Film ma teraz 46 ujęć, 3:54.
 - 1.01.2027, kamera: „te 5% ruchów kamery zamień na zbliżenia powolne po prostu” (Wytyczne 1.42).
 - 1.01.2027, muzyka: „musimy zrobić bardzo dobrą muzykę, taką filmową”, „może być muzyka w kodzie, a szczerze musi być”. Partytura w `output/kraj-1822/muzyka.py`, spis próbek z licencją: `MUZYKA.md`.
-- Czeka: 46 ujęć i próbka muzyki.
-- Czeka: paczka efektów. W ujęciach grają efekty robocze liczone w kodzie, a Podręcznik („Dźwięk”) wymaga gotowych plików.
+- 1.01.2027, kamera i dźwięk: „zmień ten dźwięk tego owada”, „od początku filmu coś kamera laguje”, „owady… za każdym razem mają mieć inny dźwięk bzyczenia, żeby nie nudziło widza, no i inne rzeczy też”, „za mało jest oddaleń kamery albo w ogóle ich nie ma”. Kamera gładka, oddaleń tyle co zbliżeń (Wytyczne 1.42); wszystkie efekty z nagrań CC0 (`SPIS_DZWIEKOW.md`).
+- Czeka: 46 ujęć, próbka muzyki i próbka efektów z nagrań.
 
 ## Etapy
 
@@ -24,7 +24,7 @@ Lektor EN · 16:9 · narracja 3:44, z gagami ok. 3:50 (reżyser prosił o ok. 3:
 - [x] 3–4. Plan miejsc (niżej)
 - [x] 5a. Rozpiska (`ujecia/dane.py`) i księga świata (`ujecia/ksiega.py`), kontrola ciągłości: 0 błędów wagi 3 i 2
 - [ ] 5b. Rysunek miejscami: całość w 46 ujęciach narysowana (z ujęć 1–9, zatwierdzonych 31.12, zmienione kamera i podział), czeka na reżysera
-- [ ] 6. Muzyka skomponowana (próbka czeka na zgodę); lektor i efekty: do zrobienia · 7. Kontrole i Studio · 8. Poprawki, render (reżyser), publikacja
+- [ ] 6. Muzyka skomponowana (próbka czeka na zgodę); efekty z nagrań CC0 (próbka czeka na zgodę); lektor: do zrobienia · 7. Kontrole i Studio · 8. Poprawki, render (reżyser), publikacja
 
 ## Idea i oś
 

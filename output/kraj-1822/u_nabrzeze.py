@@ -210,16 +210,17 @@ RODZ = [("ojciec", 0, 0.62), ("matka", -150, 0.60), ("dziecko", -270, 0.46)]
 def _start_za():
     """Trzy walizki tam, gdzie stały na ladzie na końcu ujęcia „mieszkac” (tylko tyle niżej, żeby było je widać w całości)."""
     import u_stoisko as ST
-    x, y, z = M.kadr_za(ST.kam_mieszkac(6.38), (420, ST.KY + 40 - 74), (-464, 980))
-    return M.wprost((x, y, z), (1420, 430, 0.86))
+    x, y, z = M.kadr_za(Kamera(244, 502, 2.14), (420, ST.KY + 40 - 74), (-464, 980))
+    x, y, z = M.wprost((x, y, z), (1420, 430, 0.86))
+    return x + 110, 552, 1.36  # szerzej, żeby od pierwszej klatki było widać twarze całej rodziny
 
 
 def kam_zamiana(t):
     p0 = _start_za()
-    x, y, z = M.kam_tor(t, [(0, p0), (0.10, p0), (STATEK_ + 0.30, (980, 480, 0.84), ease), (WAGA_ - 0.30, (980, 480, 0.85)), (WAGA_ + 0.30, (640, 590, 1.20), ease), (P1 - 0.20, (640, 590, 1.22)),
+    x, y, z = M.kam_tor(t, [(0, p0), (2.90, (700, 556, 1.02), ease), (OJ + 1.0, (640, 590, 1.20), ease), (P1 - 0.20, (640, 590, 1.22)),
                          (P1 - 0.02, (790, 556, 1.52), wyh), (DMUCH + 0.40, (790, 554, 1.58)), (BIORA - 0.02, (790, 554, 1.58)), (BIORA + 0.18, (780, 580, 1.05), wyh), (OKO - 0.06, (780, 580, 1.05)), (OKO + 0.12, (950, 556, 1.54), wyh), (9.4, (954, 552, 1.64))])
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((OJ + 0.34, 7), (MA + 0.2, 4), (P1, 3), (P2, 3), (P3, 3), (P4, 3)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def zamiana(t):
@@ -381,7 +382,7 @@ def bohater_za(can, t, v, kam, konce):
 
 
 def dz_zamiana(S_):
-    from dzwieki import dzwon, fale, moneta, papier, pop, skrzyp, stuk, swist, szum as sz
+    from dzwieki import dzwon, fale, moneta, papier, pop, rzecz, skrzyp, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.10)
     for j in range(3):
         S_.dodaj(stuk(150 + 30 * j, 0.1), 0.10 + 0.07 * j, 0.4, 100 + 120 * j)
@@ -389,8 +390,7 @@ def dz_zamiana(S_):
     for j in range(8):
         S_.dodaj(stuk(230 + 24 * (j % 3), 0.06), MARSZ + 0.2 + 0.14 * j, 0.2, 100 + 90 * j)
     S_.dodaj(swist(0.24, 200, 1800), STATEK_, 0.4, 900)
-    for a in (STATEK_ + 0.16, STATEK_ + 0.52):
-        S_.dodaj(dzwon(880, 1.0, 4), a, 0.28, 900)
+    S_.dodaj(rzecz("okret", dzwon(880, 1.0, 4), d=2.6, nr=0), STATEK_ + 0.16, 0.28, 900)
     S_.dodaj(skrzyp(150, 0.6), STATEK_ + 0.3, 0.12, 900)
     S_.dodaj(swist(0.2), WAGA_ - 0.2, 0.28)
     for i, (a, n) in enumerate(((OJ, 13), (MA, 8), (DZ, 1))):
@@ -401,7 +401,7 @@ def dz_zamiana(S_):
     for j, a in enumerate((P1, P2, P3, P4)):
         S_.dodaj(papier(0.12), a, 0.4, 820)
         S_.dodaj(stuk(420, 0.05), a, 0.16, 820)
-    S_.dodaj(sz(0.4, 400, 2400), DMUCH - 0.06, 0.35, 900)
+    S_.dodaj(rzecz("dmuch", swist(0.4)), DMUCH - 0.06, 0.35, 900)
     for j in range(7):
         S_.dodaj(papier(0.12), DMUCH + 0.1 + 0.09 * j, 0.16, 800 - 60 * j)
     for j, f in enumerate((784, 988, 1175)):
@@ -417,14 +417,14 @@ ZDEJM, KLADZ, WCH, BIERZE, NASADZA, IMIE, RUSZYL, UKLON, ODBIJA, NAPOK = 0.80, 1
 PX_, HM, GX0, GS = 640, 806, 516, 0.66  # poler, bohater, MacGregor
 PH = 772  # wysokość kapelusza na polerze
 PASAZ = [("ojciec", 1056, 0.62, 5.62), ("matka", 1190, 0.60, 6.02), ("dziecko", 1296, 0.46, 6.38)]
-odplyw_m = lambda t: 250 + (0 if t < ODBIJA else 420 * ((t - ODBIJA) ** 1.6))
+odplyw_m = lambda t: 250 + (0 if t < ODBIJA else 190 * ((t - ODBIJA) ** 1.5))
 
 
 def _droga_mg(t):
-    if t > NAPOK - 0.02:  # jedzie razem ze statkiem, przy rodzinie na pokładzie
+    if t > NAPOK - 0.96:  # przesiada się na statek: płynnie, przez 1,9 s, a potem jedzie przy rodzinie na pokładzie
         xs = SX0 + odplyw_m(t)
-        k = ease(pr(t, NAPOK - 0.02, 0.3))
-        a = _droga_mg(NAPOK - 0.03)
+        k = ease(pr(t, NAPOK - 0.96, 1.9))
+        a = _droga_mg(NAPOK - 0.97)
         return lerp(a[0], xs + 700, k), lerp(a[1], 560, k), lerp(a[2], 1.72, k)
     return M.kam_tor(t, [(0, (960, 560, 1.50)), (ZDEJM - 0.10, (960, 560, 1.50)), (ZDEJM + 0.10, (740, 560, 1.52), wyh), (WCH, (730, 566, 1.54)), (WCH + 0.24, (560, 560, 1.12), wyh), (BIERZE - 0.18, (560, 560, 1.14)), (BIERZE, (600, 600, 1.72), wyh), (NASADZA + 0.02, (590, 590, 1.74)),
                          (NASADZA + 0.18, (540, 500, 1.30), wyh), (IMIE - 0.10, (540, 500, 1.32)), (IMIE + 0.06, (560, 452, 1.10), wyh), (RUSZYL, (560, 452, 1.10)), (RUSZYL + 0.50, (1010, 580, 1.24)), (UKLON - 0.10, (1020, 580, 1.26)), (UKLON + 0.10, (960, 590, 1.62), wyh), (ODBIJA - 0.10, (960, 590, 1.64)),
@@ -434,7 +434,7 @@ def _droga_mg(t):
 def kam_macgregor(t):
     x, y, z = M.powoli(_droga_mg, t)
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((NASADZA, 8), (IMIE, 7)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def macgregor(t):
@@ -593,13 +593,13 @@ def mcgregor_gra(can, t, v, kam):
 
 
 def dz_macgregor(S_):
-    from dzwieki import dzwon, fale, papier, pop, skrzyp, stuk, swist
+    from dzwieki import dzwon, fale, krok, papier, pop, rzecz, skrzyp, stuk, swist
     S_.dodaj(fale(S_.T), 0, 0.12)
     S_.dodaj(swist(0.16), ZDEJM - 0.1, 0.2, HM)
     S_.dodaj(papier(0.12), ZDEJM + 0.04, 0.24, HM)
     S_.dodaj(stuk(170, 0.14), KLADZ, 0.4, PX_)
     for j in range(7):
-        S_.dodaj(stuk(120 + 10 * (j % 2), 0.12), WCH + 0.02 + 0.14 * j, 0.26 + 0.04 * j, -300 + 120 * j)
+        S_.dodaj(krok(120 + 10 * (j % 2), 0.12), WCH + 0.02 + 0.14 * j, 0.26 + 0.04 * j, -300 + 120 * j)
     S_.dodaj(swist(0.2), BIERZE - 0.02, 0.3, PX_)
     S_.dodaj(pop(220), NASADZA, 0.45, GX0)
     for j, f in enumerate((392, 494, 587, 784)):
@@ -607,14 +607,14 @@ def dz_macgregor(S_):
     S_.dodaj(swist(0.16), IMIE - 0.16, 0.26, 540)
     S_.dodaj(stuk(150, 0.2), IMIE, 0.7, 540)
     for j in range(3):
-        S_.dodaj(stuk(130 + 10 * (j % 2), 0.1), RUSZYL + 0.06 + 0.13 * j, 0.3, 600 + 120 * j)
+        S_.dodaj(krok(130 + 10 * (j % 2), 0.1), RUSZYL + 0.06 + 0.13 * j, 0.3, 600 + 120 * j)
     for _, x, _, a in PASAZ:
         for j in range(2):
             S_.dodaj(stuk(260, 0.05), a + 0.04 + 0.12 * j, 0.22, x - 60)
         for j in range(5):
             S_.dodaj(stuk(210 + 30 * j, 0.05), a + 0.36 + 0.16 * j, 0.12, x + 60 * j)
     S_.dodaj(swist(0.2, 300, 1800), UKLON, 0.28, 960)
-    S_.dodaj(dzwon(880, 1.4, 3), ODBIJA, 0.3, 1100)
+    S_.dodaj(rzecz("okret", dzwon(880, 1.4, 3), d=3.0, nr=1), ODBIJA, 0.3, 1100)
     S_.dodaj(skrzyp(120, 0.8), ODBIJA + 0.1, 0.18, 1100)
 
 

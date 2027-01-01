@@ -119,14 +119,14 @@ def kam_wejscie(t):
     p0 = _start_ba()
     x, y, z = M.kam_tor(t, [(0, p0), (OTW - 0.02, p0), (OTW + 0.14, (BX + 60, 596, 1.0), wyh), (WPAD - 0.24, (BX + 40, 600, 1.02)), (WPAD + 0.02, (BX, 640, 2.7), wej)])
     d = 7 * math.exp(-9 * (t - OTW - 0.1)) * (t > OTW + 0.1)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def kam_sala(t):
     x, y, z = M.kam_tor(t, [(WPAD, (560, 560, 1.7)), (WPAD + 0.24, (560, 560, 0.98), wyh), (KAPEL - 0.06, (560, 560, 0.98)), (KAPEL + 0.12, (980, 560, 1.44), wyh), (2.34, (980, 560, 1.48)), (2.52, (270, 600, 1.40), wyh), (MLOT - 0.26, (270, 600, 1.42)), (MLOT - 0.10, (930, 560, 1.36), wyh), (LICZ - 0.10, (930, 560, 1.36)),
                          (LICZ + 0.12, (LX, 330, 1.50), wyh), (STOP_ - 0.02, (LX, 326, 1.62)), (STOP_ + 0.16, (560, 540, 0.96), wyh), (SZESC, (560, 540, 0.96)), (SZESC + 0.14, (LX - 40, 370, 1.30), wyh), (OBL - 0.04, (LX - 40, 370, 1.32)), (OBL + 0.16, (960, 560, 1.50), wyh), (7.12, (950, 560, 1.52)), (7.8, (938, 640, 2.0), ease)])
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((MLOT, 11), (STOP_, 8), (SZESC, 8), (WPAD + 0.1, 4)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 kam_bank = lambda t: kam_wejscie(t) if t < WPAD else kam_sala(t)
@@ -315,9 +315,8 @@ def bohater_ba(can, t, v, kam):
 
 
 def dz_bank(S_):
-    from dzwieki import dzwon, moneta, papier, pop, skrzyp, stuk, swist, szum as sz, ton
-    S_.dodaj(sz(S_.T, 120, 800), 0, 0.03)
-    S_.dodaj(skrzyp(200, 0.34), OTW - 0.04, 0.34, BX)
+    from dzwieki import dzwon, moneta, papier, pop, rzecz, skrzyp, stuk, swist
+    S_.dodaj(rzecz("drzwi_otw", skrzyp(200, 0.34)), OTW - 0.04, 0.34, BX)
     S_.dodaj(stuk(100, 0.24), OTW + 0.2, 0.7, BX)
     for j, f in enumerate((523, 659, 784)):
         S_.dodaj(dzwon(f, 1.0, 4), OTW + 0.1 + 0.06 * j, 0.10, BX)
@@ -330,9 +329,8 @@ def dz_bank(S_):
         S_.dodaj(dzwon(f, 0.8, 5), KAPEL + 0.06 + 0.05 * j, 0.11, HX)
     for j in range(8):
         S_.dodaj(skrzyp(250 + 30 * (j % 3), 0.16), 1.74 + 0.24 * j, 0.10, KRZ)
-        S_.dodaj(stuk(200 + 20 * (j % 2), 0.07), 1.80 + 0.24 * j, 0.14, KRZ)
-    S_.dodaj(stuk(140, 0.24), MLOT, 0.95, MOW)
-    S_.dodaj(ton(90, 60, 0.4, 7), MLOT, 0.3, MOW)
+        S_.dodaj(rzecz("stuk_jasny", stuk(200, 0.07)), 1.80 + 0.24 * j, 0.14, KRZ)
+    S_.dodaj(rzecz("mlotek", stuk(140, 0.24), nr=2), MLOT, 0.95, MOW)
     for j in range(8):
         S_.dodaj(papier(0.09), MLOT + 0.06 + 0.07 * j, 0.18, 900 - 70 * j)
     for j in range(26):

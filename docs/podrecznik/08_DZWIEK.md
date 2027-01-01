@@ -17,6 +17,11 @@ tematy zmieniają się z akcją (`CUES`), dźwięk bierze się z rysunku (`efekt
 - **Kod tylko wyzwala**: `ZDARZENIA` i skan rysunku wskazują kategorię i chwilę, a kod wybiera plik (wariant losowany
   ziarnem ujęcia, żeby ten sam krok nie brzmiał jak kopia), ustawia głośność, wyciszenie pod lektorem i przejścia.
   Żadnego dźwięku liczonego w numpy.
+- **To samo zdarzenie nigdy nie brzmi dwa razy tak samo** (reżyser 1.01.2027: „jeśli mamy owady i one są np. 3/4 razy na cały film, to za każdym razem mają mieć
+  inny dźwięk bzyczenia, żeby nie nudziło widza, no i inne rzeczy też”). Rzecz, która wraca w filmie kilka razy i ma znaczenie (owad, dżungla za dziurą, dzwon), dostaje
+  ręcznie wybrane, za każdym razem inne nagranie. Drobiazgi (kroki, papier, monety, świsty, stuknięcia) dobiera plan całego filmu: gra to nagranie, które grało
+  najdawniej, z drobną zmianą wysokości. Tło miejsca (morze, ulica) przez kolejne ujęcia w tym samym miejscu gra dalej, a nie od nowa przy każdym cięciu.
+  Wzór: `output/kraj-1822/efekty_przygotuj.py` (pobiera paczkę, tnie ją i robi spis z licencjami), `nagrania.py` (plan filmu), `dzwieki.py` (zdarzenia).
 - **Kontrola** jak niżej (głośność na ujęcie, brak pliku to cisza z ostrzeżeniem), plus: każdy użyty plik jest w spisie
   z licencją.
 - **Muzyka skomponowana w kodzie jest dozwolona, jeśli grają ją nagrane instrumenty** (reżyser 1.01.2027, „Kraj, który nie istnieje”: „może być muzyka

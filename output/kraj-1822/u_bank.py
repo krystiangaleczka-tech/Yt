@@ -85,7 +85,7 @@ def kam_glupcy(t):
     x, y, z = M.kam_tor(t, [(0, (-430, 606, 1.10)), (STOP, (230, 610, 1.16), lambda u: u), (PUSTE + 0.10, (90, 640, 1.42), wyh), (PUSTE + 0.86, (110, 640, 1.46)), (PUSTE + 1.0, (260, 620, 1.50), wyh), (ROZG - 0.1, (280, 616, 1.56)), (DRZWI, (980, 590, 1.0)), (WYSK + 0.5, (980, 590, 1.02)),
                       (LUPY + 0.05, (930, 610, 1.50), wyh), (UMOWA - 0.1, (930, 612, 1.56)), (UMOWA + 0.18, (990, 562, 1.0), wyh), (OKO, (992, 562, 1.02)), (OKO + 0.18, (850, 556, 1.86), wyh), (9, (850, 556, 1.98))])
     d = 9 * math.exp(-9 * (t - DRZWI - 0.1)) * (t > DRZWI + 0.1) + 5 * math.exp(-9 * (t - LAPIA)) * (t > LAPIA)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 70), M.SPOKOJ * d * math.cos(t * 61))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def blazny(can, t, v, kam):
@@ -255,14 +255,13 @@ def bohater_idzie(can, t, v, kam, x, konc):
 
 
 def dz_glupcy(S_):
-    from dzwieki import dzwon, moneta, papier, pop, skrzyp, stuk, swist, szum as sz
+    from dzwieki import dzwon, moneta, papier, pop, rzecz, skrzyp, stuk, swist
     import numpy as np
     S_.dodaj(swist(0.3, 200, 1600), 0, 0.4)
-    S_.dodaj(sz(S_.T, 120, 900), 0, 0.03)
     for j in range(6):
         S_.dodaj(stuk(260 + 30 * (j % 2), 0.06), 0.12 + j * 0.285, 0.26, 200)
     for j in range(8):
-        S_.dodaj(dzwon(2400 + 230 * (j % 3), 0.25, 14), 0.1 + j * 0.21, 0.07, 60 * j)
+        S_.dodaj(rzecz("dzwoneczki", dzwon(2400, 0.25, 14)), 0.1 + j * 0.21, 0.07, 60 * j)
         S_.dodaj(pop(500 + 60 * (j % 4)), 0.16 + 0.167 * j, 0.10, -100)
     S_.dodaj(skrzyp(420, 0.12), STOP, 0.14, 400)
     for i, (_, x, od) in enumerate(BL):
@@ -270,11 +269,11 @@ def dz_glupcy(S_):
         S_.dodaj(pop(320 - 40 * i), PUSTE + od, 0.34, x)
         S_.dodaj(papier(0.1), PUSTE + od + 0.03, 0.24, x)
         S_.dodaj(dzwon(1900 - 300 * i, 0.4, 8), PUSTE + od + 0.10, 0.09, x)
-    S_.dodaj(sz(0.8, 3000, 7000, lambda u: 0.5 + 0.5 * np.sin(u * 160)), PUSTE + 0.76, 0.05, 300)
+    S_.dodaj(rzecz("swierszcz", swist(0.8), d=0.9), PUSTE + 0.56, 0.08, 300)  # cisza, aż słychać świerszcza
     for j in range(5):
         S_.dodaj(stuk(280 + 30 * (j % 2), 0.05), ROZG + 0.05 + 0.13 * j, 0.24, 450 + 90 * j)
     S_.dodaj(swist(0.5, 300, 2200), ROZG + 0.1, 0.34, 700)
-    S_.dodaj(stuk(90, 0.26), DRZWI + 0.06, 0.8, DX)
+    S_.dodaj(rzecz("drzwi_otw", stuk(90, 0.26)), DRZWI - 0.02, 0.8, DX)
     S_.dodaj(skrzyp(240, 0.2), DRZWI + 0.12, 0.16, DX)
     for od in (0, 0.1, 0.2):
         S_.dodaj(pop(380 + 700 * od), WYSK + od, 0.26, DX)

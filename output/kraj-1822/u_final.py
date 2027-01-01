@@ -350,7 +350,7 @@ def kam_pogrzeb(t):
     p0 = M.wprost(M.kadr_za(kam_odpowiedz(12.34), (RZX[2], RZY + 92 * UM), seal, 0.44 / UM), (KTX, 560, 0.94))
     x, y, z = M.kam_tor(t, [(0, p0), (0.14, p0), (WYROK, (500, 590, 1.08), ease), (SKLADA, (600, 590, 1.12), ease), (SKLADA + 0.9, (680, 580, 0.98), ease), (4.7, (700, 580, 1.0)), (5.3, (930, 640, 1.62), ease), (KATAF - 0.1, (936, 640, 1.70)), (KATAF + 1.0, (KTX, 580, 1.0), ease), (PADA_ - 0.1, (KTX, 580, 1.08)), (PRAWD + 0.3, (KTX - 10, 540, 0.90), ease), (ZWIJA, (KTX - 10, 520, 0.94)), (11.4, (KTX - 10, 560, 1.0), ease)])
     d = 8 * math.exp(-8 * (t - PADA_ - 0.44)) * (t > PADA_ + 0.44)
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 BRUK_C = (206, 180, 140)
@@ -554,18 +554,18 @@ def kataf(can, t, v, kam):
 
 
 def dz_pogrzeb(S_):
-    from dzwieki import dzwon, moneta, papier, skrzyp, stuk, swist
-    S_.dodaj(stuk(90, 0.24), 0.06, 0.60, 330)
+    from dzwieki import dzwon, moneta, papier, rzecz, skrzyp, stuk, swist
+    S_.dodaj(rzecz("mlotek", stuk(90, 0.24)), 0.06, 0.60, 330)
     S_.dodaj(skrzyp(260, 0.26), BRAMKA, 0.24, 780)
     S_.dodaj(papier(0.5), SKLADA, 0.40, 460)
     S_.dodaj(papier(0.4), SKLADA + 0.3, 0.34, 560)
     S_.dodaj(stuk(170, 0.12), WENEZ, 0.36, 440)
-    S_.dodaj(moneta(2200), RENTA + 0.02, 0.30, 760)
+    S_.dodaj(rzecz("monety", moneta(2200)), RENTA + 0.02, 0.30, 760)
     S_.dodaj(stuk(130, 0.1), RENTA + 0.02, 0.30, 760)
     S_.dodaj(swist(0.4, 200, 900), PADA_ + 0.08, 0.24, 400)
     S_.dodaj(papier(0.24), PADA_ + 0.44, 0.50, 400)
     for j in range(3):
-        S_.dodaj(dzwon(392, 1.6), PRAWD + 0.84 * j, 0.24 - 0.05 * j, 200)
+        S_.dodaj(rzecz("koscielny", dzwon(392, 1.6), nr=3), PRAWD + 0.84 * j, 0.24 - 0.05 * j, 200)
     S_.dodaj(stuk(60, 0.3), ZWIJA, 0.20, 400)
 
 

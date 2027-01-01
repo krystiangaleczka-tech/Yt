@@ -174,7 +174,7 @@ def _droga_pyt(t):
 def kam_pytanie(t):
     q = Kamera(*M.powoli(_droga_pyt, t))
     d = 11 * math.exp(-9 * (t - WBIJA)) * (t > WBIJA) + 10 * math.exp(-9 * (t - WPADA)) * (t > WPADA) + 5 * math.exp(-9 * (t - BRZEG)) * (t > BRZEG)
-    q.dx, q.dy = M.SPOKOJ * d * math.sin(t * 73), M.SPOKOJ * d * math.cos(t * 61)
+    q.dx, q.dy = M.drgniecie(d, t)
     return q
 
 
@@ -362,7 +362,7 @@ def hero(can, t, v, kam):
 
 
 def dz_pytanie(S_):
-    from dzwieki import cykady, dzwon, fale, komar, papier, pop, skrzyp, stuk, swist, ton
+    from dzwieki import cykady, dzwon, fale, komar, papier, pop, rzecz, skrzyp, stuk, swist
     S_.dodaj(swist(0.34, 500, 3000), 0.0, 0.42, 100)
     S_.dodaj(stuk(170, 0.2), WBIJA, 0.75, PX)
     S_.dodaj(skrzyp(240, 0.3), WBIJA + 0.02, 0.12, PX)
@@ -380,7 +380,7 @@ def dz_pytanie(S_):
         S_.dodaj(papier(0.08), PEKA + 0.09 * j, 0.2 + 0.05 * j, PX)
         S_.dodaj(stuk(700 - 60 * j, 0.04), PEKA + 0.09 * j, 0.2, PX)
     S_.dodaj(papier(0.35), WPADA, 0.6, PX)
-    S_.dodaj(ton(800, 180, 0.5, 2, 0.02), WPADA + 0.04, 0.15, PX)
+    S_.dodaj(rzecz("gwizd", swist(0.5), nr=1), WPADA + 0.04, 0.16, PX)
     S_.dodaj(swist(0.22), ZAJRZ, 0.3, PX)
     S_.dodaj(cykady(RUSZA + 0.1 - ZAJRZ), ZAJRZ + 0.02, 0.20, PX)
     for j, f in enumerate((300, 380, 440)):
@@ -504,7 +504,7 @@ def kam_polowa(t):
                          (POP[4] + 0.10, (P1[0] + 60, 600, 1.38)), (POP[4] + 0.34, (520, 590, 0.98), wyh), (DRAB, (520, 590, 1.0)), (DRAB + 0.22, (FL[0] - 20, 520, 1.30), wyh), (WBITA - 0.05, (FL[0] - 20, 440, 1.36)), (WBITA + 0.10, (FL[0] + 10, 376, 1.52), wyh), (OPADA + 0.36, (FL[0] + 10, 376, 1.54)),
                          (KONIEC_ - 0.24, (FL[0] + 10, 376, 1.56)), (KONIEC_, (FL[0] + 98, FL[1] - 118, 2.32), wyh), (8, (FL[0] + 98, FL[1] - 118, 2.38))])
     d = sum(a * math.exp(-9 * (t - t0)) * (t > t0) for t0, a in ((WBITA, 9), (TAS1, 4), (TAS2, 4), *((p, 4) for p in POP)))
-    return Kamera(x, y, z, M.SPOKOJ * d * math.sin(t * 71), M.SPOKOJ * d * math.cos(t * 59))
+    return Kamera(x, y, z, *M.drgniecie(d, t))
 
 
 def polowa(t):
@@ -768,10 +768,10 @@ def flota(t):
 
 
 def dz_flota(S_):
-    from dzwieki import dzwon, fale, papier
+    from dzwieki import dzwon, fale, papier, rzecz
     S_.dodaj(fale(S_.T), 0, 0.24)
     for a in (OKRET + 0.9, ZNAK):
-        S_.dodaj(dzwon(620, 1.1), a, 0.10, 300)
+        S_.dodaj(rzecz("boja", dzwon(620, 1.1), d=2.2), a, 0.10, 300)
     for i in range(5):
         S_.dodaj(papier(0.14), ZAWR + 0.10 * i, 0.10, 300 + 90 * i)
 
